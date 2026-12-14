@@ -85,7 +85,12 @@ def prepare_panoramas():
 def prepare_ground():
     asset = 'forrest_ground_01'
     entries = files(asset)
-    for key, name in [('diff', 'ground_diff'), ('nor_gl', 'ground_normal'), ('rough', 'ground_rough')]:
+    for key, legacy_key, name in [
+            ('Diffuse', 'diff', 'ground_diff'),
+            ('nor_gl', 'nor_gl', 'ground_normal'),
+            ('Rough', 'rough', 'ground_rough'),
+    ]:
+        key = key if key in entries else legacy_key
         meta = pick_format(entries[key]['2k'], ['jpg', 'png'])
         src = download(asset, meta, CACHE / (name + '.source'))
         with Image.open(src) as im:
