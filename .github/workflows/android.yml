@@ -62,8 +62,12 @@ jobs:
           path: |
             .asset-cache
             assets/visual
-            assets/audio/*.ogg
-            assets/audio/sources.json
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
             assets/characters/*.glb
             assets/characters/textures
             assets/characters/manifest.json
@@ -71,7 +75,7 @@ jobs:
             assets/wildlife/source_manifest.json
           # Authoritative input JSON and license files remain from this checkout.
           # A cache restore cannot replace those tracked sources with older text.
-          key: orom-assets-v4-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
       - name: Prepare licensed offline assets
         if: steps.assets.outputs.cache-hit != 'true'
         run: |

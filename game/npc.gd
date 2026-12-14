@@ -136,9 +136,6 @@ func _physics_process(delta: float) -> void:
 	_greeting_cooldown = maxf(0.0, _greeting_cooldown - delta)
 	alarm = maxf(0.0, alarm - delta * (0.035 + courage * 0.020))
 	var is_resting := state in ["rest", "shelter"] and route.is_empty()
-	var is_seated := is_resting and has_seat and global_position.distance_to(seat_position) < 0.75
-	if is_seated:
-		facing = seat_facing
 	fatigue = clampf(fatigue + delta * (-0.024 if is_resting else 0.0025), 0.0, 1.0)
 	wander_need = clampf(wander_need + delta * (0.006 if route.is_empty() else -0.009), 0.0, 1.0)
 	social_need = clampf(social_need + delta * (-0.025 if state in ["social", "attend"] else 0.002), 0.0, 1.0)
@@ -151,13 +148,19 @@ func _physics_process(delta: float) -> void:
 		_perceive(player_ref)
 		_decide()
 	var direction := Vector3.ZERO
+	var final_seat_distance := -1.0
 	while not route.is_empty():
 		var difference := route[0] - global_position
 		difference.y = 0.0
-		if difference.length() < 0.28:
+		var seat_offset := route[0] - seat_position
+		seat_offset.y = 0.0
+		var final_seat_step := state == "rest" and has_seat and route.size() == 1 and seat_offset.length() < 0.05
+		if difference.length() < (0.035 if final_seat_step else 0.28):
 			route.pop_front()
 		else:
 			direction = difference.normalized()
+			if final_seat_step:
+				final_seat_distance = difference.length()
 			break
 	if state == "attend":
 		direction = Vector3.ZERO
@@ -165,12 +168,16 @@ func _physics_process(delta: float) -> void:
 			var to_player := player_ref.global_position - global_position
 			facing = lerp_angle(facing, atan2(-to_player.x, -to_player.z), minf(delta * 2.4, 1.0))
 	var speed := 3.45 if state == "flee" else (0.65 if state == "shore" else 1.05)
+	if final_seat_distance >= 0.0:
+		# Brake toward the actual foot marker, not the coarse path tolerance.
+		speed = minf(speed, final_seat_distance * 3.5)
 	velocity.x = move_toward(velocity.x, direction.x * speed, delta * 5.5)
 	velocity.z = move_toward(velocity.z, direction.z * speed, delta * 5.5)
 	if direction.length_squared() > 0.01:
 		facing = lerp_angle(facing, atan2(-direction.x, -direction.z), minf(delta * 4.0, 1.0))
 	velocity.y = -0.5 if is_on_floor() else velocity.y - 18.0 * delta
 	move_and_slide()
+	var is_seated := _settle_at_seat()
 	var moved := Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length()
 	_blocked_seconds = _blocked_seconds + delta if direction.length_squared() > 0.1 and moved < 0.0015 else 0.0
 	_last_position = global_position
@@ -191,6 +198,30 @@ func _physics_process(delta: float) -> void:
 			avatar.call("set_gaze_target", player_ref.global_position + Vector3.UP * 1.40)
 		elif avatar.has_method("clear_gaze_target"):
 			avatar.call("clear_gaze_target")
+
+func _settle_at_seat() -> bool:
+	if state != "rest" or not has_seat or not route.is_empty() or not is_on_floor():
+		return false
+	var correction := seat_position - global_position
+	if absf(correction.y) > 0.12:
+		return false
+	correction.y = 0.0
+	if correction.length() > 0.05:
+		return false
+	if correction.length_squared() > 0.000001:
+		# The last few centimetres still pass through real collision checks.
+		# Moving actors are covered by this body's mask as well as static geometry.
+		if not bool(ecosystem.call("_final_step_clear", global_position, seat_position)) or test_move(global_transform, correction):
+			return false
+		move_and_collide(correction)
+	var remaining := seat_position - global_position
+	remaining.y = 0.0
+	if remaining.length() > 0.01:
+		return false
+	velocity.x = 0.0
+	velocity.z = 0.0
+	facing = seat_facing
+	return true
 
 func _perceive(player_ref: Node3D) -> void:
 	sees_player = false
@@ -230,7 +261,7 @@ func _decide() -> void:
 		route.clear()
 		var offset := last_danger - global_position
 		facing = atan2(-offset.x, -offset.z)
-	if state in ["rest", "shore"] and global_position.distance_to(destination) < 0.7:
+	if state in ["rest", "shore"] and not has_seat and global_position.distance_to(destination) < 0.7:
 		route.clear()
 		facing = rng.randf_range(-0.30, 0.30)
 	if avatar != null and avatar.has_method("play_action") and state in ["alert", "social"]:

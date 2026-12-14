@@ -76,7 +76,7 @@ adb shell dumpsys meminfo com.orom.stillwaters
 
 CI-и асосӣ дар [.github/workflows/android.yml](.github/workflows/android.yml) **Godot 4.5.1**, Java 17, Android SDK 35, Blender, Node, Python, NumPy, SciPy, Pillow ва FFmpeg-ро истифода мекунад. GitHub-hosted Linux runner-и стандартӣ кофист; API ё runner-и пулакӣ шарт нест. Дастрасӣ ва квотаи худи ҳисоби GitHub бояд риоя шавад.
 
-Ассетҳои калон ҳангоми build омода мешаванд. Скриптҳо URL, checksum, иҷозатнома ва натиҷаи коркардро дар manifest сабт мекунанд. Бозии насбшуда чизе боргирӣ намекунад. Фармонҳои асосии маҳаллӣ, бо toolchain-и мувофиқ:
+Моделҳо ва texture-ҳои калон ҳангоми build омода мешаванд. Панҷ сабти табиати омодашуда (тақрибан 2.1 МиБ) ҳамроҳи репозиторий нигоҳ дошта шуда, аз рӯи SHA-256 санҷида мешаванд; сохтани одӣ онҳоро аз интернет намегирад. Барои аз нав коркард кардани манбаъҳои аудио танҳо фармони махсуси `python tools/fetch_nature_audio.py --rebuild` истифода мешавад. Скриптҳо URL, checksum, иҷозатнома ва натиҷаи коркардро дар manifest сабт мекунанд. Бозии насбшуда чизе боргирӣ намекунад. Фармонҳои асосии маҳаллӣ, бо toolchain-и мувофиқ:
 
 ```sh
 python tools/fetch_assets.py

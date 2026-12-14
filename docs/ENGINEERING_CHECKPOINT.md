@@ -45,3 +45,12 @@ Evidence lives in CI artifacts under `build/*.json`, `build/*.log`, `build/*.png
 ### Remaining acceptance work
 
 Recorded original Tajik human voices; dedicated swimming motion; extended world/time/weather art; physical Galaxy A35 multi-touch, sustained FPS/frame pacing, Android process PSS, battery and thermal checks. Local diagnostics report Godot memory and rendering counters, not total process RAM or measured GPU execution time. Deliver only the signed ARM64 artifact and identify the separate x86_64 APK as emulator validation.
+
+
+## Follow-up: reproducible audio and precise seating
+
+Actions run `49371156984` for `dbf28e1` prepared all three humans and the sparrow successfully, then stopped on Wikimedia HTTP 429 while fetching nature audio. No APK is attributed to that failed run. Preserve the five already verified, licensed OGG outputs directly in Git (2,167,752 bytes total); normal builds now validate their hashes and provenance without network access. Explicit `--rebuild` retains the source transformation pipeline with bounded Retry-After handling. Eight new tests decode actual Vorbis files and reject malformed/missing files or changed provenance. The generated-asset cache excludes the committed recordings and their manifest.
+
+Conversation context now respects the real listening cooldown. NPCs reach a seat through a collision-checked final approach instead of playing a seated pose up to 0.28 m away. A clear seat measured 0.0 m final horizontal error; a thin obstruction kept the NPC 3.35 cm away and standing. Player seat support is independent of the scanned rock's scale; the production collider regression measures 0.0 m seated drift. Full-body/FP arms switch at actual camera distance during the zoom.
+
+Current verified headless counts: 18 movement, 25 interaction, 31 living-world, 52 character checks; Python asset/package/audio checks: 30. All are engineering evidence, not physical phone performance. New Actions run still required for the updated head.

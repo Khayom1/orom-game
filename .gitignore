@@ -3,6 +3,9 @@
 assets/visual/*
 !assets/visual/.gitkeep
 assets/audio/*.ogg
+!assets/audio/water_recorded.ogg
+!assets/audio/wind_recorded.ogg
+!assets/audio/bird_recorded*.ogg
 *.import
 *.uid
 __pycache__/

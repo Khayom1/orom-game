@@ -12,6 +12,7 @@ var busy := false
 var pending_action: StringName = &""
 var pending_stone: RigidBody3D
 var pending_water := Vector3.ZERO
+var actor_available:Callable
 
 func setup(body: CharacterBody3D,hud: Control) -> void:
 	player=body
@@ -85,6 +86,7 @@ func refresh_context() -> void:
 			if group=="orom_stone" and (node.held or node.linear_velocity.length()>0.5): continue
 			if group=="orom_seat" and not _seat_available(node): continue
 			if group=="orom_human" and node.get("state")==&"flee": continue
+			if group in ["orom_human","orom_bird"] and actor_available.is_valid() and not bool(actor_available.call(node,player)): continue
 			var reach:=0.85 if group=="orom_stone" else (4.5 if group=="orom_bird" else (2.45 if group=="orom_human" else 1.95))
 			var score:=_visible_reachable(node,reach)
 			if score>best:

@@ -90,6 +90,7 @@ func _ready() -> void:
 	life.save_enabled=not smoke_test and not android_test
 	add_child(life)
 	life.setup(player,_shore_height)
+	interaction.actor_available=life.action_available
 	# This authored photographic environment is a morning location. Elapsed time,
 	# weather, needs and wildlife continue; a false visual day/night cycle does not.
 	life.time_scale=0.0
@@ -230,7 +231,7 @@ func _create_shore() -> void:
 		var seat_height:=maxf(_bounds(seat,Transform3D.IDENTITY).size.y,0.1)
 		seat.scale=Vector3(1.25,0.54/seat_height,1.0)
 		marker.add_child(seat)
-		_rock_collision(seat,0.24,0.20)
+		_seat_collision(marker)
 	# Terrain has tangible outer ridges; hidden collision prevents leaving its finite mesh.
 	for pair in [[Vector3(-32,3,10),Vector3(0.5,12,50)],[Vector3(32,3,10),Vector3(0.5,12,50)],[Vector3(0,3,34),Vector3(65,12,0.5)],[Vector3(0,-1,-14),Vector3(65,6,0.5)]]:
 		var body:=StaticBody3D.new()
@@ -251,6 +252,18 @@ func _rock_collision(rock:Node3D,radius:float,height:float) -> void:
 	collider.position.y=height
 	body.add_child(collider)
 	rock.add_child(body)
+
+func _seat_collision(marker:Node3D) -> void:
+	# Keep support behind the foot marker. A scaled sphere at the centre of
+	# the rock overlaps the standing capsule and pushes a seated person away.
+	var support:=StaticBody3D.new()
+	var collision:=CollisionShape3D.new()
+	var shape:=BoxShape3D.new()
+	shape.size=Vector3(1.10,0.48,0.76)
+	collision.shape=shape
+	collision.position=Vector3(0,0.25,0.72)
+	support.add_child(collision)
+	marker.add_child(support)
 
 func _create_pickups() -> void:
 	for i in range(16):

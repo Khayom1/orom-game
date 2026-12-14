@@ -165,6 +165,27 @@ func _run() -> void:
 	interaction.refresh_context()
 	check("distant bird hides observation context",interaction.action!=&"observe")
 	bird.queue_free()
+	# Use the real scene's support collider: a scaled sphere formerly pushed
+	# seated players off the exact authored chair position.
+	var support_marker:=Node3D.new()
+	world.add_child(support_marker)
+	var scene_builder=load("res://game/main.gd").new()
+	scene_builder._seat_collision(support_marker)
+	scene_builder.free()
+	player.position=Vector3(0,0.05,0)
+	player.velocity=Vector3.ZERO
+	await frames(12)
+	support_marker.position=player.position
+	player.sit_at(support_marker.global_position,0.0)
+	var seat_start:=player.position
+	player.yaw=0.75
+	await frames(60)
+	check("real chair support preserves seated position and facing",Vector2(player.position.x-seat_start.x,player.position.z-seat_start.z).length()<0.02 and player.seated_facing==0.0 and player.yaw==0.75,player.position-seat_start)
+	player.stand_up()
+	support_marker.queue_free()
+	player.position=Vector3(0,0.05,0)
+	player.velocity=Vector3.ZERO
+	player.yaw=0.0
 	# Camera sweeps a sphere between head and orbit distance.
 	player.pitch=0
 	player.first_person=false

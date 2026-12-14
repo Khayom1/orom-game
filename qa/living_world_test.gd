@@ -7,6 +7,9 @@ var results: Array[Dictionary] = []
 
 class GazeProbe extends Node3D:
 	var following := false
+	var seated := false
+	func update_motion(_delta: float, _velocity: Vector3, sitting: bool, _water: bool, _floor: bool, _yaw: float, _first_person: bool, _exertion: float) -> void:
+		seated = sitting
 	func set_gaze_target(_at: Vector3) -> void:
 		following = true
 	func clear_gaze_target() -> void:
@@ -137,6 +140,7 @@ func _run() -> void:
 	check("intentional reachable interaction selects Tajik dialogue", bool(talk.get("ok", false)) and not str(talk.get("text", "")).is_empty())
 	var spam: Dictionary = life.interact(npc, &"talk", observer)
 	check("interaction respects listening cooldown", spam.get("reason") == "listening")
+	check("dialogue context hides while reachable NPC is listening", life.can_interact(npc, observer) and not life.action_available(npc, observer))
 	var first: Node3D = life.birds[0]
 	var second: Node3D = life.birds[3]
 	first.position = Vector3(10.0, 0.02, 8.0)
@@ -155,9 +159,51 @@ func _run() -> void:
 	await frames(80)
 	check("fear decays after the disturbance", first.fear < fear_before, [fear_before, first.fear])
 	check("world continues when player is idle", life.clock_seconds > 1.9 and first.flight_elapsed > 1.0, life.clock_seconds)
+	check("dialogue context returns after listening cooldown", life.action_available(npc, observer))
 	var relation_before: float = npc.relationship
 	life.notify_event(npc.global_position, 0.9, &"threat")
 	check("direct actor impact becomes remembered threat", npc.last_heard_kind == "impact" and npc.alarm > 0.65 and npc.relationship < relation_before, {"heard": npc.last_heard_kind, "alarm": npc.alarm, "relationship": npc.relationship})
+	# Approach a real supported seat from inside the old 0.7m early-stop range.
+	# A physics-driven arrival must reach its foot marker before animation sits.
+	var seat_point := Vector3(9.0, 0.02, 18.0)
+	life.seats.clear()
+	life.register_seat(seat_point)
+	box(world, seat_point + Vector3(0.0, 0.25, 0.72), Vector3(0.9, 0.5, 0.5))
+	observer.position = Vector3(-20.0, 0.0, 18.0)
+	life.humans[1].set_physics_process(false)
+	npc.position = seat_point + Vector3(0.0, 0.03, -0.6)
+	npc.velocity = Vector3.ZERO
+	npc.state = "walk"
+	npc.state_age = 100.0
+	npc.alarm = 0.0
+	npc.conversation_until = 0.0
+	npc.fatigue = 1.0
+	npc.wander_need = 0.0
+	npc.social_need = 0.0
+	npc.interest = 0.0
+	npc.call("_decide")
+	npc.set_physics_process(true)
+	var previous_seat_position := npc.global_position
+	var largest_step := 0.0
+	for index in range(120):
+		await physics_frame
+		largest_step = maxf(largest_step, npc.global_position.distance_to(previous_seat_position))
+		previous_seat_position = npc.global_position
+	var seat_error := Vector2(npc.position.x - seat_point.x, npc.position.z - seat_point.z).length()
+	check("NPC reaches supported seat marker before sitting", seat_error < 0.01 and gaze.seated and largest_step < 0.06 and absf(npc.facing) < 0.001, {"horizontal_error": seat_error, "largest_physics_step": largest_step, "seated": gaze.seated})
+	npc.set_physics_process(false)
+	# This thin obstacle leaves the near position clear but blocks the exact
+	# destination capsule. The final alignment must never teleport through it.
+	box(world, seat_point + Vector3(0.30, 1.0, 0.0), Vector3(0.05, 2.0, 1.5))
+	npc.position = seat_point + Vector3(-0.04, 0.03, 0.0)
+	npc.velocity = Vector3.ZERO
+	npc.state = "rest"
+	npc.state_age = 0.0
+	npc.route.clear()
+	npc.route.append(seat_point)
+	npc.set_physics_process(true)
+	await frames(35)
+	check("seat alignment cannot cross solid geometry", not gaze.seated and npc.position.x < seat_point.x - 0.015, {"offset": npc.position.x - seat_point.x, "seated": gaze.seated})
 	var all_passed := true
 	for result in results:
 		all_passed = all_passed and bool(result.passed)

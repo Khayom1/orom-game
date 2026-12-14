@@ -253,6 +253,14 @@ func can_interact(target: Node3D, observer: Node3D) -> bool:
 		return false
 	return target.state != "flee" if target.is_in_group("orom_human") else true
 
+func action_available(target: Node3D, observer: Node3D = null) -> bool:
+	var subject: Node3D = observer if observer != null else player
+	if not can_interact(target, subject):
+		return false
+	if target.is_in_group("orom_human"):
+		return clock_seconds - _last_conversation >= 1.7
+	return target.is_in_group("orom_bird")
+
 func interact(target: Node3D, kind: StringName = &"talk", observer: Node3D = null) -> Dictionary:
 	var subject: Node3D = observer if observer != null else player
 	if not can_interact(target, subject):
