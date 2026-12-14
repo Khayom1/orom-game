@@ -7,6 +7,7 @@ from unittest.mock import patch
 import tempfile
 import io
 import subprocess
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('fetch_assets', ROOT / 'tools/fetch_assets.py')
@@ -44,6 +45,29 @@ class AssetPreparationTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     assets.download('test', entry, target)
                 self.assertFalse(target.exists())
+
+    def test_ground_metadata_accepts_current_and_legacy_keys(self):
+        for diffuse, rough in [('Diffuse', 'Rough'), ('diff', 'rough')]:
+            with self.subTest(diffuse=diffuse, rough=rough), tempfile.TemporaryDirectory() as tmp:
+                directory = Path(tmp)
+                source = directory / 'source.jpg'
+                Image.new('RGB', (2, 2)).save(source)
+                metadata = {
+                    key: {'2k': {'jpg': {'url': f'https://dl.polyhaven.org/{key}.jpg'}}}
+                    for key in (diffuse, 'nor_gl', rough)
+                }
+                with patch.object(assets, 'files', return_value=metadata), \
+                        patch.object(assets, 'download', return_value=source) as download, \
+                        patch.object(assets, 'OUT', directory), patch.object(assets, 'CACHE', directory):
+                    assets.prepare_ground()
+
+                self.assertEqual(
+                    [call.args[1]['url'] for call in download.call_args_list],
+                    [f'https://dl.polyhaven.org/{key}.jpg' for key in (diffuse, 'nor_gl', rough)],
+                )
+                for output in ('ground_diff.jpg', 'ground_normal.jpg', 'ground_rough.jpg'):
+                    with Image.open(directory / output) as image:
+                        self.assertEqual(image.size, (2, 2))
 
     def test_audio_outputs(self):
         for name, channels, seconds in [('lake.ogg', 2, 64), ('ripple.ogg', 1, 1.45)]:
