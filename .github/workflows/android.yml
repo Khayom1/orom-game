@@ -124,3 +124,16 @@ jobs:
             build/scene.png
           if-no-files-found: warn
           retention-days: 7
+      - name: Android offline cold start and lifecycle (ARM translation)
+        timeout-minutes: 14
+        run: |
+          sudo chown "$USER" /dev/kvm
+          tools/emulator.sh build/orom-debug.apk
+      - name: Android emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-android-evidence
+          path: build/guest
+          if-no-files-found: warn
+          retention-days: 7
