@@ -88,7 +88,7 @@ class AndroidArchiveTests(unittest.TestCase):
 
 
 class AndroidInputEvidenceTests(unittest.TestCase):
-    def samples(self, folder, distance=2.0, two_pointers=True, new_frames=True, jumps=1, max_touches=3):
+    def samples(self, folder, distance=2.0, two_pointers=True, new_frames=True, jumps=1, max_touches=3, frame_pacing=False):
         entries = {
             "startup-first": {"position": [0, 0, 0], "yaw": 0, "physics_frames": 10},
             "before": {"position": [0, 0, 0], "yaw": 0, "physics_frames": 20, "jump_count": 0, "max_touch_count": 0},
@@ -97,6 +97,7 @@ class AndroidInputEvidenceTests(unittest.TestCase):
             "return": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 360 if new_frames else 240},
         }
         for name, entry in entries.items():
+            entry['android_frame_pacing'] = frame_pacing
             (Path(folder) / (name + ".json")).write_text(json.dumps(entry))
 
     def test_camera_rotation_alone_does_not_prove_movement(self):
@@ -146,6 +147,19 @@ class AndroidInputEvidenceTests(unittest.TestCase):
             self.assertEqual(report["jump_count_before"], 0)
             self.assertEqual(report["jump_count_after"], 1)
             self.assertEqual(report["max_simultaneous_touch_owners"], 3)
+            self.assertEqual(len(report["checks"]), 10)
+            self.assertIs(report["android_frame_pacing"], False)
+            self.assertTrue(report["emulator_frame_pacing_override_verified"])
+
+    def test_emulator_frame_pacing_override_must_be_observed(self):
+        for frame_pacing in (True, None):
+            with self.subTest(frame_pacing=frame_pacing), tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+                self.samples(folder, frame_pacing=frame_pacing)
+                with self.assertRaisesRegex(SystemExit, 'override was not observed'):
+                    verify(Path(folder))
+                report = json.loads((Path(folder) / "android-input-report.json").read_text())
+                self.assertFalse(report["passed"])
+                self.assertFalse(report["emulator_frame_pacing_override_verified"])
 
 
 class AndroidStartupTests(unittest.TestCase):

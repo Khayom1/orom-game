@@ -223,16 +223,41 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Only this temporary export uses x86_64. The delivered APK above is ARM64.
+          # Only this temporary x86_64 export disables Swappy. Mobile/Vulkan and
+          # the delivered ARM64 APK's production settings remain unchanged.
           cp export_presets.cfg "$RUNNER_TEMP/orom-arm64-presets.cfg"
-          trap 'cp "$RUNNER_TEMP/orom-arm64-presets.cfg" export_presets.cfg' EXIT
+          cp project.godot "$RUNNER_TEMP/orom-production-project.godot"
+          restore_production_settings() {
+            cp "$RUNNER_TEMP/orom-arm64-presets.cfg" export_presets.cfg
+            cp "$RUNNER_TEMP/orom-production-project.godot" project.godot
+          }
+          trap restore_production_settings EXIT
           python - <<'PY'
+          import subprocess
           from pathlib import Path
           p = Path('export_presets.cfg')
           text = p.read_text()
           assert text.count('architectures/arm64-v8a=true') == 1
           assert text.count('architectures/x86_64=false') == 1
           p.write_text(text.replace('architectures/arm64-v8a=true', 'architectures/arm64-v8a=false').replace('architectures/x86_64=false', 'architectures/x86_64=true'))
+          project = Path('project.godot')
+          settings = project.read_text()
+          assert settings.count('[display]\n') == 1
+          assert 'window/frame_pacing/android/enable_frame_pacing' not in settings
+          assert 'renderer/rendering_method.mobile="mobile"' in settings
+          project.write_text(settings.replace('[display]\n', '[display]\nwindow/frame_pacing/android/enable_frame_pacing=false\n', 1))
+          evidence = Path('build/guest')
+          evidence.mkdir(parents=True, exist_ok=True)
+          (evidence / 'emulator-renderer.txt').write_text(
+              'Purpose: native Android x86_64 emulator input/lifecycle validation only.\n'
+              'Requested backend: Godot Mobile / Vulkan, unchanged.\n'
+              'Validation override: Android Swappy frame pacing disabled only for this x86_64 export.\n'
+              'Reason: gfxstream VkQueue-handle mismatch can return VK_INCOMPLETE (error 5).\n'
+              'Upstream: https://github.com/godotengine/godot/issues/121035\n'
+              'Upstream fix: https://github.com/godotengine/godot/pull/121701\n'
+              'ARM64 delivery: exported earlier with original production frame-pacing defaults.\n'
+              'Physical Galaxy A35 performance: not verified.\n'
+              'Source commit: ' + subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() + '\n')
           PY
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/orom-debug.keystore"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey

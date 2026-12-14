@@ -53,6 +53,8 @@ func _ready() -> void:
 	visual_test = "--visual-test" in OS.get_cmdline_user_args()
 	smoke_test = "--smoke-test" in OS.get_cmdline_user_args() or visual_test
 	android_test = OS.is_debug_build() and "--android-test" in OS.get_cmdline_user_args()
+	if OS.is_debug_build() and OS.get_name()=="Android":
+		print("OROM_ANDROID_START: "+JSON.stringify({"test_mode":android_test,"user_data_dir":OS.get_user_data_dir(),"android_frame_pacing":ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)}))
 	get_tree().auto_accept_quit = false
 	get_tree().quit_on_go_back = false
 	Engine.max_fps = 30
@@ -102,6 +104,7 @@ func _ready() -> void:
 	_load_settings()
 	_apply_settings()
 	initialized=true
+	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
 	if smoke_test: _run_smoke_test.call_deferred()
 	elif not android_test: _show_subtitle("Соҳил шуморо интизор аст. Оҳиста қадам занед.","",5.0)
 
@@ -417,7 +420,9 @@ func _process(delta:float) -> void:
 	diagnostics_clock+=delta
 	if diagnostics_clock>=0.5:
 		diagnostics_clock=0.0
-		if android_test: _write_diagnostics("user://diagnostics.json")
+		if android_test and not _write_diagnostics("user://diagnostics.json"):
+			push_error("Cannot write local Android diagnostic snapshot")
+			get_tree().quit(7)
 		if bool(settings.diagnostics):
 			var info:=diagnostics()
 			diagnostic_label.text="%d FPS · кадр p95 %.1f мс\nХотираи муҳаррик %.1f МиБ · %d фармони расмкашӣ"%[info.fps,info.frame_p95_ms,info.engine_memory_mib,info.draw_calls]
@@ -430,7 +435,7 @@ func diagnostics() -> Dictionary:
 	var sorted:=frame_samples.duplicate()
 	sorted.sort()
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
-	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"physical_device_performance_verified":false}
+	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
 
 func _write_diagnostics(path:String) -> bool:
 	# Readers must see one complete frame, never a truncated file between writes.

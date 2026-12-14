@@ -75,6 +75,10 @@ def verify(folder):
     resume_drift = math.dist(moved["position"], returned["position"])
     jumps_before, jumps_after = before.get("jump_count"), moved.get("jump_count")
     max_touches = moved.get("max_touch_count")
+    pacing_samples = {name: sample.get("android_frame_pacing") for name, sample in
+                      zip(("startup-first", "before", "multitouch", "moved", "return"),
+                          (started, before, during, moved, returned))}
+    pacing_override_verified = all(value is False for value in pacing_samples.values())
     checks = {
         "cold_start_runs_new_physics_frames": before["physics_frames"] > started["physics_frames"],
         "touch_changes_world_position": distance > 0.35,
@@ -91,6 +95,10 @@ def verify(folder):
         "platform": "Android x86_64 emulator with SwiftShader",
         "physical_galaxy_a35_test": False,
         "performance_claim": None,
+        "android_frame_pacing": before.get("android_frame_pacing"),
+        "frame_pacing_samples": pacing_samples,
+        "emulator_frame_pacing_override_verified": pacing_override_verified,
+        "frame_pacing_override_scope": "x86_64 validation export only; ARM64 delivery retains production defaults",
         "input": "native Android MotionEvents injected through shell InputManager",
         "startup_physics_frames": [started["physics_frames"], before["physics_frames"]],
         "jump_count_before": jumps_before,
@@ -100,11 +108,14 @@ def verify(folder):
         "yaw_change_radians": yaw_delta,
         "resume_position_drift_m": resume_drift,
         "checks": checks,
-        "passed": all(checks.values()),
+        "passed": all(checks.values()) and pacing_override_verified,
     }
     (folder / "android-input-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     for label, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'} {label}")
+    print(f"Emulator-only frame-pacing override verified: {pacing_override_verified}; observed {pacing_samples}")
+    if not pacing_override_verified:
+        raise SystemExit("Android emulator frame-pacing override was not observed in every diagnostic sample")
     if not report["passed"]:
         raise SystemExit("Android input or lifecycle evidence failed")
     print("OROM_ANDROID_INPUT_OK")

@@ -73,7 +73,7 @@ snapshot return
 telemetry return moved
 adb_cmd shell dumpsys meminfo "$pkg" >"$out/memory.txt"
 adb_cmd logcat -d >"$out/logcat.txt"
-if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi
+if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi
 python tools/check_android_metrics.py "$out"
 finish_recording
 echo OROM_ANDROID_OK
