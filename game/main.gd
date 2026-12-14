@@ -1,89 +1,108 @@
 extends Node3D
 
 const Player = preload("res://game/player.gd")
-const TouchControls = preload("res://game/touch_controls.gd")
+const Controls = preload("res://game/touch_controls.gd")
+const CharacterVisual = preload("res://game/character_visual.gd")
+const Interaction = preload("res://game/interaction.gd")
+const SettingsPanel = preload("res://game/settings_panel.gd")
+const LivingWorld = preload("res://game/living_world.gd")
+const Soundscape = preload("res://game/audio_manager.gd")
 const Ripple = preload("res://game/ripple.gd")
 const Stone = preload("res://game/stone.gd")
 const WATER = preload("res://shaders/water.gdshader")
 const SKY = preload("res://shaders/panorama.gdshader")
-const VISUAL: String = "res://assets/visual/"
-const AUDIO: String = "res://assets/audio/"
+const VISUAL := "res://assets/visual/"
 var player: CharacterBody3D
 var controls: Control
-var settings_panel: PanelContainer
 var camera: Camera3D
+var interaction: Node
+var settings_panel: Control
+var life: Node3D
+var nature: Node3D
+var soundscape: Node
 var water_material: ShaderMaterial
+var terrain_material: Material
 var sky_material: ShaderMaterial
 var rock_scene: PackedScene
 var world_environment: WorldEnvironment
+var sun: DirectionalLight3D
 var ripples: Array[Ripple] = []
-var active_ripple: int = 0
-var ripple_count: int = 0
+var active_ripple := 0
+var ripple_count := 0
 var stones: Node3D
-var ambience: AudioStreamPlayer
-var splash_players: Array[AudioStreamPlayer3D] = []
-var splash_next: int = 0
-var yaw_target: float = 0.0
-var pitch_target: float = -0.13
-var pointer_start: Vector2
-var pointer_travel: float = 0.0
-var pointer_down: bool = false
-var clock_seconds: float = 0.0
-var sample_clock: float = 0.0
-var fps_average: float = 30.0
-var adaptive_scale: float = 0.85
-var quality: int = 1
-var throwing: bool = false
-var muted: bool = false
-var quality_button: Button
-var mode_button: Button
-var sound_button: Button
-var info_label: Label
-var status_label: Label
-var ui_panel: Control
-var quiet_seconds: float = 0.0
+var seats: Array[Node3D] = []
 var photo: Texture2D
 var photo_high: Texture2D
-var initialized: bool = false
-var smoke_test: bool = false
-var visual_test: bool = false
-var android_test: bool = false
+var initialized := false
+var smoke_test := false
+var visual_test := false
+var android_test := false
+var clock_seconds := 0.0
 var diagnostics_clock := 0.0
+var save_clock := -1.0
+var sample_clock := 0.0
+var adaptive_scale := 0.85
+var healthy_windows := 0
+var subtitle: Label
+var subtitle_clock := 0.0
+var diagnostic_label: Label
+var frame_samples: Array[float] = []
+var settings := {"quality":1,"fps":0,"adaptive":true,"sensitivity":1.0,"touch_scale":1.0,"left_handed":false,"invert_y":false,"subtitles":true,"nature_volume":0.8,"effects_volume":0.75,"voice_volume":0.8,"music_volume":0.20,"diagnostics":false}
 
 func _ready() -> void:
 	visual_test = "--visual-test" in OS.get_cmdline_user_args()
-	android_test = OS.is_debug_build() and "--android-test" in OS.get_cmdline_user_args()
 	smoke_test = "--smoke-test" in OS.get_cmdline_user_args() or visual_test
+	android_test = OS.is_debug_build() and "--android-test" in OS.get_cmdline_user_args()
+	get_tree().auto_accept_quit = false
+	get_tree().quit_on_go_back = false
 	Engine.max_fps = 30
-	get_viewport().scaling_3d_scale = adaptive_scale
 	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	var required := ["panorama_4k.jpg", "panorama_8k.jpg", "lighting.hdr", "ground_diff.jpg", "ground_normal.jpg", "ground_rough.jpg", "rock/rock.glb"]
-	for asset_name in required:
-		if not ResourceLoader.exists(VISUAL + asset_name):
-			push_error("Missing required asset: " + asset_name)
+	get_viewport().scaling_3d_scale = 0.85
+	for name in ["panorama_4k.jpg","lighting.hdr","ground_diff.jpg","ground_normal.jpg","ground_rough.jpg","rock/rock.glb"]:
+		if not ResourceLoader.exists(VISUAL+name):
+			push_error("Missing licensed world asset: "+name)
 			get_tree().quit(2)
 			return
-	photo = load(VISUAL + "panorama_4k.jpg") as Texture2D
-	rock_scene = load(VISUAL + "rock/rock.glb") as PackedScene
-	if photo == null or rock_scene == null:
-		push_error("Photographic assets could not be imported")
-		get_tree().quit(3)
-		return
-	for i in range(4):
-		ripples.append(Ripple.new())
+	photo = load(VISUAL+"panorama_4k.jpg")
+	rock_scene = load(VISUAL+"rock/rock.glb")
+	for i in range(8): ripples.append(Ripple.new())
 	_create_environment()
-	_create_camera()
 	_create_water()
 	_create_shore()
-	stones = Node3D.new()
-	add_child(stones)
-	_create_audio()
+	_create_player()
 	_create_ui()
+	interaction=Interaction.new()
+	add_child(interaction)
+	interaction.setup(player,controls)
+	interaction.performed.connect(_interaction_performed)
+	soundscape=Soundscape.new()
+	add_child(soundscape)
+	soundscape.setup(player,not smoke_test)
+	player.stepped.connect(_step)
+	stones=Node3D.new()
+	add_child(stones)
+	_create_pickups()
+	if ResourceLoader.exists("res://game/nature.gd"):
+		nature=load("res://game/nature.gd").new()
+		add_child(nature)
+		nature.setup(_shore_height,player)
+	life=LivingWorld.new()
+	life.save_enabled=not smoke_test and not android_test
+	add_child(life)
+	life.setup(player,_shore_height)
+	# This authored photographic environment is a morning location. Elapsed time,
+	# weather, needs and wildlife continue; a false visual day/night cycle does not.
+	life.time_scale=0.0
+	if life.has_method("register_seat"):
+		for seat in seats: life.register_seat(seat.global_position,float(seat.get_meta("facing",0.0)))
+	life.subtitle_requested.connect(_show_subtitle)
+	life.bird_called.connect(func(at:Vector3,_variant:int):soundscape.event(&"bird",at,0.45))
+	life.voice_requested.connect(soundscape.voice)
 	_load_settings()
-	_apply_quality()
-	initialized = true
-	if smoke_test:
-		_run_smoke_test.call_deferred()
+	_apply_settings()
+	initialized=true
+	if smoke_test: _run_smoke_test.call_deferred()
+	elif not android_test: _show_subtitle("Соҳил шуморо интизор аст. Оҳиста қадам занед.","",5.0)
 
 func _create_environment() -> void:
 	world_environment = WorldEnvironment.new()
@@ -100,24 +119,22 @@ func _create_environment() -> void:
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	environment.ambient_light_energy = 0.65
-	environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.tonemap_exposure = 1.05
+	environment.fog_enabled = true
+	environment.fog_density = 0.0015
+	environment.fog_sky_affect = 0.08
+	environment.fog_light_color = Color(0.68,0.75,0.79)
 	world_environment.environment = environment
 	add_child(world_environment)
 	var sunlight := DirectionalLight3D.new()
+	sun=sunlight
 	sunlight.rotation_degrees = Vector3(-23.0, -42.0, 0.0)
 	sunlight.light_color = Color(1.0, 0.83, 0.65)
 	sunlight.light_energy = 0.78
 	sunlight.shadow_enabled = true
 	sunlight.directional_shadow_max_distance = 22.0
 	add_child(sunlight)
-
-func _create_camera() -> void:
-	player = Player.new()
-	player.position = Vector3(0.0, _shore_height(0.0, 8.0) + 0.15, 8.0)
-	player.terrain_height = _shore_height
-	add_child(player)
-	camera = player.camera
-	player.first_person = true
 
 func _create_water() -> void:
 	var surface := MeshInstance3D.new()
@@ -134,56 +151,121 @@ func _create_water() -> void:
 	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(surface)
 
-func _shore_height(x: float, z: float) -> float:
-	var shoreline: float = 1.1 + sin(x * 0.47) * 0.58 + sin(x * 1.12) * 0.18
-	return clampf((z - shoreline) * 0.14, -0.9, 0.78) + sin(x * 1.7 + z * 0.8) * 0.045
+func _create_player() -> void:
+	player=Player.new()
+	player.position=Vector3(0,_shore_height(0,8)+0.1,8)
+	player.terrain_height=_shore_height
+	add_child(player)
+	var avatar:=CharacterVisual.new()
+	avatar.model_index=0
+	player.add_child(avatar)
+	player.avatar=avatar
+	camera=player.camera
+
+func _shore_height(x:float,z:float) -> float:
+	var shoreline:=1.1+sin(x*0.47)*0.58+sin(x*1.12)*0.18
+	var beach:=clampf((z-shoreline)*0.16,-3.2,0.82)
+	var upland:=smoothstep(8.0,28.0,z)*(0.95+sin(x*0.16)*0.50+sin(z*0.21)*0.25)
+	var edge:=pow(maxf(0.0,absf(x)-23.0)/9.0,2.0)*3.8+pow(maxf(0.0,z-28.0),2.0)*0.025
+	return beach+upland+edge+sin(x*1.7+z*0.8)*0.035
 
 func _create_shore() -> void:
-	var builder := SurfaceTool.new()
+	var builder:=SurfaceTool.new()
 	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var size: int = 64
-	for z in range(size):
-		for x in range(size):
-			var px: float = -16.0 + float(x) * 0.5
-			var pz: float = -3.0 + float(z) * 0.32
-			_add_ground_vertex(builder, px, pz)
-			_add_ground_vertex(builder, px + 0.5, pz)
-			_add_ground_vertex(builder, px + 0.5, pz + 0.32)
-			_add_ground_vertex(builder, px, pz)
-			_add_ground_vertex(builder, px + 0.5, pz + 0.32)
-			_add_ground_vertex(builder, px, pz + 0.32)
+	for z in range(80):
+		for x in range(96):
+			var px:=-32.0+float(x)*2.0/3.0
+			var pz:=-14.0+float(z)*0.6
+			_add_ground_vertex(builder,px,pz)
+			_add_ground_vertex(builder,px+2.0/3.0,pz)
+			_add_ground_vertex(builder,px+2.0/3.0,pz+0.6)
+			_add_ground_vertex(builder,px,pz)
+			_add_ground_vertex(builder,px+2.0/3.0,pz+0.6)
+			_add_ground_vertex(builder,px,pz+0.6)
 	builder.generate_normals()
 	builder.generate_tangents()
-	var ground := MeshInstance3D.new()
-	ground.mesh = builder.commit()
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = load(VISUAL + "ground_diff.jpg") as Texture2D
-	material.normal_enabled = true
-	material.normal_texture = load(VISUAL + "ground_normal.jpg") as Texture2D
-	material.roughness_texture = load(VISUAL + "ground_rough.jpg") as Texture2D
-	material.roughness = 1.0
-	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	ground.material_override = material
+	var ground:=MeshInstance3D.new()
+	ground.mesh=builder.commit()
+	if ResourceLoader.exists("res://shaders/terrain.gdshader"):
+		var mat:=ShaderMaterial.new()
+		mat.shader=load("res://shaders/terrain.gdshader")
+		mat.set_shader_parameter("soil_albedo",load(VISUAL+"ground_diff.jpg"))
+		mat.set_shader_parameter("soil_normal",load(VISUAL+"ground_normal.jpg"))
+		mat.set_shader_parameter("soil_roughness",load(VISUAL+"ground_rough.jpg"))
+		terrain_material=mat
+	else:
+		var mat:=StandardMaterial3D.new()
+		mat.albedo_texture=load(VISUAL+"ground_diff.jpg")
+		mat.normal_enabled=true
+		mat.normal_texture=load(VISUAL+"ground_normal.jpg")
+		mat.roughness=0.95
+		terrain_material=mat
+	ground.material_override=terrain_material
 	add_child(ground)
 	ground.create_trimesh_collision()
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 314159
-	for i in range(17):
-		var side: float = -1.0 if i % 2 == 0 else 1.0
-		var x: float = side * rng.randf_range(1.55, 11.0)
-		var z: float = rng.randf_range(0.6, 3.0)
-		var rock := _rock_instance(rng.randf_range(0.20, 0.88))
-		rock.position = Vector3(x, _shore_height(x, z) - 0.06, z)
-		rock.rotation.y = rng.randf_range(-PI, PI)
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=314159
+	for i in range(48):
+		var side:=-1.0 if i%2==0 else 1.0
+		var x:=side*rng.randf_range(2.0,29.0)
+		var z:=rng.randf_range(-0.5,20.0)
+		var diameter:=rng.randf_range(0.28,1.5) if i<32 else rng.randf_range(1.1,2.8)
+		var rock:=_rock_instance(diameter)
+		rock.position=Vector3(x,_shore_height(x,z)-diameter*0.05,z)
+		rock.rotation.y=rng.randf_range(-PI,PI)
 		add_child(rock)
-		var body := StaticBody3D.new()
-		var collision := CollisionShape3D.new()
-		var shape := BoxShape3D.new()
-		shape.size = Vector3(0.38, 0.45, 0.38)
-		collision.shape = shape
-		collision.position.y = 0.20
+		for mesh in rock.find_children("*","MeshInstance3D",true,false):
+			mesh.lod_bias=0.45
+			if diameter<0.50 or z>18.0: mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_rock_collision(rock,diameter*0.44,diameter*0.24)
+	for at in [Vector2(-4,5.2),Vector2(5,5.6),Vector2(-8,12),Vector2(9,16)]:
+		var marker:=Node3D.new()
+		marker.position=Vector3(at.x,_shore_height(at.x,at.y)+0.02,at.y)
+		marker.set_meta("facing",0.0)
+		marker.add_to_group("orom_seat")
+		add_child(marker)
+		seats.append(marker)
+		var seat:=_rock_instance(1.15)
+		seat.position=Vector3(0,-0.04,0.5)
+		var seat_height:=maxf(_bounds(seat,Transform3D.IDENTITY).size.y,0.1)
+		seat.scale=Vector3(1.25,0.54/seat_height,1.0)
+		marker.add_child(seat)
+		_rock_collision(seat,0.24,0.20)
+	# Terrain has tangible outer ridges; hidden collision prevents leaving its finite mesh.
+	for pair in [[Vector3(-32,3,10),Vector3(0.5,12,50)],[Vector3(32,3,10),Vector3(0.5,12,50)],[Vector3(0,3,34),Vector3(65,12,0.5)],[Vector3(0,-1,-14),Vector3(65,6,0.5)]]:
+		var body:=StaticBody3D.new()
+		body.position=pair[0]
+		var collision:=CollisionShape3D.new()
+		var shape:=BoxShape3D.new()
+		shape.size=pair[1]
+		collision.shape=shape
 		body.add_child(collision)
-		rock.add_child(body)
+		add_child(body)
+
+func _rock_collision(rock:Node3D,radius:float,height:float) -> void:
+	var body:=StaticBody3D.new()
+	var collider:=CollisionShape3D.new()
+	var shape:=SphereShape3D.new()
+	shape.radius=maxf(radius,0.1)
+	collider.shape=shape
+	collider.position.y=height
+	body.add_child(collider)
+	rock.add_child(body)
+
+func _create_pickups() -> void:
+	for i in range(16):
+		var x:=-5.0+float(i%8)*1.4
+		var z:=3.8+float(i/8)*2.4
+		var stone:=Stone.new()
+		stone.terrain_height=_shore_height
+		stone.position=Vector3(x,_shore_height(x,z)+0.045,z)
+		stones.add_child(stone)
+		var model:=_rock_instance(0.17)
+		for mesh in model.find_children("*","MeshInstance3D",true,false): mesh.lod_bias=0.15
+		model.position.y=-0.04
+		stone.add_child(model)
+		stone.touched_water.connect(_add_ripple)
+		stone.disturbed.connect(_disturbance)
 
 func _add_ground_vertex(builder: SurfaceTool, x: float, z: float) -> void:
 	builder.set_uv(Vector2(x * 0.5, z * 0.5))
@@ -215,226 +297,291 @@ func _bounds(node: Node3D, parent: Transform3D) -> AABB:
 				found = true
 	return result
 
-func _create_audio() -> void:
-	ambience = AudioStreamPlayer.new()
-	var stream := load(AUDIO + "lake.ogg") as AudioStreamOggVorbis
-	if stream != null:
-		stream.loop = true
-		ambience.stream = stream
-	ambience.volume_db = -8.0
-	add_child(ambience)
-	if stream != null and not smoke_test:
-		ambience.play()
-	for i in range(4):
-		var player := AudioStreamPlayer3D.new()
-		player.stream = load(AUDIO + "ripple.ogg") as AudioStream
-		player.volume_db = -12.0
-		player.unit_size = 3.0
-		player.max_distance = 45.0
-		add_child(player)
-		splash_players.append(player)
-
 func _create_ui() -> void:
-	var layer := CanvasLayer.new()
+	var layer:=CanvasLayer.new()
 	add_child(layer)
-	controls = TouchControls.new()
+	controls=Controls.new()
 	layer.add_child(controls)
 	controls.action_requested.connect(_handle_action)
-	player.controls = controls
-	ui_panel = controls
-	settings_panel = PanelContainer.new()
+	player.controls=controls
+	subtitle=Label.new()
+	subtitle.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	subtitle.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size",22)
+	subtitle.add_theme_color_override("font_shadow_color",Color(0,0.02,0.025,0.95))
+	subtitle.add_theme_constant_override("shadow_offset_y",2)
+	subtitle.add_theme_constant_override("outline_size",5)
+	layer.add_child(subtitle)
+	subtitle.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	subtitle.offset_left=-400
+	subtitle.offset_right=400
+	subtitle.offset_top=-124
+	subtitle.offset_bottom=-68
+	subtitle.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	diagnostic_label=Label.new()
+	diagnostic_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	diagnostic_label.add_theme_font_size_override("font_size",15)
+	diagnostic_label.add_theme_color_override("font_shadow_color",Color.BLACK)
+	diagnostic_label.add_theme_constant_override("outline_size",5)
+	layer.add_child(diagnostic_label)
+	diagnostic_label.position=Vector2(24,22)
+	settings_panel=SettingsPanel.new()
 	layer.add_child(settings_panel)
-	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	settings_panel.offset_left = -230.0
-	settings_panel.offset_right = 230.0
-	settings_panel.offset_top = -235.0
-	settings_panel.offset_bottom = 235.0
-	var skin := StyleBoxFlat.new()
-	skin.bg_color = Color(0.025, 0.065, 0.075, 0.97)
-	skin.set_corner_radius_all(24)
-	skin.set_content_margin_all(24)
-	settings_panel.add_theme_stylebox_override("panel", skin)
-	var rows := VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 12)
-	settings_panel.add_child(rows)
-	var title := Label.new()
-	title.text = "ОРОМ · Танзимот"
-	title.add_theme_font_size_override("font_size", 26)
-	rows.add_child(title)
-	quality_button = _button(rows, "Графика: мутавозин", _cycle_quality)
-	sound_button = _button(rows, "Садо: фаъол", _toggle_sound)
-	_button(rows, "Намоиши бе тугмаҳо", func():
-		controls.hud_visible = not controls.hud_visible
-		_toggle_settings())
-	_button(rows, "Бозгашт ба бозӣ", _toggle_settings)
-	var hint := Label.new()
-	hint.text = "Ҷойстик — ҳаракат. Ангушти дигар — нигоҳ.\nТирча — ҷаҳидан. Ду тирча — давидан.\nWASD · Shift · Space · C · E · Esc"
-	hint.add_theme_font_size_override("font_size", 16)
-	rows.add_child(hint)
-	settings_panel.hide()
+	settings_panel.changed.connect(_setting_changed)
+	settings_panel.closed.connect(_toggle_settings)
+	settings_panel.photo_requested.connect(func():
+		_toggle_settings()
+		controls.hud_visible=false
+		controls.queue_redraw()
+		_show_subtitle("Барои бозгашт экранро ду бор ламс кунед.","",3.5))
+	settings_panel.diagnostics_requested.connect(func():
+		_write_diagnostics("user://OROM-diagnostics.json")
+		_show_subtitle("Нишондиҳандаҳо дар дастгоҳ нигоҳ дошта шуданд.","",4.0))
 
-func _handle_action(action: StringName) -> void:
+func _handle_action(action:StringName) -> void:
 	match action:
 		&"jump": player.request_jump()
 		&"camera": player.toggle_camera()
 		&"settings": _toggle_settings()
 		&"photo":
-			controls.hud_visible = not controls.hud_visible
+			controls.hud_visible=not controls.hud_visible
 			controls.queue_redraw()
+		_:
+			if interaction!=null: interaction.execute(action)
 
 func _toggle_settings() -> void:
-	settings_panel.visible = not settings_panel.visible
-	controls.enabled = not settings_panel.visible
+	settings_panel.visible=not settings_panel.visible
+	if settings_panel.visible:
+		controls.hud_visible=true
+		controls.queue_redraw()
+	controls.enabled=not settings_panel.visible
 	controls.reset_input()
-	player.enabled = not settings_panel.visible
+	player.enabled=not settings_panel.visible
 
-func _button(parent: Control, label_text: String, action: Callable) -> Button:
-	var button := Button.new()
-	button.text = label_text
-	button.custom_minimum_size = Vector2(112.0, 49.0)
-	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 17)
-	button.add_theme_color_override("font_color", Color(0.94, 0.95, 0.90))
-	var base := StyleBoxFlat.new()
-	base.bg_color = Color(0.04, 0.13, 0.15, 0.79)
-	base.set_corner_radius_all(11)
-	base.set_border_width_all(1)
-	base.border_color = Color(0.74, 0.84, 0.79, 0.25)
-	base.content_margin_left = 12.0
-	base.content_margin_right = 12.0
-	var active := base.duplicate() as StyleBoxFlat
-	active.bg_color = Color(0.13, 0.28, 0.28, 0.9)
-	button.add_theme_stylebox_override("normal", base)
-	button.add_theme_stylebox_override("hover", active)
-	button.add_theme_stylebox_override("pressed", active)
-	button.pressed.connect(action)
-	parent.add_child(button)
-	return button
+func _show_subtitle(text:String,speaker:String="",duration:float=4.0) -> void:
+	subtitle.text=(speaker+" · " if not speaker.is_empty() else "")+text
+	subtitle_clock=duration
+	subtitle.visible=bool(settings.subtitles)
 
-func _add_ripple(at: Vector2, power: float) -> void:
-	ripples[active_ripple].start(at, power)
-	active_ripple = (active_ripple + 1) % ripples.size()
-	ripple_count += 1
-	if not muted and not smoke_test:
-		var player: AudioStreamPlayer3D = splash_players[splash_next]
-		player.stop()
-		player.position = Vector3(at.x, 0.0, at.y)
-		player.pitch_scale = 0.93 + power * 0.10
-		player.play()
-		splash_next = (splash_next + 1) % splash_players.size()
+func _interaction_performed(kind:StringName,target:Node3D) -> void:
+	if kind in [&"talk",&"observe"] and target!=null:
+		life.interact(target,kind,player)
+	elif kind==&"water":
+		_add_ripple(Vector2(interaction.last_water_point.x,interaction.last_water_point.z),0.38)
 
-func _throw_stone(target: Vector3) -> void:
-	if stones.get_child_count() >= 4:
-		return
-	var stone := Stone.new()
-	stones.add_child(stone)
-	stone.position = camera.global_position + (-camera.global_transform.basis.z) * 0.7 + Vector3(0.26, -0.42, 0.0)
-	var offset: Vector3 = target - stone.position
-	var horizontal := Vector2(offset.x, offset.z).limit_length(18.0)
-	var duration: float = clampf(horizontal.length() / 9.0, 0.8, 1.8)
-	stone.velocity = Vector3(horizontal.x / duration, (0.025 - stone.position.y + 0.5 * Stone.GRAVITY * duration * duration) / duration, horizontal.y / duration)
-	stone.add_child(_rock_instance(0.11))
-	stone.touched_water.connect(_add_ripple)
+func _step(at:Vector3,surface:StringName,intensity:float) -> void:
+	soundscape.event(surface,at,intensity)
+	if life!=null: life.notify_event(at,intensity*0.4,&"footstep")
+	if surface==&"water": _add_ripple(Vector2(at.x,at.z),intensity*0.25)
 
-func _process(delta: float) -> void:
-	if not initialized:
-		return
-	clock_seconds = fmod(clock_seconds + delta, 36000.0)
-	var smoothing: float = 1.0 - exp(-delta * 4.0)
-	water_material.set_shader_parameter("clock_seconds", clock_seconds)
+func _disturbance(at:Vector3,loudness:float,kind:StringName) -> void:
+	if life!=null: life.notify_event(at,loudness,kind)
+	if kind==&"impact": soundscape.event(kind,at,loudness)
+
+func _add_ripple(at:Vector2,power:float) -> void:
+	ripples[active_ripple].start(at,power)
+	active_ripple=(active_ripple+1)%ripples.size()
+	ripple_count+=1
+	if soundscape!=null and power>0.2: soundscape.event(&"splash",Vector3(at.x,0,at.y),power)
+
+func _process(delta:float) -> void:
+	if not initialized: return
+	clock_seconds=fmod(clock_seconds+delta,36000.0)
+	water_material.set_shader_parameter("clock_seconds",clock_seconds)
+	water_material.set_shader_parameter("breeze",life.wind+0.3)
+	if nature!=null: nature.set_wind(life.wind+0.2)
 	for i in range(ripples.size()):
 		ripples[i].advance(delta)
-		water_material.set_shader_parameter("impulse_%d" % i, ripples[i].shader_data())
-	diagnostics_clock += delta
-	if android_test and diagnostics_clock >= 0.5:
-		diagnostics_clock = 0.0
-		var diagnostic := FileAccess.open("user://diagnostics.json", FileAccess.WRITE)
-		if diagnostic:
-			diagnostic.store_string(JSON.stringify({"position": [player.position.x,player.position.y,player.position.z], "yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames()}))
-	quiet_seconds += delta
-	fps_average = lerpf(fps_average, 1.0 / maxf(delta, 0.001), minf(delta * 0.5, 1.0))
-	sample_clock += delta
-	if sample_clock > 5.0:
-		sample_clock = 0.0
-		if quality != 0 and fps_average < float(Engine.max_fps) * 0.82:
-			adaptive_scale = maxf(adaptive_scale - 0.08, 0.60)
-			get_viewport().scaling_3d_scale = adaptive_scale
+		water_material.set_shader_parameter("impulse_%d"%i,ripples[i].shader_data())
+	if terrain_material is ShaderMaterial: terrain_material.set_shader_parameter("rain_wetness",life.rain)
+	if save_clock>=0:
+		save_clock-=delta
+		if save_clock<0: _save_settings()
+	subtitle_clock=maxf(0.0,subtitle_clock-delta)
+	subtitle.visible=bool(settings.subtitles) and subtitle_clock>0.0 and not settings_panel.visible
+	frame_samples.append(delta*1000.0)
+	if frame_samples.size()>300: frame_samples.pop_front()
+	diagnostics_clock+=delta
+	if diagnostics_clock>=0.5:
+		diagnostics_clock=0.0
+		if android_test: _write_diagnostics("user://diagnostics.json")
+		if bool(settings.diagnostics):
+			var info:=diagnostics()
+			diagnostic_label.text="%d FPS · кадр p95 %.1f мс\nХотираи муҳаррик %.1f МиБ · %d фармони расмкашӣ"%[info.fps,info.frame_p95_ms,info.engine_memory_mib,info.draw_calls]
+	sample_clock+=delta
+	if sample_clock>=5.0:
+		sample_clock=0.0
+		_adapt_quality()
 
-func _toggle_sound() -> void:
-	muted = not muted
-	if muted:
-		ambience.stop()
-		for player in splash_players:
-			player.stop()
-	elif ambience.stream != null:
-		ambience.play()
-	sound_button.text = "Садо: хомӯш" if muted else "Садо: фаъол"
-	_save_settings()
+func diagnostics() -> Dictionary:
+	var sorted:=frame_samples.duplicate()
+	sorted.sort()
+	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
+	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"physical_device_performance_verified":false}
 
-func _cycle_quality() -> void:
-	quality = (quality + 1) % 3
-	_apply_quality()
-	_save_settings()
+func _write_diagnostics(path:String) -> void:
+	var output:=FileAccess.open(path,FileAccess.WRITE)
+	if output!=null: output.store_string(JSON.stringify(diagnostics(),"\t"))
 
-func _apply_quality() -> void:
-	var labels := ["Графика: сарфакор", "Графика: мутавозин", "Графика: баланд"]
-	var scales := [0.68, 0.85, 1.0]
-	quality_button.text = labels[quality]
-	adaptive_scale = scales[quality]
-	Engine.max_fps = 60 if quality == 2 else 30
-	get_viewport().scaling_3d_scale = adaptive_scale
-	if quality == 2 and photo_high == null:
-		photo_high = load(VISUAL + "panorama_8k.jpg") as Texture2D
-	var selected: Texture2D = photo_high if quality == 2 and photo_high != null else photo
-	sky_material.set_shader_parameter("photograph", selected)
-	water_material.set_shader_parameter("photograph", selected)
-	if quality != 2:
-		photo_high = null
-	fps_average = float(Engine.max_fps)
+func _adapt_quality() -> void:
+	if not bool(settings.adaptive) or smoke_test or settings_panel.visible: return
+	var fps:=float(Engine.get_frames_per_second())
+	var target:=float(Engine.max_fps)
+	var ceiling:float=[0.68,0.85,1.0][int(settings.quality)]
+	if fps<target*0.84:
+		adaptive_scale=maxf(0.60,adaptive_scale-0.06)
+		healthy_windows=0
+	elif fps>target*0.96:
+		healthy_windows+=1
+		if healthy_windows>=3:
+			adaptive_scale=minf(ceiling,adaptive_scale+0.035)
+			healthy_windows=0
+	else: healthy_windows=0
+	get_viewport().scaling_3d_scale=adaptive_scale
 
-func _reset_view() -> void:
-	yaw_target = 0.0
-	pitch_target = -0.13
-	quiet_seconds = 0.0
+func _setting_changed(key:StringName,value:Variant) -> void:
+	settings[key]=value
+	_apply_settings()
+	save_clock=0.5
+
+func _apply_settings() -> void:
+	var q:=clampi(int(settings.quality),0,2)
+	settings.quality=q
+	Engine.max_fps=30 if int(settings.fps)==0 else 60
+	adaptive_scale=[0.68,0.85,1.0][q]
+	get_viewport().scaling_3d_scale=adaptive_scale
+	get_viewport().msaa_3d=Viewport.MSAA_2X if q==2 else Viewport.MSAA_DISABLED
+	sun.shadow_enabled=q>0
+	player.sensitivity=clampf(float(settings.sensitivity),0.4,2.0)
+	player.invert_y=bool(settings.invert_y)
+	controls.touch_scale=clampf(float(settings.touch_scale),0.85,1.35)
+	controls.left_handed=bool(settings.left_handed)
+	controls.reset_input()
+	diagnostic_label.visible=bool(settings.diagnostics)
+	soundscape.set_level("Nature",float(settings.nature_volume))
+	soundscape.set_level("Effects",float(settings.effects_volume))
+	soundscape.set_level("Voices",float(settings.voice_volume))
+	soundscape.set_level("Music",float(settings.music_volume))
+	if nature!=null: nature.set_quality(q)
+	if q==2 and photo_high==null and ResourceLoader.exists(VISUAL+"panorama_8k.jpg"):
+		photo_high=load(VISUAL+"panorama_8k.jpg")
+	var selected:Texture2D=photo_high if q==2 and photo_high!=null else photo
+	sky_material.set_shader_parameter("photograph",selected)
+	water_material.set_shader_parameter("photograph",selected)
+	if q!=2: photo_high=null
+	settings_panel.sync(settings)
 
 func _load_settings() -> void:
-	var cfg := ConfigFile.new()
-	if not smoke_test and cfg.load("user://orom.cfg") == OK:
-		quality = clampi(int(cfg.get_value("settings", "quality", 1)), 0, 2)
-		muted = bool(cfg.get_value("settings", "muted", false))
-		if muted:
-			ambience.stop()
-			sound_button.text = "Садо: хомӯш"
+	var config:=ConfigFile.new()
+	if not smoke_test and not android_test and config.load("user://orom.cfg")==OK:
+		for key in settings:
+			settings[key]=config.get_value("settings",key,settings[key])
 
 func _save_settings() -> void:
-	var cfg := ConfigFile.new()
-	cfg.set_value("settings", "quality", quality)
-	cfg.set_value("settings", "muted", muted)
-	cfg.save("user://orom.cfg")
+	if smoke_test or android_test: return
+	var config:=ConfigFile.new()
+	for key in settings: config.set_value("settings",key,settings[key])
+	config.save("user://orom.cfg")
 
-func _notification(what: int) -> void:
-	if not initialized:
-		return
-	if what == NOTIFICATION_APPLICATION_PAUSED:
-		ambience.stream_paused = true
+func _notification(what:int) -> void:
+	if not initialized: return
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		player.reset_motion()
-	elif what == NOTIFICATION_APPLICATION_RESUMED:
-		ambience.stream_paused = false
+		_save_settings()
+	elif what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
+		_toggle_settings()
+
+func _test_key(code:Key,pressed:bool) -> void:
+	var event:=InputEventKey.new()
+	event.physical_keycode=code
+	event.pressed=pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func _capture(name:String) -> void:
+	await RenderingServer.frame_post_draw
+	var image:=get_viewport().get_texture().get_image()
+	if image==null or image.is_empty() or image.save_png("res://build/"+name+".png")!=OK:
+		push_error("Actual gameplay capture failed: "+name)
+		get_tree().quit(5)
 
 func _run_smoke_test() -> void:
-	_add_ripple(Vector2(0.0, -5.0), 0.7)
-	_throw_stone(Vector3(0.0, 0.0, -6.0))
-	await get_tree().create_timer(3.0).timeout
-	if ripples[0].age <= 0.0 or ripple_count < 2:
-		push_error("Ripple/stone integration smoke failed")
+	await get_tree().create_timer(0.6).timeout
+	var start:=player.position
+	_test_key(KEY_W,true)
+	await get_tree().create_timer(0.7).timeout
+	_test_key(KEY_W,false)
+	await get_tree().create_timer(0.3).timeout
+	if player.position.distance_to(start)<0.5 or not player.is_on_floor() or not player.avatar.ready_for_animation:
+		push_error("Playable scene movement or authored human failed")
+		get_tree().quit(4)
+		return
+	var walked_distance:=player.position.distance_to(start)
+	var thrown:RigidBody3D=stones.get_child(0)
+	thrown.pick_up()
+	thrown.release(Transform3D(Basis.IDENTITY,Vector3(0,0.28,-2.0)),Vector3(0,-0.55,-9.0))
+	await get_tree().create_timer(1.5).timeout
+	if ripple_count<1 or life.humans.size()!=2 or life.birds.size()!=7:
+		push_error("Stone/water or living world integration failed")
 		get_tree().quit(4)
 		return
 	if visual_test:
-		await RenderingServer.frame_post_draw
-		var capture: Image = get_viewport().get_texture().get_image()
-		if capture == null or capture.is_empty() or capture.save_png("res://build/scene.png") != OK:
-			push_error("Visual capture failed")
+		await _capture("scene")
+		player.toggle_camera()
+		var pebble:RigidBody3D=stones.get_child(12)
+		player.position=Vector3(pebble.position.x,_shore_height(pebble.position.x,pebble.position.z+0.75)+0.05,pebble.position.z+0.75)
+		player.velocity=Vector3.ZERO
+		player.yaw=0.0
+		player.pitch=-1.10
+		await get_tree().create_timer(0.6).timeout
+		interaction.refresh_context()
+		if interaction.target!=pebble or interaction.action!=&"pickup":
+			print("OROM_AIM_DIAGNOSTIC ",JSON.stringify({"player":str(player.global_position),"camera":str(camera.global_position),"forward":str(-camera.global_basis.z),"stone":str(pebble.global_position),"velocity":str(pebble.linear_velocity),"score":interaction._visible_reachable(pebble,0.85),"target":str(interaction.target),"action":str(interaction.action)}))
+			await _capture("aim-diagnostic")
+			push_error("Visual playtest could not aim at reachable pebble")
 			get_tree().quit(5)
 			return
-	print("OROM_SMOKE_OK: world, ripple, stone impact")
+		_test_key(KEY_E,true)
+		_test_key(KEY_E,false)
+		await get_tree().create_timer(0.45).timeout
+		await _capture("pickup")
+		await get_tree().create_timer(0.65).timeout
+		if interaction.held!=pebble:
+			push_error("Authored contact event did not attach the selected stone")
+			get_tree().quit(5)
+			return
+		player.pitch=-0.42
+		await get_tree().create_timer(0.3).timeout
+		await _capture("first-person")
+		player.pitch=0.05
+		_test_key(KEY_E,true)
+		_test_key(KEY_E,false)
+		await get_tree().create_timer(0.32).timeout
+		await _capture("throwing")
+		await get_tree().create_timer(0.55).timeout
+		if interaction.held!=null:
+			push_error("Authored throw contact did not release stone")
+			get_tree().quit(5)
+			return
+		player.toggle_camera()
+		player.pitch=-0.13
+		player.yaw=0.65
+		await get_tree().create_timer(0.6).timeout
+		await _capture("lakeshore")
+		player.position=seats[2].global_position
+		await get_tree().create_timer(0.3).timeout
+		player.sit_at(seats[2].global_position,0.0)
+		player.yaw=-0.75
+		await get_tree().create_timer(1.2).timeout
+		await _capture("resting")
+		controls.hud_visible=false
+		await get_tree().create_timer(0.2).timeout
+		await _capture("photo")
+		controls.hud_visible=true
+		_toggle_settings()
+		await get_tree().create_timer(0.2).timeout
+		await _capture("settings")
+	var report:=FileAccess.open("res://build/gameplay.json",FileAccess.WRITE)
+	report.store_string(JSON.stringify({"passed":true,"world_displacement":walked_distance,"ripples":ripple_count,"stone_skips":thrown.skips,"humans":life.humans.size(),"birds":life.birds.size(),"diagnostics":diagnostics(),"device_performance_claim":false},"\t"))
+	print("OROM_SMOKE_OK: real input movement, authored humans, finite rigid stones, water, living world")
 	get_tree().quit(0)

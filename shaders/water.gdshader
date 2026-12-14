@@ -5,6 +5,10 @@ uniform vec4 impulse_0 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform vec4 impulse_1 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform vec4 impulse_2 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform vec4 impulse_3 = vec4(0.0, 0.0, 100.0, 0.0);
+uniform vec4 impulse_4 = vec4(0.0, 0.0, 100.0, 0.0);
+uniform vec4 impulse_5 = vec4(0.0, 0.0, 100.0, 0.0);
+uniform vec4 impulse_6 = vec4(0.0, 0.0, 100.0, 0.0);
+uniform vec4 impulse_7 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform float clock_seconds = 0.0;
 uniform float breeze = 0.6;
 varying vec3 world_pos;
@@ -38,6 +42,8 @@ void fragment() {
     grad += cos(dot(p, vec2(7.2, -4.4)) + t * 1.4) * vec2(0.014, -0.009) * breeze;
     grad += ripple_slope(p, impulse_0) + ripple_slope(p, impulse_1);
     grad += ripple_slope(p, impulse_2) + ripple_slope(p, impulse_3);
+    grad += ripple_slope(p, impulse_4) + ripple_slope(p, impulse_5);
+    grad += ripple_slope(p, impulse_6) + ripple_slope(p, impulse_7);
     vec3 view_dir = normalize(CAMERA_POSITION_WORLD - world_pos);
     float distance_to_eye = length(CAMERA_POSITION_WORLD - world_pos);
     grad *= 1.0 - smoothstep(25.0, 85.0, distance_to_eye);
@@ -47,8 +53,13 @@ void fragment() {
     float fresnel = 0.025 + 0.975 * pow(1.0 - max(dot(normal, view_dir), 0.0), 5.0);
     vec3 shallow = vec3(0.035, 0.14, 0.125);
     vec3 deep = vec3(0.025, 0.075, 0.085);
-    vec3 body = mix(shallow, deep, smoothstep(2.0, 18.0, distance_to_eye));
+    float shore = 1.1 + sin(p.x * 0.47) * 0.58 + sin(p.x * 1.12) * 0.18;
+    float depth = max(0.0, (shore - p.y) * 0.16);
+    vec3 body = mix(shallow, deep, smoothstep(0.1, 2.2, depth));
     vec3 color = mix(body, reflection * 0.92, clamp(0.38 + fresnel * 0.62, 0.0, 1.0));
     vec3 horizon = textureLod(photograph, panorama_uv(vec3(ray.x, 0.025, ray.z)), 2.0).rgb;
+    float foam = (1.0 - smoothstep(0.04, 0.19, depth)) * smoothstep(0.0, 0.025, depth);
+    foam *= pow(sin(p.y * 8.0 + t * 0.8 + sin(p.x * 2.0)) * 0.5 + 0.5, 6.0) * 0.28;
+    color = mix(color, vec3(0.68, 0.74, 0.68), foam);
     ALBEDO = mix(color, horizon, smoothstep(95.0, 170.0, distance_to_eye) * 0.62);
 }

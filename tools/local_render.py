@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Local software renderer for visual inspection only, never phone performance."""
+import os
+from pathlib import Path
+import socket
+import secrets
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT=Path(__file__).resolve().parents[1]
+CONFIG='''Section "ServerFlags"
+ Option "AutoAddDevices" "false"
+ Option "DontVTSwitch" "true"
+EndSection
+Section "Device"
+ Identifier "Dummy"
+ Driver "dummy"
+ VideoRam 256000
+EndSection
+Section "Monitor"
+ Identifier "Monitor"
+ HorizSync 5.0 - 1000.0
+ VertRefresh 5.0 - 200.0
+ Modeline "1280x720" 74.25 1280 1390 1430 1650 720 725 730 750
+EndSection
+Section "Screen"
+ Identifier "Screen"
+ Device "Dummy"
+ Monitor "Monitor"
+ DefaultDepth 24
+ SubSection "Display"
+  Depth 24
+  Modes "1280x720"
+ EndSubSection
+EndSection
+'''
+
+def main():
+    engine=os.environ.get('OROM_GODOT','/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64')
+    display=200+secrets.randbelow(1800)
+    with tempfile.TemporaryDirectory(prefix='orom-render-') as directory:
+        directory=Path(directory)
+        config=directory/'xorg.conf';config.write_text(CONFIG)
+        with (directory/'server.log').open('w') as log:
+            server=subprocess.Popen(['Xorg',':'+str(display),'-noreset','-ac','-nolisten','unix','-nolisten','local','-listen','tcp','-logfile',str(directory/'xorg.log'),'-config',str(config)],stdout=log,stderr=log)
+            try:
+                for _ in range(60):
+                    if server.poll() is not None:
+                        raise RuntimeError((directory/'server.log').read_text())
+                    try:
+                        with socket.create_connection(('127.0.0.1',6000+display),.2): break
+                    except OSError: time.sleep(.1)
+                env=os.environ.copy();env['DISPLAY']='127.0.0.1:'+str(display);env['LIBGL_ALWAYS_SOFTWARE']='1'
+                args=sys.argv[1:] or ['--','--visual-test']
+                result=subprocess.run([engine,'--path',str(ROOT),'--rendering-method','gl_compatibility','--rendering-driver','opengl3','--audio-driver','Dummy','--resolution','1280x720',*args],env=env,timeout=180)
+                return result.returncode
+            finally:
+                server.terminate();server.wait(timeout=5)
+
+if __name__=='__main__':
+    raise SystemExit(main())

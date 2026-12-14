@@ -1,0 +1,449 @@
+extends Node3D
+## Authored Rocketbox skin and motion. This node never changes the physics body.
+## Call update_motion from the owning CharacterBody3D/NPC once per physics tick.
+
+signal action_event(action: String, phase: String)
+
+const MODELS: Array[String] = [
+	"res://assets/characters/player.glb",
+	"res://assets/characters/companion.glb",
+	"res://assets/characters/visitor.glb",
+]
+const LOOPING: Array[String] = ["idle", "idle_breathe", "idle_look_around", "walk", "stroll", "run", "sit_chair_idle", "talk", "listen"]
+
+var model_index: int = 0
+var target_height: float = 1.74
+var body: Node3D
+var skeleton: Skeleton3D
+var animator: AnimationPlayer
+var arms: Node3D
+var arms_skeleton: Skeleton3D
+var arms_animator: AnimationPlayer
+var ready_for_animation: bool = false
+var active_clip: String = ""
+var animation_clock: float = 0.0
+var action_name: String = ""
+var action_progress: float = 0.0
+var _action_time: float = 0.0
+var _action_duration: float = 0.0
+var _event_sent: bool = false
+var _first_person: bool = false
+var _sitting: bool = false
+var _carrying: bool = false
+var _gaze_target: Vector3
+var _has_gaze: bool = false
+var _interaction_target: Vector3
+var _has_interaction_target: bool = false
+var _idle_age: float = 0.0
+var _idle_change: float = 6.4
+var _idle_index: int = 0
+var _blink_wait: float = 3.1
+var _blink_phase: float = 1.0
+var _bones: Dictionary = {}
+var _arm_bones: Dictionary = {}
+var _arm_pose_map: Array[int] = []
+var _meshes: Array[MeshInstance3D] = []
+var _blink_meshes: Array[Dictionary] = []
+var _rng := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	_rng.seed = 5419 + model_index * 817
+	model_index = clampi(model_index, 0, MODELS.size() - 1)
+	_blink_wait = _rng.randf_range(1.2, 5.5)
+	_idle_change = _rng.randf_range(5.5, 12.0)
+	_idle_index = model_index % 3
+	animation_clock = _rng.randf_range(0.0, TAU)
+	var scene := load(MODELS[model_index]) as PackedScene
+	if scene == null:
+		push_error("OROM: authored human asset unavailable: " + MODELS[model_index])
+		return
+	body = scene.instantiate() as Node3D
+	body.name = "AuthoredBody"
+	add_child(body)
+	skeleton = _find_skeleton(body)
+	animator = _find_animator(body)
+	if skeleton == null or animator == null:
+		push_error("OROM: human asset needs a skeleton and authored animation")
+		return
+	body.scale = Vector3.ONE * (target_height / 1.74)
+	animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	_configure_clips(animator)
+	_cache_bones(skeleton, _bones)
+	for node in body.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		mesh.extra_cull_margin = 1.8
+		_meshes.append(mesh)
+		_cache_blinks(mesh)
+	if model_index == 0:
+		var arm_scene := load("res://assets/characters/player_arms.glb") as PackedScene
+		if arm_scene != null:
+			arms = arm_scene.instantiate() as Node3D
+			arms.name = "AuthoredFirstPersonArms"
+			arms.scale = body.scale
+			add_child(arms)
+			arms_skeleton = _find_skeleton(arms)
+			arms_animator = _find_animator(arms)
+			if arms_animator != null:
+				arms_animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+				_configure_clips(arms_animator)
+			if arms_skeleton != null:
+				_cache_bones(arms_skeleton, _arm_bones)
+				for bone in range(arms_skeleton.get_bone_count()):
+					_arm_pose_map.append(skeleton.find_bone(arms_skeleton.get_bone_name(bone)))
+			for node in arms.find_children("*", "MeshInstance3D", true, false):
+				var mesh := node as MeshInstance3D
+				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				mesh.extra_cull_margin = 1.8
+			arms.visible = false
+	ready_for_animation = true
+	_play("idle", 0.0)
+	animator.advance(0.0)
+	if arms_animator != null:
+		arms_animator.advance(0.0)
+
+
+func _find_skeleton(node: Node) -> Skeleton3D:
+	for child in node.find_children("*", "Skeleton3D", true, false):
+		return child as Skeleton3D
+	return null
+
+
+func _find_animator(node: Node) -> AnimationPlayer:
+	for child in node.find_children("*", "AnimationPlayer", true, false):
+		return child as AnimationPlayer
+	return null
+
+
+func _configure_clips(player: AnimationPlayer) -> void:
+	for clip in player.get_animation_list():
+		var animation := player.get_animation(clip)
+		animation.loop_mode = Animation.LOOP_LINEAR if clip in LOOPING else Animation.LOOP_NONE
+	player.playback_default_blend_time = 0.24
+
+
+func _cache_bones(rig: Skeleton3D, cache: Dictionary) -> void:
+	for suffix in ["Pelvis", "Head", "Spine", "Spine1", "Spine2", "R UpperArm", "R Forearm", "R Hand", "L UpperArm", "L Forearm", "L Hand", "L Thigh", "L Calf", "L Foot", "R Thigh", "R Calf", "R Foot"]:
+		cache[suffix] = rig.find_bone("Bip01 " + suffix)
+
+
+func _cache_blinks(mesh: MeshInstance3D) -> void:
+	if mesh.mesh == null:
+		return
+	var left: int = -1
+	var right: int = -1
+	for index in range(mesh.mesh.get_blend_shape_count()):
+		var shape_name: String = mesh.mesh.get_blend_shape_name(index)
+		if "EyeBlinkLeft" in shape_name:
+			left = index
+		elif "EyeBlinkRight" in shape_name:
+			right = index
+	if left >= 0 or right >= 0:
+		_blink_meshes.append({"mesh": mesh, "left": left, "right": right})
+
+
+func set_first_person(enabled: bool) -> void:
+	_first_person = enabled and arms != null
+	for mesh in _meshes:
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if _first_person else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	if arms != null:
+		arms.visible = _first_person
+		if _first_person and arms_animator != null and animator != null:
+			arms_animator.seek(animator.current_animation_position, true)
+
+
+func set_carrying(enabled: bool) -> void:
+	_carrying = enabled
+
+
+func set_gaze_target(world_position: Vector3) -> void:
+	_gaze_target = world_position
+	_has_gaze = true
+
+
+func clear_gaze_target() -> void:
+	_has_gaze = false
+
+
+func set_interaction_target(world_position: Vector3) -> void:
+	_interaction_target = world_position
+	_has_interaction_target = true
+
+
+func play_action(action: String) -> void:
+	if not ready_for_animation:
+		return
+	if action == "hold":
+		set_carrying(true)
+		return
+	action_name = action
+	_action_time = 0.0
+	action_progress = 0.0
+	_event_sent = false
+	match action:
+		"pickup":
+			_action_duration = 0.85
+		"throw":
+			_action_duration = 0.68
+		"place":
+			_action_duration = 0.8
+		"touch":
+			_action_duration = 1.15
+		"greet", "wave":
+			_play("wave", 0.18)
+			_action_duration = minf(animator.current_animation_length, 3.0)
+		"talk", "listen":
+			_play(action, 0.35)
+			_action_duration = 4.2 if action == "talk" else 3.4
+		_:
+			action_name = ""
+			_action_duration = 0.0
+
+
+func _play(clip: String, blend: float = 0.24, speed: float = 1.0) -> void:
+	if not animator.has_animation(clip):
+		clip = "walk" if clip == "run" else "idle"
+	if active_clip != clip:
+		active_clip = clip
+		animator.play(clip, blend)
+		if arms_animator != null:
+			arms_animator.play(clip, blend)
+	animator.speed_scale = speed
+	if arms_animator != null:
+		arms_animator.speed_scale = speed
+
+
+func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: bool,
+		on_floor: bool, yaw: float, first_person: bool, exertion: float = 0.0) -> void:
+	if not ready_for_animation:
+		return
+	delta = clampf(delta, 0.0, 0.25)
+	var contact_action: String = ""
+	var finished_action: String = ""
+	animation_clock += delta
+	rotation.y = lerp_angle(rotation.y, yaw + PI, 1.0 - exp(-delta * 13.0))
+	if first_person != _first_person:
+		set_first_person(first_person)
+	var speed: float = Vector2(velocity.x, velocity.z).length()
+	# Input always wins: standing/moving cancels an autonomous gesture immediately.
+	if speed > 0.25 and action_name in ["greet", "wave", "talk", "listen", "yawn"]:
+		action_name = ""
+		_action_time = 0.0
+	if speed > 0.25 and not sitting and action_name == "sit_transition":
+		action_name = ""
+	if sitting != _sitting:
+		_sitting = sitting
+		_play("sit_down_chair" if sitting else "stand_up_chair", 0.22, 1.35)
+		action_name = "sit_transition"
+		_action_duration = animator.current_animation_length / 1.35
+		_action_time = 0.0
+	if action_name != "":
+		_action_time += delta
+		action_progress = clampf(_action_time / maxf(_action_duration, 0.01), 0.0, 1.0)
+		if not _event_sent and action_progress >= 0.58:
+			_event_sent = true
+			if action_name == "pickup":
+				_carrying = true
+			elif action_name in ["throw", "place"]:
+				_carrying = false
+			contact_action = action_name
+		if _action_time >= _action_duration:
+			finished_action = action_name
+			action_name = ""
+			_has_interaction_target = false
+	if action_name == "" or action_name in ["pickup", "throw", "place", "touch"]:
+		if sitting:
+			_play("sit_chair_idle", 0.32)
+		elif not on_floor:
+			_play("run" if speed > 2.5 else "walk", 0.18, 0.35)
+		elif speed > 2.7 and not in_water:
+			_play("run", 0.18, clampf(speed / 3.3, 0.85, 1.45))
+		elif speed > 0.10:
+			_play("stroll" if speed < 0.9 else "walk", 0.22, clampf(speed / 1.4, 0.55, 1.55))
+			_idle_age = 0.0
+		else:
+			_idle_age += delta
+			if _idle_age > _idle_change:
+				_idle_age = 0.0
+				_idle_index = (_idle_index + _rng.randi_range(1, 2)) % 3
+				_idle_change = _rng.randf_range(5.5, 12.0)
+			var idle_clips: Array[String] = ["idle", "idle_breathe", "idle_look_around"]
+			_play(idle_clips[_idle_index], 0.65, 1.0 + clampf(exertion, 0.0, 1.0) * 0.25)
+	# Reset additive IK/gaze before sampling the next authored pose.
+	skeleton.reset_bone_poses()
+	animator.advance(delta)
+	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
+	if _first_person and arms_skeleton != null:
+		for bone in range(_arm_pose_map.size()):
+			if _arm_pose_map[bone] >= 0:
+				arms_skeleton.set_bone_pose(bone, skeleton.get_bone_pose(_arm_pose_map[bone]))
+	_tick_blink(delta)
+	# Observers attach/release physics objects using this tick's evaluated hand,
+	# including the FP skin. Finished state is cleared before callbacks run, so
+	# an observer may safely start another action without it being overwritten.
+	if not contact_action.is_empty():
+		action_event.emit(contact_action, "contact")
+	if not finished_action.is_empty():
+		action_event.emit(finished_action, "finished")
+
+
+func _tick_blink(delta: float) -> void:
+	_blink_wait -= delta
+	if _blink_wait <= 0.0:
+		_blink_phase = 0.0
+		_blink_wait = _rng.randf_range(2.7, 6.8)
+	_blink_phase = minf(_blink_phase + delta / 0.17, 1.0)
+	var close: float = sin(_blink_phase * PI)
+	for item in _blink_meshes:
+		var mesh := item["mesh"] as MeshInstance3D
+		if item["left"] >= 0:
+			mesh.set_blend_shape_value(int(item["left"]), close)
+		if item["right"] >= 0:
+			mesh.set_blend_shape_value(int(item["right"]), close * 0.97)
+
+
+func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
+		sitting: bool, grounded: bool, exertion: float) -> void:
+	var head: int = int(bones.get("Head", -1))
+	if head >= 0 and _has_gaze and not _first_person:
+		var head_pose: Transform3D = rig.get_bone_global_pose(head)
+		var target: Vector3 = rig.to_local(_gaze_target) - head_pose.origin
+		if target.length_squared() > 0.001:
+			var turn: float = clampf(atan2(target.x, target.z), -0.5, 0.5)
+			var tilt: float = clampf(atan2(target.y, Vector2(target.x, target.z).length()), -0.24, 0.24)
+			head_pose.basis = Basis(Vector3.UP, turn * 0.55) * Basis(Vector3.RIGHT, -tilt * 0.6) * head_pose.basis
+			rig.set_bone_global_pose(head, head_pose)
+	var chest: int = int(bones.get("Spine2", -1))
+	if chest >= 0:
+		var breath: float = sin(animation_clock * (1.6 + exertion * 1.6)) * (0.0025 + exertion * 0.004)
+		rig.set_bone_pose_scale(chest, Vector3(1.0, 1.0 + breath, 1.0 + breath))
+	if action_name in ["pickup", "place", "touch"]:
+		var reach: float = sin(action_progress * PI)
+		var spine: int = int(bones.get("Spine", -1))
+		if spine >= 0 and not sitting:
+			_crouch_for_reach(rig, bones, reach)
+		var target: Vector3 = global_transform * Vector3(-0.26, 1.02 - reach * 0.80, 0.46)
+		if _has_interaction_target and action_progress < 0.62:
+			target = target.lerp(_interaction_target + Vector3.UP * 0.06, reach)
+		_reach_right_hand(rig, bones, target, reach)
+	elif action_name == "throw":
+		var windup: float = sin(minf(action_progress / 0.48, 1.0) * PI * 0.5)
+		var target_local := Vector3(-0.28, 1.10 + windup * 0.42, -0.13)
+		if action_progress > 0.43:
+			target_local = target_local.lerp(Vector3(-0.20, 1.43, 0.65), clampf((action_progress - 0.43) / 0.20, 0.0, 1.0))
+		_reach_right_hand(rig, bones, global_transform * target_local, 1.0 - smoothstep(0.72, 1.0, action_progress))
+	elif _carrying:
+		_reach_right_hand(rig, bones, global_transform * Vector3(-0.28, 1.10, 0.42), 0.92)
+	elif not grounded:
+		_reach_right_hand(rig, bones, global_transform * Vector3(-0.40, 1.12, 0.22), 0.35)
+
+
+func _crouch_for_reach(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
+	# Lower the hips and solve each leg back to its sampled foot contact. A hand
+	# cannot reach a ground-level pebble by bending the spine alone.
+	var pelvis: int = int(bones.get("Pelvis", -1))
+	if pelvis < 0:
+		return
+	var feet: Dictionary = {}
+	for side in ["L", "R"]:
+		var foot: int = int(bones.get(side + " Foot", -1))
+		if foot >= 0:
+			feet[side] = rig.get_bone_global_pose(foot)
+	var hips: Transform3D = rig.get_bone_global_pose(pelvis)
+	hips.origin += Vector3(0.0, -0.60, -0.02) * weight
+	rig.set_bone_global_pose(pelvis, hips)
+	var spine: int = int(bones.get("Spine", -1))
+	if spine >= 0:
+		var torso: Transform3D = rig.get_bone_global_pose(spine)
+		torso.basis = Basis(Vector3.RIGHT, weight * 1.15) * torso.basis
+		rig.set_bone_global_pose(spine, torso)
+	for side in feet:
+		var upper: int = int(bones.get(side + " Thigh", -1))
+		var lower: int = int(bones.get(side + " Calf", -1))
+		var foot: int = int(bones.get(side + " Foot", -1))
+		if upper < 0 or lower < 0 or foot < 0:
+			continue
+		var upper_pose: Transform3D = rig.get_bone_global_pose(upper)
+		var lower_pose: Transform3D = rig.get_bone_global_pose(lower)
+		var foot_pose: Transform3D = rig.get_bone_global_pose(foot)
+		var planted: Transform3D = feet[side]
+		var offset: Vector3 = planted.origin - upper_pose.origin
+		var first_length: float = upper_pose.origin.distance_to(lower_pose.origin)
+		var second_length: float = lower_pose.origin.distance_to(foot_pose.origin)
+		var distance: float = clampf(offset.length(), absf(first_length - second_length) + 0.001, first_length + second_length - 0.001)
+		var direction: Vector3 = offset.normalized()
+		var pole := Vector3(0.0, 0.0, 1.0)
+		var perpendicular: Vector3 = (pole - direction * pole.dot(direction)).normalized()
+		var along: float = (first_length * first_length - second_length * second_length + distance * distance) / (2.0 * distance)
+		var height: float = sqrt(maxf(first_length * first_length - along * along, 0.0))
+		var knee: Vector3 = upper_pose.origin + direction * along + perpendicular * height
+		var before: Vector3 = (lower_pose.origin - upper_pose.origin).normalized()
+		var after: Vector3 = (knee - upper_pose.origin).normalized()
+		upper_pose.basis = Basis(Quaternion(before, after)) * upper_pose.basis
+		rig.set_bone_global_pose(upper, upper_pose)
+		lower_pose = rig.get_bone_global_pose(lower)
+		foot_pose = rig.get_bone_global_pose(foot)
+		before = (foot_pose.origin - lower_pose.origin).normalized()
+		after = (planted.origin - lower_pose.origin).normalized()
+		lower_pose.basis = Basis(Quaternion(before, after)) * lower_pose.basis
+		rig.set_bone_global_pose(lower, lower_pose)
+		foot_pose = rig.get_bone_global_pose(foot)
+		foot_pose.basis = planted.basis
+		rig.set_bone_global_pose(foot, foot_pose)
+
+
+func _reach_right_hand(rig: Skeleton3D, bones: Dictionary, world_target: Vector3, weight: float) -> void:
+	var upper: int = int(bones.get("R UpperArm", -1))
+	var lower: int = int(bones.get("R Forearm", -1))
+	var hand: int = int(bones.get("R Hand", -1))
+	if upper < 0 or lower < 0 or hand < 0 or weight <= 0.001:
+		return
+	var shoulder_pose: Transform3D = rig.get_bone_global_pose(upper)
+	var elbow_pose: Transform3D = rig.get_bone_global_pose(lower)
+	var hand_pose: Transform3D = rig.get_bone_global_pose(hand)
+	var target: Vector3 = hand_pose.origin.lerp(rig.to_local(world_target), clampf(weight, 0.0, 1.0))
+	var offset: Vector3 = target - shoulder_pose.origin
+	var upper_length: float = shoulder_pose.origin.distance_to(elbow_pose.origin)
+	var lower_length: float = elbow_pose.origin.distance_to(hand_pose.origin)
+	var distance: float = clampf(offset.length(), absf(upper_length - lower_length) + 0.01, upper_length + lower_length - 0.01)
+	if offset.length_squared() < 0.0001:
+		return
+	var direction: Vector3 = offset.normalized()
+	var pole := Vector3(-1.0, -0.30, 0.12)
+	var perpendicular: Vector3 = (pole - direction * pole.dot(direction)).normalized()
+	var along: float = (upper_length * upper_length - lower_length * lower_length + distance * distance) / (2.0 * distance)
+	var height: float = sqrt(maxf(upper_length * upper_length - along * along, 0.0))
+	var desired_elbow: Vector3 = shoulder_pose.origin + direction * along + perpendicular * height
+	var old_direction: Vector3 = (elbow_pose.origin - shoulder_pose.origin).normalized()
+	var new_direction: Vector3 = (desired_elbow - shoulder_pose.origin).normalized()
+	shoulder_pose.basis = Basis(Quaternion(old_direction, new_direction)) * shoulder_pose.basis
+	rig.set_bone_global_pose(upper, shoulder_pose)
+	# The forearm position follows the new upper arm before the second solve.
+	elbow_pose = rig.get_bone_global_pose(lower)
+	hand_pose = rig.get_bone_global_pose(hand)
+	old_direction = (hand_pose.origin - elbow_pose.origin).normalized()
+	new_direction = (target - elbow_pose.origin).normalized()
+	if new_direction.length_squared() > 0.001:
+		elbow_pose.basis = Basis(Quaternion(old_direction, new_direction)) * elbow_pose.basis
+		rig.set_bone_global_pose(lower, elbow_pose)
+
+
+func hand_transform() -> Transform3D:
+	var rig: Skeleton3D = arms_skeleton if _first_person and arms_skeleton != null else skeleton
+	var cache: Dictionary = _arm_bones if rig == arms_skeleton else _bones
+	var hand: int = int(cache.get("R Hand", -1))
+	if rig != null and hand >= 0:
+		var pose: Transform3D = rig.global_transform * rig.get_bone_global_pose(hand)
+		pose.origin += pose.basis.x.normalized() * 0.045
+		return pose
+	return global_transform.translated_local(Vector3(-0.28, 1.1, 0.42))
+
+
+func get_hand_transform() -> Transform3D:
+	return hand_transform()
+
+
+func diagnostics() -> Dictionary:
+	return {"authored_skin": ready_for_animation, "model": model_index,
+		"bones": skeleton.get_bone_count() if skeleton != null else 0,
+		"clip": active_clip, "action": action_name, "first_person_arms": _first_person and arms != null}

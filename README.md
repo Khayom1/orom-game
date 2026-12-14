@@ -1,21 +1,124 @@
-# OROM | Still Waters
+# OROM · ОРОМ 0.2
 
-Native Android 3D relaxation game, version 0.1.0 (first engineering candidate; not yet visually or physically validated).
+**Бозии ороми сеандоза барои Android, бо идоракунии воқеии персонаж ва ҷаҳони хурди зинда.** Дар соҳили кӯли саҳарӣ сайругашт кунед, назди об истироҳат намоед, сангча гиреду ба об партоед, бо Фарзона ва Далер суҳбат кунед ва гунҷишкҳоро мушоҳида намоед. Интерфейс ва матни муколамаҳо тоҷикӣ мебошанд.
 
-Drag to look around a photographic dawn lake. Tap water to make ripples, or select Skip stone to throw a scanned pebble with gravity and a damped bounce. No score, deadline, penalty, advertisement, account, tracking or game-networking. Entertainment, not medical treatment.
+Ҳадафи дастгоҳ: **Samsung Galaxy A35 5G, 8 GB RAM, 128 GB**. Бозӣ аз Godot ба APK-и native ARM64 содир мешавад. Дар вақти бозӣ интернет, ҳисоб, API-и пулакӣ, реклама, хариди дохилӣ ё WebView истифода намешавад.
 
-## Build and verification
+Ин шоха номзади муҳандисии **0.2.0** аст. Натиҷаи сохтани APK ва тамоми санҷишҳои Android барои commit-и охирин бояд аз [GitHub Actions](https://github.com/Khayom1/orom-game/actions) санҷида шавад. Ҳангоми навсозии ин ҳуҷҷат иҷрои нави CI ҳанӯз интизор аст. Ин README тасдиқи кори 30/60 FPS ё устувории дарозмуддат дар телефони воқеӣ нест. Раванди таҳия дар [PR #2](https://github.com/Khayom1/orom-game/pull/2) нигоҳ дошта мешавад.
 
-GitHub Actions prepares CC0 photographic assets, generates original synthetic stereo audio, imports compressed textures, runs Godot smoke tests, captures an actual scene on software Vulkan and exports a signed ARM64 debug APK. Download the APK and evidence from the successful workflow run. A debug key is generated per run; replacing an earlier APK may require uninstalling it. Production releases need a persistent securely managed signing key.
+## Чӣ татбиқ шудааст
 
-Godot 4.5.1, Blender CLI, Python, FFmpeg and Android SDK run on GitHub-hosted standard Linux runners. No paid runner or API is required. Asset and sound files are generated in CI rather than committed. The optional 8K panorama is a photographic backdrop, not a fully explorable world or 8K display rendering. Near shore, water and stones are actual 3D geometry. Reflection is approximated with an environment texture; the water is an analytic wave approximation.
+| Қисм | Рафтори воқеӣ дар код |
+| --- | --- |
+| Ҳаракат | Қадамзанӣ, давидан, паридан, нишебӣ ва бархӯрд; мавқеи ҷисми персонаж дар ҷаҳон тағйир меёбад. Дар об суръат ва шиноварии содаи ҷисм тағйир меёбанд. |
+| Камера | First Person / Third Person, гузариши нарм ва санҷиши бархӯрди камера. Дар First Person дастҳои ҳамон модели rigged истифода мешаванд. |
+| Персонажҳо | Се модели инсонӣ бо texture, skeleton ва skin аз Microsoft Rocketbox; аниматсияҳои роҳравӣ, давидан, нафаскашӣ, нишастан ва ишораҳо. Нигоҳ, мижа задан ва дастрасӣ ба санг бо ҳаракатҳои иловагии procedural/IK такмил меёбанд. |
+| Ҳамкорӣ | Нигоҳ амалро пешниҳод мекунад; тугма онро тасдиқ мекунад. Санги дастрас, ҷои нишасти холӣ, инсон, паранда ва об амалҳои ҷудогона доранд. |
+| Сангчаҳо | 16 ҷисми маҳдуди физикӣ: гирифтан, нигоҳ доштан, гузоштан ва партофтан. Ҳамон ҷисм ҷозиба, гардиш, бархӯрд, лаппиш, то се ҷаҳиши мувофиқ аз рӯи об ва ғарқшавӣ дорад. |
+| Ду NPC | Фарзона ва Далер ниёз, ҷасорат ва майли муоширати гуногун доранд. Utility AI роҳравӣ, назди об рафтан, истироҳат, муошират, эҳтиёт ва дур шуданро интихоб мекунад. Дарк кардани монеаҳо, хотираи ҳодисаҳо ва муносибат бо бозигар ба қарор таъсир мерасонанд. |
+| Ҳафт гунҷишк | Модели ҳақиқии rigged, парвоз, нишастан, ҷустуҷӯи ғизо, обнӯшӣ ва овоз. Тарс бо таъхир ва шиддати гуногун паҳн мешавад; ҳамаи парандаҳо якбора як ҳаракат намекунанд. |
+| Муҳит | Замини 3D бо бархӯрд, сангҳои сканшуда, масири соҳил, алаф, най ва дарахтони аз геометрияи аслии OROM сохташуда. Алафи MultiMesh ба шамол ва изи кӯтоҳи қадами бозигар хам шуда, барқарор мегардад. |
+| Садо | Сабтҳои ҳақиқии мавҷ, шамол ва гунҷишк, эффектҳои аслии қадам/санг/об ва мусиқии ороми тавлидшуда. Табиат, эффектҳо, овоз ва мусиқӣ bus-ҳои алоҳида доранд. |
+| Муколама | Ҷумлаҳои таҳриршудаи тоҷикӣ, интихоби мувофиқи вазъият, хотираи маҳдуд ва пешгирии такрори фаврӣ. Суҳбат офлайн аст ва маҷмӯи ҷумлаҳо маҳдуд мебошад. |
 
-## Acceptance gate
+Дарки NPC бо фосилаҳои гуногун нав мешавад; аниматсияи дур камтар навсозӣ мегардад. Роҳёбӣ аз шабакаи хурди AStar ва санҷишҳои воқеии бархӯрд истифода мекунад. Ҳар барги алаф ҷисми физикии алоҳида надорад.
 
-Do not call this finished until the scene is visually reviewed, the APK is installed and performance is measured on a real 6 GB ARM64 phone with Vulkan support, preferably the Galaxy A35 5G and a second comparable device. Targets: stable 30 FPS, 1% low >=24 FPS, peak process memory <900 MiB, 15 minutes of continuous play, no audio pops or crashes, responsive touch, pause/resume, offline launch. High preset targets up to 60 FPS, not guaranteed. RAM alone does not establish GPU/thermal performance. See THIRD_PARTY_NOTICES.md.
+## Идоракунӣ
 
-## Local commands
+### Android
 
-Run `python tools/fetch_assets.py`, `python tools/generate_audio.py`, `python -m unittest discover -s tests -v`, `godot --headless --editor --import`, `python tools/configure_imports.py`, `godot --headless --editor --import`, then `godot --headless -- --smoke-test` with the relevant dependencies installed.
+| Амал | Идоракунӣ |
+| --- | --- |
+| Ҳаракат | Ҷойстики тарафи чапро кашед. Дар танзимот ҷойгиршавиро ба тарафи рост иваз кардан мумкин аст. |
+| Нигоҳ | Қисми озоди тарафи дигари экранро кашед; ҳаракат ва нигоҳ бо ангуштони ҷудогона ҳамзамон кор мекунанд. |
+| Давидан / паридан | Нишонаи давиданро нигоҳ доред; барои паридан нишонаи мувофиқро ламс кунед. |
+| Камера | Нишонаи камера дар болои экран. |
+| Гирифтан / суҳбат / мушоҳида / нишастан | Ба ҳадафи наздик нигоҳ кунед ва тугмаи контекстии пайдошударо ламс намоед. Танҳо нигоҳ кардан амалро иҷро намекунад. |
+| Партофтан / гузоштан | Ҳангоми нигоҳ доштани санг тугмаҳои мувофиқ пайдо мешаванд. |
+| Аз нишастан бархостан | Тугмаи контекстӣ, ҳаракат ё паридан. |
+| Танзимот | Нишонаи чархдандон ё тугмаи Back-и Android. |
+| Манзараи бе HUD | Дар танзимот «Манзараи бе тугмаҳо»-ро интихоб кунед. Барои баргардондани идоракунӣ экранро ду бор ламс кунед ё Back-ро пахш намоед. |
 
-This is the native Godot source candidate adapted from the original 0.1.0 archive for CI. No APK, visual quality or actual device-performance claim is made until those tests have run.
+Ҳангоми кушода будани танзимот ҳаракати бозигар қатъ мешавад. Ҳангоми аз барнома баромадан/бозгаштан соҳибони ламс ва ҳаракати дармонда тоза мешаванд.
+
+### Компютер, барои таҳия ва санҷиш
+
+`W/A/S/D` — ҳаракат; `Shift` — давидан; `Space` — паридан; нигоҳ доштани тугмаи рости муш ва кашидан — нигоҳ; `C` — камера; `E` — амали контекстӣ; `Q` — гузоштани санг; `Esc` — танзимот; `F` — пинҳон/намоён кардани HUD.
+
+## Графика ва маҳдудиятҳои ҳозира
+
+Се реҷаи **Сарфакор**, **Мутавозин** ва **Баланд** миқёси рендер, сояҳо, зичии растаниҳо ва масофаи намоёни онҳоро тағйир медиҳанд. Реҷаи баланд MSAA 2× ва panorama-и 8K-ро ҳангоми мавҷуд будан истифода мебарад. Мутобиқсозии худкор метавонад миқёси рендерро аз рӯи FPS-и мушоҳидашуда паст ё тадриҷан барқарор кунад. Ин механизми одии назорати сифат аст; ҳарорат ё вақти GPU-ро мустақим намесанҷад.
+
+30 ва 60 кадр/с **ҳадди интихобшаванда ва ҳадафи санҷиш** мебошанд. Рендери Mesa/SwiftShader ва эмулятори Android суръати Galaxy A35-ро исбот намекунанд.
+
+Муҳит ҳоло **саҳари тарҳрезишуда** мебошад: вақти рӯз дар саҳна собит аст, то осмони аксбардоришуда ва офтоб номувофиқ нашаванд. Шамол, мавҷ, ниёзҳои NPC, хотира, парандаҳо ва ҳаракатҳои хурди персонаж идома доранд. Гардиши пурраи шабу рӯз, борони мукаммал, ивазшавии фаслҳо ва муҳоҷирати солонаи парандаҳо ба ин версия нисбат дода намешаванд.
+
+Panorama манзараи дури аксбардоришуда аст; кӯҳҳои дар он дидашавандаро сайр кардан мумкин нест. Минтақаи дастрас — соҳили маҳдуди 3D мебошад. 8K андозаи ассети манбаъ аст, на ҳалли рендери телефони воқеӣ. Об шейдери мавҷ ва инъикоси тахминии муҳит дорад; симулятсияи пурраи моеъ ё ray tracing истифода намешавад. Шиноварӣ механикаи сабуки ҳаракат аст; аниматсияи махсуси касбии шиноварӣ ҳанӯз илова нашудааст.
+
+**Овозҳои сабтшудаи тоҷикии инсонӣ ҳанӯз дастрас нестанд.** Зернавис, муколама, bus-и овоз ва пайванди ассетҳои офлайн омодаанд. Ҳеҷ овози шахси воқеӣ тақлид нашудааст ва TTS-и вақти иҷро ҷойгузини овози тайёр намешавад. Сабти аслии иҷозатдодашуда барои бозигар ва ҳар ду NPC кори боқимонда аст. Рафтори AI ва муколамаҳо маҳдуду ҳисобшавандаанд; ваъдаи суҳбати беохир ё зеҳни LLM дода намешавад.
+
+## Ташхиси дастгоҳ ва махфият
+
+Дар танзимот «Нишондиҳандаҳои иҷро»-ро фаъол кунед. Ҳисоботи ихтиёрии `OROM-diagnostics.json` дар фазои хусусии барнома нигоҳ дошта мешавад. Он FPS, p95-и намунаҳои охирини давомнокии кадр, миқёси рендер, шумораи draw call/primitive, мавқеи **дохили бозӣ** ва ҳолати input-ро сабт мекунад.
+
+`engine_memory_mib` хотираи ҳисобкардаи Godot аст; он RAM/PSS-и умумии процесси Android нест. `video_memory_mib` низ нишондиҳандаи муҳаррик буда, дар ҳамаи backend-ҳо пурра нест. **Вақти воқеии GPU дастрас нест** (`gpu_time_available=false`). Ҳисобот худ аз худ тасдиқи performance-и телефони воқеиро намедиҳад.
+
+Дар APK-и debug, баъди сабт аз меню, таҳиягар метавонад бо ADB файли маҳаллиро гирад:
+
+```sh
+adb exec-out run-as com.orom.stillwaters cat files/OROM-diagnostics.json > OROM-diagnostics.json
+adb shell dumpsys meminfo com.orom.stillwaters
+```
+
+Танзимот, хотираи кӯтоҳи ҷумлаҳо ва муносибати NPC танҳо дар дастгоҳ нигоҳ дошта мешаванд. GPS, ҳисоби корбар, ID-и дастгоҳ ё телеметрияи шабакавӣ истифода намешавад. Экспорти Android иҷозати `INTERNET` надорад; CI инро аз manifest-и APK месанҷад. Нест кардани маълумоти барнома ё uninstall хотираи маҳаллиро ҳам нест мекунад.
+
+## Сохтан ва санҷидан
+
+CI-и асосӣ дар [.github/workflows/android.yml](.github/workflows/android.yml) **Godot 4.5.1**, Java 17, Android SDK 35, Blender, Node, Python, NumPy, SciPy, Pillow ва FFmpeg-ро истифода мекунад. GitHub-hosted Linux runner-и стандартӣ кофист; API ё runner-и пулакӣ шарт нест. Дастрасӣ ва квотаи худи ҳисоби GitHub бояд риоя шавад.
+
+Ассетҳои калон ҳангоми build омода мешаванд. Скриптҳо URL, checksum, иҷозатнома ва натиҷаи коркардро дар manifest сабт мекунанд. Бозии насбшуда чизе боргирӣ намекунад. Фармонҳои асосии маҳаллӣ, бо toolchain-и мувофиқ:
+
+```sh
+python tools/fetch_assets.py
+python tools/fetch_character.py
+python tools/fetch_wildlife.py
+python tools/generate_audio.py
+python tools/fetch_nature_audio.py
+python -m unittest discover -s tests -v
+
+godot --headless --path . --editor --import
+python tools/configure_imports.py
+godot --headless --path . --editor --import
+
+godot --headless --path . --script res://qa/movement_test.gd
+godot --headless --path . --script res://qa/interaction_test.gd
+godot --headless --path . --script res://qa/living_world_test.gd
+godot --headless --path . --script res://tests/character_runtime.gd
+godot --headless --path . -- --smoke-test
+godot --path .
+```
+
+Import-ҳои Godot-ро барои як `.godot` cache ҳамзамон иҷро накунед. Версияи export template бояд ба версияи муҳаррик мувофиқ бошад. Барои рендери воқеӣ backend-и графикии коркунанда лозим аст; санҷиши headless сифат ва зебоии тасвирро тасдиқ намекунад.
+
+| Санҷиш | Далеле, ки медиҳад |
+| --- | --- |
+| `qa/movement_test.gd` | InputEvent-и воқеӣ, ҳаракати ҷисм, ламси ҳамзамон, паридан, нишебӣ, бархӯрд, камера ва тоза шудани input. |
+| `qa/interaction_test.gd` | Маҳдудияти масофа/монеа, тасдиқи гирифтан, баргардондани физика, камера ва ҷаҳиш/ғарқшавии санг. |
+| `qa/living_world_test.gd` | Қарорҳои гуногуни NPC, дарки бо монеа маҳдуд, роҳёбӣ, хотираи зарба, реаксияи гуногуни парандаҳо ва муколамаи тоҷикӣ. |
+| `tests/character_runtime.gd` | Skeleton/skin/animation ва кори API-и персонаж дар муҳаррики воқеӣ. |
+| `--smoke-test` / `--visual-test` | Саҳнаи ҷамъшуда ва screenshot-ҳои рендери бозӣ. Санҷиши автоматии тасвир танҳо холӣ/вайрон набудани онро месанҷад; бознигарии инсонӣ ҳам лозим аст. |
+| Android emulator | Cold start, MotionEvent-ҳои Android, тағйири координата ва камера бо multi-touch, pause/resume, screenshot, logcat ва видео ҳангоми дастрас будан. Эмулятор x86_64 аст; APK-и таҳвилшаванда ARM64 мемонад. |
+
+Artifact-и `orom-android-arm64` бояд APK, SHA-256, commit-и манбаъ ва далели имзоро дошта бошад; `orom-build-evidence` ва `orom-android-evidence` лог ва натиҷаҳои санҷишро нигоҳ медоранд. Барои қабули версия, ҳолати тамоми workflow ва мувофиқати `SOURCE_COMMIT`-ро бинед, на танҳо мавҷуд будани файли APK-ро.
+
+APK-и санҷишӣ бо **debug key-и ҳамон run** имзо мешавад. Азбаски калид дар run-и дигар нав мешавад, насби версияи нав болои версияи кӯҳна метавонад рад шавад; uninstall маълумоти маҳаллиро нест мекунад. Барои release-и доимӣ калиди муҳофизатшудаи доимӣ лозим аст.
+
+## Қабули версия дар Galaxy A35
+
+Пеш аз эълони performance-и тасдиқшуда, APK-и ҳамин commit-ро дар A35-и воқеӣ насб карда, офлайн оғоз намоед ва ҳадди ақал 15 дақиқа ҳаракат, multi-touch, камера, нишастан, санг, муколама, об, танзимот ва pause/resume-ро санҷед. Ҳадафи асосӣ 30 FPS-и устувор ва 60 FPS-и ихтиёрӣ мебошад. Ҳадафҳои қаблии муҳандисӣ — 1% low на камтар аз 24 FPS ва peak process memory зери 900 MiB — то ченкунии PSS, frame timing, ҳарорат ва батарея **тасдиқ нашудаанд**. Нишондиҳандаи RAM-и муҳаррик барои қабули ин ҳадд кофӣ нест.
+
+Кори боқимонда: санҷиши физикии A35 ва гармшавӣ, арзёбии ҳамаи кунҷҳои наздик ва гузаришҳои аниматсия, сабти овозҳои тоҷикии иҷозатдодашуда, аниматсияи махсуси шиноварӣ, ва танҳо баъди ин тавсеаи муҳит/вақти рӯз. Натиҷаи ҳар марҳилаи санҷиш бояд бо commit, лог, screenshot ё видео алоқаманд бошад.
+
+## Манбаъҳо ва иҷозатномаҳо
+
+Тафсилоти пурраи Poly Haven, Microsoft Rocketbox, табдили glTF, meshoptimizer ва сабтҳои табиӣ дар [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) оварда шудааст. Манбаъҳои оригиналии OROM — код, геометрияи procedural-и растаниҳо, матни тоҷикӣ ва садоҳои синтетикии таҳияшуда — аз сабтҳои табиӣ ва моделҳои тарафи сеюм ҷудо нишон дода шудаанд.

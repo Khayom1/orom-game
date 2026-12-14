@@ -18,11 +18,12 @@ func frames(count: int) -> void:
 	for i in count:
 		await physics_frame
 
-func touch(index: int, at: Vector2, pressed: bool) -> void:
+func touch(index: int, at: Vector2, pressed: bool, double_tap: bool = false) -> void:
 	var event := InputEventScreenTouch.new()
 	event.index = index
 	event.position = at
 	event.pressed = pressed
+	event.double_tap = double_tap
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
 
@@ -142,6 +143,31 @@ func _run() -> void:
 	await frames(55)
 	check("floor snap follows downhill slope",player.position.y<uphill_y-0.25 and player.is_on_floor(),player.position.y)
 	controls.reset_input()
+	# Photo mode must have neither drawn controls nor invisible active buttons.
+	# Use the same photo signal response as main, driven by real screen events.
+	var photo_actions:Array[StringName]=[]
+	controls.action_requested.connect(func(action:StringName):
+		photo_actions.append(action)
+		if action==&"photo":
+			controls.hud_visible=not controls.hud_visible
+			controls.queue_redraw())
+	controls.hud_visible=false
+	var settings_at:Vector2=controls.action_centers()[&"settings"]
+	touch(14,settings_at,true)
+	await frames(2)
+	check("HUD-free photo mode has no invisible settings button",photo_actions.is_empty() and controls.look_finger==14 and controls.movement_finger==-1)
+	touch(14,settings_at,false)
+	touch(15,Vector2(640,360),true,true)
+	await frames(2)
+	check("Android double tap restores photo HUD without stuck touch",photo_actions==[&"photo"] and controls.hud_visible and controls.movement_finger==-1 and controls.look_finger==-1 and controls.movement()==Vector2.ZERO)
+	touch(15,Vector2(640,360),false)
+	var glyphs:Dictionary={}
+	var complete_font:=true
+	for letter in ["ғ","ӣ","қ","ӯ","ҳ","ҷ"]:
+		var supported:bool=ThemeDB.fallback_font.has_char(letter.unicode_at(0))
+		glyphs[letter]=supported
+		complete_font=complete_font and supported
+	check("fallback font includes all six Tajik-specific letters",complete_font,glyphs)
 	var passed:=true
 	for result in checks:
 		passed = passed and result.passed

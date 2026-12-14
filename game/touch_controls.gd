@@ -6,6 +6,7 @@ var move_vector := Vector2.ZERO
 var look_delta := Vector2.ZERO
 var sprint_held := false
 var movement_finger := -1
+var max_touch_count := 0
 var look_finger := -1
 var action_fingers: Dictionary = {}
 var stick_origin := Vector2.ZERO
@@ -58,6 +59,8 @@ var secondary_visible := false
 var secondary_label := "Гузоштан"
 
 func _action_at(at: Vector2) -> StringName:
+	if not hud_visible:
+		return &""
 	var centers := action_centers()
 	for name: StringName in centers:
 		if not hud_visible and name != &"settings":
@@ -81,6 +84,11 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
+		if not hud_visible and touch.pressed and touch.double_tap:
+			reset_input()
+			action_requested.emit(&"photo")
+			get_viewport().set_input_as_handled()
+			return
 		if not touch.pressed or touch.canceled:
 			_release_finger(touch.index)
 		else:
@@ -88,13 +96,14 @@ func _input(event: InputEvent) -> void:
 			if not action.is_empty():
 				action_fingers[touch.index] = action
 				_activate(action)
-			elif movement_finger < 0 and _in_move_region(touch.position):
+			elif hud_visible and movement_finger < 0 and _in_move_region(touch.position):
 				movement_finger = touch.index
 				stick_origin = touch.position
 				stick_position = touch.position
 			elif look_finger < 0:
 				look_finger = touch.index
 				look_position = touch.position
+		max_touch_count = maxi(max_touch_count, int(movement_finger >= 0) + int(look_finger >= 0) + action_fingers.size())
 		get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
@@ -109,6 +118,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
 		var mouse := event as InputEventMouseButton
+		if not hud_visible and mouse.pressed and mouse.double_click:
+			action_requested.emit(&"photo")
+			return
 		if mouse.button_index == MOUSE_BUTTON_RIGHT:
 			mouse_looking = mouse.pressed
 		elif mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed:
@@ -192,7 +204,7 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	if not enabled:
+	if not enabled or not hud_visible:
 		return
 	var f := control_scale()
 	var ink := Color(0.94, 0.96, 0.90, 0.85)

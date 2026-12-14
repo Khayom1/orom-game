@@ -1,11 +1,76 @@
 # Third-party notices and art provenance
 
-Build-time CC0 assets powered by Poly Haven:
-- Lakeside Dawn: https://polyhaven.com/a/lakeside_dawn
-- Forest Ground 01: https://polyhaven.com/a/forrest_ground_01
-- Rock 07: https://polyhaven.com/a/rock_07
-- CC0: https://creativecommons.org/publicdomain/zero/1.0/
+OROM prepares these assets on the build machine and packages the processed files for offline use. Runtime gameplay does not contact the providers. Original and processed-file checksums are recorded in the manifests listed below. A failed source or checksum is an error; it does not silently become a different licensed asset.
 
-The asset manifest records URL, MD5, SHA-256 and processed-file hashes. No substitute is silently used if a source fails.
+## Poly Haven environment assets — CC0
 
-Godot Engine: MIT, https://godotengine.org/license/. Blender, FFmpeg and Python are build-time tools. Original deterministic procedural sound is generated in tools/generate_audio.py; it is not recorded nature audio.
+| Asset | Use in OROM | Source |
+| --- | --- | --- |
+| Lakeside Dawn | Photographic distant sky/backdrop, environment lighting source and approximate water reflection | [Poly Haven: Lakeside Dawn](https://polyhaven.com/a/lakeside_dawn) |
+| Forest Ground 01 (`forrest_ground_01`) | Soil albedo, normal and roughness; the soil texture also contributes to original tree bark material | [Poly Haven: Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) |
+| Rock 07 | Scanned mesh and material for shore rocks, resting rocks and finite carried pebbles | [Poly Haven: Rock 07](https://polyhaven.com/a/rock_07) |
+
+These assets are provided under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The asset manifest `assets/visual/asset_manifest.json` records source URLs, provider MD5 values, SHA-256 values, sizes and processed-file hashes. `tools/fetch_assets.py`, `tools/tonemap.py` and `tools/optimize_rock.py` prepare the files. Changes include tone mapping/resizing, format conversion, texture preparation and mesh optimization.
+
+The panorama is a photographic backdrop. It is not a claim that the distant terrain is modeled or explorable, and an 8K source image does not imply 8K runtime rendering.
+
+## Microsoft Rocketbox humans, motion and sparrow — MIT
+
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) is used at source revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`, under its [MIT license](https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md), copyright © 2020 Microsoft.
+
+| Original asset | Role in OROM |
+| --- | --- |
+| `Male_Adult_09` | Main player, black T-shirt and jeans |
+| `Female_Adult_01` | Фарзона / Farzona, pink top and jeans |
+| `Male_Adult_05` | Далер / Daler, walking vest |
+| Original Rocketbox human animation clips | Idle, breathing, looking around, walking, strolling, seated transitions, seated rest, talking, listening, waving and neutral running |
+| `Bird_Sparrow_01` and `sparrow_color.tga` | All seven independently simulated sparrows |
+
+Human glTF models and motion libraries are sourced through [bassem chagra's `rocketbox-threejs`](https://github.com/ch-bas/rocketbox-threejs), revision `2ab4d4908ca0ec177dc9ff1c1b867de57c997c6f`, release `v0.1.3`. Its conversion code is MIT licensed, copyright © 2026 bassem chagra. The original Microsoft assets retain their Microsoft notice. The neutral run is additionally converted from the pinned Microsoft FBX source and retargeted onto each selected rig.
+
+The build uses the [meshoptimizer decoder](https://github.com/zeux/meshoptimizer/tree/v0.24), version `v0.24`, MIT licensed, copyright © 2016–2025 Arseny Kapoulkine, to expand compressed input before Godot import. The decoder is a build-time dependency, with its exact source hash recorded in `assets/characters/sources.json`.
+
+Complete notices are preserved in:
+
+- `assets/characters/LICENSE-MICROSOFT.md`
+- `assets/characters/LICENSE-CONVERSION.md`
+- `assets/characters/LICENSE-MESHOPTIMIZER.md`
+- `assets/wildlife/LICENSE-Microsoft-Rocketbox.txt`
+
+Input URLs, pinned source revisions and hashes are in `assets/characters/sources.json` and `assets/wildlife/source_manifest.json`; generated character output information is in `assets/characters/manifest.json`. Build scripts are `tools/fetch_character.py`, `tools/decode_character.mjs`, `tools/convert_character_run.py`, `tools/fetch_wildlife.py` and `tools/convert_wildlife.py`.
+
+OROM's modifications include decoding quantized attributes, retaining selected expressions and motion clips, normalizing scale/facing, eliminating locomotion root motion from the physical controller, extracting first-person arms from the same skin, preparing textures and converting the sparrow FBX to glTF. Runtime arm/leg IK, interaction poses, gaze, blinking and animation blending are OROM code layered on the licensed rigs. The sparrow source has a 41-bone skin but no authored motion clips: its wing, neck, head, tail and leg motion in OROM is procedural, not a claim of captured bird animation.
+
+## Natural field recordings
+
+The following real recordings are processed by `tools/fetch_nature_audio.py`. `assets/audio/sources.json` records exact source SHA-256 hashes, output hashes, clip durations and transformations. The complete recording credit is also packaged as `assets/audio/NATURE-RECORDING-LICENSES.txt`.
+
+### Water: “Waves” — Dsw4, public domain
+
+“Waves,” by **Dsw4**, recorded on Lake Ontario at Webster, New York, in autumn 2008. The copyright holder dedicated this recording to the public domain worldwide and granted unconditional use where such dedication is not legally recognized. The [source page and author's license declaration](https://commons.wikimedia.org/w/index.php?title=File:Waves.ogg&oldid=722681120) identify the recording and terms.
+
+Source media: [Waves.ogg](https://upload.wikimedia.org/wikipedia/commons/1/1f/Waves.ogg). OROM output: `assets/audio/water_recorded.ogg`, a 64-second stereo loop. Changes: excerpt from 18–88 seconds, gentle high/low-pass filtering, six-second wrap crossfade, gain adjustment and Vorbis encoding.
+
+### Sparrow: “House Sparrow” — Gypsypkd, public domain
+
+“House Sparrow,” by **Gypsypkd**, recorded in India on 5 September 2010. The copyright holder dedicated this recording to the public domain worldwide and granted unconditional use where such dedication is not legally recognized. See the [source page and author's license declaration](https://commons.wikimedia.org/w/index.php?title=File:House_Sparrow.ogg&oldid=1255378894).
+
+Source media: [House Sparrow.ogg](https://upload.wikimedia.org/wikipedia/commons/0/01/House_Sparrow.ogg). OROM outputs: `bird_recorded.ogg`, `bird_recorded_1.ogg` and `bird_recorded_2.ogg` in `assets/audio/`. Changes: three 2.35-second excerpts, mono conversion for positional playback, filtering, short edge fades, gain adjustment and Vorbis encoding.
+
+### Wind: “Wind in sparren in het Vijlenerbos” — luc de bruijn, CC BY 3.0
+
+“Wind in sparren in het Vijlenerbos,” by **luc de bruijn** (2012), provided through **Geluid van Nederland / Netherlands Institute for Sound and Vision**. Licensed under [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/). The [archived source and licensing page](https://commons.wikimedia.org/w/index.php?title=File:Wind_in_sparren_in_het_Vijlenerbos_-_SoundCloud_-_luc_de_bruijn.ogg&oldid=456085200) preserves the attribution and license metadata.
+
+Source media: [Wind recording.ogg](https://upload.wikimedia.org/wikipedia/commons/9/9c/Wind_in_sparren_in_het_Vijlenerbos_-_SoundCloud_-_luc_de_bruijn.ogg). OROM output: `assets/audio/wind_recorded.ogg`, a 54-second stereo loop. **Changes were made:** excerpt from 20–80 seconds, high/low-pass filtering, six-second wrap crossfade, gain adjustment and Vorbis encoding. This credit does not imply endorsement of OROM by the recordist, project or institution.
+
+These recordings are not represented as recordings made in Tajikistan. The human dialogue system currently has **no recorded Tajik voice assets**. It does not clone a real person's voice or substitute runtime TTS for missing recordings. Any future voice contribution requires its own permission and provenance.
+
+## Original OROM additions
+
+`game/nature.gd` generates original organic tree branches, leaves, grass blades and reeds. `shaders/foliage.gdshader` provides wind and recovering player-contact deformation. This vegetation geometry is original procedural work; it is not a downloaded photogrammetry pack. Where the licensed Poly Haven soil texture is reused, the source above continues to apply.
+
+Tajik dialogue text, offline decision/perception logic, interaction code and procedural character additions are authored for OROM. `tools/generate_audio.py` produces original deterministic synthetic fallback ambience, footsteps, stone/water effects and quiet procedural music. Those generated sounds are distinguished from the field recordings above; they are not described as recordings of real nature or human performances.
+
+## Engine and build tools
+
+The shipped game uses [Godot Engine under its MIT license](https://godotengine.org/license/); Godot's own third-party notices continue to apply to the official Android export template. Blender, Python, FFmpeg, NumPy, SciPy, Pillow, Node, Java and the Android SDK are build-time tools. Their use does not change the licensing of the input assets listed here. Preserve the relevant notices when redistributing the prepared assets or APK.

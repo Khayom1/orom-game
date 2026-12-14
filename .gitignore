@@ -9,3 +9,9 @@ __pycache__/
 build/
 *.apk
 *.keystore
+assets/characters/*.glb
+assets/characters/textures/
+assets/characters/character_manifest.json
+assets/wildlife/*.glb
+assets/wildlife/*.png
+assets/fonts/*.ttf

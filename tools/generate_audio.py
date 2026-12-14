@@ -39,17 +39,6 @@ def main():
         wind = 0.019 * band_noise(n, 85, 1700) * wind_env
         channels.append(shared + water + wind)
     stereo = np.column_stack(channels)
-    for start, pan, freq in [(8.1,-0.5,1970),(21.8,0.65,2260),(41.0,-0.2,1850),(54.6,0.55,2420)]:
-        for k in range(3):
-            offset = int((start + 0.28*k) * RATE)
-            length = int((0.19 + 0.015*k) * RATE)
-            tt = np.arange(length)/RATE
-            f = freq + 460*np.sin(2*np.pi*tt/(length/RATE)) + 80*k
-            phase = 2*np.pi*np.cumsum(f)/RATE
-            env = np.sin(np.pi * np.arange(length)/length)**2
-            chirp = (np.sin(phase)+0.16*np.sin(phase*2.03))*env*0.020
-            stereo[offset:offset+length, 0] += chirp * (1-pan)*0.5
-            stereo[offset:offset+length, 1] += chirp * (1+pan)*0.5
     stereo = np.tanh(stereo*1.12)*0.78
     ogg('lake.ogg', stereo)
     n = int(1.45 * RATE)
@@ -58,6 +47,36 @@ def main():
     droplets = sum(np.sin(2*np.pi*(740+120*k)*t + np.sin(t*35))*np.exp(-t*(7+k))*0.014 for k in range(4))
     splash = np.tanh(wave*0.16 + droplets)*0.75
     ogg('ripple.ogg', splash)
+    # Short spatial cues use a finite pool; bird scheduling belongs to wildlife AI.
+    for index in range(3):
+        n = int(RATE * 0.28)
+        t = np.arange(n) / RATE
+        envelope = (1 - np.exp(-t * 180)) * np.exp(-t * (22 + index * 3))
+        gravel = band_noise(n, 240 + index * 80, 4300) * envelope * 0.21
+        foot = np.sin(2*np.pi*(95+index*10)*t) * np.exp(-t*35) * 0.08
+        ogg(f'step_{index}.ogg', np.tanh(gravel + foot))
+    n = int(RATE * 0.48)
+    t = np.arange(n) / RATE
+    ogg('step_water.ogg', band_noise(n, 130, 3900) * (1-np.exp(-t*90))*np.exp(-t*12)*0.18)
+    ogg('stone.ogg', (band_noise(n, 650, 5600)*0.16 + np.sin(t*2*np.pi*380)*0.1)*np.exp(-t*32))
+    n = int(RATE * 0.65)
+    t = np.arange(n) / RATE
+    envelope = np.sin(np.pi*np.arange(n)/n)**3
+    phase = 2*np.pi*np.cumsum(2400+380*np.sin(t*25))/RATE
+    ogg('bird.ogg', np.sin(phase)*envelope*0.07)
+    # Original sparse pentatonic composition. Optional, low by default, no vocals.
+    n = RATE * 64
+    music = np.zeros((n,2))
+    for i, note in enumerate([55,62,64,67,62,69,67,64,55,62,67,69,64,62,59,62]):
+        start = int((i*4+0.2)*RATE)
+        length = min(n-start, int(RATE*3.8))
+        t = np.arange(length)/RATE
+        frequency = 440*2**((note-69)/12)
+        envelope = (1-np.exp(-t*7))*np.exp(-t*1.1)
+        sample = sum(np.sin(2*np.pi*frequency*k*t)*np.exp(-t*k*.35)/k**2 for k in (1,2,3))*envelope*.065
+        music[start:start+length,0] += sample*(.8 if i%2 else 1)
+        music[start:start+length,1] += sample*(1 if i%2 else .8)
+    ogg('reflections.ogg',music)
     print('Original audio generated:', stereo.shape, 'peak', float(np.max(np.abs(stereo))))
 
 if __name__ == '__main__':

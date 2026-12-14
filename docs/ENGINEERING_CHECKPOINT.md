@@ -17,3 +17,31 @@ This evidence is Linux engine physics, not Galaxy A35 performance or physical An
 ## Continuation
 
 Run `godot --headless --path . --script res://qa/movement_test.gd` then the full game smoke and rendered review. The existing official Poly Haven asset pipeline is preserved. Temporary local visual sources recovered from the previous APK are for local rendering only; CI still fetches and verifies the original sources.
+
+## Playable world checkpoint — 0.2 candidate
+
+Preserves both prior checkpoints (`e97c84e` real movement and `36c99fb` Android evidence/AVD repair). The original branch lacked a movable character; the assembled game now has a licensed, skinned Rocketbox player, two independently simulated human companions and seven rigged sparrows. Character source/animation conversion is pinned by SHA256; first-person arms share the full body's pose. No paid service or Codex/Work session was started.
+
+Implemented typed context targeting with reach and obstruction checks, occupied-seat rejection, explicit confirmation and actual animation contact events. Sixteen persistent rigid stones can be picked up, carried, placed, thrown, skipped or sunk; release sweeps prevent teleporting through walls. Flattened convex pebble colliders fix the discovered downhill rolling of spherical stones. Player and NPC collision stay invisible. Seated body facing is independent of the orbit camera; chair pelvis offset and actual rock height were corrected after rendered inspection.
+
+The 3D shoreline has terrain collision, scanned rocks, instanced grass/reeds, original organic trees/shrubs, recovering grass foot-trails, dynamic wind and local water impulses. Fixed excessive sky fog that had hidden the photographic background. This remains a finite playable shore with a photographed distant environment, not an explorable mountain world. Time is held at the authored morning; a full visual day/night/year simulation is deliberately not claimed.
+
+Natural offline recordings now include public-domain lake waves and sparrow calls plus attributed CC BY 3.0 wind. Synthetic surface cues and original sparse music have independent buses and pooled spatial sources. Tajik dialogue has context and anti-repetition; human Tajik recorded voices are still missing. Available speech generation tools advertise credit spending and were not invoked under the zero-additional-cost instruction.
+
+HUD is reduced to movement, look, jump/run, camera/settings and applicable contextual actions. Settings contain graphics, 30/60 cap, adaptive resolution, sound, accessibility and local diagnostics. True HUD-free photo mode restores via an actual double-tap event or Android Back. Runtime font coverage includes ғ ӣ қ ӯ ҳ ҷ.
+
+### Verified locally
+
+Official Godot 4.5.1 import and actual OpenGL compatibility rendering completed. The full scene executes real key input and physics; the visual path also picks up and throws the selected existing stone through input and the authored contact event, switches viewpoints, sits, and captures normal/photo/settings views. Actual captures were inspected; concrete problems were corrected rather than labelled success.
+
+- Movement/input: 18 checks, including independent Android-style pointer ownership, real body displacement, slopes, jump, wall collision, cancellation and HUD recovery.
+- Interaction: 24 checks, including obstruction introduced during an action, seat reservations, bird observation range, real release sweep, finite stone identity and water skips/sinking.
+- Living world: 27 checks, including differentiated decisions, obstruction-aware vision, same-cell navigation clearance, stale gaze and direct-impact memory.
+- Imported human runtime: 52 checks, including current-pose hand-contact events, grounded reach within the actual arm span, and safe action-completion callbacks.
+- Python asset/package regressions: 22 checks.
+
+Evidence lives in CI artifacts under `build/*.json`, `build/*.log`, `build/*.png`; local renderer output is **not** Galaxy A35 performance. Local world textures were recovered/re-encoded from the previous APK, so they are not original-source quality/provenance. CI downloads and verifies original licensed sources. New ARM64 export, signature verification, Vulkan rendering and native Android MotionEvent/lifecycle tests are required for this commit; they are not marked complete here before the run.
+
+### Remaining acceptance work
+
+Recorded original Tajik human voices; dedicated swimming motion; extended world/time/weather art; physical Galaxy A35 multi-touch, sustained FPS/frame pacing, Android process PSS, battery and thermal checks. Local diagnostics report Godot memory and rendering counters, not total process RAM or measured GPU execution time. Deliver only the signed ARM64 artifact and identify the separate x86_64 APK as emulator validation.

@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 40
     env:
       GODOT_VERSION: '4.5.1'
       GODOT_RELEASE: '4.5.1-stable'
@@ -54,6 +54,7 @@ jobs:
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.5.tres"
           "$RUNNER_TEMP/godot/godot" --version
+          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.5\.1\.stable\.'
       - name: Reuse prepared offline assets
         id: assets
         uses: actions/cache@v4
@@ -61,19 +62,36 @@ jobs:
           path: |
             .asset-cache
             assets/visual
-            assets/audio
-            assets/characters
-            assets/wildlife
-          key: orom-assets-v3-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'assets/characters/*.txt', 'assets/wildlife/*.txt') }}
+            assets/audio/*.ogg
+            assets/audio/sources.json
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
+          # Authoritative input JSON and license files remain from this checkout.
+          # A cache restore cannot replace those tracked sources with older text.
+          key: orom-assets-v4-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
       - name: Prepare licensed offline assets
         if: steps.assets.outputs.cache-hit != 'true'
         run: |
           python tools/fetch_assets.py
-          if [[ -f tools/fetch_character.py ]]; then python tools/fetch_character.py; fi
-          if [[ -f tools/fetch_wildlife.py ]]; then python tools/fetch_wildlife.py; fi
+          python tools/fetch_character.py
+          python tools/fetch_wildlife.py
           python tools/generate_audio.py
+          python tools/fetch_nature_audio.py
       - name: Asset pipeline regression tests
-        run: python -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -euo pipefail
+          for source in assets/visual/asset_manifest.json assets/characters/sources.json assets/characters/manifest.json assets/wildlife/source_manifest.json assets/audio/sources.json; do
+            test -s "$source"
+            python -m json.tool "$source" >/dev/null
+          done
+          for recording in water_recorded wind_recorded bird_recorded bird_recorded_1 bird_recorded_2; do
+            test -s "assets/audio/$recording.ogg"
+          done
+          python -m unittest discover -s tests -v
       - name: Import project and compress textures
         shell: bash
         run: |
@@ -81,19 +99,24 @@ jobs:
           godot --headless --path . --editor --import 2>&1 | tee build/import.log
           python tools/configure_imports.py
           godot --headless --path . --editor --import 2>&1 | tee build/reimport.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR: Condition' build/import.log build/reimport.log; then exit 1; fi
-      - name: Gameplay smoke test
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/import.log build/reimport.log; then exit 1; fi
+      - name: Required Godot gameplay and imported-character gates
         shell: bash
         run: |
           set -euo pipefail
-          timeout 75 godot --headless --path . --script res://qa/movement_test.gd 2>&1 | tee build/movement.log
-          grep -F 'OROM_MOVEMENT_OK' build/movement.log
-          if [[ -f qa/living_world_test.gd ]]; then
-            timeout 75 godot --headless --path . --script res://qa/living_world_test.gd 2>&1 | tee build/living-world.log
-          fi
+          run_gate() {
+            local script=$1 marker=$2 log=$3
+            timeout 90 godot --headless --path . --script "$script" 2>&1 | tee "$log"
+            grep -F "$marker" "$log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
+          }
+          run_gate res://qa/movement_test.gd OROM_MOVEMENT_OK build/movement.log
+          run_gate res://qa/interaction_test.gd OROM_INTERACTION_OK build/interaction.log
+          run_gate res://qa/living_world_test.gd OROM_LIVING_WORLD_OK build/living-world.log
+          run_gate res://tests/character_runtime.gd OROM_CHARACTER_OK build/character-runtime.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' build/movement.log build/smoke.log build/living-world.log 2>/dev/null; then exit 1; fi
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi
       - name: Render actual scene on Mesa Vulkan
         shell: bash
         run: |
@@ -104,8 +127,10 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1
           timeout 150 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 -- --visual-test 2>&1 | tee build/visual.log
           grep -F 'OROM_SMOKE_OK' build/visual.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' build/visual.log; then exit 1; fi
-          python tools/check_capture.py build/scene.png
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/visual.log; then exit 1; fi
+          for view in scene first-person lakeshore resting settings; do
+            python tools/check_capture.py "build/$view.png"
+          done
       - name: Export signed debug APK
         shell: bash
         run: |
@@ -121,7 +146,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           if grep -F 'android.permission.INTERNET' build/permissions.txt; then exit 1; fi
-          python tools/check_apk.py build/orom-debug.apk --report build/apk.json
+          python tools/check_apk.py build/orom-debug.apk --require-notices --report build/apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
           git rev-parse HEAD > build/SOURCE_COMMIT
       - name: APK and provenance
@@ -138,7 +163,12 @@ jobs:
             build/SOURCE_COMMIT
             assets/visual/asset_manifest.json
             assets/characters/manifest.json
-            assets/wildlife/manifest.json
+            assets/characters/sources.json
+            assets/characters/LICENSE-*.md
+            assets/wildlife/source_manifest.json
+            assets/wildlife/LICENSE-*.txt
+            assets/audio/sources.json
+            assets/audio/NATURE-RECORDING-LICENSES.txt
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -184,7 +214,7 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify build/orom-emulator-x86_64.apk
-          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --report build/emulator-apk.json
+          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-notices --report build/emulator-apk.json
           mkdir -p build/touch-classes build/touch-dex
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
           "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class

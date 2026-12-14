@@ -18,6 +18,7 @@ var sensitivity := 1.0
 var invert_y := false
 var first_person := false
 var sitting := false
+var seated_facing := 0.0
 var swimming := false
 var in_water := false
 var enabled := true
@@ -26,6 +27,7 @@ var jump_buffer := 0.0
 var distance_since_step := 0.0
 var locomotion_speed := 0.0
 var exertion := 0.0
+var jump_count := 0
 var idle_time := 0.0
 var terrain_height: Callable
 var last_safe_position := Vector3(0, 1, 7)
@@ -35,7 +37,7 @@ var _standing_height := 1.74
 func _ready() -> void:
 	name = "Player"
 	collision_layer = 2
-	collision_mask = 1
+	collision_mask = 1 | 4
 	floor_snap_length = 0.4
 	floor_max_angle = deg_to_rad(48.0)
 	floor_stop_on_slope = true
@@ -53,7 +55,7 @@ func _ready() -> void:
 	spring_arm = SpringArm3D.new()
 	spring_arm.spring_length = 3.5
 	spring_arm.margin = 0.16
-	spring_arm.collision_mask = 1
+	spring_arm.collision_mask = 1 | 4
 	var camera_shape := SphereShape3D.new()
 	camera_shape.radius = 0.18
 	spring_arm.shape = camera_shape
@@ -73,8 +75,6 @@ func request_jump() -> void:
 
 func toggle_camera() -> void:
 	first_person = not first_person
-	if avatar != null and avatar.has_method("set_first_person"):
-		avatar.call("set_first_person", first_person)
 
 func sit_at(at: Vector3, facing: float) -> void:
 	if not is_on_floor() or swimming:
@@ -83,6 +83,7 @@ func sit_at(at: Vector3, facing: float) -> void:
 	velocity = Vector3.ZERO
 	global_position = at
 	yaw = facing
+	seated_facing = facing
 	jump_buffer = 0.0
 	posture_changed.emit(true)
 
@@ -123,6 +124,7 @@ func _physics_process(delta: float) -> void:
 	if swimming:
 		velocity.y = clampf((-0.72 - global_position.y) * 3.8, -1.5, 1.5)
 	elif jump_buffer > 0.0 and coyote_time > 0.0:
+		jump_count += 1
 		velocity.y = JUMP_SPEED * (0.68 if in_water else 1.0)
 		jump_buffer = 0.0
 		coyote_time = 0.0
@@ -146,17 +148,21 @@ func _physics_process(delta: float) -> void:
 	idle_time = idle_time + delta if locomotion_speed < 0.1 else 0.0
 	exertion = move_toward(exertion, 1.0 if running and locomotion_speed > 3.0 else 0.0, delta * 0.12)
 	if avatar != null and avatar.has_method("update_motion"):
-		avatar.call("update_motion", delta, velocity, sitting, in_water, is_on_floor(), yaw, first_person, exertion)
+		var body_facing:=seated_facing if sitting else yaw
+		if not sitting and not first_person and Vector2(velocity.x,velocity.z).length()>0.2:
+			body_facing=atan2(-velocity.x,-velocity.z)
+		# Switch visible arms at actual eye distance, avoiding a floating-arm zoom.
+		var close_view:=camera.global_position.distance_to(pivot.global_position)<0.38
+		avatar.call("update_motion", delta, velocity, sitting, in_water, is_on_floor(), body_facing, close_view, exertion)
 	_update_camera(delta)
 
 func _update_camera(delta: float) -> void:
 	var smooth := 1.0 - exp(-delta * 14.0)
 	pivot.rotation.y = lerp_angle(pivot.rotation.y, yaw, smooth)
 	pivot.rotation.x = lerpf(pivot.rotation.x, pitch, smooth)
-	var head_height := 0.98 if sitting else 1.55
-	if swimming:
-		head_height = 1.32
-	pivot.position.y = lerpf(pivot.position.y, head_height, smooth)
+	var head_position:=Basis(Vector3.UP,seated_facing)*Vector3(0,1.23,0.46) if sitting else Vector3(0,1.55,0)
+	if swimming: head_position.y=1.32
+	pivot.position=pivot.position.lerp(head_position,smooth)
 	var desired_length := 0.0 if first_person else 3.5
 	spring_arm.spring_length = lerpf(spring_arm.spring_length, desired_length, 1.0 - exp(-delta * 9.0))
 	if first_person and spring_arm.spring_length < 0.015:
