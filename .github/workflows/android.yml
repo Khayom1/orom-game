@@ -57,7 +57,7 @@ jobs:
           "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.5\.1\.stable\.'
       - name: Reuse prepared offline assets
         id: assets
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             .asset-cache
@@ -96,6 +96,27 @@ jobs:
             test -s "assets/audio/$recording.ogg"
           done
           python -m unittest discover -s tests -v
+      - name: Preserve validated assets before platform tests
+        if: steps.assets.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          # A later emulator-install failure must not discard the verified,
+          # expensive source preparation or force more upstream downloads.
+          key: ${{ steps.assets.outputs.cache-primary-key }}
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio/lake.ogg
+            assets/audio/ripple.ogg
+            assets/audio/step_*.ogg
+            assets/audio/stone.ogg
+            assets/audio/bird.ogg
+            assets/audio/reflections.ogg
+            assets/characters/*.glb
+            assets/characters/textures
+            assets/characters/manifest.json
+            assets/wildlife/sparrow.glb
+            assets/wildlife/source_manifest.json
       - name: Import project and compress textures
         shell: bash
         run: |

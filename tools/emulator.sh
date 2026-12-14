@@ -2,6 +2,53 @@
 # Android lifecycle/input validation on a native x86_64 guest. The distributable
 # APK remains ARM64; emulator observations are never Galaxy A35 performance data.
 set -euo pipefail
+
+emulator_ready() {
+  [[ -x "$sdk/emulator/emulator" ]] &&
+    timeout 15 "$sdk/emulator/emulator" -version >"$out/emulator-version.txt" 2>&1
+}
+
+system_image_ready() {
+  local directory="$sdk/${image//;/\/}"
+  local component
+  for component in package.xml system.img ramdisk.img; do
+    [[ -s "$directory/$component" ]] || return 1
+  done
+  [[ -s "$directory/kernel-ranchu" || -s "$directory/kernel-ranchu-64" ]]
+}
+
+install_component() {
+  local package=$1 verifier=$2 label=$3 attempt log
+  for attempt in 1 2; do
+    log="$out/install-$label-$attempt.log"
+    echo "Installing missing Android component $package (attempt $attempt/2; 120 s limit)"
+    if timeout 120 sdkmanager --install "$package" >"$log" 2>&1 && "$verifier"; then
+      echo "Verified Android component: $package"
+      return 0
+    fi
+    tr '\r' '\n' <"$log" | tail -15
+    echo "Android component attempt $attempt failed installation or validation: $package" >&2
+    if (( attempt < 2 )); then sleep 3; fi
+  done
+  return 1
+}
+
+prepare_sdk_components() {
+  if emulator_ready; then
+    echo 'Reusing verified preinstalled Android Emulator; no SDK emulator update requested'
+  else
+    install_component emulator emulator_ready emulator || return 1
+  fi
+  if system_image_ready; then
+    echo "Reusing installed Android system image: $image"
+  else
+    install_component "$image" system_image_ready system-image || return 1
+  fi
+}
+
+# Tests source only the component preparation functions with a disposable fake SDK.
+if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then return 0; fi
+
 apk=${1:?Usage: tools/emulator.sh path/to/x86_64-validation.apk}
 sdk=${ANDROID_HOME:?Set ANDROID_HOME}
 export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PATH"
@@ -40,12 +87,11 @@ trap finish_emulator EXIT
 
 image='system-images;android-35;google_apis;x86_64'
 sdkmanager --version
-sdkmanager --install emulator "$image" 2>&1 | tr '\r' '\n' | tee "$out/install.log" | tail -30
+prepare_sdk_components 2>&1 | tee "$out/install.log"
 printf 'no\n' | avdmanager create avd --force --name oromtest \
   --path "$ANDROID_AVD_HOME/oromtest.avd" --package "$image" --device pixel_4
 test -s "$ANDROID_AVD_HOME/oromtest.ini"
 emulator -list-avds | tee "$out/avds.txt" | grep -Fx oromtest
-emulator -version >"$out/emulator-version.txt" 2>&1
 emulator -avd oromtest -port 5554 -no-window -no-boot-anim -no-snapshot -no-audio \
   -gpu swiftshader -accel on -camera-back none -camera-front none \
   -memory 3072 -cores 2 >"$out/boot.log" 2>&1 &
