@@ -1,37 +1,82 @@
 #!/usr/bin/env bash
-# Run the actual ARM-only APK through the Android system image's ARM translation.
-# The guest never connects to the network during the cold start or walkthrough.
+# Android lifecycle/input validation on a native x86_64 guest. The distributable
+# APK remains ARM64; emulator observations are never Galaxy A35 performance data.
 set -euo pipefail
-apk=${1:?Usage: tools/emulator.sh path/to/arm64.apk}
+apk=${1:?Usage: tools/emulator.sh path/to/x86_64-validation.apk}
 sdk=${ANDROID_HOME:?Set ANDROID_HOME}
 export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PATH"
 out="$PWD/build/guest"
 mkdir -p "$out"
-image='system-images;android-30;google_apis;x86_64'
-sdkmanager --version
-sdkmanager --install "emulator" "$image" 2>&1 | tr "\r" "\n" | tee "$out/install.log" | tail -30
-echo no | avdmanager create avd --force --name oromtest --package "$image" --device pixel_4
-emulator -avd oromtest -no-window -no-boot-anim -no-snapshot -no-audio -gpu swiftshader_indirect \
-  -camera-back none -camera-front none -memory 4096 -cores 2 >"$out/boot.log" 2>&1 &
-emu=$!
+
+# avdmanager and emulator otherwise disagree when the hosted runner sets an
+# Android user home. Own both paths and verify discovery before waiting for adb.
+work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/orom-android.XXXXXX")
+export ANDROID_USER_HOME="$work/user"
+export ANDROID_AVD_HOME="$work/avd"
+export ANDROID_SERIAL=emulator-5554
+unset ANDROID_SDK_HOME
+mkdir -p "$ANDROID_USER_HOME" "$ANDROID_AVD_HOME"
+emu=""
+adb_cmd() { timeout 20 adb -s "$ANDROID_SERIAL" "$@"; }
 finish_emulator() {
-  adb logcat -d >"$out/logcat.txt" || true
-  tail -50 "$out/boot.log"
-  adb emu kill || true
-  wait "$emu" || true
+  local result=$?
+  trap - EXIT
+  # Every cleanup operation is bounded, including the no-device failure path.
+  timeout 8 adb -s "$ANDROID_SERIAL" logcat -d >"$out/logcat.txt" 2>&1 || true
+  tail -70 "$out/boot.log" 2>/dev/null || true
+  timeout 8 adb -s "$ANDROID_SERIAL" emu kill >/dev/null 2>&1 || true
+  if [[ -n "$emu" ]] && kill -0 "$emu" 2>/dev/null; then
+    kill "$emu" 2>/dev/null || true
+    for _ in 1 2 3 4 5; do
+      kill -0 "$emu" 2>/dev/null || break
+      sleep 1
+    done
+    kill -KILL "$emu" 2>/dev/null || true
+  fi
+  rm -rf "$work"
+  exit "$result"
 }
 trap finish_emulator EXIT
-timeout 120 adb wait-for-device
-timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
-adb shell input keyevent 82
-adb shell wm size 540x1080
-adb shell wm density 220
-adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation 1
-adb shell cmd connectivity airplane-mode enable
-adb shell svc wifi disable
-adb shell svc data disable
-adb shell settings get global airplane_mode_on | grep -q 1
-adb shell getprop ro.product.cpu.abilist | tee "$out/abi.txt" | grep arm64-v8a
-adb install -r "$apk"
+
+image='system-images;android-35;google_apis;x86_64'
+sdkmanager --version
+sdkmanager --install emulator "$image" 2>&1 | tr '\r' '\n' | tee "$out/install.log" | tail -30
+printf 'no\n' | avdmanager create avd --force --name oromtest \
+  --path "$ANDROID_AVD_HOME/oromtest.avd" --package "$image" --device pixel_4
+test -s "$ANDROID_AVD_HOME/oromtest.ini"
+emulator -list-avds | tee "$out/avds.txt" | grep -Fx oromtest
+emulator -version >"$out/emulator-version.txt" 2>&1
+emulator -avd oromtest -port 5554 -no-window -no-boot-anim -no-snapshot -no-audio \
+  -gpu swiftshader -accel on -camera-back none -camera-front none \
+  -memory 3072 -cores 2 >"$out/boot.log" 2>&1 &
+emu=$!
+
+deadline=$((SECONDS + 180))
+until [[ "$(timeout 5 adb -s "$ANDROID_SERIAL" get-state 2>/dev/null || true)" == device ]]; do
+  kill -0 "$emu" 2>/dev/null || { echo 'Emulator exited before adb connected' >&2; exit 1; }
+  (( SECONDS < deadline )) || { echo 'Timed out waiting for emulator transport' >&2; exit 1; }
+  sleep 2
+done
+deadline=$((SECONDS + 180))
+until [[ "$(adb_cmd shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; do
+  kill -0 "$emu" 2>/dev/null || { echo 'Emulator exited during boot' >&2; exit 1; }
+  (( SECONDS < deadline )) || { echo 'Timed out waiting for Android boot' >&2; exit 1; }
+  sleep 2
+done
+
+adb_cmd shell input keyevent 82
+adb_cmd shell wm size 720x1280
+adb_cmd shell wm density 240
+adb_cmd shell settings put system accelerometer_rotation 0
+adb_cmd shell settings put system user_rotation 1
+adb_cmd shell settings put global window_animation_scale 0
+adb_cmd shell settings put global transition_animation_scale 0
+adb_cmd shell settings put global animator_duration_scale 0
+adb_cmd shell cmd connectivity airplane-mode enable
+adb_cmd shell svc wifi disable
+adb_cmd shell svc data disable
+adb_cmd shell settings get global airplane_mode_on | grep -q 1
+adb_cmd shell getprop ro.product.cpu.abilist | tee "$out/abi.txt" | grep -q x86_64
+timeout 90 adb -s "$ANDROID_SERIAL" install -r "$apk"
+python tools/check_apk.py "$apk" --abi x86_64
 bash tools/android_playtest.sh "$out"

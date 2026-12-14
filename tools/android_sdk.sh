@@ -8,7 +8,7 @@ manager=$(command -v sdkmanager || true)
 for path in "$sdk"/cmdline-tools/{latest,*}/bin/sdkmanager "$sdk"/tools/bin/sdkmanager; do
   if [[ -x "$path" ]]; then manager="$path"; break; fi
 done
-required=(platform-tools/adb build-tools/35.0.0/{apksigner,aapt2,zipalign} platforms/android-35/android.jar)
+required=(platform-tools/adb build-tools/35.0.0/{apksigner,aapt2,zipalign,d8} platforms/android-35/android.jar)
 for file in "${required[@]}"; do
   if [[ ! -s "$sdk/$file" ]]; then
     if [[ ! -x "$manager" ]]; then

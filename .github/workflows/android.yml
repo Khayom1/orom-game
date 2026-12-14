@@ -12,12 +12,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       GODOT_VERSION: '4.5.1'
       GODOT_RELEASE: '4.5.1-stable'
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -52,11 +54,26 @@ jobs:
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.5.tres"
           "$RUNNER_TEMP/godot/godot" --version
-      - name: Asset pipeline and deterministic audio
+      - name: Reuse prepared offline assets
+        id: assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            .asset-cache
+            assets/visual
+            assets/audio
+            assets/characters
+            assets/wildlife
+          key: orom-assets-v3-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'assets/characters/*.txt', 'assets/wildlife/*.txt') }}
+      - name: Prepare licensed offline assets
+        if: steps.assets.outputs.cache-hit != 'true'
         run: |
           python tools/fetch_assets.py
+          if [[ -f tools/fetch_character.py ]]; then python tools/fetch_character.py; fi
+          if [[ -f tools/fetch_wildlife.py ]]; then python tools/fetch_wildlife.py; fi
           python tools/generate_audio.py
-          python -m unittest discover -s tests -v
+      - name: Asset pipeline regression tests
+        run: python -m unittest discover -s tests -v
       - name: Import project and compress textures
         shell: bash
         run: |
@@ -69,9 +86,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 60 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
+          timeout 75 godot --headless --path . --script res://qa/movement_test.gd 2>&1 | tee build/movement.log
+          grep -F 'OROM_MOVEMENT_OK' build/movement.log
+          if [[ -f qa/living_world_test.gd ]]; then
+            timeout 75 godot --headless --path . --script res://qa/living_world_test.gd 2>&1 | tee build/living-world.log
+          fi
+          timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
-          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' build/smoke.log; then exit 1; fi
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' build/movement.log build/smoke.log build/living-world.log 2>/dev/null; then exit 1; fi
       - name: Render actual scene on Mesa Vulkan
         shell: bash
         run: |
@@ -99,8 +121,9 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           if grep -F 'android.permission.INTERNET' build/permissions.txt; then exit 1; fi
-          python tools/check_apk.py build/orom-debug.apk
+          python tools/check_apk.py build/orom-debug.apk --report build/apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
+          git rev-parse HEAD > build/SOURCE_COMMIT
       - name: APK and provenance
         uses: actions/upload-artifact@v6
         with:
@@ -111,7 +134,11 @@ jobs:
             build/signature.txt
             build/badging.txt
             build/permissions.txt
+            build/apk.json
+            build/SOURCE_COMMIT
             assets/visual/asset_manifest.json
+            assets/characters/manifest.json
+            assets/wildlife/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -121,19 +148,60 @@ jobs:
           name: orom-build-evidence
           path: |
             build/*.log
-            build/scene.png
+            build/*.json
+            build/*.png
+            build/*.mp4
           if-no-files-found: warn
           retention-days: 7
-      - name: Android offline cold start and lifecycle (ARM translation)
-        timeout-minutes: 14
+      - name: Prepared source assets for visual review
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-prepared-assets
+          path: |
+            assets/visual
+            assets/audio
+            assets/characters
+            assets/wildlife
+          if-no-files-found: error
+          retention-days: 1
+      - name: Export emulator validation APK and native touch driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only this temporary export uses x86_64. The delivered APK above is ARM64.
+          cp export_presets.cfg "$RUNNER_TEMP/orom-arm64-presets.cfg"
+          trap 'cp "$RUNNER_TEMP/orom-arm64-presets.cfg" export_presets.cfg' EXIT
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('export_presets.cfg')
+          text = p.read_text()
+          assert text.count('architectures/arm64-v8a=true') == 1
+          assert text.count('architectures/x86_64=false') == 1
+          p.write_text(text.replace('architectures/arm64-v8a=true', 'architectures/arm64-v8a=false').replace('architectures/x86_64=false', 'architectures/x86_64=true'))
+          PY
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/orom-debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify build/orom-emulator-x86_64.apk
+          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --report build/emulator-apk.json
+          mkdir -p build/touch-classes build/touch-dex
+          javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
+          jar cf build/orom-input.jar -C build/touch-dex classes.dex
+      - name: Android offline cold start, multi-touch and lifecycle
+        timeout-minutes: 10
         run: |
           sudo chown "$USER" /dev/kvm
-          tools/emulator.sh build/orom-debug.apk
+          tools/emulator.sh build/orom-emulator-x86_64.apk
       - name: Android emulator evidence
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: orom-android-evidence
-          path: build/guest
+          path: |
+            build/guest
+            build/export-emulator.log
+            build/emulator-apk.json
           if-no-files-found: warn
           retention-days: 7
