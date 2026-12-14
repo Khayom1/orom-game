@@ -1,11 +1,16 @@
 extends Node3D
 
+const Player = preload("res://game/player.gd")
+const TouchControls = preload("res://game/touch_controls.gd")
 const Ripple = preload("res://game/ripple.gd")
 const Stone = preload("res://game/stone.gd")
 const WATER = preload("res://shaders/water.gdshader")
 const SKY = preload("res://shaders/panorama.gdshader")
 const VISUAL: String = "res://assets/visual/"
 const AUDIO: String = "res://assets/audio/"
+var player: CharacterBody3D
+var controls: Control
+var settings_panel: PanelContainer
 var camera: Camera3D
 var water_material: ShaderMaterial
 var sky_material: ShaderMaterial
@@ -42,9 +47,12 @@ var photo_high: Texture2D
 var initialized: bool = false
 var smoke_test: bool = false
 var visual_test: bool = false
+var android_test: bool = false
+var diagnostics_clock := 0.0
 
 func _ready() -> void:
 	visual_test = "--visual-test" in OS.get_cmdline_user_args()
+	android_test = OS.is_debug_build() and "--android-test" in OS.get_cmdline_user_args()
 	smoke_test = "--smoke-test" in OS.get_cmdline_user_args() or visual_test
 	Engine.max_fps = 30
 	get_viewport().scaling_3d_scale = adaptive_scale
@@ -104,14 +112,12 @@ func _create_environment() -> void:
 	add_child(sunlight)
 
 func _create_camera() -> void:
-	camera = Camera3D.new()
-	camera.position = Vector3(0.0, 1.55, 3.6)
-	camera.rotation.x = pitch_target
-	camera.fov = 66.0
-	camera.near = 0.09
-	camera.far = 220.0
-	add_child(camera)
-	camera.current = true
+	player = Player.new()
+	player.position = Vector3(0.0, _shore_height(0.0, 8.0) + 0.15, 8.0)
+	player.terrain_height = _shore_height
+	add_child(player)
+	camera = player.camera
+	player.first_person = true
 
 func _create_water() -> void:
 	var surface := MeshInstance3D.new()
@@ -159,6 +165,7 @@ func _create_shore() -> void:
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	ground.material_override = material
 	add_child(ground)
+	ground.create_trimesh_collision()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 314159
 	for i in range(17):
@@ -169,6 +176,14 @@ func _create_shore() -> void:
 		rock.position = Vector3(x, _shore_height(x, z) - 0.06, z)
 		rock.rotation.y = rng.randf_range(-PI, PI)
 		add_child(rock)
+		var body := StaticBody3D.new()
+		var collision := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(0.38, 0.45, 0.38)
+		collision.shape = shape
+		collision.position.y = 0.20
+		body.add_child(collision)
+		rock.add_child(body)
 
 func _add_ground_vertex(builder: SurfaceTool, x: float, z: float) -> void:
 	builder.set_uv(Vector2(x * 0.5, z * 0.5))
@@ -222,49 +237,56 @@ func _create_audio() -> void:
 func _create_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	ui_panel = Control.new()
-	layer.add_child(ui_panel)
-	ui_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ui_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var top := HBoxContainer.new()
-	ui_panel.add_child(top)
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 25.0
-	top.offset_right = -25.0
-	top.offset_top = 20.0
-	top.add_theme_constant_override("separation", 10)
+	controls = TouchControls.new()
+	layer.add_child(controls)
+	controls.action_requested.connect(_handle_action)
+	player.controls = controls
+	ui_panel = controls
+	settings_panel = PanelContainer.new()
+	layer.add_child(settings_panel)
+	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	settings_panel.offset_left = -230.0
+	settings_panel.offset_right = 230.0
+	settings_panel.offset_top = -235.0
+	settings_panel.offset_bottom = 235.0
+	var skin := StyleBoxFlat.new()
+	skin.bg_color = Color(0.025, 0.065, 0.075, 0.97)
+	skin.set_corner_radius_all(24)
+	skin.set_content_margin_all(24)
+	settings_panel.add_theme_stylebox_override("panel", skin)
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 12)
+	settings_panel.add_child(rows)
 	var title := Label.new()
-	title.text = "O R O M   /   STILL WATERS"
-	title.add_theme_font_size_override("font_size", 21)
-	title.add_theme_color_override("font_color", Color(0.96, 0.94, 0.86))
-	title.add_theme_color_override("font_shadow_color", Color(0.04, 0.12, 0.13, 0.85))
-	title.add_theme_constant_override("shadow_offset_y", 2)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(title)
-	mode_button = _button(top, "Touch water", _toggle_mode)
-	sound_button = _button(top, "Sound on", _toggle_sound)
-	quality_button = _button(top, "Balanced", _cycle_quality)
-	_button(top, "Reset view", _reset_view)
-	info_label = Label.new()
-	info_label.text = "Drag slowly to look around  |  Tap the water to make ripples"
-	info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	info_label.add_theme_font_size_override("font_size", 18)
-	info_label.add_theme_color_override("font_color", Color(0.93, 0.94, 0.89, 0.92))
-	info_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.06, 0.08, 0.9))
-	info_label.add_theme_constant_override("shadow_offset_y", 2)
-	ui_panel.add_child(info_label)
-	info_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	info_label.offset_top = -65.0
-	info_label.offset_bottom = -34.0
-	status_label = Label.new()
-	status_label.text = "Photography & scanned materials: Poly Haven / Original procedural audio"
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_label.add_theme_font_size_override("font_size", 13)
-	status_label.add_theme_color_override("font_color", Color(0.86, 0.9, 0.88, 0.8))
-	ui_panel.add_child(status_label)
-	status_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	status_label.offset_top = -30.0
-	status_label.offset_bottom = -8.0
+	title.text = "ОРОМ · Танзимот"
+	title.add_theme_font_size_override("font_size", 26)
+	rows.add_child(title)
+	quality_button = _button(rows, "Графика: мутавозин", _cycle_quality)
+	sound_button = _button(rows, "Садо: фаъол", _toggle_sound)
+	_button(rows, "Намоиши бе тугмаҳо", func():
+		controls.hud_visible = not controls.hud_visible
+		_toggle_settings())
+	_button(rows, "Бозгашт ба бозӣ", _toggle_settings)
+	var hint := Label.new()
+	hint.text = "Ҷойстик — ҳаракат. Ангушти дигар — нигоҳ.\nТирча — ҷаҳидан. Ду тирча — давидан.\nWASD · Shift · Space · C · E · Esc"
+	hint.add_theme_font_size_override("font_size", 16)
+	rows.add_child(hint)
+	settings_panel.hide()
+
+func _handle_action(action: StringName) -> void:
+	match action:
+		&"jump": player.request_jump()
+		&"camera": player.toggle_camera()
+		&"settings": _toggle_settings()
+		&"photo":
+			controls.hud_visible = not controls.hud_visible
+			controls.queue_redraw()
+
+func _toggle_settings() -> void:
+	settings_panel.visible = not settings_panel.visible
+	controls.enabled = not settings_panel.visible
+	controls.reset_input()
+	player.enabled = not settings_panel.visible
 
 func _button(parent: Control, label_text: String, action: Callable) -> Button:
 	var button := Button.new()
@@ -289,54 +311,6 @@ func _button(parent: Control, label_text: String, action: Callable) -> Button:
 	parent.add_child(button)
 	return button
 
-func _input(event: InputEvent) -> void:
-	if not initialized:
-		return
-	if event is InputEventMouseButton:
-		var mouse := event as InputEventMouseButton
-		quiet_seconds = 0.0
-		if mouse.button_index == MOUSE_BUTTON_LEFT and not mouse.pressed and pointer_down:
-			_end_pointer(mouse.position)
-			get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and pointer_down:
-		_drag_pointer((event as InputEventMouseMotion).relative)
-		get_viewport().set_input_as_handled()
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not initialized:
-		return
-	if event is InputEventMouseButton:
-		var mouse := event as InputEventMouseButton
-		if mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed and not pointer_down:
-			_begin_pointer(mouse.position)
-
-func _begin_pointer(at: Vector2) -> void:
-	pointer_start = at
-	pointer_down = true
-	pointer_travel = 0.0
-	quiet_seconds = 0.0
-
-func _drag_pointer(relative: Vector2) -> void:
-	pointer_travel += relative.length()
-	var scale_factor: float = 1.0 / maxf(get_viewport().get_visible_rect().size.x, 1.0)
-	yaw_target = clampf(yaw_target - relative.x * scale_factor * 1.6, -0.78, 0.78)
-	pitch_target = clampf(pitch_target - relative.y * scale_factor * 1.2, -0.43, 0.12)
-	quiet_seconds = 0.0
-
-func _end_pointer(at: Vector2) -> void:
-	pointer_down = false
-	if pointer_travel < 18.0 and at.distance_to(pointer_start) < 18.0:
-		var origin: Vector3 = camera.project_ray_origin(at)
-		var direction: Vector3 = camera.project_ray_normal(at)
-		if direction.y < -0.025:
-			var distance: float = -origin.y / direction.y
-			var point: Vector3 = origin + direction * distance
-			if distance > 0.0 and distance < 120.0 and point.z < 0.2:
-				if throwing:
-					_throw_stone(point)
-				else:
-					_add_ripple(Vector2(point.x, point.z), 0.72)
-
 func _add_ripple(at: Vector2, power: float) -> void:
 	ripples[active_ripple].start(at, power)
 	active_ripple = (active_ripple + 1) % ripples.size()
@@ -354,7 +328,7 @@ func _throw_stone(target: Vector3) -> void:
 		return
 	var stone := Stone.new()
 	stones.add_child(stone)
-	stone.position = camera.position + (-camera.global_transform.basis.z) * 0.7 + Vector3(0.26, -0.42, 0.0)
+	stone.position = camera.global_position + (-camera.global_transform.basis.z) * 0.7 + Vector3(0.26, -0.42, 0.0)
 	var offset: Vector3 = target - stone.position
 	var horizontal := Vector2(offset.x, offset.z).limit_length(18.0)
 	var duration: float = clampf(horizontal.length() / 9.0, 0.8, 1.8)
@@ -367,15 +341,17 @@ func _process(delta: float) -> void:
 		return
 	clock_seconds = fmod(clock_seconds + delta, 36000.0)
 	var smoothing: float = 1.0 - exp(-delta * 4.0)
-	camera.rotation.y = lerp_angle(camera.rotation.y, yaw_target, smoothing)
-	camera.rotation.x = lerpf(camera.rotation.x, pitch_target, smoothing)
 	water_material.set_shader_parameter("clock_seconds", clock_seconds)
 	for i in range(ripples.size()):
 		ripples[i].advance(delta)
 		water_material.set_shader_parameter("impulse_%d" % i, ripples[i].shader_data())
+	diagnostics_clock += delta
+	if android_test and diagnostics_clock >= 0.5:
+		diagnostics_clock = 0.0
+		var diagnostic := FileAccess.open("user://diagnostics.json", FileAccess.WRITE)
+		if diagnostic:
+			diagnostic.store_string(JSON.stringify({"position": [player.position.x,player.position.y,player.position.z], "yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames()}))
 	quiet_seconds += delta
-	var desired_alpha: float = 0.12 if quiet_seconds > 10.0 else 1.0
-	ui_panel.modulate.a = lerpf(ui_panel.modulate.a, desired_alpha, smoothing * 0.65)
 	fps_average = lerpf(fps_average, 1.0 / maxf(delta, 0.001), minf(delta * 0.5, 1.0))
 	sample_clock += delta
 	if sample_clock > 5.0:
@@ -383,11 +359,6 @@ func _process(delta: float) -> void:
 		if quality != 0 and fps_average < float(Engine.max_fps) * 0.82:
 			adaptive_scale = maxf(adaptive_scale - 0.08, 0.60)
 			get_viewport().scaling_3d_scale = adaptive_scale
-
-func _toggle_mode() -> void:
-	throwing = not throwing
-	mode_button.text = "Skip stone" if throwing else "Touch water"
-	info_label.text = "Tap the water to skip a small stone" if throwing else "Drag slowly to look around  |  Tap the water to make ripples"
 
 func _toggle_sound() -> void:
 	muted = not muted
@@ -397,7 +368,7 @@ func _toggle_sound() -> void:
 			player.stop()
 	elif ambience.stream != null:
 		ambience.play()
-	sound_button.text = "Sound off" if muted else "Sound on"
+	sound_button.text = "Садо: хомӯш" if muted else "Садо: фаъол"
 	_save_settings()
 
 func _cycle_quality() -> void:
@@ -406,7 +377,7 @@ func _cycle_quality() -> void:
 	_save_settings()
 
 func _apply_quality() -> void:
-	var labels := ["Battery", "Balanced", "High"]
+	var labels := ["Графика: сарфакор", "Графика: мутавозин", "Графика: баланд"]
 	var scales := [0.68, 0.85, 1.0]
 	quality_button.text = labels[quality]
 	adaptive_scale = scales[quality]
@@ -433,7 +404,7 @@ func _load_settings() -> void:
 		muted = bool(cfg.get_value("settings", "muted", false))
 		if muted:
 			ambience.stop()
-			sound_button.text = "Sound off"
+			sound_button.text = "Садо: хомӯш"
 
 func _save_settings() -> void:
 	var cfg := ConfigFile.new()
@@ -446,7 +417,7 @@ func _notification(what: int) -> void:
 		return
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		ambience.stream_paused = true
-		pointer_down = false
+		player.reset_motion()
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
 		ambience.stream_paused = false
 
