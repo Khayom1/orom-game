@@ -1,0 +1,11 @@
+.godot/
+.asset-cache/
+assets/visual/*
+!assets/visual/.gitkeep
+assets/audio/*.ogg
+*.import
+*.uid
+__pycache__/
+build/
+*.apk
+*.keystore
