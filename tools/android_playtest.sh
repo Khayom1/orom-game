@@ -23,16 +23,10 @@ snapshot() {
 }
 telemetry() {
   # Debug-only, local application data; never includes an account or device ID.
-  # Retry a read crossing a diagnostic write, without accepting a stale sample.
-  for _ in 1 2 3 4; do
-    if adb_cmd exec-out run-as "$pkg" cat files/diagnostics.json >"$out/$1.json" &&
-      python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert len(d["position"])==3' "$out/$1.json"; then
-      return 0
-    fi
-    sleep 0.2
-  done
-  echo "Could not read complete diagnostic: $1" >&2
-  return 1
+  local args=("$out/$1.json" --wait-sample --timeout 15 --package "$pkg")
+  [[ -z "${2:-}" ]] || args+=(--after "$out/$2.json")
+  [[ "$1" != multitouch ]] || args+=(--two-pointers)
+  python tools/check_android_metrics.py "${args[@]}"
 }
 replay() {
   adb_cmd shell CLASSPATH=/data/local/tmp/orom-input.jar app_process /system/bin com.orom.qa.TouchReplay "$1" "$width" "$height"
@@ -40,29 +34,31 @@ replay() {
 adb_cmd push build/orom-input.jar /data/local/tmp/orom-input.jar
 adb_cmd logcat -c
 adb_cmd shell am force-stop "$pkg"
+# The disposable test guest must not intercept touches with Android's first-run
+# "Viewing full screen" dialog. Android CTS uses the same secure setting.
+adb_cmd shell settings put secure immersive_mode_confirmations confirmed
+adb_cmd shell settings get secure immersive_mode_confirmations | tr -d '\r' | grep -Fx confirmed
+adb_cmd shell run-as "$pkg" rm -f files/diagnostics.json
 # Godot 4.5.1 GodotActivity.EXTRA_COMMAND_LINE_PARAMS; not the older command_line key.
 adb_cmd shell am start -W -n "$activity" --esa command_line_params '--,--android-test'
-deadline=$((SECONDS + 90))
-until adb_cmd exec-out run-as "$pkg" cat files/diagnostics.json >"$out/before.json" 2>/dev/null; do
-  (( SECONDS < deadline )) || { echo 'No gameplay diagnostic after Android cold start' >&2; exit 1; }
-  sleep 2
-done
-sleep 2
+# Vulkan/SwiftShader can compile its first shaders slowly. Require two valid
+# advancing physics samples within a hard deadline, not adb's exit status.
+python tools/check_android_metrics.py "$out" --wait-startup --timeout 180 --package "$pkg"
 snapshot cold
-telemetry before
 read -r width height < <(python -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$out/cold.png")
 if (( width < height )); then echo 'Game did not enter landscape' >&2; exit 1; fi
 # Video is supplementary evidence; all input/position checks remain mandatory.
 timeout 50 adb shell screenrecord --size 1280x720 --bit-rate 4000000 --time-limit 40 /sdcard/orom-gameplay.mp4 >"$out/screenrecord.log" 2>&1 &
 recording=$!
+adb_cmd shell rm -f /data/local/tmp/orom-touch-observed
 replay move-look >"$out/touch-replay.log" 2>&1 &
 touch_process=$!
-sleep 1.7
-telemetry multitouch
+telemetry multitouch before
+adb_cmd shell touch /data/local/tmp/orom-touch-observed
 wait "$touch_process"
 sleep 2
 snapshot moved
-telemetry moved
+telemetry moved multitouch
 replay camera
 sleep 2
 snapshot first-person
@@ -74,7 +70,7 @@ sleep 2
 adb_cmd shell am start -W -n "$activity"
 sleep 3
 snapshot return
-telemetry return
+telemetry return moved
 adb_cmd shell dumpsys meminfo "$pkg" >"$out/memory.txt"
 adb_cmd logcat -d >"$out/logcat.txt"
 if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi

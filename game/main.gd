@@ -348,8 +348,8 @@ func _create_ui() -> void:
 		controls.queue_redraw()
 		_show_subtitle("Барои бозгашт экранро ду бор ламс кунед.","",3.5))
 	settings_panel.diagnostics_requested.connect(func():
-		_write_diagnostics("user://OROM-diagnostics.json")
-		_show_subtitle("Нишондиҳандаҳо дар дастгоҳ нигоҳ дошта шуданд.","",4.0))
+		var saved:=_write_diagnostics("user://OROM-diagnostics.json")
+		_show_subtitle("Нишондиҳандаҳо дар дастгоҳ нигоҳ дошта шуданд." if saved else "Нигоҳ доштани нишондиҳандаҳо муяссар нашуд.","",4.0))
 
 func _handle_action(action:StringName) -> void:
 	match action:
@@ -432,9 +432,18 @@ func diagnostics() -> Dictionary:
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
 	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"physical_device_performance_verified":false}
 
-func _write_diagnostics(path:String) -> void:
-	var output:=FileAccess.open(path,FileAccess.WRITE)
-	if output!=null: output.store_string(JSON.stringify(diagnostics(),"\t"))
+func _write_diagnostics(path:String) -> bool:
+	# Readers must see one complete frame, never a truncated file between writes.
+	var snapshot:=JSON.stringify(diagnostics(),"\t")
+	var temporary:=path+".tmp"
+	var output:=FileAccess.open(temporary,FileAccess.WRITE)
+	if output==null: return false
+	output.store_string(snapshot)
+	output.flush()
+	var error:=output.get_error()
+	output.close()
+	if error!=OK: return false
+	return DirAccess.rename_absolute(temporary,path)==OK
 
 func _adapt_quality() -> void:
 	if not bool(settings.adaptive) or smoke_test or settings_panel.visible: return

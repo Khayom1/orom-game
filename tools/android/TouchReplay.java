@@ -4,6 +4,7 @@ import android.os.SystemClock;
 import android.view.InputDevice;
 import android.view.InputEvent;
 import android.view.MotionEvent;
+import java.io.File;
 import java.lang.reflect.Method;
 
 /** Sends real Android MotionEvents as the adb shell user, without an app plugin. */
@@ -60,18 +61,30 @@ public final class TouchReplay {
         float[][] one = {{140.0f, 588.0f}};
         event(MotionEvent.ACTION_DOWN, one);
         SystemClock.sleep(100);
-        one[0][1] = 518.0f;
+        // Walk inland at moderate speed so even the maximum observation wait
+        // keeps the later jump on dry, walkable ground rather than in the lake.
+        one[0][1] = 624.0f;
         event(MotionEvent.ACTION_MOVE, one);
         SystemClock.sleep(180);
-        float[][] two = {{140.0f, 518.0f}, {800.0f, 300.0f}};
+        float[][] two = {{140.0f, 624.0f}, {800.0f, 300.0f}};
         event(MotionEvent.ACTION_POINTER_DOWN | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT), two);
         for (int frame = 1; frame <= 36; frame++) {
             two[1][0] = 800.0f + frame * 4.5f;
             event(MotionEvent.ACTION_MOVE, two);
             SystemClock.sleep(35);
         }
-        // Keep both pointers held long enough to observe independent owners.
-        SystemClock.sleep(1000);
+        // Keep the real pointers down until the host has read both owners from
+        // gameplay. Slow software rendering must not turn sampling into a race.
+        File observed = new File("/data/local/tmp/orom-touch-observed");
+        long deadline = SystemClock.uptimeMillis() + 18000;
+        while (!observed.isFile() && SystemClock.uptimeMillis() < deadline) {
+            SystemClock.sleep(100);
+        }
+        if (!observed.isFile()) {
+            event(MotionEvent.ACTION_POINTER_UP | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT), two);
+            event(MotionEvent.ACTION_UP, one);
+            throw new IllegalStateException("Host did not observe independent gameplay touch owners");
+        }
         float[][] three = {two[0], two[1], {1182.0f, 620.0f}};
         event(MotionEvent.ACTION_POINTER_DOWN | (2 << MotionEvent.ACTION_POINTER_INDEX_SHIFT), three);
         SystemClock.sleep(120);

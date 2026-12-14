@@ -2,12 +2,14 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from zipfile import ZipFile
 
 from tools.check_apk import NOTICE_REQUIREMENTS, inspect_apk
-from tools.check_android_metrics import verify
+from tools.check_android_metrics import parse_sample, verify, wait_for_diagnostic
 
 
 class AndroidArchiveTests(unittest.TestCase):
@@ -86,11 +88,12 @@ class AndroidArchiveTests(unittest.TestCase):
 
 
 class AndroidInputEvidenceTests(unittest.TestCase):
-    def samples(self, folder, distance=2.0, two_pointers=True, new_frames=True):
+    def samples(self, folder, distance=2.0, two_pointers=True, new_frames=True, jumps=1, max_touches=3):
         entries = {
-            "before": {"position": [0, 0, 0], "yaw": 0, "physics_frames": 20},
-            "multitouch": {"position": [0, 0, -0.8], "yaw": 0.2, "movement_finger": 0, "look_finger": 1 if two_pointers else -1},
-            "moved": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 240},
+            "startup-first": {"position": [0, 0, 0], "yaw": 0, "physics_frames": 10},
+            "before": {"position": [0, 0, 0], "yaw": 0, "physics_frames": 20, "jump_count": 0, "max_touch_count": 0},
+            "multitouch": {"position": [0, 0, -0.8], "yaw": 0.2, "physics_frames": 100, "movement_finger": 0, "look_finger": 1 if two_pointers else -1},
+            "moved": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 240, "jump_count": jumps, "max_touch_count": max_touches},
             "return": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 360 if new_frames else 240},
         }
         for name, entry in entries.items():
@@ -114,6 +117,24 @@ class AndroidInputEvidenceTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 verify(Path(folder))
 
+    def test_injected_jump_without_physics_jump_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            self.samples(folder, jumps=0)
+            with self.assertRaises(SystemExit):
+                verify(Path(folder))
+            report = json.loads((Path(folder) / "android-input-report.json").read_text())
+            self.assertFalse(report["checks"]["third_touch_triggers_actual_jump"])
+            self.assertEqual(report["jump_count_after"], 0)
+
+    def test_jump_without_three_simultaneous_owners_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            self.samples(folder, max_touches=2)
+            with self.assertRaises(SystemExit):
+                verify(Path(folder))
+            report = json.loads((Path(folder) / "android-input-report.json").read_text())
+            self.assertFalse(report["checks"]["three_simultaneous_touch_owners_recorded"])
+            self.assertEqual(report["max_simultaneous_touch_owners"], 2)
+
     def test_observed_input_evidence_is_accepted_with_limits(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
             self.samples(folder)
@@ -122,6 +143,53 @@ class AndroidInputEvidenceTests(unittest.TestCase):
             self.assertTrue(report["passed"])
             self.assertFalse(report["physical_galaxy_a35_test"])
             self.assertIsNone(report["performance_claim"])
+            self.assertEqual(report["jump_count_before"], 0)
+            self.assertEqual(report["jump_count_after"], 1)
+            self.assertEqual(report["max_simultaneous_touch_owners"], 3)
+
+
+class AndroidStartupTests(unittest.TestCase):
+    def sample(self, frames, move=-1, look=-1):
+        return {"position": [0, 0, 0], "yaw": 0.0, "physics_frames": frames,
+                "movement_finger": move, "look_finger": look}
+
+    def clock(self):
+        elapsed = [0.0]
+        return lambda: elapsed[0], lambda seconds: elapsed.__setitem__(0, elapsed[0] + seconds)
+
+    def test_adb_zero_exit_with_cat_error_then_stale_sample_cannot_finish_startup(self):
+        clock, pause = self.clock()
+        raw = ['cat: files/diagnostics.json: No such file or directory\n', '{"position":',
+               json.dumps(self.sample(4)), json.dumps(self.sample(4)), json.dumps(self.sample(8))]
+        responses = [subprocess.CompletedProcess(['adb'], 0, stdout=text, stderr='') for text in raw]
+        with mock.patch('tools.check_android_metrics.subprocess.run', side_effect=responses) as adb:
+            ready, first = wait_for_diagnostic('test.package', 5, startup=True, clock=clock, pause=pause)
+        self.assertEqual(adb.call_count, 5)
+        self.assertEqual(first['physics_frames'], 4)
+        self.assertEqual(ready['physics_frames'], 8)
+
+    def test_stale_physics_sample_times_out_instead_of_becoming_gameplay_evidence(self):
+        clock, pause = self.clock()
+        response = subprocess.CompletedProcess(['adb'], 0, stdout=json.dumps(self.sample(4)), stderr='')
+        with mock.patch('tools.check_android_metrics.subprocess.run', return_value=response):
+            with self.assertRaisesRegex(TimeoutError, 'physics counter has not advanced'):
+                wait_for_diagnostic('test.package', 2, startup=True, clock=clock, pause=pause)
+        self.assertEqual(clock(), 2)
+
+    def test_pointer_wait_requires_live_distinct_owners_in_new_frame(self):
+        clock, pause = self.clock()
+        samples = [self.sample(10, 0, 1), self.sample(11, 0, -1), self.sample(12, 0, 0), self.sample(13, 0, 1)]
+        responses = [subprocess.CompletedProcess(['adb'], 0, stdout=json.dumps(sample), stderr='') for sample in samples]
+        with mock.patch('tools.check_android_metrics.subprocess.run', side_effect=responses) as adb:
+            ready, _ = wait_for_diagnostic('test.package', 5, after=self.sample(10), two_pointers=True, clock=clock, pause=pause)
+        self.assertEqual(adb.call_count, 4)
+        self.assertEqual(ready['physics_frames'], 13)
+
+    def test_valid_position_without_real_physics_counter_is_rejected(self):
+        sample = self.sample(1)
+        sample.pop('physics_frames')
+        with self.assertRaisesRegex(ValueError, 'physics counter'):
+            parse_sample(json.dumps(sample))
 
 
 if __name__ == "__main__":
