@@ -17,11 +17,11 @@ jobs:
       GODOT_VERSION: '4.5.1'
       GODOT_RELEASE: '4.5.1-stable'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -32,8 +32,9 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends blender xvfb xauth mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
           python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
-          sdkmanager --install 'platform-tools' 'build-tools;35.0.0' 'platforms;android-35'
+          tools/android_sdk.sh
           mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable" "$HOME/.config/godot" build
+          touch build/.gdignore
           cd "$RUNNER_TEMP/godot"
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
           engine="Godot_v$GODOT_RELEASE"_linux.x86_64.zip
@@ -101,7 +102,7 @@ jobs:
           python tools/check_apk.py build/orom-debug.apk
           sha256sum build/orom-debug.apk > build/SHA256SUMS
       - name: APK and provenance
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: orom-android-arm64
           path: |
@@ -115,7 +116,7 @@ jobs:
           retention-days: 7
       - name: Visual and test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: orom-build-evidence
           path: |
