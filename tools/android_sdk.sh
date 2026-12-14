@@ -8,7 +8,7 @@ manager=$(command -v sdkmanager || true)
 for path in "$sdk"/cmdline-tools/{latest,*}/bin/sdkmanager "$sdk"/tools/bin/sdkmanager; do
   if [[ -x "$path" ]]; then manager="$path"; break; fi
 done
-required=(platform-tools/adb build-tools/35.0.0/{apksigner,aapt,zipalign} platforms/android-35/android.jar)
+required=(platform-tools/adb build-tools/35.0.0/{apksigner,aapt2,zipalign} platforms/android-35/android.jar)
 for file in "${required[@]}"; do
   if [[ ! -s "$sdk/$file" ]]; then
     if [[ ! -x "$manager" ]]; then
@@ -26,5 +26,5 @@ done
 for file in "${required[@]}"; do
   [[ -s "$sdk/$file" ]] || { echo "Missing Android SDK component: $file" >&2; exit 1; }
 done
-"$sdk/build-tools/35.0.0/aapt" version
+"$sdk/build-tools/35.0.0/aapt2" version
 "$sdk/build-tools/35.0.0/apksigner" version

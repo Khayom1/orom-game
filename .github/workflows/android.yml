@@ -96,8 +96,8 @@ jobs:
           godot --headless --path . --export-debug Android "$PWD/build/orom-debug.apk" 2>&1 | tee build/export.log
           test -s build/orom-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging build/orom-debug.apk | tee build/badging.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions build/orom-debug.apk | tee build/permissions.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           if grep -F 'android.permission.INTERNET' build/permissions.txt; then exit 1; fi
           python tools/check_apk.py build/orom-debug.apk
           sha256sum build/orom-debug.apk > build/SHA256SUMS
