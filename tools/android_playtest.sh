@@ -26,6 +26,7 @@ telemetry() {
   local args=("$out/$1.json" --wait-sample --timeout 15 --package "$pkg")
   [[ -z "${2:-}" ]] || args+=(--after "$out/$2.json")
   [[ "$1" != multitouch ]] || args+=(--two-pointers)
+  [[ "$1" != pre-home ]] || args+=(--grounded-released)
   python tools/check_android_metrics.py "${args[@]}"
 }
 replay() {
@@ -65,12 +66,15 @@ snapshot first-person
 replay camera
 sleep 2
 snapshot third-person
+# Preserve moved.json as input/jump evidence. Lifecycle starts only after a fresh
+# landed sample; slow software rendering can leave that earlier sample midair.
+telemetry pre-home moved
 adb_cmd shell input keyevent KEYCODE_HOME
 sleep 2
 adb_cmd shell am start -W -n "$activity"
 sleep 3
 snapshot return
-telemetry return moved
+telemetry return pre-home
 adb_cmd shell dumpsys meminfo "$pkg" >"$out/memory.txt"
 adb_cmd logcat -d >"$out/logcat.txt"
 if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi

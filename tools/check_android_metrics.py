@@ -40,8 +40,12 @@ def independent_pointers(sample):
     return isinstance(move, int) and isinstance(look, int) and move >= 0 and look >= 0 and move != look
 
 
+def grounded_and_released(sample):
+    return sample.get("on_floor", sample.get("floor")) is True and pointer(sample, "move") == -1 and pointer(sample, "look") == -1
+
+
 def wait_for_diagnostic(package, timeout, *, after=None, startup=False, two_pointers=False,
-                        clock=time.monotonic, pause=time.sleep):
+                        grounded_released=False, clock=time.monotonic, pause=time.sleep):
     """Poll actual adb bytes, not its exit status; stale/partial data cannot pass."""
     deadline = clock() + timeout
     baseline = after
@@ -59,6 +63,8 @@ def wait_for_diagnostic(package, timeout, *, after=None, startup=False, two_poin
                 last_error = "physics counter has not advanced"
             elif two_pointers and not independent_pointers(sample):
                 last_error = "both independent touch owners have not been observed"
+            elif grounded_released and not grounded_and_released(sample):
+                last_error = "player has not landed with both input owners released"
             else:
                 return sample, baseline
         except (ValueError, OSError, subprocess.SubprocessError) as error:
@@ -69,15 +75,15 @@ def wait_for_diagnostic(package, timeout, *, after=None, startup=False, two_poin
 
 def verify(folder):
     started = read_sample(folder, "startup-first")
-    before, during, moved, returned = (read_sample(folder, name) for name in ("before", "multitouch", "moved", "return"))
+    before, during, moved, pre_home, returned = (read_sample(folder, name) for name in ("before", "multitouch", "moved", "pre-home", "return"))
     distance = math.hypot(moved["position"][0] - before["position"][0], moved["position"][2] - before["position"][2])
     yaw_delta = abs(math.remainder(moved["yaw"] - before["yaw"], math.tau))
-    resume_drift = math.dist(moved["position"], returned["position"])
+    resume_drift = math.dist(pre_home["position"], returned["position"])
     jumps_before, jumps_after = before.get("jump_count"), moved.get("jump_count")
     max_touches = moved.get("max_touch_count")
     pacing_samples = {name: sample.get("android_frame_pacing") for name, sample in
-                      zip(("startup-first", "before", "multitouch", "moved", "return"),
-                          (started, before, during, moved, returned))}
+                      zip(("startup-first", "before", "multitouch", "moved", "pre-home", "return"),
+                          (started, before, during, moved, pre_home, returned))}
     pacing_override_verified = all(value is False for value in pacing_samples.values())
     checks = {
         "cold_start_runs_new_physics_frames": before["physics_frames"] > started["physics_frames"],
@@ -87,9 +93,10 @@ def verify(folder):
         "third_touch_triggers_actual_jump": type(jumps_before) is int and type(jumps_after) is int and jumps_before >= 0 and jumps_after > jumps_before,
         "three_simultaneous_touch_owners_recorded": type(max_touches) is int and max_touches >= 3,
         "touch_release_clears_owners": pointer(moved, "move") == -1 and pointer(moved, "look") == -1,
+        "pre_home_baseline_is_grounded_and_released": grounded_and_released(pre_home) and pre_home["physics_frames"] > moved["physics_frames"],
         "resume_preserves_position": resume_drift < 0.5,
         "resume_clears_stuck_input": pointer(returned, "move") == -1 and pointer(returned, "look") == -1,
-        "resume_runs_new_physics_frames": returned.get("physics_frames", 0) > moved.get("physics_frames", 0),
+        "resume_runs_new_physics_frames": returned["physics_frames"] > pre_home["physics_frames"],
     }
     report = {
         "platform": "Android x86_64 emulator with SwiftShader",
@@ -106,6 +113,10 @@ def verify(folder):
         "max_simultaneous_touch_owners": max_touches,
         "horizontal_displacement_m": distance,
         "yaw_change_radians": yaw_delta,
+        "lifecycle_baseline": "pre-home.json: fresh grounded sample with both touch owners released",
+        "pre_home_position": pre_home["position"],
+        "returned_position": returned["position"],
+        "resume_physics_frames": [pre_home["physics_frames"], returned["physics_frames"]],
         "resume_position_drift_m": resume_drift,
         "checks": checks,
         "passed": all(checks.values()) and pacing_override_verified,
@@ -131,13 +142,15 @@ def main():
     parser.add_argument("--timeout", type=float, default=10)
     parser.add_argument("--after", type=Path)
     parser.add_argument("--two-pointers", action="store_true")
+    parser.add_argument("--grounded-released", action="store_true")
     args = parser.parse_args()
     if not args.wait_startup and not args.wait_sample:
         verify(args.path)
         return
     previous = parse_sample(args.after.read_text()) if args.after else None
     sample, first = wait_for_diagnostic(args.package, args.timeout, after=previous,
-                                       startup=args.wait_startup, two_pointers=args.two_pointers)
+                                       startup=args.wait_startup, two_pointers=args.two_pointers,
+                                       grounded_released=args.grounded_released)
     target = args.path / "before.json" if args.wait_startup else args.path
     if args.wait_startup:
         (args.path / "startup-first.json").write_text(json.dumps(first, indent=2) + "\n")

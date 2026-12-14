@@ -94,7 +94,8 @@ class AndroidInputEvidenceTests(unittest.TestCase):
             "before": {"position": [0, 0, 0], "yaw": 0, "physics_frames": 20, "jump_count": 0, "max_touch_count": 0},
             "multitouch": {"position": [0, 0, -0.8], "yaw": 0.2, "physics_frames": 100, "movement_finger": 0, "look_finger": 1 if two_pointers else -1},
             "moved": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 240, "jump_count": jumps, "max_touch_count": max_touches},
-            "return": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 360 if new_frames else 240},
+            "pre-home": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 300, "on_floor": True},
+            "return": {"position": [0, 0, -distance], "yaw": 0.4, "movement_finger": -1, "look_finger": -1, "physics_frames": 360 if new_frames else 300},
         }
         for name, entry in entries.items():
             entry['android_frame_pacing'] = frame_pacing
@@ -147,9 +148,50 @@ class AndroidInputEvidenceTests(unittest.TestCase):
             self.assertEqual(report["jump_count_before"], 0)
             self.assertEqual(report["jump_count_after"], 1)
             self.assertEqual(report["max_simultaneous_touch_owners"], 3)
-            self.assertEqual(len(report["checks"]), 10)
+            self.assertEqual(len(report["checks"]), 11)
             self.assertIs(report["android_frame_pacing"], False)
             self.assertTrue(report["emulator_frame_pacing_override_verified"])
+            self.assertEqual(len(report["frame_pacing_samples"]), 6)
+
+    def test_real_airborne_landing_before_home_passes_but_post_baseline_drift_fails(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            self.samples(folder)
+            folder = Path(folder)
+            observed = {
+                'moved': ([ -0.1117115840, 1.3896456957, 8.3882236481 ], 128, False),
+                'pre-home': ([ -0.1117115840, 0.8308514357, 8.3882236481 ], 192, True),
+                'return': ([ -0.1117115840, 0.8308514357, 8.3882236481 ], 224, True),
+            }
+            for name, (position, frames, on_floor) in observed.items():
+                path = folder / (name + '.json')
+                sample = json.loads(path.read_text())
+                sample.update(position=position, physics_frames=frames, on_floor=on_floor)
+                path.write_text(json.dumps(sample))
+            verify(folder)
+            report = json.loads((folder / 'android-input-report.json').read_text())
+            self.assertTrue(report['passed'])
+            self.assertEqual(report['resume_position_drift_m'], 0)
+            self.assertEqual(report['resume_physics_frames'], [192, 224])
+            returned = json.loads((folder / 'return.json').read_text())
+            returned['position'][0] += .6
+            (folder / 'return.json').write_text(json.dumps(returned))
+            with self.assertRaises(SystemExit):
+                verify(folder)
+            report = json.loads((folder / 'android-input-report.json').read_text())
+            self.assertFalse(report['checks']['resume_preserves_position'])
+
+    def test_airborne_or_held_pointer_lifecycle_baseline_is_rejected(self):
+        for changes in ({'on_floor': False}, {'movement_finger': 0}, {'physics_frames': 240}):
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+                self.samples(folder)
+                path = Path(folder) / 'pre-home.json'
+                sample = json.loads(path.read_text())
+                sample.update(changes)
+                path.write_text(json.dumps(sample))
+                with self.assertRaises(SystemExit):
+                    verify(Path(folder))
+                report = json.loads((Path(folder) / 'android-input-report.json').read_text())
+                self.assertFalse(report['checks']['pre_home_baseline_is_grounded_and_released'])
 
     def test_emulator_frame_pacing_override_must_be_observed(self):
         for frame_pacing in (True, None):
@@ -204,6 +246,16 @@ class AndroidStartupTests(unittest.TestCase):
         sample.pop('physics_frames')
         with self.assertRaisesRegex(ValueError, 'physics counter'):
             parse_sample(json.dumps(sample))
+
+    def test_pre_home_wait_requires_landing_release_and_fresh_physics(self):
+        clock, pause = self.clock()
+        samples = [dict(self.sample(10), on_floor=True), dict(self.sample(11), on_floor=False),
+                   dict(self.sample(12, 0, -1), on_floor=True), dict(self.sample(13), on_floor=True)]
+        responses = [subprocess.CompletedProcess(['adb'], 0, stdout=json.dumps(sample), stderr='') for sample in samples]
+        with mock.patch('tools.check_android_metrics.subprocess.run', side_effect=responses) as adb:
+            ready, _ = wait_for_diagnostic('test.package', 5, after=self.sample(10), grounded_released=True, clock=clock, pause=pause)
+        self.assertEqual(adb.call_count, 4)
+        self.assertEqual(ready['physics_frames'], 13)
 
 
 if __name__ == "__main__":
