@@ -25,7 +25,8 @@ telemetry() {
   # Debug-only, local application data; never includes an account or device ID.
   local args=("$out/$1.json" --wait-sample --timeout 15 --package "$pkg")
   [[ -z "${2:-}" ]] || args+=(--after "$out/$2.json")
-  [[ "$1" != multitouch ]] || args+=(--two-pointers)
+  # A fast diagnostic cadence must not acknowledge before real movement occurs.
+  [[ "$1" != multitouch ]] || args+=(--two-pointers --min-horizontal-progress 0.50)
   [[ "$1" != pre-home ]] || args+=(--grounded-released)
   python tools/check_android_metrics.py "${args[@]}"
 }

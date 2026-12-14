@@ -45,8 +45,13 @@ def grounded_and_released(sample):
 
 
 def wait_for_diagnostic(package, timeout, *, after=None, startup=False, two_pointers=False,
-                        grounded_released=False, clock=time.monotonic, pause=time.sleep):
+                        grounded_released=False, min_horizontal_progress=0.0,
+                        clock=time.monotonic, pause=time.sleep):
     """Poll actual adb bytes, not its exit status; stale/partial data cannot pass."""
+    if min_horizontal_progress < 0 or not math.isfinite(min_horizontal_progress):
+        raise ValueError("Minimum horizontal progress must be finite and nonnegative")
+    if min_horizontal_progress > 0 and after is None:
+        raise ValueError("Horizontal progress requires a previous diagnostic baseline")
     deadline = clock() + timeout
     baseline = after
     last_error = "no complete diagnostic received"
@@ -63,6 +68,10 @@ def wait_for_diagnostic(package, timeout, *, after=None, startup=False, two_poin
                 last_error = "physics counter has not advanced"
             elif two_pointers and not independent_pointers(sample):
                 last_error = "both independent touch owners have not been observed"
+            elif min_horizontal_progress > 0 and math.hypot(
+                    sample["position"][0] - after["position"][0],
+                    sample["position"][2] - after["position"][2]) < min_horizontal_progress:
+                last_error = f"player has not moved {min_horizontal_progress:g}m horizontally from the input baseline"
             elif grounded_released and not grounded_and_released(sample):
                 last_error = "player has not landed with both input owners released"
             else:
@@ -143,6 +152,7 @@ def main():
     parser.add_argument("--after", type=Path)
     parser.add_argument("--two-pointers", action="store_true")
     parser.add_argument("--grounded-released", action="store_true")
+    parser.add_argument("--min-horizontal-progress", type=float, default=0.0)
     args = parser.parse_args()
     if not args.wait_startup and not args.wait_sample:
         verify(args.path)
@@ -150,7 +160,8 @@ def main():
     previous = parse_sample(args.after.read_text()) if args.after else None
     sample, first = wait_for_diagnostic(args.package, args.timeout, after=previous,
                                        startup=args.wait_startup, two_pointers=args.two_pointers,
-                                       grounded_released=args.grounded_released)
+                                       grounded_released=args.grounded_released,
+                                       min_horizontal_progress=args.min_horizontal_progress)
     target = args.path / "before.json" if args.wait_startup else args.path
     if args.wait_startup:
         (args.path / "startup-first.json").write_text(json.dumps(first, indent=2) + "\n")

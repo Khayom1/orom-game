@@ -139,6 +139,7 @@ jobs:
           run_gate res://qa/interaction_test.gd OROM_INTERACTION_OK build/interaction.log
           run_gate res://qa/living_world_test.gd OROM_LIVING_WORLD_OK build/living-world.log
           run_gate res://tests/character_runtime.gd OROM_CHARACTER_OK build/character-runtime.log
+          run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi

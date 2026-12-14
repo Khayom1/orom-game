@@ -4,7 +4,7 @@
 
 Ҳадафи дастгоҳ: **Samsung Galaxy A35 5G, 8 GB RAM, 128 GB**. Бозӣ аз Godot ба APK-и native ARM64 содир мешавад. Дар вақти бозӣ интернет, ҳисоб, API-и пулакӣ, реклама, хариди дохилӣ ё WebView истифода намешавад.
 
-Ин шоха номзади муҳандисии **0.2.0** аст. Натиҷаи сохтани APK ва тамоми санҷишҳои Android барои commit-и охирин бояд аз [GitHub Actions](https://github.com/Khayom1/orom-game/actions) санҷида шавад. Ҳангоми навсозии ин ҳуҷҷат иҷрои нави CI ҳанӯз интизор аст. Ин README тасдиқи кори 30/60 FPS ё устувории дарозмуддат дар телефони воқеӣ нест. Раванди таҳия дар [PR #2](https://github.com/Khayom1/orom-game/pull/2) нигоҳ дошта мешавад.
+Ин шоха номзади муҳандисии **0.2.0** аст. Натиҷаи сохтани APK ва тамоми санҷишҳои Android барои commit-и охирин бояд аз [GitHub Actions](https://github.com/Khayom1/orom-game/actions) санҷида шавад. Ин README тасдиқи кори 30/60 FPS ё устувории дарозмуддат дар телефони воқеӣ нест. Раванди таҳия дар [PR #2](https://github.com/Khayom1/orom-game/pull/2) нигоҳ дошта мешавад.
 
 ## Чӣ татбиқ шудааст
 
@@ -59,7 +59,7 @@ Panorama манзараи дури аксбардоришуда аст; кӯҳҳ
 
 ## Ташхиси дастгоҳ ва махфият
 
-Дар танзимот «Нишондиҳандаҳои иҷро»-ро фаъол кунед. Ҳисоботи ихтиёрии `OROM-diagnostics.json` дар фазои хусусии барнома нигоҳ дошта мешавад. Он FPS, p95-и намунаҳои охирини давомнокии кадр, миқёси рендер, шумораи draw call/primitive, мавқеи **дохили бозӣ** ва ҳолати input-ро сабт мекунад.
+Дар танзимот «Нишондиҳандаҳои иҷро»-ро фаъол кунед. Ҳисоботи ихтиёрии `OROM-diagnostics.json` дар фазои хусусии барнома нигоҳ дошта мешавад. Он FPS, p95-и фосилаи воқеии байни то 300 кадри охирини main loop, шумораи намунаҳо, миқёси рендер, шумораи draw call/primitive, мавқеи **дохили бозӣ** ва ҳолати input-ро сабт мекунад. Манбаи вақт `Time.get_ticks_usec()` аст (`frame_timing_source=monotonic_process_interval`); қадами симулятсия барои ин ченак истифода намешавад. Ҳангоми баромадан ба пасзамина ва бозгашт равзанаи ченкунӣ аз нав оғоз мешавад, то вақти дар пасзамина будан ба p95 дохил нашавад. Ин фосилаи main loop аст, на вақти GPU ё вақти пешниҳоди кадр ба экран.
 
 `engine_memory_mib` хотираи ҳисобкардаи Godot аст; он RAM/PSS-и умумии процесси Android нест. `video_memory_mib` низ нишондиҳандаи муҳаррик буда, дар ҳамаи backend-ҳо пурра нест. **Вақти воқеии GPU дастрас нест** (`gpu_time_available=false`). Ҳисобот худ аз худ тасдиқи performance-и телефони воқеиро намедиҳад.
 
@@ -94,6 +94,7 @@ godot --headless --path . --script res://qa/movement_test.gd
 godot --headless --path . --script res://qa/interaction_test.gd
 godot --headless --path . --script res://qa/living_world_test.gd
 godot --headless --path . --script res://tests/character_runtime.gd
+godot --headless --path . --script res://qa/frame_timing_test.gd
 godot --headless --path . -- --smoke-test
 godot --path .
 ```
@@ -106,6 +107,7 @@ Import-ҳои Godot-ро барои як `.godot` cache ҳамзамон иҷр�
 | `qa/interaction_test.gd` | Маҳдудияти масофа/монеа, тасдиқи гирифтан, баргардондани физика, камера ва ҷаҳиш/ғарқшавии санг. |
 | `qa/living_world_test.gd` | Қарорҳои гуногуни NPC, дарки бо монеа маҳдуд, роҳёбӣ, хотираи зарба, реаксияи гуногуни парандаҳо ва муколамаи тоҷикӣ. |
 | `tests/character_runtime.gd` | Skeleton/skin/animation ва кори API-и персонаж дар муҳаррики воқеӣ. |
+| `qa/frame_timing_test.gd` | Соати воқеӣ, нигоҳ доштани таъхири санҷишии 850 мс ва хориҷ шудани вақти пасзамина аз ченаки p95. Ин санҷиши дурустии ҳисобкунак аст, на benchmark-и дастгоҳ. |
 | `--smoke-test` / `--visual-test` | Саҳнаи ҷамъшуда ва screenshot-ҳои рендери бозӣ. Санҷиши автоматии тасвир танҳо холӣ/вайрон набудани онро месанҷад; бознигарии инсонӣ ҳам лозим аст. |
 | Android emulator | Cold start, MotionEvent-ҳои Android, тағйири координата ва камера бо multi-touch, pause/resume, screenshot, logcat ва видео ҳангоми дастрас будан. Эмулятор x86_64 аст; APK-и таҳвилшаванда ARM64 мемонад. |
 

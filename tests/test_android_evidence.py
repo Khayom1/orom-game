@@ -257,6 +257,20 @@ class AndroidStartupTests(unittest.TestCase):
         self.assertEqual(adb.call_count, 4)
         self.assertEqual(ready['physics_frames'], 13)
 
+    def test_multitouch_ack_waits_for_observed_horizontal_progress(self):
+        clock, pause = self.clock()
+        baseline = self.sample(10)
+        baseline['position'] = [10, 0.8, 8]
+        samples = [dict(self.sample(11, 0, 1), position=[10.1, 1.6, 8]),
+                   dict(self.sample(12, 0, 1), position=[10.3, 0.8, 8.3]),
+                   dict(self.sample(13, 0, 1), position=[10.3, 0.8, 8.4])]
+        responses = [subprocess.CompletedProcess(['adb'], 0, stdout=json.dumps(sample), stderr='') for sample in samples]
+        with mock.patch('tools.check_android_metrics.subprocess.run', side_effect=responses) as adb:
+            ready, _ = wait_for_diagnostic('test.package', 5, after=baseline, two_pointers=True,
+                                           min_horizontal_progress=.5, clock=clock, pause=pause)
+        self.assertEqual(adb.call_count, 3)
+        self.assertEqual(ready['physics_frames'], 13)
+
 
 if __name__ == "__main__":
     unittest.main()

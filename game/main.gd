@@ -47,6 +47,8 @@ var subtitle: Label
 var subtitle_clock := 0.0
 var diagnostic_label: Label
 var frame_samples: Array[float] = []
+var frame_sample_time_usec: int = 0
+var frame_sampling_active := true
 var settings := {"quality":1,"fps":0,"adaptive":true,"sensitivity":1.0,"touch_scale":1.0,"left_handed":false,"invert_y":false,"subtitles":true,"nature_volume":0.8,"effects_volume":0.75,"voice_volume":0.8,"music_volume":0.20,"diagnostics":false}
 
 func _ready() -> void:
@@ -402,6 +404,7 @@ func _add_ripple(at:Vector2,power:float) -> void:
 
 func _process(delta:float) -> void:
 	if not initialized: return
+	var wall_interval:=_record_frame_interval()
 	clock_seconds=fmod(clock_seconds+delta,36000.0)
 	water_material.set_shader_parameter("clock_seconds",clock_seconds)
 	water_material.set_shader_parameter("breeze",life.wind+0.3)
@@ -415,9 +418,7 @@ func _process(delta:float) -> void:
 		if save_clock<0: _save_settings()
 	subtitle_clock=maxf(0.0,subtitle_clock-delta)
 	subtitle.visible=bool(settings.subtitles) and subtitle_clock>0.0 and not settings_panel.visible
-	frame_samples.append(delta*1000.0)
-	if frame_samples.size()>300: frame_samples.pop_front()
-	diagnostics_clock+=delta
+	diagnostics_clock+=wall_interval
 	if diagnostics_clock>=0.5:
 		diagnostics_clock=0.0
 		if android_test and not _write_diagnostics("user://diagnostics.json"):
@@ -426,16 +427,36 @@ func _process(delta:float) -> void:
 		if bool(settings.diagnostics):
 			var info:=diagnostics()
 			diagnostic_label.text="%d FPS · кадр p95 %.1f мс\nХотираи муҳаррик %.1f МиБ · %d фармони расмкашӣ"%[info.fps,info.frame_p95_ms,info.engine_memory_mib,info.draw_calls]
-	sample_clock+=delta
+	sample_clock+=wall_interval
 	if sample_clock>=5.0:
 		sample_clock=0.0
 		_adapt_quality()
+
+func _record_frame_interval() -> float:
+	# Godot may cap simulation delta after slow physics catch-up. Measure actual
+	# foreground intervals instead; this is not GPU time or presentation timing.
+	if not frame_sampling_active: return 0.0
+	var now_usec:=Time.get_ticks_usec()
+	var elapsed:=0.0
+	if frame_sample_time_usec>0:
+		elapsed=float(now_usec-frame_sample_time_usec)/1000000.0
+		frame_samples.append(elapsed*1000.0)
+		if frame_samples.size()>300: frame_samples.pop_front()
+	frame_sample_time_usec=now_usec
+	return elapsed
+
+func _reset_frame_sampling(active:bool) -> void:
+	frame_sampling_active=active
+	frame_sample_time_usec=0
+	frame_samples.clear()
+	diagnostics_clock=0.0
+	sample_clock=0.0
 
 func diagnostics() -> Dictionary:
 	var sorted:=frame_samples.duplicate()
 	sorted.sort()
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
-	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
+	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
 
 func _write_diagnostics(path:String) -> bool:
 	# Readers must see one complete frame, never a truncated file between writes.
@@ -513,8 +534,11 @@ func _save_settings() -> void:
 func _notification(what:int) -> void:
 	if not initialized: return
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		_reset_frame_sampling(false)
 		player.reset_motion()
 		_save_settings()
+	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
+		_reset_frame_sampling(true)
 	elif what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
 		_toggle_settings()
 
