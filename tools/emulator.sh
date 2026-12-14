@@ -7,8 +7,9 @@ sdk=${ANDROID_HOME:?Set ANDROID_HOME}
 export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PATH"
 out="$PWD/build/guest"
 mkdir -p "$out"
-image='system-images;android-31;google_apis;x86_64'
-sdkmanager --install emulator "$image" >/dev/null
+image='system-images;android-30;google_apis;x86_64'
+sdkmanager --version
+sdkmanager --install "emulator" "$image" 2>&1 | tr "\r" "\n" | tee "$out/install.log" | tail -30
 echo no | avdmanager create avd --force --name oromtest --package "$image" --device pixel_4
 emulator -avd oromtest -no-window -no-boot-anim -no-snapshot -no-audio -gpu swiftshader_indirect \
   -camera-back none -camera-front none -memory 4096 -cores 2 >"$out/boot.log" 2>&1 &
