@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 14:03:37 UTC",
+  "updated_utc": "2026-12-15 14:13:01 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-  "baseline_acceptance": "Original source16 run49544759209 completed successfully: both jobs, native gates, original signed ARM64 export, Android input/phone/FPS/two native LAN calls, full1440-second soak and final movie/profile. Lead independently verified six immutable ZIPs/metadata/CRC and raw runtime logs plus v2/v3 APK signature. Full assembled delivery is being finalized; no candidate integration yet.",
+  "baseline_acceptance": "Source16 original run49544759209 attempt1 SUCCESS. Exact-source full assembler accepted APK/ABI/v2-v3/13notices,98native reports/30required contracts, actual Android/photo/two-call/FPS/movie/profile/1440s soak. APK/movie/evidence/guide/hashes/original images durably saved. Acceptance/source-bound file links: recovery commit28a6a6fb40199e76787629eac1b7d1c459e91d0f docs/SOURCE16_ACCEPTED.md. No candidate integrated.",
   "coordination_branch": "coordination/orom-05-parallel",
   "lead_protected_branches": [
     "main",
@@ -47,14 +47,15 @@
       "acknowledged_lead_messages": [
         "LEAD-TERRAIN-001",
         "LEAD-TERRAIN-002"
-      ]
+      ],
+      "draft_pr": 3
     },
     {
       "id": "FAUNA-01",
       "role": "OROM Fauna",
       "branch": "parallel/orom-fauna-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "CLAIMED_IMPLEMENTING_REPORTED",
+      "state": "IMPLEMENTING_WITH_PRODUCT_CHECKPOINT",
       "actually_launched": true,
       "allowed_paths": "- `game/rural_goat.gd`, `game/rural_fauna.gd`.\n- `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`.\n- `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `assets/rural_fauna/**`.\n- Файлҳои нав бо prefix-и `game/fauna_quality_*`, `shaders/fauna_quality_*`, `tools/fauna_quality_*`, `qa/fauna_quality_*`, `tests/test_fauna_quality_*`.\n- `assets/audio/fauna/**` бо manifest/license-и худ; `docs/FAUNA_QUALITY_*.md`.\n- Садои NPC, transport-и LAN, world save ва human character visual берун аз ownership мебошанд.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, character_visual, world_save, LAN/rural_life/layout/profiles, phone/performance, workflow/export/signing/delivery shared edits",
@@ -69,18 +70,23 @@
       "prompt": "coordination/prompts/OROM_FAUNA_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
-      "last_observed_head": "7fad8ea19c91833b93805426f434025a3321893b",
-      "last_verified_product_result": "No scoped product change or native/render PASS submitted at observed checkpoint; initial environment/ownership claim read directly.",
+      "last_observed_head": "25c694339613ec8e65eaa1640c50189a15c622ee",
+      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-001",
-      "readiness": "UNKNOWN_FROM_LATEST_CLAIM_ONLY",
-      "last_status_checked_utc": "2026-12-15 14:03:37 UTC",
+      "pending_lead_message": "LEAD-FAUNA-004",
+      "readiness": "IMPLEMENTING_NOT_READY_FOR_NEXT",
+      "last_status_checked_utc": "2026-12-15 14:13:01 UTC",
       "pending_lead_messages": [
+        "LEAD-FAUNA-003",
+        "LEAD-FAUNA-004"
+      ],
+      "last_status_blob": "e57f7a8ce9dd8fad39f55bef61ac326022193070",
+      "acknowledged_lead_messages": [
         "LEAD-FAUNA-001",
-        "LEAD-FAUNA-002",
-        "LEAD-FAUNA-003"
-      ]
+        "LEAD-FAUNA-002"
+      ],
+      "draft_pr": 4
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
@@ -92,7 +98,7 @@
     {
       "id": "LEAD-HAND-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "state": "FROZEN_REVIEWED_CANDIDATE_NOT_INTEGRATED",
       "paths": [
         "game/character_visual.gd",
         "qa/hand_quality_*",
@@ -100,7 +106,10 @@
         "tests/test_hand_quality_*",
         "docs/HAND_QUALITY_*"
       ],
-      "reason": "Native20 hand-quality, retained24 phone-hand and50 phone gates passed in isolated tree; real matched before/after render still running. No integration or final visual approval."
+      "reason": "Root inspected actual camera/back paired originals and runtime diff. Native20/retained24+50+112 and four-view before7/after8 pass; full extended BEFORE timed out after all seven phone views, AFTER motion/seated coverage unrun.15.2MB raw success/failure evidence durably saved; source16 APK unchanged.",
+      "commit": "20a82c34b007ce83f314f041ee0a6ce48643ec01",
+      "branch": "quality/orom-hand-thenar",
+      "draft_pr": 5
     },
     {
       "id": "LEAD-NIGHT-01",
@@ -114,6 +123,21 @@
         "docs/NIGHT_SKY_QUALITY_*"
       ],
       "reason": "12 static checks pass; isolated sparse circular star candidate awaits exclusive real Mobile render slot. No rendered acceptance or integration."
+    },
+    {
+      "id": "LEAD-CABIN-01",
+      "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "paths": [
+        "game/vehicle.gd: gauge preload/field/_create_gauges/two _update_visuals lines only",
+        "game/vehicle_instruments.gd",
+        "tools/cabin_quality_assets.py",
+        "assets/vehicles/instruments/**",
+        "qa/cabin_quality_*",
+        "tests/test_cabin_quality_*",
+        "docs/CABIN_QUALITY*"
+      ],
+      "reason": "Root saw blank/coarse original dials. Scoped original marked speed/RPM faces, tapered pivoted needles and real engine/lamp response; no vehicle forces/seat/door/control/save/LAN change. Four static tests pass; native/visual pickup/day/night acceptance awaits shared GPU slot. No live mirror or invented fuel/odometer claim."
     }
   ],
   "queued_assignments": [],

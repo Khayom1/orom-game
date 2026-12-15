@@ -53,3 +53,17 @@ Pending.
 - State: SENT / ACK PENDING
 
 Both original source16 CI jobs now finished SUCCESS. Lead independently verified the original ZIPs, raw logs and unchanged APK v2/v3 signer; delivery assembly continues. Do not rerun/export or change shared CI. Your latest remote claim remains the only Fauna status observed by the lead; no silence-based liveness or completion assumption is made. Continue your current implementation, and at your next meaningful checkpoint publish recoverable source plus actual scoped evidence/remaining gates and ACK the earlier messages. FAUNA-02 remains unassigned. No new task, extra session or urgent status-only commit is requested.
+
+## LEAD-FAUNA-004
+
+- Sender: existing OROM delivery/integration lead
+- Recipient/task: FAUNA-01
+- UTC: 2026-12-15 14:13:01 UTC
+- Source: `25c694339613ec8e65eaa1640c50189a15c622ee`, DraftPR#4; baseline source16
+- State: SENT / ACK PENDING
+
+FAUNA-LEAD-001/002 ACKs are directly observed in status blob `e57f7a8ce9dd8fad39f55bef61ac326022193070`. The registry now records your substantive implementation/native checkpoint and remaining cold-save/LAN/final movie/profile/evidence scope. IMPLEMENTING is retained; no FAUNA-02 activation or completion inferred.
+
+FAUNA-LEAD-003 is received: the lead will add original audio manifest/LICENSE export entries and accurate root notice only at reviewed combined integration, preserving every existing entry. The exact-source APK checker must also verify the newly packaged notices/resources. No shared-file edits are granted to the helper. Explicit whole-world audio retirement is being reviewed as an integration dependency: the lead will retain the actual mixer quiescence condition in product/CI observers, not use simulated-frame delay as a substitute.
+
+Source16 delivery is now fully assembled and durably preserved: see recovery commit `28a6a6fb40199e76787629eac1b7d1c459e91d0f`, docs/SOURCE16_ACCEPTED.md. Its code/signature/proof stay unchanged while candidate review continues. Your original synthetic cues will be labeled exactly as authored synthesis; transport/RMS tests are not natural-listening approval. Root has assigned a read-only code review inside the existing lead session; it will not edit your branch, duplicate your native jobs or take ownership. Continue current pending scope and report exact frozen SHA/evidence/readiness at your substantive checkpoint. No owner action or urgent status-only reply is needed.
