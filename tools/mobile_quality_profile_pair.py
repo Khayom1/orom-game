@@ -17,7 +17,7 @@ import time
 
 SOURCE16 = "1cefb799ad4b6519b02ead0aded31d546c5cdf31"
 CAPSULE = "b351629552a24459efcce7f8f8c5fee30aa2dad7"
-OBSERVER = "609096315a12f36700b4a2782319eacace3e09a8"
+OBSERVER = "54513b04ab2e93916d91df67e1c8e4b888dc5c68"
 OBSERVER_FILES = (
     "qa/mobile_quality_profile.gd", "qa/mobile_quality_profile_turns.gd",
     "tools/mobile_quality_profile.py", "tools/mobile_quality_profile_turns.py",

@@ -5,7 +5,9 @@
 - baseline: exact `1cefb799ad4b6519b02ead0aded31d546c5cdf31`;
 - candidate: exact `b351629552a24459efcce7f8f8c5fee30aa2dad7`;
 - шаш файли instrumentation: bytes-и exact commit
-  `609096315a12f36700b4a2782319eacace3e09a8`, дар ҳарду якхела.
+  `54513b04ab2e93916d91df67e1c8e4b888dc5c68`, дар ҳарду якхела.
+  Ин revision танҳо snapshot-ҳои live/teardown-и schema-v2-ро ҷудо мекунад;
+  қадамҳои measurement ва ҳамаи муҳлатҳои observer-и609 бетағйиранд.
 
 Controller runner-и source16-only-ро overwrite ё constant-и онро monkeypatch
 намекунад. Validator/inventory-и нашршударо мехонад ва **ҳамон observer-и Godot**
@@ -66,5 +68,9 @@ isolation то далели мустақил тасдиқшуда эълон н�
 
 26 санҷиши Python воқеан PASS: source/controller-и нодуруст, observer-и
 тағйирёфта, фарқи viewport/scale/weather/physics/backend ва ҷуфти нопурра рад
-мешаванд. Ҳолат: controller омода аст; иҷрои Mobile-и ин ҷуфти нав ҳанӯз оғоз
-нашудааст. Ин санҷишҳо натиҷаи иҷроиши худи бозӣ нестанд.
+мешаванд. Revision-и аввал бо observer609 source16-ро дар gate-и90с рад кард.
+Candidate-и standalone чор block гирифт, вале metadata-и audio shutdown
+дар validator рад шуд; ин таърих дар PERFORMANCE_LR022_16.md нигоҳ дошта
+шудааст. Controller-и ҳозира observer-и ислоҳшудаи schema-v2-ро pin мекунад;
+он ҳанӯз дар муҳаррик иҷро нашудааст.34 санҷиши observer ва26 санҷиши pair
+воқеан PASS мебошанд; онҳо натиҷаи Mobile-и ҳанӯз иҷронашуда нестанд.
