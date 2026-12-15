@@ -44,8 +44,8 @@
     },
     {
       "file": "game/world_stream.gd",
-      "bytes": 37538,
-      "sha256": "d882bd3c2e158d16748e3170f02b32b1e341f319f011716b19cb225319ffdbc6"
+      "bytes": 38566,
+      "sha256": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b"
     },
     {
       "file": "game/settlement.gd",
