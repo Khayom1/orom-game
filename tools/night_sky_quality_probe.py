@@ -34,6 +34,39 @@ NEW_STAR = '''        color += night_star_light(ray, star_pixel_angle)
 '''
 
 
+# Exact, separately reviewed weather-only follow-up to c670. This is a narrow
+# compatibility adapter for existing night regression guards, not optical
+# approval and never permission to rewrite their immutable source fixtures.
+WEATHER_INCLUDE_SHA256 = '50fea1d714e28db26fbfda02896e3aa24ad3e105a55fd49280bf1cdaafabd422'
+WEATHER_NORMALIZED_C670_SHA256 = '28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c'
+WEATHER_UNIFORM_BLOCK = """// Already linear: RGB matches Environment fog scattering; A is weather-only
+// exponential opacity at the authored horizon. Zero preserves every clear ray.
+uniform vec4 weather_haze = vec4(0.0);
+"""
+WEATHER_OLD_RETURN = '    return mix(color, horizon * 0.8, mist * (1.0 - smoothstep(0.0, 0.63, y)));'
+WEATHER_NEW_RETURN = '    return mix(color, weather_haze.rgb, weather_haze.a);'
+
+
+def normalize_authorized_weather(source):
+    """Reverse only the exact authorized weather patch for night comparisons.
+
+    Raw-source derivative/caller checks and independent weather optical/clear
+    image gates remain required. All unrelated bytes must reconstruct c670.
+    """
+    if 'weather_haze' not in source:
+        return source
+    if (hashlib.sha256(source.encode('utf-8')).hexdigest() != WEATHER_INCLUDE_SHA256
+            or source.count(WEATHER_UNIFORM_BLOCK) != 1
+            or source.count(WEATHER_NEW_RETURN) != 1
+            or source.count('weather_haze') != 3
+            or WEATHER_OLD_RETURN in source):
+        raise ValueError('Weather compatibility requires the exact authorized uniform/final-mix patch')
+    normalized = source.replace(WEATHER_UNIFORM_BLOCK, '', 1).replace(WEATHER_NEW_RETURN, WEATHER_OLD_RETURN, 1)
+    if hashlib.sha256(normalized.encode('utf-8')).hexdigest() != WEATHER_NORMALIZED_C670_SHA256:
+        raise ValueError('Weather normalization changed an unrelated c670 byte')
+    return normalized
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -67,10 +100,16 @@ def panorama_contract(source):
 def source_checks(root=ROOT):
     old_path = root / 'qa/night_sky_quality_before.gdshaderinc'
     new_path = root / 'shaders/lake_sky.gdshaderinc'
-    old, new = old_path.read_text(), new_path.read_text()
+    old, raw_new = old_path.read_text(), new_path.read_text()
+    new = raw_new
     checks = []
     def check(name, result):
         checks.append({'test': name, 'passed': bool(result)})
+    try:
+        new = normalize_authorized_weather(raw_new)
+        check('weather compatibility is absent or exact authorized c670 normalization', True)
+    except ValueError:
+        check('weather compatibility is absent or exact authorized c670 normalization', False)
     check('before include is exact source16', digest(old_path) == BASELINE_SHADER_SHA256)
     for name, expected in UNCHANGED.items():
         if name == 'shaders/panorama.gdshader':
@@ -80,11 +119,11 @@ def source_checks(root=ROOT):
     for name in ('panorama_uv', 'landscape_light', 'lake_horizon', 'ridge_uv', 'ridge_reflection_lod', 'ridge_sample_lod', 'ridge_sample'):
         check('unchanged shared helper ' + name, body(old, name) == body(new, name))
     old_body, new_body = body(old, 'lit_sky_prepared'), body(new, 'lit_sky_filtered')
-    check('moon/cloud/terrain/fog/day calculations unchanged', old_body.count(OLD_STAR) == 1
+    check('original moon/cloud/terrain/day retained after exact weather-only normalization', old_body.count(OLD_STAR) == 1
           and new_body.count(NEW_STAR) == 1
           and old_body.replace(OLD_STAR, '') == new_body.replace(NEW_STAR, ''))
     for name in ('night_star_light', 'lit_sky_filtered', 'lit_sky_prepared'):
-        value = re.sub(r'//[^\n]*', '', body(new, name))
+        value = re.sub(r'//[^\n]*', '', body(raw_new, name))
         check(name + ' remains derivative-free and explicit-LOD',
               re.search(r'\b(?:dFdx|dFdy|fwidth|texture)\s*\(', value) is None)
     check('prepared signature and ordinary argument types and arity preserved',
@@ -92,12 +131,12 @@ def source_checks(root=ROOT):
           and re.findall(r'^vec3 lit_sky\([^\n]+\)', new, re.M) in (
               ['vec3 lit_sky(vec3 ray, vec3 texel, bool reflection)'],
               ['vec3 lit_sky(vec3 ray, vec3 screen_pixel, bool reflection)']))
-    ordinary = body(new, 'lit_sky')
+    ordinary = body(raw_new, 'lit_sky')
     check('pixel footprint is in the uniform nonreflection night branch',
           'if (!reflection && sky_state.x < 0.66)' in ordinary
           and ordinary.count('dFdx(ray)') == 1 and ordinary.count('dFdy(ray)') == 1
           and ordinary.index('dFdx(ray)') < ordinary.index('return lit_sky_filtered'))
-    star = body(new, 'night_star_light')
+    star = body(raw_new, 'night_star_light')
     check('one original grain lookup, no time or texture replacement',
           star.count('textureLod(') == 1 and 'TIME' not in star
           and 'textureLod(field, seed_uv, 0.0).b' in star)

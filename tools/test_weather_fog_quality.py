@@ -35,6 +35,10 @@ PAIR_IDS = {
     'village-clear-night', 'village-rain', 'shore-fog', 'shore-clear-day',
     'water-continuation-fog', 'water-continuation-clear',
 }
+CLEAR_PAIR_IDS = frozenset({
+    'village-clear-day', 'village-clear-dusk', 'village-clear-night',
+    'shore-clear-day', 'water-continuation-clear',
+})
 HELPER_CASES = {
     'helper-reference-clear': (False, 0.0, 0.0), 'helper-clear': (True, 0.0, 0.0),
     'helper-mist-0005': (True, .0005, 0.0), 'helper-mist-002': (True, .002, 0.0),
@@ -114,7 +118,10 @@ def inventory(root=ROOT, prepared=False):
     paths.update(root / name for name in ('project.godot', 'export_presets.cfg'))
     paths.update(path for path in (root / 'qa').glob('weather_fog_quality_*') if path.is_file())
     paths.update(path for path in (root / FIXTURES).rglob('*') if path.is_file())
-    paths.add(root / 'tools/test_weather_fog_quality.py')
+    paths.update(root / name for name in (
+        'tools/test_weather_fog_quality.py', 'tools/night_sky_quality_probe.py',
+        'tools/night_sky_quality_deband_probe.py', 'tests/test_weather_fog_quality.py',
+        'tests/test_night_weather_compatibility.py'))
     if prepared:
         paths.update(path for path in (root / 'assets').rglob('*') if path.is_file())
         paths.update(path for path in (root / '.godot/imported').glob('*') if path.is_file() and path.suffix != '.md5')
@@ -233,11 +240,47 @@ def verify_calibration(report, root, output):
             'scope': 'Independent arithmetic against original rendered PNG samples, not a re-read of the application weather_haze uniform. This validates the declared1200m optical approximation, not a surveyed mountain distance.'}
 
 
+def verify_clear_scene_pairs(report, root, output):
+    """Independently bind clear parity to known cases and original PNG bytes.
+
+    Native booleans/difference summaries cannot relabel a changed clear frame as
+    a weather case. Synthetic unit fixtures exercise rejection only; the actual
+    controller must supply source-bound Mobile photos at the declared size.
+    """
+    pairs = {row['stage']: row for row in report['image_pairs']}
+    require(len(pairs) == len(report['image_pairs']) and set(pairs) == PAIR_IDS,
+            'Incomplete/duplicate actual scene pairs for independent clear parity')
+    checks = []
+    for name, row in pairs.items():
+        clear = name in CLEAR_PAIR_IDS
+        require(row['clear_guard'] is clear, 'Native flag relabelled a declared clear/weather stage: ' + name)
+        climate = row['climate']
+        fog, rain = climate['fog'], climate['rain']
+        require(all(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 1 for v in (fog, rain)),
+                'Invalid actual clear/weather inputs: ' + name)
+        require((fog == 0 and rain == 0) is clear, 'Declared clear/weather input contradicted stage: ' + name)
+        if not clear:
+            continue
+        require(row['before']['image_size'] == [1280, 720] == row['after']['image_size'],
+                'Clear parity must use the original full-resolution Mobile frames: ' + name)
+        before = recorded_image(row['before'], root, output)
+        after = recorded_image(row['after'], root, output)
+        require(before.tobytes() == after.tobytes(), 'Independent clear original PNG parity failed: ' + name)
+        require(row['before']['optical'] == row['after']['optical'] == row['optical'],
+                'Clear camera/light/fog/exposure identity changed: ' + name)
+        checks.append({'test': name + ' independently preserves original full-resolution clear pixels and optical settings', 'passed': True,
+                       'before_sha256': row['before']['sha256'], 'after_sha256': row['after']['sha256']})
+    require(len(checks) == len(CLEAR_PAIR_IDS), 'Missing independent clear view')
+    return {'passed': True, 'checks': checks, 'clear_stages': sorted(CLEAR_PAIR_IDS),
+            'scope': 'Actual byte-preserved PNG comparison, independent of native summary flags. Artistic adverse-weather/water-seam inspection remains separate.'}
+
+
 def verify_render(report, root, output):
     require(report.get('passed') is True and report['checks'] and all(row.get('passed') is True for row in report['checks']), 'Native actual-scene checks failed')
     require(report.get('source_unchanged') is True and report['reference_commit'] == REFERENCE, 'Render source identity failed')
     require(report['renderer'] == 'mobile' and report['display_server'] != 'headless', 'Actual Mobile rendering absent')
     require(report['visual_review_required'] is True and report['visual_acceptance'] is None, 'Do not replace independent visual review with flags')
+    independent_clear = verify_clear_scene_pairs(report, root, output)
     pairs = {row['stage']: row for row in report['image_pairs']}
     require(len(pairs) == len(report['image_pairs']) and set(pairs) == PAIR_IDS, 'Incomplete actual scene pair set')
     for name, row in pairs.items():
@@ -251,7 +294,9 @@ def verify_render(report, root, output):
                 raw_changed = before.tobytes() != image.tobytes()
                 require(raw_changed is (not row['clear_guard']), 'Original PNGs contradict clear/weather comparison: ' + name)
         require(row['before']['draw_calls'] == row['after']['draw_calls'] and row['before']['primitives'] == row['after']['primitives'], 'Added scene geometry/draws')
-    return verify_calibration(report['calibration'], root, output)
+    result = verify_calibration(report['calibration'], root, output)
+    result['independent_clear_scene_parity'] = independent_clear
+    return result
 
 
 def run_process(command, log_path, timeout, env):

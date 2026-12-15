@@ -6,7 +6,7 @@ This isolated candidate is based on exact c670d0ac1ce588bbc58f3b82781f8aa2d5dd81
 Only game/atmosphere.gd and shaders/lake_sky.gdshaderinc change at runtime.
 The frozen Night02 and cabin worktrees remain untouched.
 
-Eight exact-reference/scope guards and 19 focused Python verifier tests pass.
+Eight exact-reference/scope guards and56 focused Python composition/verifier tests pass.
 **No native parser, shader compile, actual render, water-seam inspection,
 performance comparison, Android build or device result has been obtained for
 this candidate.** The Python tests use explicitly synthetic image fixtures to
@@ -98,8 +98,8 @@ progress and original images. Artistic acceptance stays null until review.
 
 ## Commands and preparation
 
-No engine may start before the lead grants an exclusive slot. The unchanged
-original six-view cabin replay remains ahead of this candidate in that queue.
+No engine may start before the lead grants an exclusive slot. The separately
+validated cabin and Night observations do not grant this candidate a slot.
 
 Static, no engine:
 
@@ -127,6 +127,45 @@ Borrow only verified unchanged raw/imported inputs from the frozen c670 donor.
 Keep shader cache and UID/editor metadata private; do not run an editor/importer
 against borrowed links. No prepared cache is part of this source checkpoint.
 There is no new external asset, license, API, permission, paid service or APK.
+
+## Narrow composition with the existing night regressions
+
+The original star and debanding guards retain their immutable source16 and97e6
+fixtures, all helper comparisons, derivative-safe reflection checks and the one
+legal panorama pixel-argument change. The weather follow-up is an explicit
+exception with no general uniform/function bypass.
+
+`normalize_authorized_weather` in tools/night_sky_quality_probe.py accepts the
+exact authorized weather include SHA-256
+50fea1d714e28db26fbfda02896e3aa24ad3e105a55fd49280bf1cdaafabd422.
+It reverses exactly one zero-default uniform block and one final return line,
+then requires the **entire** resulting include to match c670 SHA-256
+28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c.
+The deband guard calls the same function. All raw reflection/derivative/caller
+checks still inspect the actual shader. An unrelated byte, extra uniform,
+partial patch, changed default, duplicate return or changed moon/cloud/star
+helper fails; a future deliberate change needs a new explicitly reviewed hash.
+
+This normalization does not approve optics. The independent fog verifier also
+requires the five known clear day/dusk/night/shore/water-continuation stages,
+their actual zero fog/rain inputs, original full1280×720 PNG equality, and
+identical original optical/camera settings. A native summary flag cannot rename
+a changed clear frame into a weather case. Calibration and adverse-weather
+views remain separately required.
+
+Observed static validation after this composition: all56 focused Python tests
+passed (retained12 star +9 deband +10 strict composition +25 fog evidence tests),
+and the8 exact weather-source scope guards passed. One rejected unit-fixture
+attempt is preserved: its proposed mutation used an obsolete color literal and
+therefore changed no source; the fixture now alters the actual accepted star
+tint. These are **static and synthetic rejection checks**, not native shader
+compilation, actual clear-frame proof, device performance or accepted fog art.
+The two production weather files and all immutable reference files remain
+byte-identical to the c496 candidate during this compatibility follow-up.
+
+Reproduce the static composition checks without an engine:
+
+    python3 -m unittest tests.test_night_sky_quality_static tests.test_night_sky_quality_deband tests.test_night_weather_compatibility tests.test_weather_fog_quality -v
 
 ## Primary sources
 

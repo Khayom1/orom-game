@@ -45,22 +45,28 @@ def filmic_srgb_level(stored_level, exposure=1.04):
 def source_checks(root=ROOT):
     old_path = root / 'qa/night_sky_quality_stars_only.gdshaderinc'
     new_path = root / 'shaders/lake_sky.gdshaderinc'
-    old, new = old_path.read_text(), new_path.read_text()
+    old, raw_new = old_path.read_text(), new_path.read_text()
+    new = raw_new
     checks = [{'test': 'star-only before is exact accepted97e6 source',
                'passed': STAR.digest(old_path) == REFERENCE_SHA256}]
+    try:
+        new = STAR.normalize_authorized_weather(raw_new)
+        checks.append({'test': 'weather compatibility is absent or exact authorized c670 normalization', 'passed': True})
+    except ValueError:
+        checks.append({'test': 'weather compatibility is absent or exact authorized c670 normalization', 'passed': False})
     protected = re.findall(r'\b(?:float|vec[234]|void)\s+(\w+)\s*\([^)]*\)\s*\{', old)
     for name in protected:
         if name != 'lit_sky':
             checks.append({'test': 'unchanged accepted helper ' + name,
                            'passed': STAR.body(old, name) == STAR.body(new, name)})
-    checks.append({'test': 'uniform interfaces and original texture bytes unchanged',
+    checks.append({'test': 'original uniforms and texture bytes retained after exact weather-only normalization',
                    'passed': re.findall(r'^uniform[^\n]+', old, re.M) == re.findall(r'^uniform[^\n]+', new, re.M)
                    and all(STAR.panorama_contract((root / name).read_text()) if name == 'shaders/panorama.gdshader' else STAR.digest(root / name) == sha for name, sha in STAR.UNCHANGED.items())})
-    dither = re.sub(r'//[^\n]*', '', STAR.body(new, 'night_quantization_dither'))
+    dither = re.sub(r'//[^\n]*', '', STAR.body(raw_new, 'night_quantization_dither'))
     checks.append({'test': 'dither is static integer-only noise without texture or derivatives',
                    'passed': re.search(r'\b(?:TIME|texture|textureLod|dFdx|dFdy|fwidth|sin|cos)\b', dither) is None
                    and 'uvec2(floor(pixel))' in dither and '(2.0 / 1023.0)' in dither})
-    ordinary = STAR.body(new, 'lit_sky')
+    ordinary = STAR.body(raw_new, 'lit_sky')
     checks.append({'test': 'only nonreflection upper night sky is perturbed',
                    'passed': 'if (!reflection && sky_state.x < 0.18 && ray.y > 0.0)' in ordinary
                    and '(1.0 - smoothstep(0.0, 0.18, sky_state.x)) * (1.0 - land.a)' in ordinary
@@ -69,8 +75,8 @@ def source_checks(root=ROOT):
                    and 'vec3 lit_sky(vec3 ray, vec3 screen_pixel, bool reflection)' in new
                    and ordinary.rstrip().endswith('return lit_sky_filtered(ray, reflection, land, star_pixel_angle);')})
     checks.append({'test': 'prepared water call graph still excludes dither and derivatives',
-                   'passed': all('night_quantization_dither' not in STAR.body(new, name)
-                                 and re.search(r'\b(?:dFdx|dFdy|fwidth|texture)\s*\(', STAR.body(new, name)) is None
+                   'passed': all('night_quantization_dither' not in STAR.body(raw_new, name)
+                                 and re.search(r'\b(?:dFdx|dFdy|fwidth|texture)\s*\(', STAR.body(raw_new, name)) is None
                                  for name in ('night_star_light', 'lit_sky_filtered', 'lit_sky_prepared'))})
     return checks
 

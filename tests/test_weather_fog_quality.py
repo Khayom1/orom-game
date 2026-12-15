@@ -84,6 +84,68 @@ class WeatherFogEvidenceTests(unittest.TestCase):
             rows.append(self.png(row, actual))
         return {'complete': True, 'rows': rows}
 
+    def scene_pairs(self):
+        photos = {}
+        for variant in ('before', 'after'):
+            path = self.output / ('clear-scene-' + variant + '.png')
+            Image.new('RGB', (1280, 720), (91, 124, 155)).save(path)
+            photos[variant] = {'path': 'res://' + path.relative_to(self.root).as_posix(),
+                'sha256': FOG.sha(path), 'image_size': [1280, 720],
+                'optical': {'exposure': 1.04, 'camera': [1, 2, 3], 'fog_density': .00072}}
+        rows = []
+        for name in sorted(FOG.PAIR_IDS):
+            clear = name in FOG.CLEAR_PAIR_IDS
+            rows.append({'stage': name, 'clear_guard': clear,
+                'climate': {'fog': 0 if clear else .37, 'rain': 0},
+                'before': copy.deepcopy(photos['before']), 'after': copy.deepcopy(photos['after']),
+                'optical': copy.deepcopy(photos['before']['optical'])})
+        return {'image_pairs': rows}
+
+    def test_independent_declared_clear_views_use_original_full_resolution_pixels(self):
+        result = FOG.verify_clear_scene_pairs(self.scene_pairs(), self.root, self.output)
+        self.assertTrue(result['passed'])
+        self.assertEqual(len(result['checks']), 5)
+
+    def test_clear_frame_cannot_be_relabelled_as_weather_to_allow_pixel_changes(self):
+        report = self.scene_pairs()
+        row = next(row for row in report['image_pairs'] if row['stage'] == 'village-clear-night')
+        row['clear_guard'] = False
+        with self.assertRaisesRegex(ValueError, 'relabelled'):
+            FOG.verify_clear_scene_pairs(report, self.root, self.output)
+
+    def test_independent_clear_parity_rejects_one_changed_pixel_with_updated_hash(self):
+        report = self.scene_pairs()
+        row = next(row for row in report['image_pairs'] if row['stage'] == 'village-clear-day')
+        path = self.root / row['after']['path'][6:]
+        with Image.open(path) as source: image = source.copy()
+        image.putpixel((640, 360), (92, 124, 155)); image.save(path)
+        for pair in report['image_pairs']: pair['after']['sha256'] = FOG.sha(path)
+        with self.assertRaisesRegex(ValueError, 'Independent clear original PNG parity'):
+            FOG.verify_clear_scene_pairs(report, self.root, self.output)
+
+    def test_clear_input_cannot_use_a_different_actual_weather_sample(self):
+        report = self.scene_pairs()
+        row = next(row for row in report['image_pairs'] if row['stage'] == 'village-clear-dusk')
+        row['climate']['fog'] = .0001
+        with self.assertRaisesRegex(ValueError, 'input contradicted'):
+            FOG.verify_clear_scene_pairs(report, self.root, self.output)
+
+    def test_clear_original_optical_and_camera_settings_must_still_match(self):
+        report = self.scene_pairs()
+        row = next(row for row in report['image_pairs'] if row['stage'] == 'shore-clear-day')
+        row['after']['optical']['exposure'] = 1.03
+        with self.assertRaisesRegex(ValueError, 'identity changed'):
+            FOG.verify_clear_scene_pairs(report, self.root, self.output)
+
+    def test_missing_or_duplicate_clear_stage_is_rejected_independently(self):
+        report = self.scene_pairs()
+        report['image_pairs'].pop()
+        with self.assertRaisesRegex(ValueError, 'Incomplete/duplicate'):
+            FOG.verify_clear_scene_pairs(report, self.root, self.output)
+        report = self.scene_pairs(); report['image_pairs'].append(copy.deepcopy(report['image_pairs'][0]))
+        with self.assertRaisesRegex(ValueError, 'Incomplete/duplicate'):
+            FOG.verify_clear_scene_pairs(report, self.root, self.output)
+
     def test_current_source_budget_matches_exact_reference(self):
         self.assertEqual(len(FOG.source_checks()), 8)
 
