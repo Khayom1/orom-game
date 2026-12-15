@@ -22,6 +22,11 @@ const SKY_PARAMETERS := ["field", "ridges", "dir_to_sun", "sky_state", "drift", 
 const WATER_PARAMETERS := ["field", "ridges", "dir_to_sun", "sky_state", "drift", "mist",
 	"bed", "rain", "clock_seconds", "breeze", "impulse_0", "impulse_1", "impulse_2",
 	"impulse_3", "impulse_4", "impulse_5", "impulse_6", "impulse_7"]
+# Exact Godot4.6.3 declared-uniform layout, independently reconstructed from
+# pinned shader bytes by the Python verifier. This is not an allocation tolerance.
+# The new vec4 adds16B to sky; water also realigns rain/following impulse vec4s.
+const UNIFORM_BUFFER_BYTES := {"panorama_before": 48, "panorama_after": 64,
+	"water_before": 192, "water_after": 224, "exact_delta": 48}
 
 static func output_directory() -> String:
 	var attempt := "manual"

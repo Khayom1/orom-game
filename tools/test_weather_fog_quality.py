@@ -30,6 +30,9 @@ REFERENCES = {
     'shaders/panorama.gdshader': '340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c',
     'shaders/water.gdshader': '920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b',
 }
+WEATHER_INCLUDE_SHA = '50fea1d714e28db26fbfda02896e3aa24ad3e105a55fd49280bf1cdaafabd422'
+UNIFORM_BUFFER_BYTES = {'panorama_before': 48, 'panorama_after': 64,
+                        'water_before': 192, 'water_after': 224, 'exact_delta': 48}
 PAIR_IDS = {
     'village-fog', 'village-fog-turn', 'village-clear-day', 'village-clear-dusk',
     'village-clear-night', 'village-rain', 'shore-fog', 'shore-clear-day',
@@ -106,7 +109,85 @@ def source_checks(root=ROOT):
     for original in ('shaders/panorama.gdshader', 'shaders/water.gdshader'):
         require(sha(root / original) == REFERENCES[original], 'Original shader caller changed: ' + original)
         checks.append({'test': 'unchanged real caller ' + original, 'passed': True})
+    uniform_buffer_contract(root)
     return checks
+
+
+def uniform_layout(code):
+    """Godot4.6.3 compiler's scalar/vector alignment and final16B rounding.
+
+    Primary source: servers/rendering/shader_compiler.cpp lines623–674 and
+    ShaderLanguage::get_datatype_size. Samplers are separate texture bindings.
+    Reject unsupported declarations instead of estimating their allocation.
+    """
+    code = re.sub(r'/\*.*?\*/|//[^\n]*', '', code, flags=re.S)
+    declarations = re.findall(r'\buniform\s+(\w+)\s+(\w+)\b', code)
+    require(not re.search(r'\buniform\s+\w+\s+\w+\s*\[', code), 'Unmodelled uniform array')
+    sizes = {'float': (4, 4), 'vec2': (8, 8), 'vec3': (12, 16), 'vec4': (16, 16)}
+    offset, rows, samplers = 0, [], []
+    for kind, name in declarations:
+        if kind.startswith('sampler'):
+            samplers.append(name)
+            continue
+        require(kind in sizes, 'Unmodelled uniform type: ' + kind)
+        size, alignment = sizes[kind]
+        aligned = ((offset + alignment - 1) // alignment) * alignment
+        rows.append({'name': name, 'type': kind, 'offset_bytes': aligned,
+                     'size_bytes': size, 'alignment_bytes': alignment,
+                     'leading_padding_bytes': aligned - offset})
+        offset = aligned + size
+    return {'uniforms': rows, 'samplers_outside_ubo': samplers,
+            'unrounded_bytes': offset, 'ubo_bytes': ((offset + 15) // 16) * 16}
+
+
+def uniform_buffer_contract(root=ROOT):
+    pins = {'shaders/lake_sky.gdshaderinc': WEATHER_INCLUDE_SHA,
+            **{p: REFERENCES[p] for p in ('shaders/panorama.gdshader', 'shaders/water.gdshader')},
+            **{str(FIXTURES / Path(p).name): value for p, value in REFERENCES.items() if p.startswith('shaders/')}}
+    require(all(sha(root / p) == value for p, value in pins.items()), 'Pinned UBO shader source changed')
+    def expand(path, reference, stack=()):
+        require(path not in stack and len(stack) < 8, 'Recursive/unbounded shader include')
+        source = (root / path).read_text()
+        def include(match):
+            target = match.group(1)[6:]
+            require((root / target).resolve().is_relative_to(root.resolve()), 'Shader include escaped source root')
+            if reference and target == 'shaders/lake_sky.gdshaderinc':
+                target = str(FIXTURES / 'lake_sky.gdshaderinc')
+            return expand(target, reference, stack + (path,))
+        return re.sub(r'#include\s+"(res://[^"]+)"', include, source)
+    layouts = {}
+    common = [('vec3', 'dir_to_sun'), ('vec4', 'sky_state'), ('vec2', 'drift'), ('float', 'mist')]
+    water = [('float', 'rain')] + [('vec4', 'impulse_' + str(i)) for i in range(8)] + [('float', 'clock_seconds'), ('float', 'breeze')]
+    for kind in ('panorama', 'water'):
+        for variant in ('before', 'after'):
+            old = variant == 'before'
+            path = str(FIXTURES / (kind + '.gdshader')) if old else 'shaders/' + kind + '.gdshader'
+            layout = uniform_layout(expand(path, old))
+            expected = common + ([] if old else [('vec4', 'weather_haze')]) + (water if kind == 'water' else [])
+            require([(r['type'], r['name']) for r in layout['uniforms']] == expected, 'Changed UBO declaration order or unexpected uniform')
+            name = kind + '_' + variant
+            require(layout['ubo_bytes'] == UNIFORM_BUFFER_BYTES[name], 'Compiler-derived exact UBO size changed')
+            layouts[name] = layout
+    delta = layouts['panorama_after']['ubo_bytes'] - layouts['panorama_before']['ubo_bytes'] + layouts['water_after']['ubo_bytes'] - layouts['water_before']['ubo_bytes']
+    require(delta == UNIFORM_BUFFER_BYTES['exact_delta'], 'Wrong derived material allocation delta')
+    return {'source_sha256': pins, 'layouts': layouts, 'sizes': dict(UNIFORM_BUFFER_BYTES),
+            'scope': 'Exactly two material UBOs, not a generic buffer tolerance. Source hashes, uniform order and every offset are bound to the official4.6.3 alignment rules.'}
+
+
+def verify_resource_pair(row, contract):
+    require(row.get('uniform_buffer_bytes') == contract['sizes'], 'Native UBO layout declaration disagrees with pinned source')
+    first, second = row['before'], row['after']
+    for data in (first, second):
+        require(all(type(data.get(key)) in (int, float) and math.isfinite(data[key]) and data[key] >= 0 and int(data[key]) == data[key]
+                    for key in ('texture_bytes', 'buffer_bytes', 'draw_calls', 'primitives')), 'Invalid raw resource counters')
+    require(second['buffer_bytes'] - first['buffer_bytes'] == contract['sizes']['exact_delta'], 'Actual UBO delta is not exactly48 bytes')
+    require(first['texture_bytes'] == second['texture_bytes'], 'Texture allocation changed')
+    require(first['draw_calls'] == second['draw_calls'] and first['primitives'] == second['primitives'], 'Added scene geometry/draws')
+    ids = row.get('material_ids_before')
+    require(isinstance(ids, list) and len(ids) == 2 and all(type(v) in (int, float) and math.isfinite(v) and v > 0 and int(v) == v for v in ids)
+            and len(set(ids)) == 2 and ids == row.get('material_ids_after'), 'The two original material identities changed or are missing')
+    return {'stage': row['stage'], 'buffer_delta_bytes': second['buffer_bytes'] - first['buffer_bytes'], 'material_ids': ids,
+            'textures_draws_primitives_unchanged': True}
 
 
 def inventory(root=ROOT, prepared=False):
@@ -281,6 +362,8 @@ def verify_render(report, root, output):
     require(report['renderer'] == 'mobile' and report['display_server'] != 'headless', 'Actual Mobile rendering absent')
     require(report['visual_review_required'] is True and report['visual_acceptance'] is None, 'Do not replace independent visual review with flags')
     independent_clear = verify_clear_scene_pairs(report, root, output)
+    resource_contract = uniform_buffer_contract(root)
+    resource_pairs = []
     pairs = {row['stage']: row for row in report['image_pairs']}
     require(len(pairs) == len(report['image_pairs']) and set(pairs) == PAIR_IDS, 'Incomplete actual scene pair set')
     for name, row in pairs.items():
@@ -293,9 +376,10 @@ def verify_render(report, root, output):
             else:
                 raw_changed = before.tobytes() != image.tobytes()
                 require(raw_changed is (not row['clear_guard']), 'Original PNGs contradict clear/weather comparison: ' + name)
-        require(row['before']['draw_calls'] == row['after']['draw_calls'] and row['before']['primitives'] == row['after']['primitives'], 'Added scene geometry/draws')
+        resource_pairs.append(verify_resource_pair(row, resource_contract))
     result = verify_calibration(report['calibration'], root, output)
     result['independent_clear_scene_parity'] = independent_clear
+    result['exact_material_uniform_allocation'] = {'contract': resource_contract, 'pairs': resource_pairs}
     return result
 
 

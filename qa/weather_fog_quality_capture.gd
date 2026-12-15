@@ -200,21 +200,25 @@ func pair(label: String, hour: float, eye: Vector3, target: Vector3, clear_guard
 	apply_variant(true, state); await frames(3)
 	apply_variant(false, state)
 	var identity := state_identity()
+	var materials_before := [game.sky_material.get_instance_id(), game.water_material.get_instance_id()]
 	var before := await photo(label + "-before")
 	if before.is_empty() or not before.row.settling.ready: return false
 	apply_variant(true, state)
 	var after := await photo(label + "-after")
 	if after.is_empty() or not after.row.settling.ready: return false
+	var materials_after := [game.sky_material.get_instance_id(), game.water_material.get_instance_id()]
 	var delta := Proof.image_difference(before.image, after.image)
 	check(label + " preserves all geometry-fog light exposure and camera settings", identity == state_identity(), identity)
 	check(label + " adds no actual draws or primitives", before.row.draw_calls == after.row.draw_calls and before.row.primitives == after.row.primitives, {"before": before.row, "after": after.row})
-	check(label + " keeps texture and mesh-buffer allocation unchanged", before.row.texture_bytes == after.row.texture_bytes and before.row.buffer_bytes == after.row.buffer_bytes, {"before": before.row.texture_bytes, "after": after.row.texture_bytes, "buffer_before": before.row.buffer_bytes, "buffer_after": after.row.buffer_bytes})
+	check(label + " preserves textures and adds exactly the two pinned material UBO layouts", before.row.texture_bytes == after.row.texture_bytes and after.row.buffer_bytes - before.row.buffer_bytes == Proof.UNIFORM_BUFFER_BYTES.exact_delta and materials_before == materials_after and materials_before[0] != materials_before[1], {"before": before.row.texture_bytes, "after": after.row.texture_bytes, "buffer_before": before.row.buffer_bytes, "buffer_after": after.row.buffer_bytes, "uniform_buffer_bytes": Proof.UNIFORM_BUFFER_BYTES, "material_ids_before": materials_before, "material_ids_after": materials_after})
 	if clear_guard:
 		check(label + " is pixel-identical in clear weather", bool(delta.valid) and delta.maximum_channel_delta == 0, delta)
 	else:
 		check(label + " actually changes visible weather extinction", bool(delta.valid) and delta.changed_channels > 0, delta)
 	var row := {"stage": label, "hour": hour, "climate": state, "clear_guard": clear_guard,
-		"before": before.row, "after": after.row, "difference": delta, "optical": identity}
+		"before": before.row, "after": after.row, "difference": delta, "optical": identity,
+		"uniform_buffer_bytes": Proof.UNIFORM_BUFFER_BYTES, "material_ids_before": materials_before,
+		"material_ids_after": materials_after}
 	if water_witness:
 		row.water = actual_water_samples(before.image, after.image)
 		check(label + " observes actual unchanged lake surface rays", row.water.samples.size() > 100, row.water.bands)
@@ -256,8 +260,11 @@ func run() -> void:
 	if not await settle_world(Vector3(0, Shore.height(0, 7) + 0.05, 7), "shore"): await finish(); return
 	if not await pair("shore-fog", 14.65, Vector3(0, 2.1, 7), Vector3(0, 0.6, -35), false, true): await finish(); return
 	if not await pair("shore-clear-day", 9.0, Vector3(0, 2.1, 7), Vector3(0, 0.6, -35), true, true): await finish(); return
-	if not await pair("water-continuation-fog", 14.65, Vector3(0, 2.1, -15), Vector3(0, 1.8, -180), false, true): await finish(); return
-	if not await pair("water-continuation-clear", 9.0, Vector3(0, 2.1, -15), Vector3(0, 1.8, -180), true, true): await finish(); return
+	# Staged along-lake observer stays inside the real z=-24 world wall. The
+	# 4.5m height resolves both transition bands on the unchanged4px ray grid.
+	# Same actual raycast/mask, intervals and minimum count; no collider bypass.
+	if not await pair("water-continuation-fog", 14.65, Vector3(-112, 4.5, -16), Vector3(110, 0, -16), false, true): await finish(); return
+	if not await pair("water-continuation-clear", 9.0, Vector3(-112, 4.5, -16), Vector3(110, 0, -16), true, true): await finish(); return
 	var observer := Calibration.new()
 	calibration = await observer.run(self, game, apply_variant, check)
 	await finish()

@@ -34,6 +34,84 @@ class WeatherFogEvidenceTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / original, path)
         shutil.copytree(ROOT / FOG.FIXTURES, self.root / FOG.FIXTURES)
+        for name in ('shaders/shore.gdshaderinc', 'shaders/lake_motion.gdshaderinc'):
+            shutil.copyfile(ROOT / name, self.root / name)
+
+    def resource_pair(self):
+        return {'stage': 'synthetic-resource-acceptance-only',
+            'before': {'texture_bytes': 1000, 'buffer_bytes': 2000, 'draw_calls': 3, 'primitives': 90},
+            'after': {'texture_bytes': 1000, 'buffer_bytes': 2048, 'draw_calls': 3, 'primitives': 90},
+            'uniform_buffer_bytes': dict(FOG.UNIFORM_BUFFER_BYTES),
+            'material_ids_before': [17, 29], 'material_ids_after': [17, 29]}
+
+    def test_exact_source_uniform_layout_accounts_for_sky16_and_water32(self):
+        contract = FOG.uniform_buffer_contract()
+        self.assertEqual(contract['sizes'], {'panorama_before': 48, 'panorama_after': 64,
+            'water_before': 192, 'water_after': 224, 'exact_delta': 48})
+        water_before = {row['name']: row['offset_bytes'] for row in contract['layouts']['water_before']['uniforms']}
+        water_after = {row['name']: row['offset_bytes'] for row in contract['layouts']['water_after']['uniforms']}
+        self.assertEqual([water_before['rain'], water_before['impulse_0']], [44, 48])
+        self.assertEqual([water_after['weather_haze'], water_after['rain'], water_after['impulse_0']], [48, 64, 80])
+        self.assertEqual(FOG.verify_resource_pair(self.resource_pair(), contract)['buffer_delta_bytes'], 48)
+
+    def test_47_byte_delta_is_not_a_tolerated_approximation(self):
+        row = self.resource_pair(); row['after']['buffer_bytes'] = 2047
+        with self.assertRaisesRegex(ValueError, 'not exactly48'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_49_byte_delta_cannot_hide_additional_allocation(self):
+        row = self.resource_pair(); row['after']['buffer_bytes'] = 2049
+        with self.assertRaisesRegex(ValueError, 'not exactly48'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_extra_uniform_in_other_real_include_is_rejected(self):
+        self.sources()
+        path = self.root / 'shaders/shore.gdshaderinc'
+        path.write_text('uniform float unauthorized_allocation = 0.0;\n' + path.read_text())
+        with self.assertRaisesRegex(ValueError, 'declaration order or unexpected uniform'):
+            FOG.uniform_buffer_contract(self.root)
+
+    def test_reordered_pinned_shader_cannot_reinterpret_layout(self):
+        self.sources()
+        path = self.root / 'shaders/lake_sky.gdshaderinc'
+        text = path.read_text()
+        path.write_text(text.replace('uniform float mist = 0.0;', '').replace('uniform vec2 drift = vec2(0.0);', 'uniform float mist = 0.0;\nuniform vec2 drift = vec2(0.0);'))
+        with self.assertRaisesRegex(ValueError, 'Pinned UBO shader source changed'):
+            FOG.uniform_buffer_contract(self.root)
+
+    def test_texture_drift_is_not_paid_for_by_the_uniform_delta(self):
+        row = self.resource_pair(); row['after']['texture_bytes'] += 1
+        with self.assertRaisesRegex(ValueError, 'Texture allocation changed'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_draw_drift_is_rejected_with_correct_uniform_delta(self):
+        row = self.resource_pair(); row['after']['draw_calls'] += 1
+        with self.assertRaisesRegex(ValueError, 'geometry/draws'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_primitive_drift_is_rejected_with_correct_uniform_delta(self):
+        row = self.resource_pair(); row['after']['primitives'] += 1
+        with self.assertRaisesRegex(ValueError, 'geometry/draws'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_original_two_material_objects_must_survive_the_pair(self):
+        row = self.resource_pair(); row['material_ids_after'] = [17, 31]
+        with self.assertRaisesRegex(ValueError, 'identities changed'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+        row = self.resource_pair(); row['material_ids_before'] = row['material_ids_after'] = [17, 17]
+        with self.assertRaisesRegex(ValueError, 'identities changed'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_native_layout_cannot_self_declare_a_larger_budget(self):
+        row = self.resource_pair(); row['uniform_buffer_bytes']['exact_delta'] = 64
+        row['after']['buffer_bytes'] = 2064
+        with self.assertRaisesRegex(ValueError, 'layout declaration disagrees'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_unsupported_uniform_array_and_type_fail_closed(self):
+        for code in ('uniform vec4 values[4];', 'uniform mat4 unexpected;'):
+            with self.assertRaisesRegex(ValueError, 'Unmodelled'):
+                FOG.uniform_layout(code)
 
     def png(self, row, colors):
         image = Image.new('RGB', (512, 256), (0, 0, 0))

@@ -230,3 +230,84 @@ weather attempt independently fingerprints its resolved inputs again.
 
 A blanket fog_sky_affect=1 is deliberately not used: it would also obscure clear
 sky and would miss the manually rendered water reflection.
+
+## First actual native and Mobile attempts — rejected coverage retained
+
+The exact in-memory night composition completed 42 native checks on official
+Godot 4.6.3, exit 0 with unchanged source and inputs. The first weather attempt
+then failed before rendering because one QA local inferred its type through a
+Variant. An explicit `int` annotation was the sole correction; that failed log
+and source were retained. The corrected weather native gate passed 47 checks.
+
+The complete second Mobile attempt ran from 17:00:56.958438 to
+17:03:59.670130 UTC on 15 December 2026, producing all 20 original scene PNGs
+and all 14 calibration PNGs. It completed 119 of 131 native checks, then exited
+1. Ten failures were the old assumption that adding a material uniform could
+not change total buffer allocation; two were real deficiencies of the staged
+water coverage camera. Source, prepared inputs, engine and renderer identity
+remained unchanged. There were no Godot script/runtime errors or leaked
+resources. **This attempt remains rejected.** No saved result has been changed
+to a pass.
+
+A separate audit using the original, unchanged verifier against those original
+PNG bytes passed all 15 independent calibration assertions and all five clear
+full-resolution parity assertions. This is supplemental optical evidence, not
+replacement of the rejected native result or artistic acceptance. The observed
+village fog no longer leaves crisp distant mountains behind opaque near hills.
+The shore reflection changes consistently with that background. The existing
+water-to-eye `lake_horizon() * 0.79` tint still differs from the dense-fog target;
+the corrected observer must expose the real distance transition before a final
+water-seam judgment. No water shader or geometry is changed by this follow-up.
+
+### Exact uniform allocation, not a tolerance
+
+Godot 4.6.3's shader compiler aligns a `vec4` at 16 bytes and rounds each material
+UBO to 16 bytes. Samplers are separate bindings. The original sky declarations
+occupy 44 bytes rounded to 48; the weather `vec4` begins at offset 48, ending at
+64. Water's original `rain` scalar used offset 44, followed by eight `vec4`
+impulses at offset 48. After the new weather vector, `rain` begins at 64 and
+those impulses at 80. Its two final scalar clocks then round to 224 bytes.
+
+| Material | Reference UBO | Candidate UBO | Exact increase |
+|---|---:|---:|---:|
+| Panorama | 48 B | 64 B | 16 B |
+| Water | 192 B | 224 B | 32 B |
+| Both existing materials | 240 B | 288 B | 48 B |
+
+Every one of the ten actual pairs measured exactly that 48-byte increase, with
+unchanged texture bytes, draw calls and primitive counts. The revised QA binds
+the complete old/current shader hashes, declaration order and every reconstructed
+uniform offset to the official compiler rules. It requires exactly 48 bytes,
+the same two distinct material objects, and unchanged textures/draws/primitives.
+There is no allocation allowance for unrelated changes. New negative fixtures
+reject 47 and 49 bytes, extra/reordered uniforms, unsupported layouts, changed
+material identity, altered claimed budget, and texture/draw/primitive drift.
+
+Primary implementation sources:
+
+- https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/shader_compiler.cpp
+- https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/shader_language.cpp
+- https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/storage_rd/material_storage.cpp
+
+### Legal along-lake coverage camera
+
+The rejected continuation view looked south from z=-15 through the production
+world wall at z=-24. The unchanged physics witness correctly rejected rays
+crossing that wall, leaving no samples in the required 95–205 m transition.
+The replacement stages the observer at `(-112, 4.5, -16)`, looking at
+`(110, 0, -16)` along the lake. It retains the 65-degree FOV, original pixel
+grid, more-than-100 sample requirement, both transition intervals, far samples,
+and the same mask-1 collision raycast. The original shore camera remains intact.
+
+A source-only projection calculation, using the engine's perspective equations
+and exact legacy shore formula, predicts 2,171 conservatively retained rays:
+2,159 near, 7 at 95–150 m, 3 at 150–205 m, and 2 beyond 205 m. The two far rays
+reach 222.1346 m at x=110, z=-22.2871 and z=-9.71295, inside the physical world
+boundary. The disclosed 4.5 m observer height lets the unchanged four-pixel row
+grid resolve both narrow angular distance bands. This analytical check cannot
+replace a real collision query, actual rendered pixels or wave-depth inspection.
+The full original 131-check, ten-pair, fourteen-calibration replay is still
+required and has not yet been run for this correction.
+
+All 70 focused Python tests now pass. Neither production weather file, either
+actual shader caller, nor any immutable reference changed during this QA repair.
