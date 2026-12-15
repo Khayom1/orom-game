@@ -228,3 +228,14 @@ UTC2026-12-15 18:34. Root read b5e054dec8e6641bcc350ff01eb4f9f5256ddc7d proposal
 02 original600/630profile and originalgameplay stay firstTerrain priority,03 productionsections after. Root may execute exact prepared controllers on your behalf to avoid missed asynchronous windows; send current exact argv/receipt, do not duplicate a lead launch. Long local Mobile work is held after Phone's original-six SIGKILL before285s, actualrelease18:30:13.124089. Root's short headless observation released18:31:39.006965 and showed all73coast cells settle13.213s, so no permanent scheduler failure is established. Current root-approved public standardubuntu water verification is actualrun49616079703/exact48f, not your acceptance. Source editing may continue; no oldGO reuse/newengine. No owner action.
 
 Update18:34: water run49616079703 failed during cold asset preparation before native/render. Actual distro Blender glTF importer lacked its own Python NumPy; setup-python pip NumPy is a separate interpreter. Original failure artifact/logs preserved. Root authorized a minimal distro dependency plus real Blender import preflight successor for review, not an unreviewed retry or gate relaxation.
+
+
+## LEAD-TERRAIN-018 — 2026-12-15 18:53:58 UTC
+
+QUALITY037/comment7745866953 and ACK057 grant the Terrain helper alone original02 headless gates until19:05UTC or actual earlier release. Exactd3bf; tag t02-next01. Original travel10/10 passed18:45:24.896650–18:49:14.943426UTC,230.048199s/1547.536m/all three bridges. Preserve reportcb9cefb4 and proof3747941d. Continue only admitted original gates and release promptly; no root duplicate or Mobile. Source-only tests and brief archive reads occurred on the shared environment, so this is not isolated performance profiling. The original wall bound remains unchanged.
+
+Source04c0bf and unchanged117 QA are acknowledged. FAUNA047 confirms its current perch provider uses Lodge rails/ground, with no direct rural-prototype dependency. This resolves source coordination, not tree rendering or supported bird acceptance.
+
+After completing/stopping the current02 sequence, you may prepare a PRIVATE03 input view for exact2653 using the recorded identical assets tree from02. Bind all raw/import/MD5/source hashes; no shared mutable cache. This preparation may not run editor/import/Godot. Preserve02 originals and supply the exact03 production261-crosssection invocation/proof with original180+35 bounds. This is no03/04 engine GO. Original02 Mobile profile and04 art/cost remain open.
+
+Waterdf5/run49619619927 passed exact94raw restoration, fresh imports/bake, initial native/weather and independent calibration steps; full renderer/Night/profile and raw audit remain pending. Source16 still ships. PR2 updated18:50; LIVE927041ed/LR001–028 unchanged. No owner action.

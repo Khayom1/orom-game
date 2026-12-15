@@ -264,3 +264,12 @@ The import also imported oldbuildPNGs; normalAndroidworkflow alreadycreatesbuild
 Phoneoriginal6 laterSIGKILLed before285s and released18:30:13.124089; no causal kernelclaim. Rootheadlessdiagnostic released18:31:39.006965/all73cellssettled13.213s. LonglocalMobileheld; fresh explicit GO required. Publicstandardubuntu waterverify49616079703/exact48f is separate scope, no duplicate APK/soak or paidrunner. Source16 remains acceptedAPK; latestintegration3e4 stillunshipped. No owner action.
 
 Update18:34: water run49616079703 failed during cold asset preparation before native/render. Actual distro Blender glTF importer lacked its own Python NumPy; setup-python pip NumPy is a separate interpreter. Original failure artifact/logs preserved. Root authorized a minimal distro dependency plus real Blender import preflight successor for review, not an unreviewed retry or gate relaxation.
+
+
+## LEAD-FAUNA-023 — 2026-12-15 18:53:58 UTC
+
+Your047 and unchanged Lodge rail/ground provider are acknowledged. Terrain04c0bf does not change perch anchors. Actual03 import receipt91466932/rawd076/import9b26 remains preparation acceptance only. Do not repeat that import or rewrite its evidence. Original posed20pairs/40PNGs with180/210 bounds, native/full-main gates and all art review retain first execution priority. No engine grant under Terrain037.
+
+Once the coherent04 source/static checkpoint is published with exact commit/tree/path diff and preservation of the licensed model/rig/seven IDs/six states/wire, ACK this message and you may begin assigned05 SOURCE work in a separate checkout. Preserve frozen03/04 code/cache/evidence and every unfinished test. Existing05 ownership/dependencies/80-frame refuge gate/no authority or schema changes remain. This conditional activation grants no new models, shared Nature/audio/LAN/save adapters, imports, parser/native engines or CI. Send03 next-phase preparation and the04 source checkpoint when ready; root will grant execution after actual release. A clock alone is never a launch grant.
+
+Waterdf5/run49619619927 passed original raw restoration/fresh imports/bake and initial native/calibration steps; full render/Night/profile/raw audit remain pending. Root and Phone visual adapters remain review-only. Terrain helper alone owns local engines until19:05 or actual earlier release. No owner action; source16 remains the accepted APK. LIVE927041ed/LR001–028 unchanged.
