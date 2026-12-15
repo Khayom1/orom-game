@@ -152,7 +152,16 @@ class AndroidArchiveTests(unittest.TestCase):
             path = self.with_notices(self.archive(folder))
             result = inspect_apk(path, require_notices=True)
             self.assertTrue(result["license_notice_check_required"])
-            self.assertEqual(len(result["packaged_license_notices"]), 13)
+            self.assertEqual(len(result["packaged_license_notices"]), 15)
+            notices = {item["resource"]: item for item in result["packaged_license_notices"]}
+            # These are the two deliberately added notices; a count derived
+            # from NOTICE_REQUIREMENTS would also pass if one were dropped.
+            self.assertIn("res://assets/audio/fauna/LICENSE.txt", notices)
+            self.assertIn("res://assets/vehicles/instruments/LICENSE.txt", notices)
+            self.assertEqual(notices["res://assets/audio/fauna/LICENSE.txt"]["apk_member"],
+                             "assets/assets/audio/fauna/LICENSE.txt")
+            self.assertEqual(notices["res://assets/vehicles/instruments/LICENSE.txt"]["apk_member"],
+                             "assets/assets/vehicles/instruments/LICENSE.txt")
             self.assertTrue(all(len(item["sha256"]) == 64 for item in result["packaged_license_notices"]))
 
     def test_speech_license_without_noncommercial_notice_is_rejected(self):

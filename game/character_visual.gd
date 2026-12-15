@@ -68,6 +68,7 @@ var _drive_weight := 0.0
 var _drive_desired := 0.0
 var _drive_is_steering := true
 var _drive_spine_lean := 0.0
+var _drive_wheel_frame := Transform3D.IDENTITY
 var _grip_strength := 0.72
 var _grip_bases: Array[Basis] = []
 var _swimming := false
@@ -206,10 +207,11 @@ func phone_contact_ready(target: Vector3, handset: Transform3D) -> bool:
 	return true
 
 
-func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[], steering_support:=true) -> void:
+func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[], steering_support:=true, wheel_frame:=Transform3D.IDENTITY) -> void:
 	_drive_targets.assign([right,left])
 	_drive_desired = clampf(weight,0.0,1.0)
 	_drive_is_steering = steering_support
+	_drive_wheel_frame = wheel_frame
 	_grip_strength = clampf(grip_strength,0.0,1.0)
 	_grip_bases.assign(grip_bases)
 
@@ -440,6 +442,9 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 			_pose_hand_basis(rig,bones,"L",_grip_bases[1],_drive_weight)
 		_grip_fingers(rig,bones,"R",_grip_strength,_drive_weight)
 		_grip_fingers(rig,bones,"L",_grip_strength,_drive_weight)
+		if _drive_is_steering and _grip_bases.size()==2:
+			_steering_finger_contacts(rig,bones,"R",_drive_weight)
+			_steering_finger_contacts(rig,bones,"L",_drive_weight)
 	elif _phone_weight > 0.01:
 		_reach_hand(rig,bones,"R",_phone_target,_phone_weight,Vector3(-0.48,-1.0,0.08))
 		# Actual weighted skin calibration: hand X follows the fingers, hand Y
@@ -682,6 +687,29 @@ func _grip_fingers(rig: Skeleton3D, bones: Dictionary, side: String, strength: f
 		var goal := rest*Quaternion(Vector3.BACK,angle)
 		var before := rig.get_bone_pose_rotation(int(finger.index))
 		rig.set_bone_pose_rotation(int(finger.index),before.slerp(goal,clampf(weight,0.0,1.0)))
+
+func _steering_finger_contacts(rig:Skeleton3D,bones:Dictionary,side:String,weight:float) -> void:
+	# Only a wheel pose with explicit bases uses this solve. Fishing, sacks,
+	# phones, stones and the generic two-hand API retain their existing poses.
+	var key:="steering_digit_bases_"+side
+	if not bones.has(key):
+		var bases:Array[int]=[]
+		for digit:int in 5:bases.append(rig.find_bone("Bip01 %s Finger%d"%[side,digit]))
+		bones[key]=bases
+	var inverse:=_drive_wheel_frame.affine_inverse()
+	for digit:int in 5:
+		var base:int=bones[key][digit]
+		if base<0:continue
+		var at:Vector3=inverse*(rig.global_transform*rig.get_bone_global_pose(base)).origin
+		var radial:=Vector3(at.x,at.y,0)
+		if radial.length_squared()<.000001:continue
+		radial=radial.normalized()
+		# Four distal pads wrap the far side of the unchanged 0.19 m rim;
+		# the thumb opposes them on its near/inner surface. The existing
+		# analytic digit solver retains both imported phalanx lengths.
+		var local_target:=radial*(.175 if digit==0 else .19)+Vector3(0,0,.023 if digit==0 else -.028)
+		var pole:Vector3=_drive_wheel_frame.basis.z*(1.0 if digit==0 else -1.0)
+		_place_digit(rig,bones,side,digit,_drive_wheel_frame*local_target,pole,-(_drive_wheel_frame.basis*radial),weight)
 
 func _steering_reach_fits(angle:float,pivot:Vector3,shoulders:Array[Vector3],targets:Array[Vector3],reach_squared:Array[float]) -> bool:
 	var turn:=Basis(Vector3.RIGHT,angle)

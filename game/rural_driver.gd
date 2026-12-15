@@ -412,7 +412,7 @@ func _seated_pose(delta: float, blend: float, sitting:=true) -> void:
 		avatar.global_position=driver.global_position+vehicle.global_basis*Vehicle.SEAT_ANIMATION_OFFSET*blend
 		if avatar.has_method("set_driving_pose"):
 			var hands: Array=vehicle.steering_hand_targets()
-			avatar.set_driving_pose(hands[0],hands[1],blend if sitting else 0.0)
+			avatar.set_driving_pose(hands[0],hands[1],blend if sitting else 0.0,.72,vehicle.steering_hand_bases(),true,vehicle.steering_grip_frame())
 	_animate(delta,sitting)
 
 func _animate(delta: float, sitting: bool) -> void:

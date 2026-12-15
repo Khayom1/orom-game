@@ -279,9 +279,31 @@ func seat_transform(index: int) -> Transform3D:
 func get_seat_position(index: int) -> Vector3:
 	return global_transform * (SEAT_FEET[clampi(index,0,3)]+Vector3(0,0.52,0.12))
 
+func steering_grip_frame() -> Transform3D:
+	# The authored rim is unchanged: its centre is the Steering assembly pivot,
+	# its plane is local XY, and the existing steering animation rotates local Z.
+	return global_transform*Transform3D(Basis(Vector3.BACK,-steering_angle*9.0),Vector3(-0.49,0.63,-0.48))
+
 func steering_hand_targets() -> Array[Vector3]:
-	var center := Transform3D(Basis(Vector3.BACK,-steering_angle*9.0),Vector3(-0.49,0.63,-0.48))
-	return [global_transform*(center*Vector3(0.16,0.075,0.015)),global_transform*(center*Vector3(-0.16,0.075,0.015))]
+	var frame:=steering_grip_frame()
+	var targets:Array[Vector3]=[]
+	for side:float in [1.0,-1.0]:
+		var radial:=Vector3(side*.16,.075,0).normalized()
+		# Place the wrist behind the palmar pad. A wrist directly on the rim
+		# leaves the real palm/fingers beyond it, even when arm IK is exact.
+		targets.append(frame*(radial*.14+Vector3.BACK*.07))
+	return targets
+
+func steering_hand_bases() -> Array[Basis]:
+	var frame:=steering_grip_frame()
+	var grips:Array[Basis]=[]
+	for side:float in [1.0,-1.0]:
+		var fingers:=Vector3.FORWARD
+		var palm:=Vector3(side*.16,.075,0).normalized()
+		# Both imported hands use +X along fingers and +Y toward the palm.
+		# Carry the complete orientation with the real rotating wheel frame.
+		grips.append(frame.basis*Basis(fingers,palm,fingers.cross(palm)))
+	return grips
 
 func _clear_exit(at: Vector3, actor: Node3D) -> bool:
 	var capsule := CapsuleShape3D.new()
