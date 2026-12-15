@@ -1,5 +1,6 @@
 import json
 import copy
+import hashlib
 import contextlib
 import io
 from pathlib import Path
@@ -745,6 +746,127 @@ class PackagerIntegrityTests(unittest.TestCase):
         proof={"bytes":source.stat().st_size,"sha256":pack.digest(source)}
         source.write_text("modified")
         with self.assertRaises(pack.Refusal):pack.copy_verified(source,self.root/"copy.json",proof)
+
+    def test_owner_benchmark_recomputes_real_intervals_and_keeps_menu_time_separate(self):
+        # Explicit admission fixture with hand-calculated statistics, not a
+        # runtime performance measurement or generated game evidence.
+        base={"available":True,"quantile_method":"nearest_rank","initial_cap_frame_budget_ms":1000/30,
+              "slow_frames_over_250_ms":0}
+        gameplay=dict(base,sample_count=4,duration_seconds=.33,average_fps=4000/330,
+                      frame_p50_ms=20,frame_p95_ms=200,frame_p99_ms=200,p99_equivalent_fps=5,
+                      maximum_frame_ms=200,slow_frames_over_50_ms=2,slow_frames_over_100_ms=1,
+                      frames_over_1_5x_initial_cap_budget=2)
+        menus=dict(base,sample_count=1,duration_seconds=.05,average_fps=20,
+                   frame_p50_ms=50,frame_p95_ms=50,frame_p99_ms=50,p99_equivalent_fps=20,
+                   maximum_frame_ms=50,slow_frames_over_50_ms=0,slow_frames_over_100_ms=0,
+                   frames_over_1_5x_initial_cap_budget=0)
+        valid={"raw_frame_intervals_ms":[10,50,20,100,200],"raw_settings_menu_flags":[0,1,0,0,0],
+               "initial_state":{"settings":{"effective_frame_cap":30}},"gameplay":gameplay,"menus":menus}
+        self.assertEqual(pack.inspect_benchmark_metrics(valid)["gameplay"]["sample_count"],4)
+        variants=[]
+        wrong=copy.deepcopy(valid);wrong["gameplay"]["average_fps"]=30;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_settings_menu_flags"][1]=0;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_frame_intervals_ms"][-1]=float("nan");variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["gameplay"]["frame_p99_ms"]=20;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["gameplay"]["slow_frames_over_100_ms"]=0;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_settings_menu_flags"][1]=True;variants.append(wrong)
+        for wrong in variants:
+            with self.assertRaises(pack.Refusal):pack.inspect_benchmark_metrics(wrong)
+
+    def test_cold_settings_wrapper_requires_actual_three_phase_logs_and_source(self):
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture(
+            "qa/performance_settings_test.gd","performance-settings.json","OROM_PERFORMANCE_SETTINGS_OK")
+        wrapper=repo/"tools/test_performance_settings.py";wrapper.parent.mkdir()
+        wrapper.write_text("command = ['godot', '--script', 'res://qa/performance_settings_test.gd']\n")
+        workflow=repo/".github/workflows/android.yml"
+        workflow.write_text("timeout 150 python tools/test_performance_settings.py --godot godot\n"
+                            "grep -F OROM_PERFORMANCE_SETTINGS_OK build/performance-settings.log\n")
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","ordinary wrapper admission fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        rows=[]
+        for phase in ("write","read","off"):
+            row={"passed":True,"phase":phase,"checks":[{"passed":True}],"source_unchanged":True,
+                 "source_hashes":hashes,"saved_settings":{"show_fps":phase=="write","fps":2 if phase=="write" else 0,"diagnostics":False}}
+            pack.write_json(native/("performance-settings-"+phase+".json"),row)
+            log=native/("performance-settings-"+phase+".log");log.write_text("OROM_PERFORMANCE_SETTINGS_PHASE_OK\n")
+            rows.append(dict(row,exit_code=0,clean_log=True,raw_log_sha256=pack.digest(log)))
+        report={"passed":True,"native_processes":3,"engine_sha256":pack.PROFILE_ENGINE_SHA256,
+                "engine_unchanged":True,"source_unchanged":True,"source_hashes":hashes,"phases":rows}
+        path=native/"performance-settings.json";pack.write_json(path,report)
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            actual=pack.inspect_required_gates(repo,commit,native,product)
+            self.assertEqual(actual["required_reports"][path.name]["processes"],3)
+            report["phases"]=rows[:-1];pack.write_json(path,report)
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+            report["phases"]=rows;pack.write_json(path,report)
+            (native/"performance-settings-read.log").write_text("OROM_PERFORMANCE_SETTINGS_PHASE_OK\nchanged\n")
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_complete_day_cannot_accept_a_partial_stale_or_leaking_artifact(self):
+        # Tiny explicit files exercise artifact admission, not a real-time run.
+        repo,_=self.make_repo();actual=Path(__file__).resolve().parents[1]
+        for name in ("tools/run_session_soak.py","qa/session_soak.gd"):
+            target=repo/name;target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes((actual/name).read_bytes())
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","observer admission fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        root=self.root/"soak";root.mkdir()
+        before={"source_commit":commit,"tracked":{name:pack.digest(repo/name) for name in pack.source_tree(repo,commit)},
+                "prepared_assets":{"assets/fixture.ogg":{"bytes":1,"sha256":"a"*64}}}
+        pack.write_json(root/"source-before.json",before);pack.write_json(root/"source-after.json",before)
+        opaque = b"explicit test fixture, not an actual Godot world"
+        save_bytes = b"OROMWORLD2" + len(opaque).to_bytes(4,"little") + hashlib.sha256(opaque).digest() + opaque
+        save_file = root/"OROM-world-v2.save";save_file.write_bytes(save_bytes)
+        modes={"inspection":False,"smoke_test":False,"android_test":False,"time_scale":1.0,"max_fps":30,
+               "frame_sampling_active":True,"soundscape_enabled":True,"guest_saving_enabled":True,
+               "household_saving_enabled":True,"world_saving_enabled":True}
+        snapshots=[{"minute":i,"elapsed_seconds":float(i*60),"clock_delta_seconds":float(i*60),"invariant_failures":0,
+                    "runtime_mode":dict(modes),"persistence":{"checksum_valid":i>0,"saves":i,
+                    "bytes":len(save_bytes),"sha256":pack.digest(save_file)}} for i in range(25)]
+        native={"source_commit":commit,"passed":True,"completed":True,"duration_required_seconds":1440,
+                "samples_written":25,"checks":[{"passed":True}],"first":snapshots[0],"last":snapshots[-1],
+                "display":"headless","audio_driver":"Dummy","failures":{}}
+        proof={"source_commit":commit,"passed":True,"source_stable":True,"engine_stable":True,"observer_errors":[],
+               "physical_android":False,"engine_sha256_before":pack.PROFILE_ENGINE_SHA256,"engine_sha256_after":pack.PROFILE_ENGINE_SHA256,
+               "required_duration_seconds":1440,"process_deadline_seconds":1590,"process_exit_code":0,"observed_heartbeats":289,
+               "python_harness_sha256":pack.digest(repo/"tools/run_session_soak.py"),"native_harness_sha256":pack.digest(repo/"qa/session_soak.gd")}
+        heartbeats=[{"pid":72,"process_elapsed_seconds":float(i),"owned_ip_sockets":[],
+                     "metrics":{"VmRSS_kib":100,"VmHWM_kib":110,"VmSize_kib":200,"Threads":4}} for i in range(0,1441,5)]
+        heartbeat_file=root/"process-heartbeats.jsonl"
+        heartbeat_file.write_text("".join(json.dumps(row)+"\n" for row in heartbeats))
+        (root/"session-soak.log").write_text("OROM_OFFLINE_SOAK_OK\n")
+        def write_case(rows,report,extra_log=""):
+            pack.write_json(root/"session-soak.json",report)
+            (root/"observations.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
+            (root/"engine.log").write_text("".join("OROM_SOAK_PROGRESS "+json.dumps({"minute":r["minute"],"elapsed_seconds":r["elapsed_seconds"]})+"\n" for r in rows)+"OROM_SESSION_SOAK_OK\n"+extra_log)
+            for name,field in (("session-soak.json","native_report_sha256"),("observations.jsonl","observations_sha256"),("engine.log","raw_log_sha256"),("process-heartbeats.jsonl","process_heartbeats_sha256")):
+                proof[field]=pack.digest(root/name)
+            pack.write_json(root/"source-proof.json",proof)
+        write_case(snapshots,native)
+        self.assertEqual(pack.inspect_offline_soak(repo,commit,root)["real_seconds"],1440)
+        write_case(snapshots[:-1],native)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        stale=copy.deepcopy(native);stale["source_commit"]="e"*40;write_case(snapshots,stale)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        write_case(snapshots,native,"ERROR: 6 resources still in use at exit\n")
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        failed=copy.deepcopy(native);failed["failures"]={"normal_save":"failed"};write_case(snapshots,failed)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        altered=copy.deepcopy(snapshots);altered[12]["runtime_mode"]["soundscape_enabled"]=False
+        write_case(altered,native)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        write_case(snapshots,native)
+        save_file.write_bytes(save_bytes[:-1]+b"!")
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        damaged=copy.deepcopy(snapshots);damaged[-1]["persistence"]["sha256"]=pack.digest(save_file)
+        report=copy.deepcopy(native);report["last"]=damaged[-1];write_case(damaged,report)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        save_file.write_bytes(save_bytes);save_file.rename(root/"OROM-world-v2.save.bak")
+        write_case(snapshots,native)
+        self.assertEqual(pack.inspect_offline_soak(repo,commit,root)["ordinary_save"]["bytes"],len(save_bytes))
+        heartbeat_file.write_text(json.dumps(heartbeats[0])+"\n");proof["observed_heartbeats"]=1
+        write_case(snapshots,native)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
 
 
 if __name__=="__main__":unittest.main()

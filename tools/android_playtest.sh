@@ -89,6 +89,11 @@ finish_recording
 # projection diagnostics from the real handset. App-private JPEG bytes and a
 # genuine force-stop/cold restart establish persistence, not file presence alone.
 python tools/android_phone_test.py "$out" --package "$pkg" --activity "$activity" --width "$width" --height "$height"
+# Exercise the actual optional FPS UI and requested120cap on this disposable
+# guest before any LAN permission/call phase. Actual observed FPS is distinct
+# from that cap; Android test mode does not claim config/benchmark persistence.
+timeout 230 python tools/android_performance_test.py "$out/android-performance" --package "$pkg" --activity "$activity" --width "$width" --height "$height" 2>&1 | tee "$out/android-performance.log"
+grep -F OROM_ANDROID_PERFORMANCE_OK "$out/android-performance.log"
 # Only after offline cold-start, lifecycle and phone persistence have passed,
 # exercise the explicit LAN call / Android permission path against a local peer.
 # This helper enables Wi-Fi for that phase and restores the offline state. A

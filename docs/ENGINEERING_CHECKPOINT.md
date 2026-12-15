@@ -1,3 +1,75 @@
+## 2026-12-15 — source16 continuation, real FPS and durable recovery
+
+Parent `5ca979591d8760753b10b6f8de190d0eee429306`, APK code16.
+The existing rural world, swimming, NPC detours, finite objects, vehicle physics,
+phone apps, LAN, source binding and signing identity are preserved. This source
+adds30/60/120 selectable caps, an independent persistent render-FPS overlay and
+an explicit owner-operated ordinary-game benchmark. It records actual monotonic
+render intervals, separate menu time, tail/stutter statistics, normal audio/AI/
+autosave and exact embedded source. Battery/thermal remain unavailable and no
+physical A35 speed or display-presentation claim is made.
+
+Actual ordinary-main validation found two product defects. Paused phone music
+reported playing=false despite an allocated paused Vorbis playback, so the old
+resume action restarted/replaced it; resume now reuses the same playback and
+position. A single Escape opened Settings and then closed it again through the
+newly visible panel's unhandled-key callback; the opening handler now consumes
+that event. The actual three-cold-process settings/input regression passes21
+checks, and the ordinary phone-idle/music gate passes17 with clean retirement.
+The meter's33 native checks use explicitly synthetic clock fixtures for its
+arithmetic and are not real-device performance measurements.
+
+The player thumb target moves along the physical handset edge instead of
+stretching the original skin. All eight matched before/after views were opened:
+the sharp peak is reduced, contacts remain bounded, but coarse close-up palm/
+forearm art remains. Settled pocketed phone poses no longer recompute invisible
+hand/lens transforms; clock, saving, music and LAN keep running. Orchard color
+LOD uses conservative transformed canopy bounds, both active cameras, stable
+buckets and hysteresis while retaining every original tree/trunk/shadow. Water
+skips distant-sky lighting only where its blend weight is zero, keeping angular
+derivatives outside the branch. Final actual A/B acceptance remains mandatory.
+
+The first A/B run failed its unchanged near-water/near-orchard pixel gates.
+An unchanged-reference probe reproduced the water difference on dry sand too:
+frames2–8 appeared stable, then incremental lighting changed again9–13. Capture
+readiness now observes at least24 actual frames and12 consecutive identical
+pixel observations, bounded60frames/90s per side. The one-LSB pair criterion,
+original production sky, all geometry checks and60-frame ABBA sampler remain.
+The initial orchard difference was not assumed fixed from this water result;
+its full stable rerun is independently required.
+
+Source15 Actions49526134628 passed native gameplay gates but failed herd
+teardown before APK export with six resources in use. Product capture now calls
+the existing audio shutdown/retirement contract before scene deletion. A local
+attempt retired three actual ambient streams without leaks but failed the
+unchanged herd/terrain readiness check; it is not an accepted herd capture.
+The exact-source full workflow must re-run all native/render/Android gates.
+
+The earlier executor replacement lost /tmp and /home/agent local evidence. All
+19 isolated candidate files were recovered and saved at recovery commit
+b7e03fcf9258b6e2ec2d1a891f46c4c5728de769; later edits continue from that preserved
+work. Official4.6.3, its pinned engine hash,94 original prepared assets and fresh
+imports were independently restored. Raw CI15, the actual phone before/after,
+local receipts and a deliberately partial70-second normal observer were saved
+durably; their receipt names/limits are in RECOVERY_16.md. The older source15
+local profile/raw20-minute soak packet was lost. Historical observed statistics
+are not being presented as a retained final evidence packet.
+
+The complete ordinary24-real-minute soak is a separate CI job with normal
+soundscape/AI/autosave, immutable-source inventories,25 durable minute records
+and bounded same-process OS/socket observations. Its heartbeat SHA, actual
+last save/main-or-backup checksum, ordinary modes and full duration are checked
+independently. No full-day PASS exists at this source preparation checkpoint.
+Source16 local Python218 passed before the final convergence verifier addition;
+final source count and all runtime results must come from the new run.
+
+LR-001–LR-012 are accepted from the separate current inbox, which is neither
+edited nor merged. LR-010 was acknowledged explicitly; LR-011 andLR-012 have
+dated fallback status in PR2. Main remains unchanged and PR2 stays Draft. This
+checkpoint is not full artistic, auditory, A35, Android or unlimited-world
+completion. RECOVERY_16.md and the OROM requirements ledger preserve concrete remaining
+work rather than silently dropping it.
+
 ## 2026-12-15 — verify the observed profiling backend
 
 Parent `14c6c8215d49e73c56b21c37a4ebb135e00f0c17`, APK code15.

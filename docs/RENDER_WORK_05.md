@@ -4,9 +4,13 @@
 `5ca979591d8760753b10b6f8de190d0eee429306`, омода шуд. Профили қаблӣ,
 тасвирҳо ва натиҷаи сусттари соҳил бояд нигоҳ дошта шаванд. Нусхаи
 recovered candidate баъд аз қатъи муҳит аз код ва reference-и GitHub
-барқарор шудааст. То иҷрои санҷиши нав **PASS-и муҳаррик ё афзоиши FPS
-эълон намешавад**. Панҷ санҷиши матнии Python дар муҳити барқароршуда
-гузаштанд; онҳо ҷойи санҷиши воқеии рендерро намегиранд.
+барқарор шудааст. Панҷ санҷиши матнии Python ва 20 санҷиши воқеии
+буфери дарахтон дар Mobile/Vulkan-и муҳити барқароршуда гузаштанд.
+Иҷрои аввалини пурраи A/B анҷом ёфт, вале аз 26 санҷиш ду assertion-и
+пиксел нагузаштанд; натиҷа рад ва ҳифз шуд. Иҷрои нав бо санҷиши воқеии
+устувор шудани тасвир ҳанӯз дар навбат аст; **афзоиши FPS эълон намешавад**.
+Ин натиҷаҳои маҳаллӣ ҷойи CI-и commit-и
+ниҳоӣ ё санҷиши Galaxy A35-ро намегиранд.
 
 ## Ду ислоҳи маҳдуд
 
@@ -61,7 +65,7 @@ rural_world.set_render_camera_sources(get_viewport(), products.phone.camera_view
 | Санҷиш | Чиро месанҷад | Натиҷа / marker |
 |---|---|---|
 | `tests/test_render_work.py` | Hash-и reference; ҳамон математикаи рӯшноӣ; derivative берун аз шоха; ҳифзи қисми пешинаи об | Натиҷаи Python |
-| `qa/orchard_lod_test.gd` | Mesh/material/transform/collision-и воқеӣ; узвияти ягонаи 30 дарахт; bounds; камераи телефон; набудани upload-и такрории беҳаракат | `build/orchard-lod.json`, `OROM_ORCHARD_LOD_OK` |
+| `qa/orchard_lod_test.gd` | Буфери воқеии Mobile/Vulkan; mesh/material/transform/collision; узвияти ягонаи 30 дарахт; bounds; камераи телефон; набудани upload-и такрории беҳаракат | `build/orchard-lod.json`, `OROM_ORCHARD_LOD_OK` |
 | `qa/render_work_capture.gd` | A/B-и воқеии Mobile дар як саҳна, баъд аз ором шудани streaming; рӯз/шаб/борон/туман/seam; назди дарахт; primitives ва wall-time-и ABBA | `build/render-work.json`, `OROM_RENDER_WORK_OK` |
 
 Фармонҳо баъд аз омода будани ассетҳо ва import-и муҳаррики расмии
@@ -69,7 +73,8 @@ Godot 4.6.3:
 
 ```bash
 python -m unittest discover -s tests -p test_render_work.py -v
-"$OROM_GODOT" --headless --path . --script res://qa/orchard_lod_test.gd
+OROM_RENDER_METHOD=mobile OROM_RENDER_TIMEOUT=120 \
+  python tools/local_render.py --script res://qa/orchard_lod_test.gd
 OROM_RENDER_METHOD=mobile OROM_RENDER_TIMEOUT=600 \
   python tools/local_render.py --script res://qa/render_work_capture.gd
 ```
@@ -79,6 +84,13 @@ OROM_RENDER_METHOD=mobile OROM_RENDER_TIMEOUT=600 \
 санҷидашуда дода мешавад. `local_render.py` hash-и муҳаррикро пешу пас
 аз иҷро месанҷад.
 
+Санҷиши буфери дарахтон renderer-и воқеӣ талаб мекунад. Дар санҷиши
+маҳаллӣ `DummyRenderingServer`-и `--headless` барои transform-и додашуда
+identity ва барои `MultiMesh.buffer` массиви холӣ баргардонд. Аз ин рӯ
+он барои исботи transform-и GPU кор намекунад. Иҷрои радшуда нигоҳ дошта
+шуд; assertion-ҳо сабук карда нашуданд. Gate-и мазкур headless-ро ошкоро
+рад мекунад ва renderer, display server ва adapter-и воқеиро сабт мекунад.
+
 ## Маънои ченкунӣ
 
 Қабл аз ҳар марҳилаи A/B ҳамаи jobs-и terrain, unload, бино ва decor-и
@@ -86,6 +98,27 @@ OROM_RENDER_METHOD=mobile OROM_RENDER_TIMEOUT=600 \
 мешаванд. Сипас камера ва симулятсия барои муқоисаи якхелаи рендер собит
 мемонанд. Ин тарзи ҷудо кардани кори рендер аст; кори пурраи shipping
 CPU, садо ва autosave-ро чен намекунад.
+
+Сабти ҳар тасвир низ омодагии воқеӣ талаб мекунад. Санҷиши назоратии
+Mobile бо **ҳамон** shader-и source15 нишон дод, ки тасвир дар frame-ҳои
+2–8 бетағйир буд, баъд дар 9–13 боз нав шуд. Байни frame-и 12 ва 24-и
+ҳамин варианти бетағйир фарқи максималии канал 3 буд; frame-ҳои 24 ва 25
+байт ба байт баробар буданд. Аз ин рӯ 12 frame интизорӣ барои sky radiance-и
+тадриҷӣ кофӣ набуд. Иҷрои радшуда дар
+`build/render-work-attempts/20261215T122440Z/` ва назорати бетағйир дар
+`build/render-settle-attempts/20261215T123252Z/` нигоҳ дошта шудаанд.
+Назорати кӯтоҳи боғ то frame-и 8 устувор шуд; ин танҳоӣ сабаби фарқи
+аввалини боғро исбот намекунад ва ҷуфти пурраи нав ҳанӯз зарур аст.
+
+Акнун ҳар ду тарафи ҳар ҷуфт ҳадди ақал 24 draw-и воқеӣ ва баъд ҳадди
+ақал 12 мушоҳидаи пайдарпайи пикселҳои комилан бетағйир талаб мекунанд.
+Интизорӣ бо 60 draw ва 90 сония маҳдуд аст. Агар омодагӣ ба даст наояд,
+gate ноком мешавад. Hash-и пикселҳои ҳар draw, шумораи frame ва вақти
+интизорӣ дар `image_pairs[].before/after.settling` сабт мешаванд. Ҳадди
+аслии фарқи ҷуфти A/B — на бештар аз 1 дар канал — тағйир наёфтааст;
+ҳолати incremental-и осмон ва ҳамаи параметрҳои рӯшноии маҳсулот ҳам
+бетағйир мемонанд. Ин readback-и ташхисӣ берун аз фосилаҳои ченкунии
+ABBA иҷро мешавад.
 
 ABBA reference→candidate→candidate→reference-ро бо 18 frame гармкунӣ
 ва 60 фосилаи воқеии wall-clock барои ҳар гузариш мегирад. Raw intervals,

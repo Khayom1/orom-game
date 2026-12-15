@@ -40,7 +40,23 @@ deep-water autopocket and touch ownership, `qa/product_test.gd` for driver and
 passenger focus, and `qa/phone_audio_test.gd` for actual Music-bus mixing. They
 must run on the final candidate before acceptance.
 
-The source change and gate were prepared in an isolated worktree while the
-unchanged source-15 ordinary-main soak was running. At preparation time these
-new checks have **not** been executed. No frame-time reduction, measured speedup
-or causal explanation of the source-15 coast profile is claimed.
+After environment recovery, the exact pinned Godot4.6.3 full-main gate passed
+17 checks with a clean verbose shutdown. This is local behavior evidence; the
+final source-matched Android workflow remains a separate requirement. No
+frame-time reduction, measured speedup or causal explanation of the source-15
+coast profile is claimed.
+
+The lifecycle test also exposed a real existing music-resume bug. Godot reports
+`playing=false` while a paused native playback is still present. The previous
+toggle called `play()` in that state: the observed playback identity changed
+and the song jumped from2.2027s to0.096s. The corrected toggle checks
+`has_stream_playback()` and resumes the same playback; the repeated native
+observation preserved its identity and advanced2.1067s to2.2027s. Background
+pause and explicit foreground Play remain required. The regression observes
+both the initial and current playback through weak references and requires
+actual retirement before quitting, within the same bounded1s audio drain.
+
+The before/after observations are `build/phone-pause-before.json` and
+`build/phone-pause-probe.json`; the permanent regression is included in
+`qa/phone_idle_test.gd`. Native AudioServer behavior is measured, not subjective
+speaker quality.

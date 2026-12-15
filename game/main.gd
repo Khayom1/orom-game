@@ -21,6 +21,8 @@ const Controls = preload("res://game/touch_controls.gd")
 const CharacterVisual = preload("res://game/character_visual.gd")
 const Interaction = preload("res://game/interaction.gd")
 const SettingsPanel = preload("res://game/settings_panel.gd")
+const PerformanceMeter = preload("res://game/performance_meter.gd")
+const DeviceBenchmark = preload("res://game/device_benchmark.gd")
 const LivingWorld = preload("res://game/living_world.gd")
 const Soundscape = preload("res://game/audio_manager.gd")
 const Ripple = preload("res://game/ripple.gd")
@@ -34,6 +36,8 @@ var controls: Control
 var camera: Camera3D
 var interaction: Node
 var settings_panel: Control
+var performance_meter: CanvasLayer
+var device_benchmark: Node
 var life: Node3D
 var nature: Node3D
 var soundscape: Node
@@ -78,7 +82,7 @@ var diagnostic_label: Label
 var frame_samples: Array[float] = []
 var frame_sample_time_usec: int = 0
 var frame_sampling_active := true
-var settings := {"quality":1,"fps":0,"adaptive":true,"sensitivity":1.0,"touch_scale":1.0,"left_handed":false,"invert_y":false,"subtitles":true,"nature_volume":0.8,"effects_volume":0.75,"voice_volume":0.8,"music_volume":0.20,"diagnostics":false}
+var settings := {"quality":1,"fps":0,"show_fps":false,"adaptive":true,"sensitivity":1.0,"touch_scale":1.0,"left_handed":false,"invert_y":false,"subtitles":true,"nature_volume":0.8,"effects_volume":0.75,"voice_volume":0.8,"music_volume":0.20,"diagnostics":false}
 
 func _ready() -> void:
 	visual_test = "--visual-test" in OS.get_cmdline_user_args()
@@ -182,6 +186,7 @@ func _ready() -> void:
 	# Visual detail follows this client's live cameras, separately from LAN residency.
 	rural_world.set_render_camera_sources(get_viewport(),products.phone.camera_viewport)
 	world_save=WorldSave.new();world_save.name="WorldCheckpoint";add_child(world_save);world_save.setup(self)
+	_setup_performance_tools()
 	initialized=true
 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
 	if smoke_test: _run_smoke_test.call_deferred()
@@ -418,6 +423,31 @@ func _create_ui() -> void:
 		var saved:=_write_diagnostics("user://OROM-diagnostics.json")
 		_show_subtitle("Нишондиҳандаҳо дар дастгоҳ нигоҳ дошта шуданд." if saved else "Нигоҳ доштани нишондиҳандаҳо муяссар нашуд.","",4.0))
 
+func _setup_performance_tools() -> void:
+	performance_meter=PerformanceMeter.new();add_child(performance_meter)
+	device_benchmark=DeviceBenchmark.new();add_child(device_benchmark)
+	device_benchmark.setup(self,performance_meter)
+	device_benchmark.status_changed.connect(func(value:Dictionary):settings_panel.set_benchmark_status(value))
+	device_benchmark.report_saved.connect(func(_path:String,_summary:Dictionary):
+		_show_subtitle("Натиҷаи санҷиш дар Танзимот омода аст.","",4.0))
+	settings_panel.benchmark_requested.connect(_start_device_benchmark)
+	settings_panel.benchmark_stop_requested.connect(func():device_benchmark.stop())
+	settings_panel.set_benchmark_status(device_benchmark.status())
+	get_viewport().size_changed.connect(_update_performance_visibility)
+	_update_performance_visibility()
+
+func _start_device_benchmark(scenario:String,duration_seconds:int) -> void:
+	if device_benchmark.start(scenario,duration_seconds)==OK and settings_panel.visible:
+		_toggle_settings()
+
+func _update_performance_visibility() -> void:
+	if not is_instance_valid(performance_meter):return
+	performance_meter.set_enabled(bool(settings.show_fps))
+	performance_meter._update_layout()
+	# Both optional displays remain outside the joystick and beside the safe
+	# screen inset. The compact FPS switch does not reset adaptive resolution.
+	diagnostic_label.position=performance_meter.label.position+Vector2(0,44 if bool(settings.show_fps) else 0)
+
 func _handle_action(action:StringName) -> void:
 	if products!=null and products.handle_action(action): return
 	match action:
@@ -627,6 +657,23 @@ func diagnostics() -> Dictionary:
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
 	var result:={"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
 	result.version=ProjectSettings.get_setting("application/config/version","")
+	if is_instance_valid(performance_meter):
+		result.performance_display=performance_meter.readout()
+		result.performance_display.label_visible=performance_meter.label.visible
+		result.performance_display.label_text=performance_meter.label.text
+		result.performance_display.label_position=[performance_meter.label.position.x,performance_meter.label.position.y]
+		result.performance_display.frame_cap=Engine.max_fps
+		result.performance_display.quality=int(settings.quality)
+	if android_test:
+		result.settings_visible=settings_panel.visible
+		result.settings_touch_points={}
+		for key in [&"show_fps",&"fps"]:
+			if settings_panel.widgets.has(key):
+				var point:Vector2=settings_panel.widgets[key].get_global_rect().get_center()
+				result.settings_touch_points[str(key)]=[point.x,point.y]
+		if settings_panel.widgets.has(&"fps"):
+			var popup:PopupMenu=settings_panel.widgets[&"fps"].get_popup()
+			result.settings_fps_popup={"visible":popup.visible,"position":[popup.position.x,popup.position.y],"size":[popup.size.x,popup.size.y],"item_count":popup.item_count}
 	result.rural=rural_world.diagnostics() if rural_world!=null else {}
 	result.rural_population=rural_life.diagnostics() if rural_life!=null else {}
 	result.rural_fauna=rural_fauna.diagnostics() if rural_fauna!=null else {}
@@ -719,13 +766,19 @@ func _adapt_quality() -> void:
 
 func _setting_changed(key:StringName,value:Variant) -> void:
 	settings[key]=value
-	_apply_settings()
+	if key==&"show_fps":
+		_update_performance_visibility()
+		settings_panel.sync(settings)
+		_save_settings()
+	else:
+		_apply_settings()
 	save_clock=0.5
 
 func _apply_settings() -> void:
 	var q:=clampi(int(settings.quality),0,2)
 	settings.quality=q
-	Engine.max_fps=30 if int(settings.fps)==0 else 60
+	settings.fps=clampi(int(settings.fps),0,2)
+	Engine.max_fps=PerformanceMeter.frame_cap(int(settings.fps))
 	adaptive_scale=[0.68,0.85,1.0][q]
 	get_viewport().scaling_3d_scale=adaptive_scale
 	get_viewport().msaa_3d=Viewport.MSAA_2X if q==2 else Viewport.MSAA_DISABLED
@@ -737,6 +790,7 @@ func _apply_settings() -> void:
 	controls.left_handed=bool(settings.left_handed)
 	controls.reset_input()
 	diagnostic_label.visible=bool(settings.diagnostics)
+	_update_performance_visibility()
 	soundscape.set_level("Nature",float(settings.nature_volume))
 	soundscape.set_level("Effects",float(settings.effects_volume))
 	soundscape.set_level("Voices",float(settings.voice_volume))

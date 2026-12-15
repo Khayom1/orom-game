@@ -518,8 +518,10 @@ func set_volume(value: float, persist:=true) -> void:
 
 func toggle_music() -> void:
 	if music.stream==null:music_select(_track);return
-	if music.playing:music.stream_paused=not music.stream_paused
-	else:music.play()
+	# Godot reports playing=false while paused. Keep the existing native
+	# playback/position instead of starting the song again on explicit resume.
+	if music.has_stream_playback():music.stream_paused=not music.stream_paused
+	else:music.stream_paused=false;music.play()
 
 func music_select(index: int) -> void:
 	_track=posmod(index,music_tracks.size())

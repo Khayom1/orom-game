@@ -1,5 +1,6 @@
 extends SceneTree
-## Real mesh/buffer/camera/collider regression against exact source15 assembly.
+## Actual Mobile mesh/buffer/camera/collider regression against source15.
+## Headless DummyRenderingServer returns identity for instance readback.
 const World=preload("res://game/rural_world.gd")
 const Previous=preload("res://qa/fixtures/rural_world_5ca9795.gd")
 const Rural=preload("res://game/rural_layout.gd")
@@ -46,6 +47,9 @@ func close_detail_is_preserved(cameras:Array[Camera3D])->bool:
 	return true
 
 func run()->void:
+	if DisplayServer.get_name()=="headless" or RenderingServer.get_current_rendering_method()!="mobile":
+		push_error("Orchard buffer proof requires actual Mobile/Vulkan; headless dummy returns identity transforms and an empty buffer.")
+		quit(1);return
 	var before:=hashes()
 	Engine.max_fps=60
 	scene=Node3D.new();root.add_child(scene)
@@ -75,10 +79,10 @@ func run()->void:
 			original.append(Transform3D(Basis(Vector3.UP,(row+column)*.7).scaled(Vector3(.76,.78,.76)),Vector3(x,Rural.height(x,z),z)-orchard.position))
 	reference._tree_instances(old_node,original);old_node.visible=false
 	var old_mm:MultiMesh=old_node.get_node("TreeLOD0_0").multimesh
-	var exact:=group.transforms.size()==30
+	var exact:bool=group.transforms.size()==30
 	for i in 30:exact=exact and group.transforms[i]==old_mm.get_instance_transform(i)
 	check("all30 transforms exactly preserve the published source15 assembly",exact)
-	var meshes_equal:=group.buckets.size()==6
+	var meshes_equal:bool=group.buckets.size()==6
 	var conservative_bounds:=true
 	for lod in 3:
 		for layer in 2:
@@ -143,5 +147,5 @@ func run()->void:
 	var source_unchanged:=before==hashes()
 	var passed:=source_unchanged and checks.all(func(value):return value.passed)
 	DirAccess.make_dir_recursive_absolute("res://build")
-	FileAccess.open("res://build/orchard-lod.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":passed,"checks":checks,"source_hashes":before,"source_unchanged":source_unchanged,"reference_commit":"5ca979591d8760753b10b6f8de190d0eee429306","nominal_pose":measured,"final_metrics":final_metrics,"engine":Engine.get_version_info().string,"scope":"Native actual buffers, original geometry/collision and local viewport selection. Resource triangles are not a measured frame rate or whole-frame primitive total."},"\t"))
+	FileAccess.open("res://build/orchard-lod.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":passed,"checks":checks,"source_hashes":before,"source_unchanged":source_unchanged,"reference_commit":"5ca979591d8760753b10b6f8de190d0eee429306","nominal_pose":measured,"final_metrics":final_metrics,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"display_server":DisplayServer.get_name(),"adapter":RenderingServer.get_video_adapter_name(),"scope":"Actual Mobile/Vulkan instance-buffer readback, original geometry/collision and local viewport selection. Headless DummyRenderingServer cannot prove these buffers. Resource triangles are not a measured frame rate or whole-frame primitive total."},"\t"))
 	print("OROM_ORCHARD_LOD_OK" if passed else "OROM_ORCHARD_LOD_FAILED");quit(0 if passed else 1)

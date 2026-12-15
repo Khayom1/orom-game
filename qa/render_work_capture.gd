@@ -7,6 +7,10 @@ const Climate=preload("res://game/climate.gd")
 const CurrentWater=preload("res://shaders/water.gdshader")
 const SOURCES:=["game/main.gd","game/orchard_lod.gd","game/rural_world.gd","game/nature.gd","game/rural_layout.gd","game/world_stream.gd","game/atmosphere.gd","game/climate.gd","game/shore.gd","game/phone.gd","game/product_world.gd","shaders/foliage.gdshader","shaders/lake_sky.gdshaderinc","shaders/lake_motion.gdshaderinc","shaders/water.gdshader","shaders/panorama.gdshader","shaders/terrain.gdshader","shaders/rural_terrain.gdshader","qa/fixtures/water_5ca9795.gdshader","qa/fixtures/lake_sky_5ca9795.gdshaderinc","qa/fixtures/rural_world_5ca9795.gd","qa/fixtures/render_work_5ca9795.json","qa/render_work_capture.gd"]
 const WATER_PARAMETERS:=["field","ridges","dir_to_sun","sky_state","drift","mist","bed","rain","clock_seconds","breeze","impulse_0","impulse_1","impulse_2","impulse_3","impulse_4","impulse_5","impulse_6","impulse_7"]
+const PHOTO_MIN_DRAWS:=24
+const PHOTO_STABLE_DRAWS:=12
+const PHOTO_MAX_DRAWS:=60
+const PHOTO_MAX_WALL_MS:=90000
 var game:Node3D
 var lens:Camera3D
 var previous_water:Shader
@@ -36,11 +40,36 @@ func frames(count:int)->void:
 func stats()->Dictionary:
 	return {"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),"buffer_bytes":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED)}
 func photo(label:String)->Dictionary:
-	await frames(12)
+	# The unchanged source15 shader changed again on draws9..13 after an
+	# earlier stable plateau2..8: incremental sky radiance was still updating.
+	# Observe actual pixels after the evidenced minimum, without changing the
+	# production sky mode or relaxing the independent A/B <=1 pixel criterion.
+	var begin:=Time.get_ticks_msec()
+	var previous:=PackedByteArray()
+	var stable:=0
+	var observations:Array[Dictionary]=[]
+	var image:Image
+	for draw in PHOTO_MAX_DRAWS:
+		await frames(1)
+		image=root.get_texture().get_image()
+		var pixels:=image.get_data()
+		var identical:bool=not previous.is_empty() and pixels==previous
+		stable=stable+1 if identical else 0
+		var hash:=HashingContext.new();hash.start(HashingContext.HASH_SHA256);hash.update(pixels)
+		observations.append({"actual_draw":draw+1,"sha256_pixels":hash.finish().hex_encode(),"unchanged_from_previous":identical,"stable_streak":stable,"elapsed_wall_ms":Time.get_ticks_msec()-begin})
+		previous=pixels
+		if draw+1>=PHOTO_MIN_DRAWS and stable>=PHOTO_STABLE_DRAWS:break
+		if Time.get_ticks_msec()-begin>=PHOTO_MAX_WALL_MS:break
+	var elapsed_ms:=Time.get_ticks_msec()-begin
+	var channels:=3 if image.get_format()==Image.FORMAT_RGB8 else (4 if image.get_format()==Image.FORMAT_RGBA8 else 0)
+	var ready:bool=observations.size()>=PHOTO_MIN_DRAWS and stable>=PHOTO_STABLE_DRAWS and elapsed_ms<=PHOTO_MAX_WALL_MS and channels>0
+	var settling:={"ready":ready,"actual_draws":observations.size(),"stable_consecutive_observations":stable,"minimum_draws":PHOTO_MIN_DRAWS,"required_stable_observations":PHOTO_STABLE_DRAWS,"maximum_draws":PHOTO_MAX_DRAWS,"maximum_wall_ms":PHOTO_MAX_WALL_MS,"elapsed_wall_ms":elapsed_ms,"observations":observations}
+	check(label+" reaches unchanged rendered pixels before capture",ready,{"actual_draws":observations.size(),"stable_consecutive_observations":stable,"elapsed_wall_ms":settling.elapsed_wall_ms})
 	var file:="res://build/render-work-"+label+".png"
-	var image:=root.get_texture().get_image()
 	image.save_png(file);images.append(file)
-	var row:=stats();row.path=file;row.sha256=FileAccess.get_sha256(file)
+	var row:=stats();row.path=file;row.sha256=FileAccess.get_sha256(file);row.settling=settling
+	row.image_channels=channels;row.image_format="RGB8" if channels==3 else ("RGBA8" if channels==4 else "unsupported")
+	row.image_size=[image.get_width(),image.get_height()];row.pixel_sha256=observations[-1].sha256_pixels
 	return {"image":image,"row":row}
 func difference(a:Image,b:Image)->Dictionary:
 	var first:=a.get_data();var second:=b.get_data();var maximum:=0;var changed:=0;var total:=0.0
@@ -137,7 +166,9 @@ func run()->void:
 		{"id":"night","hour":23.0,"at":Vector3(0,2.1,7),"rotation":Vector3(-.18,0,0)}]:
 		lens.position=view.at;lens.rotation=view.rotation;climate(float(view.hour))
 		water(false);var first:=await photo("water-"+str(view.id)+"-before")
+		if not first.row.settling.ready:await finish();return
 		water(true);var second:=await photo("water-"+str(view.id)+"-after")
+		if not second.row.settling.ready:await finish();return
 		var delta:=difference(first.image,second.image)
 		image_pairs.append({"stage":"water-"+str(view.id),"before":first.row,"after":second.row,"difference":delta})
 		check("water "+str(view.id)+" preserves actual sampled pixels",delta.maximum_channel_delta<=1,delta)
@@ -161,7 +192,9 @@ func run()->void:
 		{"id":"edge","at":Vector3(-390,32,677),"target":Vector3(-405,31,720)}]:
 		lens.global_position=view.at;lens.look_at(view.target);climate(8.5)
 		trees(false);var first:=await photo("orchard-"+str(view.id)+"-before")
+		if not first.row.settling.ready:await finish();return
 		trees(true);var second:=await photo("orchard-"+str(view.id)+"-after")
+		if not second.row.settling.ready:await finish();return
 		var delta:=difference(first.image,second.image)
 		var detail:Dictionary=lod.diagnostics()
 		image_pairs.append({"stage":"orchard-"+str(view.id),"before":first.row,"after":second.row,"difference":delta,"lod":detail})

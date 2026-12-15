@@ -22,6 +22,15 @@ func hashes()->Dictionary:
 	var values:Dictionary={}
 	for path in SOURCES:values[path]=FileAccess.get_sha256("res://"+path)
 	return values
+func watch_playback(source:AudioStreamPlayer)->WeakRef:
+	# Native playback temporaries must not survive in the suspended test frame.
+	return weakref(source.get_stream_playback())
+func playback_retired(reference:WeakRef)->bool:
+	return reference.get_ref()==null
+func playback_identity(source:AudioStreamPlayer)->int:
+	return source.get_stream_playback().get_instance_id() if source.has_stream_playback() else 0
+func all_playbacks_retired(references:Array[WeakRef])->bool:
+	return references.all(func(reference):return playback_retired(reference))
 
 func run()->void:
 	source_hashes=hashes()
@@ -65,24 +74,28 @@ func run()->void:
 	var active_clock:float=phone._clock
 	phone.store.settings.note="Санҷиши сабти телефон дар ҷайб"
 	phone.queue_save();phone.music_select(0)
-	var playback:WeakRef=weakref(phone.music.get_stream_playback())
+	var playbacks:Array[WeakRef]=[watch_playback(phone.music)]
+	var original_playback:=playback_identity(phone.music)
 	await ticks(50)
 	var fresh:=Store.new();fresh.setup(phone.store.root)
 	check("active stopwatch and deferred storage continue while the pose is dormant",started and phone.ui._stopwatch>stopwatch+.65 and phone._clock>active_clock+.65 and phone._save_delay<0 and fresh.settings.note==phone.store.settings.note,{"stopwatch_elapsed":phone.ui._stopwatch-stopwatch,"active_clock_elapsed":phone._clock-active_clock})
 	check("an explicitly started original song remains active in the pocket",phone.music.playing and not phone.music.stream_paused and phone.music.stream.resource_path==phone.music_tracks[0].file and phone.screen_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED and phone.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED)
 	phone.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	var paused_clock:float=phone._clock
+	var paused_position:float=phone.music_position()
 	await ticks(4)
 	check("background lifecycle still pauses services and music",phone._background and phone._clock==paused_clock and phone.music.stream_paused)
 	phone.notification(Node.NOTIFICATION_APPLICATION_RESUMED);phone.toggle_music();await ticks(4)
 	check("foreground services resume with explicit music play and no render wake",not phone._background and phone._clock>paused_clock and phone.music.playing and not phone.music.stream_paused and not phone.model.visible and phone.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED and not game.products.lan.microphone_enabled)
+	check("explicit music resume preserves the existing native playback and song position",playback_identity(phone.music)==original_playback and phone.music_position()>=paused_position-.002,{"same_playback":playback_identity(phone.music)==original_playback,"paused_position":paused_position,"resumed_position":phone.music_position()})
+	playbacks.append(watch_playback(phone.music))
 	phone.music.stream_paused=false;phone.music.stop();phone.music.stream=null
 	game.soundscape.shutdown()
 	var deadline:=Time.get_ticks_msec()+1000
 	while Time.get_ticks_msec()<deadline:
-		if playback.get_ref()==null and game.soundscape.playbacks_retired():break
+		if all_playbacks_retired(playbacks) and game.soundscape.playbacks_retired():break
 		await process_frame
-	check("explicitly used audio retires without outstanding native playback",playback.get_ref()==null and game.soundscape.playbacks_retired())
+	check("explicitly used audio retires without outstanding native playback",all_playbacks_retired(playbacks) and game.soundscape.playbacks_retired())
 	var unchanged:=hashes()==source_hashes
 	check("runtime sources remain unchanged throughout the observation",unchanged)
 	var passed:=checks.all(func(row):return row.passed)

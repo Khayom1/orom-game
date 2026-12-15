@@ -22,13 +22,13 @@ import tempfile
 import types
 from zipfile import ZipFile, ZIP_DEFLATED
 
-ARTIFACTS = ("orom-android-arm64", "orom-build-evidence", "orom-android-evidence", "orom-native-product-evidence")
+ARTIFACTS = ("orom-android-arm64", "orom-build-evidence", "orom-android-evidence", "orom-native-product-evidence", "orom-offline-soak")
 BASELINE_COMMIT = "200f89d7a3a46e84c674d93ce3d2e8aedd45a401"
 PROFILE_ENGINE_SHA256 = "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
 PROFILE_ENGINE_BUILD = "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3"
 APKSIG_SHA256 = "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
 RUNTIME_ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|FATAL EXCEPTION|Fatal signal|ANR in com\.orom\.stillwaters|\bERROR:|ObjectDB instances leaked|resources still in use|\b[EF]\s+godot\s*:", re.I)
-EVIDENCE_SUFFIXES = {".json", ".log", ".txt", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".wav", ".ogg", ".avi", ".mp4", ".xml"}
+EVIDENCE_SUFFIXES = {".json", ".jsonl", ".log", ".txt", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".wav", ".ogg", ".avi", ".mp4", ".xml"}
 # This is a release floor, not an option to reuse a pre-fix APK. In addition,
 # every positive native/render gate declared by the selected workflow is read
 # from its own raw log. Counts may grow without making this contract stale.
@@ -43,6 +43,9 @@ REQUIRED_GATES = (
     ("qa/phone_close_capture.gd", "phone-close-render.log", "phone-close-after.json", "OROM_PHONE_CLOSE_CAPTURE_OK"),
     ("qa/orchard_lod_test.gd", "orchard-lod.log", "orchard-lod.json", "OROM_ORCHARD_LOD_OK"),
     ("qa/render_work_capture.gd", "render-work.log", "render-work.json", "OROM_RENDER_WORK_OK"),
+    ("qa/performance_meter_test.gd", "performance-meter.log", "performance-meter.json", "OROM_PERFORMANCE_METER_OK"),
+    ("qa/performance_settings_test.gd", "performance-settings.log", "performance-settings.json", "OROM_PERFORMANCE_SETTINGS_OK"),
+    ("qa/performance_capture.gd", "performance-render.log", "performance-render.json", "OROM_PERFORMANCE_RENDER_OK"),
     ("qa/swimming_test.gd", "swimming-native.log", "swimming-native.json", "OROM_SWIMMING_OK"),
     ("qa/swim_objects_test.gd", "swim-objects.log", "swim-objects.json", "OROM_SWIM_OBJECTS_OK"),
     ("qa/npc_swimming_test.gd", "npc-swimming.log", "npc-swimming.json", "OROM_NPC_SWIMMING_OK"),
@@ -61,6 +64,10 @@ REQUIRED_GATES = (
     ("qa/npc_obstacles_test.gd", "npc-obstacles.log", "npc-obstacles.json", "OROM_NPC_OBSTACLES_OK"),
     ("qa/npc_obstacles_capture.gd", "npc-obstacles-capture.log", "npc-obstacles-capture.json", "OROM_NPC_OBSTACLES_CAPTURE_OK"),
 )
+WRAPPED_GATES = {
+    "qa/performance_settings_test.gd": "tools/test_performance_settings.py",
+    "qa/performance_capture.gd": "tools/test_performance_capture.py",
+}
 JAVA_VERIFY = r'''import com.android.apksig.ApkVerifier;
 import java.io.File;
 import java.security.MessageDigest;
@@ -189,7 +196,7 @@ def evidence_file_allowed(name: str) -> bool:
     path = PurePosixPath(name)
     if secret_path(name):
         return False
-    if path.name in ("SOURCE_COMMIT", "SHA256SUMS"):
+    if path.name in ("SOURCE_COMMIT", "SHA256SUMS", "OROM-world-v2.save", "OROM-world-v2.save.bak"):
         return True
     if path.name.upper().startswith(("LICENSE", "THIRD_PARTY_NOTICES", "README")):
         return False
@@ -467,23 +474,199 @@ def inspect_render_work_measurements(report):
             "scope": "Same-scene frozen-simulation rendering ABBA; excludes autosave and ambient/vehicle audio. No Android FPS inference."}
 
 
-def inspect_required_gates(repo, commit, native, product):
+def inspect_render_settling(root, report):
+    from PIL import Image, ImageChops
+    observations_verified = 0
+    for pair in report.get("image_pairs", []):
+        decoded = []
+        for side in ("before", "after"):
+            row = pair.get(side, {}); settled = row.get("settling", {})
+            frames = settled.get("observations", [])
+            require(settled.get("ready") is True and settled.get("minimum_draws") == 24
+                    and settled.get("required_stable_observations") == 12 and settled.get("maximum_draws") == 60
+                    and settled.get("maximum_wall_ms") == 90000
+                    and isinstance(frames, list) and 24 <= len(frames) <= 60
+                    and settled.get("actual_draws") == len(frames), "A/B capture lacks bounded actual lighting convergence")
+            previous = None; streak = 0; last_time = -1
+            for index, frame in enumerate(frames, 1):
+                sha = frame.get("sha256_pixels"); tick = frame.get("elapsed_wall_ms")
+                require(frame.get("actual_draw") == index and isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha)
+                        and finite_positive(tick) and last_time <= tick <= 90000,
+                        "A/B readiness observations are missing, reordered or outside bounds")
+                identical = previous is not None and sha == previous
+                streak = streak + 1 if identical else 0
+                require(frame.get("unchanged_from_previous") is identical and frame.get("stable_streak") == streak,
+                        "A/B readiness reports stability that its actual pixel hashes do not support")
+                previous = sha; last_time = tick
+            require(streak >= 12 and settled.get("stable_consecutive_observations") == streak
+                    and last_time <= settled.get("elapsed_wall_ms", -1) <= 90000
+                    and row.get("pixel_sha256") == previous, "A/B saved image was captured before observed convergence")
+            channels = row.get("image_channels"); mode = {3: "RGB", 4: "RGBA"}.get(channels)
+            require(mode is not None and row.get("image_format") == mode + "8", "A/B pixel layout is unsupported")
+            path = one(root, Path(row.get("path", "")).name)
+            with Image.open(path) as original:
+                image = original.convert(mode)
+                require(list(image.size) == row.get("image_size")
+                        and hashlib.sha256(image.tobytes()).hexdigest() == previous,
+                        "Actual saved PNG bytes differ from converged pixel observations")
+                decoded.append(image.copy())
+            observations_verified += len(frames)
+        if pair.get("stage", "").startswith("water-") or pair.get("stage") == "orchard-near":
+            require(decoded[0].mode == decoded[1].mode and decoded[0].size == decoded[1].size, "Matched A/B image formats differ")
+            maximum = max(high for _, high in ImageChops.difference(*decoded).getextrema())
+            require(maximum <= 1 and pair.get("difference", {}).get("maximum_channel_delta") == maximum,
+                    "Actual matched image pixels exceed the retained visual equality criterion")
+    return {"observed_frames": observations_verified, "minimum_draws": 24, "required_stable_intervals": 12,
+            "scope": "Actual same-variant convergence before each capture; production sky mode and the one-LSB comparison remain unchanged."}
+
+
+def inspect_performance_settings(repo, commit, root, report):
+    require(report.get("passed") is True and report.get("native_processes") == 3
+            and report.get("engine_sha256") == PROFILE_ENGINE_SHA256 and report.get("engine_unchanged") is True
+            and report.get("source_unchanged") is True, "Cold ordinary settings proof is incomplete")
+    phases = report.get("phases", [])
+    require(isinstance(phases, list) and [row.get("phase") for row in phases] == ["write", "read", "off"],
+            "Cold settings proof lacks its three real process phases")
+    source_proof = verify_declared_gate_sources(repo, commit, "qa/performance_settings_test.gd", report.get("source_hashes"), "cold settings")
+    checks = 0
+    for row in phases:
+        label = "performance-settings-" + row["phase"]
+        native = read_json(one(root, label + ".json")); log = one(root, label + ".log")
+        require(row.get("exit_code") == 0 and row.get("clean_log") is True
+                and row.get("raw_log_sha256") == digest(log)
+                and all(row.get(key) == value for key, value in native.items())
+                and row.get("source_hashes") == report["source_hashes"], "Cold process receipt differs from its actual native phase")
+        checks += check_report(native, label)
+        require_gate_marker(log, "OROM_PERFORMANCE_SETTINGS_PHASE_OK")
+        expected = {"show_fps": row["phase"] == "write", "fps": 2 if row["phase"] == "write" else 0, "diagnostics": False}
+        require(native.get("saved_settings") == expected, "Cold process did not persist the intended independent setting")
+    return {"checks": checks, "processes": 3, "source_proof": source_proof,
+            "scope": "Ordinary isolated main-scene configuration persistence, not headless rendering speed."}
+
+
+def inspect_benchmark_metrics(report):
+    raw, flags = report.get("raw_frame_intervals_ms"), report.get("raw_settings_menu_flags")
+    require(isinstance(raw, list) and 2 <= len(raw) <= 40000 and all(finite_positive(value) for value in raw)
+            and isinstance(flags, list) and len(flags) == len(raw)
+            and all(type(value) is int and value in (0, 1) for value in flags), "Benchmark lacks bounded actual interval/menu samples")
+    cap = report.get("initial_state", {}).get("settings", {}).get("effective_frame_cap")
+    require(type(cap) is int and cap in (30, 60, 120), "Benchmark omits its real initial cap")
+    budget = 1000.0 / cap
+    for name, flag in (("gameplay", 0), ("menus", 1)):
+        samples = [value for value, menu in zip(raw, flags) if menu == flag]
+        summary = report.get(name, {})
+        require(summary.get("sample_count") == len(samples), "Benchmark sample count differs from raw data: " + name)
+        if not samples:
+            require(summary.get("available") is False, "Empty menu timing is presented as measured")
+            continue
+        ordered = sorted(samples); duration = sum(samples)
+        nearest = lambda fraction: ordered[max(0, math.ceil(len(ordered) * fraction) - 1)]
+        expected = {"duration_seconds": duration / 1000, "average_fps": len(samples) * 1000 / duration,
+                    "frame_p50_ms": nearest(.50), "frame_p95_ms": nearest(.95), "frame_p99_ms": nearest(.99),
+                    "p99_equivalent_fps": 1000 / nearest(.99), "maximum_frame_ms": ordered[-1],
+                    "initial_cap_frame_budget_ms": budget}
+        require(summary.get("available") is True and summary.get("quantile_method") == "nearest_rank"
+                and all(finite_positive(summary.get(key)) and math.isclose(summary[key], value, rel_tol=1e-6, abs_tol=1e-6)
+                        for key, value in expected.items()), "Benchmark summary differs from actual raw intervals: " + name)
+        slow = {"slow_frames_over_50_ms": 50, "slow_frames_over_100_ms": 100, "slow_frames_over_250_ms": 250,
+                "frames_over_1_5x_initial_cap_budget": budget * 1.5}
+        require(all(summary.get(key) == sum(value > threshold for value in samples) for key, threshold in slow.items()),
+                "Benchmark stutter counts differ from retained slow frames")
+    require(report.get("gameplay", {}).get("sample_count", 0) >= 2, "Benchmark has no real gameplay interval pair")
+    return {"raw_intervals": len(raw), "gameplay": report["gameplay"], "menus": report["menus"]}
+
+
+def inspect_owner_benchmark(report, commit):
+    require(report.get("kind") == "owner_operated_shipping_playtest"
+            and report.get("timing_source") == "monotonic_rendering_server_frame_post_draw"
+            and report.get("presentation_frame_timing", {}).get("available") is False
+            and report.get("scenario_source") == "owner_selected_label_not_automatic_activity_verification",
+            "Owner benchmark timing or scenario scope is misrepresented")
+    require(report.get("build", {}).get("source_commit") == commit
+            and report["build"].get("embedded_build_info") is True, "Owner benchmark belongs to an unknown/different build")
+    device = report.get("device", {})
+    require(device.get("engine") == "4.6.3-stable (official)" and device.get("engine_build") == PROFILE_ENGINE_BUILD
+            and device.get("renderer") == "mobile" and device.get("display_server") != "headless"
+            and device.get("physical_device_independently_verified") is False
+            and report.get("thermal", {}).get("available") is False and report.get("battery", {}).get("available") is False,
+            "Software benchmark invents device, battery, thermal or renderer acceptance")
+    states = [report.get("initial_state", {}), report.get("final_state", {})]
+    observations = report.get("observations", [])
+    require(isinstance(observations, list) and observations, "Owner benchmark lacks actual service/context observations")
+    states += [row.get("state", {}) for row in observations]
+    for state in states:
+        shipping = state.get("shipping", {})
+        require(shipping.get("inspection") is False and shipping.get("audio_enabled") is True
+                and shipping.get("autosave_enabled") is True and shipping.get("beach_ai_processing") is True
+                and shipping.get("autosave_error") == "" and shipping.get("autosave_remote_write_blocked") is False
+                and state.get("settings", {}).get("time_scale") == 1.0, "Owner benchmark disabled ordinary game services or changed time")
+    measured = inspect_benchmark_metrics(report)
+    requested = report.get("requested_gameplay_seconds")
+    require(type(requested) is int and 30 <= requested <= 300
+            and finite_positive(report.get("wall_duration_seconds")), "Owner benchmark duration contract is absent")
+    if report.get("end_reason") == "duration_reached":
+        require(report.get("completed_requested_duration") is True
+                and measured["gameplay"]["duration_seconds"] >= requested, "Short owner recording is marked complete")
+    else:
+        require(report.get("end_reason") == "owner_stopped" and report.get("completed_requested_duration") is False,
+                "Unexpected or falsely completed owner-style QA recording")
+    return measured
+
+
+def inspect_performance_render(repo, commit, root, report):
+    require(report.get("renderer") == "mobile" and report.get("source_unchanged") is True,
+            "FPS evidence lacks actual unchanged Mobile source")
+    proof = read_json(one(root, "performance-render-proof.json"))
+    require(proof.get("passed") is True and proof.get("exit_code") == 0 and proof.get("clean_log") is True
+            and proof.get("engine_sha256") == PROFILE_ENGINE_SHA256 and proof.get("engine_unchanged") is True
+            and proof.get("isolated_user_data") is True and proof.get("inspection_mode") is False and proof.get("fixed_fps") is False
+            and proof.get("raw_log_sha256") == digest(one(root, "performance-render.log"))
+            and proof.get("native_report_sha256") == digest(one(root, "performance-render.json")),
+            "FPS normal-mode wrapper receipt differs from actual native execution")
+    views = report.get("views", [])
+    require([row.get("label") for row in views] == ["fps-on", "fps-stall", "fps-off", "benchmark-summary"]
+            and all(row.get("saved") is True for row in views), "Actual FPS/benchmark UI views are incomplete")
+    files = report.get("owner_reports", [])
+    require([row.get("path") for row in files] == [f"res://build/performance-owner-report-{i}.json" for i in range(2)],
+            "Owner-style partial/complete recordings are missing")
+    recordings = []
+    for index, row in enumerate(files):
+        path = one(root, Path(row["path"]).name)
+        require(digest(path) == row.get("sha256"), "Owner report raw bytes changed")
+        data = read_json(path)
+        require(data.get("end_reason") == ("owner_stopped" if index == 0 else "duration_reached"),
+                "Owner-style QA omits explicit Stop or duration completion")
+        recordings.append(inspect_owner_benchmark(data, commit))
+    return {"recordings": recordings, "views": len(views),
+            "scope": "Actual ordinary software-rendered FPS GUI and shipping recorder. No physical Galaxy A35 acceptance."}
+
+
+def inspect_required_gates(repo, commit, native, product, soak=None):
     workflow = git(repo, "show", f"{commit}:.github/workflows/android.yml").decode()
     tree = source_tree(repo, commit)
     declared = workflow_gates(workflow)
     declared_pairs = {(r["log"], r["marker"]) for r in declared}
     for script, log, report, marker in REQUIRED_GATES:
-        require(script in tree and "res://" + script in workflow, f"Final source lacks required QA invocation: {script}")
+        invoked = "res://" + script in workflow
+        if not invoked and script in WRAPPED_GATES:
+            wrapper = WRAPPED_GATES[script]
+            invoked = wrapper in tree and wrapper in workflow and "res://" + script in git(repo, "show", f"{commit}:{wrapper}").decode()
+        require(script in tree and invoked, f"Final source lacks required QA invocation: {script}")
         require((log, marker) in declared_pairs, f"Final workflow omits required gate: {marker}")
     logs = []
+    log_roots = (native, product) + ((soak,) if soak is not None else ())
     for row in declared:
-        matches = [p for root in (native, product) for p in root.rglob(PurePosixPath(row["log"]).name) if p.is_file()]
+        matches = [p for root in log_roots for p in root.rglob(PurePosixPath(row["log"]).name) if p.is_file()]
         require(len(matches) == 1, f"Missing/ambiguous declared gate log: {row['log']}")
         logs.append(require_gate_marker(matches[0], row["marker"]))
     reports = {}
     for script, _, name, _ in REQUIRED_GATES:
         evidence = product if name == "npc-obstacles-capture.json" else native
         path = one(evidence, name); report = read_json(path)
+        if name == "performance-settings.json":
+            reports[name] = inspect_performance_settings(repo, commit, evidence, report)
+            reports[name]["sha256"] = digest(path)
+            continue
         result = {"checks": check_report(report, name), "sha256": digest(path)}
         if name in ("npc-obstacles.json", "npc-obstacles-capture.json"):
             require(report.get("source_stable") is True, "NPC obstacle gate lacks stable-source proof")
@@ -498,7 +681,7 @@ def inspect_required_gates(repo, commit, native, product):
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
             result["startup"] = inspect_player_startup(report, name == "player-startup-render.json")
-        elif name in ("phone-idle.json", "phone-close-after.json", "orchard-lod.json", "render-work.json"):
+        elif name in ("phone-idle.json", "phone-close-after.json", "orchard-lod.json", "render-work.json", "performance-meter.json", "performance-render.json"):
             require(report.get("source_unchanged") is True, f"New runtime gate lacks unchanged-source proof: {name}")
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
             if name == "phone-close-after.json":
@@ -521,6 +704,11 @@ def inspect_required_gates(repo, commit, native, product):
             expected = {"shore", "wading", "entry", "stroke", "turn", "treading", "return", "land"}
             require(expected <= {row.get("view") for row in report.get("observations", [])}, "Missing continuous swimming route capture phase")
         result["media"] = inspect_report_media(evidence, report, name)
+        if name == "performance-render.json":
+            result["shipping_benchmark"] = inspect_performance_render(repo, commit, evidence, report)
+        if name == "orchard-lod.json":
+            require(report.get("renderer") == "mobile" and report.get("display_server") != "headless",
+                    "Orchard instance buffers require an actual renderer; Dummy readbacks are not geometry evidence")
         if name == "phone-close-after.json":
             require(report.get("phase") == "after" and report.get("renderer") == "mobile"
                     and {row.get("view") for row in report.get("samples", [])} == {"home", "camera", "back-contact", "first-person"},
@@ -537,6 +725,7 @@ def inspect_required_gates(repo, commit, native, product):
             require(len(result["media"]) == 18 and all(row.get("dimensions") == [1280, 720] for row in result["media"].values()),
                     "Render work requires all eighteen original Mobile images")
             result["measurements"] = inspect_render_work_measurements(report)
+            result["readiness"] = inspect_render_settling(evidence, report)
         if name == "player-startup-render.json":
             require(len(result["media"]) == 4 and all(row.get("dimensions") == [1280, 720] for row in result["media"].values()),
                     "Startup first-frame/camera images differ from the declared viewport")
@@ -998,6 +1187,137 @@ def inspect_voice(voice):
     return {"checks": count, "native_calls": 2, "received_packets": peer["received_packets"], "received_bytes": peer["received_bytes"], "capture_observations": observations, "physical_microphone_tested": False, "acoustic_quality_tested": False, "synthetic_pcm_injected": False}
 
 
+def inspect_android_performance(repo, commit, root):
+    require("tools/android_performance_test.py" in git(repo, "show", f"{commit}:tools/android_playtest.sh").decode(),
+            "Exact Android playtest omits actual FPS controls")
+    report = read_json(one(root, "android-performance-report.json"))
+    count = check_report(report, "actual Android FPS controls")
+    require(report.get("platform") == "Native Android x86_64 emulator"
+            and report.get("physical_galaxy_a35_test") is False and report.get("performance_claim") is None,
+            "Android FPS UI evidence is being misrepresented as physical A35 performance")
+    require_gate_marker(one(root, "android-performance.log"), "OROM_ANDROID_PERFORMANCE_OK")
+    snapshots = []
+    for name, enabled, cap in (("fps-baseline", False, 30), ("fps-on", True, 30),
+                               ("fps-cap-60", True, 60), ("fps-cap-120", True, 120),
+                               ("fps-stall", True, 120), ("fps-cap-30", True, 30),
+                               ("fps-off", False, 30), ("fps-final", False, 30)):
+        path = one(root, name + ".json"); sample = read_json(path)
+        meter = sample.get("performance_display", {})
+        require(meter.get("enabled") is enabled and meter.get("label_visible") is enabled
+                and meter.get("frame_cap") == cap and meter.get("presentation_timing") is False
+                and meter.get("timing_source") == "monotonic_rendering_server_frame_post_draw",
+                "Android FPS snapshot differs from actual requested UI state: " + name)
+        position = meter.get("label_position", [])
+        require(isinstance(position, list) and len(position) == 2
+                and all(isinstance(value, (int, float)) and math.isfinite(value) for value in position)
+                and 0 <= position[0] < 160 and 0 <= position[1] < 120, "Android FPS label lacks a safe upper-left placement")
+        if enabled:
+            samples, span, fps = meter.get("window_intervals"), meter.get("window_ms"), meter.get("fps")
+            require(meter.get("warming") is False and type(samples) is int and 1 <= samples <= 240
+                    and finite_positive(span) and finite_positive(fps)
+                    and math.isclose(fps, samples * 1000 / span, rel_tol=1e-6, abs_tol=1e-6)
+                    and str(meter.get("label_text", "")).startswith("FPS: ") and "…" not in meter["label_text"],
+                    "Android meter substitutes a cap or omits actual rendered intervals: " + name)
+        snapshots.append({"name": name, "sha256": digest(path), "meter": meter})
+    stall = report.get("stall", {})
+    require(stall.get("requested_seconds") == .4 and finite_positive(stall.get("host_elapsed_seconds"))
+            and stall["host_elapsed_seconds"] >= .4 and stall.get("not_device_performance") is True,
+            "Actual Android intentional-stall observation is missing")
+    media = {}
+    from PIL import Image
+    for label in ("fps-on", "fps-cap120", "fps-stall", "fps-off"):
+        path = one(root, label + ".png")
+        with Image.open(path) as image:
+            image.load(); require(image.width >= 640 and image.height >= 360, "Android FPS screenshot is incomplete")
+            media[path.name] = {"sha256": digest(path), "dimensions": list(image.size), "bytes": path.stat().st_size}
+    return {"checks": count, "snapshots": snapshots, "media": media,
+            "scope": "Actual disposable Android emulator touch UI and deliberate stall; ordinary cold persistence and shipping benchmark are independently required."}
+
+
+def inspect_offline_soak(repo, commit, root):
+    proof = read_json(one(root, "source-proof.json"))
+    native_path = one(root, "session-soak.json"); native = read_json(native_path)
+    log_path = one(root, "engine.log"); raw = log_path.read_text()
+    observations_path = one(root, "observations.jsonl")
+    observations = [json.loads(line) for line in observations_path.read_text().splitlines()]
+    heartbeats_path = one(root, "process-heartbeats.jsonl")
+    heartbeats = [json.loads(line) for line in heartbeats_path.read_text().splitlines()]
+    require(proof.get("source_commit") == commit and native.get("source_commit") == commit
+            and proof.get("passed") is True and proof.get("source_stable") is True and proof.get("engine_stable") is True
+            and proof.get("observer_errors") == [] and proof.get("physical_android") is False,
+            "Offline day is incomplete, failed or belongs to another source")
+    require(proof.get("engine_sha256_before") == PROFILE_ENGINE_SHA256 == proof.get("engine_sha256_after")
+            and proof.get("required_duration_seconds") == 1440 and proof.get("process_deadline_seconds") == 1590,
+            "Offline day engine or full-duration contract differs")
+    for path, field in (("tools/run_session_soak.py", "python_harness_sha256"), ("qa/session_soak.gd", "native_harness_sha256")):
+        require(hashlib.sha256(git(repo, "show", f"{commit}:{path}")).hexdigest() == proof.get(field),
+                "Offline day used another observer: " + path)
+    require(digest(native_path) == proof.get("native_report_sha256") and digest(log_path) == proof.get("raw_log_sha256")
+            and digest(observations_path) == proof.get("observations_sha256")
+            and digest(heartbeats_path) == proof.get("process_heartbeats_sha256"), "Offline raw evidence hash mismatch")
+    before = read_json(one(root, "source-before.json")); after = read_json(one(root, "source-after.json"))
+    require(before == after and before.get("source_commit") == commit
+            and set(before.get("tracked", {})) == set(source_tree(repo, commit)), "Offline day source inventory changed or is incomplete")
+    source_proof = verify_source_hashes(repo, commit, before["tracked"], "complete offline day")
+    profile_file_inventory(before.get("prepared_assets"), "offline prepared raw assets", assets=True)
+    helper = source_module(repo, commit, "tools/run_session_soak.py")
+    errors = helper.acceptance_errors(native, raw, proof.get("process_exit_code"), True, True, heartbeats, "")
+    require(not errors, "Offline lifetime observation failed independent checks: " + str(errors))
+    # The day observer deliberately accumulates keyed invariant failures;
+    # other native fixtures use a list. Keep that real schema, without making
+    # the generic report checker silently accept arbitrary non-list failures.
+    require(type(native.get("failures")) is dict and not native["failures"],
+            "Offline day records invariant failures or omits their real schema")
+    native_checks = {key: value for key, value in native.items() if key != "failures"}
+    require(check_report(native_checks, "complete offline day") > 0 and native.get("display") == "headless"
+            and native.get("audio_driver") == "Dummy", "Offline lifetime scope is misrepresented")
+    require(len(heartbeats) == proof.get("observed_heartbeats") and heartbeats,
+            "Offline process heartbeat count differs from the receipt")
+    require([row.get("minute") for row in observations] == list(range(25))
+            and all(not row.get("invariant_failures") for row in observations)
+            and observations[0] == native.get("first") and observations[-1] == native.get("last"),
+            "Offline day omits actual minute observations or disagrees with final report")
+    normal_modes = {"inspection": False, "smoke_test": False, "android_test": False,
+                    "time_scale": 1.0, "max_fps": 30, "frame_sampling_active": True,
+                    "soundscape_enabled": True, "guest_saving_enabled": True,
+                    "household_saving_enabled": True, "world_saving_enabled": True}
+    require(all(isinstance(row.get("runtime_mode"), dict)
+                and all(row["runtime_mode"].get(key) == value for key, value in normal_modes.items())
+                for row in observations), "Offline observations do not retain ordinary audio, AI saves, time and frame cap")
+    last = observations[-1]
+    require(finite_positive(last.get("elapsed_seconds")) and last["elapsed_seconds"] >= 1440
+            and abs(last.get("clock_delta_seconds", 0) - last["elapsed_seconds"]) < .5
+            and last.get("persistence", {}).get("checksum_valid") is True and last["persistence"].get("saves", 0) > 0,
+            "Offline day lacks real clock advance and a valid ordinary autosave")
+    saved = last["persistence"]
+    candidates = [path for name in ("OROM-world-v2.save", "OROM-world-v2.save.bak")
+                  for path in root.rglob(name) if path.is_file() and not path.is_symlink()]
+    # Teardown can cross one normal autosave boundary. The exact last observed
+    # file must therefore survive as the current save or its ordinary backup.
+    matching = [path for path in candidates if path.stat().st_size == saved.get("bytes")
+                and digest(path) == saved.get("sha256")]
+    require(matching, "Actual last ordinary autosave bytes are absent from main/backup evidence")
+    payload = matching[0].read_bytes(); magic = b"OROMWORLD2"; header = len(magic) + 36
+    require(payload.startswith(magic) and header <= len(payload) <= header + 2097152,
+            "Offline autosave has an invalid real envelope")
+    length = int.from_bytes(payload[len(magic):len(magic) + 4], "little")
+    require(length == len(payload) - header
+            and hashlib.sha256(payload[header:]).digest() == payload[len(magic) + 4:header],
+            "Offline autosave's actual payload checksum or length is invalid")
+    progress = [json.loads(line.split(" ", 1)[1]) for line in raw.splitlines() if line.startswith("OROM_SOAK_PROGRESS ")]
+    require(len(progress) == 25 and all(row.get("minute") == obs["minute"] and row.get("elapsed_seconds") == obs["elapsed_seconds"]
+                                      for row, obs in zip(progress, observations)), "Offline raw progress differs from durable snapshots")
+    require_gate_marker(log_path, "OROM_SESSION_SOAK_OK")
+    require_gate_marker(one(root, "session-soak.log"), "OROM_OFFLINE_SOAK_OK")
+    return {"passed": True, "source_commit": commit, "real_seconds": last["elapsed_seconds"],
+            "clock_seconds": last["clock_delta_seconds"], "ordinary_autosaves": last["persistence"]["saves"],
+            "minute_snapshots": len(observations), "process_heartbeats": len(heartbeats), "source_proof": source_proof,
+            "ordinary_save": {"artifact_path": matching[0].relative_to(root).as_posix(),
+                              "sha256": saved["sha256"], "bytes": len(payload), "payload_checksum_verified": True},
+            "native_checks": len(native["checks"]), "metrics": native.get("metric_extrema"),
+            "scope": "Complete ordinary idle offline day, headless Dummy audio with sampled owned-socket absence; no rendered/physical Android FPS, acoustic or thermal acceptance."}
+
+
 def inspect(args):
     require(re.fullmatch(r"[0-9a-f]{40}", args.commit), "--commit must be the full lowercase Git SHA")
     require(args.run > 0 and re.fullmatch(r"[0-9a-f]{64}", args.expected_certificate_sha256), "Invalid run or expected signer")
@@ -1014,8 +1334,9 @@ def inspect(args):
             require(receipt["size_in_bytes"] == proof["bytes"], f"Provider artifact length mismatch: {name}")
         require(receipt.get("files") == len(proof["members"]), f"Artifact member count mismatch: {name}")
         receipts[name], archives[name] = receipt, proof
-    arm, native, android, product = (args.ci / n for n in ARTIFACTS)
-    required_gates = inspect_required_gates(args.repo, args.commit, native, product)
+    arm, native, android, product, soak = (args.ci / n for n in ARTIFACTS)
+    required_gates = inspect_required_gates(args.repo, args.commit, native, product, soak)
+    offline_soak = inspect_offline_soak(args.repo, args.commit, soak)
     for root in (arm, product):
         require(one(root, "SOURCE_COMMIT").read_text().strip() == args.commit, f"Embedded source mismatch: {root}")
         require(read_json(one(root, "build_info.json")).get("source_commit") == args.commit, f"Build-info source mismatch: {root}")
@@ -1039,6 +1360,7 @@ def inspect(args):
     require(native_reports, "No native gate reports")
     input_report = read_json(one(android, "android-input-report.json")); phone_report = read_json(one(android, "android-phone-report.json"))
     input_checks = check_report(input_report, "android-input-report.json"); phone_checks = check_report(phone_report, "android-phone-report.json")
+    android_performance = inspect_android_performance(args.repo, args.commit, android)
     voice = inspect_voice(read_json(one(android, "android-voice-report.json")))
     emulator = read_json(one(android, "emulator-apk.json"))
     require(emulator.get("abi") == "x86_64" and emulator.get("packaged_build_info", {}).get("source_commit") == args.commit and emulator.get("android_test_argument_required") is True, "Wrong-source/non-QA Android emulator export")
@@ -1060,8 +1382,8 @@ def inspect(args):
     return {"source_commit": args.commit, "source_tree": git(args.repo, "rev-parse", args.commit + "^{tree}").decode().strip(), "run_id": args.run, "run_url": f"https://github.com/Khayom1/orom-game/actions/runs/{args.run}", "accepted_run": accepted,
             "package": {"name": package[1], "version_code": int(package[2]), "version": package[3]}, "apk": apk_proof, "signature": signature, "permissions_from_verified_CI_aapt2_dump": permissions,
             "packaged_notice_count": len(apk_proof["packaged_license_notices"]), "receipts": receipts, "artifact_archive_proof": archives, "native_gate_reports": native_reports, "required_gate_proof": required_gates,
-            "android": {"platform": "Android x86_64 emulator; delivered ABI separately verified ARM64", "input_checks": input_checks, "phone_checks": phone_checks, "voice": voice, "actual_photo": photo, "physical_Galaxy_A35_tested": False},
-            "raw_log_checks": logs, "native_movie": movie_proof, "phone_media": inspect_phone_media(native), "ci_profile": profile, "local_profile_comparison": local_profiles, "visual_inspection": inspect_visual_receipt(args.ci, args.commit, args.run),
+            "android": {"platform": "Android x86_64 emulator; delivered ABI separately verified ARM64", "input_checks": input_checks, "phone_checks": phone_checks, "performance_controls": android_performance, "voice": voice, "actual_photo": photo, "physical_Galaxy_A35_tested": False},
+            "raw_log_checks": logs, "offline_soak": offline_soak, "native_movie": movie_proof, "phone_media": inspect_phone_media(native), "ci_profile": profile, "local_profile_comparison": local_profiles, "visual_inspection": inspect_visual_receipt(args.ci, args.commit, args.run),
             "_apk_path": apk, "_movie_path": movie, "_profile_files": profile_files, "_acceptance_path": proof_path}
 
 
