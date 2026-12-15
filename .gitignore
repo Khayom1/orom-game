@@ -19,3 +19,6 @@ assets/wildlife/*.glb
 assets/wildlife/*.png
 assets/fonts/*.ttf
 assets/audio/foley/
+
+# CI development signing identity is never source or an artifact.
+.ci-test-signing/

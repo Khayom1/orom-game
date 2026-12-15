@@ -1,7 +1,7 @@
 name: Android APK and visual evidence
 on:
   push:
-    branches: [main]
+    branches: [main, feature/orom-sarband]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -11,6 +11,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    # The first-party feature branch builds on push; avoid an identical PR run.
+    # Forks and other pull requests retain the normal pull_request gate.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'feature/orom-sarband'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -144,6 +147,8 @@ jobs:
           run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
+          run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log
+          run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi
@@ -170,12 +175,37 @@ jobs:
           for view in sunny front rain after-rain night fog; do
             python tools/check_capture.py "build/$view.png"
           done
+      - name: Restore development signing identity
+        id: debug-key
+        uses: actions/cache/restore@v4
+        with:
+          path: .ci-test-signing
+          key: orom-debug-signing-v1-${{ github.repository_id }}
+      - name: Prepare development signing identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-test-signing
+          chmod 700 .ci-test-signing
+          key="$PWD/.ci-test-signing/orom-debug.keystore"
+          if [ ! -f "$key" ]; then
+            keytool -genkeypair -keystore "$key" -alias androiddebugkey -storepass android -keypass android -dname 'CN=OROM Debug,O=Development,C=US' -keyalg RSA -keysize 2048 -validity 3650
+          fi
+          chmod 600 "$key"
+          keytool -list -keystore "$key" -storepass android -alias androiddebugkey >/dev/null
+          # Development only: never upload this key with artifacts or commit it.
+          echo "OROM_DEBUG_KEYSTORE=$key" >> "$GITHUB_ENV"
+      - name: Persist development signing identity
+        if: steps.debug-key.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .ci-test-signing
+          key: ${{ steps.debug-key.outputs.cache-primary-key }}
       - name: Export signed debug APK
         shell: bash
         run: |
           set -euo pipefail
-          key="$RUNNER_TEMP/orom-debug.keystore"
-          keytool -genkeypair -keystore "$key" -alias androiddebugkey -storepass android -keypass android -dname 'CN=OROM Debug,O=Development,C=US' -keyalg RSA -keysize 2048 -validity 3650
+          key="$OROM_DEBUG_KEYSTORE"
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$key"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
@@ -273,7 +303,7 @@ jobs:
               'Physical Galaxy A35 performance: not verified.\n'
               'Source commit: ' + subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() + '\n')
           PY
-          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$RUNNER_TEMP/orom-debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$OROM_DEBUG_KEYSTORE"
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
