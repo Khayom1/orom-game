@@ -4,7 +4,7 @@ extends SceneTree
 const Candidate = preload("res://game/terrain_quality_vegetation_meshes.gd")
 const Previous = preload("res://game/nature.gd")
 const PREVIOUS_SHA = "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c"
-const SOURCES = ["game/terrain_quality_vegetation_meshes.gd", "shaders/terrain_quality_vegetation_leaves.gdshader", "game/nature.gd", "game/orchard_lod.gd", "qa/orchard_lod_test.gd", "qa/terrain_quality_vegetation_mesh.gd"]
+const SOURCES = ["game/terrain_quality_vegetation_meshes.gd", "shaders/terrain_quality_vegetation_leaves.gdshader", "game/rural_world.gd", "game/nature.gd", "game/orchard_lod.gd", "qa/orchard_lod_test.gd", "qa/terrain_quality_vegetation_mesh.gd"]
 var checks: Array[Dictionary] = []
 
 func _initialize() -> void:
