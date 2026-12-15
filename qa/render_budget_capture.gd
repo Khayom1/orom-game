@@ -134,17 +134,17 @@ func run()->void:
 	game.adaptive_scale=.62;root.scaling_3d_scale=.62
 	var volume:float=game.settings.nature_volume
 	game._setting_changed(&"nature_volume",.37)
-	check("actual main volume handler preserves settled resolution",is_equal_approx(root.scaling_3d_scale,.62))
+	if not check("actual main volume handler preserves settled resolution",is_equal_approx(root.scaling_3d_scale,.62)):await finish();return
 	game._setting_changed(&"nature_volume",volume)
 	game._setting_changed(&"quality",1)
-	check("actual main explicit quality handler restores valid ceiling",is_equal_approx(root.scaling_3d_scale,2.0/3.0))
+	if not check("actual main explicit quality handler restores valid ceiling",is_equal_approx(root.scaling_3d_scale,2.0/3.0)):await finish();return
 	root.size=Vector2i(1280,720)
 	await draw()
-	check("actual surface signal restores720p ceiling",root.size==Vector2i(1280,720) and is_equal_approx(root.scaling_3d_scale,.85))
+	if not check("actual surface signal restores720p ceiling",root.size==Vector2i(1280,720) and is_equal_approx(root.scaling_3d_scale,.85)):await finish();return
 	game.adaptive_scale=.73;root.scaling_3d_scale=.73
 	root.size=SIZE
 	await draw()
-	check("actual surface signal clamps prior adaptive fraction",root.size==SIZE and root.get_texture().get_size()==Vector2(SIZE) and is_equal_approx(root.scaling_3d_scale,.60))
+	if not check("actual surface signal clamps prior adaptive fraction",root.size==SIZE and root.get_texture().get_size()==Vector2(SIZE) and is_equal_approx(root.scaling_3d_scale,.60)):await finish();return
 	game._setting_changed(&"quality",1)
 	if not await scenario("coast-day",8.5,Vector3(64,Shore.height(64,38)+3,38),Vector3(111,Shore.height(111,64),64)):await finish();return
 	if not await scenario("village-fog",14.65,Vector3(-250,Rural.height(-250,760)+1.62,760),Vector3(-250,44,945)):await finish();return
