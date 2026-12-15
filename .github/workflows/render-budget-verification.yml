@@ -79,7 +79,7 @@ jobs:
           curl --fail --silent --show-error --max-time 60 "${headers[@]}" "$artifact_api" -o build/render-budget-verification/provider-artifact-before.json
           curl --fail --silent --show-error --max-time 60 "${headers[@]}" "$run_api" -o build/render-budget-verification/provider-run.json
           # curl strips Authorization when this redirects to a different host.
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 180 "${headers[@]}" "$artifact_api/zip" -o "$RUNNER_TEMP/orom-prepared-assets.zip"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 93677679 "${headers[@]}" "$artifact_api/zip" -o "$RUNNER_TEMP/orom-prepared-assets.zip"
           curl --fail --silent --show-error --max-time 60 "${headers[@]}" "$artifact_api" -o build/render-budget-verification/provider-artifact-after.json
           python tools/restore_verified_raw_assets.py --repo . --checkout-commit "$GITHUB_SHA" --archive "$RUNNER_TEMP/orom-prepared-assets.zip" --artifact-before build/render-budget-verification/provider-artifact-before.json --artifact-after build/render-budget-verification/provider-artifact-after.json --run-proof build/render-budget-verification/provider-run.json --output build/render-budget-verification/raw-assets
           python tools/run_render_budget_ci.py --stage source --source-commit "$GITHUB_SHA" --output build/render-budget-verification/source-after-assets.json

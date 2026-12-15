@@ -17,6 +17,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 import host_focus_inputs as inputs
@@ -39,6 +40,26 @@ SUPPORT = {
 SCOPE = (probe.SCOPE + " Separate public hosted runner, fresh local imports and "
          "fingerprinted system lavapipe; not comparable to a different machine "
          "as a controlled performance pair. Old local failed attempts remain.")
+
+
+class Interrupted(probe.Refusal):
+    """An actual outer signal; incomplete final checks cannot be accepted."""
+
+
+def phase_receipt(path, value):
+    """A signal must not reuse a temporary file opened by the interrupted write."""
+    data = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    descriptor, temporary = tempfile.mkstemp(prefix=".phase-", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            stream.write(data)
+            stream.flush()
+        os.replace(temporary, path)
+    finally:
+        try:
+            Path(temporary).unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def source(project, commit, tree):
@@ -139,56 +160,103 @@ def run(args):
     proof = {"schema": "orom-render-budget-ci-v1", "passed": False, "engine_launched": False,
              "source_commit": args.source_commit, "source_tree": args.source_tree,
              "started_utc": datetime.now(timezone.utc).isoformat(), "scope": SCOPE,
-             "host_wide_isolation_verified": False}
+             "host_wide_isolation_verified": False, "phase": "preflight",
+             "final_checks_complete": False, "output_inventory_complete": False,
+             "cleanup_pending": False}
     before = prepared = backend = identity = None
+    native_validated = False
+    receipt = args.output / "proof.json"
     handlers = {}
     def interrupted(signum, _frame):
-        raise probe.Refusal("Outer invocation interrupted by signal " + str(signum))
+        if proof.get("interrupted"):
+            return  # A repeated signal must not interrupt the owned cleanup already unwinding.
+        proof.update(passed=False, interrupted=True, interruption_signal=int(signum),
+                     interrupted_utc=datetime.now(timezone.utc).isoformat(),
+                     interrupted_phase=proof["phase"],
+                     cleanup_pending=proof["cleanup_pending"] or proof["phase"] == "native_running",
+                     failure="Outer invocation interrupted by signal " + str(signum))
+        try:
+            phase_receipt(receipt, proof)
+        except OSError as error:
+            proof["interruption_receipt_error"] = type(error).__name__ + ": " + str(error)[:240]
+        raise Interrupted(proof["failure"])
+
+    def retain_launch():
+        launch_path = args.output / "launch.json"
+        if launch_path.is_file():
+            proof["launch"] = probe.json_data(probe.read(launch_path, 256 * 1024))
+        launch = proof.get("launch", {})
+        proof["engine_launched"] = launch.get("native_started") is True
+        if proof.get("launch_requested"):
+            released = (launch.get("child_cleanup", {}).get("reaped") is True and
+                        launch.get("display_cleanup", {}).get("reaped") is True and
+                        launch.get("authority_removed") is True)
+            proof["cleanup_pending"] = not released
+
+    def finish_interrupted():
+        # run_native owns release in its finally. Only read its small receipt here;
+        # never spend the outer five-second grace on the full input inventory.
+        try:
+            retain_launch()
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            proof["launch_receipt_error"] = type(error).__name__ + ": " + str(error)[:240]
+        proof.update(passed=False, phase="interrupted",
+                     final_validation_incomplete=True,
+                     final_validation_skipped="Outer interruption; no acceptance without all final checks",
+                     finished_utc=datetime.now(timezone.utc).isoformat(),
+                     wall_seconds=time.monotonic() - start)
+        phase_receipt(receipt, proof)
+        print("OROM_RENDER_BUDGET_CI_FAILED " + str(args.output))
+        return 1
+
     for signum in (signal.SIGTERM, signal.SIGINT):
         handlers[signum] = signal.signal(signum, interrupted)
     try:
-        identity = inputs.ci_identity(args.project, args.source_commit, Path(__file__).resolve().parents[1], os.environ)
-        proof["ci"] = identity
-        before = source(args.project, args.source_commit, args.source_tree)
-        prepared = inputs.snapshot(args.project, before, identity)
-        backend = backend_snapshot(args.godot, args.backend_selection)
-        args.icd = Path(backend["icd"]["path"])
-        probe.write(args.output / "source-before.json", before)
-        probe.write(args.output / "prepared-before.json", prepared)
-        proof["backend_before"] = backend
-        source_hashes = {name: before["files"][name]["sha256"] for name in
-                         probe.declared_sources(probe.read(args.project / probe.QA).decode())}
-        proof["plan"] = {"native_seconds": probe.NATIVE_SECONDS, "outer_seconds": probe.OUTER_SECONDS,
-                         "kill_grace_seconds": 5, "capture": probe.QA,
-                         "capture_sha256": PINS[probe.QA], "declared_source_hashes": source_hashes,
-                         "xorg_config_sha256": probe.digest(probe.XORG_CONFIG.encode()),
-                         "output_size": list(probe.SIZE), "readiness_deadline_seconds": 90,
-                         "unchanged_original_controller": PINS["tools/render_budget_probe.py"]}
-        if args.stage == "run":
-            proof["launch_requested"] = True
-            proof["launch"] = probe.run_native(args, args.output, backend, deadline)
-            raw_log = probe.read(args.output / "engine.log")
-            probe.validate_log(raw_log.decode(errors="replace"))
-            proof["validated_log"] = probe.record(raw_log)
-            raw_report = probe.read(args.output / "native" / probe.REPORT)
-            report = probe.json_data(raw_report)
-            proof["validated_report"] = probe.record(raw_report)
-            proof["result"] = probe.validate_report(report, args.output / "native", source_hashes)
-            probe.require(report["elapsed_wall_seconds"] <= proof["launch"]["wall_seconds"] + 1,
-                          "Native report duration exceeds actual child")
-            proof["passed"] = True
-        else:
-            proof["status"] = "prepared_only_not_executed"
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-        proof["failure"] = type(error).__name__ + ": " + str(error)[:2000]
-    finally:
-        for signum in handlers:
-            signal.signal(signum, signal.SIG_IGN)
+        phase_receipt(receipt, proof)
         try:
-            launch_path = args.output / "launch.json"
-            if launch_path.is_file():
-                proof["launch"] = probe.json_data(probe.read(launch_path))
-            proof["engine_launched"] = proof.get("launch", {}).get("native_started") is True
+            identity = inputs.ci_identity(args.project, args.source_commit, Path(__file__).resolve().parents[1], os.environ)
+            proof["ci"] = identity
+            before = source(args.project, args.source_commit, args.source_tree)
+            prepared = inputs.snapshot(args.project, before, identity)
+            backend = backend_snapshot(args.godot, args.backend_selection)
+            args.icd = Path(backend["icd"]["path"])
+            probe.write(args.output / "source-before.json", before)
+            probe.write(args.output / "prepared-before.json", prepared)
+            proof["backend_before"] = backend
+            source_hashes = {name: before["files"][name]["sha256"] for name in
+                             probe.declared_sources(probe.read(args.project / probe.QA).decode())}
+            proof["plan"] = {"native_seconds": probe.NATIVE_SECONDS, "outer_seconds": probe.OUTER_SECONDS,
+                             "kill_grace_seconds": 5, "capture": probe.QA,
+                             "capture_sha256": PINS[probe.QA], "declared_source_hashes": source_hashes,
+                             "xorg_config_sha256": probe.digest(probe.XORG_CONFIG.encode()),
+                             "output_size": list(probe.SIZE), "readiness_deadline_seconds": 90,
+                             "unchanged_original_controller": PINS["tools/render_budget_probe.py"]}
+            if args.stage == "run":
+                proof.update(launch_requested=True, phase="native_running", cleanup_pending=True)
+                phase_receipt(receipt, proof)
+                proof["launch"] = probe.run_native(args, args.output, backend, deadline)
+                retain_launch()
+                proof["phase"] = "native_observation_validation"
+                raw_log = probe.read(args.output / "engine.log")
+                probe.validate_log(raw_log.decode(errors="replace"))
+                proof["validated_log"] = probe.record(raw_log)
+                raw_report = probe.read(args.output / "native" / probe.REPORT)
+                report = probe.json_data(raw_report)
+                proof["validated_report"] = probe.record(raw_report)
+                proof["result"] = probe.validate_report(report, args.output / "native", source_hashes)
+                probe.require(report["elapsed_wall_seconds"] <= proof["launch"]["wall_seconds"] + 1,
+                              "Native report duration exceeds actual child")
+                native_validated = True
+            else:
+                proof["status"] = "prepared_only_not_executed"
+        except Interrupted:
+            raise
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+            proof["failure"] = type(error).__name__ + ": " + str(error)[:2000]
+        retain_launch()
+        proof["phase"] = "final_validation"
+        phase_receipt(receipt, proof)  # Remains failed until every expensive after-check finishes.
+        try:
             if before is not None:
                 after = source(args.project, args.source_commit, args.source_tree)
                 probe.write(args.output / "source-after.json", after)
@@ -209,23 +277,34 @@ def run(args):
             for row in proof.get("result", {}).get("images", []):
                 probe.require(probe.record(probe.read(args.output / "native" / row["path"])) ==
                               {key: row[key] for key in ("bytes", "sha256")}, "Original PNG mutated")
+            proof["final_checks_complete"] = all(value is not None for value in (before, prepared, backend))
+        except Interrupted:
+            raise
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-            proof["passed"] = False
             proof["integrity_failure"] = type(error).__name__ + ": " + str(error)[:2000]
+        proof["phase"] = "output_inventory"
+        phase_receipt(receipt, proof)
+        proof["outputs"] = {p.relative_to(args.output).as_posix(): {"bytes": p.stat().st_size, "sha256": probe.sha(p)}
+                            for p in sorted(args.output.rglob("*")) if p.is_file() and p != receipt and
+                            not p.name.startswith(".phase-") and
+                            not any(part in ("cache", "user-data", "user-config") for part in p.relative_to(args.output).parts)}
+        proof["output_inventory_complete"] = True
         proof.update(finished_utc=datetime.now(timezone.utc).isoformat(), wall_seconds=time.monotonic() - start)
         if proof["wall_seconds"] > probe.OUTER_SECONDS:
-            proof["passed"] = False
             proof["outer_deadline_exceeded"] = True
-        proof["outputs"] = {p.relative_to(args.output).as_posix(): {"bytes": p.stat().st_size, "sha256": probe.sha(p)}
-                            for p in sorted(args.output.rglob("*")) if p.is_file() and
-                            not any(part in ("cache", "user-data", "user-config") for part in p.relative_to(args.output).parts)}
-        probe.write(args.output / "proof.json", proof)
+        complete = (proof["final_checks_complete"] and proof["output_inventory_complete"] and
+                    not any(key in proof for key in ("failure", "integrity_failure", "interrupted", "outer_deadline_exceeded")))
+        proof.update(phase="complete", passed=bool(native_validated and complete))
+        phase_receipt(receipt, proof)
+        accepted = proof["passed"] or (args.stage == "plan" and complete)
+        print(("OROM_RENDER_BUDGET_CI_OK" if proof["passed"] else "OROM_RENDER_BUDGET_CI_PLAN_OK" if accepted else
+               "OROM_RENDER_BUDGET_CI_FAILED") + " " + str(args.output))
+        return 0 if accepted else 1
+    except Interrupted:
+        return finish_interrupted()
+    finally:
         for signum, handler in handlers.items():
             signal.signal(signum, handler)
-    accepted = proof["passed"] or (args.stage == "plan" and "failure" not in proof and "integrity_failure" not in proof)
-    print(("OROM_RENDER_BUDGET_CI_OK" if proof["passed"] else "OROM_RENDER_BUDGET_CI_PLAN_OK" if accepted else
-           "OROM_RENDER_BUDGET_CI_FAILED") + " " + str(args.output))
-    return 0 if accepted else 1
 
 
 def main(argv=None):

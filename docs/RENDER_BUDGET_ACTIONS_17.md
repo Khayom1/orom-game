@@ -77,6 +77,9 @@ the actual preparation logs, texture report and generated build identity before
 and after native execution. These are real new imports, not source16 runtime
 acceptance. The source16 artifact expires on 2026-12-16 at 13:39:35 UTC; expiry
 must fail explicitly and requires another reviewed preservation route.
+The HTTPS ZIP transfer also enforces the exact 93,677,679-byte ceiling while
+downloading, in addition to its existing 180-second transfer deadline. The
+complete size, digest and member checks remain mandatory afterward.
 
 ## Actual backend and unchanged observer
 
@@ -123,3 +126,34 @@ actual provider run, checks and images must be read before acceptance. The
 owner's LR-022 report of 10–20 FPS in village/fog remains unresolved. Full game
 AI/audio/persistence profiling, combined-candidate regression tests, new ARM64
 delivery and physical-device frame pacing/heat remain separate requirements.
+
+## Interruption receipt correction after a88c894
+
+The original 123-test result above remains a historical source-only receipt.
+A later independent review found that final source/input hashing could outlast
+the five-second external termination grace without first preserving a failed
+controller receipt. The adapter now writes an atomic `passed:false` phase
+receipt before validation and output hashing. Its TERM/INT handler stays active
+through both phases, immediately records the interrupted phase and whether
+owned cleanup is pending, and lets the original native launcher unwind its
+cleanup. After an interruption it reads only the small launch receipt, records
+the confirmed cleanup status and skips the remaining expensive hashes. Missing
+after-checks never become acceptance. The original native launcher, capture,
+input checker and all rendering/readiness limits remain unchanged.
+
+Each receipt write uses its own temporary file, so a signal arriving during a
+write cannot reuse the interrupted writer's temporary path. Repeated signals
+do not interrupt cleanup already unwinding. Successful observations still need
+all final source/input/backend/image checks and the complete output inventory.
+The controller also rejects an over-deadline plan; a plan is never a native pass.
+
+Seven additional Python fixtures cover the byte cap, a failed receipt already
+present before expensive validation, over-deadline plan rejection, real TERM
+and INT during final source validation, real TERM during output hashing, and
+real TERM while an owned Python sleeper is active. The latter verifies an
+immediate cleanup-pending receipt followed by a reaped process group. These
+are explicitly synthetic input/native observations with real Python signals
+and process cleanup; no Godot, display, render or new gameplay result is implied.
+The fresh complete test log and source receipt belong to the follow-up
+`build/render-budget-verification/interruption-fixtures` output, separate from
+the original 123-test record. No workflow has been launched by these changes.
