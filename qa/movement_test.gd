@@ -70,6 +70,30 @@ func _run() -> void:
 		if action == &"camera": player.toggle_camera())
 	await frames(20)
 	check("ground collision", player.is_on_floor(), player.position)
+	var floating := Vector2(370, 472)
+	touch(3, floating, true)
+	touch(6, Vector2(51, 530), true)
+	check("joystick spawns at finger and ignores spare movement-side touches", controls.stick_origin == floating and controls.movement_finger == 3 and controls.look_finger == -1)
+	touch(6, Vector2(51, 530), false)
+	check("no dedicated run button", not controls.action_centers().has(&"sprint"))
+	var measured: Array[float] = []
+	for radius in [0.06, 0.3, 0.7, 0.84, 1.0, 1.45]:
+		drag(3, floating + Vector2.RIGHT * controls.STICK_RADIUS * radius * controls.control_scale())
+		await frames(18)
+		measured.append(player.locomotion_speed)
+	check("dead zone, slow walk, brisk walk, run and capped over-travel",
+		measured[0] < 0.01 and measured[1] > 0.32 and measured[1] < 1.1 and measured[2] > 2.1 and measured[2] < 2.5 and measured[3] > measured[2] + 0.5 and measured[4] > 4.5 and absf(measured[4] - measured[5]) < 0.05 and controls.running(), measured)
+	touch(3, floating, false)
+	await frames(24)
+	check("release clears analog running", controls.movement_finger == -1 and not controls.running() and player.locomotion_speed < 0.05)
+	controls.left_handed = true
+	var mirrored := Vector2(931, 518)
+	touch(4, mirrored, true)
+	check("left-handed layout mirrors dynamic region", controls.movement_finger == 4 and controls.stick_origin == mirrored)
+	touch(4, mirrored, false)
+	controls.left_handed = false
+	player.position = Vector3(0, 0.1, 2.0)
+	await frames(8)
 	var origin: Vector2 = controls.stick_rest()
 	var start := player.position
 	touch(2, origin, true)

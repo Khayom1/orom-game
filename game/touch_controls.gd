@@ -4,7 +4,9 @@ signal action_requested(action: StringName)
 
 var move_vector := Vector2.ZERO
 var look_delta := Vector2.ZERO
-var sprint_held := false
+const DEAD_ZONE := 0.095
+const WALK_LIMIT := 0.68
+const STICK_RADIUS := 82.0
 var movement_finger := -1
 var max_touch_count := 0
 var look_finger := -1
@@ -22,12 +24,10 @@ var touch_scale := 1.0
 var mouse_looking := false
 var keyboard_keys: Dictionary = {}
 var feedback: Dictionary = {}
-var _font: Font
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_font = ThemeDB.fallback_font
 	set_process_input(true)
 	get_viewport().size_changed.connect(reset_input)
 
@@ -49,7 +49,6 @@ func action_centers() -> Dictionary:
 	var right := 98.0 * f if left_handed else s.x - 98.0 * f
 	var inner := 190.0 * f if left_handed else s.x - 190.0 * f
 	return {&"jump": Vector2(right, s.y - 100.0 * f),
-		&"sprint": Vector2(inner, s.y - 72.0 * f),
 		&"context": Vector2(right, s.y - 222.0 * f),
 		&"secondary": Vector2(inner, s.y - 190.0 * f),
 		&"camera": Vector2(s.x - 124.0 * f, 56.0 * f),
@@ -96,10 +95,12 @@ func _input(event: InputEvent) -> void:
 			if not action.is_empty():
 				action_fingers[touch.index] = action
 				_activate(action)
-			elif hud_visible and movement_finger < 0 and _in_move_region(touch.position):
-				movement_finger = touch.index
-				stick_origin = touch.position
-				stick_position = touch.position
+			elif hud_visible and _in_move_region(touch.position):
+				# A second finger on the movement side must not steal the look channel.
+				if movement_finger < 0:
+					movement_finger = touch.index
+					stick_origin = touch.position
+					stick_position = touch.position
 			elif look_finger < 0:
 				look_finger = touch.index
 				look_position = touch.position
@@ -109,9 +110,9 @@ func _input(event: InputEvent) -> void:
 		var drag := event as InputEventScreenDrag
 		if drag.index == movement_finger:
 			stick_position = drag.position
-			var offset := (stick_position - stick_origin) / (76.0 * control_scale())
+			var offset := (stick_position - stick_origin) / (STICK_RADIUS * control_scale())
 			var magnitude := offset.length()
-			move_vector = offset.normalized() * clampf((magnitude - 0.12) / 0.88, 0.0, 1.0) if magnitude > 0.12 else Vector2.ZERO
+			move_vector = offset.normalized() * clampf(inverse_lerp(DEAD_ZONE, 1.0, magnitude), 0.0, 1.0)
 		elif drag.index == look_finger:
 			look_delta += drag.position - look_position
 			look_position = drag.position
@@ -127,8 +128,6 @@ func _input(event: InputEvent) -> void:
 			var action := _action_at(mouse.position)
 			if not action.is_empty():
 				_activate(action)
-		elif mouse.button_index == MOUSE_BUTTON_LEFT and not mouse.pressed:
-			sprint_held = false
 	elif event is InputEventMouseMotion and mouse_looking and event.device != InputEvent.DEVICE_ID_EMULATION:
 		look_delta += (event as InputEventMouseMotion).relative
 	elif event is InputEventKey:
@@ -149,9 +148,7 @@ func _input(event: InputEvent) -> void:
 
 func _activate(action: StringName) -> void:
 	feedback[action] = 0.2
-	if action == &"sprint":
-		sprint_held = true
-	elif action == &"context":
+	if action == &"context":
 		if not context_action.is_empty():
 			action_requested.emit(context_action)
 	elif action != &"secondary" or secondary_visible:
@@ -163,17 +160,26 @@ func _release_finger(index: int) -> void:
 		move_vector = Vector2.ZERO
 	if index == look_finger:
 		look_finger = -1
-	if action_fingers.has(index):
-		if action_fingers[index] == &"sprint":
-			sprint_held = false
-		action_fingers.erase(index)
+	action_fingers.erase(index)
+
+func _keys() -> Vector2:
+	return Vector2(float(keyboard_keys.get(KEY_D, false)) - float(keyboard_keys.get(KEY_A, false)), float(keyboard_keys.get(KEY_S, false)) - float(keyboard_keys.get(KEY_W, false)))
 
 func movement() -> Vector2:
-	var keyboard := Vector2(float(keyboard_keys.get(KEY_D, false)) - float(keyboard_keys.get(KEY_A, false)), float(keyboard_keys.get(KEY_S, false)) - float(keyboard_keys.get(KEY_W, false)))
+	var keyboard := _keys()
 	return keyboard.normalized() if keyboard.length_squared() > 0.0 else move_vector
 
+func travel_speed(walk: float, run: float) -> float:
+	if not _keys().is_zero_approx():
+		return run if keyboard_keys.get(KEY_SHIFT, false) else walk
+	var strength := minf(move_vector.length(), 1.0)
+	# The thumb crosses the walking threshold without an abrupt speed change.
+	if strength <= WALK_LIMIT:
+		return walk * strength / WALK_LIMIT
+	return lerpf(walk, run, smoothstep(WALK_LIMIT, 1.0, strength))
+
 func running() -> bool:
-	return sprint_held or bool(keyboard_keys.get(KEY_SHIFT, false))
+	return travel_speed(1.0, 2.0) > 1.2
 
 func consume_look() -> Vector2:
 	var result := look_delta
@@ -185,7 +191,8 @@ func reset_input() -> void:
 	look_finger = -1
 	move_vector = Vector2.ZERO
 	look_delta = Vector2.ZERO
-	sprint_held = false
+	stick_origin = Vector2.ZERO
+	stick_position = Vector2.ZERO
 	mouse_looking = false
 	action_fingers.clear()
 	keyboard_keys.clear()
@@ -209,11 +216,14 @@ func _draw() -> void:
 	var f := control_scale()
 	var ink := Color(0.94, 0.96, 0.90, 0.85)
 	var glass := Color(0.04, 0.10, 0.12, 0.25)
-	if hud_visible:
-		var origin := stick_origin if movement_finger >= 0 else stick_rest()
-		draw_circle(origin, 76.0 * f, glass)
-		draw_arc(origin, 76.0 * f, 0.0, TAU, 56, Color(0.95, 0.96, 0.90, 0.28), 1.5 * f, true)
-		var knob := origin + move_vector * 52.0 * f
+	if movement_finger >= 0:
+		var origin := stick_origin
+		draw_circle(origin, STICK_RADIUS * f, glass)
+		draw_arc(origin, STICK_RADIUS * f, 0.0, TAU, 56, Color(0.95, 0.96, 0.90, 0.28), 1.5 * f, true)
+		var knob := origin + move_vector * 54.0 * f
+		if move_vector.length() > WALK_LIMIT:
+			var angle := move_vector.angle()
+			draw_arc(origin, STICK_RADIUS * f, angle - 0.66, angle + 0.66, 24, Color(0.6, 1.0, 0.86, 0.85), 3.5 * f, true)
 		draw_circle(knob, 28.0 * f, Color(0.94, 0.96, 0.90, 0.14))
 		draw_arc(knob, 28.0 * f, 0.0, TAU, 32, ink * Color(1, 1, 1, 0.55), 2.0 * f, true)
 	var centers := action_centers()
@@ -229,11 +239,6 @@ func _draw() -> void:
 		draw_circle(c, r, Color(0.62, 0.76, 0.70, 0.36) if feedback.has(action) else glass)
 		draw_arc(c, r, 0, TAU, 36, Color(0.95, 0.96, 0.90, 0.22), f, true)
 		_draw_icon(action, c, f, ink)
-		if action in [&"context", &"secondary"] and _font != null:
-			var label := context_label if action == &"context" else secondary_label
-			var font_size := int(17.0 * f)
-			var width := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-			draw_string(_font, c + Vector2(-width * 0.5, 58.0 * f), label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, ink)
 
 func _draw_icon(action: StringName, c: Vector2, s: float, color: Color) -> void:
 	var w := 2.2 * s
@@ -241,9 +246,6 @@ func _draw_icon(action: StringName, c: Vector2, s: float, color: Color) -> void:
 		&"jump":
 			draw_line(c + Vector2(0, 14) * s, c + Vector2(0, -14) * s, color, w, true)
 			draw_polyline(PackedVector2Array([c + Vector2(-12, -2)*s, c + Vector2(0,-14)*s, c + Vector2(12,-2)*s]), color, w, true)
-		&"sprint":
-			draw_polyline(PackedVector2Array([c+Vector2(-12,12)*s,c+Vector2(0,0)*s,c+Vector2(-12,-12)*s]),color,w,true)
-			draw_polyline(PackedVector2Array([c+Vector2(0,12)*s,c+Vector2(12,0)*s,c+Vector2(0,-12)*s]),color,w,true)
 		&"camera":
 			draw_rect(Rect2(c + Vector2(-16,-10)*s,Vector2(32,23)*s),color,false,w)
 			draw_arc(c + Vector2(0,1)*s,7*s,0,TAU,24,color,w,true)
@@ -257,10 +259,32 @@ func _draw_icon(action: StringName, c: Vector2, s: float, color: Color) -> void:
 			draw_polyline(PackedVector2Array([c+Vector2(-8,4)*s,c+Vector2(0,12)*s,c+Vector2(8,4)*s]),color,w,true)
 			draw_line(c+Vector2(-14,17)*s,c+Vector2(14,17)*s,color,w,true)
 		&"context":
-			if context_icon == "talk":
+			if context_action == &"talk":
 				draw_arc(c,15*s,-PI,PI*0.70,28,color,w,true)
 				draw_polyline(PackedVector2Array([c+Vector2(-8,13)*s,c+Vector2(-13,19)*s,c+Vector2(-12,8)*s]),color,w,true)
+				for x in [-6, 0, 6]: draw_circle(c+Vector2(x,0)*s,1.5*s,color)
+			elif context_action == &"observe":
+				for side in [-1, 1]:
+					draw_arc(c+Vector2(0,side*10)*s,21*s,(-2.58 if side>0 else 0.56),(-0.56 if side>0 else 2.58),24,color,w,true)
+				draw_circle(c,5*s,color)
+			elif context_action in [&"sit", &"stand"]:
+				_path(c,s,color,[Vector2(-13,-15),Vector2(-10,6),Vector2(13,6),Vector2(13,16)])
+				draw_line(c+Vector2(-10,6)*s,c+Vector2(-10,16)*s,color,w,true)
+				var sign_y := -1 if context_action == &"stand" else 1
+				var tip := c + Vector2(4,-8)*s
+				_path(tip,s,color,[Vector2(-6,-2*sign_y),Vector2(0,4*sign_y),Vector2(6,-2*sign_y)])
+			elif context_action == &"water":
+				_path(c,s,color,[Vector2(-10,4),Vector2(0,-15),Vector2(10,4)])
+				draw_arc(c+Vector2(0,4)*s,10*s,0,PI,24,color,w,true)
+			elif context_action == &"throw":
+				draw_circle(c+Vector2(-12,10)*s,4.5*s,color)
+				draw_arc(c+Vector2(4,9)*s,17*s,-2.92,-1.05,24,color,w,true)
+				_path(c,s,color,[Vector2(8,-13),Vector2(15,-5),Vector2(5,-3)])
 			else:
-				draw_arc(c,14*s,0,TAU,32,color,w,true)
-				draw_line(c+Vector2(-7,0)*s,c+Vector2(7,0)*s,color,w,true)
-				draw_line(c+Vector2(0,-7)*s,c+Vector2(0,7)*s,color,w,true)
+				draw_circle(c+Vector2(0,-9)*s,5*s,color)
+				_path(c,s,color,[Vector2(-16,5),Vector2(-8,4),Vector2(1,6),Vector2(14,1),Vector2(16,4),Vector2(4,13),Vector2(-16,12)])
+
+func _path(c: Vector2, scale_factor: float, color: Color, points: Array) -> void:
+	var path := PackedVector2Array()
+	for point: Vector2 in points: path.append(c + point * scale_factor)
+	draw_polyline(path, color, 2.2 * scale_factor, true)

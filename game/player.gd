@@ -113,14 +113,16 @@ func _physics_process(delta: float) -> void:
 	coyote_time = 0.12 if is_on_floor() else maxf(0.0, coyote_time - delta)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
 	var direction := Basis(Vector3.UP, yaw) * Vector3(movement.x, 0.0, movement.y)
-	var speed := RUN_SPEED if running else WALK_SPEED
+	var speed: float = controls.travel_speed(WALK_SPEED, RUN_SPEED) if controls != null else 0.0
 	if in_water:
-		speed = 1.45 if not swimming else 1.8
+		speed = movement.length() * (1.8 if swimming else 1.45)
 	if sitting:
 		direction = Vector3.ZERO
 	var acceleration := 14.0 if is_on_floor() else 6.0
-	velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
-	velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
+	var target := direction.normalized() * speed
+	var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target.x, target.z), acceleration * delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.y
 	if swimming:
 		velocity.y = clampf((-0.72 - global_position.y) * 3.8, -1.5, 1.5)
 	elif jump_buffer > 0.0 and coyote_time > 0.0:
