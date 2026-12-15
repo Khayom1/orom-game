@@ -156,7 +156,7 @@ func run() -> void:
 
 	reset_round();different=pair_different()
 	press_card(different[0]);press_card(different[1])
-	var weak_ui:=weakref(ui)
+	var weak_ui: WeakRef = weakref(ui)
 	stage.queue_free();await process_frame;await process_frame
 	await wait_for_mismatch()
 	check("destroying the real phone with a pending comparison leaves no live UI",weak_ui.get_ref()==null)
