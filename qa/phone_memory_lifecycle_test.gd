@@ -81,8 +81,13 @@ func run() -> void:
 	var started := Time.get_ticks_msec()
 	var old_cap := Engine.max_fps
 	Engine.max_fps=60 # Functional timer/input cadence only; never a device FPS measurement.
-	create_timer(15.0).timeout.connect(func():
+	# Keep the long-lived fixture watchdog explicitly owned and retired.
+	var watchdog := Timer.new()
+	watchdog.one_shot=true;watchdog.process_mode=Node.PROCESS_MODE_ALWAYS
+	root.add_child(watchdog)
+	watchdog.timeout.connect(func():
 		if not finished: push_error("Phone memory lifecycle fixture exceeded its15-second simulation watchdog");quit(2))
+	watchdog.start(15.0)
 	before=hashes()
 	stage=Node3D.new();root.add_child(stage)
 	var body:=Body.new();stage.add_child(body)
@@ -161,11 +166,16 @@ func run() -> void:
 	await wait_for_mismatch()
 	check("destroying the real phone with a pending comparison leaves no live UI",weak_ui.get_ref()==null)
 	check("all captured runtime and fixture source hashes remain unchanged",hashes()==before)
-	finished=true;Engine.max_fps=old_cap
+	finished=true
+	watchdog.stop();watchdog.queue_free()
+	# Let the final real wait-helper timeout return and queued Node deletion
+	# finish before SceneTree shutdown. Production0.85-second timers are untouched.
+	await process_frame;await process_frame
+	Engine.max_fps=old_cap
 	var passed:bool=checks.all(func(row):return row.passed)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://build"))
 	var report:={"passed":passed,"checks":checks,"source_hashes":before,"source_unchanged":hashes()==before,
-		"engine":Engine.get_version_info().string,"wall_seconds":float(Time.get_ticks_msec()-started)/1000.0,
+		"fixture_watchdog_retired":not is_instance_valid(watchdog),"engine":Engine.get_version_info().string,"wall_seconds":float(Time.get_ticks_msec()-started)/1000.0,
 		"scope":"Actual isolated Phone/PhoneUI controls, installation/store, connected Button signals and unmodified native0.85-second timers. A simple Node3D supplies the body transform. No fake timer emissions or direct deck/selection mutations. Not a visual, full-main, physical-touch or device-performance result."}
 	var file:=FileAccess.open("res://build/phone-memory-lifecycle.json",FileAccess.WRITE)
 	if file==null:push_error("Phone memory lifecycle report could not be written");quit(2);return

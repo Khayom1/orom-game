@@ -26,6 +26,31 @@ view-и нав бояд ҳамин fixture-и ислоҳшударо истиф�
 иваз карда намешавад. Pair-и нав то иҷозати навбат **UNRUN** мемонад.
 Source review ё санҷиши Python далели иҷрои fixture дар Godot нест.
 
+## Натиҷаи аслии QA050 ва teardown-и санҷиш
+
+Pair02 дар2026-12-15 соати19:29:58UTC baseline3e4-ро бо fixture-и typed1d1
+иҷро кард. Ҳама33 assertion иҷро шуданд:27 гузаштанд ва шаш санҷиши рӯйи
+корт, ҳисоб ва stale-timeout хатои пешбинишудаи UI-ро воқеан нишон доданд.
+Аммо ҳангоми баромад як `SceneTreeTimer` ҳанӯз reference дошт ва ObjectDB
+огоҳии leak дод. Аз ин сабаб иҷрои AFTER қатъ шуд; pair қабул нашудааст.
+Далели аслӣ: log SHA256
+`5c2372120036cff1bd8ab9848fb6f2efeed16718381e2e94246f56b9427a0456`,
+report SHA256
+`1e0f7dd1917eb87082c9cd7a0c1e262e34141e491c31de0b175ececf495f83b1`.
+Ҳама1260 input/cache ва source пешу пас якхела буданд; ҳамаи child-ҳо дар
+19:30:05.179695UTC озод шуданд. Бастаи аслии302161-byte далел SHA256
+`790ebe14cc61269262b1c8dc3826b39facaede413bde934f7965dc510c980a26` дорад.
+
+ID-и таймер бе макони сохтан сабт шуда буд; манбаи дақиқи ҳамин instance
+аз он ID исбот намешавад. Fixture як watchdog-и anonymous15s дошт ва аз
+идомаи timeout-и охир мустақиман quit мекард. Successor-и QA watchdog-ро ба
+Timer-и таҳти root табдил дода, ҳамон муҳлати15s ва process-always-ро нигоҳ
+медорад, сипас онро stop ва queue_free мекунад. Ду process frame-и муқаррарӣ
+пеш аз quit барои анҷоми callback ва deletion дода мешаванд. Ҳама33 assertion,
+интизориҳои0.95s, истеҳсолии0.85s, runtime ва leak gate бетағйиранд. Ин ислоҳи
+ownership-и fixture аст; ҳал шудани leak танҳо баъди native-и нави пок
+тасдиқ мешавад. Pair-и нав ҳоло **UNRUN** аст.
+
 ## Хатогиҳои мушаххас
 
 1. Пас аз интихоби ду корти номувофиқ, callback `0.85` сония интизор мешуд.
