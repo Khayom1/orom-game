@@ -13,6 +13,11 @@ const OLD_RETURN := "    return mix(color, horizon * 0.8, mist * (1.0 - smoothst
 const NEW_RETURN := "    return mix(color, weather_haze.rgb, weather_haze.a);"
 const INCLUDE := "#include \"res://shaders/lake_sky.gdshaderinc\""
 
+const CALLER_SHAS := ["bb735066795321723305d71d3cb85eb342e47c0abbc77a316613858566d074ac",
+	"340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c",
+	"920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b",
+	"b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd"]
+
 static func reject(reason: String) -> Dictionary:
 	return {"valid": false, "reason": reason}
 
@@ -48,7 +53,7 @@ static func metadata(composition: Dictionary) -> Dictionary:
 	return result
 
 static func reference_shader(caller: String, composition: Dictionary) -> Shader:
-	if not bool(composition.get("valid", false)) or caller.count(INCLUDE) != 1:
+	if not bool(composition.get("valid", false)) or caller.count(INCLUDE) != 1 or caller.sha256_text() not in CALLER_SHAS:
 		return null
 	var include_code: String = str(composition.get("include_code", ""))
 	if include_code.sha256_text() != str(composition.get("compiled_include_sha256", "")):

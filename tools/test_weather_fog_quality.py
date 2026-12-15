@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -21,6 +22,9 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+_STAR_SPEC = importlib.util.spec_from_file_location('water_air_night_contract', ROOT / 'tools/night_sky_quality_probe.py')
+STAR = importlib.util.module_from_spec(_STAR_SPEC)
+_STAR_SPEC.loader.exec_module(STAR)
 REFERENCE = 'c670d0ac1ce588bbc58f3b82781f8aa2d5dd8158'
 ENGINE_SHA = 'f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3'
 FIXTURES = Path('qa/fixtures/weather_fog_c670')
@@ -107,8 +111,9 @@ def source_checks(root=ROOT):
     require(current.replace(PATCH_UNIFORM, '').replace(NEW_RETURN, OLD_RETURN) == original, 'Stars, dither, water-safe helpers or other sky code changed')
     checks.append({'test': 'only the shared weather return/uniform changes; no added texture/draw path', 'passed': True})
     for original in ('shaders/panorama.gdshader', 'shaders/water.gdshader'):
-        require(sha(root / original) == REFERENCES[original], 'Original shader caller changed: ' + original)
-        checks.append({'test': 'unchanged real caller ' + original, 'passed': True})
+        valid = STAR.water_caller_contract((root / original).read_text()) if original == 'shaders/water.gdshader' else sha(root / original) == REFERENCES[original]
+        require(valid, 'Original shader caller changed outside its exact authorized patch: ' + original)
+        checks.append({'test': 'exact original real caller or approved water-air delta ' + original, 'passed': True})
     uniform_buffer_contract(root)
     return checks
 
@@ -141,8 +146,10 @@ def uniform_layout(code):
 
 
 def uniform_buffer_contract(root=ROOT):
+    require(STAR.water_caller_contract((root / 'shaders/water.gdshader').read_text()), 'Pinned UBO shader source changed')
     pins = {'shaders/lake_sky.gdshaderinc': WEATHER_INCLUDE_SHA,
-            **{p: REFERENCES[p] for p in ('shaders/panorama.gdshader', 'shaders/water.gdshader')},
+            'shaders/panorama.gdshader': REFERENCES['shaders/panorama.gdshader'],
+            'shaders/water.gdshader': sha(root / 'shaders/water.gdshader'),
             **{str(FIXTURES / Path(p).name): value for p, value in REFERENCES.items() if p.startswith('shaders/')}}
     require(all(sha(root / p) == value for p, value in pins.items()), 'Pinned UBO shader source changed')
     def expand(path, reference, stack=()):
@@ -207,6 +214,9 @@ def inventory(root=ROOT, prepared=False):
                 paths.add(path)
     paths.update(root / name for name in ('project.godot', 'export_presets.cfg'))
     paths.update(path for path in (root / 'qa').glob('weather_fog_quality_*') if path.is_file())
+    paths.update(path for path in (root / 'qa').glob('water_air_quality_*') if path.is_file())
+    paths.update(path for path in (root / 'tools').glob('*water_air_quality*') if path.is_file())
+    paths.update(path for path in (root / 'tests').glob('*water_air_quality*') if path.is_file())
     paths.update(path for path in (root / FIXTURES).rglob('*') if path.is_file())
     paths.update(root / name for name in (
         'tools/test_weather_fog_quality.py', 'tools/night_sky_quality_probe.py',

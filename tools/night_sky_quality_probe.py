@@ -67,6 +67,33 @@ def normalize_authorized_weather(source):
     return normalized
 
 
+# Exact approved surface-to-eye water correction after weather20b. The whole
+# caller must reverse to the original immutable c670 bytes; no broad stripping.
+WATER_AIR_SHA256 = 'b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd'
+WATER_AIR_BEFORE = '    float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));\n    color = mix(color, lake_horizon() * 0.79, air);\n'
+WATER_AIR_AFTER = '    // Clear weather retains the original operation order and skips all\n    // weather blending. Both controls are constant across the water draw.\n    if (mist == 0.0 && rain == 0.0) {\n        float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));\n        color = mix(color, lake_horizon() * 0.79, air);\n    } else {\n        float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);\n        color = mix(color, lake_horizon() * 0.79, clear_air);\n        if (weather_haze.a > 0.0) {\n            float weather_extinction = max(0.0, mist * 0.071 + rain * 0.012);\n            float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);\n            color = mix(color, weather_haze.rgb, weather_air);\n        }\n    }\n'
+
+def normalize_authorized_water_air(source):
+    original_sha = UNCHANGED['shaders/water.gdshader']
+    digest_value = hashlib.sha256(source.encode('utf-8')).hexdigest()
+    if digest_value == original_sha:
+        return source
+    if (digest_value != WATER_AIR_SHA256 or source.count(WATER_AIR_AFTER) != 1
+            or WATER_AIR_BEFORE in source):
+        raise ValueError('Water compatibility requires the exact authorized clear-air/weather-only patch')
+    normalized = source.replace(WATER_AIR_AFTER, WATER_AIR_BEFORE, 1)
+    if hashlib.sha256(normalized.encode('utf-8')).hexdigest() != original_sha:
+        raise ValueError('Water normalization changed an unrelated c670 caller byte')
+    return normalized
+
+def water_caller_contract(source):
+    try:
+        normalized = normalize_authorized_water_air(source)
+    except ValueError:
+        return False
+    return hashlib.sha256(normalized.encode('utf-8')).hexdigest() == UNCHANGED['shaders/water.gdshader']
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -114,6 +141,8 @@ def source_checks(root=ROOT):
     for name, expected in UNCHANGED.items():
         if name == 'shaders/panorama.gdshader':
             check('panorama preserves exact baseline apart from explicit pixel argument', panorama_contract((root / name).read_text()))
+        elif name == 'shaders/water.gdshader':
+            check('water caller preserves exact baseline apart from approved surface air', water_caller_contract((root / name).read_text()))
         else:
             check('unchanged ' + name, digest(root / name) == expected)
     for name in ('panorama_uv', 'landscape_light', 'lake_horizon', 'ridge_uv', 'ridge_reflection_lod', 'ridge_sample_lod', 'ridge_sample'):

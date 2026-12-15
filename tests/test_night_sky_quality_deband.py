@@ -70,8 +70,11 @@ class NightDebandTests(unittest.TestCase):
         helper = Q.STAR.body((ROOT / 'shaders/lake_sky.gdshaderinc').read_text(), 'lit_sky')
         self.assertNotIn('FRAGCOORD', helper)
         self.assertIn('night_quantization_dither(screen_pixel.xy)', helper)
-        self.assertEqual(Q.STAR.digest(ROOT / 'shaders/water.gdshader'),
+        water = (ROOT / 'shaders/water.gdshader').read_text()
+        normalized = Q.STAR.normalize_authorized_water_air(water)
+        self.assertEqual(Q.STAR.hashlib.sha256(normalized.encode()).hexdigest(),
                          Q.STAR.UNCHANGED['shaders/water.gdshader'])
+        self.assertFalse(Q.STAR.water_caller_contract(water + '\n// unreviewed\n'))
 
     def test_star_seed_source_remains_independent_of_screen_dither(self):
         source = (ROOT / 'shaders/lake_sky.gdshaderinc').read_text()
