@@ -114,6 +114,8 @@ func _ready() -> void:
 	add_child(life)
 	life.lodges = lodges
 	life.setup(player,_shore_height)
+	for human in life.humans:
+		human.stepped.connect(_guest_step)
 	interaction.actor_available=life.action_available
 	life.time_scale = 0.0
 	life.automatic_weather = false
@@ -121,7 +123,7 @@ func _ready() -> void:
 	if life.has_method("register_seat"):
 		for seat in seats: life.register_seat(seat.global_position,float(seat.get_meta("facing",0.0)))
 	life.subtitle_requested.connect(_show_subtitle)
-	life.bird_called.connect(func(at:Vector3,_variant:int):soundscape.event(&"bird",at,0.45))
+	life.bird_called.connect(func(at:Vector3,variant:int):soundscape.event(&"bird",at,0.48,variant))
 	life.voice_requested.connect(soundscape.voice)
 	_load_settings()
 	_apply_settings()
@@ -382,6 +384,12 @@ func _interaction_performed(kind:StringName,target:Node3D) -> void:
 	elif kind==&"water":
 		_add_ripple(Vector2(interaction.last_water_point.x,interaction.last_water_point.z),0.38)
 
+func _guest_step(at: Vector3, facing: float, side: float, water: bool) -> void:
+	var surface := &"water" if water else Shore.surface(at)
+	if water: _add_ripple(Vector2(at.x,at.z),0.085)
+	else: beach.stamp(at,facing,side)
+	soundscape.event(surface,at,0.21)
+
 func _step(at:Vector3,surface:StringName,intensity:float) -> void:
 	if surface != &"water":
 		surface = Shore.surface(at)
@@ -591,7 +599,7 @@ func _run_smoke_test() -> void:
 	thrown.pick_up()
 	thrown.release(Transform3D(Basis.IDENTITY,Vector3(0,0.28,-2.0)),Vector3(0,-0.55,-9.0))
 	await get_tree().create_timer(1.5).timeout
-	if ripple_count<1 or life.humans.size()!=2 or life.birds.size()!=7:
+	if ripple_count<1 or life.humans.size()!=6 or life.birds.size()!=7:
 		push_error("Stone/water or living world integration failed")
 		get_tree().quit(4)
 		return

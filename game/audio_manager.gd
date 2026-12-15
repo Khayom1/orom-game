@@ -4,6 +4,7 @@ var nature: AudioStreamPlayer
 var wind: AudioStreamPlayer
 var music: AudioStreamPlayer
 var players: Array[AudioStreamPlayer3D]=[]
+var speaker: AudioStreamPlayer3D
 var next_player:=0
 var listener: Node3D
 var enabled:=true
@@ -61,6 +62,12 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 		voice.max_distance=32.0
 		add_child(voice)
 		players.append(voice)
+	# Footsteps and surf must never steal an active line from the speech bus.
+	speaker=AudioStreamPlayer3D.new()
+	speaker.bus="Voices"
+	speaker.unit_size=4.8
+	speaker.max_distance=20.0
+	add_child(speaker)
 
 func set_level(bus_name:String,value:float) -> void:
 	var index:=AudioServer.get_bus_index(bus_name)
@@ -68,7 +75,7 @@ func set_level(bus_name:String,value:float) -> void:
 		AudioServer.set_bus_mute(index,value<0.005)
 		AudioServer.set_bus_volume_db(index,linear_to_db(maxf(value,0.0001)))
 
-func event(kind:StringName,at:Vector3,intensity:float=0.5) -> void:
+func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> void:
 	if not enabled or players.is_empty(): return
 	var name:="ripple.ogg"
 	var bus:="Effects"
@@ -79,7 +86,8 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5) -> void:
 		&"slide", &"latch": name="foley/%s.ogg"%kind
 		&"water": name="step_water.ogg"
 		&"bird":
-			name=(["bird_recorded.ogg","bird_recorded_1.ogg","bird_recorded_2.ogg"][_rng.randi_range(0,2)] if ResourceLoader.exists("res://assets/audio/bird_recorded.ogg") else "bird.ogg")
+			var selection := _rng.randi_range(0,2) if variant<0 else variant%3
+			name=(["bird_recorded.ogg","bird_recorded_1.ogg","bird_recorded_2.ogg"][selection] if ResourceLoader.exists("res://assets/audio/bird_recorded.ogg") else "bird.ogg")
 			bus="Nature"
 		&"impact": name="stone.ogg"
 	var path:="res://assets/audio/"+name
@@ -95,17 +103,14 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5) -> void:
 	voice.pitch_scale=_rng.randf_range(0.94,1.06)
 	voice.play()
 
-func voice(path:String,at:Vector3) -> void:
+func voice(path:String,at:Vector3,pitch:float=1.0) -> void:
 	if not enabled or not path.begins_with("res://assets/audio/voices/tg/") or not ResourceLoader.exists(path): return
-	var output:=players[next_player]
-	next_player=(next_player+1)%players.size()
-	output.stop()
-	output.global_position=at
-	output.bus="Voices"
-	output.stream=load(path)
-	output.pitch_scale=1.0
-	output.volume_db=-6
-	output.play()
+	speaker.stop()
+	speaker.global_position=at
+	speaker.stream=load(path)
+	speaker.pitch_scale=clampf(pitch,0.85,1.15)
+	speaker.volume_db=-3.0
+	speaker.play()
 
 func update_environment(conditions: Dictionary, sheltered: bool) -> void:
 	weather = conditions

@@ -20,7 +20,7 @@ func check(condition: bool, message: String) -> void:
 func _run() -> void:
 	var scene := Node3D.new()
 	root.add_child(scene)
-	for model_index in range(3):
+	for model_index in CharacterVisual.MODELS.size():
 		var visual := CharacterVisual.new()
 		visual.model_index = model_index
 		scene.add_child(visual)

@@ -27,7 +27,8 @@ The panorama is a photographic backdrop. It is not a claim that the distant terr
 | `Male_Adult_09` | Main player, black T-shirt and jeans |
 | `Female_Adult_01` | Фарзона / Farzona, pink top and jeans |
 | `Male_Adult_05` | Далер / Daler, walking vest |
-| Original Rocketbox human animation clips | Idle, breathing, looking around, walking, strolling, seated transitions, seated rest, talking, listening, waving and neutral running |
+| `Female_Adult_17`, `Male_Adult_01`, `Female_Adult_08`, `Male_Adult_16` | Манижа, Камол, Нилуфар, Фирӯз |
+| Original Rocketbox human animation clips | Idle, breathing, looking around, walking, strolling, seated transitions, seated rest, talking, listening, waving, phone talking and typing, and neutral running |
 | `Bird_Sparrow_01` and `sparrow_color.tga` | All seven independently simulated sparrows |
 
 Human glTF models and motion libraries are sourced through [bassem chagra's `rocketbox-threejs`](https://github.com/ch-bas/rocketbox-threejs), revision `2ab4d4908ca0ec177dc9ff1c1b867de57c997c6f`, release `v0.1.3`. Its conversion code is MIT licensed, copyright © 2026 bassem chagra. The original Microsoft assets retain their Microsoft notice. The neutral run is additionally converted from the pinned Microsoft FBX source and retargeted onto each selected rig.
@@ -67,7 +68,13 @@ Source media: [House Sparrow.ogg](https://upload.wikimedia.org/wikipedia/commons
 
 Source media: [Wind recording.ogg](https://upload.wikimedia.org/wikipedia/commons/9/9c/Wind_in_sparren_in_het_Vijlenerbos_-_SoundCloud_-_luc_de_bruijn.ogg). OROM output: `assets/audio/wind_recorded.ogg`, a 54-second stereo loop. **Changes were made:** excerpt from 20–80 seconds, high/low-pass filtering, six-second wrap crossfade, gain adjustment and Vorbis encoding. This credit does not imply endorsement of OROM by the recordist, project or institution.
 
-These recordings are not represented as recordings made in Tajikistan. The human dialogue system currently has **no recorded Tajik voice assets**. It does not clone a real person's voice or substitute runtime TTS for missing recordings. Any future voice contribution requires its own permission and provenance.
+These recordings are not represented as recordings made in Tajikistan.
+
+## Tajik speech · non-commercial edition
+
+Meta AI, Massively Multilingual Speech, [MMS-TTS-TGK](https://huggingface.co/facebook/mms-tts-tgk/tree/df7cb4bd7ab732587045120cb502d5bda8d8c68c), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See the model card and Pratap et al., [Scaling Speech Technology to 1,000+ Languages](https://arxiv.org/abs/2305.13516), 2023.
+
+OROM uses its own Tajik writing and offline VITS synthesis. The clips in `assets/audio/voices/tg/` are synthetic speech in two registers from one base voice. Edits include phrase spacing, filtering, gain, pitch and tempo, and Vorbis encoding. These clips are supplied for **non-commercial use under CC BY-NC 4.0**. Replace them or obtain appropriate rights before any commercial distribution. This notice covers the speech only. Neither the model weights nor training material ship with the game. No endorsement is implied. `assets/audio/speech.json` records the model revision, hashes, credit and license. Normal builds do not contact any speech service.
 
 ## Original OROM additions
 

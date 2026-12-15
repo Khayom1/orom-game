@@ -31,8 +31,8 @@ MICROSOFT = 'https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/' +
 DTYPES = {5120: '<i1', 5121: '<u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
 COMPONENTS = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 CLIPS = {'idle', 'idle_breathe', 'idle_look_around', 'yawn', 'walk', 'stroll', 'sit_down_chair',
-         'sit_chair_idle', 'stand_up_chair', 'talk', 'listen', 'wave'}
-LOOPS = {'idle', 'idle_breathe', 'idle_look_around', 'walk', 'stroll', 'run', 'sit_chair_idle', 'talk', 'listen'}
+         'sit_chair_idle', 'stand_up_chair', 'talk', 'listen', 'wave', 'phone_text', 'phone_talk'}
+LOOPS = {'idle', 'idle_breathe', 'idle_look_around', 'walk', 'stroll', 'run', 'sit_chair_idle', 'talk', 'listen', 'phone_text', 'phone_talk'}
 EXPRESSIONS = {'AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight', 'AK_25_JawOpen',
                'AK_44_MouthSmileLeft', 'AK_45_MouthSmileRight', 'AK_03_BrowInnerUp'}
 

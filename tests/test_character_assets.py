@@ -37,7 +37,8 @@ class HumanSourceTests(unittest.TestCase):
 class BuiltHumanTests(unittest.TestCase):
     def test_all_models_are_skinned_animated_and_within_geometry_budget(self):
         manifest = json.loads((ASSETS / 'manifest.json').read_text())
-        self.assertEqual(len(manifest['models']), 3)
+        self.assertEqual(len(manifest['models']), 7)
+        self.assertEqual(len({m['source_id'] for m in manifest['models']}), 7)
         total_triangles = 0
         for item in manifest['models']:
             path = ASSETS / item['file']
@@ -45,12 +46,12 @@ class BuiltHumanTests(unittest.TestCase):
             document = read_document(path)
             self.assertGreaterEqual(len(document['skins'][0]['joints']), 60)
             clips = {a['name'] for a in document['animations']}
-            self.assertTrue({'idle', 'idle_breathe', 'walk', 'run', 'sit_down_chair', 'sit_chair_idle', 'stand_up_chair', 'wave'} <= clips)
+            self.assertTrue({'idle', 'idle_breathe', 'walk', 'run', 'sit_down_chair', 'sit_chair_idle', 'stand_up_chair', 'wave', 'phone_text', 'phone_talk'} <= clips)
             for mesh in document['meshes']:
                 for primitive in mesh['primitives']:
                     self.assertTrue({'JOINTS_0', 'WEIGHTS_0'} <= set(primitive['attributes']))
                     total_triangles += document['accessors'][primitive['indices']]['count'] // 3
-        self.assertLess(total_triangles, 30000)
+        self.assertLess(total_triangles, 60000)
 
     def test_runtime_needs_no_web_asset_or_unsupported_gltf_extension(self):
         for path in ASSETS.glob('*.glb'):
@@ -72,8 +73,7 @@ class BuiltHumanTests(unittest.TestCase):
         triangles = sum(hands['accessors'][p['indices']]['count'] // 3
                         for mesh in hands['meshes'] for p in mesh['primitives'])
         self.assertGreater(triangles, 200)
-        # Preserve authored fingers and elbows; all three bodies plus this crop
-        # stay below 27k triangles. A 3k cap prevents a whole-body FP duplicate.
+        # Preserve authored fingers and elbows; a 3k cap prevents a whole-body FP duplicate.
         self.assertLess(triangles, 3000)
         self.assertLess((ASSETS / 'player_arms.glb').stat().st_size, 1024 * 1024)
 

@@ -68,8 +68,15 @@ class AndroidArchiveTests(unittest.TestCase):
             path = self.with_notices(self.archive(folder))
             result = inspect_apk(path, require_notices=True)
             self.assertTrue(result["license_notice_check_required"])
-            self.assertEqual(len(result["packaged_license_notices"]), 5)
+            self.assertEqual(len(result["packaged_license_notices"]), 6)
             self.assertTrue(all(len(item["sha256"]) == 64 for item in result["packaged_license_notices"]))
+
+    def test_speech_license_without_noncommercial_notice_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.with_notices(self.archive(folder), (
+                "assets/audio/speech.json", b"facebook/mms-tts-tgk, Meta AI, VITS synthesis"))
+            with self.assertRaisesRegex(ValueError, "by-nc"):
+                inspect_apk(path, require_notices=True)
 
     def test_mit_name_without_required_permission_notice_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:

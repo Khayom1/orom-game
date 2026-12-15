@@ -8,8 +8,12 @@ const MODELS: Array[String] = [
 	"res://assets/characters/player.glb",
 	"res://assets/characters/companion.glb",
 	"res://assets/characters/visitor.glb",
+	"res://assets/characters/manizha.glb",
+	"res://assets/characters/kamol.glb",
+	"res://assets/characters/nilufar.glb",
+	"res://assets/characters/firuz.glb",
 ]
-const LOOPING: Array[String] = ["idle", "idle_breathe", "idle_look_around", "walk", "stroll", "run", "sit_chair_idle", "talk", "listen"]
+const LOOPING: Array[String] = ["idle", "idle_breathe", "idle_look_around", "walk", "stroll", "run", "sit_chair_idle", "talk", "listen", "phone_text", "phone_talk"]
 
 var model_index: int = 0
 var target_height: float = 1.74

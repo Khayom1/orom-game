@@ -50,13 +50,17 @@ func _run() -> void:
 		distinct[id] = true
 	check("anti repetition uses authored alternatives", distinct.size() == 4, ids)
 	var evening_seen := false
-	var invented_voice := false
+	var complete := true
 	for index in range(24):
 		var line: Dictionary = dialogue.choose("farzona", "greeting", {"hour": 8.0})
 		evening_seen = evening_seen or line.id == "greet_evening"
-		invented_voice = invented_voice or bool(line.voice_available) or not str(line.voice_path).is_empty()
+		complete = complete and line.voice_available and line.voice_seconds>0.7 and ResourceLoader.exists(line.voice_path)
 	check("time context excludes evening greetings in morning", not evening_seen)
-	check("unrecorded voices are honestly unavailable", not invented_voice)
+	check("authored greetings resolve to real imported speech",complete)
+	var missing := Dialogue.new()
+	missing.data.voice_directory="res://assets/audio/voices/absent/"
+	var fallback := missing.choose("farzona","greeting")
+	check("missing clips still use honest subtitle fallback",not fallback.voice_available and fallback.voice_path=="" and not fallback.text.is_empty())
 	var restored := Dialogue.new()
 	restored.restore(dialogue.snapshot())
 	check("local conversation memory round trip stays bounded", restored.encounters("farzona") == 24 and restored.snapshot().farzona.recent.size() == 8)
@@ -98,7 +102,7 @@ func _run() -> void:
 	world.add_child(life)
 	life.setup(observer, func(_x: float, _z: float) -> float: return 0.0, false)
 	await frames(5)
-	check("offline simulation spawns bounded populations", life.humans.size() == 2 and life.birds.size() == 7)
+	check("offline simulation spawns bounded populations", life.humans.size() == 6 and life.birds.size() == 7)
 	check("navigation built from real collision queries", life.nav_ready)
 	var route: Array[Vector3] = life.route_for(Vector3(-4.0, 0.0, 7.0), Vector3(2.0, 0.0, 7.0))
 	var detour := false
@@ -106,14 +110,14 @@ func _run() -> void:
 		if absf(point.z - 7.0) > 2.8:
 			detour = true
 	check("navigation routes around a physical wall", route.size() > 5 and detour, route.size())
-	var near_goal := Vector3(15.5, 0.0, 15.0)
-	var short_route: Array[Vector3] = life.route_for(Vector3(14.5, 0.0, 15.0), near_goal)
+	var near_goal := Vector3(15.46, 0.0, 15.0)
+	var short_route: Array[Vector3] = life.route_for(Vector3(14.54, 0.0, 15.0), near_goal)
 	check("same grid cell retains exact reachable destination", short_route.size() == 1 and short_route[0].is_equal_approx(near_goal), short_route)
 	# Add the obstacle after the coarse grid is built: a short route must still
 	# sweep its actual capsule rather than trusting an unchanged cell occupancy.
 	var narrow_wall := box(world, Vector3(15.0, 1.0, 15.0), Vector3(0.1, 2.0, 1.5))
 	await frames(3)
-	check("same cell approach cannot cross a solid obstacle", life.route_for(Vector3(14.5, 0.0, 15.0), near_goal).is_empty())
+	check("same cell approach cannot cross a solid obstacle", life.route_for(Vector3(14.54, 0.0, 15.0), near_goal).is_empty())
 	narrow_wall.queue_free()
 	var npc: CharacterBody3D = life.humans[0]
 	npc.set_physics_process(false)

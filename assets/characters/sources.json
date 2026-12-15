@@ -49,6 +49,58 @@
       "vertices": 4982,
       "morphTargets": 67,
       "textures": 7
+    },
+    {
+      "name": "manizha",
+      "id": "Female_Adult_17",
+      "gender": "female",
+      "file": "Female_Adult_17.mid.glb",
+      "bytes": 1253544,
+      "gzipBytes": 986383,
+      "sha256": "7b3ca67b07df374ea6fb01e05cd074ed1553c113b5e80881fe0673805e24203e",
+      "triangles": 8516,
+      "vertices": 5245,
+      "morphTargets": 67,
+      "textures": 7
+    },
+    {
+      "name": "kamol",
+      "id": "Male_Adult_01",
+      "gender": "male",
+      "file": "Male_Adult_01.mid.glb",
+      "bytes": 1169500,
+      "gzipBytes": 922803,
+      "sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+      "triangles": 7440,
+      "vertices": 4803,
+      "morphTargets": 67,
+      "textures": 7
+    },
+    {
+      "name": "nilufar",
+      "id": "Female_Adult_08",
+      "gender": "female",
+      "file": "Female_Adult_08.mid.glb",
+      "bytes": 1357732,
+      "gzipBytes": 1031658,
+      "sha256": "aa224d151f61740dacb5b49c7c47b0eb7934ddb277a79c32b8030cdd99108d0f",
+      "triangles": 8276,
+      "vertices": 5387,
+      "morphTargets": 67,
+      "textures": 7
+    },
+    {
+      "name": "firuz",
+      "id": "Male_Adult_16",
+      "gender": "male",
+      "file": "Male_Adult_16.mid.glb",
+      "bytes": 854008,
+      "gzipBytes": 644840,
+      "sha256": "e4fc96f3f8b84b03378cb006007c66ca48ae71d55b466efec9c13fe6bff00e8f",
+      "triangles": 7064,
+      "vertices": 4237,
+      "morphTargets": 67,
+      "textures": 6
     }
   ],
   "animations": [

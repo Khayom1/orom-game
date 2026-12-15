@@ -8,6 +8,10 @@ from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/audio/speech.json": (
+        "facebook/mms-tts-tgk", "Meta AI", "VITS synthesis",
+        "https://creativecommons.org/licenses/by-nc/4.0/", "low/ask_01.ogg", "high/greet_01.ogg",
+    ),
     "assets/characters/LICENSE-MICROSOFT.md": (
         "MIT License", "Copyright (c) 2020 Microsoft", "Permission is hereby granted",
         "The above copyright notice", 'THE SOFTWARE IS PROVIDED "AS IS"',

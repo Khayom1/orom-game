@@ -1,12 +1,16 @@
 # OROM: authored people
 
-Three textured Microsoft Rocketbox humans are prepared for the native game:
+Seven textured Microsoft Rocketbox humans are prepared for the native game:
 
 | Runtime model | Original asset | Role | Triangles |
 | --- | --- | --- | ---: |
 | `player.glb` | `Male_Adult_09` | Player in a black T-shirt and jeans | 7,426 |
 | `companion.glb` | `Female_Adult_01` | Walker in a pink top and jeans | 8,732 |
 | `visitor.glb` | `Male_Adult_05` | Visitor in a walking vest | 7,836 |
+| `manizha.glb` | `Female_Adult_17` | Манижа | 8,516 |
+| `kamol.glb` | `Male_Adult_01` | Камол | 7,440 |
+| `nilufar.glb` | `Female_Adult_08` | Нилуфар | 8,276 |
+| `firuz.glb` | `Male_Adult_16` | Фирӯз | 7,064 |
 
 Each has an authored 80-bone skin. They are not generated from capsules or
 primitive limbs. The original Microsoft assets and the glTF conversion are
@@ -22,7 +26,7 @@ project under its included MIT notice.
 
 The motion library includes authored breathing, idle weight shifts, looking
 around, walking, strolling, sitting down, seated rest, standing up, listening,
-conversation gestures and waving. All characters additionally include the
+phone typing, phone calls, conversation gestures and waving. All characters additionally include the
 original Rocketbox neutral running cycle, converted from its FBX source and
 retargeted by bone name while preserving each character's proportions. Locomotion
 retains only the pelvis's vertical movement; physical movement belongs to the

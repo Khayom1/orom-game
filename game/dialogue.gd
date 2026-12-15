@@ -1,6 +1,9 @@
 extends RefCounted
 ## Finite authored Tajik dialogue with contextual filtering and bounded local memory.
 const SOURCE := "res://assets/dialogue/tg.json"
+const HIGH := ["farzona","nilufar","manizha"]
+const PITCH := {"farzona":1.02,"manizha":1.068,"nilufar":0.974,
+	"player":1.035,"daler":0.922,"kamol":1.077,"firuz":0.982}
 var data: Dictionary = {}
 var memory: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -52,11 +55,20 @@ func choose(actor: String, topic: String, context: Dictionary = {}) -> Dictionar
 	actor_memory["encounters"] = int(actor_memory.get("encounters", 0)) + 1
 	memory[actor] = actor_memory
 	var profile: String = str(data.get("actors", {}).get(actor, {}).get("profile", actor))
-	var voice_path: String = str(data.get("voice_directory", "")) + profile + "/" + str(chosen.id) + ".ogg"
-	var voice_ready := ResourceLoader.exists(voice_path)
+	var directory: String = str(data.get("voice_directory", ""))
+	# A separately licensed performance can replace any one synthetic line.
+	var voice_path := directory + profile + "/" + str(chosen.id) + ".ogg"
+	var pitch := 1.0
+	if not ResourceLoader.exists(voice_path):
+		voice_path = directory + ("high/" if profile in HIGH else "low/") + str(chosen.id) + ".ogg"
+		pitch = float(PITCH.get(profile,1.0))
+	var audio: AudioStream = load(voice_path) if ResourceLoader.exists(voice_path) else null
+	var seconds := audio.get_length()/pitch if audio != null else 0.0
+	var voice_ready := seconds>0.0
 	return {"id": str(chosen.id), "text": str(chosen.text), "speaker": actor_name(actor),
 		"voice_profile": profile, "voice_path": voice_path if voice_ready else "", "voice_available": voice_ready,
-		"duration": clampf(2.8 + float(str(chosen.text).length()) * 0.045, 3.3, 8.0)}
+		"pitch": pitch, "voice_seconds":seconds,
+		"duration": maxf(seconds+0.34,clampf(1.7 + float(str(chosen.text).length()) * 0.055, 2.6, 8.0))}
 
 func _condition(condition: String, actor: String, context: Dictionary) -> bool:
 	var hour := float(context.get("hour", 9.0))

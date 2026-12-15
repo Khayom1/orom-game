@@ -1,13 +1,32 @@
 extends Node3D
 ## Bounded offline simulation. Perception and decisions are staggered; the scene never pauses at idle.
 signal subtitle_requested(text: String, speaker: String, duration: float)
-signal voice_requested(resource_path: String, at: Vector3)
+signal voice_requested(resource_path: String, at: Vector3, pitch: float)
+var _speech_until := -1.0
+var _reply := {}
 signal bird_called(at: Vector3, variant: int)
 const NPC = preload("res://game/npc.gd")
 const Bird = preload("res://game/bird.gd")
 const Dialogue = preload("res://game/dialogue.gd")
-const CELL := 1.5
-const REGION := Rect2i(-18, -5, 37, 29)
+const CELL := 1.0
+const REGION := Rect2i(-27, -4, 55, 37)
+const Shore = preload("res://game/shore.gd")
+const PEOPLE := ["farzona", "daler", "manizha", "kamol", "nilufar", "firuz"]
+const ORIGINS := [Vector2(-4,7),Vector2(5.7,8.4),Vector2(-11.5,5.5),Vector2(12,4.8),Vector2(-3,15.8),Vector2(9.4,15.6)]
+const ROUTINES := [
+	["shore","social","view","walk","rest","phone"],
+	["fish","rest","view","fish","social","walk"],
+	["phone","view","shore","social","rest","walk"],
+	["swim","shore","social","walk","swim","rest"],
+	["social","walk","phone","view","rest","shore"],
+	["car","phone","walk","fish","car","view"]
+]
+const WATER_BAYS := [-13.0, 13.0]
+var car: Node3D
+var music_on := false
+var player_fishing := false
+var player_bay := -1
+var _warning_at := -30.0
 var player: Node3D
 var lodges: Node3D
 var terrain_height: Callable
@@ -41,10 +60,10 @@ func setup(player_ref: Node3D, height_callback: Callable, visuals := true) -> vo
 	player = player_ref
 	terrain_height = height_callback
 	_rng.seed = 837461
-	for index in range(2):
+	for index in PEOPLE.size():
 		var npc := NPC.new()
 		npc.ecosystem = self
-		npc.actor_id = "farzona" if index == 0 else "daler"
+		npc.actor_id = PEOPLE[index]
 		npc.display_name = dialogue.actor_name(npc.actor_id)
 		npc.model_index = index + 1
 		npc.visuals_enabled = visuals
@@ -57,7 +76,12 @@ func setup(player_ref: Node3D, height_callback: Callable, visuals := true) -> vo
 			npc.interest = 0.45
 			npc.personal_space = 1.55
 			npc.state = "rest"
-		var at := Vector3(-4.0, 0.0, 7.0) if index == 0 else Vector3(6.0, 0.0, 11.0)
+		if index >= 2:
+			npc.courage = [0.55,0.83,0.44,0.62][index-2]
+			npc.sociability = [0.69,0.49,0.91,0.76][index-2]
+			npc.interest = [0.79,0.92,0.71,0.56][index-2]
+			npc.personal_space = [1.12,1.34,1.18,1.49][index-2]
+		var at := Vector3(ORIGINS[index].x, 0.0, ORIGINS[index].y)
 		at.y = ground(at.x, at.z) + 0.1
 		npc.position = at
 		add_child(npc)
@@ -90,7 +114,7 @@ func _build_navigation() -> void:
 	nav.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	nav.update()
 	var shape := SphereShape3D.new()
-	shape.radius = 0.38
+	shape.radius = 0.42
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
 	query.collision_mask = 1
@@ -105,7 +129,7 @@ func _build_navigation() -> void:
 				if absf(ground(px + offset.x, pz + offset.y) - y) > 0.8:
 					blocked = true
 			if not blocked:
-				query.transform = Transform3D(Basis.IDENTITY, Vector3(px, y + 0.65, pz))
+				query.transform = Transform3D(Basis.IDENTITY, Vector3(px, y + 0.58, pz))
 				blocked = not space.intersect_shape(query, 1).is_empty()
 			nav.set_point_solid(Vector2i(x, z), blocked)
 	nav_ready = true
@@ -133,11 +157,21 @@ func route_for(from: Vector3, to: Vector3) -> Array[Vector3]:
 	var result: Array[Vector3] = []
 	if not nav_ready:
 		return result
-	var start := _nearest_cell(from)
+	# Deep swimmers return along their unobstructed lane before joining the
+	# walking grid. Pond water remains blocked for all ordinary destinations.
+	var coast_entry := from
+	if ground(from.x,from.z)<-0.26:
+		coast_entry = bird_water_point(from.x)+Vector3.BACK*0.34
+		result.append(coast_entry)
+	var start := _nearest_cell(coast_entry)
 	var end := _nearest_cell(to)
 	if nav.is_point_solid(start) or nav.is_point_solid(end):
 		return result
 	var cells: Array[Vector2i] = nav.get_id_path(start, end, true)
+	if cells.size()>1:
+		var first := Vector3(start.x*CELL,ground(start.x*CELL,start.y*CELL),start.y*CELL)
+		if first.distance_to(coast_entry)>0.34:
+			result.append(first)
 	for index in range(1, cells.size()):
 		var x := float(cells[index].x) * CELL
 		var z := float(cells[index].y) * CELL
@@ -178,7 +212,57 @@ func decision_context(npc: Node3D) -> Dictionary:
 	for other in humans:
 		if other != npc and other.global_position.distance_to(npc.global_position) < 15.0 and other.state not in ["flee", "attend", "yield"]:
 			available = true
-	return {"clock": clock_seconds, "hour": hour, "wind": wind, "rain": rain, "season": season, "peer_available": available}
+	var context := {"clock": clock_seconds, "hour": hour, "wind": wind, "rain": rain, "season": season,
+		"peer_available": available, "fog":fog, "approaching":storm_approaching, "music": music_on,
+		"relationship":npc.relationship}
+	if lodges != null:
+		context["shelter"] = needs_shelter()
+		var offset: int = npc.model_index - 1
+		var period: int = floori(fposmod(hour - 8.1 + offset * 0.13, 24.0)/1.46) % ROUTINES[offset].size()
+		var preferred: String = ROUTINES[offset][period]
+		if preferred in ["fish","swim"] and (storm_approaching or water_bay(npc,preferred)<0):
+			preferred = "view"
+		if preferred == "car" and car == null: preferred = "phone"
+		context["routine"] = preferred
+	return context
+
+func needs_shelter() -> bool:
+	return rain>0.08 or wind>0.73 or fog>0.55 or hour<5.48 or hour>18.96
+
+func water_bay(npc: Node3D, activity: String) -> int:
+	var preferred := 0 if activity=="fish" else 1
+	for i in 2:
+		var index := (preferred+i)%2
+		var taken := player_fishing and player_bay==index
+		if player!=null and player.global_position.z < 2.0 and absf(player.global_position.x-WATER_BAYS[index]) < 4.5 and activity=="fish":
+			taken=true
+		for other in humans:
+			if other!=npc and other.bay==index and other.state in ["swim","fish"]:
+				taken=true
+			if activity=="fish" and other!=npc and other.global_position.z<0.1 and absf(other.global_position.x-WATER_BAYS[index])<4.5:
+				taken=true
+		if not taken: return index
+	return -1
+
+func guide(npc: Node3D, destination: Vector3) -> Array[Vector3]:
+	if npc.state=="swim" and npc.bay>=0:
+		var entrance := bird_water_point(destination.x)+Vector3.BACK*0.40
+		var path := route_for(npc.global_position,entrance)
+		if not path.is_empty() or npc.global_position.distance_to(entrance)<0.6:
+			path.append(destination)
+		return path
+	return route_for(npc.global_position,destination)
+
+func _nearest_friend(npc: Node3D) -> Node3D:
+	var nearest: Node3D
+	var best := INF
+	for other in humans:
+		if other==npc or other.state in ["swim","shelter","fish","flee","ride"]: continue
+		var d := other.global_position.distance_squared_to(npc.global_position)
+		if d<best:
+			best=d
+			nearest=other
+	return nearest
 
 func choose_destination(npc: Node3D, activity: String) -> Vector3:
 	var at := npc.global_position
@@ -207,10 +291,34 @@ func choose_destination(npc: Node3D, activity: String) -> Vector3:
 		"shore":
 			at = bird_water_point(_rng.randf_range(-12.0, 12.0)) + Vector3(0.0, 0.0, 1.2)
 		"social":
-			for other in humans:
-				if other != npc:
-					at = other.global_position + Vector3(1.6 if npc.model_index == 1 else -1.6, 0.0, 0.55)
+			var other := _nearest_friend(npc)
+			if other!=null:
+				at = other.global_position + Vector3(1.45 if at.x>=other.global_position.x else -1.45, 0.0, 0.5)
+		"phone":
+			at = Vector3(-6+npc.model_index*1.1, 0, 8.64)
+			if npc.model_index==3: at=Vector3(-9,0,4.8)
+		"view":
+			at = Vector3(_rng.randf_range(-7.4,7.4),0,_rng.randf_range(3,5.5))
+		"car":
+			if car!=null: at = car.global_position + car.global_basis.x*2.0
+		"swim", "fish":
+			npc.bay = water_bay(npc,activity)
+			if npc.bay >= 0:
+				at = bird_water_point(WATER_BAYS[npc.bay]) + Vector3.BACK*0.74
+				if activity=="swim":
+					at.z = -9.1
+					at.y = -0.75
+					return at
+				at.y = ground(at.x,at.z)
+				return at
 		"shelter":
+			if lodges!=null:
+				var seat: Node3D = lodges.rooms[npc.model_index-1]
+				npc.has_seat = player==null or player.global_position.distance_to(seat.global_position) > 0.9
+				npc.seat_position = seat.global_position
+				npc.seat_facing = 0.0
+				if npc.has_seat: return seat.global_position
+				return seat.global_position + Vector3(-0.94 if npc.model_index%2 else 0.94,0,-0.22)
 			at = Vector3(-10.0 if npc.model_index == 1 else 11.0, 0.0, 18.0)
 		"flee", "yield":
 			var threat: Vector3 = npc.last_danger if activity == "flee" else player.global_position
@@ -261,7 +369,7 @@ func action_available(target: Node3D, observer: Node3D = null) -> bool:
 	if not can_interact(target, subject):
 		return false
 	if target.is_in_group("orom_human"):
-		return clock_seconds - _last_conversation >= 1.7
+		return clock_seconds - _last_conversation >= 1.7 and clock_seconds>=_speech_until
 	return target.is_in_group("orom_bird")
 
 func interact(target: Node3D, kind: StringName = &"talk", observer: Node3D = null) -> Dictionary:
@@ -277,15 +385,23 @@ func interact(target: Node3D, kind: StringName = &"talk", observer: Node3D = nul
 	# A person is never a pickup or throw target, even if an invalid action is requested.
 	if kind not in [&"talk", &"greet", &"reassure", &"help", &"interact"]:
 		return {"ok": false, "reason": "incompatible_action"}
-	if clock_seconds - _last_conversation < 1.7:
+	if clock_seconds - _last_conversation < 1.7 or clock_seconds<_speech_until:
 		return {"ok": false, "reason": "listening"}
 	var topic := "quiet"
 	if target.alarm > 0.25:
 		topic = "reassure" if kind in [&"reassure", &"help"] else "warning"
 	elif dialogue.encounters(target.actor_id) == 0 or kind == &"greet":
 		topic = "greeting"
+	elif lodges!=null and lodges.cabin_index(target.global_position)>=0:
+		topic = "room"
+	elif storm_approaching:
+		topic = "forecast"
 	elif rain > 0.3 or wind > 0.6:
 		topic = "weather"
+	elif music_on and _rng.randf()<0.62:
+		topic = "music"
+	elif car!=null and car.global_position.distance_to(target.global_position)<4.0:
+		topic = "driver"
 	elif target.state == "shore" or _rng.randf() < 0.25:
 		topic = "water"
 	var line: Dictionary = dialogue.choose(target.actor_id, topic, decision_context(target))
@@ -295,12 +411,25 @@ func interact(target: Node3D, kind: StringName = &"talk", observer: Node3D = nul
 	if kind in [&"reassure", &"help"]:
 		target.alarm = maxf(0.0, target.alarm - 0.20)
 	_last_conversation = clock_seconds
-	subtitle_requested.emit(str(line.text), str(line.speaker), float(line.duration))
-	if bool(line.voice_available):
-		voice_requested.emit(str(line.voice_path), target.global_position + Vector3.UP * 1.35)
+	if lodges!=null and topic=="greeting":
+		var hello:=dialogue.choose("player","player")
+		speak(hello,subject)
+		_reply={"actor":target, "line":line}
+	else:
+		speak(line,target)
 	line["ok"] = true
 	line["kind"] = "talk"
 	return line
+
+func speak(line: Dictionary, actor: Node3D) -> void:
+	if line.is_empty() or not is_instance_valid(actor): return
+	subtitle_requested.emit(line.text,line.speaker,line.duration)
+	if bool(line.voice_available):
+		voice_requested.emit(line.voice_path,actor.global_position+Vector3.UP*1.4,line.pitch)
+	if lodges!=null:
+		_speech_until=clock_seconds+maxf(1.62,float(line.voice_seconds))+0.18
+		var rig: Node = actor.get("avatar") if actor is CharacterBody3D else null
+		if rig!=null and rig.has_method("speak"): rig.speak(line.voice_seconds)
 
 func notify_event(at: Vector3, loudness: float, kind: StringName) -> void:
 	var strength := clampf(loudness, 0.0, 1.0)
@@ -326,7 +455,7 @@ func notify_event(at: Vector3, loudness: float, kind: StringName) -> void:
 
 func bird_ground_point(at: Vector3) -> Vector3:
 	at.x = clampf(at.x, -24.0, 24.0)
-	at.z = clampf(at.z, 1.8, 28.0)
+	at.z = clampf(at.z, -1.9, 14.3)
 	while ground(at.x, at.z) < 0.015 and at.z < 28.0:
 		at.z += 0.20
 	at.y = ground(at.x, at.z) + 0.02
@@ -341,7 +470,12 @@ func bird_water_point(x: float) -> Vector3:
 	return Vector3(x, ground(x, z) + 0.02, z)
 
 func bird_perch_point(index: int) -> Vector3:
-	# Quiet patches under the future canopy are true ground positions, not invisible floating perches.
+	if lodges != null and not lodges.marker_perches.is_empty():
+		var count: int = lodges.marker_perches.size()
+		var point: Vector3 = lodges.marker_perches[index%count]
+		# A pair can share one of the long rails.
+		if index >= count: point.x += 0.57
+		return point
 	return bird_ground_point(Vector3(-13.0 + float(index) * 4.0, 0.0, 15.0 + float(index % 3) * 2.0))
 
 func bird_call(at: Vector3, variant: int) -> void:
@@ -361,26 +495,40 @@ func _process(delta: float) -> void:
 	hour = fposmod(hour + delta * time_scale, 24.0)
 	if automatic_weather:
 		wind = 0.28 + sin(clock_seconds * 0.007) * 0.12 + sin(clock_seconds * 0.021) * 0.07
+	if not _reply.is_empty() and clock_seconds>=_speech_until:
+		speak(_reply.line,_reply.actor)
+		_reply.clear()
+	if clock_seconds - _warning_at > 15.0 and player != null and clock_seconds>=_speech_until:
+		for npc in humans:
+			if npc.state == "fish" and npc.bay>=0 and npc.route.is_empty() and player.global_position.z<1.95 and absf(player.global_position.x-WATER_BAYS[npc.bay])<3.6:
+				_warning_at=clock_seconds
+				var line := dialogue.choose(npc.actor_id,"fish",decision_context(npc))
+				speak(line,npc)
+				npc.state_age=100.0
+				break
 	_pair_timer -= delta
 	if _pair_timer <= 0.0:
 		_pair_timer = _rng.randf_range(18.0, 30.0)
 		_pair_conversation()
 
 func _pair_conversation() -> void:
-	if humans.size() < 2 or humans[0].global_position.distance_to(humans[1].global_position) > 2.4:
-		return
-	if humans[0].state in ["flee", "attend"] or humans[1].state in ["flee", "attend"]:
-		return
 	for npc in humans:
-		npc.social_need = maxf(0.0, npc.social_need - 0.18)
-		if npc.avatar != null and npc.avatar.has_method("play_action"):
-			npc.avatar.call("play_action", "talk" if npc.model_index == 1 else "listen")
-	if player != null and player.global_position.distance_to(humans[0].global_position) < 5.0 and clock_seconds - _last_conversation > 12.0:
-		var speaker: Node3D = humans[_rng.randi_range(0, 1)]
-		var line: Dictionary = dialogue.choose(speaker.actor_id, "pair", decision_context(speaker))
-		if not line.is_empty():
-			subtitle_requested.emit(str(line.text), str(line.speaker), float(line.duration))
-			_last_conversation = clock_seconds
+		if not npc.route.is_empty() or npc.state not in ["social","view","walk","shore"]: continue
+		var peer := _nearest_friend(npc)
+		if peer==null or not peer.route.is_empty() or peer.state in ["attend","alert","rest","phone"]: continue
+		if npc.global_position.distance_to(peer.global_position)>2.65 or not can_interact(npc,peer): continue
+		for member in [npc,peer]:
+			member.social_need = maxf(0.0, member.social_need - 0.18)
+			var other: Node3D = peer if member==npc else npc
+			member.facing = atan2(member.global_position.x-other.global_position.x, member.global_position.z-other.global_position.z)
+			if member.avatar != null and member.avatar.has_method("play_action"):
+				member.avatar.play_action("talk" if member==npc else "listen")
+		if player != null and player.global_position.distance_to(npc.global_position) < 5.0 and clock_seconds - _last_conversation > 12.0 and clock_seconds>=_speech_until:
+			var line: Dictionary = dialogue.choose(npc.actor_id, "pair", decision_context(npc))
+			if not line.is_empty():
+				speak(line,npc)
+				_last_conversation = clock_seconds
+		return
 
 func save_memory() -> void:
 	if not save_enabled:

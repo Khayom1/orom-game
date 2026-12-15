@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## Two quiet inhabitants share machinery, not identical needs or reactions.
+## Staggered activity selection and collision-aware locomotion for each guest.
 var ecosystem: Node3D
 var actor_id := "farzona"
 var model_index := 1
@@ -14,6 +14,14 @@ var relationship := 0.0
 var alarm := 0.0
 var personal_space := 1.25
 var state := "walk"
+var bay := -1
+var seated := false
+var swimming := false
+var _last_routine := ""
+var _next_outing := 0.0
+var _step_distance := 0.0
+var _left_foot := false
+signal stepped(at: Vector3, facing: float, foot: float, water: bool)
 var state_age := 0.0
 var state_duration := 15.0
 var facing := 0.0
@@ -82,6 +90,11 @@ func decision_scores(context: Dictionary) -> Dictionary:
 		"attend": 1.40 if float(context.get("clock", 0.0)) < conversation_until else -1.0,
 		"yield": 1.2 if sees_player and perceived_distance < space_needed * 0.68 else -1.0
 	}
+	var routine := str(context.get("routine",""))
+	if routine != "" and (routine != _last_routine or float(context.clock)>_next_outing):
+		scores[routine] = 1.04 + sociability*0.06
+	if bool(context.get("shelter",false)):
+		scores["shelter"] = 1.32
 	if alarm > 0.87:
 		scores["flee"] = 2.5
 	return scores
@@ -118,6 +131,8 @@ func hear_event(at: Vector3, strength: float, kind: String, clock: float) -> voi
 func begin_conversation(at: Vector3, clock: float) -> void:
 	conversation_until = clock + 7.0
 	state = "attend"
+	bay = -1
+	has_seat = false
 	state_age = 0.0
 	route.clear()
 	relationship = clampf(relationship + 0.035, -1.0, 1.0)
@@ -154,7 +169,7 @@ func _physics_process(delta: float) -> void:
 		difference.y = 0.0
 		var seat_offset := route[0] - seat_position
 		seat_offset.y = 0.0
-		var final_seat_step := state == "rest" and has_seat and route.size() == 1 and seat_offset.length() < 0.05
+		var final_seat_step := state in ["rest","shelter"] and has_seat and route.size() == 1 and seat_offset.length() < 0.05
 		if difference.length() < (0.035 if final_seat_step else 0.28):
 			route.pop_front()
 		else:
@@ -169,7 +184,32 @@ func _physics_process(delta: float) -> void:
 		if player_ref != null:
 			var to_player := player_ref.global_position - global_position
 			facing = lerp_angle(facing, atan2(-to_player.x, -to_player.z), minf(delta * 2.4, 1.0))
-	var speed := 3.45 if state == "flee" else (0.65 if state == "shore" else 1.05)
+	if route.is_empty() and state in ["view","fish","phone","shore"]:
+		facing = lerp_angle(facing, sin(model_index*1.65)*0.13, minf(1.0,delta*2.0))
+	if route.is_empty() and state=="swim" and bay>=0:
+		var lane: float = ecosystem.WATER_BAYS[bay]
+		direction.x = cos(state_age*0.63)
+		direction.z = sin(state_age*0.63)*0.22
+		direction.x += (lane-global_position.x)*0.31
+		direction.z += (-9.1-global_position.z)*0.51
+		direction = direction.limit_length(1.0)
+	var speed := 3.45 if state == "flee" else (0.76 if state == "shore" else 1.17)
+	if state == "shelter": speed = 1.63
+	if swimming: speed=1.13
+	# Keep a following distance at shared doorways. A stopped actor yields the
+	# approach to the person already passing through, avoiding reciprocal pushes.
+	if not route.is_empty() and ecosystem.lodges != null:
+		for peer in ecosystem.humans:
+			if peer==self: continue
+			var offset: Vector3 = peer.global_position-global_position
+			offset.y=0
+			var gap := offset.length()
+			if gap>1.14 or gap<0.01 or direction.dot(offset/gap)<0.62: continue
+			if not peer.route.is_empty() and direction.dot(peer.velocity)>0.1:
+				speed *= smoothstep(0.65,1.11,gap)
+			elif gap<0.92:
+				var side := Vector3(-direction.z,0,direction.x)
+				direction = (direction+side*0.95).normalized()
 	if final_seat_distance >= 0.0:
 		# Brake toward the actual foot marker, not the coarse path tolerance.
 		speed = minf(speed, final_seat_distance * 3.5)
@@ -177,12 +217,27 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, direction.z * speed, delta * 5.5)
 	if direction.length_squared() > 0.01:
 		facing = lerp_angle(facing, atan2(-direction.x, -direction.z), minf(delta * 4.0, 1.0))
-	velocity.y = -0.5 if is_on_floor() else velocity.y - 18.0 * delta
+	var ground_y: float = ecosystem.ground(global_position.x,global_position.z)
+	swimming = ground_y < -1.15 and global_position.y < -0.45
+	if swimming:
+		velocity.y = clampf((-0.72-global_position.y)*4.2,-1.6,1.6)
+	else:
+		velocity.y = -0.5 if is_on_floor() else velocity.y - 18.0 * delta
 	move_and_slide()
-	var is_seated := _settle_at_seat()
+	seated = _settle_at_seat()
 	var moved := Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length()
 	_blocked_seconds = _blocked_seconds + delta if direction.length_squared() > 0.1 and moved < 0.0015 else 0.0
 	_last_position = global_position
+	_step_distance += moved
+	if _step_distance> (1.10 if swimming else 0.73):
+		_step_distance=0.0
+		_left_foot = not _left_foot
+		if distance_to_player<14.0:
+			stepped.emit(global_position,facing,-1.0 if _left_foot else 1.0, swimming or global_position.y < 0.0)
+	if route.is_empty() and state=="shelter" and has_seat and not seated and global_position.distance_to(seat_position)>0.06:
+		_blocked_seconds+=delta
+		if state_age>3.0 and _decision_timer<delta*1.3:
+			route=ecosystem.guide(self,seat_position)
 	if _blocked_seconds > 1.4:
 		# A dynamic obstacle may occupy a valid static route: yield, then choose another goal.
 		route.clear()
@@ -190,11 +245,13 @@ func _physics_process(delta: float) -> void:
 		_blocked_seconds = 0.0
 		_decision_timer = 0.0
 	_animation_timer += delta
-	var animation_interval := 0.0 if distance_to_player < 18.0 else 0.10
+	var animation_interval := 0.0 if distance_to_player < 12.0 else (0.066 if distance_to_player<26.0 else 0.18)
 	if avatar != null and _animation_timer >= animation_interval:
 		if avatar.has_method("update_motion"):
 			var wading := global_position.y < -0.04 and float(ecosystem.call("ground", global_position.x, global_position.z)) < -0.06
-			avatar.call("update_motion", _animation_timer, velocity, is_seated, wading, is_on_floor(), facing, false, 0.8 if state == "flee" else 0.0)
+			if avatar.has_method("activity"):
+				avatar.activity(state if route.is_empty() else "walk", swimming, ecosystem.rain, ecosystem.wind)
+			avatar.call("update_motion", _animation_timer, velocity, seated, wading, is_on_floor(), facing, false, 0.8 if state == "flee" else 0.0)
 		_animation_timer = 0.0
 		if avatar.has_method("set_gaze_target") and sees_player and distance_to_player < 5.0:
 			avatar.call("set_gaze_target", player_ref.global_position + Vector3.UP * 1.40)
@@ -202,7 +259,7 @@ func _physics_process(delta: float) -> void:
 			avatar.call("clear_gaze_target")
 
 func _settle_at_seat() -> bool:
-	if state != "rest" or not has_seat or not route.is_empty() or not is_on_floor():
+	if state not in ["rest","shelter"] or not has_seat or not route.is_empty() or not is_on_floor():
 		return false
 	var correction := seat_position - global_position
 	if absf(correction.y) > 0.12:
@@ -246,17 +303,27 @@ func _decide() -> void:
 	while not heard_memory.is_empty() and now - float(heard_memory[0].at) > 90.0:
 		heard_memory.pop_front()
 	var desired := preferred_state(context)
-	var urgent := desired in ["flee", "yield", "attend"]
-	if state_age < 3.5 and not urgent:
+	var urgent := desired in ["flee", "yield", "attend","shelter"] or (state=="shelter" and not bool(context.get("shelter",false)))
+	if not ecosystem.nav_ready: return
+	if state_age < 3.5 and not urgent: return
+	if desired==state and state=="shelter" and seated: return
+	if desired == state and state_age < state_duration: return
+	if not urgent and state in ["view","phone","fish","swim","car"] and state_age<state_duration and not bool(context.get("approaching",false)):
 		return
-	if desired == state and state_age < state_duration:
-		return
+	if state == context.get("routine","") and state_age>=state_duration and not urgent:
+		_last_routine=state
+		_next_outing=now+rng.randf_range(24.0,47.0)
+		context.erase("routine")
+		desired=preferred_state(context)
 	state = desired
 	state_age = 0.0
 	has_seat = false
+	bay = -1
 	state_duration = rng.randf_range(10.0, 24.0)
+	if state in ["swim","fish"]: state_duration=rng.randf_range(35.0,57.0)
+	if state=="shelter": state_duration=65.0
 	destination = ecosystem.call("choose_destination", self, state)
-	route = ecosystem.call("route_for", global_position, destination)
+	route = ecosystem.call("guide", self, destination)
 	if state == "attend":
 		route.clear()
 	if state == "alert":
