@@ -19,6 +19,7 @@ var observations:Array[Dictionary]=[]
 var acknowledgments:Dictionary={}
 var received:Array[Dictionary]=[]
 var done:=false
+var done_ack_id:=""
 var sequence:=0
 var last_chat:=0
 var sources:Dictionary={}
@@ -69,6 +70,11 @@ func _on_chat(row:Dictionary) -> void:
 	elif role=="client" and value.begins_with("HF_CMD:"):
 		var fields:=value.split(":")
 		if fields.size()==4:_client_command.call_deferred(fields[2],fields[3])
+	elif role=="client" and value.begins_with("HF_RELEASE:"):
+		var release_id:=value.trim_prefix("HF_RELEASE:")
+		var matched:bool=not done and not done_ack_id.is_empty() and release_id==done_ack_id
+		check(matched,"host confirms DONE receipt before client disconnect",{"command_id":release_id,"acknowledged_command_id":done_ack_id})
+		if matched:done=true
 
 func _client_command(id:String,command:String) -> void:
 	if command=="DRIVE":
@@ -86,8 +92,8 @@ func _client_command(id:String,command:String) -> void:
 		var captured:bool=bool(game.controls.keyboard_keys.get(KEY_W,false))
 		var ordinary:Vector3=game.controls.drive_input()
 		check(captured and ordinary.x>.5 and ordinary.z<.1,"actual W key reaches normal driver controls",{"command_id":id,"keyboard_w":captured,"throttle":ordinary.x,"brake":ordinary.z})
-	await chat(1,"HF_ACK:"+id)
-	if command=="DONE":done=true
+	var ack_sent:bool=await chat(1,"HF_ACK:"+id)
+	if command=="DONE" and ack_sent:done_ack_id=id
 
 func command(value:String) -> bool:
 	sequence+=1
@@ -183,7 +189,10 @@ func host_run() -> void:
 	var elapsed:=Time.get_ticks_msec()-stamp
 	check(stopped and elapsed>=550 and int(product._fleet_control_times.get(0,0))==stamp,"original foreground550ms watchdog still brakes silence",{"elapsed_ms":elapsed,"stamp":stamp,"brake":car.brake_input})
 	check(lan.peers.size()==2 and int(lan.seat_owners.get(0,0))==peer,"background tests never disconnect or revoke ownership")
-	await command("DONE")
+	if not await command("DONE"):return
+	# send_message() queues a reliable packet; its successful return alone does
+	# not prove delivery. The client waits for this receipt before lan.leave().
+	if not await chat(peer,"HF_RELEASE:"+str(sequence)):return
 	check(await wait_for(func():return lan.peers.size()==1 and lan.seat_owners.is_empty(),8),"real disconnect finally releases driver claim")
 
 func client_run() -> void:

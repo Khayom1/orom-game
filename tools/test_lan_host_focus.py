@@ -216,6 +216,52 @@ def verify_peer(report, raw_log, role, script_sha, expected_sources):
                  'host lifecycle never evicts driver'} <= labels, 'Required client phase missing')
 
 
+def verify_completion(report, role):
+    """A queued final client message cannot count as actual host receipt."""
+    checks = report.get('checks')
+    require(report.get('role') == role and isinstance(checks, list), 'Invalid completion receipt role/checks')
+    require(checks and all(isinstance(row, dict) and isinstance(row.get('label'), str) and
+                          row.get('passed') is True for row in checks), 'Failed or malformed completion assertion')
+    def index(label):
+        found = [i for i, row in enumerate(checks) if row.get('label') == label]
+        require(len(found) == 1, 'Missing/ambiguous completion assertion: ' + label)
+        return found[0]
+    def command_id(value):
+        require(isinstance(value, str) and re.fullmatch('[1-9][0-9]{0,3}', value), 'Invalid final command identifier')
+        return value
+    retired = index('actual native audio retires during teardown')
+    unchanged = index('runtime source unchanged during observation')
+    if role == 'host':
+        sent = [(i, re.fullmatch(r'real phase message HF_CMD:host:([1-9][0-9]{0,3}):DONE', row.get('label', '')))
+                for i, row in enumerate(checks)]
+        sent = [(i, match.group(1)) for i, match in sent if match is not None]
+        require(len(sent) == 1, 'Missing/ambiguous final DONE command')
+        sent_at, identifier = sent[0]
+        acknowledged = index('acknowledged client DONE')
+        require(command_id(checks[acknowledged].get('detail')) == identifier, 'Host ACK belongs to another command')
+        released = index('real phase message HF_RELEASE:' + identifier)
+        disconnected = index('real disconnect finally releases driver claim')
+        require(sent_at < acknowledged < released < disconnected < retired < unchanged,
+                'Host released or retired before actually receiving DONE acknowledgment')
+    elif role == 'client':
+        confirmed = index('host confirms DONE receipt before client disconnect')
+        detail = checks[confirmed].get('detail')
+        require(isinstance(detail, dict), 'Missing actual final host receipt details')
+        identifier = command_id(detail.get('command_id'))
+        require(command_id(detail.get('acknowledged_command_id')) == identifier,
+                'Host receipt does not match the client DONE acknowledgment')
+        queued = index('real phase message HF_ACK:' + identifier)
+        completed = index('all host lifecycle phases complete')
+        owned = index('host lifecycle never evicts driver')
+        keys = [row['detail']['command_id'] for row in checks if row.get('label') == 'actual W key reaches normal driver controls']
+        require(keys and all(int(command_id(value)) < int(identifier) for value in keys),
+                'Final acknowledgment reused an earlier driving command')
+        require(queued < confirmed < completed < owned < retired < unchanged,
+                'Client retired before actual matching host receipt')
+    else:
+        raise ValueError('Unknown completion role')
+
+
 class RunInterrupted(RuntimeError):
     pass
 
@@ -377,6 +423,7 @@ def main(argv=None):
         for role in ('host','client'):
             report=json.loads((args.output/(role+'.json')).read_text())
             verify_peer(report,(args.output/(role+'.log')).read_text(),role,script_sha,expected)
+            verify_completion(report,role)
         proof['passed']=True
     except Exception as error:
         proof['failure']=type(error).__name__+': '+str(error)
