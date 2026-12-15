@@ -66,7 +66,7 @@ func run() -> void:
 				check(str(row.id) + " has exactly zero additional clear-weather opacity", haze.w == 0.0, str(haze))
 			else:
 				check(str(row.id) + " actually attenuates the horizon without reducing geometry fog", haze.w > 0.0 and before.env.fog_density == after.env.fog_density)
-	var original_nodes := after.atmosphere.get_child_count()
+	var original_nodes: int = after.atmosphere.get_child_count()
 	var state := Climate.sample(9.0)
 	var opacities: Array[float] = []
 	for mist in [0.0, 0.0002, 0.0005, 0.001, 0.005, 0.02, 0.37]:
