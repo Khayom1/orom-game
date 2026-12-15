@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_utc": "2026-12-15 17:35 UTC",
+  "updated_utc": "2026-12-15 18:01 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -33,15 +33,15 @@
       "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
-      "last_observed_head": "d3bf3bcb4d3e16728cd85087c41b1dae89dc6108",
+      "last_observed_head": "2653af23ab81d90a36624dc390f40d8f81cebccc",
       "last_verified_product_result": "Root verifiedC4original161+walk6,5renderobservers40,source16control227.09348s/C4travel234.27838s,+3.16385%singlefixedsim, alloriginalbounds;21rootopenedoriginals pluspriorC3review. C4source4c35integrated62e8; combinedAndroid/devicepending; priorfailuresretained.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-014",
+      "pending_lead_message": "LEAD-TERRAIN-016",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 17:35 UTC",
+      "last_status_checked_utc": "2026-12-15 18:01 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-014"
+        "LEAD-TERRAIN-016"
       ],
       "last_status_blob": "d911ab07142716de7fc6dc58750487b658b46194",
       "acknowledged_lead_messages": [
@@ -62,7 +62,7 @@
         "TERRAIN-04"
       ],
       "completed_scoped_assignment": "TERRAIN-01",
-      "current_status": "02d964 actual32witness111pairs/50PNGs; d3bfdocfreeze no productdiff. Originalgameplay/profilepending. Separate03sourceactivation grantedafterACK;02verificationnotabandoned."
+      "current_status": "02 d3bf frozen: actual32+111 images, profile/original gameplay pending.03 ownedmesh/bank source and real production cross-section witness frozen2653; native/art/physical edge unresolved.04 separate source activation granted afterACK, preserving02/03 verification."
     },
     {
       "id": "FAUNA-01",
@@ -84,15 +84,15 @@
       "prompt": "coordination/prompts/OROM_FAUNA_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
-      "last_observed_head": "0c1e94578ddb6d82777eeb6ea08017df55a66a0e",
+      "last_observed_head": "1ad8cc555cf1c7b226aa51678bb8af42cd612149",
       "last_verified_product_result": "Actualcandidate05exit0end16:19:48.095844,100/100complete,375samples27PNGs,402frames26.8sfinalizedAVIwithPCM. Rootverified30sourceGitsha,all27PNGhashes,report/progress/moviefooterandopenedfouroriginalviews; coat/bodyartlimitsremain. Source9128integrated62e8; combinedLAN/Android/listening/A35pending; originals03FAILED04INCOMPLETEretained.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-017",
+      "pending_lead_message": "LEAD-FAUNA-020",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 17:35 UTC",
+      "last_status_checked_utc": "2026-12-15 18:01 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-017"
+        "LEAD-FAUNA-020"
       ],
       "last_status_blob": "e2f1d1885769795247a7e55cf1c8012ef26ab23f",
       "acknowledged_lead_messages": [
@@ -116,7 +116,7 @@
         "FAUNA-05"
       ],
       "completed_scoped_assignment": "FAUNA-01",
-      "current_status": "03actual11110tri448408B15bones2surfaces efefc2f5 generatedunvalidated. OptionalDracoERRORretained. Mustvalidateandpublishthenprivateimport/native.04sourceactivationconditional03assetfreeze+ACK;05queued."
+      "current_status": "03 generated mesh02 d076d4f2:11326tri/432784B/15bones/2opaque surfaces, decoded/provenance/material14+static56 passed. Freshimport/posed/native/art pending.04 source active in separate sparsecheckout;05 queued."
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
@@ -472,7 +472,17 @@
     "branch": "integration/orom-17-reviewed",
     "commit": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
     "tree": "cce4f61a2d7e3334ac5ea7064a9c56ffa1a7c213",
-    "state": "344_PYTHON_8_ASSET_PASSED_COMBINED_NATIVE_ANDROID_PENDING"
+    "state": "344_PYTHON_8_ASSET_PASSED_COMBINED_NATIVE_ANDROID_PENDING",
+    "current_reviewed_source": {
+      "commit": "3e4bb53cf2a23beceea7b5f0f0bb834888ab9e9a",
+      "tree": "a2f3778428282eef772c59b77d34f1d7bb4fa1fe",
+      "branch": "integration/orom-17-weather",
+      "parent_reviewed": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
+      "delta": "Exact22 fog paths plus scoped3 delivery-contract files; root readback all26 and reviewed runtime/assembler deltas.",
+      "acceptance": "Combined native/LAN/Android pending. Parent344Python+8asset; isolated fog47native+131Mobile+supplement and delivery113Python are separate evidence.",
+      "version_code": 16,
+      "accepted_apk_source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31"
+    }
   },
   "portfolios": [
     {
@@ -607,7 +617,7 @@
       "id": "TERRAIN-03",
       "role": "OROM Terrain",
       "priority": 2,
-      "state": "SOURCE_ONLY_ACTIVATION_GRANTED_ACK_PENDING_SEPARATE_CHECKOUT",
+      "state": "OWNED_SOURCE_FROZEN_PRODUCTION_PHYSICS_WITNESS_PREPARED_NATIVE_PENDING",
       "objective": "Make existing stream mouths/banks and shallow-water transitions natural and navigable, preserving the authoritative water surface.",
       "allowed_paths": [
         "game/rural_banks.gd",
@@ -635,13 +645,13 @@
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACK_OBSERVED",
       "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
-      "activation": "LEAD-TERRAIN-014: exact02d3bffrozen;separate03sourceafterACK,02nativepriorityretained."
+      "activation": "03 first coherent2653 freeze preserves02 replay; all sharedphysical edits remain proposals."
     },
     {
       "id": "TERRAIN-04",
       "role": "OROM Terrain",
       "priority": 3,
-      "state": "QUEUED_DEPENDS_ON_TERRAIN03_FREEZE",
+      "state": "SOURCE_ONLY_ACTIVATION_GRANTED_AFTER_ACK_SEPARATE_CHECKOUT",
       "objective": "Improve close and distant appearance of existing Tajik orchards/trees/ground vegetation with stable mobile LOD and wind/contact behavior.",
       "allowed_paths": [
         "new game/terrain_quality_vegetation_*",
@@ -665,13 +675,14 @@
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACK_OBSERVED",
-      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
+      "activation": "LEAD-TERRAIN-016; separatecheckout from2653, existing04ownedpaths only, no shared adapters applied;02/03nativefirst."
     },
     {
       "id": "FAUNA-03",
       "role": "OROM Fauna",
       "priority": 1,
-      "state": "ACTUAL_ASSET_GENERATED_PROVENANCE_IMPORT_CONTACT_ART_PENDING",
+      "state": "MESH02_STATIC_VALIDATED_SOURCE_FROZEN_PRIVATE_IMPORT_PENDING",
       "objective": "Refine the existing goats' close anatomy, coat, face and hoof silhouettes while retaining verified support gait and identity.",
       "allowed_paths": [
         "tools/build_rural_goat.py",
@@ -698,13 +709,14 @@
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACK_OBSERVED",
-      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
+      "current_source": "1ad8cc555cf1c7b226aa51678bb8af42cd612149"
     },
     {
       "id": "FAUNA-04",
       "role": "OROM Fauna",
       "priority": 2,
-      "state": "CONDITIONAL_SOURCE_ONLY_AFTER03_ASSET_FREEZE_ACK_REQUIRED",
+      "state": "SOURCE_IMPLEMENTING_SEPARATE_CHECKOUT_ACK_OBSERVED",
       "objective": "Improve existing sparrows' purposeful takeoff/flight/landing/perch, environmental perception and contextual calls.",
       "allowed_paths": [
         "game/bird.gd",
@@ -775,15 +787,11 @@
     "state": "PUBLISHED comprehensive28LR/68original substantive requirements, nine owned packages with exact scoped evidence and unresolved acceptance; historical checkpoints clearly separated."
   },
   "engine_reservation": {
-    "owner": "Internal Build/LAN; LEAD-QUALITY-019 comment7743921150",
-    "source": "9ffeb95602aae2f1c7955e7d3988921a103b992d",
-    "tree": "bd557d66b69ff060848c8088498f748d0a7b776e",
-    "state": "ACTUAL_STARTED_173357_NATIVE47_PASSED_MOBILE_RUNNING",
-    "from_utc": "2026-12-15T17:33:00Z",
-    "until_utc": "2026-12-15T17:46:00Z",
-    "commands": [
-      "original60native then600process570wrapper540observer"
-    ],
-    "policy": "One correctedfog131attempt; original119/131retained;source568/prepared1218/368281771Bfrozen; nofixedFPS/import/editor/retry. Othernativeholds. Actualrelease+newGOrequired."
+    "owner": "none",
+    "state": "ALL_ENGINES_HELD_FOR_RESOURCE_RECOVERY",
+    "last_actual_release": "2026-12-15T17:51:28.630696Z",
+    "reason": "Fullscene2340 render and later configured reimport were externallySIGKILLed; kernel cause unconfirmed. No old allocation may auto-start.",
+    "remedies": "Only exact completed Library-verified archive copies may be retired under Resource018/019, preserving raw evidence/source/cache. Phone prepares explicit transient import-only serial settings plus RSS monitoring. /var is tmpfs, not a remedy.",
+    "next_go": "Requires actual remedy/receipts and fresh explicit lead window with full original bounds."
   }
 }
