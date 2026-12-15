@@ -1,0 +1,7 @@
+# Captured evidence, not a synthesized native Android success result.
+# Source: 93745827c7cb85914334858dacc3af3cb65bbfd8
+# Run: 49489877002 / job 152353657068 / artifact 16855494678
+# Artifact ZIP SHA256: 76a1182f0548bfca57b2a6d79fcf07ae4270bd6da551da50a7f7109213a6b492
+# guest/cold.png and all 30 video frames visibly show "Pixel Launcher isn't responding".
+# This exact WindowManager record predates OROM_ANDROID_READY at 08:03:10.574.
+12-15 08:02:54.527   552   575 I WindowManager: finishDrawing of orientation change: Window{d779fd7 u0 Application Not Responding: com.google.android.apps.nexuslauncher} 741ms

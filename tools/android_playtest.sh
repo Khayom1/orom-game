@@ -48,6 +48,10 @@ adb_cmd shell am start -W -n "$activity"
 # Vulkan/SwiftShader can compile its first shaders slowly. Require two valid
 # advancing physics samples within a hard deadline, not adb's exit status.
 python tools/check_android_metrics.py "$out" --wait-startup --timeout 180 --package "$pkg"
+# A live game can keep rendering behind a failed Pixel Launcher modal. Preserve
+# that independent guest failure, recover only its exact package once, and
+# require the actual OROM window/activity before any gameplay touch is injected.
+python tools/android_foreground.py "$out/foreground-cold" --package "$pkg"
 snapshot cold
 read -r width height < <(python -c 'from PIL import Image; import sys; print(*Image.open(sys.argv[1]).size)' "$out/cold.png")
 if (( width < height )); then echo 'Game did not enter landscape' >&2; exit 1; fi
@@ -76,6 +80,7 @@ adb_cmd shell input keyevent KEYCODE_HOME
 sleep 2
 adb_cmd shell am start -W -n "$activity"
 sleep 3
+python tools/android_foreground.py "$out/foreground-return" --package "$pkg"
 snapshot return
 telemetry return pre-home
 python tools/check_android_metrics.py "$out"

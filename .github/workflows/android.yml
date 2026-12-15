@@ -8,7 +8,8 @@ permissions:
   contents: read
 concurrency:
   group: android-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve the published checkpoint's evidence while the next source queues.
+  cancel-in-progress: false
 jobs:
   build:
     # The first-party feature branch builds on push; avoid an identical PR run.
@@ -498,7 +499,7 @@ jobs:
           assert encoded['passed'] and encoded['source_commit'] == source
           path = Path('build/profile.json')
           profile = json.loads(path.read_text())
-          assert profile['label'] == source and [row['scenario'] for row in profile['samples']] == ['coast', 'phone-home', 'phone-camera', 'village-street', 'village-home']
+          assert profile['label'] == source and [row['scenario'] for row in profile['samples']] == ['coast', 'phone-home', 'phone-camera', 'village-street', 'village-home', 'bogiston', 'chashmasor', 'orchard']
           assert not profile['physical_A35']
           profile['source_commit'] = source
           profile['build_info'] = identity
