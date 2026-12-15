@@ -49,6 +49,37 @@ NOTICE_REQUIREMENTS = {
 }
 
 
+def parse_command_line(data: bytes) -> list[str]:
+    """Read Godot's actual assets/_cl_ format, rejecting truncated arguments.
+
+    Godot 4.6.3 intentionally discards command_line_params intent extras sent to
+    exported activities. The disposable QA APK must therefore carry its trusted
+    user argument in the APK, and the delivered ARM64 APK must not carry it.
+    """
+    if len(data) < 4:
+        raise ValueError("Missing or truncated packaged Godot command line")
+    count = int.from_bytes(data[:4], "little")
+    if count > 1024:
+        raise ValueError("Invalid packaged Godot command line count")
+    offset = 4
+    arguments = []
+    for _ in range(count):
+        if offset + 4 > len(data):
+            raise ValueError("Truncated packaged Godot command line length")
+        length = int.from_bytes(data[offset:offset + 4], "little")
+        offset += 4
+        if length > 65535 or offset + length > len(data):
+            raise ValueError("Invalid packaged Godot command line argument length")
+        try:
+            arguments.append(data[offset:offset + length].decode("utf-8"))
+        except UnicodeDecodeError as error:
+            raise ValueError("Packaged Godot command line is not UTF-8") from error
+        offset += length
+    if offset != len(data):
+        raise ValueError("Unexpected trailing packaged Godot command line bytes")
+    return arguments
+
+
 def inspect_notices(apk: ZipFile) -> list[dict]:
     """Check actual shipped text, not a manifest that merely names the license."""
     notices = []
@@ -72,7 +103,7 @@ def inspect_notices(apk: ZipFile) -> list[dict]:
 
 
 def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bool = False,
-                source_commit: str | None = None) -> dict:
+                source_commit: str | None = None, require_android_test: bool = False) -> dict:
     with ZipFile(path) as apk:
         corrupted = apk.testzip()
         if corrupted is not None:
@@ -97,6 +128,18 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
             raise ValueError("No game assets packaged")
         if any(name.lower().endswith((".html", ".htm")) for name in assets):
             raise ValueError("Unexpected web document in native game")
+        try:
+            command_line = parse_command_line(apk.read("assets/_cl_"))
+        except KeyError as error:
+            raise ValueError("Missing packaged Godot command line") from error
+        if require_android_test:
+            if expected_abi != "x86_64":
+                raise ValueError("Android QA launch arguments are allowed only in the explicit x86_64 validation APK")
+            if (command_line.count("--android-test") != 1 or command_line.count("--") != 1
+                    or command_line.index("--android-test") != command_line.index("--") + 1):
+                raise ValueError("QA APK must embed exact '-- --android-test' user arguments; exported launcher extras are ignored")
+        elif "--android-test" in command_line:
+            raise ValueError("Delivered APK must not embed Android QA diagnostics arguments")
         notices = inspect_notices(apk) if require_notices else []
         build_info = None
         if source_commit is not None:
@@ -123,6 +166,8 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
         "license_notice_check_required": require_notices,
         "packaged_license_notices": notices,
         "packaged_build_info": build_info,
+        "packaged_command_line": command_line,
+        "android_test_argument_required": require_android_test,
     }
 
 
@@ -134,8 +179,10 @@ def main() -> None:
     parser.add_argument("--require-notices", action="store_true",
                         help="Require actual packaged original-asset, Rocketbox, speech and recording license notices")
     parser.add_argument("--source-commit", help="Require matching full Git SHA inside the actual APK")
+    parser.add_argument("--require-android-test", action="store_true",
+                        help="Require trusted '-- --android-test' arguments in the disposable x86_64 QA APK")
     args = parser.parse_args()
-    result = inspect_apk(args.apk, args.abi, args.require_notices, args.source_commit)
+    result = inspect_apk(args.apk, args.abi, args.require_notices, args.source_commit, args.require_android_test)
     if args.report:
         args.report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Native {args.abi} APK verified: {result['bytes'] / 1024**2:.1f} MiB")

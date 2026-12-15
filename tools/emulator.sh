@@ -124,5 +124,5 @@ adb_cmd shell svc data disable
 adb_cmd shell settings get global airplane_mode_on | grep -q 1
 adb_cmd shell getprop ro.product.cpu.abilist | tee "$out/abi.txt" | grep -q x86_64
 timeout 90 adb -s "$ANDROID_SERIAL" install -r "$apk"
-python tools/check_apk.py "$apk" --abi x86_64
+python tools/check_apk.py "$apk" --abi x86_64 --require-android-test
 bash tools/android_playtest.sh "$out"

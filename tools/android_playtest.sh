@@ -41,8 +41,10 @@ adb_cmd shell am force-stop "$pkg"
 adb_cmd shell settings put secure immersive_mode_confirmations confirmed
 adb_cmd shell settings get secure immersive_mode_confirmations | tr -d '\r' | grep -Fx confirmed
 adb_cmd shell run-as "$pkg" rm -f files/diagnostics.json
-# Godot 4.5.1 GodotActivity.EXTRA_COMMAND_LINE_PARAMS; not the older command_line key.
-adb_cmd shell am start -W -n "$activity" --esa command_line_params '--,--android-test'
+# Godot 4.6.3 strips intent command-line extras for exported launcher aliases.
+# Only the disposable x86_64 QA APK embeds '-- --android-test' in trusted _cl_.
+# check_apk.py verifies that payload before installation; ARM64 forbids it.
+adb_cmd shell am start -W -n "$activity"
 # Vulkan/SwiftShader can compile its first shaders slowly. Require two valid
 # advancing physics samples within a hard deadline, not adb's exit status.
 python tools/check_android_metrics.py "$out" --wait-startup --timeout 180 --package "$pkg"

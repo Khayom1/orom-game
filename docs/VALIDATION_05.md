@@ -114,3 +114,41 @@ Physical acceptance still needs a clean A35 cold start, update compatibility,
 at least a sustained shore/car/phone session, multi-touch at phone scale, gallery
 storage pressure, Wi-Fi disconnect/reconnect, and a bidirectional real-microphone
 call between two devices. Retain honest failures and measurements for those tasks.
+
+
+### Android QA launch after the Godot 4.6.3 security change
+
+Run 49473940514 for candidate 2a2a726 passed the native gameplay, actual
+Mobile/Vulkan scene/phone gates and signed ARM64 export. Android acceptance
+failed before input, phone or calls: the raw app log shows the engine/main scene
+starting with launch parameters [] and OROM_ANDROID_START test_mode:false.
+The 180-second diagnostic deadline therefore could not pass. Emulator Qsri
+fence warnings are not established as the cause of this failure. Movie/profile
+stages were correctly skipped; this run is not a final accepted delivery.
+
+Official GodotActivity.kt at 4.6.3-stable (Git blob
+e2fc0c5426ac5050ee44d6e562cc0cd51f71bd2f) deliberately removes
+command_line_params extras sent to an exported activity or launcher alias. It
+separately reads trusted arguments from the packaged assets/_cl_. The supported
+Android exporter command_line/extra_args option now embeds '-- --android-test'
+only while creating the disposable x86_64 QA APK. The ARM64 delivery is exported
+first without this argument, and the original project/preset files are restored.
+No activity protection, renderer or production setting is weakened.
+
+check_apk.py now decodes the real little-endian argument file, rejects missing,
+truncated, malformed, misordered or duplicate QA arguments, requires the exact
+user argument for the explicit x86_64 QA export and forbids it in the delivered
+APK. All three cold-start/restart helpers use a normal Activity launch. The
+exporter may append engine flags after extra_args, so actual landscape/fullscreen
+and input checks remain required; intent extras are not used as a fallback.
+
+107 Python regressions, shell syntax, YAML/export-transform verification and
+inspection of the actual previous ARM64 APK's absent QA argument passed. The
+same 180-second startup deadline, all native input/media tests, two real native
+microphone calls, post-hangup silence, full runtime-error rejection and offline
+restart remain mandatory for the corrected source's subsequent full CI run.
+No Android capture or final APK acceptance is claimed by this checkpoint.
+
+Primary source:
+https://github.com/godotengine/godot/blob/4.6.3-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/GodotActivity.kt
+https://github.com/godotengine/godot/blob/4.6.3-stable/platform/android/export/export_plugin.cpp

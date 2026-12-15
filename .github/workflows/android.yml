@@ -334,6 +334,11 @@ jobs:
           text = p.read_text()
           assert text.count('architectures/arm64-v8a=true') == 1
           assert text.count('architectures/x86_64=false') == 1
+          assert text.count('[preset.0.options]\n') == 1
+          assert 'command_line/extra_args' not in text
+          # Godot 4.6.3 intentionally rejects intent extras on exported aliases.
+          # Embed QA diagnostics only in this temporary x86_64 APK's trusted _cl_.
+          text = text.replace('[preset.0.options]\n', '[preset.0.options]\ncommand_line/extra_args="-- --android-test"\n', 1)
           p.write_text(text.replace('architectures/arm64-v8a=true', 'architectures/arm64-v8a=false').replace('architectures/x86_64=false', 'architectures/x86_64=true'))
           project = Path('project.godot')
           settings = project.read_text()
@@ -347,6 +352,7 @@ jobs:
               'Purpose: native Android x86_64 emulator input/lifecycle validation only.\n'
               'Requested backend: Godot Mobile / Vulkan, unchanged.\n'
               'Validation override: Android Swappy frame pacing disabled only for this x86_64 export.\n'
+              'QA launch: trusted assets/_cl_ contains -- --android-test only in this disposable x86_64 APK; exported intent extras remain disabled.\n'
               'Reason: gfxstream VkQueue-handle mismatch can return VK_INCOMPLETE (error 5).\n'
               'Upstream: https://github.com/godotengine/godot/issues/121035\n'
               'Upstream fix: https://github.com/godotengine/godot/pull/121701\n'
@@ -359,7 +365,7 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify build/orom-emulator-x86_64.apk
-          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
+          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-android-test --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
           mkdir -p build/touch-classes build/touch-dex
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
           "$ANDROID_HOME/build-tools/35.0.1/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class

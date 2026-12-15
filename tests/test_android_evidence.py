@@ -8,12 +8,13 @@ import unittest
 from unittest import mock
 from zipfile import ZipFile
 
-from tools.check_apk import NOTICE_REQUIREMENTS, inspect_apk
+from tools.check_apk import NOTICE_REQUIREMENTS, inspect_apk, parse_command_line
 from tools.check_android_metrics import parse_sample, verify, wait_for_diagnostic
 
 
 class AndroidArchiveTests(unittest.TestCase):
-    def archive(self, folder, abi="arm64-v8a", machine=183, extra_abi=False):
+    def archive(self, folder, abi="arm64-v8a", machine=183, extra_abi=False,
+                command_line=(), raw_command_line=None):
         path = Path(folder) / "test.apk"
         elf = bytearray(20)
         elf[:6] = b"\x7fELF\x02\x01"
@@ -22,6 +23,11 @@ class AndroidArchiveTests(unittest.TestCase):
             archive.writestr("AndroidManifest.xml", b"manifest")
             archive.writestr(f"lib/{abi}/libgodot_android.so", elf)
             archive.writestr("assets/game.pck", b"native game data")
+            if command_line is not None:
+                encoded = [argument.encode("utf-8") for argument in command_line]
+                payload = len(encoded).to_bytes(4, "little") + b"".join(
+                    len(argument).to_bytes(4, "little") + argument for argument in encoded)
+                archive.writestr("assets/_cl_", payload if raw_command_line is None else raw_command_line)
             if extra_abi:
                 archive.writestr("lib/x86/libgodot_android.so", elf)
         return path
@@ -47,6 +53,55 @@ class AndroidArchiveTests(unittest.TestCase):
             result = inspect_apk(path, "x86_64")
             self.assertEqual(result["purpose"], "emulator_validation_only")
             self.assertFalse(result["device_performance_verified"])
+
+    def test_qa_launcher_requires_trusted_packaged_user_argument(self):
+        # An exported Godot4.6 launcher deliberately removes adb intent extras.
+        # A valid ABI/native library alone must not accept an uninstrumented APK.
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.archive(folder, abi="x86_64", machine=62,
+                                command_line=("--fullscreen",))
+            with self.assertRaisesRegex(ValueError, "exported launcher extras are ignored"):
+                inspect_apk(path, "x86_64", require_android_test=True)
+            path = self.archive(folder, abi="x86_64", machine=62,
+                                command_line=("--", "--android-test", "--fullscreen"))
+            report = inspect_apk(path, "x86_64", require_android_test=True)
+            self.assertEqual(report["packaged_command_line"], ["--", "--android-test", "--fullscreen"])
+            self.assertTrue(report["android_test_argument_required"])
+
+    def test_qa_argument_before_separator_or_duplicate_cannot_enable_test_mode(self):
+        invalid = [("--android-test",), ("--android-test", "--"),
+                   ("--", "--android-test", "--android-test"),
+                   ("--", "--android-test", "--")]
+        for arguments in invalid:
+            with self.subTest(arguments=arguments), tempfile.TemporaryDirectory() as folder:
+                path = self.archive(folder, abi="x86_64", machine=62, command_line=arguments)
+                with self.assertRaisesRegex(ValueError, "exact.*user arguments"):
+                    inspect_apk(path, "x86_64", require_android_test=True)
+
+    def test_delivered_arm64_must_never_embed_qa_argument(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.archive(folder, command_line=("--", "--android-test"))
+            with self.assertRaisesRegex(ValueError, "must not embed"):
+                inspect_apk(path)
+            with self.assertRaisesRegex(ValueError, "only.*x86_64"):
+                inspect_apk(path, require_android_test=True)
+
+    def test_missing_or_truncated_command_line_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, "Missing packaged"):
+                inspect_apk(self.archive(folder, command_line=None))
+        malformed = [b"", b"\x01\x00\x00\x00", b"\x01\x00\x00\x00\x04\x00\x00\x00a",
+                     b"\x00\x00\x00\x00trailing", b"\xff\xff\xff\xff",
+                     b"\x01\x00\x00\x00\x01\x00\x00\x00\xff"]
+        for payload in malformed:
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as folder:
+                with self.assertRaisesRegex(ValueError, "[Cc]ommand line"):
+                    inspect_apk(self.archive(folder, raw_command_line=payload))
+
+    def test_command_line_counts_utf8_bytes_not_characters(self):
+        value = "тоҷикӣ".encode("utf-8")
+        payload = (1).to_bytes(4, "little") + len(value).to_bytes(4, "little") + value
+        self.assertEqual(parse_command_line(payload), ["тоҷикӣ"])
 
     def test_provenance_checks_the_actual_packaged_commit(self):
         commit = 'a' * 40

@@ -267,8 +267,7 @@ class AndroidPhoneTest:
         previous_pid = self.adb('shell', 'pidof', self.package).decode().strip()
         self.adb('shell', 'am', 'force-stop', self.package)
         self.adb('shell', 'run-as', self.package, 'rm', '-f', 'files/diagnostics.json')
-        self.adb('shell', 'am', 'start', '-W', '-n', self.activity,
-                 '--esa', 'command_line_params', '--,--android-test')
+        self.adb('shell', 'am', 'start', '-W', '-n', self.activity)
         restarted, first = wait_for_diagnostic(self.package, 120, startup=True)
         self.latest = restarted
         new_pid = self.adb('shell', 'pidof', self.package).decode().strip()

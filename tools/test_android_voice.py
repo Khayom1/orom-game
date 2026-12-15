@@ -625,8 +625,7 @@ class AndroidVoiceTest(AndroidPhoneTest):
         self.wifi_enabled = False
         self.adb('shell', 'run-as', self.package, 'rm', '-f', 'files/diagnostics.json')
         self.latest = None
-        self.adb('shell', 'am', 'start', '-W', '-n', self.activity,
-                 '--esa', 'command_line_params', '--,--android-test')
+        self.adb('shell', 'am', 'start', '-W', '-n', self.activity)
         self.wait('voice-offline-first', timeout=45)
         final = self.wait('voice-offline-restored', lambda state: state.get('lan_state') == 'offline'
                           and state.get('phone_open') is False
