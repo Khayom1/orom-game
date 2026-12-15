@@ -1,0 +1,142 @@
+{
+  "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "run_id": 49544759209,
+  "observed_utc": "2026-12-15T14:01:48.349689+00:00",
+  "reviews": [
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/phone-close-after-camera.png",
+      "file_sha256": "ec0fe470ecd0f5dab46979ab7ae0d085a51aea72aabf62faab4f7b8e1adf7585",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "The handset is upright and the live shoreline view and shutter controls are readable; fingertips wrap the left edge and the thumb stays outside the active screen. The thenar/palm has conspicuous angular folds.",
+      "accepted_scope": "Visible screen/hand attachment and live in-engine camera composition.",
+      "limitations": "Single QA still; close hand anatomy is not premium and is under separate refinement; no motion/audio or A35 acceptance."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/grip-after-stone-held.png",
+      "file_sha256": "673b7e18f33866522c48e77e16eed0946ccacd957aeb892a7c8fe06ed6918fed",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "A dark irregular stone rests across the curled fingers at the palm; no visible floating gap at this view. Human material, cabins and nearby residents are visible.",
+      "accepted_scope": "Observed held-stone contact and contextual HUD in this frame.",
+      "limitations": "Does not alone prove throw dynamics or all viewpoints; finger topology and imported skin remain coarse."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/rural-bogiston.png",
+      "file_sha256": "de604e7ce6ab9e53963f30d067bbf98bae9f6dec61ca6d257f3e2150ce6543a6",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "Four visible village houses and residents frame a broad dirt approach; distant mountains have detail, while reachable rounded hills and the broad repeated ground remain sparse.",
+      "accepted_scope": "Recorded current village geometry and visual shortcomings.",
+      "limitations": "No cinematic-quality approval; actual travel, collision and streaming require their separate reports. Terrain helper receives this finding."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/gameplay-herd.png",
+      "file_sha256": "707624375015ea63d2a29507e86c4709ab1cfc67e231f1c32667be3520ce479c",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "Four differently colored goats are visible on the pasture, heads down and feet near the ground; rounded anatomy and coarse hoof silhouettes remain apparent.",
+      "accepted_scope": "Four visible current animal identities and their observed pasture pose.",
+      "limitations": "Static still does not prove gait or animal sound; anatomy remains stylized and is assigned to Fauna quality work."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/performance-fps-stall.png",
+      "file_sha256": "c81c4db39edb215cb950e4252d4026e9bd9c029773fa67df30dbca6d27b144d5",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "The independent upper-left overlay displays FPS: 2.9 while Tajik Settings remains open; frame cap is 30 and the FPS switch is enabled.",
+      "accepted_scope": "FPS overlay stays visible above Settings in the deliberate-stall capture.",
+      "limitations": "Software rendering and deliberate stall; not physical Galaxy A35 speed. Exact meter math is verified from raw measurements separately."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/coast-surface-night-after.png",
+      "file_sha256": "657d824a301136f4326345ba685a4e3fc9f61e745e6bffaf50df89f6e80d5ec2",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "Terrain is dark navy/green under the night sky; stars are very numerous, bright and visibly chunky, and nearby hills retain a uniform surface.",
+      "accepted_scope": "Night-state visibility and identified star-size/density defect.",
+      "limitations": "No claim of natural final night art; a separate root-owned candidate addresses stars. No thermal/audio/device acceptance."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/swim-verified-stroke-31.png",
+      "file_sha256": "2dbf35df7ff32476126b03839cbe07ab1b52df1f051bd377bfa6da0efe3d24b7",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "The player torso is angled across the water with raised coordinated arms; lower body is obscured by the water and nearby shore remains behind.",
+      "accepted_scope": "Visible surface-swimming pose rather than an upright bottom-walking still.",
+      "limitations": "One phase only; buoyancy, transitions, water support and continuous movement require actual route/state evidence."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-build-evidence/jump-verified-standing-018.png",
+      "file_sha256": "8d139a929c035a6a1ab74d470925d905e01e74739666c3b09443d595a78cae2e",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "Both shoes are above the ground with bent knees and hands lifted; the cast shadow is separated from the airborne body.",
+      "accepted_scope": "Actual captured airborne pose.",
+      "limitations": "One phase only, not complete jump/landing animation acceptance; no motion inference from the still alone."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-android-evidence/guest/phone-home.png",
+      "file_sha256": "f399bf817c16ae61a63cd83cc82781ac13656c903b660c07edbf43f6c4fa0132",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "Android capture shows a 3D handset, weather/battery/clock widgets, two rows of icons, search strip and a four-icon dock. The right palm remains faceted.",
+      "accepted_scope": "Actual emulator home-screen render and in-world handset presentation.",
+      "limitations": "x86_64 SwiftShader capture; small text/hand fidelity is limited, not A35 artistic or performance certification."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-android-evidence/guest/phone-camera.png",
+      "file_sha256": "6a37cbca1f0e35ff3d3e3399f67790f46f0e3ea52086a9aa95ea72834eeda7b5",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "Actual phone preview shows shoreline, water and sky within the screen, with portrait/photo/video controls and shutter.",
+      "accepted_scope": "Rendered camera-preview composition on the disposable Android export.",
+      "limitations": "Real shutter/JPEG persistence is verified separately; not 50MP hardware capture or acoustic proof."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-android-evidence/guest/android-performance/fps-stall.png",
+      "file_sha256": "844fb9c17d566ff68764c52f95081273d8c607d0dcfa93064889977259185373",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "The upper-left overlay reads FPS: 1.7 with Settings open and cap set to120; the overlay visibly survives the modal panel.",
+      "accepted_scope": "Visible independent overlay and deliberate-stall response.",
+      "limitations": "Emulator software/stall sample, not A35 performance; numeric timing acceptance comes from raw JSON."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-android-evidence/guest/android-voice/voice-active.png",
+      "file_sha256": "6b76a67504b732292f741e60d92b8add6484a8decc4e70e9b37e3e8fe9608543",
+      "reviewer": "Primary assistant: direct view_image inspection of the actual downloaded original source16 PNG",
+      "observed_notes": "The phone shows OROM Voice QA and connected LAN call text with a hangup button; Android microphone indicator is visible.",
+      "accepted_scope": "Observed active-call UI and native microphone indicator.",
+      "limitations": "Does not establish sound quality or a physical microphone; two actual virtual-input ENet calls are checked by separate reports."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-native-product-evidence/build/gameplay-shore.png",
+      "file_sha256": "f033a1815f5a8d6568bc7c0feff140d0bef92be8061a5357a5e29eb6a1891bb5",
+      "reviewer": "Primary assistant: direct view_image inspection of actual downloaded original source16 PNG",
+      "observed_notes": "Actual rendered shoreline shows yellow/tan textured sand, wet edge foam, moving residents, small birds and layered mountain silhouettes. The player and residents cast visible ground shadows.",
+      "accepted_scope": "Source-bound coast composition and visible grounded inhabitants in this still.",
+      "limitations": "Single staged native still; humanoid detail and distant terrain remain visibly stylized; no dynamic, audio or physical-device quality certification."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-native-product-evidence/build/gameplay-swimming.png",
+      "file_sha256": "bf519dec484a49057212b78a349f94212f59b33e17b72265361884ad5f17a8ab",
+      "reviewer": "Primary assistant: direct view_image inspection of actual downloaded original source16 PNG",
+      "observed_notes": "The swimmer is partially submerged at the visible water surface, with head and upper back above water. Distant shoreline and contextual camera/settings HUD remain legible.",
+      "accepted_scope": "Visible waterline and third-person swimming composition.",
+      "limitations": "This phase does not show a full arm cycle; the separate real-input report/movie carries motion evidence. Water is artistically simplified and no A35 FPS is inferred."
+    },
+    {
+      "source_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "artifact_relative_path": "orom-native-product-evidence/build/gameplay-driving-cabin.png",
+      "file_sha256": "f330ce6a9fc473728311541056345bfd23dee09631fd7ecf716153c0dcb8ad91",
+      "reviewer": "Primary assistant: direct view_image inspection of actual downloaded original source16 PNG",
+      "observed_notes": "Both hands reach the visible steering rim from the first-person cabin view. Dashboard, pillars, side mirror housing, bonnet and a real road ahead are visible. Dashboard and mirror geometry remain coarse.",
+      "accepted_scope": "Actual native driver-view framing and steering contacts.",
+      "limitations": "No premium interior or functional mirror-reflection claim; still does not establish motion or acoustic quality."
+    }
+  ]
+}

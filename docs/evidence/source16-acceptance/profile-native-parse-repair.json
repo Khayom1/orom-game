@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "label": "baseline04",
+      "argv": [
+        "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/e1c0a20134c1/recovery/profile16-fresh-work/A",
+        "--check-only",
+        "--script",
+        "/workspace/scratch/e1c0a20134c1/recovery/profile16-parse-repair/baseline04.gd"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.6766074359998129,
+      "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+      "harness_sha256": "0010bb99ec32b34255ef23197b4346b8645f84d640028464c36e404fe183be34"
+    },
+    {
+      "label": "current16",
+      "argv": [
+        "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/e1c0a20134c1/recovery/profile16-fresh-work/B",
+        "--check-only",
+        "--script",
+        "/workspace/scratch/e1c0a20134c1/recovery/profile16-parse-repair/current16.gd"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 1.9680165249997117,
+      "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+      "harness_sha256": "74b27fba581bc1c6dc72d17aa6ce3a2ec97505848652dc0f3187f2d119fb6a02"
+    }
+  ],
+  "scope": "Actual pinned4.6.3 parser against both prepared exact-source trees; not render/performance acceptance."
+}

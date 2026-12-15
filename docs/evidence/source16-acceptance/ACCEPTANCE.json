@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "state": "ACCEPTED_DEVELOPMENT_DELIVERY",
+  "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "source_tree": "f8faa0893de3858cf0817f9612856d8917aff082",
+  "run_id": 49544759209,
+  "run_url": "https://github.com/Khayom1/orom-game/actions/runs/49544759209",
+  "original_attempt": 1,
+  "source_assembler_sha256": "c35f2e03d9a646fc74ab13883cd79efa437d7f087fbdf1437c285c9ecb2ead4d",
+  "package": {
+    "name": "com.orom.stillwaters",
+    "version_code": 16,
+    "version": "0.5.0"
+  },
+  "signature": {
+    "verified": true,
+    "v1": false,
+    "v2": true,
+    "v3": true,
+    "signers": [
+      {
+        "sha256": "f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162",
+        "public_key_algorithm": "RSA"
+      }
+    ],
+    "error_count": 0,
+    "warning_count": 0,
+    "verifier": "Independent local com.android.apksig 8.6.1",
+    "verifier_jar_sha256": "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89",
+    "apk_sha256": "6500525412914af9fd29e523c77872142275a533bb189ab1bf9e364b8596239f",
+    "expected_previous_development_certificate": "f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162"
+  },
+  "packaged_notice_count": 13,
+  "required_reports_verified": 30,
+  "native_reports_verified": 98,
+  "original_archives": {
+    "orom-android-arm64": {
+      "artifact_id": 16883639785,
+      "bytes": 136091714,
+      "sha256": "2427cf210f631a6aaf849857d2b82194cc6ca8be101bd0771206aad5dc36576e",
+      "files": 38
+    },
+    "orom-build-evidence": {
+      "artifact_id": 16884633333,
+      "bytes": 147589066,
+      "sha256": "fee9739743f4461d446cc5e4dd3f9da8b687dd4825a320bb9d6dfc1fcccd745e",
+      "files": 431
+    },
+    "orom-android-evidence": {
+      "artifact_id": 16884973728,
+      "bytes": 13918760,
+      "sha256": "6a799b8ba091ad0ee358d494622e6cc41133bc4d0f172558903a6e05b112a721",
+      "files": 138
+    },
+    "orom-native-product-evidence": {
+      "artifact_id": 16887162531,
+      "bytes": 59901925,
+      "sha256": "fb253ab2b21290ba7c61487cc911cd1c9353cc7a652625b347307bf1e7f602a9",
+      "files": 48
+    },
+    "orom-offline-soak": {
+      "artifact_id": 16883214584,
+      "bytes": 172610,
+      "sha256": "07c50de95a06fb1e62657edd35333c5fa1710ac867ed6364d9aa0907dff959f7",
+      "files": 17
+    },
+    "orom-prepared-assets": {
+      "artifact_id": 16884718147,
+      "bytes": 93677679,
+      "sha256": "0a13ed9a6eaf72315304651e35d706911adf40b76fd0b91312968ee3e71fef79",
+      "files": 448
+    }
+  },
+  "original_completed_run_metadata_sha256": "5973147da8f3fe4d158f9f60b8dee517f5d65a0f0a8cf86e29cbd215aa36c580",
+  "raw_workflow_job_audit_sha256": "fa353d88e10dc0b599ee6826c606b55785f1ac69f9f5844fb663f618182d1acb",
+  "android_independent_audit_sha256": "84593ce6fe3cd3a5ce1e968073934929ba0b7924b077a124dbc2e7ea052b32c5",
+  "android_derived_checks": 33,
+  "android_derived_failed_checks": [],
+  "android_reported_checks": {
+    "input": {
+      "checks": 11,
+      "passed_checks": 11,
+      "report_passed": true
+    },
+    "phone": {
+      "checks": 20,
+      "passed_checks": 20,
+      "report_passed": true
+    },
+    "fps": {
+      "checks": 9,
+      "passed_checks": 9,
+      "report_passed": true
+    },
+    "voice": {
+      "checks": 23,
+      "passed_checks": 23,
+      "report_passed": true
+    }
+  },
+  "android_input_bytes_stable": true,
+  "android_limits": [
+    "No physical ARM64/GalaxyA35 execution; observed runtime is separate x86_64 QA export.",
+    "Development/debuggable APK, not production key. Root independently ran cryptographic v2/v3 signature verification; this audit binds receipt to independently inspected bytes.",
+    "37 app-process subsystem E/W lines including7 E lines remain in raw evidence. Zero Godot E/F/W/fatal application faults is the narrower verified statement.",
+    "Native voice lifecycle/real PCM LAN transport is verified; significant virtual-driver discarded frames and peak7 do not prove acoustic quality.",
+    "Only original JPEG bytes are archived; second real adb pull equality is source-bound test evidence with retained hash and cold-reopened viewer snapshots.",
+    "FPS measures software-emulator render callbacks, not display presentation/GPU timings/physical-device rate.",
+    "Long ordinary-mode soak, native movie, source/material rendering quality, and final assembly remain separate root-owned evidence."
+  ],
+  "soak": {
+    "passed": true,
+    "real_seconds": 1440.008482,
+    "clock_seconds": 1439.97211899998,
+    "ordinary_autosaves": 31,
+    "minute_snapshots": 25,
+    "process_heartbeats": 289,
+    "scope": "Complete ordinary idle offline day, headless Dummy audio with sampled owned-socket absence; no rendered/physical Android FPS, acoustic or thermal acceptance."
+  },
+  "native_movie": {
+    "sha256": "51af95c018ea303efd05cc36220ab963274c2230957a442ef42f20b4dd0a7e1e",
+    "bytes": 27111466,
+    "video_frames": 1295,
+    "duration_seconds": 64.75,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "audio_codec": "aac",
+    "decoded_audio_rms": 0.03404645249247551,
+    "decoded_audio_peak": 0.6169643402099609,
+    "scope": "Native-engine mix; no physical speaker or LAN acoustic certification",
+    "motion_route": {
+      "phases": [
+        "entry",
+        "first-person-water",
+        "jump",
+        "landed",
+        "return",
+        "shore",
+        "stroke",
+        "treading",
+        "turn",
+        "wading"
+      ],
+      "observations": 399,
+      "contact_events": 33,
+      "stills": {
+        "gameplay-jump-airborne.png": {
+          "sha256": "89b597819579ddca27a18a2ba9ca045a7c5cebb18cd7155c908c71dfe2b3455b",
+          "bytes": 856899
+        },
+        "gameplay-jump-landed.png": {
+          "sha256": "62622425f17c8bd78121bd9406a2f842fe3ee9096c8fa76980c4d0b1f24a3666",
+          "bytes": 921885
+        },
+        "gameplay-wading.png": {
+          "sha256": "786b164741899c02c2444570b08972a766162143de8bc5191386bd5561b06afe",
+          "bytes": 787027
+        },
+        "gameplay-swimming.png": {
+          "sha256": "bf519dec484a49057212b78a349f94212f59b33e17b72265361884ad5f17a8ab",
+          "bytes": 518940
+        },
+        "gameplay-treading.png": {
+          "sha256": "5a0ed62101c35b867b9470e32b623e79f0543b79a6fb3a99198a70f08d65150f",
+          "bytes": 558222
+        },
+        "gameplay-water-first-person.png": {
+          "sha256": "9d8aae2b9d8365c246f2bd992206cf6dc6192e31445f5cf739c2069967d6e0f5",
+          "bytes": 472874
+        },
+        "gameplay-water-return.png": {
+          "sha256": "81dbc295265af299a6885ccda0e915228b82e74415c494647314f8d43932e615",
+          "bytes": 690199
+        },
+        "gameplay-shore-return.png": {
+          "sha256": "d107c5d1719c0c139d12d7d08aca9a694edd7becb6856a220964ed2352f052aa",
+          "bytes": 1075748
+        }
+      },
+      "scope": "Real route and captured engine mix; phase assertions and numerical PCM do not replace subjective visual/audio inspection."
+    }
+  },
+  "phone_media": {
+    "photos": [
+      {
+        "file": "phone-camera-rear.jpg",
+        "dimensions": [
+          360,
+          640
+        ],
+        "bytes": 37762,
+        "sha256": "1f52e3ca59414b3f52729b78d66276042a82eca445943db6a943a60511193723"
+      },
+      {
+        "file": "phone-camera-selfie.jpg",
+        "dimensions": [
+          360,
+          640
+        ],
+        "bytes": 31060,
+        "sha256": "c310a630fcc19eba1b460f22add7d389fe1717dc15d5888b902193184a9aa050"
+      }
+    ],
+    "video": {
+      "file": "phone-camera-video.avi",
+      "sha256": "cb45ded5237606f160c7d737bf65399bdcc2a58ff5745bb55df9d9d20bb30732",
+      "bytes": 293308,
+      "frames": 12,
+      "duration_seconds": 2.556455,
+      "dimensions": [
+        360,
+        640
+      ],
+      "audio": false
+    },
+    "scope": "Actual in-phone captures, separate from native gameplay MP4"
+  },
+  "ci_software_profiles": [
+    {
+      "elapsed_seconds": 13.74477,
+      "engine_static_mib": 155.086478233337,
+      "frame_p50_ms": 228.474,
+      "frame_p95_ms": 242.829,
+      "mean_fps": 4.36529676378724,
+      "median_draw_calls": 82.0,
+      "median_primitives": 331968.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 179.095169067383,
+      "sample_frames": 60,
+      "scenario": "coast"
+    },
+    {
+      "elapsed_seconds": 8.586044,
+      "engine_static_mib": 156.278095245361,
+      "frame_p50_ms": 142.907,
+      "frame_p95_ms": 154.914,
+      "mean_fps": 6.98808438438005,
+      "median_draw_calls": 84.0,
+      "median_primitives": 235004.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 183.517211914062,
+      "sample_frames": 60,
+      "scenario": "phone-home"
+    },
+    {
+      "elapsed_seconds": 10.944918,
+      "engine_static_mib": 157.14075088501,
+      "frame_p50_ms": 182.404,
+      "frame_p95_ms": 195.089,
+      "mean_fps": 5.4819963018453,
+      "median_draw_calls": 80.0,
+      "median_primitives": 327398.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 188.923645019531,
+      "sample_frames": 60,
+      "scenario": "phone-camera"
+    },
+    {
+      "elapsed_seconds": 14.421081,
+      "engine_static_mib": 158.404899597168,
+      "frame_p50_ms": 240.408,
+      "frame_p95_ms": 248.833,
+      "mean_fps": 4.16057575711557,
+      "median_draw_calls": 117.0,
+      "median_primitives": 438842.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 189.129089355469,
+      "sample_frames": 60,
+      "scenario": "village-street"
+    },
+    {
+      "elapsed_seconds": 18.724407,
+      "engine_static_mib": 158.919334411621,
+      "frame_p50_ms": 312.167,
+      "frame_p95_ms": 318.529,
+      "mean_fps": 3.20437384211954,
+      "median_draw_calls": 88.0,
+      "median_primitives": 333394.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 189.24169921875,
+      "sample_frames": 60,
+      "scenario": "village-home"
+    },
+    {
+      "elapsed_seconds": 16.092722,
+      "engine_static_mib": 166.742498397827,
+      "frame_p50_ms": 270.702,
+      "frame_p95_ms": 299.736,
+      "mean_fps": 3.72839349365508,
+      "median_draw_calls": 94.0,
+      "median_primitives": 377278.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 197.438217163086,
+      "sample_frames": 60,
+      "scenario": "bogiston",
+      "staged_load_and_sample_wall_ms": 22695
+    },
+    {
+      "elapsed_seconds": 11.017028,
+      "engine_static_mib": 165.637378692627,
+      "frame_p50_ms": 182.922,
+      "frame_p95_ms": 194.322,
+      "mean_fps": 5.44611486872866,
+      "median_draw_calls": 62.0,
+      "median_primitives": 281150.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 197.767120361328,
+      "sample_frames": 60,
+      "scenario": "chashmasor",
+      "staged_load_and_sample_wall_ms": 16330
+    },
+    {
+      "elapsed_seconds": 15.583137,
+      "engine_static_mib": 166.107810974121,
+      "frame_p50_ms": 259.844,
+      "frame_p95_ms": 277.911,
+      "mean_fps": 3.85031588954137,
+      "median_draw_calls": 39.0,
+      "median_primitives": 726456.0,
+      "render_scale": 0.850000023841858,
+      "reported_video_mib": 197.95378112793,
+      "sample_frames": 60,
+      "scenario": "orchard",
+      "staged_load_and_sample_wall_ms": 22233
+    }
+  ],
+  "ci_profile_scope": "Software renderer, shared host CPU, short sequential render samples. These are neither controlled hardware benchmarks nor Android battery/thermal measurements.",
+  "visual_review_count": 15,
+  "visual_review_sha256": "ffb635bda95abd4a642517ae39c380376f6d3e91f8e47ae4912ef1f6cf87bee8",
+  "durable_deliverables": [
+    {
+      "name": "OROM-0.5.0-1cefb799ad4b-arm64.apk",
+      "bytes": 169936436,
+      "sha256": "6500525412914af9fd29e523c77872142275a533bb189ab1bf9e364b8596239f",
+      "library_file_id": "libfile_62208d6219ec81918d487d8c67cdb74c",
+      "file_id": "file_0000000097148211b343add964d55bc9",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_62208d6219ec81918d487d8c67cdb74c&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "OROM-0.5.0-1cefb799ad4b-gameplay.mp4",
+      "bytes": 27111466,
+      "sha256": "51af95c018ea303efd05cc36220ab963274c2230957a442ef42f20b4dd0a7e1e",
+      "library_file_id": "libfile_b783fa045424819187223182cd0cfec2",
+      "file_id": "file_000000003ecc8211ab0cffa13770ca13",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_b783fa045424819187223182cd0cfec2&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "OROM-0.5.0-1cefb799ad4b-evidence.zip",
+      "bytes": 194985873,
+      "sha256": "a380dd106588a3a834851d1438861ad1fc4104c98ee31fcac4e180d3f0f2d0ec",
+      "library_file_id": "libfile_a30cdbae062c8191bb8b3c34c94efb37",
+      "file_id": "file_0000000067c082118050d29e4c868f47",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_a30cdbae062c8191bb8b3c34c94efb37&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "INSTALL_AND_EVIDENCE_TG.md",
+      "bytes": 13340,
+      "sha256": "f9362a5eb59caa38c12f531eeb2afb197f822618d87e6447c42a2a7a061a935c",
+      "library_file_id": "libfile_f45d1c5906d48191bbd6fe99c6defcee",
+      "file_id": "file_00000000a1c4821196347e54fa2d46b9",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_f45d1c5906d48191bbd6fe99c6defcee&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 86973,
+      "sha256": "33f5836f069ff885ba3e7ab212d739e8e0b226c124571d78a9e64fdd0eb63c1a",
+      "library_file_id": "libfile_d3ac246e9fb48191915ccd587e866d67",
+      "file_id": "file_00000000cfc08211b9f2dbebf6fe52c1",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_d3ac246e9fb48191915ccd587e866d67&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "DELIVERY_MANIFEST.json",
+      "bytes": 126488,
+      "sha256": "081e1e62c1439149019690d49bd51a21752d8792f1ab4d16e71ca50fc78c30d3",
+      "library_file_id": "libfile_98d36230a1048191bd437110443c4959",
+      "file_id": "file_000000006a008211a1c1becd06d465a5",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_98d36230a1048191bd437110443c4959&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "gameplay-shore.png",
+      "bytes": 900304,
+      "sha256": "f033a1815f5a8d6568bc7c0feff140d0bef92be8061a5357a5e29eb6a1891bb5",
+      "library_file_id": "libfile_2e417cdd4b748191b40556d049aafa31",
+      "file_id": "file_00000000da9482119ae5d4929153c9ec",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_2e417cdd4b748191b40556d049aafa31&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "gameplay-phone-home.png",
+      "bytes": 535724,
+      "sha256": "c6da50d0250a2359e69a103bbe576e8af37e633f159f8125eec6b6531fe1b766",
+      "library_file_id": "libfile_556c26383e1881918f22f9cc667b5367",
+      "file_id": "file_00000000b5e0821185ae3834908195c4",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_556c26383e1881918f22f9cc667b5367&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "gameplay-driving-cabin.png",
+      "bytes": 631067,
+      "sha256": "f330ce6a9fc473728311541056345bfd23dee09631fd7ecf716153c0dcb8ad91",
+      "library_file_id": "libfile_50af8ce72da08191a7323f615e213903",
+      "file_id": "file_00000000c94c821186ed803569937a11",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_50af8ce72da08191a7323f615e213903&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    },
+    {
+      "name": "gameplay-swimming.png",
+      "bytes": 518940,
+      "sha256": "bf519dec484a49057212b78a349f94212f59b33e17b72265361884ad5f17a8ab",
+      "library_file_id": "libfile_07785344fdd88191941873516b9eb6be",
+      "file_id": "file_000000003e008211bd32b92454034e24",
+      "version": 0,
+      "url": "https://chatgpt.com/library?file_id=libfile_07785344fdd88191941873516b9eb6be&account_id=bedc8365-da9d-43be-8bce-3927852174b6"
+    }
+  ],
+  "no_repository_source_uploaded_to_library": true,
+  "source_archive": {
+    "file": "OROM-0.5.0-1cefb799ad4b-source.zip",
+    "bytes": 15166659,
+    "sha256": "54651fa3a9033252c32fd01ce9c70d9eaaa58697e6c9789f929ce084270843c5",
+    "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "source_tree": "f8faa0893de3858cf0817f9612856d8917aff082",
+    "scope": "Exact committed source; ignored CI-prepared assets are rebuilt by pinned workflow. Separate source ZIP must not be uploaded to Library."
+  },
+  "fresh_baseline_profile_state": "Actual invocation01 failed external-harness parsing; repaired bool declarations pass both native parser checks. Full corrected fresh ABBA remains pending, not part of this accepted APK proof.",
+  "candidate_changes_included": false,
+  "session_state": "ACTIVE; delivery preservation does not end engineering or claim complete OROM requirements."
+}

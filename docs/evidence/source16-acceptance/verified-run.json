@@ -1,0 +1,63 @@
+{
+  "id": 49544759209,
+  "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "status": "completed",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "raw_runtime_logs_accepted": true,
+  "jobs": {
+    "build": 152542974979,
+    "offline-session-soak": 152542975432
+  },
+  "verifier": {
+    "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "source_tree": "f8faa0893de3858cf0817f9612856d8917aff082",
+    "path": "tools/assemble_delivery.py",
+    "git_blob": "de7f75c6afbc2e4b4cfaa592027c810f76f8b4ee",
+    "sha256": "c35f2e03d9a646fc74ab13883cd79efa437d7f087fbdf1437c285c9ecb2ead4d"
+  },
+  "artifact_bytes": {
+    "orom-android-arm64": {
+      "artifact_id": 16883639785,
+      "bytes": 136091714,
+      "sha256": "2427cf210f631a6aaf849857d2b82194cc6ca8be101bd0771206aad5dc36576e",
+      "files": 38
+    },
+    "orom-build-evidence": {
+      "artifact_id": 16884633333,
+      "bytes": 147589066,
+      "sha256": "fee9739743f4461d446cc5e4dd3f9da8b687dd4825a320bb9d6dfc1fcccd745e",
+      "files": 431
+    },
+    "orom-android-evidence": {
+      "artifact_id": 16884973728,
+      "bytes": 13918760,
+      "sha256": "6a799b8ba091ad0ee358d494622e6cc41133bc4d0f172558903a6e05b112a721",
+      "files": 138
+    },
+    "orom-native-product-evidence": {
+      "artifact_id": 16887162531,
+      "bytes": 59901925,
+      "sha256": "fb253ab2b21290ba7c61487cc911cd1c9353cc7a652625b347307bf1e7f602a9",
+      "files": 48
+    },
+    "orom-offline-soak": {
+      "artifact_id": 16883214584,
+      "bytes": 172610,
+      "sha256": "07c50de95a06fb1e62657edd35333c5fa1710ac867ed6364d9aa0907dff959f7",
+      "files": 17
+    },
+    "orom-prepared-assets": {
+      "artifact_id": 16884718147,
+      "bytes": 93677679,
+      "sha256": "0a13ed9a6eaf72315304651e35d706911adf40b76fd0b91312968ee3e71fef79",
+      "files": 448
+    }
+  },
+  "provider_run_before_sha256": "5973147da8f3fe4d158f9f60b8dee517f5d65a0f0a8cf86e29cbd215aa36c580",
+  "provider_run_after_sha256": "5973147da8f3fe4d158f9f60b8dee517f5d65a0f0a8cf86e29cbd215aa36c580",
+  "provider_index_before_sha256": "3d857a685864e1b94fff6cdafee8b42c1d32a7dd9a1f14f389f15bf33ca97942",
+  "provider_index_after_sha256": "3d857a685864e1b94fff6cdafee8b42c1d32a7dd9a1f14f389f15bf33ca97942",
+  "workflow_job_audit_sha256": "fa353d88e10dc0b599ee6826c606b55785f1ac69f9f5844fb663f618182d1acb",
+  "scope": "Actual original GitHub run/attempt and published immutable artifacts. Some already-finalized archives were collected while later steps ran; every original ID/size/digest was rechecked against identical completed-run indexes. Exact source16 scanner accepts both raw job logs and all artifact logs. Full APK/media/report assembly still runs separately; no artistic/audio/device approval is inferred."
+}

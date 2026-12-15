@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "supported" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/e1c0a20134c1/recovery/profile16-fresh-proof/1-baseline04-harness.gd:85)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "streamed" variable because the value doesn't have a set type.
+          at: GDScript::reload (/workspace/scratch/e1c0a20134c1/recovery/profile16-fresh-proof/1-baseline04-harness.gd:86)
+ERROR: Failed to load script "/workspace/scratch/e1c0a20134c1/recovery/profile16-fresh-proof/1-baseline04-harness.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)

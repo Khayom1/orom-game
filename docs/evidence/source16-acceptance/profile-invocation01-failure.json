@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "baseline_commit": "200f89d7a3a46e84c674d93ce3d2e8aedd45a401",
+  "original_run_id": 49544759209,
+  "execution_kind": "local",
+  "recovery_workflow_run_id": null,
+  "local_invocation_id": "local-source16-coast-20261215-01",
+  "reason": "Native execution rejected; preserve /workspace/scratch/e1c0a20134c1/recovery/profile16-fresh-proof/1-baseline04.log",
+  "scope": "Partial fresh reproduction only; no accepted comparison/APK claim"
+}

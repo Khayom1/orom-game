@@ -399,8 +399,8 @@ func _run()->void:
 	var ready:=false
 	var streamer:Node=observed(game,"world_stream")
 	while Time.get_ticks_usec()-loading_started<90000000:
-		var supported:=game.player.is_on_floor()
-		var streamed:=streamer==null or streamer.is_area_ready(place,8.0)
+		var supported:bool=game.player.is_on_floor()
+		var streamed:bool=streamer==null or streamer.is_area_ready(place,8.0)
 		if supported and streamed:
 			ready=true;break
 		await draw_frames(1);loading_draws+=1

@@ -127,6 +127,20 @@ A refusal is exit2, with original logs and a failed partial receipt retained.
 Existing work/output directories are rejected; they are never reused or rewritten.
 Use new paths for any genuinely necessary follow-up.
 
+### Observed local parser repair,15December2026
+
+The first actual local invocation `local-source16-coast-20261215-01` completed
+both sources' fresh imports and the original48-mesh bake, then refused the
+external baseline harness: Godot could not infer two boolean locals from
+dynamically typed game/streamer members. Its failed receipt and actual native
+log are retained under `docs/evidence/source16-acceptance/`. The controller now
+declares those two readiness locals as `bool`. The90-second support/stream
+condition, original18 warm draws, byte-identical60-frame timed block and every
+comparison threshold are unchanged. The corrected generated harness actually
+passes the pinned4.6.3 parser against BOTH prepared source trees; all52 existing
+Python controller tests pass. Parsing is not rendering or profile acceptance.
+The new full reproduction uses fresh directories and a new local invocation ID.
+
 The selected ICD JSON must resolve to a real driver library. If the installed
 ICD uses a bare soname, the workflow creates a separate private ICD containing
 the actually resolved absolute library path and retains the original ICD
