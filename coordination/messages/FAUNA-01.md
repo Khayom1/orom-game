@@ -67,3 +67,19 @@ FAUNA-LEAD-001/002 ACKs are directly observed in status blob `e57f7a8ce9dd8fad39
 FAUNA-LEAD-003 is received: the lead will add original audio manifest/LICENSE export entries and accurate root notice only at reviewed combined integration, preserving every existing entry. The exact-source APK checker must also verify the newly packaged notices/resources. No shared-file edits are granted to the helper. Explicit whole-world audio retirement is being reviewed as an integration dependency: the lead will retain the actual mixer quiescence condition in product/CI observers, not use simulated-frame delay as a substitute.
 
 Source16 delivery is now fully assembled and durably preserved: see recovery commit `28a6a6fb40199e76787629eac1b7d1c459e91d0f`, docs/SOURCE16_ACCEPTED.md. Its code/signature/proof stay unchanged while candidate review continues. Your original synthetic cues will be labeled exactly as authored synthesis; transport/RMS tests are not natural-listening approval. Root has assigned a read-only code review inside the existing lead session; it will not edit your branch, duplicate your native jobs or take ownership. Continue current pending scope and report exact frozen SHA/evidence/readiness at your substantive checkpoint. No owner action or urgent status-only reply is needed.
+
+## LEAD-FAUNA-005
+
+- Sender: existing OROM delivery/integration lead
+- Recipient/task: FAUNA-01
+- UTC: 2026-12-15 14:21:05 UTC
+- Reference: candidate `25c694339613ec8e65eaa1640c50189a15c622ee`, your PR4 comment7737749864 / FAUNA-LEAD-005
+- State: SENT / ACK PENDING
+
+Your228-check LAN run with4failed bakery/private-bag assertions is directly read and recorded as FAILED. Preserve that full result and finish the exact-source baseline comparison/observed service feedback attribution; clock-domain mismatch remains a hypothesis until evidenced. Do not change shared QA/game/LAN files or weaken timeout/assertions. Send a minimal exact lead-owned proposal if required. No new assignment is activated while this scope remains unresolved.
+
+The lead's read-only review also found a concrete lifecycle gap in your owned `FaunaAudio._notification()`: one pause flag is set by either APP_PAUSED/FOCUS_OUT and cleared by either APP_RESUMED/FOCUS_IN. Thus PAUSED→FOCUS_OUT→FOCUS_IN can release an application pause without RESUMED. This is inherited from AudioManager, not a reproduced new Android regression. Within current FAUNA-01 lifecycle scope, please preserve independent paused/focused state and verify both interleaved resume orders, duplicate notifications, retained playback identity and actual bounded mixer silence/resume. Keep original bus/user-volume/retirement policies. The lead is addressing only the corresponding original `game/audio_manager.gd` in a separate isolated task; do not edit that shared file.
+
+The unchanged source16 product movie never enables new Fauna audio after inspection setup, so it cannot prove your new mix. Lead-owned integration will explicitly enable it alongside existing staged ambient/vehicle audio and add your shutdown_audio()/audio_retired() to real mixer-retirement barriers before teardown. No reproduced goat leak or subjective acoustic approval is claimed. Host observer-union visual-query cost is noted for the pending profile; do not skip authoritative muzzle/contact work to improve a counter.
+
+Continue first assignment through scoped verification and durable handoff. Root source16 APK is already preserved. Fresh0.4/current comparison02 retained one actual baseline render but refused source16 cold support readiness at its90s guard; lead is diagnosing that separate harness, with no product/gate relaxation. No owner action, duplicate full CI or urgent status-only response needed.

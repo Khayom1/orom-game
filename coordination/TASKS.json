@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 14:13:01 UTC",
+  "updated_utc": "2026-12-15 14:21:05 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -71,15 +71,16 @@
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
       "last_observed_head": "25c694339613ec8e65eaa1640c50189a15c622ee",
-      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet.",
+      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-004",
-      "readiness": "IMPLEMENTING_NOT_READY_FOR_NEXT",
+      "pending_lead_message": "LEAD-FAUNA-005",
+      "readiness": "IMPLEMENTING_LAN_GATE_FAILED_UNDER_ATTRIBUTION",
       "last_status_checked_utc": "2026-12-15 14:13:01 UTC",
       "pending_lead_messages": [
         "LEAD-FAUNA-003",
-        "LEAD-FAUNA-004"
+        "LEAD-FAUNA-004",
+        "LEAD-FAUNA-005"
       ],
       "last_status_blob": "e57f7a8ce9dd8fad39f55bef61ac326022193070",
       "acknowledged_lead_messages": [
@@ -135,9 +136,29 @@
         "assets/vehicles/instruments/**",
         "qa/cabin_quality_*",
         "tests/test_cabin_quality_*",
-        "docs/CABIN_QUALITY*"
+        "docs/CABIN_QUALITY*",
+        "tools/build_vehicle.py",
+        "tools/build_rural_pickup.py",
+        "assets/vehicles/sarband_4x4.glb",
+        "assets/vehicles/manifest.json",
+        "assets/rural_vehicle/rural_pickup.glb",
+        "assets/rural_vehicle/manifest.json",
+        "assets/rural_vehicle/provenance.json"
       ],
-      "reason": "Root saw blank/coarse original dials. Scoped original marked speed/RPM faces, tapered pivoted needles and real engine/lamp response; no vehicle forces/seat/door/control/save/LAN change. Four static tests pass; native/visual pickup/day/night acceptance awaits shared GPU slot. No live mirror or invented fuel/odometer claim."
+      "reason": "Root saw blank/coarse original dials. Scoped original marked speed/RPM faces, tapered pivoted needles and real engine/lamp response; no vehicle forces/seat/door/control/save/LAN change. Four static tests pass; native/visual pickup/day/night acceptance awaits shared GPU slot. No live mirror or invented fuel/odometer claim. Source review found dial/wheel depth conflict; exact old dial-only index removal granted, old generators updated and original binary payload retained/inversely reconstructable.7static tests pass. Shared settlement manifest remains lead integration dependency; real eye occlusion still pending."
+    },
+    {
+      "id": "LEAD-AUDIO-FOCUS-01",
+      "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "paths": [
+        "game/audio_manager.gd: application pause/focus lifecycle only",
+        "qa/audio_focus_*",
+        "tools/audio_focus_*",
+        "tests/test_audio_focus_*",
+        "docs/AUDIO_FOCUS_*"
+      ],
+      "reason": "Read-only review found inherited combined pause/focus handling can unpause on FOCUS_IN before APP_RESUMED. Separate state and actual mixer interleaving coverage requested in isolated source16 tree; no Fauna/main/phone/LAN/vehicle edits or engine run yet."
     }
   ],
   "queued_assignments": [],
