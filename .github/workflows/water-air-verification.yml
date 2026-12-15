@@ -1,0 +1,195 @@
+name: Frozen water-air and retained Night verification
+
+# Review is published on quality/orom-water-air-verification. It cannot match
+# this trigger. The lead creates this separate run ref only after approval.
+# A new workflow_dispatch file cannot run initially without default-branch
+# presence, so this explicit one-shot branch avoids editing main.
+"on":
+  push:
+    branches: [verification/orom-water-air-run]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: water-air-verification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-water-air:
+    if: github.repository == 'Khayom1/orom-game' && github.event.repository.private == false && github.ref == 'refs/heads/verification/orom-water-air-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      GODOT_RELEASE: 4.6.3-stable
+      GODOT_ARCHIVE_SHA256: d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3
+      GODOT_EXECUTABLE_SHA256: f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pinned public toolchain and ordinary Linux rendering dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/water-air-verification "$RUNNER_TEMP/water-godot"
+          touch build/.gdignore
+          git rev-parse HEAD > build/water-air-verification/SOURCE_COMMIT
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends xserver-xorg-core xserver-xorg-video-dummy xauth x11-utils mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
+          python -m pip install 'Pillow==11.3.0' 'PyYAML==6.0.2'
+          dpkg-query -W xserver-xorg-core xserver-xorg-video-dummy mesa-vulkan-drivers libvulkan1 > build/water-air-verification/packages.txt
+          python -m pip freeze > build/water-air-verification/python-packages.txt
+          cd "$RUNNER_TEMP/water-godot"
+          base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
+          engine="Godot_v$GODOT_RELEASE"_linux.x86_64.zip
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          grep -F "$engine" SHA512-SUMS.txt > selected-checksums.txt
+          test "$(wc -l < selected-checksums.txt)" -eq 1
+          sha512sum -c selected-checksums.txt
+          printf '%s  %s\n' "$GODOT_ARCHIVE_SHA256" "$engine" | sha256sum -c -
+          unzip -q "$engine"
+          install -m 755 "Godot_v$GODOT_RELEASE"_linux.x86_64 godot
+          printf '%s  %s\n' "$GODOT_EXECUTABLE_SHA256" godot | sha256sum -c -
+          echo "$RUNNER_TEMP/water-godot" >> "$GITHUB_PATH"
+          cp selected-checksums.txt "$GITHUB_WORKSPACE/build/water-air-verification/official-checksums.txt"
+          sha256sum "$engine" godot > "$GITHUB_WORKSPACE/build/water-air-verification/toolchain-sha256.txt"
+          ./godot --version | tee "$GITHUB_WORKSPACE/build/water-air-verification/engine-version.txt"
+          grep -E '^4\.6\.3\.stable\.' "$GITHUB_WORKSPACE/build/water-air-verification/engine-version.txt"
+      - name: Bind the exact candidate and verification-only additions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/run_water_air_verification.py --stage source --source-commit "$GITHUB_SHA" 2>&1 | tee build/water-air-verification/source.log
+          python -m unittest tests.test_water_air_quality tests.test_weather_fog_quality tests.test_night_weather_compatibility tests.test_night_sky_quality_static tests.test_night_sky_quality_deband tests.test_water_air_verification tests.test_verified_raw_assets 2>&1 | tee build/water-air-verification/python-tests.log
+      - name: Restore only exact absent raw inputs from the accepted source16 artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api='https://api.github.com/repos/Khayom1/orom-game'
+          proof=build/water-air-verification
+          headers=(-H 'Accept: application/vnd.github+json' -H "Authorization: Bearer $GH_TOKEN" -H 'X-GitHub-Api-Version: 2022-11-28')
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "${headers[@]}" "$api/actions/artifacts/16884718147" -o "$proof/provider-artifact-before.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "${headers[@]}" "$api/actions/runs/49544759209" -o "$proof/provider-run.json"
+          timeout --signal=TERM --kill-after=5 180 curl --fail --silent --show-error --location --max-redirs 3 --proto '=https' --proto-redir '=https' --max-time 175 --connect-timeout 20 --max-filesize 100663296 "${headers[@]}" "$api/actions/artifacts/16884718147/zip" -o "$RUNNER_TEMP/orom-prepared-assets.zip"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "${headers[@]}" "$api/actions/artifacts/16884718147" -o "$proof/provider-artifact-after.json"
+          python tools/restore_verified_raw_assets.py --repo . --checkout-commit "$GITHUB_SHA" --archive "$RUNNER_TEMP/orom-prepared-assets.zip" --artifact-before "$proof/provider-artifact-before.json" --artifact-after "$proof/provider-artifact-after.json" --run-proof "$proof/provider-run.json" --output "$proof/raw-assets" 2>&1 | tee "$proof/raw-assets-controller.log"
+          grep -F OROM_VERIFIED_RAW_ASSETS_OK "$proof/raw-assets-controller.log"
+      - name: Original provenance gates and fresh import
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/phone_assets.py --check
+          python tools/settlement_assets.py --check
+          python tools/rural_assets.py --check
+          python tools/rural_vehicle_assets.py --check
+          python tools/rural_fauna_assets.py --check
+          timeout 600 godot --headless --path . --editor --import 2>&1 | tee build/water-air-verification/import.log
+          python tools/configure_imports.py
+          timeout 600 godot --headless --path . --editor --import 2>&1 | tee build/water-air-verification/reimport.log
+          timeout 120 godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/water-air-verification/settlement-bake.log
+          grep -F OROM_SETTLEMENT_BAKE_OK build/water-air-verification/settlement-bake.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:|ObjectDB instances leaked|resources still in use at exit' build/water-air-verification/import.log build/water-air-verification/reimport.log build/water-air-verification/settlement-bake.log; then exit 1; fi
+      - name: Select and fingerprint the actual software Vulkan implementation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          folder = Path('build/water-air-verification').resolve()
+          candidates = sorted(Path('/usr/share/vulkan/icd.d').glob('*lvp*.json'))
+          explicit64 = [p for p in candidates if 'x86_64' in p.name]
+          candidates = explicit64 or candidates
+          assert len(candidates) == 1, candidates
+          original = candidates[0]
+          value = json.loads(original.read_text())
+          library = Path(value['ICD']['library_path'])
+          if not library.is_absolute():
+              relative = original.parent / library
+              if relative.is_file():
+                  library = relative
+              else:
+                  matches = []
+                  for row in subprocess.check_output(['ldconfig', '-p'], text=True).splitlines():
+                      if row.strip().split(' ', 1)[0] == library.name and 'x86-64' in row and '=>' in row:
+                          matches.append(Path(row.rsplit('=>', 1)[1].strip()))
+                  assert len(set(matches)) == 1, matches
+                  library = matches[0]
+          library = library.resolve()
+          assert library.is_file() and library.name.startswith('libvulkan_lvp.so'), library
+          raw = library.read_bytes()
+          assert raw[:5] == b'\x7fELF\x02' and int.from_bytes(raw[18:20], 'little') == 62
+          value['ICD']['library_path'] = str(library)
+          resolved = folder / 'runner-lavapipe.json'
+          resolved.write_text(json.dumps(value, indent=2) + '\n')
+          sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          receipt = {'original_icd': str(original), 'original_icd_sha256': sha(original),
+                     'resolved_icd': str(resolved), 'resolved_icd_sha256': sha(resolved),
+                     'library': str(library), 'library_bytes': len(raw), 'library_sha256': sha(library),
+                     'normalization': 'Only ICD.library_path resolved to the actual64-bit system lavapipe; original JSON retained.'}
+          (folder / 'runner-original-icd.json').write_bytes(original.read_bytes())
+          (folder / 'backend-selection.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          with Path(os.environ['GITHUB_ENV']).open('a') as stream:
+              stream.write('VK_ICD_FILENAMES=' + str(resolved) + '\nLIBGL_ALWAYS_SOFTWARE=1\n')
+          PY
+      - name: Bind prepared inputs before any acceptance observation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/run_water_air_verification.py --stage prepared --source-commit "$GITHUB_SHA" --godot godot 2>&1 | tee build/water-air-verification/prepared.log
+      - name: Retained native composition42 and weather47
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/run_water_air_verification.py --stage composition --source-commit "$GITHUB_SHA" --godot godot 2>&1 | tee build/water-air-verification/composition-controller.log
+          python tools/test_weather_fog_quality.py --stage native --attempt actions-native --godot godot 2>&1 | tee build/water-air-verification/weather-native-controller.log
+      - name: New independent water optical calibration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/test_water_air_quality.py --stage calibration --attempt actions-calibration --godot godot --local-render 2>&1 | tee build/water-air-verification/water-calibration-controller.log
+      - name: Retained full weather131 and original calibration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/test_weather_fog_quality.py --stage render --attempt actions-render --godot godot --local-render 2>&1 | tee build/water-air-verification/weather-render-controller.log
+      - name: Retained actual Night42 and Deband58
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/run_water_air_verification.py --stage night-stars --source-commit "$GITHUB_SHA" --godot godot 2>&1 | tee build/water-air-verification/night-stars-controller.log
+          python tools/run_water_air_verification.py --stage night-deband --source-commit "$GITHUB_SHA" --godot godot 2>&1 | tee build/water-air-verification/night-deband-controller.log
+      - name: Actual uncapped two-view water ABBA and complete admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/test_water_air_quality.py --stage profile --attempt actions-profile --godot godot --local-render 2>&1 | tee build/water-air-verification/water-profile-controller.log
+          python tools/run_water_air_verification.py --stage summary --source-commit "$GITHUB_SHA" --godot godot 2>&1 | tee build/water-air-verification/summary.log
+      - name: Preserve original complete or failed candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-water-air-verification
+          path: |
+            build/water-air-verification
+            build/weather-fog
+            build/water-air
+            build/night-weather-composition.json
+            build/night-sky-quality-render.json
+            build/night-sky-quality-*.png
+            build/night-sky-deband-render.json
+            build/night-sky-deband-*.png
+            build/night-sky-deband-motion
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 1
