@@ -176,7 +176,7 @@ class PackagerIntegrityTests(unittest.TestCase):
         assets={str(path.relative_to(repo)):fingerprint(path) for path in (repo/"assets").rglob("*") if path.is_file()}
         sources={"baseline":snapshot(baseline),"current":snapshot(commit)}
         row={"scenario":"coast","sample_frames":60,"elapsed_seconds":2.0,"frame_p50_ms":32.0,"frame_p95_ms":40.0,"mean_fps":30.0,"render_scale":.85,"median_draw_calls":10,"median_primitives":100,"engine_static_mib":20,"reported_video_mib":15}
-        report={"physical_A35":False,"engine":"4.6.3-stable (official)","platform":"Linux","renderer":"mobile","adapter":"llvmpipe (fixture)","resolution":[1280,720],"quality":"fixture settings","physics_backend_setting":"GodotPhysics3D","physics_ticks":60,"samples":[row]}
+        report={"physical_A35":False,"engine":"4.6.3-stable (official)","engine_build_hash":pack.PROFILE_ENGINE_BUILD,"platform":"Linux","renderer":"mobile","adapter":"llvmpipe (fixture)","resolution":[1280,720],"quality":"fixture settings","physics_backend_setting":"GodotPhysics3D","physics_backend_observed":{"space_state_class":"GodotPhysicsDirectSpaceState3D","body_state_class":"GodotPhysicsDirectBodyState3D"},"physics_threaded":False,"inspection_scope":{"inspection_mode":True,"excludes":["persistence_autosave","ambient_soundscape","vehicle_audio"],"full_shipping_cpu_audio_benchmark":False},"physics_ticks":60,"samples":[row]}
         original=(repo/"qa/profile_route.gd").read_text()
         prefix,tail=original.split('\tawait sample("coast")',1)
         old_harness=prefix+'\tawait sample("coast")\n'+tail[tail.index('\tvar result:={'):]
@@ -198,9 +198,10 @@ class PackagerIntegrityTests(unittest.TestCase):
         for label,source,sha in (("baseline04",old_harness,baseline),("current",original,commit)):
             (paired/(label+"-harness.gd")).write_text(generator.external_harness(source,paired,label,sha))
             (paired/(label+"-runner.py")).write_text("# test fixture; never executed\n")
-            measured=dict(report,source_commit=sha,label=label)
+            measured=dict(report,source_commit=sha,label=label,physics_backend_setting="DEFAULT" if label=="baseline04" else "GodotPhysics3D")
             pack.write_json(paired/(label+".json"),measured)
-            (paired/(label+".log")).write_text("OROM_LOCAL_ENGINE_BEFORE sha256="+pack.PROFILE_ENGINE_SHA256+"\nVulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (fixture)\nOROM_PROFILE_SAMPLE "+json.dumps(row)+"\nOROM_PROFILE_OK "+label+"\nOROM_LOCAL_ENGINE_AFTER sha256="+pack.PROFILE_ENGINE_SHA256+"\n")
+            observation=generator.validate_physics_evidence(measured,pack.PROFILE_ENGINE_SHA256)
+            (paired/(label+".log")).write_text("OROM_LOCAL_ENGINE_BEFORE sha256="+pack.PROFILE_ENGINE_SHA256+"\nVulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (fixture)\nOROM_PROFILE_SAMPLE "+json.dumps(row)+"\nOROM_PROFILE_PHYSICS "+json.dumps(observation)+"\nOROM_PROFILE_OK "+label+"\nOROM_LOCAL_ENGINE_AFTER sha256="+pack.PROFILE_ENGINE_SHA256+"\n")
             image.save(paired/(label+"-coast.png"))
         before={"scope":"Unit fixture only; no engine/native measurements", "baseline_commit":baseline,"current_commit":commit,"renderer":"mobile","engine_sha256_before":pack.PROFILE_ENGINE_SHA256,
                 "source_profiler_sha256":pack.digest(repo/"qa/profile_route.gd"),"historical_baseline_proof_sha256":pack.digest(old_proof_path),"historical_baseline_harness_sha256":pack.digest(old_path),
@@ -213,6 +214,7 @@ class PackagerIntegrityTests(unittest.TestCase):
         for key in ("baseline_source","current_source","baseline_assets","current_assets","backend_files"):
             proof[key+"_after"]=copy.deepcopy(before[key+"_before"])
         proof.update(passed=True,engine_sha256_after=pack.PROFILE_ENGINE_SHA256,baseline_profile=pack.read_json(paired/"baseline04.json"),current_profile=pack.read_json(paired/"current.json"))
+        proof["physics_backend_evidence"]={"baseline":generator.validate_physics_evidence(proof["baseline_profile"],pack.PROFILE_ENGINE_SHA256),"current":generator.validate_physics_evidence(proof["current_profile"],pack.PROFILE_ENGINE_SHA256),"engine_sha256":pack.PROFILE_ENGINE_SHA256,"basis":"Unit fixture of observed direct-state classes, not a native measurement."}
         proof["outputs"]={path.name:fingerprint(path) for path in paired.iterdir()}
         pack.write_json(paired/"source-proof.json",proof)
         args=types.SimpleNamespace(repo=repo,commit=commit,baseline_dir=historical,local_profile_dir=paired)
@@ -237,6 +239,10 @@ class PackagerIntegrityTests(unittest.TestCase):
         self.assertEqual(result["format"],"profile_compare.source-proof")
         self.assertEqual(result["baseline_0_4_same_engine_evaluation"]["renderer"],"mobile")
         self.assertEqual(result["historical_0_4_retained_packet"]["renderer"],"gl_compatibility")
+        self.assertTrue(result["same_effective_physics"])
+        self.assertEqual(result["runtime_context"]["baseline04"]["raw_setting"],"DEFAULT")
+        self.assertEqual(result["runtime_context"]["current"]["raw_setting"],"GodotPhysics3D")
+        self.assertIn("not complete shipping CPU cost",result["limitations"])
         self.assertEqual(set(result["verified_source_inventories"]["current"]["verified_git_files"]),set(proof["current_source_before"]))
         self.assertTrue(all(pack.evidence_file_allowed(name) for _,name in files))
         self.assertIn("paired-current-0.4/baseline04.json",{name for _,name in files})
@@ -269,6 +275,8 @@ class PackagerIntegrityTests(unittest.TestCase):
         bad=copy.deepcopy(valid);bad["backend_files_after"]["/fixture/lvp.so"]="f"*64;variants.append(bad)
         bad=copy.deepcopy(valid);bad["current_commit"]="f"*40;variants.append(bad)
         bad=copy.deepcopy(valid);bad["renderer"]="gl_compatibility";variants.append(bad)
+        bad=copy.deepcopy(valid);bad["physics_backend_evidence"]["engine_sha256"]="f"*64;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["physics_backend_evidence"]["baseline"]["observed"].pop("body_state_class");variants.append(bad)
         with patch.object(pack,"BASELINE_COMMIT",baseline):
             for bad in variants:
                 self.reseal_profile_fixture(args,bad,before=True)
@@ -279,12 +287,34 @@ class PackagerIntegrityTests(unittest.TestCase):
             self.reseal_profile_fixture(args,bad,outputs=("current.json",))
             with self.assertRaisesRegex(pack.Refusal,"conditions differ"):pack.inspect_local_profiles(args)
 
+    def test_paired_default_requires_observed_implementation_not_a_label_alias(self):
+        args,baseline,valid=self.paired_profile_fixture();variants=[]
+        for field in ("engine_build_hash","physics_backend_observed","physics_threaded","inspection_scope"):
+            bad=copy.deepcopy(valid);bad["baseline_profile"].pop(field);variants.append(bad)
+        for key,value in (("engine_build_hash","f"*40),("physics_backend_setting","unspecified"),("physics_threaded",True)):
+            bad=copy.deepcopy(valid);bad["baseline_profile"][key]=value;variants.append(bad)
+        for space,body in (("PhysicsDirectSpaceState3D","PhysicsDirectBodyState3D"),("JoltPhysicsDirectSpaceState3D","JoltPhysicsDirectBodyState3D")):
+            bad=copy.deepcopy(valid);bad["baseline_profile"]["physics_backend_observed"]={"space_state_class":space,"body_state_class":body};variants.append(bad)
+        bad=copy.deepcopy(valid);bad["baseline_profile"]["inspection_scope"]["full_shipping_cpu_audio_benchmark"]=True;variants.append(bad)
+        with patch.object(pack,"BASELINE_COMMIT",baseline):
+            for bad in variants:
+                pack.write_json(args.local_profile_dir/"baseline04.json",bad["baseline_profile"])
+                self.reseal_profile_fixture(args,bad,outputs=("baseline04.json",))
+                with self.subTest(profile=bad["baseline_profile"]),self.assertRaises(pack.Refusal):pack.inspect_local_profiles(args)
+
+    def test_effective_backend_proof_rejects_even_matching_names_on_another_engine(self):
+        valid={"engine":"4.6.3-stable (official)","engine_build_hash":pack.PROFILE_ENGINE_BUILD,"physics_backend_setting":"GodotPhysics3D","physics_backend_observed":{"space_state_class":"GodotPhysicsDirectSpaceState3D","body_state_class":"GodotPhysicsDirectBodyState3D"},"physics_threaded":False,"inspection_scope":{"inspection_mode":True,"excludes":["persistence_autosave","ambient_soundscape","vehicle_audio"],"full_shipping_cpu_audio_benchmark":False}}
+        self.assertEqual(pack.inspect_profile_runtime_context(valid,pack.PROFILE_ENGINE_SHA256,"fixture")["effective_implementation"],"GodotPhysics3D")
+        with self.assertRaisesRegex(pack.Refusal,"verified engine/build"):pack.inspect_profile_runtime_context(valid,"f"*64,"fixture")
+
     def test_paired_profile_missing_or_mutated_output_cannot_be_hidden_by_hashes(self):
         args,baseline,valid=self.paired_profile_fixture()
         root=args.local_profile_dir
         original_log=(root/"current.log").read_text()
         variants=(original_log+"ERROR: concrete native failure\n",
                   original_log.replace("OROM_LOCAL_ENGINE_AFTER","REMOVED_ENGINE_AFTER"),
+                  original_log.replace("OROM_PROFILE_PHYSICS","REMOVED_PROFILE_PHYSICS"),
+                  original_log.replace('"raw_setting": "GodotPhysics3D"','"raw_setting": "DEFAULT"'),
                   original_log.replace("Vulkan 1.4.305 - Forward Mobile","OpenGL API 4.5 - Compatibility"),
                   original_log.replace('"mean_fps": 30.0','"mean_fps": 29.0'))
         with patch.object(pack,"BASELINE_COMMIT",baseline):

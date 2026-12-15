@@ -20,6 +20,40 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE_COMMIT = "200f89d7a3a46e84c674d93ce3d2e8aedd45a401"
 ERRORS = re.compile(r"SCRIPT ERROR|\bERROR:|ObjectDB instances leaked|resources still in use")
+ENGINE_SHA256 = "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+ENGINE_BUILD_HASH = "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3"
+PHYSICS_OBSERVED = {
+    "space_state_class": "GodotPhysicsDirectSpaceState3D",
+    "body_state_class": "GodotPhysicsDirectBodyState3D",
+}
+INSPECTION_SCOPE = {
+    "inspection_mode": True,
+    "excludes": ["persistence_autosave", "ambient_soundscape", "vehicle_audio"],
+    "full_shipping_cpu_audio_benchmark": False,
+}
+
+
+def validate_physics_evidence(report: dict, engine_sha256: str) -> dict:
+    """Accept a pinned implementation observed in the actual sampled world.
+
+    DEFAULT is not normalized globally. Official 4.6.3 registers GodotPhysics3D
+    as its default, and both direct-state classes must independently identify
+    that backend. The generic PhysicsServer3D wrapper is not evidence.
+    """
+    if engine_sha256 != ENGINE_SHA256 or report.get("engine") != "4.6.3-stable (official)" or report.get("engine_build_hash") != ENGINE_BUILD_HASH:
+        raise RuntimeError("Physics implementation proof requires the exact official 4.6.3 engine")
+    if report.get("physics_backend_setting") not in ("DEFAULT", "GodotPhysics3D"):
+        raise RuntimeError("Unsupported declared physics backend in matched profile")
+    if report.get("physics_backend_observed") != PHYSICS_OBSERVED:
+        raise RuntimeError("Actual sampled-world physics implementation is missing or differs")
+    if report.get("physics_threaded") is not False:
+        raise RuntimeError("Matched physics proof requires the observed non-threaded configuration")
+    return {
+        "raw_setting": report["physics_backend_setting"],
+        "observed": report["physics_backend_observed"],
+        "engine_build_hash": report["engine_build_hash"],
+        "threaded": report["physics_threaded"],
+    }
 
 
 def sha256(path: Path) -> str:
@@ -90,10 +124,24 @@ def external_harness(source: str, output: Path, label: str, commit: str) -> str:
         raise RuntimeError("Unexpected profiler report schema")
     metadata = (
         '"source_commit":' + json.dumps(commit) + ','
+        '"engine_build_hash":Engine.get_version_info().hash,'
         '"physics_backend_setting":ProjectSettings.get_setting("physics/3d/physics_engine","unspecified"),'
+        '"physics_backend_observed":{"space_state_class":game.get_world_3d().direct_space_state.get_class(),'
+        '"body_state_class":PhysicsServer3D.body_get_direct_state(game.player.get_rid()).get_class()},'
+        '"physics_threaded":ProjectSettings.get_setting("physics/3d/run_on_separate_thread",false),'
         '"physics_ticks":Engine.physics_ticks_per_second,'
+        '"inspection_scope":{"inspection_mode":game.inspection,'
+        '"excludes":["persistence_autosave","ambient_soundscape","vehicle_audio"],'
+        '"full_shipping_cpu_audio_benchmark":false},'
     )
     source = source.replace("var result:={", "var result:={" + metadata, 1)
+    marker = '\tprint("OROM_PROFILE_OK ",label)'
+    if source.count(marker) != 1:
+        raise RuntimeError("Expected one native profile completion marker")
+    source = source.replace(marker,
+        '\tprint("OROM_PROFILE_PHYSICS ",JSON.stringify({"raw_setting":result.physics_backend_setting,'
+        '"observed":result.physics_backend_observed,"engine_build_hash":result.engine_build_hash,'
+        '"threaded":result.physics_threaded}))\n' + marker, 1)
     if measurement_code(source) != original_measurement:
         raise RuntimeError("External harness changed the measured operations")
     return source
@@ -143,7 +191,15 @@ def run_profile(project: Path, harness: Path, label: str, output: Path,
     text = log_path.read_text()
     if completed.returncode or "OROM_PROFILE_OK " + label not in text or ERRORS.search(text):
         raise RuntimeError("Native profile rejected; retained log: " + str(log_path))
-    return json.loads((output / (label + ".json")).read_text())
+    report = json.loads((output / (label + ".json")).read_text())
+    expected_observation = validate_physics_evidence(report, sha256(Path(engine)))
+    observations = [json.loads(line.split(" ", 1)[1]) for line in text.splitlines()
+                    if line.startswith("OROM_PROFILE_PHYSICS ")]
+    if observations != [expected_observation]:
+        raise RuntimeError("Native physics observation does not match its profile report")
+    if report.get("inspection_scope") != INSPECTION_SCOPE:
+        raise RuntimeError("Profile omitted or changed its inspection-mode exclusions")
+    return report
 
 
 def main() -> int:
@@ -195,7 +251,7 @@ def main() -> int:
     if baseline_assets != historical.get("all_asset_files_after"):
         raise RuntimeError("Baseline raw assets/import settings differ from the preserved proof")
     proof = {
-        "scope": "Exact tracked 0.4/current source, same coast sampler/settings, software shared-host samples. No A35, battery, thermal or causal speedup claim.",
+        "scope": "Exact tracked 0.4/current source, same coast sampler/settings, software shared-host inspection rendering samples. Autosave, ambient soundscape and vehicle audio are excluded; not a full shipping CPU/audio benchmark. No A35, battery, thermal or causal speedup claim.",
         "baseline_commit": args.baseline_commit, "current_commit": head,
         "engine_sha256_before": engine_hash, "renderer": args.renderer,
         "baseline_source_before": tracked_snapshot(baseline, baseline_tree),
@@ -236,7 +292,13 @@ def main() -> int:
     _, proof["engine_sha256_after"] = local_renderer.verify_engine(engine)
     if proof["engine_sha256_after"] != engine_hash:
         raise RuntimeError("Engine changed during profiling")
-    for key in ["engine", "renderer", "adapter", "resolution", "quality", "physics_backend_setting", "physics_ticks"]:
+    proof["physics_backend_evidence"] = {
+        "baseline": validate_physics_evidence(old, engine_hash),
+        "current": validate_physics_evidence(new, engine_hash),
+        "engine_sha256": engine_hash,
+        "basis": "Exact official 4.6.3 registration plus both direct-state classes observed in each sampled world; raw setting strings retained.",
+    }
+    for key in ["engine", "engine_build_hash", "renderer", "adapter", "resolution", "quality", "physics_backend_observed", "physics_threaded", "physics_ticks", "inspection_scope"]:
         if old[key] != new[key]:
             raise RuntimeError("Mismatched profiling condition: " + key)
     if old["source_commit"] != args.baseline_commit or new["source_commit"] != head or old["renderer"] != args.renderer:

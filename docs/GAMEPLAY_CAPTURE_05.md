@@ -155,8 +155,51 @@ an explicit ICD and its available library before/after, compares the observed
 engine/renderer/adapter/backend/tick rate and render settings, and retains all
 raw logs and samples. Six focused Python checks cover actual Git-blob mutation,
 mutable-source symlinks, output redirection, duplicate source metadata and
-changed sampler/schema rejection. The prepared final comparison has not been
-executed before the final runtime freeze.
+changed sampler/schema rejection. Seven additional checks require actual pinned
+physics implementation evidence and reject missing/generic identities, a real
+Jolt class pair, another engine/build, unknown settings and a changed thread mode.
+
+### Observed physics identity and inspection scope
+
+The first actual Mobile pair on `14c6c8215d49e73c56b21c37a4ebb135e00f0c17`
+finished both native runs but was **rejected**, because the collector compared
+the raw strings `DEFAULT` (unmodified 0.4) and `GodotPhysics3D` (current) literally.
+The raw reports, images and logs remain in their original directory and are not
+retroactively accepted or rewritten.
+
+The exact official 4.6.3 implementation resolves that difference. Its
+[Godot registration](https://github.com/godotengine/godot/blob/4.6.3-stable/modules/godot_physics_3d/register_types.cpp)
+(blob `0aae731ea119d0d8323e8aa19a5207c63117885b`) selects `GodotPhysics3D`
+as the default. The
+[Jolt registration](https://github.com/godotengine/godot/blob/4.6.3-stable/modules/jolt_physics/register_types.cpp)
+(blob `f24033dff9cb8330d194f8072b34e3b03156870f`) registers an alternative
+without replacing that default. The
+[startup fallback](https://github.com/godotengine/godot/blob/4.6.3-stable/main/main.cpp)
+(blob `7dc15057ad96bfa86b16ba99621ef1289e074656`) uses the registered default
+when the raw setting does not name a registered backend. This is also described
+in the [versioned ProjectSettings reference](https://docs.godotengine.org/en/4.6/classes/class_projectsettings.html#class-projectsettings-property-physics-3d-physics-engine).
+
+A real native probe of each unchanged project observed both
+`GodotPhysicsDirectSpaceState3D` and `GodotPhysicsDirectBodyState3D`.
+A separate explicit Jolt control instead produced the two corresponding Jolt
+classes. A second probe confirmed the same Godot identities using each real main
+scene's world and existing player body. All successful probes exited cleanly
+with the official engine hash unchanged. The generic `PhysicsServer3D` wrapper
+name is the same for both backends and is deliberately insufficient evidence.
+
+The corrected collector retains the raw strings and observes those two concrete
+classes from the actual sampled world after its measured frames. It requires
+the exact official binary SHA, 4.6.3 version/build hash, non-threaded physics and
+both concrete identities. `OROM_PROFILE_PHYSICS` in each raw log must match that
+report and the final `physics_backend_evidence` receipt. No global alias rule,
+baseline setting override or sampler change is applied. A fresh published-source
+comparison must pass these checks before acceptance.
+
+Both harnesses set `game.inspection=true`. The reports explicitly record that
+these rendering samples exclude persistence autosave, ambient soundscape and
+vehicle audio. They are **not a full shipping CPU/audio benchmark**. A normal
+single-player soak and actual Android/device audio tests are separate evidence;
+neither a short rendering sample nor fixed-rate movie encoding replaces them.
 
 ## Focused candidate motion result
 

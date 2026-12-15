@@ -25,6 +25,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ARTIFACTS = ("orom-android-arm64", "orom-build-evidence", "orom-android-evidence", "orom-native-product-evidence")
 BASELINE_COMMIT = "200f89d7a3a46e84c674d93ce3d2e8aedd45a401"
 PROFILE_ENGINE_SHA256 = "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+PROFILE_ENGINE_BUILD = "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3"
 APKSIG_SHA256 = "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
 RUNTIME_ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|FATAL EXCEPTION|Fatal signal|ANR in com\.orom\.stillwaters|\bERROR:|ObjectDB instances leaked|resources still in use|\b[EF]\s+godot\s*:", re.I)
 EVIDENCE_SUFFIXES = {".json", ".log", ".txt", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".wav", ".ogg", ".avi", ".mp4", ".xml"}
@@ -682,6 +683,30 @@ def profile_file_inventory(value, label, *, assets=False):
                 and re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))), f"Invalid file fingerprint: {label}/{name}")
 
 
+def inspect_profile_runtime_context(report, engine_sha256, label):
+    """A DEFAULT label is accepted only with this observed pinned engine.
+
+    The space and body direct-state classes distinguish the actually running
+    Godot implementation from Jolt; retaining the raw setting avoids claiming
+    that the historic project configuration was edited to match the new one.
+    """
+    observed = {"space_state_class": "GodotPhysicsDirectSpaceState3D", "body_state_class": "GodotPhysicsDirectBodyState3D"}
+    scope = {"inspection_mode": True, "excludes": ["persistence_autosave", "ambient_soundscape", "vehicle_audio"],
+             "full_shipping_cpu_audio_benchmark": False}
+    require(engine_sha256 == PROFILE_ENGINE_SHA256 and report.get("engine") == "4.6.3-stable (official)"
+            and report.get("engine_build_hash") == PROFILE_ENGINE_BUILD,
+            f"Paired {label} effective physics lacks the exact verified engine/build")
+    require(report.get("physics_backend_setting") in ("DEFAULT", "GodotPhysics3D")
+            and report.get("physics_backend_observed") == observed and report.get("physics_threaded") is False,
+            f"Paired {label} effective physics is not observed GodotPhysics3D")
+    require(report.get("inspection_scope") == scope, f"Paired {label} benchmark inspection scope differs or is missing")
+    native = {"raw_setting": report["physics_backend_setting"], "observed": observed,
+              "engine_build_hash": PROFILE_ENGINE_BUILD, "threaded": False}
+    return {"raw_setting": report["physics_backend_setting"], "effective_implementation": "GodotPhysics3D",
+            "observed_classes": observed, "engine_build_hash": PROFILE_ENGINE_BUILD,
+            "physics_threaded": False, "inspection_scope": scope, "native_observation": native}
+
+
 def inspect_comparator_profiles(args, historical):
     """Validate the paired tool's actual format, never rename older evidence.
 
@@ -695,7 +720,7 @@ def inspect_comparator_profiles(args, historical):
             and proof.get("current_commit") == args.commit, "Paired profile is unfinished or records another source")
     require(historical is not None and args.baseline_dir is not None, "Paired profile needs its preserved historical baseline packet")
     before = read_json(root / "before.json")
-    final_fields = {"passed", "outputs", "baseline_profile", "current_profile", "engine_sha256_after"}
+    final_fields = {"passed", "outputs", "baseline_profile", "current_profile", "engine_sha256_after", "physics_backend_evidence"}
     final_fields.update(key + "_after" for key in ("baseline_source", "current_source", "baseline_assets", "current_assets", "backend_files"))
     require(before == {key: value for key, value in proof.items() if key not in final_fields}, "Paired before/after receipt fields differ")
     source_checks = {}
@@ -774,8 +799,17 @@ def inspect_comparator_profiles(args, historical):
     old, new = reports["baseline04"], reports["current"]
     require(old == proof.get("baseline_profile") and new == proof.get("current_profile"), "Paired standalone and receipt reports disagree")
     require(proof.get("renderer") in ("mobile", "gl_compatibility"), "Unknown paired renderer")
-    for key in ("engine", "renderer", "adapter", "resolution", "quality", "physics_backend_setting", "physics_ticks", "platform"):
+    for key in ("engine", "renderer", "adapter", "resolution", "quality", "physics_ticks", "platform"):
         require(key in old and old[key] == new.get(key), f"Paired profiling conditions differ: {key}")
+    runtime_context = {label: inspect_profile_runtime_context(report, proof["engine_sha256_before"], label)
+                       for label, report in reports.items()}
+    physics_evidence = proof.get("physics_backend_evidence")
+    require(isinstance(physics_evidence, dict)
+            and physics_evidence.get("baseline") == runtime_context["baseline04"]["native_observation"]
+            and physics_evidence.get("current") == runtime_context["current"]["native_observation"]
+            and physics_evidence.get("engine_sha256") == PROFILE_ENGINE_SHA256
+            and isinstance(physics_evidence.get("basis"), str) and physics_evidence["basis"].strip(),
+            "Paired effective-physics receipt disagrees with the observed implementations")
     require(old["renderer"] == proof["renderer"] and old["engine"] == "4.6.3-stable (official)"
             and old["platform"] == "Linux" and old["resolution"] == [1280, 720]
             and isinstance(old["adapter"], str) and old["adapter"]
@@ -791,6 +825,8 @@ def inspect_comparator_profiles(args, historical):
         lines = [re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line).strip() for line in log.read_text().splitlines()]
         for phase in ("BEFORE", "AFTER"):
             require(lines.count("OROM_LOCAL_ENGINE_" + phase + " sha256=" + PROFILE_ENGINE_SHA256) == 1, f"Paired {label} lacks actual engine integrity {phase.lower()}")
+        physics_rows = [json.loads(line.removeprefix("OROM_PROFILE_PHYSICS ")) for line in lines if line.startswith("OROM_PROFILE_PHYSICS ")]
+        require(physics_rows == [runtime_context[label]["native_observation"]], f"Paired {label} raw physics observation differs from its report")
         rendered = [line for line in lines if re.match(r"^(?:Vulkan .* - (?:Forward )?Mobile|OpenGL API .* - Compatibility) - Using Device", line)]
         require(len(rendered) == 1 and ((rendered[0].startswith("Vulkan ")) == (proof["renderer"] == "mobile"))
                 and report["adapter"] in rendered[0], f"Paired {label} raw renderer/adapter differs from its report")
@@ -816,8 +852,9 @@ def inspect_comparator_profiles(args, historical):
     return {"comparison_available": True, "format": "profile_compare.source-proof",
             "current": new, "baseline_0_4_same_engine_evaluation": old, "current_source_proof": proof,
             "verified_source_inventories": source_checks, "same_engine_version": True, "same_engine_binary": True,
-            "same_renderer": True, "same_measurement_and_coast_setup": True, "output_sha256": digest(proof_path),
-            "limitations": "Fresh sequential paired coast samples on the recorded shared-host software backend; original 0.4 source and recorded prepared assets retained. No A35 FPS, causal speedup, battery/thermal or controlled memory-saving claim. Generated asset/backend fingerprints are recorded inputs, not additional Git blobs."}, files
+            "same_renderer": True, "same_effective_physics": True, "runtime_context": runtime_context,
+            "same_measurement_and_coast_setup": True, "output_sha256": digest(proof_path),
+            "limitations": "Fresh sequential paired coast samples on the recorded shared-host software backend; original 0.4 source and recorded prepared assets retained. Inspection mode disables autosave, ambient playback and vehicle audio, so this is not complete shipping CPU cost. No A35 FPS, causal speedup, battery/thermal or controlled memory-saving claim. Generated asset/backend fingerprints are recorded inputs, not additional Git blobs."}, files
 
 
 def inspect_local_profiles(args):
@@ -1043,7 +1080,7 @@ Manifest танҳо INTERNET барои socket-и LAN ва RECORD_AUDIO баро
 | Android x86_64 | {android["input_checks"]} санҷиши input, {android["phone_checks"]} санҷиши телефон ва {android["voice"]["checks"]} санҷиши занг; ду capture-и воқеии микрофони emulator бо {android["voice"]["received_packets"]} бастаи PCM ба қабулкунанда расиданд. Ин санҷиши сифати акустикии ду телефони ҷисмонӣ нест. |
 | `{movie_name}` | Видеои муҳаррики native бо садои воқеии муҳаррик; {proof["native_movie"]["video_frames"]} frame, {proof["native_movie"]["duration_seconds"]:.3f} сония. |
 | Camera-и телефон | JPEG ва AVI-и воқеии дохили ҷаҳон; AVI **бе аудио** аст ва аз видеои gameplay ҷудо нигоҳ дошта шудааст. |
-| Profiling | Саҳнаҳои {scenarios}; муҳит ва renderer дар report сабтанд. FPS-и software renderer натиҷаи A35 нест. |
+| Profiling | Саҳнаҳои {scenarios}; муҳит ва renderer дар report сабтанд. Дар реҷаи inspection autosave, садои муҳит ва садои мошин хомӯшанд; ин арзиши пурраи CPU-и бозии муқаррарӣ нест. FPS-и software renderer натиҷаи A35 нест. |
 | Baseline 0.4 | Агар илова шуда бошад, дар `historical-0.4` бо commit-и ҷудогона аст. Он APK-и нав ё далели хусусиятҳои 0.5 нест. Фарқи cache/import ченаки назоратшудаи сарфаи RAM намесозад. |
 
 `release.json`, report-ҳои хом, screenshot-ҳо, receipt-ҳои artifact, provenance ва `EVIDENCE_MANIFEST.json` пайванди манбаъро нигоҳ медоранд. `SHA256SUMS.txt` hash-и файлҳои таҳвилшударо медиҳад. Native ва Android алоҳидаанд; мавқеъ ё камераҳои махсуси санҷишӣ дар report-ҳои худ шарҳ доранд.

@@ -1,3 +1,34 @@
+## 2026-12-15 — verify the observed profiling backend
+
+Parent `14c6c8215d49e73c56b21c37a4ebb135e00f0c17`, APK code15.
+Gameplay, graphics, physics, input, audio and networking runtime are unchanged.
+The first matched0.4/current Mobile attempt completed both actual render runs
+but the comparator rejected their literal setting names: old `DEFAULT` versus
+explicit `GodotPhysics3D`. That rejected pair is retained unchanged and is not
+retroactively marked accepted.
+
+Independent native probes on the exact official4.6.3 executable showed the
+same concrete Godot direct-space/body-state classes in both unchanged projects
+and both real main scenes/player bodies. An explicit Jolt control returned
+distinct Jolt classes. The generic PhysicsServer3D wrapper returned the same
+name in all cases and is deliberately not identity proof. Versioned official
+engine registration code corroborates the observed default selection.
+
+The comparator and delivery verifier now require the pinned executable/version/
+build, actual concrete space and body classes, non-threaded physics and matching
+raw log/receipt observations. Raw setting names remain in the reports. Missing
+or contradictory evidence, Jolt, generic classes and a different engine fail.
+No sampler or baseline was modified. Python184/184, comparator13 and delivery50
+passed before publication. Final source requires a new actual paired execution
+and the full Android workflow; the rejected14 pair cannot substitute for it.
+
+Inspection mode explicitly excludes persistence/autosave, ambient soundscape
+and vehicle audio. The matched result is a rendering comparison, not complete
+shipping CPU/audio cost. A separate ordinary offline24-real-minute main-scene
+observation is prepared with isolated user data, unaccelerated time and normal
+autosave; its outcome is still pending at this source checkpoint. No physical
+A35, listening, battery or thermal acceptance is implied.
+
 ## 2026-12-15 — physical NPC recovery and guarded Android upgrades
 
 Parent `bdcf3bfa4d929734fb8f9b6c13fb22777e8bbfcc`, APK code14,
