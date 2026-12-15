@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-12-15 13:22:35 UTC",
+  "lead": "Existing OROM delivery/integration session; no background identity assumed",
+  "repository": "Khayom1/orom-game",
+  "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "baseline_acceptance": "Native gameplay/imported-character gates passed in49544759209; full exact-source Android/render/soak acceptance pending at preparation",
+  "coordination_branch": "coordination/orom-05-parallel",
+  "lead_protected_branches": [
+    "main",
+    "feature/orom-sarband",
+    "recovery/*",
+    "live-requests"
+  ],
+  "source16_run": 49544759209,
+  "helpers": [
+    {
+      "id": "TERRAIN-01",
+      "role": "OROM Terrain",
+      "branch": "parallel/orom-terrain-quality",
+      "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "RESERVED_FOR_LAUNCH",
+      "actually_launched": false,
+      "allowed_paths": "- `game/world_stream.gd`.\n- `shaders/rural_terrain.gdshader`, `shaders/terrain.gdshader`.\n- `tools/build_distant_ridges.py`, derivative-ҳои мавҷудаи `assets/surfaces/distant_ridges.*`.\n- Файлҳои нав бо prefix-и `game/terrain_quality_*`, `shaders/terrain_quality_*`, `tools/terrain_quality_*`, `qa/terrain_quality_*`, `tests/test_terrain_quality_*`.\n- `assets/terrain_quality/**` бо manifest/license-и худ; `docs/TERRAIN_QUALITY_*.md`.\n- Ягон файли game/rural_world.gd, foliage/water shader, orchard controller ё layout берун аз ин ownership нест.",
+      "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, water/foliage/orchard, save/LAN, phone/controls/performance, workflow/export/signing/delivery shared edits",
+      "dependencies": [
+        "Preserve source16 delivery before integration",
+        "Lead review required for shared-file patch"
+      ],
+      "status_path": "coordination/status/TERRAIN-01.md",
+      "handoff_path": "coordination/handoffs/TERRAIN-01.md",
+      "proposal_path": "coordination/proposals/TERRAIN-01.md",
+      "prompt": "coordination/prompts/OROM_TERRAIN_START.md"
+    },
+    {
+      "id": "FAUNA-01",
+      "role": "OROM Fauna",
+      "branch": "parallel/orom-fauna-quality",
+      "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "RESERVED_FOR_LAUNCH",
+      "actually_launched": false,
+      "allowed_paths": "- `game/rural_goat.gd`, `game/rural_fauna.gd`.\n- `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`.\n- `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `assets/rural_fauna/**`.\n- Файлҳои нав бо prefix-и `game/fauna_quality_*`, `shaders/fauna_quality_*`, `tools/fauna_quality_*`, `qa/fauna_quality_*`, `tests/test_fauna_quality_*`.\n- `assets/audio/fauna/**` бо manifest/license-и худ; `docs/FAUNA_QUALITY_*.md`.\n- Садои NPC, transport-и LAN, world save ва human character visual берун аз ownership мебошанд.",
+      "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, character_visual, world_save, LAN/rural_life/layout/profiles, phone/performance, workflow/export/signing/delivery shared edits",
+      "dependencies": [
+        "Preserve stable four fauna identities/save/LAN contracts",
+        "Preserve source16 delivery before integration",
+        "Lead review for shared interface/notice"
+      ],
+      "status_path": "coordination/status/FAUNA-01.md",
+      "handoff_path": "coordination/handoffs/FAUNA-01.md",
+      "proposal_path": "coordination/proposals/FAUNA-01.md",
+      "prompt": "coordination/prompts/OROM_FAUNA_START.md"
+    }
+  ],
+  "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
+  "ci_policy": "Helper-only meaningful commits carry[skip ci] before opening/synchronizing draft PR. Full combined source acceptance stays pending. No workflow edits; integration lead creates unskipped integration commit and runs all original gates.",
+  "handoff_review": "Separate draft PRs target feature/orom-sarband after actual scoped validation; never merge or push shared branches."
+}
