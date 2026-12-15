@@ -160,6 +160,9 @@ func _run() -> void:
 	game._update_climate(0.0)
 	game.soundscape.enabled=true
 	game.products.vehicle.audio_enabled=true
+	# Inspection normally suppresses audio. This disclosed product movie uses
+	# the ordinary bounded pasture mixer as well as ambience and the vehicle.
+	game.rural_fauna.audio.enabled=true
 	game.player.global_position=Vector3(2,game._shore_height(2,8)+0.03,8)
 	game.player.yaw=-0.28
 	game.player.pitch=-0.10
@@ -455,10 +458,12 @@ func finish() -> void:
 	var audio:Node=game.soundscape
 	var retire_started:=Time.get_ticks_msec()
 	var retiring_count:int=audio.shutdown()
-	while not audio.playbacks_retired() and Time.get_ticks_msec()-retire_started<1000:
+	var fauna_retiring:int=game.rural_fauna.shutdown_audio()
+	while (not audio.playbacks_retired() or not game.rural_fauna.audio_retired()) and Time.get_ticks_msec()-retire_started<1000:
 		# Keep any closing frames in the real movie/report frame accounting.
 		await frames(1)
 	check("native ambient playbacks retire before engine shutdown",audio.playbacks_retired(),{"playbacks":retiring_count,"elapsed_ms":Time.get_ticks_msec()-retire_started})
+	check("native pasture playbacks retire before engine shutdown",game.rural_fauna.audio_retired(),{"playbacks":fauna_retiring,"elapsed_ms":Time.get_ticks_msec()-retire_started})
 	var report:={"passed":passed,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scope":"Staged actual Godot gameplay with captured engine mix; Linux software renderer, no physical Android or real-time FPS claim","encoded_fps":FPS,"frames":frames_written,"seconds":float(frames_written)/FPS,"lighting":"repeatable morning; simulation and input active, weather wall-clock paused for MovieMaker","audio":"Godot MovieMaker master mix; not externally spliced sounds","checks":checks,"stages":stages,"samples":samples,"motion_samples":motion_samples,"contact_events":contact_events}
 	if FileAccess.file_exists("res://assets/build_info.json"):
 		report["build_info"]=JSON.parse_string(FileAccess.get_file_as_string("res://assets/build_info.json"))

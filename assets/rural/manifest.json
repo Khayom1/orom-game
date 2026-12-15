@@ -64,8 +64,18 @@
     },
     {
       "file": "shaders/rural_terrain.gdshader",
-      "bytes": 3925,
-      "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
+      "bytes": 7096,
+      "sha256": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224"
+    },
+    {
+      "file": "shaders/terrain.gdshader",
+      "bytes": 6936,
+      "sha256": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635"
+    },
+    {
+      "file": "shaders/terrain_quality_projection.gdshaderinc",
+      "bytes": 3317,
+      "sha256": "fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9"
     },
     {
       "file": "shaders/rural_stream.gdshader",

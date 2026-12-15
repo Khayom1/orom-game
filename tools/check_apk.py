@@ -9,6 +9,12 @@ from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/audio/fauna/LICENSE.txt": (
+        "OROM original pasture audio", "CC0 1.0 Universal",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "original deterministic", "no third-party recording",
+        "not represented as", "tools/fauna_quality_audio.py",
+    ),
     "assets/vehicles/instruments/LICENSE.txt": (
         "OROM original calibrated vehicle instrument artwork", "CC0 1.0 Universal",
         "https://creativecommons.org/publicdomain/zero/1.0/", "original vector paths",

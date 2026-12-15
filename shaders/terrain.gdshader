@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://shaders/shore.gdshaderinc"
+#include "res://shaders/terrain_quality_projection.gdshaderinc"
 uniform sampler2D soil_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D soil_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D soil_roughness : filter_linear_mipmap, repeat_enable;
@@ -26,6 +27,12 @@ void vertex() {
 
 void fragment() {
     vec2 p = world_position.xz;
+    // Derivatives precede all material branches. Protected low shore/paths
+    // retain their exact original projection; only exposed upper banks blend.
+    vec3 dx=dFdx(world_position);
+    vec3 dy=dFdy(world_position);
+    vec3 world_normal=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.0)).xyz);
+    mat3 world_basis=mat3(normalize((INV_VIEW_MATRIX*vec4(TANGENT,0.0)).xyz),normalize((INV_VIEW_MATRIX*vec4(BINORMAL,0.0)).xyz),world_normal);
     vec3 noise = texture(field, p * 0.023).rgb;
     float fleck = texture(field, p * 0.24).g;
     float macro = noise.r * 0.63 + noise.g * 0.27 + fleck * 0.10;
@@ -61,17 +68,25 @@ void fragment() {
     float pebbles = smoothstep(0.49, 0.74, macro + 0.12 * fleck) * (1.0 - smoothstep(0.8, 3.4, abs(d - 1.85)));
     // Reuse already sampled noise channels for coherent exposed
     // pockets. No extra texture fetches, draw calls or texture memory.
-    float outcrop = smoothstep(0.30, 0.76, noise.b * 0.66 + noise.g * 0.34 + fleck * 0.14);
+    float outcrop = terrain_quality_outcrop(noise,fleck);
     float bank_gravel = mix(0.71, mix(0.27, 0.76, outcrop), upland);
     pebbles = max(pebbles * beach, smoothstep(0.16, 0.34, steepness) * bank_gravel);
     vec2 gravel_uv = p * 0.80;
-    vec3 stones = texture(stone, gravel_uv).rgb;
-    vec3 hill_stones = stones * mix(vec3(0.63, 0.61, 0.52), vec3(0.83, 0.81, 0.74), macro);
+    vec3 projection=mix(vec3(0.0,1.0,0.0),terrain_quality_weights(world_normal),upland);
+    // Preserve the original implicit sample on protected shore/road pixels.
+    // An explicit gradient is not bit-identical under anisotropic filtering.
+    vec3 stones = texture(stone,gravel_uv).rgb;
+    if (projection.y<1.0) { stones=terrain_quality_sample(stone,world_position,dx,dy,projection,.80).rgb; }
+    vec3 hill_stones = stones * terrain_quality_stone_tint(macro);
     stones = mix(stones, hill_stones, upland);
     vec3 gold = mix(fine * vec3(1.06, 0.95, 0.80), grit * vec3(1.43, 1.28, 1.08), smoothstep(0.24, 0.83, macro) * 0.8);
     vec3 ground = mix(grass, gold, beach);
     vec3 dirt = mix(grit * vec3(1.11, 0.94, 0.76), fine * vec3(0.68, 0.60, 0.50), rut * 0.62 + 0.06);
     ground = mix(ground, dirt * (0.92 + 0.21 * macro), track);
+    // Join the existing north exit to the district's gravel in the last18m.
+    // Reuse the sampled grit; original beach/cabin/loop-road pixels stay put.
+    float north_join=smoothstep(198.0,216.0,p.y)*(1.0-smoothstep(5.0,9.0,abs(p.x)));
+    ground=mix(ground,terrain_quality_gravel(grit,macro),track*north_join);
     ground = mix(ground, stones, pebbles);
     float height = world_position.y;
     float runup = swash(p, clock_seconds, breeze);
@@ -81,7 +96,10 @@ void fragment() {
     float glaze = max(film, rain_wetness * smoothstep(0.52, 0.85, macro + rut * 0.17));
     ALBEDO = ground * mix(vec3(1.0), vec3(0.42, 0.39, 0.34), wet);
     vec3 n = mix(texture(soil_normal, soil_uv).rgb, texture(sand_normal, p * 0.37).rgb, max(beach, track));
-    NORMAL_MAP = mix(n, texture(stone_normal, gravel_uv).rgb, pebbles);
+    vec3 rock_n=texture(stone_normal,gravel_uv).rgb;
+    if (projection.y<1.0) { rock_n=terrain_quality_normal(stone_normal,world_position,dx,dy,projection,.80,world_normal,world_basis); }
+    n=mix(n,mix(texture(soil_normal,soil_uv).rgb,rock_n,track*.34),north_join);
+    NORMAL_MAP = mix(n,rock_n,pebbles);
     NORMAL_MAP_DEPTH = mix(0.82, 0.26, max(wet, glaze)) + pebbles * 0.27;
     ROUGHNESS = mix(0.78 + texture(soil_roughness, soil_uv).r * 0.17, 0.21, max(glaze, wet * 0.58));
     SPECULAR = mix(0.16, 0.48, max(glaze, wet));

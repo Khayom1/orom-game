@@ -4,6 +4,8 @@ extends Node3D
 const Layout=preload("res://game/rural_layout.gd")
 const Goat=preload("res://game/rural_goat.gd")
 const Model=preload("res://game/model.gd")
+const Navigation=preload("res://game/fauna_quality_navigation.gd")
+const FaunaAudio=preload("res://game/fauna_quality_audio.gd")
 const REGION:=Rect2(338,1342,80,90)
 const REFUGE:=Vector2(357,1367)
 const STATES:=["walk","graze","drink","rest","shelter","flee"]
@@ -22,6 +24,13 @@ var _replica:=false
 var _timer:=0.0
 var _refuge:Node3D
 var _roof_y:=0.0
+# Disposable simulation aids deliberately stay outside the v1 save/LAN rows.
+var _navigation:Dictionary={}
+var _arrival_seen:Dictionary={}
+var _dwell:Dictionary={}
+var _flee_reconsider:Dictionary={}
+var _moving_vehicles:Array[Vector3]=[]
+var audio:Node3D
 
 func setup(observer:Node3D,climate_model:RefCounted,terrain_stream:Node3D) -> void:
 	player=observer;climate=climate_model;stream=terrain_stream
@@ -30,6 +39,11 @@ func setup(observer:Node3D,climate_model:RefCounted,terrain_stream:Node3D) -> vo
 	if climate!=null:apply_conditions(climate.conditions)
 	add_to_group("orom_fauna_manager")
 	add_to_group("orom_map_provider")
+	if audio==null:
+		audio=FaunaAudio.new();audio.name="PastureAudio";add_child(audio)
+		var parent:=get_parent()
+		var soundscape:Variant=parent.get("soundscape") if parent!=null else null
+		audio.setup(player,bool(soundscape.enabled) if soundscape is Node else true)
 
 func ground(at:Vector3) -> Vector3:
 	return Vector3(at.x,Layout.walk_height(at.x,at.z)+.018,at.z)
@@ -64,25 +78,61 @@ func _physics_process(delta:float) -> void:
 	if _timer<.20:return
 	var elapsed:=minf(_timer,.5);_timer=0.0
 	_reconcile()
+	if audio!=null:audio.update_context(records,bodies.keys(),conditions,elapsed)
 	if _replica:return
+	_moving_vehicles.clear()
+	for car in get_tree().get_nodes_in_group("orom_vehicle"):
+		if car is Node3D and car.has_method("movement_speed") and car.movement_speed()>.15:_moving_vehicles.append(car.global_position)
 	for row:Dictionary in records:
 		row.phase=float(row.phase)+elapsed
+		_observe_arrival(row)
 		_update_needs(row,elapsed)
-		var shelter:=bool(conditions.get("shelter",false))
+		var shelter:=_wants_shelter()
 		if shelter and row.state!="shelter":_set_goal(row,"shelter",shelter_point(int(row.index)),20.0)
-		elif not shelter and row.state=="shelter":row.until=clock
+		elif not shelter and row.state=="shelter":_choose(row)
 		var threat:=_near_person(row.position,2.2)
 		if threat.is_finite() and row.state!="shelter":
-			var away:Vector3=(row.position-threat).normalized()
-			var escape:Vector3=row.position+away*5.0;escape.x=clampf(escape.x,REGION.position.x+3,REGION.end.x-3);escape.z=clampf(escape.z,REGION.position.y+3,REGION.end.y-3)
-			_set_goal(row,"flee",ground(escape),4.0)
-		elif clock>=float(row.until):_choose(row)
-		if not bodies.has(row.id):_logical_move(row,elapsed)
+			# Hold a real escape target briefly instead of moving it every 200 ms.
+			if row.state!="flee" or clock>=float(_flee_reconsider.get(row.id,0.0)):_flee(row,threat)
+		elif bool(row.arrived) and clock>=float(row.until):_choose(row)
+		elif not shelter and row.state not in ["drink","flee"] and float(row.thirst)>.92:
+			_set_goal(row,"drink",drink_point(int(row.index)),65.0)
+		if not bodies.has(row.id):
+			_logical_move(row,elapsed)
+		else:
+			var goat:CharacterBody3D=bodies[row.id]
+			if not _navigation.has(row.id):_navigation[row.id]=Navigation.new()
+			_navigation[row.id].tick(goat,_travel_target(row),elapsed,_path_supported.bind(row))
 
 func _near_person(at:Vector3,radius:float) -> Vector3:
+	var closest:=Vector3.INF
+	var best:=radius
 	for observer in observers:
-		if Vector2(at.x-observer.x,at.z-observer.z).length()<radius:return observer
-	return Vector3(INF,INF,INF)
+		var distance:=Vector2(at.x-observer.x,at.z-observer.z).length()
+		if distance<best:best=distance;closest=observer
+	return closest
+
+func _wants_shelter() -> bool:
+	var hour:=fposmod(float(conditions.get("hour",12.0)),24.0)
+	return bool(conditions.get("shelter",false)) or bool(conditions.get("night",false)) or hour<5.5 or hour>=20.0 or float(conditions.get("rain",0.0))>.08 or float(conditions.get("wind",.2))>.73
+
+func _flee(row:Dictionary,threat:Vector3) -> void:
+	var away:Vector3=row.position-threat;away.y=0
+	if away.length_squared()<.0025:
+		var angle:=float(row.index)*1.7+float(row.yaw)
+		away=Vector3(cos(angle),0,sin(angle))
+	away=away.normalized()
+	# Try a small bounded fan, retaining dry land and the refuge's real posts.
+	# All samples are arithmetic; no distant invisible body or ray is created.
+	var target:Vector3=row.position
+	for angle in [0.0,.65,-.65,1.3,-1.3,PI]:
+		var candidate:Vector3=row.position+away.rotated(Vector3.UP,angle)*5.0
+		candidate.x=clampf(candidate.x,REGION.position.x+1.0,REGION.end.x-1.0)
+		candidate.z=clampf(candidate.z,REGION.position.y+1.0,REGION.end.y-1.0)
+		candidate=ground(candidate)
+		if _path_supported(row.position,candidate,row):target=candidate;break
+	_set_goal(row,"flee",target,4.0)
+	_flee_reconsider[row.id]=clock+.8
 
 func shelter_point(index:int) -> Vector3:
 	return ground(Vector3(REFUGE.x+(-.85 if index%2==0 else .85),0,REFUGE.y+(-.8 if index<2 else .8)))
@@ -94,10 +144,31 @@ func drink_point(index:int) -> Vector3:
 	return ground(Vector3(center-1.95,0,z))
 
 func _set_goal(row:Dictionary,state:String,at:Vector3,duration:float) -> void:
+	_dwell[row.id]=duration
+	if row.state==state and bool(row.arrived) and (row.goal as Vector3).distance_squared_to(at)<.0001:
+		# Renew an arrived night/refuge stay without a false walking transition.
+		row.until=clock+duration;return
 	row.state=state;row.goal=at;row.arrived=false;row.until=clock+duration
+	_arrival_seen[row.id]=false
+	if _navigation.has(row.id):_navigation[row.id].reset()
+
+func _observe_arrival(row:Dictionary) -> void:
+	var arrived:bool=row.arrived
+	if arrived and not bool(_arrival_seen.get(row.id,arrived)):
+		# Activity time belongs to actual eating/rest/drinking, not the commute.
+		row.until=maxf(float(row.until),clock+float(_dwell.get(row.id,_activity_duration(row))))
+	_arrival_seen[row.id]=arrived
+
+func _activity_duration(row:Dictionary) -> float:
+	match str(row.state):
+		"drink":return 65.0
+		"shelter":return 20.0
+		"rest":return 12.0
+		"flee":return 4.0
+	return 18.0+float(row.index)*3.0
 
 func _choose(row:Dictionary) -> void:
-	if bool(conditions.get("shelter",false)):
+	if _wants_shelter():
 		_set_goal(row,"shelter",shelter_point(int(row.index)),20);return
 	if float(row.thirst)>.64:
 		_set_goal(row,"drink",drink_point(int(row.index)),65);return
@@ -125,37 +196,69 @@ func _water_contact(row:Dictionary) -> bool:
 	return is_finite(Layout.water_height(muzzle.x,muzzle.z)) and row.position.distance_to(drink_point(int(row.index)))<.25
 
 func _logical_move(row:Dictionary,delta:float) -> void:
-	var offset:Vector3=row.goal-row.position;offset.y=0
-	if offset.length()<.18:
+	var final:Vector3=row.goal-row.position;final.y=0
+	if final.length()<.18:
 		row.arrived=true;row.velocity=Vector3.ZERO
 		if row.state=="drink":row.yaw=-PI*.5
 		return
+	var offset:Vector3=_travel_target(row)-row.position;offset.y=0
+	if offset.length_squared()<.000001:
+		row.velocity=Vector3.ZERO;row.arrived=false;return
 	var velocity:=offset.normalized()*(2.2 if row.state=="flee" else .85)
-	var next:Vector3=row.position+velocity*minf(delta,offset.length()/velocity.length())
+	var next:Vector3=ground(row.position+velocity*minf(delta,offset.length()/velocity.length()))
+	if not _path_supported(row.position,next,row):
+		row.velocity=Vector3.ZERO;row.arrived=false;return
 	row.position=ground(next);row.velocity=velocity;row.yaw=atan2(-velocity.x,-velocity.z);row.arrived=false
+
+func _travel_target(row:Dictionary) -> Vector3:
+	var at:Vector3=row.position
+	if row.state=="shelter" and (absf(at.x-REFUGE.x)>1.6 or at.z>REFUGE.y+3.3):
+		return ground(Vector3(REFUGE.x,0,REFUGE.y+3.0))
+	return row.goal
+
+func _path_supported(from:Vector3,to:Vector3,_row:Dictionary) -> bool:
+	if not from.is_finite() or not to.is_finite() or not REGION.grow(-.35).has_point(Vector2(to.x,to.z)):return false
+	var distance:=Vector2(to.x-from.x,to.z-from.z).length()
+	if absf(to.y-from.y)>maxf(.22,distance*.70):return false
+	var samples:=clampi(ceili(distance/.40),1,16)
+	var previous:=from
+	for sample in range(1,samples+1):
+		var point:=from.lerp(to,float(sample)/float(samples))
+		var support:=Layout.walk_height(point.x,point.z)
+		var water:=Layout.water_height(point.x,point.z)
+		if is_finite(water) and support<water+.035:
+			# An already wet record may leave the channel, never deepen its entry.
+			var leaving:=Layout.stream_sample(previous.x,previous.z).x<2.4 and Layout.stream_sample(point.x,point.z).x>Layout.stream_sample(previous.x,previous.z).x+.0001
+			if not leaving:return false
+		for x in [-2.0,2.0]:
+			for z in [-2.0,2.0]:
+				if Vector2(point.x-REFUGE.x-x,point.z-REFUGE.y-z).length()<.41:return false
+		previous=point
+	return true
 
 func steer(goat:CharacterBody3D,desired:Vector3) -> Vector3:
 	# Roads are crossed only for a water/return/shelter route. Actual vehicles
 	# win right of way; no collision impulse or teleport is used for avoidance.
 	var position:=goat.global_position
-	if goat.record.state=="shelter" and (absf(position.x-REFUGE.x)>1.6 or position.z>REFUGE.y+3.3):
-		# Enter through the open middle rather than cutting across a corner post.
-		var entry:=ground(Vector3(REFUGE.x,0,REFUGE.y+3.0))-position;entry.y=0
-		desired=entry.normalized()*.85
-	for car in get_tree().get_nodes_in_group("orom_vehicle"):
-		if not car is Node3D:continue
-		var gap:Vector3=position-car.global_position;gap.y=0
-		if gap.length()<5.5 and car.has_method("movement_speed") and car.movement_speed()>.15:return Vector3.ZERO
+	if _navigation.has(goat.record.id):
+		desired=_navigation[goat.record.id].direction(position,desired.length())
+		# Keep the sampled search origin stable while the bounded job runs.
+		if _navigation[goat.record.id].waiting:return Vector3.ZERO
+	else:
+		var offset:=_travel_target(goat.record)-position;offset.y=0
+		desired=offset.normalized()*desired.length()
+	for car in _moving_vehicles:
+		var gap:=position-car;gap.y=0
+		if gap.length()<5.5:return Vector3.ZERO
 	var avoid:=Vector3.ZERO
 	for other in bodies.values():
 		if other==goat:continue
 		var gap:Vector3=position-other.global_position;gap.y=0
 		if gap.length()>.02 and gap.length()<.85:avoid+=gap.normalized()*(.85-gap.length())*1.8
-	var next:=position+desired.normalized()*.55
-	var water:=Layout.water_height(next.x,next.z)
-	var returning:bool=Layout.stream_sample(position.x,position.z).x<2.4 and Layout.stream_sample(next.x,next.z).x>Layout.stream_sample(position.x,position.z).x
-	if goat.record.state!="drink" and is_finite(water) and not returning:return avoid
-	return (desired+avoid).limit_length(2.2 if goat.record.state=="flee" else .95)
+	var result:Vector3=(desired+avoid).limit_length(2.2 if goat.record.state=="flee" else .95)
+	var next:=ground(position+result.normalized()*.30)
+	if not _path_supported(position,next,goat.record):return Vector3.ZERO
+	return result
 
 func _reconcile() -> void:
 	var refuge_at:=ground(Vector3(REFUGE.x,0,REFUGE.y))
@@ -170,7 +273,25 @@ func _reconcile() -> void:
 			goat.position=row.position;goat.rotation.y=float(row.yaw);add_child(goat);bodies[row.id]=goat
 
 func _retire(id:String) -> void:
+	if audio!=null:audio.retire_id(id)
 	var goat:Node=bodies[id];goat.set_physics_process(false);goat.queue_free();bodies.erase(id)
+	_navigation.erase(id)
+
+func _exit_tree() -> void:
+	_navigation.clear()
+	shutdown_audio()
+
+func hoof_contact(id:String,at:Vector3,speed:float) -> void:
+	if audio==null:return
+	var water:=Layout.water_height(at.x,at.z)
+	var surface:StringName=&"water" if is_finite(water) and at.y<water+.025 else Layout.surface(at)
+	audio.hoof_contact(id,at,speed,surface)
+
+func shutdown_audio() -> int:
+	return audio.shutdown() if is_instance_valid(audio) else 0
+
+func audio_retired() -> bool:
+	return audio.playbacks_retired() if is_instance_valid(audio) else true
 
 func _build_refuge() -> void:
 	_refuge=Node3D.new();_refuge.name="PastureTimberRefuge";add_child(_refuge)
@@ -246,6 +367,9 @@ func restore_state(value:Dictionary) -> bool:
 	if decoded.is_empty():return false
 	for id in bodies.keys():_retire(id)
 	records=decoded.goats;clock=decoded.clock
+	_arrival_seen.clear();_dwell.clear();_flee_reconsider.clear()
+	for row:Dictionary in records:
+		_arrival_seen[row.id]=bool(row.arrived);_dwell[row.id]=_activity_duration(row)
 	return true
 
 func role_changed(is_replica:bool) -> void:
@@ -254,7 +378,9 @@ func role_changed(is_replica:bool) -> void:
 	_replica=is_replica
 
 func diagnostics() -> Dictionary:
-	return {"records":records.size(),"physical":bodies.size(),"clock":clock,"replica":_replica,"refuge":_refuge!=null,"packet_bytes":var_to_bytes(capture_state()).size()}
+	var navigation:Dictionary={}
+	for id in _navigation:navigation[id]=_navigation[id].diagnostics()
+	return {"records":records.size(),"physical":bodies.size(),"clock":clock,"replica":_replica,"refuge":_refuge!=null,"packet_bytes":var_to_bytes(capture_state()).size(),"navigation":navigation,"audio":audio.diagnostics() if audio!=null else {}}
 
 func map_points() -> Array[Dictionary]:
 	return [{"id":"pasture_refuge","name":"Паноҳгоҳи бузҳо","position":ground(Vector3(REFUGE.x,0,REFUGE.y)),"kind":"pasture"}]

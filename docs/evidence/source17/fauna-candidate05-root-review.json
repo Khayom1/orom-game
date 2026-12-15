@@ -1,0 +1,100 @@
+{
+  "utc": "2026-12-15T16:24:24.475041+00:00",
+  "source_commit": "9128dede07eb8beb06a2b84cb4275b5b8950de0b",
+  "actual_source_hashes_verified_against_git": 30,
+  "checks": 100,
+  "samples": 375,
+  "all_original_picture_hashes_verified": 27,
+  "actual_media_and_completion_rechecked": {
+    "passed": true,
+    "returncode": 0,
+    "source_unchanged": true,
+    "engine_unchanged": true,
+    "engine_errors": [],
+    "final_report": {
+      "path": "/tmp/orom-fauna-recovery-40da3e340e53/orom-fauna/build/fauna-quality-after-all-candidate05.json",
+      "bytes": 8836653,
+      "sha256": "12335066906782da0806afa7dadd35dd6dd67da71fbd3b4bf248410d9f693dfa",
+      "parsed": true,
+      "error": null,
+      "passed": true,
+      "complete": true,
+      "preflight_only": false,
+      "launch_sha256_matches": true,
+      "valid": true
+    },
+    "complete_progress": {
+      "path": "/tmp/orom-fauna-recovery-40da3e340e53/orom-fauna/build/fauna-quality-after-all-candidate05-progress.json",
+      "bytes": 895,
+      "sha256": "b4fefde86e2ef74bce7e1ed125c207df414c28ce0c81880f0f9d2fe28217745f",
+      "parsed": true,
+      "error": null,
+      "passed": true,
+      "complete": true,
+      "report_sha256": "12335066906782da0806afa7dadd35dd6dd67da71fbd3b4bf248410d9f693dfa",
+      "report_sha256_matches": true,
+      "valid": true
+    },
+    "expected_success_marker": "OROM_FAUNA_QUALITY_CAPTURE_OK",
+    "observed_result_markers": [
+      "OROM_FAUNA_QUALITY_CAPTURE_OK"
+    ],
+    "exact_success_marker": true,
+    "completion_proof_valid": true,
+    "preflight_only": false,
+    "movie_header_15_fps_with_audio": true,
+    "movie_finalized": true,
+    "movie_completion": {
+      "video_frames": 402,
+      "video_duration_seconds": 26.8,
+      "audio_frames": [
+        1286400
+      ],
+      "footer_present": true,
+      "footer_rows": [
+        {
+          "line": 123,
+          "frames": 402,
+          "fps": 15
+        }
+      ],
+      "footer_frame_count_matches": true
+    },
+    "engine_reported_movie_fps": [
+      15,
+      15
+    ]
+  },
+  "files": {
+    "fauna-quality-after-all-candidate05.json": {
+      "sha256": "12335066906782da0806afa7dadd35dd6dd67da71fbd3b4bf248410d9f693dfa",
+      "bytes": 8836653
+    },
+    "fauna-quality-after-all-candidate05-launch.json": {
+      "sha256": "cc66f0312c35ba88f620d6988ea5c3379af342624e2b46bab2091cd80f46d383",
+      "bytes": 2402
+    },
+    "fauna-quality-after-all-candidate05-launch-result.json": {
+      "sha256": "0e331a9c22a179e390fc6aa7947c076ed7f209465741f5afa97df015450e4804",
+      "bytes": 2633
+    },
+    "fauna-quality-after-all-candidate05-native.log": {
+      "sha256": "f44fa42a53fa1398926c7cd23dce0bcb5a8ecabf1a8a2d7131402531ef4fc1b8",
+      "bytes": 37270
+    },
+    "fauna-quality-after-all-candidate05.avi": {
+      "sha256": "7a51d66a1791c6160e6a39d9974cfe17fdb6e03683ee2fe175ecb58f3e389e10",
+      "bytes": 49767792
+    }
+  },
+  "root_directly_opened_images": [
+    "pasture_01-side",
+    "bank-drinking",
+    "rain-refuge",
+    "slope-18"
+  ],
+  "root_visual_findings": "Goat silhouette, horns/ears, four hoof contacts and posture are recognizable; four actual animals reach the existing refuge. Coat is broadly smooth with angular shoulder/body facets and blocky hooves; the stream edge is visibly simplified and nearby fog differs from the atlas. These three original views establish only their visible state, not complete animation smoothness or photorealism. Further root image/motion review follows. The opened mid-stride slope view shows distinct front and rear swing/stance limbs, with the planted diagonal contacting the slope; one frame does not prove full-cycle smoothness.",
+  "subjective_listening": "pending",
+  "physical_A35": false,
+  "combined_source_acceptance": false
+}

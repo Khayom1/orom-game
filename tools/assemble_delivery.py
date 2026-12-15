@@ -36,6 +36,8 @@ REQUIRED_GATES = (
     ("qa/movement_test.gd", "movement.log", "movement.json", "OROM_MOVEMENT_OK"),
     ("qa/interaction_test.gd", "interaction.log", "interaction.json", "OROM_INTERACTION_OK"),
     ("qa/phone_test.gd", "phone.log", "phone.json", "OROM_PHONE_OK"),
+    ("qa/phone_lifecycle_test.gd", "phone-lifecycle-native.log", "phone-lifecycle-native.json", "OROM_PHONE_LIFECYCLE_OK"),
+    ("qa/phone_lifecycle_capture.gd", "phone-lifecycle-render.log", "phone-lifecycle-render.json", "OROM_PHONE_LIFECYCLE_RENDER_OK"),
     ("qa/product_test.gd", "product.log", "product.json", "OROM_PRODUCT_OK"),
     ("qa/held_pose_test.gd", "held-pose.log", "held-pose.json", "OROM_HELD_POSE_OK"),
     ("qa/phone_hand_test.gd", "phone-hand.log", "phone-hand.json", "OROM_PHONE_HAND_OK"),
@@ -59,6 +61,16 @@ REQUIRED_GATES = (
     ("qa/cabin_quality_capture.gd", "cabin-quality-render.log", "cabin-quality-render.json", "OROM_CABIN_RENDER_OK"),
     ("qa/mobile_quality_profile_capsule_test.gd", "mobile-quality-capsule.log", "mobile-quality-capsule.json", "OROM_MOBILE_QUALITY_CAPSULE_OK"),
     ("qa/steering_quality_contacts.gd", "steering-quality-contacts.log", "steering-quality-contacts.json", "OROM_STEERING_QUALITY_CONTACTS_OK"),
+    ("qa/fauna_quality_motion_test.gd", "fauna-quality-motion.log", "fauna-quality-motion.json", "OROM_FAUNA_QUALITY_MOTION_OK"),
+    ("qa/fauna_quality_flee_test.gd", "fauna-quality-flee.log", "fauna-quality-flee.json", "OROM_FAUNA_QUALITY_FLEE_OK"),
+    ("qa/fauna_quality_turn_test.gd", "fauna-quality-turn.log", "fauna-quality-turn.json", "OROM_FAUNA_QUALITY_TURN_OK"),
+    ("qa/fauna_quality_recovery_test.gd", "fauna-quality-recovery.log", "fauna-quality-recovery.json", "OROM_FAUNA_QUALITY_RECOVERY_OK"),
+    ("qa/fauna_quality_behavior_test.gd", "fauna-quality-behavior.log", "fauna-quality-behavior.json", "OROM_FAUNA_QUALITY_BEHAVIOR_OK"),
+    ("qa/fauna_quality_lifecycle_test.gd", "fauna-quality-lifecycle.log", "fauna-quality-lifecycle.json", "OROM_FAUNA_QUALITY_LIFECYCLE_OK"),
+    ("qa/fauna_quality_audio_test.gd", "fauna-quality-audio.log", "fauna-quality-audio/results.json", "OROM_FAUNA_QUALITY_AUDIO_OK"),
+    ("qa/fauna_quality_capture.gd", "fauna-quality-capture.log", "fauna-quality-after-all-combined.json", "OROM_FAUNA_QUALITY_CAPTURE_OK"),
+    ("qa/fauna_quality_profile.gd", "fauna-quality-profile.log", "fauna-quality-profile-after-combined.json", "OROM_FAUNA_QUALITY_PROFILE_OK"),
+    ("qa/terrain_quality_walk_test.gd", "terrain-quality-walk.log", "terrain-quality-walk.json", "OROM_TERRAIN_QUALITY_WALK_OK"),
     ("qa/coast_surface_capture.gd", "coast-surface-render.log", "coast-surface-render.json", "OROM_COAST_SURFACE_RENDER_OK"),
     ("qa/coast_haze_test.gd", "coast-haze-native.log", "coast-haze-native.json", "OROM_COAST_HAZE_OK"),
     ("qa/coast_boundary_test.gd", "coast-boundary-native.log", "coast-boundary-native.json", "OROM_COAST_BOUNDARY_OK"),
@@ -73,6 +85,8 @@ REQUIRED_GATES = (
 WRAPPED_GATES = {
     "qa/performance_settings_test.gd": "tools/test_performance_settings.py",
     "qa/performance_capture.gd": "tools/test_performance_capture.py",
+    "qa/fauna_quality_capture.gd": "tools/fauna_quality_render.py",
+    "qa/fauna_quality_profile.gd": "tools/fauna_quality_render.py",
 }
 JAVA_VERIFY = r'''import com.android.apksig.ApkVerifier;
 import java.io.File;
@@ -728,6 +742,100 @@ def inspect_vehicle_audio_lifecycle(report):
             "scope": "Native Dummy mixer, explicit lifecycle notifications; no Android OS dispatch or listening acceptance."}
 
 
+def inspect_fauna_render(repo, commit, evidence, path, report, mode):
+    """Recheck the original launch/completion contract against actual media."""
+    stem = path.stem
+    launch_path = one(evidence, stem + "-launch.json")
+    result_path = one(evidence, stem + "-launch-result.json")
+    log_path = one(evidence, stem + "-native.log")
+    launch, result = read_json(launch_path), read_json(result_path)
+    require(report.get("complete") is True and report.get("label") == "after"
+            and report.get("run") == "combined" and report.get("physical_A35") is False
+            and report.get("source_commit_supplied_by_runner") == commit
+            and report.get("engine_sha256") == PROFILE_ENGINE_SHA256
+            and report.get("renderer") == "mobile" and report.get("driver") == "vulkan",
+            "Fauna render is not the complete actual-source Mobile candidate")
+    require(launch.get("source_commit") == commit and launch.get("mode") == mode
+            and launch.get("preflight_only") is False and launch.get("label") == "after"
+            and launch.get("segment") == "all" and launch.get("run") == "combined"
+            and launch.get("engine_sha256") == PROFILE_ENGINE_SHA256
+            and report.get("launch") == launch and report.get("launch_sha256") == digest(launch_path)
+            and result.get("launch_sha256") == digest(launch_path)
+            and result.get("log_sha256") == digest(log_path)
+            and result.get("source_unchanged") is True and result.get("engine_unchanged") is True
+            and result.get("returncode") == 0 and result.get("passed") is True,
+            "Fauna render launch/result/source linkage is incomplete")
+    script = "qa/fauna_quality_" + mode + ".gd"
+    body = git(repo, "show", f"{commit}:{script}").decode()
+    declaration = re.search(r"var files:Array\[String\]=(\[[^\n]+\])", body)
+    require(declaration is not None, "Fauna render loses its declared source inventory")
+    tree = source_tree(repo, commit)
+    expected = set(json.loads(declaration[1]))
+    expected.update(name for name in tree if (
+        name.startswith(("game/fauna_quality_", "shaders/fauna_quality_")) and not name.endswith(".uid")
+        or name.startswith("assets/audio/fauna/") and not name.endswith(".import")))
+    require(set(report.get("source_hashes", {})) == expected,
+            "Fauna render omits actual runtime, asset or observer sources")
+    sources = verify_source_hashes(repo, commit, report["source_hashes"], "Fauna " + mode)
+    launch_sources = verify_source_hashes(repo, commit, launch.get("source_hashes"), "Fauna launcher")
+    dependency = source_module(repo, commit, "tools/local_render.py")
+    previous = sys.modules.get("local_render")
+    try:
+        sys.modules["local_render"] = dependency
+        verifier = source_module(repo, commit, "tools/fauna_quality_render.py")
+    finally:
+        if previous is None:
+            sys.modules.pop("local_render", None)
+        else:
+            sys.modules["local_render"] = previous
+    movie = None
+    probe = None
+    if mode == "capture":
+        require(report.get("segment") == "all" and report.get("encoded_fps") == 15
+                and launch.get("fixed_fps") == 15,
+                "Fauna movie omits original segments or changes the encoding rate")
+        movie = one(evidence, stem + ".avi")
+        require(result.get("movie_sha256") == digest(movie), "Fauna movie bytes differ from its native receipt")
+        probe = {"returncode": 0, "data": ffprobe(movie)}
+    else:
+        require(launch.get("fixed_fps") is None and launch.get("movie") == ""
+                and report.get("frame_cap") == 0, "Fauna profile is not an uncapped ordinary render")
+    checked = verifier.evaluate_result(mode, False, report.get("movie_path", ""), probe,
+        path, digest(launch_path), log_path.read_text(), 0, True, True)
+    require(checked["passed"], "Independent actual-media Fauna completion verification failed")
+    output = {"sources": sources, "launch_sources": launch_sources,
+              "completion": checked, "scope": report.get("scope")}
+    if movie is not None:
+        import numpy as np
+        pcm = np.frombuffer(run(["ffmpeg", "-v", "error", "-i", str(movie), "-vn",
+            "-f", "f32le", "-acodec", "pcm_f32le", "-"], 180), dtype="<f4")
+        require(pcm.size and bool(np.isfinite(pcm).all()), "Invalid Fauna native movie PCM")
+        rms, peak = float(np.sqrt(np.mean(pcm ** 2))), float(np.max(np.abs(pcm)))
+        require(rms > .000001 and peak < 1, "Fauna native movie mix is silent or clipped")
+        output["movie"] = {"sha256": digest(movie), "bytes": movie.stat().st_size,
+            "decoded_mix_rms": rms, "decoded_mix_peak": peak,
+            "scope": "Actual original engine mix; subjective listening remains separate."}
+        require(report.get("cleanup", {}).get("world_freed") is True,
+                "Fauna movie left its complete main world alive during finalization")
+    else:
+        samples = report.get("samples", [])
+        require(len(samples) == 6 and {row.get("scenario") for row in samples} == {
+            "near-idle", "near-walk", "mid-walk", "far-logical", "near-walk-fog", "remote-near-host-far"},
+            "Fauna profile lacks an original focused scenario")
+        output["scenarios"] = []
+        for row in samples:
+            intervals = row.get("raw_frame_intervals_ms", [])
+            require(row.get("sample_frames") == 60 and len(intervals) == 60
+                    and all(finite_positive(value) for value in intervals)
+                    and len(row.get("observations", [])) == 60,
+                    "Fauna profile loses actual original frame intervals")
+            picture = one(evidence, PurePosixPath(row.get("picture", "")).name)
+            require(digest(picture) == row.get("picture_sha256"), "Fauna profile picture differs from its captured bytes")
+            output["scenarios"].append({"name": row["scenario"], "frames": len(intervals),
+                "elapsed_seconds": sum(intervals) / 1000.0, "picture_sha256": digest(picture)})
+    return output
+
+
 def inspect_required_gates(repo, commit, native, product, soak=None):
     workflow = git(repo, "show", f"{commit}:.github/workflows/android.yml").decode()
     tree = source_tree(repo, commit)
@@ -774,6 +882,36 @@ def inspect_required_gates(repo, commit, native, product, soak=None):
             if name == "phone-close-after.json":
                 result["skin_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("asset_hashes"), name,
                     constant="ASSETS", allow_prepared_assets=True)
+        elif name in ("phone-lifecycle-native.json", "phone-lifecycle-render.json"):
+            require(report.get("source_unchanged") is True, "Phone lifecycle source changed")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
+            if name == "phone-lifecycle-render.json":
+                require(report.get("renderer") == "mobile", "Phone cancellation must capture actual Mobile frames")
+                require(set(report.get("files", [])) == {"res://build/phone-lifecycle-" + item for item in (
+                    "foreground.jpg", "replacement.jpg", "background-stop.avi", "video-restart.avi", "world.png")},
+                    "Phone lifecycle is missing a real captured media file")
+                for filename in ("foreground.jpg", "replacement.jpg"):
+                    from PIL import Image
+                    with Image.open(one(evidence, "phone-lifecycle-" + filename)) as picture:
+                        require(picture.size == (360, 640), "Phone lifecycle JPEG dimensions differ")
+                for filename in ("background-stop.avi", "video-restart.avi"):
+                    probe = ffprobe(one(evidence, "phone-lifecycle-" + filename))
+                    video = [row for row in probe["streams"] if row.get("codec_type") == "video"]
+                    require(len(video) == 1 and len(probe["streams"]) == 1
+                            and int(video[0]["nb_read_frames"]) >= 2
+                            and [video[0]["width"], video[0]["height"]] == [360, 640],
+                            "Phone lifecycle video lacks actual decodable silent frames")
+        elif name in ("fauna-quality-after-all-combined.json", "fauna-quality-profile-after-combined.json"):
+            result["fauna_render"] = inspect_fauna_render(repo, commit, evidence, path, report,
+                "capture" if name == "fauna-quality-after-all-combined.json" else "profile")
+        elif name == "fauna-quality-audio/results.json":
+            require(report.get("source_before") == report.get("source_after")
+                    and set(report.get("source_before", {})) == {"game/fauna_quality_audio.gd",
+                        "tools/fauna_quality_audio.py", "assets/audio/fauna/manifest.json", "qa/fauna_quality_audio_test.gd"}
+                    and report.get("engine_sha256") == PROFILE_ENGINE_SHA256
+                    and report.get("audio_driver") == "Dummy",
+                    "Fauna audio proof changed or omitted original source/engine inputs")
+            result["source_proof"] = verify_source_hashes(repo, commit, report["source_before"], name)
         elif name == "audio-focus-candidate.json":
             require(report.get("source_mode") == "isolated lifecycle candidate"
                     and report.get("source_before") == report.get("source_after")
@@ -1502,7 +1640,7 @@ def inspect(args):
     checker = source_module(args.repo, args.commit, "tools/check_apk.py")
     apk = one(arm, "orom-debug.apk"); apk_proof = checker.inspect_apk(apk, require_notices=True, source_commit=args.commit)
     quality_checker = source_module(args.repo, args.commit, "tools/asset_bundle_checks.py")
-    quality_assets = quality_checker.inspect_quality_assets(apk)
+    quality_assets = quality_checker.inspect_quality_assets(apk, require_fauna=True)
     require(read_json(one(arm, "quality-assets-apk.json")) == quality_assets,
             "CI quality-asset receipt differs from real packaged resources")
     apk_proof["quality_assets"] = quality_assets

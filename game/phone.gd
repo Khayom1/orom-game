@@ -54,6 +54,7 @@ var _record_started_usec:=0
 var _record_last_usec:=0
 var _previous_camera: Camera3D
 var _photo_pending:=false
+var _photo_generation:=0
 var _capture_busy:=false
 var _video: RefCounted
 var _record_interval:=0.0
@@ -62,6 +63,8 @@ var _camera_pitch:=-0.03
 var _save_delay:=-1.0
 var _clock:=0.0
 var _background:=false
+var _application_paused:=false
+var _application_focused:=true
 var _playing_video: RefCounted
 var _playing_file:=""
 var _playing:=false
@@ -129,7 +132,7 @@ func toggle() -> void:
 
 func put_away() -> void:
 	if recording:stop_recording()
-	if _photo_pending:_photo_pending=false
+	_cancel_photo_capture()
 	set_focus(false)
 	is_open=false
 	gallery_stop()
@@ -161,7 +164,9 @@ func back() -> void:
 func set_screen(enabled: bool) -> void:
 	screen_on=enabled
 	ui.visible=enabled
-	if not enabled and recording:stop_recording()
+	if not enabled:
+		_cancel_photo_capture()
+		if recording:stop_recording()
 	_apply_brightness()
 	_update_viewports()
 
@@ -177,7 +182,9 @@ func open_app(id: String) -> void:
 	ui.open_app(id)
 
 func on_app_changed(_app: String) -> void:
-	if _app!="camera" and recording:stop_recording()
+	if _app!="camera":
+		_cancel_photo_capture()
+		if recording:stop_recording()
 	_update_viewports()
 
 func _update_viewports() -> void:
@@ -416,31 +423,47 @@ func aim_camera(delta: Vector2) -> void:
 	_camera_pitch=clampf(_camera_pitch-delta.y*0.004,-1.12,0.88)
 
 func switch_lens() -> void:
+	_cancel_photo_capture()
 	if recording:stop_recording()
 	selfie=not selfie
 
 func set_camera_mode(mode: String) -> void:
 	if mode not in ["portrait","photo","video"]:return
+	if mode!=camera_mode:_cancel_photo_capture()
 	if recording:stop_recording()
 	camera_mode=mode
 	# Portrait uses tighter optics; no false AI bokeh or segmentation claims.
 
 func shutter() -> void:
-	if not is_open or not screen_on:return
+	if not _capture_allowed():return
 	if camera_mode=="video":
 		if recording:stop_recording()
 		else:start_recording()
 		return
 	if _photo_pending:return
+	_photo_generation+=1
 	_photo_pending=true
-	_capture_photo()
+	_capture_photo(_photo_generation)
 
-func _capture_photo() -> void:
+func _cancel_photo_capture() -> void:
+	# Each request owns its completion. An older suspended coroutine must not
+	# consume a new shutter request after a quick lock, app switch or reopen.
+	_photo_generation+=1
+	_photo_pending=false
+
+func _capture_allowed() -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and not _background and is_open and screen_on and is_instance_valid(ui) and ui.current_app=="camera"
+
+func _photo_request_active(generation: int) -> bool:
+	return _photo_pending and generation==_photo_generation and _capture_allowed()
+
+func _capture_photo(generation: int) -> void:
 	if DisplayServer.get_name()=="headless":_photo_pending=false;_notify("Аксгирӣ муҳити рендерро талаб мекунад.");return
 	camera_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	await RenderingServer.frame_post_draw
+	if not _photo_request_active(generation):return
 	await RenderingServer.frame_post_draw
-	if not _photo_pending:return
+	if not _photo_request_active(generation):return
 	var image:=camera_viewport.get_texture().get_image()
 	var result:Dictionary=store.save_photo(image,world_time(),player.global_position)
 	_photo_pending=false
@@ -448,6 +471,7 @@ func _capture_photo() -> void:
 	_update_viewports()
 
 func start_recording() -> void:
+	if not _capture_allowed():return
 	if DisplayServer.get_name()=="headless":_notify("Сабти видео муҳити рендерро талаб мекунад.");return
 	if not store.can_save(PhoneVideo.MAX_BYTES):_notify("Галерея пур аст. Файлҳои нолозимро ҳазф кунед.");return
 	_video=PhoneVideo.new();recording=true;record_seconds=0;_record_interval=0
@@ -455,11 +479,11 @@ func start_recording() -> void:
 	ui.recording_changed()
 
 func _capture_video_frame(duration: float) -> void:
-	if not recording or _capture_busy:return
+	if not recording or _capture_busy or not _capture_allowed():return
 	_capture_busy=true
 	var recorder:RefCounted=_video
 	await RenderingServer.frame_post_draw
-	if recording and recorder==_video:
+	if recording and recorder==_video and _capture_allowed():
 		var image:=camera_viewport.get_texture().get_image()
 		if not recorder.append_frame(image,duration):stop_recording()
 	_capture_busy=false
@@ -517,6 +541,7 @@ func set_volume(value: float, persist:=true) -> void:
 	if persist:queue_save()
 
 func toggle_music() -> void:
+	if _background:return
 	if music.stream==null:music_select(_track);return
 	# Godot reports playing=false while paused. Keep the existing native
 	# playback/position instead of starting the song again on explicit resume.
@@ -524,6 +549,9 @@ func toggle_music() -> void:
 	else:music.stream_paused=false;music.play()
 
 func music_select(index: int) -> void:
+	# A native finished callback already queued at focus loss must not start a
+	# new song in the background. Foreground playback stays an explicit action.
+	if _background:return
 	_track=posmod(index,music_tracks.size())
 	var path:String=music_tracks[_track].file
 	if not ResourceLoader.exists(path):_notify("Оҳанг дастрас нест.");return
@@ -665,22 +693,31 @@ func _call_changed(state: String, peer_id: int) -> void:
 	ui.network_changed()
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		_background=true
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:_application_paused=true
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_application_focused=false
+		NOTIFICATION_APPLICATION_RESUMED:_application_paused=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_application_focused=true
+		_:return
+	# Pause and focus are independent OS blockers. Releasing one cannot wake
+	# either viewport or the phone service loop while the other remains active.
+	var blocked:bool=_application_paused or not _application_focused
+	if blocked==_background:return
+	_background=blocked
+	if blocked:
+		_cancel_photo_capture()
 		if recording:stop_recording()
 		if music!=null and music.playing:music.stream_paused=true
 		if store!=null and is_instance_valid(ui):store.save()
 		_touch_owners.clear();_last_touch.clear();_mouse_owner=false;_primary_touch=-1
 		_mouse_leave_screen()
-		_update_viewports()
-	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
-		_background=false
-		_update_viewports()
+	_update_viewports()
 
 func diagnostics() -> Dictionary:
 	return {"open":is_open,"focus":focus_mode,"screen":screen_on,"app":ui.current_app if ui!=null else "", "media_count":store.media.size(),"media_bytes":store.storage_bytes(),"recording":recording,"camera_rendering":camera_viewport.render_target_update_mode!=SubViewport.UPDATE_DISABLED if camera_viewport!=null else false,"screen_rendering":screen_viewport.render_target_update_mode!=SubViewport.UPDATE_DISABLED if screen_viewport!=null else false,"external_services":false,"media_is_actual_render":true}
 
 func _exit_tree() -> void:
+	_cancel_photo_capture()
 	if is_instance_valid(music):
 		music.stream_paused=false
 		music.stop()

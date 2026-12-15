@@ -141,3 +141,14 @@ in `tools/build_rural_goat.py` and `assets/rural_fauna/provenance.json`.
 The separate timber refuge reuses existing cedar/slate materials under their
 previously recorded licenses. No animal recording or captured animation is
 included or represented as authentic animal performance.
+
+## Original pasture audio
+
+The nine finite bleat-like and hoof cues in `assets/audio/fauna/` are original
+deterministic synthesis dedicated to CC0 1.0 Universal. The generator, raw
+signal, PCM and WAV hashes are recorded in that directory’s manifest; the full
+notice is `assets/audio/fauna/LICENSE.txt`. They are not field recordings,
+natural Tajik breed recordings or cloned performances. Playback is offline,
+with four pooled voices, finite audible ranges and bounded obstruction queries.
+Numerical mixer tests do not establish subjective naturalness or pleasantness.
+Generator/runtime code retains the repository code terms.

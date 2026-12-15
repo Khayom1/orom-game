@@ -34,6 +34,8 @@ var _boarding_clock := 0.0
 var _exiting := false
 var _exit_point := Vector3.ZERO
 var _paused := false
+var _application_paused := false
+var _application_focused := true
 var _ready_complete := false
 var _awaiting_exit := false
 var _phone_focus_pending := false
@@ -869,17 +871,22 @@ func _play_voice(path: String, at: Vector3, pitch: float) -> void:
 	game.soundscape.voice(path,at,pitch)
 
 func _notification(what: int) -> void:
-	if not _ready_complete: return
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		_paused=true
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:_application_paused=true
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_application_focused=false
+		NOTIFICATION_APPLICATION_RESUMED:_application_paused=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_application_focused=true
+		_:return
+	var blocked:bool=_application_paused or not _application_focused
+	if blocked==_paused:return
+	_paused=blocked
+	if not _ready_complete:return
+	if blocked:
 		_clear_pending_hand()
 		_phone_focus_pending=false
 		if seat==0: vehicle.reset_controls()
 		if phone!=null: phone.set_focus(false)
-		_update_input()
-	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
-		_paused=false
-		_update_input()
+	_update_input()
 
 func _rpc_allowed(id: int,kind: String,interval: int) -> bool:
 	var key := str(id)+":"+kind

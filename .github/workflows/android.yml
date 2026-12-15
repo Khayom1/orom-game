@@ -109,6 +109,7 @@ jobs:
           python tools/rural_assets.py --check
           python tools/rural_vehicle_assets.py --check
           python tools/rural_fauna_assets.py --check
+          python tools/fauna_quality_audio.py --check
           python tools/cabin_quality_assets.py --check
       - name: Preserve validated assets before platform tests
         if: steps.assets.outputs.cache-hit != 'true'
@@ -215,6 +216,7 @@ jobs:
           run_gate res://qa/phone_audio_test.gd OROM_PHONE_AUDIO_OK build/phone-audio.log 120
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
+          run_fixed_gate res://qa/phone_lifecycle_test.gd OROM_PHONE_LIFECYCLE_OK build/phone-lifecycle-native.log 120
           run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
           run_fixed_gate res://qa/phone_idle_test.gd OROM_PHONE_IDLE_OK build/phone-idle.log 150
           run_gate res://qa/companion_test.gd OROM_COMPANION_OK build/companion.log
@@ -234,12 +236,23 @@ jobs:
           timeout 100 godot --headless --fixed-fps 60 --path . --script res://qa/rural_walk_test.gd 2>&1 | tee build/rural-walk.log
           grep -F OROM_RURAL_WALK_OK build/rural-walk.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/rural-walk.log; then exit 1; fi
+          run_fixed_gate res://qa/terrain_quality_walk_test.gd OROM_TERRAIN_QUALITY_WALK_OK build/terrain-quality-walk.log 180
           run_gate res://qa/world_stream_seam_test.gd OROM_WORLD_STREAM_SEAM_OK build/world-stream-seam.log 120
           run_gate res://qa/rural_decor_test.gd OROM_RURAL_DECOR_OK build/rural-decor.log 180
           run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
           run_gate res://qa/rural_banks_test.gd OROM_RURAL_BANKS_OK build/rural-banks.log 120
           run_gate res://qa/rural_fauna_test.gd OROM_RURAL_FAUNA_OK build/rural-fauna.log 120
           run_gate res://qa/rural_fauna_world_test.gd OROM_RURAL_FAUNA_WORLD_OK build/rural-fauna-world.log 120
+          run_fixed_gate res://qa/fauna_quality_motion_test.gd OROM_FAUNA_QUALITY_MOTION_OK build/fauna-quality-motion.log 90
+          run_fixed_gate res://qa/fauna_quality_recovery_test.gd OROM_FAUNA_QUALITY_RECOVERY_OK build/fauna-quality-recovery.log 90
+          run_fixed_gate res://qa/fauna_quality_behavior_test.gd OROM_FAUNA_QUALITY_BEHAVIOR_OK build/fauna-quality-behavior.log 90
+          run_fixed_gate res://qa/fauna_quality_lifecycle_test.gd OROM_FAUNA_QUALITY_LIFECYCLE_OK build/fauna-quality-lifecycle.log 90
+          timeout 90 godot --headless --fixed-fps 24 --path . --script res://qa/fauna_quality_flee_test.gd 2>&1 | tee build/fauna-quality-flee.log
+          grep -F OROM_FAUNA_QUALITY_FLEE_OK build/fauna-quality-flee.log
+          timeout 90 godot --headless --fixed-fps 15 --path . --script res://qa/fauna_quality_turn_test.gd 2>&1 | tee build/fauna-quality-turn.log
+          grep -F OROM_FAUNA_QUALITY_TURN_OK build/fauna-quality-turn.log
+          run_gate res://qa/fauna_quality_audio_test.gd OROM_FAUNA_QUALITY_AUDIO_OK build/fauna-quality-audio.log 120
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:|ObjectDB instances leaked|resources still in use' build/fauna-quality-flee.log build/fauna-quality-turn.log; then exit 1; fi
           run_gate res://qa/rural_life_test.gd OROM_RURAL_LIFE_OK build/rural-life.log 180
           timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_pickup_test.gd 2>&1 | tee build/rural-pickup.log
           grep -F OROM_RURAL_PICKUP_OK build/rural-pickup.log
@@ -415,6 +428,25 @@ jobs:
           grep -F OROM_PRODUCT_HERD_CAPTURE_OK build/product-herd-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-herd-render.log; then exit 1; fi
           python tools/check_capture.py build/gameplay-herd.png
+      - name: Actual phone capture cancellation and complete pasture movie
+        shell: bash
+        run: |
+          set -euo pipefail
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*json' | head -n1)
+          test -n "$icd"
+          export VK_ICD_FILENAMES="$icd"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --audio-driver Dummy --rendering-method mobile --rendering-driver vulkan --resolution 1280x720 --script res://qa/phone_lifecycle_capture.gd 2>&1 | tee build/phone-lifecycle-render.log
+          grep -F OROM_PHONE_LIFECYCLE_RENDER_OK build/phone-lifecycle-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/phone-lifecycle-render.log; then exit 1; fi
+          # All six original animal segments; 15 FPS is MovieMaker encoding,
+          # never a measured device or software-render throughput claim.
+          timeout 360 xvfb-run -a -s '-screen 0 1280x720x24' python tools/fauna_quality_render.py capture --existing-display --run combined 2>&1 | tee build/fauna-quality-capture.log
+          grep -F OROM_FAUNA_QUALITY_CAPTURE_OK build/fauna-quality-capture.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/fauna-quality-capture.log; then exit 1; fi
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' python tools/fauna_quality_render.py profile --existing-display --run combined 2>&1 | tee build/fauna-quality-profile.log
+          grep -F OROM_FAUNA_QUALITY_PROFILE_OK build/fauna-quality-profile.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/fauna-quality-profile.log; then exit 1; fi
       - name: Restore development signing identity
         id: debug-key
         uses: actions/cache/restore@v4
@@ -460,7 +492,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           python tools/check_android_permissions.py build/permissions.txt --lan --microphone --report build/permission-check.json
           python tools/check_apk.py build/orom-debug.apk --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
-          python tools/asset_bundle_checks.py build/orom-debug.apk --report build/quality-assets-apk.json
+          python tools/asset_bundle_checks.py build/orom-debug.apk --fauna --report build/quality-assets-apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
           git rev-parse HEAD > build/SOURCE_COMMIT
       - name: APK and provenance
@@ -507,6 +539,8 @@ jobs:
             assets/rural_vehicle/audio/manifest.json
             assets/vehicles/instruments/manifest.json
             assets/vehicles/instruments/LICENSE.txt
+            assets/audio/fauna/manifest.json
+            assets/audio/fauna/LICENSE.txt
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -531,6 +565,11 @@ jobs:
             build/phone-audio-*.wav
             build/audio-context-*.wav
             build/audio-focus-*.wav
+            build/vehicle-audio-focus-*.wav
+            build/phone-lifecycle-*.jpg
+            build/phone-lifecycle-*.avi
+            build/fauna-quality-audio
+            build/fauna-quality-after-all-combined.avi
           if-no-files-found: warn
           retention-days: 7
       - name: Prepared source assets for visual review
@@ -596,7 +635,7 @@ jobs:
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify build/orom-emulator-x86_64.apk
           python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-android-test --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
-          python tools/asset_bundle_checks.py build/orom-emulator-x86_64.apk --report build/emulator-quality-assets-apk.json
+          python tools/asset_bundle_checks.py build/orom-emulator-x86_64.apk --fauna --report build/emulator-quality-assets-apk.json
           mkdir -p build/touch-classes build/touch-dex
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
           "$ANDROID_HOME/build-tools/35.0.1/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
