@@ -35,7 +35,7 @@ func hand_transform() -> Transform3D:
 	return Transform3D(basis,player.global_position+Vector3.UP*1.18+basis*Vector3(0.22,0,-0.45))
 
 func _line_clear(from:Vector3,to:Vector3,candidate:Node3D=null) -> bool:
-	var query:=PhysicsRayQueryParameters3D.create(from,to,1|4)
+	var query:=PhysicsRayQueryParameters3D.create(from,to,1|4|16)
 	query.exclude=[player.get_rid()]
 	var hit:=player.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty(): return true
@@ -80,6 +80,21 @@ func refresh_context() -> void:
 		_publish("",&"")
 		return
 	var best:=-1.0
+	for node: Node3D in get_tree().get_nodes_in_group("orom_mechanism"):
+		if not node.is_visible_in_tree() or not player.is_on_floor(): continue
+		var handle: Vector3 = node.interaction_point()
+		var reach := player.global_position + Vector3.UP*1.12
+		var distance := reach.distance_to(handle)
+		if distance > 2.18: continue
+		var proposed: StringName = node.action_for(player)
+		if proposed.is_empty(): continue
+		var eye: Vector3 = player.camera.global_position
+		var alignment := (handle-eye).normalized().dot(-player.camera.global_basis.z)
+		if alignment < 0.63 or not _line_clear(eye,handle,node) or not _line_clear(reach,handle,node): continue
+		var score := 3.6 * alignment - distance * 0.31
+		if score > best:
+			best = score
+			target = node
 	for group in ["orom_stone","orom_seat","orom_human","orom_bird"]:
 		for node in get_tree().get_nodes_in_group(group):
 			if not node is Node3D or not node.is_visible_in_tree(): continue
@@ -93,7 +108,9 @@ func refresh_context() -> void:
 				best=score
 				target=node
 	if target!=null:
-		if target.is_in_group("orom_human"):
+		if target.is_in_group("orom_mechanism"):
+			_publish("",target.action_for(player))
+		elif target.is_in_group("orom_human"):
 			controls.context_icon="talk"
 			_publish("Суҳбат",&"talk")
 		elif target.is_in_group("orom_bird"): _publish("Мушоҳида",&"observe")
@@ -126,6 +143,12 @@ func execute(kind:StringName) -> bool:
 		_start_action(&"place")
 		return true
 	if kind!=action or action.is_empty(): return false
+	if target != null and target.is_in_group("orom_mechanism"):
+		var mechanism := target
+		if not mechanism.use(player,kind): return false
+		performed.emit(kind,mechanism)
+		refresh_context()
+		return true
 	match kind:
 		&"pickup":
 			if not target is RigidBody3D or not target.is_in_group("orom_stone"): return false
@@ -201,7 +224,7 @@ func _safe_release(desired:Transform3D) -> Transform3D:
 	query.shape=sphere
 	query.transform=Transform3D(Basis.IDENTITY,start)
 	query.motion=motion
-	query.collision_mask=1|4|8
+	query.collision_mask=1|4|8|16
 	query.exclude=[player.get_rid(),held.get_rid()]
 	var fractions:=player.get_world_3d().direct_space_state.cast_motion(query)
 	if fractions.size()==2 and fractions[0]<1.0:

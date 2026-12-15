@@ -273,6 +273,11 @@ func _draw_icon(action: StringName, c: Vector2, s: float, color: Color) -> void:
 				var sign_y := -1 if context_action == &"stand" else 1
 				var tip := c + Vector2(4,-8)*s
 				_path(tip,s,color,[Vector2(-6,-2*sign_y),Vector2(0,4*sign_y),Vector2(6,-2*sign_y)])
+			elif context_action in [&"door_open", &"door_close"]:
+				_path(c,s,color,[Vector2(-13,15),Vector2(-13,-15),Vector2(10,-15),Vector2(10,15)])
+				draw_rect(Rect2(c+Vector2(-10,-12)*s,Vector2(10,26)*s),color,false,w)
+				var sign_x := 1 if context_action == &"door_open" else -1
+				_path(c+Vector2(11,0)*s,s,color,[Vector2(-4*sign_x,-6),Vector2(2*sign_x,0),Vector2(-4*sign_x,6)])
 			elif context_action == &"water":
 				_path(c,s,color,[Vector2(-10,4),Vector2(0,-15),Vector2(10,4)])
 				draw_arc(c+Vector2(0,4)*s,10*s,0,PI,24,color,w,true)

@@ -17,6 +17,7 @@ var pitch := -0.13
 var sensitivity := 1.0
 var invert_y := false
 var first_person := false
+var indoors := false
 var sitting := false
 var seated_facing := 0.0
 var swimming := false
@@ -37,7 +38,7 @@ var _standing_height := 1.74
 func _ready() -> void:
 	name = "Player"
 	collision_layer = 2
-	collision_mask = 1 | 4
+	collision_mask = 1 | 4 | 16
 	floor_snap_length = 0.4
 	floor_max_angle = deg_to_rad(48.0)
 	floor_stop_on_slope = true
@@ -55,7 +56,7 @@ func _ready() -> void:
 	spring_arm = SpringArm3D.new()
 	spring_arm.spring_length = 3.5
 	spring_arm.margin = 0.16
-	spring_arm.collision_mask = 1 | 4
+	spring_arm.collision_mask = 1 | 4 | 16
 	var camera_shape := SphereShape3D.new()
 	camera_shape.radius = 0.18
 	spring_arm.shape = camera_shape
@@ -165,7 +166,7 @@ func _update_camera(delta: float) -> void:
 	var head_position:=Basis(Vector3.UP,seated_facing)*Vector3(0,1.23,0.46) if sitting else Vector3(0,1.55,0)
 	if swimming: head_position.y=1.32
 	pivot.position=pivot.position.lerp(head_position,smooth)
-	var desired_length := 0.0 if first_person else 3.5
+	var desired_length := 0.0 if first_person else (1.84 if indoors else 3.5)
 	spring_arm.spring_length = lerpf(spring_arm.spring_length, desired_length, 1.0 - exp(-delta * 9.0))
 	if first_person and spring_arm.spring_length < 0.015:
 		spring_arm.spring_length = 0.0

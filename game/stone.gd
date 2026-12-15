@@ -16,7 +16,7 @@ func _ready() -> void:
 	add_to_group("orom_stone")
 	mass = 0.14
 	collision_layer = 8
-	collision_mask = 1 | 4 | 8
+	collision_mask = 1 | 4 | 8 | 16
 	continuous_cd = true
 	contact_monitor = true
 	max_contacts_reported = 3
@@ -60,7 +60,7 @@ func release(at: Transform3D, impulse_velocity: Vector3) -> void:
 	freeze = false
 	sleeping = false
 	collision_layer = 8
-	collision_mask = 1 | 4 | 8
+	collision_mask = 1 | 4 | 8 | 16
 	linear_velocity = impulse_velocity
 	angular_velocity = Vector3(3.1,1.4,6.8) if impulse_velocity.length() > 3.0 else Vector3(0.2,0.1,0.3)
 	previous_height = global_position.y

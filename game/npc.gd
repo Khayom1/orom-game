@@ -44,7 +44,7 @@ func _ready() -> void:
 	set_meta("display_name", display_name)
 	set_meta("interaction_label", "Суҳбат")
 	collision_layer = 4
-	collision_mask = 1 | 2 | 4
+	collision_mask = 1 | 2 | 4 | 16
 	floor_snap_length = 0.45
 	floor_max_angle = deg_to_rad(45.0)
 	floor_stop_on_slope = true
@@ -162,6 +162,8 @@ func _physics_process(delta: float) -> void:
 			if final_seat_step:
 				final_seat_distance = difference.length()
 			break
+	if not route.is_empty() and ecosystem.lodges != null:
+		ecosystem.lodges.passage(global_position,route[0])
 	if state == "attend":
 		direction = Vector3.ZERO
 		if player_ref != null:
@@ -234,7 +236,7 @@ func _perceive(player_ref: Node3D) -> void:
 	var forward := Vector3(-sin(facing), 0.0, -cos(facing))
 	if perceived_distance > 2.3 and forward.dot(offset.normalized()) < -0.15:
 		return
-	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.4, player_ref.global_position + Vector3.UP * 1.25, 1)
+	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.4, player_ref.global_position + Vector3.UP * 1.25, 1 | 16)
 	query.exclude = [get_rid()]
 	sees_player = get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 

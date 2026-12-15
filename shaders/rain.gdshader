@@ -22,6 +22,10 @@ void vertex() {
     opacity = smoothstep(0.48, 2.1, distance(pos, CAMERA_POSITION_WORLD)) *
         (1.0 - smoothstep(8.0, 11.0, distance(pos.xz, anchor.xz))) *
         smoothstep(-0.06, 0.14, pos.y);
+    float cabin_x = abs(mod(pos.x, 10.0) - 5.0);
+    if (abs(pos.x + 5.0) < 15.0 && cabin_x < 4.45 && pos.z > 15.78 && pos.z < 24.99 && pos.y < 5.1) {
+        opacity = 0.0;
+    }
     VERTEX = pos - anchor;
 }
 

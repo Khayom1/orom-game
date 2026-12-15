@@ -9,6 +9,10 @@ var listener: Node3D
 var enabled:=true
 var _rng:=RandomNumberGenerator.new()
 var footsteps:=0
+var layer_players := {}
+var streams := {}
+var indoor := false
+var weather := {"daylight":1.0, "wind":0.22, "rain":0.0, "fog":0.0}
 
 func setup(body:Node3D,play_audio:bool=true) -> void:
 	listener=body
@@ -42,6 +46,14 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 	music.volume_db=-15
 	add_child(music)
 	if enabled and music.stream!=null: music.play()
+	for layer in ["leaves","rain","night","room"]:
+		var output := AudioStreamPlayer.new()
+		output.bus = "Nature"
+		output.stream = load("res://assets/audio/foley/%s.ogg" % layer)
+		output.stream.loop = true
+		output.volume_db = -70.0
+		add_child(output)
+		layer_players[layer] = output
 	for i in range(12):
 		var voice:=AudioStreamPlayer3D.new()
 		voice.bus="Effects"
@@ -61,9 +73,10 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5) -> void:
 	var name:="ripple.ogg"
 	var bus:="Effects"
 	match kind:
-		&"ground",&"gravel",&"wood",&"sand":
-			footsteps=(footsteps+1)%3
-			name="step_%d.ogg"%footsteps
+		&"ground", &"gravel", &"wood", &"sand":
+			footsteps=(footsteps+_rng.randi_range(1,2))%3
+			name="step_%d.ogg"%footsteps if kind==&"ground" else "foley/%s_%d.ogg"%[kind,footsteps]
+		&"slide", &"latch": name="foley/%s.ogg"%kind
 		&"water": name="step_water.ogg"
 		&"bird":
 			name=(["bird_recorded.ogg","bird_recorded_1.ogg","bird_recorded_2.ogg"][_rng.randi_range(0,2)] if ResourceLoader.exists("res://assets/audio/bird_recorded.ogg") else "bird.ogg")
@@ -76,7 +89,8 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5) -> void:
 	voice.stop()
 	voice.global_position=at
 	voice.bus=bus
-	voice.stream=load(path)
+	if not streams.has(path): streams[path] = load(path)
+	voice.stream=streams[path]
 	voice.volume_db=lerpf(-25,-11,clampf(intensity,0.0,1.0))
 	voice.pitch_scale=_rng.randf_range(0.94,1.06)
 	voice.play()
@@ -93,10 +107,29 @@ func voice(path:String,at:Vector3) -> void:
 	output.volume_db=-6
 	output.play()
 
+func update_environment(conditions: Dictionary, sheltered: bool) -> void:
+	weather = conditions
+	indoor = sheltered
+
+func _mix(output: AudioStreamPlayer, target: float, delta: float) -> void:
+	if target > -58.0 and not output.playing:
+		output.play()
+	output.volume_db = lerpf(output.volume_db, target, 1.0-exp(-2.6*delta))
+	if target <= -58.0 and output.volume_db < -56.0 and output.playing:
+		output.stop()
+
 func _process(delta:float) -> void:
+	if not enabled: return
 	if nature!=null and listener!=null:
 		var target:=lerpf(-6.0,-17.0,clampf((listener.global_position.z-1.0)/22.0,0.0,1.0))
-		nature.volume_db=lerpf(nature.volume_db,target,minf(delta*1.2,1.0))
+		var attenuation: float = (13.0 if indoor else 0.0) + weather.fog * 4.0
+		_mix(nature,target-attenuation,delta)
+		_mix(wind,-28.0 + 20.0*weather.wind - attenuation,delta)
+		_mix(layer_players.leaves,-36.0 + weather.wind*20.0 - attenuation,delta)
+		_mix(layer_players.rain,-70.0 if weather.rain<0.004 else -9.0+linear_to_db(weather.rain)-attenuation*0.6,delta)
+		var crickets: float = (1.0-weather.daylight)*(1.0-weather.rain)
+		_mix(layer_players.night,-70.0 if crickets<0.02 else -17.0+linear_to_db(crickets)-attenuation,delta)
+		_mix(layer_players.room,-17.5 if indoor else -70.0,delta)
 
 func _notification(what:int) -> void:
 	if nature==null: return
@@ -105,8 +138,10 @@ func _notification(what:int) -> void:
 		music.stream_paused=true
 		wind.stream_paused=true
 		for output in players: output.stream_paused=true
+		for layer in layer_players.values(): layer.stream_paused=true
 	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
 		nature.stream_paused=false
 		music.stream_paused=false
 		wind.stream_paused=false
 		for output in players: output.stream_paused=false
+		for layer in layer_players.values(): layer.stream_paused=false

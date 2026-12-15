@@ -181,6 +181,8 @@ func play_action(action: String) -> void:
 	action_progress = 0.0
 	_event_sent = false
 	match action:
+		"door":
+			_action_duration = 0.73
 		"pickup":
 			_action_duration = 0.85
 		"throw":
@@ -317,7 +319,9 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	if chest >= 0:
 		var breath: float = sin(animation_clock * (1.6 + exertion * 1.6)) * (0.0025 + exertion * 0.004)
 		rig.set_bone_pose_scale(chest, Vector3(1.0, 1.0 + breath, 1.0 + breath))
-	if action_name in ["pickup", "place", "touch"]:
+	if action_name == "door" and _has_interaction_target:
+		_reach_right_hand(rig, bones, _interaction_target, sin(PI*action_progress))
+	elif action_name in ["pickup", "place", "touch"]:
 		var reach: float = sin(action_progress * PI)
 		var spine: int = int(bones.get("Spine", -1))
 		if spine >= 0 and not sitting:

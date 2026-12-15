@@ -9,6 +9,7 @@ const Dialogue = preload("res://game/dialogue.gd")
 const CELL := 1.5
 const REGION := Rect2i(-18, -5, 37, 29)
 var player: Node3D
+var lodges: Node3D
 var terrain_height: Callable
 var humans: Array[CharacterBody3D] = []
 var birds: Array[Node3D] = []
@@ -250,7 +251,7 @@ func can_interact(target: Node3D, observer: Node3D) -> bool:
 	if target.global_position.distance_to(observer.global_position) > max_distance:
 		return false
 	var target_height := 1.3 if target.is_in_group("orom_human") else 0.12
-	var query := PhysicsRayQueryParameters3D.create(observer.global_position + Vector3.UP * 1.3, target.global_position + Vector3.UP * target_height, 1)
+	var query := PhysicsRayQueryParameters3D.create(observer.global_position + Vector3.UP * 1.3, target.global_position + Vector3.UP * target_height, 1 | 16)
 	if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 		return false
 	return target.state != "flee" if target.is_in_group("orom_human") else true
@@ -314,7 +315,7 @@ func notify_event(at: Vector3, loudness: float, kind: StringName) -> void:
 		if distance >= radius:
 			continue
 		var perceived := strength * pow(1.0 - distance / radius, 1.2)
-		var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, npc.global_position + Vector3.UP * 1.3, 1)
+		var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, npc.global_position + Vector3.UP * 1.3, 1 | 16)
 		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			perceived *= 0.45
 		npc.call("hear_event", at, perceived, normalized_kind, clock_seconds)

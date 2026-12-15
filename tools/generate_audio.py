@@ -20,7 +20,7 @@ def band_noise(n, low, high):
     return result / max(np.std(result), 1e-8)
 
 def ogg(name, samples):
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / name).parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
         wav = Path(temp) / 'audio.wav'
         wavfile.write(wav, RATE, (np.clip(samples, -1, 1) * 32767).astype(np.int16))
@@ -77,6 +77,8 @@ def main():
         music[start:start+length,0] += sample*(.8 if i%2 else 1)
         music[start:start+length,1] += sample*(1 if i%2 else .8)
     ogg('reflections.ogg',music)
+    from field_audio import bake
+    bake(ogg, RATE, band_noise)
     print('Original audio generated:', stereo.shape, 'peak', float(np.max(np.abs(stereo))))
 
 if __name__ == '__main__':

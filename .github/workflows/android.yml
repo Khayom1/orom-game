@@ -68,6 +68,7 @@ jobs:
             assets/audio/stone.ogg
             assets/audio/bird.ogg
             assets/audio/reflections.ogg
+            assets/audio/foley
             assets/characters/*.glb
             assets/characters/textures
             assets/characters/manifest.json
@@ -75,7 +76,7 @@ jobs:
             assets/wildlife/source_manifest.json
           # Authoritative input JSON and license files remain from this checkout.
           # A cache restore cannot replace those tracked sources with older text.
-          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
+          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
       - name: Prepare licensed offline assets
         if: steps.assets.outputs.cache-hit != 'true'
         run: |
@@ -112,6 +113,7 @@ jobs:
             assets/audio/stone.ogg
             assets/audio/bird.ogg
             assets/audio/reflections.ogg
+            assets/audio/foley
             assets/characters/*.glb
             assets/characters/textures
             assets/characters/manifest.json
@@ -141,6 +143,7 @@ jobs:
           run_gate res://tests/character_runtime.gd OROM_CHARACTER_OK build/character-runtime.log
           run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
+          run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi

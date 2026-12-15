@@ -1,5 +1,6 @@
 extends Node3D
 
+const Lodges = preload("res://game/lodges.gd")
 const Shore = preload("res://game/shore.gd")
 const Climate = preload("res://game/climate.gd")
 const Atmosphere = preload("res://game/atmosphere.gd")
@@ -29,6 +30,7 @@ var terrain_material: ShaderMaterial
 var climate := Climate.new()
 var atmosphere: Atmosphere
 var beach: BeachDetail
+var lodges: Lodges
 var foot := -1.0
 var sky_material: ShaderMaterial
 var rock_scene: PackedScene
@@ -96,6 +98,9 @@ func _ready() -> void:
 	soundscape=Soundscape.new()
 	add_child(soundscape)
 	soundscape.setup(player,not smoke_test and not inspection)
+	lodges = Lodges.new()
+	add_child(lodges)
+	lodges.door_sound.connect(func(p: Vector3, opening: bool): soundscape.event(&"slide" if opening else &"latch",p,0.78))
 	player.stepped.connect(_step)
 	stones=Node3D.new()
 	add_child(stones)
@@ -107,6 +112,7 @@ func _ready() -> void:
 	life=LivingWorld.new()
 	life.save_enabled=not smoke_test and not android_test and not inspection
 	add_child(life)
+	life.lodges = lodges
 	life.setup(player,_shore_height)
 	interaction.actor_available=life.action_available
 	life.time_scale = 0.0
@@ -403,7 +409,11 @@ func _update_climate(foreground: float) -> void:
 	life.rain = state.rain
 	life.fog = state.fog
 	life.storm_approaching = state.rain_in > 0.0 and state.rain_in < 1.25
-	atmosphere.apply(state, camera.global_position, foreground, false)
+	var inside := lodges.under_roof(player.global_position)
+	atmosphere.apply(state, camera.global_position, foreground, inside)
+	lodges.light_scene(state, camera.global_position)
+	soundscape.update_environment(state,inside)
+	player.indoors = lodges.cabin_index(player.global_position) >= 0
 	beach.advance(foreground,state.rain)
 	terrain_material.set_shader_parameter("breeze", state.wind + 0.3)
 	terrain_material.set_shader_parameter("clock_seconds", clock_seconds)
@@ -519,6 +529,7 @@ func _apply_settings() -> void:
 	if nature!=null: nature.set_quality(q)
 	beach.set_quality(q)
 	atmosphere.quality=q
+	lodges.quality=q
 	if q==2 and photo_high==null and ResourceLoader.exists(VISUAL+"panorama_8k.jpg"):
 		photo_high=load(VISUAL+"panorama_8k.jpg")
 	var selected:Texture2D=photo_high if q==2 and photo_high!=null else photo
