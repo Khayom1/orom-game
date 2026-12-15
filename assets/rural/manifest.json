@@ -84,8 +84,8 @@
     },
     {
       "file": "shaders/water.gdshader",
-      "bytes": 5936,
-      "sha256": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
+      "bytes": 6144,
+      "sha256": "fc22529264a94354525745341d6950607af6c18427114182aafd83172fb46fb3"
     },
     {
       "file": "shaders/shore.gdshaderinc",
