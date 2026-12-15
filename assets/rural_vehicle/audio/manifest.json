@@ -1,0 +1,56 @@
+{
+  "creator": "OROM project",
+  "license": "CC0-1.0",
+  "samples": [
+    {
+      "file": "engine.ogg",
+      "bytes": 19823,
+      "sha256": "3b3361794710e8495aa84cc1956059c75403bb514beb7a15c480219065ac9d6d",
+      "duration_seconds": 3.0,
+      "loop": true,
+      "source": "tools/rural_pickup_audio.py",
+      "license": "CC0-1.0",
+      "method": "Original deterministic synthesis, not a recording of a real diesel engine."
+    },
+    {
+      "file": "tyres.ogg",
+      "bytes": 20155,
+      "sha256": "a68f63f3e44a50d2b3b5390847a38e6588855e2c0a87601cbc248892bd0341ac",
+      "duration_seconds": 3.0,
+      "loop": true,
+      "source": "tools/rural_pickup_audio.py",
+      "license": "CC0-1.0",
+      "method": "Original deterministic synthesis, not a recording of a real diesel engine."
+    },
+    {
+      "file": "latch.ogg",
+      "bytes": 5806,
+      "sha256": "121f55f98ca38e321f759141bafa8abbbb17aa36ea44b21c3d4aac921af97883",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "source": "tools/rural_pickup_audio.py",
+      "license": "CC0-1.0",
+      "method": "Original deterministic synthesis, not a recording of a real diesel engine."
+    },
+    {
+      "file": "open.ogg",
+      "bytes": 5934,
+      "sha256": "1abbc5925561ab018cc8c647b7f1ef79e9d39469127ca75c8effd47ee3913de5",
+      "duration_seconds": 0.5799583333333334,
+      "loop": false,
+      "source": "tools/rural_pickup_audio.py",
+      "license": "CC0-1.0",
+      "method": "Original deterministic synthesis, not a recording of a real diesel engine."
+    },
+    {
+      "file": "horn.ogg",
+      "bytes": 4242,
+      "sha256": "8550b0cc9df33ff41d01f6386f5df3280834d5f6eab4365401a1b6667a5e3f84",
+      "duration_seconds": 0.4,
+      "loop": false,
+      "source": "tools/rural_pickup_audio.py",
+      "license": "CC0-1.0",
+      "method": "Original deterministic synthesis, not a recording of a real diesel engine."
+    }
+  ]
+}

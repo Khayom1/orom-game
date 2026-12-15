@@ -1,0 +1,19 @@
+OROM original phone assets
+
+The original handset geometry (game/phone_model.gd), app icon drawings,
+wallpaper, and original synthesized compositions in assets/phone/music were
+authored specifically for OROM. They include no third-party recordings,
+photographs, brand logos, application screenshots, or sampled melodies.
+
+To the extent copyright applies to these original generated assets, they are
+dedicated to the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The handset is an unbranded approximation inspired by the owner's blue phone.
+It is not an official Samsung model, an Android operating system, a One UI
+implementation, or an implementation of Google Play/Maps services. App-store
+entries install only the corresponding local OROM in-game application.
+
+Music is original procedural instrumental synthesis with plucked strings and
+a six-eighth-note frame-drum rhythm. It is not recorded human performance or
+an authenticated performance of a traditional Tajik composition.

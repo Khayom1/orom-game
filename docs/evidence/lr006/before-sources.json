@@ -1,0 +1,8 @@
+{
+  "game/npc.gd": "5701ce9b8e1e2d063a1bdbdba6d2b4b6851d34cda41b73fda21f01f3b72c3dac",
+  "game/rural_driver.gd": "ee2140adeb9df3b46c08a08f7758375d97cd7fb517ff5814046e824ffa638148",
+  "game/rural_life.gd": "bd5174a12fe0285f33982e56e0638138575ec60ce6312ea6cda78113f5ed843c",
+  "game/village_residents.gd": "b018708ca763fbb33f09ba0180e9a4e6a7e3cf42f6f83b47e5194ff60f1c3e14",
+  "game/rural_residents.gd": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb",
+  "qa/rural_delivery_test.gd": "64b4d1a4d7db62fc983b91f39dab3b20609860b0dfb6785f834607c7ce05b024"
+}

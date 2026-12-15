@@ -1,0 +1,79 @@
+{
+  "creator": "OROM project",
+  "asset_license": "CC0-1.0",
+  "originality": "Original unbranded utility pickup and synthetic audio. No third-party model, recording, manufacturer badge, or API output.",
+  "source_tools": {
+    "geometry": "Blender 4.3.2 glTF exporter",
+    "audio": "Python 3 deterministic synthesis + FFmpeg libvorbis"
+  },
+  "regenerate": [
+    "blender --background --python tools/build_rural_pickup.py",
+    "python3 tools/rural_pickup_audio.py",
+    "python3 tools/rural_vehicle_assets.py --write-manifest"
+  ],
+  "assets": [
+    {
+      "path": "assets/rural_vehicle/rural_pickup.glb",
+      "bytes": 917304,
+      "sha256": "5f7f81a987ae44ee329faecfc7d664673cf58e129c4c1d1b89094bbb75ab0fae"
+    },
+    {
+      "path": "assets/rural_vehicle/audio/engine.ogg",
+      "bytes": 19823,
+      "sha256": "3b3361794710e8495aa84cc1956059c75403bb514beb7a15c480219065ac9d6d"
+    },
+    {
+      "path": "assets/rural_vehicle/audio/tyres.ogg",
+      "bytes": 20155,
+      "sha256": "a68f63f3e44a50d2b3b5390847a38e6588855e2c0a87601cbc248892bd0341ac"
+    },
+    {
+      "path": "assets/rural_vehicle/audio/latch.ogg",
+      "bytes": 5806,
+      "sha256": "121f55f98ca38e321f759141bafa8abbbb17aa36ea44b21c3d4aac921af97883"
+    },
+    {
+      "path": "assets/rural_vehicle/audio/open.ogg",
+      "bytes": 5934,
+      "sha256": "1abbc5925561ab018cc8c647b7f1ef79e9d39469127ca75c8effd47ee3913de5"
+    },
+    {
+      "path": "assets/rural_vehicle/audio/horn.ogg",
+      "bytes": 4242,
+      "sha256": "8550b0cc9df33ff41d01f6386f5df3280834d5f6eab4365401a1b6667a5e3f84"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/build_rural_pickup.py",
+      "bytes": 19146,
+      "sha256": "edb9e3e6f312042854a7b9cc02182a164ece53dea095cbdd41b6976b37ee57b9"
+    },
+    {
+      "path": "tools/rural_meshlib.py",
+      "bytes": 6603,
+      "sha256": "6ea584a7593a4c3ef313ba68418df298b894f7d6a1949c2fb44d5883da6ec44a"
+    },
+    {
+      "path": "tools/rural_pickup_audio.py",
+      "bytes": 2758,
+      "sha256": "4c56ca627c71228c2c40aea41743405c9eb04cc0fca15ceff6cf85f61368b43e"
+    },
+    {
+      "path": "tools/rural_vehicle_assets.py",
+      "bytes": 3415,
+      "sha256": "999ddf3caccfbeeeb0ef15904041daa6e8373261e775c03a5c3547026a7c292d"
+    },
+    {
+      "path": "assets/rural_vehicle/LICENSE.txt",
+      "bytes": 800,
+      "sha256": "4540a02b0097794ad01afcab426c1a1530e6f8f0c12ec4ee650ff9d56cd1974f"
+    },
+    {
+      "path": "game/rural_carry_visual.gd",
+      "bytes": 4243,
+      "sha256": "40d7d1be229007bac4bcee2443ef1f3039eb3fb6c08fdb54096e98c3d64588e6"
+    }
+  ],
+  "limits": "A source hash verifies the authored recipe; this does not assert cross-version bit-identical Blender or Vorbis encoding. Rebuilt binaries must be inspected, tested and re-pinned."
+}

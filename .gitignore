@@ -3,9 +3,27 @@
 assets/visual/*
 !assets/visual/.gitkeep
 assets/audio/*.ogg
+!assets/audio/water_recorded.ogg
+!assets/audio/wind_recorded.ogg
+!assets/audio/bird_recorded*.ogg
 *.import
 *.uid
 __pycache__/
 build/
 *.apk
 *.keystore
+assets/characters/*.glb
+assets/characters/textures/
+assets/characters/character_manifest.json
+assets/wildlife/*.glb
+assets/wildlife/*.png
+assets/fonts/*.ttf
+assets/audio/foley/
+
+# CI development signing identity is never source or an artifact.
+.ci-test-signing/
+# Generated in CI and embedded in the APK to bind it to its exact source.
+assets/build_info.json
+
+# Source-authored settlement meshes rebuilt and hashed by the pinned engine before export.
+/assets/rural/baked/

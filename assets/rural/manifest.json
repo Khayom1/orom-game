@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "license_file": "assets/rural/LICENSE.txt",
+  "source": "Original OROM authored metre-scale procedural geometry; generator code retains repository license",
+  "identity": "Fictional Tajik-inspired district, not a real surveyed village or photogrammetry",
+  "world_bounds_metres": [
+    -768,
+    -24,
+    1536,
+    2048
+  ],
+  "geometry_bake": "tools/bake_settlements.gd runs in pinned Godot4.6.3 before export; generated assets/rural/baked/manifest.json pins48 meshes and source hashes",
+  "materials_reuse": [
+    "assets/surfaces/sources.json",
+    "assets/visual/asset_manifest.json",
+    "assets/settlement/manifest.json"
+  ],
+  "files": [
+    {
+      "file": "game/rural_layout.gd",
+      "bytes": 12601,
+      "sha256": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513"
+    },
+    {
+      "file": "game/rural_world.gd",
+      "bytes": 24014,
+      "sha256": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86"
+    },
+    {
+      "file": "game/orchard_lod.gd",
+      "bytes": 6680,
+      "sha256": "ed7dc02863a1b0ed7cc469291de2121bb11c0f3ea47d6861c11e89439691b5b4"
+    },
+    {
+      "file": "game/rural_bridge.gd",
+      "bytes": 2013,
+      "sha256": "b7e18295d342ba635858352586bad0a673cba5296f24910c8abff74c77ef3e12"
+    },
+    {
+      "file": "game/rural_banks.gd",
+      "bytes": 13675,
+      "sha256": "27a80079810976dead18772bd6f922f663e95f4bca172c3ef3b4c5bee4e86908"
+    },
+    {
+      "file": "game/world_stream.gd",
+      "bytes": 37538,
+      "sha256": "d882bd3c2e158d16748e3170f02b32b1e341f319f011716b19cb225319ffdbc6"
+    },
+    {
+      "file": "game/settlement.gd",
+      "bytes": 28163,
+      "sha256": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d"
+    },
+    {
+      "file": "game/model.gd",
+      "bytes": 8026,
+      "sha256": "6e1f9fda918e070a8d2e5a662310bc82b5979238ae70bbe7b2c827e1cfa48dc2"
+    },
+    {
+      "file": "game/nature.gd",
+      "bytes": 19255,
+      "sha256": "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c"
+    },
+    {
+      "file": "shaders/rural_terrain.gdshader",
+      "bytes": 3925,
+      "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
+    },
+    {
+      "file": "shaders/rural_stream.gdshader",
+      "bytes": 1503,
+      "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+    },
+    {
+      "file": "shaders/rural_rushes.gdshader",
+      "bytes": 1419,
+      "sha256": "6620956fbfa1256fa428a1a96c23fcc193412f247bc9fef3ab6e5cbb3f98bdf4"
+    },
+    {
+      "file": "shaders/lake_motion.gdshaderinc",
+      "bytes": 396,
+      "sha256": "33283e92d1e1fda73ba7c94fae90e8635abaf097fc681a9ce0dfa6becbe354f6"
+    },
+    {
+      "file": "shaders/water.gdshader",
+      "bytes": 5936,
+      "sha256": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
+    },
+    {
+      "file": "shaders/shore.gdshaderinc",
+      "bytes": 866,
+      "sha256": "ef217fe8cd50c0b5b131d9a73992e7d73e1a802ac3639d78c161c7ac27a47151"
+    },
+    {
+      "file": "tools/bake_settlements.gd",
+      "bytes": 1710,
+      "sha256": "e48d8f3f822530a3d35fc97f1a092e6ff03751e001cc402ade71736fbf0c8b44"
+    },
+    {
+      "file": "assets/rural/plaster.tres",
+      "bytes": 405,
+      "sha256": "f5a78a72d37aba8a062e91701500af24a7345769be060df881eaea1b7f34981a"
+    },
+    {
+      "file": "assets/rural/plaster_normal.tres",
+      "bytes": 303,
+      "sha256": "a4e154876f7f3d02b8b0fa22bd8ebb0d3f8e1c5901516f974592c0ff5ba04bd7"
+    }
+  ]
+}
