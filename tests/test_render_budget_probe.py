@@ -117,6 +117,87 @@ class ImportDictionaries(unittest.TestCase):
             P.import_config(b'[remap]\nunreviewed={\n"path": "res://other"\n}\n')
 
 
+class KernelMemoryEvidence(unittest.TestCase):
+    def test_missing_peak_is_unknown_not_zero_and_actual_zero_is_preserved(self):
+        self.assertIsNone(P.sampled_peak([{"native": {}}], "VmRSS"))
+        self.assertEqual(P.sampled_peak([{"native": {}}, {"native": {"VmRSS": 0}}], "VmRSS"), 0)
+        self.assertEqual(P.sampled_peak([{"native": {"VmHWM": 12}}, {"native": {"VmHWM": 8}}], "VmHWM"), 12)
+
+    def test_failed_child_release_still_releases_display_and_authority(self):
+        with tempfile.TemporaryDirectory() as directory:
+            authority = Path(directory) / "authority"; authority.write_text("synthetic-cookie")
+            child, display = object(), object()
+            with mock.patch.object(P, "stop", side_effect=[OSError("synthetic failure"), {"reaped": True}]) as stop:
+                result = P.release_owned(child, display, authority)
+            self.assertEqual(stop.call_args_list, [mock.call(child), mock.call(display)])
+            self.assertFalse(result["child_cleanup"]["reaped"])
+            self.assertTrue(result["display_cleanup"]["reaped"])
+            self.assertTrue(result["authority_removed"])
+            self.assertFalse(authority.exists())
+
+    def test_failed_display_release_still_removes_authority(self):
+        with tempfile.TemporaryDirectory() as directory:
+            authority = Path(directory) / "authority"; authority.write_text("synthetic-cookie")
+            with mock.patch.object(P, "stop", side_effect=[{"reaped": True}, subprocess.TimeoutExpired("synthetic", 2)]):
+                result = P.release_owned(object(), object(), authority)
+            self.assertTrue(result["child_cleanup"]["reaped"])
+            self.assertFalse(result["display_cleanup"]["reaped"])
+            self.assertTrue(result["authority_removed"])
+
+    def test_authority_unlink_failure_is_explicit(self):
+        with mock.patch.object(P, "stop", return_value={"reaped": True}), mock.patch.object(Path, "unlink", side_effect=OSError("synthetic readonly")):
+            result = P.release_owned(None, None, Path("unopened-synthetic-authority"))
+        self.assertFalse(result["authority_removed"])
+        self.assertIn("synthetic readonly", result["authority_cleanup_error"])
+
+    def test_declared_counters_and_units_only(self):
+        raw = "Name:\tprivate-name\nVmRSS:\t1234 kB\nVmHWM: 1800 kB\nThreads:\t9\nUid: 1000\n"
+        self.assertEqual(P.memory_fields(raw, {"VmRSS": "kib", "VmHWM": "kib", "Threads": "count"}),
+                         {"VmRSS": 1234, "VmHWM": 1800, "Threads": 9})
+
+    def test_malformed_or_wrong_unit_counters_are_not_accepted(self):
+        for value in ("-1 kB", "1.5 kB", "NaN kB", "1024 MB", "1024", "1 kB extra"):
+            with self.subTest(value=value), self.assertRaises(P.Refusal):
+                P.memory_fields("VmRSS: " + value, {"VmRSS": "kib"})
+
+    def test_duplicate_counter_is_not_silently_overwritten(self):
+        with self.assertRaises(P.Refusal):
+            P.memory_fields("VmRSS: 1 kB\nVmRSS: 2 kB", {"VmRSS": "kib"})
+
+    def test_sample_uses_owned_pid_and_selected_guest_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / "123").mkdir()
+            (root / "meminfo").write_text("MemTotal: 10000 kB\nMemAvailable: 4000 kB\nShmem: 5000 kB\nCached: 6000 kB\n")
+            (root / "123/status").write_text("Name: private-name\nVmRSS: 900 kB\nVmHWM: 1000 kB\nThreads: 2\n")
+            row = P.memory_sample(123, 1.25, root)
+            self.assertEqual(row["native"], {"VmRSS": 900, "VmHWM": 1000, "Threads": 2})
+            self.assertEqual(row["guest"], {"MemTotal": 10000, "MemAvailable": 4000, "Shmem": 5000})
+            self.assertEqual(row["errors"], [])
+            self.assertNotIn("private-name", json.dumps(row))
+
+    def test_no_pid_before_launch_is_explicit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / "meminfo").write_text("MemAvailable: 2000 kB\n")
+            row = P.memory_sample(None, 0, root)
+            self.assertIsNone(row["native_pid"])
+            self.assertEqual(row["native"], {})
+            self.assertEqual(row["errors"], [])
+
+    def test_reaped_pid_is_missing_evidence_not_zero_memory_claim(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / "meminfo").write_text("MemAvailable: 2000 kB\n")
+            row = P.memory_sample(987, 3, root)
+            self.assertEqual(row["native"], {})
+            self.assertEqual(row["errors"][0]["scope"], "native")
+
+    def test_bad_kernel_counter_is_diagnosed_without_inventing_a_value(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / "meminfo").write_text("MemAvailable: -1 kB\n")
+            row = P.memory_sample(None, 0, root)
+            self.assertEqual(row["guest"], {})
+            self.assertEqual(row["errors"][0]["scope"], "guest")
+
+
 class Artifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

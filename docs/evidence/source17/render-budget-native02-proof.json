@@ -1,0 +1,197 @@
+{
+  "backend_after": {
+    "engine": {
+      "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+      "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+    },
+    "icd": {
+      "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/lvp-private.json",
+      "sha256": "a1b4f20e8d8d435ddda2782e04a89f5961c5dabc26045f99a97f0dab1cbd8646"
+    },
+    "library": {
+      "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+      "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+    }
+  },
+  "backend_before": {
+    "engine": {
+      "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+      "sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+    },
+    "icd": {
+      "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/lvp-private.json",
+      "sha256": "a1b4f20e8d8d435ddda2782e04a89f5961c5dabc26045f99a97f0dab1cbd8646"
+    },
+    "library": {
+      "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+      "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+    }
+  },
+  "engine_launched": true,
+  "failure": "Refusal: Native child refused/failed/interrupted: -9",
+  "finished_utc": "2026-12-15T17:48:51.597579+00:00",
+  "host_wide_isolation_verified": false,
+  "launch": {
+    "authority_removed": true,
+    "cache_policy": "Fresh XDG directories; one sequential ABBA process, no cache seed or save/settings copied",
+    "child_cleanup": {
+      "group_termination_requested": true,
+      "reaped": true,
+      "returncode": -9,
+      "started": true
+    },
+    "command": [
+      "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+      "--path",
+      "/home/agent/orom-render-budget",
+      "--rendering-method",
+      "mobile",
+      "--rendering-driver",
+      "vulkan",
+      "--audio-driver",
+      "Dummy",
+      "--resolution",
+      "2340x1080",
+      "--position",
+      "0,0",
+      "--script",
+      "res://qa/render_budget_capture.gd"
+    ],
+    "config_sha256": "d476a5a903d0b453d2a00ae7279ba40db48b960dd7ea93eb43240f6a725cc889",
+    "config_unchanged": true,
+    "display": "127.0.0.1:1479",
+    "display_authentication": "Temporary MIT-MAGIC-COOKIE-1; cookie never persisted in evidence",
+    "display_binaries": {
+      "Xorg": {
+        "path": "/usr/bin/Xorg",
+        "sha256": "bca1ceb412614f4e0cb13a68b5d78e86b32ac25f7f2f66b40de73517c8f239eb"
+      },
+      "xauth": {
+        "path": "/usr/bin/xauth",
+        "sha256": "39e89b8530af1402b6b6f845309fc5a578c9ef9105412fa7198927ce92e7199d"
+      },
+      "xdpyinfo": {
+        "path": "/usr/bin/xdpyinfo",
+        "sha256": "a63ce707be3ebaefa1e87bd2666bf0f5530c50eff02ab60dce1b110f2bf9ebd3"
+      }
+    },
+    "display_binaries_unchanged": true,
+    "display_cleanup": {
+      "group_termination_requested": true,
+      "reaped": true,
+      "returncode": 0,
+      "started": true
+    },
+    "finished_utc": "2026-12-15T17:48:47.353809+00:00",
+    "native_plus_display_cleanup_seconds": 87.00920438799949,
+    "native_started": true,
+    "native_timeout_seconds": 600,
+    "outer_timeout_seconds": 660,
+    "pid": 80,
+    "returncode": -9,
+    "started_utc": "2026-12-15T17:47:20.367670+00:00",
+    "wall_seconds": 86.98549243799971
+  },
+  "launch_requested": true,
+  "outputs": {
+    "display-info.log": {
+      "bytes": 26140,
+      "sha256": "918f67c948abd5c3d72f1ceaecef1a04cf43a0298e31319b6def8e5143b53353"
+    },
+    "engine.log": {
+      "bytes": 590,
+      "sha256": "d84602e0283cf1cfdfb722bd344c5d548ce80b0b1f644728f7c0e5920f9a65f0"
+    },
+    "launch.json": {
+      "bytes": 1853,
+      "sha256": "8a5dccedfc2e8dc1d3a9e7966c1fa4984e9ab24def310d37330082170b997812"
+    },
+    "prepared-after.json": {
+      "bytes": 432819,
+      "sha256": "5ff39f286e44bb3c4716a43d1e3d5bb5e59f57897299efdf54d0e127b7202a19"
+    },
+    "prepared-before.json": {
+      "bytes": 432819,
+      "sha256": "5ff39f286e44bb3c4716a43d1e3d5bb5e59f57897299efdf54d0e127b7202a19"
+    },
+    "source-after.json": {
+      "bytes": 157811,
+      "sha256": "ad4835e73a905b935ee66afd2da5cbb7fc6c263e8f1c747d596f23ad5d9d2352"
+    },
+    "source-before.json": {
+      "bytes": 157811,
+      "sha256": "ad4835e73a905b935ee66afd2da5cbb7fc6c263e8f1c747d596f23ad5d9d2352"
+    },
+    "xorg-server.log": {
+      "bytes": 2019,
+      "sha256": "c05c317c71a7a9499dc09aec3fd02f4537c6f653c2af2bdbb4df491931662688"
+    },
+    "xorg.conf": {
+      "bytes": 535,
+      "sha256": "d476a5a903d0b453d2a00ae7279ba40db48b960dd7ea93eb43240f6a725cc889"
+    },
+    "xorg.log": {
+      "bytes": 56078,
+      "sha256": "00d3a4017178fdfe710db9a3ce87f63fefab049e72402dc8258bdd1b5ddd7b04"
+    }
+  },
+  "passed": false,
+  "plan": {
+    "capture": "qa/render_budget_capture.gd",
+    "declared_source_hashes": {
+      "game/atmosphere.gd": "5d332a4e50e63fc53422f202e315941b37c64802fa89d2673e4c5c1d7a6b4089",
+      "game/climate.gd": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0",
+      "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+      "game/render_budget.gd": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f",
+      "game/rural_layout.gd": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513",
+      "game/rural_world.gd": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86",
+      "game/world_stream.gd": "d882bd3c2e158d16748e3170f02b32b1e341f319f011716b19cb225319ffdbc6",
+      "qa/render_budget_capture.gd": "f281069ece96e77e2ccd513047416fa8bb9f29667f4f3c485838afdab048a91d",
+      "shaders/lake_sky.gdshaderinc": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c",
+      "shaders/panorama.gdshader": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c",
+      "shaders/rural_terrain.gdshader": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224",
+      "shaders/terrain.gdshader": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635",
+      "shaders/water.gdshader": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
+    },
+    "fresh_output_required_on_run": true,
+    "kill_grace_seconds": 5,
+    "native_seconds": 600,
+    "outer_argv_template": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=5",
+      "660",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/home/agent/orom-render-budget/tools/render_budget_probe.py",
+      "--project",
+      "/home/agent/orom-render-budget",
+      "--source-commit",
+      "ef3d9072628fb9f20a13490dcf95e67ca0cc2f5a",
+      "--source-tree",
+      "5effcd536fa4d580e70db14a736c1eb293166ae0",
+      "--prepared-receipt",
+      "/home/agent/orom-render-budget/build/import-view-proof.json",
+      "--prepared-sha256",
+      "fb051806ccead0aaa00c9746996be77cdddaab2303bb3da6d83923b44d188b7b",
+      "--godot",
+      "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+      "--icd",
+      "/workspace/scratch/e1c0a20134c1/toolchain-restored/lvp-private.json",
+      "--output",
+      "<fresh-execution-output>",
+      "--run"
+    ],
+    "outer_seconds": 660,
+    "xorg_config": "Section \"ServerFlags\"\n Option \"AutoAddDevices\" \"false\"\n Option \"DontVTSwitch\" \"true\"\nEndSection\nSection \"Device\"\n Identifier \"Dummy\"\n Driver \"dummy\"\n VideoRam 256000\nEndSection\nSection \"Monitor\"\n Identifier \"Monitor\"\n HorizSync 5.0 - 1000.0\n VertRefresh 5.0 - 200.0\n Modeline \"2340x1080\" 207.00 2340 2464 2712 3088 1080 1083 1093 1118\nEndSection\nSection \"Screen\"\n Identifier \"Screen\"\n Device \"Dummy\"\n Monitor \"Monitor\"\n DefaultDepth 24\n SubSection \"Display\"\n  Depth 24\n  Modes \"2340x1080\"\n  Virtual 2340 1080\n EndSubSection\nEndSection\n",
+    "xorg_config_sha256": "d476a5a903d0b453d2a00ae7279ba40db48b960dd7ea93eb43240f6a725cc889"
+  },
+  "prepared_unchanged": true,
+  "schema": "orom-render-budget-probe-v1",
+  "scope": "Frozen full-main rendering-only ABBA at an actual2340x1080 Window: explicit0.85 versus2/3 scale,24 warm draws and60 measured intervals. Changed3D pixel count and renderer LOD responses are disclosed. Native UI output is unchanged. Software Mobile/Vulkan; no ordinary AI/audio/persistence CPU, physical A35 FPS/heat or visual acceptance.",
+  "source_commit": "ef3d9072628fb9f20a13490dcf95e67ca0cc2f5a",
+  "source_tree": "5effcd536fa4d580e70db14a736c1eb293166ae0",
+  "source_unchanged": true,
+  "started_utc": "2026-12-15T17:47:17.352110+00:00",
+  "wall_seconds": 94.24549871300042,
+  "workflow_run_id": null
+}

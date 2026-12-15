@@ -18,6 +18,7 @@ import math
 import os
 from pathlib import Path, PurePosixPath
 import re
+import resource
 import secrets
 import shutil
 import signal
@@ -37,6 +38,7 @@ ICD = "a1b4f20e8d8d435ddda2782e04a89f5961c5dabc26045f99a97f0dab1cbd8646"
 LVP = "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
 QA = "qa/render_budget_capture.gd"
 REPORT = "render-budget-render.json"
+PROGRESS = "render-budget-progress.json"
 SIZE = (2340, 1080)
 NATIVE_SECONDS, OUTER_SECONDS = 600, 660
 MAX_FILE = 64 * 1024 * 1024
@@ -615,13 +617,64 @@ def free_display():
     raise Refusal("No free owned display")
 
 
+def memory_fields(raw, fields):
+    """Parse only declared kernel counters, with exact units; never log process arguments."""
+    result = {}
+    for line in raw.splitlines():
+        key, separator, value = line.partition(":")
+        if not separator or key not in fields:
+            continue
+        unit = fields[key]
+        match = re.fullmatch(r"\s*([0-9]+)\s*" + (r"kB\s*" if unit == "kib" else ""), value)
+        require(match is not None and key not in result, "Invalid or repeated kernel memory field: " + key)
+        result[key] = int(match[1])
+    return result
+
+
+def memory_sample(pid, elapsed, proc_root=Path("/proc")):
+    row = {"elapsed_seconds": elapsed, "native_pid": pid, "native": {}, "guest": {}, "errors": []}
+    for label, path, fields in (
+        ("guest", proc_root / "meminfo", {"MemTotal": "kib", "MemAvailable": "kib", "Shmem": "kib"}),
+        ("native", proc_root / str(pid) / "status", {"VmRSS": "kib", "VmHWM": "kib", "Threads": "count"}),
+    ):
+        if label == "native" and pid is None:
+            continue
+        try:
+            row[label] = memory_fields(path.read_text(), fields)
+        except (OSError, ValueError) as error:
+            row["errors"].append({"scope": label, "reason": type(error).__name__ + ": " + str(error)[:240]})
+    return row
+
+
+def sampled_peak(samples, field):
+    values = [row["native"][field] for row in samples if field in row["native"]]
+    return max(values) if values else None
+
+
+def release_owned(child, server, authority):
+    """Attempt every owned release before any evidence I/O can fail."""
+    result = {}
+    for label, process in (("child_cleanup", child), ("display_cleanup", server)):
+        try:
+            result[label] = stop(process)
+        except (OSError, subprocess.SubprocessError) as error:
+            result[label] = {"reaped": False, "error": type(error).__name__ + ": " + str(error)}
+    try:
+        authority.unlink(missing_ok=True)
+        result["authority_removed"] = not authority.exists() and not authority.is_symlink()
+    except OSError as error:
+        result["authority_removed"] = False
+        result["authority_cleanup_error"] = type(error).__name__ + ": " + str(error)
+    return result
+
+
 def run_native(args, output, backend, deadline):
     binaries = {}
     for binary in ("Xorg", "xauth", "xdpyinfo"):
         require(shutil.which(binary), "Missing display prerequisite: " + binary)
         path = Path(shutil.which(binary)).resolve()
         binaries[binary] = {"path": str(path), "sha256": sha(path)}
-    for name in [REPORT] + ["render-budget-" + label + ".png" for label in LABELS]:
+    for name in [REPORT, PROGRESS, PROGRESS + ".tmp"] + ["render-budget-" + label + ".png" for label in LABELS]:
         require(not (args.project / "build" / name).exists(), "Refuse stale native artifact: " + name)
     number = free_display(); authority = output / "authority"; authority.touch(mode=0o600)
     config = output / "xorg.conf"; config.write_text(XORG_CONFIG)
@@ -634,9 +687,12 @@ def run_native(args, output, backend, deadline):
                "--audio-driver", "Dummy", "--resolution", "2340x1080", "--position", "0,0", "--script", "res://" + QA]
     server = child = None
     start = None
+    memory = [memory_sample(None, 0.0)]
     proof = {"command": command, "config_sha256": digest(XORG_CONFIG.encode()), "display": env["DISPLAY"],
              "display_binaries": binaries, "native_started": False,
              "native_timeout_seconds": NATIVE_SECONDS, "outer_timeout_seconds": OUTER_SECONDS,
+             "memory_scope": "Owned native PID RSS/HWM/threads and guest MemAvailable/Shmem every100ms; no host-wide attribution or kernel OOM cause. Parent RUSAGE_CHILDREN includes display/preflight children.",
+             "parent_children_peak_rss_kib_before": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
              "cache_policy": "Fresh XDG directories; one sequential ABBA process, no cache seed or save/settings copied",
              "display_authentication": "Temporary MIT-MAGIC-COOKIE-1; cookie never persisted in evidence"}
     write(output / "launch.json", proof)
@@ -665,32 +721,38 @@ def run_native(args, output, backend, deadline):
             child = subprocess.Popen(command, cwd=args.project, env=env, stdin=subprocess.DEVNULL,
                                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             proof.update(native_started=True, pid=child.pid)
+            write(output / "launch.json", proof)
             while child.poll() is None:
                 require(server.poll() is None, "Owned display exited while rendering")
                 require(time.monotonic() - start < NATIVE_SECONDS and time.monotonic() < deadline, "Native/outer wall deadline exceeded")
+                memory.append(memory_sample(child.pid, time.monotonic() - start))
                 time.sleep(.1)
         proof.update(returncode=child.returncode, wall_seconds=time.monotonic() - start,
                      finished_utc=datetime.now(timezone.utc).isoformat())
         require(child.returncode == 0, "Native child refused/failed/interrupted: " + str(child.returncode))
     finally:
-        proof["child_cleanup"] = stop(child)
+        proof.update(release_owned(child, server, authority))
         if child is not None and start is not None:
             proof.setdefault("returncode", child.returncode)
             proof.setdefault("wall_seconds", time.monotonic() - start)
             proof.setdefault("finished_utc", datetime.now(timezone.utc).isoformat())
-        proof["display_cleanup"] = stop(server)
+        memory.append(memory_sample(None, time.monotonic() - start if start is not None else 0.0))
+        proof["parent_children_peak_rss_kib_after"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        proof["sampled_native_peak_rss_kib"] = sampled_peak(memory, "VmRSS")
+        proof["sampled_native_peak_hwm_kib"] = sampled_peak(memory, "VmHWM")
+        write(output / "memory-samples.json", {"scope": proof["memory_scope"], "samples": memory})
         if start is not None:
             proof["native_plus_display_cleanup_seconds"] = time.monotonic() - start
         proof["display_binaries_unchanged"] = all(sha(row["path"]) == row["sha256"] for row in binaries.values())
         proof["config_unchanged"] = sha(config) == proof["config_sha256"]
-        authority.unlink(missing_ok=True); proof["authority_removed"] = not authority.exists()
         write(output / "launch.json", proof)
         native = output / "native"; native.mkdir(exist_ok=True)
-        for name in [REPORT] + ["render-budget-" + label + ".png" for label in LABELS]:
+        for name in [REPORT, PROGRESS, PROGRESS + ".tmp"] + ["render-budget-" + label + ".png" for label in LABELS]:
             p = args.project / "build" / name
             if p.is_file():
                 require(not p.is_symlink(), "Unexpected linked native output")
                 shutil.copyfile(p, native / name)
+    require(proof["child_cleanup"]["reaped"] and proof["display_cleanup"]["reaped"] and proof["authority_removed"], "Owned process/display/auth cleanup failed")
     require(proof["config_unchanged"] and proof["display_binaries_unchanged"], "Owned display inputs changed")
     return proof
 

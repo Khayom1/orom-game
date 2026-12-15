@@ -11,6 +11,7 @@ const MIN_DRAWS=24
 const STABLE_DRAWS=12
 const MAX_DRAWS=60
 const PHOTO_WALL_MS=90000
+const SETUP_RETIRE_DRAWS=4
 const SOURCES=["game/main.gd","game/render_budget.gd","game/atmosphere.gd","game/climate.gd","game/rural_layout.gd","game/rural_world.gd","game/world_stream.gd","shaders/terrain.gdshader","shaders/rural_terrain.gdshader","shaders/panorama.gdshader","shaders/lake_sky.gdshaderinc","shaders/water.gdshader","qa/render_budget_capture.gd"]
 var game:Node3D
 var lens:Camera3D
@@ -26,7 +27,27 @@ func _initialize()->void:run.call_deferred()
 func check(label:String,value:bool,detail:Variant=null)->bool:
 	checks.append({"test":label,"passed":value,"detail":detail})
 	print(("PASS " if value else "FAIL ")+label+" "+str(detail))
+	progress(label)
 	return value
+func progress(label:String)->void:
+	# A killed process must retain its completed observations, never a final PASS.
+	# Called between checks/blocks only, outside the sixty measured intervals.
+	var destination:="res://build/render-budget-progress.json"
+	var temporary:=destination+".tmp"
+	var file:=FileAccess.open(temporary,FileAccess.WRITE)
+	if file==null:
+		push_error("Cannot preserve render-budget progress")
+		return
+	var serialized:=JSON.stringify({"phase":"progress_only","accepted":false,"last_check":label,"elapsed_wall_seconds":float(Time.get_ticks_msec()-started)/1000.0,"checks":checks,"completed_blocks":blocks.size(),"completed_photos":photos.size(),"output_observations":output_observations,"source_before":source_before},"\t")
+	var stored:bool=file.store_string(serialized)
+	file.flush()
+	var write_error:Error=file.get_error()
+	file.close()
+	if not stored or write_error!=OK or FileAccess.get_file_as_bytes(temporary)!=serialized.to_utf8_buffer():
+		push_error("Cannot write complete render-budget progress record: "+str(write_error))
+		return
+	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),ProjectSettings.globalize_path(destination))!=OK:
+		push_error("Cannot finalize render-budget progress record")
 func hashes()->Dictionary:
 	var result:Dictionary={}
 	for path:String in SOURCES:result[path]=FileAccess.get_sha256("res://"+path)
@@ -34,6 +55,10 @@ func hashes()->Dictionary:
 func draw()->void:
 	await process_frame
 	await RenderingServer.frame_post_draw
+func retire_setup_targets()->void:
+	# Separate rapid setup reallocations by real rendered frames. No timed ABBA
+	# samples, original warm draws, assertion or wall bound is removed.
+	for i in SETUP_RETIRE_DRAWS:await draw()
 func observe_output(label:String)->Dictionary:
 	# In official4.6.3, ViewportTexture.get_size applies canvas stretch again
 	# for Window. Read actual rendered pixels; retain that reported size too.
@@ -145,18 +170,23 @@ func run()->void:
 	await draw()
 	var initial_output:=observe_output("initial")
 	if not check("actual output Window and readback are2340x1080",root.size==SIZE and initial_output.readback==[SIZE.x,SIZE.y] and game._render_surface_size()==SIZE,initial_output):await finish();return
+	await retire_setup_targets()
 	game.adaptive_scale=.62;root.scaling_3d_scale=.62
 	var volume:float=game.settings.nature_volume
 	game._setting_changed(&"nature_volume",.37)
 	if not check("actual main volume handler preserves settled resolution",is_equal_approx(root.scaling_3d_scale,.62)):await finish();return
+	await retire_setup_targets()
 	game._setting_changed(&"nature_volume",volume)
 	game._setting_changed(&"quality",1)
 	if not check("actual main explicit quality handler restores valid ceiling",is_equal_approx(root.scaling_3d_scale,2.0/3.0)):await finish();return
+	await retire_setup_targets()
 	root.size=Vector2i(1280,720)
 	await draw()
 	var small_output:=observe_output("resized-small")
 	if not check("actual surface signal restores720p ceiling",root.size==Vector2i(1280,720) and small_output.readback==[1280,720] and is_equal_approx(root.scaling_3d_scale,.85),small_output):await finish();return
+	await retire_setup_targets()
 	game.adaptive_scale=.73;root.scaling_3d_scale=.73
+	await retire_setup_targets()
 	root.size=SIZE
 	await draw()
 	var restored_output:=observe_output("restored")

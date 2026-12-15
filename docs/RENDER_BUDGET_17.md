@@ -55,3 +55,53 @@ The corrected observer records Window, actualImage dimensions, reportedViewportT
 The updated86-test Python suite passed in5.370 seconds, including rejection of a stretched proxy substituted for actual pixels, omitted resize, stale restored image, false stretch and changed UI mode. The standalone three-readback diagnostic and corrected full-scene replay still require actual execution.
 
 The independent standalone Mobile/Vulkan diagnostic subsequently executed once, ending its native child2026-12-15T17:39:30.670565UTC with cleanup released17:39:31.037169, exit0:4.810seconds native/5.523seconds controller. Its original2340×1080 PNGs read back2340×1080 even while the texture API reported3510×1620; the intermediate1280×720 stage reported/read back1280×720. Both large stages observed logicalUI1560×720 and stretch1.5. All three unconvertedPNG pixel hashes, officialbackend/source hashes and owned child/display cleanup passed. This establishes an API-reporting discrepancy in this configuration, not an oversized composited framebuffer. The auxiliary diagnostic is not a game-quality or FPS result. Its original failure-informed full-scene correction still needs its separate600-second experiment.
+
+
+## Second actual Mobile attempt and resource-aware follow-up
+
+Exact source ef3d9072628fb9f20a13490dcf95e67ca0cc2f5a ran once from
+2026-12-15T17:47:20.367670 to17:48:47.353809UTC. The native child ended
+with signal9 (-9) after86.985seconds; owned child/display cleanup finished
+17:48:51.597579UTC. Four actual assertions passed: Mobile Vulkan, actual
+2340×1080 output readback, volume preserving0.62, and explicit quality
+restoring2/3. The process stopped before the small-window check. There is
+no final report, ABBA timing block, or image-quality acceptance for this run.
+The original false launcher proof, launch metadata, engine log and
+post-failure memory observation are preserved in docs/evidence/source17
+under render-budget-native02. Source/prepared/backend integrity passed.
+
+The cause of signal9 is not established. Kernel OOM logs were inaccessible
+and cgroup memory counters unavailable; the old controller did not capture
+pre/during memory. A later separate texture reimport also ended with signal9.
+Neither event is relabeled as an OOM diagnosis, a game crash fix, or success.
+The read-only workspace and shared tmpfs resource limits remain explicit.
+
+The QA-only follow-up retires four actual draws between rapid setup target
+changes. It keeps every assertion, all three Window/readback sizes,24 warm
+draws and60 measured intervals per block, eight original photos, and the
+original600/660-second bounds. Progress is written atomically to a separate
+file with phase progress_only and accepted false; it is never substituted
+for the final render-budget-render.json. File I/O occurs between checks and
+blocks, outside measured intervals. This is a conservative setup change
+whose benefit has not yet been measured. No engine-thread setting, gameplay
+source, renderer backend, ABBA condition, or production policy is changed.
+
+The controller persists the actual launched PID immediately and samples
+only its child VmRSS/VmHWM/Threads and guest MemAvailable/Shmem counters at
+approximately100ms intervals. Missing/malformed fields remain diagnostics.
+Parent RUSAGE_CHILDREN maxima include display/preflight children and are
+reported as such, never subtracted or attributed to a kernel kill. Completed
+progress and any temporary progress file are retained even after failure.
+Seven new counter-parsing/error tests plus all86 original tests passed:
+93/93 in4.339seconds. These tests are synthetic controller checks. The new
+QA still requires source-frozen GDScript/native execution and the complete
+visual/performance gate before production integration.
+
+Independent failure-path review then identified and corrected missing-memory
+peaks being summarized as zero, evidence-write failure bypassing authority
+cleanup, and an unchecked partial progress write replacing the previous
+receipt. Missing peaks now remain null. Owned child/display/auth release
+is attempted independently before diagnostic writes; cleanup failures reject
+acceptance. Progress flush errors leave the prior receipt untouched. Four
+additional negative tests exercise these paths; all97 Python tests passed.
+The actual native capture remains pending.
