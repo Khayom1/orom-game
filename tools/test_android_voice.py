@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.android_phone_test import AndroidPhoneTest, projected_point  # noqa: E402
+from tools.android_phone_test import AndroidPhoneTest, projected_point, phone_focus_ready  # noqa: E402
 from tools.check_android_metrics import parse_sample  # noqa: E402
 
 
@@ -283,25 +283,19 @@ class AndroidVoiceTest(AndroidPhoneTest):
         # application focus (including its permission dialog). Return through
         # the player's actual camera control, without pocketing/reopening the
         # phone, invoking game methods, or changing microphone/call intent.
-        if self.latest.get('phone_focus') is True:
+        if phone_focus_ready(self.latest):
             self.focus_restore_events.append({'context': context, 'needed': False, 'camera_taps': 0})
             return
         self.record(context + ': Android retained the open handset', self.latest.get('phone_open') is True)
         observation = {'context': context, 'needed': True, 'camera_taps': 0, 'restored': False}
         self.focus_restore_events.append(observation)
-        for index in range(3):
-            self.replay('camera')
-            observation['camera_taps'] += 1
-            try:
-                self.wait(f'{context}-refocus-{index}', lambda state: state.get('phone_open') is True
-                          and state.get('phone_focus') is True, timeout=4)
-            except TimeoutError:
-                continue
-            observation['restored'] = True
-            break
+        observation['camera_taps'] = self.reach_phone_focus(context + '-refocus')
+        observation['restored'] = phone_focus_ready(self.latest)
         self.record(context + ': actual camera HUD returns to Phone Focus', observation['restored'], observation)
-        self.wait(context + '-focus-ready', lambda state: state.get('phone_focus') is True
-                  and 'home' in state.get('phone_touch_points', {}), timeout=8)
+        drawn = self.latest.get('rendered_frames', -1)
+        self.wait(context + '-focus-ready', lambda state: phone_focus_ready(state)
+                  and state.get('rendered_frames', -1) > drawn
+                  and 'home' in state.get('phone_touch_points', {}), timeout=30)
 
     def run(self, userdata: Path) -> None:
         baseline = self.wait('voice-baseline')

@@ -3,7 +3,81 @@ import unittest
 
 from PIL import Image
 
-from tools.android_phone_test import projected_point, verify_photo, verify_live_preview
+from tools.android_phone_test import AndroidPhoneTest, phone_focus_ready, projected_point, verify_photo, verify_live_preview
+
+
+def focus_sample(frame, hold, *, first=False, pending=False, focused=False, contact=False):
+    return {'phone_open': True, 'phone_focus': focused, 'phone_focus_pending': pending,
+            'phone_contact_ready': contact, 'phone_hold_weight': hold, 'player_first_person': first,
+            'rendered_frames': frame, 'physics_frames': 184 + (frame - 22) * 8}
+
+
+class ObservedCameraHarness(AndroidPhoneTest):
+    """Replay the measured slow-render state sequence for helper logic only."""
+    def __init__(self, initial, observations):
+        self.latest = initial
+        self.observations = iter(observations)
+        self.actions = []
+
+    def replay(self, action, *point):
+        self.actions.append(action)
+
+    def wait(self, name, predicate=lambda _: True, timeout=30, fresh=True):
+        for observation in self.observations:
+            self.latest = observation
+            if predicate(observation):
+                return observation
+        raise TimeoutError('No matching actual-state fixture: ' + name)
+
+
+class AndroidPhoneTransitionTests(unittest.TestCase):
+    def slow_frames(self):
+        # The first three weights and eight physics steps/rendered frame were
+        # reproduced from the failed native Android sequence. Without its third
+        # cancelling tap, the unchanged product settles at the following frame.
+        return [focus_sample(23, .595, first=True),
+                focus_sample(24, .913, first=True, pending=True),
+                focus_sample(25, 1.0, first=True, pending=True, contact=True),
+                focus_sample(26, 1.0, first=True, focused=True, contact=True)]
+
+    def test_slow_render_waits_for_pending_contact_without_third_cancel_tap(self):
+        harness = ObservedCameraHarness(focus_sample(22, .278), self.slow_frames())
+        self.assertEqual(harness.reach_phone_focus('slow'), 2)
+        self.assertEqual(harness.actions, ['camera', 'camera'])
+        self.assertTrue(phone_focus_ready(harness.latest))
+
+    def test_existing_pending_request_is_waited_without_new_camera_input(self):
+        frames = self.slow_frames()
+        harness = ObservedCameraHarness(frames[1], frames[2:])
+        self.assertEqual(harness.reach_phone_focus('pending'), 0)
+        self.assertEqual(harness.actions, [])
+
+    def test_unready_geometry_times_out_without_cancelling_pending(self):
+        harness = ObservedCameraHarness(focus_sample(22, .278), self.slow_frames()[:2])
+        with self.assertRaises(TimeoutError):
+            harness.reach_phone_focus('unready')
+        self.assertEqual(harness.actions, ['camera', 'camera'])
+
+    def test_focus_boolean_without_contact_cannot_pass(self):
+        initial = focus_sample(25, 1, first=True, focused=True)
+        harness = ObservedCameraHarness(initial, [])
+        with self.assertRaises(TimeoutError):
+            harness.reach_phone_focus('blocked')
+        self.assertEqual(harness.actions, [])
+
+    def test_missing_readonly_contact_observation_is_rejected(self):
+        sample = focus_sample(22, .278)
+        del sample['phone_contact_ready']
+        harness = ObservedCameraHarness(sample, [])
+        with self.assertRaises(ValueError):
+            harness.reach_phone_focus('missing')
+        self.assertEqual(harness.actions, [])
+
+    def test_new_physics_frame_without_camera_transition_is_not_acknowledgement(self):
+        harness = ObservedCameraHarness(focus_sample(22, .278), [focus_sample(23, .595)])
+        with self.assertRaises(TimeoutError):
+            harness.reach_phone_focus('not-delivered')
+        self.assertEqual(harness.actions, ['camera'])
 
 
 class AndroidPhoneEvidenceTests(unittest.TestCase):

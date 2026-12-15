@@ -178,3 +178,49 @@ render is clear, and 45 integrated checks now cover on-foot, driver, passenger,
 cancellation and restored controls; the 16 existing hand checks still pass.
 The rear lens can still include part of the physical holding forearm at its
 lower edge. It is the full body, not an erroneous duplicate first-person skin.
+
+## Slow-render Android Focus correction
+
+Commit `6bfa0d3a07d6cd86536f30ea21c3994f6b5fb987`,
+[Actions 49465445235](https://github.com/Khayom1/orom-game/actions/runs/49465445235),
+passed 80 Python tests, all strict native gameplay/LAN/shared-object gates,
+the Vulkan scene/weather renders and both signed exports. Its ARM64 archive
+is 164680631 bytes, SHA256
+`dbc5e7442e4b0e2065b78cd982db9b7f0b7156b42b6a13c10af1375bc2159f7f`.
+Source/ABI/notices and the unchanged development certificate were independently
+checked. The entire workflow nevertheless failed in the Android phone stage;
+the call, final movie and final profiling steps were not reached.
+
+The actual Android input/lifecycle checks passed, including three simultaneous
+touch owners and zero resumed-position drift. The phone helper then injected
+three camera taps with only one rendered-frame advance after each tap
+(22, 23, 24, 25). At the observed roughly 1 FPS software-emulator rate, the
+second tap requested Focus before the hand finished its draw, and the third
+tap deliberately cancelled that pending request. New physics diagnostics alone
+were insufficient evidence that the visible transition had settled.
+
+A real native replay at 1 FPS reproduced the same sequence: phone hold weights
+0.278, 0.595, 0.913, then 1.0. Waiting for the evaluated contact entered Focus
+with a clear screen; immediately tapping again cancelled it. The follow-up
+therefore adds read-only pending/contact/hold/pose diagnostics and makes the
+native input helper wait for the requested state transition. It keeps the
+gameplay contact gate and the player's ability to cancel a pending request.
+Only a new complete Actions run may establish the corrected Android result.
+
+Six asynchronous helper regression cases now cover pending transitions,
+completed contact, missing diagnostics, incomplete grip and bounded failure.
+The full Python suite passes 86 cases. The helper uses observed camera state
+and actual rendered-frame progress; it never invokes gameplay methods or sends
+another tap while Focus is pending.
+
+The same follow-up fixes a separately reproduced call lifecycle defect:
+permission-dialog pause previously erased the explicit call's microphone intent.
+Native capture now requires prior consent, the same accepted call, a real grant,
+and both resumed and focused application state. Backgrounding closes capture
+immediately; mute, denial, hangup and disconnect revoke intent. Twenty-four
+service-notification/callback checks pass with an explicitly declared input spy,
+not a physical microphone. Five real AudioEffectCapture tests with a declared
+synthetic oscillator also reproduce and fix whole-buffer starvation after a slow
+frame: the service retains at most four queued packets instead of clearing every
+sample. These two required CI gates do not substitute for native Android input
+or two-device acoustic testing. See [LAN evidence](LAN_05.md) for their bounds.

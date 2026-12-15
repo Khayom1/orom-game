@@ -516,6 +516,15 @@ func diagnostics() -> Dictionary:
 			result.phone_app=products.phone.ui.current_app
 			result.phone_media_count=products.phone.store.media.size()
 			result.phone_gallery_viewing=is_instance_valid(products.phone.ui._media_picture)
+			if android_test:
+				# Observe the actual draw/contact transition; a slow device may need
+				# several rendered frames before the close camera can safely open.
+				result.phone_focus_pending=products._phone_focus_pending
+				result.phone_hold_weight=products.phone.hold_weight
+				result.phone_contact_ready=player.avatar.phone_contact_ready(products.phone.hand_target(),products.phone.model.global_transform)
+				result.phone_pose_weight=player.avatar._phone_weight
+				result.phone_driving_pose_weight=player.avatar._drive_weight
+				result.player_first_person=player.first_person
 			if android_test and products.phone.focus_mode:
 				# Read-only projection for native MotionEvent validation. The test
 				# still taps the real screen; this never changes app/game state.

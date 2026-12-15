@@ -73,6 +73,9 @@ var _connecting_since := 0
 var _vehicle_seats: Array[Vector3] = []
 var _vehicle_speed := 0.0
 var _microphone_requested := false
+var _microphone_permission_pending := false
+var _application_paused := false
+var _application_focused := true
 var _mic_player: AudioStreamPlayer
 var _capture: AudioEffectCapture
 var _voice_player: AudioStreamPlayer
@@ -105,8 +108,27 @@ func _exit_tree() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:
-		# Microphone capture never continues while the Android game is backgrounded.
-		set_microphone_enabled(false)
+		_application_paused = true
+		_stop_microphone()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_application_focused = false
+		_stop_microphone()
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		_application_paused = false
+		_resume_microphone()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_application_focused = true
+		_resume_microphone()
+
+func _capture_foreground() -> bool:
+	return not _application_paused and _application_focused
+
+func _resume_microphone() -> void:
+	# A system permission dialog may pause the activity. Preserve only the
+	# explicit ongoing-call intent; native input stays closed until foreground,
+	# accepted call and an actual grant all hold again. Hangup/mute revoke intent.
+	if _microphone_requested and call_state == "active" and _capture_foreground():
+		_start_microphone()
 
 func is_connected_session() -> bool:
 	return state == "hosting" or state == "connected"
@@ -201,6 +223,7 @@ func _session_start_allowed() -> bool:
 func leave() -> void:
 	_stop_audio()
 	_microphone_requested = false
+	_microphone_permission_pending = false
 	if _enet != null:
 		_enet.close()
 	_enet = null
@@ -761,6 +784,7 @@ func end_call() -> void:
 		_call_command(call_peer, "end")
 	_stop_audio()
 	_microphone_requested = false
+	_microphone_permission_pending = false
 
 func _call_command(target: int, action: String) -> void:
 	if is_host():
@@ -827,6 +851,8 @@ func _update_call(status: String, other: int) -> void:
 	var previous := call_state
 	if previous == status and call_peer == other:
 		return
+	if other != call_peer and _microphone_requested:
+		set_microphone_enabled(false)
 	call_state = status
 	call_peer = other
 	if status == "active":
@@ -836,6 +862,7 @@ func _update_call(status: String, other: int) -> void:
 	elif status not in ["incoming", "outgoing"]:
 		_stop_audio()
 		_microphone_requested = false
+		_microphone_permission_pending = false
 	if status in ["incoming", "outgoing"] or (status in ["ended", "rejected", "busy"] and previous != status):
 		call_history.append({"peer_id": other, "profile": _profile_for(other), "name": str(peers.get(other, {}).get("name", "Меҳмон")),
 			"state": status, "timestamp": int(Time.get_unix_time_from_system())})
@@ -847,18 +874,23 @@ func _update_call(status: String, other: int) -> void:
 func set_microphone_enabled(enabled: bool) -> Error:
 	if not enabled:
 		_microphone_requested = false
+		_microphone_permission_pending = false
 		_stop_microphone()
 		return OK
-	if call_state not in ["incoming", "outgoing", "active"]:
+	if call_state not in ["incoming", "outgoing", "active"] or call_peer <= 0:
 		return ERR_UNAVAILABLE
 	if not voice_available:
 		microphone_detail = "Дастгоҳи сабти овоз дастрас нест"
 		microphone_changed.emit(false, microphone_detail)
 		return ERR_UNAVAILABLE
+	if not _capture_foreground():
+		return ERR_BUSY
 	_microphone_requested = true
 	# This is the only permission request, called after the player's call action.
-	if OS.get_name() == "Android" and not OS.get_granted_permissions().has(MIC_PERMISSION):
-		OS.request_permission(MIC_PERMISSION)
+	if not _has_microphone_permission():
+		if not _microphone_permission_pending:
+			_microphone_permission_pending = true
+			_request_microphone_permission()
 		microphone_detail = "Иҷозати микрофонро интихоб кунед"
 		microphone_changed.emit(false, microphone_detail)
 		return ERR_BUSY
@@ -867,23 +899,47 @@ func set_microphone_enabled(enabled: bool) -> Error:
 			return ERR_CANT_OPEN
 	return OK
 
+func _has_microphone_permission() -> bool:
+	return OS.get_name() != "Android" or OS.get_granted_permissions().has(MIC_PERMISSION)
+
+func _request_microphone_permission() -> void:
+	OS.request_permission(MIC_PERMISSION)
+
 func _permission_result(permission: String, granted: bool) -> void:
 	if permission != MIC_PERMISSION:
 		return
-	if granted and _microphone_requested and call_state == "active":
-		_start_microphone()
-	elif not granted:
+	_microphone_permission_pending = false
+	if not granted:
 		_microphone_requested = false
+		_stop_microphone()
 		microphone_detail = "Микрофон иҷозат надорад; шунидан ҳанӯз имконпазир аст"
 		microphone_changed.emit(false, microphone_detail)
+	elif _microphone_requested and call_state == "active":
+		_start_microphone()
 
 func _start_microphone() -> bool:
+	# Enforce every privacy condition here as well as at callers: a late call,
+	# permission or focus callback must never bypass the foreground/consent gate.
+	if not _microphone_requested or not voice_available or call_state != "active" or call_peer <= 0 or not _capture_foreground() or not _has_microphone_permission():
+		if microphone_enabled:
+			_stop_microphone()
+		return false
 	if microphone_enabled:
 		return true
-	if not voice_available or call_state != "active":
+	if not _open_microphone_capture():
+		_stop_microphone()
+		_microphone_requested = false
+		_microphone_permission_pending = false
+		microphone_detail = "Микрофон оғоз нашуд; дастгоҳи сабти овозро санҷед"
+		microphone_changed.emit(false, microphone_detail)
 		return false
-	if OS.get_name() == "Android" and not OS.get_granted_permissions().has(MIC_PERMISSION):
-		return false
+	microphone_enabled = true
+	_microphone_permission_pending = false
+	microphone_detail = "Микрофон фаъол · танҳо ин занги LAN"
+	microphone_changed.emit(true, microphone_detail)
+	return true
+
+func _open_microphone_capture() -> bool:
 	# Set before first AudioStreamMicrophone.start; no microphone exists at cold start.
 	ProjectSettings.set_setting("audio/driver/enable_input", true)
 	_voice_bus = AudioServer.get_bus_index("OROMLANMicrophone")
@@ -904,16 +960,7 @@ func _start_microphone() -> bool:
 	# state is true only when the native driver's input_start actually succeeded.
 	# A granted permission alone must never appear as an active microphone.
 	var playback := _mic_player.get_stream_playback()
-	if playback == null or not playback.is_playing():
-		_stop_microphone()
-		_microphone_requested = false
-		microphone_detail = "Микрофон оғоз нашуд; дастгоҳи сабти овозро санҷед"
-		microphone_changed.emit(false, microphone_detail)
-		return false
-	microphone_enabled = true
-	microphone_detail = "Микрофон фаъол · танҳо ин занги LAN"
-	microphone_changed.emit(true, microphone_detail)
-	return true
+	return playback != null and playback.is_playing()
 
 func _stop_microphone() -> void:
 	if is_instance_valid(_mic_player):
@@ -1050,8 +1097,12 @@ func _process(_delta: float) -> void:
 				_finish_call(int(id), "ended")
 	if microphone_enabled and _capture != null and call_state == "active":
 		var count := maxi(1, int(AudioServer.get_mix_rate() * float(VOICE_FRAMES) / VOICE_RATE))
-		if _capture.get_frames_available() > count * 5:
-			_capture.clear_buffer()
+		var queued := _capture.get_frames_available()
+		if queued > count * 5:
+			# A slow render frame must not clear every packet forever. Retain a
+			# bounded tail of queued samples, then drain at most four packets.
+			# Capture overflow may already have discarded newer wall-time input.
+			_capture.get_buffer(queued - count * 4)
 		var packets := 0
 		while _capture.can_get_buffer(count) and packets < 4:
 			_transmit_voice(encode_voice(_capture.get_buffer(count)))

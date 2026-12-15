@@ -158,6 +158,8 @@ jobs:
           run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
           run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
           run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
+          run_gate res://qa/lan_microphone_lifecycle_test.gd OROM_LAN_MICROPHONE_LIFECYCLE_OK build/lan-microphone-lifecycle.log
+          run_gate res://qa/lan_capture_test.gd OROM_LAN_CAPTURE_OK build/lan-capture.log
           timeout 70 python tools/test_lan.py --godot godot 2>&1 | tee build/lan-multiprocess.log
           grep -F OROM_LAN_MULTIPROCESS_OK build/lan-multiprocess.log
           timeout 120 python tools/test_product_lan.py --godot godot 2>&1 | tee build/product-lan.log

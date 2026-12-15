@@ -182,3 +182,26 @@ and defers Phone Focus until the real evaluated hand grip clears the glass.
 On-foot, driver, passenger and cancellation checks bring Product to 45; hand
 contact remains 16/16. The first displayed Focus frame was inspected in a real
 local render. Native Android outcomes still require the new exact-source run.
+
+### Observed slow-render Focus harness failure
+
+6bfa0d3 / Actions49465445235 passed 80 Python cases, strict native gameplay,
+shared-world tests, Vulkan renders and signed ARM64/x86_64 exports. Android
+input/lifecycle also passed. The phone helper failed when its third real camera
+tap cancelled the pending Focus requested by the second tap. Each tap advanced
+only one actual rendered frame in the roughly 1 FPS software emulator. A native
+1 FPS replay reproduced the failure and then entered Focus correctly when the
+pending hand/contact transition was allowed to finish. The correction observes
+pending/hold/contact/pose state and waits before another tap; it does not relax
+the visual grip condition or remove user cancellation. Voice/movie/profile were
+not executed in this failed run. Its intermediate ARM64 artifact must not be
+relabeled as a final successful delivery.
+
+The local follow-up passes all 86 Python cases, including six asynchronous Focus
+helper regressions. It also fixes the independently reproduced permission-pause
+loss of microphone intent and preserves queued PCM after a slow frame. Required
+service lifecycle and native-mixer gates pass 24 and 5 checks respectively;
+the former uses a declared input spy, the latter a declared synthetic oscillator.
+Neither is presented as native Android microphone or acoustic verification.
+Existing 49 LAN unit and 73 three-process checks remain passing. The exact next
+commit must run the complete native Android, movie and profiling workflow.

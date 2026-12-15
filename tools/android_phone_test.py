@@ -36,6 +36,14 @@ def projected_point(sample: dict, target: str) -> tuple[float, float]:
     return float(point[0]), float(point[1])
 
 
+def phone_focus_ready(sample: dict) -> bool:
+    hold = sample.get('phone_hold_weight')
+    return (sample.get('phone_open') is True and sample.get('phone_focus') is True
+            and sample.get('phone_focus_pending') is False
+            and sample.get('phone_contact_ready') is True
+            and type(hold) in (int, float) and math.isfinite(hold) and hold >= .999)
+
+
 def verify_photo(item: dict, data: bytes) -> dict:
     filename = item.get('file', '')
     if (not isinstance(filename, str) or not re.fullmatch(r'OROM-\d+-\d+\.jpg', filename)
@@ -140,17 +148,53 @@ class AndroidPhoneTest:
     def focus_phone(self, prefix: str) -> None:
         self.replay('phone')
         self.wait(prefix + '-open', lambda state: state.get('phone_open') is True)
-        for step in range(3):
-            self.replay('camera')
-            current = self.wait(f'{prefix}-camera-{step}')
-            if current.get('phone_focus') is True:
-                break
-        self.record(prefix + ': camera control reaches Phone Focus', self.latest.get('phone_focus') is True)
-        # Require an additional live diagnostic after draw/focus animation, so a
-        # slow software-rendered Android frame cannot race the projected tap.
-        time.sleep(.7)
-        self.wait(prefix + '-focus', lambda state: state.get('phone_focus') is True
+        taps = self.reach_phone_focus(prefix)
+        self.record(prefix + ': camera control reaches Phone Focus with settled hand contact',
+                    phone_focus_ready(self.latest), {'camera_taps': taps, 'rendered_frames': self.latest.get('rendered_frames'),
+                                                     'hold_weight': self.latest.get('phone_hold_weight')})
+        drawn = self.latest.get('rendered_frames')
+        if type(drawn) is not int:
+            raise ValueError('No observed rendered-frame counter after Phone Focus')
+        # The diagnostic is written before this frame is drawn. Require an
+        # actual subsequent rendered frame with contact still clear, instead
+        # of treating a fixed wall-clock sleep as a completed camera render.
+        self.wait(prefix + '-focus', lambda state: phone_focus_ready(state)
+                  and state.get('rendered_frames', -1) > drawn
                   and 'maps' in state.get('phone_touch_points', {}))
+
+    def reach_phone_focus(self, prefix: str) -> int:
+        """Issue camera actions only after observing the previous transition.
+
+        On the actual 1 FPS Android run, each tap advanced only one rendered
+        frame. A third tap therefore cancelled the pending second request.
+        Pending means wait for real hand contact, never send another tap.
+        """
+        taps = 0
+        for step in range(3):
+            current = self.latest
+            if current.get('phone_open') is not True:
+                raise ValueError('Cannot focus a handset that Android reports pocketed')
+            for key in ('phone_focus', 'phone_focus_pending', 'phone_contact_ready', 'player_first_person'):
+                if type(current.get(key)) is not bool:
+                    raise ValueError('Missing actual camera/contact observation: ' + key)
+            if current['phone_focus'] or current['phone_focus_pending']:
+                if not phone_focus_ready(current):
+                    self.wait(prefix + '-contact-settled', phone_focus_ready, timeout=40)
+                return taps
+            previous_first_person = current['player_first_person']
+            self.replay('camera')
+            taps += 1
+            current = self.wait(f'{prefix}-camera-{step}', lambda state:
+                                state.get('phone_open') is True
+                                and (state.get('phone_focus') is True
+                                     or state.get('phone_focus_pending') is True
+                                     or (type(state.get('player_first_person')) is bool
+                                         and state['player_first_person'] != previous_first_person)), timeout=30)
+            if current.get('phone_focus') is True or current.get('phone_focus_pending') is True:
+                if not phone_focus_ready(current):
+                    self.wait(prefix + '-contact-settled', phone_focus_ready, timeout=40)
+                return taps
+        raise AssertionError('Actual camera transitions did not reach Phone Focus')
 
     def gallery_index(self) -> dict:
         return json.loads(self.adb('exec-out', 'run-as', self.package,
