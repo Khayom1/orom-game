@@ -9,6 +9,7 @@ signal occupancy_changed(seat_index: int, actor: Node3D)
 signal radio_requested
 signal panel_sound(kind: StringName, position: Vector3)
 const Door = preload("res://game/vehicle_door.gd")
+const Instruments = preload("res://game/vehicle_instruments.gd")
 const Shore = preload("res://game/shore.gd")
 const Rural = preload("res://game/rural_layout.gd")
 const MODEL_PATH := "res://assets/vehicles/sarband_4x4.glb"
@@ -63,6 +64,7 @@ var headlights_material: StandardMaterial3D
 var brake_material: StandardMaterial3D
 var speed_needle: MeshInstance3D
 var rpm_needle: MeshInstance3D
+var instruments: Node3D
 var _wiper_clock := 0.0
 var _previous_position := Vector3.ZERO
 var _effect_streams := {}
@@ -202,22 +204,11 @@ func _create_lights() -> void:
 				rear.set_surface_override_material(surface,brake_material)
 
 func _create_gauges() -> void:
-	var needle_material := StandardMaterial3D.new()
-	needle_material.albedo_color = Color("e9ddc6")
-	needle_material.emission_enabled = true
-	needle_material.emission = Color("b1bcaa")
-	needle_material.emission_energy_multiplier = 0.3
-	for x in [-0.59,-0.39]:
-		var needle := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(0.002,0.04,0.002)
-		needle.mesh = mesh
-		needle.material_override = needle_material
-		needle.position = Vector3(x,0.62,-0.451)
-		needle.visibility_range_end = 8.0
-		add_child(needle)
-		if speed_needle == null: speed_needle = needle
-		else: rpm_needle = needle
+	instruments=Instruments.new()
+	instruments.name="CalibratedInstruments"
+	add_child(instruments)
+	speed_needle=instruments.speed_needle
+	rpm_needle=instruments.rpm_needle
 
 func is_seat_available(index: int, actor: Node3D = null) -> bool:
 	if index<0 or index>3: return false
@@ -508,8 +499,7 @@ func _update_visuals(delta: float) -> void:
 	if brake_material != null: brake_material.emission_energy_multiplier = (2.3 if brake_input>0.06 and engine_running else (0.35 if lights_on else 0.0))
 	if interior_light != null:
 		interior_light.visible = doors.any(func(d: Node3D)->bool: return d.kind==&"door" and d.fraction>0.1)
-	if speed_needle != null: speed_needle.rotation.z = deg_to_rad(125.0-absf(speed_mps)*3.6*2.4)
-	if rpm_needle != null: rpm_needle.rotation.z = deg_to_rad(125.0-engine_rpm*.045)
+	if instruments != null: instruments.set_readings(speed_mps,engine_rpm,engine_running,lights_on)
 
 func _create_audio() -> void:
 	for stream_name in ["engine","tyres","latch","open","horn"]:

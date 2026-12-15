@@ -5,8 +5,8 @@
   "source": "tools/build_rural_pickup.py",
   "helpers": "tools/rural_meshlib.py",
   "file": "rural_pickup.glb",
-  "sha256": "5f7f81a987ae44ee329faecfc7d664673cf58e129c4c1d1b89094bbb75ab0fae",
-  "bytes": 917304,
+  "sha256": "33d2705ee75eec9259cbf9d9693c279f32ad262b973c1fcd41ee08b68526c085",
+  "bytes": 938004,
   "originality": "New original crew-cab pickup geometry with open ribbed cargo bed, short cab roof and downward tailgate; not an SUV recolor or exact manufacturer model.",
   "metres": {
     "length": 5.8,
@@ -117,7 +117,7 @@
     ]
   },
   "limits": "Procedural authored art. Mirrors are reflective surfaces, not live camera feeds. Cargo is visibly secured load with mass/centre-of-mass effect, not individual loose-body crates.",
-  "triangles": 42600,
+  "triangles": 42168,
   "material_surfaces": 63,
   "mesh_groups": [
     "Chassis",
@@ -139,5 +139,6 @@
     "WheelRL",
     "WheelRR",
     "CargoCrate"
-  ]
+  ],
+  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json."
 }

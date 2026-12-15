@@ -284,12 +284,9 @@ for z in [-.05,.10]:rod('cup holder',(0,.324,z),(0,.34,z),.056,'Cabin','Graphite
 block('padded centre armrest',(0,.38,.30),(.31,.14,.27),'Cabin','Warm leather',.055)
 block('instrument hood',(-.49,.60,-.60),(.46,.17,.21),'Cabin','Graphite trim',.06)
 block('instrument screen',(-.49,.61,-.48),(.40,.13,.014),'Cabin','Screen glass',.025)
-for dx in [-.10,.10]:
- rod('dial face',(-.49+dx,.62,-.470),(-.49+dx,.62,-.462),.059,'Cabin','Graphite trim',28)
- # Tick marks on analog dial.
- for i in range(11):
-  a=math.radians(215-i*25);c=(-.49+dx,.62,-.454)
-  rod('dial tick',(c[0]+math.cos(a)*.048,c[1]+math.sin(a)*.048,c[2]),(c[0]+math.cos(a)*.055,c[1]+math.sin(a)*.055,c[2]),.0015,'Cabin','Clear lamp reflector',4)
+# Calibrated faces/rounded bezels/needles are shared runtime geometry behind the
+# wheel at z=-.4705..-.4675 (game/vehicle_instruments.gd). Do not recreate the
+# obsolete forward dial/tick geometry: it overlaps the steering controls.
 rod('steering column',(-.49,.42,-.66),(-.49,.63,-.48),.045,'Cabin','Graphite trim')
 # Steering group origin lies at the centre of the rim and rotates on local Z.
 center=Vector(PIVOTS['Steering']);r=.19
