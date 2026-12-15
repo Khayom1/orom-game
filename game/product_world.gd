@@ -346,7 +346,7 @@ func _physics_process(delta: float) -> void:
 				if _exiting: seat_blend=1.0-seat_blend
 			player.avatar.global_position=player.global_position+vehicle.global_basis*Vehicle.SEAT_ANIMATION_OFFSET*seat_blend
 			var grips: Array[Vector3] = vehicle.steering_hand_targets()
-			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 and not (phone!=null and (phone.is_open or phone.hold_weight>0.006)) else 0.0)
+			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 and not (phone!=null and (phone.is_open or phone.hold_weight>0.006)) else 0.0,.72,vehicle.steering_hand_bases(),true,vehicle.steering_grip_frame())
 			player.avatar.set_swimming(false)
 			player.avatar.update_motion(delta,Vector3.ZERO,not _exiting,false,true,player.yaw,interior and not focus)
 			var drive: Vector3 = game.controls.drive_input()
@@ -585,7 +585,7 @@ func _update_remote(delta: float) -> void:
 			# shoulders behind their cabin. The excluded proxy collider still lerps.
 			visual.global_position=target+remote_car.global_basis*Vehicle.SEAT_ANIMATION_OFFSET
 			var grips:Array[Vector3]=remote_car.steering_hand_targets()
-			visual.set_driving_pose(grips[0],grips[1],1.0 if remote_seat==0 else 0.0)
+			visual.set_driving_pose(grips[0],grips[1],1.0 if remote_seat==0 else 0.0,.72,remote_car.steering_hand_bases(),true,remote_car.steering_grip_frame())
 		else:
 			visual.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)
 		actor.prepare_network_swim(delta,state.pose=="swim" and remote_seat<0)
