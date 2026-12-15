@@ -70,8 +70,17 @@ func _run() -> void:
 	phone.stop_recording()
 	await pause_frames(3)
 	check("live world video records multiple frames",phone.store.media.size()==before+2 and phone.store.media[0].get("frames",0)>3)
+	var rear_handset:Transform3D=phone.model.global_transform
 	phone.switch_lens();phone.set_camera_mode("photo");phone.open_app("camera")
-	await pause_frames(8);phone.shutter();await pause_frames(5)
+	var selfie_contact_clear:=true
+	var maximum_handset_shift:=0.0
+	for i in 8:
+		await process_frame
+		selfie_contact_clear=selfie_contact_clear and game.player.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform)
+		maximum_handset_shift=maxf(maximum_handset_shift,rear_handset.origin.distance_to(phone.model.global_position))
+	check("front lens retains actual finger clearance and reachable grip after video aiming",selfie_contact_clear and maximum_handset_shift<0.003)
+	report.selfie_contact={"clear":selfie_contact_clear,"maximum_handset_shift_m":maximum_handset_shift}
+	phone.shutter();await pause_frames(5)
 	await capture("selfie")
 	await tap(Vector2(78,875))
 	check("camera Gallery button responds to real touchscreen dispatch",phone.ui.current_app=="gallery")

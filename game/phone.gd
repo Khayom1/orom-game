@@ -177,7 +177,10 @@ func _update_pose(delta: float) -> void:
 	var facing:=float(player.get("yaw")) if player.get("yaw")!=null else player.rotation.y
 	var rotation_basis:=Basis(Vector3.UP,facing)
 	var pocket:=Vector3(0.21,0.76,-0.06)
-	var held:=Vector3(0.16,1.34,-0.33 if not selfie else -0.45)
+	# Switching lenses must keep the same reachable grip. Extending the whole
+	# handset for a selfie exceeded the arm's reach and moved the focus camera
+	# into the forearm, covering the screen even after its entry contact check.
+	var held:=Vector3(0.16,1.34,-0.33)
 	if bool(player.get("sitting")):held.y-=0.29;pocket.y-=0.26
 	var pose:=Transform3D(rotation_basis,player.global_position)
 	model.global_position=pose*(pocket.lerp(held,ease)+Vector3(0,sin(_clock*1.55)*0.0008*ease,0))
@@ -186,8 +189,10 @@ func _update_pose(delta: float) -> void:
 	if lens!=null:
 		lens.global_position=model.to_global(Vector3(0,0.060,0.012 if selfie else -0.012))
 		if selfie:
-			lens.look_at(player.global_position+Vector3(0,1.52 if not bool(player.get("sitting")) else 1.22,0),Vector3.UP)
-			lens.fov=78.0 if camera_mode!="portrait" else 64.0
+			# Frame the face from the physical front lens at the same held distance;
+			# changing optics must not stretch the avatar's arm or move its grip.
+			lens.look_at(player.global_position+Vector3(0,1.60 if not bool(player.get("sitting")) else 1.30,0),Vector3.UP)
+			lens.fov=90.0 if camera_mode!="portrait" else 74.0
 		else:
 			lens.global_basis=Basis(Vector3.UP,facing+_camera_yaw)*Basis(Vector3.RIGHT,_camera_pitch)
 			lens.fov=78.0 if camera_mode!="portrait" else 43.0

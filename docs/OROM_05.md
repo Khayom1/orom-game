@@ -304,3 +304,22 @@ executable is `4.6.3.stable.official.7d41c59c4`, SHA256
 `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`,
 unchanged before and after the complete native batch. These are migration gates,
 not a claim that the next Android export or physical microphone has passed.
+
+## Continuous selfie grip correction
+
+Inspection of the upgraded engine's actual phone render found an older visible
+defect after changing to the front lens. The handset itself moved 12 cm forward,
+requesting 0.563 m of reach from a roughly 0.557 m arm. The entry-only Focus gate
+had already passed, so the palm could cross the glass later. This conditional
+also exists in ce1cf9a; it is not attributed to the engine upgrade.
+
+The physical handset now stays in the same reachable pose for both lenses.
+Only the front camera's aim and field of view change for a real selfie. No body
+is hidden and no prepared portrait substitutes for capture. The actual wrist
+error falls from 16 mm to about 0.12 mm, with all evaluated fingers behind the
+glass. A new full-scene render gate checks continuous contact through camera
+aiming, video capture and rear-to-front switching; the observed handset drift
+is 0.985 mm of normal bob, not the old 12 cm jump. Ten rendered phone checks,
+Phone49, Hand16 and Product45 pass with clean native logs. The workflow now runs
+this actual phone/skin capture in its Vulkan stage and preserves the real JPEGs
+and short in-phone AVI separately from the later mixed-audio gameplay MP4.

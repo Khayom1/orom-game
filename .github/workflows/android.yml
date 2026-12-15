@@ -192,6 +192,12 @@ jobs:
           for view in sunny front rain after-rain night fog; do
             python tools/check_capture.py "build/$view.png"
           done
+          render --script res://qa/phone_capture.gd 2>&1 | tee build/phone-render.log
+          grep -F 'OROM_PHONE_RENDER_OK' build/phone-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/phone-render.log; then exit 1; fi
+          for view in home camera selfie gallery; do
+            python tools/check_capture.py "build/phone-$view.png"
+          done
       - name: Embed exact build source identity
         shell: bash
         run: |
@@ -289,6 +295,8 @@ jobs:
             build/*.json
             build/*.png
             build/*.mp4
+            build/phone-camera-*.jpg
+            build/phone-camera-video.avi
             build/lan
             build/product-lan
             build/shared-objects

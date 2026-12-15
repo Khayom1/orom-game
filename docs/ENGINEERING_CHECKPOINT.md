@@ -248,3 +248,15 @@ process exits and no runtime errors. The observed executable
 f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3
 before/after the full batch. Actual Android input, camera/media, two native call
 cycles, final movie and profile remain required on the subsequent exact commit.
+
+### Selfie grip remains valid after Focus entry
+
+The real phone capture exposed a pre-existing 12cm handset shift on front-lens
+selection. It exceeded arm reach and put the palm through the screen after
+Focus's initial contact guard. The handset now keeps the reachable rear-lens
+pose; only front-camera aim/FOV handles selfie framing. Actual wrist error is
+about0.12mm instead of16mm, and a new post-video/aiming lens-switch check verifies
+contact, clear fingers and no handset jump. Actual phone-render10, Phone49,
+Hand16 and Product45 pass; the workflow now also runs this render on Vulkan.
+Checkpoint05505b6 preserves the independently validated engine/audio migration.
+The selfie follow-up requires the complete exact-source Android/movie/profile run.
