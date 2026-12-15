@@ -1,0 +1,16 @@
+{
+  "status": "UNAPPLIED PROPOSAL; Python syntax parsed only; not native/delivery acceptance",
+  "target_commit": "3e4bb53cf2a23beceea7b5f0f0bb834888ab9e9a",
+  "target_tree": "a2f3778428282eef772c59b77d34f1d7bb4fa1fe",
+  "original_blobs": {
+    ".github/workflows/android.yml": "bf84bd33ab8eedec7d1aabf9eab8a756569bd45d",
+    "tools/assemble_delivery.py": "67d0958062d0f143a9262de0ce933d3458176b9c"
+  },
+  "patch_sha256": "a882492d44af7d50fad1f13ab5e6299e3da8d75433b3284eb23e8373bb40b292",
+  "syntax_parsed": true,
+  "production_files_changed": false,
+  "shared_files_changed": false,
+  "native_before_candidate": "UNRUN; must pass parent review and explicit native gate before shared integration",
+  "apply_option": "--unidiff-zero; only against the two pinned original blobs",
+  "check_against_exact_original_files": "git apply --unidiff-zero --check exited0"
+}

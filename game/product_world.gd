@@ -322,6 +322,7 @@ func _exit_requested(actor: Node3D, point: Vector3) -> void:
 func _physics_process(delta: float) -> void:
 	if not _ready_complete: return
 	_update_input()
+	_update_remote_control_watchdog()
 	if _paused: return
 	var player = game.player
 	# Seat retargeting belongs to the visual, never the actor/collision anchor.
@@ -366,9 +367,11 @@ func _physics_process(delta: float) -> void:
 		active_speaker.set_speech_energy(game.soundscape.speech_energy)
 	_update_remote(delta)
 	_sync_world()
+
+func _update_remote_control_watchdog() -> void:
 	if lan.is_host():
 		for i in fleet.size():
-			if int(lan.seat_owners.get(i*4,0))>1 and Time.get_ticks_msec()-int(_fleet_control_times.get(i,0))>550:
+			if int(lan.seat_owners.get(i*4,0))>1 and (_paused or Time.get_ticks_msec()-int(_fleet_control_times.get(i,0))>550):
 				fleet[i].reset_controls()
 
 func _clear_pending_hand() -> void:
@@ -679,6 +682,11 @@ func _reconcile_rural_driver() -> void:
 func _remote_controls(id: int, accelerator: float, steer: float, brake: float) -> void:
 	var car_index: int=lan.driver_vehicle(id)
 	if car_index<0 or car_index>=fleet.size(): return
+	if _paused:
+		# Keep the real seat owner, but never retain propulsion received while
+		# this host is backgrounded. Only a later foreground packet may drive.
+		fleet[car_index].reset_controls()
+		return
 	_last_remote_control=Time.get_ticks_msec()
 	_fleet_control_times[car_index]=_last_remote_control
 	fleet[car_index].set_drive_input(accelerator,steer,brake)
@@ -885,6 +893,7 @@ func _notification(what: int) -> void:
 		_clear_pending_hand()
 		_phone_focus_pending=false
 		if seat==0: vehicle.reset_controls()
+		_update_remote_control_watchdog()
 		if phone!=null: phone.set_focus(false)
 	_update_input()
 
