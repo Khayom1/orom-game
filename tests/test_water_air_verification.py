@@ -1,11 +1,16 @@
 """Synthetic admission/process fixtures; no Godot, display or renderer runs."""
 import copy
+import contextlib
+import builtins
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -43,6 +48,48 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn('python tools/rural_assets.py --check', self.source)
         self.assertNotIn('python tools/rural_assets.py\n', self.source)
         self.assertNotIn('cache/save', self.source)
+
+    def blender_preflight(self):
+        setup = self.workflow['jobs']['verify-water-air']['steps'][2]['run']
+        line = next(row for row in setup.splitlines() if 'blender --background' in row)
+        args = shlex.split(line)
+        self.assertEqual(args[:7], ['timeout', '30', 'blender', '--background', '--factory-startup', '--python-exit-code', '1'])
+        return args[args.index('--python-expr') + 1]
+
+    def test_blender_has_its_own_distro_numpy_before_original_asset_preparation(self):
+        setup = self.workflow['jobs']['verify-water-air']['steps'][2]['run']
+        install = next(row for row in setup.splitlines() if 'apt-get install' in row)
+        self.assertIn('python3-numpy', shlex.split(install))
+        self.assertLess(setup.index('apt-get install'), setup.index('blender --background'))
+        self.assertLess(self.source.index('blender --background'), self.source.index('python tools/fetch_assets.py'))
+        self.assertIn("grep -F 'OROM_BLENDER_NUMPY_OK '", setup)
+        self.blender_preflight()
+
+    def test_missing_numpy_in_the_actual_blender_expression_cannot_print_success(self):
+        expression = self.blender_preflight()
+        real_import = builtins.__import__
+        fake_bpy = types.SimpleNamespace(app=types.SimpleNamespace(version_string='explicit synthetic Blender'))
+        def import_without_numpy(name, *args, **kwargs):
+            if name == 'bpy': return fake_bpy
+            if name == 'numpy': raise ModuleNotFoundError("No module named 'numpy'")
+            return real_import(name, *args, **kwargs)
+        output = io.StringIO()
+        with mock.patch('builtins.__import__', side_effect=import_without_numpy), contextlib.redirect_stdout(output):
+            with self.assertRaises(ModuleNotFoundError): exec(compile(expression, '<workflow Blender preflight>', 'exec'), {})
+        self.assertNotIn('OROM_BLENDER_NUMPY_OK', output.getvalue())
+
+    def test_successful_blender_expression_reports_the_imported_interpreter_and_module(self):
+        expression = self.blender_preflight()
+        fake_bpy = types.SimpleNamespace(app=types.SimpleNamespace(version_string='synthetic Blender version'))
+        fake_numpy = types.SimpleNamespace(__version__='synthetic numpy version', __file__='/synthetic/distro/numpy/__init__.py')
+        output = io.StringIO()
+        with mock.patch.dict('sys.modules', {'bpy': fake_bpy, 'numpy': fake_numpy}), contextlib.redirect_stdout(output):
+            exec(compile(expression, '<workflow Blender preflight>', 'exec'), {})
+        row = json.loads(output.getvalue().removeprefix('OROM_BLENDER_NUMPY_OK '))
+        self.assertEqual(row['blender'], fake_bpy.app.version_string)
+        self.assertEqual(row['numpy'], fake_numpy.__version__)
+        self.assertEqual(row['numpy_file'], fake_numpy.__file__)
+        self.assertTrue(row['python'])
 
     def test_every_stage_and_always_failure_artifact_are_present_without_fixedfps(self):
         for command in ('--stage composition', '--stage native --attempt actions-native',

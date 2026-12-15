@@ -41,9 +41,12 @@ jobs:
           touch build/.gdignore
           git rev-parse HEAD > build/water-air-verification/SOURCE_COMMIT
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends blender xserver-xorg-core xserver-xorg-video-dummy xauth x11-utils mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
+          sudo apt-get install -y --no-install-recommends blender python3-numpy xserver-xorg-core xserver-xorg-video-dummy xauth x11-utils mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
           python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0' 'PyYAML==6.0.2'
-          dpkg-query -W blender xserver-xorg-core xserver-xorg-video-dummy mesa-vulkan-drivers libvulkan1 > build/water-air-verification/packages.txt
+          # Blender's distro Python is separate from actions/setup-python.
+          timeout 30 blender --background --factory-startup --python-exit-code 1 --python-expr 'import bpy, json, numpy, sys; print("OROM_BLENDER_NUMPY_OK " + json.dumps({"blender": bpy.app.version_string, "python": sys.version, "numpy": numpy.__version__, "numpy_file": numpy.__file__}, sort_keys=True))' 2>&1 | tee build/water-air-verification/blender-python.log
+          grep -F 'OROM_BLENDER_NUMPY_OK ' build/water-air-verification/blender-python.log
+          dpkg-query -W blender python3-numpy xserver-xorg-core xserver-xorg-video-dummy mesa-vulkan-drivers libvulkan1 > build/water-air-verification/packages.txt
           python -m pip freeze > build/water-air-verification/python-packages.txt
           cd "$RUNNER_TEMP/water-godot"
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"

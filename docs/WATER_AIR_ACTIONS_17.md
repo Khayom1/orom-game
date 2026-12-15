@@ -60,6 +60,25 @@ versions are recorded rather than represented as the prior local backend.
 Sources, prepared assets/imported files, engine and Vulkan implementation are
 bound before and after every accepted stage and again at final admission.
 
+### First public-runner setup failure and narrow dependency correction
+
+The original48f run49616079703 completed with failure on2026-12-15 at18:33:59 UTC,
+before any Godot acceptance observation. Its Ubuntu26.04.1 runner installed
+Blender5.0.1. The glTF importer in `tools/optimize_rock.py` could not import NumPy:
+the pinned pip package belonged to actions/setup-python3.12, while Blender used
+its separate distro interpreter. The full original job log and failed artifact
+16916306161 remain evidence, not a passed native run.
+
+The successor explicitly installs `python3-numpy` with the distro Blender and
+runs a bounded30-second background/factory-startup interpreter preflight before
+asset preparation. `--python-exit-code 1` makes a Python failure fail the step;
+the success marker is emitted only after importing NumPy and records the actual
+Blender, Python, NumPy version and module path. The hosted Python pins, original
+asset conversions/verifiers, all native/render observers, their bounds and
+one-day artifact retention are unchanged. Synthetic tests execute that exact
+preflight expression with a missing module and a successful explicit fixture;
+they do not claim the corrected cloud environment has run.
+
 ## Required sequential observations
 
 The workflow executes these concrete commands; every attempt directory is
