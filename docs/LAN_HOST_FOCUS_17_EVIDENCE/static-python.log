@@ -1,0 +1,30 @@
+test_blocked_throttle_rejected (test_lan_host_focus.NativeReceiptTests.test_blocked_throttle_rejected) ... ok
+test_blocked_timestamp_refresh_rejected (test_lan_host_focus.NativeReceiptTests.test_blocked_timestamp_refresh_rejected) ... ok
+test_boolean_brake_rejected (test_lan_host_focus.NativeReceiptTests.test_boolean_brake_rejected) ... ok
+test_coasting_in_background_rejected (test_lan_host_focus.NativeReceiptTests.test_coasting_in_background_rejected) ... ok
+test_duplicate_success_marker_rejected (test_lan_host_focus.NativeReceiptTests.test_duplicate_success_marker_rejected) ... ok
+test_empty_actual_packets_rejected (test_lan_host_focus.NativeReceiptTests.test_empty_actual_packets_rejected) ... ok
+test_failed_assertion_cannot_hide_under_passed (test_lan_host_focus.NativeReceiptTests.test_failed_assertion_cannot_hide_under_passed) ... ok
+test_missing_lifecycle_phase_rejected (test_lan_host_focus.NativeReceiptTests.test_missing_lifecycle_phase_rejected) ... ok
+test_missing_raw_assertion_rejected (test_lan_host_focus.NativeReceiptTests.test_missing_raw_assertion_rejected) ... ok
+test_missing_timestamp_pair_rejected (test_lan_host_focus.NativeReceiptTests.test_missing_timestamp_pair_rejected) ... ok
+test_missing_watchdog_assertion_rejected (test_lan_host_focus.NativeReceiptTests.test_missing_watchdog_assertion_rejected) ... ok
+test_nan_throttle_rejected (test_lan_host_focus.NativeReceiptTests.test_nan_throttle_rejected) ... ok
+test_native_error_after_marker_rejected (test_lan_host_focus.NativeReceiptTests.test_native_error_after_marker_rejected) ... ok
+test_ownership_revocation_rejected (test_lan_host_focus.NativeReceiptTests.test_ownership_revocation_rejected) ... ok
+test_partial_release_flag_lie_rejected (test_lan_host_focus.NativeReceiptTests.test_partial_release_flag_lie_rejected) ... ok
+test_partial_report_rejected (test_lan_host_focus.NativeReceiptTests.test_partial_report_rejected) ... ok
+test_quiet_interval_with_new_packet_rejected (test_lan_host_focus.NativeReceiptTests.test_quiet_interval_with_new_packet_rejected) ... ok
+test_raw_report_disagreement_rejected (test_lan_host_focus.NativeReceiptTests.test_raw_report_disagreement_rejected) ... ok
+test_synthetic_complete_client (test_lan_host_focus.NativeReceiptTests.test_synthetic_complete_client) ... ok
+test_synthetic_complete_host (test_lan_host_focus.NativeReceiptTests.test_synthetic_complete_host) ... ok
+test_wrong_engine_build_rejected (test_lan_host_focus.NativeReceiptTests.test_wrong_engine_build_rejected) ... ok
+test_wrong_fixture_rejected (test_lan_host_focus.NativeReceiptTests.test_wrong_fixture_rejected) ... ok
+test_wrong_native_source_rejected (test_lan_host_focus.NativeReceiptTests.test_wrong_native_source_rejected) ... ok
+test_wrong_packet_owner_rejected (test_lan_host_focus.NativeReceiptTests.test_wrong_packet_owner_rejected) ... ok
+test_zero_gas_packet_is_not_a_propulsion_challenge (test_lan_host_focus.NativeReceiptTests.test_zero_gas_packet_is_not_a_propulsion_challenge) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.004s
+
+OK
