@@ -55,6 +55,7 @@ REQUIRED_GATES = (
     ("qa/audio_context_test.gd", "audio-context.log", "audio-context.json", "OROM_AUDIO_CONTEXT_OK"),
     ("qa/audio_focus_test.gd", "audio-focus.log", "audio-focus-candidate.json", "OROM_AUDIO_FOCUS_OK"),
     ("qa/mobile_quality_profile_capsule_test.gd", "mobile-quality-capsule.log", "mobile-quality-capsule.json", "OROM_MOBILE_QUALITY_CAPSULE_OK"),
+    ("qa/steering_quality_contacts.gd", "steering-quality-contacts.log", "steering-quality-contacts.json", "OROM_STEERING_QUALITY_CONTACTS_OK"),
     ("qa/coast_surface_capture.gd", "coast-surface-render.log", "coast-surface-render.json", "OROM_COAST_SURFACE_RENDER_OK"),
     ("qa/coast_haze_test.gd", "coast-haze-native.log", "coast-haze-native.json", "OROM_COAST_HAZE_OK"),
     ("qa/coast_boundary_test.gd", "coast-boundary-native.log", "coast-boundary-native.json", "OROM_COAST_BOUNDARY_OK"),

@@ -161,3 +161,16 @@ for editor/import/export. Final combined CI still prepares its own clean cache.
 LR025 is now acknowledged. LR010_FOUNDATION_ACCOUNTABILITY.md distinguishes
 actual source16 product, new candidates and unfinished aspirational/device
 requirements. No expansion replaces the unaccepted mobile/visual foundation.
+
+
+## 2026-12-15 15:40 UTC — real steering reach correction
+
+Original assembled cabin steering failed and remains preserved. The same
+actual-rig90-check observer now passes76/90 on the original and90/90 on the
+bounded seated-spine correction, with no native errors/warnings. Maximum
+wrist miss falls137.545mm to0.174801mm; unchanged arm lengths, pelvis, spine
+pivot, feet and first-person copied poses are independently checked. Fishing
+and flour carrying explicitly opt out. See STEERING_REACH_17.md and the full
+native before/after receipt. Original six-view cabin and moving visual review
+are still required; this is not full steering artistic/Android acceptance.
+The new90-check native gate is mandatory alongside every original gate.

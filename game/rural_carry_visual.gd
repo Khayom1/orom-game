@@ -91,7 +91,8 @@ func tick(delta: float) -> void:
 	global_transform=Transform3D(axis,resident.global_position+axis*Vector3(0,1.19+bob,-.30))
 	if visual!=null and visual.has_method("set_driving_pose"):
 		var hands:=hand_targets()
-		visual.set_driving_pose(hands[0],hands[1],amount,.30)
+		var grip_bases:Array[Basis]=[]
+		visual.set_driving_pose(hands[0],hands[1],amount,.30,grip_bases,false)
 		_owns_pose=true
 
 func _physics_process(delta: float) -> void:

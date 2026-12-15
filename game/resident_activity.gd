@@ -215,7 +215,7 @@ func tick(delta: float) -> void:
 			var right_wrist := rod_prop.global_position-right_basis*Vector3(0.079,0.028,0)
 			var left_wrist := rod_prop.to_global(POLE_DIRECTION*0.26)-left_basis*Vector3(0.079,0.028,0)
 			var grips: Array[Basis] = [right_basis,left_basis]
-			avatar.set_driving_pose(right_wrist,left_wrist,fishing_amount,0.94,grips)
+			avatar.set_driving_pose(right_wrist,left_wrist,fishing_amount,0.94,grips,false)
 			_rod_owned = fishing_amount>0.0
 	if avatar != null and avatar.has_method("set_gaze_target"):
 		if phone_active: avatar.set_gaze_target(phone_prop.global_position)

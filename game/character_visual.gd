@@ -66,6 +66,8 @@ var _phone_basis := Basis.IDENTITY
 var _drive_targets: Array[Vector3] = []
 var _drive_weight := 0.0
 var _drive_desired := 0.0
+var _drive_is_steering := true
+var _drive_spine_lean := 0.0
 var _grip_strength := 0.72
 var _grip_bases: Array[Basis] = []
 var _swimming := false
@@ -204,9 +206,10 @@ func phone_contact_ready(target: Vector3, handset: Transform3D) -> bool:
 	return true
 
 
-func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[]) -> void:
+func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[], steering_support:=true) -> void:
 	_drive_targets.assign([right,left])
 	_drive_desired = clampf(weight,0.0,1.0)
+	_drive_is_steering = steering_support
 	_grip_strength = clampf(grip_strength,0.0,1.0)
 	_grip_bases.assign(grip_bases)
 
@@ -428,6 +431,7 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	# Free limbs follow the physical stroke first. Explicit held-object and
 	# release poses below retain final authority over the occupied right arm.
 	swim_pose.apply_arms(self,rig,bones)
+	_support_steering_reach(rig,bones,delta,sitting)
 	if _drive_weight > 0.01 and _drive_targets.size() == 2:
 		_reach_hand(rig,bones,"R",_drive_targets[0],_drive_weight)
 		_reach_hand(rig,bones,"L",_drive_targets[1],_drive_weight)
@@ -678,6 +682,72 @@ func _grip_fingers(rig: Skeleton3D, bones: Dictionary, side: String, strength: f
 		var goal := rest*Quaternion(Vector3.BACK,angle)
 		var before := rig.get_bone_pose_rotation(int(finger.index))
 		rig.set_bone_pose_rotation(int(finger.index),before.slerp(goal,clampf(weight,0.0,1.0)))
+
+func _steering_reach_fits(angle:float,pivot:Vector3,shoulders:Array[Vector3],targets:Array[Vector3],reach_squared:Array[float]) -> bool:
+	var turn:=Basis(Vector3.RIGHT,angle)
+	for side:int in 2:
+		var shoulder:Vector3=pivot+turn*(shoulders[side]-pivot)
+		if shoulder.distance_squared_to(targets[side])>reach_squared[side]:return false
+	return true
+
+
+func _support_steering_reach(rig:Skeleton3D,bones:Dictionary,delta:float,sitting:bool) -> void:
+	# Fixed rim grips can cross the driver's midline at a large wheel angle.
+	# Bring the real shoulder chain into reach by rotating the seated spine;
+	# the pelvis, legs, seat, camera, rim targets and imported lengths stay put.
+	# Fishing and two-handed carrying explicitly opt out of this seat support.
+	if not _drive_is_steering:
+		_drive_spine_lean=0.0
+		return
+	var spine:int=bones.get("Spine",-1)
+	if spine<0:return
+	var torso:Transform3D=rig.get_bone_global_pose(spine)
+	var wanted:=0.0
+	if sitting and _drive_weight>.01 and _drive_targets.size()==2:
+		var shoulders:Array[Vector3]=[]
+		var targets:Array[Vector3]=[]
+		var reach_squared:Array[float]=[]
+		for side:String in ["R","L"]:
+			var upper:int=bones.get(side+" UpperArm",-1)
+			var lower:int=bones.get(side+" Forearm",-1)
+			var hand:int=bones.get(side+" Hand",-1)
+			if upper<0 or lower<0 or hand<0:return
+			var shoulder:Vector3=rig.get_bone_global_pose(upper).origin
+			var elbow:Vector3=rig.get_bone_global_pose(lower).origin
+			var wrist:Vector3=rig.get_bone_global_pose(hand).origin
+			shoulders.append(shoulder)
+			targets.append(rig.to_local(_drive_targets[targets.size()]))
+			var reach:float=maxf(.01,shoulder.distance_to(elbow)+elbow.distance_to(wrist)-.022)
+			reach_squared.append(reach*reach)
+		if not _steering_reach_fits(0.0,torso.origin,shoulders,targets,reach_squared):
+			# Bounded search for the smallest supported posture, not a target
+			# clamp or limb stretch. An unreachable target remains observable.
+			var low:=0.0
+			wanted=.56
+			for step:int in 14:
+				var trial:float=float(step+1)*.04
+				if _steering_reach_fits(trial,torso.origin,shoulders,targets,reach_squared):
+					wanted=trial
+					break
+				low=trial
+			for refinement:int in 3:
+				var middle:float=(low+wanted)*.5
+				if _steering_reach_fits(middle,torso.origin,shoulders,targets,reach_squared):wanted=middle
+				else:low=middle
+	_drive_spine_lean=move_toward(_drive_spine_lean,wanted,delta*2.4)
+	if _drive_spine_lean>.0001 and _drive_weight>.01:
+		# In this imported Rocketbox hierarchy both thighs are children of
+		# Spine, not Pelvis. Counterpose those actual hip joints after the torso
+		# rotation so seated legs/feet retain their evaluated global transforms.
+		var left:int=bones.get("L Thigh",-1)
+		var right:int=bones.get("R Thigh",-1)
+		var left_pose:Transform3D=rig.get_bone_global_pose(left) if left>=0 else Transform3D.IDENTITY
+		var right_pose:Transform3D=rig.get_bone_global_pose(right) if right>=0 else Transform3D.IDENTITY
+		torso.basis=Basis(Vector3.RIGHT,_drive_spine_lean*_drive_weight)*torso.basis
+		rig.set_bone_global_pose(spine,torso)
+		if left>=0:rig.set_bone_global_pose(left,left_pose)
+		if right>=0:rig.set_bone_global_pose(right,right_pose)
+
 
 func _reach_right_hand(rig: Skeleton3D, bones: Dictionary, world_target: Vector3, weight: float) -> void:
 	_reach_hand(rig,bones,"R",world_target,weight)
