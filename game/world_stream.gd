@@ -48,6 +48,7 @@ var _metrics:={"jobs_started":0,"jobs_completed":0,"jobs_discarded":0,
 	"worker_peak":0,"queue_peak":0,"resident_peak":0,"physics_peak":0,
 	"generated_vertices":0,"generated_triangles":0,"loaded":0,"unloaded":0,
 	"worker_max_ms":0.0,"main_finalize_max_ms":0.0,"main_over_budget":0,
+	"finalize_batch_max_ms":0.0,"finalize_batch_stage_peak":0,"finalize_batch_over_budget":0,
 	"mesh_stage_max_ms":0.0,"shape_stage_max_ms":0.0,"attach_stage_max_ms":0.0,
 	"unload_stage_max_ms":0.0,"reconcile_max_ms":0.0,"worker_peak_array_bytes":0,
 	"backdrops_created":0,
@@ -269,9 +270,24 @@ func _process(_delta:float) -> void:
 			_metrics.worker_was_main=bool(_metrics.worker_was_main) or bool(output.worker_main)
 		else:_metrics.jobs_discarded+=1
 	if not _final.is_empty():
-		_finalize_one_stage()
+		# A cell has only three main-thread stages. Spend the existing soft
+		# budget on ready work instead of imposing three extra display frames
+		# on every cell when the device is rendering slowly. Heavy native
+		# resource operations still yield before starting another stage.
+		var batch_started:=Time.get_ticks_usec()
+		var stages:=0
+		while not _final.is_empty() and stages<3:
+			_finalize_one_stage()
+			stages+=1
+			if Time.get_ticks_usec()-batch_started>=MAIN_BUDGET_US:break
 		_flush_coverage()
-		return
+		var elapsed:=Time.get_ticks_usec()-batch_started
+		_metrics.finalize_batch_max_ms=maxf(_metrics.finalize_batch_max_ms,elapsed/1000.0)
+		_metrics.finalize_batch_stage_peak=maxi(_metrics.finalize_batch_stage_peak,stages)
+		if elapsed>MAIN_BUDGET_US:_metrics.finalize_batch_over_budget+=1
+		if not _final.is_empty() or elapsed>=MAIN_BUDGET_US:return
+		# With time remaining, the completed cell can hand off to the same
+		# single numeric worker now. No second job or worker is introduced.
 	if _thread==null:
 		# Near collision always wins. The one coarse full-world visual job runs
 		# before medium/far detail, on the same worker rather than another CPU.
