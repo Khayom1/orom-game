@@ -1,6 +1,6 @@
 # TERRAIN-01: slope projection and surface continuity
 
-Current milestone: C4 pixel-equivalent correction and coordinated cost complete, three original render guards passed and reviewed; final native/control and two original observers pending. See the latest section below and task status; historical C1/C2/C3 results are not silently relabelled as C4 acceptance.
+Current milestone: COMPLETED scoped local implementation and verification. Final original9native + extra walk6 pass167/167; original5render observers pass40/40 with17original PNGs reviewed. Lead-owned shared provenance, combined release and physical-device acceptance remain pending. Historical checkpoint sections retain their original timing; see the final section below.
 
 ## Product changes
 
@@ -153,3 +153,22 @@ Durable [OROM-TERRAIN-01-C4-cost-and-guards.zip](https://chatgpt.com/library?fil
 ACK LEAD-TERRAIN-007 and LR-025 in addition to previous ACKs. LIVE7710c43c1eea38e7f3bf81537473b747f132396d, messages4e85b652acd8a7ebaf61618945892b446d1bdf25, registry74f5afa003d7c7dcf8131ec728c5fbd86949b462, README0a1f3a9dd6d820283ea73b7265d27dc78ec7c8f8. LR025 foundation-first/explicitLR010unfinished accounting retained: reachable hill geometry/dressing, fog/wet art, outer apron, connected larger Tajik world and device performance are not completed by this material patch. Root owns its shared capsule optimization; no Terrain attribution or edit. TERRAIN-02 remains unassigned.
 
 Next after coordinated ACK: exactsource16travel control with finally-restoration; final C4originalnative+walk and remaining rural-terrain/rural-banks observers; preserve complete final evidence/handoff and any unresolved gate. Shared manifest still fails its original provenance check pending lead integration. No owner action, duplicate fullCI, helper merge or next assignment. Final UTC COMPLETED/PAUSED/BLOCKED notice remains required before planned stop.
+
+
+## Final completion and handoff — 2026-12-15 16:20:00 UTC
+
+
+
+- Original native gates: **9/9**, **161 assertions**. Additional actual two-way walk: **6/6**, making **167/167** in the final C4 native aggregate.
+- Original rendered observers: **5/5**, **40 assertions**, all **17 original PNGs directly opened**. Protected coast samples: **1,398**, maximum difference **0/255**.
+- Exact source16 shader travel control: **10/10**, **227.093481 s**, original **240 s** limit, **1,547.544257 m**, three bridges and safe driver exit. Its fresh JSON is retained separately and exact C4 restoration is verified.
+- Final C4 original travel: **10/10**, **234.278385 s**, same **240 s** limit, **1,547.539852 m**, all three bridges, tyre-contact ratio **0.9993793061**, maximum surveyed-road deviation **0.83029175 m**, and safe exit. Peak resident/physics cells **150/14**. Log SHA256 `40c2ddc5d44c16971545408a09ed68b081311f7eff6164c16e1d308d995a5ae7`.
+- C4 walk: **300.250678 m**, maximum support error **0.02374763 m**, maximum step **0.04708074 m**, **696/696** physical bridge contacts and **409+409** seam observations with **zero unsupported**. Elapsed **97.791806 s**, original **180 s** bound. Log SHA256 `957c15f7753378975f44baf5382639491e5683b6c6a5997e4700a82ca1d4bb24`.
+
+The C4 travel gate is **7.184904 s (+3.16385%) longer** than the single sequential source16 control, leaving only **5.721615 s** to its hard limit. This narrow margin is explicit. Native fixed-simulation wall duration is not a render/FPS benchmark; this pair does not establish shader causality or explain the two earlier C3timeouts. The lead must preserve the original limit in combined integration acceptance. No optional repeat was used to select a faster result.
+
+
+
+Full durable packet: [OROM-TERRAIN-01-final-evidence.zip](https://chatgpt.com/library?file_id=libfile_b99153ba6d3c8191b803a35bbd07afd5&account_id=bedc8365-da9d-43be-8bce-3927852174b6),125,746,779bytes/423entries, SHA256 `de96e1442d3ec4c65415d6b168789b840a9ef294e08fcc54856fee891cadf73d`; CRC/payload hashes verified. All98motion originals remain in the separately linked109,905,537byte archive. Current exact source, implementation, results, failure/provenance qualifications and integration commands are in `coordination/handoffs/TERRAIN-01.md`.
+
+Last engine ended16:14:06.560949UTC; foreground sequence16:14:06.711859, no active local engine and no further planned run. ACK LEAD008/009 and LR026: no immediate owner action. Current scope is frozen; no TERRAIN02 assignment, helper merge, fullCI duplication, new session or paid resource. Physical A35, complete world/AAA/art/commercial acceptance remain pending with the lead.
