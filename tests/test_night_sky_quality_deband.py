@@ -57,6 +57,22 @@ class NightDebandTests(unittest.TestCase):
             self.assertLess(abs(math.fsum(quantized) / len(quantized) - true_value), 1.5e-5)
             self.assertLessEqual(max(abs(v - true_value) for v in quantized), step)
 
+    def test_legal_pixel_caller_is_the_only_permitted_panorama_change(self):
+        source = (ROOT / 'shaders/panorama.gdshader').read_text()
+        explicit = 'lit_sky(EYEDIR, vec3(FRAGCOORD.xy, 0.0), false)'
+        original = 'lit_sky(EYEDIR, vec3(0.0), false)'
+        self.assertEqual(source.count(explicit), 1)
+        self.assertTrue(Q.STAR.panorama_contract(source))
+        self.assertTrue(Q.STAR.panorama_contract(source.replace(explicit, original)))
+        for altered in [source.replace('FRAGCOORD.xy', 'FRAGCOORD.yx'),
+                        source.replace('* 0.45', '* 0.46'), source + explicit]:
+            self.assertFalse(Q.STAR.panorama_contract(altered))
+        helper = Q.STAR.body((ROOT / 'shaders/lake_sky.gdshaderinc').read_text(), 'lit_sky')
+        self.assertNotIn('FRAGCOORD', helper)
+        self.assertIn('night_quantization_dither(screen_pixel.xy)', helper)
+        self.assertEqual(Q.STAR.digest(ROOT / 'shaders/water.gdshader'),
+                         Q.STAR.UNCHANGED['shaders/water.gdshader'])
+
     def test_star_seed_source_remains_independent_of_screen_dither(self):
         source = (ROOT / 'shaders/lake_sky.gdshaderinc').read_text()
         self.assertNotIn('FRAGCOORD', Q.STAR.body(source, 'night_star_light'))

@@ -5,6 +5,6 @@ void sky() {
     if (AT_CUBEMAP_PASS) {
         COLOR = landscape_light(textureLod(light_probe, panorama_uv(EYEDIR), 3.0).rgb) * 0.45;
     } else {
-        COLOR = lit_sky(EYEDIR, vec3(0.0), false);
+        COLOR = lit_sky(EYEDIR, vec3(FRAGCOORD.xy, 0.0), false);
     }
 }

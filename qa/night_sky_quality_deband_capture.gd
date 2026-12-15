@@ -8,6 +8,7 @@ const CurrentSky=preload("res://shaders/panorama.gdshader")
 const CurrentWater=preload("res://shaders/water.gdshader")
 const BASELINE_COMMIT="97e6a8d45e1b158a74c1a3f31739caa68dc847d5"
 const BASELINE_INCLUDE_SHA="1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc"
+const BASELINE_PANORAMA_SHA="bb735066795321723305d71d3cb85eb342e47c0abbc77a316613858566d074ac"
 const SOURCES:=["game/main.gd","game/atmosphere.gd","game/climate.gd","game/shore.gd","game/world_stream.gd","game/rural_world.gd","game/rural_layout.gd","game/village_layout.gd","game/audio_manager.gd","shaders/lake_sky.gdshaderinc","shaders/lake_motion.gdshaderinc","shaders/panorama.gdshader","shaders/water.gdshader","shaders/terrain.gdshader","shaders/rural_terrain.gdshader","assets/surfaces/cloud_field.png","assets/surfaces/distant_ridges.png","tools/cloud_field.py","tools/night_sky_quality_probe.py","tools/night_sky_quality_deband_probe.py","tests/test_night_sky_quality_deband.py","qa/night_sky_quality_stars_only.gdshaderinc","qa/night_sky_quality_deband_capture.gd"]
 const SKY_PARAMETERS:=["field","ridges","dir_to_sun","sky_state","drift","mist","light_probe"]
 const WATER_PARAMETERS:=["field","ridges","dir_to_sun","sky_state","drift","mist","bed","rain","clock_seconds","breeze","impulse_0","impulse_1","impulse_2","impulse_3","impulse_4","impulse_5","impulse_6","impulse_7"]
@@ -209,8 +210,14 @@ func run()->void:
 	source_before=hashes();asset_before=raw_assets()
 	if not check("before include is the exact accepted97e6 star-only file",source_before["qa/night_sky_quality_stars_only.gdshaderinc"]==BASELINE_INCLUDE_SHA):quit(2);return
 	if not check("all declared shader/game/asset bytes are present",source_before.values().all(func(value):return str(value).length()==64) and asset_before.values().all(func(value):return str(value).length()==64)):quit(2);return
+	var panorama_source:=FileAccess.get_file_as_string("res://shaders/panorama.gdshader")
+	var pixel_call:="lit_sky(EYEDIR, vec3(FRAGCOORD.xy, 0.0), false)"
+	var original_call:="lit_sky(EYEDIR, vec3(0.0), false)"
+	if not check("only the legal sky entry point supplies explicit screen pixels",panorama_source.count(pixel_call)==1):await finish();return
+	var baseline_panorama:=panorama_source.replace(pixel_call,original_call)
+	if not check("before panorama caller is byte-exact accepted97e6 source",baseline_panorama.sha256_text()==BASELINE_PANORAMA_SHA):await finish();return
 	previous_sky=Shader.new()
-	previous_sky.code=FileAccess.get_file_as_string("res://shaders/panorama.gdshader").replace("res://shaders/lake_sky.gdshaderinc","res://qa/night_sky_quality_stars_only.gdshaderinc")
+	previous_sky.code=baseline_panorama.replace("res://shaders/lake_sky.gdshaderinc","res://qa/night_sky_quality_stars_only.gdshaderinc")
 	previous_water=Shader.new()
 	previous_water.code=FileAccess.get_file_as_string("res://shaders/water.gdshader").replace("res://shaders/lake_sky.gdshaderinc","res://qa/night_sky_quality_stars_only.gdshaderinc")
 	game=Scene.instantiate();game.inspection=true;root.add_child(game)

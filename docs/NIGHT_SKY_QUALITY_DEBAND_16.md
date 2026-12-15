@@ -11,9 +11,11 @@
 
 `1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc`
 
-**Номзади ҳозираи debanding танҳо санҷиши статикӣ дорад. Компилятсияи
-Godot, панҷ ҷуфти нави Mobile ва ҳаракати камера ҳанӯз иҷро нашудаанд.**
-Ҳеҷ натиҷаи визуалӣ, APK ё беҳбудии суръат барои он даъво намешавад.
+**Иҷрои аввалини debanding дар Mobile аз хатои воқеии компилятсияи
+shader ноком шуд ва қабул нашуд. Ислоҳи маҳдуди caller омода аст;
+рендери такрории он ҳанӯз интизор мебошад.** Ҳеҷ натиҷаи визуалии
+debanding, APK ё беҳбудии суръат барои он даъво намешавад. Далели
+нокомӣ ва сабаби ислоҳ дар охири ҳамин ҳуҷҷат нигоҳ дошта шудаанд.
 
 ## Сабаби мушаххас
 
@@ -69,7 +71,8 @@ Render mode-и умумии `use_debanding` интихоб нашуд: дар м
 
 ## Санҷиш ва қабули ҳанӯз интизор
 
-20 санҷиши Python, аз ҷумла ҳамаи 12 санҷиши қаблии ситораҳо, гузаштаанд.
+21 санҷиши Python, аз ҷумла ҳамаи 12 санҷиши қаблии ситораҳо, гузаштанд.
+Онҳо reference-и ситораҳо ва номзади debanding-ро ҷудогона месанҷанд.
 Онҳо reference-и дақиқ, ҳифзи helper-ҳои қабулшуда, ҳадди ним-bin,
 тақсимоти бе offset-и миёна, wrap-и uint32 бо golden-и мустақили BigInt,
 қиматҳои Filmic/sRGB ва fractional-level quantization-ро месанҷанд.
@@ -111,3 +114,45 @@ CPU-и viewport танҳо кори renderer аст, на AI/audio/autosave. Tim
 intervalҳо, draw call, primitives ва camera/lighting metadata сабт мешаванд.
 Ин муқоисаи кӯтоҳи пайдарпайи як саҳнаи яхкардашуда аст: аз вақти ҳалқаи
 омодагӣ ё ин намунаи маҳдуд беҳбудии суръати маҳсулот хулоса намешавад.
+
+
+## First native rejection and scoped compiler correction
+
+The first Mobile run of exact commit `4c9a31805cf5c91d54ffed3ece006bac831d797d`
+on 2026-12-15 was rejected. It exited with code 1 after 212.676 wall seconds:
+56 assertions contained 11 failures, and the raw log contained 11 engine or
+shader errors. The compiler rejected `FRAGCOORD` inside the shared `lit_sky`
+helper. Calling that helper only for reflections does not exempt its
+function declaration from compilation in the spatial water shader.
+
+The failed report, 36 actual PNGs, logs and source/backend receipts are
+preserved under `build/night-sky-deband/failed-4c9-first/`: 47 files and
+5,519,130 bytes before the preservation manifest. The original hashes are:
+
+- Child log SHA256: `45bcaa2d2325b5bdb76acf75e595cf8d9c805e1993964926d7ca11898b6a1dd2`.
+- Native report SHA256: `dcdf4b5ee8bb45d8ca8b74394f994804cd9dddbb5ffbd846efaf9ff72f1d12c4`.
+
+A separate Fauna movie may have overlapped this run. No exclusive-host or
+performance conclusion is drawn. The observer could not identify the scoped
+process through `/proc`, so RSS and HWM are unavailable, not zero.
+
+The correction retains the actual original **three-argument** helper contract.
+Its previously unused `vec3 texel` parameter becomes `screen_pixel`. Exactly
+one `panorama.gdshader` caller supplies `vec3(FRAGCOORD.xy, 0.0)` from the legal
+`sky()` entry point. The water caller remains byte-identical, passing
+`vec3(0.0)` with `reflection=true`; it bypasses dither. Texture fetch count,
+derivative placement, noise amplitude and distribution, night/ridge mask and
+TIME independence remain unchanged. The filtered/prepared weather and water
+functions remain unchanged.
+
+The comparison fixture restores the panorama caller's exact original
+`vec3(0.0)`, then requires the complete restored panorama SHA256
+`bb735066795321723305d71d3cb85eb342e47c0abbc77a316613858566d074ac`
+before substituting the immutable `97e6` include. Static checks accept only
+this single explicit pixel-argument change and reject unrelated lighting,
+cubemap or coordinate changes. The parameter-name guard permits only the
+original or new name, with identical types and arity.
+
+This corrects the compiler contract. Visual acceptance and all original
+pixel, resource and mean limits still require a new actual run. No retry was
+performed during the reserved external Terrain window, 15:25–15:35 UTC.

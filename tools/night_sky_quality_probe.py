@@ -51,6 +51,19 @@ def body(source, name):
     raise ValueError('Unterminated shader function ' + name)
 
 
+def panorama_contract(source):
+    # The native failure proved fragment builtins are entry-point scoped.
+    # Accept only the one authorized caller substitution, never other lighting
+    # or cubemap edits. The original unchanged source remains accepted too.
+    original = 'lit_sky(EYEDIR, vec3(0.0), false)'
+    explicit = 'lit_sky(EYEDIR, vec3(FRAGCOORD.xy, 0.0), false)'
+    if explicit in source:
+        if source.count(explicit) != 1 or original in source:
+            return False
+        source = source.replace(explicit, original)
+    return hashlib.sha256(source.encode('utf-8')).hexdigest() == UNCHANGED['shaders/panorama.gdshader']
+
+
 def source_checks(root=ROOT):
     old_path = root / 'qa/night_sky_quality_before.gdshaderinc'
     new_path = root / 'shaders/lake_sky.gdshaderinc'
@@ -60,7 +73,10 @@ def source_checks(root=ROOT):
         checks.append({'test': name, 'passed': bool(result)})
     check('before include is exact source16', digest(old_path) == BASELINE_SHADER_SHA256)
     for name, expected in UNCHANGED.items():
-        check('unchanged ' + name, digest(root / name) == expected)
+        if name == 'shaders/panorama.gdshader':
+            check('panorama preserves exact baseline apart from explicit pixel argument', panorama_contract((root / name).read_text()))
+        else:
+            check('unchanged ' + name, digest(root / name) == expected)
     for name in ('panorama_uv', 'landscape_light', 'lake_horizon', 'ridge_uv', 'ridge_reflection_lod', 'ridge_sample_lod', 'ridge_sample'):
         check('unchanged shared helper ' + name, body(old, name) == body(new, name))
     old_body, new_body = body(old, 'lit_sky_prepared'), body(new, 'lit_sky_filtered')
@@ -71,9 +87,11 @@ def source_checks(root=ROOT):
         value = re.sub(r'//[^\n]*', '', body(new, name))
         check(name + ' remains derivative-free and explicit-LOD',
               re.search(r'\b(?:dFdx|dFdy|fwidth|texture)\s*\(', value) is None)
-    check('prepared and ordinary signatures preserved',
+    check('prepared signature and ordinary argument types and arity preserved',
           'vec3 lit_sky_prepared(vec3 ray, vec3 texel, bool reflection, vec4 land)' in new
-          and 'vec3 lit_sky(vec3 ray, vec3 texel, bool reflection)' in new)
+          and re.findall(r'^vec3 lit_sky\([^\n]+\)', new, re.M) in (
+              ['vec3 lit_sky(vec3 ray, vec3 texel, bool reflection)'],
+              ['vec3 lit_sky(vec3 ray, vec3 screen_pixel, bool reflection)']))
     ordinary = body(new, 'lit_sky')
     check('pixel footprint is in the uniform nonreflection night branch',
           'if (!reflection && sky_state.x < 0.66)' in ordinary

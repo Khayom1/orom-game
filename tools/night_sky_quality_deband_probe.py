@@ -55,7 +55,7 @@ def source_checks(root=ROOT):
                            'passed': STAR.body(old, name) == STAR.body(new, name)})
     checks.append({'test': 'uniform interfaces and original texture bytes unchanged',
                    'passed': re.findall(r'^uniform[^\n]+', old, re.M) == re.findall(r'^uniform[^\n]+', new, re.M)
-                   and all(STAR.digest(root / name) == sha for name, sha in STAR.UNCHANGED.items())})
+                   and all(STAR.panorama_contract((root / name).read_text()) if name == 'shaders/panorama.gdshader' else STAR.digest(root / name) == sha for name, sha in STAR.UNCHANGED.items())})
     dither = re.sub(r'//[^\n]*', '', STAR.body(new, 'night_quantization_dither'))
     checks.append({'test': 'dither is static integer-only noise without texture or derivatives',
                    'passed': re.search(r'\b(?:TIME|texture|textureLod|dFdx|dFdy|fwidth|sin|cos)\b', dither) is None
@@ -64,7 +64,9 @@ def source_checks(root=ROOT):
     checks.append({'test': 'only nonreflection upper night sky is perturbed',
                    'passed': 'if (!reflection && sky_state.x < 0.18 && ray.y > 0.0)' in ordinary
                    and '(1.0 - smoothstep(0.0, 0.18, sky_state.x)) * (1.0 - land.a)' in ordinary
-                   and ordinary.count('night_quantization_dither(FRAGCOORD.xy)') == 1
+                   and ordinary.count('night_quantization_dither(screen_pixel.xy)') == 1
+                   and 'FRAGCOORD' not in ordinary
+                   and 'vec3 lit_sky(vec3 ray, vec3 screen_pixel, bool reflection)' in new
                    and ordinary.rstrip().endswith('return lit_sky_filtered(ray, reflection, land, star_pixel_angle);')})
     checks.append({'test': 'prepared water call graph still excludes dither and derivatives',
                    'passed': all('night_quantization_dither' not in STAR.body(new, name)

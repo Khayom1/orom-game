@@ -174,7 +174,7 @@ float night_quantization_dither(vec2 pixel) {
     return (float(seed & uint(65535)) / 65535.0 - 0.5) * (2.0 / 1023.0);
 }
 
-vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
+vec3 lit_sky(vec3 ray, vec3 screen_pixel, bool reflection) {
     vec3 folded_ray = vec3(ray.x, abs(ray.y), ray.z);
     float star_pixel_angle = 0.0;
     // reflection and sky_state are uniform at these call sites. Derivatives
@@ -188,7 +188,7 @@ vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
     if (!reflection && sky_state.x < 0.18 && ray.y > 0.0) {
         vec3 color = lit_sky_filtered(ray, reflection, land, star_pixel_angle);
         float weight = (1.0 - smoothstep(0.0, 0.18, sky_state.x)) * (1.0 - land.a);
-        return color + vec3(night_quantization_dither(FRAGCOORD.xy) * weight);
+        return color + vec3(night_quantization_dither(screen_pixel.xy) * weight);
     }
     return lit_sky_filtered(ray, reflection, land, star_pixel_angle);
 }
