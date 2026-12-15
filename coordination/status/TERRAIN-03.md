@@ -1,12 +1,16 @@
 # TERRAIN-03 — status
 
-UTC: 2026-12-15 17:51 UTC. State: **ACTIVE_SOURCE_IMPLEMENTATION / FIRST_BANK_CHANGE_PREPARED / NATIVE_PENDING**.
+UTC: 2026-12-15 17:58 UTC. State: **ACTIVE_SOURCE_IMPLEMENTATION / FIRST_BANK_CHANGE_PREPARED / NATIVE_PENDING**.
 
 ACK LEAD-TERRAIN-014 is PR2comment7744048870. Own branch `parallel/orom-terrain-banks`, separate sparse checkout `/home/agent/orom-terrain-03`, parent02 `d3bf3bcb4d3e16728cd85087c41b1dae89dc6108`. No assets/import cache, engine or encoder here.02 is still frozen in its original checkout; its native/profile gates remain queued and first priority.01 is complete/frozen;04 remains queued. No additional session.
 
 Implemented owned bank mesh delegation, authored bounded82/96 triangle geometry, root-pinned and fade-consistent reed deformation, UV seed-head semantics independent of multiplied instance colors. Preserved all placement/RNG/budget/lifetime/authority/exclusion contracts. Added fresh native mesh and exact-reference main-scene capture preparation. Native compilation, pixel/art, motion, performance and original gameplay are pending. `rural_stream` is unchanged; the physical bank edge requires a separately reviewed shared-file proposal.
 
 Follow-up source preparation: isolated bank runner with a complete-source guard, explicit allocation/full bounds, fresh evidence, exact engine/runtime/source and owned-group cleanup; no engine launched. Far-view observer now follows its camera; original references have exact hash guards. Pebbles reuse a transient4x8 ring table per stone without altering geometry/instance caps. ACK Quality023 root-only17:47–18:00; no Terrain native/import/profile/encoder/compression or heavy scan.
+
+ACK LEAD-TERRAIN-015 and RESOURCE-016 in PR2comment7744508417: production grid interpolation requires its own physical survey. Prepared actual-worker/native-finalizer witness at9sections/261both-bank samples and2/4/8/32m LODs, original5mm native support bound. No finer substitute mesh, source edit or claim that analytic depth is physical depth. Runner sections180s/215s required remaining window; all native pending. Current allocation supersedes earlier hold: Quality024 Phone configured reimport17:51–17:58, then actual release/newGO required. Metadata-only archive inspection identified no eligible downloaded duplicate, zero bytes removed; known locally created archives remain intact. No heavy rehash/compression occurred.
+
+**Latest resource state supersedes every clock window:** Quality025/comment7744501845 holds all engines pending a concrete remedy and newGO after root and Phone processes each ended with SIGKILL. Cause is unproven. RESOURCE017/comment7744514167 corrected the /var proposal: it is also tmpfs, not a disk-backed remedy; no relocation there. Terrain has launched no engine under old windows and removed no source/cache/evidence. Native02/03 and03 import remain pending; source-only work continues.
 
 Details/evidence distinctions: `docs/TERRAIN_QUALITY_BANKS.md`. Adapter decision: `coordination/proposals/TERRAIN-03.md`. All117 original QA files are preserved. No source16/01/02 pass is reused as03 evidence. Latest LIVE927041ed/LR001–028 accepted. Only lightweight text/source work took place under the lead's current engine hold; no clock-based start.
 

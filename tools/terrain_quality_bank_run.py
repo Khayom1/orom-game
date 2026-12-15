@@ -2,7 +2,7 @@
 """One source-bound bank observation inside a fresh explicit lead allocation.
 
 Preparation prints argv only: it does not assert that the sparse source has
-assets/imports or launch an engine. Mesh60s; actual pairs/profile600s, with the
+assets/imports or launch an engine. Mesh60s, sections180s, pairs/profile600s, with the
 original local-render outer30s and a further35s shutdown/evidence reserve.
 """
 import argparse
@@ -21,6 +21,7 @@ from terrain_quality_material_render import ENGINE_SHA, native_processes, utc, v
 
 SUITES = {
     "mesh": ("qa/terrain_quality_bank_mesh.gd", "OROM_TERRAIN_QUALITY_BANK_MESH_OK", 60),
+    "sections": ("qa/terrain_quality_bank_sections.gd", "OROM_TERRAIN_BANK_SECTIONS_OK", 180),
     "pairs": ("qa/terrain_quality_bank_capture.gd", "OROM_TERRAIN_BANK_CAPTURE_OK", 600),
     "profile": ("qa/terrain_quality_bank_capture.gd", "OROM_TERRAIN_BANK_CAPTURE_OK", 600),
 }
@@ -71,7 +72,7 @@ def main():
     args = parser.parse_args()
     if not args.tag or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in args.tag):
         parser.error("Use a fresh lowercase letters/digits/hyphen tag")
-    if args.views and (args.suite == "mesh" or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-," for c in args.views)):
+    if args.views and (args.suite in {"mesh", "sections"} or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-," for c in args.views)):
         parser.error("Views are only supported by render observations")
     if len(args.source) != 40 or any(c not in "0123456789abcdef" for c in args.source):
         parser.error("--source requires the exact frozen commit SHA")
@@ -80,7 +81,7 @@ def main():
     destination = args.output_dir.resolve() / label
     report_path = destination / (label + ".json")
     engine = Path(os.environ["OROM_GODOT"]).resolve()
-    if args.suite == "mesh":
+    if args.suite in {"mesh", "sections"}:
         command = [str(engine), "--headless", "--path", str(ROOT), "--script", "res://" + script,
                    "--", "--output=" + str(report_path)]
         outer_bound = bound

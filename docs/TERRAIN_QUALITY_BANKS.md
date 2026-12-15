@@ -1,6 +1,6 @@
 # TERRAIN-03 — authored stream-bank detail, first source checkpoint
 
-State: **IMPLEMENTED SOURCE / NOT NATIVE OR ART ACCEPTED**. This is a continuing task, not completion. Observation: 2026-12-15 17:51 UTC.
+State: **IMPLEMENTED SOURCE / NOT NATIVE OR ART ACCEPTED**. This is a continuing task, not completion. Observation: 2026-12-15 17:58 UTC.
 
 ## Isolation and authority
 
@@ -33,6 +33,8 @@ The next source preparation adds `tools/terrain_quality_bank_run.py`: unique evi
 The shader cannot make the present water edge physically shallow. Outside the legacy transition, shared terrain incision retains a bed at least.42m below the water through1.8m lateral distance, while authoritative water/visible stream stop at1.65m. The first.15m outside the visible edge can therefore remain submerged in height but dry in water authority. Original water fixtures require center depth.35–.48m, actual wading speed, dry banks and dry bridge support. No alpha fade, shader depth invention or test weakening is used to conceal this mismatch.
 
 The precise read-only adapter proposal and required shared geometry decision are in `coordination/proposals/TERRAIN-03.md`. `rural_stream.gdshader` remains unchanged at this first checkpoint; there is no claim that mouth continuity, shallow transitions or every03 acceptance item has been fixed.
+
+**LEAD-TERRAIN-015 correction:** the preceding.42m incision is an analytic-field diagnosis. Production2/4/8m detail and32m horizon triangles can interpolate a different height between vertices. The original standalone.5m water fixture cannot establish the production collider bed. The new prepared180s `qa/terrain_quality_bank_sections.gd` uses the actual off-main `WorldStream.MeshBuilder` and production native finalizer, not a replacement finer mesh. Nine sections cover straight creek, two bends, goat-drinking approach, upstream mouth/lake join and all three bridges;29 signed offsets give261 positions across both banks. Each records analytic height, exact indexed2/4/8/32m triangle vertices/barycentric height, native ray support, authority water presence/Y and signed depths. The original5mm mesh/native bound remains; analytic differences are unthresholded diagnostic observations. A terrain-only survey cannot substitute for actual bridge/actor/wading/drinking/motion or rendered wave tests. No survey has run, and analytic depth is explicitly not accepted as physical depth. This evidence precedes any root-owned height/topology/UV2 decision.
 
 ## Remaining acceptance
 
