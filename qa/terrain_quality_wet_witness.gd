@@ -1,10 +1,10 @@
-extends "res://qa/terrain_quality_capture.gd"
+extends "res://qa/terrain_quality_material_base.gd"
 ## Original white-hill camera/light/sky, now a frozen C4/current comparison.
 ## The input moisture sweep is diagnostic; real climate is covered separately.
 const Stream=preload("res://game/world_stream.gd")
 const Shore=preload("res://game/shore.gd")
 const C4Rural=preload("res://qa/terrain_quality_c4_rural.gdshader")
-const WITNESS_SOURCES:=["qa/terrain_quality_wet_witness.gd","qa/world_stream_capture.gd",
+const WITNESS_SOURCES:=["qa/terrain_quality_material_base.gd","qa/terrain_quality_wet_witness.gd","qa/world_stream_capture.gd",
     "qa/terrain_quality_c4_rural.gdshader","shaders/terrain_quality_wet.gdshaderinc"]
 var witness_world:Node3D
 var witness_stream:Node3D
@@ -15,6 +15,7 @@ func _initialize()->void:
 	prefix="terrain-quality-wet-witness"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--prefix="):prefix=arg.trim_prefix("--prefix=").get_file()
+		if arg.begins_with("--output-dir="):evidence_directory=arg.trim_prefix("--output-dir=")
 	run.call_deferred()
 
 func material(candidate:bool)->void:
@@ -26,7 +27,7 @@ func material(candidate:bool)->void:
 func run()->void:
 	started=Time.get_ticks_msec();root.size=Vector2i(960,540)
 	Engine.max_fps=0;DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	DirAccess.make_dir_recursive_absolute("res://build")
+	DirAccess.make_dir_recursive_absolute(evidence_directory)
 	check("native Mobile white-hill witness",RenderingServer.get_current_rendering_method()=="mobile" and DisplayServer.get_name()!="headless",RenderingServer.get_video_adapter_name())
 	if not checks[-1].passed:quit(1);return
 	sources=hashes(SOURCE_FILES+WITNESS_SOURCES);assets=hashes(ASSET_FILES)
@@ -77,7 +78,7 @@ func run()->void:
 	check("source and assets unchanged",sources==hashes(SOURCE_FILES+WITNESS_SOURCES) and assets==hashes(ASSET_FILES))
 	var passed:=checks.all(func(row):return row.passed)
 	var report:={"passed":passed,"checks":checks,"views":views,"source_hashes":sources,"asset_hashes":assets,"baseline_commit":"2f18169628f0843695582b35fd88b07c4748dd59","engine":Engine.get_version_info(),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"resolution":[960,540],"scale":root.scaling_3d_scale,"fps_cap":Engine.max_fps,"vsync":DisplayServer.window_get_vsync_mode(),"camera":{"position":lens.position,"rotation":lens.rotation,"fov":lens.fov,"far":lens.far},"lighting":{"sun_rotation_degrees":sun.rotation_degrees,"sun_energy":sun.light_energy,"ambient_color":settings.ambient_light_color,"ambient_energy":settings.ambient_light_energy,"tone_mapper":settings.tonemap_mode},"stream":witness_stream.diagnostics(),"elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"scope":"Actual native C4/current shaders under the original world_stream_capture white-hill witness camera,procedural sky and1.35 directional light. Same completely settled geometry and unchanged source, no fabricated frames or edited images. Five controlled remaining-moisture inputs are diagnostic, not a real weather timeline or physical-device benchmark. Original75s readiness and inherited90s/24minimum/12stable/60maximum pixel-readback bounds retained."}
-	FileAccess.open("res://build/"+prefix+".json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open(evidence_directory.path_join(prefix+".json"),FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	Engine.time_scale=1;witness_world.queue_free()
 	for i in 14:await process_frame
 	print("OROM_TERRAIN_WET_WITNESS_OK" if passed else "OROM_TERRAIN_WET_WITNESS_FAILED");quit(0 if passed else 1)

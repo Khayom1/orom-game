@@ -1,6 +1,6 @@
 # TERRAIN-02 — porous wet terrain and continuous road materials
 
-Source preparation checkpoint: **2026-12-15 16:38:17 UTC**.
+Source preparation checkpoint: **2026-12-15 16:57:28 UTC**.
 Assignment: LEAD-TERRAIN-010 / LR027–028. Status: **IMPLEMENTING_SOURCE, native/visual/cost acceptance pending allocation**.
 
 ## Problem and actual prior evidence
@@ -15,7 +15,7 @@ The rural shader previously lowered broad wet ground toward roughness.24 and nor
 
 This is an authored material response, not a measured physical BRDF. Specular is never globally disabled. Candidate wet roughness targets are.71 for porous soil,.61 for compacted gravel,.49 for exposed rock; the limited road film blends toward.46. Normal detail stays at.56–.68 instead of broadly flattening to.25. The modest nonzero specular range.16–.30 and absorption tint remain continuous with moisture. All values require actual native visual review before acceptance.
 
-The existing last18m north exit now shares the same absorbed-moisture response and the endpoint rural roughness/normal depth. This addresses a wet-material boundary without moving the road, changing physical ruts, adding geometry or modifying climate. Upper land uses the new response; actual low shore/swash film, cabin and protected path regions retain the original code path. The shared projection include remains byte-identical to C4.
+The existing last18m north exit now uses the rural surveyed3.3m half-width coverage and edge-wear response, blends the full soil/gravel shoulder rather than just its centreline, and shares absorbed moisture plus endpoint rural roughness/normal depth. This addresses a wet-material boundary without moving the road, changing physical ruts, adding geometry or modifying climate. Upper land uses the new response; actual low shore/swash film, cabin and protected path regions retain the original code path. The shared projection include remains byte-identical to C4.
 
 No additional texture sample, texture asset, mesh, draw submission, geometry, collision, environment or HLOD coverage is introduced. This source analysis is not measured cost proof: arithmetic/branch cost will be checked with the actual raw paired renderer observations.
 
@@ -25,11 +25,13 @@ For engine semantics see the official [Godot4.6 spatial shader reference](https:
 
 Exact C4 shader references are new owned QA files copied verbatim from the frozen Git objects. The new full-main fixture inherits the previously verified settling/photo/ABBA methods. Original90s readiness/readback,24minimum/12stable/60maximum photo draws and24warmup/60measured frames per ABBA block stay unchanged. Each case holds geometry/camera/climate/texture inputs fixed across baseline/candidate.
 
-Sixteen full-main cases cover protected shoreline, north-road dry/rain/real drying, village day/rain/fog/drying and dry/wet dusk/night road cases. Dusk/night moisture-only stresses are explicitly flagged; they do not pretend the real climate produced rain at that time. The source climate dictionary and effective terrain moisture are both recorded. Repeated cases at one observer keep the same settled geometry.
+Twenty full-main cases cover protected shoreline, north-road dry/rain/real drying, village day/rain/fog/drying and dry/wet dusk/night road cases. Dusk/night moisture-only stresses are explicitly flagged; they do not pretend the real climate produced rain at that time. The source climate dictionary and effective terrain moisture are both recorded. Repeated cases at one observer keep the same settled geometry.
 
 The isolated white-hill witness retains the original camera,63-degree field of view, procedural sky, sun rotation and1.35energy. It uses unchanged75s readiness, then fully settled geometry and five diagnostic moisture inputs0,.88,.44,.16,0. Exact dry-return checks detect hysteresis/history artifacts; matched draw/primitive/texture/buffer metrics protect the budget. Original captured PNGs will be inspected directly. Any image statistics will be described as image measurements, not automatic artistic or physical acceptance.
 
-The strict launcher requires a fresh unique output prefix, a frozen candidate, exact official engine bytes, source hashes before/after, original complete hard bound fitting the granted UTC slot, clean log/marker plus a fresh parseable complete JSON and no remaining local engine. Failed native outputs remain intact. `--prepare-only` prints the planned argv without launching an engine. The Python AST and whitespace/diff checks passed at preparation; no GDScript/native result is inferred.
+The strict launcher requires a fresh unique output prefix, a frozen candidate, exact official engine bytes, source hashes before/after, original complete hard bound fitting the granted UTC slot, clean log/marker plus a fresh parseable complete JSON and no remaining local engine. Failed native outputs remain intact. `--prepare-only` prints the planned argv without launching an engine. The evidence reader hashes all original PNGs and keeps the fixed white-hill lower-half RGB diagnostics separate from aesthetic acceptance. Profile summaries identify the control as C4, preserve every raw interval and include all block drift/maxima. All117original QA files were byte-compared with source16 and none changed. The Python AST and whitespace/diff checks passed at preparation; no GDScript/native result is inferred.
+
+Lead resource messages014/015 authorize a new role-specific evidence directory on the separate `/home/agent` volume. `/home/agent/orom-terrain-02-evidence` passed the actual write/fsync probe with approximately4.75GiB free; the source and import/shader caches remain at `/tmp/orom-terrain-recovery`. No old evidence, duplicate archive or cache was removed or moved. The new `terrain_quality_material_base.gd` retains the original photo body byte-for-byte except for the PNG destination line. Both source/cache and evidence free space are guarded and recorded in each proof. This path change is not a cache reset, new runtime or relaxation of readiness/readback limits.
 
 ## Scope and sequencing
 

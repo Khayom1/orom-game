@@ -1,10 +1,10 @@
-extends "res://qa/terrain_quality_capture.gd"
+extends "res://qa/terrain_quality_material_base.gd"
 ## TERRAIN-02: exact C4/current materials in the same frozen actual main scene.
 ## Reuse TERRAIN-01's unchanged settling/readback/ABBA functions and limits.
 const C4Rural=preload("res://qa/terrain_quality_c4_rural.gdshader")
 const C4Coast=preload("res://qa/terrain_quality_c4_coast.gdshader")
 const C4_COMMIT="2f18169628f0843695582b35fd88b07c4748dd59"
-const MATERIAL_SOURCE_FILES:=["qa/terrain_quality_material_capture.gd",
+const MATERIAL_SOURCE_FILES:=["qa/terrain_quality_material_base.gd","qa/terrain_quality_material_capture.gd",
     "qa/terrain_quality_c4_rural.gdshader","qa/terrain_quality_c4_coast.gdshader",
     "shaders/terrain_quality_wet.gdshaderinc"]
 var effective_wetness:=0.0
@@ -14,6 +14,7 @@ func _initialize()->void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--views="):filter=arg.trim_prefix("--views=")
 		if arg.begins_with("--prefix="):prefix=arg.trim_prefix("--prefix=").get_file()
+		if arg.begins_with("--output-dir="):evidence_directory=arg.trim_prefix("--output-dir=")
 		if arg=="--profile":profiling=true
 	run.call_deferred()
 
@@ -26,7 +27,7 @@ func material(candidate:bool)->void:
 
 func run()->void:
 	started=Time.get_ticks_msec();root.size=Vector2i(1280,720)
-	DirAccess.make_dir_recursive_absolute("res://build")
+	DirAccess.make_dir_recursive_absolute(evidence_directory)
 	check("native Mobile rendering",RenderingServer.get_current_rendering_method()=="mobile" and DisplayServer.get_name()!="headless",RenderingServer.get_video_adapter_name())
 	if not checks[-1].passed:quit(1);return
 	sources=hashes(SOURCE_FILES+MATERIAL_SOURCE_FILES);assets=hashes(ASSET_FILES)
@@ -50,12 +51,16 @@ func run()->void:
 		{"id":"road-dusk-wet","at":eye(0,211),"target":eye(0,245,.7),"observer":eye(0,211,.05),"hour":18.6,"wetness_override":.88},
 		{"id":"road-night-dry","at":eye(0,211),"target":eye(0,245,.7),"observer":eye(0,211,.05),"hour":23.0,"wetness_override":0.0},
 		{"id":"road-night-wet","at":eye(0,211),"target":eye(0,245,.7),"observer":eye(0,211,.05),"hour":23.0,"wetness_override":.88},
+		{"id":"road-natural-dusk-rain","at":eye(0,211),"target":eye(0,245,.7),"observer":eye(0,211,.05),"hour":43.0},
+		{"id":"road-natural-night-rain","at":eye(0,211),"target":eye(0,245,.7),"observer":eye(0,211,.05),"hour":44.5},
+		{"id":"road-natural-night-drying","at":eye(0,211),"target":eye(0,245,.7),"observer":eye(0,211,.05),"hour":47.4},
 		{"id":"village-day","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":10.1},
 		{"id":"village-rain","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":12.5},
 		{"id":"village-fog","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":14.65},
 		{"id":"village-drying","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":15.8},
 		{"id":"village-dusk-wet","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":18.6,"wetness_override":.88},
-		{"id":"village-night-wet","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":23.0,"wetness_override":.88}]
+		{"id":"village-night-wet","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":23.0,"wetness_override":.88},
+		{"id":"village-natural-night-rain","at":eye(-250,760),"target":Vector3(-250,44,945),"observer":eye(-250,760,.05),"hour":44.5}]
 	var selected:Array[Dictionary]=[]
 	for definition in definitions:
 		if filter.is_empty() or str(definition.id) in filter.split(","):selected.append(definition)
@@ -90,7 +95,7 @@ func run()->void:
 	check("source and assets unchanged during comparison",sources==hashes(SOURCE_FILES+MATERIAL_SOURCE_FILES) and assets==hashes(ASSET_FILES))
 	var passed:=checks.all(func(row):return row.passed)
 	var report:={"passed":passed,"checks":checks,"views":views,"measurements":samples,"source_hashes":sources,"asset_hashes":assets,"baseline_commit":C4_COMMIT,"engine":Engine.get_version_info(),"adapter":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"resolution":[1280,720],"scale":root.scaling_3d_scale,"fps_cap":Engine.max_fps,"vsync":DisplayServer.window_get_vsync_mode(),"elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"scope":"Exact frozen C4/current terrain material pairs in the same actual main scene. Natural climate rain/drying retained; explicitly flagged dusk/night moisture-only diagnostics change only terrain wetness, identically for A/B. Original 90s scene and pixel limits,24 minimum/12stable/60 maximum draws and24warmup/60 measured ABBA blocks retained. Actual native PNGs, no fabricated imagery; frozen render cost is not ordinary live simulation or physical A35 performance."}
-	FileAccess.open("res://build/"+prefix+".json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	FileAccess.open(evidence_directory.path_join(prefix+".json"),FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	Engine.time_scale=1;game.queue_free()
 	for i in 14:await process_frame
 	print("OROM_TERRAIN_MATERIAL_CAPTURE_OK" if passed else "OROM_TERRAIN_MATERIAL_CAPTURE_FAILED");quit(0 if passed else 1)

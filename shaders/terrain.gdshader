@@ -44,7 +44,19 @@ void fragment() {
     float village_link = length(vec2(p.x,p.y-clamp(p.y,village_approach.x,village_approach.y)));
     float north_exit=length(vec2(p.x,p.y-clamp(p.y,194.0,216.0)));
     road_d = min(road_d,min(north_exit,min(village_loop,village_link)));
+    float north_join=smoothstep(198.0,216.0,p.y)*(1.0-smoothstep(5.0,9.0,abs(p.x)));
     float road = 1.0 - smoothstep(2.35, 3.25, road_d + noise.g * 0.55 - 0.26);
+    float north_shoulder=0.0;
+    if (north_join>0.0) {
+        // The existing straight valley exit has a surveyed3.3m half-width.
+        // Match its rural coverage/edge wear within the existing18m join;
+        // this is shading only and does not move the road or its collision.
+        float coverage=1.0-smoothstep(3.1,4.5,abs(p.x));
+        float edge_noise=(fleck-.5)*.24+(noise.b-.5)*.12;
+        float rural_road=smoothstep(.22,.97,coverage+edge_noise*(1.0-coverage));
+        road=mix(road,rural_road,north_join);
+        north_shoulder=smoothstep(.02,.27,coverage)*(1.0-smoothstep(.55,.94,coverage));
+    }
     float rut = 1.0 - smoothstep(0.12, 0.39, abs(road_d - 0.91) + (noise.r - 0.5) * 0.28);
     float path = 1.0 - smoothstep(0.36, 1.64, abs(p.x - sin(p.y * 0.22) * 2.0) + noise.g * 0.47);
     path *= smoothstep(4.5, 9.0, p.y) * (1.0 - smoothstep(14.0, 18.5, p.y));
@@ -86,8 +98,15 @@ void fragment() {
     ground = mix(ground, dirt * (0.92 + 0.21 * macro), track);
     // Join the existing north exit to the district's gravel in the last18m.
     // Reuse the sampled grit; original beach/cabin/loop-road pixels stay put.
-    float north_join=smoothstep(198.0,216.0,p.y)*(1.0-smoothstep(5.0,9.0,abs(p.x)));
-    ground=mix(ground,terrain_quality_gravel(grit,macro),track*north_join);
+    if (north_join>0.0) {
+        // The road shoulder shares the same soil/gravel mix as the loaded
+        // rural mesh, so the seam is not merely a matching road centreline.
+        vec3 rural_gravel=mix(grit,vec3(dot(grit,vec3(.2126,.7152,.0722))),.28)*vec3(.86,.84,.79);
+        vec3 rural_verge=mix(hill_grass,rural_gravel*.72,.35+.20*fleck);
+        vec3 joined_ground=mix(hill_grass,rural_verge,north_shoulder);
+        joined_ground=mix(joined_ground,terrain_quality_gravel(grit,macro),road);
+        ground=mix(ground,joined_ground,north_join);
+    }
     ground = mix(ground, stones, pebbles);
     float height = world_position.y;
     float runup = swash(p, clock_seconds, breeze);
@@ -108,11 +127,10 @@ void fragment() {
     // Only upland ground and the already assigned north-road join share the
     // porous rural response. Protected beach/swash/cabin/loop-road pixels keep
     // their original material, including the actual thin water film.
-    float joined_road=north_join*track;
-    float material_join=max(upland,joined_road);
+    float material_join=max(upland,north_join);
     if (material_join>0.0) {
-        float dry_roughness=mix(.78+roughness_sample*.17,.79+roughness_sample*.15,joined_road);
-        float dry_depth=mix(.82+pebbles*.27,.72,joined_road);
+        float dry_roughness=mix(.78+roughness_sample*.17,.79+roughness_sample*.15,north_join);
+        float dry_depth=mix(.82+pebbles*.27,.72,north_join);
         vec4 response=terrain_quality_wet_response(rain_wetness,0.0,macro,fleck,
             track,pebbles,1.0-world_normal.y,dry_roughness,dry_depth);
         ALBEDO=mix(ALBEDO,ground*terrain_quality_wet_tint(response.w,pebbles),material_join);

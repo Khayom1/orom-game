@@ -53,11 +53,25 @@ def utc(value):
     return result.astimezone(timezone.utc)
 
 
+def output_path(path):
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def volume(path):
+    info = os.statvfs(path)
+    return {"path": str(path), "device": path.stat().st_dev,
+            "free_bytes": info.f_bavail * info.f_frsize}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", choices=SUITES)
     parser.add_argument("--tag", required=True)
     parser.add_argument("--views", default="")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "build")
     parser.add_argument("--coordination-slot", required=True)
     parser.add_argument("--not-before", required=True)
     parser.add_argument("--end-by", required=True)
@@ -69,7 +83,8 @@ def main():
         parser.error("Invalid view selection")
     script, marker, bound = SUITES[args.suite]
     label = "terrain-quality-material-" + args.suite + "-" + args.tag
-    options = ["--prefix=" + label]
+    destination = args.output_dir.resolve()
+    options = ["--prefix=" + label, "--output-dir=" + str(destination)]
     if args.views:
         options += ["--views=" + args.views]
     if args.suite == "profile":
@@ -82,6 +97,13 @@ def main():
                           "not_before": start.isoformat(), "end_by": end.isoformat(),
                           "engine_launched": False}, indent=2))
         return 0
+    destination.mkdir(parents=True, exist_ok=True)
+    output_volume = volume(destination)
+    if output_volume["free_bytes"] < 256 * 1024 * 1024:
+        raise SystemExit("Less than256MiB free on the evidence volume; no engine launched")
+    source_volume = volume(ROOT)
+    if source_volume["free_bytes"] < 128 * 1024 * 1024:
+        raise SystemExit("Less than128MiB free on the source/cache volume; no engine launched")
     engine = Path(os.environ["OROM_GODOT"]).resolve()
     if sha(engine) != ENGINE_SHA:
         raise SystemExit("Official4.6.3 engine bytes mismatch; no engine launched")
@@ -100,7 +122,7 @@ def main():
         "vulkan_library_sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2",
     }:
         raise SystemExit("Pinned Vulkan runtime differs; no engine launched")
-    paths = {kind: ROOT / "build" / (label + suffix) for kind, suffix in
+    paths = {kind: destination / (label + suffix) for kind, suffix in
              [("log", ".log"), ("report", ".json"), ("proof", "-proof.json")]}
     if any(path.exists() for path in paths.values()):
         raise SystemExit("Evidence label already exists; preserve it and choose a new tag")
@@ -153,8 +175,8 @@ def main():
               "engine_sha256": sha(engine), "engine_unchanged": sha(engine) == ENGINE_SHA,
               "inputs_before": before, "inputs_unchanged": before == after,
               "marker": marker, "marker_found": marker in log_text, "errors": errors,
-              "log": str(paths["log"].relative_to(ROOT)), "log_sha256": sha(paths["log"]),
-              "report": str(paths["report"].relative_to(ROOT)), "report_error": report_error,
+              "log": output_path(paths["log"]), "log_sha256": sha(paths["log"]),
+              "report": output_path(paths["report"]), "report_error": report_error,
               "report_sha256": sha(paths["report"]) if paths["report"].exists() else None,
               "report_checks_passed": report_ok, "remaining_local_engine_pids": remaining,
               "coordination_slot": args.coordination_slot, "not_before": start.isoformat(), "end_by": end.isoformat(),
@@ -163,6 +185,8 @@ def main():
                                   "system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime,
                                   "largest_child_peak_rss_kib": usage_after.ru_maxrss,
                                   "scope": "RUSAGE_CHILDREN largest descendant peak, not simultaneous aggregate."},
+              "output_volume_before": output_volume, "output_volume_after": volume(destination),
+              "source_volume_before": source_volume, "source_volume_after": volume(ROOT),
               "physical_device_acceptance": False}
     runtime_after = {"icd_sha256": sha(icd), "vulkan_library_sha256": sha(library)}
     result.update(runtime_after)
