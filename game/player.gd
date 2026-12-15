@@ -165,7 +165,9 @@ func _physics_process(delta: float) -> void:
 	var physical_facing:=anticipated_facing
 	if avatar!=null:
 		physical_facing=lerp_angle(avatar.rotation.y,anticipated_facing+PI,1.0-exp(-minf(delta,.25)*13.0))-PI
-	collision_shape.transform=swim_motion.capsule_transform(_standing_height,physical_facing)
+	var capsule_pose:Transform3D=swim_motion.capsule_transform(_standing_height,physical_facing)
+	if collision_shape.transform!=capsule_pose:
+		collision_shape.transform=capsule_pose
 	floor_snap_length=0.0 if swimming else .4
 	jump_preparation = 0.0
 	if swimming:
@@ -226,7 +228,9 @@ func _physics_process(delta: float) -> void:
 		# Switch visible arms at actual eye distance, avoiding a floating-arm zoom.
 		var close_view:=camera.global_position.distance_to(pivot.global_position)<0.38
 		avatar.call("update_motion", delta, velocity, sitting, in_water, is_on_floor(), body_facing, close_view, exertion)
-		collision_shape.transform=swim_motion.capsule_transform(_standing_height,avatar.rotation.y-PI)
+		var post_animation_capsule:Transform3D=swim_motion.capsule_transform(_standing_height,avatar.rotation.y-PI)
+		if collision_shape.transform!=post_animation_capsule:
+			collision_shape.transform=post_animation_capsule
 		_water_stroke_contact()
 	# Current skin/contact now precedes impact audio and surface response.
 	if cadence_contact or landing_contact:

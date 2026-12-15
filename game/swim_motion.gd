@@ -67,6 +67,11 @@ func buoyant_velocity(delta:float,feet:float,current:float) -> float:
 	return current+acceleration*clampf(delta,0.0,.1)
 
 func capsule_transform(height:float,heading:float) -> Transform3D:
+	# An upright capsule is rotationally symmetric around Y. Canonicalize
+	# only the exactly upright pose; every nonzero swim/transition tilt keeps
+	# the original full matrix below, including arbitrarily small pitches.
+	if pitch==0.0:
+		return Transform3D(Basis.IDENTITY,Vector3(0,height*.5,0))
 	var rotation:=Basis(Vector3.UP,heading+PI)*Basis(Vector3.RIGHT,pitch)
 	var hips:=Vector3(0,HIP_HEIGHT,0)
 	var center:=hips+Basis(Vector3.UP,heading+PI)*Basis(Vector3.RIGHT,pitch)*(Vector3(0,height*.5,0)-hips)
