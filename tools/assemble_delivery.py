@@ -8,6 +8,7 @@ no copied repository code/documentation. Historical 0.4 proof is segregated.
 from __future__ import annotations
 
 import argparse
+import configparser
 import hashlib
 import json
 import math
@@ -61,6 +62,7 @@ REQUIRED_GATES = (
     ("qa/cabin_quality_capture.gd", "cabin-quality-render.log", "cabin-quality-render.json", "OROM_CABIN_RENDER_OK"),
     ("qa/mobile_quality_profile_capsule_test.gd", "mobile-quality-capsule.log", "mobile-quality-capsule.json", "OROM_MOBILE_QUALITY_CAPSULE_OK"),
     ("qa/steering_quality_contacts.gd", "steering-quality-contacts.log", "steering-quality-contacts.json", "OROM_STEERING_QUALITY_CONTACTS_OK"),
+    ("qa/steering_grip_quality_test.gd", "steering-grip-quality.log", "steering-grip-quality.json", "OROM_STEERING_GRIP_QUALITY_OK"),
     ("qa/fauna_quality_motion_test.gd", "fauna-quality-motion.log", "fauna-quality-motion.json", "OROM_FAUNA_QUALITY_MOTION_OK"),
     ("qa/fauna_quality_flee_test.gd", "fauna-quality-flee.log", "fauna-quality-flee.json", "OROM_FAUNA_QUALITY_FLEE_OK"),
     ("qa/fauna_quality_turn_test.gd", "fauna-quality-turn.log", "fauna-quality-turn.json", "OROM_FAUNA_QUALITY_TURN_OK"),
@@ -398,6 +400,45 @@ def verify_declared_gate_sources(repo, commit, script, recorded, label, *, const
     require(isinstance(inventory, list) and inventory and all(isinstance(path, str) for path in inventory), f"Invalid source inventory: {label}")
     require(isinstance(recorded, dict) and set(recorded) == set(inventory), f"Report omits or changes its declared source inventory: {label}")
     return verify_source_hashes(repo, commit, recorded, label, allow_prepared_assets=allow_prepared_assets)
+
+
+def verify_steering_grip_sources(repo, commit, report):
+    """Keep the palm oracle's declared inputs; only its four prepared skins may be untracked."""
+    require(report.get("phase") == "after" and report.get("source_unchanged") is True,
+            "Steering grip gate is not the unchanged after phase")
+    proof = verify_declared_gate_sources(repo, commit, "qa/steering_grip_quality_test.gd",
+        report.get("source_hashes"), "steering-grip-quality.json", allow_prepared_assets=True)
+    prepared_skins = {f"assets/characters/{name}.glb" for name in ("player", "player_arms", "visitor", "firuz")}
+    require(set(proof["prepared_asset_hashes_recorded_by_CI"]) <= prepared_skins,
+            "Steering grip gate treats a non-character input as an untracked prepared skin")
+    return proof
+
+
+def verify_apk_version_code(repo, commit, actual):
+    """Compare real aapt badging with the Android preset in the exact selected Git commit."""
+    raw = git(repo, "show", f"{commit}:export_presets.cfg")
+    config = configparser.ConfigParser(interpolation=None, delimiters=("=",), strict=True)
+    config.optionxform = str
+    try:
+        config.read_string(raw.decode())
+    except (configparser.Error, UnicodeError) as error:
+        raise Refusal("Invalid selected export preset syntax") from error
+    require(not config.defaults(), "Godot export presets cannot inherit INI defaults")
+    matches = [section for section in config.sections()
+               if re.fullmatch(r"preset\.[0-9]+", section)
+               and config[section].get("name", "").strip() == '"Android"']
+    require(len(matches) == 1 and config[matches[0]].get("platform", "").strip() == '"Android"',
+            "Selected source has no unique Android export preset")
+    section = matches[0] + ".options"
+    expected = config[section].get("version/code", "").strip() if section in config else ""
+    require(re.fullmatch(r"[1-9][0-9]{0,9}", expected) is not None
+            and 0 < int(expected) < (1 << 31), "Selected Android version/code is not a positive int32")
+    require(type(actual) is str and re.fullmatch(r"[1-9][0-9]{0,9}", actual) is not None
+            and 0 < int(actual) < (1 << 31), "APK versionCode is not a positive int32")
+    require(int(actual) == int(expected), "APK versionCode differs from the exact selected Android export preset")
+    return {"preset": "Android", "preset_section": matches[0],
+            "expected_version_code": int(expected), "apk_version_code": int(actual),
+            "export_presets_sha256": hashlib.sha256(raw).hexdigest()}
 
 
 def inspect_boundary_worker_profile(report):
@@ -992,6 +1033,8 @@ def inspect_required_gates(repo, commit, native, product, soak=None):
         if name in ("npc-obstacles.json", "npc-obstacles-capture.json"):
             require(report.get("source_stable") is True, "NPC obstacle gate lacks stable-source proof")
             result["source_proof"] = verify_declared_gate_sources(repo, commit, "qa/npc_obstacles_test.gd", report.get("sources"), name)
+        elif name == "steering-grip-quality.json":
+            result["source_proof"] = verify_steering_grip_sources(repo, commit, report)
         elif name in ("coast-haze-native.json", "coast-boundary-native.json", "coast-boundary-equivalence.json", "coast-boundary-worker-profile.json", "coast-haze-render.json"):
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
             if name != "coast-haze-render.json":
@@ -1789,6 +1832,7 @@ def inspect(args):
     require(permissions.get("permissions") == read_json(one(arm, "permission-check.json")).get("permissions"), "CI manifest permission evidence disagrees")
     package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", one(arm, "badging.txt").read_text())
     require(package is not None and package[1] == "com.orom.stillwaters" and package[3] == apk_proof["packaged_build_info"]["version"], "APK package/version provenance mismatch")
+    version_code_proof = verify_apk_version_code(args.repo, args.commit, package[2])
     signature = verify_signature(apk, args.apksig_jar, args.apksig_sha256, args.expected_certificate_sha256, one(arm, "signature.txt"))
     native_reports = []
     for path in sorted(native.rglob("*.json")):
@@ -1818,7 +1862,7 @@ def inspect(args):
     profile = read_json(one(product, "profile.json")); profile_valid(profile, args.commit, "CI native profile")
     local_profiles, profile_files = inspect_local_profiles(args)
     return {"source_commit": args.commit, "source_tree": git(args.repo, "rev-parse", args.commit + "^{tree}").decode().strip(), "run_id": args.run, "run_url": f"https://github.com/Khayom1/orom-game/actions/runs/{args.run}", "accepted_run": accepted,
-            "package": {"name": package[1], "version_code": int(package[2]), "version": package[3]}, "apk": apk_proof, "signature": signature, "permissions_from_verified_CI_aapt2_dump": permissions,
+            "package": {"name": package[1], "version_code": int(package[2]), "version": package[3]}, "version_code_proof": version_code_proof, "apk": apk_proof, "signature": signature, "permissions_from_verified_CI_aapt2_dump": permissions,
             "packaged_notice_count": len(apk_proof["packaged_license_notices"]), "receipts": receipts, "artifact_archive_proof": archives, "native_gate_reports": native_reports, "required_gate_proof": required_gates,
             "android": {"platform": "Android x86_64 emulator; delivered ABI separately verified ARM64", "input_checks": input_checks, "phone_checks": phone_checks, "performance_controls": android_performance, "voice": voice, "actual_photo": photo, "physical_Galaxy_A35_tested": False},
             "raw_log_checks": logs, "offline_soak": offline_soak, "native_movie": movie_proof, "phone_media": inspect_phone_media(native), "ci_profile": profile, "local_profile_comparison": local_profiles, "visual_inspection": inspect_visual_receipt(args.ci, args.commit, args.run),
