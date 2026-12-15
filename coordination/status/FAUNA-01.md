@@ -1,12 +1,54 @@
 # FAUNA-01 — OROM Fauna
 
 - State: **IMPLEMENTING — substantive native/model checkpoint**
-- UTC: 2026-12-15 15:31 UTC
+- UTC: 2026-12-15 15:57 UTC
 - Branch: `parallel/orom-fauna-quality`
 - Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
 - Prior durable claim: `7fad8ea19c91833b93805426f434025a3321893b`
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
+
+## 2026-12-15 15:57 UTC — native writer verified / full recording still pending
+
+ACK LEAD-FAUNA-011 (blob412263db99fd1a40ba7b5eefd6ad94004437e797) and assigned
+15:55–16:02UTC window, replacing the earlier proposed slots. Fresh15:54:24 read
+also confirmed registrye00169a and lead release009/comment7740913575: lead
+engines stopped; Terrain acknowledged its next16:02–16:17 allocation.
+
+Bounded native01 started15:55:00. Its capture parse correctly rejected inferred
+Variant typing for WeakRef. An explicitWeakRef type fixes that. Native02 parsed
+all three scripts but failed the small nonfinite-vector compatibility oracle:
+legacy normalization returns vector components without recursively normalizing
+those components. The writer now preserves that exact scalar-array behavior.
+The unsupportedNUL literal in the test was replaced with supportedU+0001;
+Unicode/newline/tab/control-character equality remains asserted.
+
+Native03 passes all three official4.6.3 parses and9/9 actual writer checks.
+All375 prior observations,27 pictures,89 progress checks and associated metadata
+round-trip:364888 compared values,10297521bytes, maximum8192-character buffer,
+1258 writes, depth12,3.357s measured writing. Godot static memory around the
+write grows2268bytes; this is not whole-process/GPU memory or anOOM diagnosis.
+IntentionalNaN/Inf oracle warnings are retained; no script/native error or leak.
+All previous failed logs remain. Native03 records the local WeakRef commit with
+uncommitted owned writer/test corrections; exact hashes bind its later published
+tree rather than changing that original metadata.
+
+The full movie was not started: after verification/fixes, its unchanged360s
+outer ceiling plus cleanup no longer fit the remaining slot. No Fauna engine
+remains active. PR2FAUNA-01-022/comment7741024667 requests16:17–16:24UTC for one
+unchanged full-main movie, subject to lead assignment. Terrain's slot is held.
+No shortened timeout, observation or partial run substitutes for acceptance.
+
+Lead release009 now reports12 actual service traces confirming the provisional
+client-clock/host-last_service hypothesis: host19.896912s correctly fails the
+unchanged20s courtesy condition. This is lead-reported diagnosis, not a Fauna
+rerun or shared ownership grant. OverallLAN remainsFAILED; a reviewed sharedQA
+correction and true baseline/candidate service/meal result remain required.
+
+Gameplay/assets stay exact94b5, native06's100 and profile04's31 source hashes
+still bind. The14 new launcher tests follow the historical224-test run; no
+fresh combined238-run is claimed. Current matched profile/visual/art/audio
+limits and final native matrix are preserved. FAUNA-02 remains unassigned.
 
 ## 2026-12-15 15:31 UTC — ACK010 / rejected incomplete movie and bounded writer
 

@@ -73,7 +73,7 @@ func _run()->void:
 		print("FAIL output directory already exists; preserve it and choose another");quit(2);return
 	if DirAccess.make_dir_recursive_absolute(output_dir)!=OK:
 		print("FAIL cannot create output directory");quit(2);return
-	var unicode:="Хайём — Буз 🐐 \"quote\" \\ slash\nline\ttab\u0000end"
+	var unicode:="Хайём — Буз 🐐 \"quote\" \\ slash\nline\ttab\u0001end"
 	var collision:Dictionary={};collision[1]="earlier";collision["1"]="last";collision[Vector2i(2,3)]="vector-key"
 	var small:={"v3":Vector3(1.25,-2.5,3.75),"v2":Vector2(-.5,4.0),"v2i":Vector2i(-2,7),"bad":[NAN,INF,-INF,null],"bad_vector":Vector3(INF,NAN,-INF),"unicode":unicode,"empty_array":[],"empty_dictionary":{},"keys":collision,"nested":[true,false,{"name":StringName("fauna"),"color":Color(.2,.4,.6,.8),"packed":PackedStringArray(["one","ду"])},[1.0,-.0,.000000001]]}
 	var small_status:Dictionary=Writer.write_atomic(output_dir+"/small.json",small)

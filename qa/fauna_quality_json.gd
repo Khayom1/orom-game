@@ -63,9 +63,11 @@ class Sink:
 		if depth>MAX_DEPTH:
 			failure(ERR_INVALID_DATA,"depth");return
 		if item is Vector3:
-			array([item.x,item.y,item.z],indent,depth);return
+			# The legacy normalizer returns a vector's component array without
+			# recursively normalizing it. Keep that scalar JSON behavior exactly.
+			scalar([item.x,item.y,item.z]);return
 		if item is Vector2 or item is Vector2i:
-			array([item.x,item.y],indent,depth);return
+			scalar([item.x,item.y]);return
 		if item is float and not is_finite(item):put("null");return
 		if item is Dictionary:
 			# Keep only this dictionary's key map. Normalized key collisions

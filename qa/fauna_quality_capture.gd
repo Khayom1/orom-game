@@ -697,7 +697,7 @@ func finish()->void:
 	# before serialization. No gameplay scenario, sample, wait or contact gate
 	# is shortened. This avoids an unnecessary memory peak; it does not establish
 	# why the earlier process was terminated during final report serialization.
-	var world_ref:=weakref(game)
+	var world_ref:WeakRef=weakref(game)
 	var cleanup:={"static_memory_before":Performance.get_monitor(Performance.MEMORY_STATIC),"process_frames":6,"engine_render_frame_before":Engine.get_frames_drawn()}
 	game.queue_free()
 	for i in 6:await process_frame
