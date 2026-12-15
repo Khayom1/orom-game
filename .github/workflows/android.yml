@@ -179,6 +179,8 @@ jobs:
           run_gate res://qa/guest_crowd_test.gd OROM_GUEST_CROWD_OK build/guest-crowd.log 90
           run_gate res://qa/resident_activity_test.gd OROM_RESIDENT_ACTIVITY_OK build/resident-activity.log
           run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
+          run_gate res://qa/audio_context_test.gd OROM_AUDIO_CONTEXT_OK build/audio-context.log 120
+          run_gate res://qa/phone_audio_test.gd OROM_PHONE_AUDIO_OK build/phone-audio.log 120
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
           run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
@@ -267,6 +269,12 @@ jobs:
           render --fixed-fps 60 --script res://qa/swimming_capture.gd -- --label=verified --expect-corrected 2>&1 | tee build/swimming-render.log
           grep -F OROM_SWIMMING_RENDER_OK build/swimming-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/swimming-render.log; then exit 1; fi
+          render --script res://qa/coast_surface_capture.gd 2>&1 | tee build/coast-surface-render.log
+          grep -F OROM_COAST_SURFACE_RENDER_OK build/coast-surface-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/coast-surface-render.log; then exit 1; fi
+          for view in rim-before rim-after coast-before coast-after night-before night-after; do
+            python tools/check_capture.py "build/coast-surface-$view.png"
+          done
           render --script res://qa/weather_capture.gd 2>&1 | tee build/sky.log
           grep -F 'OROM_WEATHER_RENDER_OK' build/sky.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/sky.log; then exit 1; fi
@@ -449,6 +457,8 @@ jobs:
             build/shared-objects
             build/footprints
             build/vehicle-audio-*.wav
+            build/phone-audio-*.wav
+            build/audio-context-*.wav
           if-no-files-found: warn
           retention-days: 7
       - name: Prepared source assets for visual review

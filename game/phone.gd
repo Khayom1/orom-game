@@ -104,7 +104,12 @@ func setup(body: Node3D, climate_model: RefCounted, audio: Node = null, world_li
 	flashlight=SpotLight3D.new();flashlight.name="PhoneFlashlight";flashlight.position=Vector3(-0.008,0.043,-0.007)
 	flashlight.spot_range=12;flashlight.spot_angle=31;flashlight.light_energy=0.9;flashlight.light_color=Color("e3efff")
 	flashlight.shadow_enabled=false;flashlight.visible=false;model.add_child(flashlight)
-	music=AudioStreamPlayer.new();music.name="PhoneOfflineMusic";add_child(music)
+	# Keep the handset's own volume as a source gain under the game's Music
+	# category. Routing to Master bypassed the main music mute, including in-car
+	# playback. Isolated phone scenes may precede the world mixer setup.
+	if AudioServer.get_bus_index("Music")<0:
+		AudioServer.add_bus();AudioServer.set_bus_name(AudioServer.bus_count-1,"Music")
+	music=AudioStreamPlayer.new();music.name="PhoneOfflineMusic";music.bus="Music";add_child(music)
 	music.finished.connect(func():music_next(1))
 	set_volume(float(store.settings.volume),false)
 	ui=PhoneUI.new();screen_viewport.add_child(ui);ui.setup(self)

@@ -1,3 +1,35 @@
+## 2026-12-15 — contextual audio and coastal material checkpoint
+
+Parent89b6485d1ed5b9313c1d4e9964335bd3ea23105b, APK code12. The shared
+swimming/measured grip/input ownership work is preserved. This checkpoint adds
+actual Music routing for phone playback, isolated NPC speech capture, idle-first
+finite effects voices and bounded physical-wall attenuation. Real mixer9,
+full-main phone mixer14, retained Phone50/conversation6 with121clip decodes,
+and all121 Python tests pass locally. New wall-clock mixer gates are required
+in CI, and real mixed WAVs are retained as artifacts.
+
+The coast-only material adjustment passes18 actual Mobile/Vulkan paired checks.
+1398 protected low-coast/road pixels remain byte-identical; draws/primitives/
+texture/buffer/video budgets match. Short software p50/p95 samples and their
+CPU-image-retention qualification are in COAST_SURFACES_LR005.md. The visible
+change is modest earth/olive colour and less uniform gravel, not rebuilt hills.
+
+The parent quality2939 Actions49509366492 failed the unchanged second-day
+rural delivery test: a walking resident blocked the unloading approach and the
+pickup waited. First delivery passed; a diagnostic local rerun completed14/14
+and identified bog_mavluda as the actual collider, confirming an intermittent
+pedestrian/car stalemate. This failure is preserved. LR-006 is implementing
+bounded physical detours and safe waiting across the shared human controller;
+its unfinished runtime/QA are deliberately excluded from this checkpoint.
+
+See AUDIO_QUALITY_LR005.md for actual causes and explicit auditory limits.
+The video tool reports unsupported audio input, so pleasantness/listening is
+not accepted from RMS or files. Goat/continuous-creek sound, natural distinct
+Tajik voices and other remaining sound layers are not claimed as finished.
+No physical A35 or new APK is inferred from these local results. The latest
+fully accepted recovery Android remains15aa5d2/run49500119146. The exact new
+source must pass its complete Actions pipeline and artifact verification.
+
 ## 2026-12-15 — shared swimming and measured hand contacts
 
 Parent2939ff8c54bdc96bb9b9c80dbf74109ea9698d88, APK code11, wire protocol10

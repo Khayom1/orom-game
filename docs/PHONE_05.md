@@ -51,6 +51,8 @@
 
 `assets/phone/LICENSE.txt` ҳамаи иконкаҳо, wallpaper, модели аслӣ ва ин оҳангҳоро ба CC0-1.0 мебарад. `assets/phone/manifest.json` манбаъ, SHA-256, андоза ва тавзеҳи ҳар файлро дорад. `assets/phone/music/manifest.json` тафсилоти мусиқиро сабт мекунад. `python3 tools/phone_assets.py --check` ҳамаи ҳешҳоро месанҷад. Аз нав сохтани мусиқӣ ихтиёрӣ аст: `python3 tools/phone_music.py`; NumPy ва ffmpeg лозиманд, аммо APK ва CI файли Vorbis-и tracked-ро мустақим истифода мебаранд.
 
+Танзими умумии «Мусиқӣ» ва slider-и телефон акнун дар як роҳи дурусти миксер кор мекунанд. Ислоҳи routing ва далели воқеии PCM-и mute/gain, аз ҷумла ҳангоми нишастан дар мошин, дар [PHONE_AUDIO.md](PHONE_AUDIO.md) сабт шудааст. Калибркунии пӯсти воқеӣ ва тамоси ангуштон дар [HELD_POSES_LR002.md](HELD_POSES_LR002.md) мебошад.
+
 ## Санҷиш ва маҳдудиятҳои санҷиш
 
 Санҷиши `qa/phone_test.gd` дар Godot 4.5.1 headless бо 49 санҷиши runtime гузашт: модели воқеӣ, viewport budget, pose/focus, ray-to-UV, touch-и app, navigation, ҳар core app, ҳисобкунак, persistence, store install/uninstall, map pan/zoom/shared location, climate, front lens, flashlight, screen power, music stream/pause/next, JPEG/AVI encode/decode, барқароршавӣ, ҳазфи маҳдуд, pause/resume ва баргашти камера. Тасвири рангаи unit test танҳо encoder-ро месанҷад ва ҳамчун тасвири gameplay пешниҳод намешавад.

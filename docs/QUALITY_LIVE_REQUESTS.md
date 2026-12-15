@@ -8,8 +8,8 @@ engineering evidence ledger, not a replacement for the owner's request text.
 
 ## Source and platform boundary
 
-The immediate parent is `2939ff8c54bdc96bb9b9c80dbf74109ea9698d88`.
-This checkpoint uses APK version code11. The latest fully accepted Android
+The immediate parent is `89b6485d1ed5b9313c1d4e9964335bd3ea23105b`.
+This checkpoint uses APK version code12. The latest fully accepted Android
 recovery baseline is `15aa5d200590c773afb73d49235f07c763a1eaeb`, Actions
 [49500119146](https://github.com/Khayom1/orom-game/actions/runs/49500119146).
 Its native gates, actual Mobile/Vulkan renders, ARM64 export, Android x86_64
@@ -130,8 +130,12 @@ Actual mixed audio, event/material/spatial checks, clip/mix analysis and precise
 asset provenance remain useful technical checks but cannot establish pleasant
 sound. No paid audio service is used.
 
-A bounded coast material comparison and actual sound-trigger/mix audit are in
-progress. Mobile/Vulkan versus localGL skin exposure was inspected; a blind
+A bounded coast material comparison passes18 actual Mobile checks with unchanged
+geometry/draw/texture budgets. Actual mixer repairs pass9context and14phone
+checks, retaining Phone50 and the6conversation checks/121clip decodes. They
+fix Music bypass, shared-call lip energy, premature voice stealing and physical
+wall attenuation. See [the complete audio boundary](AUDIO_QUALITY_LR005.md) and
+[matched coast comparison](COAST_SURFACES_LR005.md). Mobile/Vulkan versus localGL skin exposure was inspected; a blind
 global lighting darkening was rejected because actual Mobile skin exposure is
 substantially different. Matched final performance still requires frozen source,
 identical scene/settings and frame-time distributions, not fixed simulation

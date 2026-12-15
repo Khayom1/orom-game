@@ -18,6 +18,16 @@ var speech_energy := 0.0
 var weather := {"daylight":1.0, "wind":0.22, "rain":0.0, "fog":0.0}
 var _shut_down := false
 var _retiring_playbacks: Array[WeakRef] = []
+const SPEECH_BUS:=&"NPCSpeech"
+const MAX_EFFECTS:=12
+const INTERACTION_RESERVE:=2
+var dropped_effects:=0
+var distant_effects:=0
+var played_effects:=0
+var occlusion_queries:=0
+var _occlusion_cursor:=0
+var _occlusion_clock:=0.0
+var _spatial:Dictionary={}
 
 func setup(body:Node3D,play_audio:bool=true) -> void:
 	listener=body
@@ -27,6 +37,9 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 		if AudioServer.get_bus_index(bus_name)<0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count-1,bus_name)
+	if AudioServer.get_bus_index(SPEECH_BUS)<0:
+		AudioServer.add_bus();AudioServer.set_bus_name(AudioServer.bus_count-1,SPEECH_BUS)
+	AudioServer.set_bus_send(AudioServer.get_bus_index(SPEECH_BUS),&"Voices")
 	nature=AudioStreamPlayer.new()
 	nature.bus="Nature"
 	var source:="res://assets/audio/water_recorded.ogg" if ResourceLoader.exists("res://assets/audio/water_recorded.ogg") else "res://assets/audio/lake.ogg"
@@ -59,20 +72,22 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 		output.volume_db = -70.0
 		add_child(output)
 		layer_players[layer] = output
-	for i in range(12):
+	for i in range(MAX_EFFECTS):
 		var voice:=AudioStreamPlayer3D.new()
 		voice.bus="Effects"
 		voice.unit_size=3.5
 		voice.max_distance=32.0
 		add_child(voice)
 		players.append(voice)
-	# This captures the rendered speech bus, not the microphone.
+	# Capture only this NPC/player line, before the shared user Voices gain.
+	# LAN calls also use Voices; capturing that parent made a remote caller
+	# animate the last local NPC's mouth after their own line had finished.
 	speech_capture = AudioEffectCapture.new()
 	speech_capture.buffer_length = 0.16
-	AudioServer.add_bus_effect(AudioServer.get_bus_index("Voices"),speech_capture)
+	AudioServer.add_bus_effect(AudioServer.get_bus_index(SPEECH_BUS),speech_capture)
 	# Footsteps and surf must never steal an active line from the speech bus.
 	speaker=AudioStreamPlayer3D.new()
-	speaker.bus="Voices"
+	speaker.bus=SPEECH_BUS
 	speaker.unit_size=4.8
 	speaker.max_distance=20.0
 	add_child(speaker)
@@ -84,7 +99,10 @@ func set_level(bus_name:String,value:float) -> void:
 		AudioServer.set_bus_volume_db(index,linear_to_db(maxf(value,0.0001)))
 
 func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> void:
-	if not enabled or players.is_empty(): return
+	if not enabled or players.is_empty() or not at.is_finite(): return
+	var ear:=_ear_position()
+	if ear.is_finite() and at.distance_squared_to(ear)>32.0*32.0:
+		distant_effects+=1;return
 	var name:="ripple.ogg"
 	var bus:="Effects"
 	match kind:
@@ -100,16 +118,31 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> vo
 		&"impact": name="stone.ogg"
 	var path:="res://assets/audio/"+name
 	if not ResourceLoader.exists(path): return
-	var voice:=players[next_player]
-	next_player=(next_player+1)%players.size()
-	voice.stop()
+	# Reuse an actually idle voice rather than hard-stopping the ring cursor.
+	# Two slots stay available for door/impact actions during crowded steps.
+	# At the hard limit a new masked event is dropped; existing tails finish.
+	var urgent:=kind in [&"slide",&"latch",&"impact",&"splash"]
+	var available:=0
+	for output:AudioStreamPlayer3D in players:
+		if not output.playing:available+=1
+	if available==0 or (not urgent and available<=INTERACTION_RESERVE):
+		dropped_effects+=1;return
+	var selected:=-1
+	for offset in players.size():
+		var index:=(next_player+offset)%players.size()
+		if not players[index].playing:selected=index;break
+	if selected<0:dropped_effects+=1;return
+	var voice:=players[selected]
+	next_player=(selected+1)%players.size()
 	voice.global_position=at
 	voice.bus=bus
 	if not streams.has(path): streams[path] = load(path)
 	voice.stream=streams[path]
 	voice.volume_db=lerpf(-25,-11,clampf(intensity,0.0,1.0))
 	voice.pitch_scale=_rng.randf_range(0.94,1.06)
+	_spatial[voice.get_instance_id()]={"base_db":voice.volume_db,"blocked":false,"weight":0.0}
 	voice.play()
+	played_effects+=1
 
 func voice(path:String,at:Vector3,pitch:float=1.0) -> void:
 	if not enabled or not path.begins_with("res://assets/audio/voices/tg/") or not ResourceLoader.exists(path): return
@@ -118,7 +151,48 @@ func voice(path:String,at:Vector3,pitch:float=1.0) -> void:
 	speaker.stream=load(path)
 	speaker.pitch_scale=clampf(pitch,0.85,1.15)
 	speaker.volume_db=-3.0
+	_spatial[speaker.get_instance_id()]={"base_db":speaker.volume_db,"blocked":false,"weight":0.0}
 	speaker.play()
+
+func _ear_position()->Vector3:
+	var camera:=get_viewport().get_camera_3d()
+	if is_instance_valid(camera):return camera.global_position
+	return listener.global_position+Vector3.UP*1.4 if is_instance_valid(listener) else Vector3(INF,INF,INF)
+
+func _physics_process(delta:float)->void:
+	if not enabled or _shut_down:return
+	_occlusion_clock+=delta
+	if _occlusion_clock<.12:return
+	_occlusion_clock=fmod(_occlusion_clock,.12)
+	var camera:=get_viewport().get_camera_3d()
+	if not is_instance_valid(camera):return
+	var ear:=camera.global_position
+	var budget:=2
+	# Bounded round-robin: at most two physical rays each120ms, independent of
+	# distant population and event bursts. Only currently sounding sources.
+	for offset in players.size()+1:
+		var index:=_occlusion_cursor
+		_occlusion_cursor=(_occlusion_cursor+1)%(players.size()+1)
+		var output:AudioStreamPlayer3D=speaker if index==players.size() else players[index]
+		if not is_instance_valid(output) or not output.playing or not _spatial.has(output.get_instance_id()):continue
+		var row:Dictionary=_spatial[output.get_instance_id()]
+		var query:=PhysicsRayQueryParameters3D.create(output.global_position+Vector3.UP*.035,ear,1|16)
+		if listener is CollisionObject3D:query.exclude=[listener.get_rid()]
+		row.blocked=not camera.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+		occlusion_queries+=1;budget-=1
+		if budget==0:break
+
+func _update_spatial(delta:float)->void:
+	for index in players.size()+1:
+		var output:AudioStreamPlayer3D=speaker if index==players.size() else players[index]
+		if not is_instance_valid(output) or not output.playing:continue
+		var id:=output.get_instance_id()
+		if not _spatial.has(id):continue
+		var row:Dictionary=_spatial[id]
+		row.weight=lerpf(float(row.weight),1.0 if row.blocked else 0.0,1.0-exp(-delta*10.0))
+		# Fade the physical obstruction so a door crossing does not step gain.
+		output.volume_db=float(row.base_db)-12.0*float(row.weight)
+		output.attenuation_filter_cutoff_hz=lerpf(5000.0,1600.0,float(row.weight))
 
 func update_environment(conditions: Dictionary, sheltered: bool) -> void:
 	weather = conditions
@@ -133,6 +207,7 @@ func _mix(output: AudioStreamPlayer, target: float, delta: float) -> void:
 
 func _process(delta:float) -> void:
 	if not enabled: return
+	_update_spatial(delta)
 	var amplitude := 0.0
 	if speech_capture != null:
 		var frames := speech_capture.get_frames_available()
@@ -178,6 +253,7 @@ func shutdown() -> int:
 	_shut_down=true
 	enabled=false
 	set_process(false)
+	set_physics_process(false)
 	# AudioServer retires stopped Vorbis playbacks on its mixing thread. Drop
 	# every player/cache reference now; keep only weak observations so callers
 	# closing a whole engine can verify retirement rather than guess a delay.
@@ -192,8 +268,9 @@ func shutdown() -> int:
 		output.stop()
 		output.stream=null
 	streams.clear()
+	_spatial.clear()
 	listener=null
-	var bus := AudioServer.get_bus_index("Voices")
+	var bus := AudioServer.get_bus_index(SPEECH_BUS)
 	if bus>=0 and speech_capture != null:
 		for i in range(AudioServer.get_bus_effect_count(bus)-1,-1,-1):
 			if AudioServer.get_bus_effect(bus,i)==speech_capture: AudioServer.remove_bus_effect(bus,i)

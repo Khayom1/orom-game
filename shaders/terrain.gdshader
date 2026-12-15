@@ -45,13 +45,29 @@ void fragment() {
         smoothstep(11.0, 13.0, p.y) * (1.0 - smoothstep(16.0, 19.0, p.y)) * (1.0 - step(15.1, abs(p.x + 5.0)));
     float track = max(road, max(path, approaches));
     vec2 soil_uv = p * 0.46;
-    vec3 grass = texture(soil_albedo, soil_uv).rgb * mix(vec3(0.37, 0.59, 0.40), vec3(0.92, 0.89, 0.64), macro);
+    vec3 soil = texture(soil_albedo, soil_uv).rgb;
+    vec3 grass = soil * mix(vec3(0.37, 0.59, 0.40), vec3(0.92, 0.89, 0.64), macro);
+    // The old rim used the bright beach palette and an almost uniform gravel
+    // coat. Give only the upper banks the same restrained olive/straw family
+    // as the adjoining rural ground. Coast, cabin pads and tyre paths keep
+    // their existing material; no height/collision or lighting changes.
+    float upland = smoothstep(4.5, 9.5, world_position.y) * (1.0 - track);
+    float soil_luma = dot(soil, vec3(0.2126, 0.7152, 0.0722));
+    vec3 hill_grass = mix(soil, vec3(soil_luma), 0.30) *
+        mix(vec3(0.42, 0.49, 0.38), vec3(0.77, 0.75, 0.62), macro);
+    grass = mix(grass, hill_grass, upland);
     vec3 grit = texture(coarse, p * 0.263).rgb;
     vec3 fine = texture(sand, p * 0.37 + noise.rg * 0.017).rgb;
     float pebbles = smoothstep(0.49, 0.74, macro + 0.12 * fleck) * (1.0 - smoothstep(0.8, 3.4, abs(d - 1.85)));
-    pebbles = max(pebbles * beach, smoothstep(0.16, 0.34, steepness) * 0.71);
+    // Reuse already sampled noise channels for coherent exposed
+    // pockets. No extra texture fetches, draw calls or texture memory.
+    float outcrop = smoothstep(0.30, 0.76, noise.b * 0.66 + noise.g * 0.34 + fleck * 0.14);
+    float bank_gravel = mix(0.71, mix(0.27, 0.76, outcrop), upland);
+    pebbles = max(pebbles * beach, smoothstep(0.16, 0.34, steepness) * bank_gravel);
     vec2 gravel_uv = p * 0.80;
     vec3 stones = texture(stone, gravel_uv).rgb;
+    vec3 hill_stones = stones * mix(vec3(0.63, 0.61, 0.52), vec3(0.83, 0.81, 0.74), macro);
+    stones = mix(stones, hill_stones, upland);
     vec3 gold = mix(fine * vec3(1.06, 0.95, 0.80), grit * vec3(1.43, 1.28, 1.08), smoothstep(0.24, 0.83, macro) * 0.8);
     vec3 ground = mix(grass, gold, beach);
     vec3 dirt = mix(grit * vec3(1.11, 0.94, 0.76), fine * vec3(0.68, 0.60, 0.50), rut * 0.62 + 0.06);

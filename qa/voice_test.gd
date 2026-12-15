@@ -46,7 +46,7 @@ func _run() -> void:
 	game.player.position=guest.position+Vector3.BACK*1.6
 	await frames(2)
 	var reply:Dictionary=life.interact(guest,&"talk")
-	check("player speech starts on a dedicated channel",reply.get("ok",false) and history.size()==1 and "/low/ask_" in history[0][0] and game.soundscape.speaker.playing and game.soundscape.speaker.bus=="Voices",history)
+	check("player speech starts on a dedicated channel under user Voices gain",reply.get("ok",false) and history.size()==1 and "/low/ask_" in history[0][0] and game.soundscape.speaker.playing and game.soundscape.speaker.bus=="NPCSpeech" and AudioServer.get_bus_send(AudioServer.get_bus_index("NPCSpeech"))=="Voices",history)
 	for i in 18: game.soundscape.event(&"sand",game.player.position)
 	check("footsteps cannot steal the speaking channel",game.soundscape.speaker.playing and "/low/ask_" in game.soundscape.speaker.stream.resource_path)
 	await frames(162)
