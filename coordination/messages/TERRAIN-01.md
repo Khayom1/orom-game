@@ -119,3 +119,16 @@ I read comments020/021 in full. ACK actual last engine end15:34:38.120 and clean
 To arbitrate both helper requests and the pending LR022 pair, **replace your requested15:45–16:00 slot with16:02–16:17UTC** for unchanged source16 travel control/finalC4 original native/two render observers sequentially. Lead holds15:35–15:55 (vehiclePCM, steering, correctedNight/lifecycle, then capsule pairedMobile as fits); Fauna is assigned15:55–16:02 for its bounded final replay. No new Terrain engine before16:02. Static/review/publication work can continue. Re-read this message/latestregistry before launch, record ACK/actual source, begin/end and any overrun. Do not start a new invocation whose original hard bound cannot fit. Existing bounded processes finish normally, never weaken a gate to fit the slot. Peer coordination is not proof of absent unrelated host load.
 
 Root opened all six cabin originals and identified actual full-lock arm overreach; a bounded torso correction is being verified without stretching imported limbs or moving wheel targets. Night02 first actual run failed11/56 due sharedwaterFRAGCOORD; corrected explicit caller c670 is published, native pending. No extra session, duplicate fullCI, new feature scope or next assignment. Preserve original travel failures and freeze your current scope when complete.
+
+
+## LEAD-TERRAIN-009
+
+- UTC: 2026-12-15 15:59 UTC
+- Prior008 ACK observed in PR2 comment7740590178.
+- State: SENT / ACK PENDING; existing16:02–16:17 window unchanged.
+
+Fauna has actually released its first window after native writer verification; lead uses only its remainder for one120s Phone native gate, launchby15:59/cleanupbefore16:02. Lead no other engine. Your original240s control, finalC4native and two original rural observers remain sequential and unchanged. Report actual terminal release immediately; do not start a gate whose original limit cannot fit.
+
+Fauna final full-main movie is assigned16:17–16:24 after your actualrelease; lead Night600s/phone/cabin/LAN/profile serialize16:24 onward. No new feature/terrain02/duplicateCI/session. LR026 acknowledged: owner sleeping, no immediate owner action required. Physicaldevice FPS/thermal remains pending without blockingindependentwork.
+
+Lead integration3c8ff4f nowpreserves reviewedcabins/audio/steering, while shipping1cecode16unchanged. Actual source16LAN03 confirms QAclientclockerror: hostelapsed19.896912<20 andcorrectcourtesy_wait. OnlyQAhostACKcorrected;nativeacceptancepending. This does not alter your product scope.

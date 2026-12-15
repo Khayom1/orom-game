@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 15:38 UTC",
+  "updated_utc": "2026-12-15 15:59 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -37,11 +37,11 @@
       "last_verified_product_result": "Lead directly SHA/CRC-verified C3 archive and opened all18 originals;58capture rows. Road/slope/material continuity improves, originalshorepairidentical. Coarsegeometry/sparsevillages/far-bankfogwhitesheetsremain. Latest helper15:17 reportsC4 fourpairs33checksbyte-identical toC3 and boundedshaderwork movedafterHLODdiscard. C3fogp50improves butp95/p99worse; originaltravel240stimeouttwice retained. Source16control/C4cost/originalgatespending; nointegrationacceptance. Fresh PR2comments020/021 report C4 matched software profile960raw intervals, favorable p50/p95/p99 but no A35 causality; all three original stream/boundary/surface observers clean, protected samples0/255. Actual engine end15:34:38.120; last2observers/native/source16travel pending.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-008",
+      "pending_lead_message": "LEAD-TERRAIN-009",
       "readiness": "NOT_READY_FOR_NEXT",
-      "last_status_checked_utc": "2026-12-15 15:38 UTC",
+      "last_status_checked_utc": "2026-12-15 15:58 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-008"
+        "LEAD-TERRAIN-009"
       ],
       "last_status_blob": "d9b9041fbddb5b02b6238d39fabb446c1ffb6731",
       "acknowledged_lead_messages": [
@@ -51,7 +51,8 @@
         "LEAD-TERRAIN-004",
         "LEAD-TERRAIN-005",
         "LEAD-TERRAIN-006",
-        "LEAD-TERRAIN-007"
+        "LEAD-TERRAIN-007",
+        "LEAD-TERRAIN-008"
       ],
       "draft_pr": 3
     },
@@ -60,7 +61,7 @@
       "role": "OROM Fauna",
       "branch": "parallel/orom-fauna-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "NAVIGATION_AND_TURN_CORRECTIONS_FINAL_MAIN_MEDIA_PENDING",
+      "state": "WRITER_VERIFIED_FINAL_MAIN_MOVIE_PENDING",
       "actually_launched": true,
       "allowed_paths": "- `game/rural_goat.gd`, `game/rural_fauna.gd`.\n- `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`.\n- `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `assets/rural_fauna/**`.\n- Файлҳои нав бо prefix-и `game/fauna_quality_*`, `shaders/fauna_quality_*`, `tools/fauna_quality_*`, `qa/fauna_quality_*`, `tests/test_fauna_quality_*`.\n- `assets/audio/fauna/**` бо manifest/license-и худ; `docs/FAUNA_QUALITY_*.md`.\n- Садои NPC, transport-и LAN, world save ва human character visual берун аз ownership мебошанд.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, character_visual, world_save, LAN/rural_life/layout/profiles, phone/performance, workflow/export/signing/delivery shared edits",
@@ -76,14 +77,14 @@
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
       "last_observed_head": "94b5f9798a7fe426354247a9efb699dcb2ca08f1",
-      "last_verified_product_result": "Lead read15:15helpercheckpoint. Earliermovie03FAILED96/98 withgoat04late refuge; original80framewindowretained. ActualclearedobstructionRED9/10->GREEN10/10, resume18ticks->1tick; lastnavigationhashb0405924. final_native06 originals/persistence224Python/sixassetgatespassreported. Profile04sixscenarios66checks, noA35causalclaim. Latestmainreplay+rootfullvisual/audioinspectionpending. SharedLANstillFAILEDunderlead. NoFAUNA02. Fresh comments018/019: fullmain04 15:18:26–15:20:55 printed98PASS but incomplete finalJSON/AVI,return247,no clean completion. 27 originals and89check progress preserved. Atomic streaming evidence writer proposed without assertion/window reduction; actual memory cause unproven.",
+      "last_verified_product_result": "Lead read15:15helpercheckpoint. Earliermovie03FAILED96/98 withgoat04late refuge; original80framewindowretained. ActualclearedobstructionRED9/10->GREEN10/10, resume18ticks->1tick; lastnavigationhashb0405924. final_native06 originals/persistence224Python/sixassetgatespassreported. Profile04sixscenarios66checks, noA35causalclaim. Latestmainreplay+rootfullvisual/audioinspectionpending. SharedLANstillFAILEDunderlead. NoFAUNA02. Fresh comments018/019: fullmain04 15:18:26–15:20:55 printed98PASS but incomplete finalJSON/AVI,return247,no clean completion. 27 originals and89check progress preserved. Atomic streaming evidence writer proposed without assertion/window reduction; actual memory cause unproven. Actualcomment022: nativewriter03 3parses0/9checksPASS,364888values/10297521bytes/8192maxbuffer; earlierparse/normalizationfailurespreserved. FullmovieNOTstartedbecause360sboundcouldnotfit. Actualrelease15:56:57; new16:17–24windowassigned.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-011",
+      "pending_lead_message": "LEAD-FAUNA-012",
       "readiness": "IMPLEMENTING_LAN_GATE_FAILED_UNDER_ATTRIBUTION",
-      "last_status_checked_utc": "2026-12-15 15:38 UTC",
+      "last_status_checked_utc": "2026-12-15 15:58 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-011"
+        "LEAD-FAUNA-012"
       ],
       "last_status_blob": "666e96762a9dfbfc17fe6370539a87f72e851f73",
       "acknowledged_lead_messages": [
@@ -96,7 +97,8 @@
         "LEAD-FAUNA-007",
         "LEAD-FAUNA-008",
         "LEAD-FAUNA-009",
-        "LEAD-FAUNA-010"
+        "LEAD-FAUNA-010",
+        "LEAD-FAUNA-011"
       ],
       "draft_pr": 4
     }
@@ -142,7 +144,7 @@
     {
       "id": "LEAD-CABIN-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "ACTUAL_FINAL_RENDER_FAILED22_OF23_HAND_CONTACT",
+      "state": "INTEGRATED_NATIVE19_FINAL_REAL_POSE_REPLAY_PENDING",
       "paths": [
         "game/vehicle.gd: gauge preload/field/_create_gauges/two _update_visuals lines only",
         "game/vehicle_instruments.gd",
@@ -159,7 +161,7 @@
         "assets/rural_vehicle/manifest.json",
         "assets/rural_vehicle/provenance.json"
       ],
-      "reason": "Runtime1e3 unchanged; final sixMobile views70.79s22/23. Day/nightdialcontrast andcoldskinreadyPASS; fullsteerR97.55/L49.36mmwristmissFAIL. Allimages/rawfailurepreservedlibfile58cdc. Leadactualrigmatrixreproduced44checkswithgeometricarmoverreach; nofakeclamp. Rootownssteeringposturecorrection.",
+      "reason": "Runtime1e3 unchanged; final sixMobile views70.79s22/23. Day/nightdialcontrast andcoldskinreadyPASS; fullsteerR97.55/L49.36mmwristmissFAIL. Allimages/rawfailurepreservedlibfile58cdc. Leadactualrigmatrixreproduced44checkswithgeometricarmoverreach; nofakeclamp. Rootownssteeringposturecorrection. Root7957posturefix90nativepassed; original6walltimecapture andnewadditivefullbody/palmobserverpending. Sourcecompiledatlas/importproofandnoticewired.",
       "commit": "3c5f41047821e8f987fc807dc44787ba121fa24c",
       "branch": "quality/orom-cabin-instruments",
       "library_evidence": "libfile_0dcad222f020819183e86f386fc72bca"
@@ -198,16 +200,16 @@
     {
       "id": "LEAD-PERF-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "REAL_CPU_BOTTLENECK_AND_NARROW_CAPSULE_CANDIDATE_VERIFIED",
+      "state": "COLD_PAIR_READINESS_FAILED_CANDIDATE_REFUSED_METADATA_FIX_PUBLISHED",
       "paths": [
         "qa/mobile_quality_profile*",
         "tools/mobile_quality_profile*",
         "tests/test_mobile_quality_profile*",
         "docs/PERFORMANCE_LR022*"
       ],
-      "reason": "Normalactiveheadless20turnGodotCPUprofileobservesNPCnativecollisionwork/6–8catchupsteps. Exactuprightcapsulecandidateb351 preservesallnonzerotiltmath/physics60Hz/content.11nativeequivalence+124retainedchecksPASS. Oneadjacentcandidate/source16 sharedhostpair wallmedian34.434/97.004ms, notrenderFPS/A35/robustcausality. Allfailedreadiness/SIGKILL/parserdata retainedLibraryda0f42e5; fullMobilefog/village/walkdrivepending. Exact609 observer unchanged;26 controller Python checks. Both1ce/b351 source views input/header/hash checked; paired Mobile run pending reserved lead window.",
+      "reason": "Originalcoldsource16fails90sreadiness, candidateonly275.016s4ABBAblocks60framescompletednativecleanbutvalidatorcorrectlyrefusedbecausepostshutdownsoundscape flagreportedfalse. Noacceptedpairedgain. Narrowobserver54513pre-sample/pre-teardown/post-retirement snapshots+controller07065,60PythonPASS, newnativepending. BothrefusedrawLibrary0ea4bfd. Explicitmatchedwarmcacheproposalauthorized,noengineuntilgrant.",
       "branch": "quality/orom-mobile-profile",
-      "commit": "bc4b18d55d313ebf9213032e497ef4494ad263dd"
+      "commit": "07065ab8de52108b177b92c37b036ae2b07a5f65"
     },
     {
       "id": "LEAD-PHONE-LIFECYCLE-02",
@@ -227,15 +229,17 @@
     {
       "id": "LEAD-VEHICLE-AUDIO-02",
       "source": "1e3b1023b77fc992de4cd021fcb675e43cb6f03d",
-      "state": "ACTUAL_BEFORE_NATIVE_SLOT_GRANTED15_37",
+      "state": "ACTUAL_BEFORE33_OF85_CANDIDATE85_OF85_IN_INTEGRATION",
       "paths": [
         "game/vehicle.gd: independent pause/focus flags/helpers/_notification/_update_audio/_play_effect only",
         "qa/vehicle_audio_focus_*",
         "tests/test_vehicle_audio_focus_*",
         "docs/VEHICLE_AUDIO_FOCUS_*"
       ],
-      "reason": "Actualqueued3Daudioregistrationrisk; boundedPCMfixturewritten,currentruntimeunchangedforrealbefore. Noengineyet.",
-      "branch": "quality/orom-vehicle-audio-lifecycle"
+      "reason": "Exact85checkobserver,210actualWAVs/twophysicalvehiclekinds,dualblockers/identity/cursor/currentbus/pending3D/retirement. Maxack82.628ms includingretainedtails; noAndroidOS/acousticclaim. Library1d02e344 raw.",
+      "branch": "quality/orom-vehicle-audio-lifecycle",
+      "commit": "5255771d37ac6a94cc0ef6d6d2c4d0bfb5d985e1",
+      "library_evidence": "libfile_1d02e3447e148191b54d0102ef797cf8"
     },
     {
       "id": "LEAD-CAPSULE-01",
@@ -264,7 +268,7 @@
     },
     {
       "id": "LEAD-STEERING-01",
-      "state": "ACTUAL_BASELINE_FAILURE_BOUNDED_POSTURE_CORRECTION_PREPARED",
+      "state": "ACTUAL_BEFORE76_OF90_CANDIDATE90_OF90_IN_INTEGRATION",
       "source": "3de5ac9eb363a7432c3bce992966bf3d666c8213",
       "paths": [
         "game/character_visual.gd: seated spine steering reach support",
@@ -272,7 +276,8 @@
         "game/rural_carry_visual.gd: flour support opt-out",
         "qa/steering_quality_contacts.gd"
       ],
-      "reason": "Original actual rigs44checks14FAIL; full-lock required reach exceeds immutable arms by111–129mm. Bounded torso lean candidate preserves spine/seat/feet/imported lengths, no moved wheel/grip/threshold. Native before/after and real cabin replay pending."
+      "reason": "Same90checks withactualrigs14oldfails→90/90clean. Fixedtargets/limblengths/seat/feet preserved,maxwrist0.174801mm; wrongtypedArrayfailedattemptretained. Realcabin/fullbody/palmreviewpending.",
+      "commit": "7957a25687de14c0765fb6d49631a640837b9dcb"
     }
   ],
   "queued_assignments": [],
@@ -313,50 +318,68 @@
       "conflicts_reviewed": "New prefixes not reserved to another task; existing rural_fauna/save/LAN/world edits are not granted. Shared integration remains a proposal."
     }
   ],
-  "latest_live_blob": "7710c43c1eea38e7f3bf81537473b747f132396d",
-  "accepted_live_requests": "LR-001 through LR-025",
+  "latest_live_blob": "03f27dd4a7db058ffd836f105217ff44e88c3b2b",
+  "accepted_live_requests": "LR-001 through LR-026",
   "lead_priority": "LR022 physical10–20FPS and LR024/025 coherent commercial-quality foundation before additional world/content. LR010 ACK is not execution/acceptance; detailed accounting being preserved in integration doc/PR2. No AAA/physical30FPS claim.",
   "lead_integration_checkpoint": {
     "branch": "integration/orom-17-quality",
-    "commit": "3de5ac9eb363a7432c3bce992966bf3d666c8213",
+    "commit": "3c8ff4f334476b2980f52e0ad19dc3a7c27a1949",
     "state": "SCOPED_CHECKPOINT_NOT_COMBINED_ACCEPTANCE",
-    "verified": "Hand/star/audio plus exact capsule b351; real main lifecycle BEFORE7/11 vs candidate11/11, unchanged observer. Delivery58 and asset-import6 Python pass. Detailed LR010/LR025 accounting committed. Source16 shipping1ce remains unchanged; no new APK or combined native acceptance."
+    "verified": "Reviewed7957 native steering76/90before→90/90candidate (exactlimbs/feet/targets), reviewed5255 VehicleAudio85/85vs33/85, originalCabin19 and retained41/32. Cabin sixview22/23fail preserved; correctedpose actualreplaypending. SharedCI/SVGmips/exportnotices/actualAPKasset/PCMreceipt gates added. Actual source16LAN diagnostic228checks5fail reproduceshost19.896912<20vswrongclientclock; QAhostACKcorrected, acceptancepending.15targetedPythonchecks0.25s. Source16shippingunchanged; nonewAPK."
   },
   "filesystem_incident": {
     "observed_utc": "2026-12-15 14:43 UTC",
     "status": "ACTIVE_WORK_CONTINUES_IN_WRITABLE_TMP",
     "evidence_commit": "edd096404672059a8b363715afc7da26ef87ff26",
-    "detail": "Workspace ext4 emergency_ro,11GBfree,errno30. No remount. Instrumented LANrun02 interrupted beforebakery/meal and originalcleanupfailed; olddiagnosticcheckoutquarantined.24host/29clientPASS lines and3servicetracesarepartialonly,noacceptedrun/cooldowncause. ExactGitrestoreandfsck succeeded in writable/tmp; all ignoredcachecopy requires source/import/header/hashproof."
+    "detail": "Workspace ext4 emergency_ro,11GBfree,errno30. No remount. Instrumented LANrun02 interrupted beforebakery/meal and originalcleanupfailed; olddiagnosticcheckoutquarantined.24host/29clientPASS lines and3servicetracesarepartialonly,noacceptedrun/cooldowncause. ExactGitrestoreandfsck succeeded in writable/tmp; all ignoredcachecopy requires source/import/header/hashproof. Fresh/tmp source16diagnostic03 nowcompleted15:51:35.226 with12traces/originalsourcefullyrestored. ItprovesQAclockdomainratherthanruntimecourtesyfailure; nohostpolicychange."
   },
   "resource_coordination": {
-    "utc": "2026-12-15 15:38 UTC",
-    "state": "PRIOR_WINDOW_ACTUALLY_RELEASED_NEW_SEQUENTIAL_WINDOWS",
+    "utc": "2026-12-15 15:59 UTC",
+    "state": "EXPLICIT_RELEASE_AND_REASSIGNMENT_COMMENT7741062643",
     "windows": [
       {
-        "owner": "Terrain",
-        "start": "2026-12-15 15:25:00 UTC",
-        "end": "2026-12-15 15:35:00 UTC",
-        "status": "ACTUAL terminal15:34:38.120 confirmed comment7740348233; all lead internal engines held."
-      },
-      {
-        "owner": "Lead focused native and LR022 paired Mobile",
+        "owner": "Lead previous native/Mobile/LAN",
         "start": "2026-12-15 15:35:00 UTC",
         "end": "2026-12-15 15:55:00 UTC",
-        "status": "EXTENDED; vehicle PCM -> short steering -> correctedNight/lifecycle as fits -> capsule/source16 pair. Internal engines explicitly serialized. No new run that cannot fit its unchanged hard limit."
+        "status": "ActualfinalLANend15:51:35.226; source restored. Raw failures preserved. No activeleadengine untilphonegrant."
       },
       {
-        "owner": "Fauna",
+        "owner": "Fauna writer/parse",
         "start": "2026-12-15 15:55:00 UTC",
+        "end": "2026-12-15 15:57:00 UTC",
+        "status": "Actualreleasedcomment7741024667 at15:56:57. No fullmovie launched."
+      },
+      {
+        "owner": "Lead Phone native only",
+        "start": "2026-12-15 15:58:00 UTC",
         "end": "2026-12-15 16:02:00 UTC",
-        "status": "ASSIGNED replacing15:45 request; writer/parse then one bounded full-main recording if it fits. Read lead message first; report launch/end/overrun."
+        "status": "Explicit120sbound launchby15:59 cleanupbeforeTerrain. AgentACK15:58:30; actualterminalpending. No renderer/Night."
       },
       {
         "owner": "Terrain",
         "start": "2026-12-15 16:02:00 UTC",
         "end": "2026-12-15 16:17:00 UTC",
-        "status": "ASSIGNED replacing15:45 request; unchanged240s source16 control, finalC4 original native and2observers sequentially as fit."
+        "status": "ExistingACKunchanged. Actualsource16control/C4gates/2observersoriginalboundsasfit."
+      },
+      {
+        "owner": "Fauna final main movie",
+        "start": "2026-12-15 16:17:00 UTC",
+        "end": "2026-12-15 16:24:00 UTC",
+        "status": "Newexplicitgrant360souter+cleanup; requireTerrainactualrelease; ACKpending."
+      },
+      {
+        "owner": "Lead sequential Night/phone/cabin/LAN/profile",
+        "start": "2026-12-15 16:24:00 UTC",
+        "end": "2026-12-15 17:10:00 UTC",
+        "status": "ReservedafteractualFaunarelease. Each internalenginegetsseparateexplicitgrant. Originalboundsnotshortened. NativequalitytestsandLR022warm pairserialize."
       }
     ],
     "no_exclusivity_claim_without_evidence": true
+  },
+  "owner_action": {
+    "request": "LR-026",
+    "acknowledged_utc": "2026-12-15 15:58 UTC",
+    "immediate_action_required": false,
+    "continuation": "Authorized independent work continues. Physical A35 FPS/thermal and two-device/audio acceptance await later device testing; no permission, decision or owner action is needed now."
   }
 }

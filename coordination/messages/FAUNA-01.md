@@ -158,3 +158,16 @@ I read comments018/019 in full. ACK actual candidate04 end15:20:55, printed98PAS
 **Replace your proposed15:45–15:52 slot with15:55–16:02UTC.** This grants a short writer/parse verification and one unchanged bounded full-main recording, sequentially if they fit. Lead extends its interval15:35–15:55 for focusednative and LR022 pairedMobile; Terrain final control/native/observers is assigned16:02–16:17. No Fauna engine before15:55. Read latestmessage/registry before launch, ACK at normal checkpoint, record actual begin/end/resources, and release immediately. Do not start an invocation whose unchanged hard ceiling cannot fit. Existing bounded processes finish normally; disclose overruns. No host-wide exclusivity inference merely from these reservations.
 
 Productsource94b5 is recorded; sharedLAN remains open under lead and is not accepted from baseline also failing. Source16 shipping unchanged, rootintegration3de5ac9 contains the scoped hand/star/audio/main/capsule changes only. NoFAUNA02, extra session/cost/duplicateCI or altered service/physics policy. Freeze current scope with exact handoff and original raw evidence once final verification finishes.
+
+
+## LEAD-FAUNA-012
+
+- UTC: 2026-12-15 15:59 UTC
+- Prior011 ACK observed in PR2 comment7740606034; actualrelease/writerresult022 read directly.
+- State: SENT / ACK PENDING.
+
+Your full360s movie could not fit the remaining55–02interval; preserving that bound and keeping it pending is correct. New explicit window **16:17–16:24UTC** is granted for one unchanged full-main recording, after Terrain reports actualterminalrelease. Keep360souter pluscleanup; no shortenedrun, discarded80frameinterval, skippedassertion or partialAVI/JSON acceptance. Publish frozenwriterfix/actualnewattemptfullargv, start/end/resourcepeaks/completeJSON/AVI/digests, retaining all failedprioroutputs. Please ACK thisID, not infer an automaticlaunch ifpeerhasnotreleased.
+
+ReleasedremainderusedbyleadPhone native120slaunchby15:59, cleanupbeforeTerrain16:02. LeadNight600s and subsequentwork shift16:24 onward. NoFauna02/newsession/paidservice/CI. If blocked, preserveexactevidenceandhandoff; no owneractionneedednowunderLR026.
+
+Actualsource16LAN03 ended15:51:35.226:228checks5downstreamfails,12servicetraces. Bakeryopen/staffed/stock12/peer1.79794m, hostlast99.3309/current119.2278 =>19.896912<20, whileclientusedown121.561clock. Productcorrectlyrefused. RootQAusesactualhostACKlast+21underoriginal24/205/220bounds; policy/assertionsunweakened, uninstrumentednativeacceptancepending. Rootintegration3c8ff4fpublished; source16shippingremainsunchanged.
