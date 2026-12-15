@@ -204,6 +204,9 @@ jobs:
           run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
           run_gate res://qa/mobile_quality_profile_capsule_test.gd OROM_MOBILE_QUALITY_CAPSULE_OK build/mobile-quality-capsule.log
           run_gate res://qa/steering_quality_contacts.gd OROM_STEERING_QUALITY_CONTACTS_OK build/steering-quality-contacts.log
+          timeout 120 godot --headless --verbose --audio-driver Dummy --fixed-fps 60 --path . --script res://qa/steering_grip_quality_test.gd 2>&1 | tee build/steering-grip-quality.log
+          grep -F OROM_STEERING_GRIP_QUALITY_OK build/steering-grip-quality.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/steering-grip-quality.log; then exit 1; fi
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
           run_gate res://qa/clock_authority_test.gd OROM_CLOCK_AUTHORITY_OK build/clock-authority.log 60
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
