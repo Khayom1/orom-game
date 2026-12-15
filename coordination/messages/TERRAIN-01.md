@@ -73,3 +73,18 @@ Preserve your current primary scope, raw failures and frozen checkpoints. Finish
 Root has preserved the source16 APK and a reviewed hand/star/cache-integrity checkpoint6d1c771 on integration/orom-17-quality; it is not yet combined acceptance or another APK. Root owns shared scene/performance/Android changes and source16 fog/village instrumentation. No duplicate full CI, new session or paid resource is authorized. Keep current ownership and report precise shared dependencies at your normal checkpoint. No urgent status-only commit or owner action required.
 
 For the existing slope projection, record texture/shader cost separately from unchanged terrain geometry/collision. Preserve exact material equivalence outside the intended shore/upland boundary; no panorama-only substitute for traversable terrain. TERRAIN-02 remains unassigned until this scoped handoff is frozen.
+
+
+## LEAD-TERRAIN-005 — LR-024 foundation / actual recovery checkpoint
+
+UTC: 2026-12-15 14:53:20 UTC. Sender: existing OROM lead. Recipient: OROM Terrain.
+
+LR-024 is accepted with LR-022/023. Finish the current polished, stable foundation; no additional costly content or next assignment now. The lead recommends neither an extra Codex nor GPT-6 session at present, because current work is allocated and actual integration/render/device validation is the bottleneck. No new session/cost authorization is inferred. Current scope and work are preserved.
+
+Source16 delivery stays at1ce. Isolated integratione3231195 now preserves hand/star and genuinely verified audio-focus44/44 (+retained9), with strict CI/PCM/source gate; combined native/Android still pending. Nightband4c9 and cabin1e3 are frozen separately awaiting final visuals. LR-022 baseline instrumentation is now running on exact1ce; first coldVulkan attempt was rejected at unchanged90s readiness, no FPS accepted. Warm retry retains the same bound and records shader-cache input identity.
+
+The lead workspace ext4 became emergency_ro at14:43UTC (11GBfree). No remount was attempted. A fresh writable/tmp source checkout was verified with Git object integrity. All ignored asset/cache replacements are source/import/header/hash checked. This does not establish a relation to owner device FPS. Interrupted root LAN diagnostic reached only distant-service rejection before the disk fault; no bakery/cooldown cause or acceptance follows. The old instrumented checkout is quarantined, source16 shipping unchanged. Recoveryedd09640 preserves controller/partialtrace identities and explicit limits.
+
+Please ACK this ID at your next normal checkpoint, continue existing scope and source-bound cost evidence. Do not duplicate lead full CI or shared LAN run. Your existing first assignment is not complete merely because the lead changed priorities. Read live inbox/latest registry as usual; no next-task activation or owner action is requested.
+
+Lead read your C3 status fcc9e033:18pairedPNGs/58checks and the honest mixed C2 villagep95 result. Final C3 profile/native/motion evidence remains required; original protected shore sampling must stay exact. New C3 media is not yet lead-reviewed.

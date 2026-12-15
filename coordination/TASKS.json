@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 14:39:14 UTC",
+  "updated_utc": "2026-12-15 14:53:20 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -19,7 +19,7 @@
       "role": "OROM Terrain",
       "branch": "parallel/orom-terrain-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "IMPLEMENTING_WITH_PRODUCT_CHECKPOINT",
+      "state": "NEAR_COMPLETION_FINAL_VERIFICATION_PENDING",
       "actually_launched": true,
       "allowed_paths": "- `game/world_stream.gd`.\n- `shaders/rural_terrain.gdshader`, `shaders/terrain.gdshader`.\n- `tools/build_distant_ridges.py`, derivative-ҳои мавҷудаи `assets/surfaces/distant_ridges.*`.\n- Файлҳои нав бо prefix-и `game/terrain_quality_*`, `shaders/terrain_quality_*`, `tools/terrain_quality_*`, `qa/terrain_quality_*`, `tests/test_terrain_quality_*`.\n- `assets/terrain_quality/**` бо manifest/license-и худ; `docs/TERRAIN_QUALITY_*.md`.\n- Ягон файли game/rural_world.gd, foliage/water shader, orchard controller ё layout берун аз ин ownership нест.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, water/foliage/orchard, save/LAN, phone/controls/performance, workflow/export/signing/delivery shared edits",
@@ -33,21 +33,22 @@
       "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
-      "last_observed_head": "aa24307d6b578fc297ab836c60db8727f751e6f9",
-      "last_verified_product_result": "Lead read actual first product commit/diff/status/proposal/handoff; downloaded and SHA/CRC-checked first render ZIP and directly inspected four matched slope/seam PNGs. Candidate reduces upper-slope repetition/stretch and seam material contrast; geometry remains rounded/sparse. Helper reports original9 native gates, new300.250m two-way walk6 and first render22; full remaining visual/profile scope pending, not accepted integration.",
+      "last_observed_head": "b3e62ff03c7e51c29eb7bdfca021cda10c83f276",
+      "last_verified_product_result": "Lead read actual first product commit/diff/status/proposal/handoff; downloaded and SHA/CRC-checked first render ZIP and directly inspected four matched slope/seam PNGs. Candidate reduces upper-slope repetition/stretch and seam material contrast; geometry remains rounded/sparse. Helper reports original9 native gates, new300.250m two-way walk6 and first render22; full remaining visual/profile scope pending, not accepted integration. LatesthelperstatusC3:58/58 ninepairedviews/18originalPNGs inspected byhelper, originalshorebyteidentical andinternaldarkskirtsfixed; no newdraw/geometry. C2mixedvillagep95regressionpreserved; C3profile/finalnative/motionfilmstillpending. Roothasnotyetreviewednew18views; nointegrationacceptance.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-004",
-      "readiness": "IMPLEMENTING_NOT_READY_FOR_NEXT",
-      "last_status_checked_utc": "2026-12-15 14:03:37 UTC",
+      "pending_lead_message": "LEAD-TERRAIN-005",
+      "readiness": "NOT_READY_FOR_NEXT",
+      "last_status_checked_utc": "2026-12-15 14:53:20 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-003",
-        "LEAD-TERRAIN-004"
+        "LEAD-TERRAIN-004",
+        "LEAD-TERRAIN-005"
       ],
-      "last_status_blob": "536cee8caf9b4a95b147da4319a35fa82674fb4f",
+      "last_status_blob": "fcc9e033f8801bab6c97f2dda561e575b47f7a09",
       "acknowledged_lead_messages": [
         "LEAD-TERRAIN-001",
-        "LEAD-TERRAIN-002"
+        "LEAD-TERRAIN-002",
+        "LEAD-TERRAIN-003"
       ],
       "draft_pr": 3
     },
@@ -71,24 +72,25 @@
       "prompt": "coordination/prompts/OROM_FAUNA_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
-      "last_observed_head": "25c694339613ec8e65eaa1640c50189a15c622ee",
-      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis. Later actual helper checkpoint: cold save18+11/session14 pass; exact1ce baseline reproduces all4bakery/private-bag failures plus a phase deadline (235checks). Provisional profile rejected because global seed() ran instead of fixture function. Lead now owns isolated real response/host-clock diagnostics; baseline reproduction alone is not acceptance.",
+      "last_observed_head": "e5e47d91eed292b3a571143c158c73a922a036d6",
+      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis. Later actual helper checkpoint: cold save18+11/session14 pass; exact1ce baseline reproduces all4bakery/private-bag failures plus a phase deadline (235checks). Provisional profile rejected because global seed() ran instead of fixture function. Lead now owns isolated real response/host-clock diagnostics; baseline reproduction alone is not acceptance. Latesthelperstatus14:30: reproduced25mflee16contactresets/0hooks; narrowfix8checks,0resets/27hooks/77vs80rays, pendingpublication/latestgates. IndependentFaunaaudiofocusinprogress, LR022ACK. SharedLANroot remainsunaccepted; noFauna02.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-007",
+      "pending_lead_message": "LEAD-FAUNA-008",
       "readiness": "IMPLEMENTING_LAN_GATE_FAILED_UNDER_ATTRIBUTION",
-      "last_status_checked_utc": "2026-12-15 14:26:51 UTC",
+      "last_status_checked_utc": "2026-12-15 14:53:20 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-005",
-        "LEAD-FAUNA-006",
-        "LEAD-FAUNA-007"
+        "LEAD-FAUNA-007",
+        "LEAD-FAUNA-008"
       ],
-      "last_status_blob": "f2218d99ba86af36b2f61da853a7708604afaaa1",
+      "last_status_blob": "7ab7d7fb581dd5d14b2d3cdf674c73b707172ed3",
       "acknowledged_lead_messages": [
         "LEAD-FAUNA-001",
         "LEAD-FAUNA-002",
         "LEAD-FAUNA-003",
-        "LEAD-FAUNA-004"
+        "LEAD-FAUNA-004",
+        "LEAD-FAUNA-005",
+        "LEAD-FAUNA-006"
       ],
       "draft_pr": 4
     }
@@ -134,7 +136,7 @@
     {
       "id": "LEAD-CABIN-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "state": "FROZEN_NATIVE_VERIFIED_FINAL_RENDER_PENDING",
       "paths": [
         "game/vehicle.gd: gauge preload/field/_create_gauges/two _update_visuals lines only",
         "game/vehicle_instruments.gd",
@@ -151,12 +153,15 @@
         "assets/rural_vehicle/manifest.json",
         "assets/rural_vehicle/provenance.json"
       ],
-      "reason": "Root saw blank/coarse original dials. Scoped original marked speed/RPM faces, tapered pivoted needles and real engine/lamp response; no vehicle forces/seat/door/control/save/LAN change. Four static tests pass; native/visual pickup/day/night acceptance awaits shared GPU slot. No live mirror or invented fuel/odometer claim. Source review found dial/wheel depth conflict; exact old dial-only index removal granted, old generators updated and original binary payload retained/inversely reconstructable.7static tests pass. Shared settlement manifest remains lead integration dependency; real eye occlusion still pending. Actual import/reimport clean;9mips/699052B proven; initial native18/19 including physicalentry/drive/exit passed but one speed/needle equality failed. Post-physics/visual signal timing under diagnosis; no tolerance relaxed."
+      "reason": "Native19/Vehicle41/Pickup32 and7Python passed. Six real views rejected for emissive dial washout/first idle hands. Exact emission-mode correction and stricter actualcontact/contrast observer preserved; final rerender queued afterLR022.162CTEXverified in writable/tmp after28additionalcorruptoldcachefiles rejected. No shared physics/force/save/LANchange.",
+      "commit": "1e3b1023b77fc992de4cd021fcb675e43cb6f03d",
+      "branch": "quality/orom-cabin-instruments",
+      "library_evidence": "libfile_0dcad222f020819183e86f386fc72bca"
     },
     {
       "id": "LEAD-AUDIO-FOCUS-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "ACTUAL_PAIRED_MIXER_VERIFIED_PUBLICATION_PENDING",
+      "state": "FROZEN_REVIEWED_CANDIDATE_IN_ISOLATED_INTEGRATION",
       "paths": [
         "game/audio_manager.gd: application pause/focus lifecycle only",
         "qa/audio_focus_*",
@@ -164,12 +169,15 @@
         "tests/test_audio_focus_*",
         "docs/AUDIO_FOCUS_*"
       ],
-      "reason": "Source16 BEFORE03 failed32of44; candidate03passed44of44/11.12s; originalAudioContext9/9/5.55s. NativePCM/identity/cursor/dual-blocker/retirement proof; oneQAWeakRefparsefailure and laterpre-commandPCMboundaryfailure preserved. Actualapplicationnotificationinjection, not AndroidOS event-order or subjective listening acceptance. Noenginecurrentlyrunningfromthisagent."
+      "reason": "Source16 BEFORE03 failed32of44; candidate03passed44of44/11.12s; originalAudioContext9/9/5.55s. NativePCM/identity/cursor/dual-blocker/retirement proof; oneQAWeakRefparsefailure and laterpre-commandPCMboundaryfailure preserved. Actualapplicationnotificationinjection, not AndroidOS event-order or subjective listening acceptance. Noenginecurrentlyrunningfromthisagent.",
+      "commit": "b9ce5fe219a32cf2c8f475f8057a1e9dc476f4cc",
+      "branch": "quality/orom-audio-focus",
+      "library_evidence": "libfile_edc34ce4fe8481918fdd36885a42a6d8"
     },
     {
       "id": "LEAD-NIGHT-02",
       "source": "97e6a8d45e1b158a74c1a3f31739caa68dc847d5",
-      "state": "IMPLEMENTING_AFTER_FROZEN_NIGHT01",
+      "state": "FROZEN_STATIC_VERIFIED_NATIVE_RENDER_PENDING",
       "paths": [
         "shaders/lake_sky.gdshaderinc",
         "qa/night_sky_quality_*",
@@ -177,19 +185,34 @@
         "tests/test_night_sky_quality_*",
         "docs/NIGHT_SKY_QUALITY_*"
       ],
-      "reason": "Lead original-image review found inherited severe gradient bands. Official4.6.3 Mobile10bit linear buffer/half-scale source math reproduces observed darklevels. Authorized boundednight-onlyprequantizationdither; preserveday/waterexactness, noTIME/newtexture. Actualpairedrender/motion/costpending."
+      "reason": "Lead original-image review found inherited severe gradient bands. Official4.6.3 Mobile10bit linear buffer/half-scale source math reproduces observed darklevels. Authorized boundednight-onlyprequantizationdither; preserveday/waterexactness, noTIME/newtexture. Actualpairedrender/motion/costpending.",
+      "commit": "4c9a31805cf5c91d54ffed3ece006bac831d797d",
+      "branch": "quality/orom-night-deband"
     },
     {
       "id": "LEAD-PERF-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "INSTRUMENTATION_PREPARATION_NO_MEASURED_RESULT_YET",
+      "state": "ACTUAL_BASELINE_RENDER_IN_PROGRESS_NO_ACCEPTED_MEASUREMENT",
       "paths": [
         "qa/mobile_quality_profile*",
         "tools/mobile_quality_profile*",
         "tests/test_mobile_quality_profile*",
         "docs/PERFORMANCE_LR022*"
       ],
-      "reason": "Afteraudiofocusfreeze prepare originalsource16fog/village/open/walk/drive/streaming measurement with actualframepercentiles,CPU/physics/render CPU/GPU querieswherevalid,draw/prims/memory/stream budgets. No runtime edits or assumedphysical30FPS. Rootowns sharedoptimization. Older0.4coastdiagnosticretainedqueuedafterpriorityperformance,notabandoned."
+      "reason": "Exact1ce source/assets/engine, instrumentation-only. First coldMobile104.5s attempt rejected at unchanged90s readiness: only1streamjob/0residentcells, firstcoldVulkanframe consumedwindow; clean shutdown, noFPSaccepted. Warmretrywithrecordedhashshadercacheseed keepssamepredicate/90sbound. Static fog-on/off ABBA first; real walk/drive follow. Physical23.4:10.8displaypixelbudget is sourceobservedquestion, no speedupclaim."
+    },
+    {
+      "id": "LEAD-PHONE-LIFECYCLE-02",
+      "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "IMPLEMENTING_ISOLATED_NATIVE_PENDING",
+      "paths": [
+        "game/phone.gd: independent application pause/focus and cancelled async photo/music boundaries",
+        "game/product_world.gd: lifecycle input/render blocker only",
+        "qa/phone_lifecycle_*",
+        "tests/test_phone_lifecycle_*",
+        "docs/PHONE_LIFECYCLE_*"
+      ],
+      "reason": "Source review finds single flag cleared bypartialrelease; photo sharedboolean surviveslock/appchange and permitsoldcallbacktostealnewcapture; generationidentity/contextchecksplanned. LANaudio alreadyindependent; untouched. Rootowns main.gd sampling/quality lifecycle."
     }
   ],
   "queued_assignments": [],
@@ -230,13 +253,19 @@
       "conflicts_reviewed": "New prefixes not reserved to another task; existing rural_fauna/save/LAN/world edits are not granted. Shared integration remains a proposal."
     }
   ],
-  "latest_live_blob": "c9390166df0dffb1bb8663d99032f16f7bb8140e",
-  "accepted_live_requests": "LR-001 through LR-023",
-  "lead_priority": "LR-022/023: owner reports source16/code16 at10–20FPS in fog/village on a physical device. Exact settings/telemetry not provided; this is owner-reported, not lead reproduction. Target remains sustained30FPS; physical acceptance is pending. Preserve current work; no costly scope expansion before measured optimization.",
+  "latest_live_blob": "3ec2ad309bd34688ad6cfd69157309b8d7a6ff1b",
+  "accepted_live_requests": "LR-001 through LR-024",
+  "lead_priority": "LR-022/023: owner reports source16/code16 at10–20FPS in fog/village on a physical device. Exact settings/telemetry not provided; this is owner-reported, not lead reproduction. Target remains sustained30FPS; physical acceptance is pending. Preserve current work; no costly scope expansion before measured optimization. LR024: finish a coherent commercial-quality foundation before missions/content expansion; no commercial readiness or sale is claimed. Lead recommends no additional Codex/GPT6 session now: current ownership covers work; integration/render/device validation are bottlenecks. No launch/cost authorization inferred.",
   "lead_integration_checkpoint": {
     "branch": "integration/orom-17-quality",
-    "commit": "6d1c7719f9412524225e35ef4911649e067654dd",
+    "commit": "e32311951a37048cc787dca876f8a78e4ec18dd3",
     "state": "SCOPED_CHECKPOINT_NOT_COMBINED_ACCEPTANCE",
-    "verified": "26remote/local files identical; reviewed hand/star code + actual cache-header protection;66scopedPython pass. Source16shippingfeature/APKunchanged."
+    "verified": "Hand/star plus reviewed audio b9ce lifecycle correction. Actual scoped BEFORE32/44fail vs candidate44/44pass +AudioContext9. 92delivery/archive/cache Python pass after strict new native gate/PCM inclusion. Source16shippingfeature/APK unchanged."
+  },
+  "filesystem_incident": {
+    "observed_utc": "2026-12-15 14:43 UTC",
+    "status": "ACTIVE_WORK_CONTINUES_IN_WRITABLE_TMP",
+    "evidence_commit": "edd096404672059a8b363715afc7da26ef87ff26",
+    "detail": "Workspace ext4 emergency_ro,11GBfree,errno30. No remount. Instrumented LANrun02 interrupted beforebakery/meal and originalcleanupfailed; olddiagnosticcheckoutquarantined.24host/29clientPASS lines and3servicetracesarepartialonly,noacceptedrun/cooldowncause. ExactGitrestoreandfsck succeeded in writable/tmp; all ignoredcachecopy requires source/import/header/hashproof."
   }
 }
