@@ -1,0 +1,38 @@
+# TERRAIN-02 — porous wet terrain and continuous road materials
+
+Source preparation checkpoint: **2026-12-15 16:38:17 UTC**.
+Assignment: LEAD-TERRAIN-010 / LR027–028. Status: **IMPLEMENTING_SOURCE, native/visual/cost acceptance pending allocation**.
+
+## Problem and actual prior evidence
+
+The original C4 native `world-stream-wet.png` shows broad near-white highlights across sloping ground that hide the photographic soil grain. The actual main seam-rain image is less extreme under its cloudy natural lighting; both witnesses remain necessary. A wet isolated challenge is not the complete game or an A35 performance observation.
+
+C4 source and all evidence are frozen at2f18169628f0843695582b35fd88b07c4748dd59. Lead reports product4c35 integrated into62e8, while combined acceptance remains pending. The C4 travel pair's234.278s/240s narrow margin and all historical failures remain retained. No new success is claimed here yet.
+
+## Candidate implementation and rationale
+
+The rural shader previously lowered broad wet ground toward roughness.24 and normal depth.25 while raising its specular response. The new shared material function distinguishes porous soil, compacted gravel and exposed rock using the existing surveyed road/rock masks and already sampled fields. Rain still darkens the albedo; grain remains readable. A small road film uses existing macro/detail and slope drainage instead of a continuous mirror over every wet hill.
+
+This is an authored material response, not a measured physical BRDF. Specular is never globally disabled. Candidate wet roughness targets are.71 for porous soil,.61 for compacted gravel,.49 for exposed rock; the limited road film blends toward.46. Normal detail stays at.56–.68 instead of broadly flattening to.25. The modest nonzero specular range.16–.30 and absorption tint remain continuous with moisture. All values require actual native visual review before acceptance.
+
+The existing last18m north exit now shares the same absorbed-moisture response and the endpoint rural roughness/normal depth. This addresses a wet-material boundary without moving the road, changing physical ruts, adding geometry or modifying climate. Upper land uses the new response; actual low shore/swash film, cabin and protected path regions retain the original code path. The shared projection include remains byte-identical to C4.
+
+No additional texture sample, texture asset, mesh, draw submission, geometry, collision, environment or HLOD coverage is introduced. This source analysis is not measured cost proof: arithmetic/branch cost will be checked with the actual raw paired renderer observations.
+
+For engine semantics see the official [Godot4.6 spatial shader reference](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/spatial_shader.html): material output roughness and normal-map depth affect lighting; changing global lighting or disabling all specular would not establish a plausible wet surface. Local constants are explicitly artistic choices, not claimed measured water/soil optical coefficients.
+
+## Prepared acceptance, not yet executed
+
+Exact C4 shader references are new owned QA files copied verbatim from the frozen Git objects. The new full-main fixture inherits the previously verified settling/photo/ABBA methods. Original90s readiness/readback,24minimum/12stable/60maximum photo draws and24warmup/60measured frames per ABBA block stay unchanged. Each case holds geometry/camera/climate/texture inputs fixed across baseline/candidate.
+
+Sixteen full-main cases cover protected shoreline, north-road dry/rain/real drying, village day/rain/fog/drying and dry/wet dusk/night road cases. Dusk/night moisture-only stresses are explicitly flagged; they do not pretend the real climate produced rain at that time. The source climate dictionary and effective terrain moisture are both recorded. Repeated cases at one observer keep the same settled geometry.
+
+The isolated white-hill witness retains the original camera,63-degree field of view, procedural sky, sun rotation and1.35energy. It uses unchanged75s readiness, then fully settled geometry and five diagnostic moisture inputs0,.88,.44,.16,0. Exact dry-return checks detect hysteresis/history artifacts; matched draw/primitive/texture/buffer metrics protect the budget. Original captured PNGs will be inspected directly. Any image statistics will be described as image measurements, not automatic artistic or physical acceptance.
+
+The strict launcher requires a fresh unique output prefix, a frozen candidate, exact official engine bytes, source hashes before/after, original complete hard bound fitting the granted UTC slot, clean log/marker plus a fresh parseable complete JSON and no remaining local engine. Failed native outputs remain intact. `--prepare-only` prints the planned argv without launching an engine. The Python AST and whitespace/diff checks passed at preparation; no GDScript/native result is inferred.
+
+## Scope and sequencing
+
+TERRAIN02 is the only current implementation. TERRAIN03 bank/stream and TERRAIN04 vegetation assignments are real queued packages with dependency freezes, not parallel processes. Their new path grants are acknowledged in own status files. Existing shared layouts, water authority, bridges, nature/orchard adapters, save/LAN, workflow/export and Android controls remain with their designated owners.
+
+Lead reserves native/editor/import/profile resources through17:10UTC and requires actual release plus fresh explicitGO. Static preparation continues without claiming background runtime. The next review must produce actual original wet/day/dusk/night/drying pairs, raw same-scene cost and retained coast/travel gates before02 completion. No owner action or new paid/session resource is needed now.

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 #include "res://shaders/terrain_quality_projection.gdshaderinc"
+#include "res://shaders/terrain_quality_wet.gdshaderinc"
 // Vertex masks come from the same surveyed roads and height field as collision:
 // R road coverage, G steep rock, B biome code. No road-loop work per fragment.
 uniform sampler2D soil_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -103,9 +104,10 @@ void fragment() {
     vec3 ground=mix(grass,verge,shoulder);
     ground=mix(ground,gravel*(.87+.24*macro),road);
     ground=mix(ground,stones,rock);
-    float wet=clamp(rain_wetness*(.60+.40*macro)+riverside*.09,0.0,1.0);
-    float film=wet*smoothstep(.55,.87,macro)*(.4+.6*road);
-    ALBEDO=ground*mix(vec3(1.0),vec3(.50,.47,.42),wet);
+    float dry_roughness=.79+textureGrad(soil_roughness,soil_uv,dx.xz*.46,dy.xz*.46).r*.15;
+    vec4 response=terrain_quality_wet_response(rain_wetness,riverside,macro,detail,
+        road,rock,1.0-world_normal.y,dry_roughness,.72);
+    ALBEDO=ground*terrain_quality_wet_tint(response.w,rock);
     vec3 normal=textureGrad(soil_normal,soil_uv,dx.xz*.46,dy.xz*.46).rgb;
     float rock_normal_weight=max(rock,road*.34);
     if (rock_normal_weight>0.0) {
@@ -120,7 +122,7 @@ void fragment() {
         normal=mix(normal,stones_normal,rock_normal_weight);
     }
     NORMAL_MAP=normal;
-    NORMAL_MAP_DEPTH=mix(.72,.25,max(wet,film));
-    ROUGHNESS=mix(.79+textureGrad(soil_roughness,soil_uv,dx.xz*.46,dy.xz*.46).r*.15,.24,max(film,wet*.65));
-    SPECULAR=mix(.16,.45,wet);
+    NORMAL_MAP_DEPTH=response.y;
+    ROUGHNESS=response.x;
+    SPECULAR=response.z;
 }

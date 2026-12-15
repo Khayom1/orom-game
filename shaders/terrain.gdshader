@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 #include "res://shaders/shore.gdshaderinc"
 #include "res://shaders/terrain_quality_projection.gdshaderinc"
+#include "res://shaders/terrain_quality_wet.gdshaderinc"
 uniform sampler2D soil_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D soil_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D soil_roughness : filter_linear_mipmap, repeat_enable;
@@ -101,6 +102,22 @@ void fragment() {
     n=mix(n,mix(texture(soil_normal,soil_uv).rgb,rock_n,track*.34),north_join);
     NORMAL_MAP = mix(n,rock_n,pebbles);
     NORMAL_MAP_DEPTH = mix(0.82, 0.26, max(wet, glaze)) + pebbles * 0.27;
-    ROUGHNESS = mix(0.78 + texture(soil_roughness, soil_uv).r * 0.17, 0.21, max(glaze, wet * 0.58));
+    float roughness_sample=texture(soil_roughness,soil_uv).r;
+    ROUGHNESS = mix(0.78 + roughness_sample * 0.17, 0.21, max(glaze, wet * 0.58));
     SPECULAR = mix(0.16, 0.48, max(glaze, wet));
+    // Only upland ground and the already assigned north-road join share the
+    // porous rural response. Protected beach/swash/cabin/loop-road pixels keep
+    // their original material, including the actual thin water film.
+    float joined_road=north_join*track;
+    float material_join=max(upland,joined_road);
+    if (material_join>0.0) {
+        float dry_roughness=mix(.78+roughness_sample*.17,.79+roughness_sample*.15,joined_road);
+        float dry_depth=mix(.82+pebbles*.27,.72,joined_road);
+        vec4 response=terrain_quality_wet_response(rain_wetness,0.0,macro,fleck,
+            track,pebbles,1.0-world_normal.y,dry_roughness,dry_depth);
+        ALBEDO=mix(ALBEDO,ground*terrain_quality_wet_tint(response.w,pebbles),material_join);
+        NORMAL_MAP_DEPTH=mix(NORMAL_MAP_DEPTH,response.y,material_join);
+        ROUGHNESS=mix(ROUGHNESS,response.x,material_join);
+        SPECULAR=mix(SPECULAR,response.z,material_join);
+    }
 }
