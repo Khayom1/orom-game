@@ -1,4 +1,6 @@
-# TERRAIN-01 working handoff — C4 pixel-equivalent cost checkpoint
+# TERRAIN-01 working handoff — C4 coordinated cost / final gates pending
+
+Latest UTC15:41,2026-12-15: C4 cost is now complete and all960raw intervals are durable. Three original C4observers pass,11original PNGs directly reviewed; coast-surface protects1398samples at0/255 delta. Final C4native/source16travelcontrol and rural-terrain/rural-banks observers remain pending. Current exact results/UTC/resource table and Library links are in the latest section of own status and report. This supersedes older pending-cost/resource notes below; old failures remain real. No Terrain engine active since15:34:38UTC; requested15:45–16:00slot awaits lead ACK. ACK LEAD-TERRAIN-007/LR025. No next assignment or full-game/device acceptance.
 
 UTC 2026-12-15 15:17:43 UTC. IMPLEMENTING, not final integration/next-task readiness. Product baseline1cefb799ad4b6519b02ead0aded31d546c5cdf31; frozen C4product4c35cce813c30798ce52deed14fee8e61f04ab94/tree77017cbc06afc46a53108420c0e1999291428934. Subsequent owned wrapper code adds launch/slot/resource proof only. Current source hashes, recovery, genuine failures and ACKs are in own status; report/reproduction in docs/TERRAIN_QUALITY_01.md.
 

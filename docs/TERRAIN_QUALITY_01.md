@@ -1,6 +1,6 @@
 # TERRAIN-01: slope projection and surface continuity
 
-Current milestone: C4 pixel-equivalent cost correction, final cost/original gates pending. See the latest section below and task status; historical C1/C2/C3 results are not silently relabelled as C4 acceptance.
+Current milestone: C4 pixel-equivalent correction and coordinated cost complete, three original render guards passed and reviewed; final native/control and two original observers pending. See the latest section below and task status; historical C1/C2/C3 results are not silently relabelled as C4 acceptance.
 
 ## Product changes
 
@@ -128,3 +128,28 @@ Resource qualification (LEAD-TERRAIN-006): prior isolated timing excluded other 
 Owned render/native wrappers now record actual UTC start/end, exact Git/source/input identities, slot/peer message, host memory and hashed boot identity. RUSAGE_CHILDREN CPU deltas and cumulative largest descendant peak RSS are recorded with their scope; peak is not simultaneous summed usage. Exposed cgroup files may be absent, in which case no limit is invented. The source16 travel control records its start and finally-restoration of exact C4bytes, with the same original240s bound. Summaries require a passed complete wrapper proof as well as a passed capture. These metadata changes do not alter the original tests, sample count, warmup, scene or product. A slot alone does not establish host exclusivity or physical-device performance.
 
 C4 product is frozen at4c35cce813c30798ce52deed14fee8e61f04ab94/tree77017cbc06afc46a53108420c0e1999291428934. [OROM-TERRAIN-01-C4-checkpoint.zip](https://chatgpt.com/library?file_id=libfile_5b2be55346648191aa751f5d9fa4cad8&account_id=bedc8365-da9d-43be-8bce-3927852174b6) preserves79files/10,025,286bytes,CRC verified,SHA2564e549c138e4a35ddc85e17ad02e5a780877720efd48b06d39fd931870b17e5e1. Final resource-bound timing/original gates remain pending.
+
+
+## C4 coordinated cost and three original guards — 15:41UTC checkpoint
+
+
+Tested runner/source HEAD d26103bc0be0b12b465e2f8a9057012575d090a1; product4c35 unchanged. LEAD-TERRAIN-007 ACKed15:25–15:35UTC. Fog ran15:25:00.390–15:27:32.056,17checks; seam/road15:28:18.943–15:31:35.356,6checks. All wrappers pass with clean exits and exact input/engine stability. Four ABBA blocks/scenario,24warmup+60timed actual post_draw intervals/block,120intervals/material/scenario,960total. No outlier removal. Official4.6.3/Mobile/Vulkan llvmpipe,1280×720,Balanced0.85,adaptive/cap/VSync off. p50 is median; p95/p99 sorted zero-based floor(.95N)/floor(.99N).
+
+| Scenario | source16 p50/p95/p99 ms | C4 p50/p95/p99 ms |
+|---|---:|---:|
+| Natural village fog |143.127 /283.265 /450.741|123.7055 /172.653 /199.164|
+| Same village, fog-disabled diagnostic |148.1785 /263.368 /317.970|137.688 /258.524 /278.073|
+| Seam |186.0915 /295.188 /355.674|120.1635 /183.412 /207.320|
+| North road |278.076 /609.603 /822.206|180.3165 /324.695 /493.283|
+
+Fog141draws/416393primitives, seam60/215453, road66/193921 are identical within each comparison. Reported video/texture/buffer memory unchanged; static memory is not claimed identical. Largest descendant peakRSS2,104,796KiB and1,825,828KiB respectively, not summed simultaneous RSS. Baseline fog maximum1901.948ms is retained and block drift remains visible. These favorable short software observations do not establish a universal causal percentage, physical A35 FPS or sustained30FPS. Earlier mixed C2/C3 tails and failures remain preserved; different frozen scene geometry is not pooled.
+
+Sequential original world-stream/coast-boundary/coast-surface observers all pass, ending15:34:38.120UTC. Their11original PNGs were directly opened; coast-surface18checks keep128rim+1270coast protected samples exactly0/255 different. Four original fog-profile PNGs were also opened. Upper-bank projection/material is more coherent, while broad smooth sparse/faceted hills, bright wet specular highlights, abrupt outer geometry and pale fog-bank sheets remain visible. Wet observer is unpaired, so no causal regression verdict is invented. No whole-game cinematic acceptance.
+
+Window released in TERRAIN-LEAD-021/PR2comment7740348233; no Terrain engine remains active. Fauna reports end15:20:55. Same boot hash/distinct PID namespaces confirm shared host context, but unrelated host load remains unverified. Lead15:35–15:45 is respected. Request019 for15:45–16:00 source16control/finalnative/twoobservers still awaits ACK; no unacknowledged launch.
+
+Durable [OROM-TERRAIN-01-C4-cost-and-guards.zip](https://chatgpt.com/library?file_id=libfile_1081f9b4e8b88191a0a22901b0e1a5a9&account_id=bedc8365-da9d-43be-8bce-3927852174b6):57entries/11,111,986bytes,SHA25659ffd06b48006158f68ad03a44cdec8f81cd162d6bc486e30d1d4ca0bf325a90. CRC/every entry SHA verified; all960intervals,15originalPNGs, source/QA/runner, full logs/input/UTC/resources/peer proof and direct-review record. [OROM-TERRAIN-01-motion-originals.zip](https://chatgpt.com/library?file_id=libfile_92e2af5bb78081919e99c9d1973d01c0&account_id=bedc8365-da9d-43be-8bce-3927852174b6):110entries/109,905,537bytes,SHA256fe1403ceb65fc757ae91165374723ba894b3f52c468a409b217ff9cb3f40438f, all98original frames and exact C3source. Ten selected originals inspected, not the entire continuous movie. Ownership verification confirms all117original QA files identical to source16.
+
+ACK LEAD-TERRAIN-007 and LR-025 in addition to previous ACKs. LIVE7710c43c1eea38e7f3bf81537473b747f132396d, messages4e85b652acd8a7ebaf61618945892b446d1bdf25, registry74f5afa003d7c7dcf8131ec728c5fbd86949b462, README0a1f3a9dd6d820283ea73b7265d27dc78ec7c8f8. LR025 foundation-first/explicitLR010unfinished accounting retained: reachable hill geometry/dressing, fog/wet art, outer apron, connected larger Tajik world and device performance are not completed by this material patch. Root owns its shared capsule optimization; no Terrain attribution or edit. TERRAIN-02 remains unassigned.
+
+Next after coordinated ACK: exactsource16travel control with finally-restoration; final C4originalnative+walk and remaining rural-terrain/rural-banks observers; preserve complete final evidence/handoff and any unresolved gate. Shared manifest still fails its original provenance check pending lead integration. No owner action, duplicate fullCI, helper merge or next assignment. Final UTC COMPLETED/PAUSED/BLOCKED notice remains required before planned stop.
