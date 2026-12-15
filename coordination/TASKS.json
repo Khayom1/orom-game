@@ -1,10 +1,10 @@
 {
-  "schema": 1,
-  "updated_utc": "2026-12-15 15:59 UTC",
+  "schema": 2,
+  "updated_utc": "2026-12-15 16:31:37 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-  "baseline_acceptance": "Source16 original run49544759209 attempt1 SUCCESS. Exact-source full assembler accepted APK/ABI/v2-v3/13notices,98native reports/30required contracts, actual Android/photo/two-call/FPS/movie/profile/1440s soak. APK/movie/evidence/guide/hashes/original images durably saved. Acceptance/source-bound file links: recovery commit28a6a6fb40199e76787629eac1b7d1c459e91d0f docs/SOURCE16_ACCEPTED.md. No candidate integrated.",
+  "baseline_acceptance": "Source16 original run49544759209 attempt1 SUCCESS. Exact-source full assembler accepted APK/ABI/v2-v3/13notices,98native reports/30required contracts, actual Android/photo/two-call/FPS/movie/profile/1440s soak. APK/movie/evidence/guide/hashes/original images durably saved. Acceptance/source-bound file links: recovery commit28a6a6fb40199e76787629eac1b7d1c459e91d0f docs/SOURCE16_ACCEPTED.md. Shipping stays source16; reviewed candidates now exist in separate integration62e8, not shipping.",
   "coordination_branch": "coordination/orom-05-parallel",
   "lead_protected_branches": [
     "main",
@@ -19,9 +19,9 @@
       "role": "OROM Terrain",
       "branch": "parallel/orom-terrain-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "C4_EQUIVALENT_PIXELS_FINAL_PROFILE_AND_TRAVEL_GATE_PENDING",
+      "state": "SCOPED01_FROZEN_INTEGRATED_COMBINED_ACCEPTANCE_PENDING",
       "actually_launched": true,
-      "allowed_paths": "- `game/world_stream.gd`.\n- `shaders/rural_terrain.gdshader`, `shaders/terrain.gdshader`.\n- `tools/build_distant_ridges.py`, derivative-ҳои мавҷудаи `assets/surfaces/distant_ridges.*`.\n- Файлҳои нав бо prefix-и `game/terrain_quality_*`, `shaders/terrain_quality_*`, `tools/terrain_quality_*`, `qa/terrain_quality_*`, `tests/test_terrain_quality_*`.\n- `assets/terrain_quality/**` бо manifest/license-и худ; `docs/TERRAIN_QUALITY_*.md`.\n- Ягон файли game/rural_world.gd, foliage/water shader, orchard controller ё layout берун аз ин ownership нест.",
+      "allowed_paths": "- `game/world_stream.gd`.\n- `shaders/rural_terrain.gdshader`, `shaders/terrain.gdshader`.\n- `tools/build_distant_ridges.py`, derivative-ҳои мавҷудаи `assets/surfaces/distant_ridges.*`.\n- Файлҳои нав бо prefix-и `game/terrain_quality_*`, `shaders/terrain_quality_*`, `tools/terrain_quality_*`, `qa/terrain_quality_*`, `tests/test_terrain_quality_*`.\n- `assets/terrain_quality/**` бо manifest/license-и худ; `docs/TERRAIN_QUALITY_*.md`.\n- Ягон файли game/rural_world.gd, foliage/water shader, orchard controller ё layout берун аз ин ownership нест.\nNew rolling-package grants are specified individually in portfolios; they supersede older prohibition only for the exact named owned path after ACK. Shared files remain forbidden.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, water/foliage/orchard, save/LAN, phone/controls/performance, workflow/export/signing/delivery shared edits",
       "dependencies": [
         "Preserve source16 delivery before integration",
@@ -33,15 +33,15 @@
       "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
-      "last_observed_head": "4c35cce813c30798ce52deed14fee8e61f04ab94",
-      "last_verified_product_result": "Lead directly SHA/CRC-verified C3 archive and opened all18 originals;58capture rows. Road/slope/material continuity improves, originalshorepairidentical. Coarsegeometry/sparsevillages/far-bankfogwhitesheetsremain. Latest helper15:17 reportsC4 fourpairs33checksbyte-identical toC3 and boundedshaderwork movedafterHLODdiscard. C3fogp50improves butp95/p99worse; originaltravel240stimeouttwice retained. Source16control/C4cost/originalgatespending; nointegrationacceptance. Fresh PR2comments020/021 report C4 matched software profile960raw intervals, favorable p50/p95/p99 but no A35 causality; all three original stream/boundary/surface observers clean, protected samples0/255. Actual engine end15:34:38.120; last2observers/native/source16travel pending.",
+      "last_observed_head": "a9b5a576f14f9c2978086064e32009dbfa7c7ecf",
+      "last_verified_product_result": "Root verifiedC4original161+walk6,5renderobservers40,source16control227.09348s/C4travel234.27838s,+3.16385%singlefixedsim, alloriginalbounds;21rootopenedoriginals pluspriorC3review. C4source4c35integrated62e8; combinedAndroid/devicepending; priorfailuresretained.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-009",
-      "readiness": "NOT_READY_FOR_NEXT",
-      "last_status_checked_utc": "2026-12-15 15:58 UTC",
+      "pending_lead_message": "LEAD-TERRAIN-010",
+      "readiness": "THREE_ASSIGNED_SOURCE_FIRST_ENGINE_QUEUED_ACK_PENDING",
+      "last_status_checked_utc": "2026-12-15 16:31:37 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-009"
+        "LEAD-TERRAIN-010"
       ],
       "last_status_blob": "d9b9041fbddb5b02b6238d39fabb446c1ffb6731",
       "acknowledged_lead_messages": [
@@ -54,16 +54,22 @@
         "LEAD-TERRAIN-007",
         "LEAD-TERRAIN-008"
       ],
-      "draft_pr": 3
+      "draft_pr": 3,
+      "current_portfolio": [
+        "TERRAIN-02",
+        "TERRAIN-03",
+        "TERRAIN-04"
+      ],
+      "completed_scoped_assignment": "TERRAIN-01"
     },
     {
       "id": "FAUNA-01",
       "role": "OROM Fauna",
       "branch": "parallel/orom-fauna-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "WRITER_VERIFIED_FINAL_MAIN_MOVIE_PENDING",
+      "state": "SCOPED01_FROZEN_INTEGRATED_COMBINED_ACCEPTANCE_PENDING",
       "actually_launched": true,
-      "allowed_paths": "- `game/rural_goat.gd`, `game/rural_fauna.gd`.\n- `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`.\n- `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `assets/rural_fauna/**`.\n- Файлҳои нав бо prefix-и `game/fauna_quality_*`, `shaders/fauna_quality_*`, `tools/fauna_quality_*`, `qa/fauna_quality_*`, `tests/test_fauna_quality_*`.\n- `assets/audio/fauna/**` бо manifest/license-и худ; `docs/FAUNA_QUALITY_*.md`.\n- Садои NPC, transport-и LAN, world save ва human character visual берун аз ownership мебошанд.",
+      "allowed_paths": "- `game/rural_goat.gd`, `game/rural_fauna.gd`.\n- `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`.\n- `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `assets/rural_fauna/**`.\n- Файлҳои нав бо prefix-и `game/fauna_quality_*`, `shaders/fauna_quality_*`, `tools/fauna_quality_*`, `qa/fauna_quality_*`, `tests/test_fauna_quality_*`.\n- `assets/audio/fauna/**` бо manifest/license-и худ; `docs/FAUNA_QUALITY_*.md`.\n- Садои NPC, transport-и LAN, world save ва human character visual берун аз ownership мебошанд.\nNew rolling-package grants are specified individually in portfolios; they supersede older prohibition only for the exact named owned path after ACK. Shared files remain forbidden.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, character_visual, world_save, LAN/rural_life/layout/profiles, phone/performance, workflow/export/signing/delivery shared edits",
       "dependencies": [
         "Preserve stable four fauna identities/save/LAN contracts",
@@ -76,15 +82,15 @@
       "prompt": "coordination/prompts/OROM_FAUNA_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
-      "last_observed_head": "94b5f9798a7fe426354247a9efb699dcb2ca08f1",
-      "last_verified_product_result": "Lead read15:15helpercheckpoint. Earliermovie03FAILED96/98 withgoat04late refuge; original80framewindowretained. ActualclearedobstructionRED9/10->GREEN10/10, resume18ticks->1tick; lastnavigationhashb0405924. final_native06 originals/persistence224Python/sixassetgatespassreported. Profile04sixscenarios66checks, noA35causalclaim. Latestmainreplay+rootfullvisual/audioinspectionpending. SharedLANstillFAILEDunderlead. NoFAUNA02. Fresh comments018/019: fullmain04 15:18:26–15:20:55 printed98PASS but incomplete finalJSON/AVI,return247,no clean completion. 27 originals and89check progress preserved. Atomic streaming evidence writer proposed without assertion/window reduction; actual memory cause unproven. Actualcomment022: nativewriter03 3parses0/9checksPASS,364888values/10297521bytes/8192maxbuffer; earlierparse/normalizationfailurespreserved. FullmovieNOTstartedbecause360sboundcouldnotfit. Actualrelease15:56:57; new16:17–24windowassigned.",
+      "last_observed_head": "9128dede07eb8beb06a2b84cb4275b5b8950de0b",
+      "last_verified_product_result": "Actualcandidate05exit0end16:19:48.095844,100/100complete,375samples27PNGs,402frames26.8sfinalizedAVIwithPCM. Rootverified30sourceGitsha,all27PNGhashes,report/progress/moviefooterandopenedfouroriginalviews; coat/bodyartlimitsremain. Source9128integrated62e8; combinedLAN/Android/listening/A35pending; originals03FAILED04INCOMPLETEretained.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-012",
-      "readiness": "IMPLEMENTING_LAN_GATE_FAILED_UNDER_ATTRIBUTION",
-      "last_status_checked_utc": "2026-12-15 15:58 UTC",
+      "pending_lead_message": "LEAD-FAUNA-013",
+      "readiness": "THREE_ASSIGNED_SOURCE_FIRST_ENGINE_QUEUED_ACK_PENDING",
+      "last_status_checked_utc": "2026-12-15 16:31:37 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-012"
+        "LEAD-FAUNA-013"
       ],
       "last_status_blob": "666e96762a9dfbfc17fe6370539a87f72e851f73",
       "acknowledged_lead_messages": [
@@ -100,7 +106,13 @@
         "LEAD-FAUNA-010",
         "LEAD-FAUNA-011"
       ],
-      "draft_pr": 4
+      "draft_pr": 4,
+      "current_portfolio": [
+        "FAUNA-03",
+        "FAUNA-04",
+        "FAUNA-05"
+      ],
+      "completed_scoped_assignment": "FAUNA-01"
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
@@ -280,12 +292,17 @@
       "commit": "7957a25687de14c0765fb6d49631a640837b9dcb"
     }
   ],
-  "queued_assignments": [],
+  "queued_assignments": [
+    "TERRAIN-03",
+    "TERRAIN-04",
+    "FAUNA-04",
+    "FAUNA-05"
+  ],
   "next_candidates": [
     {
       "id": "TERRAIN-02",
       "role": "OROM Terrain",
-      "state": "CANDIDATE_NOT_ASSIGNED",
+      "state": "SUPERSEDED_BY_EXPLICIT_PORTFOLIO",
       "objective": "Natural road verges, erosion/drainage transitions and close-detail distribution along real inter-village journeys, with bounded streamed rendering cost.",
       "activation": "Only after actual TERRAIN-01 near-completion evidence, frozen implementation/scoped verification/handoff, and explicit lead message.",
       "proposed_paths": [
@@ -299,12 +316,13 @@
         "assets/terrain_quality/**",
         "docs/TERRAIN_QUALITY_*"
       ],
-      "conflicts_reviewed": "No Fauna, hand or night shader edits. Same Terrain-owned paths are sequential only, after primary candidate freeze."
+      "conflicts_reviewed": "No Fauna, hand or night shader edits. Same Terrain-owned paths are sequential only, after primary candidate freeze.",
+      "retained_note": "Prior verges/coherence objective retained in TERRAIN02/03/04, no unimplemented requirement silently removed."
     },
     {
       "id": "FAUNA-02",
       "role": "OROM Fauna",
-      "state": "CANDIDATE_NOT_ASSIGNED",
+      "state": "DEFERRED_AFTER_FOUNDATION_NOT_ASSIGNED",
       "objective": "A small functional poultry-coop/feed/water life cycle with regionally appropriate hens, original legal art and bounded audio/AI cost, after goats are actually accepted within scope.",
       "activation": "Only after actual FAUNA-01 near-completion evidence, frozen scoped verification/handoff and an explicit path-specific grant. New save/LAN integration contract requires lead review first.",
       "proposed_new_paths": [
@@ -315,7 +333,8 @@
         "assets/farm_hens/**",
         "docs/FARM_HENS_*"
       ],
-      "conflicts_reviewed": "New prefixes not reserved to another task; existing rural_fauna/save/LAN/world edits are not granted. Shared integration remains a proposal."
+      "conflicts_reviewed": "New prefixes not reserved to another task; existing rural_fauna/save/LAN/world edits are not granted. Shared integration remains a proposal.",
+      "retained_note": "Original poultry-yard concept remains at sameID, after LR025 foundation; not relabelled as goat work. No implementation discarded."
     }
   ],
   "latest_live_blob": "03f27dd4a7db058ffd836f105217ff44e88c3b2b",
@@ -381,5 +400,340 @@
     "acknowledged_utc": "2026-12-15 15:58 UTC",
     "immediate_action_required": false,
     "continuation": "Authorized independent work continues. Physical A35 FPS/thermal and two-device/audio acceptance await later device testing; no permission, decision or owner action is needed now."
+  },
+  "inbox": {
+    "branch": "live-requests",
+    "path": "LIVE_REQUESTS.md",
+    "blob": "927041ed070b1f0076b25ac9eaf17a165b9e87ee",
+    "acknowledged_ids": [
+      "LR-001",
+      "LR-002",
+      "LR-003",
+      "LR-004",
+      "LR-005",
+      "LR-006",
+      "LR-007",
+      "LR-008",
+      "LR-009",
+      "LR-010",
+      "LR-011",
+      "LR-012",
+      "LR-013",
+      "LR-014",
+      "LR-015",
+      "LR-016",
+      "LR-017",
+      "LR-018",
+      "LR-019",
+      "LR-020",
+      "LR-021",
+      "LR-022",
+      "LR-023",
+      "LR-024",
+      "LR-025",
+      "LR-026",
+      "LR-027",
+      "LR-028"
+    ]
+  },
+  "integration": {
+    "branch": "integration/orom-17-quality",
+    "commit": "62e8fbbfa8cc9424f8f05d0b39af3e91f89c31b2",
+    "state": "SCOPED_CANDIDATES_INTEGRATED_COMBINED_ACCEPTANCE_PENDING"
+  },
+  "portfolios": [
+    {
+      "id": "LEAD-FOUNDATION-02",
+      "role": "Lead",
+      "priority": 1,
+      "state": "IMPLEMENTING",
+      "objective": "Close existing player/held object/cabin/phone/sky/weather defects as one coherent playable foundation.",
+      "allowed_paths": [
+        "game/character_visual.gd",
+        "game/phone.gd",
+        "game/product_world.gd",
+        "game/main.gd",
+        "game/atmosphere.gd",
+        "shaders/lake_sky.gdshaderinc",
+        "shaders/panorama.gdshader",
+        "shaders/water.gdshader",
+        "lead-owned hand/cabin/phone/night/weather QA, tools and assets"
+      ],
+      "dependencies": [
+        "Preserve62e8 and original source16 accepted APK.",
+        "Nightc67058/58 and Phone8ce24native+32render are scoped local evidence; full integration acceptance remains separate."
+      ],
+      "acceptance": [
+        "Inspect actual hand/stone/steering seated-body and palm views plus continuous input transitions.",
+        "Preserve daylight/reflection parity while fixing night bands and physically inconsistent fog; original water/contact tests stay.",
+        "Actual phone photo/video cancellation, pause/focus and restart media on combined source; existing native/render/Android gates."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "LEAD-PERFORMANCE-02",
+      "role": "Lead",
+      "priority": 2,
+      "state": "IMPLEMENTING_PREPARATION_NATIVE_QUEUED",
+      "objective": "Resolve LR022 measured ordinary-game CPU/renderer costs without deleting quality or changing benchmark conditions.",
+      "allowed_paths": [
+        "game/player.gd: scoped capsule/physics work",
+        "game/npc.gd: scoped capsule/physics work",
+        "game/swim_motion.gd: scoped capsule/physics work",
+        "game/world_stream.gd: only after explicit per-change Terrain handoff; currently frozen",
+        "qa/mobile_quality_profile*",
+        "tools/mobile_quality_profile*",
+        "tests/test_mobile_quality_profile*",
+        "docs/PERFORMANCE_LR022*",
+        "shared performance controls owned by lead"
+      ],
+      "dependencies": [
+        "Actual Phone/Cabin engine release before matched source16/capsule warm pair.",
+        "Original cold readiness failures retained; explicit copied warm-cache policy71914/d340 and original600native+660outer limits.",
+        "Any further optimization requires measured bottleneck and independent behavior parity."
+      ],
+      "acceptance": [
+        "Original 90s readiness,120samples,24warm/60perblock,20motion and actual shipping audio/AI/save remain intact.",
+        "Raw before/after p50/p95/p99, pipeline/load counters, content equality, RAM and actual renderer/backend/source proof.",
+        "Physical A35 30FPS remains owner-dependent later; no emulator/software equivalence."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "LEAD-DELIVERY-03",
+      "role": "Lead",
+      "priority": 3,
+      "state": "IMPLEMENTING",
+      "objective": "Integrate all scoped product fixes and produce independently verified exact-source native ARM64 delivery.",
+      "allowed_paths": [
+        ".github/workflows/**",
+        "export_presets.cfg",
+        "project.godot",
+        "tools/assemble_delivery.py",
+        "tools/check_apk.py",
+        "tools/asset_bundle_checks.py",
+        "qa/rural_lan_peer.gd",
+        "all shared manifests/notices/version/signing/source-delivery docs"
+      ],
+      "dependencies": [
+        "Preserve48 required report contracts and124workflow markers plus all original gates.",
+        "Exact source/ABI/signer/media/soak; no artifact substitution.",
+        "Final source includes only reviewed scopes; helper edits remain isolated until integration."
+      ],
+      "acceptance": [
+        "Correct actual host-clock QA handshake with uninstrumented two-process LAN at original205/220/280bounds; no gameplay courtesy relaxation.",
+        "Run original combined native/render/Android offline/phone/multitouch/LAN/permission/save and24minute soak.",
+        "Download and independently verify APK signature,ARM64,SOURCE_COMMIT,SHA256,all assets and real screenshots/movie/audio; clear open items."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "TERRAIN-02",
+      "role": "OROM Terrain",
+      "priority": 1,
+      "state": "READY_SOURCE_IMPLEMENTATION_ACK_PENDING",
+      "objective": "Repair pale/overly reflective wet ground and improve real road/soil/verge material coherence within the existing world.",
+      "allowed_paths": [
+        "shaders/rural_terrain.gdshader",
+        "shaders/terrain.gdshader",
+        "shaders/terrain_quality_*",
+        "qa/terrain_quality_*",
+        "tools/terrain_quality_*",
+        "tests/test_terrain_quality_*",
+        "assets/terrain_quality/**",
+        "docs/TERRAIN_QUALITY_*",
+        "own coordination/status,handoffs,proposals/TERRAIN-02.md"
+      ],
+      "dependencies": [
+        "Freeze exactC4 product4c35 and all original evidence first; root integrated it in62e8.",
+        "No change to geometry,road anchors,physical height,wetness/climate source or HLOD coverage.",
+        "No atmosphere/lake_sky/panorama/water shader edits: lead owns fog/night."
+      ],
+      "acceptance": [
+        "Actual same-camera dry/wet day/dusk/night after-rain drying pairs, including original white-hill witness.",
+        "Preserve physically plausible specular response; no zero-specular blanket, black terrain or lowered rain quality.",
+        "Original shore protected pixels/gates, terrain/bridge travel and source-bound same-scene mobile render cost with raw intervals."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "TERRAIN-03",
+      "role": "OROM Terrain",
+      "priority": 2,
+      "state": "QUEUED_DEPENDS_ON_TERRAIN02_FREEZE",
+      "objective": "Make existing stream mouths/banks and shallow-water transitions natural and navigable, preserving the authoritative water surface.",
+      "allowed_paths": [
+        "game/rural_banks.gd",
+        "shaders/rural_stream.gdshader",
+        "shaders/rural_rushes.gdshader",
+        "new game/terrain_quality_bank_*",
+        "new shaders/terrain_quality_bank_*",
+        "new qa/terrain_quality_bank_*",
+        "new tools/terrain_quality_bank_*",
+        "new tests/test_terrain_quality_bank_*",
+        "assets/terrain_quality/banks/**",
+        "docs/TERRAIN_QUALITY_BANKS*",
+        "own coordination/status,handoffs,proposals/TERRAIN-03.md"
+      ],
+      "dependencies": [
+        "TERRAIN02 product/evidence frozen; grant acknowledged before these newly owned paths are edited.",
+        "Do not edit rural_layout/water provider,world_stream/world save/LAN,rural_world, bridges or goat drinking targets.",
+        "Root reviews any shared spawn/material adapter; do not apply shared-file patches yourself."
+      ],
+      "acceptance": [
+        "Actual low/near/far camera stream/bank/mouth views, moving continuity, rain/night and no rectangular hard seam where correct authored depth is available.",
+        "Retained real wading/swimming/stone skip/drinking/bridge/ruralwater/contact and save/LAN contracts.",
+        "Bounded instancing/texture/geometry cost; no obstruction of routes or hidden water/shore physics mismatch."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "TERRAIN-04",
+      "role": "OROM Terrain",
+      "priority": 3,
+      "state": "QUEUED_DEPENDS_ON_TERRAIN03_FREEZE",
+      "objective": "Improve close and distant appearance of existing Tajik orchards/trees/ground vegetation with stable mobile LOD and wind/contact behavior.",
+      "allowed_paths": [
+        "new game/terrain_quality_vegetation_*",
+        "new shaders/terrain_quality_vegetation_*",
+        "new qa/terrain_quality_vegetation_*",
+        "new tools/terrain_quality_vegetation_*",
+        "new tests/test_terrain_quality_vegetation_*",
+        "assets/terrain_quality/vegetation/**",
+        "docs/TERRAIN_QUALITY_VEGETATION*",
+        "own coordination/status,handoffs,proposals/TERRAIN-04.md"
+      ],
+      "dependencies": [
+        "Existing orchard footprint/anchors/colliders and budgets remain; no map expansion.",
+        "game/nature.gd,rural_world.gd,orchard_lod.gd remain lead-owned adapters: propose exact small patch, wait transfer.",
+        "No bird scene/model ownership; coordinate with FAUNA04 through lead."
+      ],
+      "acceptance": [
+        "Original/legal authored believable trunk/branch/canopy/leaf material with source/hash/license; no visible primitive substitute for final trees.",
+        "Actual walking near/mid/far and movement LOD transitions, stable shadows/wind, no floating roots, collision regressions or popping.",
+        "Retain instance/node/mesh/draw/texture/RAM budgets and compare actual frame distributions without deleting content."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "FAUNA-03",
+      "role": "OROM Fauna",
+      "priority": 1,
+      "state": "READY_SOURCE_IMPLEMENTATION_ACK_PENDING",
+      "objective": "Refine the existing goats' close anatomy, coat, face and hoof silhouettes while retaining verified support gait and identity.",
+      "allowed_paths": [
+        "tools/build_rural_goat.py",
+        "tools/rural_fauna_assets.py",
+        "assets/rural_fauna/**",
+        "shaders/goat_coat.gdshader",
+        "shaders/goat_details.gdshader",
+        "new game/fauna_quality_surface_*",
+        "qa/fauna_quality_*",
+        "tools/fauna_quality_*",
+        "tests/test_fauna_quality_*",
+        "docs/FAUNA_QUALITY_*",
+        "own coordination/status,handoffs,proposals/FAUNA-03.md"
+      ],
+      "dependencies": [
+        "Freeze QA9128/product94b5 and complete candidate05 packet first; source integrated62e8.",
+        "Keep four persistent IDs,15-bone contract,existing native support/ray/goal/authority; no gameplay tolerance relaxation.",
+        "FAUNA-02 poultry concept remains explicitly deferred, not renamed or dropped."
+      ],
+      "acceptance": [
+        "Actual front/side/rear,face/hoof close and full gait/slope/drink/refuge footage; remove block-like hooves and angular shoulder silhouette where feasible.",
+        "No floating or clipping skin despite better mesh; verify existing actual skinned bearing/target/contact observers unchanged.",
+        "Stay within original two-surface and roughly<=12000-triangle budget; any texture justified/mipped/manifested and measured; no photorealism claim from tests alone."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "FAUNA-04",
+      "role": "OROM Fauna",
+      "priority": 2,
+      "state": "QUEUED_DEPENDS_ON_FAUNA03_FREEZE",
+      "objective": "Improve existing sparrows' purposeful takeoff/flight/landing/perch, environmental perception and contextual calls.",
+      "allowed_paths": [
+        "game/bird.gd",
+        "new game/fauna_quality_bird_*",
+        "new shaders/fauna_quality_bird_*",
+        "new qa/fauna_quality_bird_*",
+        "new tools/fauna_quality_bird_*",
+        "new tests/test_fauna_quality_bird_*",
+        "assets/audio/fauna/birds/**",
+        "docs/FAUNA_QUALITY_BIRDS*",
+        "own coordination/status,handoffs,proposals/FAUNA-04.md"
+      ],
+      "dependencies": [
+        "FAUNA03 freeze; newly granted bird.gd ownership must be acknowledged before edits.",
+        "Existing licensed sparrow model/rig immutable until separate exact asset/provenance proposal; no arbitrary new derivative.",
+        "game/nature.gd/audio_manager and sharedweather/LAN/save remain lead-owned, propose adapters instead of editing."
+      ],
+      "acceptance": [
+        "Actual departure and landing with foot/perch contact, flap/glide/body alignment, collision-aware path and no instantaneous displacement.",
+        "Real player/vehicle/stone/alarm/rain/wind/night response with varied flock timing and recovery; preserve nonthrowable/nonviolent intent.",
+        "Bounded distance AI/animation/audio work and original bird/world/audio/persistence/LAN gates; real PCM evidence and listening limitation stated."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    },
+    {
+      "id": "FAUNA-05",
+      "role": "OROM Fauna",
+      "priority": 3,
+      "state": "QUEUED_DEPENDS_ON_FAUNA04_FREEZE",
+      "objective": "Make the existing herd's body spacing, dynamic hazard avoidance and refuge occupancy coherent across close/far simulation.",
+      "allowed_paths": [
+        "game/rural_fauna.gd",
+        "game/rural_goat.gd",
+        "game/fauna_quality_navigation.gd",
+        "game/fauna_quality_gait.gd",
+        "game/fauna_quality_audio.gd",
+        "qa/fauna_quality_*",
+        "tools/fauna_quality_*",
+        "tests/test_fauna_quality_*",
+        "docs/FAUNA_QUALITY_HERD*",
+        "own coordination/status,handoffs,proposals/FAUNA-05.md"
+      ],
+      "dependencies": [
+        "FAUNA03/04 freeze first; no newanimal identities or authority/schema change.",
+        "Existing80-frame refuge gate and all original support/skin/clock/behavior observations remain.",
+        "No shared rural_life/worldsave/LAN edits; root owns integration transport."
+      ],
+      "acceptance": [
+        "Reproduce actual crowded refuge, drinking bank and crossing moving-car/player cases; prevent torso/hoof interpenetration, endless waits or teleport escapes.",
+        "Retain meaningful original goals/needs through bounded detour/wait/removal and weather changes; same individual on near/far unload/reload and cold save.",
+        "Actual two-process authority under lead plus contact/navigation/audio CPU/query/voice budgets and original four-ID tests."
+      ],
+      "assigned_utc": "2026-12-15 16:31:37 UTC",
+      "receipt_state": "ASSIGNED_ACK_PENDING",
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+    }
+  ],
+  "portfolio_policy": "LR027/028 supersede the one-follow-on cap: three substantial assigned open packages per existing role; queued is not implementing or live. Replenish only at real checkpoints. No extra sessions,restarts,paid services,hidden persistence,polling or overlap.",
+  "requirements_ledger": {
+    "path": "docs/OROM_REQUIREMENTS_LEDGER.md",
+    "branch": "integration/orom-17-quality",
+    "url": "https://github.com/Khayom1/orom-game/blob/integration/orom-17-quality/docs/OROM_REQUIREMENTS_LEDGER.md",
+    "state": "Existing ledger being fully refreshed from original prompts and fresh LR001–028; exact refreshed commit will be reported, not inferred."
+  },
+  "engine_reservation": {
+    "owner": "Lead: original cabin six observer next/active after actual Phone release16:28:57.281424UTC",
+    "until_utc": "2026-12-15 17:10 UTC",
+    "policy": "Actual terminal release plus fresh explicit GO required; no helper native/editor/import/profile until allocated. Root queue: cabin original -> additivebody after review -> originalLAN -> observed-warmLR022 -> fog. This is scheduling, not proof of host-wide exclusivity."
   }
 }

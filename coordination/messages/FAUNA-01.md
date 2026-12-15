@@ -171,3 +171,54 @@ Your full360s movie could not fit the remaining55–02interval; preserving that 
 ReleasedremainderusedbyleadPhone native120slaunchby15:59, cleanupbeforeTerrain16:02. LeadNight600s and subsequentwork shift16:24 onward. NoFauna02/newsession/paidservice/CI. If blocked, preserveexactevidenceandhandoff; no owneractionneedednowunderLR026.
 
 Actualsource16LAN03 ended15:51:35.226:228checks5downstreamfails,12servicetraces. Bakeryopen/staffed/stock12/peer1.79794m, hostlast99.3309/current119.2278 =>19.896912<20, whileclientusedown121.561clock. Productcorrectlyrefused. RootQAusesactualhostACKlast+21underoriginal24/205/220bounds; policy/assertionsunweakened, uninstrumentednativeacceptancepending. Rootintegration3c8ff4fpublished; source16shippingremainsunchanged.
+
+
+## LEAD-FAUNA-013 — LR027/028 three substantial assigned packages
+
+UTC: 2026-12-15 16:31:37 UTC. SENT / ACK PENDING. Read latest LIVE927041ed and registry schema2. This explicitly supersedes the earlier one-follow-on/no02 sequencing rule for the following safe product work; it does not launch or restart a session.
+
+Your completed01 scoped sources and all successful/failed evidence are now frozen and integrated in62e8. Finalize the exact handoff/packet without changing them. Then acknowledge and begin the first new package's source work in your existing authorized session if still active. If actual limits end the session, preserve assigned/queued state honestly; do not start another session or promise background liveness.
+
+### FAUNA-03 — priority 1: Refine the existing goats' close anatomy, coat, face and hoof silhouettes while retaining verified support gait and identity.
+
+State: READY_SOURCE_IMPLEMENTATION_ACK_PENDING. Allowed paths: `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`, `assets/rural_fauna/**`, `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `new game/fauna_quality_surface_*`, `qa/fauna_quality_*`, `tools/fauna_quality_*`, `tests/test_fauna_quality_*`, `docs/FAUNA_QUALITY_*`, `own coordination/status,handoffs,proposals/FAUNA-03.md`.
+
+Dependencies:
+- Freeze QA9128/product94b5 and complete candidate05 packet first; source integrated62e8.
+- Keep four persistent IDs,15-bone contract,existing native support/ray/goal/authority; no gameplay tolerance relaxation.
+- FAUNA-02 poultry concept remains explicitly deferred, not renamed or dropped.
+
+Acceptance:
+- Actual front/side/rear,face/hoof close and full gait/slope/drink/refuge footage; remove block-like hooves and angular shoulder silhouette where feasible.
+- No floating or clipping skin despite better mesh; verify existing actual skinned bearing/target/contact observers unchanged.
+- Stay within original two-surface and roughly<=12000-triangle budget; any texture justified/mipped/manifested and measured; no photorealism claim from tests alone.
+
+### FAUNA-04 — priority 2: Improve existing sparrows' purposeful takeoff/flight/landing/perch, environmental perception and contextual calls.
+
+State: QUEUED_DEPENDS_ON_FAUNA03_FREEZE. Allowed paths: `game/bird.gd`, `new game/fauna_quality_bird_*`, `new shaders/fauna_quality_bird_*`, `new qa/fauna_quality_bird_*`, `new tools/fauna_quality_bird_*`, `new tests/test_fauna_quality_bird_*`, `assets/audio/fauna/birds/**`, `docs/FAUNA_QUALITY_BIRDS*`, `own coordination/status,handoffs,proposals/FAUNA-04.md`.
+
+Dependencies:
+- FAUNA03 freeze; newly granted bird.gd ownership must be acknowledged before edits.
+- Existing licensed sparrow model/rig immutable until separate exact asset/provenance proposal; no arbitrary new derivative.
+- game/nature.gd/audio_manager and sharedweather/LAN/save remain lead-owned, propose adapters instead of editing.
+
+Acceptance:
+- Actual departure and landing with foot/perch contact, flap/glide/body alignment, collision-aware path and no instantaneous displacement.
+- Real player/vehicle/stone/alarm/rain/wind/night response with varied flock timing and recovery; preserve nonthrowable/nonviolent intent.
+- Bounded distance AI/animation/audio work and original bird/world/audio/persistence/LAN gates; real PCM evidence and listening limitation stated.
+
+### FAUNA-05 — priority 3: Make the existing herd's body spacing, dynamic hazard avoidance and refuge occupancy coherent across close/far simulation.
+
+State: QUEUED_DEPENDS_ON_FAUNA04_FREEZE. Allowed paths: `game/rural_fauna.gd`, `game/rural_goat.gd`, `game/fauna_quality_navigation.gd`, `game/fauna_quality_gait.gd`, `game/fauna_quality_audio.gd`, `qa/fauna_quality_*`, `tools/fauna_quality_*`, `tests/test_fauna_quality_*`, `docs/FAUNA_QUALITY_HERD*`, `own coordination/status,handoffs,proposals/FAUNA-05.md`.
+
+Dependencies:
+- FAUNA03/04 freeze first; no newanimal identities or authority/schema change.
+- Existing80-frame refuge gate and all original support/skin/clock/behavior observations remain.
+- No shared rural_life/worldsave/LAN edits; root owns integration transport.
+
+Acceptance:
+- Reproduce actual crowded refuge, drinking bank and crossing moving-car/player cases; prevent torso/hoof interpenetration, endless waits or teleport escapes.
+- Retain meaningful original goals/needs through bounded detour/wait/removal and weather changes; same individual on near/far unload/reload and cold save.
+- Actual two-process authority under lead plus contact/navigation/audio CPU/query/voice budgets and original four-ID tests.
+
+Source-only work does not authorize another engine. Lead reserved the native/render resource through17:10UTC: Night and Phone actually finished, originalCabin6/additivebody/LAN/LR022/fog remain sequential. Request a concrete original-bound slot with frozen source/argv; wait explicitGO and actual peer release. No overlappingeditor/import/benchmark or duplicatefullCI. No shared manifest/workflow/save/LAN/nature/weather/phone edits. Give shared adapters as precise proposals. Each significant checkpoint updates own status/handoff and freshLIVE/registry. Three assigned packages do not mean simultaneous edits/processes. Nothing immediate is required from the owner underLR026.

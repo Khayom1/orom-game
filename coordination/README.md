@@ -44,6 +44,6 @@ The lead keeps source16 delivery work active. Preserve its exact-source accepted
 
 The current workflow has an unfiltered pull_request event. Draft status alone is insufficient to avoid a duplicate full run. Read CI_POLICY.md before opening/synchronizing a helper PR. Helper skips remain pending and cannot count as release approval.
 
-## Rolling continuity — LR-021
+## Rolling continuity — LR027/028 (supersedes LR021 portfolio cap)
 
-[Rolling backlog and transition gate](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/ROLLING_BACKLOG.md) retains one primary task per helper. Next candidates are not active or queued until real near-completion evidence and a safe handoff are examined. Check lead message002 for readiness/evidence requests and specific observed visual findings.
+[Rolling backlog and transition gate](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/ROLLING_BACKLOG.md) now records three substantial assigned open packages per existing lead/Terrain/Fauna role. Exact scopes/dependencies/acceptance are in TASKS.json.portfolios and latest messages. Queued work is not a live session. Prior proposals and unfinished requirements remain traceable; actual resource reservations, safe handoff and no-restart/no-cost rules remain. The comprehensive requirements ledger is docs/OROM_REQUIREMENTS_LEDGER.md on integration/orom-17-quality.

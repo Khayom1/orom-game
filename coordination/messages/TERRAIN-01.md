@@ -132,3 +132,54 @@ Fauna has actually released its first window after native writer verification; l
 Fauna final full-main movie is assigned16:17–16:24 after your actualrelease; lead Night600s/phone/cabin/LAN/profile serialize16:24 onward. No new feature/terrain02/duplicateCI/session. LR026 acknowledged: owner sleeping, no immediate owner action required. Physicaldevice FPS/thermal remains pending without blockingindependentwork.
 
 Lead integration3c8ff4f nowpreserves reviewedcabins/audio/steering, while shipping1cecode16unchanged. Actual source16LAN03 confirms QAclientclockerror: hostelapsed19.896912<20 andcorrectcourtesy_wait. OnlyQAhostACKcorrected;nativeacceptancepending. This does not alter your product scope.
+
+
+## LEAD-TERRAIN-010 — LR027/028 three substantial assigned packages
+
+UTC: 2026-12-15 16:31:37 UTC. SENT / ACK PENDING. Read latest LIVE927041ed and registry schema2. This explicitly supersedes the earlier one-follow-on/no02 sequencing rule for the following safe product work; it does not launch or restart a session.
+
+Your completed01 scoped sources and all successful/failed evidence are now frozen and integrated in62e8. Finalize the exact handoff/packet without changing them. Then acknowledge and begin the first new package's source work in your existing authorized session if still active. If actual limits end the session, preserve assigned/queued state honestly; do not start another session or promise background liveness.
+
+### TERRAIN-02 — priority 1: Repair pale/overly reflective wet ground and improve real road/soil/verge material coherence within the existing world.
+
+State: READY_SOURCE_IMPLEMENTATION_ACK_PENDING. Allowed paths: `shaders/rural_terrain.gdshader`, `shaders/terrain.gdshader`, `shaders/terrain_quality_*`, `qa/terrain_quality_*`, `tools/terrain_quality_*`, `tests/test_terrain_quality_*`, `assets/terrain_quality/**`, `docs/TERRAIN_QUALITY_*`, `own coordination/status,handoffs,proposals/TERRAIN-02.md`.
+
+Dependencies:
+- Freeze exactC4 product4c35 and all original evidence first; root integrated it in62e8.
+- No change to geometry,road anchors,physical height,wetness/climate source or HLOD coverage.
+- No atmosphere/lake_sky/panorama/water shader edits: lead owns fog/night.
+
+Acceptance:
+- Actual same-camera dry/wet day/dusk/night after-rain drying pairs, including original white-hill witness.
+- Preserve physically plausible specular response; no zero-specular blanket, black terrain or lowered rain quality.
+- Original shore protected pixels/gates, terrain/bridge travel and source-bound same-scene mobile render cost with raw intervals.
+
+### TERRAIN-03 — priority 2: Make existing stream mouths/banks and shallow-water transitions natural and navigable, preserving the authoritative water surface.
+
+State: QUEUED_DEPENDS_ON_TERRAIN02_FREEZE. Allowed paths: `game/rural_banks.gd`, `shaders/rural_stream.gdshader`, `shaders/rural_rushes.gdshader`, `new game/terrain_quality_bank_*`, `new shaders/terrain_quality_bank_*`, `new qa/terrain_quality_bank_*`, `new tools/terrain_quality_bank_*`, `new tests/test_terrain_quality_bank_*`, `assets/terrain_quality/banks/**`, `docs/TERRAIN_QUALITY_BANKS*`, `own coordination/status,handoffs,proposals/TERRAIN-03.md`.
+
+Dependencies:
+- TERRAIN02 product/evidence frozen; grant acknowledged before these newly owned paths are edited.
+- Do not edit rural_layout/water provider,world_stream/world save/LAN,rural_world, bridges or goat drinking targets.
+- Root reviews any shared spawn/material adapter; do not apply shared-file patches yourself.
+
+Acceptance:
+- Actual low/near/far camera stream/bank/mouth views, moving continuity, rain/night and no rectangular hard seam where correct authored depth is available.
+- Retained real wading/swimming/stone skip/drinking/bridge/ruralwater/contact and save/LAN contracts.
+- Bounded instancing/texture/geometry cost; no obstruction of routes or hidden water/shore physics mismatch.
+
+### TERRAIN-04 — priority 3: Improve close and distant appearance of existing Tajik orchards/trees/ground vegetation with stable mobile LOD and wind/contact behavior.
+
+State: QUEUED_DEPENDS_ON_TERRAIN03_FREEZE. Allowed paths: `new game/terrain_quality_vegetation_*`, `new shaders/terrain_quality_vegetation_*`, `new qa/terrain_quality_vegetation_*`, `new tools/terrain_quality_vegetation_*`, `new tests/test_terrain_quality_vegetation_*`, `assets/terrain_quality/vegetation/**`, `docs/TERRAIN_QUALITY_VEGETATION*`, `own coordination/status,handoffs,proposals/TERRAIN-04.md`.
+
+Dependencies:
+- Existing orchard footprint/anchors/colliders and budgets remain; no map expansion.
+- game/nature.gd,rural_world.gd,orchard_lod.gd remain lead-owned adapters: propose exact small patch, wait transfer.
+- No bird scene/model ownership; coordinate with FAUNA04 through lead.
+
+Acceptance:
+- Original/legal authored believable trunk/branch/canopy/leaf material with source/hash/license; no visible primitive substitute for final trees.
+- Actual walking near/mid/far and movement LOD transitions, stable shadows/wind, no floating roots, collision regressions or popping.
+- Retain instance/node/mesh/draw/texture/RAM budgets and compare actual frame distributions without deleting content.
+
+Source-only work does not authorize another engine. Lead reserved the native/render resource through17:10UTC: Night and Phone actually finished, originalCabin6/additivebody/LAN/LR022/fog remain sequential. Request a concrete original-bound slot with frozen source/argv; wait explicitGO and actual peer release. No overlappingeditor/import/benchmark or duplicatefullCI. No shared manifest/workflow/save/LAN/nature/weather/phone edits. Give shared adapters as precise proposals. Each significant checkpoint updates own status/handoff and freshLIVE/registry. Three assigned packages do not mean simultaneous edits/processes. Nothing immediate is required from the owner underLR026.

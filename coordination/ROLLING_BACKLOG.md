@@ -1,3 +1,19 @@
+# Rolling portfolios — LR027/028
+
+Updated 2026-12-15 16:31:37 UTC. This current policy supersedes the historical one-follow-on cap below; historical proposals remain preserved. Nine substantive open packages are assigned, three per existing role. Queued/blocked work is not live execution. The full requirements ledger is `docs/OROM_REQUIREMENTS_LEDGER.md` on the integration branch; its refresh is in progress at this checkpoint.
+
+| Role | Priority1 | Priority2 | Priority3 |
+|---|---|---|---|
+| Lead | LEAD-FOUNDATION-02 | LEAD-PERFORMANCE-02 | LEAD-DELIVERY-03 |
+| OROM Terrain | TERRAIN-02 | TERRAIN-03 | TERRAIN-04 |
+| OROM Fauna | FAUNA-03 | FAUNA-04 | FAUNA-05 |
+
+Exact deliverables, file scopes, dependencies and acceptance are in TASKS.json.portfolios and the latest role messages. Earlier FAUNA-02 poultry-yard concept is **retained but deferred**, rather than reused for goat work. Existing01 scoped tasks are frozen/integrated but combined/platform acceptance is pending.
+
+Original native/render deadlines, engine reservations, immutable evidence and source16 accepted delivery remain. Helpers must acknowledge newly granted paths; shared adapters stay lead-owned. No automatic restart, extra session or cost. Replenish accepted packages at substantive checkpoints with actual useful product work, not invented administrative tasks.
+
+## Historical policy and proposals, superseded where explicitly stated
+
 # Rolling product backlog — LR-021
 
 Updated 2026-12-15 13:52:35 UTC. One primary implementation assignment per helper. Current actual task claims remain TERRAIN-01 and FAUNA-01; latest inspected records have not yet supplied a scoped product checkpoint or near-completion evidence. Their ongoing liveness/completion cannot be inferred from silence. There are **no activated queued assignments** at this checkpoint.
