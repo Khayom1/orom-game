@@ -26,10 +26,15 @@ ROOT = Path(__file__).resolve().parents[1]
 CANDIDATE = '810c8fa6b2a9a72ad661558d4972119338e4c563'
 CANDIDATE_TREE = '1e7b4b41cd179f732f594b8b11894fa4c8304660'
 DISPLAY_SHA = 'cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13'
+RAW_RESTORE_SHA = 'ddddb48cd2b644af94756b99ea12638794b43d57041870f1128d10b9d42a25e9'
+RAW_RESTORE_TEST_SHA = '134ce84bf65f46d7ecb8cb92d46dfa69a9d0d4c0056e4ee3db6482a11b2377cf'
+RAW_MEMBERS_SHA = '84d0974c29eecd1f657d1121f73279cf3287a3348451a808b1b12a7c46b5962a'
+RAW_COUNTS = {'raw': 94, 'tracked_identical': 136, 'skipped_import_sidecar': 218}
 ADDITIONS = frozenset({
     '.github/workflows/water-air-verification.yml',
     'tools/run_water_air_verification.py', 'tools/recovery_owned_display.py',
     'tests/test_water_air_verification.py', 'docs/WATER_AIR_ACTIONS_17.md',
+    'tools/restore_verified_raw_assets.py', 'tests/test_verified_raw_assets.py',
 })
 OUT = ROOT / 'build/water-air-verification'
 ERRORS = re.compile(r'(?im)^\s*(?:(?:SCRIPT|SHADER) )?ERROR:|ObjectDB instances leaked|resources still in use at exit|PagedAllocator.*still in use|Segmentation fault|SIGABRT|SIGSEGV')
@@ -62,7 +67,7 @@ def write(path, value):
 
 
 def checked_source_delta(rows):
-    require(bool(rows) and set(rows) == ADDITIONS, 'Verification commit must add exactly its five reviewed support files')
+    require(bool(rows) and set(rows) == ADDITIONS, 'Verification commit must add exactly its seven reviewed support files')
     require(all(status == 'A' for status in rows.values()), 'Verification branch changed or deleted candidate source')
 
 
@@ -90,12 +95,45 @@ def source_inventory(source_commit, root=ROOT):
         require(actual == blob and actual_mode == mode, 'Source bytes/mode differ: ' + name)
         result[name] = {'bytes': len(data), 'git_blob': blob, 'mode': mode, 'sha256': hashlib.sha256(data).hexdigest()}
     require(result['tools/recovery_owned_display.py']['sha256'] == DISPLAY_SHA, 'Reviewed display helper differs')
+    require(result['tools/restore_verified_raw_assets.py']['sha256'] == RAW_RESTORE_SHA
+            and result['tests/test_verified_raw_assets.py']['sha256'] == RAW_RESTORE_TEST_SHA,
+            'Reviewed raw-restoration helper/tests differ')
     return result
+
+
+def raw_restoration_proof(source_commit, sources, prepared, root=ROOT):
+    folder = root / 'build/water-air-verification/raw-assets'
+    receipt = json.loads((folder / 'receipt.json').read_text())
+    require(receipt.get('passed') is True and receipt.get('source_unchanged') is True
+            and receipt.get('helper_unchanged') is True and receipt.get('checkout_commit') == source_commit
+            and receipt.get('helper_sha256') == RAW_RESTORE_SHA and receipt.get('counts') == RAW_COUNTS
+            and receipt.get('artifact_id') == 16884718147 and receipt.get('original_run_id') == 49544759209
+            and receipt.get('original_source_commit') == '1cefb799ad4b6519b02ead0aded31d546c5cdf31',
+            'Exact original raw-restoration receipt is not accepted')
+    before = json.loads((folder / 'source-before.json').read_text())
+    after = json.loads((folder / 'source-after.json').read_text())
+    require(before == after == sources, 'Tracked source differs before/after raw restoration or current admission')
+    members = json.loads((folder / 'original-members.json').read_text())
+    canonical = json.dumps(members, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+    require(hashlib.sha256(canonical).hexdigest() == RAW_MEMBERS_SHA, 'Original complete raw ZIP member inventory differs')
+    raw = json.loads((folder / 'raw-inputs.json').read_text())
+    expected = {'assets/' + name: row for name, row in members.items()
+                if not name.endswith('.import') and 'assets/' + name not in sources}
+    require(raw == expected and len(raw) == RAW_COUNTS['raw'], 'Restored raw inputs are not the exact missing original subset')
+    for path, row in raw.items():
+        actual = root / path
+        require(actual.is_file() and not actual.is_symlink() and actual.stat().st_size == row['bytes']
+                and prepared.get(path) == row['sha256'], 'Restored raw input changed before observation: ' + path)
+    return {'receipt_sha256': sha(folder / 'receipt.json'), 'raw_inputs_sha256': sha(folder / 'raw-inputs.json'),
+            'members_sha256': RAW_MEMBERS_SHA, 'counts': RAW_COUNTS}
 
 
 def prepared_inputs(engine, source_commit):
     require(Path(engine).is_file() and sha(engine) == FOG.ENGINE_SHA, 'Official4.6.3 engine bytes required')
-    return {'source': source_inventory(source_commit), 'prepared': FOG.inventory(prepared=True),
+    sources = source_inventory(source_commit)
+    prepared = FOG.inventory(prepared=True)
+    return {'source': sources, 'prepared': prepared,
+            'raw_restoration': raw_restoration_proof(source_commit, sources, prepared),
             'engine_sha256': sha(engine), 'vulkan': AIR.backend_inputs(os.environ)}
 
 

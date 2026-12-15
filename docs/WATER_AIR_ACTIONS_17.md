@@ -37,17 +37,20 @@ launched by preparing these files.
 ## Exact inputs and original preparation
 
 The checkout is the triggering full commit. The controller requires its parent
-candidate tree and verifies that the only changes are these five support files:
-the YAML, this document, the controller, its tests and the exact previously
-reviewed `recovery_owned_display.py` (SHA256
+candidate tree and verifies that the only additions are seven support files:
+the YAML, this document, the controller, its tests, the exact two-file original
+raw-restoration helper/test pair and the previously reviewed
+`recovery_owned_display.py` (SHA256
 `cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13`).
 Every tracked file's actual Git blob, mode and SHA256 must match the checkout.
 
 Engine download is the same official4.6.3 Linux release used by Android CI. Its
 official SHA512 list, archive SHA256 and executable SHA256 are checked. No
-Android SDK or1.26GB export-template archive is downloaded. The same licensed
-asset cache key and original cold asset preparation are reused without cache
-save ownership. All original asset verifiers, including rural provenance, run.
+Android SDK or1.26GB export-template archive is downloaded. Original licensed
+raw inputs are restored from one immutable successful source16 artifact with
+all metadata, ZIP/member hashes and CRCs verified. No old import cache or asset
+generator is executed. All original asset verifiers, including rural provenance,
+still run against the current candidate and its exact restored raw inputs.
 
 `build/.gdignore` is created before import. The normal first import, compression
 settings, second import and deterministic48 settlement-mesh bake are retained.
@@ -78,6 +81,52 @@ asset conversions/verifiers, all native/render observers, their bounds and
 one-day artifact retention are unchanged. Synthetic tests execute that exact
 preflight expression with a missing module and a successful explicit fixture;
 they do not claim the corrected cloud environment has run.
+
+### Second setup failure and exact raw-input recovery
+
+The corrected eec6b213 run49617477562 ended at18:39:59 UTC with another setup
+failure, also before any Godot observation. The actual NumPy preflight passed
+(Blender5.0.1, Python3.14.4, distro NumPy2.3.5), and photographic rock preparation
+completed. The unchanged character converter then hit Blender5's incompatible
+FBX API: `use_anim` was no longer an accepted operator argument. Its original
+job log and artifact16917570733 remain rejected evidence. Neither converter
+arguments nor source/provenance checks were relaxed.
+
+The successor removes cold conversion and general cache restoration from this
+verification job. The exact accepted `orom-prepared-assets` artifact16884718147
+from successful source16 run49544759209/source1cefb799 is93677679 bytes, SHA256
+`0a13ed9a6eaf72315304651e35d706911adf40b76fd0b91312968ee3e71fef79`.
+Its original provider expiry is2026-12-16 at13:39:35 UTC. Missing/expired/different
+metadata or bytes fail; there is no fallback converter or in-place retry.
+
+Only the download step receives the ordinary Actions read token. Permissions
+are `contents: read` and `actions: read`; the public artifact/run API paths are
+fixed, redirects are HTTPS-only without credential forwarding, and the archive
+download has a180-second process/96MiB byte bound. Artifact API rows before and
+after download must match exactly, and the source16 run must be its successful
+first attempt. Tokens and signed redirect URLs are not written to evidence.
+
+The unchanged helper/test pair comes from8e26cc46974baef4148b99182d6cc3202b267a37:
+`tools/restore_verified_raw_assets.py` SHA256
+`ddddb48cd2b644af94756b99ea12638794b43d57041870f1128d10b9d42a25e9`, and
+`tests/test_verified_raw_assets.py` SHA256
+`134ce84bf65f46d7ecb8cb92d46dfa69a9d0d4c0056e4ee3db6482a11b2377cf`.
+All448 original members and130388726 expanded bytes are bound by the complete
+member-inventory SHA256. Exactly94 absent raw inputs are written,136 tracked
+entries must already be byte-identical and are left untouched, and218 generated
+`.import` sidecars are skipped. No vehicle/goat model from a different candidate
+replaces current Git source. Symlinks, traversal, duplicate members, mismatched
+metadata, existing raw destinations and partial in-place retries are rejected.
+
+Every selected checkout Git blob/mode is checked immediately before and after
+restoration, preserving the existing580-file binding plus the two exact helper
+files. Before every later acceptance observation, the controller independently
+rechecks the original member inventory, exact missing-input subset and actual
+raw hashes against the prepared inventory. Source-before/source-after must
+still equal the current full checkout. Fresh import/reimport and settlement
+baking remain mandatory; no generated cache is borrowed. Conversion-only
+Blender/NumPy/SciPy dependencies are absent from this job; Pillow/PyYAML remain
+pinned for the original optical/source verification.
 
 ## Required sequential observations
 

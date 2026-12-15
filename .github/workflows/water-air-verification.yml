@@ -10,6 +10,7 @@ name: Frozen water-air and retained Night verification
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: water-air-verification-${{ github.ref }}
@@ -41,12 +42,9 @@ jobs:
           touch build/.gdignore
           git rev-parse HEAD > build/water-air-verification/SOURCE_COMMIT
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends blender python3-numpy xserver-xorg-core xserver-xorg-video-dummy xauth x11-utils mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
-          python -m pip install 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0' 'PyYAML==6.0.2'
-          # Blender's distro Python is separate from actions/setup-python.
-          timeout 30 blender --background --factory-startup --python-exit-code 1 --python-expr 'import bpy, json, numpy, sys; print("OROM_BLENDER_NUMPY_OK " + json.dumps({"blender": bpy.app.version_string, "python": sys.version, "numpy": numpy.__version__, "numpy_file": numpy.__file__}, sort_keys=True))' 2>&1 | tee build/water-air-verification/blender-python.log
-          grep -F 'OROM_BLENDER_NUMPY_OK ' build/water-air-verification/blender-python.log
-          dpkg-query -W blender python3-numpy xserver-xorg-core xserver-xorg-video-dummy mesa-vulkan-drivers libvulkan1 > build/water-air-verification/packages.txt
+          sudo apt-get install -y --no-install-recommends xserver-xorg-core xserver-xorg-video-dummy xauth x11-utils mesa-vulkan-drivers libvulkan1 libgl1-mesa-dri ffmpeg
+          python -m pip install 'Pillow==11.3.0' 'PyYAML==6.0.2'
+          dpkg-query -W xserver-xorg-core xserver-xorg-video-dummy mesa-vulkan-drivers libvulkan1 > build/water-air-verification/packages.txt
           python -m pip freeze > build/water-air-verification/python-packages.txt
           cd "$RUNNER_TEMP/water-godot"
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
@@ -70,37 +68,22 @@ jobs:
         run: |
           set -euo pipefail
           python tools/run_water_air_verification.py --stage source --source-commit "$GITHUB_SHA" 2>&1 | tee build/water-air-verification/source.log
-          python -m unittest tests.test_water_air_quality tests.test_weather_fog_quality tests.test_night_weather_compatibility tests.test_night_sky_quality_static tests.test_night_sky_quality_deband tests.test_water_air_verification 2>&1 | tee build/water-air-verification/python-tests.log
-      - name: Restore existing licensed source assets without changing cache ownership
-        id: assets
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            .asset-cache
-            assets/visual
-            assets/audio/lake.ogg
-            assets/audio/ripple.ogg
-            assets/audio/step_*.ogg
-            assets/audio/stone.ogg
-            assets/audio/bird.ogg
-            assets/audio/reflections.ogg
-            assets/audio/foley
-            assets/characters/*.glb
-            assets/characters/textures
-            assets/characters/manifest.json
-            assets/wildlife/sparrow.glb
-            assets/wildlife/source_manifest.json
-          key: orom-assets-v5-${{ runner.os }}-${{ hashFiles('tools/fetch_*.py', 'tools/convert_*.py', 'tools/decode_*.mjs', 'tools/optimize_rock.py', 'tools/tonemap.py', 'tools/generate_audio.py', 'tools/field_audio.py', 'assets/characters/sources.json', 'assets/characters/LICENSE-*.md', 'assets/wildlife/LICENSE-*.txt', 'assets/audio/sources.json', 'assets/audio/NATURE-RECORDING-LICENSES.txt') }}
-      - name: Original asset preparation on a cold public runner
-        if: steps.assets.outputs.cache-hit != 'true'
+          python -m unittest tests.test_water_air_quality tests.test_weather_fog_quality tests.test_night_weather_compatibility tests.test_night_sky_quality_static tests.test_night_sky_quality_deband tests.test_water_air_verification tests.test_verified_raw_assets 2>&1 | tee build/water-air-verification/python-tests.log
+      - name: Restore only exact absent raw inputs from the accepted source16 artifact
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python tools/fetch_assets.py 2>&1 | tee build/water-air-verification/fetch-assets.log
-          python tools/fetch_character.py 2>&1 | tee build/water-air-verification/fetch-character.log
-          python tools/fetch_wildlife.py 2>&1 | tee build/water-air-verification/fetch-wildlife.log
-          python tools/generate_audio.py 2>&1 | tee build/water-air-verification/generate-audio.log
-          python tools/fetch_nature_audio.py 2>&1 | tee build/water-air-verification/fetch-nature-audio.log
+          api='https://api.github.com/repos/Khayom1/orom-game'
+          proof=build/water-air-verification
+          headers=(-H 'Accept: application/vnd.github+json' -H "Authorization: Bearer $GH_TOKEN" -H 'X-GitHub-Api-Version: 2022-11-28')
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "${headers[@]}" "$api/actions/artifacts/16884718147" -o "$proof/provider-artifact-before.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "${headers[@]}" "$api/actions/runs/49544759209" -o "$proof/provider-run.json"
+          timeout --signal=TERM --kill-after=5 180 curl --fail --silent --show-error --location --max-redirs 3 --proto '=https' --proto-redir '=https' --max-time 175 --connect-timeout 20 --max-filesize 100663296 "${headers[@]}" "$api/actions/artifacts/16884718147/zip" -o "$RUNNER_TEMP/orom-prepared-assets.zip"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "${headers[@]}" "$api/actions/artifacts/16884718147" -o "$proof/provider-artifact-after.json"
+          python tools/restore_verified_raw_assets.py --repo . --checkout-commit "$GITHUB_SHA" --archive "$RUNNER_TEMP/orom-prepared-assets.zip" --artifact-before "$proof/provider-artifact-before.json" --artifact-after "$proof/provider-artifact-after.json" --run-proof "$proof/provider-run.json" --output "$proof/raw-assets" 2>&1 | tee "$proof/raw-assets-controller.log"
+          grep -F OROM_VERIFIED_RAW_ASSETS_OK "$proof/raw-assets-controller.log"
       - name: Original provenance gates and fresh import
         shell: bash
         run: |
