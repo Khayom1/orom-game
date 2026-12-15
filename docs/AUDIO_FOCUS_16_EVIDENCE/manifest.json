@@ -1,0 +1,945 @@
+{
+  "schema_version": 1,
+  "scope": "LEAD-AUDIO-FOCUS-01 native lifecycle/mixer candidate; not integrated Android or subjective audio approval",
+  "base_source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "production_file": "game/audio_manager.gd",
+  "production_sha256": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7",
+  "fixture_file": "qa/audio_focus_test.gd",
+  "fixture_sha256": "3a9762b83fa090d7c0e61df31ae43128426b142bb750acfe69b043758df14f5b",
+  "archive_name": "OROM-audio-focus-source16-evidence.zip",
+  "archive_bytes": 8711384,
+  "archive_sha256": "3a873b7a88822d79f3ed11c849435d14374afa3277f933aabe12e23fd911323c",
+  "archive_compression": "stored: preserve bytes and avoid CPU compression during other agents work",
+  "members": [
+    {
+      "path": "build/audio-context-clear.wav",
+      "bytes": 65580,
+      "sha256": "5f8253f16c533f6798a46e77d0a3cb44d8eedc30cf69b5f5c928a7c3b03aab2a"
+    },
+    {
+      "path": "build/audio-context-reopened.wav",
+      "bytes": 65580,
+      "sha256": "5f8253f16c533f6798a46e77d0a3cb44d8eedc30cf69b5f5c928a7c3b03aab2a"
+    },
+    {
+      "path": "build/audio-context-wall.wav",
+      "bytes": 81964,
+      "sha256": "bc31f98690d500e8ed84fc0c835d5238a3a7f70b6c559154052ff09e1b0d2f5f"
+    },
+    {
+      "path": "build/audio-context.json",
+      "bytes": 2388,
+      "sha256": "6b5eecf60f5c6affd077c9f46053b62cdb0789541dadabc1734b7d17c5c3cf2c"
+    },
+    {
+      "path": "build/audio-focus-before01.log",
+      "bytes": 419,
+      "sha256": "5a2eace452903d3f6a45e52401ec0808c286f1c2b22eb4fe5139eec47ed72c0e"
+    },
+    {
+      "path": "build/audio-focus-before02-01-foreground.wav",
+      "bytes": 98348,
+      "sha256": "8ef8cb64b8956b0852a063bf8ae56096e16d374a799529c03ea3fc2229125d6e"
+    },
+    {
+      "path": "build/audio-focus-before02-02-all-active-pause-ack.wav",
+      "bytes": 98348,
+      "sha256": "00223afd1720691f91557cb93811c2373787ef9e5243c55951d330f9c8937334"
+    },
+    {
+      "path": "build/audio-focus-before02-03-blocked-trigger.wav",
+      "bytes": 65580,
+      "sha256": "dcf8d7ed32b0500537054c4ec72da5ed56c934709f3d23305bc18e46c535f710"
+    },
+    {
+      "path": "build/audio-focus-before02-04-focus_before_resume_0-before-command.wav",
+      "bytes": 32812,
+      "sha256": "f009cac850608a1dcea44ab3aa39e7c5fce19002850a76252f19b41f9bd683a1"
+    },
+    {
+      "path": "build/audio-focus-before02-05-focus_before_resume_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "f56159cbfadc5235f40da2acc864cfa341197ae532826785350b930982d0587d"
+    },
+    {
+      "path": "build/audio-focus-before02-06-focus_before_resume_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "c961609bf7c2b0523d17a779bb148360ec82e8badce36c981701917b06fa3178"
+    },
+    {
+      "path": "build/audio-focus-before02-08-focus_before_resume_1-ack.wav",
+      "bytes": 98348,
+      "sha256": "da0757bbcc6e46ad1f7d6a9cfdb694b999e7467c74798240e948efce20b87288"
+    },
+    {
+      "path": "build/audio-focus-before02-09-focus_before_resume_1-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "4e723b2d6f245cab77dd1967348454dd2997fd52269525beb15da1956ec0ae4b"
+    },
+    {
+      "path": "build/audio-focus-before02-11-focus_before_resume_2-ack.wav",
+      "bytes": 114732,
+      "sha256": "801e737c70a144dc8201ee23ca373bb6f11a7a7d0b6d047031ab48e5412728ab"
+    },
+    {
+      "path": "build/audio-focus-before02-12-focus_before_resume_2-stable-silence.wav",
+      "bytes": 16428,
+      "sha256": "891ef57f2ccf3650cbce53593d10ee6c31af4fa1c153f2afd5578d60d2834ccd"
+    },
+    {
+      "path": "build/audio-focus-before02-14-focus_before_resume_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "18af6cc3e863faf03c9607488760e436723235e2fef2d132a3fbde9e76457659"
+    },
+    {
+      "path": "build/audio-focus-before02-16-resume_before_focus_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "26c11753bce919162763593077eb3075519711f9692879348a10a521d76b0a90"
+    },
+    {
+      "path": "build/audio-focus-before02-17-resume_before_focus_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "404a2a26718896fd6cabc7bbb43a33d3b347b9b4b54e161a629f4ffee3b98221"
+    },
+    {
+      "path": "build/audio-focus-before02-19-resume_before_focus_1-ack.wav",
+      "bytes": 114732,
+      "sha256": "dc830bcd70392eb148f8d619f6b14117f47c2234cc6fa8c185771297b22ebc8c"
+    },
+    {
+      "path": "build/audio-focus-before02-20-resume_before_focus_1-stable-silence.wav",
+      "bytes": 16428,
+      "sha256": "be1d11fd0fcef725cd1f15fcc0802083a16111d27f464a90dab366de8c909bcc"
+    },
+    {
+      "path": "build/audio-focus-before02-22-resume_before_focus_2-ack.wav",
+      "bytes": 114732,
+      "sha256": "4b01693629095ead503fe385df1216121c5c79b0fc3d4064410666dae369c952"
+    },
+    {
+      "path": "build/audio-focus-before02-23-resume_before_focus_2-stable-silence.wav",
+      "bytes": 16428,
+      "sha256": "335d5e2abe52cb418ccf77b3c7b0179da8190fe0e7a7792ece8301c8db417855"
+    },
+    {
+      "path": "build/audio-focus-before02-25-resume_before_focus_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "dc2c1cc0f99b5d3ac342fe6b5f696bc179f085fb81aed538f2a957f6ab0dac8e"
+    },
+    {
+      "path": "build/audio-focus-before02-27-duplicate_pause_0-ack.wav",
+      "bytes": 114732,
+      "sha256": "8ecf312a95ffa81fd36da8ec343747ffb85f6836fecd1016192ac559296b005b"
+    },
+    {
+      "path": "build/audio-focus-before02-28-duplicate_pause_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "b3eac9842e43dca0c367a3943f1c32745db0e5ed966cb2800b92869ff140a49b"
+    },
+    {
+      "path": "build/audio-focus-before02-30-duplicate_pause_1-ack.wav",
+      "bytes": 98348,
+      "sha256": "ba0394e49365238b9a3eac9037480684d9c34131f144e91517f3ca0b31b3194d"
+    },
+    {
+      "path": "build/audio-focus-before02-31-duplicate_pause_1-stable-silence.wav",
+      "bytes": 18476,
+      "sha256": "68969f1f06edee4e6afe65cd918fd164ac81646846ebb29de4e91e9cd940fd5e"
+    },
+    {
+      "path": "build/audio-focus-before02-32-duplicate_pause_2-before-command.wav",
+      "bytes": 14380,
+      "sha256": "c57de719b0452c9058843a88189f4e8f22e294e83f53ff931ac2cd6efc361585"
+    },
+    {
+      "path": "build/audio-focus-before02-33-duplicate_pause_2-resumed.wav",
+      "bytes": 49196,
+      "sha256": "04eac397260ec3e9d9a71b6a4c3247b222992b27d07e125563056e115bfbd97a"
+    },
+    {
+      "path": "build/audio-focus-before02-35-duplicate_pause_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "1c5040fdd7684ad6b8dd2a47449dbc3c4e6ffa7ee08b947c362a556cc4277426"
+    },
+    {
+      "path": "build/audio-focus-before02-37-duplicate_focus_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "54ee84a25dcca0ecc7418c5857dfde47e36bccd8c012bc95fb4d5247040df81b"
+    },
+    {
+      "path": "build/audio-focus-before02-38-duplicate_focus_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "d392b7ae3860bc08a0a060eb56be8706d3ad987ad122589d19031d2ce6ae38a5"
+    },
+    {
+      "path": "build/audio-focus-before02-40-duplicate_focus_1-ack.wav",
+      "bytes": 98348,
+      "sha256": "94c7f0fe2a1e280de10ef3d36e9e0a6cde04b17eeaa0a8a67e9fa8c40504c484"
+    },
+    {
+      "path": "build/audio-focus-before02-41-duplicate_focus_1-stable-silence.wav",
+      "bytes": 43052,
+      "sha256": "7c0e36d49731bf7f875b267e7a6972f7749ecf9e210cbf28b60e15c9e0bba86f"
+    },
+    {
+      "path": "build/audio-focus-before02-42-duplicate_focus_2-before-command.wav",
+      "bytes": 6188,
+      "sha256": "f8698505639696de19d6b04bb0cc1d3e10bc6ad8b476197d84c343c1e5677899"
+    },
+    {
+      "path": "build/audio-focus-before02-43-duplicate_focus_2-resumed.wav",
+      "bytes": 36908,
+      "sha256": "4c86f4e8c1ee5e7dc2d5e08d8d6668335653f65cb9252757f42e11ebbcc6d0d4"
+    },
+    {
+      "path": "build/audio-focus-before02-44-duplicate_focus_3-before-command.wav",
+      "bytes": 12332,
+      "sha256": "1490bd42433da5c6fdb18f32118d23329e57e9d5d00eb3753f21ae1e1f1b78f3"
+    },
+    {
+      "path": "build/audio-focus-before02-45-duplicate_focus_3-resumed.wav",
+      "bytes": 32812,
+      "sha256": "3aa4878c9f16cfb7ee413ea7669d12a80e5ac64c2bdd7fc5fe091b2cc20f217b"
+    },
+    {
+      "path": "build/audio-focus-before02-46-user-pause-ack.wav",
+      "bytes": 131116,
+      "sha256": "4a1ab0595f1e1a797889810954eb7dcb058bbe95dba307c2ad4d4cb0ea9901ab"
+    },
+    {
+      "path": "build/audio-focus-before02-47-pending-spatial-pause-ack.wav",
+      "bytes": 163884,
+      "sha256": "5fc431fa0139c8ac44aa748dc41b731be945889f100277ee2372fe2f5e09e186"
+    },
+    {
+      "path": "build/audio-focus-before02-48-pending-spatial-stable.wav",
+      "bytes": 32812,
+      "sha256": "44e68f9e533ea1074325b0c48eed8a9422a0c8216659ce8520b0ec8d103088e5"
+    },
+    {
+      "path": "build/audio-focus-before02-49-after-shutdown.wav",
+      "bytes": 49196,
+      "sha256": "9d8c6adac9d1f6e79712ea66dca5a59b80281b1849aa4e43ee4af5b4853a74d8"
+    },
+    {
+      "path": "build/audio-focus-before02-51-paused-before-setup.wav",
+      "bytes": 49196,
+      "sha256": "251639b2832fe5a97774c9a2715c05731bc8cc1f97097c198a385e35413edccb"
+    },
+    {
+      "path": "build/audio-focus-before02-52-early-focus-only.wav",
+      "bytes": 32812,
+      "sha256": "8fd425982f3dd807e95b35d0fc9d6a764ccd15403405106a3c6474b4ad365ae1"
+    },
+    {
+      "path": "build/audio-focus-before02-53-early-final-resume.wav",
+      "bytes": 49196,
+      "sha256": "c2a72b81f6b2666e78932191ceb0a8a242cc953e06558f1c91754511603754e9"
+    },
+    {
+      "path": "build/audio-focus-before02.json",
+      "bytes": 322472,
+      "sha256": "3869382da4dc40d6ca6a2e20421755aca867552adb3b430d59799eef8fdf1ac8"
+    },
+    {
+      "path": "build/audio-focus-before02.log",
+      "bytes": 87416,
+      "sha256": "14168f41d0c9d846895880824e8fbf9677142bee3ce696d77894bc2cc5f0e36b"
+    },
+    {
+      "path": "build/audio-focus-before03-01-foreground.wav",
+      "bytes": 98348,
+      "sha256": "e224cf8e774ab942ced4c0ecdab37c65cbc4a2ca5c8e26640e0faf50cf947213"
+    },
+    {
+      "path": "build/audio-focus-before03-02-all-active-pause-ack.wav",
+      "bytes": 98348,
+      "sha256": "57ee54c6bfab32478d2d1d5e98e4d56fbecdf50a63c81ac9fe4b9cab3993c01b"
+    },
+    {
+      "path": "build/audio-focus-before03-03-blocked-trigger.wav",
+      "bytes": 65580,
+      "sha256": "06ac1a28a6ce31648188d3a014fbe354f76779d6846c2d8db9d40997b086b9b4"
+    },
+    {
+      "path": "build/audio-focus-before03-04-focus_before_resume_0-before-command.wav",
+      "bytes": 32812,
+      "sha256": "cb9f921231f0896ca9d52b695db13db9556269ed63a462e73d7c82c847c49068"
+    },
+    {
+      "path": "build/audio-focus-before03-05-focus_before_resume_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "279432d4318580f2e692b39fe199bbc9e3ded81783247db87269d001e02539b2"
+    },
+    {
+      "path": "build/audio-focus-before03-06-focus_before_resume_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "02a06470b69c4b3cdff5699cbdc401215785678a192be127d9527dc2ecff97f4"
+    },
+    {
+      "path": "build/audio-focus-before03-08-focus_before_resume_1-ack.wav",
+      "bytes": 114732,
+      "sha256": "d176382fe318100493386f2cc85eb6a4b90d078ce589580af9f1ef19d8f83649"
+    },
+    {
+      "path": "build/audio-focus-before03-09-focus_before_resume_1-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "68700cbf315730244a859eca9465667aa8ff0f741c4b4114b917369b764eca1f"
+    },
+    {
+      "path": "build/audio-focus-before03-11-focus_before_resume_2-ack.wav",
+      "bytes": 98348,
+      "sha256": "7ece5a66b5a8c0794e069955877d941f9deb91e8a5d35e8c0108cc2b18ee1be4"
+    },
+    {
+      "path": "build/audio-focus-before03-12-focus_before_resume_2-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "1c8a718243f3e749e274cd39b3100d6d91831ae9c9de582e76bb954e678e3e3d"
+    },
+    {
+      "path": "build/audio-focus-before03-14-focus_before_resume_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "2f44e9aa35b5f25f412c55846c09b6f6024aa27d1117640774a4efaae6506346"
+    },
+    {
+      "path": "build/audio-focus-before03-16-resume_before_focus_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "5f556188b654ca98def404cb105fb083704ce9f99459a830e03e37b72c9f0137"
+    },
+    {
+      "path": "build/audio-focus-before03-17-resume_before_focus_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "36b1182cecb24e09a07468e62652b9c3acbf6ac348a0ea0f2d93e0fe1519c62b"
+    },
+    {
+      "path": "build/audio-focus-before03-19-resume_before_focus_1-ack.wav",
+      "bytes": 114732,
+      "sha256": "5114f1a1b0c87a351bdc3e4abc4cd2e4db0641e0972cc9dec8bea1a47f5fdcae"
+    },
+    {
+      "path": "build/audio-focus-before03-20-resume_before_focus_1-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "834802319b51f97dcebecb3df2958b4e0afcbce8dc00b048b65001978da14eb0"
+    },
+    {
+      "path": "build/audio-focus-before03-22-resume_before_focus_2-ack.wav",
+      "bytes": 98348,
+      "sha256": "8620f4ae4c45fcc506eddb3de5a3b1dc89026cbcac866a32d86fbdc186a198ce"
+    },
+    {
+      "path": "build/audio-focus-before03-23-resume_before_focus_2-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "add4b71cbffca695bf02b019ad62cbbba3a1bad542b68ccffb63355f138fd2eb"
+    },
+    {
+      "path": "build/audio-focus-before03-25-resume_before_focus_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "211feab67ecbef1f64af759f91dcceadc63181d7cda84748590cad7338d1efe6"
+    },
+    {
+      "path": "build/audio-focus-before03-27-duplicate_pause_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "b147f40b1bc99e52d73829673b33a3d3bf83f8dbb9d9b0285bc393b3ddb26123"
+    },
+    {
+      "path": "build/audio-focus-before03-28-duplicate_pause_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "d392b7ae3860bc08a0a060eb56be8706d3ad987ad122589d19031d2ce6ae38a5"
+    },
+    {
+      "path": "build/audio-focus-before03-29-duplicate_pause_1-before-command.wav",
+      "bytes": 16428,
+      "sha256": "0dab4ee50e54cf43a7ed162e52e491bc9e9ef26277e06810918976af7e202fec"
+    },
+    {
+      "path": "build/audio-focus-before03-30-duplicate_pause_1-ack.wav",
+      "bytes": 98348,
+      "sha256": "e962d7059eb5ec784ccc56c35494ddf2207740915c0fe315719c4d980ce85239"
+    },
+    {
+      "path": "build/audio-focus-before03-31-duplicate_pause_1-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "d392b7ae3860bc08a0a060eb56be8706d3ad987ad122589d19031d2ce6ae38a5"
+    },
+    {
+      "path": "build/audio-focus-before03-32-duplicate_pause_2-before-command.wav",
+      "bytes": 2092,
+      "sha256": "8e405fd0645c1a6fa025012d244ecdab81380cdfe093f7a36109b2a8f674289b"
+    },
+    {
+      "path": "build/audio-focus-before03-33-duplicate_pause_2-resumed.wav",
+      "bytes": 47148,
+      "sha256": "4ca163d2f654b421402481580fc036f7f9630a2fd38eb1ad9dfc61a17d27243c"
+    },
+    {
+      "path": "build/audio-focus-before03-35-duplicate_pause_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "c65409b283f3eca55198e0223d00d2e49b74ec818ba83c39953cee8e245954ab"
+    },
+    {
+      "path": "build/audio-focus-before03-37-duplicate_focus_0-ack.wav",
+      "bytes": 98348,
+      "sha256": "e50b0bf97e54f40bbbade37007367727fed6cb4a6b4e47d7c2f375074cb33493"
+    },
+    {
+      "path": "build/audio-focus-before03-38-duplicate_focus_0-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "d392b7ae3860bc08a0a060eb56be8706d3ad987ad122589d19031d2ce6ae38a5"
+    },
+    {
+      "path": "build/audio-focus-before03-40-duplicate_focus_1-ack.wav",
+      "bytes": 114732,
+      "sha256": "4ba55f81e5631191690488e7b1dad03515575cdcd136abce0131840409f6c1d1"
+    },
+    {
+      "path": "build/audio-focus-before03-41-duplicate_focus_1-stable-silence.wav",
+      "bytes": 32812,
+      "sha256": "860185468b8fed61e6bce7de6fb0ee7045100eedf8ad5c9b109552d0c5537b16"
+    },
+    {
+      "path": "build/audio-focus-before03-43-duplicate_focus_2-resumed.wav",
+      "bytes": 32812,
+      "sha256": "10378ef0e4d743fcc17b63ce505890631f10c625756292975020a3c6c051d93a"
+    },
+    {
+      "path": "build/audio-focus-before03-45-duplicate_focus_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "8736101b13e2b6e53e3ef5bfe51d1e7c9c8fd50e39a4b7120582d634853aa601"
+    },
+    {
+      "path": "build/audio-focus-before03-46-user-pause-ack.wav",
+      "bytes": 114732,
+      "sha256": "9c5359678ecc40bb32266f89fa038551972e5ccb78481ebaf45ae892fa789e55"
+    },
+    {
+      "path": "build/audio-focus-before03-47-pending-spatial-before-command.wav",
+      "bytes": 81964,
+      "sha256": "07c9f1e28ae5acf84e275c1c5605ac84fd404acf88ee3ca9ad244c6b6f04daca"
+    },
+    {
+      "path": "build/audio-focus-before03-48-pending-spatial-pause-ack.wav",
+      "bytes": 98348,
+      "sha256": "d261ca640cd210ccff3ad80530b3bf3ec308a9b01a26b09f58537a40c7a283c8"
+    },
+    {
+      "path": "build/audio-focus-before03-49-pending-spatial-stable.wav",
+      "bytes": 32812,
+      "sha256": "44e68f9e533ea1074325b0c48eed8a9422a0c8216659ce8520b0ec8d103088e5"
+    },
+    {
+      "path": "build/audio-focus-before03-50-after-shutdown.wav",
+      "bytes": 49196,
+      "sha256": "c8efdc5b422db18e1ccf99267becf82b75ab3c9b0506b8d90916bcb098775b5c"
+    },
+    {
+      "path": "build/audio-focus-before03-52-paused-before-setup.wav",
+      "bytes": 49196,
+      "sha256": "c587b627e430f3074356d7771cad7a9b4900e4a0eb45d55ac95cb1a6c41b4ba2"
+    },
+    {
+      "path": "build/audio-focus-before03-53-early-focus-only.wav",
+      "bytes": 32812,
+      "sha256": "4981e17dda879e2233ea57c7147a0ad6fd2702c0400a9e54d4834d4791871351"
+    },
+    {
+      "path": "build/audio-focus-before03-54-early-final-resume.wav",
+      "bytes": 49196,
+      "sha256": "99c0ea9b2f8866c4788d72be19cd1520990b4e6f4d61308e81bae47f0e41796b"
+    },
+    {
+      "path": "build/audio-focus-before03.json",
+      "bytes": 310186,
+      "sha256": "1459d54fd1447b13eccb164b9936ed52b58667cc86cd57e9c1ca4267faebb649"
+    },
+    {
+      "path": "build/audio-focus-before03.log",
+      "bytes": 83703,
+      "sha256": "d7ba69086652ce45b19559d22b3c2b4f6d52861b6b3f9d483dbb4427f3ec3ef9"
+    },
+    {
+      "path": "build/audio-focus-candidate02-01-foreground.wav",
+      "bytes": 98348,
+      "sha256": "0b5eb164fe57b87fd09f98fa126677ae327d30ae6a86a6e443c29d7d7bd8e048"
+    },
+    {
+      "path": "build/audio-focus-candidate02-02-all-active-pause-ack.wav",
+      "bytes": 6188,
+      "sha256": "a1c3636799a47e5abdc229aab5bfd2248af20fb540b7a90a6a67c1641116da34"
+    },
+    {
+      "path": "build/audio-focus-candidate02-03-blocked-trigger.wav",
+      "bytes": 59436,
+      "sha256": "2e40561688a9d4b75dacacdb816ad2d8030603ce6d23bce39db93c1e22595f67"
+    },
+    {
+      "path": "build/audio-focus-candidate02-04-focus_before_resume_0-before-command.wav",
+      "bytes": 32812,
+      "sha256": "33a4c9d479280776166f88580cd6c76a71ba31e1c0fae4a11076500b459e3895"
+    },
+    {
+      "path": "build/audio-focus-candidate02-05-focus_before_resume_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "7b5eac4d04cd46d37417761759144ed4bccaea16f2321841cf781298cbf75568"
+    },
+    {
+      "path": "build/audio-focus-candidate02-06-focus_before_resume_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate02-08-focus_before_resume_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-09-focus_before_resume_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate02-11-focus_before_resume_2-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-12-focus_before_resume_2-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate02-14-focus_before_resume_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "bb69e513a298f3222d649c0f4e479fd6ec2abcdd4fc2d991118f74ead2e30038"
+    },
+    {
+      "path": "build/audio-focus-candidate02-16-resume_before_focus_0-ack.wav",
+      "bytes": 8236,
+      "sha256": "357cf361c6f658ddc8c7fd8ad6c4986c6013ac46c918d2166b8850f93456162d"
+    },
+    {
+      "path": "build/audio-focus-candidate02-17-resume_before_focus_0-stable-silence.wav",
+      "bytes": 24620,
+      "sha256": "b1037e1f56825c4ac0c05ae81ee340e63d01dcb262256d9f8601f1bf93aa4eb7"
+    },
+    {
+      "path": "build/audio-focus-candidate02-19-resume_before_focus_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-20-resume_before_focus_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate02-22-resume_before_focus_2-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-23-resume_before_focus_2-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate02-25-resume_before_focus_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "3634c8bf5e610fd406bacecf75c044ac13735d028465c8d727d7a2cd7fbe0424"
+    },
+    {
+      "path": "build/audio-focus-candidate02-27-duplicate_pause_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "c18e06f843845fd754088720b585220fe244e063ddd0bf1a8b78873393184991"
+    },
+    {
+      "path": "build/audio-focus-candidate02-28-duplicate_pause_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate02-30-duplicate_pause_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-31-duplicate_pause_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate02-33-duplicate_pause_2-resumed.wav",
+      "bytes": 49196,
+      "sha256": "383484e05703dbeeeaa77b320856148968d342475bf059d7e417ef204b3ed6aa"
+    },
+    {
+      "path": "build/audio-focus-candidate02-35-duplicate_pause_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "34426ae7a0a5a7423b130f1292bba73a7f1fbf7fbe313f08f63de4c72e00dd34"
+    },
+    {
+      "path": "build/audio-focus-candidate02-37-duplicate_focus_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "42870300563b42e1a00f719857cc3e57b4f3e6d297bef307d9cc32be75eec2f6"
+    },
+    {
+      "path": "build/audio-focus-candidate02-38-duplicate_focus_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate02-40-duplicate_focus_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-41-duplicate_focus_1-stable-silence.wav",
+      "bytes": 45100,
+      "sha256": "22d7d890f4d7bfb63757f16419035636b565f9360ab7f14e502edecf4a409762"
+    },
+    {
+      "path": "build/audio-focus-candidate02-43-duplicate_focus_2-resumed.wav",
+      "bytes": 32812,
+      "sha256": "008a3643bdf6f478c9ccd8dcd9b55263f87cc6a881d75c1f9d92b7973ae6ae49"
+    },
+    {
+      "path": "build/audio-focus-candidate02-45-duplicate_focus_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "2a78c9da4b7d7ac1b9b8fa83de80d784c10a5150d525701dce6e239c9c34dbf0"
+    },
+    {
+      "path": "build/audio-focus-candidate02-46-user-pause-ack.wav",
+      "bytes": 22572,
+      "sha256": "1e75216df139635ac2e20b69817fcd01d7935a848cca9126c6160e53f0f2f0f4"
+    },
+    {
+      "path": "build/audio-focus-candidate02-47-pending-spatial-pause-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate02-48-pending-spatial-stable.wav",
+      "bytes": 88108,
+      "sha256": "1ddb693590984051e62172474bab4951df7775b107eef92bf426ac906890a9ad"
+    },
+    {
+      "path": "build/audio-focus-candidate02-49-after-shutdown.wav",
+      "bytes": 65580,
+      "sha256": "07cec535c7f1f10d0274986d52e6b66051e61f5d6d19eaf6b48ce603630c2196"
+    },
+    {
+      "path": "build/audio-focus-candidate02-51-paused-before-setup.wav",
+      "bytes": 49196,
+      "sha256": "95f5dbc4399f1e7c026f107e0d00a75ea711eca4b5c614ea0b3650d646fb01fd"
+    },
+    {
+      "path": "build/audio-focus-candidate02-52-early-focus-only.wav",
+      "bytes": 32812,
+      "sha256": "29e5f37429e608972ecdd4fa057bea7b9746bb6270fa3286d108339a9080403d"
+    },
+    {
+      "path": "build/audio-focus-candidate02-53-early-final-resume.wav",
+      "bytes": 49196,
+      "sha256": "45b3094a52766939b2aebb3495633c92b97518def5640ae185013a1939011e85"
+    },
+    {
+      "path": "build/audio-focus-candidate02.json",
+      "bytes": 86070,
+      "sha256": "a036368f7a49e48380bf664478dad9f93bcedc9a62f4cf9841b1a5f4261a9043"
+    },
+    {
+      "path": "build/audio-focus-candidate02.log",
+      "bytes": 28625,
+      "sha256": "f732dfe792a1a93c0b59d4b4bc775eb5e16d613b4f7c9beb22cf56fb1b9556a9"
+    },
+    {
+      "path": "build/audio-focus-candidate03-01-foreground.wav",
+      "bytes": 98348,
+      "sha256": "e85387ee18439423c2c5e003d85fa890a4d435e10b2a5bcfd360d5771521593a"
+    },
+    {
+      "path": "build/audio-focus-candidate03-02-all-active-pause-ack.wav",
+      "bytes": 22572,
+      "sha256": "f6b8b37fc38d652087f02e9a9e8cd4693b45f63da78027e5f5e5aebd2892a6a4"
+    },
+    {
+      "path": "build/audio-focus-candidate03-03-blocked-trigger.wav",
+      "bytes": 59436,
+      "sha256": "2e40561688a9d4b75dacacdb816ad2d8030603ce6d23bce39db93c1e22595f67"
+    },
+    {
+      "path": "build/audio-focus-candidate03-04-focus_before_resume_0-before-command.wav",
+      "bytes": 32812,
+      "sha256": "7fce8112b7ec7561238377c09ed44b11608a1063b2e482497c3dd1e3cf2ea97c"
+    },
+    {
+      "path": "build/audio-focus-candidate03-05-focus_before_resume_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "7ca7511a66ea98eee69053b286a7d0ba23c2f0f6b0d7b095a7dbaaed9556828b"
+    },
+    {
+      "path": "build/audio-focus-candidate03-06-focus_before_resume_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate03-08-focus_before_resume_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate03-09-focus_before_resume_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate03-10-focus_before_resume_2-before-command.wav",
+      "bytes": 16428,
+      "sha256": "26ed37adb24576f7230c7bb5ec1c9a8b09dc9e1b73e88a9fc22f1ac0b98778c4"
+    },
+    {
+      "path": "build/audio-focus-candidate03-11-focus_before_resume_2-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate03-12-focus_before_resume_2-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate03-14-focus_before_resume_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "e14c4b53c28673102bc872b9bbb978fc46d9f4b7132a6e602ab96dc49963ca4c"
+    },
+    {
+      "path": "build/audio-focus-candidate03-16-resume_before_focus_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "dff846a64d69c22936bb6a9c6aeaa01932e0f1432a2599cd27f272341785562c"
+    },
+    {
+      "path": "build/audio-focus-candidate03-17-resume_before_focus_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate03-19-resume_before_focus_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate03-20-resume_before_focus_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate03-21-resume_before_focus_2-before-command.wav",
+      "bytes": 16428,
+      "sha256": "26ed37adb24576f7230c7bb5ec1c9a8b09dc9e1b73e88a9fc22f1ac0b98778c4"
+    },
+    {
+      "path": "build/audio-focus-candidate03-22-resume_before_focus_2-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate03-23-resume_before_focus_2-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate03-25-resume_before_focus_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "d302d1118c4b8f262a63ec9dc0aa33abbbf6e6984a4c10858b32eabf0dd2dc6f"
+    },
+    {
+      "path": "build/audio-focus-candidate03-27-duplicate_pause_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "a1b5fe2dfac0d88acaeab9b3f5e39c6bb2ba2d4c54d51d1a73fba948d915f4af"
+    },
+    {
+      "path": "build/audio-focus-candidate03-28-duplicate_pause_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate03-30-duplicate_pause_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate03-31-duplicate_pause_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate03-33-duplicate_pause_2-resumed.wav",
+      "bytes": 49196,
+      "sha256": "b6602a2bf14882d5b5648552507da6796d487c8e2281d7655dbd56ec2acdb485"
+    },
+    {
+      "path": "build/audio-focus-candidate03-35-duplicate_pause_3-resumed.wav",
+      "bytes": 49196,
+      "sha256": "df5837b711865b96fa83e05593d994e10e71953f6159ec8038dc0e9360a2c0ba"
+    },
+    {
+      "path": "build/audio-focus-candidate03-37-duplicate_focus_0-ack.wav",
+      "bytes": 6188,
+      "sha256": "977857af9ee98f44e0234f5343a17a525678fee2ead3d4598f79c09f1d028d15"
+    },
+    {
+      "path": "build/audio-focus-candidate03-38-duplicate_focus_0-stable-silence.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate03-39-duplicate_focus_1-before-command.wav",
+      "bytes": 16428,
+      "sha256": "26ed37adb24576f7230c7bb5ec1c9a8b09dc9e1b73e88a9fc22f1ac0b98778c4"
+    },
+    {
+      "path": "build/audio-focus-candidate03-40-duplicate_focus_1-ack.wav",
+      "bytes": 4140,
+      "sha256": "6f409a3e585ab79f9201ad12e5beb24c3a35866186e3e0c9dc412ff51637ed2e"
+    },
+    {
+      "path": "build/audio-focus-candidate03-41-duplicate_focus_1-stable-silence.wav",
+      "bytes": 28716,
+      "sha256": "118444326d67bacb9be6400f0e6fa29f991bf71fb9c88f22efbd70dc08458233"
+    },
+    {
+      "path": "build/audio-focus-candidate03-43-duplicate_focus_2-resumed.wav",
+      "bytes": 49196,
+      "sha256": "ba4049ec779272e315aa69ce5a4ff0f42cd541b6c46fcd73482ccfa98bc48c72"
+    },
+    {
+      "path": "build/audio-focus-candidate03-44-duplicate_focus_3-before-command.wav",
+      "bytes": 16428,
+      "sha256": "2defaeb64d3069bc4ea9132f20632c9f12d5227f7b8c55568f2f2871d299d4de"
+    },
+    {
+      "path": "build/audio-focus-candidate03-45-duplicate_focus_3-resumed.wav",
+      "bytes": 32812,
+      "sha256": "46e240e5cb8b42b7cf420311093145fc4056ec9ce317ba96005e8d219f804908"
+    },
+    {
+      "path": "build/audio-focus-candidate03-46-user-pause-ack.wav",
+      "bytes": 38956,
+      "sha256": "bbc6e1524059fd307cbf078274f4ba5e9c14c29412321a13e0e5e34765996aad"
+    },
+    {
+      "path": "build/audio-focus-candidate03-47-pending-spatial-before-command.wav",
+      "bytes": 59436,
+      "sha256": "834cf928efa1fd0b964835609d792dca06de702f6935d42f36482c99d10f482d"
+    },
+    {
+      "path": "build/audio-focus-candidate03-48-pending-spatial-pause-ack.wav",
+      "bytes": 22572,
+      "sha256": "ba8de5f5a0628f3a7c049636e9a7efbff1cbdc874a4dd3ecc88dcd6a6dea2e74"
+    },
+    {
+      "path": "build/audio-focus-candidate03-49-pending-spatial-stable.wav",
+      "bytes": 26668,
+      "sha256": "2371ec642a374a5dbb75fe9dbc0360fde9b4ba80ca7de0636b287f4f81690af3"
+    },
+    {
+      "path": "build/audio-focus-candidate03-50-after-shutdown.wav",
+      "bytes": 49196,
+      "sha256": "95f5dbc4399f1e7c026f107e0d00a75ea711eca4b5c614ea0b3650d646fb01fd"
+    },
+    {
+      "path": "build/audio-focus-candidate03-51-early-setup-queued.wav",
+      "bytes": 16428,
+      "sha256": "26ed37adb24576f7230c7bb5ec1c9a8b09dc9e1b73e88a9fc22f1ac0b98778c4"
+    },
+    {
+      "path": "build/audio-focus-candidate03-52-paused-before-setup.wav",
+      "bytes": 32812,
+      "sha256": "29e5f37429e608972ecdd4fa057bea7b9746bb6270fa3286d108339a9080403d"
+    },
+    {
+      "path": "build/audio-focus-candidate03-53-early-focus-only.wav",
+      "bytes": 49196,
+      "sha256": "95f5dbc4399f1e7c026f107e0d00a75ea711eca4b5c614ea0b3650d646fb01fd"
+    },
+    {
+      "path": "build/audio-focus-candidate03-54-early-final-resume.wav",
+      "bytes": 49196,
+      "sha256": "371a123ceea3b702cb24dda215fd46fb4831db7f1b82923dd7d989f4c9e3568a"
+    },
+    {
+      "path": "build/audio-focus-candidate03.json",
+      "bytes": 92005,
+      "sha256": "0b0f28466c38159adbd49134dca068c0228b122fc7b488f56e4b58c3588944d5"
+    },
+    {
+      "path": "build/audio-focus-candidate03.log",
+      "bytes": 30110,
+      "sha256": "b3f8ad4f3ed068641a202963f9e6c7475bdde6e6fa2deec899ba6dcf9332b4bc"
+    },
+    {
+      "path": "build/audio-focus-context.log",
+      "bytes": 1105,
+      "sha256": "53bba68c38856a8d95b6a5c126847aafc53f3c7bb9269945bd5f41d4adc99a63"
+    },
+    {
+      "path": "build/audio-focus-import.log",
+      "bytes": 70390,
+      "sha256": "23e90cbef0844cc23962aa2eebf7a06cf7b473d74321e7c4fe616b63fe331353"
+    },
+    {
+      "path": "build/audio-focus-native-receipt01.json",
+      "bytes": 651,
+      "sha256": "985900b72916ff2803bf5c961e5746967fcc7e5436c093816b6c1f901f350eca"
+    },
+    {
+      "path": "build/audio-focus-native-receipt02.json",
+      "bytes": 3215,
+      "sha256": "0835910941b7ec76b352f89d82fc91cb56ab691356e14d5bd01501f12489ea06"
+    },
+    {
+      "path": "build/audio-focus-native-receipt03.json",
+      "bytes": 2946,
+      "sha256": "5ff277fa13e110e18140ed68160f00cd5a3514adcfb366ef9b38488e7f109796"
+    },
+    {
+      "path": "build/audio-focus-prepared-prefix-noop.json",
+      "bytes": 288,
+      "sha256": "0d9f03db5007f235657f915156c3915d81513730922130a1eef575290efb64b4"
+    },
+    {
+      "path": "build/audio-focus-prepared-source16.json",
+      "bytes": 92821,
+      "sha256": "8fc51c734d100c4fb6a0dfcd0f395b75727a00ab019b8c6224e9b3bf39944860"
+    }
+  ],
+  "evidence_results": {
+    "before03": {
+      "passed": false,
+      "checks": 44,
+      "failures": 32,
+      "exit_code": 1
+    },
+    "candidate03": {
+      "passed": true,
+      "checks": 44,
+      "failures": 0,
+      "exit_code": 0
+    },
+    "audio_context": {
+      "passed": true,
+      "checks": 9,
+      "failures": 0,
+      "exit_code": 0
+    }
+  },
+  "earlier_attempts_preserved": [
+    "before01 QA parse failure",
+    "before02 exact-original behavior failure",
+    "candidate02 queued-pre-command-PCM fixture boundary failure"
+  ],
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "audio_driver": "Dummy",
+  "mix_rate": 44100,
+  "source_audio_unchanged": true,
+  "no_git_source_or_shipped_assets_inside_archive": true
+}

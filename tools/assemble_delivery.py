@@ -53,6 +53,7 @@ REQUIRED_GATES = (
     ("qa/grip_capture.gd", "grip-render.log", "grip-after-render.json", "OROM_GRIP_CAPTURE_OK"),
     ("qa/phone_audio_test.gd", "phone-audio.log", "phone-audio.json", "OROM_PHONE_AUDIO_OK"),
     ("qa/audio_context_test.gd", "audio-context.log", "audio-context.json", "OROM_AUDIO_CONTEXT_OK"),
+    ("qa/audio_focus_test.gd", "audio-focus.log", "audio-focus-candidate.json", "OROM_AUDIO_FOCUS_OK"),
     ("qa/coast_surface_capture.gd", "coast-surface-render.log", "coast-surface-render.json", "OROM_COAST_SURFACE_RENDER_OK"),
     ("qa/coast_haze_test.gd", "coast-haze-native.log", "coast-haze-native.json", "OROM_COAST_HAZE_OK"),
     ("qa/coast_boundary_test.gd", "coast-boundary-native.log", "coast-boundary-native.json", "OROM_COAST_BOUNDARY_OK"),
@@ -726,6 +727,16 @@ def inspect_required_gates(repo, commit, native, product, soak=None):
             if name == "phone-close-after.json":
                 result["skin_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("asset_hashes"), name,
                     constant="ASSETS", allow_prepared_assets=True)
+        elif name == "audio-focus-candidate.json":
+            require(report.get("source_mode") == "isolated lifecycle candidate"
+                    and report.get("source_before") == report.get("source_after")
+                    and report.get("assets_before") == report.get("assets_after")
+                    and report.get("engine_sha256_before") == PROFILE_ENGINE_SHA256
+                    and report.get("engine_sha256_after") == PROFILE_ENGINE_SHA256,
+                    "Audio lifecycle gate is not the unchanged candidate with original engine/assets")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
+            result["asset_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("assets_before"), name,
+                constant="ASSETS", allow_prepared_assets=True)
         elif "source_before" in report:
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_source_hashes(repo, commit, report["source_before"], name, allow_prepared_assets=True)

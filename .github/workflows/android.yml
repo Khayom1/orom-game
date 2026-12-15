@@ -207,6 +207,7 @@ jobs:
           run_gate res://qa/resident_activity_test.gd OROM_RESIDENT_ACTIVITY_OK build/resident-activity.log
           run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
           run_gate res://qa/audio_context_test.gd OROM_AUDIO_CONTEXT_OK build/audio-context.log 120
+          run_gate res://qa/audio_focus_test.gd OROM_AUDIO_FOCUS_OK build/audio-focus.log 60
           run_gate res://qa/phone_audio_test.gd OROM_PHONE_AUDIO_OK build/phone-audio.log 120
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
@@ -513,6 +514,7 @@ jobs:
             build/vehicle-audio-*.wav
             build/phone-audio-*.wav
             build/audio-context-*.wav
+            build/audio-focus-*.wav
           if-no-files-found: warn
           retention-days: 7
       - name: Prepared source assets for visual review

@@ -22,6 +22,14 @@ accepted and saved; see recovery commit28a6a6f/docs/SOURCE16_ACCEPTED.md.
   seven originals; docs/evidence/source17/night-root-review.json records the
   actual files and evidence Library hash. Inherited night-gradient/moon bands
   remain; a separate bounded correction is under development.
+- Audio focus candidate b9ce5fe219a32cf2c8f475f8057a1e9dc476f4cc: separate
+  application-pause and focus blockers retain the user's prior pause intent.
+  The exact source16 BEFORE failed32/44 checks; candidate44/44 and retained
+  AudioContext9/9 passed with actual PCM, native playback identity/cursor and
+  retirement observations. Earlier failed attempts are preserved. This is
+  injected lifecycle notification testing with Dummy44100Hz, not Android OS
+  dispatch or subjective listening acceptance. Its original44-check native
+  gate and raw PCM files are now required in the combined workflow/delivery.
 
 No claim of overall cinematic quality, human listening approval, real A35 FPS,
 physical Android installation or two-device LAN acceptance follows from these
@@ -65,8 +73,8 @@ pixel, timing, original physics or service-inventory assertion was relaxed.
   Mobile capture exposed an over-bright emissive dial that hides markings;
   material emission multiplication and an actual contrast check are pending
   final render. Hand/skin readiness in the cold idle view is not yet accepted.
-- Audio focus: independent application pause/focus and preserved user pause
-  intent are under actual BEFORE/AFTER mixer testing in a separate tree.
+- Audio focus: reviewed scoped fix is present; actual combined-tree native
+  and Android OS dispatch acceptance remains pending.
 - Terrain PR3: newer material/seam work and original native gates are present;
   final matched render/motion/profile handoff is still under review.
 - Fauna PR4: genuine goat/model/motion/behavior/audio and cold-save evidence
@@ -88,3 +96,22 @@ gate and source-bound signed ARM64 artifact, and update PR2. Until then the
 source16 APK remains the latest accepted deliverable. Owner LIVE requests are
 read at milestones; the separate inbox branch is never merged. All unfinished
 work above is retained explicitly; this checkpoint is not a session-end notice.
+
+## LR-022/023 and local filesystem recovery
+
+The owner reports10–20FPS in fog/village in source16/code16 on a physical
+device. Exact settings/telemetry were not supplied; no physical30FPS target
+acceptance follows from the original functional CI. Matched source16
+fog/clear village/open/walk/drive/stream measurement now has priority. Keep
+the original source, settings, raw frame distributions and backend identity;
+software rendering results are never Galaxy A35 results.
+
+At2026-12-15 14:43UTC the workspace ext4 device entered emergency_ro with
+11GB free. Writes failed errno30. The diagnostic LAN invocation stopped before
+the bakery/meal phase and could not restore its temporary instrumentation;
+that specific checkout is quarantined, not delivery source. Original raw logs
+and partial traces are retained; they establish only the expected distant
+service rejection, not a cooldown cause. No filesystem remount was attempted.
+A fresh writable/tmp checkout was restored from exact6d1, and independent
+Git object verification succeeded. All new writing/engine work uses that
+workspace. Published checkpoints and source16 artifacts are unaffected.

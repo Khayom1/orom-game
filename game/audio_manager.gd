@@ -18,6 +18,9 @@ var speech_energy := 0.0
 var weather := {"daylight":1.0, "wind":0.22, "rain":0.0, "fog":0.0}
 var _shut_down := false
 var _retiring_playbacks: Array[WeakRef] = []
+var _application_paused := false
+var _application_focused := true
+var _lifecycle_pause_restore: Dictionary = {}
 const SPEECH_BUS:=&"NPCSpeech"
 const MAX_EFFECTS:=12
 const INTERACTION_RESERVE:=2
@@ -47,7 +50,7 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 	if nature.stream is AudioStreamOggVorbis: nature.stream.loop=true
 	nature.volume_db=-8
 	add_child(nature)
-	if enabled: nature.play()
+	if enabled and not _lifecycle_blocked(): nature.play()
 	wind=AudioStreamPlayer.new()
 	wind.bus="Nature"
 	if ResourceLoader.exists("res://assets/audio/wind_recorded.ogg"):
@@ -55,7 +58,7 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 		wind.stream.loop=true
 	wind.volume_db=-19
 	add_child(wind)
-	if enabled and wind.stream!=null: wind.play()
+	if enabled and wind.stream!=null and not _lifecycle_blocked(): wind.play()
 	music=AudioStreamPlayer.new()
 	music.bus="Music"
 	if ResourceLoader.exists("res://assets/audio/reflections.ogg"):
@@ -99,7 +102,7 @@ func set_level(bus_name:String,value:float) -> void:
 		AudioServer.set_bus_volume_db(index,linear_to_db(maxf(value,0.0001)))
 
 func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> void:
-	if not enabled or players.is_empty() or not at.is_finite(): return
+	if not enabled or _lifecycle_blocked() or players.is_empty() or not at.is_finite(): return
 	var ear:=_ear_position()
 	if ear.is_finite() and at.distance_squared_to(ear)>32.0*32.0:
 		distant_effects+=1;return
@@ -145,7 +148,7 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> vo
 	played_effects+=1
 
 func voice(path:String,at:Vector3,pitch:float=1.0) -> void:
-	if not enabled or not path.begins_with("res://assets/audio/voices/tg/") or not ResourceLoader.exists(path): return
+	if not enabled or _lifecycle_blocked() or not path.begins_with("res://assets/audio/voices/tg/") or not ResourceLoader.exists(path): return
 	speaker.stop()
 	speaker.global_position=at
 	speaker.stream=load(path)
@@ -160,7 +163,7 @@ func _ear_position()->Vector3:
 	return listener.global_position+Vector3.UP*1.4 if is_instance_valid(listener) else Vector3(INF,INF,INF)
 
 func _physics_process(delta:float)->void:
-	if not enabled or _shut_down:return
+	if not enabled or _shut_down or _lifecycle_blocked():return
 	_occlusion_clock+=delta
 	if _occlusion_clock<.12:return
 	_occlusion_clock=fmod(_occlusion_clock,.12)
@@ -206,7 +209,14 @@ func _mix(output: AudioStreamPlayer, target: float, delta: float) -> void:
 		output.stop()
 
 func _process(delta:float) -> void:
-	if not enabled: return
+	if _shut_down:return
+	if _lifecycle_blocked():
+		# A 3D play requested immediately before the notification is registered
+		# with AudioServer on its next physics tick. Cover that pending playback
+		# without restarting it or advancing ambient fades while backgrounded.
+		_apply_lifecycle_pause()
+		return
+	if not enabled:return
 	_update_spatial(delta)
 	var amplitude := 0.0
 	if speech_capture != null:
@@ -231,22 +241,37 @@ func _process(delta:float) -> void:
 		_mix(layer_players.night,-70.0 if crickets<0.02 else -17.0+linear_to_db(crickets)-attenuation,delta)
 		_mix(layer_players.room,-17.5 if indoor else -70.0,delta)
 
+func _lifecycle_blocked() -> bool:
+	return _application_paused or not _application_focused
+
+func _apply_lifecycle_pause() -> void:
+	var blocked:=_lifecycle_blocked()
+	var outputs:Array=[nature,wind,music,speaker]
+	outputs.append_array(players)
+	outputs.append_array(layer_players.values())
+	for output in outputs:
+		if not is_instance_valid(output) or not output.has_stream_playback():continue
+		var id:int=output.get_instance_id()
+		if blocked:
+			# Duplicate or overlapping lifecycle events must not replace the
+			# original user pause intent with our own temporary pause.
+			if not _lifecycle_pause_restore.has(id):
+				_lifecycle_pause_restore[id]=bool(output.stream_paused)
+			output.stream_paused=true
+		elif _lifecycle_pause_restore.has(id):
+			output.stream_paused=bool(_lifecycle_pause_restore[id])
+	if not blocked:_lifecycle_pause_restore.clear()
+
 func _notification(what:int) -> void:
-	if _shut_down or not is_instance_valid(nature): return
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		speaker.stream_paused=true
-		nature.stream_paused=true
-		music.stream_paused=true
-		wind.stream_paused=true
-		for output in players: output.stream_paused=true
-		for layer in layer_players.values(): layer.stream_paused=true
-	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
-		speaker.stream_paused=false
-		nature.stream_paused=false
-		music.stream_paused=false
-		wind.stream_paused=false
-		for output in players: output.stream_paused=false
-		for layer in layer_players.values(): layer.stream_paused=false
+	if _shut_down:return
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:_application_paused=true
+		NOTIFICATION_APPLICATION_RESUMED:_application_paused=false
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_application_focused=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_application_focused=true
+		_:return
+	# Keep the two independent blockers even when setup has not created players.
+	_apply_lifecycle_pause()
 
 func shutdown() -> int:
 	if _shut_down: return 0
@@ -269,6 +294,7 @@ func shutdown() -> int:
 		output.stream=null
 	streams.clear()
 	_spatial.clear()
+	_lifecycle_pause_restore.clear()
 	listener=null
 	var bus := AudioServer.get_bus_index(SPEECH_BUS)
 	if bus>=0 and speech_capture != null:
