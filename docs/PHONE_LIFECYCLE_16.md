@@ -50,4 +50,12 @@ godot --headless --audio-driver Dummy --path . --script res://qa/phone_lifecycle
 godot --audio-driver Dummy --rendering-method mobile --rendering-driver vulkan --path . --script res://qa/phone_lifecycle_capture.gd
 ```
 
-Native: marker `OROM_PHONE_LIFECYCLE_OK`, `build/phone-lifecycle-native.json`. Render: marker `OROM_PHONE_LIFECYCLE_RENDER_OK`, `build/phone-lifecycle-render.json`, ду JPEG, як AVI ва `phone-lifecycle-world.png`. Рендер бо display-и воқеӣ иҷро мешавад; headless ба ҷойи он қабул намешавад. Гузориши охирин бояд engine, renderer, source hashes ва ҳамаи check-ҳоро нигоҳ дорад. Ҳоло натиҷаи ин ду gate **pending** аст.
+Native: marker `OROM_PHONE_LIFECYCLE_OK`, `build/phone-lifecycle-native.json`. Render: marker `OROM_PHONE_LIFECYCLE_RENDER_OK`, `build/phone-lifecycle-render.json`, ду JPEG, ду AVI ва `phone-lifecycle-world.png`. Рендер бо display-и воқеӣ иҷро мешавад; headless ба ҷойи он қабул намешавад. Гузориши охирин бояд engine, renderer, source hashes ва ҳамаи check-ҳоро нигоҳ дорад. Ҳоло натиҷаи ин ду gate **pending** аст.
+
+## Санҷиши latch-и video ва setup-и барвақт
+
+Дар source16 ва ин номзад `stop_recording` ё `start_recording` парчами `_capture_busy`-ро тоза намекунад. Callback-и пешина ягона соҳиби latch мемонад; дархости recorder-и нав то анҷоми он ба await-и дуюми ҳамзамон роҳ намеёбад. Аз ин рӯ барои ин race тағйири тахминии runtime карда нашуд. Fixture-и render пайдарҳамии воқеии stop → restart ҳангоми frame-и pending-ро месанҷад: callback-и кӯҳна пикселҳоро мепартояд, latch-ро озод мекунад ва recorder-и нав баъд frame-и худро мегирад. Дар ин қисми fixture худи `_capture_video_frame` мустақиман даъват мешавад, аммо await ва image-и ҳар frame аз RenderingServer-и воқеӣ мебошанд; frame-и синтетикӣ ворид намешавад.
+
+Fixture-и native инчунин Phone/ProductWorld-и ҳанӯз setup-нашударо notification медиҳад, pause-и такрориро месанҷад ва баъд viewport-и воқеии Phone-ро месозад. Ҳолати focus-и пешина бояд аз setup ҳам гузарад. Ин assertion-ҳо ҳанӯз натиҷаи native надоранд.
+
+Пас аз иловаи ду fixture-и боло ҳамон 8/8 static check боз PASS шуд: `build/phone-lifecycle/static-extended.log`, SHA256 `310c2c26f6f099b94bb87df9434af9b66585bd441220b9d95258a77ec02f4b73`. Runtime аз checkpoint-и аввал дигар нашуд; native ва рендер ҳанӯз pending мебошанд.

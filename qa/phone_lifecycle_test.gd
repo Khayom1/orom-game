@@ -43,6 +43,18 @@ func run()->void:
 	await ticks(8)
 	var product=game.products
 	var phone=product.phone
+	# Notifications can precede setup; no viewport, UI or game pointer exists yet.
+	var early_phone=load("res://game/phone.gd").new()
+	var early_product=load("res://game/product_world.gd").new()
+	for event in [Node.NOTIFICATION_APPLICATION_PAUSED,Node.NOTIFICATION_APPLICATION_PAUSED,Node.NOTIFICATION_APPLICATION_FOCUS_OUT,Node.NOTIFICATION_APPLICATION_RESUMED]:
+		early_phone.notification(event);early_product.notification(event)
+	check("pre-setup pause/focus and duplicate notifications are null-safe and remain blocked",early_phone._background and early_product._paused and early_phone._photo_generation==1)
+	root.add_child(early_phone);early_phone.save_directory="user://phone-lifecycle-early-"+str(Time.get_ticks_usec())
+	early_phone.setup(game.player,game.climate);early_phone.open_app("camera")
+	check("phone setup preserves its earlier independent focus blocker",early_phone._background and early_phone.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED and early_phone.screen_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED)
+	early_phone.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	check("the matching early focus release restores the configured preview",not early_phone._background and early_phone.camera_viewport.render_target_update_mode==SubViewport.UPDATE_ALWAYS)
+	early_phone.put_away();early_phone.queue_free();early_product.free();await ticks(2)
 	phone.store.setup("user://phone-lifecycle-native-"+str(Time.get_ticks_usec()))
 	check("normal main starts with on-foot input and no active LAN microphone",game.initialized and game.player.enabled and game.controls.enabled and not product.lan.microphone_enabled)
 	var orders:Array[Array]=[

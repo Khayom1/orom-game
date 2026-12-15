@@ -114,6 +114,29 @@ func run()->void:
 	notify_app(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	check("foreground does not silently restart recording",not phone.recording)
 	await ready_camera()
+	phone.set_camera_mode("video");phone.start_recording()
+	# Submit through the production asynchronous frame function. Every frame
+	# below still comes from the real shared World3D viewport at post-draw.
+	phone._capture_video_frame(.1);await RenderingServer.frame_post_draw
+	phone._capture_video_frame(.1);await RenderingServer.frame_post_draw
+	phone._capture_video_frame(.1)
+	var previous_recorder:RefCounted=phone._video
+	check("old video frame owns the pending latch before restart",phone._capture_busy and previous_recorder.frames.size()>=2)
+	phone.stop_recording();phone.start_recording()
+	var replacement_recorder:RefCounted=phone._video
+	phone._capture_video_frame(.1)
+	check("restart cannot schedule a second frame while old completion owns the latch",phone._capture_busy and replacement_recorder!=previous_recorder and replacement_recorder.frames.is_empty())
+	await RenderingServer.frame_post_draw
+	check("old completion discards its pixels before releasing the shared latch",not phone._capture_busy and replacement_recorder.frames.is_empty())
+	phone._capture_video_frame(.1);await RenderingServer.frame_post_draw
+	check("new recorder subsequently captures exactly its own first frame",not phone._capture_busy and replacement_recorder.frames.size()==1)
+	phone._capture_video_frame(.1);await RenderingServer.frame_post_draw
+	phone.stop_recording()
+	var restarted_item:Dictionary=phone.store.media[0]
+	check("restarted recorder writes a separate valid actual AVI",restarted_item.get("type","")=="video" and avi_valid(restarted_item))
+	export_media(restarted_item,"phone-lifecycle-video-restart.avi")
+	previous_recorder=null;replacement_recorder=null
+	await ready_camera()
 	var output:="res://build/phone-lifecycle-world.png"
 	phone.camera_viewport.get_texture().get_image().save_png(output);files.append(output)
 	check("all actual render-source bytes remained unchanged",hashes()==sources)
