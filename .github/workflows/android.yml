@@ -150,6 +150,7 @@ jobs:
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
           run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log 150
+          run_gate res://qa/guest_crowd_test.gd OROM_GUEST_CROWD_OK build/guest-crowd.log 90
           run_gate res://qa/resident_activity_test.gd OROM_RESIDENT_ACTIVITY_OK build/resident-activity.log
           run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log

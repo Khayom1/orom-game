@@ -1,3 +1,13 @@
+## 2026-12-15 — crossing-crowd correction after the village CI gate
+
+Candidate `7b2860ff58b34dbeb6827a6265e8a276e228acd1` failed run `49481592463` before Android export. The unchanged residents fixture found three original beach guests pinned at the central lodge approach; the accepted `324d56b` APK remains a separate preserved baseline.
+
+Actual reproduction showed that a fixed side-turn could point towards an off-centre crossing body. `npc.gd` now projects inward motion away before passing, with bounded contact separation. No collision masks, speed, destination, assertion or timeout was relaxed. All six guests physically reach their assigned rooms in the original34-second rain window.
+
+Local Godot4.6.3 verification: retained residents16 PASS using the CI invocation; new exact-jam physical gate8 PASS; village life35 PASS. The new gate resolves the three-person jam in737 physics ticks with maximum0.03498m movement/tick and minimum0.60081m capsule separation. Real doors open and close. Failed logs and trace remain preserved, and the focused gate is required in CI.
+
+This correction's Android result must come from its own commit/run. The larger rural district is being developed separately and is not claimed by this checkpoint.
+
 # OROM engineering checkpoint — 2026-12-14
 
 **Latest continuation: 15 December 2026.** The earlier entries below are retained

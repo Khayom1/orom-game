@@ -208,8 +208,14 @@ func _physics_process(delta: float) -> void:
 			if not peer.route.is_empty() and direction.dot(peer.velocity)>0.1:
 				speed *= smoothstep(0.65,1.11,gap)
 			elif gap<0.92:
-				var side := Vector3(-direction.z,0,direction.x)
-				direction = (direction+side*0.95).normalized()
+				# Remove inward motion before passing. A fixed turn relative to
+				# the goal can point directly at an off-centre crossing person,
+				# pinning both capsules together on the porch approach.
+				var toward := offset/gap
+				var lateral := direction.slide(toward)
+				if lateral.length_squared()<0.04:
+					lateral=Vector3(-toward.z,0,toward.x)
+				direction=(lateral.normalized()-toward*maxf(0.0,0.70-gap)*3.0).normalized()
 	if final_seat_distance >= 0.0:
 		# Brake toward the actual foot marker, not the coarse path tolerance.
 		speed = minf(speed, final_seat_distance * 3.5)
