@@ -10,20 +10,20 @@
   "assets": [
     {
       "path": "assets/rural_fauna/goat.glb",
-      "bytes": 448408,
-      "sha256": "efefc2f57c2bbc9f0912e369c22f7647477ec999442f6c313c4bd7631aed43ca"
+      "bytes": 432784,
+      "sha256": "d076d4f2072a6c32d0f3935b93c7a3fac8bf697f3b2a88449026a433d5b03036"
     },
     {
       "path": "assets/rural_fauna/manifest.json",
-      "bytes": 2537,
-      "sha256": "02ccfdb4d8e23b8d2ba51d21e3fa291a220a5d8a7aa4052432bb21e2d15ffc96"
+      "bytes": 4370,
+      "sha256": "f8ce988e31946397f1d3a5ddd026a39520bdf530b28dd466b918ef6d9c55e658"
     }
   ],
   "sources": [
     {
       "path": "tools/build_rural_goat.py",
-      "bytes": 21870,
-      "sha256": "4d3162e1b99e330fca718e47521a0e4bd2345e58eb2642b545171966ad345bb5"
+      "bytes": 23163,
+      "sha256": "a5ceea90004057bc550dc3c363ea4cdf22373cba87b8bb65a0672c5625ba0855"
     },
     {
       "path": "tools/rural_fauna_assets.py",

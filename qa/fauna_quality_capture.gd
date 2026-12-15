@@ -12,7 +12,7 @@ const EvidenceJson=preload("res://qa/fauna_quality_json.gd")
 const IDS:=["pasture_01","pasture_02","pasture_03","pasture_04"]
 const FPS:=15
 const ENGINE_SHA256:="f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
-const BEARING_ASSET_SHA256:="eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"
+const BEARING_ASSET_SHA256S:=["eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3","d076d4f2072a6c32d0f3935b93c7a3fac8bf697f3b2a88449026a433d5b03036"]
 const BEARING_KEYS:=["front_L","rear_L","front_R","rear_R"]
 const BEARING_SOLES:=[Vector3(-.185,.003,-.413),Vector3(-.185,.003,.407),Vector3(.185,.003,-.413),Vector3(.185,.003,.407)]
 const BEARING_OUTLINE:=[Vector2(-.62,-1),Vector2(.62,-1),Vector2(1,-.68),Vector2(1,.58),Vector2(.64,1),Vector2(-.64,1),Vector2(-1,.58),Vector2(-1,-.68)]
@@ -271,7 +271,7 @@ func picture_bearing_geometry(observed:Dictionary,target_id:String)->Dictionary:
 	# octagonal toe recipe and the imported rig's actual rest/pose transforms.
 	# These are not decoded mesh arrays or a renderer readback of skinned vertices.
 	var asset_sha:String=source_before.get("assets/rural_fauna/goat.glb","")
-	var result:={"frame":observed.frame,"engine_render_frame":observed.engine_render_frame,"physics_frame":observed.physics_frame,"target_id":target_id,"goats":[],"qa_support_ray_queries":0,"available":not before_mode and asset_sha==BEARING_ASSET_SHA256,"asset_sha256":asset_sha,
+	var result:={"frame":observed.frame,"engine_render_frame":observed.engine_render_frame,"physics_frame":observed.physics_frame,"target_id":target_id,"goats":[],"qa_support_ray_queries":0,"available":not before_mode and BEARING_ASSET_SHA256S.has(asset_sha),"asset_sha256":asset_sha,
 		"recipe_source":"qa/fauna_quality_turn_test.gd:prepare_sole_markers / tools/build_rural_goat.py:cloven_hoof",
 		"recipe_source_sha256":FileAccess.get_sha256("res://qa/fauna_quality_turn_test.gd") if FileAccess.file_exists("res://qa/fauna_quality_turn_test.gd") else "",
 		"generator_sha256":FileAccess.get_sha256("res://tools/build_rural_goat.py"),

@@ -7,7 +7,7 @@ extends SceneTree
 const Goat=preload("res://game/rural_goat.gd")
 const Fauna=preload("res://game/rural_fauna.gd")
 const Layout=preload("res://game/rural_layout.gd")
-const BEARING_ASSET_SHA256S:=["eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"]
+const BEARING_ASSET_SHA256S:=["eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3","d076d4f2072a6c32d0f3935b93c7a3fac8bf697f3b2a88449026a433d5b03036"]
 const KEYS=["front_L","rear_L","front_R","rear_R"]
 const SOLES=[Vector3(-.185,.003,-.413),Vector3(-.185,.003,.407),Vector3(.185,.003,-.413),Vector3(.185,.003,.407)]
 const TEST_INDEX:=2
