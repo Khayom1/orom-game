@@ -14,6 +14,8 @@ var seats: Array[Dictionary] = []
 var controls: Array[Dictionary] = []
 var disconnected := false
 var elapsed := 0.0
+var drive_mode := 0
+var last_forged_drive := -1000
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -86,6 +88,13 @@ func _process(delta: float) -> bool:
 	if service != null and is_instance_valid(service) and service.is_connected_session():
 		service.publish_player_state({"position": Vector3(0, 1, 0) if role != "observer" else Vector3(2, 1, 1),
 			"velocity": Vector3.ZERO, "yaw": 0.2, "pose": "idle"})
+		if role == "client":
+			if drive_mode == 2:
+				# Match real held pedals: periodic state, not one UDP action packet.
+				service.send_vehicle_controls(0.75, 0.3, 0.0)
+			elif drive_mode == 1 and Time.get_ticks_msec()-last_forged_drive >= 50:
+				last_forged_drive = Time.get_ticks_msec()
+				service._drive.rpc_id(1, 1.0, 1.0, 0.0)
 		if role == "host":
 			service.configure_vehicle_access([Vector3(0,1,0), Vector3(1,1,0), Vector3(-1,1,0), Vector3(0,1,1)], 0.0)
 			service.publish_world_state({"phase": phase, "clock": 14.5 + float(phase),
@@ -119,14 +128,14 @@ func host_run() -> void:
 	phase = 2
 	check(await wait_for(func(): return service.seat_owners.get(1, 0) == client), "Remote passenger boards available seat")
 	check(service.seat_owners.size() == 2 and service.seat_owners.get(0, 0) == 1, "Occupied driver seat cannot be stolen")
-	await create_timer(0.3).timeout
+	check(await wait_for(func(): return service.metrics.rejected_controls > 0, 2.0), "Host actually receives and rejects forged passenger controls")
 	check(controls.is_empty(), "Passenger cannot drive through forged RPC")
 	service.send_vehicle_controls(0.5, -0.4, 0.0)
 	check(controls.size() == 1 and controls[0].id == 1, "Authoritative host driver controls accepted")
 	service.release_seat()
 	phase = 3
 	check(await wait_for(func(): return service.seat_owners.get(0, 0) == client), "Released driver seat transfers to nearby client")
-	check(await wait_for(func(): return controls.size() >= 2), "Remote driver controls cross ENet")
+	check(await wait_for(func(): return controls.size() >= 3), "Repeated remote driver controls cross ENet")
 	check(controls.back().id == client and absf(controls.back().steering - 0.3) < 0.001, "Driver payload is preserved")
 	check(service.request_call(client) == OK, "Outgoing in-game call starts")
 	check(await wait_for(func(): return service.call_state == "active"), "Receiver explicitly accepts call")
@@ -173,14 +182,16 @@ func client_run() -> void:
 	await create_timer(0.24).timeout
 	service.request_seat(1)
 	check(await wait_for(func(): return service.seat_owners.get(1, 0) == service.local_peer_id()), "Passenger seat grant is synchronized")
-	service._drive.rpc_id(1, 1.0, 1.0, 0.0)
+	drive_mode = 1
 	check(await wait_for(func(): return phase_at_least(3)), "Host advances after ownership check")
+	drive_mode = 0
 	service.release_seat()
 	await create_timer(0.25).timeout
 	service.request_seat(0)
 	check(await wait_for(func(): return service.seat_owners.get(0, 0) == service.local_peer_id()), "Client becomes authoritative driver")
-	service.send_vehicle_controls(0.75, 0.3, 0.0)
+	drive_mode = 2
 	check(await wait_for(func(): return service.call_state == "incoming"), "Incoming call is signaled")
+	drive_mode = 0
 	check(not service.microphone_enabled and not service._microphone_requested, "Ringing never starts recording")
 	service.accept_call()
 	check(await wait_for(func(): return service.call_state == "active"), "Accept activates both endpoints")

@@ -490,6 +490,25 @@ func diagnostics() -> Dictionary:
 		result.vehicle_speed=products.vehicle.movement_speed()
 		result.lan_state=products.lan.state
 		result.microphone_active=products.lan.microphone_enabled
+		if android_test:
+			# Observations for native Android permission/call QA. No diagnostic
+			# field starts a call, requests permission or injects audio samples.
+			var lan=products.lan
+			result.lan_call_state=lan.call_state
+			result.lan_call_peer=lan.call_peer
+			result.lan_voice_available=lan.voice_available
+			result.lan_microphone_requested=lan._microphone_requested
+			result.lan_microphone_detail=lan.microphone_detail
+			result.lan_voice_sent_packets=int(lan.metrics.get("sent_voice_packets",0))
+			result.lan_voice_received_packets=int(lan.metrics.get("received_voice_packets",0))
+			result.microphone_permission_granted=OS.get_name()=="Android" and OS.get_granted_permissions().has("android.permission.RECORD_AUDIO")
+			result.microphone_capture_available=is_instance_valid(lan._capture)
+			result.microphone_capture_pushed_frames=lan._capture.get_pushed_frames() if is_instance_valid(lan._capture) else 0
+			result.microphone_capture_discarded_frames=lan._capture.get_discarded_frames() if is_instance_valid(lan._capture) else 0
+			result.microphone_player_playing=false
+			if is_instance_valid(lan._mic_player) and lan._mic_player.has_stream_playback():
+				var playback=lan._mic_player.get_stream_playback()
+				result.microphone_player_playing=lan._mic_player.stream is AudioStreamMicrophone and playback is AudioStreamPlayback and playback.is_playing()
 		if products.phone!=null:
 			result.phone_open=products.phone.is_open
 			result.phone_focus=products.phone.focus_mode

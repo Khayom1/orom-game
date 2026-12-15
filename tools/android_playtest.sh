@@ -82,6 +82,11 @@ finish_recording
 # projection diagnostics from the real handset. App-private JPEG bytes and a
 # genuine force-stop/cold restart establish persistence, not file presence alone.
 python tools/android_phone_test.py "$out" --package "$pkg" --activity "$activity" --width "$width" --height "$height"
+# Only after offline cold-start, lifecycle and phone persistence have passed,
+# exercise the explicit LAN call / Android permission path against a local peer.
+# This helper enables Wi-Fi for that phase and restores the offline state. A
+# concrete unavailable virtual microphone is recorded separately from PCM proof.
+timeout 230 python tools/test_android_voice.py "$out/android-voice" --package "$pkg" --activity "$activity" --width "$width" --height "$height" --godot godot
 adb_cmd shell dumpsys meminfo "$pkg" >"$out/memory.txt"
 adb_cmd logcat -d >"$out/logcat.txt"
 if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi

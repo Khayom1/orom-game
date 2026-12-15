@@ -394,10 +394,17 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		if wrist>=0:
 			var pose:=rig.get_bone_global_pose(wrist)
 			var axes:=rig.global_basis.inverse()*_phone_basis
-			var grip:=Basis(axes.y,axes.x,-axes.z).orthonormalized()
+			var grip:=Basis(axes.y,-axes.x,axes.z).orthonormalized()
 			pose.basis=pose.basis.orthonormalized().slerp(grip,_phone_weight)
 			rig.set_bone_global_pose(wrist,pose)
 		_grip_fingers(rig,bones,"R",0.40,_phone_weight)
+		# Oppose the thumb behind the case. A free texting thumb reached through
+		# the touchscreen on the player mesh despite acceptable wrist position.
+		var thumb: int = rig.find_bone("Bip01 R Finger0")
+		if thumb>=0:
+			var rest := rig.get_bone_rest(thumb).basis.get_rotation_quaternion()
+			var thumb_goal := Quaternion(Vector3.UP,0.45)*rest*Quaternion(Vector3.BACK,0.10)
+			rig.set_bone_pose_rotation(thumb,rig.get_bone_pose_rotation(thumb).slerp(thumb_goal,_phone_weight))
 		# The authored texting clip raises BOTH arms. Its unused left forearm
 		# crossed the close handset camera and occluded the touch screen/selfie.
 		# Rest that hand alongside the body while the user operates the screen.

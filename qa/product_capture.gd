@@ -1,0 +1,252 @@
+extends SceneTree
+## Staged native gameplay capture. The two setup cuts are labelled in-frame.
+## Inputs use the shipped HUD/phone screen/keyboard; the movie retains Godot's
+## actual mix. MovieMaker's fixed rate is an encoding choice, never an FPS result.
+const Scene = preload("res://game/main.tscn")
+const FPS := 20
+var game: Node3D
+var phone: Node3D
+var title: Label
+var caption: Label
+var frames_written := 0
+var stages: Array[Dictionary] = []
+var checks: Array[Dictionary] = []
+var samples: Array[Dictionary] = []
+var passed := true
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func frames(count: int) -> void:
+	for i in count:
+		await process_frame
+		frames_written+=1
+		if frames_written%FPS==0:
+			samples.append({"seconds":float(frames_written)/FPS,"vehicle_position":game.products.vehicle.global_position,"speed_mps":game.products.vehicle.movement_speed(),"seat":game.products.seat,"phone":phone.is_open,"focus":phone.focus_mode,"media":phone.store.media.size()})
+
+func seconds(duration: float) -> void:
+	await frames(roundi(duration*FPS))
+
+func check(name: String, ok: bool, detail: Variant="") -> bool:
+	checks.append({"test":name,"passed":ok,"detail":detail})
+	passed=passed and ok
+	print(("PASS " if ok else "FAIL ")+name+" "+str(detail))
+	return ok
+
+func stage(text: String, setup_cut:=false) -> void:
+	title.text=text
+	stages.append({"seconds":float(frames_written)/FPS,"title":text,"arranged_location_cut":setup_cut})
+
+func touch(point: Vector2, pressed: bool, pointer:=71) -> void:
+	var event:=InputEventScreenTouch.new()
+	event.index=pointer;event.position=point;event.pressed=pressed
+	root.push_input(event,true)
+
+func drag(point: Vector2, relative: Vector2, pointer:=71) -> void:
+	var event:=InputEventScreenDrag.new()
+	event.index=pointer;event.position=point;event.relative=relative
+	root.push_input(event,true)
+
+func key(code: Key, pressed: bool) -> void:
+	var event:=InputEventKey.new()
+	event.physical_keycode=code;event.pressed=pressed
+	Input.parse_input_event(event);Input.flush_buffered_events()
+
+func hud(action: StringName, hold_seconds:=0.10) -> void:
+	var point: Vector2=game.controls.action_centers()[action]
+	touch(point,true,72)
+	await seconds(hold_seconds)
+	touch(point,false,72)
+	await frames(2)
+
+func screen(point: Vector2) -> void:
+	var projected: Vector2=phone.focus_camera.unproject_position(phone.screen_to_global(point))
+	touch(projected,true,73)
+	await frames(2)
+	touch(projected,false,73)
+	await frames(2)
+
+func aim_at_door() -> void:
+	var vehicle: Node3D=game.products.vehicle
+	var direction: Vector3=vehicle.doors[0].interaction_point()-game.player.camera.global_position
+	game.player.yaw=atan2(-direction.x,-direction.z)
+	game.player.pitch=clampf(asin(direction.normalized().y),-1.18,0.68)
+	await frames(7)
+	game.interaction.refresh_context()
+
+func image_capture(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://build/gameplay-"+name+".png")
+
+func overlay() -> void:
+	var canvas:=CanvasLayer.new()
+	canvas.layer=100
+	root.add_child(canvas)
+	var panel:=ColorRect.new()
+	panel.position=Vector2(18,18);panel.size=Vector2(660,62)
+	panel.color=Color(0.025,0.06,0.08,0.77)
+	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(panel)
+	title=Label.new()
+	title.position=Vector2(33,27);title.size=Vector2(630,43)
+	title.add_theme_font_size_override("font_size",23)
+	title.add_theme_color_override("font_color",Color("e6f0ed"))
+	title.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(title)
+	caption=Label.new()
+	caption.position=Vector2(24,682);caption.size=Vector2(780,30)
+	caption.text="OROM 0.5 · саҳнаи санҷишӣ · Linux · сабти 20 кадр/с"
+	caption.add_theme_font_size_override("font_size",16)
+	caption.add_theme_color_override("font_shadow_color",Color.BLACK)
+	caption.add_theme_constant_override("shadow_offset_x",1)
+	caption.add_theme_constant_override("shadow_offset_y",2)
+	caption.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(caption)
+
+func _run() -> void:
+	if DisplayServer.get_name()=="headless": push_error("Movie needs actual native rendering");quit(2);return
+	root.size=Vector2i(1280,720)
+	game=Scene.instantiate()
+	game.inspection=true
+	root.add_child(game)
+	phone=game.products.phone
+	phone.store.setup("user://movie-qa-"+str(Time.get_ticks_usec()))
+	game.life.save_enabled=false
+	game.settings.adaptive=false
+	game.settings.diagnostics=false
+	# A reproducible morning lighting setup. MovieMaker advances fixed simulation
+	# frames, so do not use slow software-render wall time to fast-forward weather.
+	game.frame_sampling_active=false
+	game.climate.elapsed_seconds=(8.5-game.Climate.START_HOUR)*60.0
+	game.clock_seconds=8.5*60.0
+	game._update_climate(0.0)
+	game.soundscape.enabled=true
+	game.products.vehicle.audio_enabled=true
+	game.player.global_position=Vector3(2,game._shore_height(2,8)+0.03,8)
+	game.player.yaw=-0.28
+	game.player.pitch=-0.10
+	game.player.first_person=false
+	overlay()
+	stage("Соҳил — қадам ва садои муҳит",true)
+	await seconds(0.55)
+	var initial: Vector3=game.player.global_position
+	touch(Vector2(160,570),true,70)
+	drag(Vector2(160,546),Vector2(0,-24),70)
+	await seconds(1.10)
+	touch(Vector2(820,350),true,71)
+	drag(Vector2(842,346),Vector2(22,-4),71)
+	await seconds(0.55)
+	touch(Vector2(842,346),false,71)
+	touch(Vector2(160,546),false,70)
+	check("real dynamic joystick moves character",game.player.global_position.distance_to(initial)>0.35,game.player.global_position.distance_to(initial))
+	await seconds(0.50)
+	await image_capture("shore")
+	stage("Телефон — баровардан ва экрани ламсӣ")
+	await hud(&"phone")
+	await seconds(0.65)
+	await hud(&"camera")
+	await hud(&"camera")
+	await seconds(1.10)
+	if not check("real HUD enters Phone Focus",phone.is_open and phone.focus_mode): await finish();return
+	await image_capture("phone-home")
+	await screen(Vector2(410,907))
+	await seconds(0.80)
+	stage("Камера — акси воқеии ҳамин ҷаҳон")
+	if not check("physical screen Camera icon opens app",phone.ui.current_app=="camera"): await finish();return
+	await image_capture("camera")
+	await screen(Vector2(240,875))
+	await seconds(0.75)
+	if not check("shutter saved a real world photograph",phone.store.media.size()==1): await finish();return
+	await screen(Vector2(78,875))
+	await seconds(0.40)
+	await screen(Vector2(90,263))
+	stage("Галерея — акси гирифташуда нигоҳ дошта шуд")
+	await seconds(1.65)
+	check("saved photo opens in Gallery",phone.ui.current_app=="gallery" and is_instance_valid(phone.ui._media_picture))
+	await image_capture("gallery")
+	# Home gesture then the real Maps icon, not an overlay image or HUD minimap.
+	await screen(Vector2(240,976))
+	await seconds(0.30)
+	await screen(Vector2(70,407))
+	stage("Харита — мавқеи зинда, соҳил ва мошин")
+	await seconds(1.55)
+	check("Maps runs inside physical phone",phone.ui.current_app=="maps")
+	await image_capture("maps")
+	await hud(&"phone")
+	await seconds(0.70)
+	stage("Гузариши санҷишӣ ба дари мошин",true)
+	var vehicle: RigidBody3D=game.products.vehicle
+	var door_point: Vector3=vehicle.global_transform*Vector3(-1.85,0,0.12)
+	door_point.y=game._shore_height(door_point.x,door_point.z)+0.04
+	game.player.global_position=door_point
+	game.player.reset_motion()
+	game.player.first_person=true
+	await seconds(0.30)
+	await aim_at_door()
+	await seconds(0.45)
+	if not check("driver door is actual context target",game.interaction.target==vehicle.doors[0]): await finish();return
+	stage("Нигоҳ доштан — танҳо кушодани дар")
+	await hud(&"context",0.70)
+	await seconds(0.65)
+	if not check("long touch opens door without boarding",vehicle.doors[0].is_open and game.products.seat==-1): await finish();return
+	await image_capture("door")
+	await aim_at_door()
+	stage("Пахши кӯтоҳ — савор шудан ба курсӣ")
+	await hud(&"context",0.10)
+	await seconds(1.35)
+	if not check("short touch completes driver entry",game.products.seat==0 and not game.products.transition): await finish();return
+	await image_capture("seated")
+	stage("Ҳаракати мошин — газ ва инерсия")
+	var start: Vector3=vehicle.global_position
+	key(KEY_W,true)
+	await seconds(1.45)
+	await hud(&"camera")
+	stage("Камераи салон — рул, чароғ ва сигнал")
+	await hud(&"lights")
+	await hud(&"horn")
+	await seconds(1.10)
+	check("moving interior eye remains fixed in cabin",game.products.car_camera.global_position.distance_to(vehicle.camera_transform(true,0).origin)<0.035)
+	var rig:Skeleton3D=game.player.avatar.arms_skeleton
+	var wheel_contacts:Array[Vector3]=vehicle.steering_hand_targets()
+	var hand_errors:Array[float]=[]
+	var hands_ok:bool=game.player.avatar._first_person and game.player.avatar.arms.visible
+	for i in 2:
+		var joint:int=rig.find_bone("Bip01 "+["R","L"][i]+" Hand")
+		var at:Vector3=rig.global_transform*rig.get_bone_global_pose(joint).origin
+		var error:float=at.distance_to(wheel_contacts[i])
+		hand_errors.append(error)
+		hands_ok=hands_ok and error<.035 and not game.products.car_camera.is_position_behind(at)
+	check("actual first-person driver wrists reach visible wheel",hands_ok,hand_errors)
+	await image_capture("driving-cabin")
+	key(KEY_W,false)
+	check("actual drive input moves force-based car",vehicle.global_position.distance_to(start)>2.0 and vehicle.movement_speed()>1.0,{"distance_m":vehicle.global_position.distance_to(start),"speed_mps":vehicle.movement_speed()})
+	stage("Тормоз — истодан пеш аз фаромадан")
+	key(KEY_SPACE,true)
+	await seconds(1.55)
+	for i in 20:
+		if vehicle.movement_speed()<0.35: break
+		await frames(1)
+	key(KEY_SPACE,false)
+	if not check("actual brake stops vehicle for exit",vehicle.movement_speed()<1.2,vehicle.movement_speed()): await finish();return
+	await hud(&"camera")
+	await seconds(0.35)
+	await hud(&"exit_vehicle")
+	await seconds(1.40)
+	check("safe exit restores on-foot controls",game.products.seat==-1 and game.player.enabled and not game.player.collision_shape.disabled)
+	stage("OROM 0.5 — бозӣ офлайн идома дорад")
+	game.player.first_person=false
+	await seconds(1.40)
+	await image_capture("exit")
+	await finish()
+
+func finish() -> void:
+	game.controls.reset_input()
+	var report:={"passed":passed,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scope":"Staged actual Godot gameplay with captured engine mix; Linux software renderer, no physical Android or real-time FPS claim","encoded_fps":FPS,"frames":frames_written,"seconds":float(frames_written)/FPS,"lighting":"repeatable morning; simulation and input active, weather wall-clock paused for MovieMaker","audio":"Godot MovieMaker master mix; not externally spliced sounds","checks":checks,"stages":stages,"samples":samples}
+	if FileAccess.file_exists("res://assets/build_info.json"):
+		report["build_info"]=JSON.parse_string(FileAccess.get_file_as_string("res://assets/build_info.json"))
+	DirAccess.make_dir_recursive_absolute("res://build")
+	FileAccess.open("res://build/gameplay.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	game.queue_free()
+	await process_frame
+	if passed: print("OROM_PRODUCT_CAPTURE_OK: real touch, photograph, gallery, map, panels, force drive, exit and native audio")
+	quit(0 if passed else 1)

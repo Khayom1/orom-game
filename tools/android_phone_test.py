@@ -12,6 +12,7 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -37,8 +38,7 @@ def projected_point(sample: dict, target: str) -> tuple[float, float]:
 
 def verify_photo(item: dict, data: bytes) -> dict:
     filename = item.get('file', '')
-    if (not isinstance(filename, str) or Path(filename).name != filename
-            or not filename.startswith('OROM-') or not filename.endswith('.jpg')
+    if (not isinstance(filename, str) or not re.fullmatch(r'OROM-\d+-\d+\.jpg', filename)
             or item.get('type') != 'photo'):
         raise ValueError('Gallery did not register a safe, actual JPEG photograph')
     if len(data) < 1024 or not data.startswith(b'\xff\xd8'):
@@ -131,7 +131,7 @@ class AndroidPhoneTest:
 
     def photo_bytes(self, filename: str) -> bytes:
         # validate before passing any pathname into adb/run-as
-        if Path(filename).name != filename or not filename.startswith('OROM-') or not filename.endswith('.jpg'):
+        if not re.fullmatch(r'OROM-\d+-\d+\.jpg', filename):
             raise ValueError('Unsafe captured media filename')
         return self.adb('exec-out', 'run-as', self.package, 'cat',
                         'files/OROM-qa-phone/media/' + filename)
@@ -184,12 +184,16 @@ class AndroidPhoneTest:
         self.record('Pocket action leaves Phone Focus', True)
         # Preserve gallery data, kill the native process and genuinely cold-start
         # again. No file is inserted into the app by this test.
+        previous_pid = self.adb('shell', 'pidof', self.package).decode().strip()
         self.adb('shell', 'am', 'force-stop', self.package)
         self.adb('shell', 'run-as', self.package, 'rm', '-f', 'files/diagnostics.json')
         self.adb('shell', 'am', 'start', '-W', '-n', self.activity,
                  '--esa', 'command_line_params', '--,--android-test')
         restarted, first = wait_for_diagnostic(self.package, 120, startup=True)
         self.latest = restarted
+        new_pid = self.adb('shell', 'pidof', self.package).decode().strip()
+        self.record('Cold restart replaces the native Android process', bool(previous_pid) and bool(new_pid)
+                    and previous_pid != new_pid)
         (self.output / 'phone-restart-first.json').write_text(json.dumps(first, indent=2) + '\n')
         (self.output / 'phone-restarted.json').write_text(json.dumps(restarted, indent=2) + '\n')
         self.record('Native restart retains saved media count', restarted.get('phone_media_count') == before_count + 1)

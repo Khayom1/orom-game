@@ -54,9 +54,12 @@ and animation provenance remains in the existing character manifest/notices.
 grip_bases=[])` retains its existing three-argument contract and also supports a
 generic two-hand contact with explicit wrist bases. Finger targets are bounded,
 rest-relative rotations blended over the authored pose. Bone poses reset before
-each animation sample, so curls do not accumulate. The phone keeps the accepted
-right wrist orientation; its unused authored left forearm is solved down beside
-the body so it does not cross the close phone camera.
+each animation sample, so curls do not accumulate. The phone turns the right palm inward around the case and opposes the thumb
+behind the glass; its unused authored left forearm is solved down beside the body
+so it does not cross the close phone camera. A native full-player capture caught
+an initial thumb occlusion that a wrist-only test had missed. The corrected
+right wrist is at phone-local (0.034, -0.083, -0.045); the actual phone screen
+remains clear, with the forearm below and beside it.
 
 ## Evidence and limits
 
@@ -83,3 +86,11 @@ mesh. The fishing prop does not include a cast/reel mini-game or simulated fish
 catch, and the resident screen is a decorative offline prop, not a private
 messaging simulation. The larger autonomous NPC feature list remains subject to
 the living-world checkpoint and its stated limitations.
+
+`qa/phone_hand_test.gd` adds 16 real imported-rig checks for that visual regression.
+The full player, copied first-person arms and a resident are evaluated at two
+headings. Wrist contact error is below 0.2 mm in these fixtures; the foremost
+digit sample remains about 12 mm behind the phone origin, while front glass is
+at +4.3 mm. The left arm stays beside the hip, and pocketing releases the solver.
+These geometric checks complement the inspected full-player capture; they are
+not a guarantee of zero skin intersection in every animation or camera angle.

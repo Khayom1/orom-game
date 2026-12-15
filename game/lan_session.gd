@@ -17,9 +17,10 @@ signal seat_result(peer_id: int, seat: int, accepted: bool, reason: String)
 signal vehicle_control_received(peer_id: int, throttle: float, steering: float, brake: float)
 signal voice_packet_received(peer_id: int, pcm: PackedByteArray)
 
-const PROTOCOL_VERSION := 6
+const PROTOCOL_VERSION := 7
 const DEFAULT_PORT := 24565
 const MAX_PLAYERS := 4
+const TRANSPORT_CHANNELS := 5
 const MAX_TEXT := 500
 const MAX_HISTORY := 400
 const MAX_WORLD_BYTES := 48000
@@ -50,7 +51,7 @@ var chat_history: Array[Dictionary] = []
 var call_history: Array[Dictionary] = []
 var metrics := {"sent_states": 0, "received_states": 0, "received_worlds": 0,
 	"sent_voice_packets": 0, "received_voice_packets": 0, "rejected_packets": 0,
-	"world_raw_bytes": 0, "world_wire_bytes": 0, "sent_worlds": 0, "reliable_worlds": 0}
+	"world_raw_bytes": 0, "world_wire_bytes": 0, "sent_worlds": 0, "reliable_worlds": 0, "rejected_controls": 0}
 
 var _enet: ENetMultiplayerPeer
 var _contacts: Dictionary = {}
@@ -149,7 +150,7 @@ func host(display_name: String = "Меҳмон", port: int = DEFAULT_PORT) -> Er
 	leave()
 	local_name = _clean_name(display_name)
 	_enet = ENetMultiplayerPeer.new()
-	var error := _enet.create_server(port, MAX_PLAYERS - 1, 4)
+	var error := _enet.create_server(port, MAX_PLAYERS - 1, TRANSPORT_CHANNELS)
 	if error != OK:
 		_enet = null
 		_set_status("error", "Ин порт банд аст; рақами дигарро интихоб кунед.")
@@ -173,7 +174,7 @@ func join(address: String, display_name: String = "Меҳмон", port: int = DE
 	leave()
 	local_name = _clean_name(display_name)
 	_enet = ENetMultiplayerPeer.new()
-	var error := _enet.create_client(address, port, 4)
+	var error := _enet.create_client(address, port, TRANSPORT_CHANNELS)
 	if error != OK:
 		_enet = null
 		_set_status("error", "Пайвастшавӣ оғоз нашуд.")
@@ -721,7 +722,9 @@ func send_vehicle_controls(throttle: float, steering: float, brake: float) -> vo
 	else:
 		_drive.rpc_id(1, throttle, steering, brake)
 
-@rpc("any_peer", "call_remote", "unreliable_ordered", 1)
+# Homogeneous control datagrams have their own channel: large pose packets
+# must not supersede a smaller steering command in unreliable-ordered delivery.
+@rpc("any_peer", "call_remote", "unreliable_ordered", 4)
 func _drive(throttle: float, steering: float, brake: float) -> void:
 	var sender := multiplayer.get_remote_sender_id()
 	if is_host() and peers.has(sender) and _allow(sender, "drive", 25):
@@ -729,6 +732,7 @@ func _drive(throttle: float, steering: float, brake: float) -> void:
 
 func _accept_controls(id: int, throttle: float, steering: float, brake: float) -> void:
 	if int(seat_owners.get(0, 0)) != id or not is_finite(throttle) or not is_finite(steering) or not is_finite(brake):
+		metrics.rejected_controls += 1
 		return
 	vehicle_control_received.emit(id, clampf(throttle, -1, 1), clampf(steering, -1, 1), clampf(brake, 0, 1))
 
@@ -859,7 +863,8 @@ func set_microphone_enabled(enabled: bool) -> Error:
 		microphone_changed.emit(false, microphone_detail)
 		return ERR_BUSY
 	if call_state == "active":
-		_start_microphone()
+		if not _start_microphone():
+			return ERR_CANT_OPEN
 	return OK
 
 func _permission_result(permission: String, granted: bool) -> void:
@@ -872,11 +877,13 @@ func _permission_result(permission: String, granted: bool) -> void:
 		microphone_detail = "Микрофон иҷозат надорад; шунидан ҳанӯз имконпазир аст"
 		microphone_changed.emit(false, microphone_detail)
 
-func _start_microphone() -> void:
-	if microphone_enabled or not voice_available or call_state != "active":
-		return
+func _start_microphone() -> bool:
+	if microphone_enabled:
+		return true
+	if not voice_available or call_state != "active":
+		return false
 	if OS.get_name() == "Android" and not OS.get_granted_permissions().has(MIC_PERMISSION):
-		return
+		return false
 	# Set before first AudioStreamMicrophone.start; no microphone exists at cold start.
 	ProjectSettings.set_setting("audio/driver/enable_input", true)
 	_voice_bus = AudioServer.get_bus_index("OROMLANMicrophone")
@@ -893,13 +900,29 @@ func _start_microphone() -> void:
 	_mic_player.stream = AudioStreamMicrophone.new()
 	add_child(_mic_player)
 	_mic_player.play()
+	# Godot starts AudioStreamPlaybackMicrophone synchronously; its own active
+	# state is true only when the native driver's input_start actually succeeded.
+	# A granted permission alone must never appear as an active microphone.
+	var playback := _mic_player.get_stream_playback()
+	if playback == null or not playback.is_playing():
+		_stop_microphone()
+		_microphone_requested = false
+		microphone_detail = "Микрофон оғоз нашуд; дастгоҳи сабти овозро санҷед"
+		microphone_changed.emit(false, microphone_detail)
+		return false
 	microphone_enabled = true
 	microphone_detail = "Микрофон фаъол · танҳо ин занги LAN"
 	microphone_changed.emit(true, microphone_detail)
+	return true
 
 func _stop_microphone() -> void:
 	if is_instance_valid(_mic_player):
+		# Close native capture immediately, before AudioServer's short playback
+		# fade/retirement. Backgrounding and hangup must not keep input running.
+		if _mic_player.has_stream_playback():
+			_mic_player.get_stream_playback().stop()
 		_mic_player.stop()
+		_mic_player.stream = null
 		_mic_player.queue_free()
 	_mic_player = null
 	if _voice_bus >= 0 and _voice_bus < AudioServer.bus_count:

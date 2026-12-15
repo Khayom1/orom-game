@@ -68,6 +68,24 @@ func _run() -> void:
 	var start: Vector3=vehicle.global_position
 	key(KEY_W,true);await frames(100);key(KEY_W,false)
 	check("actual keyboard accelerates physical integrated car",vehicle.global_position.distance_to(start)>1.1 and vehicle.linear_velocity.length()>0.9,{"distance":vehicle.global_position.distance_to(start),"speed":vehicle.linear_velocity.length()})
+	product.handle_action(&"camera");await frames(25);await process_frame
+	var eye_error:float=product.car_camera.global_position.distance_to(vehicle.camera_transform(true,0).origin)
+	check("moving cabin eye stays ahead of seat instead of chase-lagging",product.interior and vehicle.movement_speed()>0.9 and eye_error<0.035,{"eye_error_m":eye_error,"speed_mps":vehicle.movement_speed(),"local_eye":vehicle.to_local(product.car_camera.global_position)})
+	var local_look:Vector3=vehicle.global_basis.inverse()*(-product.car_camera.global_basis.z)
+	check("default cabin framing includes instruments while looking down road",is_equal_approx(product.car_camera.fov,78.0) and local_look.y<-.15 and local_look.y>-.21 and local_look.z<-.95,{"fov":product.car_camera.fov,"local_forward":local_look})
+	var avatar=game.player.avatar
+	var contacts:Array[Vector3]=vehicle.steering_hand_targets()
+	for i in 2:
+		var side:String=["R","L"][i]
+		var wrist_bone:int=avatar.skeleton.find_bone("Bip01 "+side+" Hand")
+		var wrist:Vector3=avatar.skeleton.global_transform*avatar.skeleton.get_bone_global_pose(wrist_bone).origin
+		var fp_bone:int=avatar.arms_skeleton.find_bone("Bip01 "+side+" Hand")
+		var fp:Vector3=avatar.arms_skeleton.global_transform*avatar.arms_skeleton.get_bone_global_pose(fp_bone).origin
+		check("moving driver "+side+" full and first-person wrists reach wheel",wrist.distance_to(contacts[i])<0.035 and fp.distance_to(contacts[i])<0.035 and avatar._first_person and avatar.arms.visible and not product.car_camera.is_position_behind(fp),{"full_error_m":wrist.distance_to(contacts[i]),"fp_error_m":fp.distance_to(contacts[i]),"camera_local":product.car_camera.to_local(fp)})
+	var pelvis_bone:int=avatar.skeleton.find_bone("Bip01 Pelvis")
+	var pelvis:Vector3=vehicle.to_local(avatar.skeleton.global_transform*avatar.skeleton.get_bone_global_pose(pelvis_bone).origin)
+	check("authored seated pelvis rests on actual driver cushion",absf(pelvis.z+.07)<.05 and absf(pelvis.y-.278)<.06,{"pelvis_local":pelvis,"cushion_top_local":Vector3(-.49,.278,-.07)})
+	product.handle_action(&"camera");await frames(3)
 	product.handle_action(&"exit_vehicle");await frames(4)
 	check("moving vehicle rejects exit",product.seat==0 and not product.transition)
 	key(KEY_SPACE,true);await frames(120);key(KEY_SPACE,false)
@@ -77,6 +95,29 @@ func _run() -> void:
 	product.handle_action(&"exit_vehicle");await frames(95)
 	check("safe exit restores on-foot physics and HUD",product.seat==-1 and not game.player.collision_shape.disabled and not game.controls.vehicle_mode and game.player.enabled)
 	check("offline exit clears vehicle occupancy",vehicle.occupants.is_empty())
+	check("vehicle exit restores ordinary visual origin",game.player.avatar.position.length()<.001)
+	# A host-side witness must use the same compensation while preserving its
+	# authoritative actor root, including delayed pose packets during seat entry.
+	var witness_state:={"position":vehicle.seat_transform(0).origin,"velocity":Vector3.ZERO,"yaw":vehicle.global_rotation.y,"pose":"drive"}
+	product._peer_state(77,witness_state)
+	var witness:Node3D=product.remote_guests[77]
+	var witness_visual:Node3D=product.remote_targets[77]
+	vehicle.assign_network_occupant(witness,0)
+	await frames(130)
+	var witness_ok:=true
+	var witness_errors:Array[float]=[]
+	for i in 2:
+		var id:int=witness_visual.skeleton.find_bone("Bip01 "+["R","L"][i]+" Hand")
+		var at_hand:Vector3=witness_visual.skeleton.global_transform*witness_visual.skeleton.get_bone_global_pose(id).origin
+		var error:float=at_hand.distance_to(vehicle.steering_hand_targets()[i])
+		witness_errors.append(error);witness_ok=witness_ok and error<.035
+	check("remote occupied driver receives actual wheel contact pose",witness_ok,witness_errors)
+	check("remote seat compensation preserves actor anchor",witness.global_position.distance_to(vehicle.seat_transform(0).origin)<.04)
+	vehicle.assign_network_occupant(null,0)
+	product.remote_states[77]={"position":witness.global_position,"velocity":Vector3.ZERO,"yaw":witness_state.yaw,"pose":"sit"}
+	await frames(30)
+	check("remote nonvehicle seated pose resets vehicle-only offset",witness_visual.position.length()<.001 and witness_visual._drive_weight<.01)
+	product._peer_left(77)
 	await stand_at_door(1)
 	var hosted: int=product.lan.host("Меҳмони санҷишӣ",27361)
 	await frames(10)

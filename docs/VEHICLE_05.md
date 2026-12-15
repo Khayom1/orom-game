@@ -56,6 +56,14 @@ starts the engine; a passenger does not acquire driving controls. `set_drive_inp
 collision-aware follow view. `steering_hand_targets()` returns right then left
 world targets following the actual steering-wheel angle.
 
+The integrated interior view is attached directly to the current cabin eye.
+Only the external chase view uses world-space position smoothing. An actual
+moving capture exposed an earlier 0.525 m rearward camera lag: the eye passed
+behind the headrest and the seat filled the screen. A mesh-ray diagnosis found
+opaque upholstery 0.110 m ahead of that wrong eye. The corrected integrated
+check measured 0.0 m eye error at 4.78 m/s; `qa/product_test.gd` now covers this
+moving case, in addition to the static cabin render.
+
 `safe_exit_position(actor,seat)` returns a ground-supported, non-overlapping feet
 position, or a non-finite Vector3 if none exists or the car is moving. Root must
 validate this result, animate egress, call `leave()` and restore the actor body.
@@ -119,3 +127,23 @@ of a Toyota transmission. The brake/differential/suspension model has no wear or
 damage subsystem. Tyre contact uses rays; collisions against tall obstacles use
 chassis geometry. Long high-speed handling, full A35 thermals/FPS and two physical
 Android devices have not been certified by the standalone test.
+
+### Cabin framing review
+
+Four full-world rendered views compared the old 69° level-eye framing with modest
+downward pitch and wider lenses. The selected interior default uses 78° and a
+0.18 rad downward pitch; it shows both analog dials and more of the console while
+keeping the road clear. The eye remains fixed in the cabin and exterior cameras
+retain 69°. The initial view also exposed an unreachable seated rig: the imported
+sit clip placed shoulders about 0.50 m too far behind the cushion, so both wrists
+missed the wheel by about 0.41 m despite an active solver.
+
+`SEAT_ANIMATION_OFFSET` now compensates only the occupied-vehicle visual. Actor,
+collision, seat, eye and exit anchors remain unchanged. ProductWorld applies the
+same offset and driver pose to occupied remote witnesses, follows the cabin with
+their visual, and resets it for all nonvehicle poses and exits. The integrated
+actual moving-player check places the pelvis within 1 cm of the cushion centre
+and both wrists within 0.1 mm of their targets; a different remote model also
+reaches its wheel targets within 0.3 mm. Full and first-person poses agree. The
+native cabin image now shows both hands, the wheel, dials and road. Finger curl is
+procedural and does not constitute professional captured driving/entry animation.

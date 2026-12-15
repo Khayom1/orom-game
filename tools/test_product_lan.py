@@ -51,7 +51,7 @@ def main() -> int:
                 result_path = output / f'{role}.json'
                 result = json.loads(result_path.read_text()) if result_path.exists() else {'role': role, 'passed': False, 'checks': []}
                 result['exit_code'] = process.returncode
-                result['error_log'] = any(value in text for value in ('SCRIPT ERROR', 'Parse Error', 'ERROR:'))
+                result['error_log'] = any(value in text for value in ('SCRIPT ERROR', 'Parse Error', 'ERROR:', 'above the MTU'))
                 passed &= result['passed'] and process.returncode == 0 and not result['error_log']
                 reports.append(result)
                 print(json.dumps({'role': role, 'passed': result['passed'], 'exit_code': process.returncode,

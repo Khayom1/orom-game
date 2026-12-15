@@ -10,7 +10,7 @@ The first checkpoint `9422efc9c50b941eb7e9aedecfc2406431750038` restored feature
 
 - Original detailed but stylized full-size SUV, physical raycast suspension, four seat/door interactions, hold-vs-tap ownership, hinged collision, hood/cargo, driver/passenger HUD, cabin/external cameras, headlights, wipers, engine/rolling/horn audio. It is an unbranded approximation, not an exact licensed Toyota Land Cruiser model.
 - Physical blue handset with real texture-backed screen and input projection, phone camera mode, original multipage UI, real JPEG world camera and bounded silent AVI video, persistent gallery, live world map/weather, opt-in original music, contacts/chat/calls and local utility apps.
-- ENet LAN session for up to4 peers: authoritative seats and driver commands, synchronized car/NPC/time/weather/doors, bounded state updates, local reconnect, direct messages and opt-in location sharing, call signaling and actual PCM relay/capture/playback implementation.
+- ENet LAN session for up to4 peers: authoritative seats and driver commands, synchronized car/NPC/time/weather/doors, shared finite stones and birds, bounded state updates, local reconnect, direct messages and opt-in location sharing, call signaling and actual PCM relay/capture/playback implementation.
 - Strict lower-left quarter dynamic joystick, multitouch ownership, deferred contextual press/release, cancellation handling and mode-aware controls. No HUD map, store or run button.
 - Close-range foot IK, two-hand steering reach, phone wrist/arm alignment, simple procedural swimming and jump poses, audio-energy jaw motion, music opt-in and background speech pause.
 - Original layered ridge atlas shared by sky and distant water reflection. It replaces photographic tree ghosts, without adding distant mesh draw calls. Day/weather integration remains shared.
@@ -21,19 +21,24 @@ These are direct Godot4.5.1 results from the current source before the next GitH
 
 | Test | Result / actual scope |
 | --- | --- |
-| Existing Python suite plus new asset/permission/provenance cases |61 pass at this checkpoint; final CI is authoritative for later additions |
+| Existing Python suite plus new asset/permission/provenance cases |65 pass locally at the Android phone-harness checkpoint; final CI is authoritative |
 | Imported human runtime |112 checks; skin, rig, animation and real Godot APIs |
 | Movement |23 checks from real viewport input through CharacterBody physics |
 | Context controls |20 checks, including hold/release, cancellation, concurrent pedals/steering, phone focus and passenger restrictions |
-| Integrated main scene |27 checks; phone/camera/menu transitions, physical driving/braking, safe exit, host seat ACK, pause/resume; clean engine log after wrist-basis normalization fix |
-| Phone module |48 checks, including projected touchscreen app activation and actual file encode/reload/delete |
+| Integrated main scene |36 checks; phone/camera/menu transitions, physical driving/braking, safe exit, host seat ACK, pause/resume; clean engine log after wrist-basis normalization fix |
+| Phone module |49 checks, including projected touchscreen app activation, actual file encode/reload/delete and native playback retirement |
 | Phone rendered scene |Actual JPEG world capture, multi-frame AVI and gallery playback; screenshots visually reviewed and hand occlusion corrected in progress |
-| Vehicle |Independent rigid physics/suspension/collision tests; final count and values in vehicle report |
-| LAN service |43 unit checks and66 assertions across3 real ENet processes at the initial transport checkpoint |
+| Vehicle |41 real rigid physics/suspension/collision checks, plus5 native mixer capture checks |
+| LAN service |49 unit checks and73 assertions across3 real ENet processes on protocol7; actual held driver input uses its own channel and the host records rejection of a forged passenger command. |
+| Complete-world LAN |51 assertions across2 real main-scene processes, including physical driving, passenger exit, phone contacts, clock/weather and NPC state |
+| Shared stones/birds |86 assertions across2 real main scenes; exclusive claims, actual animation contact, host gravity/water, replicated splash, bird flight, line-of-sight denial, invalid tokens and disconnect recovery |
+| Resident props |18 assertions for actual held props, hand targeting, fishing-space retraction and culling |
+| Actual handset grip |16 assertions using full player/resident skeletons at two headings; companion render inspected for the observed thumb-through-glass defect |
 | Full scene smoke |Real input displacement, authored character, finite stone, ripple, NPC and birds pass |
 | Sky/weather |8 actual rendered conditions inspected; new ridge artifacts corrected |
+| Native gameplay movie |14 actual input/camera/media/vehicle/exit transitions;25.35seconds,507frames at20FPS encoding cadence, original engine mix retained |
 
-Files in `build/` are transient local evidence until packed by CI. Tests do not infer hardware performance from headless physics. Full-world LAN integration, final ARM64 archive checks and final emulator execution must be attached to the exact shipped source commit.
+Files in `build/` are transient local evidence until packed by CI. Tests do not infer hardware performance from headless physics. The successful complete-world and shared-object ENet results are local Linux evidence. Final ARM64 archive checks and final emulator execution must be attached to the exact shipped source commit. [Validation scope and reproduction](VALIDATION_05.md) explain each boundary.
 
 ## Deliberate limitations and follow-up
 
@@ -42,7 +47,7 @@ Files in `build/` are transient local evidence until packed by CI. Tests do not 
 - Vehicle art is visibly simplified; mirrors are reflective materials rather than live rear views. Entry/exit and hand poses need further close-up polish.
 - Phone Portrait changes camera optics, not semantic portrait blur. Current video is bounded, silent MJPEG inside private app storage, not a hardware Android video recorder.
 - Existing speech remains121 clips from one synthetic MMS voice under CC BY-NC4.0; it must be replaced before commercial distribution. No six natural human voices are claimed.
-- A full explorable mountainous world, professionally authored swimming/boarding/sleep animation, NPC driving, rich natural voice diversity and fully networked loose-object simulation are not claimed complete at this checkpoint.
+- A full explorable mountainous world, professionally authored swimming/boarding/sleep animation, NPC driving, rich natural voice diversity and host migration are not claimed complete. Shared finite stones now have tested host ownership/physics; loose-object prediction, persistent world saves and photo/video transfer are not implemented.
 - No main merge or production signing key was performed. Draft PR remains the review surface.
 
 ## Reproduction and handoff
@@ -54,3 +59,71 @@ Use Godot4.5.1 and the checked-in workflow. Keep exact source/asset hashes. Do n
 Checkpoint ab4b889's Android run49457953753 failed at a real Vorbis shutdown resource error after49 phone assertions, before APK export. Three clean repetitions verified the subsequent playback-retirement fix. This failure is preserved, not relabeled successful.
 
 The next checkpoint adds51 production-world LAN integration assertions and fixes remote-avatar collision impulses, grows vehicle checks to41, LAN unit49/three-process72, and adds18 resident prop checks. Full Android phone interaction/persistence is now a required platform step. A shared-objects module is being developed separately; only a later explicitly tested checkpoint may claim replicated stones/birds.
+
+
+## Shared-object and visual refinement checkpoint
+
+The two-scene shared-object gate now passes86 assertions (48host/38client) with
+clean native exits. The same finite16stones exist on each peer; reservations are
+exclusive and expire if the real animation contact never occurs. Only the host
+integrates free-stone physics. Client throws are validated and capped; water
+crossings, splashes, wet state and seven birds' decisions are replicated. A real
+obstacle denies line-of-sight pickup, invalid tokens/IDs cannot steal or release
+objects, and disconnect restores finite offline physics. See
+[shared-object details](SHARED_OBJECTS_05.md).
+
+The complete world now compresses from10,760bytes to2,409bytes in the observed
+fixture, including the stones/birds. It correctly uses bounded reliable
+fragmentation rather than claiming to fit a1,100-byte datagram. World dictionary
+construction itself is limited to10Hz; it no longer builds all entity rows for
+every physics tick. Protocol7 rejects older clients without object ownership.
+
+Actual full-player rendering exposed a thumb crossing the handset glass that
+wrist-only rig tests missed. The final grip faces inward, rests beside the case
+and applies bounded thumb opposition behind the glass. A rendered image confirms
+unobstructed UI; sixteen full-skeleton checks cover both headings and resident
+use. This is still procedural animation and is not represented as professional
+motion capture.
+
+The staged gameplay capture script exercises real touch input, camera shutter,
+gallery, map, door hold/tap, car driving/braking and exit. It records Godot's own
+mixed audio. Its20FPS recording cadence is an output setting, never a phone FPS
+claim. The encoded clip and actual platform results are delivered only after the
+corresponding workflow succeeds; the current source document does not invent a
+future run result or artifact hash.
+
+
+## First complete Android 0.5 checkpoint
+
+Commit `f47931fdfd0d3d0985610c389152b54395a0aa08` completed
+[Actions49459030686](https://github.com/Khayom1/orom-game/actions/runs/49459030686)
+with every required step successful. It produced a signed native ARM64 APK,
+164655898bytes, SHA256
+`418e28ff27e825f9df148d85b05015222ed0836f83464b1ac7d5f7eed6eca6bb`.
+The APK has only INTERNET and RECORD_AUDIO permissions. Its development signing
+certificate SHA256 is
+`f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162`.
+A downloaded copy independently passed the local ABI/source/license inspector.
+
+The separately exported Androidx86_64 APK passed actual offline startup,
+three-pointer movement/look/jump, lifecycle recovery, projected physical-phone
+input, Maps/Camera/Gallery, capture of a new nonuniform JPEG, and retention of the
+identical JPEG bytes after native app restart. These are real Android platform
+results, not ARM64-device installation claims. This checkpoint predates the
+subsequent shared-object/phone-grip/cabin refinements and must not be relabelled
+as their final APK. The final delivery is regenerated from the next tested head.
+
+
+## Final cabin contact correction
+
+The actual moving view also exposed the authored chair animation's root offset:
+its pelvis sat about0.50m behind the car cushion, leaving wrists about0.41m short
+of the wheel. A vehicle-only visual transform now aligns the pelvis with the
+actual seat; physical actor origins, collision, entry/exit and cabin-eye anchors
+stay unchanged. The same visual correction and steering pose apply to remote
+occupants. On-foot and ordinary lodging/rock sitting clear the visual offset.
+The integrated scene passes36 checks, including actual full/first-person wrist
+contacts, remote occupant contacts, pelvis/cushion alignment and exit reset.
+The cabin's78-degree lens and slight downward neutral view expose the real
+instruments while retaining the road. These are bounded procedural corrections,
+not a professional authored boarding animation claim.

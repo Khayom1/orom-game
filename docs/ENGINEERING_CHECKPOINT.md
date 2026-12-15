@@ -117,3 +117,49 @@ Two complete production main scenes now pass51 shared-world tests over real ENet
 Six residents now hold actual phone/fishing props with hand targets, visible fishing line/float, swimmer-space retraction and culling. The resident activity module passes18 runtime checks without an extra viewport. Phone focus/hand pose was visually refined; optional original music remains off at cold start. Main no longer loads obsolete panorama4K/8K textures that the new ridge renderer never samples.
 
 The Android harness now projects the real3D phone screen to read-only diagnostics, then uses Android MotionEvents to open apps, capture a real JPEG, view it and verify persistence after native app restart. This is implemented and locally source-validated; actual Android execution remains pending the new workflow. Shared loose-object/bird replication is the next isolated change and is not included in this checkpoint.
+
+
+## OROM 0.5 shared-object and visual QA checkpoint — 2026-12-15
+
+Continues f47931fdfd0d3d0985610c389152b54395a0aa08. SharedObjects now passes86 real
+two-world ENet assertions. Stones remain finite and host-authoritative, pickups
+require exclusive claims plus actual handcontact, and release/disconnect/timeout
+return the same body to physics. Seven birds and water impacts follow the host.
+The new10760-byte snapshot compresses to2409bytes and uses reliable fragmentation
+under the48KB limit. Protocol7 rejects older peers; snapshot construction is10Hz.
+The small continuous driver-command stream has its own ENet channel;73 real
+three-process service checks and49 unit checks pass on the new protocol.
+
+Actual rendering revealed a thumb-through-screen defect. Full-player grip is
+corrected with inward palm and thumb opposition, and16 actual-skeleton assertions
+now cover this failure. Resident props retain18 passing checks. The native
+MovieMaker sequence and its encoder preserve actual engine frames and audio;
+20FPS denotes encoding cadence, not A35 performance. See VALIDATION_05.md for
+provenance, reproduction and the separation of Linux, Androidx86_64 and ARM64.
+
+The final platform outcome belongs to the exact-head Actions run and its
+SOURCE_COMMIT/signature/ABI/hash artifacts. Do not infer that outcome from earlier
+local test counts or0.2APK evidence. Remaining hardware acceptance, natural
+voice replacement, production signing and art/animation refinement stay explicit.
+
+
+### Verified Android milestone
+
+f47931f / Actions49459030686 is fully green: all asset/gameplay/render gates,
+ARM64 export/signature/source/ABI/licenses/permissions, x86_64 native Android
+input/lifecycle, and actual phone photo/gallery persistence passed. The first
+verified0.5ARM64 APK is164655898bytes with SHA256
+418e28ff27e825f9df148d85b05015222ed0836f83464b1ac7d5f7eed6eca6bb.
+This is preserved as a real checkpoint, not relabelled with later source.
+The moving-cabin follow-up fixes52.5cm of camera lag, adds a28th integration
+assertion, and the staged native movie passes13 transitions with original mix.
+Finalcode/evidence must be rebuilt together after those changes.
+
+
+### Actual occupant alignment follow-up
+
+Native rendering and bone-space measurements exposed a0.50m authored seated-root
+offset and~0.41m missing wheel reach. Vehicle-only visual compensation now aligns
+the pelvis/cushion and full/FP wrists for local and remote occupants, and resets
+outside the vehicle. Actual integrated checks grow to36; original41vehicle
+physics checks remain passing. Camera eye/collision/seat anchors are preserved.

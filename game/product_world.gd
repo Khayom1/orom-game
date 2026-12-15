@@ -5,6 +5,7 @@ const Vehicle = preload("res://game/vehicle.gd")
 const Lan = preload("res://game/lan_session.gd")
 const Visual = preload("res://game/character_visual.gd")
 const ResidentActivity = preload("res://game/resident_activity.gd")
+const SharedObjects = preload("res://game/shared_objects.gd")
 var game
 var vehicle: RigidBody3D
 var phone: Node3D
@@ -20,6 +21,7 @@ var remote_targets := {}
 var world_target := {}
 var active_speaker: Node3D
 var _last_remote_control := 0
+var _last_world_publish := -1000
 var _last_state := "offline"
 var _saved_player_camera := false
 var _boarding_start := Vector3.ZERO
@@ -31,6 +33,7 @@ var _ready_complete := false
 var _awaiting_exit := false
 var _rpc_times := {}
 var resident_activities: Array[Node3D]=[]
+var objects: Node
 
 func setup(owner_game: Node3D) -> void:
 	game = owner_game
@@ -79,10 +82,15 @@ func setup(owner_game: Node3D) -> void:
 		resident.add_child(activity)
 		activity.setup(resident,game.player)
 		resident_activities.append(activity)
+	objects=SharedObjects.new()
+	objects.name="SharedObjects"
+	add_child(objects)
+	objects.setup(game,self)
 	_ready_complete = true
 
 func handle_action(action: StringName) -> bool:
 	if not _ready_complete: return false
+	if objects!=null and objects.handle_action(action): return true
 	match action:
 		&"phone":
 			if transition: return true
@@ -214,6 +222,8 @@ func _physics_process(delta: float) -> void:
 	_update_input()
 	if _paused: return
 	var player = game.player
+	# Seat retargeting belongs to the visual, never the actor/collision anchor.
+	player.avatar.position=Vector3.ZERO
 	var focus: bool = phone!=null and phone.focus_mode
 	if seat>=0:
 		if transition and not _awaiting_exit:
@@ -228,6 +238,11 @@ func _physics_process(delta: float) -> void:
 			player.global_position=vehicle.seat_transform(seat).origin
 		if seat>=0:
 			player.yaw=vehicle.global_rotation.y
+			var seat_blend:=1.0
+			if transition:
+				seat_blend=smoothstep(0.25,1.10,_boarding_clock)
+				if _exiting: seat_blend=1.0-seat_blend
+			player.avatar.global_position=player.global_position+vehicle.global_basis*Vehicle.SEAT_ANIMATION_OFFSET*seat_blend
 			var grips: Array[Vector3] = vehicle.steering_hand_targets()
 			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 else 0.0)
 			player.avatar.set_swimming(false)
@@ -258,14 +273,20 @@ func _update_car_camera(delta: float, focus: bool) -> void:
 	car_look.x=clampf(car_look.x-look.x*0.0022,-1.35,1.35)
 	car_look.y=clampf(car_look.y-look.y*0.0022,-0.65,0.45)
 	var desired: Transform3D = vehicle.camera_transform(interior,seat)
+	# A modest downward default and wider cabin lens keep both analog dials
+	# in frame without moving the fixed eye or sacrificing the road view.
+	car_camera.fov=78.0 if interior else 69.0
 	if interior:
-		desired.basis=desired.basis*Basis(Vector3.UP,car_look.x)*Basis(Vector3.RIGHT,car_look.y)
+		desired.basis=desired.basis*Basis(Vector3.UP,car_look.x)*Basis(Vector3.RIGHT,car_look.y-0.18)
 	elif car_look.length()>0.01:
 		var target := vehicle.global_position+Vector3.UP*0.7
 		var offset := desired.origin-target
 		desired.origin=target+offset.rotated(Vector3.UP,car_look.x)
 		desired.basis=Basis.looking_at(target-desired.origin,Vector3.UP)
-	car_camera.global_transform=car_camera.global_transform.interpolate_with(desired,1.0-exp(-delta*12.0))
+	# An interior eye is fixed in cabin coordinates. World-space chase smoothing
+	# lagged ~0.5 m at driving speed, moving the eye behind the seat/headrest.
+	# Exterior cameras retain their deliberate chase lag; look input is separate.
+	car_camera.global_transform=desired if interior else car_camera.global_transform.interpolate_with(desired,1.0-exp(-delta*12.0))
 	car_camera.make_current()
 
 func _finish_exit() -> void:
@@ -292,6 +313,7 @@ func _complete_exit() -> void:
 	game.player.global_position=_exit_point
 	game.player.collision_shape.set_deferred("disabled",false)
 	game.player.avatar.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)
+	game.player.avatar.position=Vector3.ZERO
 	game.player.sitting=false
 	game.player.first_person=_saved_player_camera
 	game.player.reset_motion()
@@ -318,6 +340,11 @@ func _sync_world() -> void:
 	if not lan.is_connected_session(): return
 	_publish_player()
 	if not lan.is_host(): return
+	# Collect the sizeable rigid-body/bird snapshot only when it can be sent.
+	# LAN retains its own limit for callers outside this integration module.
+	var now:=Time.get_ticks_msec()
+	if now-_last_world_publish<Lan.STATE_INTERVAL_MS: return
+	_last_world_publish=now
 	var positions: Array[Vector3]=[]
 	for i in 4: positions.append(vehicle.get_seat_position(i))
 	lan.configure_vehicle_access(positions,vehicle.linear_velocity.length())
@@ -326,13 +353,14 @@ func _sync_world() -> void:
 		residents.append({"position":human.global_position,"velocity":human.velocity,"yaw":human.facing,"state":human.state,"seated":human.seated,"swimming":human.swimming})
 	var doors: Array=[]
 	for door in game.lodges.doors: doors.append(door.is_open)
-	lan.publish_world_state({"clock":game.climate.elapsed_seconds,"vehicle":vehicle.get_network_state(),"residents":residents,"doors":doors})
+	lan.publish_world_state({"clock":game.climate.elapsed_seconds,"vehicle":vehicle.get_network_state(),"residents":residents,"doors":doors,"objects":objects.capture_state() if objects!=null else {}})
 
 func _world_state(snapshot: Dictionary) -> void:
 	if not _client(): return
 	var value: float=float(snapshot.get("clock",game.climate.elapsed_seconds))
 	if is_finite(value) and value>=0: game.climate.elapsed_seconds=value
 	if snapshot.get("vehicle") is Dictionary: vehicle.apply_network_state(snapshot.vehicle)
+	if objects!=null and snapshot.get("objects") is Dictionary: objects.receive_state(snapshot.objects)
 	world_target=snapshot
 
 func _peer_state(id: int, state: Dictionary) -> void:
@@ -378,12 +406,23 @@ func _update_remote(delta: float) -> void:
 		var remote_seat: int=vehicle.seat_of(actor)
 		var target: Vector3=vehicle.seat_transform(remote_seat).origin if remote_seat>=0 else state.position
 		actor.global_position=actor.global_position.lerp(target,1.0-exp(-delta*13.0))
+		var seated:bool=remote_seat>=0 or state.pose in ["sit","drive"]
+		var facing:float=vehicle.global_rotation.y if remote_seat>=0 else state.yaw
 		actor.state="phone" if state.pose=="phone" else "walk"
 		actor.velocity=state.velocity
-		actor.facing=state.yaw
-		actor.seated=state.pose in ["sit","drive"]
-		visual.set_swimming(state.pose=="swim")
-		visual.update_motion(delta,state.velocity,state.pose in ["sit","drive"],state.pose=="swim",state.pose!="jump",state.yaw,false)
+		actor.facing=facing
+		actor.seated=seated
+		visual.position=Vector3.ZERO
+		if remote_seat>=0:
+			# Rigid visual attachment avoids network interpolation dragging seated
+			# shoulders behind their cabin. The excluded proxy collider still lerps.
+			visual.global_position=target+vehicle.global_basis*Vehicle.SEAT_ANIMATION_OFFSET
+			var grips:Array[Vector3]=vehicle.steering_hand_targets()
+			visual.set_driving_pose(grips[0],grips[1],1.0 if remote_seat==0 else 0.0)
+		else:
+			visual.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)
+		visual.set_swimming(state.pose=="swim" and remote_seat<0)
+		visual.update_motion(delta,Vector3.ZERO if remote_seat>=0 else state.velocity,seated,state.pose=="swim" and remote_seat<0,state.pose!="jump",facing,false)
 	if _client():
 		var residents: Array=world_target.get("residents",[])
 		for i in mini(residents.size(),game.life.humans.size()):
@@ -442,9 +481,11 @@ func _session_changed(state: String, message: String) -> void:
 	_last_state=state
 	var replica:=state=="connected"
 	if state!=previous:
+		_last_world_publish=-1000
 		vehicle.set_network_authority(not replica)
 		for human in game.life.humans: human.set_physics_process(not replica)
 		game.life.set_process(not replica)
+		if objects!=null: objects.role_changed(replica)
 	if state in ["offline","failed","disconnected"]:
 		for id in remote_guests.keys(): _peer_left(id)
 		world_target={}

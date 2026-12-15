@@ -38,7 +38,10 @@ EndSection
 '''
 
 def main():
-    engine=os.environ.get('OROM_GODOT','/opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64')
+    engine=os.environ.get('OROM_GODOT','godot')
+    version=subprocess.check_output([engine,'--version'],text=True,timeout=15).strip()
+    if not version.startswith('4.5.1.stable.'):
+        raise RuntimeError('OROM render evidence requires Godot 4.5.1; set OROM_GODOT to that executable. Found: '+version)
     display=200+secrets.randbelow(1800)
     with tempfile.TemporaryDirectory(prefix='orom-render-') as directory:
         directory=Path(directory)

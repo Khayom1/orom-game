@@ -106,7 +106,7 @@ func host_run() -> void:
 			client = int(id)
 	check(await wait_for(func(): return product.remote_guests.has(client)), "Host creates actual skinned remote guest")
 	check(car.network_authority and not car.freeze, "Host remains sole physical vehicle authority")
-	check(lan.metrics.world_wire_bytes < lan.WORLD_DATAGRAM_BYTES, "Full production snapshot fits one compressed datagram", lan.metrics)
+	check(lan.metrics.world_wire_bytes > 0 and lan.metrics.world_wire_bytes <= lan.MAX_WORLD_BYTES+256 and (lan.metrics.world_wire_bytes <= lan.WORLD_DATAGRAM_BYTES or lan.metrics.reliable_worlds > 0), "Full production snapshot stays within validated transport budget", lan.metrics)
 	game.climate.elapsed_seconds = 245.0
 	game._update_climate(0.0)
 	say(client, "QA_WORLD")

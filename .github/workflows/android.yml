@@ -15,7 +15,7 @@ jobs:
     # Forks and other pull requests retain the normal pull_request gate.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'feature/orom-sarband'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     env:
       GODOT_VERSION: '4.5.1'
       GODOT_RELEASE: '4.5.1-stable'
@@ -149,9 +149,11 @@ jobs:
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
           run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log 150
+          run_gate res://qa/resident_activity_test.gd OROM_RESIDENT_ACTIVITY_OK build/resident-activity.log
           run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
+          run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
           run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
           run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
           run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
@@ -160,6 +162,8 @@ jobs:
           grep -F OROM_LAN_MULTIPROCESS_OK build/lan-multiprocess.log
           timeout 120 python tools/test_product_lan.py --godot godot 2>&1 | tee build/product-lan.log
           grep -F OROM_PRODUCT_LAN_OK build/product-lan.log
+          timeout 120 python tools/test_shared_objects.py --godot godot 2>&1 | tee build/shared-objects.log
+          grep -F OROM_SHARED_OBJECTS_OK build/shared-objects.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi
@@ -285,6 +289,7 @@ jobs:
             build/*.mp4
             build/lan
             build/product-lan
+            build/shared-objects
             build/vehicle-audio-*.wav
           if-no-files-found: warn
           retention-days: 7
@@ -349,7 +354,7 @@ jobs:
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
           "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
           jar cf build/orom-input.jar -C build/touch-dex classes.dex
-      - name: Android offline cold start, multi-touch and lifecycle
+      - name: Android offline controls, phone and explicit LAN call
         timeout-minutes: 14
         run: |
           sudo chown "$USER" /dev/kvm
@@ -363,5 +368,68 @@ jobs:
             build/guest
             build/export-emulator.log
             build/emulator-apk.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Native product movie and final render profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The signed APK and native Android evidence are already preserved.
+          # Additional software-rendered movie work must not delay that checkpoint.
+          git diff --quiet -- project.godot export_presets.cfg
+          icd=$(find /usr/share/vulkan/icd.d -name '*lvp*json' | head -n1)
+          test -n "$icd"
+          export VK_ICD_FILENAMES="$icd"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          orom_source_commit=$(git rev-parse HEAD)
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 20 --write-movie "$PWD/build/gameplay.avi" --script res://qa/product_capture.gd 2>&1 | tee build/product-movie.log
+          grep -F OROM_PRODUCT_CAPTURE_OK build/product-movie.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-movie.log; then exit 1; fi
+          python tools/encode_product_video.py --source-commit "$orom_source_commit" 2>&1 | tee build/product-video.log
+          grep -F OROM_PRODUCT_VIDEO_OK build/product-video.log
+          for view in shore phone-home camera gallery maps door seated driving-cabin exit; do
+            python tools/check_capture.py "build/gameplay-$view.png"
+          done
+          # A fresh process, without MovieMaker or fixed FPS, measures actual
+          # software-render wall intervals. It is not Galaxy A35 performance.
+          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/profile_route.gd -- "$orom_source_commit" 2>&1 | tee build/profile.log
+          grep -F OROM_PROFILE_OK build/profile.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/profile.log; then exit 1; fi
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          identity = json.loads(Path('assets/build_info.json').read_text())
+          movie = json.loads(Path('build/gameplay.json').read_text())
+          encoded = json.loads(Path('build/gameplay-media.json').read_text())
+          assert identity['source_commit'] == source
+          assert movie['passed'] and movie['build_info']['source_commit'] == source
+          assert encoded['passed'] and encoded['source_commit'] == source
+          path = Path('build/profile.json')
+          profile = json.loads(path.read_text())
+          assert profile['label'] == source and len(profile['samples']) == 3
+          assert not profile['physical_A35']
+          profile['source_commit'] = source
+          profile['build_info'] = identity
+          profile['evidence_environment'] = 'GitHub Actions Ubuntu, Mesa software Vulkan; separate from local OpenGL comparison'
+          path.write_text(json.dumps(profile, indent=2) + '\n')
+          PY
+      - name: Native product movie and profiling evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: orom-native-product-evidence
+          path: |
+            build/SOURCE_COMMIT
+            assets/build_info.json
+            build/OROM-0.5-gameplay.mp4
+            build/gameplay.json
+            build/gameplay-media.json
+            build/gameplay-*.png
+            build/product-movie.log
+            build/product-video.log
+            build/profile.json
+            build/profile.log
+            build/profile-*.png
           if-no-files-found: warn
           retention-days: 7

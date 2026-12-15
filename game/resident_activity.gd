@@ -186,7 +186,7 @@ func tick(delta: float) -> void:
 		phone_prop.global_transform = Transform3D(basis*Basis(Vector3.RIGHT,lerpf(-0.9,0.12,ease))*Basis(Vector3.FORWARD,lerpf(-0.36,0.025,ease)),pose*(pocket.lerp(held,ease)+Vector3(0,sin(_clock*1.55)*0.0008*ease,0)))
 		phone_prop.visible = phone_amount>0.01 and distance<30.0
 		if avatar != null and avatar.has_method("set_phone_pose"):
-			avatar.set_phone_pose(phone_prop.to_global(Vector3(-0.024,-0.075,-0.040)),phone_amount,phone_prop.global_basis)
+			avatar.set_phone_pose(phone_prop.to_global(Vector3(0.034,-0.083,-0.045)),phone_amount,phone_prop.global_basis)
 			_phone_owned = phone_amount>0.0
 	if rod_prop != null:
 		rod_prop.global_transform = Transform3D(basis*Basis(Vector3.RIGHT,sin(_clock*0.42)*0.014),pose*Vector3(0.14,1.20,-0.21))

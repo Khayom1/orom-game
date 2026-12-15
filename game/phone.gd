@@ -151,7 +151,7 @@ func set_screen(enabled: bool) -> void:
 	_update_viewports()
 
 func hand_target() -> Vector3:
-	return model.to_global(Vector3(-0.024,-0.075,-0.040)) if is_instance_valid(model) else global_position
+	return model.to_global(Vector3(0.034,-0.083,-0.045)) if is_instance_valid(model) else global_position
 
 func grip_basis() -> Basis:
 	return model.global_basis if is_instance_valid(model) else Basis.IDENTITY

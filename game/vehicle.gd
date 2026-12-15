@@ -20,6 +20,9 @@ const MAX_FORWARD := 22.0
 const MAX_REVERSE := 6.0
 const ANCHORS := [Vector3(-1.0,0.18,-1.45),Vector3(1.0,0.18,-1.45),Vector3(-1.0,0.18,1.45),Vector3(1.0,0.18,1.45)]
 const SEAT_FEET := [Vector3(-0.49,-0.31,-0.03),Vector3(0.49,-0.31,-0.03),Vector3(-0.49,-0.31,1.06),Vector3(0.49,-0.31,1.06)]
+# The authored sit clip moves its pelvis ~0.46 m behind the standing root.
+# Offset the visual only; actor, collision, seat, eye and exit anchors stay fixed.
+const SEAT_ANIMATION_OFFSET := Vector3(0,0,-0.50)
 const DOOR_PIVOTS := [Vector3(-0.988,0.47,-0.88),Vector3(0.988,0.47,-0.88),Vector3(-0.988,0.47,0.31),Vector3(0.988,0.47,0.31),Vector3(0,0.65,-0.92),Vector3(0,1.23,2.18)]
 var terrain_height: Callable
 var climate: RefCounted
