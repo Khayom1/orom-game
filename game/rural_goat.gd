@@ -3,6 +3,7 @@ extends CharacterBody3D
 const Layout=preload("res://game/rural_layout.gd")
 const COAT=preload("res://shaders/goat_coat.gdshader")
 const DETAILS=preload("res://shaders/goat_details.gdshader")
+const Gait=preload("res://game/fauna_quality_gait.gd")
 static var palette:Array[ShaderMaterial]=[]
 static var details_material:ShaderMaterial
 var manager:Node3D
@@ -17,9 +18,12 @@ var _frames:Dictionary={}
 var _animation_timer:=0.0
 var _head_lower:=0.0
 var _distance:=0.0
-var _slope_timer:=0.0
-var _slope_pitch:=0.0
 var _model:Node3D
+var _gait:RefCounted
+var _motion_speed:=0.0
+var _gaze:=0.0
+var _last_visual_distance:=0.0
+var _drink_correction:=0.0
 
 func _ready() -> void:
 	name="Goat_"+str(record.get("id","unknown"))
@@ -49,6 +53,7 @@ func _ready() -> void:
 			var key:=skeleton.get_bone_name(i);_bones[key]=i
 			_rest[key]=skeleton.get_bone_pose_rotation(i)
 			_frames[key]=(global_basis.inverse()*skeleton.global_basis*skeleton.get_bone_global_rest(i).basis).orthonormalized()
+		_gait=Gait.new();_gait.setup(self,skeleton,_model,_bones)
 
 func _collect(node:Node) -> void:
 	if node is Skeleton3D:skeleton=node
@@ -58,9 +63,12 @@ func _collect(node:Node) -> void:
 func _physics_process(delta:float) -> void:
 	if manager==null or record.is_empty():return
 	if replica:
+		var before:=global_position
 		global_position=global_position.lerp(record.position,1.0-exp(-delta*10.0))
 		rotation.y=lerp_angle(rotation.y,float(record.yaw),1.0-exp(-delta*9.0))
 		velocity=record.velocity
+		var moved:=Vector2(global_position.x-before.x,global_position.z-before.z).length()
+		_distance+=moved;_motion_speed=moved/maxf(delta,.001)
 		return
 	var offset:Vector3=record.goal-global_position;offset.y=0.0
 	var arrived:=offset.length()<.22
@@ -75,7 +83,8 @@ func _physics_process(delta:float) -> void:
 	velocity.y=-.6 if is_on_floor() else maxf(velocity.y-18.0*delta,-14.0)
 	var previous:=global_position
 	move_and_slide()
-	_distance+=Vector2(global_position.x-previous.x,global_position.z-previous.z).length()
+	var moved:=Vector2(global_position.x-previous.x,global_position.z-previous.z).length()
+	_distance+=moved;_motion_speed=moved/maxf(delta,.001)
 	if Vector2(velocity.x,velocity.z).length()>.06:
 		rotation.y=lerp_angle(rotation.y,atan2(-velocity.x,-velocity.z),minf(delta*5.0,1.0))
 	elif arrived and record.state=="drink":rotation.y=lerp_angle(rotation.y,-PI*.5,minf(delta*4.0,1.0))
@@ -85,7 +94,10 @@ func _physics_process(delta:float) -> void:
 func _process(delta:float) -> void:
 	if skeleton==null or record.is_empty():return
 	var distance:float=manager.observer_distance(global_position) if manager!=null else 0.0
+	_last_visual_distance=distance
+	var was_visible:=visible
 	visible=distance<70.0
+	if visible and not was_visible and _gait!=null:_gait.invalidate_contacts()
 	for mesh in meshes:mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if distance<30.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if not visible:return
 	_animation_timer+=delta
@@ -101,32 +113,47 @@ func _turn(key:String,axis:Vector3,angle:float) -> void:
 func animate(delta:float) -> void:
 	if skeleton==null:return
 	skeleton.reset_bone_poses()
-	var speed:=Vector2(velocity.x,velocity.z).length()
-	var walking:=clampf(speed/.85,0.0,1.0)
 	var phase:=float(record.get("phase",0.0))
-	var stride:=_distance*7.2 if not replica else phase*4.4
-	for side in ["L","R"]:
-		for limb in ["front","rear"]:
-			var opposite:bool=(side=="L")!=(limb=="front")
-			var wave:=sin(stride+(PI if opposite else 0.0))
-			_turn(limb+"_"+side+"_upper",Vector3.RIGHT,wave*.33*walking)
-			_turn(limb+"_"+side+"_lower",Vector3.RIGHT,-maxf(0.0,-wave)*.50*walking)
+	if _gait!=null:_gait.pose(delta,_motion_speed,_distance,_last_visual_distance)
 	var lowered:bool=record.get("arrived",false) and record.state in ["graze","drink"]
 	_head_lower=move_toward(_head_lower,1.0 if lowered else 0.0,delta*2.0)
 	var neck_angle:float=-.92 if record.state=="drink" else -1.65
 	var head_angle:float=-.50 if record.state=="drink" else .08
-	_turn("neck",Vector3.RIGHT,neck_angle*_head_lower+sin(phase*1.7)*.018)
+	if record.state!="drink" or not lowered:_drink_correction=lerpf(_drink_correction,0.0,1.0-exp(-delta*5.0))
+	_turn("neck",Vector3.RIGHT,(neck_angle+_drink_correction)*_head_lower+sin(phase*1.7)*.018)
 	_turn("head",Vector3.RIGHT,head_angle*_head_lower+sin(phase*4.1)*.018*_head_lower)
+	if lowered and record.state=="drink" and _head_lower>.95 and _bones.has("neck"):
+		# Body alignment changes the head's water height on a bank. Correct
+		# the neck gently from the evaluated mouth, never by lowering the body
+		# through its support or granting thirst reduction without contact.
+		var mouth:=muzzle_position();var water:=Layout.water_height(mouth.x,mouth.z)
+		if is_finite(water):
+			var neck_pose:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(int(_bones.neck))
+			var axis:Vector3=neck_pose.basis*(_frames.neck.inverse()*Vector3.RIGHT)
+			var derivative:float=axis.cross(mouth-neck_pose.origin).y
+			if absf(derivative)>.08:
+				_drink_correction=clampf(_drink_correction+clampf((water+.008-mouth.y)/derivative,-.20,.20)*(1.0-exp(-delta*5.0)),-.26,.26)
+	# Restrained local gaze adds life without turning the capsule or its goal.
+	var wanted_gaze:=sin(phase*.43+float(record.index))*0.055
+	if _head_lower<.08 and manager!=null and is_instance_valid(manager.player):
+		var toward:Vector3=manager.player.global_position-global_position
+		if toward.length()<6.0 and toward.length()>2.2:
+			var local:Vector3=global_basis.inverse()*toward
+			wanted_gaze=clampf(atan2(-local.x,-local.z),-.28,.28)
+	_gaze=lerpf(_gaze,wanted_gaze,1.0-exp(-delta*3.0))
+	if _bones.has("head"):
+		var axis:Vector3=(_frames.head.inverse()*Vector3.UP).normalized()
+		var current:=skeleton.get_bone_pose_rotation(int(_bones.head))
+		skeleton.set_bone_pose_rotation(int(_bones.head),current*Quaternion(axis,_gaze*(1.0-_head_lower)))
 	_turn("tail",Vector3.UP,sin(phase*3.0+float(record.index))*.15)
 	_turn("ear_L",Vector3.FORWARD,sin(phase*2.7)*.055)
 	_turn("ear_R",Vector3.FORWARD,sin(phase*2.1+1.2)*.055)
-	_slope_timer-=delta
-	if _slope_timer<=0:
-		_slope_timer=.33
-		var n:=Layout.normal(global_position.x,global_position.z)
-		var forward:Vector3=-global_basis.z
-		_slope_pitch=clampf(n.dot(forward)*.20,-.12,.12)
-	_turn("body",Vector3.RIGHT,_slope_pitch)
+
+func foot_positions() -> Array[Dictionary]:
+	return _gait.foot_positions() if _gait!=null else []
+
+func gait_diagnostics() -> Dictionary:
+	return _gait.diagnostics() if _gait!=null else {}
 
 func muzzle_position() -> Vector3:
 	if skeleton==null or not _bones.has("head"):return global_position-global_basis.z*.85+Vector3.UP*.15
@@ -135,4 +162,4 @@ func muzzle_position() -> Vector3:
 	return skeleton.global_transform*skeleton.get_bone_global_pose(index)*local
 
 func diagnostics() -> Dictionary:
-	return {"id":record.get("id",""),"position":global_position,"state":record.get("state",""),"walked_m":_distance,"bones":skeleton.get_bone_count() if skeleton!=null else 0,"muzzle":muzzle_position(),"on_floor":is_on_floor(),"replica":replica}
+	return {"id":record.get("id",""),"position":global_position,"state":record.get("state",""),"walked_m":_distance,"bones":skeleton.get_bone_count() if skeleton!=null else 0,"muzzle":muzzle_position(),"on_floor":is_on_floor(),"replica":replica,"gait":gait_diagnostics()}

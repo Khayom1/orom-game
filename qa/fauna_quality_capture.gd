@@ -1,0 +1,433 @@
+extends SceneTree
+## Source-bound views of the shipped main scene. Every staged placement,
+## need/goal fixture and climate cut is disclosed, while motion/contact and
+## arrival use the ordinary fauna controller and actual streamed collision.
+## Run through tools/local_render.py with --fixed-fps 15 --write-movie ...avi.
+## MovieMaker timing is an encoding choice, never a real FPS measurement.
+## Godot4.6 APIs: https://docs.godotengine.org/en/4.6/tutorials/animation/creating_movies.html
+const Scene=preload("res://game/main.tscn")
+const Layout=preload("res://game/rural_layout.gd")
+const Climate=preload("res://game/climate.gd")
+const IDS:=["pasture_01","pasture_02","pasture_03","pasture_04"]
+const FPS:=15
+const ENGINE_SHA256:="f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+var game:Node3D
+var fauna:Node3D
+var lens:Camera3D
+var title:Label
+var caption:Label
+var frames_written:=0
+var content_start_frame:=0
+var first_engine_frame:=0
+var before_mode:=false
+var label:="after"
+var segment:="all"
+var run_tag:=""
+var output_prefix:=""
+var started_usec:=0
+var phase:="loading"
+var recording:=false
+var checks:Array[Dictionary]=[]
+var samples:Array[Dictionary]=[]
+var stages:Array[Dictionary]=[]
+var pictures:Array[Dictionary]=[]
+var waits:Array[Dictionary]=[]
+var source_before:Dictionary={}
+var engine_before:=""
+var retiring:Array[WeakRef]=[]
+var following_id:=""
+var camera_offset:=Vector3.ZERO
+var camera_height:=.65
+
+func _initialize()->void:_run.call_deferred()
+
+func valid_tag(value:String)->bool:
+	if value.is_empty() or value.length()>48:return false
+	for i in value.length():
+		var code:=value.unicode_at(i)
+		if not (code>=48 and code<=57) and not (code>=65 and code<=90) and not (code>=97 and code<=122) and code!=45 and code!=95:return false
+	return true
+
+func progress()->void:
+	if output_prefix.is_empty():return
+	var file:=FileAccess.open(output_prefix+"-progress.json",FileAccess.WRITE)
+	if file!=null:
+		file.store_string(JSON.stringify(json_value({"complete":false,"label":label,"segment":segment,"run":run_tag,"phase":phase,"frames":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"wall_seconds":float(Time.get_ticks_usec()-started_usec)/1000000.0,"checks":checks,"stages":stages,"waits":waits,"pictures":pictures,"source_hashes":source_before,"engine_sha256":engine_before}),"\t"))
+		file.close()
+
+func check(name:String,ok:bool,detail:Variant="")->bool:
+	checks.append({"test":name,"passed":ok,"detail":detail})
+	print(("PASS " if ok else "FAIL ")+name+" "+str(detail))
+	return ok
+
+func json_value(value:Variant)->Variant:
+	if value is Vector3:return [value.x,value.y,value.z]
+	if value is Vector2:return [value.x,value.y]
+	if value is Vector2i:return [value.x,value.y]
+	if value is float and not is_finite(value):return null
+	if value is Dictionary:
+		var result:Dictionary={}
+		for key in value:result[str(key)]=json_value(value[key])
+		return result
+	if value is Array:
+		var result:Array=[]
+		for item in value:result.append(json_value(item))
+		return result
+	return value
+
+func hashes()->Dictionary:
+	var files:Array[String]=["qa/fauna_quality_capture.gd","game/main.gd","game/rural_goat.gd","game/rural_fauna.gd","game/rural_layout.gd","game/world_stream.gd","game/climate.gd","game/audio_manager.gd","project.godot","assets/rural_fauna/goat.glb","assets/rural_fauna/manifest.json","assets/rural_fauna/provenance.json","assets/rural_fauna/LICENSE.txt","shaders/goat_coat.gdshader","shaders/goat_details.gdshader"]
+	for folder in ["game","shaders"]:
+		for name in DirAccess.get_files_at("res://"+folder):
+			if name.begins_with("fauna_quality_") and not name.ends_with(".uid"):files.append(folder+"/"+name)
+	if DirAccess.dir_exists_absolute("res://assets/audio/fauna"):
+		for name in DirAccess.get_files_at("res://assets/audio/fauna"):
+			if not name.ends_with(".import"):files.append("assets/audio/fauna/"+name)
+	var result:Dictionary={}
+	for file in files:
+		if FileAccess.file_exists("res://"+file):result[file]=FileAccess.get_sha256("res://"+file)
+	return result
+
+func audio_node()->Node:
+	if not is_instance_valid(fauna):return null
+	for child in fauna.get_children():
+		var script:Script=child.get_script()
+		if script!=null and script.resource_path=="res://game/fauna_quality_audio.gd":return child
+	return null
+
+func observation()->Dictionary:
+	var rows:Array[Dictionary]=[]
+	for row:Dictionary in fauna.records:
+		var item:={"id":row.id,"position":row.position,"goal":row.goal,"velocity":row.velocity,"state":row.state,"arrived":row.arrived,"thirst":row.thirst,"hunger":row.hunger,"fatigue":row.fatigue,"phase":row.phase}
+		var body:CharacterBody3D=fauna.bodies.get(row.id)
+		if body!=null:
+			item.body_position=body.global_position;item.on_floor=body.is_on_floor()
+			item.muzzle=body.muzzle_position();item.water_y=Layout.water_height(item.muzzle.x,item.muzzle.z)
+			if body.has_method("gait_diagnostics"):item.gait=body.gait_diagnostics()
+			if body.has_method("foot_positions"):item.feet=body.foot_positions()
+		rows.append(item)
+	var sound:=audio_node()
+	return {"frame":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"physics_frame":Engine.get_physics_frames(),"encoded_seconds":float(frames_written)/FPS,"phase":phase,"clock":fauna.clock,"goats":rows,"physical":fauna.bodies.size(),"camera":lens.global_position,"camera_basis":[lens.global_basis.x,lens.global_basis.y,lens.global_basis.z],"conditions":fauna.conditions,"audio":sound.diagnostics() if sound!=null else {},"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)}
+
+func update_camera()->void:
+	if not following_id.is_empty() and fauna.bodies.has(following_id):
+		var body:Node3D=fauna.bodies[following_id]
+		lens.global_position=body.global_position+camera_offset
+		lens.look_at(body.global_position+Vector3.UP*camera_height)
+	lens.make_current()
+
+func frames(count:int)->void:
+	for i in count:
+		if is_instance_valid(lens):update_camera()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		frames_written+=1
+		if recording and is_instance_valid(fauna):samples.append(observation())
+
+func stage(name:String,note:String,fixture:Dictionary={})->void:
+	if not stages.is_empty():
+		stages[-1].end_frame=frames_written;stages[-1].end_wall_usec=Time.get_ticks_usec();stages[-1].end_fauna_clock=fauna.clock
+	phase=name;title.text=note
+	stages.append({"phase":name,"frame":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"wall_usec":Time.get_ticks_usec(),"fauna_clock":fauna.clock,"encoded_seconds":float(frames_written)/FPS,"note":note,"disclosed_fixture":fixture})
+	print("FAUNA_CAPTURE_STAGE ",name," frame=",frames_written)
+	progress()
+
+func view(at:Vector3,target:Vector3,fov:=48.0)->void:
+	following_id="";lens.fov=fov;lens.global_position=at;lens.look_at(target);lens.make_current()
+
+func follow(id:String,offset:Vector3,height:=.65,fov:=48.0)->void:
+	following_id=id;camera_offset=offset;camera_height=height;lens.fov=fov;update_camera()
+
+func picture(name:String)->void:
+	# Count the still's native draw in the same evidence timeline as the movie.
+	await frames(1)
+	var image:=root.get_texture().get_image()
+	var path:=output_prefix+"-"+name+".png"
+	var saved:bool=image!=null and not image.is_empty() and image.save_png(path)==OK
+	check(name+" native image saved",saved)
+	pictures.append({"name":name,"path":path,"sha256":FileAccess.get_sha256(path) if saved else "","frame":frames_written,"observation":observation()})
+	progress()
+
+func wait_for(predicate:Callable,wall_seconds:=35.0,max_frames:=525)->bool:
+	var begin_usec:=Time.get_ticks_usec();var begin_frame:=frames_written;var begin_clock:float=fauna.clock
+	var deadline:=Time.get_ticks_msec()+int(wall_seconds*1000)
+	for i in max_frames:
+		if predicate.call():break
+		if Time.get_ticks_msec()>=deadline:break
+		await frames(1)
+	var satisfied:bool=predicate.call()
+	waits.append({"phase":phase,"satisfied":satisfied,"wall_limit_seconds":wall_seconds,"frame_limit":max_frames,"wall_seconds":float(Time.get_ticks_usec()-begin_usec)/1000000.0,"rendered_frames":frames_written-begin_frame,"simulation_seconds":float(fauna.clock)-begin_clock})
+	progress()
+	return satisfied
+
+func overlay()->void:
+	var canvas:=CanvasLayer.new();canvas.layer=110;root.add_child(canvas)
+	var panel:=ColorRect.new();panel.position=Vector2(16,16);panel.size=Vector2(1080,56)
+	panel.color=Color(.025,.055,.06,.80);panel.mouse_filter=Control.MOUSE_FILTER_IGNORE;canvas.add_child(panel)
+	title=Label.new();title.position=Vector2(28,25);title.size=Vector2(1056,40)
+	title.add_theme_font_size_override("font_size",22);title.text="Омодасозии замини воқеии чарогоҳ"
+	title.mouse_filter=Control.MOUSE_FILTER_IGNORE;canvas.add_child(title)
+	caption=Label.new();caption.position=Vector2(22,682);caption.size=Vector2(1236,30)
+	caption.add_theme_font_size_override("font_size",16);caption.add_theme_color_override("font_shadow_color",Color.BLACK)
+	caption.add_theme_constant_override("shadow_offset_x",1);caption.add_theme_constant_override("shadow_offset_y",2)
+	caption.text="OROM Fauna · саҳнаҳои санҷишии ошкоро · сабти 15 кадр/с, на FPS-и телефон"
+	caption.mouse_filter=Control.MOUSE_FILTER_IGNORE;canvas.add_child(caption)
+
+func set_climate(hours:float)->void:
+	game.climate.elapsed_seconds=(hours-Climate.START_HOUR)*Climate.SECONDS_PER_HOUR
+	game.clock_seconds=hours*60.0;game._update_climate(0.0)
+	game.atmosphere.apply(game.climate.conditions,lens.global_position,0.0,false)
+
+func place_observer(at:Vector3,need_bodies:=true)->bool:
+	game.player.set_physics_process(false);game.controls.reset_input()
+	game.player.global_position=fauna.ground(at)+Vector3.UP*.04
+	game.player.reset_motion();game._update_rural_observers()
+	var started:=Time.get_ticks_msec()
+	var ready:=await wait_for(func():return game.world_stream.is_area_ready(game.player.global_position,4) and (not need_bodies or fauna.bodies.size()==4),35.0)
+	check("staged observer waits for actual streamed collision",ready,{"at":at,"wall_ms":Time.get_ticks_msec()-started,"physical":fauna.bodies.size()})
+	if ready:
+		game.player.last_safe_position=game.player.global_position
+		game.player.set_physics_process(true)
+	return ready
+
+func restore_fixture(state:Dictionary,name:String)->bool:
+	var valid:bool=fauna.valid_state(state) and fauna.restore_state(state)
+	if not check(name+" preserves validated four identities/version",valid):return false
+	var ready:=await wait_for(func():return fauna.bodies.size()==4 and fauna.bodies.values().all(func(body):return body.is_on_floor()),15.0,90)
+	return check(name+" has four physically supported bodies",ready)
+
+func anatomy()->void:
+	var state:Dictionary=fauna.default_state();state.clock=fauna.clock
+	for row:Dictionary in state.goats:
+		row.state="rest";row.until=float(state.clock)+60.0;row.yaw=0.0
+	stage("anatomy","Чор шахсият — назар аз пеш, паҳлу ва қафо",{"starting_herd":state,"animal_pose_override":false,"camera_cuts":true})
+	if not await restore_fixture(state,"anatomy rest fixture"):return
+	for id in IDS:
+		if not fauna.bodies.has(id):check(id+" exists for close views",false);continue
+		var body:Node3D=fauna.bodies[id]
+		for angle in [{"name":"front","offset":Vector3(-.6,1.20,-2.35)},{"name":"side","offset":Vector3(-2.65,1.18,-.05)},{"name":"rear","offset":Vector3(.55,1.25,2.5)}]:
+			follow(id,body.global_basis*angle.offset,.72,43.0)
+			await frames(3)
+			var projected:=lens.unproject_position(body.global_position+Vector3.UP*.65)
+			check(id+" "+angle.name+" inside native view",not lens.is_position_behind(body.global_position) and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(projected),projected)
+			await picture(id+"-"+angle.name)
+	stage("graze","Чаридан — сар ва гардани ҳаракаткунанда",{"goal_at_current_supported_position":true,"pose_override":false})
+	for row:Dictionary in fauna.records:fauna._set_goal(row,"graze",row.position,30.0)
+	follow("pasture_01",Vector3(-2.5,1.0,-1.1),.55,45.0)
+	await frames(12)
+	check("grazing uses actually arrived supported bodies",fauna.bodies.values().all(func(body):return body.is_on_floor() and body.record.arrived and body.record.state=="graze"))
+	await picture("native-grazing")
+
+func select_walk(sloped:bool)->Dictionary:
+	# Both revisions use the same unchanged Layout and deterministic search.
+	# All path endpoints are real pasture coordinates, not invented test planes.
+	var best:Dictionary={};var score:=-INF
+	for x in range(362,383,4):
+		for z in range(1376,1397,4):
+			for direction in [Vector3.RIGHT,Vector3.FORWARD]:
+				var at:Vector3=fauna.ground(Vector3(x,0,z));var end:Vector3=fauna.ground(at+direction*2.0)
+				if is_finite(Layout.water_height(at.x,at.z)) or is_finite(Layout.water_height(end.x,end.z)):continue
+				var grade:=absf(end.y-at.y)/2.0
+				if grade>.30:continue
+				var value:float=grade if sloped else -grade
+				if value>score:score=value;best={"start":at,"goal":end,"grade":grade,"direction":direction}
+	return best
+
+func walk_route(sloped:bool)->void:
+	var name:="slope" if sloped else "flat"
+	var route:=select_walk(sloped)
+	if not check(name+" route exists on actual Layout",not route.is_empty(),route):return
+	set_climate(34.15)
+	stage(name,"Нишебӣ — қадами воқеӣ" if sloped else "Қитъаи ҳамвор — қадами воқеӣ",{"animal_start_and_goal":route,"pose_override":false,"arrival_forced":false})
+	if not await place_observer(route.start+Vector3(-7,0,7)):return
+	var state:Dictionary=fauna.default_state();state.clock=fauna.clock
+	for row:Dictionary in state.goats:
+		row.until=float(state.clock)+60.0;row.state="rest";row.yaw=0.0
+		if row.index==0:
+			row.position=route.start;row.goal=route.goal;row.velocity=Vector3.ZERO;row.state="walk";row.arrived=false
+			row.yaw=atan2(-route.direction.x,-route.direction.z)
+			row.thirst=.20;row.hunger=.35;row.fatigue=.20
+	if not await restore_fixture(state,name):return
+	follow("pasture_01",Vector3(-2.65,1.18,-1.75),.62,45.0)
+	var first:CharacterBody3D=fauna.bodies.pasture_01
+	var start:=first.global_position;var maximum_step:=0.0;var previous:=start
+	for frame in 47:
+		await frames(1)
+		maximum_step=maxf(maximum_step,first.global_position.distance_to(previous));previous=first.global_position
+		if frame in [7,18,30]:await picture(name+"-%02d"%frame)
+	check(name+" actual capsule travels and arrives without a visible jump",first.record.arrived and first.global_position.distance_to(start)>1.5 and maximum_step<.22,{"start":start,"end":first.global_position,"goal":route.goal,"maximum_render_step_m":maximum_step,"grade":route.grade,"encoded_fps":FPS})
+	if not before_mode:check(name+" exposes evaluated ground contact diagnostics",first.has_method("gait_diagnostics") and first.has_method("foot_positions"))
+	await picture(name+"-arrived")
+
+func drink()->void:
+	set_climate(34.15)
+	var state:Dictionary=fauna.default_state();state.clock=fauna.clock
+	for row:Dictionary in state.goats:
+		row.goal=fauna.drink_point(int(row.index));row.position=fauna.ground(row.goal+Vector3(-1.2,0,0))
+		row.velocity=Vector3.ZERO;row.state="drink";row.arrived=false;row.thirst=.92;row.hunger=.35;row.fatigue=.20;row.yaw=-PI*.5;row.until=float(state.clock)+60.0
+	stage("drink","Ҷӯйи воқеӣ — расидан ва обнӯшӣ",{"starting_herd":state,"pose_override":false,"arrival_forced":false})
+	if not await place_observer(Vector3(387,0,1360)):return
+	if not await restore_fixture(state,"bank approach"):return
+	follow("pasture_01",Vector3(-2.1,1.3,2.3),.52,47.0)
+	await frames(66)
+	var contact:=true;var rows:Array[Dictionary]=[]
+	for row:Dictionary in fauna.records:
+		var body:CharacterBody3D=fauna.bodies.get(row.id)
+		var touching:bool=body!=null and body.is_on_floor() and row.arrived and fauna._water_contact(row)
+		contact=contact and touching and float(row.thirst)<.86
+		rows.append({"id":row.id,"arrived":row.arrived,"contact":touching,"thirst":row.thirst,"muzzle":body.muzzle_position() if body!=null else null})
+	check("all four physically arrive and drink at actual bank contact",contact,rows)
+	await picture("bank-drinking")
+
+func refuge()->void:
+	set_climate(34.15)
+	var state:Dictionary=fauna.default_state();state.clock=fauna.clock
+	for row:Dictionary in state.goats:
+		var goal:Vector3=fauna.shelter_point(int(row.index))
+		# Separate the two approach rows; the back-goal goats enter first.
+		# No two capsules are restored into the same starting location.
+		row.position=fauna.ground(Vector3(goal.x,0,fauna.REFUGE.y+2.8+(1.3 if row.index>=2 else 0.0)))
+		row.goal=row.position;row.velocity=Vector3.ZERO;row.state="rest";row.arrived=true
+		row.thirst=.25;row.hunger=.25;row.fatigue=.80;row.until=float(state.clock)+60.0
+	stage("refuge","Борон ва шамол — рафтан ба паноҳгоҳи воқеӣ",{"starting_herd":state,"climate_total_hours":12.5,"shelter_goals_assigned_by_production_AI":true})
+	if not await place_observer(Vector3(350,0,1375)):return
+	if not await restore_fixture(state,"outside refuge"):return
+	var centre:Vector3=fauna.ground(Vector3(fauna.REFUGE.x,0,fauna.REFUGE.y))
+	view(centre+Vector3(5.9,2.7,5.9),centre+Vector3(0,.75,.45),51)
+	set_climate(12.5)
+	check("selected production weather is actual rain and shelter weather",game.climate.conditions.shelter and game.climate.conditions.rain>.4,game.climate.conditions)
+	await frames(80)
+	var sheltered:=true;var details:Array[Dictionary]=[]
+	for row:Dictionary in fauna.records:
+		var covered:bool=fauna.has_physical_roof(row.position)
+		sheltered=sheltered and row.arrived and row.state=="shelter" and covered
+		details.append({"id":row.id,"position":row.position,"state":row.state,"arrived":row.arrived,"physical_roof":covered})
+	check("storm AI physically reaches four supported covered places",sheltered,details)
+	await picture("rain-refuge")
+	stage("night","Шаб — истироҳати ором дар паноҳгоҳ",{"climate_total_hours":23.0,"animal_state_override":false})
+	var fatigue_before:float=fauna.records[0].fatigue
+	set_climate(23.0);await frames(19)
+	check("night retains sheltered identities and restores fatigue",fauna.records.all(func(row):return row.state=="shelter" and row.arrived) and fauna.records[0].fatigue<fatigue_before,observation())
+	await picture("night-rest")
+
+func streaming()->void:
+	set_climate(34.15)
+	var state:Dictionary=fauna.default_state();state.clock=fauna.clock
+	for row:Dictionary in state.goats:
+		row.goal=fauna.ground(row.position+Vector3(0,0,-4));row.state="walk";row.arrived=false;row.yaw=0.0;row.until=float(state.clock)+60.0
+	stage("streaming-setup","Ҳолати наздик — чаҳор шахсият пеш аз дуршавӣ",{"starting_herd":state,"pose_override":false,"subsequent_far_reentry_herd_overrides":false})
+	if not await place_observer(Vector3(360,0,1375)):return
+	if not await restore_fixture(state,"streaming near fixture"):return
+	view(state.goats[0].position+Vector3(-2.8,1.4,2.4),state.goats[0].position+Vector3.UP*.65,48.0)
+	await frames(3);await picture("near-before-departure")
+	stage("far","Дуршавии мушоҳид — ҳамин чор шахсият бе бадани физикӣ",{"human_observer_cut":Vector3(490,0,1380),"herd_override":false})
+	var before:Dictionary=fauna.capture_state();var departure_frame:=frames_written
+	game.player.set_physics_process(false);game.player.global_position=fauna.ground(Vector3(490,0,1380))+Vector3.UP*.04
+	game.player.reset_motion();game._update_rural_observers()
+	following_id=""
+	var gone:=await wait_for(func():return fauna.bodies.is_empty() and fauna._refuge==null,8.0,30)
+	await frames(5)
+	var far:Dictionary=fauna.capture_state()
+	check("far observer removes all bodies but preserves four valid records",gone and fauna.records.size()==4 and fauna.valid_state(far),fauna.diagnostics())
+	var max_travel:=0.0
+	for i in 4:max_travel=maxf(max_travel,before.goats[i].position.distance_to(far.goats[i].position))
+	check("logical travel remains bounded while identity and clock continue",far.clock>=before.clock and max_travel<=2.2*maxf(.1,float(far.clock)-float(before.clock))+.35,{"distance_m":max_travel,"clock_delta":float(far.clock)-float(before.clock),"frames":frames_written-departure_frame})
+	await picture("far-logical")
+	stage("reenter","Баргаштан — ҳамон ҳолат ва ҳамон чор шахсият",{"human_observer_cut":Vector3(350,0,1375),"herd_override":false})
+	if not await place_observer(Vector3(350,0,1375)):return
+	await frames(7)
+	var stable:bool=fauna.bodies.size()==4 and get_nodes_in_group("orom_rural_goat").size()==4
+	var largest:=0.0
+	for row:Dictionary in fauna.records:
+		stable=stable and IDS.has(row.id) and fauna.bodies.has(row.id)
+		if fauna.bodies.has(row.id):largest=maxf(largest,fauna.bodies[row.id].global_position.distance_to(row.position))
+	check("re-entry materializes each identity once without stale placement",stable and largest<.12,{"bodies":fauna.bodies.size(),"largest_body_record_gap_m":largest,"records":fauna.capture_state()})
+	if fauna.bodies.has("pasture_01"):follow("pasture_01",Vector3(-2.8,1.4,2.4),.65,48)
+	await frames(8);await picture("reentered")
+
+func _run()->void:
+	started_usec=Time.get_ticks_usec()
+	if DisplayServer.get_name()=="headless":push_error("Fauna capture requires actual native rendering");quit(2);return
+	var arguments:=OS.get_cmdline_args();var requested_fps:=-1
+	for i in arguments.size():
+		if arguments[i]=="--fixed-fps" and i+1<arguments.size():requested_fps=int(arguments[i+1])
+		elif arguments[i].begins_with("--fixed-fps="):requested_fps=int(arguments[i].get_slice("=",1))
+	if requested_fps!=FPS:push_error("Use --fixed-fps 15 for the disclosed capture timeline; this is not an FPS profile");quit(2);return
+	before_mode=OS.get_cmdline_user_args().has("--fauna-quality-before")
+	label="before" if before_mode else "after"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--fauna-quality-segment="):segment=argument.get_slice("=",1)
+		elif argument.begins_with("--fauna-quality-run="):run_tag=argument.get_slice("=",1)
+	if not ["all","anatomy","flat","slope","drink","refuge","streaming"].has(segment):push_error("Unknown Fauna capture segment");quit(2);return
+	if run_tag.is_empty():run_tag=str(int(Time.get_unix_time_from_system()*1000.0))
+	if not valid_tag(run_tag):push_error("Fauna run tag must contain 1-48 ASCII letters, digits, dashes or underscores");quit(2);return
+	output_prefix="res://build/fauna-quality-"+label+"-"+segment+"-"+run_tag
+	if FileAccess.file_exists(output_prefix+".json") or FileAccess.file_exists(output_prefix+"-progress.json"):
+		push_error("This Fauna run already has evidence; choose a new --fauna-quality-run tag");quit(2);return
+	DirAccess.make_dir_recursive_absolute("res://build")
+	source_before=hashes();engine_before=FileAccess.get_sha256(OS.get_executable_path())
+	first_engine_frame=Engine.get_frames_drawn();root.size=Vector2i(1280,720)
+	game=Scene.instantiate();game.inspection=true;root.add_child(game)
+	fauna=game.rural_fauna
+	game.frame_sampling_active=false;game.settings.adaptive=false;game.settings.diagnostics=false
+	game.settings.quality=1;game.settings.fps=0;game._apply_settings()
+	game.controls.hud_visible=false;game.controls.queue_redraw();game.life.save_enabled=false
+	game.soundscape.enabled=true
+	for vehicle in game.products.fleet:vehicle.audio_enabled=true
+	var sound:=audio_node()
+	if sound!=null:sound.enabled=true
+	Engine.max_fps=FPS
+	lens=Camera3D.new();lens.name="FaunaQualityCamera";lens.near=.06;game.add_child(lens);game.camera=lens
+	view(Vector3(360,Layout.walk_height(360,1375)+3.2,1375),Vector3(367,Layout.walk_height(367,1382)+.7,1382),54)
+	overlay();set_climate(34.15);stage("loading","Омодасозии замини воқеии чарогоҳ",{"human_observer_cut":Vector3(360,0,1375),"inspection_audio_enabled":true,"native_camera_selected":true})
+	check("capture uses the pinned official engine",engine_before==ENGINE_SHA256,engine_before)
+	if not await place_observer(Vector3(360,0,1375)):await finish();return
+	await frames(8)
+	content_start_frame=frames_written;recording=true
+	check("production main contains exactly the original four identities",fauna.records.size()==4 and fauna.valid_state(fauna.capture_state()) and fauna.bodies.size()==4,fauna.capture_state())
+	if segment in ["all","anatomy"]:await anatomy()
+	if segment in ["all","flat"]:await walk_route(false)
+	if segment in ["all","slope"]:await walk_route(true)
+	if segment in ["all","drink"]:await drink()
+	if segment in ["all","refuge"]:await refuge()
+	if segment in ["all","streaming"]:await streaming()
+	await finish()
+
+func finish()->void:
+	recording=false;following_id=""
+	if not stages.is_empty():
+		stages[-1].end_frame=frames_written;stages[-1].end_wall_usec=Time.get_ticks_usec();stages[-1].end_fauna_clock=fauna.clock
+	var final_sound:=audio_node()
+	var audio_summary:Dictionary=final_sound.diagnostics() if final_sound!=null else {}
+	var audio_events:Array=final_sound.events.duplicate(true) if final_sound!=null else []
+	if not before_mode:check("candidate exposes bounded in-engine fauna audio",final_sound!=null and int(audio_summary.get("peak_active",0))<=4,audio_summary)
+	game.controls.reset_input()
+	for vehicle in game.products.fleet:vehicle.audio_enabled=false
+	for node in game.find_children("*","",true,false):
+		if node.is_class("AudioStreamPlayer") or node.is_class("AudioStreamPlayer3D") or node.is_class("AudioStreamPlayer2D"):
+			if node.has_stream_playback():retiring.append(weakref(node.get_stream_playback()))
+			node.stream_paused=false;node.stop();node.stream=null
+	game.soundscape.shutdown()
+	if fauna.has_method("shutdown_audio"):fauna.shutdown_audio()
+	elif final_sound!=null:final_sound.shutdown()
+	var retire_started:=Time.get_ticks_msec()
+	while Time.get_ticks_msec()-retire_started<1000 and (not retiring.all(func(value):return value.get_ref()==null) or not game.soundscape.playbacks_retired() or (final_sound!=null and not final_sound.playbacks_retired())):
+		await frames(1)
+	check("all actual audio playbacks retire before freeing main",retiring.all(func(value):return value.get_ref()==null) and game.soundscape.playbacks_retired() and (final_sound==null or final_sound.playbacks_retired()),{"observed_playbacks":retiring.size(),"wall_ms":Time.get_ticks_msec()-retire_started})
+	check("captured source and assets stayed unchanged",source_before==hashes())
+	check("official executable stayed unchanged",engine_before==FileAccess.get_sha256(OS.get_executable_path()))
+	var report:={"passed":checks.all(func(row):return row.passed),"label":label,"segment":segment,"source_commit_supplied_by_runner":OS.get_environment("OROM_FAUNA_SOURCE_COMMIT"),"engine":Engine.get_version_info(),"engine_sha256":engine_before,"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"adapter_api":RenderingServer.get_video_adapter_api_version(),"platform":OS.get_name(),"resolution":[1280,720],"render_scale":root.scaling_3d_scale,"encoded_fps":FPS,"movie_path":Engine.get_write_movie_path(),"frames":frames_written,"first_engine_frame":first_engine_frame,"last_observed_engine_frame":Engine.get_frames_drawn(),"content_start_frame":content_start_frame,"encoded_seconds":float(frames_written)/FPS,"frame_accounting":"Observed draws while this script ran. Startup and final engine teardown can add movie frames; verify container frame count externally.","source_hashes":source_before,"checks":checks,"stages":stages,"samples":samples,"pictures":pictures,"audio_summary":audio_summary,"recent_audio_events":audio_events,"scope":"Actual main, original four IDs, real streamed collision and controller. Labelled state/observer/camera and climate fixtures. Inspection disables autosave; ambient, vehicle and fauna audio enabled. Weather wall clock held for MovieMaker; animal physics runs normally. Original engine mix only. No physical-device or subjective audio acceptance.","subjective_listening":"pending","physical_A35":false}
+	report.run=run_tag;report.complete=true;report.wall_seconds=float(Time.get_ticks_usec()-started_usec)/1000000.0;report.waits=waits
+	report.segment_contract={"anatomy":"12 rest views plus native graze","flat":"one actual level route","slope":"one actual sloped route","drink":"four actual bank approaches and contacts","refuge":"storm approach then night rest","streaming":"near fixture then far and re-entry with no further herd writes","all":"the six preceding segments in that order; each begins from its own disclosed fixture"}
+	report.retry_scope="A segment is diagnostic evidence for its named scope only, never a substitute for a successful all run or the unchanged product capture. Fixed simulation fixtures are repeated; readiness latency, physics, AI, gaze, audio and render work remain measured differences."
+	var output:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)
+	if output!=null:output.store_string(JSON.stringify(json_value(report),"\t"));output.close()
+	else:report.passed=false;push_error("Cannot write fauna capture report")
+	var checkpoint:=FileAccess.open(output_prefix+"-progress.json",FileAccess.WRITE)
+	if checkpoint!=null:
+		checkpoint.store_string(JSON.stringify({"complete":true,"passed":report.passed,"report":output_prefix+".json","sha256":FileAccess.get_sha256(output_prefix+".json")},"\t"));checkpoint.close()
+	print("FAUNA_CAPTURE_REPORT ",output_prefix+".json")
+	game.queue_free()
+	for i in 6:await process_frame
+	print("OROM_FAUNA_QUALITY_CAPTURE_OK" if report.passed else "OROM_FAUNA_QUALITY_CAPTURE_FAILED")
+	quit(0 if report.passed else 1)
