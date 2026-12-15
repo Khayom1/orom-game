@@ -2,6 +2,9 @@ extends Node3D
 ## Weather lighting, cloud motion and a finite, one-draw rain volume.
 const FIELD = preload("res://assets/surfaces/cloud_field.png")
 const RIDGES = preload("res://assets/surfaces/distant_ridges.png")
+# Effective distance of the authored background, beyond the tested 850 m view.
+# Its existing clear-air depth is retained; only additional weather is applied.
+const WEATHER_HORIZON_PATH_M := 1200.0
 var env: Environment
 var sunlight: DirectionalLight3D
 var sky: ShaderMaterial
@@ -73,6 +76,12 @@ func apply(state: Dictionary, eye: Vector3, delta: float, indoors: bool) -> void
 	var aerial_tint:=Color(0.39,0.50,0.57).lerp(Color(0.77,0.82,0.87),weather_tint)
 	env.fog_light_color = Color(0.106, 0.165, 0.29).lerp(aerial_tint.lerp(golden, dusk * 0.65), day)
 	env.fog_light_energy = lerpf(0.61, 0.86 - clouds * 0.40, day)
+	# Match Godot 4.6 Mobile exponential extinction and its linear fog color.
+	# Keep engine sky fog off: the shared sky/water path handles this once.
+	var weather_extinction := maxf(0.0, mist * 0.071 + strength * 0.012)
+	var weather_opacity := 1.0 - exp(-weather_extinction * WEATHER_HORIZON_PATH_M) if env.fog_enabled else 0.0
+	var fog_linear := env.fog_light_color.srgb_to_linear() * env.fog_light_energy
+	var weather_haze := Vector4(fog_linear.r, fog_linear.g, fog_linear.b, weather_opacity)
 	# Integral of wind, so a gust never jumps the clouds to a new position.
 	drift += Vector2(0.0044, 0.0014) * delta * (0.27 + state.wind)
 	for mat in [sky, water]:
@@ -80,6 +89,7 @@ func apply(state: Dictionary, eye: Vector3, delta: float, indoors: bool) -> void
 		mat.set_shader_parameter("sky_state", Vector4(day, dusk, clouds, state.front))
 		mat.set_shader_parameter("drift", drift)
 		mat.set_shader_parameter("mist", mist)
+		mat.set_shader_parameter("weather_haze", weather_haze)
 	water.set_shader_parameter("rain", strength)
 	earth.set_shader_parameter("rain_wetness", state.wetness)
 	drops_clock = fposmod(drops_clock + delta, 1800.0)
