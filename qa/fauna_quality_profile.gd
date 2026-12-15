@@ -6,6 +6,7 @@ extends SceneTree
 ## https://docs.godotengine.org/en/4.6/classes/class_performance.html
 const Fauna=preload("res://game/rural_fauna.gd")
 const Layout=preload("res://game/rural_layout.gd")
+const Climate=preload("res://game/climate.gd")
 const ENGINE_SHA256:="f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
 const WARMUP_FRAMES:=18
 const SAMPLE_FRAMES:=60
@@ -14,6 +15,7 @@ var world:Node3D
 var fauna:Node3D
 var observer:Node3D
 var lens:Camera3D
+var environment_settings:Environment
 var label:="after"
 var run_tag:=""
 var output_prefix:=""
@@ -100,7 +102,7 @@ func json_value(value:Variant)->Variant:
 	return value
 
 func hashes()->Dictionary:
-	var files:Array[String]=["qa/fauna_quality_profile.gd","game/rural_goat.gd","game/rural_fauna.gd","game/rural_layout.gd","game/model.gd","game/shore.gd","game/village_layout.gd","project.godot","assets/rural_fauna/goat.glb","assets/rural_fauna/manifest.json","assets/rural_fauna/provenance.json","assets/rural_fauna/LICENSE.txt","shaders/goat_coat.gdshader","shaders/goat_details.gdshader"]
+	var files:Array[String]=["qa/fauna_quality_profile.gd","game/rural_goat.gd","game/rural_fauna.gd","game/rural_layout.gd","game/model.gd","game/shore.gd","game/village_layout.gd","game/climate.gd","game/atmosphere.gd","game/main.gd","project.godot","assets/rural_fauna/goat.glb","assets/rural_fauna/manifest.json","assets/rural_fauna/provenance.json","assets/rural_fauna/LICENSE.txt","shaders/goat_coat.gdshader","shaders/goat_details.gdshader"]
 	for folder in ["game","shaders"]:
 		for name in DirAccess.get_files_at("res://"+folder):
 			if name.begins_with("fauna_quality_") and not name.ends_with(".uid"):files.append(folder+"/"+name)
@@ -141,6 +143,49 @@ func manager_audio_retired()->bool:
 	var sound:=audio_node()
 	return sound==null or sound.playbacks_retired()
 
+func fog_properties()->Dictionary:
+	var color:=environment_settings.fog_light_color
+	return {"enabled":environment_settings.fog_enabled,"mode":environment_settings.fog_mode,"density":environment_settings.fog_density,"light_color":[color.r,color.g,color.b,color.a],"light_energy":environment_settings.fog_light_energy,"sky_affect":environment_settings.fog_sky_affect,"height":environment_settings.fog_height,"height_density":environment_settings.fog_height_density,"sun_scatter":environment_settings.fog_sun_scatter,"aerial_perspective":environment_settings.fog_aerial_perspective,"volumetric_enabled":environment_settings.volumetric_fog_enabled}
+
+func apply_fog_fixture(enabled:bool)->Dictionary:
+	environment_settings.fog_enabled=enabled
+	if not enabled:return {"kind":"original focused clear view; fog disabled"}
+	# The fixed post-rain climate sample and fog expressions come from the
+	# hashed production climate.gd / atmosphere.gd. Keep the original light,
+	# routes and animal conditions to isolate this focused rendering case.
+	# This does not instantiate the full atmosphere, rain or evolving weather.
+	var state:Dictionary=Climate.sample(14.5)
+	var day:float=state.daylight;var dusk:float=state.twilight
+	var clouds:float=state.cloud;var mist:float=state.fog;var rain:float=state.rain
+	var golden:=Color(1.0,.67,.40)
+	var tint:=smoothstep(0.0,.025,maxf(mist,rain))
+	var aerial:=Color(.39,.50,.57).lerp(Color(.77,.82,.87),tint)
+	environment_settings.fog_mode=Environment.FOG_MODE_EXPONENTIAL
+	environment_settings.fog_density=(.00072 if lens.global_position.z>216.0 else .0018)+mist*.071+rain*.012
+	environment_settings.fog_light_color=Color(.106,.165,.29).lerp(aerial.lerp(golden,dusk*.65),day)
+	environment_settings.fog_light_energy=lerpf(.61,.86-clouds*.40,day)
+	environment_settings.fog_sky_affect=0.0
+	return {"kind":"production exponential fog only; existing focused light and animal conditions retained","climate_hours":14.5,"climate_sample":state,"eye_used":lens.global_position,"sources":["game/main.gd:_create_environment","game/atmosphere.gd:setup/apply","game/climate.gd:sample"]}
+
+func view_context()->Dictionary:
+	# An explicit listener overrides the active camera. No listener is added
+	# by this harness; record the actual native selection rather than assume.
+	# https://docs.godotengine.org/en/4.6/classes/class_viewport.html
+	var current:=root.get_camera_3d();var listener:=root.get_audio_listener_3d()
+	var ear:Vector3=listener.global_position if listener!=null else (current.global_position if current!=null else Vector3.ZERO)
+	var sound:=audio_node()
+	return {"local_observer":observer.global_position,"observer_union":fauna.observers.duplicate(),"camera":current.global_position if current!=null else Vector3.ZERO,"camera_is_profile_lens":current==lens,"native_listener_override":listener!=null,"native_ear":ear,"fauna_ear_available":sound!=null and sound.has_method("_ear_position"),"fauna_ear":sound.call("_ear_position") if sound!=null and sound.has_method("_ear_position") else null}
+
+func remote_fixture_matches(context:Dictionary)->bool:
+	if context.observer_union.size()!=2 or not context.camera_is_profile_lens:return false
+	var local:Vector3=context.local_observer;var camera:Vector3=context.camera;var ear:Vector3=context.native_ear
+	for row:Dictionary in fauna.records:
+		var at:Vector3=row.position
+		if Vector2(local.x,local.z).distance_to(Vector2(at.x,at.z))<=100.0 or camera.distance_to(at)<=100.0 or ear.distance_to(at)<=100.0:return false
+		if fauna.observer_distance(at)>=16.0:return false
+		if context.fauna_ear_available and Vector3(context.fauna_ear).distance_to(at)<=100.0:return false
+	return true
+
 func terrain()->void:
 	# Read the same unchanged Layout at the production near-stream 2m spacing.
 	# The focused patch is explicitly not the full streaming implementation.
@@ -161,15 +206,16 @@ func terrain()->void:
 func metrics()->Dictionary:
 	var rows:Array[Dictionary]=[];var rays:=0;var solves:=0;var touchdowns:=0;var solve_total:=0;var solve_max:=0;var diagnostics_available:=0
 	var pose_calls:=0;var contact_resets:=0;var rejected_landings:=0
+	var context:=view_context()
 	for body in fauna.bodies.values():
 		var gait:Dictionary=body.gait_diagnostics() if body.has_method("gait_diagnostics") else {}
 		if not gait.is_empty():diagnostics_available+=1
-		rows.append({"id":body.record.id,"position":body.global_position,"goal":body.record.goal,"state":body.record.state,"on_floor":body.is_on_floor(),"visible":body.visible,"animation_throttle_timer_s":body.get("_animation_timer"),"gait":gait})
+		rows.append({"id":body.record.id,"position":body.global_position,"goal":body.record.goal,"state":body.record.state,"on_floor":body.is_on_floor(),"visible":body.visible,"physics_processing":body.is_physics_processing(),"visual_processing":body.is_processing(),"union_observer_distance_m":fauna.observer_distance(body.global_position),"local_camera_distance_m":Vector3(context.camera).distance_to(body.global_position),"local_ear_distance_m":Vector3(context.native_ear).distance_to(body.global_position),"animation_throttle_timer_s":body.get("_animation_timer"),"gait":gait})
 		rays+=int(gait.get("rays",0));solves+=int(gait.get("solves",0));touchdowns+=int(gait.get("touchdowns",0))
 		solve_total+=int(gait.get("solve_usec",0));solve_max=maxi(solve_max,int(gait.get("solve_usec_max",0)))
 		pose_calls+=int(gait.get("pose_calls",0));contact_resets+=int(gait.get("contact_resets",0));rejected_landings+=int(gait.get("rejected_landings",0))
 	var sound:=audio_node()
-	return {"process_seconds":Performance.get_monitor(Performance.TIME_PROCESS),"physics_process_seconds":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),"buffer_bytes":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED),"physics_active_objects":Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS),"physics_collision_pairs":Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),"physics_islands":Performance.get_monitor(Performance.PHYSICS_3D_ISLAND_COUNT),"physics_frames":Engine.get_physics_frames(),"process_frames":Engine.get_process_frames(),"render_frames":Engine.get_frames_drawn(),"fauna_clock":fauna.clock,"fauna":fauna.diagnostics(),"gait_totals":{"available":diagnostics_available>0,"diagnosed_bodies":diagnostics_available,"rays":rays,"solves":solves,"pose_calls":pose_calls,"contact_resets":contact_resets,"rejected_landings":rejected_landings,"touchdowns":touchdowns,"solve_total_usec":solve_total,"solve_max_usec":solve_max},"bodies":rows,"audio":sound.diagnostics() if sound!=null else {"available":false}}
+	return {"process_seconds":Performance.get_monitor(Performance.TIME_PROCESS),"physics_process_seconds":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),"buffer_bytes":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED),"physics_active_objects":Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS),"physics_collision_pairs":Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),"physics_islands":Performance.get_monitor(Performance.PHYSICS_3D_ISLAND_COUNT),"physics_frames":Engine.get_physics_frames(),"process_frames":Engine.get_process_frames(),"render_frames":Engine.get_frames_drawn(),"fauna_clock":fauna.clock,"fauna":fauna.diagnostics(),"gait_totals":{"available":diagnostics_available>0,"diagnosed_bodies":diagnostics_available,"rays":rays,"solves":solves,"pose_calls":pose_calls,"contact_resets":contact_resets,"rejected_landings":rejected_landings,"touchdowns":touchdowns,"solve_total_usec":solve_total,"solve_max_usec":solve_max},"bodies":rows,"audio":sound.diagnostics() if sound!=null else {"available":false},"view":context,"fog":fog_properties()}
 
 func apply_fixture(walking:bool)->bool:
 	route_enabled=false;route_points.clear();route_cursor.clear();route_events.clear()
@@ -200,20 +246,24 @@ func percentile(values:Array[float],fraction:float)->float:
 	var sorted:=values.duplicate();sorted.sort()
 	return sorted[clampi(ceili(float(sorted.size())*fraction)-1,0,sorted.size()-1)] if not sorted.is_empty() else 0.0
 
-func sample(name:String,distance:float,walking:bool)->void:
+func sample(name:String,distance:float,walking:bool,expected_physical:int,fogged:=false,remote_near:=false)->void:
 	profile_phase=name;progress()
 	observer.position=fauna.ground(Vector3(367+distance,0,1382))+Vector3.UP*1.5
-	fauna.set_observers([observer.global_position])
+	var expected_observers:Array[Vector3]=[observer.global_position]
+	if remote_near:expected_observers.append(fauna.ground(Vector3(374,0,1382))+Vector3.UP*1.5)
+	fauna.set_observers(expected_observers)
 	if not self.apply_fixture(walking):return
 	var target:Vector3=fauna.ground(Vector3(367,0,1382))+Vector3.UP*.65
 	lens.global_position=target+Vector3(6.5,2.6,7.2) if distance<16 else target+Vector3(24,10,24)
+	if remote_near:lens.global_position=observer.global_position
 	lens.look_at(target);lens.make_current()
+	var fog_fixture:=apply_fog_fixture(fogged);var expected_fog:=fog_properties()
 	var ready_started:=Time.get_ticks_msec();var ready:=false
 	while Time.get_ticks_msec()-ready_started<10000:
-		ready=fauna.bodies.is_empty() if distance>100 else (fauna.bodies.size()==4 and fauna.bodies.values().all(func(body):return body.is_on_floor()))
+		ready=fauna.bodies.size()==expected_physical and (expected_physical==0 or fauna.bodies.values().all(func(body):return body.is_on_floor()))
 		if ready:break
 		await draw()
-	check(name+" reaches declared physical LOD",ready,{"distance":distance,"physical":fauna.bodies.size(),"wall_ms":Time.get_ticks_msec()-ready_started})
+	check(name+" reaches declared physical LOD",ready,{"distance":distance,"expected_physical":expected_physical,"physical":fauna.bodies.size(),"observer_union":fauna.observers.duplicate(),"wall_ms":Time.get_ticks_msec()-ready_started})
 	if not ready:return
 	var warmup_start:=Time.get_ticks_usec();var warmup_draws:=0
 	while warmup_draws<WARMUP_FRAMES or Time.get_ticks_usec()-warmup_start<1000000:
@@ -221,7 +271,16 @@ func sample(name:String,distance:float,walking:bool)->void:
 	var matches:=fixture_matches(walking)
 	check(name+" actually has the declared four-ID rest/walk fixture and authored routes",matches,fauna.capture_state())
 	if not matches:return
+	if fogged:
+		var fog_ok:bool=environment_settings.fog_enabled and environment_settings.fog_mode==Environment.FOG_MODE_EXPONENTIAL and environment_settings.fog_density>0.0 and not environment_settings.volumetric_fog_enabled and is_zero_approx(environment_settings.fog_sky_affect)
+		check(name+" enables the declared production-style Mobile fog",fog_ok,{"fixture":fog_fixture,"actual":fog_properties()})
+		if not fog_ok:return
+	if remote_near:
+		var context:=view_context();var union_ok:bool=context.observer_union==expected_observers and remote_fixture_matches(context)
+		check(name+" keeps the local host camera and ear far with a real near observer union",union_ok,context)
+		if not union_ok:return
 	var first:=metrics();var observations:Array[Dictionary]=[];var intervals:Array[float]=[]
+	var arrivals_at_start:=route_events.size()
 	var start:=Time.get_ticks_usec();var previous:=start
 	for i in SAMPLE_FRAMES:
 		await draw()
@@ -232,6 +291,23 @@ func sample(name:String,distance:float,walking:bool)->void:
 	var last:=metrics()
 	check(name+" records finite positive monotonic rendered intervals",intervals.size()==SAMPLE_FRAMES and intervals.all(func(ms):return is_finite(ms) and ms>0))
 	check(name+" retains its declared activity through the measured window",fixture_matches(walking))
+	check(name+" retains its declared physical body count throughout measurement",int(first.fauna.physical)==expected_physical and int(last.fauna.physical)==expected_physical and observations.all(func(row):return int(row.fauna.physical)==expected_physical),{"expected_physical":expected_physical,"first":first.fauna.physical,"last":last.fauna.physical})
+	check(name+" retains its actual fog and observer inputs throughout measurement",observations.all(func(row):return row.fog==expected_fog and row.view.observer_union==expected_observers and row.view.camera_is_profile_lens),{"fog":expected_fog,"observer_union":expected_observers})
+	if remote_near:
+		var active:=true
+		for row:Dictionary in observations:
+			active=active and not row.fauna.replica and row.bodies.size()==4
+			for body:Dictionary in row.bodies:
+				active=active and body.physics_processing and body.union_observer_distance_m<16.0 and body.local_camera_distance_m>100.0 and body.local_ear_distance_m>100.0
+				if row.view.fauna_ear_available:active=active and Vector3(row.view.fauna_ear).distance_to(body.position)>100.0
+		check(name+" retains four normal authoritative controllers with local camera and ear far",active)
+		if label=="after":
+			var first_gaits:Dictionary={};var contact_work:bool=first.gait_totals.diagnosed_bodies==4 and last.gait_totals.diagnosed_bodies==4
+			for body:Dictionary in first.bodies:first_gaits[body.id]=body.gait
+			for body:Dictionary in last.bodies:
+				var previous_gait:Dictionary=first_gaits.get(body.id,{})
+				contact_work=contact_work and int(body.gait.get("pose_calls",0))>int(previous_gait.get("pose_calls",0)) and int(body.gait.get("solves",0))>int(previous_gait.get("solves",0))
+			check(name+" keeps all four available authoritative contact solvers active",contact_work,{"first":first.gait_totals,"last":last.gait_totals})
 	if walking:check(name+" exercises actual arrival-triggered route updates",not route_events.is_empty(),route_events)
 	else:
 		var drift:=0.0;var last_by_id:Dictionary={}
@@ -244,7 +320,7 @@ func sample(name:String,distance:float,walking:bool)->void:
 	var output:=output_prefix+"-"+name+".png"
 	var saved:bool=root.get_texture().get_image().save_png(output)==OK
 	check(name+" saves its original native frame",saved)
-	var result:={"scenario":name,"observer":observer.global_position,"camera":lens.global_position,"camera_target":target,"camera_fov":lens.fov,"walking":walking,"warmup_frames":warmup_draws,"warmup_min_seconds":1.0,"sample_frames":SAMPLE_FRAMES,"elapsed_seconds":elapsed,"mean_observed_interval_ms":elapsed*1000.0/float(SAMPLE_FRAMES),"p50_ms":percentile(intervals,.50),"p95_ms":percentile(intervals,.95),"p99_ms":percentile(intervals,.99),"raw_frame_intervals_ms":intervals,"first":first,"last":last,"observations":observations,"authored_route_points":route_points.duplicate(true),"actual_arrival_goal_updates":route_events.duplicate(true),"picture":output,"picture_sha256":FileAccess.get_sha256(output) if saved else ""}
+	var result:={"scenario":name,"observer":observer.global_position,"observer_union":fauna.observers.duplicate(),"expected_physical":expected_physical,"remote_observer_fixture":remote_near,"remote_scope":"Explicit observer input fixture using the normal authority; no LAN transport or guest actor" if remote_near else "single local observer","camera":lens.global_position,"camera_target":target,"camera_fov":lens.fov,"fog_fixture":fog_fixture,"fog_properties":fog_properties(),"fauna_conditions":fauna.conditions.duplicate(true),"walking":walking,"warmup_frames":warmup_draws,"warmup_min_seconds":1.0,"sample_frames":SAMPLE_FRAMES,"elapsed_seconds":elapsed,"mean_observed_interval_ms":elapsed*1000.0/float(SAMPLE_FRAMES),"p50_ms":percentile(intervals,.50),"p95_ms":percentile(intervals,.95),"p99_ms":percentile(intervals,.99),"raw_frame_intervals_ms":intervals,"first":first,"last":last,"observations":observations,"authored_route_points":route_points.duplicate(true),"arrival_updates_at_sample_start":arrivals_at_start,"actual_arrival_goal_updates":route_events.duplicate(true),"picture":output,"picture_sha256":FileAccess.get_sha256(output) if saved else ""}
 	measurements.append(result)
 	progress()
 	print("OROM_FAUNA_PROFILE_SAMPLE ",name," p50_ms=",result.p50_ms," p95_ms=",result.p95_ms," rendered_intervals=",intervals.size())
@@ -276,7 +352,7 @@ func _run()->void:
 	root.size=Vector2i(1280,720);root.scaling_3d_scale=.85;root.msaa_3d=Viewport.MSAA_DISABLED
 	Engine.max_fps=0;DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	world=Node3D.new();root.add_child(world);terrain()
-	var environment:=WorldEnvironment.new();var env:=Environment.new()
+	var environment:=WorldEnvironment.new();var env:=Environment.new();environment_settings=env
 	env.background_mode=Environment.BG_COLOR;env.background_color=Color("99b3bf")
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("d6e5ef");env.ambient_light_energy=.42
 	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC;environment.environment=env;world.add_child(environment)
@@ -286,12 +362,15 @@ func _run()->void:
 	fauna=Fauna.new();world.add_child(fauna);fauna.setup(observer,null,null)
 	fauna.apply_conditions({"hour":12.0,"rain":0.0,"wind":.2,"shelter":false})
 	lens=Camera3D.new();lens.near=.06;lens.fov=50.0;world.add_child(lens);lens.make_current()
-	await sample("near-idle",7.0,false)
-	await sample("near-walk",7.0,true)
-	await sample("mid-walk",29.0,true)
-	await sample("far-logical",130.0,true)
-	route_enabled=false
+	await sample("near-idle",7.0,false,4)
+	await sample("near-walk",7.0,true,4)
+	await sample("mid-walk",29.0,true,4)
+	await sample("far-logical",130.0,true,0)
 	check("all four matching focused scenarios completed",measurements.size()==4)
+	await sample("near-walk-fog",7.0,true,4,true)
+	await sample("remote-near-host-far",130.0,true,4,false,true)
+	route_enabled=false
+	check("both additional fog and remote-union scenarios completed",measurements.size()==6 and measurements[4].scenario=="near-walk-fog" and measurements[5].scenario=="remote-near-host-far")
 	check("source and asset bytes remained unchanged",source_before==hashes())
 	check("official engine remained unchanged",engine_before==FileAccess.get_sha256(OS.get_executable_path()))
 	check("strict launch manifest stayed unchanged",FileAccess.get_sha256(launch_path)==launch_sha)
@@ -310,7 +389,7 @@ func _run()->void:
 	while Time.get_ticks_msec()<deadline and (not retiring.all(func(value):return value.get_ref()==null) or not manager_audio_retired()):await draw()
 	check("profile audio retires before world teardown",retiring.all(func(value):return value.get_ref()==null) and manager_audio_retired(),{"fauna_owner_retiring":fauna_retiring,"manager_audio_retired":manager_audio_retired()})
 	var asset_manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/rural_fauna/manifest.json"))
-	var report:={"passed":checks.all(func(row):return row.passed),"label":label,"source_commit_supplied_by_runner":OS.get_environment("OROM_FAUNA_SOURCE_COMMIT"),"engine":Engine.get_version_info(),"engine_sha256":engine_before,"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"adapter_api":RenderingServer.get_video_adapter_api_version(),"display":DisplayServer.get_name(),"platform":OS.get_name(),"resolution":[1280,720],"scale":root.scaling_3d_scale,"frame_cap":Engine.max_fps,"vsync_request":"disabled","physics_engine_setting":ProjectSettings.get_setting("physics/3d/physics_engine","DEFAULT"),"direct_space_class":world.get_world_3d().direct_space_state.get_class(),"physics_ticks_per_second":Engine.physics_ticks_per_second,"terrain_triangles":terrain_triangles,"asset_manifest":asset_manifest,"source_hashes":source_before,"checks":checks,"samples":measurements,"audio_end":audio_end,"monitor_limits":"Performance primitives include passes/indices and are not unique asset triangles. Some Performance monitors lag by up to one second or are debug-only. Gait counters are unavailable on the baseline; diagnosed_bodies distinguishes that from measured zero.","scope":"Focused original four IDs on the same 2 m sampled Layout patch. Identical camera/light/observer/conditions/mesh patch and seeded waypoint routes per scenario. Goal changes require actual arrivals. Normal physics/AI/animation/audio remain active; no whole-world main, autosave, weather or Android workload. Dynamic motion samples disclose any timing-dependent differences. Frame intervals use monotonic frame_post_draw wall time, not fixed simulation or presentation timing. Shared-host software-render results are observations, not causal speedup or physical-device acceptance.","physical_A35":false,"subjective_listening":"pending"}
+	var report:={"passed":checks.all(func(row):return row.passed),"label":label,"source_commit_supplied_by_runner":OS.get_environment("OROM_FAUNA_SOURCE_COMMIT"),"engine":Engine.get_version_info(),"engine_sha256":engine_before,"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"adapter_api":RenderingServer.get_video_adapter_api_version(),"display":DisplayServer.get_name(),"platform":OS.get_name(),"resolution":[1280,720],"scale":root.scaling_3d_scale,"frame_cap":Engine.max_fps,"vsync_request":"disabled","physics_engine_setting":ProjectSettings.get_setting("physics/3d/physics_engine","DEFAULT"),"direct_space_class":world.get_world_3d().direct_space_state.get_class(),"physics_ticks_per_second":Engine.physics_ticks_per_second,"terrain_triangles":terrain_triangles,"asset_manifest":asset_manifest,"source_hashes":source_before,"checks":checks,"samples":measurements,"audio_end":audio_end,"monitor_limits":"Performance primitives include passes/indices and are not unique asset triangles. Some Performance monitors lag by up to one second or are debug-only. Gait counters are unavailable on the baseline; diagnosed_bodies distinguishes that from measured zero.","scope":"Six focused scenarios with the original four IDs on the same 2 m Layout patch. The first four fixtures retain their original camera/light/conditions/routes. The added fog case applies only the hashed production exponential-fog recipe to the same near walking fixture. The added observer-union case retains four normal authoritative bodies for an explicit near remote position while the local host camera and ear remain far; it does not exercise LAN transport or a guest actor. Goal changes require actual arrivals. Normal physics/AI/animation/audio remain active; no whole-world streaming, autosave, evolving weather, village/NPC or Android workload. Dynamic samples disclose timing-dependent differences. Intervals use monotonic frame_post_draw wall time, not fixed simulation or presentation timing. Shared-host software-render results are observations, not causal speedup or physical-device acceptance.","physical_A35":false,"subjective_listening":"pending"}
 	report.run=run_tag;report.complete=true;report.wall_seconds=float(Time.get_ticks_usec()-started_usec)/1000000.0
 	report.launch=launch_proof;report.launch_sha256=launch_sha
 	report.memory_limits="Static engine memory includes retained harness observations. Candidate rows contain richer gait/navigation/audio dictionaries; first-to-last growth is not an isolated runtime leak or cost measurement."

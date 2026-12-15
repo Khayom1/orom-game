@@ -51,6 +51,7 @@ def main() -> int:
         "world": (native + ["res://qa/rural_fauna_world_test.gd"], 150, "OROM_RURAL_FAUNA_WORLD_OK", ["build/rural-fauna-world.json"]),
         "motion": (native + ["res://qa/fauna_quality_motion_test.gd", "--fixed-fps", "60"], 90, "OROM_FAUNA_QUALITY_MOTION_OK", ["build/fauna-quality-motion.json"]),
         "flee": (native + ["res://qa/fauna_quality_flee_test.gd", "--fixed-fps", "24"], 90, "OROM_FAUNA_QUALITY_FLEE_OK", ["build/fauna-quality-flee.json"]),
+        "turn": (native + ["res://qa/fauna_quality_turn_test.gd", "--fixed-fps", "15"], 90, "OROM_FAUNA_QUALITY_TURN_OK", ["build/fauna-quality-turn.json"]),
         "behavior": (native + ["res://qa/fauna_quality_behavior_test.gd", "--fixed-fps", "60"], 90, "OROM_FAUNA_QUALITY_BEHAVIOR_OK", ["build/fauna-quality-behavior.json"]),
         "lifecycle": (native + ["res://qa/fauna_quality_lifecycle_test.gd", "--fixed-fps", "60"], 90, "OROM_FAUNA_QUALITY_LIFECYCLE_OK", ["build/fauna-quality-lifecycle.json"]),
         "audio": (native + ["res://qa/fauna_quality_audio_test.gd"], 120, "OROM_FAUNA_QUALITY_AUDIO_OK", ["build/fauna-quality-audio"]),

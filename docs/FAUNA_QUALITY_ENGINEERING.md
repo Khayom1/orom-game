@@ -74,6 +74,30 @@ passes 8/8 unchanged checks: zero resets, 27 actual supported callbacks, 77 rays
 At this cadence the threshold yields 12 actual poses per simulated second;
 neither that number nor the fixed simulation rate is a performance benchmark.
 
+The first complete main movie then exposed a different turn defect that the
+straight-route gates did not cover. At a refuge turn, an evaluated sole missed
+its target by 0.324575m, and the old pre-solve hook could report a landing while
+the hoof remained 0.256667m away. A new fixed15 native regression reproduces the
+turn with the actual imported rig/capsule and 16 authored bearing vertices per
+hoof. The RED run fails reach, planted XZ, lift-off penetration and callback
+contact. The corrected run passes the same ten checks with the identical
+3.897534m trajectory and 1.978057-radian heading change: target error falls from
+0.250891m to 0.071640m, planted XZ from 0.115128m to 0.000252m, and all 27
+callbacks correspond to actual bearing contact. Minimum bearing clearance is
+-0.008787m within the unchanged -0.018m tolerance, not a zero-penetration claim.
+
+Current stance reach is checked in all directions. Normal future landing reach
+uses the predicted hip at touchdown, retaining useful stride lead. Affected
+feet take short corrective steps from their last evaluated soles; a turn never
+resets all four locks or moves the authoritative capsule. Toe/heel clearance
+continues through lift-off, with conservative authored sole bounds and at most
+two IK solves per foot. Support is provisional until the evaluated hoof passes
+separate XZ and sole-plane contact checks; only then is the anchor committed and
+a hoof event emitted. The turn fixture observes 28 corrective steps, three
+replans and 22 rejected provisional contacts, with a peak of seven support
+queries/eight solves in a pose. These costs remain explicit for the full main
+replay and matched profile; they are not assumed free.
+
 Graze/drink head articulation remains compatible with the original rig. Small
 bounded gaze, ear and tail motion adds individual variation. A damped neck
 correction uses the evaluated muzzle and surveyed water height after slope
@@ -130,12 +154,12 @@ It does not modify or replace the original workflow or tests.
 
 ```sh
 python3 tools/fauna_quality_verify.py --godot /absolute/godot-4.6.3 \
-  --only fauna,world,motion,flee,behavior,lifecycle,audio --label native_attempt_01
+  --only fauna,world,motion,turn,flee,behavior,lifecycle,audio --label native_attempt_01
 python3 tools/fauna_quality_verify.py --godot /absolute/godot-4.6.3 \
   --only cold-save,session-save,lan --label persistence_attempt_01
 ```
 
-The deterministic motion/flee/behavior/lifecycle fixtures use accelerated fixed
+The deterministic motion/turn/flee/behavior/lifecycle fixtures use accelerated fixed
 simulation. Audio uses real mixer wall time. The unchanged cold-save launcher
 uses two actual native processes; the unchanged LAN launcher uses two full
 production scenes over loopback ENet. They are not mocked transport tests.
@@ -207,6 +231,16 @@ reacquisition jump, parser errors, and one queued audio block at pause transitio
 Corrections require a fresh run rather than relabeling an old result. No original
 gate is weakened. Current accepted results, remaining tests, artifact hashes and
 the exact frozen source are recorded in the status/handoff and Draft PR.
+
+During the first corrected baseline profile, the assigned workspace began
+returning `OSError30: Read-only file system` on writes. Existing files remained
+readable; the completed source0b7f764 native/movie/audio evidence was preserved
+in Library. A normal writable temporary directory allowed an independent exact
+Git clone and detached baseline, copies of only our missing asset inputs,
+verified private engine/driver and fresh imports for each checkout. No mount,
+permission or shared checkout was changed. The interrupted profile is rejected;
+the recovery receipt and original partial log are retained. Git remains durable
+source storage; generated evidence is preserved in Library.
 
 No main/player/world/character/layout/save/LAN/workflow/export/signing code or
 Terrain branch is edited here. No paid service, additional external session,

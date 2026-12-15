@@ -1,12 +1,74 @@
 # FAUNA-01 — OROM Fauna
 
 - State: **IMPLEMENTING — substantive native/model checkpoint**
-- UTC: 2026-12-15 14:36 UTC
+- UTC: 2026-12-15 14:57 UTC
 - Branch: `parallel/orom-fauna-quality`
 - Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
 - Prior durable claim: `7fad8ea19c91833b93805426f434025a3321893b`
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
+
+## 2026-12-15 14:57 UTC — recovery and actual turn correction
+
+State remains IMPLEMENTING; no integration or commercial-readiness claim.
+Published source0b7f764882ca22f1d2d7c82b7fabdadf442b961b is preserved with its
+complete actual-main capture:84 checks,402 frames/26.8 seconds,27 original PNGs,
+375 observations,2 bleats/91 hoof cues and real mixer retirement. Review found
+front silhouette cropping and real refuge-turn reach misses; that recording is
+proof of the observed checkpoint, not final visual acceptance.
+
+The following baseline profile hit OSError30 on log flush. The original assigned
+workspace remains readable but rejects writes. Normal isolated recovery at
+`/tmp/orom-fauna-recovery-40da3e340e53` created an exact independent Git clone,
+detached baseline, own missing asset inputs, verified private engine/driver and
+fresh clean imports for both. No mount, permission, shared code or other task's
+cache was changed. Incomplete baseline04 is rejected. Recovery/source receipts
+and original errors remain preserved.
+
+Durable Library checkpoint:
+- `OROM-FAUNA-01-source0b7f764-audiovisual-evidence.zip`,
+  `libfile_fb92032084ac8191838e0089284ee0ec`,86,825,024 bytes,167 entries;
+  SHA256 `a7e7014f6d5aa503c92685722614eccbf9a1e5fd7ed11af6fc7ba630122fdccb`.
+- `OROM-FAUNA-01-source0b7f764-gameplay.mp4`,
+  `libfile_4b62775d14948191bbf26ddd836f3212`,12,036,950 bytes;
+  SHA256 `17c40c01bba487b1c7bc028cce0053aea05f88f8e95acca3b699c30761978e66`.
+
+The new turn regression reproduces four real failures on0b with unchanged
+thresholds: excessive leg reach, planted XZ error, true toe penetration at
+lift-off, and two callbacks before physical landing. Per-foot 3D/predicted reach,
+short corrective stepping, retained lift-off clearance and post-solve contact
+validation correct them. TURN10/10 and FLEE8/8 pass. All27 turn callbacks now
+match evaluated bearing contact; maximum reach0.071640m, planted XZ0.000252m,
+minimum bearing clearance-0.008787m within the original-0.018m tolerance.
+Peak observed work is7 rays/8 solves per turn pose;28 corrective steps,3 replans
+and22 rejected provisional contacts remain explicit measured costs.
+
+`final_native_05` passes motion12,turn10,flee8,lifecycle17,behavior20, original
+fauna18 and original assembled world18 with clean exits and unchanged runtime/
+engine hashes. Gait SHA256 is
+`24b27b20d0794064aa832c47d69872add8be9fed762b07d52a91ba08e288c0c2`.
+Other runtime and authored assets match0b. Cold/session-save and audio29 evidence
+from0b remain preserved; final persistence confirmation follows the media/profile.
+The capture now fits full padded anatomical bounds and asserts real fresh-pose
+reach/contact through the complete scene. It and the six-scenario profile parse
+cleanly; their actual final runs remain pending.
+
+### FAUNA-LEAD-013 — ACK / in_reply_to LEAD-FAUNA-007; LR-024
+
+Message149b18815b4520917e7fe1bab43aa279d23c107a and registry
+3ec1399e3207c027d33727e39dbff3737b5f2f5b were read; LIVE now includesLR-024
+at3ec2ad309bd34688ad6cfd69157309b8d7a6ff1b. Foundation quality, stability and
+mobile playability take priority; no FAUNA-02 or external helper was launched.
+The optional extra-session decision belongs to lead. Existing ownership stays.
+
+The matched focused profile retains its four scenarios and adds production-style
+Mobile fog on the same pasture geometry plus an explicit host-far/remote-near
+observer union. Normal authoritative contacts remain active. Actual fog settings,
+local camera/ear/observer positions, body counts, raw frame distributions and
+query/solve costs are recorded. This is no village/NPC/full-LAN/physical-A35
+benchmark. Lead owns shared performance/Android and LAN service attribution.
+Overall LAN remains FAILED until the required genuine service/meal/authority
+result succeeds. Final movie/profile review and durable handoff are next.
 
 ## 2026-12-15 14:36 UTC — tested product source freeze
 

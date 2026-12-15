@@ -237,14 +237,50 @@ func view(at:Vector3,target:Vector3,fov:=48.0)->void:
 func follow(id:String,offset:Vector3,height:=.65,fov:=48.0)->void:
 	following_id=id;camera_offset=offset;camera_height=height;lens.fov=fov;update_camera()
 
-func picture(name:String)->void:
+func anatomy_corners(node:Node,points:Array[Vector3])->void:
+	if node is MeshInstance3D and node.mesh!=null:
+		# Resource/rest bounds plus a pose allowance, not evaluated skin bounds.
+		# https://docs.godotengine.org/en/4.6/classes/class_aabb.html
+		var box:AABB=node.get_aabb().grow(.15)
+		for corner in 8:points.append(node.global_transform*box.get_endpoint(corner))
+	for child in node.get_children():anatomy_corners(child,points)
+
+func anatomy_framing(body:Node3D)->Dictionary:
+	var corners:Array[Vector3]=[];anatomy_corners(body,corners)
+	# At 1280x720 this leaves 24px below the title and 26px above the caption.
+	var safe:=Rect2(Vector2(48,96),Vector2(root.size)-Vector2(96,160))
+	var projected:Array[Vector2]=[];var behind:=0;var inside:=not corners.is_empty()
+	for corner in corners:
+		var point:=lens.unproject_position(corner);projected.append(point)
+		var in_front:=not lens.is_position_behind(corner)
+		behind+=int(not in_front)
+		inside=inside and in_front and is_finite(point.x) and is_finite(point.y) and safe.has_point(point)
+	return {"passed":inside,"mesh_count":int(corners.size()/8.0),"pose_padding_m":.15,"safe_min_px":safe.position,"safe_max_px":safe.end,"projected_corners_px":projected,"corners_behind_camera":behind,"camera_offset":camera_offset,"camera_target_height_m":camera_height,"camera_fov_degrees":lens.fov,"limit":"Each mesh resource AABB is expanded and transformed by its current node transform. It does not evaluate bone-skinned vertices or occlusion; padding is a conservative rest-view allowance, and original PNGs still require visual review."}
+
+func retreat_anatomy_camera(body:Node3D,remaining:int)->int:
+	var retreats:=0
+	while retreats<remaining and not anatomy_framing(body).passed:
+		# Retreat on the existing sightline; only the camera changes. Six 10%
+		# steps are a finite fit budget, and failure remains a failed check.
+		var target_offset:=Vector3.UP*camera_height
+		camera_offset=target_offset+(camera_offset-target_offset)*1.10
+		update_camera();retreats+=1
+	return retreats
+
+func picture(name:String,anatomy_body:Node3D=null,retreats:=0)->void:
 	# Count the still's native draw in the same evidence timeline as the movie.
 	await frames(1)
+	var framing:Dictionary={}
+	if anatomy_body!=null:
+		framing=anatomy_framing(anatomy_body);framing.retreat_steps=retreats
+		check(name+" conservative mesh bounds clear title and caption",framing.passed,framing)
 	var image:=root.get_texture().get_image()
 	var path:=output_prefix+"-"+name+".png"
 	var saved:bool=image!=null and not image.is_empty() and image.save_png(path)==OK
 	check(name+" native image saved",saved)
-	pictures.append({"name":name,"path":path,"sha256":FileAccess.get_sha256(path) if saved else "","frame":frames_written,"observation":observation()})
+	var entry:={"name":name,"path":path,"sha256":FileAccess.get_sha256(path) if saved else "","frame":frames_written,"observation":observation()}
+	if not framing.is_empty():entry.anatomy_framing=framing
+	pictures.append(entry)
 	progress()
 
 func wait_for(predicate:Callable,wall_seconds:=35.0,max_frames:=525)->bool:
@@ -299,17 +335,19 @@ func anatomy()->void:
 	var state:Dictionary=fauna.default_state();state.clock=fauna.clock
 	for row:Dictionary in state.goats:
 		row.state="rest";row.until=float(state.clock)+60.0;row.yaw=0.0
-	stage("anatomy","Чор шахсият — назар аз пеш, паҳлу ва қафо",{"starting_herd":state,"animal_pose_override":false,"camera_cuts":true})
+	stage("anatomy","Чор шахсият — назар аз пеш, паҳлу ва қафо",{"starting_herd":state,"animal_pose_override":false,"camera_cuts":true,"camera_framing":"Fixed 50 degree FOV and 0.84m target; at most six 10 percent camera retreats to fit padded resource bounds. Actual framing and its skin-bound limitation are recorded with each original still."})
 	if not await restore_fixture(state,"anatomy rest fixture"):return
 	for id in IDS:
 		if not fauna.bodies.has(id):check(id+" exists for close views",false);continue
 		var body:Node3D=fauna.bodies[id]
-		for angle in [{"name":"front","offset":Vector3(-.6,1.20,-2.35)},{"name":"side","offset":Vector3(-2.65,1.18,-.05)},{"name":"rear","offset":Vector3(.55,1.25,2.5)}]:
-			follow(id,body.global_basis*angle.offset,.72,43.0)
+		for angle in [{"name":"front","offset":Vector3(-.7,1.4,-3.5)},{"name":"side","offset":Vector3(-3.1,1.4,-.05)},{"name":"rear","offset":Vector3(.65,1.4,3.2)}]:
+			follow(id,body.global_basis*angle.offset,.84,50.0)
+			var retreats:=retreat_anatomy_camera(body,6)
 			await frames(3)
+			retreats+=retreat_anatomy_camera(body,6-retreats)
 			var projected:=lens.unproject_position(body.global_position+Vector3.UP*.65)
 			check(id+" "+angle.name+" inside native view",not lens.is_position_behind(body.global_position) and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(projected),projected)
-			await picture(id+"-"+angle.name)
+			await picture(id+"-"+angle.name,body,retreats)
 	stage("graze","Чаридан — сар ва гардани ҳаракаткунанда",{"goal_at_current_supported_position":true,"pose_override":false})
 	for row:Dictionary in fauna.records:fauna._set_goal(row,"graze",row.position,30.0)
 	follow("pasture_01",Vector3(-2.5,1.0,-1.1),.55,45.0)
@@ -510,11 +548,35 @@ func _run()->void:
 	if segment in ["all","streaming"]:await streaming()
 	await finish()
 
+func audit_contacts()->Dictionary:
+	var last_poses:Dictionary={};var evaluated:=0;var planted:=0
+	var maximum_reach:=0.0;var maximum_slide:=0.0;var worst:Dictionary={};var finite:=true
+	for sample:Dictionary in samples:
+		for row:Dictionary in sample.goats:
+			if not row.has("gait") or not row.get("on_floor",false) or not row.gait.get("contacts",false):continue
+			var poses:=int(row.gait.get("pose_calls",0))
+			if poses<=2 or last_poses.get(row.id,-1)==poses:continue
+			last_poses[row.id]=poses
+			for foot:Dictionary in row.get("feet",[]):
+				if not foot.supported:continue
+				var point:Vector3=foot.position;var target:Vector3=foot.target;var anchor:Vector3=foot.anchor
+				finite=finite and point.is_finite() and target.is_finite() and anchor.is_finite()
+				var error:=point.distance_to(target);evaluated+=1
+				if error>maximum_reach:
+					maximum_reach=error;worst={"phase":sample.phase,"frame":sample.frame,"id":row.id,"foot":foot.key,"error_m":error}
+				if foot.stance:
+					planted+=1;maximum_slide=maxf(maximum_slide,Vector2(point.x-anchor.x,point.z-anchor.z).length())
+	var result:={"evaluated_supported_feet":evaluated,"planted_feet":planted,"max_target_error_m":maximum_reach,"max_stance_xz_error_m":maximum_slide,"worst":worst,"scope":"Actual evaluated sole-centre markers on fresh supported poses in the complete main sequence, including refuge turns. These are not every skinned bearing vertex; the separate turn gate evaluates authored sole vertices and each callback."}
+	check("main sequence keeps fresh supported leg targets within retained reach bound",finite and evaluated>0 and maximum_reach<.14,result)
+	check("main sequence retains planted sole positions through actual turns",finite and planted>0 and maximum_slide<.055,result)
+	return result
+
 func finish()->void:
 	recording=false;following_id=""
 	if not stages.is_empty():
 		stages[-1].end_frame=frames_written;stages[-1].end_wall_usec=Time.get_ticks_usec();stages[-1].end_fauna_clock=fauna.clock
 	var final_sound:=audio_node()
+	var contacts_audit:Dictionary=audit_contacts() if not before_mode else {"available":false,"reason":"baseline has no evaluated contact diagnostics"}
 	var audio_summary:Dictionary=final_sound.diagnostics() if final_sound!=null else {}
 	var audio_events:Array=final_sound.events.duplicate(true) if final_sound!=null else []
 	if not before_mode:check("candidate exposes bounded in-engine fauna audio",final_sound!=null and int(audio_summary.get("peak_active",0))<=4,audio_summary)
@@ -548,6 +610,7 @@ func finish()->void:
 	report.run=run_tag;report.complete=true;report.wall_seconds=float(Time.get_ticks_usec()-started_usec)/1000000.0;report.waits=waits
 	report.launch=launch_proof;report.launch_sha256=launch_sha;report.actual_process_deltas_seconds=process_deltas
 	report.audio_audit=audio_audit;report.observed_audio_events=audio_event_history
+	report.contacts_audit=contacts_audit
 	report.segment_contract={"anatomy":"12 rest views plus native graze","flat":"one actual level route","slope":"one actual sloped route","drink":"four actual bank approaches and contacts","refuge":"storm approach then night rest","streaming":"near fixture then far and re-entry with no further herd writes","all":"the six preceding segments in that order; each begins from its own disclosed fixture"}
 	report.retry_scope="A segment is diagnostic evidence for its named scope only, never a substitute for a successful all run or the unchanged product capture. Fixed simulation fixtures are repeated; readiness latency, physics, AI, gaze, audio and render work remain measured differences."
 	var output:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)
