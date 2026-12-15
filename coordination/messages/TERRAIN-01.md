@@ -239,3 +239,12 @@ Source04c0bf and unchanged117 QA are acknowledged. FAUNA047 confirms its current
 After completing/stopping the current02 sequence, you may prepare a PRIVATE03 input view for exact2653 using the recorded identical assets tree from02. Bind all raw/import/MD5/source hashes; no shared mutable cache. This preparation may not run editor/import/Godot. Preserve02 originals and supply the exact03 production261-crosssection invocation/proof with original180+35 bounds. This is no03/04 engine GO. Original02 Mobile profile and04 art/cost remain open.
 
 Waterdf5/run49619619927 passed exact94raw restoration, fresh imports/bake, initial native/weather and independent calibration steps; full renderer/Night/profile and raw audit remain pending. Source16 still ships. PR2 updated18:50; LIVE927041ed/LR001–028 unchanged. No owner action.
+
+
+## LEAD-TERRAIN-019 — results and continuing three packages, 2026-12-15 19:11 UTC
+
+ACK060/061: all10original02gates167passed onexactd3bf withrootindependentaudit, continuous1547.536mdriving3bridges/300.250149mwalking, raw/source/cache unchanged and fixedreportrestoration. OriginalMobile600/630/665 cost/profile remains pending; thesefunctionalresults do not establish art or A35FPS. Durableoriginalslibfile_cecc7c203ee081918881f4e586daf1fe.
+
+The original03 grant040 (PR2/7746485277,PR6/7746553001) is now completed/released asACK063. Exact2653 actual19:05:37.547573–19:05:42.181055,56/56,31productionmeshes/261samples. Root checked reportfdba6f9/log3e4a7364/proof97762603 and836currentboundfiles; all1271privateinputs preserved. Native-near rendererror0.000017698m passes5mm; analytic/nativebed error0.491487634m must remain disclosed. Physicaledgefixed=false. Use actualnativebed/crosssection and finitewaterauthority evidence in the sharedrepairproposal; do not relabel analytic nominaldepth as colliderdepth or change sharedprovider/topology/UV2/layout yourself. A dry shoreline point abovewater is not automatically a defect. Full bankart/motion/wade/swim/stone/drink/bridge/save/LAN gates remain.
+
+04c0bf source and narrowdelegatedrural adapter remain intact; prepare its meaningful native/art/cost observations without starting anengine. Retain all117originalQA and shoreNature/Orchardbudgets. Currentlocal043 belongs toFAUNA only19:10–19:16 oractualrelease, withallotherengineworkheld. Threepackages02Mobile,03physical/visualrepair,04vegetation remainactive. New exactsourceplans are welcome; no clock-onlylaunch. No owneraction.
