@@ -36,12 +36,19 @@ MAX_MEMBER_BYTES = 512 * 1024 * 1024
 MAX_EXPANDED_BYTES = 2 * 1024 * 1024 * 1024
 MAX_MEMBERS = 10000
 PREVIEW_BYTES = 12 * 1024 * 1024
+COMMON_VIEW = {"viewport": [1280, 720], "first_person": False,
+               "yaw": 0.0, "pitch": -.18, "near": .075, "far": 240.0, "fov": 65.0,
+               "projection": 0, "keep_aspect": 1, "h_offset": 0.0, "v_offset": 0.0}
+VIEW_POSITION_TOLERANCE_METRES = .05
+VIEW_AXIS_TOLERANCE_DEGREES = .5
 PHYSICS_CLASSES = {"space_state_class": "GodotPhysicsDirectSpaceState3D",
                    "body_state_class": "GodotPhysicsDirectBodyState3D"}
 ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|\bERROR:|ObjectDB instances leaked|resources still in use|Segmentation fault|Fatal signal", re.I)
 CONTROLLER_FILES = ("tools/recovery_profile.py", "tests/test_recovery_profile.py", "docs/RECOVERY_PROFILE_16.md")
 SCOPE = ("Fresh exact 0.4/source16 code with contemporary source16 prepared raw resources and fresh 4.6.3 imports. "
-         "One-runner sequential software Mobile inspection samples; autosave and ambient/vehicle audio excluded. "
+         "One-runner sequential software Mobile inspection samples with EXTERNAL-ONLY common240m camera far plane "
+         "(tracked baseline240m/current640m retained); Dummy audio, autosave and ambient/vehicle audio excluded. "
+         "The original source16 CI profile remains its ordinary640m view. "
          "Not historical 0.4 APK/cache reconstruction, ordinary full-shipping CPU/audio cost, physical Android FPS, "
          "causal optimization attribution, battery, temperature, or an artistic approval.")
 
@@ -304,19 +311,24 @@ def source_function(text, name, following):
 
 
 def measured_block(source):
-    start = source.find("\tawait draw_frames(18)\n")
+    start = source.find("\tvar started:=Time.get_ticks_usec()\n")
     finish = source.find("\tvar elapsed:=", start)
-    require(start >= 0 and finish >= start, "Original18+60 sampler missing")
+    require(start >= 0 and finish >= start, "Original60-draw timed sampler missing")
     finish = source.find("\n", finish)
     require(finish > start, "Sampler elapsed-time boundary missing")
     return source[start:finish + 1]
 
 
 def external_harness(original, output, pass_id, commit):
-    """Same source16 measured block; raw copies occur only AFTER its end."""
+    """Same source16 timed block; view read precedes start, raw copies follow end."""
     draw = source_function(original, "draw_frames(", "sample(")
     sample = source_function(original, "sample(", "_run(")
     block = measured_block(sample)
+    require(sample.count("\tawait draw_frames(18)\n") == 1
+            and sample.index("\tawait draw_frames(18)\n") < sample.index("\tvar started:="),
+            "Original18-draw warmup differs")
+    sample = sample.replace("\tvar started:=Time.get_ticks_usec()\n",
+                            "\tmeasured_view=observe_view()\n\tvar started:=Time.get_ticks_usec()\n", 1)
     require("for frame in 60:" in block and "await RenderingServer.frame_post_draw" in block,
             "Original actual-render sampler contract differs")
     anchor = "\tintervals.sort();calls.sort();tris.sort()\n"
@@ -338,6 +350,8 @@ def external_harness(original, output, pass_id, commit):
 const Scene=preload("res://game/main.tscn")
 var game:Node3D
 var results:Array[Dictionary]=[]
+var measured_view:Dictionary={}
+var original_camera_far:=0.0
 var label:=@@PASS@@
 func _initialize()->void:_run.call_deferred()
 @@DRAW@@
@@ -350,6 +364,21 @@ func observed(object:Object,key:String,fallback:Variant=null)->Variant:
 func rejected(message:String)->void:
 	push_error(message)
 	quit(2)
+func vector_row(value:Vector3)->Array:
+	return [value.x,value.y,value.z]
+func observe_view()->Dictionary:
+	var camera:Camera3D=game.player.camera
+	var transform:Transform3D=camera.global_transform
+	return {"viewport":[root.size.x,root.size.y],"first_person":bool(game.player.first_person),
+		"yaw":float(game.player.yaw),"pitch":float(game.player.pitch),
+		"near":camera.near,"far":camera.far,"fov":camera.fov,
+		"projection":camera.projection,"keep_aspect":camera.keep_aspect,
+		"h_offset":camera.h_offset,"v_offset":camera.v_offset,
+		"camera_origin":vector_row(transform.origin),
+		"camera_basis":[vector_row(transform.basis.x),vector_row(transform.basis.y),vector_row(transform.basis.z)],
+		"player_feet":vector_row(game.player.global_position),
+		"observed_after_warmup_draws":18,"original_camera_far":original_camera_far,
+		"external_only_common_view":true}
 func _run()->void:
 	if DisplayServer.get_name()=="headless" or RenderingServer.get_current_rendering_method()!="mobile":
 		rejected("Fresh coast requires actual Mobile rendering");return
@@ -361,7 +390,9 @@ func _run()->void:
 	game.controls.hud_visible=false
 	var place:=Vector3(0,game._shore_height(0,7)+.05,7)
 	game.player.global_position=place
-	game.player.yaw=0;game.player.pitch=-.18
+	game.player.first_person=false;game.player.yaw=0;game.player.pitch=-.18
+	original_camera_far=game.player.camera.far
+	game.player.camera.near=.075;game.player.camera.far=240.0;game.player.camera.fov=65.0
 	var loading_started:=Time.get_ticks_usec()
 	var loading_draws:=0
 	var ready:=false
@@ -379,8 +410,6 @@ func _run()->void:
 		"full_background_streaming_quiescence_required":false}
 	if streamer!=null:readiness["streaming"]=streamer.diagnostics()
 	game.climate.elapsed_seconds=0
-	var start_at:=game.player.global_position
-	var camera_start:=game.player.camera.global_transform
 	var climate_start:float=float(game.climate.elapsed_seconds)
 	await sample("coast")
 	var body:=PhysicsServer3D.body_get_direct_state(game.player.get_rid())
@@ -400,6 +429,7 @@ func _run()->void:
 		"engine":Engine.get_version_info().string,"engine_build_hash":Engine.get_version_info().hash,
 		"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),
 		"display_server":DisplayServer.get_name(),"platform":OS.get_name(),"resolution":[1280,720],
+		"audio_driver":AudioServer.get_driver_name(),"auditory_assessment":false,
 		"quality":"balanced, adaptive disabled, 30FPS cap","actual_cap":Engine.max_fps,
 		"adaptive":bool(game.settings.adaptive),"inspection_scope":scope,
 		"physics_backend_setting":ProjectSettings.get_setting("physics/3d/physics_engine","unspecified"),
@@ -408,8 +438,7 @@ func _run()->void:
 		"physics_threaded":ProjectSettings.get_setting("physics/3d/run_on_separate_thread",false),
 		"physics_ticks":Engine.physics_ticks_per_second,"time_scale":Engine.time_scale,
 		"readiness":readiness,"samples":results,"warmup_draws":18,"sample_draws":60,
-		"player_at_start":[start_at.x,start_at.y,start_at.z],
-		"camera_at_start":str(camera_start),"climate_seconds_start":climate_start,
+		"measured_view":measured_view,"climate_seconds_start":climate_start,
 		"climate_seconds_end":game.climate.elapsed_seconds,"physical_A35":false,
 		"scope":@@SCOPE@@}
 	var file:=FileAccess.open(@@REPORT@@,FileAccess.WRITE)
@@ -453,6 +482,60 @@ def validate_metrics(row):
             "definition": "Unchanged source16 sampler: sorted[30] and sorted[57] from60;60/elapsed. Not1%low/p99."}
 
 
+def validate_view(view, commit):
+    require(commit in (BASELINE, CURRENT) and isinstance(view, dict), "Missing source-bound measured view")
+    for key, expected in COMMON_VIEW.items():
+        actual = view.get(key)
+        if type(expected) in (int, float):
+            require(finite(actual) and abs(actual - expected) <= 1e-4, "Different measured camera setting: " + key)
+        elif isinstance(expected, bool):
+            require(actual is expected, "Different measured camera intent: " + key)
+        else:
+            require(actual == expected, "Different measured camera viewport: " + key)
+    require(view.get("observed_after_warmup_draws") == 18 and view.get("external_only_common_view") is True
+            and finite(view.get("original_camera_far"))
+            and abs(view["original_camera_far"] - (240.0 if commit == BASELINE else 640.0)) <= 1e-4,
+            "Missing actual original far plane or post-warmup view evidence")
+    vectors = [view.get("camera_origin"), view.get("player_feet")]
+    basis = view.get("camera_basis")
+    require(isinstance(basis, list) and len(basis) == 3, "Missing numeric camera basis")
+    vectors += basis
+    require(all(isinstance(row, list) and len(row) == 3 and all(finite(x) for x in row) for row in vectors),
+            "Nonfinite or malformed numeric camera transform")
+    require(all(abs(sum(x*x for x in axis) - 1.0) <= 1e-4 for axis in basis)
+            and all(abs(sum(x*y for x, y in zip(basis[a], basis[b]))) <= 1e-4
+                    for a, b in ((0, 1), (0, 2), (1, 2))), "Camera basis is not orthonormal")
+    x, y, z = basis
+    determinant = x[0]*(y[1]*z[2]-y[2]*z[1]) - y[0]*(x[1]*z[2]-x[2]*z[1]) + z[0]*(x[1]*y[2]-x[2]*y[1])
+    require(abs(determinant - 1.0) <= 1e-4, "Camera transform reflection is not comparable")
+    return view
+
+
+def compare_views(reports):
+    require(len(reports) in (2, 4), "Expected bounded AB or ABBA view evidence")
+    views = [validate_view(report.get("measured_view"), report.get("source_commit")) for report in reports]
+    reference = views[0]
+    differences = []
+    for report, view in zip(reports, views):
+        origin_gap = math.dist(reference["camera_origin"], view["camera_origin"])
+        feet_gap = math.dist(reference["player_feet"], view["player_feet"])
+        axis_degrees = []
+        for first, second in zip(reference["camera_basis"], view["camera_basis"]):
+            cosine = sum(a*b for a, b in zip(first, second))
+            cosine /= math.sqrt(sum(a*a for a in first)*sum(b*b for b in second))
+            axis_degrees.append(math.degrees(math.acos(max(-1.0, min(1.0, cosine)))))
+        require(origin_gap <= VIEW_POSITION_TOLERANCE_METRES and feet_gap <= VIEW_POSITION_TOLERANCE_METRES
+                and max(axis_degrees) <= VIEW_AXIS_TOLERANCE_DEGREES,
+                "Post-warmup measured coast camera/player poses materially differ")
+        differences.append({"pass_id": report["pass_id"], "camera_origin_delta_metres": origin_gap,
+                            "player_feet_delta_metres": feet_gap, "camera_axis_delta_degrees": axis_degrees})
+    return {"common_view": COMMON_VIEW, "original_far_metres": {"baseline04": 240.0, "source16": 640.0},
+            "external_only_override": True, "position_tolerance_metres": VIEW_POSITION_TOLERANCE_METRES,
+            "axis_tolerance_degrees": VIEW_AXIS_TOLERANCE_DEGREES, "observed_differences": differences,
+            "basis": "Same stationary coastal feet position and authored camera rig; at most5cm positional and0.5degree axis variation after18draw smoothing. Full numeric transforms retained; these bounds do not make images identical.",
+            "restriction": "Controlled common240m view; does not measure source16's normal640m camera workload."}
+
+
 def validate_pass(report, expected_commit):
     require(isinstance(report, dict) and report.get("passed") is True and report.get("source_commit") == expected_commit,
             "Wrong-source or failed fresh profile")
@@ -460,6 +543,7 @@ def validate_pass(report, expected_commit):
             and report.get("renderer") == "mobile" and report.get("display_server") not in (None, "headless")
             and report.get("resolution") == [1280, 720] and report.get("actual_cap") == 30
             and report.get("adaptive") is False and report.get("physical_A35") is False
+            and report.get("audio_driver") == "Dummy" and report.get("auditory_assessment") is False
             and report.get("time_scale") == 1.0 and report.get("physics_ticks") == 60,
             "Mismatched engine/render/ordinary-time profile conditions")
     require(report.get("physics_backend_setting") in ("DEFAULT", "GodotPhysics3D")
@@ -480,6 +564,7 @@ def validate_pass(report, expected_commit):
     require(report.get("climate_seconds_start") == 0 and finite(report.get("climate_seconds_end"))
             and report["climate_seconds_end"] >= 0, "Coast climate starting state differs")
     require(isinstance(report.get("samples"), list) and len(report["samples"]) == 1, "Expected only the matched coast")
+    validate_view(report.get("measured_view"), expected_commit)
     return validate_metrics(report["samples"][0])
 
 
@@ -492,6 +577,63 @@ def logged_run(argv, path, env, timeout, engine):
     require(result.returncode == 0 and not ERRORS.search(text), "Native execution rejected; preserve " + str(path))
     require(sha256(engine) == ENGINE_SHA256, "Engine changed after subprocess")
     return text
+
+
+def preparation_commands(project, commit, engine):
+    project = Path(project)
+    require(commit in (BASELINE, CURRENT), "Unknown preparation source")
+    imported = [str(engine), "--headless", "--audio-driver", "Dummy", "--path", str(project),
+                "--editor", "--import", "--rendering-method", "mobile"]
+    commands = [("initial-import", imported)]
+    configure = project / "tools/configure_imports.py"
+    if configure.is_file():
+        commands += [("configure-imports", [sys.executable, str(configure)]),
+                     ("configured-import", list(imported))]
+    if commit == CURRENT:
+        require((project / "tools/bake_settlements.gd").is_file(), "Exact source16 settlement baker is missing")
+        commands.append(("settlement-bake", [str(engine), "--headless", "--audio-driver", "Dummy",
+                         "--path", str(project), "--script", "res://tools/bake_settlements.gd"]))
+    return commands
+
+
+def baked_inventory(project):
+    project = Path(project)
+    manifest = read_json(project / "assets/rural/baked/manifest.json")
+    rows = manifest.get("files")
+    require(isinstance(rows, list) and len(rows) == 48, "Exact source16 bake must produce48 mesh files")
+    result = {}
+    for row in rows:
+        require(isinstance(row, dict) and isinstance(row.get("file"), str), "Invalid baked member")
+        name = str(safe_path(row["file"]))
+        require(name.startswith("assets/rural/baked/") and name.endswith(".res") and name not in result,
+                "Unexpected or duplicate baked resource")
+        path = project / name
+        require(path.is_file() and not path.is_symlink() and row.get("bytes") == path.stat().st_size
+                and row.get("sha256") == sha256(path), "Generated bake differs from its actual manifest")
+        result[name] = {"bytes": path.stat().st_size, "sha256": sha256(path)}
+    for name in ("game/settlement.gd", "game/model.gd", "game/rural_layout.gd"):
+        require(manifest.get("generators", {}).get(name) == sha256(project / name),
+                "Baked generator fingerprint differs: " + name)
+    actual = {path.relative_to(project).as_posix() for path in (project / "assets/rural/baked").glob("*.res")}
+    require(actual == set(result), "Unlisted baked resource")
+    return result
+
+
+def prepare_project(project, tree, exported, commit, letter, output, env, args, engine):
+    stages = []
+    for label, argv in preparation_commands(project, commit, engine):
+        require(tracked_snapshot(project, tree) == exported, "Tracked source differs before preparation " + label)
+        started = time.monotonic()
+        log_name = "prepare-" + letter + "-" + label + ".log"
+        raw = logged_run(argv, Path(output) / log_name, env, args.import_timeout, engine)
+        require(tracked_snapshot(project, tree) == exported, "Preparation changed a tracked Git blob: " + label)
+        record = {"stage": label, "argv": argv, "log": log_name, "elapsed_seconds": time.monotonic() - started,
+                  "tracked_source_unchanged": True}
+        if label == "settlement-bake":
+            require(re.search(r"(?m)^OROM_SETTLEMENT_BAKE_OK 48\s*$", raw), "Actual settlement bake marker absent")
+            record["baked_resources"] = baked_inventory(project)
+        stages.append(record)
+    return stages
 
 
 def image_proof(path):
@@ -520,7 +662,8 @@ def publish_preview(output, proof, reports):
     output = Path(output)
     preview = output / "preview"
     preview.mkdir()
-    chosen = ["summary.json"] + [row["pass_id"] + "-coast.png" for row in reports] + ["source-proof.json"]
+    image_sources = {row["pass_id"] + "-coast.png": row["source_commit"] for row in reports}
+    chosen = ["summary.json"] + list(image_sources) + ["source-proof.json"]
     files, omitted, used = [], [], 0
     for name in chosen:
         path = output / name
@@ -535,6 +678,8 @@ def publish_preview(output, proof, reports):
         files.append({"path": name, "bytes": size, "sha256": sha256(path), "kind": "profile_supplement",
                       "source_commit": CURRENT, "run_id": ORIGINAL_RUN,
                       "provenance": "Fresh recovery-profile run; NOT rendered by the original source16 workflow"})
+        if name in image_sources:
+            files[-1]["rendered_source_commit"] = image_sources[name]
     manifest = {"source_commit": CURRENT, "baseline_commit": BASELINE, "run_id": ORIGINAL_RUN,
                 "controller_commit": proof["controller"]["commit"],
                 "recovery_workflow_run_id": proof["recovery_workflow_run_id"],
@@ -587,6 +732,8 @@ def execute(args):
                          "warmup_draws": 18, "sample_draws": 60,
                          "changes": ["External coast-only route/output paths and read-only provenance",
                                      "Finite support readiness before original18draw warmup",
+                                      "External-only common240m far/near.075/FOV65 view; original240/640 recorded",
+                                      "Numeric view observation after18warmup draws, before timed block",
                                      "Raw array copies only after original elapsed-time capture"]},
              "order": list(args.passes), "projects": {}, "passes": []}
     write_json(output / "before.json", proof)
@@ -603,15 +750,14 @@ def execute(args):
         for key in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"):
             env[key] = str(work / "userdata" / ("import-" + letter) / key.lower())
         started = time.monotonic()
-        logged_run([engine, "--headless", "--path", project, "--editor", "--import", "--rendering-method", "mobile"],
-                   output / ("import-" + letter + ".log"), env, args.import_timeout, engine)
+        preparation = prepare_project(project, trees[letter], exported, commit, letter, output, env, args, engine)
         initial[letter] = raw_inputs(project, trees[letter])
-        require(initial[letter]["tracked"] == exported, "Import changed exact product source")
+        require(initial[letter]["tracked"] == exported, "Preparation changed exact product source")
         projects[letter] = project
         proof["projects"][letter] = {"source_commit": commit, "exported_tracked": exported,
                                      "restoration": restoration, "inputs_before": initial[letter],
-                                     "fresh_import_seconds": time.monotonic() - started,
-                                     "import_cache_policy": "New isolated .godot cache per project; reused only within its ABBA passes. Runtime shader cache may evolve; raw inputs must not."}
+                                     "preparation": preparation, "preparation_seconds": time.monotonic() - started,
+                                     "import_cache_policy": "Each exact source's initial import, own configure_imports.py when present, reimport; current's original48-mesh settlement bake. Generated import settings/bakes inventoried. New isolated .godot cache per project, reused only within its ABBA passes; runtime shader cache may evolve, raw inputs must not."}
         write_json(output / "before.json", proof)
     reports = []
     for index, letter in enumerate(args.passes):
@@ -626,6 +772,7 @@ def execute(args):
             env[key] = str(work / "userdata" / pass_id / key.lower())
         started = time.monotonic()
         raw = logged_run([engine, "--path", projects[letter], "--rendering-method", "mobile",
+                          "--rendering-driver", "vulkan", "--audio-driver", "Dummy", "--resolution", "1280x720",
                           "--display-driver", "x11", "--script", harness],
                          output / (pass_id + ".log"), env, args.timeout, engine)
         require("OROM_FRESH_COAST_PASS " + pass_id in raw, "Native coast completion marker absent")
@@ -641,11 +788,12 @@ def execute(args):
         proof["passes"].append(row)
         write_json(output / "progress.json", proof)
     common = ("engine", "engine_build_hash", "renderer", "adapter", "resolution", "quality",
-              "actual_cap", "adaptive", "physics_backend_observed", "physics_threaded", "physics_ticks", "time_scale")
+              "actual_cap", "adaptive", "audio_driver", "physics_backend_observed", "physics_threaded", "physics_ticks", "time_scale")
     for report in reports[1:]:
         require(all(report[key] == reports[0][key] for key in common), "Matched passes used different observed configurations")
         require(report["samples"][0]["render_scale"] == reports[0]["samples"][0]["render_scale"],
                 "Matched actual rendering scale differs")
+    proof["view_comparison"] = compare_views(reports)
     for letter in ("A", "B"):
         after = raw_inputs(projects[letter], trees[letter])
         require(after == initial[letter], "Project inputs changed after comparison")
@@ -658,9 +806,10 @@ def execute(args):
     summary = {"schema": proof["schema"], "source_commit": CURRENT, "baseline_commit": BASELINE,
                "run_id": ORIGINAL_RUN, "recovery_workflow_run_id": args.recovery_run,
                "controller_commit": controller["commit"], "passed": True, "scope": SCOPE,
-               "order": list(args.passes), "review_status": "pending",
+               "order": list(args.passes), "review_status": "pending", "view_comparison": proof["view_comparison"],
                "samples": [{"pass_id": report["pass_id"], "source_commit": report["source_commit"],
-                            "readiness": report["readiness"], "sample": report["samples"][0]} for report in reports],
+                            "readiness": report["readiness"], "measured_view": report["measured_view"],
+                             "sample": report["samples"][0]} for report in reports],
                "comparison_policy": "Per-pass raw values shown without causal speedup/Android claim. A and B are different products; contemporary resources and import/cache differences are disclosed."}
     write_json(output / "summary.json", summary)
     proof["passed"] = True

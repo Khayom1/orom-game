@@ -61,10 +61,20 @@ class RecoveryProfileTests(unittest.TestCase):
                 "median_primitives": sorted(primitives)[30], "engine_static_mib": 128.0,
                 "reported_video_mib": 300.0, "render_scale": .82}
 
+    def view(self, commit=rp.BASELINE):
+        result = copy.deepcopy(rp.COMMON_VIEW)
+        result.update({"camera_origin": [0.0, 2.5, 10.45], "player_feet": [0.0, 1.0, 7.0],
+                       "camera_basis": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+                       "observed_after_warmup_draws": 18, "external_only_common_view": True,
+                       "original_camera_far": 240.0 if commit == rp.BASELINE else 640.0})
+        return result
+
     def report(self, commit=rp.BASELINE):
         return {"passed": True, "source_commit": commit, "engine": "4.6.3-stable (official)",
                 "engine_build_hash": rp.ENGINE_BUILD, "renderer": "mobile", "display_server": "X11",
                 "resolution": [1280, 720], "actual_cap": 30, "adaptive": False, "physical_A35": False,
+                "audio_driver": "Dummy", "auditory_assessment": False, "measured_view": self.view(commit),
+                "pass_id": "fixture-" + commit[:7],
                 "time_scale": 1.0, "physics_ticks": 60, "physics_backend_setting": "DEFAULT",
                 "physics_backend_observed": dict(rp.PHYSICS_CLASSES), "physics_threaded": False,
                 "inspection_scope": {"inspection_mode": True, "soundscape_enabled": False,
@@ -211,6 +221,10 @@ class RecoveryProfileTests(unittest.TestCase):
         self.assertNotIn("await sample(\"phone-home\")", harness)
         self.assertIn('"raw_frame_intervals_ms"', harness)
         self.assertGreater(harness.index("var raw_intervals"), harness.index("var elapsed:="))
+        self.assertLess(harness.index("await draw_frames(18)"), harness.index("measured_view=observe_view()"))
+        self.assertLess(harness.index("measured_view=observe_view()"), harness.index("var started:="))
+        self.assertIn("game.player.camera.far=240.0", harness)
+        self.assertIn("game.player.first_person=false", harness)
 
     def test_changed_sampler_rejected(self):
         original = (ROOT / "qa/profile_route.gd").read_text().replace("for frame in 60:", "for frame in 61:")
@@ -259,6 +273,7 @@ class RecoveryProfileTests(unittest.TestCase):
     def test_renderer_cap_resolution_or_adaptation_change_rejected(self):
         for key, value in (("renderer", "gl_compatibility"), ("display_server", "headless"),
                            ("resolution", [640, 360]), ("actual_cap", 60), ("adaptive", True),
+                           ("audio_driver", "ALSA"), ("auditory_assessment", True),
                            ("time_scale", 2.0), ("source_commit", rp.CURRENT), ("physical_A35", True)):
             data = self.report(); data[key] = value
             with self.subTest(key=key), self.assertRaises(rp.Refusal):
@@ -285,15 +300,97 @@ class RecoveryProfileTests(unittest.TestCase):
         (output / "source-proof.json").write_text('{"fixture":true}')
         image = output / "1-baseline04-coast.png"; image.write_bytes(b"UNIT FIXTURE, NOT AN IMAGE")
         proof = {"controller": {"commit": "a" * 40}, "recovery_workflow_run_id": 99}
-        index = rp.publish_preview(output, proof, [{"pass_id": "1-baseline04"}])
+        index = rp.publish_preview(output, proof, [{"pass_id": "1-baseline04", "source_commit": rp.BASELINE}])
         self.assertEqual(index["review_status"], "pending")
         self.assertEqual(index["source_commit"], rp.CURRENT)
         row = next(row for row in index["files"] if row["path"].endswith(".png"))
         self.assertEqual(row["kind"], "profile_supplement")
+        self.assertEqual(row["source_commit"], rp.CURRENT)
+        self.assertEqual(row["rendered_source_commit"], rp.BASELINE)
         self.assertNotIn("artifact_id", row)
         self.assertNotIn("member", row)
         self.assertEqual(row["sha256"], rp.sha256(image))
         self.assertEqual((output / "preview" / image.name).read_bytes(), image.read_bytes())
+
+    def test_view_configuration_and_original_far_are_not_silently_normalized(self):
+        for key, value in (("far", 640.0), ("near", .1), ("fov", 75.0), ("first_person", True),
+                           ("yaw", .1), ("pitch", 0), ("viewport", [800, 600]),
+                           ("original_camera_far", 240.0), ("observed_after_warmup_draws", 0)):
+            view = self.view(rp.CURRENT); view[key] = value
+            with self.subTest(key=key), self.assertRaises(rp.Refusal):
+                rp.validate_view(view, rp.CURRENT)
+
+    def test_numeric_view_rejects_nonfinite_scaled_and_reflected_basis(self):
+        for malformed in ([[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                          [[2, 0, 0], [0, 1, 0], [0, 0, 1]],
+                          [[float("nan"), 0, 0], [0, 1, 0], [0, 0, 1]]):
+            view = self.view(); view["camera_basis"] = malformed
+            with self.assertRaises(rp.Refusal):
+                rp.validate_view(view, rp.BASELINE)
+
+    def test_small_observed_pose_difference_is_disclosed(self):
+        first, second = self.report(), self.report(rp.CURRENT)
+        second["measured_view"]["camera_origin"][0] += .012
+        proof = rp.compare_views([first, second])
+        self.assertAlmostEqual(proof["observed_differences"][1]["camera_origin_delta_metres"], .012)
+        self.assertEqual(proof["original_far_metres"], {"baseline04": 240.0, "source16": 640.0})
+        self.assertTrue(proof["external_only_override"])
+
+    def test_material_camera_translation_or_rotation_refused(self):
+        for kind in ("translation", "rotation"):
+            first, second = self.report(), self.report(rp.CURRENT)
+            if kind == "translation":
+                second["measured_view"]["camera_origin"][0] += .051
+            else:
+                angle = math.radians(1.0); c, t = math.cos(angle), math.sin(angle)
+                second["measured_view"]["camera_basis"] = [[c, 0, -t], [0, 1, 0], [t, 0, c]]
+            with self.subTest(kind=kind), self.assertRaises(rp.Refusal):
+                rp.compare_views([first, second])
+
+    def test_own_import_configuration_and_current_baker_are_staged(self):
+        project = self.root / "project"; (project / "tools").mkdir(parents=True)
+        (project / "tools/configure_imports.py").write_text("# source fixture")
+        (project / "tools/bake_settlements.gd").write_text("# source fixture")
+        before = rp.preparation_commands(project, rp.BASELINE, Path("/fixture/godot"))
+        after = rp.preparation_commands(project, rp.CURRENT, Path("/fixture/godot"))
+        self.assertEqual([row[0] for row in before], ["initial-import", "configure-imports", "configured-import"])
+        self.assertEqual([row[0] for row in after], [row[0] for row in before] + ["settlement-bake"])
+        for label, argv in after:
+            if label != "configure-imports":
+                self.assertEqual(argv[argv.index("--audio-driver") + 1], "Dummy")
+        (project / "tools/bake_settlements.gd").unlink()
+        with self.assertRaises(rp.Refusal):
+            rp.preparation_commands(project, rp.CURRENT, Path("/fixture/godot"))
+
+    def test_preparation_rechecks_tracked_source_after_each_stage(self):
+        project = self.root / "project"; project.mkdir()
+        output = self.root / "proof"; output.mkdir()
+        args = type("Args", (), {"import_timeout": 30})()
+        engine = Path("/fixture/godot")
+        expected = {"project.godot": {"fixture": "old"}}
+        with mock.patch.object(rp, "preparation_commands", return_value=[("initial-import", ["fixture"])]), \
+             mock.patch.object(rp, "tracked_snapshot", side_effect=[expected, {"changed": True}]), \
+             mock.patch.object(rp, "logged_run", return_value=""):
+            with self.assertRaises(rp.Refusal):
+                rp.prepare_project(project, {}, expected, rp.BASELINE, "A", output, {}, args, engine)
+
+    def test_bake_manifest_requires_every_actual_resource_and_generator(self):
+        project = self.root / "project"; directory = project / "assets/rural/baked"
+        directory.mkdir(parents=True)
+        (project / "game").mkdir()
+        generators = {}
+        for name in ("settlement.gd", "model.gd", "rural_layout.gd"):
+            path = project / "game" / name; path.write_bytes(b"fixture generator " + name.encode())
+            generators["game/" + name] = rp.sha256(path)
+        rows = []
+        for index in range(48):
+            path = directory / ("fixture_%02d.res" % index); path.write_bytes(b"fixture mesh")
+            rows.append({"file": path.relative_to(project).as_posix(), "bytes": path.stat().st_size, "sha256": rp.sha256(path)})
+        rp.write_json(directory / "manifest.json", {"files": rows, "generators": generators})
+        self.assertEqual(len(rp.baked_inventory(project)), 48)
+        (directory / "fixture_17.res").write_bytes(b"changed")
+        with self.assertRaises(rp.Refusal):
+            rp.baked_inventory(project)
 
 
 if __name__ == "__main__":
