@@ -179,6 +179,20 @@ def immutable_core(before, after):
         require(before[key] == after[key], 'Source/raw/engine changed during preparation: ' + key)
 
 
+def comparable_inputs(value):
+    # Raw ldd output remains in each original before/after receipt. Its final
+    # hexadecimal load address belongs to that ldd process, not the input file.
+    # Normalize only that terminal token; retain every dependency name/path,
+    # library byte/hash, ICD, environment and all other input fields verbatim.
+    result = dict(value)
+    if 'backend' in result:
+        backend = dict(result['backend'])
+        backend['ldd'] = re.sub(r'(?m)(?<=[ \t])\(0x[0-9a-fA-F]{1,16}\)(?=[ \t]*$)',
+                                '(process-address)', backend['ldd'])
+        result['backend'] = backend
+    return result
+
+
 def original_raw_proof(commit, source):
     folder = OUT / 'raw-assets'
     proof = read(folder / 'receipt.json')
@@ -780,7 +794,7 @@ def stage_body(stage, commit, engine, target, result):
                 write(OUT / (stage + '-after.json'), after)
                 immutable_core(before, after)
                 if stage not in ('initial-import', 'configure-imports', 'configured-reimport', 'bake'):
-                    require(before == after, 'Prepared input or backend changed during observation')
+                    require(comparable_inputs(before) == comparable_inputs(after), 'Prepared input or backend changed during observation')
                 if stage == 'configure-imports':
                     require(before['imported'] == after['imported'], 'Configure step changed imported resources')
                 result['inputs_unchanged_within_declared_stage'] = True

@@ -181,6 +181,72 @@ assert sys.argv[1:] == ['--stage', 'prepared', '--verification-commit', 'e' * 40
         self.assertEqual(observed['software'], '1')
 
 
+class PreparedInputComparisonTests(unittest.TestCase):
+    # Exact ldd witnesses from failed run49631279601/artifact16923481097.
+    # Only process addresses differ; the complete original inventories remain
+    # in the retained failure bundle. No renderer runs in these regressions.
+    BEFORE_LDD = '\tlinux-vdso.so.1 (0x00007f312d5ae000)\n\tlibLLVM.so.20.1 => /lib/x86_64-linux-gnu/libLLVM.so.20.1 (0x00007f3124000000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f312c9e4000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f3123f46000)\n\tlibdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x00007f312c9cd000)\n\tlibexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f312c99e000)\n\tlibxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f3123f1d000)\n\tlibxcb-randr.so.0 => /lib/x86_64-linux-gnu/libxcb-randr.so.0 (0x00007f3123f0c000)\n\tlibX11-xcb.so.1 => /lib/x86_64-linux-gnu/libX11-xcb.so.1 (0x00007f312d591000)\n\tlibxcb-dri3.so.0 => /lib/x86_64-linux-gnu/libxcb-dri3.so.0 (0x00007f312c997000)\n\tlibxcb-present.so.0 => /lib/x86_64-linux-gnu/libxcb-present.so.0 (0x00007f312c992000)\n\tlibxcb-xfixes.so.0 => /lib/x86_64-linux-gnu/libxcb-xfixes.so.0 (0x00007f3123f02000)\n\tlibxcb-sync.so.1 => /lib/x86_64-linux-gnu/libxcb-sync.so.1 (0x00007f3123ef9000)\n\tlibxcb-shm.so.0 => /lib/x86_64-linux-gnu/libxcb-shm.so.0 (0x00007f3123ef4000)\n\tlibxshmfence.so.1 => /lib/x86_64-linux-gnu/libxshmfence.so.1 (0x00007f3123eef000)\n\tlibwayland-client.so.0 => /lib/x86_64-linux-gnu/libwayland-client.so.0 (0x00007f3123edf000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f3123c00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3123b17000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f3123eb1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3123800000)\n\tlibffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007f3123ea5000)\n\tlibedit.so.2 => /lib/x86_64-linux-gnu/libedit.so.2 (0x00007f3123add000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007f312361e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f312d5b0000)\n\tlibXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007f3123e9f000)\n\tlibXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f3123e97000)\n\tlibtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007f3123aa9000)\n\tlibbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007f3123e81000)\n\tlibicuuc.so.74 => /lib/x86_64-linux-gnu/libicuuc.so.74 (0x00007f3123400000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f3123a77000)\n\tlibmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x00007f3123a68000)\n\tlibicudata.so.74 => /lib/x86_64-linux-gnu/libicudata.so.74 (0x00007f3121600000)\n'
+    AFTER_LDD = '\tlinux-vdso.so.1 (0x00007f496c8ed000)\n\tlibLLVM.so.20.1 => /lib/x86_64-linux-gnu/libLLVM.so.20.1 (0x00007f4963200000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f496c8bb000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f496c801000)\n\tlibdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x00007f496c7ea000)\n\tlibexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f496c7bb000)\n\tlibxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f496c790000)\n\tlibxcb-randr.so.0 => /lib/x86_64-linux-gnu/libxcb-randr.so.0 (0x00007f496bbef000)\n\tlibX11-xcb.so.1 => /lib/x86_64-linux-gnu/libX11-xcb.so.1 (0x00007f496bbea000)\n\tlibxcb-dri3.so.0 => /lib/x86_64-linux-gnu/libxcb-dri3.so.0 (0x00007f496bbe3000)\n\tlibxcb-present.so.0 => /lib/x86_64-linux-gnu/libxcb-present.so.0 (0x00007f496bbde000)\n\tlibxcb-xfixes.so.0 => /lib/x86_64-linux-gnu/libxcb-xfixes.so.0 (0x00007f496bbd4000)\n\tlibxcb-sync.so.1 => /lib/x86_64-linux-gnu/libxcb-sync.so.1 (0x00007f496bbcb000)\n\tlibxcb-shm.so.0 => /lib/x86_64-linux-gnu/libxcb-shm.so.0 (0x00007f496bbc6000)\n\tlibxshmfence.so.1 => /lib/x86_64-linux-gnu/libxshmfence.so.1 (0x00007f496bbc1000)\n\tlibwayland-client.so.0 => /lib/x86_64-linux-gnu/libwayland-client.so.0 (0x00007f496bbb1000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f4962e00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f4963117000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f49630e9000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4962a00000)\n\tlibffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007f496bba3000)\n\tlibedit.so.2 => /lib/x86_64-linux-gnu/libedit.so.2 (0x00007f49630af000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007f4962c1e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f496c8ef000)\n\tlibXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007f496bb9b000)\n\tlibXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f496bb93000)\n\tlibtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007f49629cc000)\n\tlibbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007f4963099000)\n\tlibicuuc.so.74 => /lib/x86_64-linux-gnu/libicuuc.so.74 (0x00007f4962600000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f496299a000)\n\tlibmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x00007f496308a000)\n\tlibicudata.so.74 => /lib/x86_64-linux-gnu/libicudata.so.74 (0x00007f4960800000)\n'
+
+    def snapshot(self, ldd):
+        return {'source': {'game/example.gd': {'sha256': 'a' * 64}},
+                'raw_assets': {'assets/example.png': {'bytes': 10, 'sha256': 'b' * 64}},
+                'asset_sidecars': {'assets/example.png.import': {'sha256': 'c' * 64}},
+                'imported': {'example.ctex': {'bytes': 32, 'sha256': 'd' * 64}},
+                'baked': {'example.res': {'sha256': 'e' * 64}}, 'engine_sha256': 'f' * 64,
+                'backend': {'icd_path': '/fixture/runner-lavapipe.json', 'icd_sha256': '1' * 64,
+                            'library_path': '/fixture/libvulkan_lvp.so',
+                            'libraries': {'/fixture/libvulkan_lvp.so': {'bytes': 64, 'sha256': '2' * 64}},
+                            'ldd': ldd, 'LIBGL_ALWAYS_SOFTWARE': '1'}}
+
+    def test_actual_original_ldd_addresses_do_not_change_input_identity(self):
+        before = self.snapshot(self.BEFORE_LDD); after = self.snapshot(self.AFTER_LDD)
+        original_before = copy.deepcopy(before); original_after = copy.deepcopy(after)
+        self.assertEqual(len(self.BEFORE_LDD.splitlines()), 32)
+        self.assertEqual(len(self.AFTER_LDD.splitlines()), 32)
+        self.assertNotEqual(before, after)  # The original comparison really fails.
+        self.assertEqual(V.comparable_inputs(before), V.comparable_inputs(after))
+        self.assertEqual(before, original_before)
+        self.assertEqual(after, original_after)  # Raw evidence is never rewritten.
+
+    def test_actual_dependency_and_every_other_input_change_still_fail(self):
+        before = self.snapshot(self.BEFORE_LDD); after = self.snapshot(self.AFTER_LDD)
+        changes = [
+            ('source', lambda x: x['source']['game/example.gd'].update(sha256='9' * 64)),
+            ('raw bytes', lambda x: x['raw_assets']['assets/example.png'].update(bytes=11)),
+            ('sidecar', lambda x: x['asset_sidecars']['assets/example.png.import'].update(sha256='9' * 64)),
+            ('import bytes', lambda x: x['imported']['example.ctex'].update(bytes=33)),
+            ('bake hash', lambda x: x['baked']['example.res'].update(sha256='9' * 64)),
+            ('engine', lambda x: x.update(engine_sha256='9' * 64)),
+            ('ICD path', lambda x: x['backend'].update(icd_path='/fixture/other-ICD.json')),
+            ('ICD hash', lambda x: x['backend'].update(icd_sha256='9' * 64)),
+            ('library path', lambda x: x['backend'].update(library_path='/fixture/other.so')),
+            ('library hash', lambda x: x['backend']['libraries']['/fixture/libvulkan_lvp.so'].update(sha256='9' * 64)),
+            ('library bytes', lambda x: x['backend']['libraries']['/fixture/libvulkan_lvp.so'].update(bytes=65)),
+            ('environment', lambda x: x['backend'].update(LIBGL_ALWAYS_SOFTWARE='0')),
+            ('dependency SONAME', lambda x: x['backend'].update(ldd=x['backend']['ldd'].replace('libLLVM.so.20.1 =>', 'other.so =>', 1))),
+            ('dependency path', lambda x: x['backend'].update(ldd=x['backend']['ldd'].replace('/lib/x86_64-linux-gnu/libLLVM.so.20.1', '/different/libLLVM.so.20.1', 1))),
+            ('missing dependency', lambda x: x['backend'].update(ldd='\n'.join(x['backend']['ldd'].splitlines()[:-1])+'\n')),
+            ('new dependency', lambda x: x['backend'].update(ldd=x['backend']['ldd']+'\tnew.so => /fixture/new.so (0x00000001)\n')),
+        ]
+        for name, change in changes:
+            with self.subTest(change=name):
+                changed = copy.deepcopy(after); change(changed)
+                self.assertNotEqual(V.comparable_inputs(before), V.comparable_inputs(changed))
+
+    def test_only_terminal_64_bit_address_tokens_are_normalized(self):
+        before = self.snapshot('\tlib(0x123).so => /fixture/lib(0x123).so (0x1234)\n')
+        after = self.snapshot('\tlib(0x124).so => /fixture/lib(0x123).so (0x9876)\n')
+        self.assertNotEqual(V.comparable_inputs(before), V.comparable_inputs(after))
+        after = copy.deepcopy(before)
+        after['backend']['ldd'] = before['backend']['ldd'].replace('(0x1234)', '(0x00000000000000000)')
+        self.assertNotEqual(V.comparable_inputs(before), V.comparable_inputs(after))
+        after = copy.deepcopy(before)
+        before['source']['address_text'] = '(0x1234)'
+        after['source']['address_text'] = '(0x9876)'
+        self.assertNotEqual(V.comparable_inputs(before), V.comparable_inputs(after))
+
+
 class SourceTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='steering-actions-git-')

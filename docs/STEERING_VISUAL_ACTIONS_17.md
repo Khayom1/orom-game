@@ -314,3 +314,51 @@ as candidate success. The required full suite remains in the next authorized Act
 At source review, the corrected workflow has **not run in Actions**. It requires a separate
 root-reviewed normal ref update; there is no automatic retry. All native, rendered image,
 movie, visual-quality, Android and physical-device acceptance remains pending for that run.
+
+## Actual2c83 failure: process load addresses are not immutable file identity
+
+The root subsequently advanced the reserved ref to
+`2c83b287c65c70ead07fb55dfc8a494a95341d21`. Its one actual push run `49631279601`,
+job `152852736247`, attempt1, completed with failure at19:48:31 UTC on2026-12-15.
+The81 required Python tests, raw/provenance gates, fresh import/configuration/reimport,
+217 texture headers and48-mesh bake passed. Current-step Vulkan selection was present,
+and the prepared stage body completed. Its final comparison failed with
+`Prepared input or backend changed during observation`. All native/image/movie gates
+were skipped, so this attempt has no rendered acceptance.
+
+| Original evidence | Identity |
+| --- | --- |
+| Provider artifact | `16923481097`,5,759,284 bytes,SHA256 `b2f266d9e7eeb567110e97171f7fca1b782ff3c7c75b36c6bc99d5c112ec4da4` |
+| Original members | 72, including both complete prepared input snapshots |
+| Complete raw job log | 172,012 bytes,SHA256 `a38b53753671108b268e4e18fdbae2aeed37cc8e39ad832c903731cebd0877d4` |
+| Durable bundle | `OROM-Steering-CI-2c83-49631279601-Original-Failure.zip`,3,661,342 bytes,SHA256 `3d74fd852d957f83f7071e7883fe1ff2297f5785d2b1d1a3115547d70f68081e` |
+| Durable file identifier | `libfile_6e8ec66a89b88191840542165902b5d0` |
+
+Direct recursive comparison of the original snapshots shows exactly one changed field:
+`backend.ldd`. Every source, raw asset, import sidecar, imported resource, bake, engine,
+ICD and all32 library byte/hash records are identical. Each of the32 `ldd` lines has a
+different final hexadecimal process load address. The original controller compared that
+raw process-specific output as though it were immutable file identity.
+
+`comparable_inputs()` now makes a separate comparison view that replaces only a final,
+whitespace-preceded `(0x...)` address token of at most16 hexadecimal digits on an `ldd`
+line. Every dependency name, resolved path, ordering and all other fields retain their
+original equality checks. Both complete input snapshots still retain the unmodified raw
+`ldd` strings. Missing dependencies, new dependencies, changed filenames, library sizes
+or hashes, the selected ICD, software setting and all product inputs remain failures.
+The selector, ownership/release controller, display helper and original time bounds are
+unchanged. No native input or source hash is removed from admission.
+
+Three new focused tests passed in0.003s. The positive witness contains both exact original
+32-line `ldd` outputs and demonstrates that the old comparison fails while the corrected
+comparison accepts their identical file identity without rewriting either raw record.
+Sixteen independent mutation cases still fail, including dependency names/paths and all
+other input categories. Additional controls reject address-like filename text, oversized
+hexadecimal tokens and changed address-like text outside the backend field. A separate
+read-only check applies the same comparison to both complete original snapshots.
+The complete required suite of84 original and additive Python tests subsequently passed
+in3.523s. Its real process fixtures launch Python only, without Godot or a renderer.
+
+The successor is source-only at this checkpoint. No rerun or fresh native/render phase
+has occurred, and neither the failure nor these Python regressions establish visual or
+physical-device acceptance. Original failed artifacts remain separate from any future run.
