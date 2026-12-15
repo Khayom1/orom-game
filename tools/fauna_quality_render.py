@@ -176,16 +176,20 @@ def main():
     parser.add_argument('--before', action='store_true')
     parser.add_argument('--segment', choices=('all', 'anatomy', 'flat', 'slope', 'drink', 'refuge', 'streaming'), default='all')
     parser.add_argument('--preflight', action='store_true', help='Only eight native timing frames; no gameplay or performance acceptance.')
+    parser.add_argument('--output-dir', type=Path, help='Absolute directory for a fresh capture prefix; source and import cache stay in place.')
     args = parser.parse_args()
     run = args.run + ('-preflight' if args.preflight else '')
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,48}', run):
         parser.error('Effective run tag must contain 1-48 ASCII letters, digits, dashes or underscores.')
     if args.mode == 'profile' and args.segment != 'all':
         parser.error('--segment only applies to capture.')
+    if args.output_dir is not None and (args.mode != 'capture' or not args.output_dir.is_absolute()):
+        parser.error('--output-dir requires capture mode and an absolute directory.')
     label = 'before' if args.before else 'after'
     stem = f'fauna-quality-{label}-{args.segment}-{run}' if args.mode == 'capture' else f'fauna-quality-profile-{label}-{run}'
-    prefix = ROOT / 'build' / stem
-    prefix.parent.mkdir(exist_ok=True)
+    directory = args.output_dir.resolve() if args.output_dir is not None else ROOT / 'build'
+    prefix = directory / stem
+    prefix.parent.mkdir(parents=True, exist_ok=True)
     if list(prefix.parent.glob(stem + '*')):
         parser.error('Run prefix already has evidence; choose a new --run tag.')
     engine, engine_hash = local_render.verify_engine(os.environ.get('OROM_GODOT', 'godot'))
@@ -208,7 +212,7 @@ def main():
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     manifest = {'schema': 1, 'mode': args.mode, 'label': label, 'run': run, 'segment': args.segment,
                 'preflight_only': args.preflight, 'fixed_fps': 15 if args.mode == 'capture' else None,
-                'movie': movie, 'engine_sha256': engine_hash, 'native_argv': native_argv,
+                'movie': movie, 'output_prefix': str(prefix), 'engine_sha256': engine_hash, 'native_argv': native_argv,
                 'wrapper_argv': wrapper_argv, 'source_hashes': source_hashes, 'source_commit': head,
                 'source_status': subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True),
                 'render_environment': {'OROM_RENDER_METHOD': 'mobile', 'OROM_GODOT': engine,
@@ -221,6 +225,8 @@ def main():
     env = os.environ.copy()
     env.update(OROM_GODOT=engine, OROM_RENDER_METHOD='mobile', OROM_FAUNA_SOURCE_COMMIT=head,
                OROM_FAUNA_LAUNCH_MANIFEST=str(launch_path), OROM_FAUNA_LAUNCH_SHA256=sha(launch_path))
+    if args.mode == 'capture':
+        env['OROM_FAUNA_OUTPUT_DIR'] = str(directory)
     env.setdefault('OROM_RENDER_TIMEOUT', '600')
     log_path = Path(str(prefix) + '-native.log')
     print('OROM_FAUNA_LAUNCH ' + str(launch_path), flush=True)

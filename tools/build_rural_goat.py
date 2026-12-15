@@ -2,8 +2,8 @@
 """Original sculpted pasture goat: Blender4.3.2, metres, +Y up, faces-Z.
 
 Connected anatomical volumes are voxel remeshed, softened and simplified.
-The narrow face, withers, tapered legs and cloven toe wedges carry the close
-silhouette; pigment variation is baked into vertices, not a runtime fur layer.
+The tapered nasal planes, continuous shoulder, cupped ears and inset eyelids
+carry the close silhouette; pigment variation is baked into vertices.
 The original 15-bone rest skeleton and muzzle contact marker remain unchanged.
 No external model, texture or animation is used.
 """
@@ -37,12 +37,14 @@ def ellipsoid(name,center,scale,mat,bone=None,rotation=0.,collect=True,segments=
     if bone:obj.vertex_groups.new(name=bone).add(list(range(len(obj.data.vertices))),1.,'REPLACE')
     if collect:parts.append(obj)
     return obj
-def mesh(name,vertices,faces,mat,bone,color):
+def mesh(name,vertices,faces,mat,bone,color,collect=True):
     data=bpy.data.meshes.new(name);data.from_pydata([point(v) for v in vertices],[],faces);data.update()
     obj=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(obj);obj.data.materials.append(mat)
-    obj.vertex_groups.new(name=bone).add(list(range(len(data.vertices))),1.,'REPLACE')
+    if bone:obj.vertex_groups.new(name=bone).add(list(range(len(data.vertices))),1.,'REPLACE')
     for polygon in data.polygons:polygon.use_smooth=True
-    colorize(obj,lambda _p:color);parts.append(obj);return obj
+    colorize(obj,lambda _p:color)
+    if collect:parts.append(obj)
+    return obj
 def tube(name,positions,radii,mat,bone,color,sides=10):
     positions=list(map(Vector,positions));verts=[]
     for i,center in enumerate(positions):
@@ -58,29 +60,116 @@ def tube(name,positions,radii,mat,bone,color,sides=10):
 def coat_color(p):
     # Anatomical pigment zones rather than repeated sinusoidal zebra stripes.
     # No breed or surveyed local population is claimed for these authored coats.
-    dorsal=(1-smooth(.045,.145,abs(p.x)))*smooth(.88,1.035,p.y)
+    dorsal=(1-smooth(.042,.135,abs(p.x)))*smooth(.86,1.025,p.y)
     trunk=smooth(-.61,-.31,p.z)*(1-smooth(.43,.64,p.z))
-    flank=.19*math.exp(-((p.z-.13)/.46)**2-((p.y-.78)/.23)**2)
+    flank=.30*math.exp(-((p.z-.11)/.38)**2-((p.y-.76)/.20)**2)
     socks=(1-smooth(.16,.36,p.y))*smooth(.10,.15,abs(p.x))
     face=smooth(-.68,-.86,p.z)*smooth(.86,1.04,p.y)
-    blaze=1-smooth(.018,.060,abs(p.x))
+    blaze=1-smooth(.015,.049,abs(p.x))
     muzzle=1-smooth(-1.085,-1.00,p.z)
-    patch=max(.055,.76*dorsal*trunk,flank*trunk,.64*socks,
-              face*(.63*(1-blaze)+.40*muzzle))
+    patch=max(.045,.86*dorsal*trunk,flank*trunk,.72*socks,
+              face*(.74*(1-blaze)+.44*muzzle))
     # A low-contrast baked pigment value. This is not simulated hair or a normal
     # map, and adds no texture, draw call or per-fragment noise calculation.
     pigment=.5+.5*math.sin(p.x*22+p.z*14)*math.sin(p.y*18-p.z*7)
     return (patch,pigment,patch,1)
 
-def cloven_hoof(name,x,z,split,mat,bone):
-    # Flat bearing surface at the retained y=.003 rest sole. The two toes have
-    # a genuine open cleft and a broad heel, bevelled toe and sloping coronet.
-    # Eight-point rings replace the former ellipsoids without extra surfaces.
+def nasal_geometry(sections,sides=16):
+    """Closed tapered volume in the exported convention, before voxel union.
+
+    The softly squared cross sections give the nasal bridge a plane and a
+    narrowing tip instead of adding another spherical bulb. Pure coordinates
+    allow topology/bounds inspection without running Blender.
+    """
+    vertices=[]
+    for z,y,rx,ry in sections:
+        for j in range(sides):
+            a=j*math.tau/sides;c=math.cos(a);s=math.sin(a)
+            vertices.append((math.copysign(abs(c)**.84,c)*rx,
+                             y+math.copysign(abs(s)**.84,s)*ry,z))
+    faces=[tuple(range(sides))]
+    for i in range(len(sections)-1):
+        for j in range(sides):
+            k=(j+1)%sides;faces.append((i*sides+j,(i+1)*sides+j,(i+1)*sides+k,i*sides+k))
+    faces.append(tuple(range(len(vertices)-1,len(vertices)-sides-1,-1)))
+    return vertices,faces
+
+def ear_geometry(side,root):
+    """A thin closed leaf with a curved spine, cupped interior and attached root.
+
+    Alpha is an exposed-skin mask only on the coat surface:1 outside/rim,
+    falling to0 inside the bowl. It never changes rendering transparency.
+    """
+    spine=[(root[0],root[1],root[2],.014),
+           (side*.151,1.213,-.704,.043),(side*.229,1.192,-.684,.059),
+           (side*.307,1.153,-.660,.051),(side*.371,1.132,-.640,.028),
+           (side*.403,1.145,-.627,.003)]
+    across=[-1.,-.72,-.35,0.,.35,.72,1.];columns=len(across)
+    vertices=[];fur=[]
+    for outer in [False,True]:
+        for i,(x,y,z,width) in enumerate(spine):
+            fullness=min(1.,math.sin(math.pi*i/(len(spine)-1))/.95)
+            for t in across:
+                bowl=1.-t*t
+                depth=-.017*fullness*bowl
+                thickness=.0035+.003*fullness*bowl
+                vertices.append((x,y+depth-(thickness if outer else 0.),z+t*width))
+                fur.append(1. if outer else 1.-fullness*(1.-smooth(.58,.98,abs(t))))
+    count=len(spine)*columns;faces=[]
+    for i in range(len(spine)-1):
+        for j in range(columns-1):
+            a=i*columns+j;b=(i+1)*columns+j
+            faces.append((a,a+1,b+1,b))
+            faces.append((count+a,count+b,count+b+1,count+a+1))
+    perimeter=list(range(columns))
+    perimeter += [i*columns+columns-1 for i in range(1,len(spine))]
+    perimeter += [(len(spine)-1)*columns+j for j in range(columns-2,-1,-1)]
+    perimeter += [i*columns for i in range(len(spine)-2,0,-1)]
+    for i,a in enumerate(perimeter):
+        b=perimeter[(i+1)%len(perimeter)];faces.append((a,count+a,count+b,b))
+    if side<0:faces=[tuple(reversed(face)) for face in faces]
+    return vertices,faces,fur
+
+def pupil_geometry(side,eye,segments=16):
+    """Closed horizontal patch conforming to the shallow iris, not a bead.
+
+    Three radial rings bound chord error on the small curved iris. These
+    provisional points are ray-projected onto its actual triangles in main,
+    with a0.4mm front offset and a1.5mm embedded back.
+    """
+    vertices=[]
+    for depth in [.0004,-.0015]:
+        for radius in [1/3,2/3,1.]:
+            for j in range(segments):
+                a=j*math.tau/segments;y=radius*.0032*math.sin(a);z=-.003+radius*.0175*math.cos(a)
+                x=.010*math.sqrt(max(0.,1.-(y/.0125)**2-(z/.027)**2))+depth
+                vertices.append((eye[0]+side*x,eye[1]+y,eye[2]+z))
+        x=.010*math.sqrt(1.-(.003/.027)**2)+depth
+        vertices.append((eye[0]+side*x,eye[1],eye[2]-.003))
+    row=3*segments+1;front=[]
+    for j in range(segments):
+        k=(j+1)%segments
+        front.append((row-1,k,j))
+        for ring in range(2):
+            a=ring*segments+j;b=(ring+1)*segments+j
+            front.append((a,ring*segments+k,(ring+1)*segments+k,b))
+    faces=front+[tuple(row+i for i in reversed(face)) for face in front]
+    for j in range(segments):
+        a=2*segments+j;b=2*segments+(j+1)%segments
+        faces.append((a,b,row+b,row+a))
+    if side<0:faces=[tuple(reversed(face)) for face in faces]
+    return vertices,faces
+
+def hoof_geometry(x,z,split):
+    # Keep the16 bottom points per foot EXACTLY compatible with the retained
+    # runtime and turn QA. Only the upper wall/coronet becomes lower/tapered.
+    # This silhouette change does not correct lower-leg-driven sole tilt.
     outline=[(-.62,-1),(.62,-1),(1,-.68),(1,.58),(.64,1),(-.64,1),(-1,.58),(-1,-.68)]
+    upper=[(-.56,-1),(.56,-1),(1,-.65),(1,.54),(.60,1),(-.60,1),(-1,.54),(-1,-.65)]
     verts=[]
-    rings=[(.003,.88,1.0,0.),(.014,1.,1.,0.),(.087,.88,.87,.009),(.116,.63,.68,.018)]
-    for y,width,length,back in rings:
-        for u,v in outline:
+    rings=[(.003,.88,1.0,0.),(.014,1.,1.,0.),(.073,.86,.85,.010),(.102,.59,.67,.017)]
+    for ring,(y,width,length,back) in enumerate(rings):
+        for u,v in (outline if ring<2 else upper):
             forward=.074 if v<0 else .064
             verts.append((x+split*.027+u*.023*width,y,z+v*forward*length+back))
     # Ring winding points down on the bearing surface and up on the coronet.
@@ -88,6 +177,10 @@ def cloven_hoof(name,x,z,split,mat,bone):
     for ring in range(3):
         for j in range(8):faces.append((ring*8+j,(ring+1)*8+j,(ring+1)*8+(j+1)%8,ring*8+(j+1)%8))
     faces.append(tuple(range(31,23,-1)))
+    return verts,faces
+
+def cloven_hoof(name,x,z,split,mat,bone):
+    verts,faces=hoof_geometry(x,z,split)
     obj=mesh(name,verts,faces,mat,bone,(.072,.058,.046,1))
     # Caps stay visually flat; the bevels catch ordinary scene light.
     obj.data.polygons[0].use_smooth=False;obj.data.polygons[-1].use_smooth=False
@@ -109,7 +202,7 @@ def skin_anchor(body,origin,direction,inset=0.):
     origin=Vector(origin);direction=Vector(direction).normalized()
     nearest=math.inf;hit=None
     for triangle in body.data.loop_triangles:
-        a,b,c=[unpoint(body.data.vertices[i].co) for i in triangle.vertices]
+        a,b,c=[unpoint(body.matrix_world@body.data.vertices[i].co) for i in triangle.vertices]
         edge=b-a;other=c-a;cross=direction.cross(other);det=edge.dot(cross)
         if abs(det)<1.e-9:continue
         inverse=1./det;offset=origin-a;u=offset.dot(cross)*inverse
@@ -127,26 +220,38 @@ def skin_anchor(body,origin,direction,inset=0.):
 def main():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     coat=material('OROM goat coat',.91);keratin=material('OROM horn hoof and eye',.53)
-    anatomy=[('ribcage',(0,.79,.05),(.245,.265,.57),0),('belly',(0,.68,.13),(.215,.19,.39),0),
-        ('rump',(0,.81,.44),(.235,.235,.26),0),('shoulder',(0,.81,-.36),(.215,.255,.24),0),
-        ('withers',(0,1.005,-.31),(.15,.08,.19),0),('brisket',(0,.66,-.4),(.145,.225,.17),0),
-        ('lower neck',(0,.96,-.51),(.15,.278,.178),-.32),('upper neck',(0,1.12,-.64),(.115,.185,.15),-.25),
-        ('skull',(0,1.145,-.795),(.116,.145,.205),.15),('nasal bridge',(0,1.11,-.931),(.086,.089,.18),.19),
-        ('muzzle',(0,1.065,-1.004),(.089,.078,.122),.08),('jaw',(0,1.025,-.87),(.088,.092,.154),0)]
+    anatomy=[('ribcage',(0,.795,.045),(.236,.255,.565),0),('belly',(0,.68,.13),(.207,.178,.39),0),
+        ('rump',(0,.815,.435),(.224,.225,.264),0),('shoulder',(0,.822,-.325),(.205,.233,.265),0),
+        ('withers',(0,.994,-.275),(.128,.067,.235),0),('brisket',(0,.70,-.385),(.132,.184,.15),0),
+        ('lower neck',(0,.975,-.50),(.137,.257,.175),-.32),('upper neck',(0,1.115,-.645),(.105,.174,.147),-.25),
+        ('skull',(0,1.148,-.790),(.106,.139,.190),.15),('jaw',(0,1.03,-.88),(.079,.075,.162),0)]
     objects=[ellipsoid(n,at,size,coat,rotation=rot,collect=False) for n,at,size,rot in anatomy]
+    # Keep the established front/muzzle contact neighbourhood while narrowing
+    # the bridge progressively. The loft is fused into the same continuous skin.
+    nasal_sections=[(-.805,1.13,.092,.112),(-.89,1.11,.079,.090),
+                    (-.985,1.082,.065,.069),(-1.058,1.065,.055,.052),
+                    (-1.101,1.064,.046,.039),(-1.123,1.064,.028,.027)]
+    nasal_verts,nasal_faces=nasal_geometry(nasal_sections)
+    objects.append(mesh('Tapered nasal bridge',nasal_verts,nasal_faces,coat,None,(.5,.5,.5,1),collect=False))
     for side in [-1,1]:
         for front in [True,False]:
             z=-.39 if front else .43;x=side*.185
-            objects.extend([ellipsoid('shoulder muscle' if front else 'haunch',(x,.68,z),(.092,.22,.115 if front else .139),coat,collect=False),
+            objects.extend([ellipsoid('shoulder muscle' if front else 'haunch',(x,.68,z),(.079 if front else .087,.205,.108 if front else .132),coat,collect=False),
                 ellipsoid('upper leg',(x,.43,z+.025),(.052,.21,.065 if front else .074),coat,collect=False),
                 ellipsoid('knee' if front else 'hock',(x,.31,z+.04),(.049,.055,.058),coat,collect=False),
                 ellipsoid('tapered shin',(x,.20,z+.015),(.033,.15,.043),coat,collect=False)])
     body=join(objects,'Goat anatomical skin')
-    remesh=body.modifiers.new('Continuous anatomical surface','REMESH');remesh.mode='VOXEL';remesh.voxel_size=.0215;remesh.use_smooth_shade=True
+    remesh=body.modifiers.new('Continuous anatomical surface','REMESH');remesh.mode='VOXEL';remesh.voxel_size=.0185;remesh.use_smooth_shade=True
     bpy.ops.object.modifier_apply(modifier=remesh.name)
-    soften=body.modifiers.new('Sculpt transition smoothing','SMOOTH');soften.factor=.70;soften.iterations=3
+    soften=body.modifiers.new('Sculpt transition smoothing','SMOOTH');soften.factor=.54;soften.iterations=4
     bpy.ops.object.modifier_apply(modifier=soften.name)
-    simplify=body.modifiers.new('Mobile surface budget','DECIMATE');simplify.ratio=.36;bpy.ops.object.modifier_apply(modifier=simplify.name)
+    # Spend a fixed skin budget on the shoulder/head, instead of multiplying
+    # the final triangles when the voxel grid becomes finer. Details add about
+    #3000 triangles; the final whole-asset cap is checked before export.
+    body.data.calc_loop_triangles()
+    simplify=body.modifiers.new('Mobile surface budget','DECIMATE')
+    simplify.ratio=min(1.,8000/max(len(body.data.loop_triangles),1))
+    bpy.ops.object.modifier_apply(modifier=simplify.name)
     body.data.calc_loop_triangles()
     colorize(body,coat_color)
     for polygon in body.data.polygons:polygon.use_smooth=True
@@ -173,31 +278,45 @@ def main():
     feature_anchors={}
     for side in [-1,1]:
         letter='L' if side<0 else 'R'
-        ear=[(side*.09,1.205,-.70),(side*.22,1.18,-.67),(side*.34,1.13,-.64),(side*.395,1.14,-.65)];verts=[]
-        for center,w in zip(ear,[.023,.060,.049,.001]):
-            for j in range(8):
-                a=j*math.tau/8;verts.append(Vector(center)+Vector((0,math.sin(a)*w*.33,math.cos(a)*w)))
-        faces=[tuple(range(7,-1,-1))]
-        for i in range(3):
-            for j in range(8):faces.append((i*8+j,i*8+(j+1)%8,(i+1)*8+(j+1)%8,(i+1)*8+j))
-        faces.append(tuple(range(24,32)));mesh('Earlobe '+letter,verts,faces,coat,'ear_'+letter,(.32,.32,.32,1))
+        ear_root=skin_anchor(body,(side*.30,1.205,-.745),(-side,0,0),.009)
+        verts,faces,fur=ear_geometry(side,ear_root)
+        ear=mesh('Cupped ear '+letter,verts,faces,coat,'ear_'+letter,(.32,.5,.32,1))
+        for vertex,entry,mask in zip(ear.data.vertices,ear.data.color_attributes['Coat'].data,fur):
+            colour=coat_color(unpoint(vertex.co));entry.color=(colour[0],colour[1],colour[2],mask)
         hp=[];hr=[]
         for i in range(13):
             t=i/12;hp.append((side*(.075+.07*t),1.25+.31*math.sin(t*1.46),-.75+.21*t*t));hr.append((.040*(1-t)**.68+.001)*(1+.075*math.sin(i*math.pi)))
         tube('Curved horn '+letter,hp,hr,keratin,'head',(.29,.235,.17,1),12)
-        eye_at=skin_anchor(body,(side*.30,1.17,-.827),(-side,0,0),.006)
-        eye=ellipsoid('Amber eye '+letter,eye_at,(.018,.021,.028),keratin,'head',segments=12,rings=6);colorize(eye,lambda _p:(.48,.33,.11,1))
-        pupil_at=eye_at+Vector((side*.015,0,-.004))
-        pupil=ellipsoid('Horizontal pupil '+letter,pupil_at,(.006,.006,.021),keratin,'head',segments=12,rings=6);colorize(pupil,lambda _p:(.018,.013,.009,1))
-        nostril_at=skin_anchor(body,(side*.050,1.079,-1.30),(0,0,1),.004)
-        nostril=ellipsoid('Nostril '+letter,nostril_at,(.013,.009,.008),keratin,'head',segments=12,rings=6);colorize(nostril,lambda _p:(.045,.027,.022,1))
+        # A shallow iris and narrow horizontal pupil sit inside the actual skin;
+        # lids follow that same remeshed surface rather than an assumed sphere.
+        # Detail-surface alpha=.5 is a material tag, never transparency.
+        eye_at=skin_anchor(body,(side*.30,1.17,-.827),(-side,0,0),.0045)
+        eye=ellipsoid('Inset amber iris '+letter,eye_at,(.010,.0125,.027),keratin,'head',segments=12,rings=6);colorize(eye,lambda _p:(.36,.255,.10,.5))
+        eye.data.calc_loop_triangles()
+        pupil_verts,pupil_faces=pupil_geometry(side,eye_at)
+        pupil_verts=[skin_anchor(eye,(side*.30,p[1],p[2]),(-side,0,0),-.0004 if i<len(pupil_verts)//2 else .0015)
+                     for i,p in enumerate(pupil_verts)]
+        mesh('Conforming horizontal pupil '+letter,pupil_verts,pupil_faces,keratin,'head',(.018,.013,.009,.5))
+        for upper_lid in [True,False]:
+            points=[];radii=[]
+            for i in range(11):
+                t=i/10;arc=math.sin(math.pi*t)
+                y=1.17+arc*(.0105 if upper_lid else -.0085)
+                z=-.827+(t-.5)*.055
+                anchor=skin_anchor(body,(side*.30,y,z),(-side,0,0),.0005)
+                points.append(anchor+Vector((side*.0015,0,0)))
+                radii.append(.0014+arc*(.0016 if upper_lid else .0011))
+            tube(('Upper lid ' if upper_lid else 'Lower lid ')+letter,points,radii,coat,'head',(.58,.5,.58,1),6)
+        nostril_at=skin_anchor(body,(side*.040,1.079,-1.30),(0,0,1),.003)
+        nostril=ellipsoid('Nostril '+letter,nostril_at,(.011,.007,.006),keratin,'head',segments=12,rings=6);colorize(nostril,lambda _p:(.045,.027,.022,1))
         feature_anchors['eye_'+letter]=list(eye_at);feature_anchors['nostril_'+letter]=list(nostril_at)
+        feature_anchors['ear_root_'+letter]=list(ear_root)
         for front in [True,False]:
             limb='front' if front else 'rear';z=-.395 if front else .425
             for split in [-1,1]:
                 cloven_hoof('Cloven toe '+limb+' '+letter,side*.185,z-.018,split,keratin,f'{limb}_{letter}_lower')
                 tube('Dewclaw '+limb+' '+letter,[(side*.185+split*.023,.155,z+.043),(side*.185+split*.023,.137,z+.052)],[.011,.004],keratin,f'{limb}_{letter}_lower',(.10,.081,.063,1),5)
-    mouth=[skin_anchor(body,(x,1.035,-1.30),(0,0,1),.0008) for x in [-.052,-.026,0,.026,.052]]
+    mouth=[skin_anchor(body,(x,1.035,-1.30),(0,0,1),.0008) for x in [-.045,-.022,0,.022,.045]]
     tube('Mouth seam',mouth,[.0022,.0025,.0025,.0025,.0022],keratin,'head',(.055,.036,.030,1),6)
     feature_anchors['mouth_seam']=[list(p) for p in mouth]
     tube('Raised tapering tail',[(0,.88,.60),(0,.95,.75),(0,1.02,.84),(0,1.025,.88)],[.060,.045,.027,.003],coat,'tail',(.76,.76,.76,1),10)
@@ -219,6 +338,7 @@ def main():
     bpy.ops.object.mode_set(mode='OBJECT');surface=join(parts,'PastureGoat')
     modifier=surface.modifiers.new('Living skeleton','ARMATURE');modifier.object=arm;surface.parent=arm
     surface.data.calc_loop_triangles();triangles=len(surface.data.loop_triangles);OUT.mkdir(parents=True,exist_ok=True);output=OUT/'goat.glb'
+    assert triangles<=12000,('FAUNA03 triangle budget exceeded',triangles)
     bpy.ops.export_scene.gltf(filepath=str(output),export_format='GLB',export_animations=False,export_yup=True,export_normals=True,
         export_materials='EXPORT',export_skins=True,export_def_bones=True,export_all_influences=False,export_attributes=True)
     raw=output.read_bytes();result={'creator':'OROM project','asset_license':'CC0-1.0','blender':bpy.app.version_string,'bytes':len(raw),

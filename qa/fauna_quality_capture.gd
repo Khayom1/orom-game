@@ -79,6 +79,7 @@ func validate_launch()->bool:
 	launch_proof=parsed
 	if launch_proof.get("schema")!=1 or launch_proof.get("mode")!="capture" or launch_proof.get("label")!=label or launch_proof.get("run")!=run_tag or launch_proof.get("segment")!=segment:return false
 	if launch_proof.get("fixed_fps")!=FPS or launch_proof.get("engine_sha256")!=ENGINE_SHA256:return false
+	if launch_proof.get("output_prefix")!=ProjectSettings.globalize_path(output_prefix).simplify_path():return false
 	var args:Variant=launch_proof.get("native_argv")
 	if not args is Array or args.count("--fixed-fps")!=1 or args.count("--write-movie")!=1:return false
 	var at:int=args.find("--fixed-fps");var movie_at:int=args.find("--write-movie")
@@ -587,10 +588,13 @@ func _run()->void:
 	if not ["all","anatomy","flat","slope","drink","refuge","streaming"].has(segment):push_error("Unknown Fauna capture segment");quit(2);return
 	if run_tag.is_empty():run_tag=str(int(Time.get_unix_time_from_system()*1000.0))
 	if not valid_tag(run_tag):push_error("Fauna run tag must contain 1-48 ASCII letters, digits, dashes or underscores");quit(2);return
-	output_prefix="res://build/fauna-quality-"+label+"-"+segment+"-"+run_tag
+	var output_directory:=OS.get_environment("OROM_FAUNA_OUTPUT_DIR")
+	if output_directory.is_empty():output_directory=ProjectSettings.globalize_path("res://build")
+	if not output_directory.is_absolute_path():push_error("Fauna output directory must be absolute");quit(2);return
+	output_prefix=output_directory.path_join("fauna-quality-"+label+"-"+segment+"-"+run_tag)
 	if FileAccess.file_exists(output_prefix+".json") or FileAccess.file_exists(output_prefix+"-progress.json"):
 		push_error("This Fauna run already has evidence; choose a new --fauna-quality-run tag");quit(2);return
-	DirAccess.make_dir_recursive_absolute("res://build")
+	if DirAccess.make_dir_recursive_absolute(output_directory)!=OK:push_error("Cannot create Fauna evidence directory");quit(2);return
 	if not check("strict launcher proves exact capture argv and unchanged sources",validate_launch()):
 		push_error("Use python3 tools/fauna_quality_render.py capture --run <new-tag>; consumed engine flags cannot be validated through OS.get_cmdline_args")
 		quit(2);return
