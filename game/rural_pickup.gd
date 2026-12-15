@@ -155,13 +155,17 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		for door in doors:query.exclude.append(door.leaf.get_rid())
 		var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 		wheel_contacts[i]=not hit.is_empty() and (hit.normal as Vector3).dot(up)>.18
-		if not wheel_contacts[i]:compression[i]=-.12;continue
+		if not wheel_contacts[i]:
+			compression[i]=-.12
+			_tyre_shear[i]=Vector3.ZERO
+			_tyre_contact_previous[i]=Vector3(INF,INF,INF)
+			continue
 		var normal: Vector3=hit.normal
 		var contact: Vector3=hit.position
 		var spring_length:=clampf(anchor.distance_to(contact)-PICKUP_RADIUS,.08,PICKUP_TRAVEL)
 		compression[i]=PICKUP_REST-spring_length
 		var offset:=contact-state.transform.origin
-		var patch_velocity:=state.linear_velocity+state.angular_velocity.cross(offset)
+		var patch_velocity:=state.get_velocity_at_local_position(offset)
 		var spring_rate:=50000.0 if i<2 else 60000.0
 		var load:=clampf(compression[i]*spring_rate-patch_velocity.dot(up)*4700,0,28000)
 		state.apply_force(up*load,anchor-state.transform.origin)
@@ -172,10 +176,15 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var surface: StringName=WorldLayout.surface(contact)
 		contact_surfaces[i]=surface
 		var rolling:=115.0 if surface==&"gravel" else (255.0 if surface==&"sand" else 165.0)
+		# Static tyre demand also balances the contact-plane external force;
+		# otherwise a braked truck needs a persistent downhill slip to hold.
+		var patch_external:=state.total_gravity*(mass*.25)+up*load
+		var shear:=_contact_shear_force(i,contact,patch_velocity,normal,forward,brake,dt)
 		var longitudinal:=drive_force*.25-clampf(longitudinal_speed*1200,-rolling,rolling)
-		longitudinal-=clampf(longitudinal_speed*mass*.25/maxf(dt,.001),-brake*5400,brake*5400)
-		var lateral: float=-lateral_speed*mass*1.75
-		var force_pair:=Vector2(lateral,longitudinal).limit_length(load*surface_grip(surface))
+		var brake_demand:=longitudinal_speed*mass*.25/maxf(dt,.001)+patch_external.dot(forward)+longitudinal+shear.dot(forward)
+		longitudinal-=clampf(brake_demand,-brake*5400,brake*5400)
+		var lateral: float=-lateral_speed*mass*1.75-patch_external.dot(right)-shear.dot(right)
+		var force_pair:=Vector2(lateral,longitudinal).limit_length(load*maxf(up.dot(normal),0.0)*surface_grip(surface))
 		state.apply_force(right*force_pair.x+forward*force_pair.y,offset)
 		wheel_spins[i]-=longitudinal_speed/PICKUP_RADIUS*dt
 	state.apply_central_force(-state.linear_velocity*state.linear_velocity.length()*1.36)

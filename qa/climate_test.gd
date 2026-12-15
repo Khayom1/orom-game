@@ -64,11 +64,22 @@ func _run() -> void:
 	check("rain stops while terrain still glistens",not game.atmosphere.rain.visible and game.terrain_material.get_shader_parameter("rain_wetness")>0.76)
 	game._update_climate(480)
 	check("night illumination dims, NPC clock stays in sync",game.sun.light_energy<0.15 and game.life.hour>22 and game.world_environment.environment.ambient_light_energy<0.16)
-	game._step(Vector3(0,0.4,4),&"ground",0.5)
-	var print_transform:Transform3D=game.beach.last_tread
-	check("footstep deposits an oriented tread on sand",game.beach.cursor==1 and absf(print_transform.origin.y-Shore.height(print_transform.origin.x,print_transform.origin.z))<0.02,print_transform.origin)
+	# Observe real evaluated soles, rather than calling an audio event at an
+	# invented position. Footprints are now grounded contact events.
+	game.player.position=Vector3(0,Shore.height(0,4)+.02,4)
+	game.player.yaw=-PI/2;game.player.reset_motion()
+	for i in 18:await physics_frame
+	var walk:=InputEventKey.new();walk.physical_keycode=KEY_W;walk.pressed=true;Input.parse_input_event(walk);Input.flush_buffered_events()
+	for i in 42:await physics_frame
+	walk=InputEventKey.new();walk.physical_keycode=KEY_W;walk.pressed=false;Input.parse_input_event(walk);Input.flush_buffered_events()
+	var newest:Dictionary={}
+	for record:Dictionary in game.beach.records:
+		if not record.is_empty() and record.source=="evaluated_player_sole" and (newest.is_empty() or record.sequence>newest.sequence):newest=record
+	var print_transform:Transform3D=newest.get("transform",Transform3D.IDENTITY)
+	check("footstep deposits an oriented tread on sand",not newest.is_empty() and absf(print_transform.origin.y-Shore.height(print_transform.origin.x,print_transform.origin.z))<0.02,print_transform.origin)
+	var initial_cursor:int=game.beach.cursor
 	for i in 67: game.beach.stamp(Vector3(1,0.4,4),0,1)
-	check("tracks reuse a finite batch",game.beach.cursor==8 and game.beach.prints.instance_count==60)
+	check("tracks reuse a finite batch",game.beach.cursor==(initial_cursor+67)%60 and game.beach.prints.instance_count==60)
 	game.queue_free()
 	await process_frame
 	var output:=FileAccess.open("res://build/climate.json",FileAccess.WRITE)

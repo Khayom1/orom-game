@@ -72,6 +72,9 @@ var _remote_valid := false
 var _remote_velocity := Vector3.ZERO
 var _remote_angular := Vector3.ZERO
 var _remote_timer := 0.0
+var _tyre_shear: Array[Vector3] = [Vector3.ZERO,Vector3.ZERO,Vector3.ZERO,Vector3.ZERO]
+var _tyre_contact_previous: Array[Vector3] = [Vector3(INF,INF,INF),Vector3(INF,INF,INF),Vector3(INF,INF,INF),Vector3(INF,INF,INF)]
+const CONTACT_SHEAR_STIFFNESS := 18000.0 # N/m, low-speed rubber/contact compliance.
 
 func configure(height_function: Callable, climate_model: RefCounted = null) -> void:
 	terrain_height = height_function
@@ -380,6 +383,21 @@ func surface_grip(surface: StringName) -> float:
 		&"water": coefficient = 0.38
 	return coefficient * lerpf(1.0,0.77,wetness)
 
+func _contact_shear_force(index: int,contact: Vector3,velocity_at: Vector3,normal: Vector3,forward: Vector3,brake: float,dt: float) -> Vector3:
+	# Small, bounded tyre shear settles the remaining force/torque mismatch on
+	# uneven contacts. It is a spring force, not an anchored chassis transform.
+	# Rolling contacts, missing ground and restored/teleported contacts release
+	# it; the final tyre traction circle still limits every returned force.
+	var tangent := velocity_at.slide(normal)
+	if tangent.length()>.6 or contact.distance_to(_tyre_contact_previous[index])>.4:
+		_tyre_shear[index]=Vector3.ZERO
+	_tyre_contact_previous[index]=contact
+	if tangent.length()>.6:return Vector3.ZERO
+	var shear := (_tyre_shear[index]+tangent*dt).slide(normal)
+	if brake<.02:shear-=forward*shear.dot(forward)
+	_tyre_shear[index]=shear.limit_length(.04)
+	return _tyre_shear[index]*CONTACT_SHEAR_STIFFNESS
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if not network_authority: return
 	var dt := state.step
@@ -414,13 +432,15 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		wheel_contacts[index] = not hit.is_empty() and (hit.normal as Vector3).dot(up)>0.18
 		if not wheel_contacts[index]:
 			compression[index] = -0.12
+			_tyre_shear[index]=Vector3.ZERO
+			_tyre_contact_previous[index]=Vector3(INF,INF,INF)
 			continue
 		var normal: Vector3 = hit.normal
 		var contact: Vector3 = hit.position
 		var length := clampf(anchor_world.distance_to(contact)-WHEEL_RADIUS,0.08,SPRING_TRAVEL)
 		compression[index] = SPRING_REST-length
 		var offset := contact-state.transform.origin
-		var velocity_at := state.linear_velocity+state.angular_velocity.cross(offset)
+		var velocity_at := state.get_velocity_at_local_position(offset)
 		var vertical_velocity := velocity_at.dot(up)
 		var load := clampf(compression[index]*SPRING_RATE-vertical_velocity*SPRING_DAMPER,0.0,26000.0)
 		state.apply_force(up*load,anchor_world-state.transform.origin)
@@ -430,12 +450,19 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var side_speed := velocity_at.dot(wheel_right)
 		var surface: StringName = Rural.surface(contact)
 		contact_surfaces[index] = surface
-		var traction_limit := load*surface_grip(surface)
+		var traction_limit := load*maxf(up.dot(normal),0.0)*surface_grip(surface)
 		var rolling := 120.0 if surface==&"gravel" else (250.0 if surface==&"sand" else 170.0)
-		# Rolling resistance, handbrake and static holding all oppose patch velocity.
+		# A velocity-only tyre damper produces no holding force at rest, so a
+		# parked car creeps until slip is large enough to balance the slope.
+		# Include the patch's gravity/spring imbalance in the static-friction
+		# demand. Brakes and the normal-load traction circle still bound it;
+		# unsupported tyres apply nothing and an unbraked car can coast.
+		var patch_external := state.total_gravity*(mass*.25)+up*load
+		var shear := _contact_shear_force(index,contact,velocity_at,normal,wheel_forward,brake,dt)
 		var longitudinal := force_total*.25-clampf(long_speed*1200.0,-rolling,rolling)
-		longitudinal -= clampf(long_speed*mass*.25/maxf(dt,0.001),-brake*5300.0,brake*5300.0)
-		var lateral := -side_speed*mass*1.85
+		var brake_demand := long_speed*mass*.25/maxf(dt,0.001)+patch_external.dot(wheel_forward)+longitudinal+shear.dot(wheel_forward)
+		longitudinal -= clampf(brake_demand,-brake*5300.0,brake*5300.0)
+		var lateral := -side_speed*mass*1.85-patch_external.dot(wheel_right)-shear.dot(wheel_right)
 		var force_pair := Vector2(lateral,longitudinal).limit_length(traction_limit)
 		state.apply_force(wheel_right*force_pair.x+wheel_forward*force_pair.y,offset)
 		wheel_spins[index] -= long_speed/WHEEL_RADIUS*dt

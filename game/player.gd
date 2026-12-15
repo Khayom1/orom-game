@@ -8,6 +8,7 @@ const WALK_SPEED := 2.35
 const RUN_SPEED := 4.70
 const GRAVITY := 18.0
 const JUMP_SPEED := 5.7
+const JUMP_PREPARATION := 0.05
 var controls: Control
 var pivot: Node3D
 var spring_arm: SpringArm3D
@@ -26,6 +27,8 @@ var in_water := false
 var enabled := true
 var coyote_time := 0.0
 var jump_buffer := 0.0
+var jump_preparation := 0.0
+var _jump_prepare_time := -1.0
 var distance_since_step := 0.0
 var locomotion_speed := 0.0
 var exertion := 0.0
@@ -74,6 +77,8 @@ func _ready() -> void:
 	camera.current = true
 
 func request_jump() -> void:
+	if not enabled or swimming:
+		return
 	if sitting:
 		stand_up()
 	jump_buffer = 0.15
@@ -108,6 +113,9 @@ func water_surface_at(x: float,z: float) -> float:
 func _physics_process(delta: float) -> void:
 	if not enabled:
 		velocity = Vector3.ZERO
+		jump_buffer = 0.0
+		_jump_prepare_time = -1.0
+		jump_preparation = 0.0
 		return
 	var movement := Vector2.ZERO
 	var running := false
@@ -140,22 +148,40 @@ func _physics_process(delta: float) -> void:
 	var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target.x, target.z), acceleration * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.y
+	jump_preparation = 0.0
 	if swimming:
+		_jump_prepare_time = -1.0
+		jump_buffer = 0.0
 		velocity.y = clampf((water_level-0.72 - global_position.y) * 3.8, -1.5, 1.5)
 	elif jump_buffer > 0.0 and coyote_time > 0.0:
-		jump_count += 1
-		velocity.y = JUMP_SPEED * (0.68 if in_water else 1.0)
-		jump_buffer = 0.0
-		coyote_time = 0.0
+		# A short grounded preload has real foot support. Coyote jumps remain
+		# immediate: a character already off a ledge cannot crouch in mid-air.
+		if _jump_prepare_time < 0.0:
+			_jump_prepare_time = 0.0 if is_on_floor() else JUMP_PREPARATION
+		_jump_prepare_time += delta
+		jump_preparation = clampf(_jump_prepare_time / JUMP_PREPARATION, 0.0, 1.0)
+		if _jump_prepare_time >= JUMP_PREPARATION:
+			jump_count += 1
+			velocity.y = JUMP_SPEED * (0.68 if in_water else 1.0)
+			jump_buffer = 0.0
+			coyote_time = 0.0
+			_jump_prepare_time = -1.0
+			jump_preparation = 0.0
+		else:
+			velocity.y = minf(velocity.y, 0.0)
 	elif not is_on_floor():
+		_jump_prepare_time = -1.0
 		velocity.y -= GRAVITY * delta
 	else:
+		_jump_prepare_time = -1.0
 		velocity.y = minf(velocity.y, 0.0)
 	if terrain_ready.is_valid():
 		var next:=global_position+Vector3(velocity.x,0,velocity.z)*maxf(delta,.20)
 		if not bool(terrain_ready.call(next)):
 			velocity.x=0;velocity.z=0
 	var previous := global_position
+	var supported_before := is_on_floor()
+	var impact_velocity := velocity.y
 	move_and_slide()
 	var travelled := Vector2(global_position.x - previous.x, global_position.z - previous.z).length()
 	locomotion_speed = travelled / maxf(delta, 0.001)
@@ -165,19 +191,25 @@ func _physics_process(delta: float) -> void:
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
 	distance_since_step += travelled if is_on_floor() or swimming else 0.0
-	if distance_since_step > (1.30 if running else 0.93):
+	var cadence_contact := distance_since_step > (1.30 if running else 0.93)
+	var landing_contact := not supported_before and is_on_floor() and impact_velocity < -1.3 and not swimming
+	if cadence_contact or landing_contact:
 		distance_since_step = 0.0
-		stepped.emit(global_position, &"water" if in_water else &"ground", 0.8 if running else 0.42)
 	idle_time = idle_time + delta if locomotion_speed < 0.1 else 0.0
 	exertion = move_toward(exertion, 1.0 if running and locomotion_speed > 3.0 else 0.0, delta * 0.12)
 	if avatar != null and avatar.has_method("update_motion"):
 		if avatar.has_method("set_swimming"): avatar.set_swimming(swimming)
+		if avatar.has_method("set_jump_preparation"): avatar.set_jump_preparation(jump_preparation)
 		var body_facing:=seated_facing if sitting else yaw
 		if not sitting and not first_person and Vector2(velocity.x,velocity.z).length()>0.2:
 			body_facing=atan2(-velocity.x,-velocity.z)
 		# Switch visible arms at actual eye distance, avoiding a floating-arm zoom.
 		var close_view:=camera.global_position.distance_to(pivot.global_position)<0.38
 		avatar.call("update_motion", delta, velocity, sitting, in_water, is_on_floor(), body_facing, close_view, exertion)
+	# Current skin/contact now precedes impact audio and surface response.
+	if cadence_contact or landing_contact:
+		var strength := clampf(-impact_velocity / 8.0, 0.28, 0.82) if landing_contact else (0.8 if running else 0.42)
+		stepped.emit(global_position, &"water" if in_water else &"ground", strength)
 	_update_camera(delta)
 
 func _update_camera(delta: float) -> void:
@@ -195,5 +227,7 @@ func _update_camera(delta: float) -> void:
 func reset_motion() -> void:
 	velocity = Vector3.ZERO
 	jump_buffer = 0.0
+	_jump_prepare_time = -1.0
+	jump_preparation = 0.0
 	if controls != null:
 		controls.reset_input()

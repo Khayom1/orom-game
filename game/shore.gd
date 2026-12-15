@@ -105,6 +105,7 @@ static func _axis(start: float, side: float, count: int) -> PackedFloat32Array:
 static func build_land(parent: Node3D, material: Material) -> void:
 	var root := Node3D.new()
 	root.name = "Соҳил"
+	root.set_meta("orom_shore_terrain",true)
 	parent.add_child(root)
 	for col in range(-5, 5):
 		var x := col * 24.0

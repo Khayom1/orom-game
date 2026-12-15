@@ -37,6 +37,10 @@ var _paused := false
 var _ready_complete := false
 var _awaiting_exit := false
 var _phone_focus_pending := false
+var _pending_hand_kind: StringName = &""
+var _pending_hand_target: WeakRef
+var _pending_hand_water := Vector3.ZERO
+var _pending_hand_age := 0.0
 var _rpc_times := {}
 var resident_activities: Array[Node3D]=[]
 var objects: Node
@@ -104,6 +108,8 @@ func setup(owner_game: Node3D) -> void:
 		phone.set_lan(lan)
 		phone.rural_life=game.get("rural_life")
 		phone.products=self
+		phone.pose_driven_externally=true
+		game.player.avatar.held_pose_update=_prepare_held_pose
 		phone.state_changed.connect(_phone_state)
 		phone.connect("notification_requested",func(text: String): game._show_subtitle(text,"",3.3))
 	game.controls.context_pressed.connect(game.interaction.capture_context_target)
@@ -128,6 +134,16 @@ func setup(owner_game: Node3D) -> void:
 
 func handle_action(action: StringName) -> bool:
 	if not _ready_complete: return false
+	if action in [&"phone",&"settings"]:_clear_pending_hand()
+	if action in [&"pickup",&"water"] and phone!=null and (phone.is_open or phone.grip_weight>.001):
+		game.interaction.refresh_context()
+		if not game.interaction.busy and game.interaction.action==action:
+			_pending_hand_kind=action
+			_pending_hand_target=weakref(game.interaction.target) if is_instance_valid(game.interaction.target) else null
+			_pending_hand_water=game.interaction.last_water_point
+			_pending_hand_age=0.0
+			phone.put_away()
+		return true
 	if objects!=null and objects.handle_action(action): return true
 	match action:
 		&"phone":
@@ -322,7 +338,7 @@ func _physics_process(delta: float) -> void:
 				if _exiting: seat_blend=1.0-seat_blend
 			player.avatar.global_position=player.global_position+vehicle.global_basis*Vehicle.SEAT_ANIMATION_OFFSET*seat_blend
 			var grips: Array[Vector3] = vehicle.steering_hand_targets()
-			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 and not (phone!=null and phone.is_open) else 0.0)
+			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 and not (phone!=null and (phone.is_open or phone.hold_weight>0.006)) else 0.0)
 			player.avatar.set_swimming(false)
 			player.avatar.update_motion(delta,Vector3.ZERO,not _exiting,false,true,player.yaw,interior and not focus)
 			var drive: Vector3 = game.controls.drive_input()
@@ -335,9 +351,9 @@ func _physics_process(delta: float) -> void:
 		player.avatar.set_first_person(false)
 		player.avatar.update_motion(delta,Vector3.ZERO,player.sitting,player.in_water,player.is_on_floor(),player.yaw,false)
 	if phone!=null:
-		player.avatar.set_phone_pose(phone.hand_target(),phone.hold_weight if phone.is_open else 0.0,phone.model.global_basis)
 		game.camera=phone.focus_camera if phone.focus_mode else (car_camera if seat>=0 else player.camera)
 	else: game.camera=car_camera if seat>=0 else player.camera
+	_advance_pending_hand(delta)
 	if active_speaker!=null and is_instance_valid(active_speaker):
 		active_speaker.set_speech_energy(game.soundscape.speech_energy)
 	_update_remote(delta)
@@ -346,6 +362,37 @@ func _physics_process(delta: float) -> void:
 		for i in fleet.size():
 			if int(lan.seat_owners.get(i*4,0))>1 and Time.get_ticks_msec()-int(_fleet_control_times.get(i,0))>550:
 				fleet[i].reset_controls()
+
+func _clear_pending_hand() -> void:
+	_pending_hand_kind=&"";_pending_hand_target=null;_pending_hand_age=0.0
+
+func _advance_pending_hand(delta: float) -> void:
+	if _pending_hand_kind.is_empty():return
+	_pending_hand_age+=delta
+	if _pending_hand_age>1.5 or _paused or transition or seat>=0 or not game.player.enabled or game.player.swimming or (phone!=null and phone.is_open):
+		_clear_pending_hand();return
+	if phone!=null and phone.grip_weight>.001:return
+	var kind:=_pending_hand_kind
+	var expected:Node3D=_pending_hand_target.get_ref() if _pending_hand_target!=null else null
+	var expected_water:=_pending_hand_water
+	_clear_pending_hand()
+	game.interaction.refresh_context()
+	if game.interaction.action!=kind:return
+	if kind==&"pickup" and (not is_instance_valid(expected) or game.interaction.target!=expected):return
+	if kind==&"water" and game.interaction.last_water_point.distance_to(expected_water)>.12:return
+	# This is the same explicitly requested object, after a real pocket gesture.
+	# Re-enter the normal action path so LAN still validates its ownership.
+	game._handle_action(kind)
+
+func _prepare_held_pose(delta: float) -> void:
+	if not is_instance_valid(phone): return
+	var player=game.player
+	if player.swimming and phone.is_open:
+		# Deep swimming needs the free arm. Pocket the owned phone through the
+		# same reversible gesture; a held stone is never silently discarded.
+		phone.put_away()
+	phone.sync_held_pose(delta,player.avatar.global_rotation.y-PI,seat!=0 or player.avatar._drive_weight<.001)
+	player.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis())
 
 func _update_car_camera(delta: float, focus: bool) -> void:
 	if focus: return
@@ -623,6 +670,7 @@ func _remote_controls(id: int, accelerator: float, steer: float, brake: float) -
 	fleet[car_index].set_drive_input(accelerator,steer,brake)
 
 func _session_changed(state: String, message: String) -> void:
+	_clear_pending_hand()
 	var previous:=_last_state
 	_last_state=state
 	var replica:=state=="connected"
@@ -812,6 +860,7 @@ func _notification(what: int) -> void:
 	if not _ready_complete: return
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		_paused=true
+		_clear_pending_hand()
 		_phone_focus_pending=false
 		if seat==0: vehicle.reset_controls()
 		if phone!=null: phone.set_focus(false)
@@ -887,6 +936,7 @@ func prepare_world_restore() -> void:
 		if index>=0:car.assign_network_occupant(null,index)
 		car.reset_controls()
 	seat=-1;transition=false;_exiting=false;_awaiting_exit=false;_phone_focus_pending=false
+	_clear_pending_hand()
 	if phone!=null:phone.put_away()
 	game.player.collision_shape.set_deferred("disabled",false)
 	game.player.avatar.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)

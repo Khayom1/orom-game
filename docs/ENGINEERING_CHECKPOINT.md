@@ -1,3 +1,28 @@
+## 2026-12-15 — live gameplay quality checkpoint
+
+Parent2d3a7975eedab6211e6c18e5c08ae5f4d1ce36d2, APK code10. The recovered
+15aa5d2 Actions49500119146 is now independently accepted, including v2/v3
+signature, actual Android input/photo persistence and two native microphone
+calls. Its evidence belongs only to that earlier source. The newer2d3a run
+49504597962 was cancelled by a runner shutdown before platform acceptance.
+
+Current source corrects same-pose phone grip/pocketing, cupped stone attachment,
+physical low-speed tyre support, physics-timed jump and actual lit sole prints.
+It integrates the already completed streamed bank vegetation. Focused native
+groups pass: held poses21, jump15, footprint20, dynamics36, main parking9 and
+banks24, with retained Product45/Phone50/Hand16/Interaction25/Movement23/
+Character112/Climate15. Actual jump5, footprint14 and bank8 rendered checks
+are accepted locally; phone AFTER art review remains tracked separately.
+These are official4.6.3 native/software-renderer results, not A35 FPS.
+
+[QUALITY_LIVE_REQUESTS.md](QUALITY_LIVE_REQUESTS.md) records causes, exact
+evidence boundaries, rejected captures and the continuation order. LR-001 is
+complete; LR-002 remains active; LR-003 is locally rendered/verified but awaits
+this commit's platform run; LR-004 has an actual full-scene BEFORE reproduction
+and remains in progress. Its unintegrated swim helpers are not presented as a
+finished feature. Keep the owner's live-requests branch separate and re-read
+it after publication. Do not abandon the earlier phone/world/LAN/save work.
+
 ## 2026-12-15 — persistent pasture and client clock correction
 
 Parent: `d340b8b892c0c2df69d5bb55cdfdbe9a16d3ff86`, published water/streaming

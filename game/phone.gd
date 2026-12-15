@@ -32,6 +32,11 @@ var is_open:=false
 var focus_mode:=false
 var screen_on:=true
 var hold_weight:=0.0
+var grip_weight:=0.0
+var pose_driven_externally:=false
+var _gesture_weight:=0.0
+var _body_heading:=0.0
+var _lift_allowed:=true
 var selfie:=false
 var camera_mode:="photo"
 var recording:=false
@@ -172,13 +177,30 @@ func _update_viewports() -> void:
 	screen_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and not _background else SubViewport.UPDATE_DISABLED
 	camera_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and ui!=null and ui.current_app=="camera" and not _background else SubViewport.UPDATE_DISABLED
 
+func sync_held_pose(delta: float, facing: float, can_lift:=true) -> void:
+	# The player's evaluated body rotation, handset transform and wrist target
+	# are sampled in one physics pose. An idle/process pass must not move the
+	# phone again after the skin has already solved its hand contact.
+	pose_driven_externally=true
+	_body_heading=facing
+	_lift_allowed=can_lift
+	_update_pose(delta)
+
 func _update_pose(delta: float) -> void:
 	if player==null or model==null:return
-	hold_weight=move_toward(hold_weight,1.0 if is_open else 0.0,delta/0.42)
-	var ease:=smoothstep(0,1,hold_weight)
-	var facing:=float(player.get("yaw")) if player.get("yaw")!=null else player.rotation.y
+	# Reach the actual trouser pocket before lifting the handset. Reversing
+	# this single gesture lowers the phone before releasing the hand, including
+	# an interrupted opening. Both curves are continuous and bounded.
+	_gesture_weight=move_toward(_gesture_weight,1.0 if is_open else 0.0,delta/0.46)
+	if is_open and not _lift_allowed:_gesture_weight=minf(_gesture_weight,0.40)
+	grip_weight=smoothstep(0.0,0.40,_gesture_weight)
+	hold_weight=smoothstep(0.40,1.0,_gesture_weight)
+	var ease:=hold_weight
+	var facing:=_body_heading if pose_driven_externally else (float(player.get("yaw")) if player.get("yaw")!=null else player.rotation.y)
 	var rotation_basis:=Basis(Vector3.UP,facing)
-	var pocket:=Vector3(0.21,0.76,-0.06)
+	# .76m put the required wrist twenty centimetres beyond this imported
+	# arm's reach. The pocket mouth at .98m is reachable by the actual skin.
+	var pocket:=Vector3(0.21,0.98,-0.06)
 	# Switching lenses must keep the same reachable grip. Extending the whole
 	# handset for a selfie exceeded the arm's reach and moved the focus camera
 	# into the forearm, covering the screen even after its entry contact check.
@@ -203,7 +225,7 @@ func _update_pose(delta: float) -> void:
 func _process(delta: float) -> void:
 	if ui==null or _background:return
 	_clock+=delta
-	_update_pose(delta)
+	if not pose_driven_externally:_update_pose(delta)
 	if _save_delay>=0:
 		_save_delay-=delta
 		if _save_delay<0:store.save()

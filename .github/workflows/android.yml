@@ -153,6 +153,17 @@ jobs:
             grep -F "$marker" "$log"
             if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
           }
+          run_fixed_gate() {
+            local script=$1 marker=$2 log=$3 limit=${4:-120}
+            timeout "$limit" godot --headless --fixed-fps 60 --path . --script "$script" 2>&1 | tee "$log"
+            grep -F "$marker" "$log"
+            if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
+          }
+          run_fixed_gate res://qa/jump_motion_test.gd OROM_JUMP_MOTION_OK build/jump-motion.log 120
+          run_fixed_gate res://qa/held_pose_test.gd OROM_HELD_POSE_OK build/held-pose.log 150
+          run_fixed_gate res://qa/footprints_test.gd OROM_FOOTPRINTS_OK build/footprints-native.log 120
+          run_fixed_gate res://qa/vehicle_dynamics_test.gd OROM_VEHICLE_DYNAMICS_OK build/vehicle-dynamics.log 120
+          run_fixed_gate res://qa/vehicle_parking_world_test.gd OROM_VEHICLE_PARKING_WORLD_OK build/vehicle-parking-world.log 150
           run_gate res://qa/movement_test.gd OROM_MOVEMENT_OK build/movement.log
           run_gate res://qa/interaction_test.gd OROM_INTERACTION_OK build/interaction.log
           run_gate res://qa/living_world_test.gd OROM_LIVING_WORLD_OK build/living-world.log
@@ -186,6 +197,7 @@ jobs:
           run_gate res://qa/world_stream_seam_test.gd OROM_WORLD_STREAM_SEAM_OK build/world-stream-seam.log 120
           run_gate res://qa/rural_decor_test.gd OROM_RURAL_DECOR_OK build/rural-decor.log 180
           run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
+          run_gate res://qa/rural_banks_test.gd OROM_RURAL_BANKS_OK build/rural-banks.log 120
           run_gate res://qa/rural_fauna_test.gd OROM_RURAL_FAUNA_OK build/rural-fauna.log 120
           run_gate res://qa/rural_fauna_world_test.gd OROM_RURAL_FAUNA_WORLD_OK build/rural-fauna-world.log 120
           run_gate res://qa/rural_life_test.gd OROM_RURAL_LIFE_OK build/rural-life.log 180
@@ -241,6 +253,14 @@ jobs:
           for view in scene first-person lakeshore resting settings; do
             python tools/check_capture.py "build/$view.png"
           done
+          render --fixed-fps 60 --script res://qa/jump_capture.gd -- --label=verified 2>&1 | tee build/jump-render.log
+          grep -F OROM_JUMP_RENDER_OK build/jump-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/jump-render.log; then exit 1; fi
+          python tools/check_capture.py build/jump-verified-standing-018.png
+          python tools/check_capture.py build/jump-verified-running-030.png
+          render --fixed-fps 60 --script res://qa/footprints_capture.gd 2>&1 | tee build/footprints-render.log
+          grep -F OROM_FOOTPRINTS_RENDER_OK build/footprints-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/footprints-render.log; then exit 1; fi
           render --script res://qa/weather_capture.gd 2>&1 | tee build/sky.log
           grep -F 'OROM_WEATHER_RENDER_OK' build/sky.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/sky.log; then exit 1; fi
@@ -253,6 +273,11 @@ jobs:
           for view in home camera selfie gallery; do
             python tools/check_capture.py "build/phone-$view.png"
           done
+          render --fixed-fps 60 --script res://qa/grip_capture.gd -- --after 2>&1 | tee build/grip-render.log
+          grep -F OROM_GRIP_CAPTURE_OK build/grip-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/grip-render.log; then exit 1; fi
+          python tools/check_capture.py build/grip-after-stone-held.png
+          python tools/check_capture.py build/grip-after-phone-moving-right.png
           render --script res://qa/village_capture.gd 2>&1 | tee build/village-render.log
           grep -F OROM_VILLAGE_RENDER_OK build/village-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-render.log; then exit 1; fi
@@ -289,6 +314,9 @@ jobs:
           for view in bogiston orchard; do
             python tools/check_capture.py "build/terrain-$view-after.png"
           done
+          render --script res://qa/rural_banks_capture.gd 2>&1 | tee build/rural-banks-render.log
+          grep -F OROM_RURAL_BANKS_RENDER_OK build/rural-banks-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-banks-render.log; then exit 1; fi
           render --script res://qa/rural_fauna_capture.gd 2>&1 | tee build/rural-fauna-render.log
           grep -F OROM_RURAL_FAUNA_RENDER_OK build/rural-fauna-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-fauna-render.log; then exit 1; fi
@@ -413,6 +441,7 @@ jobs:
             build/fleet-lan
             build/rural-lan
             build/shared-objects
+            build/footprints
             build/vehicle-audio-*.wav
           if-no-files-found: warn
           retention-days: 7

@@ -33,6 +33,11 @@
       "sha256": "b7e18295d342ba635858352586bad0a673cba5296f24910c8abff74c77ef3e12"
     },
     {
+      "file": "game/rural_banks.gd",
+      "bytes": 13675,
+      "sha256": "27a80079810976dead18772bd6f922f663e95f4bca172c3ef3b4c5bee4e86908"
+    },
+    {
       "file": "game/world_stream.gd",
       "bytes": 32958,
       "sha256": "008382d1973488b47cc90a86f99e38a0109ff2bac9e75ac33bd36cd8973cf75f"
@@ -61,6 +66,11 @@
       "file": "shaders/rural_stream.gdshader",
       "bytes": 1503,
       "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+    },
+    {
+      "file": "shaders/rural_rushes.gdshader",
+      "bytes": 1419,
+      "sha256": "6620956fbfa1256fa428a1a96c23fcc193412f247bc9fef3ab6e5cbb3f98bdf4"
     },
     {
       "file": "shaders/lake_motion.gdshaderinc",

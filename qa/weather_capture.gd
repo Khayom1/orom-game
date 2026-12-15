@@ -27,8 +27,11 @@ func _run() -> void:
 		for i in batch.visible_instance_count:
 			var at: Vector3 = patch.global_transform * batch.get_instance_transform(i).origin
 			placement_ok = placement_ok and at.z > game.Shore.waterline(at.x) + 6.90
-	game._step(Vector3(0,0.42,4.6),&"ground",0.62)
-	placement_ok = placement_ok and game.beach.prints.get_instance_transform(0).origin.distance_to(game.beach.last_tread.origin)<0.01
+	# This time-of-day illustration stages one physically projected mark. Real
+	# walk/run/sole contact is exercised by footprints_test/capture separately.
+	var stamp_index:int=game.beach.cursor
+	placement_ok=placement_ok and game.beach.stamp(Vector3(0,0.42,4.6),0,1)
+	placement_ok = placement_ok and game.beach.prints.get_instance_transform(stamp_index).origin.distance_to(game.beach.last_tread.origin)<0.01
 	if not placement_ok:
 		push_error("Actual MultiMesh buffers disagree with beach placements")
 		failures+=1

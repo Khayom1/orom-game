@@ -4,6 +4,11 @@ extends Node3D
 
 signal action_event(action: String, phase: String)
 
+const JumpPose = preload("res://game/jump_pose.gd")
+var jump_pose := JumpPose.new()
+var jump_preparation := 0.0
+var jump_phase: StringName = &"grounded"
+
 const MODELS: Array[String] = [
 	"res://assets/characters/player.glb",
 	"res://assets/characters/companion.glb",
@@ -49,6 +54,7 @@ var _arm_pose_map: Array[int] = []
 var _meshes: Array[MeshInstance3D] = []
 var _blink_meshes: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
+var held_pose_update: Callable
 var _phone_target := Vector3.ZERO
 var _phone_weight := 0.0
 var _phone_desired := 0.0
@@ -200,6 +206,9 @@ func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strengt
 	_grip_strength = clampf(grip_strength,0.0,1.0)
 	_grip_bases.assign(grip_bases)
 
+func set_jump_preparation(weight: float) -> void:
+	jump_preparation = clampf(weight, 0.0, 1.0)
+
 func set_swimming(active: bool) -> void:
 	_swimming = active
 
@@ -286,10 +295,15 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	var finished_action: String = ""
 	animation_clock += delta
 	_vertical_speed = velocity.y
-	_phone_weight = move_toward(_phone_weight,_phone_desired,delta*4.8)
+	jump_pose.advance(delta, velocity, on_floor, not sitting and not _swimming, jump_preparation)
+	jump_phase = jump_pose.phase
 	_drive_weight = move_toward(_drive_weight,_drive_desired,delta*4.8)
 	_swim_weight = move_toward(_swim_weight,1.0 if _swimming else 0.0,delta*3.8)
 	rotation.y = lerp_angle(rotation.y, yaw + PI, 1.0 - exp(-delta * 13.0))
+	# The player's handset uses this already evaluated body heading and updates
+	# its world target before this same skin solve. NPC prop blending is retained.
+	if held_pose_update.is_valid():held_pose_update.call(delta)
+	_phone_weight = _phone_desired if held_pose_update.is_valid() else move_toward(_phone_weight,_phone_desired,delta*4.8)
 	if first_person != _first_person:
 		set_first_person(first_person)
 	var speed: float = Vector2(velocity.x, velocity.z).length()
@@ -344,6 +358,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	# Reset additive IK/gaze before sampling the next authored pose.
 	skeleton.reset_bone_poses()
 	animator.advance(delta)
+	jump_pose.apply_legs(skeleton, _bones)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta)
@@ -444,7 +459,10 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 				rig.set_bone_pose_rotation(calf,rig.get_bone_pose_rotation(calf)*Quaternion(Vector3.RIGHT,-_swim_weight*(0.40+0.15*cos(stroke+sign_x))))
 	elif action_name == "door" and _has_interaction_target:
 		_reach_right_hand(rig, bones, _interaction_target, sin(PI*action_progress))
-	elif action_name in ["pickup", "place", "touch"]:
+	elif action_name in ["pickup", "place"]:
+		_stone_action_pose(rig,bones,sitting)
+	elif action_name == "touch":
+		# Water contact keeps its separately validated local-surface reach.
 		var reach: float = sin(action_progress * PI)
 		var spine: int = int(bones.get("Spine", -1))
 		if spine >= 0 and not sitting:
@@ -458,16 +476,61 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		var target_local := Vector3(-0.28, 1.10 + windup * 0.42, -0.13)
 		if action_progress > 0.43:
 			target_local = target_local.lerp(Vector3(-0.20, 1.43, 0.65), clampf((action_progress - 0.43) / 0.20, 0.0, 1.0))
-		_reach_right_hand(rig, bones, global_transform * target_local, 1.0 - smoothstep(0.72, 1.0, action_progress))
+		var throw_weight:=1.0-smoothstep(0.72,1.0,action_progress)
+		_reach_right_hand(rig, bones, global_transform * target_local, throw_weight)
+		_pose_hand_basis(rig,bones,"R",_stone_hand_basis(smoothstep(.40,.61,action_progress)*.85),throw_weight)
+		_grip_fingers(rig,bones,"R",.68*(1.0-smoothstep(.57,.75,action_progress)),throw_weight)
 	elif _carrying:
-		_reach_right_hand(rig, bones, global_transform * Vector3(-0.28, 1.10, 0.42), 0.92)
-	elif not grounded:
-		var lift := clampf(_vertical_speed/6.0,-1.0,1.0)
-		_reach_hand(rig,bones,"R",global_transform*Vector3(-0.46,1.20+0.17*lift,0.15),0.65)
-		_reach_hand(rig,bones,"L",global_transform*Vector3(0.46,1.20+0.17*lift,0.15),0.65)
-		for side in ["L","R"]:
-			var calf: int = bones.get(side+" Calf",-1)
-			if calf>=0: rig.set_bone_pose_rotation(calf,rig.get_bone_pose_rotation(calf)*Quaternion(Vector3.RIGHT,-0.3-maxf(lift,0.0)*0.4))
+		_stone_carry_pose(rig,bones)
+	elif jump_pose.balance_weight > 0.001:
+		jump_pose.apply_balance(self, rig, bones)
+
+
+func _stone_hand_basis(tilt:=0.0) -> Basis:
+	# Rocketbox hand X runs toward the fingers; hand Z is the palm normal.
+	# Keep the palm under the finite stone, rather than attaching it to the
+	# back of a hanging open hand. A small pickup tilt clears the ground.
+	return (global_basis*Basis(Vector3.RIGHT,tilt)*Basis(Vector3.BACK,Vector3.RIGHT,Vector3.UP)).orthonormalized()
+
+func _stone_grip_offset(hand_basis: Basis) -> Vector3:
+	return hand_basis.x*.065+hand_basis.z*.055
+
+func _stone_carry_pose(rig: Skeleton3D, bones: Dictionary) -> void:
+	var basis:=_stone_hand_basis()
+	_reach_hand(rig,bones,"R",global_transform*Vector3(-.28,1.18,.42),1.0,Vector3(-.65,-.65,.10))
+	_pose_hand_basis(rig,bones,"R",basis,1.0)
+	_grip_fingers(rig,bones,"R",.68,1.0)
+
+func _stone_action_pose(rig: Skeleton3D, bones: Dictionary, sitting: bool) -> void:
+	var p:=action_progress
+	var crouch:=smoothstep(0.0,.48,p)*(1.0-smoothstep(.62,1.0,p))
+	if not sitting:
+		_crouch_for_reach(rig,bones,crouch)
+		# The old generic water reach left the shoulder too high for a palm
+		# underneath a ground stone. Bend the stone action's torso farther while
+		# preserving the same planted feet; do not stretch the forearm bones.
+		var spine:int=bones.get("Spine",-1)
+		if spine>=0:
+			var torso:=rig.get_bone_global_pose(spine)
+			var reach_extra:=clampf((global_position.distance_to(_interaction_target)-.50)*.75,0.0,.20) if _has_interaction_target else 0.0
+			torso.basis=Basis(Vector3.RIGHT,crouch*(.38+reach_extra))*torso.basis
+			rig.set_bone_global_pose(spine,torso)
+		_reach_hand(rig,bones,"L",global_transform*Vector3(.27,.42,.29),crouch,Vector3(.65,-.40,.10))
+		_grip_fingers(rig,bones,"L",.08,crouch)
+	var carry:=global_transform*Vector3(-.28,1.18,.42)
+	var lift:=smoothstep(.58,1.0,p)
+	var tilt:=.50*(1.0-lift) if action_name=="pickup" else .50
+	var basis:=_stone_hand_basis(tilt)
+	var center:Vector3=_interaction_target if _has_interaction_target else global_transform*Vector3(-.28,.10,.48)
+	var contact:=center-_stone_grip_offset(basis)
+	var target:=contact.lerp(carry,lift) if action_name=="pickup" else carry.lerp(contact,smoothstep(0.0,.52,p))
+	var weight:=smoothstep(0.0,.42,p) if action_name=="pickup" else 1.0-smoothstep(.58,1.0,p)
+	var fingers:=.68*smoothstep(.24,.58,p) if action_name=="pickup" else .68*(1.0-smoothstep(.58,.78,p))
+	if action_name=="pickup" and p>.58 and not _carrying:
+		weight*=1.0-lift;fingers=0.0
+	_reach_hand(rig,bones,"R",target,weight,Vector3(-.65,-.60,.12))
+	_pose_hand_basis(rig,bones,"R",basis,weight)
+	_grip_fingers(rig,bones,"R",fingers,weight)
 
 
 func _crouch_for_reach(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
@@ -598,13 +661,41 @@ func hand_transform() -> Transform3D:
 	var hand: int = int(cache.get("R Hand", -1))
 	if rig != null and hand >= 0:
 		var pose: Transform3D = rig.global_transform * rig.get_bone_global_pose(hand)
-		pose.origin += pose.basis.x.normalized() * 0.045
+		if _carrying or action_name in ["pickup","place","throw"]:
+			var palm:=pose.basis.orthonormalized()
+			pose.origin+=_stone_grip_offset(palm)
+			pose.basis=Basis(palm.y,palm.z,palm.x).orthonormalized()
+		else:
+			pose.origin += pose.basis.x.normalized() * 0.045
 		return pose
 	return global_transform.translated_local(Vector3(-0.28, 1.1, 0.42))
 
 
 func get_hand_transform() -> Transform3D:
 	return hand_transform()
+
+
+func get_foot_contact(side: float) -> Dictionary:
+	# Shoe sole calibration comes from the actual weighted player skin/bind poses:
+	# Foot-local x points down; y points along the sole. It is not the body origin.
+	if not ready_for_animation or skeleton==null or not is_inside_tree():return {}
+	var foot_id:int=_bones.get(("L" if side<0 else "R")+" Foot",-1)
+	if foot_id<0:return {}
+	var pose:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(foot_id)
+	var sole:=pose*Vector3(.100,.063,0)
+	var forward:=pose.basis.y.normalized()
+	var up:=-pose.basis.x.normalized()
+	var query:=PhysicsRayQueryParameters3D.create(sole+Vector3.UP*.16,sole-Vector3.UP*.18,1|16)
+	var owner_body:=get_parent() as PhysicsBody3D
+	if owner_body!=null:query.exclude=[owner_body.get_rid()]
+	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():return {"supported":false,"sole":sole,"clearance":INF,"side":side}
+	var normal:Vector3=hit.normal
+	var clearance:float=(sole-(hit.position as Vector3)).dot(normal)
+	forward=forward.slide(normal).normalized()
+	return {"supported":absf(clearance)<=.036 and up.dot(normal)>.72 and normal.y>.72,
+		"sole":sole,"position":hit.position,"normal":normal,"forward":forward,
+		"clearance":clearance,"sole_up":up,"side":side,"collider":hit.collider}
 
 
 func diagnostics() -> Dictionary:

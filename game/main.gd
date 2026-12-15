@@ -8,6 +8,7 @@ const WorldStream = preload("res://game/world_stream.gd")
 const RuralWorld = preload("res://game/rural_world.gd")
 const RuralLife = preload("res://game/rural_life.gd")
 const RuralFauna = preload("res://game/rural_fauna.gd")
+const RuralBanks = preload("res://game/rural_banks.gd")
 const WorldSave = preload("res://game/world_save.gd")
 const VillageLayout = preload("res://game/village_layout.gd")
 const Settlement = preload("res://game/settlement.gd")
@@ -48,6 +49,7 @@ var world_stream: Node3D
 var rural_world: Node3D
 var rural_life: Node3D
 var rural_fauna: Node3D
+var rural_banks: Node3D
 var world_save: Node
 var foot := -1.0
 var sky_material: ShaderMaterial
@@ -102,6 +104,7 @@ func _ready() -> void:
 	_create_player()
 	beach = BeachDetail.new()
 	add_child(beach)
+	beach.track_player(player)
 	atmosphere = Atmosphere.new()
 	add_child(atmosphere)
 	atmosphere.setup(world_environment.environment, sun, sky_material, water_material, terrain_material)
@@ -150,6 +153,8 @@ func _ready() -> void:
 	add_child(rural_world);rural_world.setup(player,climate,world_stream)
 	rural_world.door_sound.connect(func(p:Vector3,opening:bool):soundscape.event(&"slide" if opening else &"latch",p,.78))
 	player.terrain_ready=rural_world.is_ground_ready
+	rural_banks=RuralBanks.new();rural_banks.name="RiverbankDetail"
+	add_child(rural_banks);rural_banks.setup(player,rural_world.is_ground_ready)
 	rural_life=RuralLife.new();rural_life.name="RuralLives"
 	rural_life.save_enabled=false # One atomic world checkpoint owns the assembled product.
 	add_child(rural_life);rural_life.setup(player,rural_world,climate)
@@ -476,8 +481,8 @@ func _guest_step(at: Vector3, facing: float, side: float, water: bool) -> void:
 func _step(at:Vector3,surface:StringName,intensity:float) -> void:
 	if surface != &"water":
 		surface = _foot_surface(at)
-		foot = -foot
-		if surface==&"sand": beach.stamp(at, atan2(-player.velocity.x,-player.velocity.z), foot)
+		# BeachDetail observes this tick's actual sole support transitions. The
+		# distance/landing event still drives sound, never an airborne fake print.
 	soundscape.event(surface,at,intensity)
 	if life!=null: life.notify_event(at,intensity*0.4,&"footstep")
 	if village!=null: village.notify_event(at,intensity*0.4,&"footstep")
@@ -517,6 +522,7 @@ func _update_climate(foreground: float) -> void:
 	if rural_life!=null: rural_life.apply_conditions(state)
 	if rural_fauna!=null: rural_fauna.apply_conditions(state)
 	if world_stream!=null: world_stream.update_climate(state)
+	if rural_banks!=null: rural_banks.update_climate(state)
 	if settlement!=null:
 		settlement.update_climate(state)
 		settlement.set_observer(player.global_position)
@@ -621,6 +627,7 @@ func diagnostics() -> Dictionary:
 	result.rural=rural_world.diagnostics() if rural_world!=null else {}
 	result.rural_population=rural_life.diagnostics() if rural_life!=null else {}
 	result.rural_fauna=rural_fauna.diagnostics() if rural_fauna!=null else {}
+	result.rural_banks=rural_banks.diagnostics() if rural_banks!=null else {}
 	result.world_save=world_save.diagnostics() if world_save!=null else {}
 	result.village_residents=village.humans.size() if village!=null else 0
 	result.village_navigation_ready=village.nav_ready if village!=null else false

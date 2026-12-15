@@ -193,6 +193,7 @@ func execute(kind:StringName) -> bool:
 	if busy: return false
 	refresh_context()
 	if kind==&"secondary" and is_instance_valid(held):
+		_set_hand_target(_placement_point())
 		_start_action(&"place")
 		return true
 	if kind!=action or action.is_empty(): return false
@@ -257,11 +258,26 @@ func _animation_event(kind:String,phase:String) -> void:
 		busy=false
 		refresh_context()
 
+func _placement_point() -> Vector3:
+	var forward:=Vector3(-sin(player.yaw),0,-cos(player.yaw))
+	var right:=Vector3(cos(player.yaw),0,-sin(player.yaw))
+	var at:Vector3=player.global_position+forward*.48+right*.28
+	var query:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*1.1,at-Vector3.UP*.8,1|4|16)
+	query.exclude=[player.get_rid(),held.get_rid()]
+	var hit:=player.get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty() and (hit.normal as Vector3).y>.55:
+		return (hit.position as Vector3)+(hit.normal as Vector3)*.085
+	return at+Vector3.UP*.16
+
 func _commit_pickup() -> void:
 	if player.avatar!=null and player.avatar.has_method("set_carrying"): player.avatar.call("set_carrying",false)
 	if not is_instance_valid(pending_stone) or is_instance_valid(held) or not player.enabled or not player.is_on_floor(): return
 	if player.global_position.distance_to(pending_stone.global_position)>0.95 or not _line_clear(player.global_position+Vector3.UP,pending_stone.global_position,pending_stone): return
 	if pending_stone.held or pending_stone.linear_velocity.length()>0.8: return
+	# A valid gaze is not physical contact. Recheck the evaluated palm at the
+	# authored contact event; never teleport an out-of-reach stone into a hand.
+	if player.avatar!=null and bool(player.avatar.get("ready_for_animation")):
+		if hand_transform().origin.distance_to(pending_stone.global_position)>.12:return
 	if item_available.is_valid() and not item_available.call(pending_stone,player): return
 	held=pending_stone
 	held.pick_up()
