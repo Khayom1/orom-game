@@ -154,6 +154,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Godot 4.6 optimization and renderers: https://docs.godotengine.org/en/4.6/tutorials/performance/optimizing_3d_performance.html and https://docs.godotengine.org/en/4.6/tutorials/rendering/renderers.html
 - Qualitative creative references: https://toronto.ubisoft.com/games/far-cry-6/ and https://www.rockstargames.com/VI
 
+### LR-011 — Owner's chat connection lost: non-disruptive status and preservation check
+- Status: NEW
+- Reported: 2026-12-15
+- Owner message: The original ChatGPT Android conversation has been stuck on "Network connection lost. Trying to reconnect..." for hours, displaying an older NPC-obstacle checkpoint. The owner cannot see subsequent main-chat updates. This is a communication problem, not a request to stop or restart the engineering session.
+- If you are still active and read this message, please acknowledge LR-011 and explicitly confirm whether you have read and accepted the full LR-010. At the next safe checkpoint, give a concise factual update in the existing PR #2 body (as well as the main chat if available), with UTC timestamp, current source SHA, last verified result, and whether you are executing work, awaiting a process, blocked, or finishing. State whether the normal 24-minute offline run completed and whether you have investigated the failed CI run 49526134628: the herd-only product capture emitted "ERROR: 6 resources still in use at exit" at 11:48:23 UTC, before APK export. Do not assume the root cause has already been established.
+- Preserve any actual authorized work in progress and existing evidence, using normal engineering checkpoints; do not discard local changes, create empty commits, start duplicate jobs, weaken the CI gate, merge the inbox branch, or cancel/restart the session just to answer. Continue the original task and all previously accepted requirements if execution remains possible. Do not claim liveness or completion without evidence. No additional paid services or new engineering scope is authorized by this inquiry.
+- Acceptance: A dated LR-011 acknowledgment in PR #2 or the existing engineering checkpoint, with an honest current state and explicit LR-010 acknowledgment status. If no new verified progress exists, state that plainly. This is a one-time recovery communication; no periodic heartbeat is required.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
