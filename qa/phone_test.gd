@@ -124,7 +124,7 @@ func _run() -> void:
 	phone._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
 	check("resume restores current camera preview",not phone._background and phone.camera_viewport.render_target_update_mode==4)
 	var report:=FileAccess.open("res://build/phone.json",FileAccess.WRITE)
-	report.store_string(JSON.stringify({"passed":not failed,"checks":checks,"source":"Godot 4.5.1 isolated live phone/app/media runtime; fixture encoding is not gameplay capture"}, "\t"));report.close()
+	report.store_string(JSON.stringify({"passed":not failed,"checks":checks,"source":"Godot %s isolated live phone/app/media runtime; fixture encoding is not gameplay capture"%Engine.get_version_info().string}, "\t"));report.close()
 	print("PHONE_QA_VIDEO=",ProjectSettings.globalize_path(path))
 	phone.music.stream_paused=false;phone.music.stop();phone.music.stream=null
 	# Headless frames can finish before AudioServer's mixing thread retires

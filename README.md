@@ -56,7 +56,7 @@
 
 ## Сохтан ва санҷидан
 
-Godot **4.5.1 stable**, Java 17 ва Android SDK 35 истифода мешаванд. Манбаъҳои калон дар build бо checksum-и қатъӣ омода шуда, барои бозии офлайн дохили APK мешаванд. Скриптҳои Python, Blender, FFmpeg ва manifest-ҳо дар репозиторий мебошанд.
+Godot **4.6.3 stable**, Java 17 ва Android SDK 35 истифода мешаванд. Манбаъҳои калон дар build бо checksum-и қатъӣ омода шуда, барои бозии офлайн дохили APK мешаванд. Скриптҳои Python, Blender, FFmpeg ва manifest-ҳо дар репозиторий мебошанд.
 
 ```sh
 python tools/fetch_assets.py

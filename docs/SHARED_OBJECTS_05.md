@@ -33,7 +33,7 @@ Throw/Place аввал аниматсияи аслиро оғоз мекунад
 ## Санҷиш
 
 ```sh
-python3 tools/test_shared_objects.py --godot /path/to/Godot_v4.5.1-stable_linux.x86_64
+python3 tools/test_shared_objects.py --godot /path/to/Godot_v4.6.3-stable_linux.x86_64
 ```
 
 Runner ду process-и мустақили **саҳнаи пурраи `main.tscn`**-ро бо маълумоти маҳаллии ҷудогона ва socket-ҳои воқеии ENet дар loopback мекушояд. Натиҷаҳо дар `build/shared-objects/{host,client,results}.json` ва log-ҳои ҳамноманд. Gate ҳам assertion ва ҳам script/runtime errors-ро месанҷад; PASS-и marker бе exit/status-и тоза кофӣ нест.

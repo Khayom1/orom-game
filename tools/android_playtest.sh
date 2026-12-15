@@ -89,5 +89,5 @@ python tools/android_phone_test.py "$out" --package "$pkg" --activity "$activity
 timeout 230 python tools/test_android_voice.py "$out/android-voice" --package "$pkg" --activity "$activity" --width "$width" --height "$height" --godot godot
 adb_cmd shell dumpsys meminfo "$pkg" >"$out/memory.txt"
 adb_cmd logcat -d >"$out/logcat.txt"
-if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi
+if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|[[:space:]][EF][[:space:]]godot[[:space:]]*:|Shader compilation failed|QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi
 echo OROM_ANDROID_OK

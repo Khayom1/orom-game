@@ -47,7 +47,7 @@ python3 tools/test_product_lan.py --godot godot
 python3 tools/test_shared_objects.py --godot godot
 ```
 
-Use the pinned **4.5.1** executable, not an unrelated system Godot. Import once
+Use the pinned **4.6.3** executable, not an unrelated system Godot. Import once
 before testing; do not run concurrent editor imports into the same `.godot`
 directory. Multi-process LAN tests use independently named private QA data and
 actual loopback ENet sockets, not mocked RPC calls. Their captured reports state
@@ -84,7 +84,7 @@ alter that baseline's game logic or assets. New phone views are measured only
 in 0.5 because that feature does not exist in 0.4.
 
 ```sh
-OROM_GODOT=/absolute/path/to/godot-4.5.1 \
+OROM_GODOT=/absolute/path/to/godot-4.6.3 \
   python3 tools/local_render.py --script res://qa/profile_route.gd -- source-label
 ```
 

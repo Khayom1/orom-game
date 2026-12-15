@@ -72,7 +72,7 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	var output:=FileAccess.open("res://build/climate.json",FileAccess.WRITE)
-	output.store_string(JSON.stringify({"passed":not failed,"checks":checks,"source":"Godot 4.5.1 climate and runtime integration, simulated time inputs"},"\t"))
+	output.store_string(JSON.stringify({"passed":not failed,"checks":checks,"source":"Godot %s climate and runtime integration, simulated time inputs" % Engine.get_version_info().string},"\t"))
 	output.close()
 	if not failed: print("OROM_CLIMATE_OK")
 	quit(1 if failed else 0)

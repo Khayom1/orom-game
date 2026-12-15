@@ -4,7 +4,7 @@ extends SceneTree
 const Scene=preload("res://game/main.tscn")
 var game: Node3D
 var phone: Node3D
-var report:={ "source":"Actual OROM scene through Godot 4.5.1 Linux renderer", "physical_A35":false, "checks":[]}
+var report:={ "source":"Actual OROM scene through Godot %s Linux renderer"%Engine.get_version_info().string, "physical_A35":false, "checks":[]}
 
 func _initialize() -> void:
 	_run.call_deferred()

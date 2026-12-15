@@ -1,5 +1,10 @@
 # OROM 0.5 — engineering record
 
+The current workflow pins Godot **4.6.3 stable**, with GodotPhysics3D explicitly
+retained. Earlier 4.5.1 observations below are historical checkpoints; they are
+not relabelled as results from the upgraded engine. The exact current Actions
+run, source identity and platform reports determine the delivery outcome.
+
 ## Recovery and provenance
 
 The real remote baseline was `200f89d7a3a46e84c674d93ce3d2e8aedd45a401` on `feature/orom-sarband`, Draft PR2. Its `docs/OROM_04.md`, source, notices and workflow were read before implementation. An available older checkout supplied cached tooling only; the fetched 0.4 source and pinned asset pipeline remained authoritative. No inaccessible unsaved Codex work is claimed to have been recovered.
@@ -17,7 +22,7 @@ The first checkpoint `9422efc9c50b941eb7e9aedecfc2406431750038` restored feature
 
 ## Local evidence at integration checkpoint
 
-These are direct Godot4.5.1 results from the current source before the next GitHub build, not an APK acceptance claim:
+These are historical Godot4.5.1 results from the initial 0.5 integration checkpoints, not acceptance of a later APK or engine version:
 
 | Test | Result / actual scope |
 | --- | --- |
@@ -52,7 +57,7 @@ Files in `build/` are transient local evidence until packed by CI. Tests do not 
 
 ## Reproduction and handoff
 
-Use Godot4.5.1 and the checked-in workflow. Keep exact source/asset hashes. Do not weaken gate assertions to pass CI. The only old gate budget change is resident150seconds. Export ARM64 before the isolated x86_64 validation adjustment; keep its original frame-pacing settings. Validate `assets/build_info.json`, external `SOURCE_COMMIT`, APK SHA256, ELF ABI, apksigner and permission allowlist together. Revisit current PR/head before continuing, because later checkpoints supersede this file's initial local counts.
+Use pinned Godot 4.6.3 and the checked-in workflow. Keep exact source/asset hashes. Do not weaken gate assertions to pass CI. The only old gate budget change is resident150seconds. Export ARM64 before the isolated x86_64 validation adjustment; keep its original frame-pacing settings. Validate `assets/build_info.json`, external `SOURCE_COMMIT`, APK SHA256, ELF ABI, apksigner and permission allowlist together. Revisit current PR/head before continuing, because later checkpoints supersede this file's initial local counts.
 
 ## Subsequent integration correction
 
@@ -224,3 +229,78 @@ synthetic oscillator also reproduce and fix whole-buffer starvation after a slow
 frame: the service retains at most four queued packets instead of clearing every
 sample. These two required CI gates do not substitute for native Android input
 or two-device acoustic testing. See [LAN evidence](LAN_05.md) for their bounds.
+
+## Raw Android log found a false unavailable classification
+
+`ce1cf9a0026a5ab47f463db17927b1db1454659c` completed
+[Actions 49467907708](https://github.com/Khayom1/orom-game/actions/runs/49467907708)
+with a successful workflow conclusion. Native Android input/lifecycle and all
+20 phone checks passed, including settled Focus, visible preview, a new
+360x640 JPEG (30441 bytes), and byte-identical persistence after restart.
+The actual system microphone permission was tapped and granted; a real LAN
+callee accepted the outgoing call. The helper reported 16 checks passed but
+classified native capture as unavailable, with zero transmitted PCM packets.
+
+Independent inspection of the raw Android log rejected that classification.
+Three `E godot` errors show that the resume/focus notification synchronously
+called `add_child()` while the tree was traversing children, followed by
+playback outside the tree and inactive playback access. The generic localized
+"microphone did not start" text hid an application defect. This is not evidence
+that the virtual driver lacks input, and the green workflow does not make this
+checkpoint acceptable as the final product.
+
+The follow-up defers the complete microphone create/play operation until a safe
+frame and rechecks consent, foreground, call, permission and node lifetime there.
+Actual propagated notifications reproduce the original failure; the expanded
+lifecycle gate additionally checks intervening mute, denial, hangup, disconnect,
+backgrounding and peer changes. The Android voice helper and final log gate now
+reject runtime errors instead of reclassifying them as hardware unavailability.
+The next complete workflow must establish the corrected native result.
+
+## Android microphone restart and pinned engine upgrade
+
+Tracing the native driver exposed a second, independent defect beneath the
+notification issue. In Godot 4.5.1, the Android permission callback directly
+starts OpenSL input, and stopping a microphone leaves recorder handles in place.
+A subsequent stream start can return `ERR_ALREADY_IN_USE`. The maintained
+4.6 branch destroys those handles on stop and exposes explicit input-device
+ownership through AudioServer. The official Android microphone issue records
+the same restart problem as fixed in 4.6:
+[Godot issue 110337](https://github.com/godotengine/godot/issues/110337).
+
+The workflow, templates and local evidence launcher therefore pin official
+**4.6.3 stable**, with archive SHA-512 verification, Java 17 and Android
+Build-Tools 35.0.1. GodotPhysics3D remains explicit instead of adopting a new
+physics backend during an audio correction. A clean import of all source
+assets succeeds; the old imported-resource cache is not reused as migration
+proof. Current reproduction commands use 4.6.3; previous evidence keeps its
+actual engine version.
+
+Godot's JNI permission callback can still open input before the game receives
+the grant signal, while AudioServer's ownership flag remains false. The game
+immediately retires any old stream, adopts and closes that native input, then
+defers its own guarded create/play operation. Only the same accepted call with
+explicit consent, a real permission grant and resumed/focused state may reopen
+capture. A late grant after hangup or disconnect is closed without forwarding
+PCM. Failed starts also clear AudioServer ownership. This does not claim that
+the upstream permission callback never briefly opens the native recorder.
+
+The upgraded engine passes 39 lifecycle checks using real propagated tree
+notifications and AudioStreamPlayer attachment, with a declared external-driver
+spy for the JNI ownership edge cases. This is not a physical microphone test.
+Android acceptance now records the complete raw runtime log, rejects every
+Godot runtime error, requires actual captured frames plus new PCM received by
+the real ENet callee, and repeats the call after hangup with permission retained.
+Only an explicitly observed Dummy audio driver can be classified unavailable;
+a real driver's failed start or empty capture is a failure. The final Android
+outcome must come from the new exact-source workflow.
+
+The clean-import native migration run completed all 23 required gate groups
+with successful exits and clean logs. It preserved the existing movement,
+climate, cabin, resident and voice gates, and passed Product45, Phone49, Hand16,
+Vehicle41, lifecycle39, capture5, LAN unit49, three-process LAN73, complete-world
+LAN51 and SharedObjects86. The Python suite passes102 cases. The observed Linux
+executable is `4.6.3.stable.official.7d41c59c4`, SHA256
+`f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`,
+unchanged before and after the complete native batch. These are migration gates,
+not a claim that the next Android export or physical microphone has passed.

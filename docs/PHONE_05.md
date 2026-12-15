@@ -61,7 +61,7 @@
 
 ```sh
 godot --headless --path . --script qa/phone_test.gd
-OROM_GODOT=/path/to/Godot_v4.5.1-stable_linux.x86_64 python3 tools/local_render.py --script qa/phone_capture.gd
+OROM_GODOT=/path/to/Godot_v4.6.3-stable_linux.x86_64 python3 tools/local_render.py --script qa/phone_capture.gd
 python3 tools/phone_assets.py --check
 ffprobe -v error -show_streams -show_format build/phone-camera-video.avi
 ```

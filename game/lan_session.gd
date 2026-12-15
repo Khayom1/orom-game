@@ -128,7 +128,10 @@ func _resume_microphone() -> void:
 	# explicit ongoing-call intent; native input stays closed until foreground,
 	# accepted call and an actual grant all hold again. Hangup/mute revoke intent.
 	if _microphone_requested and call_state == "active" and _capture_foreground():
-		_start_microphone()
+		# Application notifications propagate with the parent's child list locked.
+		# Defer the whole create-and-play operation, then recheck every condition in
+		# _start_microphone: a queued resume must not outlive mute/hangup/background.
+		_start_microphone.call_deferred()
 
 func is_connected_session() -> bool:
 	return state == "hosting" or state == "connected"
@@ -909,18 +912,48 @@ func _permission_result(permission: String, granted: bool) -> void:
 	if permission != MIC_PERMISSION:
 		return
 	_microphone_permission_pending = false
+	if granted and _uses_android_permission_capture():
+		# Godot's Android JNI callback starts the driver before emitting this
+		# signal, even if the user hung up while its permission dialog was open.
+		# Retire any old player, reconcile the AudioServer flag, and close that
+		# unowned input immediately. Only the deferred guarded path may reopen it.
+		var cleanup := _close_android_permission_capture()
+		if cleanup != OK:
+			_microphone_requested = false
+			microphone_detail = "Микрофон оғоз нашуд; дастгоҳи сабти овозро санҷед"
+			microphone_changed.emit(false, microphone_detail)
+			return
 	if not granted:
 		_microphone_requested = false
 		_stop_microphone()
 		microphone_detail = "Микрофон иҷозат надорад; шунидан ҳанӯз имконпазир аст"
 		microphone_changed.emit(false, microphone_detail)
 	elif _microphone_requested and call_state == "active":
-		_start_microphone()
+		_resume_microphone()
+
+func _uses_android_permission_capture() -> bool:
+	return OS.get_name() == "Android"
+
+func _set_native_input_active(active: bool) -> Error:
+	return AudioServer.set_input_device_active(active)
+
+func _close_android_permission_capture() -> Error:
+	_stop_microphone()
+	ProjectSettings.set_setting("audio/driver/enable_input", true)
+	# Godot 4.6.3 JNI calls AudioDriver.input_start directly: its recorder can be
+	# running while AudioServer's ownership flag is still false. A false-only
+	# call would early-return. Adopt then close; ERR_ALREADY_IN_USE is expected
+	# only here, never accepted as proof that our AudioStreamMicrophone started.
+	var adopted := _set_native_input_active(true)
+	var closed := _set_native_input_active(false)
+	if closed != OK:
+		return closed
+	return OK if adopted in [OK, ERR_ALREADY_IN_USE] else adopted
 
 func _start_microphone() -> bool:
 	# Enforce every privacy condition here as well as at callers: a late call,
 	# permission or focus callback must never bypass the foreground/consent gate.
-	if not _microphone_requested or not voice_available or call_state != "active" or call_peer <= 0 or not _capture_foreground() or not _has_microphone_permission():
+	if not is_inside_tree() or is_queued_for_deletion() or not _microphone_requested or not voice_available or call_state != "active" or call_peer <= 0 or not _capture_foreground() or not _has_microphone_permission():
 		if microphone_enabled:
 			_stop_microphone()
 		return false
@@ -972,6 +1005,9 @@ func _stop_microphone() -> void:
 		_mic_player.stream = null
 		_mic_player.queue_free()
 	_mic_player = null
+	# 4.6.3 clears/destroys the OpenSL recorder. This also clears AudioServer's
+	# flag after input_start failed before the playback could become active.
+	_set_native_input_active(false)
 	if _voice_bus >= 0 and _voice_bus < AudioServer.bus_count:
 		for i in range(AudioServer.get_bus_effect_count(_voice_bus) - 1, -1, -1):
 			AudioServer.remove_bus_effect(_voice_bus, i)

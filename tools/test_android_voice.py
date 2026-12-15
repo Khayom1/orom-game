@@ -136,6 +136,69 @@ def cellular_isolation(registry: str, connectivity: str, airplane: str) -> dict:
             'evidence': 'TelephonyRegistry current modem state + ConnectivityService current agents'}
 
 
+def voice_runtime_errors(logcat: str) -> list[str]:
+    """Reject native engine errors, including ones with no SCRIPT ERROR prefix.
+
+    ce1cf9a emitted three ordinary E/godot errors during application resume:
+    add_child while the child list was locked, playback outside the scene tree,
+    and inactive playback. None is evidence of an unavailable microphone.
+    Backtraces remain in the raw artifact; every error-level engine line fails.
+    """
+    faults = []
+    for line in logcat.splitlines():
+        engine_error = re.search(r'\s[EF]\s+godot\s*:', line, re.IGNORECASE)
+        engine_message = re.search(r'\sgodot\s*:\s*(?:ERROR:|SCRIPT ERROR:|Parse Error:)', line, re.IGNORECASE)
+        fatal = re.search(r'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|'
+                          r'QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com\.orom', line)
+        if engine_error or engine_message or fatal:
+            faults.append(line)
+    return faults
+
+
+def unavailable_capture_reason(sample: dict, logcat: str) -> str:
+    """Accept only directly observed unavailable-driver evidence.
+
+    A translated UI failure, a -no-audio emulator flag, no PCM, or even a
+    running player with no capture frames cannot establish a hardware cause.
+    Real-driver failures remain failures until their native cause is known.
+    """
+    faults = voice_runtime_errors(logcat)
+    if faults:
+        raise AssertionError('Android voice emitted a Godot/runtime error: ' + faults[0])
+    if (sample.get('audio_driver') == 'Dummy'
+            and sample.get('lan_voice_available') is False
+            and sample.get('microphone_active') is False
+            and sample.get('microphone_player_playing') is False
+            and sample.get('microphone_capture_available') is False
+            and sample.get('lan_microphone_requested') is False
+            and sample.get('microphone_capture_pushed_frames') == 0
+            and sample.get('lan_voice_sent_packets') == 0):
+        return 'Observed Dummy audio driver has no native capture capability'
+    observation = {key: value for key, value in sample.items()
+                   if key.startswith(('lan_', 'microphone_')) or key == 'audio_driver'}
+    raise AssertionError('Native capture failed without proven unavailable-driver evidence: '
+                         + json.dumps(observation, ensure_ascii=False))
+
+
+def peer_call_evidence(report: dict, index: int, state: str, minimum_packets: int = 0) -> bool:
+    """Require the current call's state and bytes, never earlier sticky flags."""
+    calls = report.get('calls')
+    if not isinstance(calls, list) or len(calls) != index or not isinstance(calls[-1], dict):
+        return False
+    call = calls[-1]
+    packets = call.get('received_packets')
+    if not isinstance(packets, int) or packets < minimum_packets or state not in ('active', 'ended'):
+        return False
+    return (report.get('incoming_calls') == index and report.get('active_calls') == index
+            and report.get('ended_calls') == (index if state == 'ended' else index - 1)
+            and report.get('call_state') == state and call.get('index') == index
+            and call.get('active') is True and call.get('ended') is (state == 'ended')
+            and call.get('peer') == report.get('source_peer') and int(call.get('peer', 0)) > 0
+            and call.get('received_bytes') == packets * 440
+            and report.get('received_packets') == call.get('packets_at_start', -1) + packets
+            and (state != 'ended' or call.get('packets_at_end') == report.get('received_packets')))
+
+
 class AndroidVoiceTest(AndroidPhoneTest):
     def __init__(self, output: Path, package: str, activity: str, width: int, height: int, godot: str):
         super().__init__(output, package, activity, width, height)
@@ -145,6 +208,7 @@ class AndroidVoiceTest(AndroidPhoneTest):
         self.peer_log = None
         self.peer_report: dict = {}
         self.capture_status = 'not_tested'
+        self.native_calls_verified = 0
         self.unavailable_reason = ''
         self.permission_clicked = False
         self.wifi_enabled = False
@@ -153,6 +217,79 @@ class AndroidVoiceTest(AndroidPhoneTest):
         self.clean_restored = False
         self.network_observation: dict = {}
         self.focus_restore_events: list[dict] = []
+        self.log_process: subprocess.Popen | None = None
+        self.log_output = None
+        self.log_error_output = None
+        self.log_begin = 'orom-native-voice-' + str(time.monotonic_ns())
+        self.log_started = False
+        self.runtime_errors: list[str] = []
+
+    def start_runtime_log(self) -> None:
+        # Keep the whole phase, including permission UI and a changed PID after
+        # cold restart. Do not clear the earlier offline/phone logcat evidence.
+        self.log_output = (self.output / 'voice-logcat.txt').open('wb')
+        self.log_error_output = (self.output / 'voice-logcat-stderr.txt').open('wb')
+        self.log_process = subprocess.Popen(['adb', 'logcat', '-v', 'threadtime', '-T', '1'],
+                                            stdin=subprocess.DEVNULL, stdout=self.log_output,
+                                            stderr=self.log_error_output)
+        self.log_boundary(self.log_begin, repeat_until_observed=True)
+        self.log_started = True
+
+    def log_boundary(self, marker: str, repeat_until_observed: bool = False) -> str:
+        # The real Android log service acknowledges the boundary; absence of
+        # the collector is a test failure, never evidence of an error-free run.
+        self.adb('shell', 'log', '-p', 'i', '-t', 'OROMVoiceQA', marker, timeout=5)
+        deadline = min(time.monotonic() + 4, self.deadline)
+        retry_at = time.monotonic() + .25
+        while time.monotonic() < deadline:
+            if self.log_process is None or self.log_process.poll() is not None:
+                raise AssertionError('Continuous Android voice logcat collector exited unexpectedly')
+            text = (self.output / 'voice-logcat.txt').read_text(errors='replace')
+            if marker in text:
+                return text
+            if repeat_until_observed and time.monotonic() >= retry_at:
+                # At startup adb logcat may attach after the first shell marker
+                # has left its one-line history. Repeat only this handshake;
+                # no game action begins until a real marker is collected.
+                self.adb('shell', 'log', '-p', 'i', '-t', 'OROMVoiceQA', marker, timeout=5)
+                retry_at = time.monotonic() + .25
+            time.sleep(.08)
+        raise TimeoutError('Continuous Android voice logcat did not observe boundary ' + marker)
+
+    def observe_runtime_log(self, context: str) -> str:
+        text = self.log_boundary(self.log_begin + '-' + context)
+        if not self.log_started or self.log_begin not in text:
+            raise AssertionError('Android voice logcat start was not observed')
+        phase = text.split(self.log_begin, 1)[1]
+        self.runtime_errors = voice_runtime_errors(phase)
+        if self.runtime_errors:
+            self.record('Android voice phase has no Godot/runtime errors', False,
+                        {'context': context, 'errors': self.runtime_errors[:30]})
+        return phase
+
+    def stop_runtime_log(self) -> str:
+        collector_failure = ''
+        if self.log_process is not None:
+            if self.log_process.poll() is not None:
+                collector_failure = 'Continuous Android voice logcat collector exited before cleanup'
+            else:
+                self.log_process.terminate()
+                try:
+                    self.log_process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    self.log_process.kill()
+                    self.log_process.wait(timeout=1)
+        for stream in (self.log_output, self.log_error_output):
+            if stream is not None and not stream.closed:
+                stream.close()
+        path = self.output / 'voice-logcat.txt'
+        text = path.read_text(errors='replace') if path.exists() else ''
+        if not self.log_started or self.log_begin not in text:
+            return collector_failure or 'Complete Android voice logcat was not captured'
+        self.runtime_errors = voice_runtime_errors(text.split(self.log_begin, 1)[1])
+        if self.runtime_errors:
+            return 'Android voice emitted a Godot/runtime error: ' + self.runtime_errors[0]
+        return collector_failure
 
     def remaining(self) -> float:
         left = self.deadline - time.monotonic()
@@ -168,7 +305,7 @@ class AndroidVoiceTest(AndroidPhoneTest):
         sample = super().wait(name, predicate, min(timeout, max(1, int(self.remaining()))), fresh)
         self.timeline.append({'event': name, 'elapsed_seconds': round(time.monotonic() - self.started, 3),
                               **{key: value for key, value in sample.items()
-                                 if key.startswith(('lan_', 'microphone_')) or key in ('phone_open', 'phone_focus')}})
+                                 if key.startswith(('lan_', 'microphone_')) or key in ('phone_open', 'phone_focus', 'audio_driver')}})
         return sample
 
     def ui_tap(self, x: float, y: float) -> None:
@@ -341,47 +478,41 @@ class AndroidVoiceTest(AndroidPhoneTest):
                       timeout=20)
             self.record('Android reports RECORD_AUDIO granted after the system dialog tap', True)
             self.ensure_phone_focus('voice-permission-return')
-        else:
-            self.capture_status = 'unavailable'
-            self.unavailable_reason = 'The Android native audio driver reports no capture capability'
         active = self.wait('voice-active', lambda state: state.get('lan_call_state') == 'active', timeout=20)
-        self.peer_wait(lambda state: state.get('incoming') is True and state.get('active') is True)
+        self.peer_wait(lambda state: peer_call_evidence(state, 1, 'active'))
         self.record('Real outgoing UI call is accepted by the independent ENet peer', True)
         self.screenshot('voice-active')
-        if self.capture_status != 'unavailable':
+        if contacts.get('lan_voice_available') is not True:
+            self.unavailable_reason = unavailable_capture_reason(active, self.observe_runtime_log('driver-unavailable'))
+            self.capture_status = 'unavailable'
+        else:
             try:
                 captured = self.wait('voice-native-pcm', lambda state:
                                     state.get('microphone_active') is True
                                     and state.get('microphone_player_playing') is True
                                     and state.get('microphone_capture_available') is True
+                                    and state.get('microphone_capture_pushed_frames', 0) > 0
                                     and state.get('lan_voice_sent_packets', 0) >= 10, timeout=14)
             except TimeoutError:
                 observed = self.wait('voice-capture-observation', timeout=5, fresh=False)
-                detail = str(observed.get('lan_microphone_detail', ''))
-                if (observed.get('lan_voice_available') is False or 'оғоз нашуд' in detail
-                        or (observed.get('microphone_player_playing') is True
-                            and observed.get('microphone_capture_available') is True
-                            and observed.get('microphone_capture_pushed_frames') == 0
-                            and observed.get('lan_voice_sent_packets') == 0)):
-                    self.capture_status = 'unavailable'
-                    self.unavailable_reason = ('Virtual Android input opened but supplied no capture buffers'
-                                               if observed.get('microphone_player_playing') else detail)
-                else:
-                    # In particular, permission-dialog pause clearing call intent
-                    # is an observed application bug, not emulator unavailability.
-                    raise AssertionError('Granted microphone did not start; call intent/playback state: '
-                                         + json.dumps({key: value for key, value in observed.items()
-                                                       if key.startswith(('lan_', 'microphone_'))}, ensure_ascii=False))
+                self.unavailable_reason = unavailable_capture_reason(observed, self.observe_runtime_log('capture-timeout'))
+                self.capture_status = 'unavailable'
             else:
-                peer = self.peer_wait(lambda state: state.get('received_packets', 0) >= 10)
+                self.observe_runtime_log('native-capture')
+                peer = self.peer_wait(lambda state: peer_call_evidence(state, 1, 'active', 10))
                 self.record('Actual Android AudioStreamMicrophone playback opens native input',
-                            captured.get('microphone_player_playing') is True)
+                            captured.get('microphone_player_playing') is True
+                            and captured.get('microphone_capture_pushed_frames', 0) > 0,
+                            {'capture_pushed_frames': captured.get('microphone_capture_pushed_frames'),
+                             'capture_discarded_frames': captured.get('microphone_capture_discarded_frames'),
+                             'audio_driver': captured.get('audio_driver')})
                 self.record('Native Android capture produces PCM received by the real LAN peer',
                             peer.get('received_bytes', 0) == peer.get('received_packets', 0) * 440
                             and peer.get('invalid_packets') == 0,
                             {'packets': peer.get('received_packets'), 'bytes': peer.get('received_bytes'),
                              'silence_only': peer.get('silence_only'), 'acoustic_quality_tested': False})
                 self.capture_status = 'verified_virtual_native_input'
+                self.native_calls_verified = 1
         self.wait('voice-before-hangup', lambda state: state.get('phone_app') == 'phone'
                   and state.get('lan_call_state') == 'active')
         self.ensure_phone_focus('voice-hangup-controls')
@@ -392,7 +523,8 @@ class AndroidVoiceTest(AndroidPhoneTest):
                             and state.get('microphone_capture_available') is False
                             and state.get('lan_microphone_requested') is False)
         self.record('Actual phone Hangup closes native playback, capture and microphone intent', True)
-        self.peer_wait(lambda state: state.get('ended') is True and state.get('ended_elapsed_ms', 0) >= 1100)
+        self.peer_wait(lambda state: peer_call_evidence(state, 1, 'ended')
+                       and state.get('ended_elapsed_ms', 0) >= 1100)
         stable = self.wait('voice-hangup-stable')
         peer = self.peer_state()
         self.record('No voice packets continue after Hangup',
@@ -400,10 +532,73 @@ class AndroidVoiceTest(AndroidPhoneTest):
                     and peer.get('received_packets') == peer.get('packets_at_end')
                     and peer.get('invalid_packets') == 0)
         self.screenshot('voice-hung-up')
+        self.second_call(stable, peer)
         self.replay('phone')
         self.wait('voice-pocketed', lambda state: state.get('phone_open') is False)
         self.stop_peer()
         self.restore_offline()
+        self.observe_runtime_log('completed')
+        self.record('Android voice phase and offline restart have no Godot/runtime errors', True)
+
+    def second_call(self, previous: dict, previous_peer: dict) -> None:
+        # A second actual UI call proves that Hangup released the native input
+        # so the retained-permission path can open it again. First-call totals
+        # or sticky incoming/active flags cannot satisfy this fresh proof.
+        sent_at_start = int(previous['lan_voice_sent_packets'])
+        received_at_start = int(previous_peer['received_packets'])
+        self.ensure_phone_focus('voice-second-call-controls')
+        self.tap('home')
+        self.wait('voice-second-home', lambda state: state.get('phone_app') == '')
+        self.ui_tap(70, 547)
+        self.wait('voice-second-contacts', lambda state: state.get('phone_app') == 'contacts')
+        self.ui_tap(238.5, 233.5)
+        active = self.wait('voice-second-active', lambda state: state.get('lan_call_state') == 'active', timeout=20)
+        self.peer_wait(lambda state: peer_call_evidence(state, 2, 'active'))
+        self.record('Second explicit UI call creates a distinct accepted call at the callee', True)
+        if self.capture_status == 'verified_virtual_native_input':
+            self.record('Second call retains the permission granted by the first system dialog',
+                        previous.get('microphone_permission_granted') is True
+                        and active.get('microphone_permission_granted') is True)
+            captured = self.wait('voice-second-native-pcm', lambda state:
+                                 state.get('microphone_active') is True
+                                 and state.get('microphone_player_playing') is True
+                                 and state.get('microphone_capture_available') is True
+                                 and state.get('microphone_capture_pushed_frames', 0) > 0
+                                 and state.get('lan_voice_sent_packets', 0) >= sent_at_start + 10, timeout=14)
+            self.observe_runtime_log('second-native-capture')
+            peer = self.peer_wait(lambda state: peer_call_evidence(state, 2, 'active', 10)
+                                  and state.get('received_packets', 0) >= received_at_start + 10)
+            self.record('Second call reopens native capture and delivers new PCM to Linux',
+                        peer.get('invalid_packets') == 0,
+                        {'capture_pushed_frames': captured.get('microphone_capture_pushed_frames'),
+                         'capture_discarded_frames': captured.get('microphone_capture_discarded_frames'),
+                         'additional_sent_packets': captured['lan_voice_sent_packets'] - sent_at_start,
+                         'additional_received_packets': peer['received_packets'] - received_at_start,
+                         'call': peer['calls'][-1], 'audio_driver': captured.get('audio_driver'),
+                         'acoustic_quality_tested': False})
+            self.native_calls_verified = 2
+        else:
+            unavailable_capture_reason(active, self.observe_runtime_log('second-driver-unavailable'))
+        self.screenshot('voice-second-active')
+        self.wait('voice-second-before-hangup', lambda state: state.get('phone_app') == 'phone'
+                  and state.get('lan_call_state') == 'active')
+        self.ensure_phone_focus('voice-second-hangup-controls')
+        self.ui_tap(231, 576)
+        stopped = self.wait('voice-second-hung-up', lambda state: state.get('lan_call_state') == 'ended'
+                            and state.get('microphone_active') is False
+                            and state.get('microphone_player_playing') is False
+                            and state.get('microphone_capture_available') is False
+                            and state.get('lan_microphone_requested') is False)
+        self.peer_wait(lambda state: peer_call_evidence(state, 2, 'ended')
+                       and state.get('ended_elapsed_ms', 0) >= 1100)
+        stable = self.wait('voice-second-hangup-stable')
+        peer = self.peer_state()
+        self.record('Second Hangup closes capture and leaves a silent packet tail',
+                    stable['lan_voice_sent_packets'] == stopped['lan_voice_sent_packets']
+                    and peer_call_evidence(peer, 2, 'ended')
+                    and peer.get('received_packets') == peer.get('packets_at_end')
+                    and peer.get('invalid_packets') == 0)
+        self.screenshot('voice-second-hung-up')
 
     def stop_peer(self) -> None:
         if self.peer is not None and self.peer.poll() is None:
@@ -417,6 +612,8 @@ class AndroidVoiceTest(AndroidPhoneTest):
             self.record('Independent callee finishes accepted-call and hangup validation cleanly',
                         self.peer.returncode == 0 and report.get('finished') is True
                         and not report.get('failure')
+                        and report.get('incoming_calls') == 2 and report.get('active_calls') == 2
+                        and report.get('ended_calls') == 2
                         and not any(marker in log for marker in ('SCRIPT ERROR', 'Parse Error', 'ERROR:')))
 
     def restore_offline(self) -> None:
@@ -472,11 +669,15 @@ class AndroidVoiceTest(AndroidPhoneTest):
                   'input': 'Real Android MotionEvents, KeyEvents and actual runtime permission dialog',
                   'capture_status': self.capture_status, 'unavailable_reason': self.unavailable_reason,
                   'native_capture_verified': self.capture_status == 'verified_virtual_native_input',
+                  'native_calls_verified': self.native_calls_verified,
+                  'native_capture_restart_verified': self.native_calls_verified == 2,
                   'permission_dialog_tapped': self.permission_clicked,
                   'focus_restore_events': self.focus_restore_events,
                   'physical_microphone_tested': False, 'acoustic_quality_tested': False,
                   'physical_galaxy_a35_test': False, 'synthetic_voice_injected': False,
                   'offline_restored': self.clean_restored, 'error': error,
+                  'runtime_log_captured': self.log_started,
+                  'runtime_errors': self.runtime_errors,
                   'network_observation': self.network_observation,
                   'elapsed_seconds': round(time.monotonic() - self.started, 3),
                   'checks': self.checks, 'timeline': self.timeline, 'callee': self.peer_report}
@@ -498,6 +699,7 @@ def main() -> int:
     error = ''
     with tempfile.TemporaryDirectory(prefix='orom-native-voice-') as userdata:
         try:
+            test.start_runtime_log()
             test.run(Path(userdata))
         except (OSError, ValueError, ET.ParseError, AssertionError, TimeoutError, subprocess.SubprocessError) as cause:
             error = str(cause)
@@ -508,6 +710,16 @@ def main() -> int:
             print('OROM_ANDROID_VOICE_FAILED: ' + error, file=sys.stderr, flush=True)
         finally:
             test.cleanup()
+            try:
+                log_error = test.stop_runtime_log()
+            except (OSError, subprocess.SubprocessError) as cause:
+                log_error = 'Could not finish Android voice runtime log: ' + str(cause)
+            if log_error:
+                if not error:
+                    error = log_error
+                    print('OROM_ANDROID_VOICE_FAILED: ' + error, file=sys.stderr, flush=True)
+                elif log_error not in error:
+                    error += '; ' + log_error
             test.report(error)
     if error:
         return 1

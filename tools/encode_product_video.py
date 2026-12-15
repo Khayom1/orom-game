@@ -72,7 +72,7 @@ def main() -> int:
         "passed": ok,
         "source_commit": args.source_commit,
         "source_commit_note": "Explicit CI checkout SHA" if args.source_commit else "Local worktree capture; no clean commit claim",
-        "scope": "Actual staged Godot 4.5.1 movie; 20 fps is encoding cadence, not measured A35/Linux performance",
+        "scope": "Actual staged Godot movie (engine version recorded in capture report); 20 fps is encoding cadence, not measured A35/Linux performance",
         "audio_source": "Original Godot MovieMaker master mix retained, no external soundtrack",
         "input": {"file": str(args.input), "bytes": args.input.stat().st_size, "sha256": sha256(args.input)},
         "output": {"file": str(args.output), "bytes": args.output.stat().st_size, "sha256": sha256(args.output)},

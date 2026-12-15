@@ -205,3 +205,46 @@ the former uses a declared input spy, the latter a declared synthetic oscillator
 Neither is presented as native Android microphone or acoustic verification.
 Existing 49 LAN unit and 73 three-process checks remain passing. The exact next
 commit must run the complete native Android, movie and profiling workflow.
+
+### ce1cf9a: green workflow was not sufficient for acceptance
+
+Actions49467907708 finished successfully on ce1cf9a. Actual Android input and
+20 phone/preview/photo/persistence checks passed. Call signaling, the native
+permission dialog, hangup and offline restart also executed, but capture was
+reported unavailable with zero PCM. Raw log inspection found three `E godot`
+errors: resume/focus tried to add the microphone child during notification
+traversal, then tried playback outside the tree. The old log gate only rejected
+SCRIPT ERROR and the helper accepted a generic start-failure string. This is a
+reproduced application defect, not established emulator unavailability; this
+otherwise green checkpoint is not the accepted final delivery. A safe deferred
+start, propagated-notification regressions and strict Android runtime-error
+classification are required in the next checkpoint. Keep this evidence boundary
+even after a later build passes.
+
+### Native microphone restart correction and engine migration
+
+The native 4.5.1 OpenSL implementation retains stopped recorder handles, and its
+Android permission callback starts input outside AudioServer ownership. The
+current workflow now pins official Godot4.6.3 engine/templates with checksum
+verification, keeps GodotPhysics3D explicit, and uses Android Build-Tools35.0.1.
+Full clean asset import succeeds. Existing4.5.1 results remain historical;
+current platform evidence must be regenerated from the same new commit.
+
+The grant handler immediately retires/adopts/closes the native input opened by
+JNI, then uses the deferred consent/call/permission/foreground gate. Failed
+starts clear ownership; late grants after hangup or disconnect cannot reopen
+capture or forward PCM. Thirty-nine native lifecycle assertions pass, including
+actual propagated notification traversal and declared external-driver spy cases.
+Android now retains its full voice-phase log and rejects runtime errors before
+classifying capture. Actual native frames and new received PCM are required for
+both an initial call and the next call after hangup. Dummy-only unavailability
+is distinguished from a real driver failure; acoustic and physical A35 testing
+remain separate hardware acceptance work.
+
+Clean-import4.6.3 validation now passes all23 required native gate groups and102
+Python cases. Complete-world LAN51 and SharedObjects86 still pass, with real
+process exits and no runtime errors. The observed executable
+4.6.3.stable.official.7d41c59c4 retained SHA256
+f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3
+before/after the full batch. Actual Android input, camera/media, two native call
+cycles, final movie and profile remain required on the subsequent exact commit.

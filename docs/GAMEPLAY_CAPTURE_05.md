@@ -25,10 +25,10 @@ external native-engine QA recording does not change that capability.
 ## Reproduce
 
 After the standard asset preparation/import gates, a local software-rendered run
-uses the exact Godot 4.5.1 binary:
+uses the exact Godot 4.6.3 binary:
 
 ```sh
-OROM_GODOT=/absolute/path/to/Godot_v4.5.1-stable_linux.x86_64 \
+OROM_GODOT=/absolute/path/to/Godot_v4.6.3-stable_linux.x86_64 \
 OROM_RENDER_TIMEOUT=600 \
 python3 tools/local_render.py --script qa/product_capture.gd \
   --write-movie build/gameplay.avi --fixed-fps 20 --disable-vsync

@@ -9,6 +9,10 @@ var output := ""
 var started := 0
 var last_write := 0
 var events: Array[Dictionary] = []
+var calls: Array[Dictionary] = []
+var incoming_calls := 0
+var active_calls := 0
+var ended_calls := 0
 var incoming := false
 var active := false
 var ended := false
@@ -63,12 +67,29 @@ func _call_changed(state: String, peer: int) -> void:
 	if events.size() > 24:
 		events.pop_front()
 	if state == "incoming":
+		if not calls.is_empty() and not bool(calls.back().ended):
+			failure = "New incoming call appeared before the previous call ended"
+			_finish(2)
+			return
+		incoming_calls += 1
+		calls.append({"index": incoming_calls, "peer": peer, "active": false, "ended": false,
+			"received_packets": 0, "received_bytes": 0, "packets_at_start": packets,
+			"packets_at_end": -1, "started_at_ms": Time.get_ticks_msec() - started,
+			"ended_at_ms": -1})
 		incoming = true
+		ended = false
 		source_peer = peer
 		call_deferred("_answer")
 	elif state == "active":
+		if not calls.is_empty() and not bool(calls.back().active):
+			calls.back().active = true
+			active_calls += 1
 		active = true
-	elif state == "ended" and active:
+	elif state == "ended" and active and not calls.is_empty() and not bool(calls.back().ended):
+		calls.back().ended = true
+		calls.back().packets_at_end = packets
+		calls.back().ended_at_ms = Time.get_ticks_msec() - started
+		ended_calls += 1
 		ended = true
 		ended_at = Time.get_ticks_msec()
 		packets_at_end = packets
@@ -81,11 +102,13 @@ func _answer() -> void:
 		service.accept_call()
 
 func _voice_received(peer: int, pcm: PackedByteArray) -> void:
-	if peer != source_peer or pcm.size() != LAN.VOICE_PACKET_BYTES or service.call_state != "active":
+	if peer != source_peer or pcm.size() != LAN.VOICE_PACKET_BYTES or service.call_state != "active" or calls.is_empty() or not bool(calls.back().active) or bool(calls.back().ended):
 		invalid_packets += 1
 		return
 	packets += 1
 	packet_bytes += pcm.size()
+	calls.back().received_packets += 1
+	calls.back().received_bytes += pcm.size()
 	last_packet_at = Time.get_ticks_msec()
 	# Save aggregate statistics only, never the caller's raw audio samples.
 	for index in range(0, pcm.size(), 2):
@@ -101,8 +124,8 @@ func _process(_delta: float) -> bool:
 	if now - last_write >= 200:
 		_write()
 	if FileAccess.file_exists(output + ".stop"):
-		if not incoming or not active or not ended:
-			failure = "UI test stopped before a real accepted call and hangup"
+		if incoming_calls != 2 or active_calls != 2 or ended_calls != 2 or not ended:
+			failure = "UI test stopped before two real accepted calls and two hangups"
 		elif packets != packets_at_end or invalid_packets > 0:
 			failure = "Invalid or post-hangup voice packet accepted"
 		_finish(0 if failure.is_empty() else 2)
@@ -121,6 +144,8 @@ func _write() -> void:
 		"protocol": LAN.PROTOCOL_VERSION, "port": LAN.DEFAULT_PORT,
 		"host_audio_driver": AudioServer.get_driver_name(), "synthetic_audio_sent": false,
 		"incoming": incoming, "active": active, "ended": ended, "source_peer": source_peer,
+		"call_state": str(service.call_state), "incoming_calls": incoming_calls,
+		"active_calls": active_calls, "ended_calls": ended_calls, "calls": calls,
 		"received_packets": packets, "received_bytes": packet_bytes,
 		"invalid_packets": invalid_packets, "nonzero_samples": nonzero_samples,
 		"peak_sample": peak_sample, "packets_at_end": packets_at_end,
@@ -142,5 +167,5 @@ func _finish(code: int) -> void:
 	_write()
 	if is_instance_valid(service):
 		service.leave()
-	print("OROM_ANDROID_VOICE_PEER_FINISHED packets=%d incoming=%s active=%s ended=%s" % [packets, incoming, active, ended])
+	print("OROM_ANDROID_VOICE_PEER_FINISHED packets=%d incoming=%d active=%d ended=%d" % [packets, incoming_calls, active_calls, ended_calls])
 	quit(code)

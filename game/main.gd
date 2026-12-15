@@ -494,6 +494,7 @@ func diagnostics() -> Dictionary:
 			# Observations for native Android permission/call QA. No diagnostic
 			# field starts a call, requests permission or injects audio samples.
 			result.rendered_frames=Engine.get_frames_drawn()
+			result.audio_driver=AudioServer.get_driver_name()
 			var lan=products.lan
 			result.lan_call_state=lan.call_state
 			result.lan_call_peer=lan.call_peer

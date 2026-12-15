@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
-      GODOT_VERSION: '4.5.1'
-      GODOT_RELEASE: '4.5.1-stable'
+      GODOT_VERSION: '4.6.3'
+      GODOT_RELEASE: '4.6.3-stable'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -55,9 +55,9 @@ jobs:
           unzip -q "$templates" 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/version.txt'
           cp templates/* "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/"
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.5.tres"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.config/godot/editor_settings-4.6.tres"
           "$RUNNER_TEMP/godot/godot" --version
-          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.5\.1\.stable\.'
+          "$RUNNER_TEMP/godot/godot" --version | grep -E '^4\.6\.3\.stable\.'
       - name: Reuse prepared offline assets
         id: assets
         uses: actions/cache/restore@v4
@@ -202,7 +202,7 @@ jobs:
           version = re.search(r'config/version="([^"]+)"', Path('project.godot').read_text()).group(1)
           Path('assets/build_info.json').write_text(json.dumps({
               'source_commit': commit, 'version': version, 'build_kind': 'development',
-              'engine': '4.5.1', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
+              'engine': '4.6.3', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
           Path('build/SOURCE_COMMIT').write_text(commit + '\n')
           PYBUILD
       - name: Restore development signing identity
@@ -241,9 +241,9 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-debug.apk" 2>&1 | tee build/export.log
           test -s build/orom-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
-          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           python tools/check_android_permissions.py build/permissions.txt --lan --microphone --report build/permission-check.json
           python tools/check_apk.py build/orom-debug.apk --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
@@ -350,11 +350,11 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify build/orom-emulator-x86_64.apk
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify build/orom-emulator-x86_64.apk
           python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
           mkdir -p build/touch-classes build/touch-dex
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
-          "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
+          "$ANDROID_HOME/build-tools/35.0.1/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
           jar cf build/orom-input.jar -C build/touch-dex classes.dex
       - name: Android offline controls, phone and explicit LAN call
         timeout-minutes: 14
