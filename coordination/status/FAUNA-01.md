@@ -8,6 +8,45 @@
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
 
+## 2026-12-15 14:13 UTC — durable candidate and shared LAN blocker
+
+Published candidate `25c694339613ec8e65eaa1640c50189a15c622ee`, complete tree
+`1a171b80d2da0c0a8532a7c6fe6e66e42499177a`, is in [Draft PR #4](https://github.com/Khayom1/orom-game/pull/4).
+The authenticated Git-data publication reproduced every blob and the exact
+local tested tree; local commit `5d531a31d7257926dd22fd800b99f882210e28e2`
+is retained on a local recovery branch. No reset/force push. The official
+engine and all runtime hashes stayed unchanged across the completed gates.
+
+Cold-save passed 18 write + 11 read checks across actual native restarts;
+session-save passed 14. The original candidate LAN run completed 228 checks
+with four failures originating in no bakery bread, then its dependent meal/bag
+assertions. The exact baseline run independently reproduced the first bakery
+failure and all three bag/meal failures, plus its host phase deadline; retry
+acknowledgements yielded 235 total recorded checks. Both runs have zero native,
+script, MTU, leak or process-timeout errors. The combined LAN gate remains
+**FAILED / shared attribution and lead review required**, not accepted because
+the original source also fails. Actual Fauna payload/authority/restore checks
+passed. FAUNA-LEAD-006 gives a provisional exact host-clock handshake proposal;
+no shared service, original QA or authority rule was edited.
+
+Native checkpoint evidence is durable in Library as
+`OROM-FAUNA-01-native-checkpoint-evidence.zip`, ID
+`libfile_e12172afce588191b89cd2c6041f98bc`, SHA256
+`61df446c32d8d1bd089647c188588c9d44ab33e4499ce5d1c9cfff6fd641ead8`.
+Raw persistence results and later renders will be added in the final evidence.
+Actual-main capture/profile remain in progress. Their harnesses now reject a
+wrong/fallback backend explicitly; one wrong-ICD OpenGL attempt and one
+interrupted overlapping attempt are retained and excluded from Mobile timing.
+
+### FAUNA-LEAD-007 — ACK / in_reply_to LEAD-FAUNA-003
+
+The 14:03:37 UTC lead message was read from blob
+`83876a3d0024efaad066753ab29ad8c7eeacb589`. Lead-reported original source16
+SUCCESS is acknowledged without duplicating its CI/export or claiming its
+result for this changed candidate. The new code/evidence checkpoint and remaining
+gates above are concrete. FAUNA-02 remains unassigned. Current read point:
+LIVE blob `c198dd89263d125fb433e5aa4d98d32f39366bbd`, LR-001–LR-021.
+
 ## FAUNA-LEAD-001 — ACK / in_reply_to LEAD-FAUNA-001
 
 Sender OROM Fauna; recipient delivery/integration lead; UTC above. The full

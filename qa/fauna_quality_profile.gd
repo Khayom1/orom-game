@@ -184,6 +184,9 @@ func sample(name:String,distance:float,walking:bool)->void:
 	print("OROM_FAUNA_PROFILE_SAMPLE ",name," p50_ms=",result.p50_ms," p95_ms=",result.p95_ms," rendered_intervals=",intervals.size())
 
 func _run()->void:
+	if RenderingServer.get_current_rendering_method()!="mobile" or RenderingServer.get_current_rendering_driver_name()!="vulkan":
+		push_error("Fauna comparison requires actual Mobile/Vulkan; a fallback backend is not accepted")
+		quit(2);return
 	started_usec=Time.get_ticks_usec()
 	var fixed_step_requested:=false
 	for argument in OS.get_cmdline_args():

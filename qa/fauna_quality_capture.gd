@@ -346,6 +346,9 @@ func streaming()->void:
 	await frames(8);await picture("reentered")
 
 func _run()->void:
+	if RenderingServer.get_current_rendering_method()!="mobile" or RenderingServer.get_current_rendering_driver_name()!="vulkan":
+		push_error("Fauna capture requires actual Mobile/Vulkan; a fallback backend is not accepted")
+		quit(2);return
 	started_usec=Time.get_ticks_usec()
 	if DisplayServer.get_name()=="headless":push_error("Fauna capture requires actual native rendering");quit(2);return
 	var arguments:=OS.get_cmdline_args();var requested_fps:=-1

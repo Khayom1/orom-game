@@ -55,3 +55,136 @@ LEAD-FAUNA-002 and the rolling backlog were read. Functional hens remain a
 current primary assignment. A subsequent poultry task needs a frozen goat
 candidate/handoff, an exact source/branch and a granted spawn/persistence/LAN
 contract before integration or feature acceptance. No early switch is requested.
+
+## FAUNA-LEAD-006 — provisional LAN service-clock diagnosis
+
+- Sender: OROM Fauna / FAUNA-01
+- Recipient: integration lead, owner of the original shared LAN/service gate
+- State: **PROVISIONAL / NOT APPLIED**; exact baseline comparison in progress
+- Runtime candidate: `25c6943`, tree `1a171b8`; baseline `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
+- Scope: diagnose the existing bakery prerequisite; preserve all original bag,
+  service, authority, snapshot, save and transport assertions
+
+### Observed failure and dependent checks
+
+The original two-process test completed all **228 checks** (host 101/client 127)
+in `build/fauna-quality-verification/persistence_01/lan/rural-lan/`. It exited 1,
+without its deadline expiring. Four checks failed; this remains a failed full
+LAN gate. The first failure was the client's bakery transfer. Its private bag
+remained `{bread:0, meals:0, last_service:99.375494, tea_visits:1}`. Eating then
+had no bread to consume. The host's private-meal assertion consequently failed,
+and the later animal-snapshot assertion also required `meals==1` from that same
+unfulfilled prerequisite. That last compound expression short-circuits before
+its guest-save call when `meals==0`; it does not independently prove a save or
+animal-snapshot regression. The actual herd packet, role, interpolation,
+transactional rejection and offline restoration checks passed in this run.
+
+The peer sends `RURAL_BREAD_EATEN` after recording the two client failures
+(`qa/rural_lan_peer.gd:303–307`), so receipt of that phase message alone does
+not prove successful bread consumption. The host subsequently checks the
+actual bag, correctly retaining the failure (`:186–188`).
+
+### Exact existing clock-domain evidence
+
+The following source is identical between baseline and candidate. Git object
+IDs for `game/rural_life.gd`, `game/product_world.gd`, `game/rural_service.gd`,
+`qa/rural_lan_peer.gd` and `tools/test_rural_lan.py` match across both commits.
+The preserved receipt predates the candidate commit, but its hashes for all
+five Fauna runtime scripts match `25c6943`; the receipt also records unchanged
+runtime files throughout the gate.
+
+- `game/rural_life.gd:292–300` adds process delta to `clock_seconds` **before**
+  returning for `_replica`. Host and client therefore accumulate local service
+  clocks independently.
+- The public rural snapshot is exactly `{version, people, services}` at
+  `game/rural_life.gd:556–565`; `receive_state()` does not synchronize that
+  service clock. `game/product_world.gd:509–526` synchronizes the climate clock,
+  which is a different value.
+- Successful host service writes its own `clock_seconds` into `bag.last_service`
+  (`game/rural_life.gd:480,484`), and the peer receives a copy of that bag
+  (`:514–522`; `game/product_world.gd:907–910`).
+- The original client wait at `qa/rural_lan_peer.gd:301` compares those different
+  clock domains:
+
+  ```gdscript
+  check(await wait_for(func():return life.clock_seconds>=float(life.inventory.last_service)+21.0,24),"Fixture respects the real service courtesy interval")
+  ```
+
+- The actual host service retains the correct local check at
+  `game/rural_life.gd:475`:
+
+  ```gdscript
+  if clock_seconds-float(bag.last_service)<20:return _service_result(false,"courtesy_wait",...)
+  ```
+
+Thus a client courtesy-wait PASS does not establish that the host's 20-second
+deadline has elapsed. Load-dependent clock drift can expose this existing
+ordering flaw. **The failing logs do not preserve the bakery response reason
+or the host clock at that request. `courtesy_wait` is a source-supported
+hypothesis, not yet a proven rejection reason.** Staff absence, host obstruction
+or another real service rejection must remain distinguishable by diagnostics.
+
+### Minimal lead-owned synchronization proposal
+
+After collecting the actual response or reproducing the failure on the exact
+baseline, the lead can make the existing `RURAL_BAKERY` phase mean that the
+**host's** real courtesy deadline has elapsed. Proposed insertion immediately
+before `await say(peer_id,"RURAL_BAKERY")` in `host_run()` (current line 185):
+
+```gdscript
+var courtesy_deadline:=float(life._peer_inventory(profile).last_service)+21.0
+var courtesy_ready:=await wait_for(func():return life.clock_seconds>=courtesy_deadline,30)
+if not courtesy_ready:
+	check(false,"Host service clock reaches the real courtesy deadline",{"host_clock":life.clock_seconds,"deadline":courtesy_deadline})
+	return
+print("RURAL_BAKERY_COURTESY_READY ",{"host_clock":life.clock_seconds,"deadline":courtesy_deadline,"service":life.service_status("bogiston")})
+await say(peer_id,"RURAL_BAKERY")
+```
+
+The existing `say()` transmits and checks the real acknowledged phase message.
+On the client, give that specific phase wait 35 seconds instead of the default 12
+at line 298. Replace only the invalid cross-clock predicate at line 301 with the
+acknowledged host-readiness predicate, retaining its existing assertion label:
+
+```gdscript
+check(await wait_for(func():return messages.has("RURAL_BAKERY"),35),"Bakery transfer phase begins")
+# Existing stage()/actual village-load checks remain between these assertions.
+check(messages.has("RURAL_BAKERY"),"Fixture respects the real service courtesy interval")
+```
+
+This changes the fixture's synchronization condition, not the product's
+cooldown or the criteria for receiving/consuming food. All228 existing success
+checks remain; only a new failure is recorded if the host deadline itself is
+not reached. Keep the original actual counter/gaze/occlusion actions, 20-second
+service cooldown, 750 ms RPC throttle, stock accounting, private bags, all animal
+assertions and 205/220/280-second peer/runner/wrapper bounds. Do not reset clocks,
+edit `last_service`, inject bread, retry until success without a reason, disable
+staff physics, or add fields to save/LAN schemas. Shared files remain unchanged
+in the Fauna branch; this snippet is for lead review only.
+
+### Diagnostic and acceptance requirements
+
+First preserve the original baseline and candidate runs without a fixture
+change. To establish the precise failure, an explicitly diagnostic lead run
+should record the host's request-time clock, previous `last_service`, their
+difference, requested site/action, `service_status()`, actual remote distance,
+and returned `ok`/`reason`; also record the client's local clock and received
+response. Instrument the existing request/result path without replacing its
+decision or directly calling the service. An absent response must be separated
+from an explicit rejection. Keep diagnostic runs separate from acceptance.
+
+If the lead accepts the synchronization correction, run the same reviewed
+fixture against both exact baseline and Fauna candidate runtime sources, with
+isolated user directories, the verified Godot 4.6.3 binary, and no competing
+heavy jobs:
+
+```bash
+timeout 280 python tools/test_rural_lan.py --godot /absolute/path/to/godot-4.6.3
+```
+
+Each must retain **host 101 + client 127 = 228 successful original assertions**,
+zero process exits, `OROM_RURAL_LAN_OK`, no timeout, and clean errors/MTU/leak
+checks through teardown. Preserve raw peer logs, JSON, both runtime identities
+and the exact reviewed fixture diff. A baseline failure alone does not turn the
+candidate gate green; neither the provisional diagnosis nor isolated Fauna
+success substitutes for that final combined acceptance.
