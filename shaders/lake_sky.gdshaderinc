@@ -161,7 +161,20 @@ vec3 lit_sky_prepared(vec3 ray, vec3 texel, bool reflection, vec4 land) {
     return lit_sky_filtered(ray, reflection, land, 0.0);
 }
 
-vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
+// Mobile stores scene colour in a 10-bit UNORM buffer after multiplying by
+// 0.5. Half a stored quantization bin is therefore 1/1023 in scene-linear
+// units. Static, zero-centred pixel noise trades large dark bands for bounded
+// subpixel grain; it never changes exposure, cloud/fog density or sky colour.
+float night_quantization_dither(vec2 pixel) {
+    uvec2 at = uvec2(floor(pixel));
+    uint seed = at.x * uint(1973) + at.y * uint(9277) + uint(26699);
+    seed = (seed ^ (seed >> uint(11))) * uint(1103515245);
+    seed = (seed ^ (seed >> uint(15))) * uint(1664525);
+    seed = seed ^ (seed >> uint(16));
+    return (float(seed & uint(65535)) / 65535.0 - 0.5) * (2.0 / 1023.0);
+}
+
+vec3 lit_sky(vec3 ray, vec3 screen_pixel, bool reflection) {
     vec3 folded_ray = vec3(ray.x, abs(ray.y), ray.z);
     float star_pixel_angle = 0.0;
     // reflection and sky_state are uniform at these call sites. Derivatives
@@ -169,5 +182,13 @@ vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
     if (!reflection && sky_state.x < 0.66) {
         star_pixel_angle = max(length(dFdx(ray)), length(dFdy(ray)));
     }
-    return lit_sky_filtered(ray, reflection, ridge_sample(folded_ray, reflection), star_pixel_angle);
+    vec4 land = ridge_sample(folded_ray, reflection);
+    // The reflection/prepared paths, lower hemisphere and all daylight keep
+    // their exact old result. Only visible night sky receives the small offset.
+    if (!reflection && sky_state.x < 0.18 && ray.y > 0.0) {
+        vec3 color = lit_sky_filtered(ray, reflection, land, star_pixel_angle);
+        float weight = (1.0 - smoothstep(0.0, 0.18, sky_state.x)) * (1.0 - land.a);
+        return color + vec3(night_quantization_dither(screen_pixel.xy) * weight);
+    }
+    return lit_sky_filtered(ray, reflection, land, star_pixel_angle);
 }

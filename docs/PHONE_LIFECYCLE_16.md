@@ -59,3 +59,57 @@ Native: marker `OROM_PHONE_LIFECYCLE_OK`, `build/phone-lifecycle-native.json`. R
 Fixture-и native инчунин Phone/ProductWorld-и ҳанӯз setup-нашударо notification медиҳад, pause-и такрориро месанҷад ва баъд viewport-и воқеии Phone-ро месозад. Ҳолати focus-и пешина бояд аз setup ҳам гузарад. Ин assertion-ҳо ҳанӯз натиҷаи native надоранд.
 
 Пас аз иловаи ду fixture-и боло ҳамон 8/8 static check боз PASS шуд: `build/phone-lifecycle/static-extended.log`, SHA256 `310c2c26f6f099b94bb87df9434af9b66585bd441220b9d95258a77ec02f4b73`. Runtime аз checkpoint-и аввал дигар нашуд; native ва рендер ҳанӯз pending мебошанд.
+
+## Натиҷаи воқеии exact 8ce — 15 декабри 2026
+
+Қайдҳои `pending`-и боло ҳолати checkpoint-ҳои пешинаро нигоҳ медоранд.
+Source-и дақиқи `8ce455bb886110b084519f5175c381d4449a3ed6` акнун ду gate-и
+воқеиро гузаштааст; runtime дар байни онҳо тағйир наёфт.
+
+| Gate | Вақти воқеии UTC | Ҳудуд | Натиҷа |
+|---|---|---|---|
+| Main/native | 15:59:01.993178–15:59:11.873109 | 120 s, fixed 60 | 24/24, exit 0 |
+| Mobile/render | 16:28:04.061281–16:28:57.281424 | 300 s, бе fixed FPS | 32/32, exit 0 |
+
+Ҳар ду log бе engine error, ObjectDB leak ё resource-retirement error анҷом
+ёфт. Муҳаррики расмии Godot 4.6.3, ҳамаи 547 source blob, asset/import cache
+ва backend пеш/пас яксон буданд. Native аз main-и пурра notification ва
+input/дар/нишастани воқеиро месанҷад; Mobile сценаи хурди Phone/Player-и
+воқеиро бо объектҳои ранга истифода мебарад. Ин далели lifecycle-и Android-и
+физикӣ, санҷиши микрофон, сифати тамоми ҷаҳон ё ҳосилнокии дастгоҳ нест.
+
+Фармонҳои CI бо timeout-и берунӣ ва санҷиши қатъии log:
+
+```sh
+godot --headless --audio-driver Dummy --fixed-fps 60 --path . \
+  --script res://qa/phone_lifecycle_test.gd
+godot --audio-driver Dummy --rendering-method mobile --rendering-driver vulkan \
+  --resolution 1280x720 --path . --script res://qa/phone_lifecycle_capture.gd
+```
+
+Native report SHA256:
+`08d25a64177ab428fbc93b1cc99eefc51a2665f2e09a2d5c8a015af3520b7efd`;
+native raw log:
+`a474a7746f5baef1a8427a101d2ce437ae832d6b46bf01824a39bc572b838a84`.
+Render report SHA256:
+`f6c52d7ff0ed15e68c381bf692d0e4d08f8ce86df9f3cae9e89a298d3b4ccea6`;
+render raw log:
+`67c8137e69d0c8e8cf84108382e0c0df0fffe7279648be2c6736432fc8ee2c34`.
+Ин original report-ҳо тағйир дода нашудаанд. Receipt-и ҷудогона натиҷаи
+кушодани тасвирҳо ва `ffprobe`-и файлҳои аслиро нигоҳ медорад.
+
+Ҳар ду JPEG ва PNG-и viewport бевосита дида шуданд: box-и сурх, sphere-и
+кабуд ва фарши сабз аз сценаи 3D воқеан сабт шудаанд. `ffprobe -count_frames`
+ду AVI-ро чунин тасдиқ кард:
+
+| Файл | Андоза | Frame-и воқеӣ | Давомнокӣ | Audio |
+|---|---:|---:|---:|---|
+| `phone-lifecycle-background-stop.avi` | 360×640 MJPEG | 2 | 0.213927 s | вуҷуд надорад |
+| `phone-lifecycle-video-restart.avi` | 360×640 MJPEG | 2 | 0.200000 s | вуҷуд надорад |
+
+Давомнокии fixture-и restart аз interval-и возеҳи 0.1 s меояд; он ченаки
+суръати воқеии camera нест. Пикселҳо аз rendering-и воқеӣ мебошанд. Ҳамаи
+ҳафт роҳи cancel, request-и нав пас аз callback-и кӯҳна, қатъи AVI ҳангоми
+focus loss ва recorder-owned latch бе суст кардани assertion гузаштанд.
+Main clock, LAN microphone, AudioManager ва vehicle audio ҳанӯз scope-ҳои
+алоҳидаанд; ин натиҷа онҳоро ба таври худкор қабул намекунад.

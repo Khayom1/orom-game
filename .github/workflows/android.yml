@@ -341,6 +341,14 @@ jobs:
           for view in far-day-before far-day-after coast-day-before coast-day-after rain-before rain-after fog-before fog-after night-before night-after; do
             python tools/check_capture.py "build/coast-haze-$view.png"
           done
+          # Preserve the two original 600-second night comparison bounds.
+          # These are actual Mobile frames, without fixed-FPS or MovieMaker.
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/night_sky_quality_capture.gd 2>&1 | tee build/night-sky-quality-render.log
+          grep -F OROM_NIGHT_SKY_QUALITY_RENDER_OK build/night-sky-quality-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/night-sky-quality-render.log; then exit 1; fi
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/night_sky_quality_deband_capture.gd 2>&1 | tee build/night-sky-deband-render.log
+          grep -F OROM_NIGHT_SKY_DEBAND_RENDER_OK build/night-sky-deband-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:|ObjectDB instances leaked|resources still in use' build/night-sky-deband-render.log; then exit 1; fi
           render --script res://qa/weather_capture.gd 2>&1 | tee build/sky.log
           grep -F 'OROM_WEATHER_RENDER_OK' build/sky.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/sky.log; then exit 1; fi
@@ -570,6 +578,7 @@ jobs:
             build/phone-lifecycle-*.avi
             build/fauna-quality-audio
             build/fauna-quality-after-all-combined.avi
+            build/night-sky-deband-motion
           if-no-files-found: warn
           retention-days: 7
       - name: Prepared source assets for visual review

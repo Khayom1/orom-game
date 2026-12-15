@@ -77,6 +77,8 @@ REQUIRED_GATES = (
     ("qa/coast_boundary_equivalence_test.gd", "coast-boundary-equivalence.log", "coast-boundary-equivalence.json", "OROM_COAST_BOUNDARY_EQUIVALENCE_OK"),
     ("qa/coast_boundary_profile.gd", "coast-boundary-worker-profile.log", "coast-boundary-worker-profile.json", "OROM_COAST_BOUNDARY_PROFILE_OK"),
     ("qa/coast_haze_capture.gd", "coast-haze-render.log", "coast-haze-render.json", "OROM_COAST_HAZE_RENDER_OK"),
+    ("qa/night_sky_quality_capture.gd", "night-sky-quality-render.log", "night-sky-quality-render.json", "OROM_NIGHT_SKY_QUALITY_RENDER_OK"),
+    ("qa/night_sky_quality_deband_capture.gd", "night-sky-deband-render.log", "night-sky-deband-render.json", "OROM_NIGHT_SKY_DEBAND_RENDER_OK"),
     ("qa/player_startup_test.gd", "player-startup-native.log", "player-startup-native.json", "OROM_PLAYER_STARTUP_OK"),
     ("qa/player_startup_test.gd", "player-startup-render.log", "player-startup-render.json", "OROM_PLAYER_STARTUP_OK"),
     ("qa/npc_obstacles_test.gd", "npc-obstacles.log", "npc-obstacles.json", "OROM_NPC_OBSTACLES_OK"),
@@ -540,6 +542,116 @@ def inspect_render_settling(root, report):
             "scope": "Actual same-variant convergence before each capture; production sky mode and the one-LSB comparison remain unchanged."}
 
 
+def inspect_night_media(root, report, deband):
+    """Recheck actual night PNGs, convergence and raw timing, not art quality."""
+    from PIL import Image
+    import numpy as np
+    prefix = "night-sky-deband" if deband else "night-sky-quality"
+    stages = {"coast-night", "moon-night", "cloud-night", "day", "water-night"}
+    pairs = report.get("image_pairs", [])
+    require(report.get("renderer") == "mobile" and report.get("resolution") == [1280, 720]
+            and len(pairs) == 5 and {row.get("stage") for row in pairs} == stages,
+            "Night comparison lacks its five original Mobile camera scenarios")
+    expected = {f"res://build/{prefix}-{stage}-{side}.png"
+                for stage in stages for side in ("before", "after")}
+    if deband:
+        expected |= {f"res://build/{prefix}-motion/frame-{i:02d}.png" for i in range(24)}
+        expected |= {f"res://build/{prefix}-motion-{phase}.png" for phase in ("start", "return")}
+    require(set(report.get("files", [])) == expected and len(report["files"]) == len(expected),
+            "Night comparison omits or duplicates an original image")
+    media = inspect_report_media(root, report, prefix)
+    require(len(media) == len(expected) and all(row.get("dimensions") == [1280, 720] for row in media.values()),
+            "Night comparison media is incomplete or has different dimensions")
+    observed = 0
+    for pair in pairs:
+        images = []
+        for side in ("before", "after"):
+            row = pair[side]; settled = row.get("settling", {}); frames = settled.get("observations", [])
+            require(row.get("path") == f"res://build/{prefix}-{pair['stage']}-{side}.png"
+                    and settled.get("ready") is True and settled.get("minimum_draws") == 24
+                    and settled.get("required_stable") == 12 and settled.get("maximum_draws") == 60
+                    and settled.get("maximum_wall_ms") == 90000 and 24 <= len(frames) <= 60
+                    and settled.get("actual_draws") == len(frames), "Night lighting convergence bounds changed")
+            previous = None; streak = 0; last_time = -1
+            for index, frame in enumerate(frames, 1):
+                sha = frame.get("pixel_sha256"); tick = frame.get("wall_ms")
+                require(frame.get("draw") == index and isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha)
+                        and finite_positive(tick) and last_time <= tick <= 90000,
+                        "Night lighting observations are missing, reordered or out of bounds")
+                identical = previous is not None and sha == previous
+                streak = streak + 1 if identical else 0
+                require(frame.get("unchanged") is identical and frame.get("stable_streak") == streak,
+                        "Night convergence is contradicted by actual recorded pixel hashes")
+                previous = sha; last_time = tick
+            require(streak >= 12 and settled.get("stable_consecutive") == streak
+                    and last_time <= settled.get("elapsed_wall_ms", -1) <= 90000,
+                    "Night image was captured before its original stability requirement")
+            with Image.open(one(root, Path(row["path"]).name)) as image:
+                require(image.mode in ("RGB", "RGBA") and list(image.size) == row.get("image_size")
+                        and hashlib.sha256(image.tobytes()).hexdigest() == previous,
+                        "Saved night PNG differs from its converged native pixel bytes")
+                images.append(np.asarray(image).astype(np.int16))
+            observed += len(frames)
+        require(images[0].shape == images[1].shape, "Night A/B formats differ")
+        delta = images[1] - images[0]; maximum = int(np.abs(delta).max())
+        difference = pair.get("difference", {})
+        require(difference.get("valid") is True and difference.get("maximum_channel_delta") == maximum
+                and difference.get("changed_channels") == int(np.count_nonzero(delta)),
+                "Night A/B reported differences disagree with the original PNGs")
+        if pair["stage"] == "day":
+            require(maximum <= 1, "Night change modifies original daylight beyond one LSB")
+        if pair["stage"] in ("coast-night", "moon-night"):
+            require(maximum > 0, "Night candidate has no actual visible star/dither change")
+        if deband:
+            means = delta[..., :3].mean(axis=(0, 1)); luma = float(means @ np.array([.2126, .7152, .0722]))
+            require(maximum <= 9 and float(np.abs(means).max()) <= 1 and abs(luma) <= 1,
+                    "Night dither exceeds its original grain/brightness bounds")
+            require(np.allclose(difference.get("mean_signed_rgb", []), means, rtol=0, atol=1e-6),
+                    "Night dither reported mean differs from actual PNG pixels")
+        for key in ("draw_calls", "primitives", "texture_bytes", "buffer_bytes"):
+            require(pair["before"].get(key) == pair["after"].get(key), "Night A/B changes geometry/resources")
+        if pair["stage"] == "water-night":
+            water = pair.get("water", {})
+            require(water.get("unobstructed_lake_samples", 0) > 100
+                    and 0 <= water.get("maximum_channel_delta", -1) <= 1.01,
+                    "Night comparison lost its source-bound actual unobstructed water-ray witness")
+    if deband:
+        motion = report.get("motion_frames", [])
+        require(len(motion) == 24, "Night camera sweep is incomplete")
+        elapsed = 0; origin = motion[0].get("camera_origin")
+        for index, frame in enumerate(motion):
+            interval = frame.get("draw_interval_us")
+            require(frame.get("frame") == index and finite_positive(interval)
+                    and frame.get("elapsed_us") == elapsed + interval
+                    and frame.get("path") == f"res://build/{prefix}-motion/frame-{index:02d}.png"
+                    and frame.get("camera_origin") == origin
+                    and abs(frame.get("yaw_radians", math.inf)) <= math.radians(1.25001),
+                    "Night sweep loses actual order/cadence or fixed-origin bounded motion")
+            elapsed += interval
+        require(motion[5]["yaw_radians"] > 0 and motion[17]["yaw_radians"] < 0,
+                "Night sweep does not preserve both directions")
+        with Image.open(one(root, prefix + "-motion-start.png")) as first, Image.open(one(root, prefix + "-motion-return.png")) as last:
+            require(first.mode == last.mode and first.tobytes() == last.tobytes(),
+                    "Actual returned night camera flickers with time")
+        timings = report.get("measurements", [])
+        require(len(timings) == 2 and [row.get("phase") for row in timings] == ["before", "after"],
+                "Night comparison lacks its two original short rendering samples")
+        for row in timings:
+            values = row.get("raw_frame_intervals_ms", [])
+            require(row.get("sample_frames") == len(values) == 60 and all(finite_positive(v) for v in values)
+                    and row.get("inspection") is True and row.get("simulation_frozen") is True
+                    and row.get("effective_frame_cap") == 30 and row.get("optical") == timings[0].get("optical"),
+                    "Night timing sample changes its original frame count, camera or isolated-render scope")
+            ordered = sorted(values)
+            require(all(row.get(key) == ordered[index] for key, index in (
+                ("frame_p50_ms", 30), ("frame_p95_ms", 57), ("frame_p99_ms", 59)))
+                    and finite_positive(row.get("elapsed_seconds"))
+                    and math.isclose(row.get("mean_fps", 0), 60 / row["elapsed_seconds"], rel_tol=1e-10),
+                    "Night timing summaries disagree with original raw observations")
+    return {"media": media, "observed_convergence_draws": observed,
+            "scope": "Original image/hash/convergence/measurement integrity; frozen render observations are not artistic, auditory, shipping CPU or physical-device acceptance."}
+
+
 def inspect_performance_settings(repo, commit, root, report):
     require(report.get("passed") is True and report.get("native_processes") == 3
             and report.get("engine_sha256") == PROFILE_ENGINE_SHA256 and report.get("engine_unchanged") is True
@@ -777,6 +889,11 @@ def inspect_fauna_render(repo, commit, evidence, path, report, mode):
     require(set(report.get("source_hashes", {})) == expected,
             "Fauna render omits actual runtime, asset or observer sources")
     sources = verify_source_hashes(repo, commit, report["source_hashes"], "Fauna " + mode)
+    expected_launcher = {"tools/fauna_quality_render.py", "tools/local_render.py", script, "project.godot"}
+    if mode == "capture" and "qa/fauna_quality_json.gd" in tree:
+        expected_launcher.add("qa/fauna_quality_json.gd")
+    require(set(launch.get("source_hashes", {})) == expected_launcher,
+            "Fauna launcher omits its executable observer, writer or controller sources")
     launch_sources = verify_source_hashes(repo, commit, launch.get("source_hashes"), "Fauna launcher")
     dependency = source_module(repo, commit, "tools/local_render.py")
     previous = sys.modules.get("local_render")
@@ -803,6 +920,15 @@ def inspect_fauna_render(repo, commit, evidence, path, report, mode):
     checked = verifier.evaluate_result(mode, False, report.get("movie_path", ""), probe,
         path, digest(launch_path), log_path.read_text(), 0, True, True)
     require(checked["passed"], "Independent actual-media Fauna completion verification failed")
+    original_report = result.get("final_report", {})
+    require(original_report.get("valid") is True
+            and all(original_report.get(key) == checked["final_report"].get(key) for key in ("sha256", "bytes")),
+            "Fauna report bytes differ from the original completed launch receipt")
+    if mode == "capture":
+        original_progress = result.get("complete_progress", {})
+        require(original_progress.get("valid") is True
+                and all(original_progress.get(key) == checked["complete_progress"].get(key) for key in ("sha256", "bytes")),
+                "Fauna progress bytes differ from the original completed launch receipt")
     output = {"sources": sources, "launch_sources": launch_sources,
               "completion": checked, "scope": report.get("scope")}
     if movie is not None:
@@ -872,6 +998,16 @@ def inspect_required_gates(repo, commit, native, product, soak=None):
                 require(report.get("source_unchanged") is True, f"Native coast gate lacks unchanged-source proof: {name}")
             if name == "coast-boundary-worker-profile.json":
                 result["worker_profile"] = inspect_boundary_worker_profile(report)
+        elif name in ("night-sky-quality-render.json", "night-sky-deband-render.json"):
+            require(report.get("source_unchanged") is True, "Night comparison source changed")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
+            require(set(report.get("asset_hashes", {})) == {"assets/visual/lighting.hdr"},
+                    "Night comparison omitted its original prepared illumination")
+            result["asset_proof"] = verify_source_hashes(repo, commit, report["asset_hashes"], name, allow_prepared_assets=True)
+            deband = name == "night-sky-deband-render.json"
+            require(report.get("reference_commit") == ("97e6a8d45e1b158a74c1a3f31739caa68dc847d5" if deband
+                    else "1cefb799ad4b6519b02ead0aded31d546c5cdf31"), "Night baseline identity changed")
+            result["night_media"] = inspect_night_media(evidence, report, deband)
         elif name in ("player-startup-native.json", "player-startup-render.json"):
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
