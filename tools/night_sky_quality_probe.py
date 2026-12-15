@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Read-only source/texture/math evidence for the night-star candidate.
+
+This does not run Godot, synthesize a game screenshot, or approve appearance.
+Optional PNG statistics always describe the original supplied image bytes.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import deque
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE_COMMIT = '1cefb799ad4b6519b02ead0aded31d546c5cdf31'
+BASELINE_SHADER_SHA256 = '1fa4396bbf7d20f185cdc663c5e8a7f09539c767d4abac2aadf3e39cff7c91c3'
+FIELD_SHA256 = '511e6d5e5e104d9ca6cf0fb712795b336d3cbee31c4b5359b23af4d04399bd89'
+UNCHANGED = {
+    'shaders/panorama.gdshader': 'bb735066795321723305d71d3cb85eb342e47c0abbc77a316613858566d074ac',
+    'shaders/water.gdshader': '920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b',
+    'tools/cloud_field.py': '0cab9a9fb094a4411ee9cadceb57d623ee87624a7eaec2084e5a2b16e6b835c5',
+    'assets/surfaces/cloud_field.png': FIELD_SHA256,
+}
+OLD_STAR = '''        vec2 sphere = panorama_uv(ray) * vec2(2.0, 1.0);
+        float dots = textureLod(field, sphere * 1.6, 0.0).b;
+        color += vec3(0.65, 0.79, 1.0) * smoothstep(0.898, 0.999, dots)
+'''
+NEW_STAR = '''        color += night_star_light(ray, star_pixel_angle)
+'''
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def body(source, name):
+    match = re.search(r'\b(?:float|vec[234]|void)\s+' + re.escape(name) + r'\s*\([^)]*\)\s*\{', source)
+    if not match:
+        raise ValueError('Missing shader function ' + name)
+    start = match.end()
+    depth = 1
+    for index in range(start, len(source)):
+        depth += (source[index] == '{') - (source[index] == '}')
+        if depth == 0:
+            return source[start:index]
+    raise ValueError('Unterminated shader function ' + name)
+
+
+def source_checks(root=ROOT):
+    old_path = root / 'qa/night_sky_quality_before.gdshaderinc'
+    new_path = root / 'shaders/lake_sky.gdshaderinc'
+    old, new = old_path.read_text(), new_path.read_text()
+    checks = []
+    def check(name, result):
+        checks.append({'test': name, 'passed': bool(result)})
+    check('before include is exact source16', digest(old_path) == BASELINE_SHADER_SHA256)
+    for name, expected in UNCHANGED.items():
+        check('unchanged ' + name, digest(root / name) == expected)
+    for name in ('panorama_uv', 'landscape_light', 'lake_horizon', 'ridge_uv', 'ridge_reflection_lod', 'ridge_sample_lod', 'ridge_sample'):
+        check('unchanged shared helper ' + name, body(old, name) == body(new, name))
+    old_body, new_body = body(old, 'lit_sky_prepared'), body(new, 'lit_sky_filtered')
+    check('moon/cloud/terrain/fog/day calculations unchanged', old_body.count(OLD_STAR) == 1
+          and new_body.count(NEW_STAR) == 1
+          and old_body.replace(OLD_STAR, '') == new_body.replace(NEW_STAR, ''))
+    for name in ('night_star_light', 'lit_sky_filtered', 'lit_sky_prepared'):
+        value = re.sub(r'//[^\n]*', '', body(new, name))
+        check(name + ' remains derivative-free and explicit-LOD',
+              re.search(r'\b(?:dFdx|dFdy|fwidth|texture)\s*\(', value) is None)
+    check('prepared and ordinary signatures preserved',
+          'vec3 lit_sky_prepared(vec3 ray, vec3 texel, bool reflection, vec4 land)' in new
+          and 'vec3 lit_sky(vec3 ray, vec3 texel, bool reflection)' in new)
+    ordinary = body(new, 'lit_sky')
+    check('pixel footprint is in the uniform nonreflection night branch',
+          'if (!reflection && sky_state.x < 0.66)' in ordinary
+          and ordinary.count('dFdx(ray)') == 1 and ordinary.count('dFdy(ray)') == 1
+          and ordinary.index('dFdx(ray)') < ordinary.index('return lit_sky_filtered'))
+    star = body(new, 'night_star_light')
+    check('one original grain lookup, no time or texture replacement',
+          star.count('textureLod(') == 1 and 'TIME' not in star
+          and 'textureLod(field, seed_uv, 0.0).b' in star)
+    return checks
+
+
+def mixed_values(x, y, face):
+    seed = (x * 1973 + y * 9277 + (face + 1) * 26699) & 0xffffffff
+    seed = ((seed ^ (seed >> 11)) * 1103515245) & 0xffffffff
+    seed = ((seed ^ (seed >> 15)) * 1664525) & 0xffffffff
+    seed ^= seed >> 16
+    return tuple(((seed >> shift) & 1023) / 1023.0 for shift in (0, 10, 20))
+
+
+def star_direction(x, y, face, random):
+    a = ((x + .22 + .56 * random[0]) / 128.0) * 2.0 - 1.0
+    b = ((y + .22 + .56 * random[1]) / 128.0) * 2.0 - 1.0
+    vector = ((1.0 if face == 0 else -1.0), b, a) if face < 2 else (
+        (a, (1.0 if face == 2 else -1.0), b) if face < 4 else (a, b, (1.0 if face == 4 else -1.0)))
+    length = math.sqrt(sum(value * value for value in vector))
+    return tuple(value / length for value in vector)
+
+
+def analytic_profile(radius, footprint, distance):
+    if radius <= 0 or footprint < 0 or distance < 0 or not all(math.isfinite(v) for v in (radius, footprint, distance)):
+        raise ValueError('Finite nonnegative angular inputs required')
+    variance = radius * radius + max(footprint * footprint, 1e-10) * .22
+    return math.exp(-1.8 * distance * distance / variance) * radius * radius / variance
+
+
+def field_evidence(root=ROOT):
+    path = root / 'assets/surfaces/cloud_field.png'
+    with Image.open(path) as image:
+        blue = image.convert('RGB').getchannel('B')
+        width, height = blue.size
+        pixels = blue.load()
+        histogram = blue.histogram()
+        selected = []
+        for face in range(6):
+            for y in range(128):
+                for x in range(128):
+                    if pixels[(x + face * 67) % width, (y + face * 137) % height] / 255.0 < .975:
+                        continue
+                    random = mixed_values(x, y, face)
+                    direction = star_direction(x, y, face, random)
+                    selected.append({'cell': [x, y, face], 'direction': direction,
+                                     'radius_radians': .00032 * (1.0 - random[2]) + .00070 * random[2],
+                                     'magnitude_linear': .08 + .48 * random[2] ** 4})
+    upper = [row for row in selected if row['direction'][1] > 0]
+    magnitudes = sorted(row['magnitude_linear'] for row in upper)
+    return {'texture_sha256': digest(path), 'dimensions': [width, height],
+            'blue_histogram': histogram, 'old_above_0_898_texels': sum(histogram[math.floor(.898 * 255.0) + 1:]),
+            'new_seed_candidates_whole_sphere': len(selected), 'new_seed_candidates_upper_hemisphere': len(upper),
+            'magnitude_median_linear': magnitudes[len(magnitudes) // 2],
+            'magnitude_max_linear': max(magnitudes), 'selected': selected,
+            'scope': 'Static original-texture seed/analytic data; not a rendered star count or visibility proof.'}
+
+
+def image_evidence(path):
+    path = Path(path)
+    with Image.open(path) as source:
+        image = source.convert('RGB')
+        width, height = image.size
+        limit = int(height * .53)
+        pixels = image.load()
+        points = {(x, y) for y in range(limit) for x in range(width)
+                  if pixels[x, y][0] >= 110 and pixels[x, y][1] >= 130 and pixels[x, y][2] >= 155}
+    original_count = len(points)
+    components = []
+    while points:
+        start = points.pop(); queue = deque([start]); component = [start]
+        while queue:
+            x, y = queue.popleft()
+            for dx, dy in ((-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)):
+                at = (x + dx, y + dy)
+                if at in points:
+                    points.remove(at); queue.append(at); component.append(at)
+        xs, ys = zip(*component)
+        components.append({'pixels': len(component), 'width': max(xs)-min(xs)+1, 'height': max(ys)-min(ys)+1})
+    return {'path': str(path), 'sha256': digest(path), 'dimensions': [width, height],
+            'region': {'y_min': 0, 'y_max_exclusive': limit}, 'rgb_thresholds': [110, 130, 155],
+            'bright_pixels': original_count, 'bright_components': len(components),
+            'components_area_at_least_4': sum(row['pixels'] >= 4 for row in components),
+            'components_span_at_least_4': sum(max(row['width'], row['height']) >= 4 for row in components),
+            'maximum_component_pixels': max((row['pixels'] for row in components), default=0),
+            'scope': 'Descriptive threshold components of the supplied original image; clouds/moon may contribute. No automatic artistic approval.'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--before', type=Path)
+    parser.add_argument('--after', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    checks = source_checks()
+    field = field_evidence()
+    field.pop('selected')
+    report = {'passed': all(row['passed'] for row in checks), 'baseline_commit': BASELINE_COMMIT,
+              'checks': checks, 'field': field, 'images': {}, 'native_render_performed': False,
+              'scope': 'Static source/texture/math review only. Actual Mobile before/after remains required.'}
+    for key in ('before', 'after'):
+        if getattr(args, key) is not None:
+            report['images'][key] = image_evidence(getattr(args, key))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
+    print('OROM_NIGHT_SKY_QUALITY_STATIC_OK' if report['passed'] else 'OROM_NIGHT_SKY_QUALITY_STATIC_FAILED')
+    return 0 if report['passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -139,6 +139,7 @@ jobs:
           python tools/configure_imports.py
           godot --headless --path . --editor --import 2>&1 | tee build/reimport.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/import.log build/reimport.log; then exit 1; fi
+          python tools/check_texture_cache.py --report build/texture-cache.json
       - name: Bake deterministic settlement meshes before travel
         shell: bash
         run: |
@@ -755,6 +756,7 @@ jobs:
           python tools/configure_imports.py
           godot --headless --path . --editor --import 2>&1 | tee build/soak-reimport.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/soak-import.log build/soak-reimport.log; then exit 1; fi
+          python tools/check_texture_cache.py --report build/soak-texture-cache.json
           godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/soak-settlement-bake.log
           grep -F OROM_SETTLEMENT_BAKE_OK build/soak-settlement-bake.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/soak-settlement-bake.log; then exit 1; fi
@@ -776,6 +778,7 @@ jobs:
             build/session-soak.log
             build/soak-import.log
             build/soak-reimport.log
+            build/soak-texture-cache.json
             build/soak-settlement-bake.log
           if-no-files-found: error
           retention-days: 7

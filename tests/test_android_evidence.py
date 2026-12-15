@@ -125,12 +125,22 @@ class AndroidArchiveTests(unittest.TestCase):
     def with_notices(self, path, replacement=None):
         source_root = Path(__file__).resolve().parents[1]
         with ZipFile(path, "a") as archive:
+            # Header-only fixture, never described as a rendered native texture.
+            archive.writestr("assets/.godot/imported/test.ctex", b"GST2" + bytes(64))
             for resource in NOTICE_REQUIREMENTS:
                 content = (source_root / resource).read_bytes()
                 if replacement and resource == replacement[0]:
                     content = replacement[1]
                 archive.writestr("assets/" + resource, content)
         return path
+
+    def test_packaged_texture_rejects_observed_zero_header_with_plausible_length(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.archive(folder)
+            with ZipFile(path, "a") as archive:
+                archive.writestr("assets/.godot/imported/head.ctex", bytes(699116))
+            with self.assertRaisesRegex(ValueError, "Corrupt packaged Godot4 texture"):
+                inspect_apk(path)
 
     def test_delivery_notice_gate_rejects_missing_shipped_notices(self):
         with tempfile.TemporaryDirectory() as folder:

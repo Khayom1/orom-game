@@ -501,7 +501,22 @@ func _phone_finger_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -
 	# A lower point on the same real side frame preserves contact and relaxes
 	# that joint without changing the wrist, mesh or other four finger targets.
 	var thumb_y:float=-.018 if model_index==0 else .010
-	_place_digit(rig,bones,"R",0,handset*Vector3(.044,thumb_y,-.012),_phone_basis.x-_phone_basis.z*.45,-_phone_basis.y,weight)
+	_place_digit(rig,bones,"R",0,handset*Vector3(.044,thumb_y,-.012),_phone_thumb_pole(rig,bones),-_phone_basis.y,weight)
+
+func _phone_thumb_pole(rig: Skeleton3D, bones: Dictionary) -> Vector3:
+	var fallback:Vector3=_phone_basis.x-_phone_basis.z*.45
+	if model_index!=0:return fallback
+	# The original fixed outward pole turned the player's thumb root 115 degrees
+	# from rest and collapsed the skin shared with the palm. Choose the nearest
+	# bend plane of the already evaluated thumb instead. The analytic solve keeps
+	# the same tip contact, bone lengths and distal direction; no mesh is replaced.
+	if not bones.has("phone_thumb_pole"):
+		bones["phone_thumb_pole"]=Vector2i(rig.find_bone("Bip01 R Finger0"),rig.find_bone("Bip01 R Finger01"))
+	var ids:Vector2i=bones["phone_thumb_pole"]
+	if ids.x<0 or ids.y<0:return fallback
+	var first:Vector3=rig.get_bone_global_pose(ids.y).origin-rig.get_bone_global_pose(ids.x).origin
+	if first.length_squared()<.000001:return fallback
+	return (rig.global_basis*first).normalized()
 
 func _place_digit(rig: Skeleton3D, bones: Dictionary, side: String, digit: int,
 		target_world: Vector3, pole_world: Vector3, tip_direction: Vector3, weight: float) -> void:

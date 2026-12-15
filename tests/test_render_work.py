@@ -37,15 +37,27 @@ class RenderWorkTests(unittest.TestCase):
             self.assertEqual(row["sha256"], expected[row["original"]])
             self.assertEqual(hashlib.sha256((ROOT / row["fixture"]).read_bytes()).hexdigest(), row["sha256"])
 
-    def test_entire_weather_lighting_math_is_retained(self):
+    def test_weather_lighting_math_is_retained_around_explicit_star_revision(self):
         previous = (ROOT / "qa/fixtures/lake_sky_5ca9795.gdshaderinc").read_text()
         current = (ROOT / "shaders/lake_sky.gdshaderinc").read_text()
         old_body = body(previous, "lit_sky").replace("    vec4 land = ridge_sample(ray, reflection);\n", "")
-        self.assertEqual(old_body, body(current, "lit_sky_prepared"))
+        # Stars intentionally changed after the original water optimization.
+        # Permit only these exact star-source lines to differ; every remaining
+        # day/cloud/moon/fog/land/reflection operation must still match bytewise.
+        old_star = ("        vec2 sphere = panorama_uv(ray) * vec2(2.0, 1.0);\n"
+                    "        float dots = textureLod(field, sphere * 1.6, 0.0).b;\n"
+                    "        color += vec3(0.65, 0.79, 1.0) * smoothstep(0.898, 0.999, dots)\n")
+        new_star = "        color += night_star_light(ray, star_pixel_angle)\n"
+        revised = body(current, "lit_sky_filtered")
+        self.assertEqual(old_body.count(old_star), 1)
+        self.assertEqual(revised.count(new_star), 1)
+        self.assertEqual(old_body.replace(old_star, ""), revised.replace(new_star, ""))
+        self.assertEqual(body(current, "lit_sky_prepared").strip(),
+                         "return lit_sky_filtered(ray, reflection, land, 0.0);")
 
     def test_branched_lighting_and_sampling_contain_no_derivatives(self):
         source = (ROOT / "shaders/lake_sky.gdshaderinc").read_text()
-        for name in ("lit_sky_prepared", "ridge_sample_lod"):
+        for name in ("lit_sky_prepared", "lit_sky_filtered", "night_star_light", "ridge_sample_lod"):
             self.assertIsNone(re.search(r"\b(?:dFdx|dFdy|fwidth|texture|textureProj|textureQueryLod)\s*\(", body(source, name)))
         code = body(source, "ridge_reflection_lod")
         self.assertIn("dFdx(uv)", code)

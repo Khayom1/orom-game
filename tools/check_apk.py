@@ -145,6 +145,19 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
             raise ValueError("No game assets packaged")
         if any(name.lower().endswith((".html", ".htm")) for name in assets):
             raise ValueError("Unexpected web document in native game")
+        # An observed import exited successfully but produced all-zero CTEX
+        # headers. Catch that concrete corruption in the delivered archive too;
+        # this supplements the retained actual native-render evidence.
+        imported_textures = []
+        for name in names:
+            if not (name.startswith("assets/.godot/imported/") and name.endswith(".ctex")):
+                continue
+            info = apk.getinfo(name)
+            with apk.open(name) as stream:
+                header = stream.read(32)
+            if info.file_size < 64 or len(header) < 32 or header[:4] != b"GST2":
+                raise ValueError(f"Corrupt packaged Godot4 texture header: {name}")
+            imported_textures.append({"member": name, "bytes": info.file_size})
         try:
             command_line = parse_command_line(apk.read("assets/_cl_"))
         except KeyError as error:
@@ -158,6 +171,8 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
         elif "--android-test" in command_line:
             raise ValueError("Delivered APK must not embed Android QA diagnostics arguments")
         notices = inspect_notices(apk) if require_notices else []
+        if require_notices and not imported_textures:
+            raise ValueError("No actual Godot4 imported textures in delivered game")
         build_info = None
         if source_commit is not None:
             if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
@@ -177,6 +192,7 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "native_libraries": libraries,
         "asset_count": len(assets),
+        "imported_texture_header_count": len(imported_textures),
         "purpose": "device_test" if expected_abi == "arm64-v8a" else "emulator_validation_only",
         "signature_check": "performed separately by apksigner",
         "device_performance_verified": False,
