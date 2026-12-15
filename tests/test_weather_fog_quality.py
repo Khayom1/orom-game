@@ -1,0 +1,228 @@
+"""Negative acceptance fixtures, not native/render evidence."""
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import math
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location('weather_fog_evidence', ROOT / 'tools/test_weather_fog_quality.py')
+FOG = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(FOG)
+
+
+class WeatherFogEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.output = self.root / 'build/weather-fog/synthetic'
+        self.output.mkdir(parents=True)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def sources(self):
+        for original in FOG.REFERENCES:
+            path = self.root / original
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / original, path)
+        shutil.copytree(ROOT / FOG.FIXTURES, self.root / FOG.FIXTURES)
+
+    def png(self, row, colors):
+        image = Image.new('RGB', (512, 256), (0, 0, 0))
+        for index, color in enumerate(colors):
+            encoded = tuple(round(FOG.linear_to_srgb(c) * 255) for c in color)
+            x, y = row['samples'][index]['pixel']
+            for dy in range(-1, 2):
+                for dx in range(-1, 2):
+                    image.putpixel((x + dx, y + dy), encoded)
+            row['samples'][index]['pixels_srgb'] = [[c / 255 for c in encoded] for _ in range(9)]
+        path = self.output / (row['id'] + '.png')
+        image.save(path)
+        row['file'] = 'res://' + path.relative_to(self.root).as_posix()
+        row['sha256'] = FOG.sha(path)
+        return row
+
+    def row(self, key, kind, candidate, fog, rain, distance=1, fog_enabled=True):
+        return {
+            'id': key, 'kind': kind, 'candidate': candidate,
+            'climate': {'fog': fog, 'rain': rain},
+            'settled': True, 'image_size': [512, 256], 'tonemap': 0,
+            'exposure': 1, 'background_sky_resource': False,
+            'fog_aerial_perspective': 0, 'fog_sun_scatter': 0, 'fog_height_density': 0,
+            'fog_enabled': fog_enabled, 'fog_density': .0018 + .37 * .071,
+            'fog_color_srgb': [.77, .82, .87], 'fog_energy': .54,
+            'samples': [
+                {'plate': i, 'pixel': [180 + i * 150, 128],
+                 'actual_distance_m': distance, 'pixel_distances_m': [distance] * 9,
+                 'declared_linear_albedo': [.04, .08, .12] if i == 0 else [.40, .50, .65]}
+                for i in range(2)],
+        }
+
+    def calibration(self):
+        rows = []
+        fog_color = [FOG.srgb_to_linear(c) * .54 for c in [.77, .82, .87]]
+        colors = [[.04, .08, .12], [.40, .50, .65]]
+        for distance in (25, 100, 300):
+            for mode in ('clear', 'fog'):
+                row = self.row(f'geometry-{distance}-{mode}', 'geometry', True, .37, 0, distance, mode == 'fog')
+                t = math.exp(-distance * row['fog_density']) if mode == 'fog' else 1
+                actual = [[c * t + f * (1 - t) for c, f in zip(color, fog_color)] for color in colors]
+                rows.append(self.png(row, actual))
+        helper_base = [[.035, .065, .09], [.22, .29, .35]]
+        for key, (candidate, fog, rain) in FOG.HELPER_CASES.items():
+            row = self.row(key, 'shared-helper', candidate, fog, rain)
+            t = math.exp(-(fog * .071 + rain * .012) * 1200)
+            actual = [[c * t + f * (1 - t) for c, f in zip(color, fog_color)] for color in helper_base]
+            rows.append(self.png(row, actual))
+        return {'complete': True, 'rows': rows}
+
+    def test_current_source_budget_matches_exact_reference(self):
+        self.assertEqual(len(FOG.source_checks()), 8)
+
+    def test_changed_reference_is_rejected(self):
+        self.sources()
+        path = self.root / FOG.FIXTURES / 'water.gdshader'
+        path.write_text(path.read_text() + '\n')
+        with self.assertRaisesRegex(ValueError, 'Changed immutable'):
+            FOG.source_checks(self.root)
+
+    def test_geometry_fog_density_change_is_rejected(self):
+        self.sources()
+        path = self.root / 'game/atmosphere.gd'
+        path.write_text(path.read_text().replace('env.fog_density = (0.00072', 'env.fog_density = (0.00036'))
+        with self.assertRaisesRegex(ValueError, 'outside the approved'):
+            FOG.source_checks(self.root)
+
+    def test_new_shared_texture_or_star_change_is_rejected(self):
+        self.sources()
+        path = self.root / 'shaders/lake_sky.gdshaderinc'
+        path.write_text(path.read_text().replace('NIGHT_STAR_GRID = 128.0', 'NIGHT_STAR_GRID = 64.0'))
+        with self.assertRaisesRegex(ValueError, 'Stars, dither'):
+            FOG.source_checks(self.root)
+
+    def test_changed_real_water_caller_is_rejected(self):
+        self.sources()
+        path = self.root / 'shaders/water.gdshader'
+        path.write_text(path.read_text().replace('mist * 0.061', 'mist * 0.0305'))
+        with self.assertRaisesRegex(ValueError, 'caller changed'):
+            FOG.source_checks(self.root)
+
+    def test_synthetic_known_distance_and_shared_path_fixture(self):
+        result = FOG.verify_calibration(self.calibration(), self.root, self.output)
+        self.assertTrue(result['passed'])
+        self.assertEqual(len(result['checks']), 15)
+
+    def test_wrong_physical_distance_is_rejected(self):
+        report = self.calibration()
+        report['rows'][0]['samples'][0]['actual_distance_m'] = 12.5
+        with self.assertRaisesRegex(ValueError, 'physical distance'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_gamma_error_with_valid_png_and_summary_is_rejected(self):
+        report = self.calibration()
+        row = next(row for row in report['rows'] if row['id'] == 'helper-mist-37')
+        self.png(row, [[.77 * .54, .82 * .54, .87 * .54]] * 2)
+        with self.assertRaisesRegex(ValueError, 'independent shared-horizon'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_missing_calibration_stage_is_rejected(self):
+        report = self.calibration()
+        report['rows'].pop()
+        with self.assertRaisesRegex(ValueError, 'Missing/duplicate'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_duplicate_calibration_stage_is_rejected(self):
+        report = self.calibration()
+        report['rows'].append(copy.deepcopy(report['rows'][0]))
+        with self.assertRaisesRegex(ValueError, 'Missing/duplicate'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_snapshot_pixel_lie_is_rejected(self):
+        report = self.calibration()
+        report['rows'][0]['samples'][0]['pixels_srgb'][0][0] += .1
+        with self.assertRaisesRegex(ValueError, 'disagree with original'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_png_byte_change_is_rejected(self):
+        report = self.calibration()
+        path = self.root / report['rows'][0]['file'][6:]
+        path.write_bytes(path.read_bytes() + b'changed')
+        with self.assertRaisesRegex(ValueError, 'Missing/changed'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_nonuniform_obstructed_plate_is_rejected(self):
+        report = self.calibration()
+        row = report['rows'][0]
+        path = self.root / row['file'][6:]
+        with Image.open(path) as source:
+            image = source.copy()
+        x, y = row['samples'][0]['pixel']
+        image.putpixel((x - 1, y - 1), (5, 6, 7))
+        image.save(path)
+        row['sha256'] = FOG.sha(path)
+        row['samples'][0]['pixels_srgb'][0] = [5 / 255, 6 / 255, 7 / 255]
+        with self.assertRaisesRegex(ValueError, 'independent physical extinction'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_clear_return_drift_is_rejected_even_within_optical_quantization(self):
+        report = self.calibration()
+        row = next(row for row in report['rows'] if row['id'] == 'helper-clear-return')
+        path = self.root / row['file'][6:]
+        with Image.open(path) as source:
+            image = source.copy()
+        x, y = row['samples'][0]['pixel']
+        old = image.getpixel((x, y))
+        changed = (old[0] + 1, old[1], old[2])
+        for dy in range(-1, 2):
+            for dx in range(-1, 2):
+                image.putpixel((x + dx, y + dy), changed)
+        image.save(path)
+        row['sha256'] = FOG.sha(path)
+        row['samples'][0]['pixels_srgb'] = [[c / 255 for c in changed] for _ in range(9)]
+        with self.assertRaisesRegex(ValueError, 'reference/candidate/returned'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_non_linear_calibration_output_is_rejected(self):
+        report = self.calibration()
+        report['rows'][0]['tonemap'] = 2
+        with self.assertRaisesRegex(ValueError, 'linear-output'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_extra_scattering_is_rejected(self):
+        report = self.calibration()
+        report['rows'][0]['fog_aerial_perspective'] = .1
+        with self.assertRaisesRegex(ValueError, 'Unmodelled'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_unsettled_readback_is_rejected(self):
+        report = self.calibration()
+        report['rows'][0]['settled'] = False
+        with self.assertRaisesRegex(ValueError, 'Incomplete calibration'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_image_cannot_escape_its_attempt(self):
+        report = self.calibration()
+        row = report['rows'][0]
+        other = self.root / 'elsewhere.png'
+        shutil.copyfile(self.root / row['file'][6:], other)
+        row['file'] = 'res://elsewhere.png'
+        with self.assertRaisesRegex(ValueError, 'escaped'):
+            FOG.verify_calibration(report, self.root, self.output)
+
+    def test_runtime_errors_and_native_resource_leaks_are_rejected(self):
+        for text in ('ERROR: shader compilation failed', 'SCRIPT ERROR: Invalid call',
+                     'WARNING: ObjectDB instances leaked at exit.',
+                     'ERROR: 2 resources still in use at exit.', 'SIGABRT'):
+            self.assertIsNotNone(FOG.ERRORS.search(text))
+
+
+if __name__ == '__main__':
+    unittest.main()

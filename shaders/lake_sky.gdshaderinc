@@ -5,6 +5,9 @@ uniform vec3 dir_to_sun = vec3(0.65, 0.47, -0.6);
 uniform vec4 sky_state = vec4(1.0, 0.0, 0.2, 0.0); // day, twilight, cloud cover, approaching front
 uniform vec2 drift = vec2(0.0);
 uniform float mist = 0.0;
+// Already linear: RGB matches Environment fog scattering; A is weather-only
+// exponential opacity at the authored horizon. Zero preserves every clear ray.
+uniform vec4 weather_haze = vec4(0.0);
 
 vec2 panorama_uv(vec3 d) {
     return vec2(fract(atan(d.x, -d.z) / TAU + 0.5), acos(clamp(d.y, -1.0, 1.0)) / PI);
@@ -152,7 +155,7 @@ vec3 lit_sky_filtered(vec3 ray, bool reflection, vec4 land, float star_pixel_ang
     stone = mix(stone, stone * vec3(1.23, 0.83, 0.66), dusk * 0.57);
     color = mix(color, stone, land.a);
     if (below_horizon) color *= vec3(0.68, 0.77, 0.82);
-    return mix(color, horizon * 0.8, mist * (1.0 - smoothstep(0.0, 0.63, y)));
+    return mix(color, weather_haze.rgb, weather_haze.a);
 }
 
 // Keep the existing water/sky interface. The optional distant-water branch

@@ -1,0 +1,26 @@
+{
+  "reference_commit": "c670d0ac1ce588bbc58f3b82781f8aa2d5dd8158",
+  "source_files": {
+    "game/atmosphere.gd": {
+      "fixture": "qa/fixtures/weather_fog_c670/atmosphere.gd",
+      "sha256": "5d332a4e50e63fc53422f202e315941b37c64802fa89d2673e4c5c1d7a6b4089",
+      "git_blob": "f7a37f0db22809c39f5e94148fdc7929922cac29"
+    },
+    "shaders/lake_sky.gdshaderinc": {
+      "fixture": "qa/fixtures/weather_fog_c670/lake_sky.gdshaderinc",
+      "sha256": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c",
+      "git_blob": "13ba056b4ed3c70d2fd1510e780bc5c08ffbe2c3"
+    },
+    "shaders/panorama.gdshader": {
+      "fixture": "qa/fixtures/weather_fog_c670/panorama.gdshader",
+      "sha256": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c",
+      "git_blob": "fc3667e0ac8f652cac0027ff5b22ff5881bb8b68"
+    },
+    "shaders/water.gdshader": {
+      "fixture": "qa/fixtures/weather_fog_c670/water.gdshader",
+      "sha256": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b",
+      "git_blob": "fbe4c31a20714a2b15ee7803c3474783fa6d9a68"
+    }
+  },
+  "scope": "Byte-exact original files. The observer redirects only the shared-include URI in shader memory; it never reconstructs prior weather math."
+}

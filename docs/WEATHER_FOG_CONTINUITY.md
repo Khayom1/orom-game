@@ -1,0 +1,139 @@
+# Weather-only fog continuity
+
+## State of this checkpoint
+
+This isolated candidate is based on exact c670d0ac1ce588bbc58f3b82781f8aa2d5dd8158.
+Only game/atmosphere.gd and shaders/lake_sky.gdshaderinc change at runtime.
+The frozen Night02 and cabin worktrees remain untouched.
+
+Eight exact-reference/scope guards and 19 focused Python verifier tests pass.
+**No native parser, shader compile, actual render, water-seam inspection,
+performance comparison, Android build or device result has been obtained for
+this candidate.** The Python tests use explicitly synthetic image fixtures to
+test the verifier, not the game renderer. The separate c670 Night02 controller subsequently reported 58/58 native-render
+checks and clean exit; that result does not validate this new weather candidate
+or replace its own image review.
+
+## Why the correction is needed
+
+The original Terrain fog-village pair shows strongly fogged real hills against
+a much clearer background mountain atlas. Both images have the issue; it is not
+attributed to Terrain's new texture projection.
+
+The recorded view uses hour 14.65, fog 0.37, rain 0, cloud 0.80104076596914,
+FOV 65, far 850 m, eye (-250, Rural.height(-250,760)+1.62,760), and target
+(-250,44,945). Environment density 0.02699 retains about 6.73% contrast at 100 m
+and 0.0304% at 300 m in pinned Godot Mobile. The old shared shader retains
+roughly 63–83% on those low background rays.
+
+Original before PNG SHA-256:
+8092f106aca8c702453a348801c4d6c3eae98f21e078f853e4a6c8e2d226da74.
+Original after PNG SHA-256:
+c34cc63d584493a73a5a033c98bce608a5f6f0d81092168ebcf7a1542fbe7a31.
+Both files are preserved with the Terrain evidence, outside this source tree.
+
+## Narrow change and optical limit
+
+Atmosphere uses its existing mist*0.071 and rain*0.012 extinction coefficients.
+It supplies the engine-linear fog color times energy and weather-only opacity
+at an explicit **1,200 m effective optical path** to the two existing materials.
+The shared include applies it at its existing final weather return.
+
+Geometry density, exposure/light, the actual water shader, all star/dither
+helpers and derivative-safe prepared reflection calls remain byte-identical.
+Engine sky fog stays zero so the same weather is not applied twice. Clear
+mist=rain=0 contributes exactly zero additional opacity. No visibility mask,
+panorama removal, geometry fog reduction or new texture is introduced.
+
+The atlas has angular coverage without surveyed depth. The 1,200 m value is an
+explicit authored approximation beyond the tested 850 m view. Its existing
+clear-air depth remains authored in its palette. This uniform exponential model
+does not simulate a finite valley-fog ceiling with clear peaks above it.
+
+No new product draw, geometry, light, viewport or update callback is added.
+The CPU adds one exponential/color conversion and two uniform writes in the
+existing call; the shader replaces its old smoothstep/mist blend with one mix.
+That resource scope is **not** a measured speedup or zero driver cost.
+
+The water-to-eye term still has its original color/coefficient and its 95–205 m
+transition. Its actual near/blend/far pixels must be reviewed. A visible seam
+rejects acceptance; coherence is not assumed from the shared helper alone.
+
+## Exact source and prepared gates
+
+Four original files are copied byte-for-byte in qa/fixtures/weather_fog_c670:
+Atmosphere, shared include, panorama and water. source.json records their actual
+c670 Git blobs and SHA-256 hashes. Only the include URI is redirected in shader
+memory; an approximate previous lighting function is never reconstructed.
+
+- qa/weather_fog_quality_test.gd compares the actual old/new Atmosphere state
+  for day, dusk, night, fog and rain at both coast and village. Original geometry
+  fog/light/exposure/material inputs, clear zero, monotonic weather, disabled fog
+  and scene-child allocation are guarded. Marker: OROM_WEATHER_FOG_NATIVE_OK.
+- qa/weather_fog_quality_capture.gd uses the full real main scene. It finishes
+  actual streaming/decor, then discloses frozen simulation, staged camera/time,
+  hidden observer-player/HUD, and unchanged production world meshes. Ten pairs
+  cover the recorded fog village plus turn, clear day/dusk/night, actual rain
+  with zero mist, shore reflection and the actual water continuation.
+- Each real photo requires at least 24 actual draws plus 12 identical-tail
+  draws, retaining all hashes/intervals. Clear pairs must be pixel-identical.
+  Draw/primitive/resource state is recorded; original full-resolution images
+  and actual water rays remain required for independent visual acceptance.
+- qa/weather_fog_quality_calibration.gd creates a separate synthetic 512×256
+  own-world view with linear tonemapping/exposure1 and no sky radiance resource.
+  Unshaded colors are rendered at true 25/100/300 m centre distances with and
+  without Environment fog. Nine pixels retain their actual ray-to-plane
+  distances, avoiding a false uniform-patch assumption on a perspective plane.
+  Additional cards use the verbatim helper for clear reference/candidate/return,
+  weak-to-dense mist and rain.
+- tools/test_weather_fog_quality.py checks original PNG bytes against independent
+  exponential/color arithmetic. It does not treat the application's weather_haze
+  value as expected evidence. The predeclared precision allowance is one full
+  Mobile scene-linear 10-bit storage quantum plus PNG half-bin rounding.
+  Near-zero contrast is explicitly below the 8-bit observation floor.
+
+Source, raw assets, imported resources and official binary are fingerprinted
+before/after actual stages. Failed and interrupted attempts retain logs, partial
+progress and original images. Artistic acceptance stays null until review.
+
+## Commands and preparation
+
+No engine may start before the lead grants an exclusive slot. The unchanged
+original six-view cabin replay remains ahead of this candidate in that queue.
+
+Static, no engine:
+
+    python3 -m unittest tests.test_weather_fog_quality -v
+    python3 tools/test_weather_fog_quality.py --stage static --attempt static-review
+
+After a grant and verified read-only prepared-input links:
+
+    VK_ICD_FILENAMES=/path/to/verified/lvp-private.json python3 tools/test_weather_fog_quality.py --stage all --attempt mobile01 --godot /path/to/official/Godot_v4.6.3-stable_linux.x86_64 --local-render
+
+Official Linux member SHA-256:
+f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3.
+
+The controller records full argv, actual adapter, source/input/binary identity
+and raw process logs. It uses no fixed-fps/MovieMaker mode. Native execution is
+bounded to 60 s, actual render to 600 s, with a 540 s internal observation limit.
+These are attempt bounds, not performance targets or hard per-frame promises.
+
+Each attempt writes under build/weather-fog/<attempt>/ and refuses reuse.
+Static/native/render stage markers are distinct. OROM_WEATHER_FOG_QUALITY_OK
+requires the combined native/render/independent-PNG stage; even that does not
+replace actual artistic/water-seam review or claim physical Galaxy A35 FPS.
+
+Borrow only verified unchanged raw/imported inputs from the frozen c670 donor.
+Keep shader cache and UID/editor metadata private; do not run an editor/importer
+against borrowed links. No prepared cache is part of this source checkpoint.
+There is no new external asset, license, API, permission, paid service or APK.
+
+## Primary sources
+
+- https://docs.godotengine.org/en/4.6/classes/class_environment.html
+- https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl
+- https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/shaders/environment/sky.glsl
+- https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/environment/sky.cpp
+
+A blanket fog_sky_affect=1 is deliberately not used: it would also obscure clear
+sky and would miss the manually rendered water reflection.
