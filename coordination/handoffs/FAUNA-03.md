@@ -1,65 +1,93 @@
-# FAUNA-03 — working handoff
+# FAUNA-03 — working handoff, NOT READY FOR PRODUCT INTEGRATION
 
-State: **SOURCE_IMPLEMENTING / NOT_READY_FOR_PRODUCT_INTEGRATION**.
-The exact source SHA/tree accompanies its published checkpoint. The entry
-source is864454ff9fdeb652a171fb6d2cff1732c4e6705e; frozen01 artifacts and
-handoff remain unchanged. The next assigned packages are04 then05.
+## Actual mesh01 and corrected export recipe — 2026-12-15 17:34:30 UTC
 
-## Product changes prepared
+**State: MESH01_MATERIAL_REJECTED / CORRECTED_SOURCE_READY / REBUILD_AND_NATIVE_PENDING.**
+This checkpoint deliberately retains the actual rejected mesh01 GLB/manifest and its
+true old-recipe provenance alongside a corrected authoring recipe. Current provenance
+is therefore intentionally stale until a newly authorized real bake; no current
+asset/provenance/native/art acceptance is claimed.
 
-Only the goat generator and two existing opaque material shaders currently
-change the intended product. Continuous shoulder/withers, a tapered nasal
-bridge, thin cupped ears, inset iris/pupil/lids, a tapered upper hoof and coherent
-baked coat zones are authored. No runtime, IDs, save/authority, goal logic,
-support solver or collision capsule change is included in03.
+- Actual source used by mesh01: `0c1e94578ddb6d82777eeb6ea08017df55a66a0e`.
+- Explicit GO: LEAD-FAUNA-015, PR2 comment7743731753; prior Terrain release7743697744.
+- Actual Blender start17:28:54.716865Z; confirmed own-group end17:29:01.148108Z,
+  exit0, no timeout/cancel; full180s child+30s cleanup unchanged.
+- Terminal release: PR2 comment7743802465 / PR4 comment7743802930. No further engine
+  is running or authorized from that released interval; no automatic retry.
+- Actual GLB:11110 triangles,448408 bytes,15bones,2opaque surfaces,
+  SHA256 `efefc2f57c2bbc9f0912e369c22f7647477ec999442f6c313c4bd7631aed43ca`.
+- Generation receipt SHA256 `770b4f7cc965567ae8824f7fb109cf93d4f8ae281054025fc43c516e9483a03a`.
+- Root decoded geometry contract PASS, receipt
+  `ec0450b6eb764b3c7faebc98aa01e92619350e77802a47389a3303c7315b604f`:
+  exact named rest/global/inverse binds, all64 unique indexed lower-bone bearing
+  points unchanged. Independent binary inspection agrees, including no extensions
+  anywhere and ordinary uncompressed JSON/BIN accessors.
+- The log retains optional Draco-library-unavailable ERROR. Uncompressed export
+  succeeded; the log is not described as clean. Original raw logs remain intact.
+- Report-only muzzle/skin closest distance6.636086→7.649745mm; dynamic drinking
+  contact must still be reviewed. No existing contact threshold changed.
 
-The generator preserves all16 bottom bearing points per foot and the original
-15-bone construction/rest anchors. It caps the complete output at12000
-triangles; actual export and attachment-ray success remain untested. Two
-surfaces and no texture are intended. COLOR alpha is a material tag only;
-neither shader writes ALPHA or enables transparency.
+**Concrete material failure:** both exported COLOR_0 accessors were VEC3, making
+alpha implicitly1. Ear-lining alpha0/gradient and iris/pupil alpha0.5 tags were lost.
+Fourteen coat RGB components on seven vertices reached1.166616559. The separate
+candidate-only semantic check produced14 checks/7 failures (exit1), receipt
+`13e70289a02f880dab3a9ed8df2f617426c279f32e4b8fce061def74d246f8cb`.
+Geometry PASS cannot accept missing new material behavior. Mesh01 is not admitted
+to the native bearing allowlists and will not be treated as final03 art.
 
-## Evidence prepared and remaining
+Installed Blender4.3.2 exporter source proves the cause: a material-linked vertex
+color route removes alpha for OPAQUE; its explicit ACTIVE route without that node
+connection retains RGBA. Corrected generator SHA
+`c4b620d115a89d4d7ec39bb6561ec20f141f92de9cd957ac199f10a6cc9752b1`
+keeps white opaque materials, original roughness, explicit active/render Coat,
+ACTIVE export/no extra sets, bounded overlapping muzzle pigment, and final VEC4/
+OPAQUE assertions. Geometry helpers, anatomy/rest/bind/sole/anchor construction
+are unchanged. This fix has only source/AST validation, not a second Blender run.
+No transparent authoring, binary substitution or skipped acceptance was used.
 
-The source checkpoint now includes the strict decoded-GLB checker and its17
-focused mutation/reordering tests, the bounded Blender generation controller,
-and the independent posed pair observer/runner. Generation is limited to180s
-plus30s cleanup; pairs use180s native,210s wrapper and215s remaining slot.
-Both controllers require a fresh explicitly assigned window and committed,
-unchanged source. Preparation does not execute a version/import/native process.
-Only the owned process group is cleaned up, with unconfirmed release reported
-as such. Neither controller grants resource permission.
+## Runtime proof and preservation prepared
 
-The art observer produces20 same-camera pairs/40 PNGs using both exact GLB and
-shader triples through the same runtime import path. Its optional static
-bearing bake maps actual registered Skin binds and records availability
-separately from art capture success. It does not claim collision, gait,
-rendered-shadow or physical-device acceptance. Native parse/import/framing and
-all new images are still pending.
+Actual old imported-cache calibration passed, receipt
+`48c1c6b59a9f37053f59d86360b4e1239ee1200485f04220bfe00958b1ab20ae`.
+After actual mesh01 generation, the same guard correctly rejected its stale
+source_md5, receipt `8ce4bbc9742a097c3b208a4a5205c13270a1ee3ebd16cfad1093e956f2cb5c78`.
+A separately authorized original Godot import is necessary before native gameplay.
+The read-only guard binds rawGLB/remap/soleSCN/MD5 bytes and both actual MD5 values;
+it neither performs nor invents an import.
 
-Source parses and the mesh author's pure-coordinate topology checks are
-preliminary. A decoded exported-GLB contract will verify exact named hierarchy,
-rest/inverse binds, actual indexed weights/geometry/sole points and the original
-muzzle/sole anchors. The old ring observer is not evidence for an arbitrary
-changed mesh: a new asset digest may be admitted only after this proof.
+The committed source now includes cancellation-aware, source/window-pinned posed
+and original-single-gate controllers, plus a full-main outer controller and cache/
+material semantic guards. The original native fixture argv/markers/bounds and JSON
+check rows remain intact. Prior fixed reports are copied and hash-verified before
+clearing, fresh originals archived, and prior files restored only after actual group
+release. Failed release or I/O remains failed with an immediate printed receipt.
+Original full-main360s outer/600s inner plus30s cleanup; posed180/210/215s; original
+single-gate90/120/150s plus35s remaining-slot reserve. No shortened80-frame refuge,
+weakened gameplay gate, native invocation or new test-suite pass is claimed.
 
-A separate same-scene posed pair observer will read exact frozen9128 and new
-asset/shader bytes, preserve four palette values and capture front/side/rear/
-face/hoof views. It is art evidence, not AI or contact acceptance. The original
-main movie and native turn/motion/lifecycle/fauna/world/persistence observations
-remain required on the actual new imported product. The original80-frame
-refuge bound and existing pass thresholds remain unchanged.
+## Remaining delivery
 
-Native generation/import/render/profiles have not run for03. Any failed attempt
-will retain its original reports/logs/media. New large evidence uses the
-separate verified `/home/agent/orom-fauna-03-evidence` volume. No original or
-duplicate archive has been deleted. No source/cache clone is created.
+Publish this exact source and obtain a fresh generation-only GO for mesh02 with
+full180+30s. Then require actual geometry and candidate material semantic PASS,
+regenerate provenance from the true new bake, bind its digest to retained native
+observers, and freeze the actual product. Request separate original import,
+20posed pairs/40PNGs, original native contact/world gates and complete original
+main gait/slope/drink/refuge/streaming recording. Art, native parse/skin/contact,
+physical A35, listening and combined Android/LAN acceptance remain open.
 
-## Known limits carried forward
+All first-run before/after/config/log/proof files remain under
+`/home/agent/orom-fauna-03-evidence/fauna03-generate-mesh01`; no old evidence,
+archive, cache, failed output or source was deleted. The source stays on the own
+Fauna branch/DraftPR4, with skip-ci commits and no shared file, merge, paid service
+or external session. Frozen01 sources/evidence remain immutable and integrated
+only as separately reported by the lead. Source16 shipping is unchanged.
 
-Lower-bone rigid hoof orientation and independent corrective-step scheduling
-can produce narrow support despite a passing centre/ring threshold; the actual
-diagnosis is queued under05. Shader/mesh work does not establish natural fur,
-photorealism, physical A35 FPS, subjective listening or combined release quality.
-The lead owns shared adapters, the comprehensive requirement ledger and final
-Android/LAN/export/signing gates. No immediate owner action is required.
+LEAD-FAUNA-014 and complete requirements ledger
+`71aa25abbd21f449a1a93c40c3ab4d65bed539fb` were read, replacing the older31b9
+ledger as current context. LIVE `927041ed070b1f0076b25ac9eaf17a165b9e87ee`
+was freshly read before generation and includes LR001–028. FAUNA03 stays primary;
+FAUNA04/05 are assigned and queued, bird/model/shared source unedited. Immutable
+sparrow toe/bill measurements and exact shared-adapter proposals are read-only
+preparation, not04 implementation. Poultry02 remains deferred. **LR026: no
+immediate owner action.** A dated GitHub end notice is still required before an
+actual session stop; no stop is announced here.

@@ -10,20 +10,20 @@
   "assets": [
     {
       "path": "assets/rural_fauna/goat.glb",
-      "bytes": 395492,
-      "sha256": "eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"
+      "bytes": 448408,
+      "sha256": "efefc2f57c2bbc9f0912e369c22f7647477ec999442f6c313c4bd7631aed43ca"
     },
     {
       "path": "assets/rural_fauna/manifest.json",
-      "bytes": 2331,
-      "sha256": "3611d81cd572653461d3d44f2153782e070ba6b1861e36f53e66ee5ae253cfa8"
+      "bytes": 2537,
+      "sha256": "02ccfdb4d8e23b8d2ba51d21e3fa291a220a5d8a7aa4052432bb21e2d15ffc96"
     }
   ],
   "sources": [
     {
       "path": "tools/build_rural_goat.py",
-      "bytes": 15868,
-      "sha256": "dd9ca6336e3a4db0a116338259854722acf6cef28c6fbebfa86d3f38df4f3a4b"
+      "bytes": 21870,
+      "sha256": "4d3162e1b99e330fca718e47521a0e4bd2345e58eb2642b545171966ad345bb5"
     },
     {
       "path": "tools/rural_fauna_assets.py",
@@ -37,13 +37,13 @@
     },
     {
       "path": "shaders/goat_coat.gdshader",
-      "bytes": 557,
-      "sha256": "28018e2206e57d34d71fef5d0c95824a71072413e0a6058b8e45baea7debb823"
+      "bytes": 894,
+      "sha256": "13cd5fd90075de4fe137ad8196de9e3c05d41f4cdabea3d53c01eadb75a572f2"
     },
     {
       "path": "shaders/goat_details.gdshader",
-      "bytes": 390,
-      "sha256": "7e3cceec4d1338ae50f6e6d943db8f13b1a551624886264a0ee41011216756f7"
+      "bytes": 672,
+      "sha256": "df9dd02cc34a0d77e2d9821102ae96cc2420c56b9c1b617e685a079c684915ac"
     }
   ]
 }

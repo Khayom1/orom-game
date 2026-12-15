@@ -145,19 +145,55 @@ def release_group(process, started, force):
     released = process.poll() is not None and not members and not receipt['errors']
     receipt.update(remaining_members=members, wrapper_reaped=process.poll() is not None,
                    released=released, state='RELEASED' if released else 'NOT RELEASED',
+                   released_utc=datetime.now(timezone.utc).isoformat() if released else None,
                    wall_seconds=time.monotonic() - began, maximum_wait_seconds=5.0)
     return receipt
 
 
-def main():
+def emit(label, payload):
+    line = label + ' ' + (payload if isinstance(payload, str) else json.dumps(payload))
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            print(line, file=stream, flush=True)
+            return True
+        except (OSError, ValueError):
+            pass
+    return False
+
+
+def cancellable(function):
+    """Keep cancellation flags active through cleanup, proof and receipt writes."""
+    def run():
+        cancelled = []
+        previous = {}
+        def receive(number, _frame):
+            name = signal.Signals(number).name
+            if name not in cancelled:
+                cancelled.append(name)
+        for number in (signal.SIGTERM, signal.SIGINT):
+            previous[number] = signal.getsignal(number)
+            signal.signal(number, receive)
+        try:
+            return function(cancelled)
+        finally:
+            for number, handler in previous.items():
+                signal.signal(number, handler)
+    return run
+
+
+@cancellable
+def main(cancelled):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', required=True, type=Path)
     parser.add_argument('--coordination-slot', required=True)
+    parser.add_argument('--source', required=True)
     parser.add_argument('--not-before', required=True, type=timestamp)
     parser.add_argument('--end-by', required=True, type=timestamp)
     parser.add_argument('--engine', default=os.environ.get('OROM_GODOT', 'godot'))
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
+    if not re.fullmatch(r'[0-9a-f]{40}', args.source):
+        parser.error('--source must be the exact full commit pinned by the coordination GO.')
     output = args.output_dir
     if not output.is_absolute() or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', output.name):
         parser.error('--output-dir must be an absolute path ending in a new ASCII run tag.')
@@ -178,6 +214,8 @@ def main():
     candidate = {name: (ROOT / name).read_bytes() for name in ASSETS}
     source_hashes = {str(ROOT / name): sha(ROOT / name) for name in (*SOURCES, *ASSETS)}
     head, tracked_dirty = git_state()
+    if head != args.source:
+        parser.error('HEAD does not equal the exact --source pinned by the coordination GO.')
     head_hashes = {}
     missing_tracked = []
     for name in (*SOURCES, *ASSETS):
@@ -216,7 +254,7 @@ def main():
     manifest = {
         'schema': 1, 'kind': 'fauna03_posed_surface_pairs', 'output_dir': str(output),
         'reference_commit': REFERENCE_COMMIT, 'reference_glb_sha256': REFERENCE_GLB_SHA256,
-        'source_commit': head, 'tracked_status': tracked_dirty,
+        'source_commit': head, 'requested_source': args.source, 'tracked_status': tracked_dirty,
         'required_files_missing_from_head': missing_tracked, 'sources_match_head': committed_sources,
         'source_status': subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True),
         'engine_sha256': engine_sha, 'source_hashes': source_hashes, 'inputs': inputs,
@@ -252,92 +290,145 @@ def main():
     log_path = output / 'native.log'
     timed_out = False
     process = None
-    cleanup = {'released': True, 'state': 'NOT STARTED', 'remaining_members': []}
+    process_started_utc = None
+    returncode = None
+    launch_error = None
+    proof_errors = []
+    cleanup = {'released': False, 'state': 'NOT STARTED', 'remaining_members': [], 'released_utc': None}
     started = time.monotonic()
-    print('OROM_FAUNA_SURFACE_LAUNCH ' + str(manifest_path), flush=True)
+    emit('OROM_FAUNA_SURFACE_LAUNCH', str(manifest_path))
     try:
-        # Recheck after source extraction and immediately before the only launch.
-        check_window(args.not_before, args.end_by, False)
         current_head, current_dirty = git_state()
-        if current_head != head or current_dirty or any(sha(path) != value for path, value in source_hashes.items()):
-            raise ValueError('HEAD or tracked source changed before launch; no native process started.')
+        if current_head != args.source or current_dirty or any(sha(path) != value for path, value in source_hashes.items()):
+            raise ValueError('Pinned HEAD or tracked source changed before launch; no native process started.')
         with log_path.open('x') as log:
+            check_window(args.not_before, args.end_by, False)
+            if cancelled:
+                raise ValueError('Cancelled before launch; no native process started.')
             process = subprocess.Popen(wrapper_argv, cwd=ROOT, env=env, stdout=log,
                                        stderr=subprocess.STDOUT, start_new_session=True)
+            cleanup = {'released': False, 'state': 'NOT RELEASED', 'group': process.pid, 'released_utc': None}
+            started = time.monotonic()
+            process_started_utc = datetime.now(timezone.utc).isoformat()
+            deadline = started + WRAPPER_SECONDS
+            while process.poll() is None and not cancelled and time.monotonic() < deadline:
+                time.sleep(min(.1, max(0.0, deadline - time.monotonic())))
+            timed_out = process.poll() is None and not cancelled
+    except (Exception, KeyboardInterrupt) as error:
+        launch_error = type(error).__name__ + ': ' + str(error)
+    finally:
+        if process is not None:
             try:
-                returncode = process.wait(timeout=WRAPPER_SECONDS)
-            except subprocess.TimeoutExpired:
-                timed_out = True
-                returncode = None
-            finally:
-                cleanup = release_group(process, started, timed_out)
+                cleanup = release_group(process, started, timed_out or bool(cancelled))
                 returncode = process.poll()
-    except (OSError, ValueError) as error:
-        returncode = None
-        if not log_path.exists():
-            with log_path.open('x') as log:
-                log.write('LAUNCH REFUSED: ' + str(error) + '\n')
-    log = log_path.read_text()
-    report_path = output / 'report.json'
-    report, report_receipt = read_json(report_path)
-    complete, complete_receipt = read_json(output / 'complete.json')
-    report_valid = (report.get('passed') is True and report.get('complete') is True
-                    and report.get('launch_sha256') == manifest_sha)
-    checkpoint_valid = (complete.get('passed') is True and complete.get('complete') is True
-                        and complete.get('report_sha256') == report_receipt.get('sha256'))
-    expected = {f'palette{palette:02d}-{view}-{label}.png'
-                for palette in range(1, 5) for view in VIEWS for label in ['reference', 'candidate']}
-    pngs = []
-    png_errors = []
-    seen = set()
-    for row in report.get('pictures', []):
+            except (Exception, KeyboardInterrupt) as error:
+                cleanup = {'released': False, 'state': 'NOT RELEASED', 'group': process.pid,
+                           'released_utc': None, 'cleanup_error': type(error).__name__ + ': ' + str(error)}
         try:
-            path = Path(row['path']).resolve()
-            if path.parent != output or path.name not in expected or path.name in seen:
-                raise ValueError('Unexpected or duplicate PNG path: ' + str(path))
-            seen.add(path.name)
-            receipt = inspect_png(path)
-            receipt['report_sha256_matches'] = receipt['sha256'] == row.get('sha256')
-            if not receipt['valid_header'] or not receipt['report_sha256_matches']:
-                raise ValueError('PNG header/hash mismatch: ' + str(path))
-            pngs.append(receipt)
-        except (OSError, ValueError, TypeError, KeyError) as error:
-            png_errors.append(str(error))
-    pngs_valid = seen == expected and len(pngs) == 40 and not png_errors
-    all_input_hashes = dict(source_hashes)
-    for assets in inputs.values():
-        all_input_hashes.update({item['path']: item['sha256'] for item in assets.values()})
-    unchanged = {}
-    for name, value in all_input_hashes.items():
-        try:
-            unchanged[name] = sha(name) == value
-        except OSError:
-            unchanged[name] = False
-    engine_unchanged = sha(engine) == engine_sha
-    head_after, tracked_after = git_state()
-    head_unchanged = head_after == head and not tracked_after
-    errors = [line for line in log.splitlines() if line.startswith(('ERROR:', 'SCRIPT ERROR:'))
-              or 'ObjectDB instances leaked' in line or 'RID allocations of type' in line]
-    markers = [line for line in log.splitlines() if line.startswith('OROM_FAUNA_SURFACE_CAPTURE_')]
-    passed = (returncode == 0 and not timed_out and report_valid and checkpoint_valid and pngs_valid
-              and markers == [MARKER] and all(unchanged.values()) and engine_unchanged
-              and head_unchanged and cleanup['released'] and sha(manifest_path) == manifest_sha and not errors)
-    receipt = {'passed': passed, 'returncode': returncode, 'outer_timeout': timed_out,
-               'wall_seconds': time.monotonic() - started, 'launch_sha256': manifest_sha,
-               'log_sha256': sha(log_path), 'report': report_receipt, 'complete_checkpoint': complete_receipt,
-               'report_valid': report_valid, 'checkpoint_valid': checkpoint_valid,
-               'pngs_valid': pngs_valid, 'pngs': pngs, 'png_errors': png_errors,
-               'source_and_inputs_unchanged': unchanged, 'engine_unchanged': engine_unchanged,
-               'head_before': head, 'head_after': head_after, 'head_unchanged': head_unchanged,
-               'tracked_status_after': tracked_after, 'process_release': cleanup,
-               'engine_launched': True if 'Godot Engine v' in log else (None if process is not None else False),
-               'engine_errors': errors, 'result_markers': markers,
-               'baked_bearing_complete': report.get('baked_bearing_complete', False),
-               'scope': manifest['scope']}
-    with (output / 'launch-result.json').open('x') as file:
-        json.dump(receipt, file, indent=2); file.write('\n')
-    print('OROM_FAUNA_SURFACE_RESULT ' + str(output / 'launch-result.json'), flush=True)
-    return 0 if passed else 1
+            release_within_slot = (cleanup.get('released') is True and cleanup.get('released_utc') is not None
+                                   and timestamp(cleanup['released_utc']) <= args.end_by)
+        except Exception as error:
+            release_within_slot = False
+            proof_errors.append('Release timestamp: ' + str(error))
+        if not emit('OROM_FAUNA_SURFACE_PROCESS_RELEASE', {
+                'process_started_utc': process_started_utc, 'process_group_released_utc': cleanup.get('released_utc'),
+                'returncode': returncode, 'launch_error': launch_error, 'cancelled_signals': list(cancelled),
+                'release_within_slot': release_within_slot, 'process_release': cleanup}):
+            proof_errors.append('Could not print the immediate process-release receipt')
+    receipt = {'passed': False, 'returncode': returncode, 'outer_timeout': timed_out,
+               'process_started_utc': process_started_utc, 'engine_finished_utc': None,
+               'process_group_released_utc': cleanup.get('released_utc'), 'process_release': cleanup,
+               'release_within_slot': release_within_slot, 'launch_sha256': manifest_sha,
+               'source_commit': head, 'engine_launched': None if process is not None else False,
+               'launch_error': launch_error, 'proof_errors': proof_errors,
+               'cancelled_signals': list(cancelled), 'scope': manifest['scope']}
+    try:
+        log = log_path.read_text()
+        report_path = output / 'report.json'
+        report, report_receipt = read_json(report_path)
+        complete, complete_receipt = read_json(output / 'complete.json')
+        report_valid = (report.get('passed') is True and report.get('complete') is True
+                        and report.get('launch_sha256') == manifest_sha)
+        checkpoint_valid = (complete.get('passed') is True and complete.get('complete') is True
+                            and complete.get('report_sha256') == report_receipt.get('sha256'))
+        expected = {f'palette{palette:02d}-{view}-{label}.png'
+                    for palette in range(1, 5) for view in VIEWS for label in ['reference', 'candidate']}
+        pngs = []
+        png_errors = []
+        seen = set()
+        for row in report.get('pictures', []):
+            try:
+                path = Path(row['path']).resolve()
+                if path.parent != output or path.name not in expected or path.name in seen:
+                    raise ValueError('Unexpected or duplicate PNG path: ' + str(path))
+                seen.add(path.name)
+                png_receipt = inspect_png(path)
+                png_receipt['report_sha256_matches'] = png_receipt['sha256'] == row.get('sha256')
+                if not png_receipt['valid_header'] or not png_receipt['report_sha256_matches']:
+                    raise ValueError('PNG header/hash mismatch: ' + str(path))
+                pngs.append(png_receipt)
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                png_errors.append(str(error))
+        pngs_valid = seen == expected and len(pngs) == 40 and not png_errors
+        all_input_hashes = dict(source_hashes)
+        for assets in inputs.values():
+            all_input_hashes.update({item['path']: item['sha256'] for item in assets.values()})
+        unchanged = {}
+        for name, value in all_input_hashes.items():
+            try:
+                unchanged[name] = sha(name) == value
+            except OSError:
+                unchanged[name] = False
+        engine_unchanged = sha(engine) == engine_sha
+        head_after, tracked_after = git_state()
+        head_unchanged = head_after == head and not tracked_after
+        errors = [line for line in log.splitlines() if line.startswith(('ERROR:', 'SCRIPT ERROR:'))
+                  or 'ObjectDB instances leaked' in line or 'RID allocations of type' in line]
+        markers = [line for line in log.splitlines() if line.startswith('OROM_FAUNA_SURFACE_CAPTURE_')]
+        passed = (returncode == 0 and not timed_out and report_valid and checkpoint_valid and pngs_valid
+                  and markers == [MARKER] and all(unchanged.values()) and engine_unchanged
+                  and head_unchanged and cleanup['released'] and sha(manifest_path) == manifest_sha and not errors
+                  and not cancelled and launch_error is None and release_within_slot and not proof_errors)
+        receipt = {'passed': passed, 'returncode': returncode, 'outer_timeout': timed_out,
+                   'cancelled_signals': list(cancelled), 'launch_error': launch_error, 'proof_errors': proof_errors,
+                   'release_within_slot': release_within_slot,
+                   'process_started_utc': process_started_utc,
+                   'engine_finished_utc': cleanup.get('released_utc') if cleanup['released'] and 'Godot Engine v' in log else None,
+                   'process_group_released_utc': cleanup.get('released_utc'),
+                   'timing_scope': 'UTC observations after controlled wrapper Popen and confirmed own-group release. Engine-finished is a release bound; individual Godot PID exit is not separately timestamped.',
+                   'wall_seconds': time.monotonic() - started, 'launch_sha256': manifest_sha,
+                   'log_sha256': sha(log_path), 'report': report_receipt, 'complete_checkpoint': complete_receipt,
+                   'report_valid': report_valid, 'checkpoint_valid': checkpoint_valid,
+                   'pngs_valid': pngs_valid, 'pngs': pngs, 'png_errors': png_errors,
+                   'source_and_inputs_unchanged': unchanged, 'engine_unchanged': engine_unchanged,
+                   'head_before': head, 'head_after': head_after, 'head_unchanged': head_unchanged,
+                   'tracked_status_after': tracked_after, 'process_release': cleanup,
+                   'engine_launched': True if 'Godot Engine v' in log else (None if process is not None else False),
+                   'engine_errors': errors, 'result_markers': markers,
+                   'baked_bearing_complete': report.get('baked_bearing_complete', False),
+                   'scope': manifest['scope']}
+    except Exception as error:
+        receipt['passed'] = False
+        proof_errors.append('Post-release evidence/source proof: ' + type(error).__name__ + ': ' + str(error))
+    receipt['cancelled_signals'] = list(cancelled)
+    receipt['passed'] = receipt.get('passed') is True and not cancelled and not proof_errors
+    receipt_path = output / 'launch-result.json'
+    try:
+        with receipt_path.open('x') as file:
+            json.dump(receipt, file, indent=2); file.write('\n')
+        if cancelled and receipt['passed']:
+            receipt.update(passed=False, cancelled_signals=list(cancelled))
+            correction = output / 'launch-result-cancelled.json'
+            with correction.open('x') as file:
+                json.dump(receipt, file, indent=2); file.write('\n')
+            correction.replace(receipt_path)
+    except Exception as error:
+        receipt['passed'] = False
+        proof_errors.append('Receipt write: ' + type(error).__name__ + ': ' + str(error))
+    if not receipt['passed']:
+        emit('OROM_FAUNA_SURFACE_FAILED_RECEIPT', receipt)
+    emit('OROM_FAUNA_SURFACE_RESULT', str(receipt_path))
+    return 0 if receipt['passed'] else 1
 
 
 if __name__ == '__main__':

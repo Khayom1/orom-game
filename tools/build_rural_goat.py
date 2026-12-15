@@ -10,6 +10,7 @@ No external model, texture or animation is used.
 import hashlib
 import json
 import math
+import struct
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -24,8 +25,11 @@ def smooth(a,b,v):
 def material(name,roughness):
     m=bpy.data.materials.new(name);m.use_nodes=True
     shader=m.node_tree.nodes.get('Principled BSDF');shader.inputs['Roughness'].default_value=roughness
-    c=m.node_tree.nodes.new('ShaderNodeVertexColor');c.layer_name='Coat'
-    m.node_tree.links.new(c.outputs['Color'],shader.inputs['Base Color']);return m
+    # ACTIVE vertex-color export retains RGBA for our opaque semantic masks.
+    # A node-tree Coat route makes Blender4.3 discard alpha for OPAQUE materials.
+    shader.inputs['Base Color'].default_value=(1.,1.,1.,1.)
+    shader.inputs['Alpha'].default_value=1.
+    return m
 def colorize(obj,function):
     attr=obj.data.color_attributes.get('Coat') or obj.data.color_attributes.new(name='Coat',type='FLOAT_COLOR',domain='POINT')
     for vertex,color in zip(obj.data.vertices,attr.data):color.color=function(unpoint(obj.matrix_world@vertex.co))
@@ -69,6 +73,7 @@ def coat_color(p):
     muzzle=1-smooth(-1.085,-1.00,p.z)
     patch=max(.045,.86*dorsal*trunk,flank*trunk,.72*socks,
               face*(.74*(1-blaze)+.44*muzzle))
+    patch=min(1.,patch) # Overlapping cheek/muzzle pigment can otherwise reach1.18.
     # A low-contrast baked pigment value. This is not simulated hair or a normal
     # map, and adds no texture, draw call or per-fragment noise calculation.
     pigment=.5+.5*math.sin(p.x*22+p.z*14)*math.sin(p.y*18-p.z*7)
@@ -339,9 +344,21 @@ def main():
     modifier=surface.modifiers.new('Living skeleton','ARMATURE');modifier.object=arm;surface.parent=arm
     surface.data.calc_loop_triangles();triangles=len(surface.data.loop_triangles);OUT.mkdir(parents=True,exist_ok=True);output=OUT/'goat.glb'
     assert triangles<=12000,('FAUNA03 triangle budget exceeded',triangles)
+    coat_index=surface.data.color_attributes.find('Coat')
+    assert coat_index>=0,'Authored Coat attribute is missing'
+    surface.data.color_attributes.active_color_index=coat_index
+    surface.data.color_attributes.render_color_index=coat_index
     bpy.ops.export_scene.gltf(filepath=str(output),export_format='GLB',export_animations=False,export_yup=True,export_normals=True,
-        export_materials='EXPORT',export_skins=True,export_def_bones=True,export_all_influences=False,export_attributes=True)
-    raw=output.read_bytes();result={'creator':'OROM project','asset_license':'CC0-1.0','blender':bpy.app.version_string,'bytes':len(raw),
+        export_materials='EXPORT',export_skins=True,export_def_bones=True,export_all_influences=False,export_attributes=True,
+        export_vertex_color='ACTIVE',export_all_vertex_colors=False)
+    raw=output.read_bytes()
+    json_size,json_kind=struct.unpack_from('<II',raw,12)
+    assert json_kind==0x4E4F534A,'Expected GLB JSON chunk'
+    exported=json.loads(raw[20:20+json_size])
+    primitives=[p for m in exported['meshes'] for p in m['primitives']]
+    assert len(primitives)==2 and all(exported['accessors'][p['attributes']['COLOR_0']]['type']=='VEC4' for p in primitives),'Opaque semantic color alpha was lost'
+    assert all(m.get('alphaMode','OPAQUE')=='OPAQUE' for m in exported['materials']),'Goat materials must remain opaque'
+    result={'creator':'OROM project','asset_license':'CC0-1.0','blender':bpy.app.version_string,'bytes':len(raw),
         'sha256':hashlib.sha256(raw).hexdigest(),'triangles':triangles,'material_surfaces':2,'bones':list(bones),
         'forward':'-Z','muzzle_rest':[0,1.065,-1.112],
         'sole_rest':{'front_L':[-.185,.003,-.413],'front_R':[.185,.003,-.413],
