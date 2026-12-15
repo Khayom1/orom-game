@@ -29,18 +29,27 @@ void fragment() {
     vec3 dx=dFdx(world_position);
     vec3 dy=dFdy(world_position);
     vec3 world_normal=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.0)).xyz);
-    vec3 face=normalize(cross(dx,dy));
-    vec3 toward_camera=(INV_VIEW_MATRIX*vec4(VIEW,0.0)).xyz;
-    if (dot(face,toward_camera)<0.0) { face=-face; }
-    // Render-only skirts inherit the top vertex normal. Derive their actual
-    // face for projection AND light response, without changing any mesh/shape.
-    float wall=1.0-smoothstep(.01,.05,abs(face.y));
-    if (wall>0.0) {
-        world_normal=normalize(mix(world_normal,face,wall));
-        vec3 tangent=normalize(vec3(world_normal.z,0.0,-world_normal.x));
-        NORMAL=(VIEW_MATRIX*vec4(world_normal,0.0)).xyz;
-        TANGENT=(VIEW_MATRIX*vec4(tangent,0.0)).xyz;
-        BINORMAL=(VIEW_MATRIX*vec4(cross(tangent,world_normal),0.0)).xyz;
+    // Only the real exterior curtain needs vertical projection/lighting.
+    // Internal LOD skirts hide coarse/fine height differences and must retain
+    // their top-surface normal; lighting those as cliffs draws dark cell bands.
+    vec2 to_min=abs(p-coverage_bounds.xy);
+    vec2 to_max=abs(p-(coverage_bounds.xy+coverage_bounds.zw));
+    float outer_distance=min(min(to_min.x,to_min.y),min(to_max.x,to_max.y));
+    float wall=0.0;
+    // The exterior is a tiny fraction of the actual viewport. Avoid its
+    // face/basis work altogether on ordinary ground and internal LOD skirts.
+    if (outer_distance<.01) {
+        vec3 face=normalize(cross(dx,dy));
+        vec3 toward_camera=(INV_VIEW_MATRIX*vec4(VIEW,0.0)).xyz;
+        if (dot(face,toward_camera)<0.0) { face=-face; }
+        wall=1.0-smoothstep(.01,.05,abs(face.y));
+        if (wall>0.0) {
+            world_normal=normalize(mix(world_normal,face,wall));
+            vec3 tangent=normalize(vec3(world_normal.z,0.0,-world_normal.x));
+            NORMAL=(VIEW_MATRIX*vec4(world_normal,0.0)).xyz;
+            TANGENT=(VIEW_MATRIX*vec4(tangent,0.0)).xyz;
+            BINORMAL=(VIEW_MATRIX*vec4(cross(tangent,world_normal),0.0)).xyz;
+        }
     }
     mat3 world_basis=mat3(normalize((INV_VIEW_MATRIX*vec4(TANGENT,0.0)).xyz),normalize((INV_VIEW_MATRIX*vec4(BINORMAL,0.0)).xyz),world_normal);
     vec3 projection=terrain_quality_weights(world_normal);
@@ -58,8 +67,13 @@ void fragment() {
     }
     // Same metre-scale variation as the retained upper shore. Vertical walls
     // also vary with height, rather than stretching one xz texel down64m.
-    vec3 noise=terrain_quality_field(field,world_position,dx,dy,mix(vec3(0.0,1.0,0.0),projection,wall),.023).rgb;
-    float detail=terrain_quality_field(field,world_position,dx,dy,mix(vec3(0.0,1.0,0.0),projection,wall),.24).g;
+    vec3 noise=textureGrad(field,p*.023,dx.xz*.023,dy.xz*.023).rgb;
+    float detail=textureGrad(field,p*.24,dx.xz*.24,dy.xz*.24).g;
+    if (wall>0.0) {
+        vec3 field_projection=mix(vec3(0.0,1.0,0.0),projection,wall);
+        noise=terrain_quality_field(field,world_position,dx,dy,field_projection,.023).rgb;
+        detail=terrain_quality_field(field,world_position,dx,dy,field_projection,.24).g;
+    }
     float macro=noise.r*.63+noise.g*.27+detail*.10;
     // Surface wear uses surveyed coverage; no invented physical rut geometry.
     float coverage=clamp(ground_masks.r,0.0,1.0);

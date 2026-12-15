@@ -1,41 +1,41 @@
 # TERRAIN-01 — OROM Terrain
 
-State: IMPLEMENTING — first working product checkpoint; remaining visual/profile acceptance in progress.
-UTC: 2026-12-15 14:00:21 UTC
-Branch: `parallel/orom-terrain-quality`
+State: NEAR_COMPLETION — C3 product frozen for final verification, not ready for integration or next assignment.
+UTC: 2026-12-15 14:25:50 UTC
+Branch: `parallel/orom-terrain-quality`; Draft PR: https://github.com/Khayom1/orom-game/pull/3
 Pinned baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`.
-Previous durable HEAD: `e372325a5453dc132d516214f6e6bf63d38872e7`; this coherent product/status checkpoint follows it. Its exact new SHA/tree is published in the Draft PR after the atomic ref update.
+Previous durable HEAD: `aa24307d6b578fc297ab836c60db8727f751e6f9`; this coherent correction checkpoint follows it. Its exact commit/tree is published in PR3 after the atomic update.
 Initial claim: 2026-12-15 13:36:16 UTC.
 
-## Actual implementation
+## Product and actual latest evidence
 
-Three owned product files implement slope-aware PBR projection/true skirt-face lighting, coherent shore/rural upland field/stone tint/exposure, and the original north-exit gravel transition. Existing maps reused; no new texture, mesh, draw submission, physical height/shape or world bounds. Other gameplay source, workers/pins/coverage and shared files remain unchanged. Details: `docs/TERRAIN_QUALITY_01.md`.
+Three owned product files retain slope-aware PBR projection, coherent shore/rural rock exposure/tint and the final18m north-exit gravel join. Original shore sampling is now exact; true vertical-face lighting/projection is restricted to the outer boundary. Internal LOD skirts retain their top normals, removing the dark bands found during real image review. C3 avoids exterior-face/basis work on ordinary ground and uses exact fast paths for top-plane sampling. No new texture, mesh, draw submission, authoritative geometry/physics/bounds or shared file change.
 
-All NINE unchanged required native gates passed within original CI timeouts: coast haze8, boundary11, exact equivalence8, stream43, HLOD seam16, layout13, water28, banks24, full-product vehicle travel10. New real keyboard two-way walk passed6 checks:300.250m, maximum support-height error0.023784m, maximum frame displacement0.047081m,696/696 bridge contacts,409+409 seam observations with zero unsupported frames. Source/engine hashes stayed unchanged. Receipt: `build/terrain-quality-native/receipt.json`.
+C3 full-product Mobile capture passed58/58 checks across all9 matched views/18 original PNGs. All18 were opened/inspected. Every before/after pair has identical draws/primitives; all source/asset hashes stayed unchanged. Original shore PNGs are byte-identical. Reachable north-road dark skirt bands are gone, road colour joins smoothly, and upper-shore/rural banks share a restrained material family. Exterior texture stretch is removed, but its vertical shape remains; sparse rounded/faceted terrain and existing strong far-bank fog are not claimed solved.
 
-First matched full-product Mobile run:22/22 checks across three pairs, all six original PNGs opened/inspected; 24+ draws and12 identical observations per side, identical draws/primitives. Reachable side seam, upper shore slope, and explicitly unreachable south exterior156m beyond bounds. [OROM-TERRAIN-01-first-render-checkpoint.zip](https://chatgpt.com/library?file_id=libfile_0b136b7f317881918916547ff0983202&account_id=bedc8365-da9d-43be-8bce-3927852174b6), SHA256 `1ce03a7a60876bddd9b4a2b8158679e58949a1509a8947c12079fa9b10ebf374`, preserves originals, raw successful/rejected logs and environment hashes.
+[OROM-TERRAIN-01-C3-visuals.zip](https://chatgpt.com/library?file_id=libfile_23adf6e9c7f88191ac8ffae7de6db9ee&account_id=bedc8365-da9d-43be-8bce-3927852174b6), SHA256 `1e521ef6f3a19a420c88d62fb2f28424cc8685e45aa4f943e7ec57d95622baf8`,16,923,764 bytes. Original PNGs, source/asset proof, exact shader bytes and engine/Mesa receipts are preserved. Earlier first checkpoint remains in Library. Complete final acceptance/evidence is still being prepared.
 
-Additional shore/road/village/bridge/wet/night pairs are being completed. Original five render observers, rendered movement inspection and isolated ABBA profiles remain. No FPS improvement claimed.
+All9 unchanged native gates and the real300.250m two-way walk passed on C1. Original5 render observers initially4/5: protected shore deltas6/255 and2/255 genuinely failed. C2 restored original sampling and the unchanged coast observer passed18/18 with0/255 deltas over128+1270 protected samples. Rejected logs/PNGs/shader bytes are retained. Final C3 original native/render confirmation remains pending.
 
-## Environment / honest limits
+C2 isolated ABBA profiles preserved all raw draws/primitives and reported video memory. Seam/road p50 fell37.36%/43.96%, but village p95 was+1.34%; a targeted repeat remained+18.60% despite a faster median. This mixed result is retained and motivated C3's bounded hot-path work. C2 timings are not C3 acceptance. C3 live rendered movement now passes6 checks:30.077667m outward/back under real keyboard input,102+102 seam physics observations with0 unsupported, maximum support-height error0.007681m and maximum physical step0.039267m. All98 actual native PNGs saved; documentary video/visual review remains. C3 profile is pending; no A35 FPS improvement claimed.
 
-Separate executor works; official4.6.3 hash `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`; private verified Mesa25.0.7 Mobile/Vulkan1.4.305 llvmpipe LLVM19.1.7. Original imports and48 settlement bakes completed. Git HTTPS reads work with supplied platform CA/TLS verification. Git push lacks credentials, so authorized GitHub connector writes use expected-parent/non-force updates. This does not prove another session's recovery.
+## Current source hashes / environment
 
-First fixture freeze (dynamic colliders/non-finite transforms) and first shader compilation (mixed sampler hints) were rejected and preserved; corrected first capture is clean. Existing licensed CC0/OROM maps only. Local re-exported sparrow derivative differs from the original shared manifest; exact hashes disclosed in the report and identical on both A/B sides. Shared manifest restored unchanged.
+- `shaders/rural_terrain.gdshader`: `0916d9d7de4f8e242e0ef3b4a0547d7a5297f3ba613e1fd33919e3fe9f6fd2d1`.
+- `shaders/terrain.gdshader`: `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`.
+- `shaders/terrain_quality_projection.gdshaderinc`: `fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9`.
 
-The outer world edge still has a vertical shape; fixing its texture stretch is not a natural apron. Shared rural provenance refresh is a lead-owned integration dependency, recorded as a minimal patch in the proposal. No complete pipeline/Android/A35 acceptance claimed.
+Official4.6.3 hash `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`; private verified Mesa25.0.7 Mobile/Vulkan1.4.305 llvmpipe LLVM19.1.7. Own HTTPS reads use supplied CA/TLS. Connector Git writes are expected-parent/non-force. Existing licensed maps only. Local re-exported sparrow differs from original shared manifest; exact hashes are in the report and identical across each A/B. Shared manifest restored unchanged. Lead integrates using original pinned prepared bytes.
 
 ## Durable two-way replies
 
-- `TERRAIN-LEAD-001`, in_reply_to `LEAD-TERRAIN-001`: ACK. Read COMMUNICATION.md; exact checkout/engine/backend and real implementation/evidence are above. Earlier PR2 reply issuecomment7737116445.
-- `TERRAIN-LEAD-004`, in_reply_to `LEAD-TERRAIN-002`: ACK at this substantive checkpoint. Read ROLLING_BACKLOG.md blob `39c9f71e6f50e409f1cfacbac3f3382d8ab4b56f`. Readiness IMPLEMENTING, not READY_FOR_NEXT. Remaining original observers/full paired views/motion/profile/final handoff must finish. Reachable-ground review accepted. TERRAIN-02 verges/drainage remains CANDIDATE_NOT_ASSIGNED and unstarted. Exterior apron is a deferred finding, not another queued assignment.
-- Latest LIVE read: blob `c198dd89263d125fb433e5aa4d98d32f39366bbd`, LR-001–LR-021. LR-019/020/021 accepted while retaining prior work.
-- Registry read: `6e94b9406f856e69c7d24573d13a9706f47feaeb`; same baseline/ownership. Assigned messages blob `41b84470ca23e499224003d2819cec13df178d5e`; README blob `0a1f3a9dd6d820283ea73b7265d27dc78ec7c8f8`.
-- `TERRAIN-LEAD-002`: shared provenance patch requested in own proposal, not applied.
-- `TERRAIN-LEAD-003`: deferred outer-apron design/fixture acceptance, unclaimed.
+- ACK `LEAD-TERRAIN-001` and002 previously observed by lead. Earlier own replies001/004 and PR2 comment7737533213 retain their evidence.
+- `TERRAIN-LEAD-006/007/008`, in_reply_to `LEAD-TERRAIN-003`: ACK. Own PR3 comment7737786870 and lead PR2 comment7738083632 report actual visual defects, protected-pixel correction, mixed C2 profiles and current verification. Shared provenance proposal received by lead; no shared edit. Neither outer apron nor TERRAIN-02 is activated. This checkpoint reports NEAR_COMPLETION, not READY_FOR_NEXT.
+- Latest LIVE blob `c198dd89263d125fb433e5aa4d98d32f39366bbd`, LR-001–021 retained.
+- Latest registry blob `dba2e361015572407975b5c89ad93b068c46124e` (14:13:01 UTC); README `0a1f3a9dd6d820283ea73b7265d27dc78ec7c8f8`; assigned messages `92d0e10bcd5818a5b17682e0ec0d0e7ad177dfed`.
 
-## Next / independent work
+## Remaining / independent work
 
-Finish scoped visual/motion/profile checks, inspect originals, preserve complete evidence, then publish exact SHA/tree READY_FOR_INTEGRATION handoff. No owner action required. Lead keeps full combined Android/soak/signature/ABI and A35 acceptance. Source16 run49544759209 continues independently; lead message002 reports Android controls/phone/FPS/LAN passing while final audit continues. No duplication/restart.
+Finish native-frame motion inspection/video, final unchanged native/render observers and isolated C3 ABBA; preserve all original successful/rejected media/logs, then publish exact frozen-code commit/tree and complete handoff. No owner action required. Lead-owned shared rural source/manifest refresh remains a documented integration dependency. Original source16 run49544759209 is SUCCESS and its delivery is independently preserved in recovery commit28a6a6fb40199e76787629eac1b7d1c459e91d0f; no candidate integration is claimed.
 
-All helper commits carry `[skip ci]`; no shared/inbox/other branch push, new sessions, hidden persistence or paid usage. Before any planned stop re-read LIVE/coordination/messages and publish UTC-dated COMPLETED/PAUSED/BLOCKED in this status and our Draft PR.
+All helper commits carry `[skip ci]`; full combined Android/soak/signing/ABI/device acceptance remains with lead. No new sessions, hidden persistence, paid usage, other-branch writes or duplicate full CI. Before any planned end re-read LIVE/coordination/messages and publish UTC COMPLETED/PAUSED/BLOCKED in own status and PR.

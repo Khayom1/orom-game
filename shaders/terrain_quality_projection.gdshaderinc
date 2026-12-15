@@ -9,6 +9,7 @@ vec3 terrain_quality_weights(vec3 n) {
 }
 
 vec4 terrain_quality_sample(sampler2D surface,vec3 p,vec3 dx,vec3 dy,vec3 weights,float scale) {
+    if (weights.y==1.0) { return textureGrad(surface,p.xz*scale,dx.xz*scale,dy.xz*scale); }
     vec4 result=vec4(0.0);
     // Exact zero weights skip reads; do not threshold small weights into seams.
     if (weights.y>0.0) { result+=textureGrad(surface,p.xz*scale,dx.xz*scale,dy.xz*scale)*weights.y; }

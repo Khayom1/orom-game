@@ -19,9 +19,9 @@ Then run `python tools/rural_assets.py` and `python tools/rural_assets.py --chec
 
 Current candidate SHA256:
 
-- `shaders/rural_terrain.gdshader`: `2ce7053e5d165b26a9b337a8a806a6a2ede6c6ce16224c10b9c0ea7f43ff872b`
-- `shaders/terrain.gdshader`: `ef55c22607cc92597618142be7137d0dd13eaaeac29ae4909eeb8836637af746`
-- `shaders/terrain_quality_projection.gdshaderinc`: `b536d37a5876e55f01caec8b82827d4cdc582448f3c79fa1337e3a3463c30391`
+- `shaders/rural_terrain.gdshader`: `0916d9d7de4f8e242e0ef3b4a0547d7a5297f3ba613e1fd33919e3fe9f6fd2d1`
+- `shaders/terrain.gdshader`: `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`
+- `shaders/terrain_quality_projection.gdshaderinc`: `fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9`
 
 ## TERRAIN-LEAD-003 — optional natural exterior apron follow-on
 

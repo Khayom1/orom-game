@@ -33,9 +33,13 @@ def inputs():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=["observers", "profile", "pairs"])
+    parser.add_argument("suite", choices=["observers", "profile", "pairs", "motion"])
     parser.add_argument("--views", default="seam,village,north-road")
+    parser.add_argument("--only", help="Comma-separated original observer labels for a diagnosed retry")
+    parser.add_argument("--tag", default="", help="Evidence label suffix; preserves earlier raw logs/proofs")
     args = parser.parse_args()
+    if args.tag and not re.fullmatch(r"[a-z0-9-]+", args.tag):
+        parser.error("tag must contain lowercase letters, digits or hyphens")
     if not os.environ.get("OROM_GODOT"):
         raise SystemExit("Set OROM_GODOT to the verified official4.6.3 executable")
     if args.suite == "observers":
@@ -46,8 +50,18 @@ def main():
             ("rural-terrain-observer", "qa/rural_terrain_capture.gd", "OROM_RURAL_TERRAIN_RENDER_OK", ["--transition"]),
             ("rural-banks-observer", "qa/rural_banks_capture.gd", "OROM_RURAL_BANKS_RENDER_OK", []),
         ]
+        if args.only:
+            selected = set(args.only.split(","))
+            unknown = selected - {run[0] for run in runs}
+            if unknown:
+                parser.error("unknown observers: " + ",".join(sorted(unknown)))
+            runs = [run for run in runs if run[0] in selected]
+        if args.tag:
+            runs = [(label + "-" + args.tag, script, marker, options) for label, script, marker, options in runs]
+    elif args.suite == "motion":
+        runs = [("terrain-quality-motion" + ("-" + args.tag if args.tag else ""), "qa/terrain_quality_motion.gd", "OROM_TERRAIN_QUALITY_MOTION_OK", [])]
     else:
-        label = "terrain-quality-" + args.suite
+        label = "terrain-quality-" + args.suite + ("-" + args.tag if args.tag else "")
         options = ["--prefix=" + label]
         if args.views:
             options.append("--views=" + args.views)
@@ -86,7 +100,7 @@ def main():
         (ROOT / "build" / (label + "-proof.json")).write_text(json.dumps(row, indent=2) + "\n")
         rows.append({key: value for key, value in row.items() if key != "inputs_before"})
         print(("PASS " if row["passed"] else "FAIL ") + label, flush=True)
-    (ROOT / "build" / ("terrain-quality-" + args.suite + "-suite.json")).write_text(json.dumps(rows, indent=2) + "\n")
+    (ROOT / "build" / ("terrain-quality-" + args.suite + ("-" + args.tag if args.tag else "") + "-suite.json")).write_text(json.dumps(rows, indent=2) + "\n")
     return 0 if all(row["passed"] for row in rows) else 1
 
 

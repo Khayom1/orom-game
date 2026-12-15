@@ -8,7 +8,15 @@ Source baseline is `1cefb799ad4b6519b02ead0aded31d546c5cdf31` (source16). Only t
 2. Rural upland uses the same field wavelengths, stone scale, muted stone tint and exposed-rock pockets as the retained upper shore. The original rural material could cover a steep hillside with a uniform, much brighter pebble layer. The matched slope pair now retains one coherent material family across the original boundary. Existing pasture/riparian tint and wetness remain.
 3. The original village's final18m north exit blends its gravel colour and normal into the rural road material using already sampled maps. Coast/cabin/loop-road coordinates and their surface paths remain unchanged.
 
-No new texture, mesh, draw submission or asset download is added by the product patch. The shader uses explicit gradients computed before coverage discard/material branches. Zero-weight projections are skipped without thresholding small weights into visible seams. Rural zero-weight gravel/rock reads are also skipped. Final measured cost is reported separately; fewer reads in a particular branch is not a phone FPS claim.
+No new texture, mesh, draw submission or asset download is added by the product patch. Blended projections use explicit gradients computed before coverage discard/material branches. Protected original-shore pixels retain their original implicit sampler operations exactly. Zero-weight projections are skipped without thresholding small weights into visible seams. Rural zero-weight gravel/rock reads are also skipped. Final measured cost is reported separately; fewer reads in a particular branch is not a phone FPS claim.
+
+## Review corrections after the first product checkpoint
+
+The first checkpoint `aa24307d6b578fc297ab836c60db8727f751e6f9` is recoverable but was not accepted as final. Original five render observers produced four passes and one failure. `coast_surface_capture.gd` detected maximum protected RGB differences of6/255 and2/255 in its rim/coast views. The new explicit anisotropic gradients were not bit-identical to the original implicit texture calls even where the projection weight selected the original xz plane. Protected samples now retain the original `texture()` calls; only actual upper-slope blended projections use the helper. The unchanged original observer subsequently passed all18 checks, with exactly0/255 protected differences at128 rim and1270 coast samples. Original2939 and source16 shader references remain unchanged.
+
+Direct image review also found new dark bands at internal coarse/fine skirt edges in the first north-road, village and transition pictures. Internal skirts inherit the top normal deliberately to conceal height differences. The true vertical-face projection/lighting override is now restricted to the physical world's exterior boundary; internal skirts keep the top normal and coverage/discard behaviour. Source arrays, collision and fixtures remain untouched. Matched final images and movement/profile checks assess this correction separately.
+
+The rejected observer result, its full log, inputs, original PNGs and three shader files are preserved under `terrain-quality-checkpoints/c1-observers` in the complete evidence packet. The corrected original coast observer has a separate `c2-coast-protection` checkpoint. Neither failure is rewritten as a pass. Local final acceptance remains in progress until the remaining images, movement and profile are reviewed.
 
 ## First accepted local render checkpoint
 
@@ -39,6 +47,30 @@ Archive SHA256: `1ce03a7a60876bddd9b4a2b8158679e58949a1509a8947c12079fa9b10ebf37
 
 - The first new capture fixture kept dynamic colliders active while freezing time; non-finite transform errors followed. Interrupted and rejected. The fixture now follows the existing coast observer: retain only static support, cross a physics/process boundary, then freeze time. Corrected runs have no such runtime errors. This is a fixture correction, not a modified gameplay system.
 - The first candidate compiler rejected reuse of one sampler-argument helper with different filter/texture hints (linear field versus source-color rock). Interrupted and rejected. Separate linear-field and source-color functions now satisfy actual Godot4.6 requirements. A clean error log is required independently of any PASS marker.
+
+## Preserved pre-optimization render profiles (C2)
+
+The C2 product shader SHA256 values are rural `8b6ce1028ee5d1b95569a786d48834b426757d7e9dce4d94a49b16f0c00addc6`, original shore `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`, and include `b536d37a5876e55f01caec8b82827d4cdc582448f3c79fa1337e3a3463c30391`. No other Godot/Blender work from this session ran during these profiles. Host load outside this session is uncontrolled.
+
+Fresh exact-source16/candidate ABBA:24 warmup draws and60 timed actual draws per pass, four passes per view. The table pools120 actual intervals per material/view; p50 is the median and p95 is sorted index114/120. Raw individual blocks are retained, including slower intervals. Captures/readback and fixed-fps are excluded from timed intervals. Same camera, scene, geometry, climate, shader TIME and scale within each pair; simulation/AI paused. This measures isolated render cost, not live gameplay speed or physical A35 performance.
+
+| View | Source16 p50 / p95 ms | Candidate p50 / p95 ms | p50 / p95 change | Draws | Primitives |
+|---|---:|---:|---:|---:|---:|
+| Reachable side seam |217.397 /318.702|136.180 /198.381|−37.36% /−37.75%|60|215453|
+| North exit road |345.142 /563.973|193.432 /291.426|−43.96% /−48.33%|66|193921|
+| Bogiston village |174.356 /251.414|166.671 /254.778|−4.41% /+1.34%|143|406701|
+
+Every raw draw/primitives observation within each view matches across all four passes. Reported video memory is identical across materials:177.656MiB seam,178.029MiB road,187.647MiB village. Engine static ranges are157.827–157.881MiB,159.584–159.629MiB and166.657–166.702MiB respectively, including the accumulating test records. These counters do not measure driver/process memory or device battery/thermals. All timed terrain queues remain settled. The clear improvement is on the terrain-heavy seam/road views; village tail latency is not claimed improved. The single targeted village repeat retained the same settings and source. It measured source16 p50/p95 178.694/215.325ms and C2 138.300/255.383ms: a faster median, but an18.60% worse tail. Draws143 and primitives419115 matched within that repeat. Its separate frozen scene had12414 more visible primitives than the village cut reached after the other two views, so the two trials are not pooled and are not claimed to be the identical whole scene across runs. Report SHA256 `bac94149fb948654bbb47b9b6511d5799e9f73e759ab00498d806806d507f3c8`. The tail result is retained as a measured limitation, not renamed a speedup.
+
+This motivated the C3 bounded shader work: calculate exterior-face/basis correction only on the real outer edge, use direct top-plane field reads for ordinary ground, and give flat rock an exact single-projection early return. All explicit gradients remain computed before divergent coverage branches. No quality, scene, geometry or texture resolution reduction is used. Final C3 captures/profiles are verified separately; the C2 timings are not its acceptance evidence.
+
+Evidence: `terrain-quality-profile-c2.json`, its full input proof/log, and `terrain-quality-profile-c2-summary.json`. JSON report SHA256 `c0e3e31475fb4ba07146c3a7a23cd383f1a2559ed5586a77a1e0d08231f797e5`.
+
+## C3 matched visual milestone
+
+The final hot-path candidate passed all58 checks across9 matched actual views in378.887 seconds, with unchanged source/assets and identical per-pair draws/primitives. All18 PNGs were opened and reviewed. Original shore images are byte-identical, SHA256 `1ee821db87cbf9aadab9d8447444ae9314b94b82f2c6cbb56f0a9be406cf1f5e`. North-road before/after hashes are `583705fd87693addc1a7a3429c89a04d3a465c075db8a1c831dd1ccc7be01f57` / `7721e0ded6e9de1af817a6f83d9294c36d05ee5e26392902b60b485e5a7244e8`: original colour discontinuity softened and the C1 dark skirt bands removed. Full per-view hashes, cameras, climate, queue readiness and geometry counters are in the report.
+
+[OROM-TERRAIN-01-C3-visuals.zip](https://chatgpt.com/library?file_id=libfile_23adf6e9c7f88191ac8ffae7de6db9ee&account_id=bedc8365-da9d-43be-8bce-3927852174b6), SHA256 `1e521ef6f3a19a420c88d62fb2f28424cc8685e45aa4f943e7ec57d95622baf8`,16,923,764 bytes. Source bytes and full input/engine/Mesa proof are included. C3 live rendered two-way movement also passed6 checks over30.077667m with98 original native PNGs,102+102 seam physics observations and0 unsupported frames; maximum support-height error0.007681m, maximum physical step0.039267m. Motion visual review/encoding and final C3 native/original-observer/profile checks remain. Neither this visual milestone nor C2 timing implies Android/device acceptance.
 
 ## Source/asset provenance and bounded scope
 
