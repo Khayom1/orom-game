@@ -22,6 +22,7 @@ const CharacterVisual = preload("res://game/character_visual.gd")
 const Interaction = preload("res://game/interaction.gd")
 const SettingsPanel = preload("res://game/settings_panel.gd")
 const PerformanceMeter = preload("res://game/performance_meter.gd")
+const RenderBudget = preload("res://game/render_budget.gd")
 const DeviceBenchmark = preload("res://game/device_benchmark.gd")
 const LivingWorld = preload("res://game/living_world.gd")
 const Soundscape = preload("res://game/audio_manager.gd")
@@ -75,6 +76,9 @@ var diagnostics_clock := 0.0
 var save_clock := -1.0
 var sample_clock := 0.0
 var adaptive_scale := 0.85
+var _render_ceiling := 0.85
+var _render_floor := 0.60
+var _render_budget:Dictionary={}
 var healthy_windows := 0
 var subtitle: Label
 var subtitle_clock := 0.0
@@ -436,6 +440,7 @@ func _setup_performance_tools() -> void:
 	settings_panel.benchmark_stop_requested.connect(func():device_benchmark.stop())
 	settings_panel.set_benchmark_status(device_benchmark.status())
 	get_viewport().size_changed.connect(_update_performance_visibility)
+	get_viewport().size_changed.connect(_render_surface_changed)
 	_update_performance_visibility()
 
 func _start_device_benchmark(scenario:String,duration_seconds:int) -> void:
@@ -659,6 +664,11 @@ func diagnostics() -> Dictionary:
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
 	var result:={"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
 	result.version=ProjectSettings.get_setting("application/config/version","")
+	result.render_budget=_render_budget.duplicate(true)
+	var estimate:Vector2i=RenderBudget.estimated_pixels(_render_surface_size(),get_viewport().scaling_3d_scale)
+	result.render_budget.effective_scale=get_viewport().scaling_3d_scale
+	result.render_budget.estimated_3d_pixels=[estimate.x,estimate.y]
+	result.render_budget.pixel_size_is_estimate=true
 	if is_instance_valid(performance_meter):
 		result.performance_display=performance_meter.readout()
 		result.performance_display.label_visible=performance_meter.label.visible
@@ -754,9 +764,9 @@ func _adapt_quality() -> void:
 	if not bool(settings.adaptive) or smoke_test or settings_panel.visible: return
 	var fps:=float(Engine.get_frames_per_second())
 	var target:=float(Engine.max_fps)
-	var ceiling:float=[0.68,0.85,1.0][int(settings.quality)]
+	var ceiling:float=_render_ceiling
 	if fps<target*0.84:
-		adaptive_scale=maxf(0.60,adaptive_scale-0.06)
+		adaptive_scale=maxf(_render_floor,adaptive_scale-0.06)
 		healthy_windows=0
 	elif fps>target*0.96:
 		healthy_windows+=1
@@ -766,6 +776,24 @@ func _adapt_quality() -> void:
 	else: healthy_windows=0
 	get_viewport().scaling_3d_scale=adaptive_scale
 
+func _render_surface_size()->Vector2i:
+	# canvas_items keeps3D at the actual output-window resolution. The
+	# stretched2D visible rect is an input/UI coordinate system, not this size.
+	var viewport:=get_viewport()
+	if viewport is Window:return (viewport as Window).size
+	return Vector2i(viewport.get_texture().get_size())
+
+func _refresh_render_budget(reset:bool)->void:
+	var budget:Dictionary=RenderBudget.limits(_render_surface_size(),int(settings.quality),bool(settings.adaptive))
+	adaptive_scale=RenderBudget.resize_scale(adaptive_scale,_render_ceiling,budget,reset)
+	_render_ceiling=float(budget.ceiling);_render_floor=float(budget.floor)
+	_render_budget=budget
+	if reset:healthy_windows=0
+	get_viewport().scaling_3d_scale=adaptive_scale
+
+func _render_surface_changed()->void:
+	if initialized:_refresh_render_budget(false)
+
 func _setting_changed(key:StringName,value:Variant) -> void:
 	settings[key]=value
 	if key==&"show_fps":
@@ -773,16 +801,17 @@ func _setting_changed(key:StringName,value:Variant) -> void:
 		settings_panel.sync(settings)
 		_save_settings()
 	else:
-		_apply_settings()
+		# Volume, sensitivity, subtitles, diagnostics and the frame-cap control
+		# must not repeatedly reset a settled automatic resolution upward.
+		_apply_settings(key in [&"quality",&"adaptive"])
 	save_clock=0.5
 
-func _apply_settings() -> void:
+func _apply_settings(reset_render_budget:bool=true) -> void:
 	var q:=clampi(int(settings.quality),0,2)
 	settings.quality=q
 	settings.fps=clampi(int(settings.fps),0,2)
 	Engine.max_fps=PerformanceMeter.frame_cap(int(settings.fps))
-	adaptive_scale=[0.68,0.85,1.0][q]
-	get_viewport().scaling_3d_scale=adaptive_scale
+	_refresh_render_budget(reset_render_budget)
 	get_viewport().msaa_3d=Viewport.MSAA_2X if q==2 else Viewport.MSAA_DISABLED
 	if sun!=null:sun.directional_shadow_max_distance=[22.0,42.0,64.0][q]
 	sun.shadow_enabled=q>0
