@@ -59,6 +59,23 @@ func _run() -> void:
 	var expected_ms := float(game.frame_sample_time_usec - resumed_at) / 1000.0
 	info = game.diagnostics()
 	check("next resumed frame records only its actual monotonic interval", resumed_seconds >= 0.02 and game.frame_samples.size() == 1 and absf(resumed_seconds * 1000.0 - expected_ms) < 0.001 and absf(float(info.frame_p95_ms) - expected_ms) < 0.001, {"observed_interval_ms": resumed_seconds * 1000.0, "p95_ms": info.frame_p95_ms})
+	# The two OS blockers can arrive/release in either order. Keep the original
+	# five timing assertions above; a partial release is still background time.
+	var sequences:Array=[
+		[MainLoop.NOTIFICATION_APPLICATION_PAUSED,MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT,MainLoop.NOTIFICATION_APPLICATION_RESUMED,MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN],
+		[MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT,MainLoop.NOTIFICATION_APPLICATION_PAUSED,MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN,MainLoop.NOTIFICATION_APPLICATION_RESUMED]]
+	for index in sequences.size():
+		var sequence:Array=sequences[index]
+		for event:int in sequence.slice(0,3):game.notification(event)
+		OS.delay_msec(35)
+		check("partial lifecycle release still excludes background time "+str(index),not game.frame_sampling_active and game._record_frame_interval()==0.0 and game.frame_sample_time_usec==0 and game.frame_samples.is_empty())
+		game.notification(int(sequence[3]))
+		check("both lifecycle states release to a fresh foreground window "+str(index),game.frame_sampling_active and game._record_frame_interval()==0.0 and game.frame_sample_time_usec>0)
+		var primed:int=game.frame_sample_time_usec
+		game.notification(int(sequence[3]))
+		OS.delay_msec(20)
+		var repeated:float=game._record_frame_interval()
+		check("duplicate release does not discard a real foreground interval "+str(index),repeated>=.015 and game.frame_samples.size()==1 and game.frame_sample_time_usec>primed)
 	await _finish(game)
 
 func _finish(game: Node) -> void:

@@ -82,6 +82,8 @@ var diagnostic_label: Label
 var frame_samples: Array[float] = []
 var frame_sample_time_usec: int = 0
 var frame_sampling_active := true
+var _application_paused := false
+var _application_focused := true
 var settings := {"quality":1,"fps":0,"show_fps":false,"adaptive":true,"sensitivity":1.0,"touch_scale":1.0,"left_handed":false,"invert_y":false,"subtitles":true,"nature_volume":0.8,"effects_volume":0.75,"voice_volume":0.8,"music_volume":0.20,"diagnostics":false}
 
 func _ready() -> void:
@@ -815,14 +817,22 @@ func _save_settings() -> void:
 	config.save("user://orom.cfg")
 
 func _notification(what:int) -> void:
-	if not initialized: return
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		_reset_frame_sampling(false)
-		player.reset_motion()
-		_save_settings()
-	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
-		_reset_frame_sampling(true)
-	elif what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_FOCUS_IN]:
+		match what:
+			NOTIFICATION_APPLICATION_PAUSED:_application_paused=true
+			NOTIFICATION_APPLICATION_RESUMED:_application_paused=false
+			NOTIFICATION_APPLICATION_FOCUS_OUT:_application_focused=false
+			NOTIFICATION_APPLICATION_FOCUS_IN:_application_focused=true
+		# These are independent OS states. A partial release must not advance
+		# world time or import a background gap into adaptive frame sampling.
+		var foreground:bool=not _application_paused and _application_focused
+		if frame_sampling_active!=foreground:_reset_frame_sampling(foreground)
+		if initialized and not foreground:
+			player.reset_motion()
+			_save_settings()
+		return
+	if not initialized:return
+	if what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
 		if products!=null and products.phone!=null and products.phone.focus_mode: products.phone.back()
 		else: _toggle_settings()
 

@@ -30,6 +30,13 @@ accepted and saved; see recovery commit28a6a6f/docs/SOURCE16_ACCEPTED.md.
   injected lifecycle notification testing with Dummy44100Hz, not Android OS
   dispatch or subjective listening acceptance. Its original44-check native
   gate and raw PCM files are now required in the combined workflow/delivery.
+- Main clock lifecycle now keeps independent application-pause and focus
+  blockers. Partial release remains background; duplicate release retains the
+  actual foreground interval. The same extended native observer preserves the
+  five original clock assertions and adds both event-order sequences. Original
+  Main failed4/11; corrected Main passed11/11, with clean actual engine exits,
+  no warnings/errors and exact source/observer hashes. These intentional stalls
+  and injected notifications are not a performance benchmark or Android OS test.
 
 No claim of overall cinematic quality, human listening approval, real A35 FPS,
 physical Android installation or two-device LAN acceptance follows from these
@@ -71,8 +78,11 @@ pixel, timing, original physics or service-inventory assertion was relaxed.
 
 - Cabin: original Vehicle41/Pickup32 and new native19 pass. First six-view
   Mobile capture exposed an over-bright emissive dial that hides markings;
-  material emission multiplication and an actual contrast check are pending
-  final render. Hand/skin readiness in the cold idle view is not yet accepted.
+  the emission multiplication correction now passes actual day/night contrast
+  and cold first-person skin readiness. Final six-view run70.79s passed22/23:
+  full turned-wheel wrists miss by97.55/49.36mm in unchanged source16 arm IK.
+  Overall cabin acceptance remains blocked; all six real images and the raw
+  failed run are preserved. Lead is diagnosing actual rig reach before a fix.
 - Audio focus: reviewed scoped fix is present; actual combined-tree native
   and Android OS dispatch acceptance remains pending.
 - Terrain PR3: newer material/seam work and original native gates are present;
@@ -115,3 +125,39 @@ service rejection, not a cooldown cause. No filesystem remount was attempted.
 A fresh writable/tmp checkout was restored from exact6d1, and independent
 Git object verification succeeded. All new writing/engine work uses that
 workspace. Published checkpoints and source16 artifacts are unaffected.
+
+## 2026-12-15 15:15 UTC — current measured work
+
+The exact ordinary source16 headless diagnostic completed20 real process turns
+with the engine script profiler and actual memory/callback counters. It shows
+substantial NPC native collision/transform work and6–8 physics catch-up steps
+per process turn. It does not measure a renderer or Galaxy A35 FPS. Narrow candidate
+b351629552a24459efcce7f8f8c5fee30aa2dad7 is now reviewed in this integration tree:
+11 native equivalence/notification checks and124 retained movement/swimming/
+obstacle/crowd checks passed on its frozen source. No cadence or world content
+is reduced. One adjacent headless20-turn candidate/source16 observation has
+wall-turn medians34.434/97.004ms, but shared-host interference, profiler overhead
+and delayed monitors prohibit a rendered-FPS/A35/robust speedup claim.
+See PERFORMANCE_LR022_CAPSULE.md and preserved raw archive238a7d1eadbb44999d49f185d0e2c8117d897989dee2c75136023c2f34daa066.
+Earlier90-second readiness failures and a later native SIGKILL are preserved.
+The initial cold-shader-only explanation is not established.
+
+Lead now directly inspected all18 original Terrain C3 paired PNGs and checked
+the published archive SHA/CRC and58 real report rows. The road material join
+and slope texture continuity improve; the shore originals are byte-identical.
+Far-bank weather haze, coarse rounded geometry and sparse settlement art remain
+visible defects. C3 final timing/runtime/movement handoff remains pending. See
+terrain-c3-root-review.json for per-view observations and original image hashes.
+
+The new asset_bundle_checks module has six passing adversarial archive checks
+for exact fauna WAV/instrument texture import targets. It is preparatory and
+not yet wired into check_apk: final candidate integration must require actual
+compiled resources plus the corresponding native decoder/mixer/render gates.
+
+Temporary native checks use a hash-verified read-only prepared-input view to
+avoid another350.9MB RAM copy after the filesystem fault. It may not be used
+for editor/import/export. Final combined CI still prepares its own clean cache.
+
+LR025 is now acknowledged. LR010_FOUNDATION_ACCOUNTABILITY.md distinguishes
+actual source16 product, new candidates and unfinished aspirational/device
+requirements. No expansion replaces the unaccepted mobile/visual foundation.

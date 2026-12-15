@@ -137,7 +137,9 @@ func prepare_network_swim(delta: float, active: bool) -> void:
 func sync_swim_collision() -> void:
 	if collision_shape==null:return
 	var heading:float=avatar.rotation.y-PI if avatar!=null else facing
-	collision_shape.transform=swim_motion.capsule_transform(BODY_HEIGHT,heading)
+	var capsule_pose:Transform3D=swim_motion.capsule_transform(BODY_HEIGHT,heading)
+	if collision_shape.transform!=capsule_pose:
+		collision_shape.transform=capsule_pose
 
 func emit_water_stroke() -> void:
 	if avatar==null or not avatar.get("swim_pose") is RefCounted:return
@@ -326,7 +328,9 @@ func _physics_process(delta: float) -> void:
 	var physical_facing:=facing
 	if avatar!=null:
 		physical_facing=lerp_angle(avatar.rotation.y,facing+PI,1.0-exp(-minf(delta,.25)*13.0))-PI
-	collision_shape.transform=swim_motion.capsule_transform(BODY_HEIGHT,physical_facing)
+	var capsule_pose:Transform3D=swim_motion.capsule_transform(BODY_HEIGHT,physical_facing)
+	if collision_shape.transform!=capsule_pose:
+		collision_shape.transform=capsule_pose
 	floor_snap_length=0.0 if swimming else .45
 	if swimming:
 		velocity.y = swim_motion.buoyant_velocity(delta,global_position.y,velocity.y)

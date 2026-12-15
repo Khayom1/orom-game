@@ -199,6 +199,7 @@ jobs:
           run_gate res://qa/living_world_test.gd OROM_LIVING_WORLD_OK build/living-world.log
           run_gate res://tests/character_runtime.gd OROM_CHARACTER_OK build/character-runtime.log
           run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
+          run_gate res://qa/mobile_quality_profile_capsule_test.gd OROM_MOBILE_QUALITY_CAPSULE_OK build/mobile-quality-capsule.log
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
           run_gate res://qa/clock_authority_test.gd OROM_CLOCK_AUTHORITY_OK build/clock-authority.log 60
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log

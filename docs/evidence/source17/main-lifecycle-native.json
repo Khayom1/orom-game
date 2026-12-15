@@ -1,0 +1,188 @@
+{
+  "base_commit": "e32311951a37048cc787dca876f8a78e4ec18dd3",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "candidate_restored": true,
+  "entries": [
+    {
+      "label": "before",
+      "command": [
+        "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/orom-integration17",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://qa/frame_timing_test.gd"
+      ],
+      "source_sha256": "e05d64d9900bbfa122bc468039fa1d791da004b2feb307cf575e1183ae4a9cac",
+      "observer_sha256": "db01922abd99441b44efd22989989289c0d603242ee55e5da91d60d64bdeafdd",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 6.358812325999679,
+      "report": {
+        "checks": [
+          {
+            "detail": "",
+            "passed": true,
+            "test": "first foreground frame primes without a fabricated interval"
+          },
+          {
+            "detail": {
+              "observed_interval_ms": 850.196,
+              "p95_ms": 850.196
+            },
+            "passed": true,
+            "test": "850ms foreground stall survives the simulation delta cap"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "pause clears samples and cadence while ignoring background time"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "resume primes a new window without importing the pause gap"
+          },
+          {
+            "detail": {
+              "observed_interval_ms": 35.234,
+              "p95_ms": 35.234
+            },
+            "passed": true,
+            "test": "next resumed frame records only its actual monotonic interval"
+          },
+          {
+            "detail": "",
+            "passed": false,
+            "test": "partial lifecycle release still excludes background time 0"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "both lifecycle states release to a fresh foreground window 0"
+          },
+          {
+            "detail": "",
+            "passed": false,
+            "test": "duplicate release does not discard a real foreground interval 0"
+          },
+          {
+            "detail": "",
+            "passed": false,
+            "test": "partial lifecycle release still excludes background time 1"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "both lifecycle states release to a fresh foreground window 1"
+          },
+          {
+            "detail": "",
+            "passed": false,
+            "test": "duplicate release does not discard a real foreground interval 1"
+          }
+        ],
+        "engine": "4.6.3-stable (official)",
+        "passed": false,
+        "performance_benchmark": false,
+        "physical_device_performance_verified": false,
+        "scope": "Real monotonic clock and production Main scene; intentional OS stalls and lifecycle notifications"
+      },
+      "source_unchanged": true,
+      "log_sha256": "ded4bcffef5e69642cb368f9851681d031cd82a186a4ac7f4be17fee0956630d"
+    },
+    {
+      "label": "candidate",
+      "command": [
+        "/workspace/scratch/e1c0a20134c1/toolchain-restored/Godot_v4.6.3-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/orom-integration17",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://qa/frame_timing_test.gd"
+      ],
+      "source_sha256": "51ddc59b93eca65f93ef245ab4118bbd2af69d62e5da9dc678073eca9b958646",
+      "observer_sha256": "db01922abd99441b44efd22989989289c0d603242ee55e5da91d60d64bdeafdd",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 7.035511946999577,
+      "report": {
+        "checks": [
+          {
+            "detail": "",
+            "passed": true,
+            "test": "first foreground frame primes without a fabricated interval"
+          },
+          {
+            "detail": {
+              "observed_interval_ms": 850.177,
+              "p95_ms": 850.177
+            },
+            "passed": true,
+            "test": "850ms foreground stall survives the simulation delta cap"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "pause clears samples and cadence while ignoring background time"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "resume primes a new window without importing the pause gap"
+          },
+          {
+            "detail": {
+              "observed_interval_ms": 35.21,
+              "p95_ms": 35.21
+            },
+            "passed": true,
+            "test": "next resumed frame records only its actual monotonic interval"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "partial lifecycle release still excludes background time 0"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "both lifecycle states release to a fresh foreground window 0"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "duplicate release does not discard a real foreground interval 0"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "partial lifecycle release still excludes background time 1"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "both lifecycle states release to a fresh foreground window 1"
+          },
+          {
+            "detail": "",
+            "passed": true,
+            "test": "duplicate release does not discard a real foreground interval 1"
+          }
+        ],
+        "engine": "4.6.3-stable (official)",
+        "passed": true,
+        "performance_benchmark": false,
+        "physical_device_performance_verified": false,
+        "scope": "Real monotonic clock and production Main scene; intentional OS stalls and lifecycle notifications"
+      },
+      "source_unchanged": true,
+      "log_sha256": "df5da798b56281a43fafd8af67768ce0bc111e6c92eb2b2604ca2f8e50c07949"
+    }
+  ],
+  "scope": "Actual assembled Main, original five clock assertions plus both interleaved application lifecycle orders; injected notifications, no OS/device/performance claim."
+}
