@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_utc": "2026-12-15 17:06 UTC",
+  "updated_utc": "2026-12-15 17:14 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -33,15 +33,15 @@
       "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
-      "last_observed_head": "f5dd0414ffc6694935e2e787fed896ef0fd4f60f",
+      "last_observed_head": "d964731b51d2ebe6df500731193ad194baf840f0",
       "last_verified_product_result": "Root verifiedC4original161+walk6,5renderobservers40,source16control227.09348s/C4travel234.27838s,+3.16385%singlefixedsim, alloriginalbounds;21rootopenedoriginals pluspriorC3review. C4source4c35integrated62e8; combinedAndroid/devicepending; priorfailuresretained.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-011",
+      "pending_lead_message": "LEAD-TERRAIN-012",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
       "last_status_checked_utc": "2026-12-15 17:06 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-011"
+        "LEAD-TERRAIN-012"
       ],
       "last_status_blob": "d911ab07142716de7fc6dc58750487b658b46194",
       "acknowledged_lead_messages": [
@@ -770,9 +770,15 @@
     "state": "PUBLISHED comprehensive28LR/68original substantive requirements, nine owned packages with exact scoped evidence and unresolved acceptance; historical checkpoints clearly separated."
   },
   "engine_reservation": {
-    "owner": "Lead; fogactualrelease17:03:59.670130, steering120gateactualrelease17:04:55.457362; originalCabin6 next300s",
-    "until_utc": "2026-12-15 17:13:30 UTC",
-    "next_requested": "TERRAIN02 proposed17:13:30–17:31:30UTC for original300/330witness+600/630pairs; earlier explicitGO after actual lead release possible. FAUNA03 generation follows concrete180+30 request. Clock alone grants nothing.",
-    "policy": "No launch fromclock/request alone. No parallelnative/editor/import/profile during measuredrun. This is session coordination, not host-wide exclusivityproof."
+    "owner": "OROM Terrain; EXPLICIT GO LEAD-TERRAIN-012 comment7743355315",
+    "source": "d964731b51d2ebe6df500731193ad194baf840f0",
+    "state": "GRANTED_ACTUAL_START_ACK_PENDING",
+    "from_utc": "2026-12-15T17:14:00Z",
+    "until_utc": "2026-12-15T17:33:00Z",
+    "commands": [
+      "witness300native330outer",
+      "pairs600native630outer"
+    ],
+    "policy": "Each full bound plus35s must fit; sequential; no source change/editor/import/profile/extra gate. Actual preceding lead release17:12:54.687063. No automatic retry/extension. Other lead/Fauna native holds until actual release."
   }
 }
