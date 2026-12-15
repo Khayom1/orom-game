@@ -6,6 +6,7 @@ The initial cloud-authored checkpoint has not executed them; a runner must.
 from __future__ import annotations
 
 import copy
+import contextlib
 import hashlib
 import importlib.util
 import io
@@ -358,6 +359,29 @@ class ArchiveTests(unittest.TestCase):
             path.write_bytes(content)
             with self.assertRaises(BadZipFile):
                 R.extract_archive(path, Path(directory) / "extracted")
+
+
+class OutputSafetyTests(unittest.TestCase):
+    def test_existing_output_is_not_modified_even_to_record_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original = root / "existing-proof"
+            original.mkdir()
+            (original / "retained.json").write_bytes(b"immutable")
+            with contextlib.redirect_stderr(io.StringIO()):
+                result = R.main(["--repo", str(ROOT), "--output", str(original),
+                                 "--apksig-jar", str(root / "missing.jar")])
+            self.assertEqual(result, 2)
+            self.assertEqual(sorted(path.name for path in original.iterdir()), ["retained.json"])
+            self.assertEqual((original / "retained.json").read_bytes(), b"immutable")
+
+    def test_missing_jar_does_not_create_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "untouched"
+            with contextlib.redirect_stderr(io.StringIO()):
+                result = R.main(["--repo", str(ROOT), "--output", str(target)])
+            self.assertEqual(result, 2)
+            self.assertFalse(target.exists())
 
 
 class SourceLogAuditTests(unittest.TestCase):

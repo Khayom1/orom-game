@@ -587,6 +587,7 @@ def collect(args, client=None):
             "Missing or wrong independently pinned apksig JAR")
     controller = controller_identity()
     output.mkdir(parents=True)
+    args._created_output = True
     ci = output / "ci"
     ci.mkdir()
     fresh_json(output / "collector-source.json", {
@@ -711,6 +712,7 @@ def collect_prepared(args, client=None):
     assembler, verifier = exact_assembler(repo)
     controller = controller_identity()
     output.mkdir(parents=True)
+    args._created_output = True
     ci = output / "ci"
     ci.mkdir()
     fresh_json(output / "collector-source.json", {**controller, "selected_verifier": verifier})
@@ -779,6 +781,7 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    args._created_output = False
     try:
         require(args.prepared_only or args.apksig_jar is not None,
                 "--apksig-jar is required for delivery inspection")
@@ -792,7 +795,7 @@ def main(argv=None):
         message = str(error) if isinstance(error, Refusal) else type(error).__name__
         # Exact-source assembler Refusal is a separate class; give safe class
         # identity here, while its untouched raw evidence remains inspectable.
-        if args.output.exists() and args.output.is_dir():
+        if args._created_output and args.output.exists() and args.output.is_dir():
             failure = args.output / "COLLECTION_FAILED.json"
             if not failure.exists():
                 fresh_json(failure, {"source_commit": SOURCE_COMMIT, "run_id": RUN_ID,
