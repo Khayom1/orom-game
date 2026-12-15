@@ -1,0 +1,36 @@
+{
+  "native_attempt": "FAILED_INITIAL_INPUT_PRECONDITION; target bug not reproduced",
+  "candidate_executed": false,
+  "archive": {
+    "file": "/home/agent/orom-host-focus-run02-evidence/OROM-Host-Focus-Run02-Precondition-Failure.zip",
+    "bytes": 545740,
+    "sha256": "32913a961b542c19e3d43a572fdcd43347c34363e06116bc7a8985acff3c8dc8",
+    "members": 15,
+    "crc_and_members_verified": true
+  },
+  "actual_save_result": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/OROM-Host-Focus-Run02-Precondition-Failure.zip",
+    "file_id": "file_0000000086b8821181f33ccdf2268750",
+    "library_file_id": "libfile_7f56bc092b448191b5bbe8f8311fb686",
+    "file_name": "OROM-Host-Focus-Run02-Precondition-Failure.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "libdir_c90a75221c408191a47de3f6ff411a6a",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 545740,
+    "external_connectors_accessed": false
+  },
+  "original_runtime": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
+  "original_controller": "6d6a3fd12bf10c72c76131c6c735618e86a75fb7",
+  "original_fixture_sha256": "8b0a78e7882805ee1bc44f761f9ed6f31801db1f0cc69db1387c7f7969473621",
+  "native_raw_files_are_in_library_only": true
+}

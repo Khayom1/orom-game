@@ -20,14 +20,19 @@ class NativeReceiptTests(unittest.TestCase):
     def report(self,role='host'):
         labels=list(self.common)
         if role=='host':
-            labels += ['fresh authorized foreground packet drives initial',
+            labels += ['client ready for driver input acknowledged',
+                       'real phase message HF_CMD:host:1:DRIVE',
+                       'fresh authorized foreground packet drives initial',
                        'fresh authorized foreground packet drives after-first-release',
                        'fresh authorized foreground packet drives after-second-release',
                        'original foreground550ms watchdog still brakes silence',
                        'background tests never disconnect or revoke ownership',
                        'real disconnect finally releases driver claim']
         else:
-            labels += ['actual client connects over loopback','client uses actual driver door',
+            labels += ['client input owns driver after boarding','real phase message HF_ACK:READY_DRIVER',
+                       'actual W key reaches normal driver controls','actual W key reaches normal driver controls',
+                       'actual W key reaches normal driver controls',
+                       'actual client connects over loopback','client uses actual driver door',
                        'client ownership matches correct fleet seat','all host lifecycle phases complete',
                        'host lifecycle never evicts driver']
         result={'schema':'orom-lan-host-focus-v1','role':role,'complete':True,'passed':True,
@@ -35,6 +40,13 @@ class NativeReceiptTests(unittest.TestCase):
                 'source_before':dict(self.sources),'source_after':dict(self.sources),
                 'script_sha256':self.script,'engine':{'major':4,'minor':6,'patch':3,'build':'official','hash':module.ENGINE_BUILD},
                 'observations':[],'received_controls':[]}
+        if role=='client':
+            command=0
+            for row in result['checks']:
+                if row['label']=='client input owns driver after boarding':
+                    row['detail']={'transition':False,'enabled':True,'vehicle_mode':True,'driver_controls':True,'phone_focus':False,'seat':0}
+                elif row['label']=='actual W key reaches normal driver controls':
+                    command+=1;row['detail']={'command_id':str(command),'keyboard_w':True,'throttle':1.,'brake':0.}
         count=0
         if role=='host':
             for phase in module.PHASES:

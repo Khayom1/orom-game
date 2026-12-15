@@ -120,6 +120,40 @@ def input_snapshot(project, receipt_path, commit):
     return {'receipt_sha256':sha(receipt_path),'files':rows}
 
 
+def verify_readiness(report, role):
+    """Require actual client input ownership before the first DRIVE command."""
+    checks=report['checks']
+    def index(label):
+        found=[i for i,row in enumerate(checks) if row.get('label')==label]
+        require(len(found)==1,'Missing/ambiguous driver-readiness assertion: '+label)
+        return found[0]
+    if role=='host':
+        require(index('client ready for driver input acknowledged') <
+                index('real phase message HF_CMD:host:1:DRIVE') <
+                index('fresh authorized foreground packet drives initial'),
+                'Host commanded driving before client input readiness')
+        return
+    ready=index('client input owns driver after boarding')
+    acknowledged=index('real phase message HF_ACK:READY_DRIVER')
+    detail=checks[ready].get('detail',{})
+    require(isinstance(detail,dict) and detail.get('transition') is False and
+            detail.get('enabled') is True and detail.get('vehicle_mode') is True and
+            detail.get('driver_controls') is True and detail.get('phone_focus') is False and
+            type(detail.get('seat')) in (int,float) and not isinstance(detail['seat'],bool) and
+            detail['seat']==0 and ready<acknowledged,'Client readiness was not actual completed driver input ownership')
+    keys=[(i,row.get('detail',{})) for i,row in enumerate(checks)
+          if row.get('label')=='actual W key reaches normal driver controls']
+    require(len(keys)==3 and all(isinstance(row,dict) and isinstance(row.get('command_id'),str)
+                and re.fullmatch('[1-9][0-9]{0,3}',row['command_id']) for _,row in keys)
+                and len({row['command_id'] for _,row in keys})==3,
+            'Missing/ambiguous actual foreground key challenges')
+    for i,row in keys:
+        require(i>acknowledged and isinstance(row,dict) and row.get('keyboard_w') is True and
+                type(row.get('throttle')) in (int,float) and math.isfinite(row['throttle']) and .5<row['throttle']<=1 and
+                type(row.get('brake')) in (int,float) and math.isfinite(row['brake']) and 0<=row['brake']<.1,
+                'Foreground challenge did not use a captured ordinary W input')
+
+
 def verify_peer(report, raw_log, role, script_sha, expected_sources):
     require(isinstance(report,dict) and report.get('schema') == 'orom-lan-host-focus-v1' and
             report.get('role') == role and report.get('complete') is True and report.get('passed') is True,
@@ -127,6 +161,7 @@ def verify_peer(report, raw_log, role, script_sha, expected_sources):
     checks = report.get('checks')
     require(isinstance(checks,list) and 1 <= len(checks) <= 200 and
             all(isinstance(row,dict) and row.get('passed') is True for row in checks), 'Native assertion failure')
+    verify_readiness(report, role)
     require(report.get('source_before') == expected_sources == report.get('source_after') and
             report.get('script_sha256') == script_sha, 'Native source/script identity mismatch')
     require(report.get('engine',{}).get('hash') == ENGINE_BUILD and

@@ -1,0 +1,39 @@
+{
+  "scope": "Synthetic receipt/order tests and small Python subprocess fixtures only; revised native fixture UNRUN",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "*host_focus*.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-15T18:43:03.961216+00:00",
+  "finished_utc": "2026-12-15T18:43:09.984753+00:00",
+  "wall_seconds": 6.02345914399848,
+  "returncode": 0,
+  "source_before": {
+    "qa/lan_host_focus_peer.gd": "e22ed04df28af68fe549cbf910e0e9ab34abc53a66c5a4b71fd27cd64ac47a12",
+    "tools/test_lan_host_focus.py": "dcb26a2345a8b1d3c314fae0d992f7bb38e73b982a0cf6cee474f0fd35812d44",
+    "tools/host_focus_inputs.py": "afc0c397b942f36cf6c4e0b2d57ee48be9eec9bb762fc76ad8d8f8611cd48968",
+    "tests/test_host_focus_readiness.py": "174025bab83d7f095835349160b1d4aa224771692dbf3e769941d2da058755b6",
+    "tests/test_lan_host_focus.py": "969d949acd0ba0db624d75a8026373b6fe1c14136bbec33be7d8e8c564819d32",
+    "tests/test_host_focus_runner.py": "5472593d810b63dcaa92275c098e4b6f4dc1b091bef06b43913fc5e825416148",
+    "game/product_world.gd": "78a6cfe38fb019871358a6e70ef653468fffb3c009587f7e884cd5dfe226962c"
+  },
+  "source_after": {
+    "qa/lan_host_focus_peer.gd": "e22ed04df28af68fe549cbf910e0e9ab34abc53a66c5a4b71fd27cd64ac47a12",
+    "tools/test_lan_host_focus.py": "dcb26a2345a8b1d3c314fae0d992f7bb38e73b982a0cf6cee474f0fd35812d44",
+    "tools/host_focus_inputs.py": "afc0c397b942f36cf6c4e0b2d57ee48be9eec9bb762fc76ad8d8f8611cd48968",
+    "tests/test_host_focus_readiness.py": "174025bab83d7f095835349160b1d4aa224771692dbf3e769941d2da058755b6",
+    "tests/test_lan_host_focus.py": "969d949acd0ba0db624d75a8026373b6fe1c14136bbec33be7d8e8c564819d32",
+    "tests/test_host_focus_runner.py": "5472593d810b63dcaa92275c098e4b6f4dc1b091bef06b43913fc5e825416148",
+    "game/product_world.gd": "78a6cfe38fb019871358a6e70ef653468fffb3c009587f7e884cd5dfe226962c"
+  },
+  "source_unchanged": true,
+  "diff_check_returncode": 0,
+  "log_sha256": "170c18628c9de6c6dcc774ebb46aabd606eb317423d90192346c89bccb814ec9"
+}

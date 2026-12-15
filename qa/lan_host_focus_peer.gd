@@ -82,6 +82,10 @@ func _client_command(id:String,command:String) -> void:
 	else:
 		check(false,"known host phase",command);return
 	await frames(3)
+	if command=="DRIVE":
+		var captured:bool=bool(game.controls.keyboard_keys.get(KEY_W,false))
+		var ordinary:Vector3=game.controls.drive_input()
+		check(captured and ordinary.x>.5 and ordinary.z<.1,"actual W key reaches normal driver controls",{"command_id":id,"keyboard_w":captured,"throttle":ordinary.x,"brake":ordinary.z})
 	await chat(1,"HF_ACK:"+id)
 	if command=="DONE":done=true
 
@@ -148,8 +152,9 @@ func host_run() -> void:
 	if not await wait_for(func():return lan.peers.size()==2,20):check(false,"client joins");return
 	for id in lan.peers:
 		if id!=1:peer=id
-	if not await wait_for(func():return int(lan.seat_owners.get(0,0))==peer and product.remote_guests.has(peer) and car.seat_of(product.remote_guests[peer])==0,20):
+	if not await wait_for(func():return int(lan.seat_owners.get(0,0))==peer and product.remote_guests.has(peer) and car.seat_of(product.remote_guests[peer])==0 and acknowledgments.has("READY_DRIVER"),20):
 		check(false,"ordinary client entry reaches authoritative driver seat");return
+	check(acknowledgments.has("READY_DRIVER"),"client ready for driver input acknowledged")
 	check(car.network_authority and not car.freeze,"host retains real rigid-body authority")
 	if not await drive("initial"):return
 	app_event(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
@@ -192,9 +197,11 @@ func client_run() -> void:
 	await frames(20)
 	product._publish_player()
 	check(car.doors[0].use(game.player,&"vehicle_enter"),"client uses actual driver door")
-	if not await wait_for(func():return product.seat==0 and product.vehicle==car and not product.transition,15):
+	if not await wait_for(func():return product.seat==0 and product.vehicle==car and not product.transition and game.controls.enabled and game.controls.vehicle_mode and game.controls.driver_controls and not game.controls.phone_focus,15):
 		check(false,"actual authoritative entry completes");return
 	check(lan.peer_seat(lan.local_peer_id())==0,"client ownership matches correct fleet seat")
+	check(not product.transition and game.controls.enabled and game.controls.vehicle_mode and game.controls.driver_controls and not game.controls.phone_focus,"client input owns driver after boarding",{"transition":product.transition,"enabled":game.controls.enabled,"vehicle_mode":game.controls.vehicle_mode,"driver_controls":game.controls.driver_controls,"phone_focus":game.controls.phone_focus,"seat":product.seat})
+	if not await chat(1,"HF_ACK:READY_DRIVER"):return
 	check(await wait_for(func():return done,45),"all host lifecycle phases complete")
 	check(lan.peer_seat(lan.local_peer_id())==0,"host lifecycle never evicts driver")
 
