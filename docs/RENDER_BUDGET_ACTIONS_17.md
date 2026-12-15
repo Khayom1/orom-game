@@ -243,3 +243,42 @@ It does not itself launch the reserved execution ref. The lead must read back
 this exact commit before moving that ref. Original full-main600/660+5 hosted
 render acceptance, eight PNGs/480 intervals, direct visual review, Android and
 physical-device acceptance remain outstanding. The a34 failed run remains intact.
+
+## Hosted attempt 2: exact provenance failure before scene import
+
+The normal push of `c8eeaf0e7b9b35bbe70a544b96bcb530948b3148` produced
+[run 49632332497](https://github.com/Khayom1/orom-game/actions/runs/49632332497),
+attempt 1, job `152856523612`, which ended in failure at
+2026-12-15 19:52:31 UTC. The original 130 Python checks passed in 2.668 s.
+The full 679-file source admission was identical before and after restoration;
+the exact retained archive restored 94 raw files, verified 136 identical tracked
+files and skipped 218 import sidecars without changing source. Phone provenance
+verified 24 files and settlement provenance verified 14 files.
+
+The unchanged `tools/rural_assets.py --check` then rejected one stale row in
+`assets/rural/manifest.json`: `game/world_stream.gd` still listed 37,538 bytes /
+`d882bd3c2e158d16748e3170f02b32b1e341f319f011716b19cb225319ffdbc6`,
+while the accepted stream implementation has 38,566 bytes /
+`1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b`.
+The other 19 rows and all metadata matched. The original check also reproduced
+exit 1 locally. This attempt reached no Godot scene import, backend fingerprint,
+full-main ABBA block, image capture or gameplay result. The isolated paired
+streaming and original 43-check acceptance reported above remain separate.
+
+The original artifact `16923716312` contains 18 members and 268,880 bytes; its
+SHA-256 is `e590bc6a0c6bb782b0ade8c066f17d0713e2dc5e9f01147a159e96d8693f01ec`.
+The complete decoded job log is 59,873 bytes with SHA-256
+`f80217ffafde05d77d1fa0e84540c96937456121efcb750dfcb9941cf6373664`.
+Both are preserved unchanged with source, restoration and independent review
+receipts. The reviewed evidence bundle has SHA-256
+`11281a3c2e299e10201fe3c8bd07f71613d56060db2b66b72dbbf72cf715c19c`.
+
+This successor runs the original provenance generator and updates only its
+`world_stream.gd` manifest row. The generator, other 19 rows, metadata, runtime,
+workflow, controller, assertions, eight-block/480-interval requirement and
+original deadlines are unchanged. The generated manifest SHA-256 is
+`af4edb931b8f659c7475e508b669d06b1b57256f1b1ad46d24aa98b5d33688cc`.
+The original provenance check now passes for all 20 files, and the original
+130 Python checks passed again before publication. No local native replay was
+run. The reserved execution ref remains under the lead's separate approval;
+complete hosted rendering and physical-device performance remain unaccepted.
