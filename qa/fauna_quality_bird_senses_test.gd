@@ -14,6 +14,15 @@ const SOURCE_PATHS: Array[String] = ["game/fauna_quality_bird_senses.gd", "game/
 	"game/living_world.gd", "game/audio_manager.gd", "qa/fauna_quality_json.gd",
 	"qa/fauna_quality_bird_senses_test.gd", "qa/living_world_test.gd", "qa/residents_test.gd", "project.godot"]
 
+class MovingHazard:
+	extends RigidBody3D
+	# A disclosed native perception-contract fixture, not a full SUV or LAN peer.
+	# Its reported motion is the actual unfrozen body's velocity, never a proxy.
+	var network_authority: bool = true
+
+	func movement_speed() -> float:
+		return linear_velocity.length()
+
 var world: Node3D
 var owner: Node3D
 var life: Life
@@ -285,6 +294,199 @@ func _visibility() -> void:
 	await frames(2)
 
 
+func _moving_hazard(at: Vector3, motion: Vector3) -> MovingHazard:
+	var body: MovingHazard = MovingHazard.new()
+	body.position = at
+	body.gravity_scale = 0.0
+	body.can_sleep = false
+	body.linear_damp = 0.0
+	body.collision_layer = 16
+	body.collision_mask = 1 | 16
+	var collision: CollisionShape3D = CollisionShape3D.new()
+	var shape: BoxShape3D = BoxShape3D.new()
+	shape.size = Vector3(0.20, 0.20, 0.20)
+	collision.shape = shape
+	body.add_child(collision)
+	world.add_child(body)
+	body.add_to_group("orom_vehicle")
+	body.linear_velocity = motion
+	return body
+
+
+func _fair_visibility() -> void:
+	# Helper clocks are explicit test inputs, as in _visibility(). All visibility
+	# results are actual native rays against this registered/moved/removed solid.
+	# Accepted observer rows are disclosed inputs, not an implemented LAN adapter.
+	var strong: Node3D = Node3D.new()
+	strong.position = Vector3(0.0, 0.0, -1.15)
+	world.add_child(strong)
+	var weak: Node3D = Node3D.new()
+	weak.position = Vector3(1.8, 0.0, 0.15)
+	world.add_child(weak)
+	var local_peer: int = owner.get_multiplayer().get_unique_id()
+	var remote_peer: int = local_peer + 1000
+	var strong_id: String = "player:%d" % local_peer
+	var weak_id: String = "player:%d" % remote_peer
+	var wall: StaticBody3D = box(Vector3(0.0, 0.7, -0.55), Vector3(0.75, 1.6, 0.12))
+	await frames(2)
+	var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
+	var strong_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(owner.global_position + Vector3.UP * 0.14, strong.global_position + Vector3.UP * 0.65, 1 | 16))
+	var weak_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(owner.global_position + Vector3.UP * 0.14, weak.global_position + Vector3.UP * 0.65, 1 | 16))
+	check("fair perception fixture has a closer physically occluded threat and a weaker clear line",
+		int(strong_hit.get("collider_id", 0)) == wall.get_instance_id() and weak_hit.is_empty()
+		and strong.global_position.length() < weak.global_position.length(),
+		{"strong_hit": strong_hit.get("collider_id", 0), "wall_id": wall.get_instance_id(), "weak_hit_empty": weak_hit.is_empty()})
+	var helper: Senses = fresh_senses(360.0)
+	var trace: Array[Dictionary] = []
+	for index: int in range(2):
+		trace.append(helper.perceive(360.0 + float(index) * 0.31, 0.35, strong, [],
+			[{"peer_id": remote_peer, "position": weak.global_position, "velocity": Vector3.ZERO}]))
+	var visible_event: Dictionary = helper.consume_due(due(helper) + 0.001, "rest")
+	check("an occluded strongest candidate cannot starve the weaker visible candidate on its next eligible turn",
+		trace[0].get("selected_identity") == strong_id and not bool(trace[0].get("visible", true))
+		and not bool(trace[0].get("queued", true)) and trace[1].get("selected_identity") == weak_id
+		and bool(trace[1].get("visible", false)) and bool(trace[1].get("queued", false))
+		and float(trace[0].get("selected_strength", 0.0)) > float(trace[1].get("selected_strength", 1.0))
+		and visible_event.get("position") == weak.global_position and visible_event.get("kind") == &"player"
+		and int(helper.debug_snapshot().los_queries) == 2, {"samples": trace, "delivered": visible_event})
+	# Three real occluder changes must each produce their claimed selected result;
+	# an absent selection cannot make a negative visibility assertion pass.
+	var changes: Array[Dictionary] = []
+	for phase_index: int in range(3):
+		if phase_index == 0:
+			wall.global_position.x = 5.0
+		elif phase_index == 1:
+			wall.global_position.x = 0.0
+		else:
+			wall.queue_free()
+			weak.global_position = Vector3(1.65, 0.0, 0.35)
+		await frames(2)
+		var samples: Array[Dictionary] = []
+		var selected: Dictionary = {}
+		var fresh_weak: bool = false
+		var one_query: bool = true
+		for index: int in range(2):
+			var before: int = int(helper.debug_snapshot().los_queries)
+			var sample: Dictionary = helper.perceive(362.0 + float(phase_index) * 2.0 + float(index) * 0.31, 0.35, strong, [],
+				[{"peer_id": remote_peer, "position": weak.global_position, "velocity": Vector3.ZERO}])
+			samples.append(sample)
+			one_query = one_query and int(sample.get("los_queries", 0)) == 1 and int(helper.debug_snapshot().los_queries) - before == 1
+			if sample.get("selected_identity") == strong_id:
+				selected = sample
+			if sample.get("selected_identity") == weak_id:
+				fresh_weak = sample.get("selected_position") == weak.global_position
+		var expected_visible: bool = phase_index != 1
+		check("moving, replacing or removing the real occluder is re-evaluated within two eligible samples phase " + str(phase_index),
+			not selected.is_empty() and bool(selected.get("visible", not expected_visible)) == expected_visible
+			and fresh_weak and one_query, samples)
+		changes.append({"phase": phase_index, "samples": samples})
+	observations.append({"phase": "occluded_strongest_and_fresh_visible_observer", "initial": trace,
+		"occluder_changes": changes, "delivered": visible_event,
+		"bound": "Two currently eligible candidates, two eligible opportunities; helper clocks are disclosed test inputs, not elapsed native simulation."})
+	await _fair_visibility_capacity(strong, weak)
+	strong.queue_free()
+	weak.queue_free()
+	await frames(2)
+
+
+func _fair_visibility_capacity(strong: Node3D, weak: Node3D) -> void:
+	var hazards: Array[MovingHazard] = []
+	for index: int in range(4):
+		var side: float = -1.0 if index % 2 == 0 else 1.0
+		hazards.append(_moving_hazard(Vector3(side * 2.5, 0.4, -1.1 if index < 2 else 1.1), Vector3(side * 0.30, 0.0, 0.0)))
+	var wall: StaticBody3D = box(Vector3(0.0, 0.7, -0.55), Vector3(0.75, 1.6, 0.12))
+	await frames(2)
+	var first_peer: int = owner.get_multiplayer().get_unique_id() + 2000
+	var stable_ids: Array[String] = ["player:%d" % first_peer, "player:%d" % (first_peer + 1), "player:%d" % (first_peer + 2)]
+	for hazard: MovingHazard in hazards:
+		stable_ids.append("vehicle:%d" % hazard.get_instance_id())
+	var helper: Senses = fresh_senses(400.0)
+	var first_turn: Dictionary = {}
+	var trace: Array[Dictionary] = []
+	var current_only: bool = true
+	var bounded: bool = true
+	var strong_blocked: bool = false
+	var weak_visible: bool = false
+	var observers_now: Array = []
+	for index: int in range(8):
+		# The fourth observer identity changes every sample; other identities stay
+		# eligible while input ordering changes and actual rigid bodies move.
+		observers_now = [{"peer_id": first_peer, "position": strong.global_position, "velocity": Vector3.ZERO},
+			{"peer_id": first_peer + 1, "position": weak.global_position, "velocity": Vector3.ZERO},
+			{"peer_id": first_peer + 2, "position": Vector3(-2.0, 0.0, 0.5), "velocity": Vector3.ZERO},
+			{"peer_id": first_peer + 10 + index, "position": Vector3(2.0, 0.0, -0.8), "velocity": Vector3.ZERO}]
+		var vehicles_now: Array = hazards.duplicate()
+		if index % 2 == 1:
+			observers_now.reverse()
+			vehicles_now.reverse()
+		var fresh: Dictionary = {}
+		for row: Dictionary in observers_now:
+			fresh["player:%d" % int(row.peer_id)] = {"position": row.position, "velocity": row.velocity}
+		for hazard: MovingHazard in hazards:
+			fresh["vehicle:%d" % hazard.get_instance_id()] = {"position": hazard.global_position, "velocity": Vector3(hazard.linear_velocity.x, 0.0, hazard.linear_velocity.z)}
+		var before: int = int(helper.debug_snapshot().los_queries)
+		var sample: Dictionary = helper.perceive(400.0 + float(index) * 0.31, 0.35, null, vehicles_now, observers_now)
+		var selected: String = str(sample.get("selected_identity", ""))
+		var queue: Array = helper.debug_snapshot().get("perception_order", [])
+		var unique: Dictionary = {}
+		for identity: String in queue:
+			unique[identity] = true
+			current_only = current_only and fresh.has(identity)
+		if not first_turn.has(selected):
+			first_turn[selected] = index + 1
+		current_only = current_only and fresh.has(selected)
+		if fresh.has(selected):
+			current_only = current_only and sample.get("selected_position") == fresh[selected].position and sample.get("observed_velocity") == fresh[selected].velocity
+		bounded = bounded and int(sample.get("candidate_count", 0)) == 8 and queue.size() == 8 and unique.size() == 8
+		bounded = bounded and int(sample.get("los_queries", 0)) == 1 and int(helper.debug_snapshot().los_queries) - before == 1
+		strong_blocked = strong_blocked or (selected == stable_ids[0] and not bool(sample.get("visible", true)))
+		weak_visible = weak_visible or (selected == stable_ids[1] and bool(sample.get("visible", false)) and bool(sample.get("queued", false)))
+		trace.append({"opportunity": index + 1, "physics_frame": Engine.get_physics_frames(), "fresh": fresh, "sample": sample, "identity_queue": queue})
+		await frames(2)
+	var all_served: bool = true
+	for identity: String in stable_ids:
+		all_served = all_served and first_turn.has(identity) and int(first_turn.get(identity, 99)) <= 8
+	check("all continuously eligible threats receive an actual ray within eight opportunities despite ordering and identity churn",
+		all_served and strong_blocked and weak_visible and current_only and bounded,
+		{"first_turn": first_turn, "stable_ids": stable_ids, "current_only": current_only, "bounded": bounded, "strong_blocked": strong_blocked, "weak_visible": weak_visible})
+	var duplicate: Dictionary = helper.perceive(403.0, 0.35, null, [hazards[0], hazards[0], hazards[1], hazards[1]], observers_now)
+	var duplicate_queue: Array = helper.debug_snapshot().get("perception_order", [])
+	check("duplicate native vehicle references consume one identity each and retired candidates leave the queue",
+		int(duplicate.get("vehicle_count", 0)) == 2 and int(duplicate.get("candidate_count", 0)) == 6 and duplicate_queue.size() == 6
+		and not duplicate_queue.has(stable_ids[5]) and not duplicate_queue.has(stable_ids[6]) and int(duplicate.get("los_queries", 0)) == 1, duplicate)
+	hazards[0].freeze = true
+	hazards[1].network_authority = false
+	var excluded: Dictionary = helper.perceive(403.31, 0.35, null, hazards, observers_now)
+	var excluded_queue: Array = helper.debug_snapshot().get("perception_order", [])
+	check("a frozen or non-authoritative native vehicle cannot retain a queued perception identity",
+		int(excluded.get("candidate_count", 0)) == 6 and excluded_queue.size() == 6
+		and not excluded_queue.has(stable_ids[3]) and not excluded_queue.has(stable_ids[4]), excluded)
+	helper.set_authority(false, 404.0)
+	var after_loss: Dictionary = helper.debug_snapshot()
+	var disabled: Dictionary = helper.perceive(404.1, 0.35, null, hazards, observers_now)
+	check("authority loss clears the fair queue without issuing another ray",
+		(after_loss.get("perception_order", []) as Array).is_empty() and disabled.is_empty()
+		and int(helper.debug_snapshot().los_queries) == int(after_loss.los_queries), after_loss)
+	helper.set_authority(true, 404.2)
+	var regained: Dictionary = helper.perceive(404.2, 0.35, null, hazards, observers_now)
+	var rewound: Dictionary = helper.perceive(1.0, 0.35, null, hazards, observers_now)
+	check("authority regain and backward clock start a fresh strongest-first cycle",
+		regained.get("selected_identity") == stable_ids[0] and rewound.get("selected_identity") == stable_ids[0]
+		and int(regained.get("los_queries", 0)) == 1 and int(rewound.get("los_queries", 0)) == 1,
+		{"regained": regained, "rewound": rewound})
+	var empty: Dictionary = helper.perceive(1.31, 0.35, null, [], [])
+	check("an empty fresh input removes every private identity and spends no ray",
+		(helper.debug_snapshot().get("perception_order", []) as Array).is_empty()
+		and int(empty.get("candidate_count", -1)) == 0 and int(empty.get("los_queries", -1)) == 0, empty)
+	observations.append({"phase": "eight_candidate_fair_visibility", "trace": trace,
+		"duplicate": duplicate, "excluded": excluded, "regained": regained, "rewound": rewound,
+		"bound": "At most eight eligible perception opportunities for each continuously eligible identity within the capped fresh inputs. Explicit helper times do not establish owning-Bird elapsed response. Native hazard boxes use measured rigid-body velocity; they do not prove full SUV or LAN integration."})
+	for hazard: MovingHazard in hazards:
+		hazard.queue_free()
+	wall.queue_free()
+	await frames(2)
+
+
 func _flat_height(_x: float, _z: float) -> float:
 	return 0.0
 
@@ -327,11 +529,20 @@ func _ordinary_courage() -> void:
 	var shy_pending: Dictionary = pending(shy.get("_senses") as Senses)
 	var brave_pending: Dictionary = pending(brave.get("_senses") as Senses)
 	var trace: Array[Dictionary] = []
+	var perception_clocks: Array[float] = []
+	var perception_intervals: Array[float] = []
 	var early_response: bool = false
 	for index: int in range(42):
 		await physics_frame
 		early_response = early_response or (shy.state != "forage" and life.clock_seconds < float(shy_pending.get("due_at", 0.0)))
 		early_response = early_response or (brave.state != "forage" and life.clock_seconds < float(brave_pending.get("due_at", 0.0)))
+		var actual_perception: Dictionary = (shy.get("_senses") as Senses).debug_snapshot().get("perception", {})
+		if not actual_perception.is_empty():
+			var sampled_at: float = float(actual_perception.clock)
+			if perception_clocks.is_empty() or sampled_at != perception_clocks[-1]:
+				if not perception_clocks.is_empty():
+					perception_intervals.append(sampled_at - perception_clocks[-1])
+				perception_clocks.append(sampled_at)
 		trace.append({"tick": index + 1, "clock": life.clock_seconds, "physics_frame": Engine.get_physics_frames(),
 			"shy_state": shy.state, "brave_state": brave.state, "shy_position": shy.global_position, "brave_position": brave.global_position})
 	check("ordinary Bird processing retains the original 0.53 courage distinction at 42 physics frames",
@@ -341,6 +552,8 @@ func _ordinary_courage() -> void:
 		and not shy_pending.is_empty() and not brave_pending.is_empty() and shy.global_position.y > 0.2,
 		{"issued_at": issued, "shy_pending": shy_pending, "brave_pending": brave_pending, "shy_height_m": shy.global_position.y})
 	observations.append({"phase": "ordinary_assetless_courage", "trace": trace,
+		"owning_bird_perception_clocks": perception_clocks, "owning_bird_perception_intervals_s": perception_intervals,
+		"perception_bound_scope": "Fair selection is bounded in eligible opportunities. These actual ordinary Bird sample intervals describe this run; the 0.30-second helper minimum does not promise an unconditional wall-time deadline.",
 		"shy_senses": (shy.get("_senses") as Senses).debug_snapshot(), "brave_senses": (brave.get("_senses") as Senses).debug_snapshot()})
 	await _ordinary_authority_transition(shy)
 	life.birds.clear()
@@ -538,6 +751,7 @@ func _run() -> void:
 	_flight_advisories()
 	_call_gates()
 	await _visibility()
+	await _fair_visibility()
 	await _ordinary_courage()
 	await _logical_call_integration()
 	await _finish()
@@ -573,7 +787,7 @@ func _finish() -> void:
 		"argv": OS.get_cmdline_args(), "user_args": OS.get_cmdline_user_args(),
 		"wall_seconds": float(Time.get_ticks_usec() - started_usec) / 1000000.0,
 		"source_before": source_before, "source_after": source_after, "source_unchanged": source_before == source_after,
-		"scope": "Actual bounded Senses behavior, real wall visibility, ordinary assetless Bird/LivingWorld courage response, a single-process legacy-field authority handoff after an actual blocked-flight waypoint, and logical bird_called events while inspection-style Soundscape is disabled and the actual Nature bus is muted. Explicit helper clocks and disclosed legacy flight fields are test inputs; integrated clocks and movement use ordinary production processing. Logical support requires actual support/footprint probes but calibrated/contact_valid remain false and no consumption is accepted. No audio streams are loaded or played, no PCM/listening or imported-skin proof follows, and no shared LAN/horn/focus adapter is claimed. Original QA remains unchanged."})
+		"scope": "Actual bounded Senses behavior, real wall visibility including occluded-strongest fairness and moved/removed occluders, capped fresh-identity progression with reordered/churning observer inputs and measured-velocity native hazard boxes, ordinary assetless Bird/LivingWorld courage response with observed perception sample clocks, a single-process legacy-field authority handoff after an actual blocked-flight waypoint, and logical bird_called events while inspection-style Soundscape is disabled and the actual Nature bus is muted. Explicit helper clocks, accepted observer rows and disclosed legacy flight fields are test inputs; integrated clocks and movement use ordinary production processing. Hazard boxes are perception-contract fixtures, not full SUV or LAN simulations. Logical support requires actual support/footprint probes but calibrated/contact_valid remain false and no consumption is accepted. No audio streams are loaded or played, no PCM/listening or imported-skin proof follows, and no shared LAN/horn/focus adapter is claimed. Original QA remains unchanged."})
 	if not bool(receipt.get("ok", false)):
 		push_error("Bird senses QA report write failed: " + str(receipt))
 		quit(2)

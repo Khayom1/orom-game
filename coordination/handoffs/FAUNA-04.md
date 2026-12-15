@@ -5,6 +5,15 @@
 Prepared 2026-12-15 18:54:09 UTC. **SOURCE FROZEN / NATIVE UNRUN / NOT MERGE READY.**
 This is an active-session checkpoint, not a claim of completion or a stop notice.
 
+Reviewed successor, 2026-12-15 19:12 UTC: initial publication4b122a2/tree d1c058cd
+is preserved in Draft PR8 and Librarylibfile_1cb27d1f2f2c8191ae8848f83e7968cf.
+LEAD-FAUNA-024 found that repeatedly selecting an occluded strongest candidate
+could starve a weaker visible one. This successor changes only the senses
+helper/additive fixture and their status documentation. An identity-only fair
+queue gives every continuously eligible current candidate a turn within eight
+eligible opportunities, retaining one ray/sample, capped current inputs and
+all authority/clock resets. Eleven additive native assertions remain UNRUN.
+
 Parent source is `1ad8cc555cf1c7b226aa51678bb8af42cd612149`, tree
 `ddde50a96845208fe2b8a9a6667b9a05fe626a89`. The isolated branch is
 `parallel/orom-fauna-birds`. The published commit/tree are recorded in its Draft
@@ -116,8 +125,9 @@ omitted the workflow's `build/.gdignore`. The original receipt/log remains
 unchanged. This explains those extra import entries only; no kernel-memory or
 SIGKILL cause is inferred.
 
-Continue03 acceptance as first native priority. Ask the lead to acknowledge04's
-coherent source freeze before activating already assigned05. Respect current
+Continue03 acceptance as first native priority. Formal023 and QUALITY039 now
+permit05 source-only continuation in its separate assetless checkout;04's
+correction and all unfinished acceptance remain active. Respect current
 engine reservations, original ownership and owner absence. No owner decision is
 needed for this source handoff; physical A35 retesting remains a later integrated
 acceptance dependency.

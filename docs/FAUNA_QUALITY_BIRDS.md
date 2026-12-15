@@ -121,6 +121,10 @@ The separate senses helper retains one strongest pending disturbance, applies a
 bounded independently varied response delay, and expires stale evidence. Visual
 perception uses a bounded candidate set and at most one line-of-sight ray per
 perception update. Player, moving authoritative vehicle and optional accepted
+observer candidates progress through a private identity-only fair queue;
+every continuously eligible candidate receives a turn within eight eligible
+opportunities, including when the strongest is occluded. The helper still
+uses only current validated inputs and one ray per sample. Optional accepted
 host-observer inputs remain distinct from sound playback.
 
 Contextual calls use the three existing legal sparrow recordings and preserve

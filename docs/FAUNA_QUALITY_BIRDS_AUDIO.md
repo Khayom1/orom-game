@@ -11,14 +11,16 @@ The six public states remain `forage`, `drink`, `rest`, `alert`, `fly`, `perch`.
 
 This is a source implementation checkpoint. No FAUNA-04 Godot parse, native
 fixture, mixer capture, gameplay recording, physical-device measurement or
-listening review has been run for this helper. The coordinated all-engine
-resource-recovery hold is still in force. There is no installed standalone
+listening review has been run for this helper. No FAUNA04 native allocation
+has been consumed. There is no installed standalone
 GDScript parser in this workspace. The source review and compressed-file hash
 comparisons below must not be described as native acceptance.
 
 The helper is a `RefCounted` object with a weak reference to its owning bird. It
 creates no audio player, stream, bus, network message or save field. Its pending
-event, last delivery and last perception are each one bounded dictionary.
+event, last delivery and last perception are each one bounded dictionary. A
+private queue holds at most eight candidate identity strings, with no retained
+positions, velocities, targets or visibility results.
 Diagnostic counters are cumulative scalar values. It retains no remote-player
 row, vehicle node or temporary ray-hit collider after a perception call.
 
@@ -39,7 +41,7 @@ debug_snapshot() -> Dictionary
 The bird calls `setup` after its ID and ecosystem clock are available. An
 authority boundary calls `set_authority`, which discards the pending event and
 private timing, resets the call delay to 3–12 simulation seconds, and clears the
-last perception/delivery. A backward authoritative clock also rebases private
+last perception/delivery and fair identity queue. A backward authoritative clock also rebases private
 state. This does not change the living-world clock or a received bird pose.
 
 **`perceive` queues internally.** It chooses at most one candidate, performs at
@@ -108,10 +110,26 @@ The helper samples no more often than every 0.30 simulation seconds. The
 owning bird may call it at its existing staggered, slower decision cadence.
 At most four observer rows are considered, including the known local player,
 and at most the first four supplied vehicle nodes are examined. There is at
-most one ray for the strongest candidate, using the existing world/vehicle
-layers `1 | 16`. The target vehicle's own collider or a descendant collider is
-accepted as a visible target, not mistaken for an intervening wall. No weaker
-fallback candidate receives an extra ray after an occluded winner.
+most one ray per sample, using the existing world/vehicle layers `1 | 16`.
+An identity-only queue starts in strength order with deterministic identity
+ties. Each sample removes absent identities, appends new identities behind
+those already waiting, and rotates the selected front identity to the back.
+The selected geometry always comes from the current validated input. A
+continuously eligible candidate receives a ray within at most eight eligible
+opportunities even if inputs are reordered, another identity churns, or the
+strongest candidate is repeatedly behind a wall. This is an opportunity bound,
+not an unconditional wall-time deadline; the owning Bird's cadence and pauses
+still apply. The target vehicle's own collider or a descendant collider is
+accepted as a visible target. No weaker fallback receives an extra ray in the
+same sample. Duplicate vehicle references consume one candidate identity each.
+
+This corrects the concrete starvation defect identified by LEAD-FAUNA-024 in
+published4b122a2. The additive fixture uses a real wall with a stronger blocked
+target and weaker visible target, then moves, restores and removes the wall.
+It also tests all eight candidates, fresh position/velocity use, input-order
+changes, identity churn and authority/clock resets. Native hazard boxes in that
+fixture are disclosed measured-velocity contract fixtures, not a full SUV or
+LAN simulation. These additions remain unparsed and unrun.
 
 These limits are source-level work bounds, not measured speed improvements.
 The helper issues no support/landing rays; those belong to the bird contact

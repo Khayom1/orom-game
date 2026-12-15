@@ -16,6 +16,7 @@ var _clock: float = 0.0
 var _pending: Dictionary = {}
 var _last_delivery: Dictionary = {}
 var _last_perception: Dictionary = {}
+var _perception_order: Array[String] = []
 var _next_perception_at: float = 0.0
 var _next_call_at: float = 0.0
 var _redirect_after: float = 0.0
@@ -50,6 +51,7 @@ func _reset_private(clock: float) -> void:
 	_pending.clear()
 	_last_delivery.clear()
 	_last_perception.clear()
+	_perception_order.clear()
 	_next_perception_at = clock
 	_next_call_at = clock + _rng.randf_range(3.0, 12.0)
 	_redirect_after = clock
@@ -189,6 +191,36 @@ func _vehicle_candidate(vehicle: RigidBody3D, bird_at: Vector3) -> Dictionary:
 		"closest_time_s": closest_time, "projected_distance_m": projected_distance}
 
 
+func _candidate_precedes(left: Dictionary, right: Dictionary) -> bool:
+	if float(left.strength) != float(right.strength):
+		return float(left.strength) > float(right.strength)
+	return str(left.identity) < str(right.identity)
+
+
+func _select_candidate(candidates: Array[Dictionary]) -> Dictionary:
+	# Only identities survive a sample. Geometry, velocity, strength and target
+	# always come from this call's validated, capped observer/vehicle inputs.
+	var current: Dictionary = {}
+	for candidate: Dictionary in candidates:
+		current[str(candidate.identity)] = candidate
+	for index: int in range(_perception_order.size() - 1, -1, -1):
+		if not current.has(_perception_order[index]):
+			_perception_order.remove_at(index)
+	candidates.sort_custom(_candidate_precedes)
+	for candidate: Dictionary in candidates:
+		var identity: String = str(candidate.identity)
+		if not _perception_order.has(identity):
+			_perception_order.append(identity)
+	if _perception_order.is_empty():
+		return {}
+	var selected: String = _perception_order.pop_front()
+	_perception_order.append(selected)
+	# A continuously eligible identity gets a turn within at most eight eligible
+	# samples. New/reordered candidates cannot jump ahead of waiting identities;
+	# visibility and cooldown expiry never restart this finite progression.
+	return current[selected]
+
+
 func perceive(clock: float, courage: float, local_player: Node3D,
 		vehicles: Array = [], accepted_observers: Array = []) -> Dictionary:
 	var bird: Node3D = _active_owner()
@@ -199,7 +231,7 @@ func perceive(clock: float, courage: float, local_player: Node3D,
 	var bird_at: Vector3 = bird.global_position
 	if not bird_at.is_finite():
 		return {}
-	var best: Dictionary = {}
+	var candidates: Array[Dictionary] = []
 	var observer_count: int = 0
 	var local_present: bool = false
 	var accepted_remote_count: int = 0
@@ -211,7 +243,10 @@ func perceive(clock: float, courage: float, local_player: Node3D,
 		var local_velocity: Vector3 = (local_player as CharacterBody3D).velocity if local_player is CharacterBody3D else Vector3.ZERO
 		var local_position: Vector3 = local_player.global_position
 		if local_position.is_finite() and local_velocity.is_finite():
-			best = _player_candidate(local_position, local_velocity, bird_at, courage, local_player)
+			var candidate: Dictionary = _player_candidate(local_position, local_velocity, bird_at, courage, local_player)
+			if not candidate.is_empty():
+				candidate["identity"] = "player:%d" % local_id
+				candidates.append(candidate)
 			observer_count = 1
 			local_present = true
 	# Rows must come freshly from the accepted host adapter. This helper never
@@ -236,16 +271,24 @@ func perceive(clock: float, courage: float, local_player: Node3D,
 		observer_count += 1
 		accepted_remote_count += 1
 		var candidate: Dictionary = _player_candidate(at, velocity, bird_at, courage)
-		if not candidate.is_empty() and (best.is_empty() or float(candidate.strength) > float(best.strength)):
-			best = candidate
+		if not candidate.is_empty():
+			candidate["identity"] = "player:%d" % int(peer)
+			candidates.append(candidate)
+	var seen_vehicles: Dictionary = {}
 	for index: int in range(mini(MAX_VEHICLES, vehicles.size())):
 		var vehicle: RigidBody3D = vehicles[index] as RigidBody3D
 		if not is_instance_valid(vehicle):
 			continue
+		var vehicle_id: int = vehicle.get_instance_id()
+		if seen_vehicles.has(vehicle_id):
+			continue
+		seen_vehicles[vehicle_id] = true
 		vehicle_count += 1
 		var candidate: Dictionary = _vehicle_candidate(vehicle, bird_at)
-		if not candidate.is_empty() and (best.is_empty() or float(candidate.strength) > float(best.strength)):
-			best = candidate
+		if not candidate.is_empty():
+			candidate["identity"] = "vehicle:%d" % vehicle_id
+			candidates.append(candidate)
+	var best: Dictionary = _select_candidate(candidates)
 	var observer_source: String = "fresh_local_only" if local_present else "none"
 	if accepted_remote_count > 0:
 		observer_source = "accepted_provider_and_fresh_local" if local_present else "accepted_provider_only"
@@ -254,6 +297,7 @@ func perceive(clock: float, courage: float, local_player: Node3D,
 		"accepted_observer_input_capped": accepted_observers.size() > MAX_OBSERVERS,
 		"vehicle_input_capped": vehicles.size() > MAX_VEHICLES,
 		"observer_source": observer_source,
+		"candidate_count": candidates.size(), "selection_bound_samples": MAX_OBSERVERS + MAX_VEHICLES,
 		"los_queries": 0, "visible": false, "queued": false}
 	if best.is_empty():
 		return _last_perception.duplicate(true)
@@ -270,6 +314,7 @@ func perceive(clock: float, courage: float, local_player: Node3D,
 		var collider: Node = hit.get("collider") as Node
 		visible = is_instance_valid(collider) and (collider == target or target.is_ancestor_of(collider))
 	_last_perception.visible = visible
+	_last_perception["selected_identity"] = best.identity
 	_last_perception["selected_position"] = best.position
 	_last_perception["selected_kind"] = best.kind
 	_last_perception["selected_strength"] = best.strength
@@ -316,5 +361,6 @@ func debug_snapshot() -> Dictionary:
 		"perception": _last_perception.duplicate(true), "accepted": _accepted, "coalesced": _coalesced,
 		"rejected": _rejected, "expired": _expired, "delivered": _delivered,
 		"perception_samples": _perception_samples, "los_queries": _los_queries,
+		"perception_order": _perception_order.duplicate(),
 		"selected_calls": _selected_calls, "blocked_calls": _blocked_calls,
 		"next_call_at": _next_call_at, "last_variant": _last_variant}
