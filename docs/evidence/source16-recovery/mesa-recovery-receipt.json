@@ -1,0 +1,170 @@
+{
+  "source": "official Debian13(trixie) Mesa25.0.7-2+deb13u1 + LLVM19.1.7 packages, extracted privately; no system install",
+  "release_signature_valid": true,
+  "release_valid_signatures": [
+    "[GNUPG:] VALIDSIG 4CB50190207B4758A3F73A796ED0E7B82643E131 2026-11-21 1795252580 0 4 0 1 8 01 B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8",
+    "[GNUPG:] VALIDSIG B8E5F13176D2A7A75220028078DBA3BC47EF2265 2026-11-21 1795252581 0 4 0 1 8 01 04B54C3CDCA79751B16BC6B5225629DF75B188BD",
+    "[GNUPG:] VALIDSIG 41587F7DB8C774BCCF131416762F67A0B2C39DE4 2026-11-21 1795252690 0 4 0 22 8 01 41587F7DB8C774BCCF131416762F67A0B2C39DE4"
+  ],
+  "release_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "packages_index_sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "archive_keyring_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+  "packages": [
+    {
+      "package": "mesa-vulkan-drivers",
+      "version": "25.0.7-2+deb13u1",
+      "url": "https://deb.debian.org/debian/pool/main/m/mesa/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "file": "/workspace/scratch/e1c0a20134c1/toolchain-restored/debian/mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb",
+      "bytes": 14185752,
+      "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5"
+    },
+    {
+      "package": "libllvm19",
+      "version": "1:19.1.7-3+b1",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libllvm19_19.1.7-3+b1_amd64.deb",
+      "file": "/workspace/scratch/e1c0a20134c1/toolchain-restored/debian/libllvm19_19.1.7-3+b1_amd64.deb",
+      "bytes": 25978316,
+      "sha256": "db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57"
+    }
+  ],
+  "original_icd": {
+    "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/share/vulkan/icd.d/lvp_icd.json",
+    "sha256": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7"
+  },
+  "effective_icd": {
+    "path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/lvp-private.json",
+    "sha256": "a1b4f20e8d8d435ddda2782e04a89f5961c5dabc26045f99a97f0dab1cbd8646",
+    "library_path": "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so"
+  },
+  "LD_LIBRARY_PATH_prefix": "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/lib/x86_64-linux-gnu",
+  "ldd_no_missing_dependencies": true,
+  "dynamic_library_load_exit": 0,
+  "libraries": {
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+      "bytes": 225672,
+      "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5"
+    },
+    "/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0": {
+      "bytes": 13944,
+      "sha256": "c73c2e98ad556a412dd6eef44b857dbd3cc02f191db8af30968084565f60f311"
+    },
+    "/usr/lib/x86_64-linux-gnu/libXau.so.6.0.0": {
+      "bytes": 14472,
+      "sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb"
+    },
+    "/usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0": {
+      "bytes": 26728,
+      "sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040"
+    },
+    "/usr/lib/x86_64-linux-gnu/libbsd.so.0.12.2": {
+      "bytes": 84904,
+      "sha256": "167e3fa2b6320ce61534a48002e6d0921f61d61eae88a669c117e23ed3de9f37"
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 1995216,
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde"
+    },
+    "/usr/lib/x86_64-linux-gnu/libdrm.so.2.124.0": {
+      "bytes": 92880,
+      "sha256": "eb7a0ac1a08aa514ed9615c137d72b4b5b84dc252aa2da30b6ae712ec6378e00"
+    },
+    "/usr/lib/x86_64-linux-gnu/libedit.so.2.0.75": {
+      "bytes": 220752,
+      "sha256": "4cde661dc336a1a835e605532086c629f6279a312374c91795215b8489ad4bcf"
+    },
+    "/usr/lib/x86_64-linux-gnu/libexpat.so.1.13.0": {
+      "bytes": 186528,
+      "sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c"
+    },
+    "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4": {
+      "bytes": 47576,
+      "sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 182856,
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+    },
+    "/usr/lib/x86_64-linux-gnu/liblzma.so.5.8.1": {
+      "bytes": 198832,
+      "sha256": "7ca392e92ebb94b6f8ee094cbd5243185e4452377b94acc657f7ba8c8f9dda2c"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 977112,
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+    },
+    "/usr/lib/x86_64-linux-gnu/libmd.so.0.1.0": {
+      "bytes": 59472,
+      "sha256": "1c8c51474c0eb67dabd9f1605097eb58195cdabef64427ae17cfcd2053c37479"
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": {
+      "bytes": 2497768,
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+    },
+    "/usr/lib/x86_64-linux-gnu/libtinfo.so.6.5": {
+      "bytes": 220464,
+      "sha256": "4013e7651ac68f547d8333517def25b2366c97eec7de7f06e105dbf3444ffebf"
+    },
+    "/usr/lib/x86_64-linux-gnu/libwayland-client.so.0.23.1": {
+      "bytes": 77192,
+      "sha256": "6932364e0e0c77f55b889c344abaeec0c8e0330f8cb9a017e048380937f73e10"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0": {
+      "bytes": 22600,
+      "sha256": "ff8c8ca1388a0f73121c9d182b0241c687725df0f8ad8385d1c408f79b0a8810"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0": {
+      "bytes": 14376,
+      "sha256": "953d04c2349c117dfffaf305906aa7f7c7fad967d1d671850db453a10e9f3154"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0": {
+      "bytes": 71960,
+      "sha256": "aa6d39eabd9e5505bfa49e74124878cdc4d3354c816a86277c93952ffc9a1bf7"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0": {
+      "bytes": 14392,
+      "sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0": {
+      "bytes": 34936,
+      "sha256": "fbb0fe758e9b21d509ebe4270a6c7cba47ce41f069a1d5e3d6744e4d6db3bd9f"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0": {
+      "bytes": 34856,
+      "sha256": "6858d9cad712d1bb676e44cd9763d355ab18c0234ee8ecb6d9e2cf3cfda5069f"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0": {
+      "bytes": 170936,
+      "sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14": {
+      "bytes": 1799256,
+      "sha256": "8f2643af68a9eba917929046806dabd1848867068d0eee0f6799288a8e886963"
+    },
+    "/usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0": {
+      "bytes": 14352,
+      "sha256": "c97efbccf3efdc35e030a5751ea16153abfc108d23afc6e4dae35dc77ca70b15"
+    },
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": {
+      "bytes": 125376,
+      "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+    },
+    "/usr/lib/x86_64-linux-gnu/libz3.so.4": {
+      "bytes": 27751664,
+      "sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0"
+    },
+    "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7": {
+      "bytes": 825336,
+      "sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd"
+    },
+    "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1": {
+      "bytes": 129673080,
+      "sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a"
+    },
+    "/workspace/scratch/e1c0a20134c1/toolchain-restored/mesa-root/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so": {
+      "bytes": 10883720,
+      "sha256": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+    }
+  },
+  "engine_scene_launched": false,
+  "profile_run": false
+}

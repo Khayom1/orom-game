@@ -1,0 +1,107 @@
+{
+  "schema": "orom-local-source16-recovery-evidence-v1",
+  "product_source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "original_run_id": 49544759209,
+  "scope": "Actual local toolchain recovery, file-reference extraction, display lifecycle and Python fixtures; no new native profile, APK acceptance or historical0.4 proof",
+  "python_tests": {
+    "passed": true,
+    "count": 116,
+    "elapsed_seconds": 0.401,
+    "log": "restored-controller-tests.log"
+  },
+  "source_files_at_test": {
+    "tools/recovery_artifact_ref.py": {
+      "bytes": 14183,
+      "sha256": "070d3c0bdc90159687d7de794a305171b65ba2c4d975c1762546914e57c8da21"
+    },
+    "tools/recovery_artifact_stdin.py": {
+      "bytes": 2066,
+      "sha256": "fa5ffd712ee43832e2978e0dec24470b72eff5eed074e16217215908ce8d05d2"
+    },
+    "tools/recovery_owned_display.py": {
+      "bytes": 9954,
+      "sha256": "cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13"
+    },
+    "tests/test_recovery_artifact_ref.py": {
+      "bytes": 10004,
+      "sha256": "4f3c5f8b81b4a4f2b097ffbd8353f5e2025e4c696a4628d98d40078bdd940438"
+    },
+    "tools/recovery_profile.py": {
+      "bytes": 53283,
+      "sha256": "f928fa4046076e23d95263b1a045c59a0d3cfb7e07af6327b15636e772548abc"
+    },
+    "tests/test_recovery_profile.py": {
+      "bytes": 31221,
+      "sha256": "74206443c611b66fa8bab4506fce67dfa7f8626ea5f3573d07294db449f34622"
+    },
+    "docs/RECOVERY_PROFILE_16.md": {
+      "bytes": 15610,
+      "sha256": "4dd6d481ec762cc4ae126290b198f8927333e9f545ab54717d3d3bec132f7ff7"
+    }
+  },
+  "files": {
+    "godot-recovery-receipt.json": {
+      "bytes": 984,
+      "sha256": "54fa90dd1bba61e84afd705326949a85a07474cd9e7c72dd4f19ed7099e01de1",
+      "copied_byte_identically": true
+    },
+    "dependency-inventory.json": {
+      "bytes": 1062,
+      "sha256": "2b462f538334d605f17de105530998f3b88825706086bd0b07f43fdd86cc905e",
+      "copied_byte_identically": true
+    },
+    "apksig-recovery-receipt.json": {
+      "bytes": 318,
+      "sha256": "5f21592365f84a521930187d3488cbc5fdb88c3688500d211c6d3d86aa029bff",
+      "copied_byte_identically": true
+    },
+    "mesa-recovery-receipt.json": {
+      "bytes": 7815,
+      "sha256": "2565b3d52ac8b2f20117568da07d8937391c388a705b827048e215810f3d3111",
+      "copied_byte_identically": true
+    },
+    "debian-release-signature.log": {
+      "bytes": 3016,
+      "sha256": "f26c07f507028b797664ac068e68a7c3202784dd2882b4f948663e2ad09494b1",
+      "copied_byte_identically": true
+    },
+    "lavapipe-ldd.txt": {
+      "bytes": 2345,
+      "sha256": "1b8952f8326da28ade7a8b1c203d302fab787d1911c4221d70934d2d85c5d41d",
+      "copied_byte_identically": true
+    },
+    "display-wrapper-checks.json": {
+      "bytes": 638,
+      "sha256": "b4e2ba299939f91751c5700831a685135fb32021468e0d523e40f13aa183670f",
+      "copied_byte_identically": true
+    },
+    "display-normal-receipt.json": {
+      "bytes": 2139,
+      "sha256": "ca95dc66204bb785c53d9a1b3edba845711993eac1f3964164baab9d3cf785df",
+      "copied_byte_identically": true
+    },
+    "display-timeout-receipt.json": {
+      "bytes": 2262,
+      "sha256": "0029ba2f0feedadd44f92298b4b9e0102644c7194e30792e6a024fdec3bb9778",
+      "copied_byte_identically": true
+    },
+    "prepared-assets-receipt.json": {
+      "bytes": 1076,
+      "sha256": "12ba4239377a22b99d723a706dc2a74c48040eb29557681d13086c3ca4e88b19",
+      "copied_byte_identically": true
+    },
+    "operational-tools-copy-receipt.json": {
+      "bytes": 1140,
+      "sha256": "fcbeb2c36583d379b7413641e33612752b2bfd9e5d5d50dee9785cedc371ad4c",
+      "copied_byte_identically": true
+    },
+    "restored-controller-tests.log": {
+      "bytes": 16910,
+      "sha256": "8255462844bec10c741cbd61cec21eddfe4c67eb1a70274b8d26617edaaeabec",
+      "copied_byte_identically": true
+    }
+  },
+  "secret_payloads_retained": false,
+  "binary_packages_caches_cookies_retained": false,
+  "engine_scene_launched_in_this_recovery": false
+}

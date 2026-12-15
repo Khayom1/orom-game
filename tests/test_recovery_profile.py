@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import importlib.util
+import io
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("orom_recovery_profile", ROOT / "tools/recovery_profile.py")
 rp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rp)
+publisher_spec = importlib.util.spec_from_file_location("orom_recovery_preview", ROOT / "tools/publish_recovery_preview.py")
+publisher = importlib.util.module_from_spec(publisher_spec)
+publisher_spec.loader.exec_module(publisher)
 
 
 class RecoveryProfileTests(unittest.TestCase):
@@ -23,6 +27,100 @@ class RecoveryProfileTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
+
+    def identity_args(self, recovery_run=None, local_invocation_id=None):
+        return rp.argparse.Namespace(recovery_run=recovery_run, local_invocation_id=local_invocation_id)
+
+    def cli_args(self):
+        return [item for name in ("repo", "prepared-zip", "prepared-receipt", "run-proof",
+                                  "godot", "vulkan-icd", "work", "output")
+                for item in ("--" + name, str(self.root / name))]
+
+    def test_local_identity_has_null_workflow_and_separate_label(self):
+        value = rp.invocation_identity(self.identity_args(local_invocation_id="local-source16-coast-20261215-01"), {})
+        self.assertEqual(value, {"execution_kind": "local", "recovery_workflow_run_id": None,
+                                 "local_invocation_id": "local-source16-coast-20261215-01"})
+        self.assertEqual(json.loads(json.dumps(value))["recovery_workflow_run_id"], None)
+
+    def test_actual_actions_environment_supplies_remote_identity(self):
+        value = rp.invocation_identity(self.identity_args(), {"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "12345"})
+        self.assertEqual(value, {"execution_kind": "github-actions", "recovery_workflow_run_id": 12345,
+                                 "local_invocation_id": None})
+
+    def test_explicit_remote_identity_must_match_actual_workflow(self):
+        env = {"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "12345"}
+        self.assertEqual(rp.invocation_identity(self.identity_args(recovery_run=12345), env)["recovery_workflow_run_id"], 12345)
+        for requested in (12346, 0, -1, True, "12345"):
+            with self.subTest(requested=requested), self.assertRaises(rp.Refusal):
+                rp.invocation_identity(self.identity_args(recovery_run=requested), env)
+
+    def test_positive_cli_number_cannot_invent_a_remote_workflow(self):
+        for env in ({}, {"GITHUB_RUN_ID": "12345"}, {"GITHUB_ACTIONS": "false", "GITHUB_RUN_ID": "12345"},
+                    {"GITHUB_ACTIONS": "true"}, {"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "0012345"},
+                    {"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "12345\n"}):
+            with self.subTest(env=env), self.assertRaises(rp.Refusal):
+                rp.invocation_identity(self.identity_args(recovery_run=12345), env)
+
+    def test_local_label_cannot_also_claim_a_workflow(self):
+        for requested, env in ((1, {}), (0, {}), (None, {"GITHUB_RUN_ID": "12345"}),
+                               (None, {"GITHUB_ACTIONS": "true"}),
+                               (None, {"GITHUB_ACTIONS": "TRUE"}),
+                               (None, {"GITHUB_ACTIONS": "true", "GITHUB_RUN_ID": "12345"})):
+            with self.subTest(requested=requested, env=env), self.assertRaises(rp.Refusal):
+                rp.invocation_identity(self.identity_args(requested, "local-coast-01"), env)
+
+    def test_missing_identity_outside_actions_is_not_guessed(self):
+        with self.assertRaisesRegex(rp.Refusal, "local-invocation-id"):
+            rp.invocation_identity(self.identity_args(), {})
+
+    def test_local_identifier_is_bounded_non_path_non_url(self):
+        for label in ("", "12345", "local-", "local-../x", "local-a/b", "local-a\\b", "local-a b",
+                      "local-a\n", "https://example.invalid/run", "local-" + "a" * 91):
+            with self.subTest(label=label), self.assertRaises(rp.Refusal):
+                rp.invocation_identity(self.identity_args(local_invocation_id=label), {})
+
+    def test_ambiguous_serialized_identity_is_rejected(self):
+        good = {"execution_kind": "local", "recovery_workflow_run_id": None, "local_invocation_id": "local-coast-01"}
+        for patch in ({"execution_kind": "github-actions"}, {"recovery_workflow_run_id": 1},
+                      {"recovery_workflow_run_id": 0}, {"local_invocation_id": None},
+                      {"execution_kind": "github-actions", "recovery_workflow_run_id": True, "local_invocation_id": None},
+                      {"execution_kind": "github-actions", "recovery_workflow_run_id": "12345", "local_invocation_id": None}):
+            with self.subTest(patch=patch), self.assertRaises(rp.Refusal):
+                rp.validate_invocation_identity({**good, **patch})
+        for field in good:
+            incomplete = dict(good); del incomplete[field]
+            with self.subTest(missing=field), self.assertRaises(rp.Refusal):
+                rp.validate_invocation_identity(incomplete)
+
+    def test_cli_identity_flags_are_mutually_exclusive(self):
+        with mock.patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit) as caught:
+            rp.parser().parse_args(self.cli_args() + ["--recovery-run", "12345", "--local-invocation-id", "local-coast-01"])
+        self.assertEqual(caught.exception.code, 2)
+
+    def test_invalid_identity_refuses_before_native_or_output_creation(self):
+        args = rp.parser().parse_args(self.cli_args() + ["--recovery-run", "12345"])
+        with mock.patch.dict(rp.os.environ, {"DISPLAY": ":99"}, clear=True), \
+                mock.patch.object(rp, "engine_identity") as engine, \
+                mock.patch.object(rp, "logged_run") as native, self.assertRaises(rp.Refusal):
+            rp.execute(args)
+        engine.assert_not_called(); native.assert_not_called()
+        self.assertFalse(args.work.exists()); self.assertFalse(args.output.exists())
+
+    def test_late_local_failure_keeps_its_real_invocation_identity(self):
+        def fail_after_creating_output(args):
+            args._invocation = rp.invocation_identity(args, {})
+            args.output.mkdir(); args._created_output = True
+            raise rp.Refusal("Fixture late native refusal; no profile was run")
+        with mock.patch.object(rp, "execute", side_effect=fail_after_creating_output), \
+                mock.patch("sys.stderr", new_callable=io.StringIO):
+            result = rp.main(self.cli_args() + ["--local-invocation-id", "local-coast-01"])
+        self.assertEqual(result, 2)
+        failure = rp.read_json(self.root / "output/recovery-profile-failure.json")
+        self.assertFalse(failure["passed"])
+        self.assertEqual(failure["original_run_id"], rp.ORIGINAL_RUN)
+        self.assertEqual(failure["execution_kind"], "local")
+        self.assertIsNone(failure["recovery_workflow_run_id"])
+        self.assertEqual(failure["local_invocation_id"], "local-coast-01")
 
     def origin(self):
         return {"id": rp.ORIGINAL_RUN, "head_sha": rp.CURRENT, "status": "completed",
@@ -299,7 +397,8 @@ class RecoveryProfileTests(unittest.TestCase):
         (output / "summary.json").write_text('{"fixture":true}')
         (output / "source-proof.json").write_text('{"fixture":true}')
         image = output / "1-baseline04-coast.png"; image.write_bytes(b"UNIT FIXTURE, NOT AN IMAGE")
-        proof = {"controller": {"commit": "a" * 40}, "recovery_workflow_run_id": 99}
+        proof = {"controller": {"commit": "a" * 40}, "execution_kind": "github-actions",
+                 "recovery_workflow_run_id": 99, "local_invocation_id": None}
         index = rp.publish_preview(output, proof, [{"pass_id": "1-baseline04", "source_commit": rp.BASELINE}])
         self.assertEqual(index["review_status"], "pending")
         self.assertEqual(index["source_commit"], rp.CURRENT)
@@ -311,6 +410,33 @@ class RecoveryProfileTests(unittest.TestCase):
         self.assertNotIn("member", row)
         self.assertEqual(row["sha256"], rp.sha256(image))
         self.assertEqual((output / "preview" / image.name).read_bytes(), image.read_bytes())
+        manifest = output / "preview/PREVIEW_MANIFEST.json"
+        publisher.validate_preview(manifest.parent, rp.sha256(manifest), "profile", "a" * 40, 99)
+
+    def test_local_preview_preserves_null_and_cannot_publish_as_remote(self):
+        output = self.root / "out"; output.mkdir()
+        (output / "summary.json").write_text('{"fixture":true}')
+        (output / "source-proof.json").write_text('{"fixture":true}')
+        image = output / "1-baseline04-coast.png"; image.write_bytes(b"UNIT FIXTURE, NOT AN IMAGE")
+        proof = {"controller": {"commit": "a" * 40},
+                 **rp.invocation_identity(self.identity_args(local_invocation_id="local-coast-01"), {})}
+        index = rp.publish_preview(output, proof, [{"pass_id": "1-baseline04", "source_commit": rp.BASELINE}])
+        self.assertIsNone(index["recovery_workflow_run_id"])
+        self.assertEqual(index["local_invocation_id"], "local-coast-01")
+        self.assertEqual(index["execution_kind"], "local")
+        self.assertEqual(index["source_commit"], rp.CURRENT)
+        self.assertEqual(index["run_id"], rp.ORIGINAL_RUN)
+        manifest = output / "preview/PREVIEW_MANIFEST.json"
+        with self.assertRaisesRegex(ValueError, "another recovery workflow"):
+            publisher.validate_preview(manifest.parent, rp.sha256(manifest), "profile", "a" * 40, 99)
+
+    def test_ambiguous_preview_identity_refused_before_writing(self):
+        output = self.root / "out"; output.mkdir()
+        proof = {"controller": {"commit": "a" * 40}, "execution_kind": "local",
+                 "recovery_workflow_run_id": 99, "local_invocation_id": "local-coast-01"}
+        with self.assertRaises(rp.Refusal):
+            rp.publish_preview(output, proof, [])
+        self.assertEqual(list(output.iterdir()), [])
 
     def test_view_configuration_and_original_far_are_not_silently_normalized(self):
         for key, value in (("far", 640.0), ("near", .1), ("fov", 75.0), ("first_person", True),

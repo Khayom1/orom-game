@@ -1,0 +1,26 @@
+{
+  "id": 16884718147,
+  "name": "orom-prepared-assets",
+  "size_in_bytes": 93677679,
+  "digest": "sha256:0a13ed9a6eaf72315304651e35d706911adf40b76fd0b91312968ee3e71fef79",
+  "expired": false,
+  "workflow_run": {
+    "id": 49544759209,
+    "head_sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "repository_id": 1496545339,
+    "head_repository_id": 1496545339
+  },
+  "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "downloaded_zip_sha256": "0a13ed9a6eaf72315304651e35d706911adf40b76fd0b91312968ee3e71fef79",
+  "downloaded_zip_bytes": 93677679,
+  "files": 448,
+  "crc_verified": true,
+  "expanded_bytes": 130388726,
+  "members_sha256": "84d0974c29eecd1f657d1121f73279cf3287a3348451a808b1b12a7c46b5962a",
+  "helper_sha256": "370bf55b43df6f2450a73dc5205d6f7515bf8487626bda34ac5ca3d6ad696fea",
+  "collector_sha256": "070d3c0bdc90159687d7de794a305171b65ba2c4d975c1762546914e57c8da21",
+  "collected_at_utc": "2026-12-15T13:44:09.114327+00:00",
+  "file_reference_url_retained": false,
+  "maximum_download_bytes": 536870912,
+  "operation_deadline_seconds": 240
+}

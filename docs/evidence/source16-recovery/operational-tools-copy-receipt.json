@@ -1,0 +1,31 @@
+[
+  {
+    "source": "/workspace/scratch/e1c0a20134c1/recovery-tools/collect_artifact_ref.py",
+    "target": "tools/recovery_artifact_ref.py",
+    "bytes": 14183,
+    "sha256": "070d3c0bdc90159687d7de794a305171b65ba2c4d975c1762546914e57c8da21",
+    "byte_identical": true
+  },
+  {
+    "source": "/workspace/scratch/e1c0a20134c1/recovery-tools/artifact_stdin_bridge.py",
+    "target": "tools/recovery_artifact_stdin.py",
+    "bytes": 2066,
+    "sha256": "fa5ffd712ee43832e2978e0dec24470b72eff5eed074e16217215908ce8d05d2",
+    "byte_identical": true
+  },
+  {
+    "source": "/workspace/scratch/e1c0a20134c1/recovery-tools/owned_display.py",
+    "target": "tools/recovery_owned_display.py",
+    "bytes": 9954,
+    "sha256": "cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13",
+    "byte_identical": true
+  },
+  {
+    "source": "/workspace/scratch/e1c0a20134c1/recovery-tools/test_collect_artifact_ref.py",
+    "target": "tests/test_recovery_artifact_ref.py",
+    "bytes": 10004,
+    "sha256": "4f3c5f8b81b4a4f2b097ffbd8353f5e2025e4c696a4628d98d40078bdd940438",
+    "only_changed_line": "SCRIPT path",
+    "test_methods": 14
+  }
+]

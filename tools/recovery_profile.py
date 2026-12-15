@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fresh, source-bound 0.4/source16 coast reproduction; no historical-proof reuse.
 
-Run on one ordinary public Linux runner under Xvfb, after the ORIGINAL source16
-workflow succeeds. This controller never edits a product checkout's tracked
+Run on one Linux host with an actual X11 display, after the ORIGINAL source16
+workflow succeeds. Local and GitHub Actions invocations have separate identities.
+This controller never edits a product checkout's tracked
 files, exports an APK, starts a soak, or claims Android/device performance.
 """
 from __future__ import annotations
@@ -46,7 +47,7 @@ PHYSICS_CLASSES = {"space_state_class": "GodotPhysicsDirectSpaceState3D",
 ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|\bERROR:|ObjectDB instances leaked|resources still in use|Segmentation fault|Fatal signal", re.I)
 CONTROLLER_FILES = ("tools/recovery_profile.py", "tests/test_recovery_profile.py", "docs/RECOVERY_PROFILE_16.md")
 SCOPE = ("Fresh exact 0.4/source16 code with contemporary source16 prepared raw resources and fresh 4.6.3 imports. "
-         "One-runner sequential software Mobile inspection samples with EXTERNAL-ONLY common240m camera far plane "
+         "One-host sequential software Mobile inspection samples with EXTERNAL-ONLY common240m camera far plane "
          "(tracked baseline240m/current640m retained); Dummy audio, autosave and ambient/vehicle audio excluded. "
          "The original source16 CI profile remains its ordinary640m view. "
          "Not historical 0.4 APK/cache reconstruction, ordinary full-shipping CPU/audio cost, physical Android FPS, "
@@ -645,6 +646,45 @@ def image_proof(path):
     return {"bytes": Path(path).stat().st_size, "sha256": sha256(path), "dimensions": [1280, 720]}
 
 
+def validate_invocation_identity(value):
+    """Keep an original CI run, a recovery workflow, and a local label distinct."""
+    fields = ("execution_kind", "recovery_workflow_run_id", "local_invocation_id")
+    require(isinstance(value, dict) and all(key in value for key in fields),
+            "Incomplete recovery invocation identity")
+    kind, workflow, local = (value[key] for key in fields)
+    if kind == "local":
+        require(workflow is None and isinstance(local, str)
+                and re.fullmatch(r"local-[A-Za-z0-9][A-Za-z0-9._-]{0,89}", local) is not None,
+                "Local recovery requires a bounded local- identifier and a null workflow ID")
+    else:
+        require(kind == "github-actions" and type(workflow) is int and workflow > 0 and local is None,
+                "GitHub recovery requires a positive workflow ID and a null local identifier")
+    return {key: value[key] for key in fields}
+
+
+def invocation_identity(args, environ=None):
+    environ = os.environ if environ is None else environ
+    local = getattr(args, "local_invocation_id", None)
+    requested = getattr(args, "recovery_run", None)
+    actual_run = environ.get("GITHUB_RUN_ID")
+    actions = environ.get("GITHUB_ACTIONS")
+    if local is not None:
+        require(requested is None and not actual_run and actions in (None, "", "false"),
+                "Local recovery cannot also claim or run inside a GitHub Actions invocation")
+        return validate_invocation_identity({"execution_kind": "local",
+                                            "recovery_workflow_run_id": None,
+                                            "local_invocation_id": local})
+    require(actions == "true" and isinstance(actual_run, str)
+            and re.fullmatch(r"[1-9][0-9]*", actual_run) is not None,
+            "Use --local-invocation-id outside GitHub Actions; do not invent a workflow ID")
+    observed = int(actual_run)
+    require(requested is None or (type(requested) is int and requested == observed),
+            "Requested recovery workflow differs from actual GITHUB_RUN_ID")
+    return validate_invocation_identity({"execution_kind": "github-actions",
+                                        "recovery_workflow_run_id": observed,
+                                        "local_invocation_id": None})
+
+
 def controller_identity():
     root = Path(__file__).resolve().parents[1]
     commit = git(root, "rev-parse", "HEAD").decode().strip()
@@ -659,6 +699,7 @@ def controller_identity():
 
 
 def publish_preview(output, proof, reports):
+    invocation = validate_invocation_identity(proof)
     output = Path(output)
     preview = output / "preview"
     preview.mkdir()
@@ -682,7 +723,7 @@ def publish_preview(output, proof, reports):
             files[-1]["rendered_source_commit"] = image_sources[name]
     manifest = {"source_commit": CURRENT, "baseline_commit": BASELINE, "run_id": ORIGINAL_RUN,
                 "controller_commit": proof["controller"]["commit"],
-                "recovery_workflow_run_id": proof["recovery_workflow_run_id"],
+                **invocation,
                 "review_status": "pending", "maximum_bytes": PREVIEW_BYTES, "files": files, "omitted": omitted,
                 "scope": SCOPE}
     write_json(preview / "PREVIEW_MANIFEST.json", manifest)
@@ -692,10 +733,11 @@ def publish_preview(output, proof, reports):
 
 
 def execute(args):
-    require(os.environ.get("DISPLAY"), "Use one public standard runner with xvfb-run; no headless profile")
+    invocation = invocation_identity(args)
+    args._invocation = invocation
+    require(os.environ.get("DISPLAY"), "Use an actual local or GitHub-hosted X11 display; no headless profile")
     require(30 <= args.timeout <= 300 and 30 <= args.import_timeout <= 600, "Invalid bounded native deadline")
     require(args.passes in ("AB", "ABBA"), "Only bounded AB or counterbalanced ABBA is supported")
-    require(args.recovery_run > 0, "Recovery workflow run identity is required")
     repo, work, output = args.repo.resolve(), args.work.resolve(), args.output.resolve()
     require(not work.exists() and not output.exists(), "Use fresh work and proof directories; never overwrite prior evidence")
     input_paths = [repo, args.prepared_zip.resolve(), args.prepared_receipt.resolve(), args.run_proof.resolve(), args.godot.resolve(), args.vulkan_icd.resolve()]
@@ -721,7 +763,7 @@ def execute(args):
     write_json(output / "prepared-members.json", inventory)
     proof = {"schema": "orom-fresh-matched-coast-v1", "passed": False, "baseline_commit": BASELINE,
              "source_commit": CURRENT, "original_run": origin, "controller": controller,
-             "recovery_workflow_run_id": args.recovery_run, "scope": SCOPE,
+             **invocation, "scope": SCOPE,
              "historical_baseline_receipt_used": False, "historical_apk_or_cache_reconstruction": False,
              "prepared_source": {"artifact_id": receipt["id"], "name": PREPARED_NAME,
                                  "sha256": prepared_sha, "bytes": args.prepared_zip.stat().st_size,
@@ -804,7 +846,7 @@ def execute(args):
             and sha256(args.prepared_zip) == prepared_sha and controller_identity() == controller,
             "Controller, engine, backend or original prepared ZIP changed")
     summary = {"schema": proof["schema"], "source_commit": CURRENT, "baseline_commit": BASELINE,
-               "run_id": ORIGINAL_RUN, "recovery_workflow_run_id": args.recovery_run,
+               "run_id": ORIGINAL_RUN, **invocation,
                "controller_commit": controller["commit"], "passed": True, "scope": SCOPE,
                "order": list(args.passes), "review_status": "pending", "view_comparison": proof["view_comparison"],
                "samples": [{"pass_id": report["pass_id"], "source_commit": report["source_commit"],
@@ -835,7 +877,11 @@ def parser():
     p.add_argument("--passes", choices=("AB", "ABBA"), default="ABBA")
     p.add_argument("--timeout", type=int, default=240)
     p.add_argument("--import-timeout", type=int, default=300)
-    p.add_argument("--recovery-run", type=int, default=int(os.environ.get("GITHUB_RUN_ID", "0")))
+    identity = p.add_mutually_exclusive_group()
+    identity.add_argument("--recovery-run", type=int, default=None,
+                          help="Actual GitHub Actions run ID; must match GITHUB_RUN_ID (auto-detected there)")
+    identity.add_argument("--local-invocation-id", default=None,
+                          help="Explicit local- identifier outside GitHub Actions; records a null workflow ID")
     return p
 
 
@@ -847,7 +893,8 @@ def main(argv=None):
         if getattr(args, "_created_output", False) and args.output.is_dir():
             write_json(args.output / "recovery-profile-failure.json",
                        {"passed": False, "source_commit": CURRENT, "baseline_commit": BASELINE,
-                        "original_run_id": ORIGINAL_RUN, "reason": str(error),
+                        "original_run_id": ORIGINAL_RUN, **getattr(args, "_invocation", {}),
+                        "reason": str(error),
                         "scope": "Partial fresh reproduction only; no accepted comparison/APK claim"})
         print("OROM_RECOVERY_PROFILE_REFUSED: " + str(error), file=sys.stderr)
         return 2

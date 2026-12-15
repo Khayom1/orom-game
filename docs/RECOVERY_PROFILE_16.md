@@ -38,12 +38,33 @@ The controller observes those switches and refuses unexpected active services.
 It does not call this a complete normal-game CPU/audio benchmark. The owner
 benchmark in source16 Settings covers ordinary gameplay separately.
 
-## Supported recovery job
+## Supported recovery invocation
 
 Run only after the original source16 workflow has completed successfully.
-Use a standard public Linux GitHub-hosted runner, Python3.12, Pillow11.3.0,
-Xvfb/xauth, Mesa Vulkan and the exact official engine. No paid API, GPU service,
-signing key, second APK build or second1440-second soak is required.
+Use one Linux host, Python3.12, Pillow, an actual authenticated X11 display,
+Mesa Vulkan and the exact official engine. A standard public Linux
+GitHub-hosted runner may use Xvfb/xauth. A local run may use an owned Xorg
+display wrapper; it must retain the child exit status and display/backend
+proof. Neither mode permits a headless or Compatibility profiling fallback.
+No paid API, GPU service, signing key, second APK build or second1440-second
+soak is required.
+
+The original source16 run and this new invocation are separate identities:
+
+| Execution | CLI | Saved identity |
+| --- | --- | --- |
+| Local Linux host | `--local-invocation-id local-source16-coast-20261215-01` | `execution_kind: local`, `recovery_workflow_run_id: null`, the explicit `local_invocation_id` |
+| Actual GitHub Actions job | `--recovery-run "$GITHUB_RUN_ID"`, or omit it inside Actions | `execution_kind: github-actions`, the positive actual `recovery_workflow_run_id`, `local_invocation_id: null` |
+
+Local identifiers are explicit ASCII labels of at most96 characters, starting
+with `local-`; paths, URLs, spaces and control characters are rejected. Use a
+new label with new work/output directories for each actual local invocation.
+The label is not represented as a provider-issued workflow ID. Local mode
+refuses a simultaneous `--recovery-run`, a nonempty `GITHUB_RUN_ID`, or an
+active/ambiguous `GITHUB_ACTIONS` marker. Remote mode requires
+`GITHUB_ACTIONS=true` and the canonical positive `GITHUB_RUN_ID`; an explicit
+number must equal that environment value. Passing an invented positive number
+from a local shell cannot turn local evidence into GitHub evidence.
 
 The separate collector's `--prepared-only` mode supplies:
 
@@ -56,7 +77,8 @@ The profile controller validates those bytes again. It does not interpret
 prepared-only recovery as full delivery acceptance. Its source Git database
 must contain both full commits; a shallow current-only checkout is insufficient.
 
-Example, with separate existing controller/game checkouts and fresh output paths:
+GitHub Actions example, with separate existing controller/game checkouts and
+fresh output paths:
 
 ```bash
 python -m unittest discover -s controller/tests -p test_recovery_profile.py
@@ -72,6 +94,33 @@ xvfb-run -a python controller/tools/recovery_profile.py \
   --passes ABBA --timeout 240 --import-timeout 300 \
   --recovery-run "$GITHUB_RUN_ID"
 ```
+
+For a genuine local invocation, run the same controller through the verified
+owned display wrapper, with its actual local paths and a separate local label:
+
+```bash
+python3 recovery-tools/owned_display.py \
+  --config-source game/tools/local_render.py \
+  --output "$PROFILE_ROOT/display-proof" --timeout 1800 -- \
+  python3 controller/tools/recovery_profile.py \
+    --repo game \
+    --prepared-zip "$PROFILE_ROOT/prepared/ci/orom-prepared-assets.zip" \
+    --prepared-receipt "$PROFILE_ROOT/prepared/ci/orom-prepared-assets-receipt.json" \
+    --run-proof "$PROFILE_ROOT/prepared/ci/provider-run-after.json" \
+    --godot "$PROFILE_ROOT/toolchain/Godot_v4.6.3-stable_linux.x86_64" \
+    --vulkan-icd "$PROFILE_ROOT/toolchain/private-lvp.json" \
+    --work "$PROFILE_ROOT/profile-projects" \
+    --output "$PROFILE_ROOT/profile-result" \
+    --passes ABBA --timeout 240 --import-timeout 300 \
+    --local-invocation-id local-source16-coast-20261215-01
+```
+
+The local wrapper is separately provisioned tooling, not a replacement for any
+controller guard. Its real `DISPLAY` is inherited by the controller. Do not
+invent `GITHUB_RUN_ID` for this command. Both modes still require the original
+successful source16 API run proof, original prepared ZIP/receipt, exact source
+commits and a clean committed controller. The controller's own three files must
+match its actual Git commit before it can launch Godot.
 
 Success marker: `OROM_RECOVERY_PROFILE_OK`.
 A refusal is exit2, with original logs and a failed partial receipt retained.
@@ -176,30 +225,44 @@ The fresh output contains:
 - `summary.json`: per-pass actual numbers and explicitly limited scope;
 - `source-proof.json`: new schema `orom-fresh-matched-coast-v1`,
   complete before/after input maps, original prepared artifact identity,
-  controller/recovery-run identity and every listed output hash;
+  controller and explicit local/remote invocation identity, and every listed
+  output hash;
 - `preview/PREVIEW_MANIFEST.json`: a maximum12MiB preview with original
   PNGs and JSON, all SHA-256-bound, `review_status: pending`.
 
 Preview rows use `kind: profile_supplement`. The pipeline's `source_commit`
 remains source16; each PNG separately names its actual
 `rendered_source_commit`, so baseline images remain explicitly baseline0.4.
-Rows carry original run and new recovery-run/controller provenance and explicitly say
+Rows carry original run and new invocation/controller provenance and explicitly say
 **these new renders did not come from the original source16 workflow**. They
 do not invent original-render artifact member IDs. No resizing or re-encoding
 occurs. Full evidence remains in the separate recovery-profile artifact;
 working product copies and import caches must not be uploaded.
+
+`before.json`, progress/final receipts, `summary.json` and the preview manifest
+retain all three invocation fields. A partial failure after output creation
+also retains the validated identity. A local preview keeps the workflow field
+JSON-null. The existing remote preview publisher rejects that null identity
+against a positive workflow run; this change does not authorize publishing a
+local run as remote workflow evidence or automatically approve any image.
 
 A reviewer must actually open the final images before adding an attributed
 visual receipt. No automated image approval, audio listening, Android result,
 GalaxyA35 speed, thermal result, battery result, causal speedup or controlled
 RAM saving follows from this comparison.
 
-## Validation status at authoring
+## Validation history
 
-The executor was offline. Thirty-nine adversarial Python fixture methods were
+At initial authoring the executor was offline. Thirty-nine adversarial Python fixture methods were
 authored for wrong origin/attempt/source, archive bounds/path/link collisions,
 tracked-file preservation, changed Git blobs, unchanged timed operations,
 raw statistics, effective backend/configuration, measured view mismatch,
 source-native preparation/bake integrity, readiness and preview provenance.
-They have **not yet been executed**, and no native profiling run has occurred.
-The recovery workflow must run these tests before the first actual profile.
+They were initially unexecuted. The recovered local-invocation change adds
+explicit local/remote environment, ambiguous-ID, early-refusal, late-failure
+receipt and actual publisher-compatibility tests. Current execution results
+are **52/52 PASS** under Python3.12 in the restored local checkout, including
+all original39 methods. This is a real Python fixture result; no Godot process,
+native profile, new APK or remote recovery workflow ran for this change.
+Run these tests again on the committed controller before the first actual
+profile. The original source16 workflow result remains independently required.

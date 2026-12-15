@@ -1,0 +1,66 @@
+{
+  "schema": "orom-owned-local-display-v1",
+  "started_utc": "2026-12-15T13:44:01.439005+00:00",
+  "command": [
+    "python3",
+    "-c",
+    "import os; print(\"OWNED_DISPLAY_CHILD_OK\", os.environ[\"DISPLAY\"])"
+  ],
+  "cwd": "/workspace/scratch/e1c0a20134c1",
+  "display": "127.0.0.1:755",
+  "config_source": "/workspace/scratch/e1c0a20134c1/orom-restored/tools/local_render.py",
+  "config_source_sha256": "05b559705f4fc9004157e7cf94a5c505dca823b2b63f67968f7828afe84602ef",
+  "config_sha256": "192b95b000c7e7c6b6e0521f36bb5153bbe30778418debacf0d883c6af81072f",
+  "wrapper_sha256": "cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13",
+  "display_authentication": "MIT-MAGIC-COOKIE-1; temporary cookie deleted after shutdown",
+  "timeout_seconds": 10.0,
+  "startup_timeout_seconds": 15,
+  "engine_automatically_selected": false,
+  "workflow_run_id": null,
+  "passed": true,
+  "display_ready_seconds": 0.08521564700004092,
+  "child_exit_code": 0,
+  "child_seconds": 0.05014708499993503,
+  "child_cleanup": {
+    "started": true,
+    "pid": 11,
+    "termination_sent": false,
+    "kill_sent": false,
+    "return_code": 0,
+    "reaped": true
+  },
+  "server_cleanup": {
+    "started": true,
+    "pid": 6,
+    "termination_sent": true,
+    "kill_sent": false,
+    "return_code": 0,
+    "reaped": true
+  },
+  "wrapper_exit_code": 0,
+  "elapsed_seconds": 0.186460057999966,
+  "authority_removed": true,
+  "finished_utc": "2026-12-15T13:44:01.625904+00:00",
+  "logs": {
+    "xorg.conf": {
+      "bytes": 508,
+      "sha256": "192b95b000c7e7c6b6e0521f36bb5153bbe30778418debacf0d883c6af81072f"
+    },
+    "display-info.log": {
+      "bytes": 26138,
+      "sha256": "8d95e2ed5d4738d11eeaab568402283a46b06c33cd3cbea38d3d377ab07fd597"
+    },
+    "server.log": {
+      "bytes": 2061,
+      "sha256": "a089be70a45dc48fe43b114f7a6e3cf70dfc74f8326cb2269039dfeac698a53b"
+    },
+    "child.log": {
+      "bytes": 37,
+      "sha256": "63c8302f281a2c534434dbea75fdcc6c915a937b89d21b2e2be5143f5e5a8b01"
+    },
+    "xorg.log": {
+      "bytes": 47772,
+      "sha256": "c8048b19ea136760bc2ab670094b67f3af7ae010529ee324b1e84a97b88b9465"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "orom-owned-local-display-v1",
+  "started_utc": "2026-12-15T13:44:14.033999+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import signal,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);print(\"DELIBERATE_TIMEOUT_CHILD\",flush=True);time.sleep(30)"
+  ],
+  "cwd": "/workspace/scratch/e1c0a20134c1",
+  "display": "127.0.0.1:605",
+  "config_source": "/workspace/scratch/e1c0a20134c1/orom-restored/tools/local_render.py",
+  "config_source_sha256": "05b559705f4fc9004157e7cf94a5c505dca823b2b63f67968f7828afe84602ef",
+  "config_sha256": "192b95b000c7e7c6b6e0521f36bb5153bbe30778418debacf0d883c6af81072f",
+  "wrapper_sha256": "cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13",
+  "display_authentication": "MIT-MAGIC-COOKIE-1; temporary cookie deleted after shutdown",
+  "timeout_seconds": 1.0,
+  "startup_timeout_seconds": 15,
+  "engine_automatically_selected": false,
+  "workflow_run_id": null,
+  "passed": false,
+  "display_ready_seconds": 0.11503664999997909,
+  "error": "Explicit child exceeded the bounded wall deadline",
+  "child_cleanup": {
+    "started": true,
+    "pid": 13,
+    "termination_sent": true,
+    "kill_sent": true,
+    "return_code": -9,
+    "reaped": true
+  },
+  "server_cleanup": {
+    "started": true,
+    "pid": 8,
+    "termination_sent": true,
+    "kill_sent": false,
+    "return_code": 0,
+    "reaped": true
+  },
+  "wrapper_exit_code": 124,
+  "elapsed_seconds": 6.199686790999976,
+  "authority_removed": true,
+  "finished_utc": "2026-12-15T13:44:20.235045+00:00",
+  "logs": {
+    "xorg.conf": {
+      "bytes": 508,
+      "sha256": "192b95b000c7e7c6b6e0521f36bb5153bbe30778418debacf0d883c6af81072f"
+    },
+    "display-info.log": {
+      "bytes": 26138,
+      "sha256": "0b35d1d80eef7e91c645636d29180cd8422c8bc58c1ad7f4159f1894fa4d9158"
+    },
+    "server.log": {
+      "bytes": 2065,
+      "sha256": "72ea1861f2a3ac8d58dcdb2a609038714b8777f7accd08024fa40e6acacb6d2a"
+    },
+    "child.log": {
+      "bytes": 25,
+      "sha256": "f52e77f3aea9c932f04716658cc7a2735c92ab641480b9f0b42132dd0df31558"
+    },
+    "xorg.log": {
+      "bytes": 47776,
+      "sha256": "f0030d69aca50519ef1876dd147f2834d0b74105c9961325f4d75a0147df402d"
+    }
+  }
+}

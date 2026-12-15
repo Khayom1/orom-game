@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "engine_scene_launched": false,
+  "profile_run": false,
+  "checks": [
+    {
+      "case": "display-smoke",
+      "wrapper_exit": 0,
+      "authenticated_1280x720_verified": true,
+      "both_owned_leaders_reaped": true,
+      "display_port_closed": true,
+      "temporary_cookie_removed": true,
+      "forced_kill_exercised": false
+    },
+    {
+      "case": "display-timeout",
+      "wrapper_exit": 124,
+      "authenticated_1280x720_verified": true,
+      "both_owned_leaders_reaped": true,
+      "display_port_closed": true,
+      "temporary_cookie_removed": true,
+      "forced_kill_exercised": true
+    }
+  ]
+}
