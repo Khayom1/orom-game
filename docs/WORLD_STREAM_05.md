@@ -67,6 +67,13 @@ visible through the coarse backdrop. The complete-world mesh is one additional
 render object, is built only after current near-collision requests, never owns
 collision, and is released when the final observer leaves.
 
+Internal 64m coverage boundaries also carry render-only HLOD skirts. They close
+the case where coarse interpolation sits above the adjoining fine edge during
+loading. A two-neighbour coverage check suppresses these walls when both sides
+have the same detail state. The resulting whole-world mesh remains one render
+object and owns no physics; its measured array budget and focused regression
+are documented in `HLOD_SEAMS_05.md`.
+
 Regular near cells use `HeightMapShape3D`. Their static shape is scaled uniformly
 in all three axes and the height data is inversely scaled, so one metre in the
 world remains one metre in physics. This follows GodotPhysics' uniform-scaling

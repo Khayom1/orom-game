@@ -1,3 +1,61 @@
+## 2026-12-15 — recovered water, crossing and streaming checkpoint
+
+Parent published source: `15aa5d200590c773afb73d49235f07c763a1eaeb`.
+That parent fixes a specifically identified Pixel Launcher ANR obstructing
+native Android input. Its helper only handles that launcher once; game ANRs,
+unknown dialogs, unchanged input timeouts and runtime errors remain failures.
+Its Actions run49500119146 was still running when this source was prepared.
+The9374582 rural APK exported successfully but its Android input run failed;
+neither that export nor earlier8b9c6b2 evidence accepts the newer source.
+
+After the temporary executor was replaced, the published source and all missing
+licensed assets were recovered from GitHub and digest-verified prepared937
+assets. Unpublished changes were reconstructed and rerun in official
+Godot4.6.3. Lost local captures/profiles are not represented as available files.
+
+The new shared water field respects the actual elevated stream, original lake
+and dry terrain. Its continuous bed passes below three independently collidable
+bridges. Player wading, genuine skinned hand-contact events, rigid stone skips,
+sinking, audio positions and six pooled rural impulses use that same surface.
+The water mesh is clipped at the lake boundary and shares the lake wave phase;
+361 samples show maximum2.96mm surface error and minimum0.41999m bed clearance.
+
+Fresh clean native runs passed13layout,28water,14stone,14session-save,
+23retained movement and25retained interaction checks. The complete main scene
+also passed10continuous travel checks:1547.679m moved by actual vehicle inputs,
+all three bridges crossed,99.913% four-tyre support, maximum0.09929m step,
+0.8383m road error,153peak resident terrain cells and14physical cells.
+Only the initial location is explicitly staged; there is no later relocation.
+The retained terrain-stream suite passes43checks. Its walking fixture now adds
+the three actual decks while walking, then removes them before the unchanged
+heightmap tests; the same20cm support bound measures only2.712cm error. A separate
+five-check full-product keyboard walk covers150.021m with1.327cm maximum support
+error; all348 observations directly over the incised channel hit the actual
+bridge body. Failed earlier fixture runs remain diagnostic history, not passes.
+
+Actual Compatibility/OpenGL llvmpipe rendering passed7water checks and produced
+three inspected full-scene PNGs. The elevated player stands at84.08148m below
+84.5m water, a physical throw causes a skip/ripple, and the mouth no longer has
+overlapping lake polygons. Six paired transition-render checks and16native HLOD
+checks show the formerly open internal terrain boundaries closed while keeping
+loaded foreground unchanged. These are software-renderer product inspections,
+not physical Android frame-rate or audio-quality measurements.
+
+Foliage construction is split into bounded samples, buffer filling and attachment
+with cancellation/resource retirement. Its2ms work budget is explicitly soft;
+all output, collision, LOD and96-cell capacity checks remain required.
+Offline vehicle permissions are captured from their private session snapshot,
+so cancelled Join and temporary Host permissions cannot rewrite saved loans.
+
+The new water, stone, session, decor, HLOD and actual-render gates are required
+in Android CI. APK version code8 is a new candidate; exact-source Android,
+artifact verification and physical A35 acceptance are separate steps.
+
+Live inbox: `live-requests/LIVE_REQUESTS.md`, read from the latest remote branch.
+LR-001 was read and explicitly acknowledged in chat. Do not merge the inbox.
+The small original farm herd is being finished separately; this checkpoint
+does not claim its unfinished integration or reuse lost fauna test results.
+
 ## 2026-12-15 — rural world implementation checkpoint
 
 Accepted recovery source: `8b9c6b2dd525649f27d14a4eff33bc956e1bf824`,

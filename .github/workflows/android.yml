@@ -175,7 +175,14 @@ jobs:
           run_gate res://qa/village_life_test.gd OROM_VILLAGE_LIFE_OK build/village-life.log 150
           run_gate res://qa/village_world_test.gd OROM_VILLAGE_WORLD_OK build/village-world.log
           run_gate res://qa/rural_layout_test.gd OROM_RURAL_LAYOUT_OK build/rural-layout.log
+          run_gate res://qa/rural_water_test.gd OROM_RURAL_WATER_OK build/rural-water.log 120
+          run_gate res://qa/rural_stone_test.gd OROM_RURAL_STONE_OK build/rural-stone.log 120
           run_gate res://qa/world_stream_test.gd OROM_WORLD_STREAM_OK build/world-stream.log 120
+          timeout 100 godot --headless --fixed-fps 60 --path . --script res://qa/rural_walk_test.gd 2>&1 | tee build/rural-walk.log
+          grep -F OROM_RURAL_WALK_OK build/rural-walk.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/rural-walk.log; then exit 1; fi
+          run_gate res://qa/world_stream_seam_test.gd OROM_WORLD_STREAM_SEAM_OK build/world-stream-seam.log 120
+          run_gate res://qa/rural_decor_test.gd OROM_RURAL_DECOR_OK build/rural-decor.log 180
           run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
           run_gate res://qa/rural_life_test.gd OROM_RURAL_LIFE_OK build/rural-life.log 180
           timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_pickup_test.gd 2>&1 | tee build/rural-pickup.log
@@ -195,6 +202,7 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/rural-pickup.log build/rural-driver.log build/rural-driver-route.log build/rural-driver-loop.log build/rural-delivery.log build/rural-travel.log; then exit 1; fi
           timeout 300 python tools/test_world_save.py --godot godot 2>&1 | tee build/world-save-cold.log
           grep -F OROM_WORLD_COLD_SAVE_OK build/world-save-cold.log
+          run_gate res://qa/world_save_session_test.gd OROM_WORLD_SAVE_SESSION_OK build/world-save-session.log 120
           run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
           run_gate res://qa/lan_fleet_test.gd OROM_LAN_FLEET_OK build/lan-fleet.log
           run_gate res://qa/lan_microphone_lifecycle_test.gd OROM_LAN_MICROPHONE_LIFECYCLE_OK build/lan-microphone-lifecycle.log
@@ -264,6 +272,18 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-life-render.log; then exit 1; fi
           for view in staffed-bakery carried-flour carry-contact; do
             python tools/check_capture.py "build/rural-life-$view.png"
+          done
+          render --script res://qa/rural_water_capture.gd 2>&1 | tee build/rural-water-render.log
+          grep -F OROM_RURAL_WATER_RENDER_OK build/rural-water-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-water-render.log; then exit 1; fi
+          for view in creek lower-bridge mouth; do
+            python tools/check_capture.py "build/rural-water-$view.png"
+          done
+          render --script res://qa/rural_terrain_capture.gd -- --transition 2>&1 | tee build/rural-terrain-render.log
+          grep -F OROM_RURAL_TERRAIN_RENDER_OK build/rural-terrain-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-terrain-render.log; then exit 1; fi
+          for view in bogiston orchard; do
+            python tools/check_capture.py "build/terrain-$view-after.png"
           done
       - name: Embed exact build source identity
         shell: bash

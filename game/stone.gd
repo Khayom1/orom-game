@@ -7,7 +7,9 @@ var held := false
 var submerged := false
 var skips := 0
 var terrain_height: Callable
+var water_height:Callable
 var previous_height := 0.2
+var previous_water_level:=0.0
 var water_cooldown := 0.0
 var settled_seconds := 0.0
 var radius := 0.065
@@ -41,7 +43,11 @@ func _ready() -> void:
 	add_child(collision)
 	body_entered.connect(_on_body_entered)
 	previous_height = global_position.y
+	previous_water_level=_water_level(global_position)
 	sleeping=true
+
+func _water_level(at:Vector3) -> float:
+	return float(water_height.call(at.x,at.z)) if water_height.is_valid() else 0.0
 
 func pick_up() -> void:
 	held = true
@@ -64,6 +70,8 @@ func release(at: Transform3D, impulse_velocity: Vector3) -> void:
 	linear_velocity = impulse_velocity
 	angular_velocity = Vector3(3.1,1.4,6.8) if impulse_velocity.length() > 3.0 else Vector3(0.2,0.1,0.3)
 	previous_height = global_position.y
+	previous_water_level=_water_level(global_position)
+	submerged=is_finite(previous_water_level) and global_position.y<previous_water_level-.035
 	settled_seconds = 0.0
 	disturbed.emit(global_position,minf(impulse_velocity.length()*0.045,0.65),&"throw" if impulse_velocity.length()>3 else &"place")
 
@@ -73,7 +81,10 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	water_cooldown = maxf(0.0,water_cooldown-state.step)
 	var at := state.transform.origin
 	var bottom: float = terrain_height.call(at.x,at.z) if terrain_height.is_valid() else -3.0
-	if bottom < -0.1 and at.y <= 0.035 and previous_height > 0.035 and state.linear_velocity.y < 0.0 and water_cooldown <= 0.0:
+	var level:=_water_level(at)
+	var old_level:=previous_water_level if is_finite(previous_water_level) else level
+	if not is_finite(level) or at.y>level+.08:submerged=false
+	if is_finite(level) and bottom<level-.1 and at.y<=level+.035 and (previous_height>old_level+.035 or not is_finite(previous_water_level)) and state.linear_velocity.y<0.0 and water_cooldown<=0.0:
 		var horizontal := Vector2(state.linear_velocity.x,state.linear_velocity.z).length()
 		var fall_speed := absf(state.linear_velocity.y)
 		touched_water.emit(Vector2(at.x,at.z),clampf((horizontal+fall_speed)*0.055,0.15,0.95))
@@ -82,7 +93,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			skips += 1
 			state.linear_velocity = Vector3(state.linear_velocity.x*0.70,clampf(fall_speed*0.5,0.7,1.8),state.linear_velocity.z*0.70)
 			var t := state.transform
-			t.origin.y = 0.045
+			t.origin.y = level+0.045
 			state.transform = t
 			water_cooldown = 0.08
 		else:
@@ -92,6 +103,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		state.linear_velocity = state.linear_velocity.lerp(Vector3(0,-0.42,0),minf(state.step*3.5,1.0))
 		state.angular_velocity *= 0.96
 	previous_height = state.transform.origin.y
+	previous_water_level=level
 	settled_seconds = settled_seconds+state.step if state.linear_velocity.length_squared()<0.01 else 0.0
 	if settled_seconds > 3.0:
 		sleeping = true

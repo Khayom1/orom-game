@@ -3,6 +3,7 @@ extends SceneTree
 const Stream=preload("res://game/world_stream.gd")
 const Rural=preload("res://game/rural_layout.gd")
 const Shore=preload("res://game/shore.gd")
+const Bridge=preload("res://game/rural_bridge.gd")
 var checks:Array[Dictionary]=[]
 var world:Node3D
 var stream:Node3D
@@ -80,6 +81,12 @@ func run() -> void:
 	check("legacy-crossing footprint requires the actual streamed edge collider",not stream.is_area_ready(Vector3(0,7,215),4))
 	var first_ready:=await wait_for(func():return stream.is_area_ready(early,3),12)
 	check("worker prepares real nearby collision before exposing readiness",first_ready and not ray(early).is_empty(),stream.diagnostics())
+	# The retained road now crosses an actually incised stream. Use the shipped
+	# deck geometry while walking, then remove it before terrain-only ray checks.
+	var crossings:=Node3D.new();world.add_child(crossings)
+	for definition:Dictionary in Rural.BRIDGES:
+		var bridge:=Bridge.new();bridge.configure(definition);crossings.add_child(bridge)
+	await frames(2)
 	var walked:=0.0;var unsupported:=false;var blocked:=0;var max_error:=0.0;var max_step:=0.0
 	var max_error_at:Dictionary={}
 	var targets:Array[Vector3]=[Vector3(0,0,216),Vector3(0,0,260),Vector3(-45.0*50.0/85.0,0,310)]
@@ -104,16 +111,18 @@ func run() -> void:
 		actor.move_and_slide()
 		walked+=Vector2(before.x-actor.position.x,before.z-actor.position.z).length()
 		max_step=maxf(max_step,before.distance_to(actor.position))
-		var error:=absf(actor.position.y-Rural.height(actor.position.x,actor.position.z))
+		var expected:=Rural.walk_height(actor.position.x,actor.position.z)
+		var error:=absf(actor.position.y-expected)
 		if error>max_error:
 			var hit:=ray(actor.position)
-			max_error=error;max_error_at={"position":actor.position,"expected":Rural.height(actor.position.x,actor.position.z),"hit_y":hit.position.y if not hit.is_empty() else null,"hit_normal":hit.normal if not hit.is_empty() else null,"velocity":actor.velocity}
-		if actor.position.y<Rural.height(actor.position.x,actor.position.z)-.2:unsupported=true
+			max_error=error;max_error_at={"position":actor.position,"expected":expected,"hit_y":hit.position.y if not hit.is_empty() else null,"hit_normal":hit.normal if not hit.is_empty() else null,"velocity":actor.velocity}
+		if actor.position.y<expected-.2:unsupported=true
 		await physics_frame
 		if target_index==targets.size()-1 and offset.length()<.18:break
 	check("capsule walks continuously from old shoreline into rural terrain",actor.position.z>=300 and walked>94 and max_step<.25,{"metres":walked,"final":actor.position,"max_step_m":max_step,"blocked_frames":blocked})
-	check("real moving feet never fall through or jump to analytic ground",not unsupported and max_error<.20,{"max_surface_error_m":max_error,"largest_gap":max_error_at})
+	check("real moving feet never fall through or jump to terrain or physical bridge",not unsupported and max_error<.20,{"max_surface_error_m":max_error,"largest_gap":max_error_at})
 	check("ready signal does not precede physics-server synchronization",not premature_ready and notices>0,{"physical_ready_notifications":notices})
+	crossings.queue_free();await frames(3)
 	var idle:=await wait_for(quiet,35)
 	await frames(3)
 	record("local_walk_settled")

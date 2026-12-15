@@ -15,32 +15,53 @@ uniform sampler2D detail_coverage : filter_nearest, repeat_disable;
 uniform vec4 coverage_bounds=vec4(-768.0,-24.0,1536.0,2048.0);
 varying vec3 world_position;
 varying vec3 ground_masks;
+varying vec2 coverage_edge;
 
 void vertex() {
     world_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
     ground_masks=COLOR.rgb;
+    coverage_edge=UV2;
 }
 
 void fragment() {
     vec2 p=world_position.xz;
-    if (backdrop && texture(detail_coverage,(p-coverage_bounds.xy)/coverage_bounds.zw).r>.5) {
-        discard;
+    if (backdrop) {
+        if (dot(coverage_edge,coverage_edge)>.000000000001) {
+            // Keep render-only walls at loaded/unloaded boundaries only.
+            // Sampling2cm across the edge cannot skip another64m cell.
+            vec2 side=normalize(coverage_edge)*.02;
+            float a=texture(detail_coverage,(p-side-coverage_bounds.xy)/coverage_bounds.zw).r;
+            float b=texture(detail_coverage,(p+side-coverage_bounds.xy)/coverage_bounds.zw).r;
+            if (abs(a-b)<.5) { discard; }
+        } else if (texture(detail_coverage,(p-coverage_bounds.xy)/coverage_bounds.zw).r>.5) {
+            discard;
+        }
     }
     vec3 noise=texture(field,p*.018).rgb;
     float detail=texture(field,p*.22).g;
     float macro=noise.r*.58+noise.g*.30+detail*.12;
-    float road=smoothstep(.08,.94,ground_masks.r);
+    // Surface wear uses surveyed coverage; no invented physical rut geometry.
+    float coverage=clamp(ground_masks.r,0.0,1.0);
+    float edge_noise=(detail-.5)*.24+(noise.b-.5)*.12;
+    float road=smoothstep(.22,.97,coverage+edge_noise*(1.0-coverage));
+    float shoulder=smoothstep(.02,.27,coverage)*(1.0-smoothstep(.55,.94,coverage));
     float rock=max(ground_masks.g,smoothstep(.9,1.0,ground_masks.b)*.25);
     float riverside=1.0-smoothstep(.02,.15,abs(ground_masks.b-.6));
     float pasture=1.0-smoothstep(.04,.17,abs(ground_masks.b-.8));
     vec2 soil_uv=p*.46;
-    vec3 grass_tint=mix(vec3(.40,.59,.34),vec3(.90,.85,.58),macro);
-    grass_tint=mix(grass_tint,grass_tint*vec3(.78,1.02,.77),riverside*.45);
-    grass_tint=mix(grass_tint,grass_tint*vec3(1.06,1.0,.83),pasture*.38);
-    vec3 grass=texture(soil_albedo,soil_uv).rgb*grass_tint;
-    vec3 gravel=texture(gravel_albedo,p*.263).rgb*vec3(1.11,.94,.76);
+    // Restrained olive/straw hues retain the photographic detail.
+    vec3 soil=texture(soil_albedo,soil_uv).rgb;
+    float soil_luma=dot(soil,vec3(.2126,.7152,.0722));
+    vec3 grass_tint=mix(vec3(.42,.49,.38),vec3(.77,.75,.62),macro);
+    grass_tint=mix(grass_tint,grass_tint*vec3(.90,1.0,.92),riverside*.40);
+    grass_tint=mix(grass_tint,grass_tint*vec3(1.03,.99,.92),pasture*.32);
+    vec3 grass=mix(soil,vec3(soil_luma),.30)*grass_tint;
+    vec3 sand=texture(gravel_albedo,p*.263).rgb;
+    vec3 gravel=mix(sand,vec3(dot(sand,vec3(.2126,.7152,.0722))),.28)*vec3(.86,.84,.79);
     vec3 stones=texture(rock_albedo,p*.70).rgb;
-    vec3 ground=mix(grass,gravel*(.91+.22*macro),road);
+    vec3 verge=mix(grass,gravel*.72,.35+.20*detail);
+    vec3 ground=mix(grass,verge,shoulder);
+    ground=mix(ground,gravel*(.87+.24*macro),road);
     ground=mix(ground,stones,rock);
     float wet=clamp(rain_wetness*(.60+.40*macro)+riverside*.09,0.0,1.0);
     float film=wet*smoothstep(.55,.87,macro)*(.4+.6*road);

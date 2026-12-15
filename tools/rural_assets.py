@@ -9,6 +9,7 @@ DEST = ROOT / 'assets/rural/manifest.json'
 SOURCES = ['game/rural_layout.gd', 'game/rural_world.gd', 'game/rural_bridge.gd',
            'game/world_stream.gd', 'game/settlement.gd', 'game/model.gd', 'game/nature.gd',
            'shaders/rural_terrain.gdshader', 'shaders/rural_stream.gdshader',
+           'shaders/lake_motion.gdshaderinc', 'shaders/water.gdshader', 'shaders/shore.gdshaderinc',
            'tools/bake_settlements.gd', 'assets/rural/plaster.tres', 'assets/rural/plaster_normal.tres']
 def manifest():
     sources = list(SOURCES)

@@ -124,18 +124,64 @@ func refresh_context() -> void:
 		elif target.is_in_group("orom_seat"): _publish("Нишастан",&"sit")
 		else: _publish("Гирифтан",&"pickup")
 		return
+	var at:=_water_touch_point()
+	if at.is_finite():
+		last_water_point=at
+		_publish("Ламси об",&"water")
+		return
+	_publish("",&"")
+
+func _water_touch_point() -> Vector3:
+	var none:=Vector3(INF,INF,INF)
+	if not player.enabled or not player.is_on_floor() or player.swimming or player.sitting: return none
 	var eye:Vector3=player.camera.global_position
 	var direction:Vector3=-player.camera.global_basis.z
-	if direction.y < -0.05:
-		var distance:=-eye.y/direction.y
+	if direction.y>=-0.05: return none
+	# Search only the ray segment inside the physical 85cm reach sphere, not
+	# an arbitrary global y=0 plane. The stream surface slopes with its channel.
+	var offset:=player.global_position-eye
+	var middle:=offset.dot(direction)
+	var discriminant:=0.85*0.85-(offset.length_squared()-middle*middle)
+	if discriminant<0.0: return none
+	var start:=maxf(0.0,middle-sqrt(discriminant))
+	var finish:=middle+sqrt(discriminant)
+	if finish<=start: return none
+	var above:=-1.0
+	for index in range(17):
+		var distance:=lerpf(start,finish,float(index)/16.0)
 		var at:=eye+direction*distance
-		if distance>0.0 and player.global_position.distance_to(at)<0.85 and _line_clear(eye,at):
-			var ground:float=player.terrain_height.call(at.x,at.z) if player.terrain_height.is_valid() else 1.0
-			if ground < -0.08:
-				last_water_point=at
-				_publish("Ламси об",&"water")
-				return
-	_publish("",&"")
+		var level:float=player.water_surface_at(at.x,at.z)
+		if not is_finite(level): above=-1.0;continue
+		if at.y>level: above=distance;continue
+		if above<0.0: continue
+		var below:=distance
+		for iteration in range(10):
+			var t:=(above+below)*0.5
+			var point:=eye+direction*t
+			var surface:float=player.water_surface_at(point.x,point.z)
+			if not is_finite(surface): return none
+			if point.y>surface: above=t
+			else: below=t
+		at=eye+direction*((above+below)*0.5)
+		at.y=player.water_surface_at(at.x,at.z)
+		if _water_reachable(at,0.85) and _line_clear(eye,at): return at
+		return none
+	return none
+
+func _water_reachable(at:Vector3,reach:float=0.95) -> bool:
+	if not at.is_finite() or not player.enabled or not player.is_on_floor() or player.swimming or player.sitting: return false
+	if player.global_position.distance_to(at)>reach: return false
+	var level:float=player.water_surface_at(at.x,at.z)
+	if not is_finite(level) or absf(at.y-level)>0.045: return false
+	var ground:float=player.terrain_height.call(at.x,at.z) if player.terrain_height.is_valid() else player.global_position.y
+	if ground>=level-0.08:
+		# A deck returned by walk_height does not erase reachable water below it.
+		var query:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.04,at-Vector3.UP*1.5,1|16)
+		query.exclude=[player.get_rid()]
+		var hit:=player.get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty(): return false
+		ground=hit.position.y
+	return ground<level-0.08 and _line_clear(player.global_position+Vector3.UP,at)
 
 func _publish(label:String,kind:StringName) -> void:
 	action=kind
@@ -202,7 +248,7 @@ func _animation_event(kind:String,phase:String) -> void:
 	if phase=="contact":
 		if pending_action==&"pickup": _commit_pickup()
 		elif pending_action in [&"throw",&"place"]: _commit_release(pending_action==&"throw")
-		elif pending_action==&"touch" and player.enabled and player.is_on_floor() and player.global_position.distance_to(pending_water)<0.95 and _line_clear(player.global_position+Vector3.UP,pending_water):
+		elif pending_action==&"touch" and _water_reachable(pending_water):
 			last_water_point=pending_water
 			performed.emit(&"water",null)
 	elif phase=="finished":

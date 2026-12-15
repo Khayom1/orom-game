@@ -8,6 +8,12 @@ const LEGACY_BOUNDS := Rect2(-120.0,-24.0,240.0,240.0)
 const ROAD_HALF_WIDTH := 3.3
 const BRIDGE_CENTER := Vector3(-147.7,41.9826086956522,999.791304347826)
 const BRIDGE_AXIS := Vector2(0.6919053632356148,0.7219882051154242)
+const STREAM_HALF_WIDTH:=1.65
+const BRIDGES := [
+	{"id":"valley","center":BRIDGE_CENTER,"direction":Vector3(115,10,120),"length":38.0,"label":"ПУЛИ ВОДӢ"},
+	{"id":"lower","center":Vector3(-83.2352941176471,14.3455882352941,402.352941176471),"direction":Vector3(-80,7,120),"length":68.0,"label":"ПУЛИ ҶӮЙБОР"},
+	{"id":"shore","center":Vector3(-27.5704225352113,9.91549295774648,312.077464788732),"direction":Vector3(-45,2.8,85),"length":38.0,"label":"ПУЛИ СОҲИЛ"}
+]
 const VILLAGES := [
 	{"id":"bogiston","name":"Боғистон","center":Vector2(-250,800),"level":34.0,"region":Rect2i(-306,744,113,122),
 	 "homes":[
@@ -32,20 +38,23 @@ const ROADS := [
 	{"id":"orchard","name":"Роҳи боғ","width":2.6,"points":[
 		Vector3(-210,26,600),Vector3(-330,27,625),Vector3(-410,29,700),Vector3(-380,31,795),Vector3(-294,34,800)]},
 	{"id":"spring","name":"Роҳи чашма","width":2.4,"points":[
-		Vector3(280,92,1578),Vector3(355,97,1640),Vector3(450,105,1690),Vector3(505,109,1770)]},
+		Vector3(280,92,1578),Vector3(355,97,1640),Vector3(450,105,1690),Vector3(500,109,1770)]},
 	{"id":"meadow","name":"Роҳи чарогоҳ","width":2.5,"points":[
 		Vector3(190,75,1300),Vector3(320,76,1325),Vector3(405,81,1400),Vector3(370,88,1495),Vector3(324,92,1530)]}
 ]
 const STREAM := [Vector3(510,108.6,1790),Vector3(485,101.6,1680),Vector3(425,90,1530),
 	Vector3(415,79,1415),Vector3(385,74.6,1325),Vector3(260,65,1205),Vector3(135,50,1095),
 	Vector3(-150,38,1000),Vector3(-95,27,900),Vector3(-140,23,735),Vector3(-155,18,600),
-	Vector3(-110,13,460),Vector3(-45,6.5,320),Vector3(65,1.0,230)]
+	Vector3(-110,13,460),Vector3(-45,6.5,320),Vector3(65,1.0,270),
+	Vector3(190,.95,270),Vector3(230,.8,205),Vector3(250,.6,140),Vector3(250,.25,40),Vector3(240,0,5),Vector3(234,0,-24)]
 const LANDMARKS := [
 	{"id":"orchard","name":"Боғи зардолу","position":Vector3(-405,29,720),"kind":"orchard"},
 	{"id":"farm","name":"Хоҷагии Боғистон","position":Vector3(-350,29,690),"kind":"farm"},
 	{"id":"meadow","name":"Чарогоҳи боло","position":Vector3(380,79,1380),"kind":"pasture"},
 	{"id":"spring","name":"Чашмаи Сафо","position":Vector3(505,109,1770),"kind":"spring"},
 	{"id":"bridge","name":"Пули сангини водӣ","position":BRIDGE_CENTER,"kind":"bridge"},
+	{"id":"bridge_lower","name":"Пули ҷӯйбор","position":BRIDGES[1].center,"kind":"bridge"},
+	{"id":"bridge_shore","name":"Пули соҳил","position":BRIDGES[2].center,"kind":"bridge"},
 	{"id":"rest_valley","name":"Сояи бед","position":Vector3(-36,11,360),"kind":"rest"}
 ]
 
@@ -84,7 +93,14 @@ static func stream_sample(x: float, z: float) -> Vector2:
 		if hit.x<sample.x: sample=Vector2(hit.x,lerpf(STREAM[i].y,STREAM[i+1].y,hit.y))
 	return sample
 
-static func _landform(x: float,z: float) -> float:
+static func water_height(x:float,z:float) -> float:
+	# A deck does not erase the water beneath it. Callers compare actual support.
+	if not is_finite(x) or not is_finite(z):return -INF
+	if x>=-280.0 and x<=280.0 and z>=-280.0 and z<=5.0:return 0.0
+	var channel:=stream_sample(x,z)
+	return channel.y if channel.x<=STREAM_HALF_WIDTH else -INF
+
+static func _landform(x: float,z: float,stream:Vector2) -> float:
 	var rise:=maxf(z-180.0,0.0)*0.050
 	var valley:=sin(z*.0037)*95.0-70.0
 	var ridge:=pow(clampf(absf(x-valley)/680.0,0.0,1.4),2.0)*(38.0+z*.055)
@@ -96,7 +112,6 @@ static func _landform(x: float,z: float) -> float:
 		ground=lerpf(ground,float(site.level),blend)
 	var orchard:=1.0-smoothstep(49.0,82.0,Vector2(x+380,z-718).length())
 	ground=lerpf(ground,29.0+sin(z*.027)*.45,orchard)
-	var stream:=stream_sample(x,z)
 	var bank_width:=clampf(absf(ground-stream.y)*2.4+9.0,15.0,85.0)
 	ground=lerpf(ground,stream.y-.30,1.0-smoothstep(1.7,bank_width,stream.x))
 	var road:=road_sample(x,z)
@@ -111,7 +126,8 @@ static func _landform(x: float,z: float) -> float:
 static func height(x: float,z: float) -> float:
 	if x>=LEGACY_BOUNDS.position.x and x<=LEGACY_BOUNDS.end.x and z>=LEGACY_BOUNDS.position.y and z<=LEGACY_BOUNDS.end.y:
 		return Shore.height(x,z)
-	var value:=_landform(x,z)
+	var channel:=stream_sample(x,z)
+	var value:=_landform(x,z,channel)
 	# Exact source height at the old rectangle edge and a C1 transition outside.
 	var edge:=Vector2(clampf(x,-120,120),clampf(z,-24,216))
 	var distance:=Vector2(x,z).distance_to(edge)
@@ -122,15 +138,25 @@ static func height(x: float,z: float) -> float:
 		var road:=road_sample(x,z)
 		var target:=lerpf(Shore.height(x,216),road.y,smoothstep(0.0,12.0,z-216.0))
 		value=lerpf(value,target,1.0-smoothstep(road.z,road.z+7.0,road.x))
+	# Incise after road/legacy blending; retain every original coast vertex.
+	var incision:=(1.0-smoothstep(1.8,4.5,channel.x))*smoothstep(0.0,3.0,distance)
+	value=lerpf(value,minf(value,channel.y-.42),incision)
 	return value
 
-static func bridge_coordinates(x:float,z:float) -> Vector2:
-	var d:=Vector2(x-BRIDGE_CENTER.x,z-BRIDGE_CENTER.z)
-	return Vector2(d.dot(Vector2(BRIDGE_AXIS.y,-BRIDGE_AXIS.x)),d.dot(BRIDGE_AXIS))
+static func bridge_coordinates(x:float,z:float,definition:Dictionary=BRIDGES[0]) -> Vector2:
+	var center:Vector3=definition.center
+	var direction:Vector3=definition.direction
+	var axis:=Vector2(direction.x,direction.z).normalized()
+	var d:=Vector2(x-center.x,z-center.z)
+	return Vector2(d.dot(Vector2(axis.y,-axis.x)),d.dot(axis))
 
 static func bridge_deck(x:float,z:float) -> float:
-	var local:=bridge_coordinates(x,z)
-	return BRIDGE_CENTER.y+local.y*10.0/Vector2(115,120).length() if absf(local.x)<3.8 and absf(local.y)<19 else -INF
+	for definition:Dictionary in BRIDGES:
+		var local:=bridge_coordinates(x,z,definition)
+		var direction:Vector3=definition.direction
+		if absf(local.x)<3.8 and absf(local.y)<float(definition.length)*.5:
+			return float(definition.center.y)+local.y*direction.y/Vector2(direction.x,direction.z).length()
+	return -INF
 
 static func walk_height(x:float,z:float) -> float:
 	return maxf(height(x,z),bridge_deck(x,z))
@@ -148,9 +174,10 @@ static func biome(x: float,z: float) -> StringName:
 
 static func surface(at: Vector3) -> StringName:
 	if LEGACY_BOUNDS.has_point(Vector2(at.x,at.z)): return Shore.surface(at)
+	var water:=water_height(at.x,at.z)
+	if is_finite(water) and at.y<water+.12:return &"water"
 	var road:=road_sample(at.x,at.z)
 	if road.x<road.z: return &"gravel"
-	if stream_sample(at.x,at.z).x<1.8: return &"water"
 	return &"ground"
 
 static func points() -> Array[Dictionary]:

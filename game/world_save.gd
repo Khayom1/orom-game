@@ -29,7 +29,7 @@ func capture_state() -> Dictionary:
 	if game==null or game.products==null:return {}
 	var cars: Array=[]
 	for car in game.products.fleet:
-		var row:={"id":str(car.get_meta("vehicle_id","")),"transform":car.global_transform,"doors":[],"access":bool(car.get("guest_access")) if car.has_method("set_guest_access") else true}
+		var row:={"id":str(car.get_meta("vehicle_id","")),"transform":car.global_transform,"doors":[],"access":game.products.offline_vehicle_access(cars.size())}
 		for door in car.doors:row.doors.append(bool(door.is_open))
 		if car.has_method("cargo_manifest"):row.cargo=car.cargo_manifest()
 		cars.append(row)

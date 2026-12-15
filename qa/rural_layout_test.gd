@@ -33,6 +33,13 @@ func run() -> void:
 		seam=maxf(seam,absf(Rural.height(-120.001,z)-Shore.height(-120,z)))
 		seam=maxf(seam,absf(Rural.height(120.001,z)-Shore.height(120,z)))
 	check("original terrain edge has no height discontinuity",seam<.05,seam)
+	var crossings:=true
+	for definition:Dictionary in Rural.BRIDGES:
+		var at:Vector3=definition.center;var water:=Rural.water_height(at.x,at.z)
+		crossings=crossings and is_finite(water) and Rural.height(at.x,at.z)<water-.25 and Rural.bridge_deck(at.x,at.z)>water+1
+	check("all three real road crossings preserve open water under supported decks",Rural.BRIDGES.size()==3 and crossings)
+	check("continuous mountain stream reaches the actual lake footprint",Rural.water_height(234,-24)==0 and Rural.height(234,-24)<-.25)
+	check("water provider rejects dry and nonfinite positions without inventing sea level",not is_finite(Rural.water_height(400,1600)) and not is_finite(Rural.water_height(NAN,0)))
 	var homes:=0;var ids: Dictionary={};var unique:=true
 	for place in Rural.points():
 		unique=unique and not ids.has(place.id) and Rural.contains_position(place.position)

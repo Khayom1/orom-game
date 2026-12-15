@@ -19,23 +19,23 @@
   "files": [
     {
       "file": "game/rural_layout.gd",
-      "bytes": 10878,
-      "sha256": "2ef59f8cfdcb72eee688f1eb3ebfdf59f12c0ff3cc64c966656d4938174ce13a"
+      "bytes": 12601,
+      "sha256": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513"
     },
     {
       "file": "game/rural_world.gd",
-      "bytes": 16092,
-      "sha256": "19f8e57102875b1d5b568dd686e56e8bc11b38aec158200e6344318a0349cad6"
+      "bytes": 22912,
+      "sha256": "b63a1efb260ee2eb7260efe6dd216cacd03796e96904f7e86aabfbf5bf4871b8"
     },
     {
       "file": "game/rural_bridge.gd",
-      "bytes": 1780,
-      "sha256": "e1656b1fec0c2f1826921b896c4fb98856e1c9fbc57a824fee0ec361d4134724"
+      "bytes": 2013,
+      "sha256": "b7e18295d342ba635858352586bad0a673cba5296f24910c8abff74c77ef3e12"
     },
     {
       "file": "game/world_stream.gd",
-      "bytes": 30921,
-      "sha256": "d2ee8cca89d169e4ac0a1bc07047833bf1af650f4b7dab2a645d20eb71ce2d4f"
+      "bytes": 32958,
+      "sha256": "008382d1973488b47cc90a86f99e38a0109ff2bac9e75ac33bd36cd8973cf75f"
     },
     {
       "file": "game/settlement.gd",
@@ -54,13 +54,28 @@
     },
     {
       "file": "shaders/rural_terrain.gdshader",
-      "bytes": 2735,
-      "sha256": "131bd9c513ab67d7065ad226f71983e11325de8f42cb6ef1f0e1d71ebc89de93"
+      "bytes": 3925,
+      "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
     },
     {
       "file": "shaders/rural_stream.gdshader",
-      "bytes": 438,
-      "sha256": "cf35b8a9a512dc319edb2a20b53364d9cc182ceb69227562cf5a0baea4cea979"
+      "bytes": 1503,
+      "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+    },
+    {
+      "file": "shaders/lake_motion.gdshaderinc",
+      "bytes": 396,
+      "sha256": "33283e92d1e1fda73ba7c94fae90e8635abaf097fc681a9ce0dfa6becbe354f6"
+    },
+    {
+      "file": "shaders/water.gdshader",
+      "bytes": 5272,
+      "sha256": "ccfa0e2cb133583756ac134862403c1b6893e419e223b025dea40803bb65f01f"
+    },
+    {
+      "file": "shaders/shore.gdshaderinc",
+      "bytes": 866,
+      "sha256": "ef217fe8cd50c0b5b131d9a73992e7d73e1a802ac3639d78c161c7ac27a47151"
     },
     {
       "file": "tools/bake_settlements.gd",

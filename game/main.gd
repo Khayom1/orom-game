@@ -221,6 +221,7 @@ func _create_player() -> void:
 	player=Player.new()
 	player.position=Vector3(0,_shore_height(0,8)+0.1,8)
 	player.terrain_height=_walk_height
+	player.water_height=Rural.water_height
 	add_child(player)
 	var avatar:=CharacterVisual.new()
 	avatar.model_index=0
@@ -327,6 +328,7 @@ func _create_pickups() -> void:
 		var z: float = spots[i].y
 		var stone:=Stone.new()
 		stone.terrain_height=_shore_height
+		stone.water_height=Rural.water_height
 		stone.position=Vector3(x,_shore_height(x,z)+0.045,z)
 		stones.add_child(stone)
 		var model:=_rock_instance(0.118 + 0.014*(i % 4))
@@ -485,10 +487,15 @@ func _disturbance(at:Vector3,loudness:float,kind:StringName) -> void:
 	if kind==&"impact": soundscape.event(kind,at,loudness)
 
 func _add_ripple(at:Vector2,power:float) -> void:
-	ripples[active_ripple].start(at,power)
-	active_ripple=(active_ripple+1)%ripples.size()
+	var level:=Rural.water_height(at.x,at.y)
+	if not is_finite(level):return
+	if at.y>5.0:
+		if rural_world==null or not rural_world.add_stream_ripple(at,power):return
+	else:
+		ripples[active_ripple].start(at,power)
+		active_ripple=(active_ripple+1)%ripples.size()
 	ripple_count+=1
-	if soundscape!=null and power>0.2: soundscape.event(&"splash",Vector3(at.x,0,at.y),power)
+	if soundscape!=null and power>0.2:soundscape.event(&"splash",Vector3(at.x,level,at.y),power)
 
 func _update_climate(foreground: float) -> void:
 	climate.advance(foreground)
@@ -522,6 +529,7 @@ func _process(delta:float) -> void:
 	_update_climate(wall_interval)
 	water_material.set_shader_parameter("clock_seconds",clock_seconds)
 	water_material.set_shader_parameter("breeze",life.wind+0.3)
+	if rural_world!=null:rural_world.set_water_phase(clock_seconds,life.wind+0.3)
 	if nature!=null: nature.set_wind(life.wind+0.2)
 	for i in range(ripples.size()):
 		ripples[i].advance(delta)

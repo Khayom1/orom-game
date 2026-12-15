@@ -11,12 +11,15 @@ const Service=preload("res://game/rural_service.gd")
 const Nature=preload("res://game/nature.gd")
 const Model=preload("res://game/model.gd")
 const Bridge=preload("res://game/rural_bridge.gd")
+const Ripple=preload("res://game/ripple.gd")
 const DECOR_SIZE:=64.0
 const SITE_LOAD:=280.0
 const SITE_UNLOAD:=340.0
 const DECOR_LOAD:=150.0
 const DECOR_UNLOAD:=212.0
 const MAX_DECOR:=96
+const DECOR_BUDGET_USEC:=2000
+const DECOR_MAX_STEPS:=256
 var sites: Dictionary={}
 var stream: Node3D
 var observers: Array[Vector3]=[]
@@ -37,8 +40,18 @@ var _decor_created:=0
 var _decor_removed:=0
 var _site_build_peak_usec:=0
 var _decor_peak_usec:=0
+var _decor_job:Dictionary={}
+var _decor_cancelled:=0
+var _decor_work_usec:=0
+var _decor_step_peak_usec:=0
+var _decor_reconcile_peak_usec:=0
+var _decor_budget_overruns:=0
+var _decor_frames:=0
+var _decor_stage_peak_usec:Dictionary={}
 var _replica:=false
 var _stream_material: ShaderMaterial
+var _stream_impulses:Array=[]
+var _next_stream_impulse:=0
 var _landmark_nodes: Dictionary={}
 var _landmark_queue: Array[Dictionary]=[]
 
@@ -62,7 +75,8 @@ func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream:
 	for kind in ["cedar","slate","matte","metal","glow"]: _materials[kind]=model.material(kind)
 	add_to_group("orom_map_provider")
 	_build_stream()
-	add_child(Bridge.new())
+	for definition in Rural.BRIDGES:
+		var bridge:=Bridge.new();bridge.configure(definition);add_child(bridge)
 	set_process(true)
 
 func set_observers(values: Array[Vector3]) -> void:
@@ -79,6 +93,8 @@ func _distance(at: Vector3) -> float:
 
 func _process(delta: float) -> void:
 	if player==null: return
+	_advance_stream(delta)
+	_advance_decor()
 	_clock+=delta
 	for id in _pending.keys():
 		var site: Node3D=_pending[id]
@@ -119,8 +135,11 @@ func _process(delta: float) -> void:
 	_leaf.set_shader_parameter("wind_strength",wind*1.7)
 	_grass.set_shader_parameter("wind_strength",wind*1.7)
 	_grass.set_shader_parameter("player_position",player.global_position)
+
+func set_water_phase(seconds:float,wind:float) -> void:
 	if _stream_material!=null:
-		_stream_material.set_shader_parameter("clock_seconds",climate.elapsed_seconds if climate!=null else 0.0)
+		_stream_material.set_shader_parameter("clock_seconds",seconds)
+		_stream_material.set_shader_parameter("breeze",wind)
 
 func _store_doors(id: String,site: Node3D) -> void:
 	var value: Array=[]
@@ -199,24 +218,31 @@ func _clear_plot(at: Vector3, check_slope:=true) -> bool:
 	return not check_slope or Rural.normal(at.x,at.z).y>.84
 
 func _update_decor() -> void:
+	var started:=Time.get_ticks_usec()
 	for key in _decor.keys():
 		var node: Node3D=_decor[key]
 		if _distance(node.position)>DECOR_UNLOAD:
 			node.queue_free();_decor.erase(key);_decor_removed+=1
-	var candidates: Array[Vector2i]=[]
+	if not _decor_job.is_empty() or _decor.size()>=MAX_DECOR:
+		_decor_reconcile_peak_usec=maxi(_decor_reconcile_peak_usec,Time.get_ticks_usec()-started)
+		return
+	# Select one closest missing cell without sorting the full observer union.
+	var seen:Dictionary={}
+	var closest:=Vector2i.ZERO
+	var best:=INF
 	for observer in observers:
 		var cell:=Vector2i(floori(observer.x/DECOR_SIZE),floori(observer.z/DECOR_SIZE))
 		for z in range(cell.y-2,cell.y+3):
 			for x in range(cell.x-2,cell.x+3):
 				var key:=Vector2i(x,z)
+				if _decor.has(key) or seen.has(key):continue
+				seen[key]=true
 				var at:=Vector3((x+.5)*DECOR_SIZE,0,(z+.5)*DECOR_SIZE)
 				if Rural.LEGACY_BOUNDS.grow(32).has_point(Vector2(at.x,at.z)) or not Rural.BOUNDS.has_point(Vector2(at.x,at.z)): continue
-				if not _decor.has(key) and key not in candidates and _distance(at)<DECOR_LOAD: candidates.append(key)
-	candidates.sort_custom(func(a,b):return _distance(Vector3((a.x+.5)*DECOR_SIZE,0,(a.y+.5)*DECOR_SIZE))<_distance(Vector3((b.x+.5)*DECOR_SIZE,0,(b.y+.5)*DECOR_SIZE)))
-	if not candidates.is_empty() and _decor.size()<MAX_DECOR:
-		var start:=Time.get_ticks_usec()
-		_build_decor(candidates[0])
-		_decor_peak_usec=maxi(_decor_peak_usec,Time.get_ticks_usec()-start)
+				var distance:=_distance(at)
+				if distance<DECOR_LOAD and distance<best:closest=key;best=distance
+	if is_finite(best):_build_decor(closest)
+	_decor_reconcile_peak_usec=maxi(_decor_reconcile_peak_usec,Time.get_ticks_usec()-started)
 
 func _instances(node: Node3D,mesh: Mesh,material: Material,positions: Array[Transform3D],distance: float,title: String,begin:=0.0,shadow_only:=false) -> void:
 	if positions.is_empty(): return
@@ -241,50 +267,168 @@ func _tree_instances(node:Node3D,positions:Array[Transform3D]) -> void:
 		_instances(node,_tree_lods[2][layer],_bark if layer==0 else _leaf,positions,64,"TreeShadow%d"%layer,0,true)
 
 func _build_decor(key: Vector2i) -> void:
+	if not _decor_job.is_empty() or _decor.has(key) or _decor.size()>=MAX_DECOR:return
 	var node:=Node3D.new();node.name="RuralPlanting_%s_%s"%[key.x,key.y]
-	node.position=Vector3((key.x+.5)*DECOR_SIZE,0,(key.y+.5)*DECOR_SIZE);add_child(node);_decor[key]=node
+	node.position=Vector3((key.x+.5)*DECOR_SIZE,0,(key.y+.5)*DECOR_SIZE)
 	var rng:=RandomNumberGenerator.new();rng.seed=abs(key.x*73856093+key.y*19349663)+17031
 	var trees: Array[Transform3D]=[]
 	var blades: Array[Transform3D]=[]
 	var body:=StaticBody3D.new();body.collision_layer=1;node.add_child(body)
-	for i in 18:
+	# No visible partial foliage or active trunk physics before completion.
+	_decor_job={"key":key,"node":node,"body":body,"rng":rng,"trees":trees,"blades":blades,"stage":"trees","cursor":0,"batch":0}
+
+func _advance_decor() -> void:
+	if _decor_job.is_empty():return
+	var started:=Time.get_ticks_usec()
+	if _distance(_decor_job.node.position)>DECOR_UNLOAD:
+		_cancel_decor_job()
+	else:
+		var steps:=0
+		# Reserve200us for the final indivisible sample/native call.
+		while not _decor_job.is_empty() and steps<DECOR_MAX_STEPS and Time.get_ticks_usec()-started<DECOR_BUDGET_USEC-200:
+			var step_started:=Time.get_ticks_usec()
+			var stage:String="attach" if int(_decor_job.batch)>=9 else str(_decor_job.stage)
+			_decor_step()
+			var step_elapsed:=Time.get_ticks_usec()-step_started
+			_decor_step_peak_usec=maxi(_decor_step_peak_usec,step_elapsed)
+			_decor_stage_peak_usec[stage]=maxi(int(_decor_stage_peak_usec.get(stage,0)),step_elapsed)
+			steps+=1
+	var elapsed:=Time.get_ticks_usec()-started
+	_decor_frames+=1;_decor_work_usec+=elapsed
+	_decor_peak_usec=maxi(_decor_peak_usec,elapsed)
+	if elapsed>DECOR_BUDGET_USEC:_decor_budget_overruns+=1
+
+func _decor_step() -> void:
+	var node:Node3D=_decor_job.node
+	var rng:RandomNumberGenerator=_decor_job.rng
+	var trees:Array[Transform3D]=_decor_job.trees
+	var blades:Array[Transform3D]=_decor_job.blades
+	var i:int=_decor_job.cursor
+	if _decor_job.stage=="trees":
+		if i>=18:_decor_job.stage="grass";_decor_job.cursor=0;return
+		_decor_job.cursor=i+1
 		var x:=node.position.x+rng.randf_range(-31,31)
 		var z:=node.position.z+rng.randf_range(-31,31)
 		var at:=Vector3(x,Rural.height(x,z),z)
 		var biome:=Rural.biome(x,z)
-		if not _clear_plot(at): continue
-		if biome==&"meadow" and i>3: continue
-		if biome==&"mountain" and i>1: continue
-		if biome==&"pasture" and i>4: continue
+		if not _clear_plot(at):return
+		if biome==&"meadow" and i>3:return
+		if biome==&"mountain" and i>1:return
+		if biome==&"pasture" and i>4:return
 		var scale_y:=rng.randf_range(.65,1.10)
 		var width:=rng.randf_range(.55,.90)
 		if biome==&"riparian": scale_y*=1.22;width*=.62
 		var basis:=Basis(Vector3.UP,rng.randf_range(-PI,PI)).scaled(Vector3(width,scale_y,width))
 		trees.append(Transform3D(basis,at-node.position))
-		Model.collider(body,at-node.position+Vector3.UP*1.5,Vector3(.30,3.0,.30))
-	for i in 360:
+		Model.collider(_decor_job.body,at-node.position+Vector3.UP*1.5,Vector3(.30,3.0,.30))
+		return
+	if _decor_job.stage=="grass":
+		if i>=360:_decor_job.stage="instances";_decor_job.cursor=0;return
+		_decor_job.cursor=i+1
 		var x:=node.position.x+rng.randf_range(-31,31)
 		var z:=node.position.z+rng.randf_range(-31,31)
 		var at:=Vector3(x,Rural.height(x,z)-.015,z)
-		if not _clear_plot(at,false): continue
+		if not _clear_plot(at,false):return
 		var size:=rng.randf_range(.8,2.4)
 		blades.append(Transform3D(Basis(Vector3.UP,rng.randf_range(-PI,PI)).scaled(Vector3(size,size,size)),at-node.position))
-	_tree_instances(node,trees)
-	_instances(node,_grass_mesh,_grass,blades,48,"Groundcover")
-	_decor_created+=1
+		return
+	var batch:int=_decor_job.batch
+	if batch>=9:
+		# Attachment cannot be preempted; its measured cost remains visible.
+		add_child(node);_decor[_decor_job.key]=node;_decor_created+=1
+		_decor_job.clear()
+		return
+	var positions:Array[Transform3D]=blades if batch==8 else trees
+	if positions.is_empty():_decor_job.batch=batch+1;return
+	if not _decor_job.has("multimesh"):
+		var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D
+		mm.mesh=_grass_mesh if batch==8 else _tree_lods[mini(batch/2,2)][batch%2]
+		mm.instance_count=positions.size()
+		_decor_job.multimesh=mm;_decor_job.cursor=0
+		return
+	var mm:MultiMesh=_decor_job.multimesh
+	if i<positions.size():
+		mm.set_instance_transform(i,positions[i]);_decor_job.cursor=i+1
+		return
+	var visual:=MultiMeshInstance3D.new();visual.multimesh=mm
+	visual.material_override=_grass if batch==8 else (_bark if batch%2==0 else _leaf)
+	if batch<6:
+		var lod:=batch/2
+		visual.name="TreeLOD%d_%d"%[lod,batch%2]
+		visual.visibility_range_begin=[0.0,25.0,75.0][lod]
+		visual.visibility_range_end=[25.0,75.0,190.0][lod]
+		visual.visibility_range_end_margin=0
+	else:
+		visual.name="Groundcover" if batch==8 else "TreeShadow%d"%(batch%2)
+		visual.visibility_range_end=48.0 if batch==8 else 64.0
+		visual.visibility_range_end_margin=16
+	visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if batch in [6,7] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.add_child(visual)
+	_decor_job.erase("multimesh");_decor_job.batch=batch+1;_decor_job.cursor=0
+
+func _cancel_decor_job() -> void:
+	if _decor_job.is_empty():return
+	var node:Node3D=_decor_job.node
+	_decor_job.clear()
+	if is_instance_valid(node):node.free()
+	_decor_cancelled+=1
+
+func _exit_tree() -> void:
+	# Attached children remain owned by the ordinary SceneTree teardown.
+	_cancel_decor_job()
 
 func _build_stream() -> void:
 	var mesh:=ArrayMesh.new();var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for index in range(Rural.STREAM.size()-1):
-		var a: Vector3=Rural.STREAM[index];var b: Vector3=Rural.STREAM[index+1]
-		var side: Vector3=(b-a).cross(Vector3.UP).normalized()*1.65
-		for triangle in [[a-side,b-side,b+side],[a-side,b+side,a+side]]:
-			for at: Vector3 in triangle:
-				st.set_normal(Vector3.UP);st.set_uv(Vector2(at.x*.2,at.z*.2));st.add_vertex(at)
-	st.index();st.commit(mesh)
+	var line:=PackedVector2Array()
+	for at:Vector3 in Rural.STREAM:line.append(Vector2(at.x,at.z))
+	var polygons:=Geometry2D.offset_polyline(line,Rural.STREAM_HALF_WIDTH,Geometry2D.JOIN_ROUND,Geometry2D.END_ROUND)
+	var clipped:Array[PackedVector2Array]=[]
+	var inland:=PackedVector2Array([Vector2(-1000,5),Vector2(1000,5),Vector2(1000,2300),Vector2(-1000,2300)])
+	for polygon:PackedVector2Array in polygons:
+		# The moving lake owns z<=5. Overlap caused alternating white polygons.
+		for part:PackedVector2Array in Geometry2D.intersect_polygons(polygon,inland):clipped.append(part)
+	for polygon:PackedVector2Array in clipped:
+		var indices:=Geometry2D.triangulate_polygon(polygon)
+		for index in range(0,indices.size(),3):
+			var points:Array[Vector3]=[]
+			for corner in 3:
+				var p:=polygon[indices[index+corner]]
+				points.append(Vector3(p.x,0.0 if p.y<=5.00001 else Rural.stream_sample(p.x,p.y).y,p.y))
+			_stream_triangle(st,points[0],points[1],points[2],0)
+	st.index();st.generate_tangents();st.commit(mesh)
 	_stream_material=ShaderMaterial.new();_stream_material.shader=preload("res://shaders/rural_stream.gdshader")
+	_stream_material.set_shader_parameter("bed_albedo",preload("res://assets/surfaces/coast_sand_02.jpg"))
 	var water:=MeshInstance3D.new();water.name="MountainStream";water.mesh=mesh;water.material_override=_stream_material
 	water.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(water)
+	for i in 6:_stream_impulses.append(Ripple.new())
+
+func _stream_triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,depth:int) -> void:
+	var lengths:=[a.distance_squared_to(b),b.distance_squared_to(c),c.distance_squared_to(a)]
+	var edge:int=lengths.find(lengths.max())
+	var points:=[a,b,c];var first:Vector3=points[edge];var second:Vector3=points[(edge+1)%3];var third:Vector3=points[(edge+2)%3]
+	var midpoint:Vector3=(first+second)*.5
+	var level:=Rural.stream_sample(midpoint.x,midpoint.z).y
+	var center:Vector3=(a+b+c)/3.0
+	var error:=maxf(absf(level-midpoint.y),absf(Rural.stream_sample(center.x,center.z).y-center.y))
+	if depth<10 and (float(lengths[edge])>64.0 or error>.018):
+		midpoint.y=level
+		_stream_triangle(st,first,midpoint,third,depth+1)
+		_stream_triangle(st,midpoint,second,third,depth+1)
+		return
+	for at:Vector3 in [a,b,c]:
+		st.set_normal(Vector3.UP);st.set_uv(Vector2(at.x*.2,at.z*.2));st.add_vertex(at)
+
+func add_stream_ripple(at:Vector2,power:float) -> bool:
+	if _stream_impulses.is_empty() or not is_finite(Rural.water_height(at.x,at.y)) or at.y<=5.0:return false
+	_stream_impulses[_next_stream_impulse].start(at,power)
+	_next_stream_impulse=(_next_stream_impulse+1)%_stream_impulses.size()
+	return true
+
+func _advance_stream(delta:float) -> void:
+	if _stream_material==null:return
+	for i in _stream_impulses.size():
+		_stream_impulses[i].advance(delta)
+		_stream_material.set_shader_parameter("impulse_%d"%i,_stream_impulses[i].shader_data())
 
 func _update_landmarks() -> void:
 	for id in _landmark_nodes.keys():
@@ -341,4 +485,6 @@ func _build_landmark(place: Dictionary) -> void:
 	if not art.batches.is_empty(): art.finish(node,"RuralLandmark",190)
 
 func diagnostics() -> Dictionary:
-	return {"sites_loaded":sites.keys(),"sites_building":_pending.keys(),"decor_cells":_decor.size(),"decor_limit":MAX_DECOR,"decor_created":_decor_created,"decor_removed":_decor_removed,"landmarks":_landmark_nodes.keys(),"site_build_peak_ms":_site_build_peak_usec/1000.0,"decor_build_peak_ms":_decor_peak_usec/1000.0,"stream":stream.diagnostics() if stream!=null else {}}
+	var stages:Dictionary={}
+	for stage in _decor_stage_peak_usec:stages[stage]=float(_decor_stage_peak_usec[stage])/1000.0
+	return {"sites_loaded":sites.keys(),"sites_building":_pending.keys(),"decor_cells":_decor.size(),"decor_limit":MAX_DECOR,"decor_created":_decor_created,"decor_removed":_decor_removed,"decor_pending":not _decor_job.is_empty(),"decor_cancelled":_decor_cancelled,"decor_budget_ms":DECOR_BUDGET_USEC/1000.0,"decor_budget_is_soft":true,"decor_budget_overruns":_decor_budget_overruns,"decor_work_frames":_decor_frames,"decor_work_ms":_decor_work_usec/1000.0,"decor_step_peak_ms":_decor_step_peak_usec/1000.0,"decor_stage_peak_ms":stages,"decor_reconcile_peak_ms":_decor_reconcile_peak_usec/1000.0,"landmarks":_landmark_nodes.keys(),"site_build_peak_ms":_site_build_peak_usec/1000.0,"decor_build_peak_ms":_decor_peak_usec/1000.0,"stream":stream.diagnostics() if stream!=null else {}}

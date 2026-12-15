@@ -32,6 +32,8 @@ var exertion := 0.0
 var jump_count := 0
 var idle_time := 0.0
 var terrain_height: Callable
+var water_height: Callable
+var water_level := -INF
 var terrain_ready: Callable
 var last_safe_position := Vector3(0, 1, 7)
 var collision_shape: CollisionShape3D
@@ -95,6 +97,14 @@ func stand_up() -> void:
 		sitting = false
 		posture_changed.emit(false)
 
+func water_surface_at(x: float,z: float) -> float:
+	# Preserve sea-level standalone fixtures. An installed provider explicitly
+	# returns -INF on dry land, so elevated valleys never inherit lake water.
+	if not water_height.is_valid(): return 0.0
+	var value: Variant=water_height.call(x,z)
+	if not value is float and not value is int: return -INF
+	return float(value) if is_finite(float(value)) else -INF
+
 func _physics_process(delta: float) -> void:
 	if not enabled:
 		velocity = Vector3.ZERO
@@ -111,8 +121,12 @@ func _physics_process(delta: float) -> void:
 	if sitting and movement.length() > 0.18:
 		stand_up()
 	var ground_y: float = terrain_height.call(global_position.x, global_position.z) if terrain_height.is_valid() else global_position.y
-	in_water = ground_y < -0.08 and global_position.y < 0.10
-	swimming = ground_y < -1.15 and global_position.y < -0.45
+	# walk_height can describe a bridge deck above a person walking beneath it.
+	# Actual feet support wins once the physics solver confirms ground contact.
+	if is_on_floor(): ground_y=global_position.y
+	water_level=water_surface_at(global_position.x,global_position.z)
+	in_water = is_finite(water_level) and ground_y < water_level-0.08 and global_position.y < water_level+0.10
+	swimming = is_finite(water_level) and ground_y < water_level-1.15 and global_position.y < water_level-0.45
 	coyote_time = 0.12 if is_on_floor() else maxf(0.0, coyote_time - delta)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
 	var direction := Basis(Vector3.UP, yaw) * Vector3(movement.x, 0.0, movement.y)
@@ -127,7 +141,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = horizontal.x
 	velocity.z = horizontal.y
 	if swimming:
-		velocity.y = clampf((-0.72 - global_position.y) * 3.8, -1.5, 1.5)
+		velocity.y = clampf((water_level-0.72 - global_position.y) * 3.8, -1.5, 1.5)
 	elif jump_buffer > 0.0 and coyote_time > 0.0:
 		jump_count += 1
 		velocity.y = JUMP_SPEED * (0.68 if in_water else 1.0)

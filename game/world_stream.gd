@@ -357,7 +357,7 @@ func _finalize_one_stage() -> void:
 		2:
 			if backdrop:
 				add_child(_final.node);_backdrop=_final.node
-				_backdrop_info={"vertices":_final.vertices,"triangles":_final.triangles,"bytes":_final.bytes}
+				_backdrop_info={"vertices":_final.vertices,"triangles":_final.triangles,"bytes":_final.bytes,"coverage_skirt_quads":int(_final.get("coverage_skirt_quads",0))}
 				_metrics.backdrops_created+=1;_final.clear()
 				_record_stage_time(stage,began)
 				return
@@ -469,7 +469,7 @@ func diagnostics() -> Dictionary:
 		if record.visual.visible:visible+=1
 		if record.physics and record.heightmap:heightmaps+=1
 	var result:Dictionary=_metrics.duplicate()
-	result.merge({"backdrop_ready":is_instance_valid(_backdrop),"backdrop_pending":not _observers.is_empty() and not is_instance_valid(_backdrop),"backdrop_vertices":int(_backdrop_info.get("vertices",0)),"backdrop_triangles":int(_backdrop_info.get("triangles",0)),"backdrop_array_bytes":int(_backdrop_info.get("bytes",0)),"coverage_texture_bytes":_coverage.get_data().size() if _coverage!=null else 0})
+	result.merge({"backdrop_ready":is_instance_valid(_backdrop),"backdrop_pending":not _observers.is_empty() and not is_instance_valid(_backdrop),"backdrop_vertices":int(_backdrop_info.get("vertices",0)),"backdrop_triangles":int(_backdrop_info.get("triangles",0)),"backdrop_array_bytes":int(_backdrop_info.get("bytes",0)),"backdrop_coverage_skirt_quads":int(_backdrop_info.get("coverage_skirt_quads",0)),"coverage_texture_bytes":_coverage.get_data().size() if _coverage!=null else 0})
 	result.merge({"observers":_observers.size(),"pins":_pins.size(),"resident_cells":_cells.size(),"physics_cells":_physics_count(),"heightmap_cells":heightmaps,"visible_cells":visible,"queued_cells":_queue.size(),"queued_unloads":_unload_queue.size(),"worker_active":_thread!=null,"finalizing":not _final.is_empty(),"lod_counts":levels,"vertices":vertices,"triangles":triangles,"detail_array_bytes":bytes,"estimated_array_bytes":bytes+int(_backdrop_info.get("bytes",0))+(768 if _coverage!=null else 0),"bounds":str(Rural.BOUNDS),"legacy_owned":false,"cell_size":CELL_SIZE,"main_stage_budget_us":MAIN_BUDGET_US,"main_stage_budget_is_soft":true,"world_physics_loaded":false,"max_cells":MAX_CELLS,"max_physics_cells":MAX_PHYSICS_CELLS},true)
 	return result
 
@@ -542,6 +542,8 @@ class MeshBuilder:
 		var tangents:=PackedFloat32Array()
 		var colors:=PackedColorArray()
 		var uvs:=PackedVector2Array()
+		var coverage_edges:=PackedVector2Array()
+		var coverage_quads:=0
 		var indices:=PackedInt32Array()
 		var faces:=PackedVector3Array()
 		var heightmap:Dictionary={}
@@ -612,8 +614,42 @@ class MeshBuilder:
 					normals.append(normals[source]);colors.append(colors[source]);uvs.append(uvs[source])
 					tangents.append_array(PackedFloat32Array([1.0,0.0,0.0,-1.0]))
 				indices.append_array(PackedInt32Array([a,lower,b,b,lower,lower+1]))
+			if bool(job.get("backdrop",false)):
+				# A covered64m cell can expose a coarse edge ABOVE fine terrain.
+				# Fine downward skirts cannot close that opening. Internal walls
+				# share the existing top vertices and are never collision faces.
+				# Only lower wall vertices carry UV2; its interpolated axis lets
+				# the shader reject walls between equal coverage states.
+				var lines:Array=[]
+				for ix in range(1,xs.size()-1):
+					var grid:float=(xs[ix]-Rural.BOUNDS.position.x)/CELL_SIZE
+					if absf(grid-roundf(grid))>.0001:continue
+					var line:=PackedInt32Array()
+					for iz in zs.size():line.append(base+iz*xs.size()+ix)
+					lines.append({"vertices":line,"axis":Vector2.RIGHT})
+				for iz in range(1,zs.size()-1):
+					var grid:float=(zs[iz]-Rural.BOUNDS.position.y)/CELL_SIZE
+					if absf(grid-roundf(grid))>.0001:continue
+					var line:=PackedInt32Array()
+					for ix in xs.size():line.append(base+iz*xs.size()+ix)
+					lines.append({"vertices":line,"axis":Vector2.DOWN})
+				coverage_edges.resize(verts.size())
+				for line:Dictionary in lines:
+					var lower:=verts.size()
+					for source:int in line.vertices:
+						verts.append(verts[source]-Vector3.UP*SKIRT_DEPTH)
+						normals.append(normals[source]);colors.append(colors[source]);uvs.append(uvs[source])
+						tangents.append_array(PackedFloat32Array([1.0,0.0,0.0,-1.0]))
+						coverage_edges.append(line.axis)
+					for i in line.vertices.size()-1:
+						var a:int=line.vertices[i];var b:int=line.vertices[i+1]
+						var low:int=lower+i
+						# Either neighbour can be the visible loaded cell.
+						indices.append_array(PackedInt32Array([a,low,b,b,low,low+1,a,b,low,b,low+1,low]))
+						coverage_quads+=1
 		var arrays:Array=[];arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX]=verts;arrays[Mesh.ARRAY_NORMAL]=normals
 		arrays[Mesh.ARRAY_TANGENT]=tangents;arrays[Mesh.ARRAY_COLOR]=colors
 		arrays[Mesh.ARRAY_TEX_UV]=uvs;arrays[Mesh.ARRAY_INDEX]=indices
-		return {"cell":job.cell,"lod":job.lod,"physics":job.physics,"backdrop":bool(job.get("backdrop",false)),"serial":job.serial,"origin":origin,"arrays":arrays,"faces":faces,"heightmap":heightmap,"vertices":verts.size(),"triangles":indices.size()/3,"bytes":verts.size()*64+indices.size()*4+faces.size()*12+(heightmap.data.size()*4 if not heightmap.is_empty() else 0),"worker_ms":float(Time.get_ticks_usec()-began)/1000.0,"worker_main":Thread.is_main_thread()}
+		if not coverage_edges.is_empty():arrays[Mesh.ARRAY_TEX_UV2]=coverage_edges
+		return {"cell":job.cell,"lod":job.lod,"physics":job.physics,"backdrop":bool(job.get("backdrop",false)),"coverage_skirt_quads":coverage_quads,"serial":job.serial,"origin":origin,"arrays":arrays,"faces":faces,"heightmap":heightmap,"vertices":verts.size(),"triangles":indices.size()/3,"bytes":verts.size()*64+indices.size()*4+faces.size()*12+coverage_edges.size()*8+(heightmap.data.size()*4 if not heightmap.is_empty() else 0),"worker_ms":float(Time.get_ticks_usec()-began)/1000.0,"worker_main":Thread.is_main_thread()}

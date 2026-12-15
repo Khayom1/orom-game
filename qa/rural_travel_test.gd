@@ -59,7 +59,7 @@ func _run() -> void:
 	await frames(100)
 	check("actual entry animation activates the shipped driver HUD",game.products.seat==0 and game.controls.driver_controls and not game.products.transition)
 	touch(Vector2(140,570),true)
-	var travelled:=0.0;var maximum_step:=0.0;var maximum_error:=0.0;var supported:=0;var driving:=0;var bridge_seen:=false
+	var travelled:=0.0;var maximum_step:=0.0;var maximum_error:=0.0;var supported:=0;var driving:=0;var bridges_seen:Array[String]=[]
 	var saw_bogiston:=false;var saw_chashmasor:=false;var unloaded_bogiston:=false
 	var last:Vector3=car.position
 	var peak_cells:=0;var peak_physics:=0;var longest_build:=0.0
@@ -82,7 +82,8 @@ func _run() -> void:
 		if car.movement_speed()>.3:
 			driving+=1
 			if car.wheel_contacts.all(func(value):return value):supported+=1
-		if car.position.distance_to(Layout.BRIDGE_CENTER)<12:bridge_seen=true
+		for definition:Dictionary in Layout.BRIDGES:
+			if car.position.distance_to(definition.center)<12 and str(definition.id) not in bridges_seen:bridges_seen.append(str(definition.id))
 		saw_bogiston=saw_bogiston or game.rural_world.sites.has("bogiston")
 		saw_chashmasor=saw_chashmasor or game.rural_world.sites.has("chashmasor")
 		unloaded_bogiston=unloaded_bogiston or (saw_bogiston and not game.rural_world.sites.has("bogiston") and car.position.z>1300)
@@ -95,7 +96,7 @@ func _run() -> void:
 	check("one continuous input-driven trip reaches the second rural village",car.position.distance_to(path.back())<3.0 and travelled>1400,{"position":car.position,"travelled_m":travelled,"route_goal":path.back()})
 	check("travel contains no post-spawn position or velocity jumps",maximum_step<.25,maximum_step)
 	check("both villages stream in and the first unloads after departure",saw_bogiston and saw_chashmasor and unloaded_bogiston)
-	check("all four tyres remain supported through hills and real bridge",driving>1000 and float(supported)/maxi(driving,1)>.975 and bridge_seen,{"contact_ratio":float(supported)/maxi(driving,1),"bridge":bridge_seen})
+	check("all four tyres remain supported through hills and all three real bridges",driving>1000 and float(supported)/maxi(driving,1)>.975 and bridges_seen.size()==Layout.BRIDGES.size(),{"contact_ratio":float(supported)/maxi(driving,1),"bridges":bridges_seen})
 	check("actual steering stays on the surveyed road",maximum_error<3.1,maximum_error)
 	check("terrain residency remains bounded across the whole trip",peak_cells<=384 and peak_physics<=240,{"resident":peak_cells,"physics":peak_physics})
 	game.products.handle_action(&"exit_vehicle");await frames(120)

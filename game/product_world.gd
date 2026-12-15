@@ -759,6 +759,15 @@ func _loan_response(owner_id: String,granted: bool) -> void:
 	var owner:=_owner_by_id(owner_id)
 	if owner!=null and owner.has_method("lending_response"): owner.lending_response(granted)
 
+func offline_vehicle_access(car_index: int) -> bool:
+	# Product receives LAN status before WorldSave. Preserve the private-world
+	# permission even after session start has reset the live network access.
+	if car_index<0 or car_index>=fleet.size(): return false
+	if _loan_session_active and car_index<_offline_guest_access.size():
+		return bool(_offline_guest_access[car_index])
+	var car: RigidBody3D=fleet[car_index]
+	return bool(car.get("guest_access")) if car.has_method("set_guest_access") else true
+
 func _update_loan_session(state: String) -> void:
 	var active:=state in ["hosting","connecting","connected"]
 	if active and not _loan_session_active:
