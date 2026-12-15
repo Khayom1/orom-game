@@ -93,6 +93,47 @@ class PackagerIntegrityTests(unittest.TestCase):
         path.write_text("E godot : ERROR: add_child failed\n")
         with self.assertRaises(pack.Refusal):pack.scan_logs(path)
 
+    def vehicle_lifecycle_fixture(self):
+        rows=[]
+        for kind in ('suv','pickup'):
+            for label,states in {'focus-before-resume':(True,True,True,False),
+                'resume-before-focus':(True,True,True,False),
+                'duplicate-pause':(True,True,False,False),
+                'duplicate-focus':(True,True,False,False)}.items():
+                for index,blocked in enumerate(states):
+                    rows.append({'kind':kind,'label':f'{label}-{index}','expected_blocked':blocked,
+                        'identity':{'passed':True},'cursor':{'passed':True},
+                        'ack':{'acknowledged':True,'limit_ms':600,'wall_usec':25000},
+                        'pcm':{'saved':True,'frames':4096,'peak':0 if blocked else .1,
+                               'rms':0 if blocked else .02,
+                               'path':f'res://build/vehicle-audio-focus-candidate-{kind}-{label}-{index}.wav'}})
+        return {'mix_rate':44100,'audio_driver':'Dummy','max_fps':120,
+                'checks':[{'passed':True} for _ in range(85)],'transitions':rows}
+
+    def test_vehicle_lifecycle_requires_both_vehicle_kinds_and_original_sequences(self):
+        good=self.vehicle_lifecycle_fixture()
+        self.assertEqual(pack.inspect_vehicle_audio_lifecycle(good)['transitions'],32)
+        for mutation in ('missing_pickup','duplicate','wrong_blocker'):
+            bad=copy.deepcopy(good)
+            if mutation=='missing_pickup':bad['transitions']=bad['transitions'][:16]
+            elif mutation=='duplicate':bad['transitions'][-1]=bad['transitions'][0]
+            else:bad['transitions'][0]['expected_blocked']=False
+            with self.subTest(mutation=mutation),self.assertRaises(pack.Refusal):
+                pack.inspect_vehicle_audio_lifecycle(bad)
+
+    def test_vehicle_lifecycle_cannot_relabel_leaking_or_unsaved_pcm_as_pass(self):
+        for mutation in ('leak','no_ack','cursor','identity','unsaved','no_resume','old_tag'):
+            bad=self.vehicle_lifecycle_fixture();row=bad['transitions'][0]
+            if mutation=='leak':row['pcm']['peak']=.01
+            elif mutation=='no_ack':row['ack']['acknowledged']=False
+            elif mutation=='cursor':row['cursor']['passed']=False
+            elif mutation=='identity':row['identity']['passed']=False
+            elif mutation=='unsaved':row['pcm']['saved']=False
+            elif mutation=='no_resume':bad['transitions'][3]['pcm']['rms']=0
+            else:row['pcm']['path']='res://build/vehicle-audio-focus-before.wav'
+            with self.subTest(mutation=mutation),self.assertRaises(pack.Refusal):
+                pack.inspect_vehicle_audio_lifecycle(bad)
+
     def test_workflow_echo_only_explicit_workflow_mode(self):
         path=self.root/"job.log";path.write_text("grep -Ei 'ERROR:|SCRIPT ERROR' build/output.log\n")
         pack.scan_logs(path,workflow=True)

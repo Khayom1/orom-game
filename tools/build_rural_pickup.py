@@ -191,11 +191,8 @@ rod('transfer selector',(.095,.27,-.09),(.095,.39,-.09),.012,'Cabin','Galvanised
 box('transfer knob',(.095,.40,-.09),(.045,.045,.06),'Cabin','Work graphite',.012)
 box('instrument cowl',(-.49,.60,-.60),(.46,.17,.21),'Cabin','Work graphite',.05)
 box('instrument panel',(-.49,.61,-.48),(.40,.13,.014),'Cabin','Screen glass',.016)
-for dx in [-.10,.10]:
- rod('analog dial',(-.49+dx,.62,-.47),(-.49+dx,.62,-.462),.059,'Cabin','Work graphite',22)
- for i in range(11):
-  angle=math.radians(215-i*25);x=-.49+dx;y=.62
-  rod('dial tick',(x+math.cos(angle)*.048,y+math.sin(angle)*.048,-.453),(x+math.cos(angle)*.055,y+math.sin(angle)*.055,-.453),.0014,'Cabin','Clear lamp reflector',4)
+# Shared runtime calibrated instruments sit behind steering hardware at
+# z=-.4705..-.4675; the obsolete forward discs/ticks must not be rebuilt.
 rod('steering column',(-.49,.42,-.66),(-.49,.63,-.48),.042,'Cabin','Work graphite',10)
 c=Vector(PIVOTS['Steering'])
 tube('rubber steering rim',[c+Vector((.19*math.cos(i*math.tau/40),.19*math.sin(i*math.tau/40),0)) for i in range(40)],.021,'Steering','Work graphite',8,True)

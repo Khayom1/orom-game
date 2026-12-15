@@ -11,7 +11,7 @@
     "width_body": 2.15,
     "height_from_ground": 1.99
   },
-  "triangles": 57804,
+  "triangles": 57324,
   "material_surfaces": 72,
   "mesh_groups": [
     "Chassis",
@@ -33,8 +33,8 @@
     "WheelRR"
   ],
   "file": "sarband_4x4.glb",
-  "sha256": "aded79603ca2a40901d9441605398f7d27fb074565933463057939bf2b63edea",
-  "bytes": 2173160,
+  "sha256": "b9003570609deee6ba07519b271750e43eb48158aa8fb7d473ef1fb429f1f10b",
+  "bytes": 2194248,
   "coordinate_system": "Godot +X right, +Y up, -Z forward; body origin about 0.65 m above level road",
   "wheel_radius_m": 0.44,
   "wheelbase_m": 2.9,
@@ -124,5 +124,6 @@
       0.67,
       -0.9
     ]
-  }
+  },
+  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json."
 }

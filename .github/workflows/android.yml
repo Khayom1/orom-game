@@ -109,6 +109,7 @@ jobs:
           python tools/rural_assets.py --check
           python tools/rural_vehicle_assets.py --check
           python tools/rural_fauna_assets.py --check
+          python tools/cabin_quality_assets.py --check
       - name: Preserve validated assets before platform tests
         if: steps.assets.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -137,6 +138,7 @@ jobs:
           set -euo pipefail
           godot --headless --path . --editor --import 2>&1 | tee build/import.log
           python tools/configure_imports.py
+          python tools/cabin_quality_assets.py --configure-import
           godot --headless --path . --editor --import 2>&1 | tee build/reimport.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/import.log build/reimport.log; then exit 1; fi
           python tools/check_texture_cache.py --report build/texture-cache.json
@@ -217,6 +219,8 @@ jobs:
           run_fixed_gate res://qa/phone_idle_test.gd OROM_PHONE_IDLE_OK build/phone-idle.log 150
           run_gate res://qa/companion_test.gd OROM_COMPANION_OK build/companion.log
           run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
+          run_gate res://qa/vehicle_audio_focus_test.gd OROM_VEHICLE_AUDIO_FOCUS_OK build/vehicle-audio-focus.log 120
+          run_gate res://qa/cabin_quality_test.gd OROM_CABIN_QUALITY_OK build/cabin-quality.log 120
           run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
           run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
           run_gate res://qa/settlement_test.gd OROM_SETTLEMENT_OK build/settlement.log
@@ -294,6 +298,12 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/player-startup-render.log; then exit 1; fi
           for view in first-frame settled first-person returned; do
             python tools/check_capture.py "build/player-startup-after-$view.png"
+          done
+          render --script res://qa/cabin_quality_capture.gd 2>&1 | tee build/cabin-quality-render.log
+          grep -F OROM_CABIN_RENDER_OK build/cabin-quality-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/cabin-quality-render.log; then exit 1; fi
+          for view in day-idle day-driving day-steering-turned night-lamps-off night-lamps-on pickup-day; do
+            python tools/check_capture.py "build/cabin-quality-$view.png"
           done
           render --fixed-fps 60 --script res://qa/jump_capture.gd -- --label=verified 2>&1 | tee build/jump-render.log
           grep -F OROM_JUMP_RENDER_OK build/jump-render.log
@@ -450,6 +460,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           python tools/check_android_permissions.py build/permissions.txt --lan --microphone --report build/permission-check.json
           python tools/check_apk.py build/orom-debug.apk --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
+          python tools/asset_bundle_checks.py build/orom-debug.apk --report build/quality-assets-apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
           git rev-parse HEAD > build/SOURCE_COMMIT
       - name: APK and provenance
@@ -465,6 +476,7 @@ jobs:
             build/permission-check.json
             assets/build_info.json
             build/apk.json
+            build/quality-assets-apk.json
             build/development-signing-before.json
             build/development-signing.json
             build/SOURCE_COMMIT
@@ -493,6 +505,8 @@ jobs:
             assets/rural_vehicle/manifest.json
             assets/rural_vehicle/LICENSE.txt
             assets/rural_vehicle/audio/manifest.json
+            assets/vehicles/instruments/manifest.json
+            assets/vehicles/instruments/LICENSE.txt
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -582,6 +596,7 @@ jobs:
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify build/orom-emulator-x86_64.apk
           python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-android-test --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
+          python tools/asset_bundle_checks.py build/orom-emulator-x86_64.apk --report build/emulator-quality-assets-apk.json
           mkdir -p build/touch-classes build/touch-dex
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
           "$ANDROID_HOME/build-tools/35.0.1/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
@@ -600,6 +615,7 @@ jobs:
             build/guest
             build/export-emulator.log
             build/emulator-apk.json
+            build/emulator-quality-assets-apk.json
           if-no-files-found: warn
           retention-days: 7
       - name: Native product movie and final render profile
@@ -758,6 +774,7 @@ jobs:
           set -euo pipefail
           godot --headless --path . --editor --import 2>&1 | tee build/soak-import.log
           python tools/configure_imports.py
+          python tools/cabin_quality_assets.py --configure-import
           godot --headless --path . --editor --import 2>&1 | tee build/soak-reimport.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/soak-import.log build/soak-reimport.log; then exit 1; fi
           python tools/check_texture_cache.py --report build/soak-texture-cache.json

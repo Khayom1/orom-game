@@ -14,8 +14,8 @@
   "assets": [
     {
       "path": "assets/rural_vehicle/rural_pickup.glb",
-      "bytes": 917304,
-      "sha256": "5f7f81a987ae44ee329faecfc7d664673cf58e129c4c1d1b89094bbb75ab0fae"
+      "bytes": 938004,
+      "sha256": "33d2705ee75eec9259cbf9d9693c279f32ad262b973c1fcd41ee08b68526c085"
     },
     {
       "path": "assets/rural_vehicle/audio/engine.ogg",
@@ -46,8 +46,8 @@
   "sources": [
     {
       "path": "tools/build_rural_pickup.py",
-      "bytes": 19146,
-      "sha256": "edb9e3e6f312042854a7b9cc02182a164ece53dea095cbdd41b6976b37ee57b9"
+      "bytes": 18945,
+      "sha256": "6f040a729b40e552ac679f03f4e17efc4725e2837f74f572278be1436f2480d4"
     },
     {
       "path": "tools/rural_meshlib.py",
@@ -71,8 +71,8 @@
     },
     {
       "path": "game/rural_carry_visual.gd",
-      "bytes": 4243,
-      "sha256": "40d7d1be229007bac4bcee2443ef1f3039eb3fb6c08fdb54096e98c3d64588e6"
+      "bytes": 4293,
+      "sha256": "83972d86105b7278f19d38ccd34e68b56383f3d2e696642ad68af96b2a84564e"
     }
   ],
   "limits": "A source hash verifies the authored recipe; this does not assert cross-version bit-identical Blender or Vorbis encoding. Rebuilt binaries must be inspected, tested and re-pinned."

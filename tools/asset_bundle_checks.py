@@ -12,6 +12,7 @@ import json
 from pathlib import PurePosixPath
 import re
 from zipfile import ZipFile
+from pathlib import Path
 
 
 FAUNA_SAMPLES = tuple(f"{kind}_{index}.wav" for kind in
@@ -100,3 +101,27 @@ def cabin_instruments(apk: ZipFile) -> dict:
     result["source_sha256"] = manifest["sha256"]
     result["native_mipmap_acceptance_required"] = True
     return result
+
+
+def inspect_quality_assets(path: Path, *, require_fauna: bool = False) -> dict:
+    with ZipFile(path) as apk:
+        result = {"cabin_instruments": cabin_instruments(apk)}
+        if require_fauna:
+            result["fauna_audio"] = fauna_audio(apk)
+    return result
+
+
+def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("apk", type=Path)
+    parser.add_argument("--fauna", action="store_true", help="Also require every authored fauna sound")
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    result = inspect_quality_assets(args.apk, require_fauna=args.fauna)
+    args.report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print("OROM_QUALITY_ASSETS_APK_OK", len(result))
+
+
+if __name__ == "__main__":
+    main()

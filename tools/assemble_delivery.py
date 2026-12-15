@@ -54,6 +54,9 @@ REQUIRED_GATES = (
     ("qa/phone_audio_test.gd", "phone-audio.log", "phone-audio.json", "OROM_PHONE_AUDIO_OK"),
     ("qa/audio_context_test.gd", "audio-context.log", "audio-context.json", "OROM_AUDIO_CONTEXT_OK"),
     ("qa/audio_focus_test.gd", "audio-focus.log", "audio-focus-candidate.json", "OROM_AUDIO_FOCUS_OK"),
+    ("qa/vehicle_audio_focus_test.gd", "vehicle-audio-focus.log", "vehicle-audio-focus-candidate.json", "OROM_VEHICLE_AUDIO_FOCUS_OK"),
+    ("qa/cabin_quality_test.gd", "cabin-quality.log", "cabin-quality.json", "OROM_CABIN_QUALITY_OK"),
+    ("qa/cabin_quality_capture.gd", "cabin-quality-render.log", "cabin-quality-render.json", "OROM_CABIN_RENDER_OK"),
     ("qa/mobile_quality_profile_capsule_test.gd", "mobile-quality-capsule.log", "mobile-quality-capsule.json", "OROM_MOBILE_QUALITY_CAPSULE_OK"),
     ("qa/steering_quality_contacts.gd", "steering-quality-contacts.log", "steering-quality-contacts.json", "OROM_STEERING_QUALITY_CONTACTS_OK"),
     ("qa/coast_surface_capture.gd", "coast-surface-render.log", "coast-surface-render.json", "OROM_COAST_SURFACE_RENDER_OK"),
@@ -683,6 +686,48 @@ def inspect_performance_render(repo, commit, root, report):
             "scope": "Actual ordinary software-rendered FPS GUI and shipping recorder. No physical Galaxy A35 acceptance."}
 
 
+def inspect_vehicle_audio_lifecycle(report):
+    """Require the actual dual-blocker response for both shipped vehicle kinds."""
+    require(report.get("mix_rate") == 44100 and report.get("audio_driver") == "Dummy"
+            and report.get("max_fps") == 120 and len(report.get("checks", [])) >= 85,
+            "Vehicle mixer proof differs from the original native observation")
+    patterns = {"focus-before-resume": (True, True, True, False),
+                "resume-before-focus": (True, True, True, False),
+                "duplicate-pause": (True, True, False, False),
+                "duplicate-focus": (True, True, False, False)}
+    expected = {(kind, f"{label}-{index}"): blocked
+                for kind in ("suv", "pickup") for label, states in patterns.items()
+                for index, blocked in enumerate(states)}
+    rows = report.get("transitions", [])
+    require(isinstance(rows, list) and len(rows) == len(expected),
+            "Vehicle lifecycle lacks original notification sequences")
+    seen = set(); latencies = []
+    for row in rows:
+        key = (row.get("kind"), row.get("label"))
+        require(key in expected and key not in seen, "Duplicate or unexpected vehicle lifecycle transition")
+        seen.add(key); blocked = expected[key]
+        require(row.get("expected_blocked") is blocked and row.get("identity", {}).get("passed") is True,
+                "Vehicle lifecycle changed its expected blocker or playback identity")
+        pcm = row.get("pcm", {})
+        require(pcm.get("saved") is True and pcm.get("frames", 0) >= (1024 if blocked else 2048)
+                and isinstance(pcm.get("path"), str) and pcm["path"].startswith("res://build/vehicle-audio-focus-candidate-"),
+                "Vehicle lifecycle response lacks saved fresh native PCM")
+        if blocked:
+            ack = row.get("ack", {})
+            require(ack.get("acknowledged") is True and ack.get("limit_ms") == 600
+                    and row.get("cursor", {}).get("passed") is True
+                    and 0 <= pcm.get("peak", -1) <= .00002
+                    and finite_positive(ack.get("wall_usec")),
+                    "Paused vehicle emits PCM, advances playback or lacks real silence acknowledgement")
+            latencies.append(ack["wall_usec"])
+        else:
+            require(finite_positive(pcm.get("rms")) and pcm["rms"] > .0001,
+                    "Fully released vehicle did not resume actual native PCM")
+    return {"transitions": len(rows), "vehicle_kinds": ["suv", "pickup"],
+            "max_silence_acknowledgement_usec": max(latencies),
+            "scope": "Native Dummy mixer, explicit lifecycle notifications; no Android OS dispatch or listening acceptance."}
+
+
 def inspect_required_gates(repo, commit, native, product, soak=None):
     workflow = git(repo, "show", f"{commit}:.github/workflows/android.yml").decode()
     tree = source_tree(repo, commit)
@@ -739,6 +784,47 @@ def inspect_required_gates(repo, commit, native, product, soak=None):
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
             result["asset_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("assets_before"), name,
                 constant="ASSETS", allow_prepared_assets=True)
+        elif name == "vehicle-audio-focus-candidate.json":
+            require(report.get("source_before") == report.get("source_after")
+                    and report.get("assets_before") == report.get("assets_after")
+                    and report.get("engine_sha256_before") == PROFILE_ENGINE_SHA256
+                    and report.get("engine_sha256_after") == PROFILE_ENGINE_SHA256,
+                    "Vehicle audio lifecycle gate changed engine/source/assets")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
+            expected_assets = {f"assets/{folder}/audio/{item}" for folder in ("vehicles", "rural_vehicle")
+                               for item in ("engine.ogg", "tyres.ogg", "horn.ogg", "open.ogg", "latch.ogg", "manifest.json")}
+            require(set(report.get("assets_before", {})) == expected_assets,
+                    "Vehicle lifecycle proof omits actual SUV/pickup streams")
+            result["asset_proof"] = verify_source_hashes(repo, commit, report["assets_before"], name, allow_prepared_assets=True)
+            result["lifecycle"] = inspect_vehicle_audio_lifecycle(report)
+        elif name in ("cabin-quality.json", "cabin-quality-render.json"):
+            require(report.get("source_stable") is True, "Cabin gate lacks stable source proof")
+            if name == "cabin-quality.json":
+                result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("sources"), name)
+            else:
+                source = git(repo, "show", f"{commit}:qa/cabin_quality_test.gd").decode()
+                declaration = re.search(r"(?m)^const SOURCES=(\[[^\]]*\])", source)
+                require(declaration is not None, "Cabin render loses its native source inventory")
+                expected = set(json.loads(declaration[1])) | {"game/main.gd", "game/product_world.gd",
+                    "game/character_visual.gd", "game/atmosphere.gd", "qa/cabin_quality_capture.gd"}
+                require(set(report.get("sources", {})) == expected, "Cabin render omits actual runtime/model inputs")
+                result["source_proof"] = verify_source_hashes(repo, commit, report["sources"], name)
+                require(report.get("renderer") == "mobile" and report.get("display_server") != "headless",
+                        "Cabin views require actual Mobile rendering")
+                views = report.get("views", [])
+                require(len(views) == 6 and {row.get("view") for row in views} == {
+                    "day-idle", "day-driving", "day-steering-turned", "night-lamps-off", "night-lamps-on", "pickup-day"},
+                    "Missing original cabin driving/steering/day/night/pickup view")
+                media = []
+                for row in views:
+                    expected_name = "cabin-quality-" + row["view"] + ".png"
+                    require(row.get("file") == expected_name and row.get("drawn_frames", 0) >= 3,
+                            "Cabin capture lacks actual original draw readiness")
+                    if row["view"] != "pickup-day":
+                        require(row.get("driver_skin", {}).get("ready") is True,
+                                "Cabin capture misses actual first-person wheel contact")
+                    media.append(dict(row, path="res://build/" + expected_name))
+                result["cabin_media"] = inspect_report_media(evidence, media, name)
         elif "source_before" in report:
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_source_hashes(repo, commit, report["source_before"], name, allow_prepared_assets=True)
@@ -1415,6 +1501,11 @@ def inspect(args):
         require(read_json(one(root, "build_info.json")).get("source_commit") == args.commit, f"Build-info source mismatch: {root}")
     checker = source_module(args.repo, args.commit, "tools/check_apk.py")
     apk = one(arm, "orom-debug.apk"); apk_proof = checker.inspect_apk(apk, require_notices=True, source_commit=args.commit)
+    quality_checker = source_module(args.repo, args.commit, "tools/asset_bundle_checks.py")
+    quality_assets = quality_checker.inspect_quality_assets(apk)
+    require(read_json(one(arm, "quality-assets-apk.json")) == quality_assets,
+            "CI quality-asset receipt differs from real packaged resources")
+    apk_proof["quality_assets"] = quality_assets
     require(len(apk_proof["packaged_license_notices"]) == len(checker.NOTICE_REQUIREMENTS), "Packaged notices differ from exact-source requirements")
     require(read_json(one(arm, "apk.json")).get("sha256") == apk_proof["sha256"], "CI APK report hash mismatch")
     sums = one(arm, "SHA256SUMS").read_text().split()

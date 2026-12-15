@@ -9,6 +9,7 @@ signal occupancy_changed(seat_index: int, actor: Node3D)
 signal radio_requested
 signal panel_sound(kind: StringName, position: Vector3)
 const Door = preload("res://game/vehicle_door.gd")
+const Instruments = preload("res://game/vehicle_instruments.gd")
 const Shore = preload("res://game/shore.gd")
 const Rural = preload("res://game/rural_layout.gd")
 const MODEL_PATH := "res://assets/vehicles/sarband_4x4.glb"
@@ -63,9 +64,16 @@ var headlights_material: StandardMaterial3D
 var brake_material: StandardMaterial3D
 var speed_needle: MeshInstance3D
 var rpm_needle: MeshInstance3D
+var instruments: Node3D
 var _wiper_clock := 0.0
 var _previous_position := Vector3.ZERO
 var _effect_streams := {}
+# Application pause and focus are independent. Preserve any original player
+# pause rather than mistaking a lifecycle pause for stopped engine playback.
+var _audio_application_paused := false
+var _audio_application_focused := true
+var _audio_pause_restore := {}
+var _audio_shutting_down := false
 var _lights_clock := 0.0
 var _remote_target := Transform3D.IDENTITY
 var _remote_valid := false
@@ -202,22 +210,11 @@ func _create_lights() -> void:
 				rear.set_surface_override_material(surface,brake_material)
 
 func _create_gauges() -> void:
-	var needle_material := StandardMaterial3D.new()
-	needle_material.albedo_color = Color("e9ddc6")
-	needle_material.emission_enabled = true
-	needle_material.emission = Color("b1bcaa")
-	needle_material.emission_energy_multiplier = 0.3
-	for x in [-0.59,-0.39]:
-		var needle := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(0.002,0.04,0.002)
-		needle.mesh = mesh
-		needle.material_override = needle_material
-		needle.position = Vector3(x,0.62,-0.451)
-		needle.visibility_range_end = 8.0
-		add_child(needle)
-		if speed_needle == null: speed_needle = needle
-		else: rpm_needle = needle
+	instruments=Instruments.new()
+	instruments.name="CalibratedInstruments"
+	add_child(instruments)
+	speed_needle=instruments.speed_needle
+	rpm_needle=instruments.rpm_needle
 
 func is_seat_available(index: int, actor: Node3D = null) -> bool:
 	if index<0 or index>3: return false
@@ -508,8 +505,7 @@ func _update_visuals(delta: float) -> void:
 	if brake_material != null: brake_material.emission_energy_multiplier = (2.3 if brake_input>0.06 and engine_running else (0.35 if lights_on else 0.0))
 	if interior_light != null:
 		interior_light.visible = doors.any(func(d: Node3D)->bool: return d.kind==&"door" and d.fraction>0.1)
-	if speed_needle != null: speed_needle.rotation.z = deg_to_rad(125.0-absf(speed_mps)*3.6*2.4)
-	if rpm_needle != null: rpm_needle.rotation.z = deg_to_rad(125.0-engine_rpm*.045)
+	if instruments != null: instruments.set_readings(speed_mps,engine_rpm,engine_running,lights_on)
 
 func _create_audio() -> void:
 	for stream_name in ["engine","tyres","latch","open","horn"]:
@@ -535,28 +531,72 @@ func _audio_source(at: Vector3, distance: float) -> AudioStreamPlayer3D:
 	return source
 
 func _update_audio(_delta: float) -> void:
-	if engine_sound == null: return
+	if engine_sound == null or _audio_shutting_down: return
 	if not audio_enabled:
-		engine_sound.stop()
-		tyre_sound.stop()
+		for output in [engine_sound,tyre_sound,effect_sound]: _stop_audio_player(output)
 		return
+	if _vehicle_audio_blocked():
+		# A spatial play can be pending AudioServer registration until its
+		# internal physics tick. Reapply the pause without restarting it.
+		_pause_vehicle_audio()
+		return
+	# Reconcile current eligibility and gain BEFORE releasing our temporary
+	# pause. Engine-off/rolling changes cannot revive an obsolete loop.
 	if engine_running and engine_sound.stream != null:
-		if not engine_sound.playing: engine_sound.play()
 		engine_sound.pitch_scale = clampf(engine_rpm/1100.0,0.65,3.5)
 		engine_sound.volume_db = -17.0+absf(throttle)*5.0
-	else: engine_sound.stop()
+		if not engine_sound.playing and not engine_sound.has_stream_playback(): engine_sound.play()
+	else: _stop_audio_player(engine_sound)
 	if absf(speed_mps)>0.6 and wheel_contacts.has(true) and tyre_sound.stream != null:
-		if not tyre_sound.playing: tyre_sound.play()
 		tyre_sound.pitch_scale = clampf(absf(speed_mps)/8.0,0.6,1.8)
 		tyre_sound.volume_db = -30.0+clampf(absf(speed_mps),0,22)*0.6+wetness*3.0
-	else: tyre_sound.stop()
+		if not tyre_sound.playing and not tyre_sound.has_stream_playback(): tyre_sound.play()
+	else: _stop_audio_player(tyre_sound)
+	_restore_vehicle_audio_pause()
+
+func _vehicle_audio_blocked() -> bool:
+	return _audio_application_paused or not _audio_application_focused
+
+func _pause_vehicle_audio() -> void:
+	for output in [engine_sound,tyre_sound,effect_sound]:
+		if not is_instance_valid(output) or not output.has_stream_playback(): continue
+		var id: int = output.get_instance_id()
+		if not _audio_pause_restore.has(id): _audio_pause_restore[id] = bool(output.stream_paused)
+		output.stream_paused = true
+
+func _restore_vehicle_audio_pause() -> void:
+	if _audio_pause_restore.is_empty() or _vehicle_audio_blocked(): return
+	for output in [engine_sound,tyre_sound,effect_sound]:
+		if not is_instance_valid(output): continue
+		var id: int = output.get_instance_id()
+		if _audio_pause_restore.has(id) and output.has_stream_playback():
+			output.stream_paused = bool(_audio_pause_restore[id])
+	_audio_pause_restore.clear()
+
+func _stop_audio_player(output: AudioStreamPlayer3D) -> void:
+	if not is_instance_valid(output): return
+	_audio_pause_restore.erase(output.get_instance_id())
+	# Stopped Vorbis playbacks retire on the mixer thread. Release a native
+	# pause before stopping, including during disabled/paused scene teardown.
+	output.stream_paused = false
+	output.stop()
+
+func _shutdown_vehicle_audio() -> void:
+	if _audio_shutting_down: return
+	_audio_shutting_down = true
+	for output in [engine_sound,tyre_sound,effect_sound]:
+		if not is_instance_valid(output): continue
+		_stop_audio_player(output)
+		output.stream = null
+	_audio_pause_restore.clear()
+	_effect_streams.clear()
 
 func _panel_moved(kind: StringName, opening: bool) -> void:
 	panel_sound.emit(kind,global_position)
 	_play_effect("open" if opening else "latch")
 
 func _play_effect(title: String) -> void:
-	if not audio_enabled or effect_sound == null or not _effect_streams.has(title): return
+	if _audio_shutting_down or _vehicle_audio_blocked() or not audio_enabled or effect_sound == null or not _effect_streams.has(title): return
 	effect_sound.stream = _effect_streams[title]
 	effect_sound.volume_db = -16.0
 	effect_sound.play()
@@ -621,3 +661,15 @@ func _safe_vector(value: Variant, limit: float) -> Vector3:
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]: reset_controls()
+	if what == NOTIFICATION_EXIT_TREE:
+		_shutdown_vehicle_audio()
+		return
+	if _audio_shutting_down: return
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED: _audio_application_paused = true
+		NOTIFICATION_APPLICATION_RESUMED: _audio_application_paused = false
+		NOTIFICATION_APPLICATION_FOCUS_OUT: _audio_application_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN: _audio_application_focused = true
+		_: return
+	if _vehicle_audio_blocked(): _pause_vehicle_audio()
+	else: _update_audio(0.0)

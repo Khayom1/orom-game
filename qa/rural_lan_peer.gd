@@ -53,11 +53,22 @@ func say(id:int,text:String) -> void:
 func _on_chat(row:Dictionary) -> void:
 	var text:=str(row.text)
 	messages.append(text)
+	if role=="host" and text=="RURAL_COURTESY_REQUEST":
+		_ack_courtesy.call_deferred(int(row.from))
 	if role!="host" or not text.begins_with("RURAL_STAGE|"):return
 	var fields:=text.split("|")
 	if fields.size()!=5:return
 	var point:=Vector3(float(fields[2]),float(fields[3]),float(fields[4]))
 	_ack_stage.call_deferred(int(row.from),int(fields[1]),point)
+
+func _ack_courtesy(id:int) -> void:
+	# last_service is a host clock value. A client-local clock cannot establish
+	# its age. Use the same original24s wait on the actual authority instead.
+	if id!=peer_id or profile.is_empty():return
+	var bag:Dictionary=life._peer_inventory(profile)
+	var ready:bool=await wait_for(func():return life.clock_seconds>=float(bag.last_service)+21.0,24)
+	check(ready,"Host clock satisfies the real service courtesy interval",{"host_clock":life.clock_seconds,"last_service":bag.last_service,"elapsed":life.clock_seconds-float(bag.last_service)})
+	if ready:await say(id,"RURAL_COURTESY_READY")
 
 func _ack_stage(id:int,sequence:int,point:Vector3) -> void:
 	var settled:=await wait_for(func():return product.remote_guests.has(id) and product.remote_guests[id].global_position.distance_to(point)<.12 and lan.player_states.has(id) and lan.player_states[id].position.distance_to(point)<.12,6)
@@ -298,7 +309,8 @@ func client_run() -> void:
 	check(await wait_for(func():return messages.has("RURAL_BAKERY")),"Bakery transfer phase begins")
 	await stage(Vector3(-250,34,800))
 	check(await wait_for(func():return local_site("bogiston"),25),"Moving peer streams a different real village")
-	check(await wait_for(func():return life.clock_seconds>=float(life.inventory.last_service)+21.0,24),"Fixture respects the real service courtesy interval")
+	await say(1,"RURAL_COURTESY_REQUEST")
+	check(await wait_for(func():return messages.has("RURAL_COURTESY_READY"),24),"Fixture respects the real service courtesy interval")
 	await counter_use("bogiston")
 	check(await wait_for(func():return life.inventory.bread==1,10),"Actual bakery transfers one finite bread to private bag",life.inventory)
 	await frames(50)

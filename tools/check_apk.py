@@ -9,6 +9,11 @@ from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/vehicles/instruments/LICENSE.txt": (
+        "OROM original calibrated vehicle instrument artwork", "CC0 1.0 Universal",
+        "https://creativecommons.org/publicdomain/zero/1.0/", "original vector paths",
+        "not\na licensed or exact Toyota instrument cluster",
+    ),
     "assets/rural_fauna/LICENSE.txt": (
         "OROM original rural fauna asset", "CC0 1.0 Universal",
         "https://creativecommons.org/publicdomain/zero/1.0/", "No third-party model",

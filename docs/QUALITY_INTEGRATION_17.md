@@ -82,16 +82,14 @@ pixel, timing, original physics or service-inventory assertion was relaxed.
   and cold first-person skin readiness. Final six-view run70.79s passed22/23:
   full turned-wheel wrists miss by97.55/49.36mm in unchanged source16 arm IK.
   Overall cabin acceptance remains blocked; all six real images and the raw
-  failed run are preserved. Lead is diagnosing actual rig reach before a fix.
+  failed run are preserved. The bounded torso-reach correction now passes90/90 native contacts at frozen7957; the unchanged original six-view replay and new full-body/palm inspection are pending. Reviewed cabin5255 is now included in this integration tree, with its original failed media preserved.
 - Audio focus: reviewed scoped fix is present; actual combined-tree native
   and Android OS dispatch acceptance remains pending.
 - Terrain PR3: newer material/seam work and original native gates are present;
   final matched render/motion/profile handoff is still under review.
 - Fauna PR4: genuine goat/model/motion/behavior/audio and cold-save evidence
   exists. Both candidate and exact baseline fail the bakery/private-bag chain
-  in the original rural LAN fixture. Lead is collecting actual host request
-  and client response state; no cooldown, food or authority assertion is
-  changed. Final profile/media and independent focus flags remain pending.
+  in the original rural LAN fixture. The source16 diagnostic now proves a QA clock-domain error: client elapsed22.230s but host elapsed19.896912s, so the unchanged20s host policy correctly rejects bread. The QA now waits for the actual host clock; acceptance rerun is pending. No cooldown, food or authority assertion changed. Final Fauna profile/media remains pending.
 - Shared integration still must package new fauna/instrument notices and
   actual imported resources, regenerate precise rural/settlement provenance,
   explicitly enable Fauna audio in the product observer and await its actual
@@ -174,3 +172,50 @@ and flour carrying explicitly opt out. See STEERING_REACH_17.md and the full
 native before/after receipt. Original six-view cabin and moving visual review
 are still required; this is not full steering artistic/Android acceptance.
 The new90-check native gate is mandatory alongside every original gate.
+
+## Cabin/audio integration and actual rural LAN diagnosis — 2026-12-15 15:55 UTC
+
+Reviewed `5255771d37ac6a94cc0ef6d6d2c4d0bfb5d985e1` contributes exactly23
+paths: the original calibrated cabin instruments and bounded model-index patch,
+plus vehicle audio lifecycle handling. The unchanged physical vehicle force,
+seat, door, steering and replication methods retain their previous behavior.
+Root7957 steering/hand, Main lifecycle, capsule and star work stays present.
+
+The same native85-check observer measured source16/cabin before33/85 and
+candidate85/85 with actual44100Hz stereo PCM, native playback identity and
+cursor checks, both lifecycle release orders, duplicate notifications, current
+user bus gain/mute, pending spatial registration and paused teardown. Raw210
+WAV files and both failure/success logs are preserved; details and exact source
+hashes are in VEHICLE_AUDIO_FOCUS_EVIDENCE.json. These are injected native
+notifications, not Android OS dispatch or subjective acoustic acceptance.
+
+The combined workflow now requires original Cabin19 and six-view Mobile23
+checks, VehicleAudioFocus85, actual SVG mipmap import in both build and soak,
+and the real packaged imported atlas plus its CC0 notice. Delivery validation
+independently resolves the APK remap and bytes, verifies every recorded stream
+and source hash, decodes the captured PCM, and requires both vehicle kinds and
+all32 release/blocker transitions. The original native/capture gates remain.
+Rural pickup and settlement provenance are regenerated for the exact assembled
+model and carry sources. Combined native/render/Android acceptance is pending.
+
+The original source16 LAN diagnostic ran15:48:53.611–15:51:35.226UTC with
+Godot4.6.3 SHA f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3.
+It exited1, preserving228 assertions (five downstream failures) and12 actual
+request/result traces. The bakery was staffed/open, stock12 and peer1.79794m
+away. After tea at host99.3309117s, bread arrived at host119.227824s: elapsed
+19.8969123s, below the existing20s courtesy rule. The client's own clock was
+121.5610496s and could not establish the age of a host timestamp. The host
+correctly replied courtesy_wait, causing the missing bread/meal assertions.
+This is now reproduced evidence, not an attribution from a timeout.
+
+`qa/rural_lan_peer.gd` now requests an asynchronous acknowledgement after the
+actual authority clock reaches last_service+21s. Both waits keep the original
+24s limit; the original205s peer/220s runner deadlines,35s bakery phase, finite
+stock, inventory privacy and all existing assertions remain. A new assertion
+records the host's actual elapsed interval. Product service policy is untouched.
+The temporary diagnostic runtime was restored byte-for-byte before this edit.
+The corrected uninstrumented two-peer acceptance run is still pending.
+
+LIVE_REQUESTS was freshly read at this checkpoint: blob
+7710c43c1eea38e7f3bf81537473b747f132396d, LR001–025, no new request.
+This is a continuing checkpoint, not LR014 session completion.
