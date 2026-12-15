@@ -3,6 +3,11 @@ extends Node3D
 const ProductWorld = preload("res://game/product_world.gd")
 const Lodges = preload("res://game/lodges.gd")
 const Shore = preload("res://game/shore.gd")
+const Rural = preload("res://game/rural_layout.gd")
+const WorldStream = preload("res://game/world_stream.gd")
+const RuralWorld = preload("res://game/rural_world.gd")
+const RuralLife = preload("res://game/rural_life.gd")
+const WorldSave = preload("res://game/world_save.gd")
 const VillageLayout = preload("res://game/village_layout.gd")
 const Settlement = preload("res://game/settlement.gd")
 const VillageResidents = preload("res://game/village_residents.gd")
@@ -38,6 +43,10 @@ var beach: BeachDetail
 var lodges: Lodges
 var settlement: Node3D
 var village: Node3D
+var world_stream: Node3D
+var rural_world: Node3D
+var rural_life: Node3D
+var world_save: Node
 var foot := -1.0
 var sky_material: ShaderMaterial
 var rock_scene: PackedScene
@@ -133,6 +142,19 @@ func _ready() -> void:
 	village.subtitle_requested.connect(_show_subtitle)
 	village.voice_requested.connect(soundscape.voice)
 	village.stepped.connect(_guest_step)
+	world_stream=WorldStream.new();world_stream.name="TerrainStream"
+	add_child(world_stream);world_stream.configure(null)
+	rural_world=RuralWorld.new();rural_world.name="RuralDistrict"
+	add_child(rural_world);rural_world.setup(player,climate,world_stream)
+	rural_world.door_sound.connect(func(p:Vector3,opening:bool):soundscape.event(&"slide" if opening else &"latch",p,.78))
+	player.terrain_ready=rural_world.is_ground_ready
+	rural_life=RuralLife.new();rural_life.name="RuralLives"
+	rural_life.save_enabled=false # One atomic world checkpoint owns the assembled product.
+	add_child(rural_life);rural_life.setup(player,rural_world,climate)
+	rural_life.subtitle_requested.connect(_show_subtitle)
+	rural_life.voice_requested.connect(soundscape.voice)
+	rural_life.stepped.connect(_guest_step)
+	rural_world.service_requested.connect(_rural_service_requested)
 	interaction.actor_available=_actor_available
 	life.time_scale = 0.0
 	life.automatic_weather = false
@@ -148,6 +170,7 @@ func _ready() -> void:
 	products.name="WorldSystems"
 	add_child(products)
 	products.setup(self)
+	world_save=WorldSave.new();world_save.name="WorldCheckpoint";add_child(world_save);world_save.setup(self)
 	initialized=true
 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
 	if smoke_test: _run_smoke_test.call_deferred()
@@ -206,10 +229,12 @@ func _create_player() -> void:
 	camera=player.camera
 
 func _shore_height(x:float,z:float) -> float:
-	return Shore.height(x, z)
+	return Rural.height(x, z)
 
 func _walk_height(x:float,z:float) -> float:
-	return settlement.ground_height(x,z) if settlement!=null else Shore.height(x,z)
+	if settlement!=null and VillageLayout.NAV_REGION.has_point(Vector2i(roundi(x),roundi(z))): return settlement.ground_height(x,z)
+	if rural_world!=null: return rural_world.ground_height(x,z)
+	return Rural.height(x,z)
 
 func _create_shore() -> void:
 	terrain_material = ShaderMaterial.new()
@@ -256,10 +281,10 @@ func _create_shore() -> void:
 		marker.add_child(seat)
 		_seat_collision(marker)
 	# Terrain has tangible outer ridges; hidden collision prevents leaving its finite mesh.
-	var depth := Shore.MAX_Z-Shore.MIN_Z
-	var midpoint := (Shore.MAX_Z+Shore.MIN_Z)*0.5
-	for pair in [[Vector3(-Shore.EXTENT_X,10,midpoint),Vector3(0.5,64,depth)], [Vector3(Shore.EXTENT_X,10,midpoint),Vector3(0.5,64,depth)],
-			[Vector3(0,15,Shore.MAX_Z),Vector3(Shore.EXTENT_X*2,86,0.5)], [Vector3(0,-1,Shore.MIN_Z),Vector3(Shore.EXTENT_X*2,9,0.5)]]:
+	var depth := Rural.BOUNDS.size.y
+	var midpoint := Rural.BOUNDS.get_center().y
+	for pair in [[Vector3(Rural.BOUNDS.position.x,180,midpoint),Vector3(0.5,640,depth)], [Vector3(Rural.BOUNDS.end.x,180,midpoint),Vector3(0.5,640,depth)],
+			[Vector3(0,180,Rural.BOUNDS.end.y),Vector3(Rural.BOUNDS.size.x,640,0.5)], [Vector3(0,180,Rural.BOUNDS.position.y),Vector3(Rural.BOUNDS.size.x,640,0.5)]]:
 		var body:=StaticBody3D.new()
 		body.position=pair[0]
 		var collision:=CollisionShape3D.new()
@@ -408,20 +433,33 @@ func _show_subtitle(text:String,speaker:String="",duration:float=4.0) -> void:
 
 func _interaction_performed(kind:StringName,target:Node3D) -> void:
 	if kind in [&"talk",&"observe"] and target!=null:
-		if village!=null and village.owns(target): village.interact(target,kind,player)
+		if rural_life!=null and rural_life.owns(target):
+			if products!=null and products._client():products.request_rural_talk(target,kind)
+			else:rural_life.interact(target,kind,player)
+		elif village!=null and village.owns(target): village.interact(target,kind,player)
 		else: life.interact(target,kind,player)
 	elif kind==&"borrow_vehicle" and target!=null and products!=null:
 		products.request_vehicle_loan(target)
 	elif kind==&"water":
 		_add_ripple(Vector2(interaction.last_water_point.x,interaction.last_water_point.z),0.38)
 
+func _rural_service_requested(site_id:String,actor:Node3D) -> void:
+	if rural_life==null:return
+	var kind:="bread" if site_id=="bogiston" else "tea"
+	if products!=null and products._client():
+		products.request_rural_service(site_id,kind)
+		return
+	var result: Dictionary=rural_life.service_request(site_id,actor,kind)
+	_show_subtitle(str(result.get("text","")),"",4.5)
+
 func _actor_available(actor: Node3D, observer: Node3D=null) -> bool:
+	if rural_life!=null and rural_life.owns(actor): return rural_life.action_available(actor,observer)
 	if village!=null and village.owns(actor): return village.action_available(actor,observer)
 	return life.action_available(actor,observer)
 
 func _foot_surface(at: Vector3) -> StringName:
-	if (settlement!=null and settlement.under_roof(at+Vector3.UP*0.8)) or (lodges!=null and lodges.cabin_index(at)>=0): return &"wood"
-	return Shore.surface(at)
+	if (rural_world!=null and rural_world.under_roof(at+Vector3.UP*.8)) or (settlement!=null and settlement.under_roof(at+Vector3.UP*0.8)) or (lodges!=null and lodges.cabin_index(at)>=0): return &"wood"
+	return Rural.surface(at)
 
 func _guest_step(at: Vector3, facing: float, side: float, water: bool) -> void:
 	var surface := &"water" if water else _foot_surface(at)
@@ -437,11 +475,13 @@ func _step(at:Vector3,surface:StringName,intensity:float) -> void:
 	soundscape.event(surface,at,intensity)
 	if life!=null: life.notify_event(at,intensity*0.4,&"footstep")
 	if village!=null: village.notify_event(at,intensity*0.4,&"footstep")
+	if rural_life!=null: rural_life.notify_event(at,intensity*.4,&"footstep")
 	if surface==&"water": _add_ripple(Vector2(at.x,at.z),intensity*0.25)
 
 func _disturbance(at:Vector3,loudness:float,kind:StringName) -> void:
 	if life!=null: life.notify_event(at,loudness,kind)
 	if village!=null: village.notify_event(at,loudness,kind)
+	if rural_life!=null: rural_life.notify_event(at,loudness,kind)
 	if kind==&"impact": soundscape.event(kind,at,loudness)
 
 func _add_ripple(at:Vector2,power:float) -> void:
@@ -458,9 +498,11 @@ func _update_climate(foreground: float) -> void:
 	life.rain = state.rain
 	life.fog = state.fog
 	life.storm_approaching = state.rain_in > 0.0 and state.rain_in < 1.25
-	var village_inside: bool = settlement!=null and settlement.under_roof(player.global_position+Vector3.UP*0.8)
+	var village_inside: bool = (settlement!=null and settlement.under_roof(player.global_position+Vector3.UP*.8)) or (rural_world!=null and rural_world.under_roof(player.global_position+Vector3.UP*.8))
 	var inside: bool = lodges.under_roof(player.global_position) or village_inside or (products!=null and products.seat>=0)
 	if village!=null: village.apply_conditions(state)
+	if rural_life!=null: rural_life.apply_conditions(state)
+	if world_stream!=null: world_stream.update_climate(state)
 	if settlement!=null:
 		settlement.update_climate(state)
 		settlement.set_observer(player.global_position)
@@ -476,6 +518,7 @@ func _process(delta:float) -> void:
 	if not initialized: return
 	var wall_interval:=_record_frame_interval()
 	clock_seconds=fmod(clock_seconds+wall_interval,36000.0)
+	_update_rural_observers()
 	_update_climate(wall_interval)
 	water_material.set_shader_parameter("clock_seconds",clock_seconds)
 	water_material.set_shader_parameter("breeze",life.wind+0.3)
@@ -501,6 +544,37 @@ func _process(delta:float) -> void:
 	if sample_clock>=5.0:
 		sample_clock=0.0
 		_adapt_quality()
+
+func _update_rural_observers() -> void:
+	if rural_world==null: return
+	if world_save!=null and not world_save._pending.is_empty(): return
+	var locations: Array[Vector3]=[player.global_position]
+	if products!=null and products.lan.is_host():
+		for actor in products.remote_guests.values():
+			if is_instance_valid(actor): locations.append(actor.global_position)
+	if rural_life!=null:rural_life.set_observers(locations)
+	# A real NPC trip retains its actual road support and home content even
+	# when all human observers look elsewhere. It consumes one bounded slot.
+	if rural_life!=null and rural_life.get("driver")!=null and rural_life.driver.is_active():
+		var car:RigidBody3D=rural_life.driver.vehicle
+		if is_instance_valid(car):locations.append(car.global_position)
+	if rural_life!=null and rural_life.has_method("retained_sites"):
+		for id in rural_life.retained_sites():
+			for site in Rural.VILLAGES:
+				if site.id==id:locations.append(Vector3(site.center.x,site.level,site.center.y))
+	rural_world.set_observers(locations)
+	if products==null: return
+	for car in products.fleet:
+		if not car.network_authority: continue
+		var nearest:=INF
+		for at in locations: nearest=minf(nearest,at.distance_to(car.global_position))
+		var ahead: Vector3=car.global_position+car.linear_velocity*2.8
+		car.streaming_blocked=not world_stream.is_area_ready(ahead,5.0)
+		if car.occupants.is_empty() and car.linear_velocity.length()<.18 and nearest>112:
+			car.freeze=true;car.set_meta("stream_frozen",true)
+		elif bool(car.get_meta("stream_frozen",false)) and nearest<104 and world_stream.is_area_ready(car.global_position,5.0):
+			car.freeze=false;car.set_meta("stream_frozen",false)
+		if nearest<100 and car.streaming_blocked: world_stream.pin_ground(ahead,8.0,2.0)
 
 func _record_frame_interval() -> float:
 	# Godot may cap simulation delta after slow physics catch-up. Measure actual
@@ -528,6 +602,9 @@ func diagnostics() -> Dictionary:
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
 	var result:={"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
 	result.version=ProjectSettings.get_setting("application/config/version","")
+	result.rural=rural_world.diagnostics() if rural_world!=null else {}
+	result.rural_population=rural_life.diagnostics() if rural_life!=null else {}
+	result.world_save=world_save.diagnostics() if world_save!=null else {}
 	result.village_residents=village.humans.size() if village!=null else 0
 	result.village_navigation_ready=village.nav_ready if village!=null else false
 	result.village_active_lights=settlement.lights.filter(func(light):return light.visible).size() if settlement!=null else 0
@@ -625,6 +702,7 @@ func _apply_settings() -> void:
 	adaptive_scale=[0.68,0.85,1.0][q]
 	get_viewport().scaling_3d_scale=adaptive_scale
 	get_viewport().msaa_3d=Viewport.MSAA_2X if q==2 else Viewport.MSAA_DISABLED
+	if sun!=null:sun.directional_shadow_max_distance=[22.0,42.0,64.0][q]
 	sun.shadow_enabled=q>0
 	player.sensitivity=clampf(float(settings.sensitivity),0.4,2.0)
 	player.invert_y=bool(settings.invert_y)

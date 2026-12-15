@@ -142,7 +142,7 @@ class AndroidArchiveTests(unittest.TestCase):
             path = self.with_notices(self.archive(folder))
             result = inspect_apk(path, require_notices=True)
             self.assertTrue(result["license_notice_check_required"])
-            self.assertEqual(len(result["packaged_license_notices"]), 10)
+            self.assertEqual(len(result["packaged_license_notices"]), 12)
             self.assertTrue(all(len(item["sha256"]) == 64 for item in result["packaged_license_notices"]))
 
     def test_speech_license_without_noncommercial_notice_is_rejected(self):

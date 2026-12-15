@@ -43,6 +43,14 @@
       "license": "CC0-1.0"
     },
     {
+      "file": "assets/phone/icons/companion.svg",
+      "bytes": 867,
+      "sha256": "5a9515e650cc7fd882499f331cb27524b628fe71daaa2d2086c07f916ec68794",
+      "source": "Original OROM vector artwork",
+      "kind": "original icon or wallpaper; no copied vendor artwork",
+      "license": "CC0-1.0"
+    },
+    {
       "file": "assets/phone/icons/contacts.svg",
       "bytes": 841,
       "sha256": "d57a519183ce756644507d1a4c710c36e3deda40a2929591e67bca8fced3e989",

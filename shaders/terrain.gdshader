@@ -34,7 +34,8 @@ void fragment() {
     float road_d = abs(length(vec2(max(abs(p.x) - 62.0, 0.0), p.y - 44.5)) - 32.0);
     float village_loop = abs(length(vec2(p.x-village_center.x,max(abs(p.y-village_center.y)-village_road.x,0.0)))-village_road.y);
     float village_link = length(vec2(p.x,p.y-clamp(p.y,village_approach.x,village_approach.y)));
-    road_d = min(road_d,min(village_loop,village_link));
+    float north_exit=length(vec2(p.x,p.y-clamp(p.y,194.0,216.0)));
+    road_d = min(road_d,min(north_exit,min(village_loop,village_link)));
     float road = 1.0 - smoothstep(2.35, 3.25, road_d + noise.g * 0.55 - 0.26);
     float rut = 1.0 - smoothstep(0.12, 0.39, abs(road_d - 0.91) + (noise.r - 0.5) * 0.28);
     float path = 1.0 - smoothstep(0.36, 1.64, abs(p.x - sin(p.y * 0.22) * 2.0) + noise.g * 0.47);

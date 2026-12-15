@@ -10,6 +10,7 @@ signal radio_requested
 signal panel_sound(kind: StringName, position: Vector3)
 const Door = preload("res://game/vehicle_door.gd")
 const Shore = preload("res://game/shore.gd")
+const Rural = preload("res://game/rural_layout.gd")
 const MODEL_PATH := "res://assets/vehicles/sarband_4x4.glb"
 const WHEEL_RADIUS := 0.44
 const SPRING_REST := 0.54
@@ -47,6 +48,7 @@ var engine_rpm := 750.0
 var gear := 1
 var network_authority := true
 var audio_enabled := true
+var streaming_blocked := false
 var allow_unoccupied_input := false # Isolated physics QA only; shipping requires driver.
 var travelled_metres := 0.0
 var headlights: Array[SpotLight3D] = []
@@ -294,8 +296,8 @@ func _clear_exit(at: Vector3, actor: Node3D) -> bool:
 	for door in doors: query.exclude.append(door.leaf.get_rid())
 	return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
 
-func safe_exit_position(actor: Node3D, index: int) -> Vector3:
-	if movement_speed() > 1.2: return Vector3(INF,INF,INF)
+func safe_exit_position(actor: Node3D, index: int, checkpoint_only:=false) -> Vector3:
+	if movement_speed() > 1.2 and not checkpoint_only: return Vector3(INF,INF,INF)
 	var seat := clampi(index,0,3)
 	var side := -1.0 if seat%2==0 else 1.0
 	for offset in [Vector3(side*1.82,0,SEAT_FEET[seat].z),Vector3(side*2.25,0,SEAT_FEET[seat].z+0.7),Vector3(-side*1.82,0,SEAT_FEET[seat].z),Vector3(0,0,3.3)]:
@@ -389,6 +391,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var active := engine_running and (have_driver or allow_unoccupied_input)
 	var pedal := throttle if active else 0.0
 	var brake := maxf(brake_input,0.0 if active else 1.0)
+	if streaming_blocked: pedal=0.0;brake=1.0
 	# Opposite pedal brakes until near rest, then engages reverse. Direction cannot
 	# be changed by instantly rewriting velocity or flipping the body transform.
 	if absf(speed_mps)>0.75 and signf(pedal)*signf(speed_mps)<0.0:
@@ -425,7 +428,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var wheel_right := wheel_forward.cross(normal).normalized()
 		var long_speed := velocity_at.dot(wheel_forward)
 		var side_speed := velocity_at.dot(wheel_right)
-		var surface: StringName = Shore.surface(contact)
+		var surface: StringName = Rural.surface(contact)
 		contact_surfaces[index] = surface
 		var traction_limit := load*surface_grip(surface)
 		var rolling := 120.0 if surface==&"gravel" else (250.0 if surface==&"sand" else 170.0)
@@ -563,7 +566,7 @@ func apply_network_state(snapshot: Dictionary, delta := 0.0) -> void:
 	var remote_basis := Basis(Vector3(t[0],t[1],t[2]),Vector3(t[3],t[4],t[5]),Vector3(t[6],t[7],t[8]))
 	if absf(remote_basis.determinant())<0.5: return
 	_remote_target = Transform3D(remote_basis.orthonormalized(),Vector3(t[9],t[10],t[11]))
-	if _remote_target.origin.length()>350.0: return
+	if not Rural.contains_position(_remote_target.origin,4.0): return
 	if not _remote_valid or global_position.distance_to(_remote_target.origin)>12.0:
 		global_transform = _remote_target
 	_remote_valid = true

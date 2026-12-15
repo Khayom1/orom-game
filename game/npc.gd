@@ -28,6 +28,7 @@ var facing := 0.0
 var sees_player := false
 var perceived_distance := 1000.0
 var conversation_until := 0.0
+var conversation_observer: WeakRef
 var last_danger := Vector3.ZERO
 var last_heard_kind := ""
 var heard_memory: Array[Dictionary] = []
@@ -128,6 +129,15 @@ func hear_event(at: Vector3, strength: float, kind: String, clock: float) -> voi
 			alarm = minf(1.0, alarm + strength * 0.35)
 	_decision_timer = minf(_decision_timer, 0.08 + rng.randf() * 0.18)
 
+func set_conversation_observer(observer: Node3D) -> void:
+	conversation_observer=weakref(observer) if is_instance_valid(observer) else null
+
+func _attended_observer(fallback: Node3D) -> Node3D:
+	if conversation_observer!=null:
+		var observed: Variant=conversation_observer.get_ref()
+		if is_instance_valid(observed) and observed is Node3D:return observed
+	return fallback
+
 func begin_conversation(at: Vector3, clock: float) -> void:
 	conversation_until = clock + 7.0
 	state = "attend"
@@ -181,8 +191,9 @@ func _physics_process(delta: float) -> void:
 		ecosystem.lodges.passage(global_position,route[0])
 	if state == "attend":
 		direction = Vector3.ZERO
-		if player_ref != null:
-			var to_player := player_ref.global_position - global_position
+		var attended:=_attended_observer(player_ref)
+		if attended != null:
+			var to_player := attended.global_position - global_position
 			facing = lerp_angle(facing, atan2(-to_player.x, -to_player.z), minf(delta * 2.4, 1.0))
 	if route.is_empty() and state in ["view","fish","phone","shore"]:
 		facing = lerp_angle(facing, sin(model_index*1.65)*0.13, minf(1.0,delta*2.0))
@@ -260,7 +271,9 @@ func _physics_process(delta: float) -> void:
 				avatar.activity(state if route.is_empty() else "walk", swimming, ecosystem.rain, ecosystem.wind)
 			avatar.call("update_motion", _animation_timer, velocity, seated, wading, is_on_floor(), facing, false, 0.8 if state == "flee" else 0.0)
 		_animation_timer = 0.0
-		if avatar.has_method("set_gaze_target") and sees_player and distance_to_player < 5.0:
+		if avatar.has_method("set_gaze_target") and state=="attend" and _attended_observer(player_ref)!=null:
+			avatar.call("set_gaze_target", _attended_observer(player_ref).global_position + Vector3.UP * 1.40)
+		elif avatar.has_method("set_gaze_target") and sees_player and distance_to_player < 5.0:
 			avatar.call("set_gaze_target", player_ref.global_position + Vector3.UP * 1.40)
 		elif avatar.has_method("clear_gaze_target"):
 			avatar.call("clear_gaze_target")

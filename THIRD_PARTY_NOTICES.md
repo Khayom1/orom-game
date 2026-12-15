@@ -106,3 +106,24 @@ The unbranded Sarband4x4 geometry, blue handset geometry, app icons, wallpaper, 
 - `assets/surfaces/distant_ridges.json` records the original horizon atlas hash and generator `tools/build_distant_ridges.py`. The ridge atlas is a background, not terrain geometry or a photograph of a claimed location.
 
 Toyota, Samsung, One UI, Google Maps and Google Play names describe user references only. This game does not represent an official licensed model, actual operating system, external mapping service, VPN service, app installation service or endorsement.
+
+
+## Original rural district and pickup extension
+
+`assets/rural/LICENSE.txt` dedicates the original district art to CC0 1.0.
+`assets/rural/manifest.json` hashes the terrain, streaming, bridge, buildings
+and water generators; `assets/rural/baked/manifest.json` is produced during
+build by Godot4.6.3 and records all48 baked settlement meshes. Existing PBR
+textures retain their previously documented Poly Haven CC0 provenance.
+The fictional district is not a survey or photogrammetry recreation of a real
+Tajik village. Original code retains the repository code license.
+
+The distinct original Dehqon crew-cab pickup, its cargo meshes and five
+synthesized offline sounds are covered by `assets/rural_vehicle/LICENSE.txt`,
+`assets/rural_vehicle/manifest.json` and its audio manifest. It is not an
+exact or licensed Toyota model and does not reuse manufacturer geometry.
+The earlier Sarband4×4 remains a separate original LC200-inspired vehicle.
+
+No new natural human voice recording is claimed. The existing121 synthetic
+Tajik speech clips remain derived from Meta MMS-TTS-TGK under CC BY-NC4.0;
+new household facts without a matching licensed clip use honest subtitles.

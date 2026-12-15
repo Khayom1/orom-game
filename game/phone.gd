@@ -16,6 +16,8 @@ var soundscape: Node
 var life: Node
 var lodges: Node
 var lan: Node
+var rural_life: Node
+var products: Node
 var store:=PhoneStore.new()
 var ui: Control
 var screen_viewport: SubViewport
@@ -85,14 +87,14 @@ func setup(body: Node3D, climate_model: RefCounted, audio: Node = null, world_li
 	camera_viewport.msaa_3d=Viewport.MSAA_DISABLED
 	camera_viewport.audio_listener_enable_3d=false;camera_viewport.audio_listener_enable_2d=false
 	add_child(camera_viewport)
-	lens=Camera3D.new();lens.name="RealWorldLens";lens.fov=78; lens.near=0.06; lens.far=180
+	lens=Camera3D.new();lens.name="RealWorldLens";lens.fov=78; lens.near=0.06; lens.far=640
 	lens.cull_mask=0xFFFFF & ~PhoneModel.LAYER
 	camera_viewport.add_child(lens);lens.current=true
 	model=Node3D.new();model.name="HeldPhone";add_child(model)
 	var built:Dictionary=PhoneModel.build(model,screen_viewport.get_texture())
 	screen_mesh=built.screen
 	focus_camera=Camera3D.new();focus_camera.name="PhoneFocus";focus_camera.position=Vector3(0,0,0.244)
-	focus_camera.near=0.008;focus_camera.far=180;focus_camera.fov=43
+	focus_camera.near=0.008;focus_camera.far=640;focus_camera.fov=43
 	model.add_child(focus_camera)
 	flashlight=SpotLight3D.new();flashlight.name="PhoneFlashlight";flashlight.position=Vector3(-0.008,0.043,-0.007)
 	flashlight.spot_range=12;flashlight.spot_angle=31;flashlight.light_energy=0.9;flashlight.light_color=Color("e3efff")

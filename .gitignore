@@ -24,3 +24,6 @@ assets/audio/foley/
 .ci-test-signing/
 # Generated in CI and embedded in the APK to bind it to its exact source.
 assets/build_info.json
+
+# Source-authored settlement meshes rebuilt and hashed by the pinned engine before export.
+/assets/rural/baked/

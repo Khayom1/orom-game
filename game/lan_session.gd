@@ -17,10 +17,11 @@ signal seat_result(peer_id: int, seat: int, accepted: bool, reason: String)
 signal vehicle_control_received(peer_id: int, throttle: float, steering: float, brake: float)
 signal voice_packet_received(peer_id: int, pcm: PackedByteArray)
 
-const PROTOCOL_VERSION := 8
+const Rural=preload("res://game/rural_layout.gd")
+const PROTOCOL_VERSION := 9
 const DEFAULT_PORT := 24565
 const MAX_PLAYERS := 4
-const MAX_VEHICLES := 3
+const MAX_VEHICLES := 4
 const SEATS_PER_VEHICLE := 4
 const TRANSPORT_CHANNELS := 5
 const MAX_TEXT := 500
@@ -77,6 +78,7 @@ var _vehicle_seats: Array[Vector3] = []
 var _vehicle_speed := 0.0
 var _vehicle_speeds: Array[float] = []
 var _vehicle_access: Array[bool] = []
+var _vehicle_reserved: Array[bool] = []
 var _microphone_requested := false
 var _microphone_permission_pending := false
 var _application_paused := false
@@ -258,6 +260,7 @@ func leave() -> void:
 	_vehicle_seats.clear()
 	_vehicle_speeds.clear()
 	_vehicle_access.clear()
+	_vehicle_reserved.clear()
 	_set_status("offline", "Танҳо бозӣ")
 	seats_changed.emit({})
 	peers_changed.emit()
@@ -419,7 +422,7 @@ static func _player_data(value: Dictionary) -> Dictionary:
 	var yaw := float(value.get("yaw", 0.0))
 	if not point.is_finite() or not velocity.is_finite() or not is_finite(yaw):
 		return {}
-	if absf(point.x) > 500.0 or absf(point.z) > 500.0 or point.y < -40.0 or point.y > 150.0:
+	if not Rural.contains_position(point,4.0):
 		return {}
 	var pose := str(value.get("pose", "idle"))
 	if not pose in ["idle", "walk", "run", "sit", "swim", "jump", "phone", "drive"]:
@@ -661,6 +664,7 @@ func configure_fleet_access(vehicles: Array) -> void:
 	var positions: Array[Vector3]=[]
 	var speeds: Array[float]=[]
 	var access: Array[bool]=[]
+	var reserved: Array[bool]=[]
 	for value in vehicles:
 		if not value is Dictionary: return
 		var points: Variant=value.get("positions")
@@ -672,10 +676,16 @@ func configure_fleet_access(vehicles: Array) -> void:
 			positions.append(point)
 		speeds.append(absf(float(speed)))
 		access.append(value.get("available",false)==true)
+		var seats:Variant=value.get("reserved",[false,false,false,false])
+		if not seats is Array or seats.size()!=SEATS_PER_VEHICLE:return
+		for occupied in seats:
+			if not occupied is bool:return
+			reserved.append(occupied)
 	# Replace atomically only after every car has a finite, complete safety row.
 	_vehicle_seats=positions
 	_vehicle_speeds=speeds
 	_vehicle_access=access
+	_vehicle_reserved=reserved
 	_vehicle_speed=speeds[0] # Legacy single-car diagnostics.
 
 func peer_seat(id: int) -> int:
@@ -713,7 +723,7 @@ func _claim_seat(id: int, seat: int) -> void:
 		reason = "Мошин дастрас нест"
 	elif not _vehicle_access[int(seat/SEATS_PER_VEHICLE)]:
 		reason = "Аввал аз соҳиби мошин иҷозат пурсед"
-	elif seat_owners.has(seat) or seat_owners.values().has(id):
+	elif _vehicle_reserved[seat] or seat_owners.has(seat) or seat_owners.values().has(id):
 		reason = "Курсӣ банд аст"
 	elif _seat_vehicle_speed(seat) > 1.2:
 		reason = "Аввал мошинро боздоред"

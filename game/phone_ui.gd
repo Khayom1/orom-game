@@ -10,8 +10,9 @@ const APPS := {
 	"contacts":{"name":"Тамосҳо","color":"e7a05f"}, "clock":{"name":"Соат","color":"8a83aa"},
 	"store":{"name":"Барномаҳо","color":"9872d6"}, "calculator":{"name":"Ҳисобкунак","color":"73ac7e"},
 	"notes":{"name":"Ёддоштҳо","color":"d7a958"}, "flashlight":{"name":"Чароғак","color":"5d98af"},
+	"companion":{"name":"Ҳамроҳ","color":"528a79"},
 	"memory":{"name":"Ҷуфтҳо","color":"af71c5"}, "breathing":{"name":"Нафас","color":"62b8a9"}}
-const CORE := ["phone","messages","gallery","camera","maps","weather","music","settings","contacts","clock","store"]
+const CORE := ["phone","messages","gallery","camera","maps","weather","music","settings","contacts","clock","store","companion"]
 const PAPER := Color("f5f6fa")
 const INK := Color("243446")
 var phone: Node
@@ -210,7 +211,7 @@ func show_home(page := -1) -> void:
 	else:
 		_battery_widget(Rect2(27,94,210,128))
 		_clock_widget(Rect2(255,94,198,128))
-		var ids := ["music","contacts","settings","store"]
+		var ids := ["companion","contacts","settings","store"]
 		for id in ["calculator","notes","flashlight","memory","breathing"]:
 			if phone.store.installed(id): ids.append(id)
 		for i in ids.size(): _icon(content,ids[i],Vector2(30+(i%4)*114,277+(i/4)*140))
@@ -276,6 +277,7 @@ func open_app(id: String) -> void:
 		"camera": _camera()
 		"gallery": _gallery()
 		"maps": _maps()
+		"companion": _companion()
 		"weather": _weather()
 		"music": _music()
 		"settings": _settings()
@@ -441,6 +443,7 @@ func _maps() -> void:
 	_map.selected.connect(func(_id:String):_update_map())
 	_button(content,"+",Rect2(393,151,65,62),func():_map.set_zoom(_map.zoom*1.3),Color.WHITE,32)
 	_button(content,"−",Rect2(393,222,65,62),func():_map.set_zoom(_map.zoom/1.3),Color.WHITE,32)
+	_button(content,"Ҳама",Rect2(20,707,110,62),func():_map.follow=false;_map.center=Vector2(0,1000);_map.set_zoom(.30),Color.WHITE,20)
 	_button(content,"◎",Rect2(393,707,65,62),func():_map.follow=true;_update_map(),Color.WHITE,32)
 	_map_distance=_paragraph(content,"Ҷойеро интихоб кунед.",Rect2(25,805,430,62),21)
 	_button(content,"Соҳил",Rect2(20,882,137,51),func():_map.destination="beach";_update_map(),Color("e2eaf4"),18)
@@ -459,8 +462,41 @@ func _update_map() -> void:
 	for point in places:
 		if point.id==_map.destination:
 			var position: Vector3=point.position
-			_map_distance.text="%s · %.0f м\nСамти мустақим; роҳро худ интихоб кунед."%[point.name,phone.player.global_position.distance_to(position)]
+			_map_distance.text="%s · %.0f м\n%s"%[point.name,phone.player.global_position.distance_to(position),"Роҳи мошин; масофаи охир то даромад пиёда." if position.z>216 or phone.player.global_position.z>216 else "Самти мустақим; роҳро худ интихоб кунед."]
 			break
+
+func _companion() -> void:
+	if phone.rural_life==null:
+		_paragraph(content,"Ҷаҳон омода шуда истодааст.",Rect2(26,150,420,80))
+		return
+	var lives: Node=phone.rural_life
+	_panel(content,Rect2(24,145,432,188),Color("e0eee5"),24)
+	_label(content,"Ҳамроҳи шумо",Rect2(44,160,390,45),27)
+	_label(content,"Нон · %d порча"%int(lives.inventory.bread),Rect2(44,210,230,44),23)
+	var eat:=_button(content,"Нон хӯрдан",Rect2(44,266,230,47),func():
+		var result: Dictionary=phone.products.eat_rural_food()
+		notify(str(result.get("text","")))
+		# Host consumption is synchronous too; only a guest waits for its RPC.
+		if not phone.products._client():open_app("companion"),Color.WHITE,20)
+	eat.disabled=int(lives.inventory.bread)<=0
+	_label(content,"Деҳаҳо",Rect2(28,355,420,48),28)
+	var row:=0
+	for id in ["bogiston","chashmasor"]:
+		var status: Dictionary=lives.service_status(id)
+		_panel(content,Rect2(24,416+row*142,432,126),Color.WHITE,22)
+		_label(content,"Боғистон" if id=="bogiston" else "Чашмасор",Rect2(43,427+row*142,390,37),24)
+		_paragraph(content,("Хизмат кушода аст" if bool(status.get("open",false)) else "Ҳоло хизмат баста аст")+" · "+str(status.get("hours","")),Rect2(43,469+row*142,300,55),17)
+		_button(content,"◎",Rect2(374,456+row*142,57,57),func():open_app("maps");_map.destination=id;_map.follow=false;_map.center=lives.sites[id].center;_map.set_zoom(2.5);_update_map(),Color("e8f0f3"),25)
+		row+=1
+	var familiar:=0
+	for record in lives.records.values():
+		if int(record.encounters)>0:familiar+=1
+	var relationships: String="Муносибатҳо ҳангоми суҳбат нишон дода мешаванд." if phone.products._client() else "Дар деҳаҳо %d нафар шуморо мешиносанд. Суҳбат ва рафторатон дар хотираи онҳо мемонад."%familiar
+	_paragraph(content,relationships,Rect2(28,723,424,93),20)
+	_button(content,"Нигоҳ доштани лаҳза",Rect2(28,844,424,57),func():
+		var saver: Node=phone.products.game.world_save
+		var status: Error=saver.save_now()
+		notify("Лаҳза нигоҳ дошта шуд." if status==OK else "Дар ин ҳолат сабти маҳаллӣ дастрас нест."),Color("dfece4"),21)
 
 func _weather() -> void:
 	_weather_widget(Rect2(25,140,430,233))

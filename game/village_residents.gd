@@ -19,6 +19,11 @@ const PROFILES := [
 	{"id":"bahrom","name":"Баҳром","home":"home_03","family":"family_03","relative":"gulnora","relative_name":"Гулнора","model":6,"voice":"firuz","social":0.48,"courage":0.77},
 	{"id":"gulnora","name":"Гулнора","home":"home_03","family":"family_03","relative":"bahrom","relative_name":"Баҳром","model":5,"voice":"nilufar","social":0.91,"courage":0.58}
 ]
+var profiles: Array = PROFILES
+var resident_script: Script = Resident
+var accepted_activities: Array = ACTIVITIES
+var minimum_altitude := 0.0
+var maximum_altitude := 35.0
 const ACTIVITIES := ["walk","home_rest","night_rest","family_time","tea","phone","conversation","shelter","flee","yield"]
 const MOTION_STATES := ["walk","rest","shelter","phone","attend","flee","yield"]
 var player: CharacterBody3D
@@ -75,13 +80,13 @@ func setup(observer: CharacterBody3D, height_callback: Callable, settlement: Nod
 	if settlement.get("community_seats") is Array:
 		for seat in settlement.community_seats: _register_furniture(seat, "seat", "community")
 	_configure_dialogue()
-	for i in PROFILES.size():
-		var profile: Dictionary = PROFILES[i]
+	for i in profiles.size():
+		var profile: Dictionary = profiles[i]
 		if not homes.has(profile.home):
 			push_error("Village resident home is missing: " + str(profile.home))
 			continue
 		var home: Dictionary = homes[profile.home]
-		var resident := Resident.new()
+		var resident = resident_script.new()
 		resident.ecosystem = self
 		resident.actor_id = profile.id
 		resident.display_name = profile.name
@@ -474,7 +479,7 @@ func interact(actor: Node3D, kind: StringName=&"talk", observer: Node3D=null) ->
 func _configure_dialogue() -> void:
 	var actors: Dictionary={}
 	var home_lines: Array=[]
-	for profile in PROFILES:
+	for profile in profiles:
 		actors[profile.id]={"name":profile.name,"profile":profile.voice}
 		home_lines.append({"id":"village_home_"+profile.id,"actor":profile.id,"text":"Ман "+profile.name+" ҳастам. Бо "+profile.relative_name+" дар ҳамин хона зиндагӣ мекунем."})
 	dialogue.data.actors=actors
@@ -566,7 +571,7 @@ func _restore_memory(value: Dictionary) -> void:
 			if is_finite(number): person.set(pair[1],clampf(number,-1.0 if pair[0]=="relationship" else 0.0,1.0))
 		person.completed_visits=clampi(int(entry.get("visits",0)),0,99999)
 	var families: Dictionary=value.get("families",{}) if value.get("families") is Dictionary else {}
-	for home in Layout.HOMES:
+	for home: Dictionary in homes.values():
 		var item: Variant=families.get(home.household)
 		if item is Dictionary: family_memory[home.household]={"conversations":clampi(int(item.get("conversations",0)),0,99999),"last":clock_seconds}
 	if value.get("dialogue") is Dictionary: dialogue.restore(value.dialogue)
@@ -613,7 +618,7 @@ func capture_state() -> Dictionary:
 	return {"version":1,"people":people}
 
 func receive_state(value: Dictionary) -> void:
-	if not _replica or int(value.get("version",0))!=1 or not value.get("people") is Array or value.people.size()>PROFILES.size(): return
+	if not _replica or int(value.get("version",0))!=1 or not value.get("people") is Array or value.people.size()>profiles.size(): return
 	var targets: Dictionary={}
 	var claims: Dictionary={}
 	for state in value.people:
@@ -624,8 +629,8 @@ func receive_state(value: Dictionary) -> void:
 			if person.actor_id==id: known=person;break
 		if known==null or targets.has(id): return
 		if not state.get("position") is Vector3 or not state.position.is_finite() or not state.get("velocity") is Vector3 or not state.velocity.is_finite(): return
-		if not region.grow(5).has_point(Vector2i(roundi(state.position.x),roundi(state.position.z))) or state.position.y<0.0 or state.position.y>35.0 or state.velocity.length()>12.0: return
-		if not is_finite(float(state.get("yaw",0.0))) or str(state.get("activity","")) not in ACTIVITIES or str(state.get("state","")) not in MOTION_STATES: return
+		if not region.grow(5).has_point(Vector2i(roundi(state.position.x),roundi(state.position.z))) or state.position.y<minimum_altitude or state.position.y>maximum_altitude or state.velocity.length()>12.0: return
+		if not is_finite(float(state.get("yaw",0.0))) or str(state.get("activity","")) not in accepted_activities or str(state.get("state","")) not in MOTION_STATES: return
 		if str(state.get("goal","")).length()>80: return
 		var reservation:=str(state.get("reservation",""))
 		if not reservation.is_empty():
@@ -658,6 +663,7 @@ func _update_replicas(delta: float) -> void:
 		person.refresh_replica(delta)
 
 func map_points() -> Array[Dictionary]:
+	if is_instance_valid(lodges) and lodges.has_method("map_points"): return lodges.map_points()
 	return Layout.points()
 
 func diagnostics() -> Dictionary:

@@ -15,7 +15,7 @@ jobs:
     # Forks and other pull requests retain the normal pull_request gate.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'feature/orom-sarband'
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 65
     env:
       GODOT_VERSION: '4.6.3'
       GODOT_RELEASE: '4.6.3-stable'
@@ -44,9 +44,9 @@ jobs:
           base="https://github.com/godotengine/godot-builds/releases/download/$GODOT_RELEASE"
           engine="Godot_v$GODOT_RELEASE"_linux.x86_64.zip
           templates="Godot_v$GODOT_RELEASE"_export_templates.tpz
-          curl --fail --location --retry 3 -o "$engine" "$base/$engine"
-          curl --fail --location --retry 3 -o "$templates" "$base/$templates"
-          curl --fail --location --retry 3 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$engine" "$base/$engine"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o "$templates" "$base/$templates"
+          curl --fail --location --retry 3 --retry-all-errors --retry-max-time 180 --connect-timeout 20 -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
           grep -F -e "$engine" -e "$templates" SHA512-SUMS.txt > selected-checksums.txt
           test "$(wc -l < selected-checksums.txt)" -eq 2
           sha512sum -c selected-checksums.txt
@@ -102,6 +102,8 @@ jobs:
           python -m unittest discover -s tests -v
           python tools/phone_assets.py --check
           python tools/settlement_assets.py --check
+          python tools/rural_assets.py --check
+          python tools/rural_vehicle_assets.py --check
       - name: Preserve validated assets before platform tests
         if: steps.assets.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -132,6 +134,13 @@ jobs:
           python tools/configure_imports.py
           godot --headless --path . --editor --import 2>&1 | tee build/reimport.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|Failed to load|ERROR:' build/import.log build/reimport.log; then exit 1; fi
+      - name: Bake deterministic settlement meshes before travel
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tools/bake_settlements.gd 2>&1 | tee build/settlement-bake.log
+          grep -F OROM_SETTLEMENT_BAKE_OK build/settlement-bake.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/settlement-bake.log; then exit 1; fi
       - name: Required Godot gameplay and imported-character gates
         shell: bash
         run: |
@@ -156,6 +165,7 @@ jobs:
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
           run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
+          run_gate res://qa/companion_test.gd OROM_COMPANION_OK build/companion.log
           run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
           run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
           run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
@@ -163,6 +173,27 @@ jobs:
           run_gate res://qa/village_vehicle_test.gd OROM_VILLAGE_VEHICLE_OK build/village-vehicle.log
           run_gate res://qa/village_life_test.gd OROM_VILLAGE_LIFE_OK build/village-life.log 150
           run_gate res://qa/village_world_test.gd OROM_VILLAGE_WORLD_OK build/village-world.log
+          run_gate res://qa/rural_layout_test.gd OROM_RURAL_LAYOUT_OK build/rural-layout.log
+          run_gate res://qa/world_stream_test.gd OROM_WORLD_STREAM_OK build/world-stream.log 120
+          run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
+          run_gate res://qa/rural_life_test.gd OROM_RURAL_LIFE_OK build/rural-life.log 180
+          timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_pickup_test.gd 2>&1 | tee build/rural-pickup.log
+          grep -F OROM_RURAL_PICKUP_OK build/rural-pickup.log
+          run_gate res://qa/rural_pickup_audio_test.gd OROM_RURAL_PICKUP_AUDIO_OK build/rural-pickup-audio.log
+          timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_driver_test.gd 2>&1 | tee build/rural-driver.log
+          grep -F OROM_RURAL_DRIVER_OK build/rural-driver.log
+          timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_driver_route_test.gd 2>&1 | tee build/rural-driver-route.log
+          grep -F OROM_RURAL_DRIVER_ROUTE_OK build/rural-driver-route.log
+          timeout 150 godot --headless --fixed-fps 60 --path . --script res://qa/rural_driver_loop_test.gd 2>&1 | tee build/rural-driver-loop.log
+          grep -F OROM_RURAL_DRIVER_LOOP_OK build/rural-driver-loop.log
+          timeout 240 godot --headless --fixed-fps 60 --path . --script res://qa/rural_delivery_test.gd 2>&1 | tee build/rural-delivery.log
+          grep -F OROM_RURAL_DELIVERY_OK build/rural-delivery.log
+          run_gate res://qa/rural_carry_test.gd OROM_RURAL_CARRY_OK build/rural-carry.log
+          timeout 240 godot --headless --fixed-fps 60 --path . --script res://qa/rural_travel_test.gd 2>&1 | tee build/rural-travel.log
+          grep -F OROM_RURAL_TRAVEL_OK build/rural-travel.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|ERROR:' build/rural-pickup.log build/rural-driver.log build/rural-driver-route.log build/rural-driver-loop.log build/rural-delivery.log build/rural-travel.log; then exit 1; fi
+          timeout 300 python tools/test_world_save.py --godot godot 2>&1 | tee build/world-save-cold.log
+          grep -F OROM_WORLD_COLD_SAVE_OK build/world-save-cold.log
           run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
           run_gate res://qa/lan_fleet_test.gd OROM_LAN_FLEET_OK build/lan-fleet.log
           run_gate res://qa/lan_microphone_lifecycle_test.gd OROM_LAN_MICROPHONE_LIFECYCLE_OK build/lan-microphone-lifecycle.log
@@ -173,6 +204,8 @@ jobs:
           grep -F OROM_PRODUCT_LAN_OK build/product-lan.log
           timeout 160 python tools/test_fleet_lan.py --godot godot 2>&1 | tee build/fleet-lan.log
           grep -F OROM_FLEET_LAN_OK build/fleet-lan.log
+          timeout 280 python tools/test_rural_lan.py --godot godot 2>&1 | tee build/rural-lan.log
+          grep -F OROM_RURAL_LAN_OK build/rural-lan.log
           timeout 120 python tools/test_shared_objects.py --godot godot 2>&1 | tee build/shared-objects.log
           grep -F OROM_SHARED_OBJECTS_OK build/shared-objects.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
@@ -218,6 +251,18 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-life-render.log; then exit 1; fi
           for view in family-sofa sofa-contact bed-rest; do
             python tools/check_capture.py "build/village-$view.png"
+          done
+          render --script res://qa/rural_capture.gd 2>&1 | tee build/rural-render.log
+          grep -F OROM_RURAL_RENDER_OK build/rural-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-render.log; then exit 1; fi
+          for view in bogiston bakery rural-home orchard bridge chashmasor spring rural-night phone-map; do
+            python tools/check_capture.py "build/rural-$view.png"
+          done
+          render --script res://qa/rural_life_capture.gd 2>&1 | tee build/rural-life-render.log
+          grep -F OROM_RURAL_LIFE_RENDER_OK build/rural-life-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-life-render.log; then exit 1; fi
+          for view in staffed-bakery carried-flour carry-contact; do
+            python tools/check_capture.py "build/rural-life-$view.png"
           done
       - name: Embed exact build source identity
         shell: bash
@@ -305,6 +350,12 @@ jobs:
             assets/vehicles/audio/manifest.json
             assets/vehicles/LICENSE.txt
             assets/settlement/manifest.json
+            assets/rural/manifest.json
+            assets/rural/LICENSE.txt
+            assets/rural/baked/manifest.json
+            assets/rural_vehicle/manifest.json
+            assets/rural_vehicle/LICENSE.txt
+            assets/rural_vehicle/audio/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -322,6 +373,7 @@ jobs:
             build/lan
             build/product-lan
             build/fleet-lan
+            build/rural-lan
             build/shared-objects
             build/vehicle-audio-*.wav
           if-no-files-found: warn
@@ -421,7 +473,7 @@ jobs:
           export VK_ICD_FILENAMES="$icd"
           export LIBGL_ALWAYS_SOFTWARE=1
           orom_source_commit=$(git rev-parse HEAD)
-          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 20 --write-movie "$PWD/build/gameplay.avi" --script res://qa/product_capture.gd 2>&1 | tee build/product-movie.log
+          timeout 900 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 20 --write-movie "$PWD/build/gameplay.avi" --script res://qa/product_capture.gd 2>&1 | tee build/product-movie.log
           grep -F OROM_PRODUCT_CAPTURE_OK build/product-movie.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-movie.log; then exit 1; fi
           python tools/encode_product_video.py --source-commit "$orom_source_commit" 2>&1 | tee build/product-video.log
@@ -431,7 +483,7 @@ jobs:
           done
           # A fresh process, without MovieMaker or fixed FPS, measures actual
           # software-render wall intervals. It is not Galaxy A35 performance.
-          timeout 300 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/profile_route.gd -- "$orom_source_commit" 2>&1 | tee build/profile.log
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/profile_route.gd -- "$orom_source_commit" 2>&1 | tee build/profile.log
           grep -F OROM_PROFILE_OK build/profile.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/profile.log; then exit 1; fi
           python - <<'PY'

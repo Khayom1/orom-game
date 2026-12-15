@@ -9,6 +9,14 @@ from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/rural/LICENSE.txt": (
+        "OROM original rural world art", "CC0 1.0 Universal",
+        "https://creativecommons.org/publicdomain/zero/1.0/", "not relicensed",
+        "fictional Tajik-inspired district",
+    ),
+    "assets/rural_vehicle/LICENSE.txt": (
+        "CC0", "https://creativecommons.org/publicdomain/zero/1.0/",
+    ),
     "assets/settlement/manifest.json": (
         '"license": "CC0-1.0"', "https://creativecommons.org/publicdomain/zero/1.0/",
         "Generator code retains the repository code license", "game/settlement.gd",

@@ -35,7 +35,7 @@ func _run() -> void:
 	game.climate.elapsed_seconds=0;game._update_climate(0)
 	await frames(75)
 	check("main world contains original six guests and six household residents",game.life.humans.size()==6 and game.village.humans.size()==6)
-	check("all three independently identified cars reach the product fleet",game.products.fleet.size()==3 and game.products.fleet[0].get_meta("vehicle_id")=="beach" and game.products.fleet[1].get_meta("vehicle_id")=="family_01_car" and game.products.fleet[2].get_meta("vehicle_id")=="family_03_car")
+	check("original three cars and a distinct rural pickup reach the product fleet",game.products.fleet.size()==4 and game.products.fleet[0].get_meta("vehicle_id")=="beach" and game.products.fleet[1].get_meta("vehicle_id")=="family_01_car" and game.products.fleet[2].get_meta("vehicle_id")=="family_03_car" and game.products.fleet[3].get_meta("vehicle_id")=="bogiston_pickup" and game.products.fleet[3].has_method("cargo_manifest"))
 	var ray_errors: Array=[]
 	var support:=true
 	var space:=game.get_world_3d().direct_space_state
@@ -87,6 +87,14 @@ func _run() -> void:
 	game.soundscape._process(4.0)
 	var village_volume:float=game.soundscape.nature.volume_db
 	check("actual surf mixer recedes with inland village distance",village_volume<beach_volume-14.0,{"beach_db":beach_volume,"village_db":village_volume})
+	# This fixture starts four real ambient streams in its final check. A pair
+	# of fast scene frames can precede AudioServer's retirement tick. Explicit
+	# shutdown must release them; the weakref gate fails if that does not occur.
+	var retiring: int=game.soundscape.shutdown()
+	var drain_start:=Time.get_ticks_msec()
+	while not game.soundscape.playbacks_retired() and Time.get_ticks_msec()-drain_start<1000:
+		await process_frame
+	check("all actual ambient playbacks retire after explicit scene shutdown",retiring>=4 and game.soundscape.playbacks_retired(),{"playbacks":retiring,"drain_ms":Time.get_ticks_msec()-drain_start})
 	var report:={"passed":not failed,"engine":Engine.get_version_info().string,"scope":"Actual headless main-scene physics/input/climate/map integration, no rendering or hardware-performance claim","checks":checks}
 	FileAccess.open("res://build/village-world.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	game.queue_free();await process_frame;await process_frame

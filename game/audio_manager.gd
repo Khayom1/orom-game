@@ -16,6 +16,8 @@ var indoor := false
 var speech_capture: AudioEffectCapture
 var speech_energy := 0.0
 var weather := {"daylight":1.0, "wind":0.22, "rain":0.0, "fog":0.0}
+var _shut_down := false
+var _retiring_playbacks: Array[WeakRef] = []
 
 func setup(body:Node3D,play_audio:bool=true) -> void:
 	listener=body
@@ -155,7 +157,7 @@ func _process(delta:float) -> void:
 		_mix(layer_players.room,-17.5 if indoor else -70.0,delta)
 
 func _notification(what:int) -> void:
-	if nature==null: return
+	if _shut_down or not is_instance_valid(nature): return
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		speaker.stream_paused=true
 		nature.stream_paused=true
@@ -171,8 +173,37 @@ func _notification(what:int) -> void:
 		for output in players: output.stream_paused=false
 		for layer in layer_players.values(): layer.stream_paused=false
 
-func _exit_tree() -> void:
+func shutdown() -> int:
+	if _shut_down: return 0
+	_shut_down=true
+	enabled=false
+	set_process(false)
+	# AudioServer retires stopped Vorbis playbacks on its mixing thread. Drop
+	# every player/cache reference now; keep only weak observations so callers
+	# closing a whole engine can verify retirement rather than guess a delay.
+	var outputs: Array=[nature,wind,music,speaker]
+	outputs.append_array(players)
+	outputs.append_array(layer_players.values())
+	for output in outputs:
+		if not is_instance_valid(output): continue
+		if output.has_stream_playback():
+			_retiring_playbacks.append(weakref(output.get_stream_playback()))
+		output.stream_paused=false
+		output.stop()
+		output.stream=null
+	streams.clear()
+	listener=null
 	var bus := AudioServer.get_bus_index("Voices")
 	if bus>=0 and speech_capture != null:
 		for i in range(AudioServer.get_bus_effect_count(bus)-1,-1,-1):
 			if AudioServer.get_bus_effect(bus,i)==speech_capture: AudioServer.remove_bus_effect(bus,i)
+	speech_capture=null
+	return _retiring_playbacks.size()
+
+func playbacks_retired() -> bool:
+	for index in range(_retiring_playbacks.size()-1,-1,-1):
+		if _retiring_playbacks[index].get_ref()==null: _retiring_playbacks.remove_at(index)
+	return _retiring_playbacks.is_empty()
+
+func _exit_tree() -> void:
+	shutdown()

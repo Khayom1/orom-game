@@ -29,6 +29,8 @@ func sample(title: String) -> void:
 	var elapsed:=float(Time.get_ticks_usec()-started)/1000000.0
 	intervals.sort();calls.sort();tris.sort()
 	var row:={"scenario":title,"sample_frames":60,"elapsed_seconds":elapsed,"mean_fps":60.0/elapsed,"frame_p50_ms":intervals[30],"frame_p95_ms":intervals[57],"median_draw_calls":calls[30],"median_primitives":tris[30],"engine_static_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"reported_video_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"render_scale":root.scaling_3d_scale}
+	if game.get("world_stream")!=null:row["world_stream"]=game.world_stream.diagnostics()
+	if game.get("rural_life")!=null:row["rural_population"]=game.rural_life.diagnostics()
 	results.append(row);print("OROM_PROFILE_SAMPLE ",JSON.stringify(row))
 	root.get_texture().get_image().save_png("res://build/profile-"+title+".png")
 
@@ -61,6 +63,25 @@ func _run() -> void:
 		game.player.pitch=asin(direction.normalized().y)
 		game.player.reset_motion()
 		await sample("village-home")
+	if game.get("rural_world")!=null:
+		for place in [{"name":"bogiston","at":Vector3(-250,34.05,760),"site":"bogiston"},{"name":"chashmasor","at":Vector3(280,92.05,1490),"site":"chashmasor"},{"name":"orchard","at":Vector3(-390,29.0,705),"site":""}]:
+			# Explicitly staged profiling locations. Hold gravity until real streamed
+			# support exists; elapsed loading is reported separately from frames.
+			game.player.set_physics_process(false)
+			game.player.global_position=place.at;game.player.reset_motion()
+			game.player.yaw=PI;game.player.pitch=-.07;game.player.first_person=true
+			game._update_rural_observers()
+			var start:=Time.get_ticks_msec()
+			var ready:=false
+			while Time.get_ticks_msec()-start<30000:
+				ready=game.world_stream.is_area_ready(place.at,8) and (str(place.site).is_empty() or game.rural_world.sites.has(place.site))
+				if ready:break
+				await draw_frames(1)
+			if not ready:push_error("Profile location lacks actual streamed support: "+str(place.name));quit(2);return
+			game.player.global_position.y=game._walk_height(place.at.x,place.at.z)+.05
+			game.player.set_physics_process(true)
+			await sample(str(place.name))
+			results[-1]["staged_load_and_sample_wall_ms"]=Time.get_ticks_msec()-start
 	var result:={"label":label,"engine":Engine.get_version_info().string,"platform":OS.get_name(),"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"resolution":[1280,720],"quality":"balanced, adaptive disabled, 30FPS cap","samples":results,"physical_A35":false,"limitations":"Software renderer, shared host CPU, short sequential render samples. These are neither controlled hardware benchmarks nor Android battery/thermal measurements."}
 	var file:=FileAccess.open("res://build/profile.json",FileAccess.WRITE);file.store_string(JSON.stringify(result,"\t"));file.close()
 	print("OROM_PROFILE_OK ",label)

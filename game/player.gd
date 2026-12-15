@@ -1,4 +1,5 @@
 extends CharacterBody3D
+const Rural=preload("res://game/rural_layout.gd")
 ## Feet-origin body. All movement goes through Godot's physics solver.
 signal stepped(at: Vector3, surface: StringName, intensity: float)
 signal posture_changed(sitting: bool)
@@ -31,6 +32,7 @@ var exertion := 0.0
 var jump_count := 0
 var idle_time := 0.0
 var terrain_height: Callable
+var terrain_ready: Callable
 var last_safe_position := Vector3(0, 1, 7)
 var collision_shape: CollisionShape3D
 var _standing_height := 1.74
@@ -64,7 +66,7 @@ func _ready() -> void:
 	spring_arm.add_excluded_object(get_rid())
 	camera = Camera3D.new()
 	camera.near = 0.075
-	camera.far = 240.0
+	camera.far = 640.0
 	camera.fov = 65.0
 	spring_arm.add_child(camera)
 	camera.current = true
@@ -135,13 +137,17 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= GRAVITY * delta
 	else:
 		velocity.y = minf(velocity.y, 0.0)
+	if terrain_ready.is_valid():
+		var next:=global_position+Vector3(velocity.x,0,velocity.z)*maxf(delta,.20)
+		if not bool(terrain_ready.call(next)):
+			velocity.x=0;velocity.z=0
 	var previous := global_position
 	move_and_slide()
 	var travelled := Vector2(global_position.x - previous.x, global_position.z - previous.z).length()
 	locomotion_speed = travelled / maxf(delta, 0.001)
 	if is_on_floor() and not in_water:
 		last_safe_position = global_position
-	if global_position.y < -15.0 or global_position.length() > 320.0:
+	if global_position.y < -15.0 or not Rural.contains_position(global_position,2.0):
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
 	distance_since_step += travelled if is_on_floor() or swimming else 0.0

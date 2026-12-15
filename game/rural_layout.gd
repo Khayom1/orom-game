@@ -1,0 +1,209 @@
+extends RefCounted
+## Shared metre coordinates for terrain, streaming, paths, phone and authority.
+## Three settlements occupy one continuous 1.536 x 2.048 km playable district.
+## The lakeshore source remains authoritative inside the original graded site.
+const Shore = preload("res://game/shore.gd")
+const BOUNDS := Rect2(-768.0,-24.0,1536.0,2048.0)
+const LEGACY_BOUNDS := Rect2(-120.0,-24.0,240.0,240.0)
+const ROAD_HALF_WIDTH := 3.3
+const BRIDGE_CENTER := Vector3(-147.7,41.9826086956522,999.791304347826)
+const BRIDGE_AXIS := Vector2(0.6919053632356148,0.7219882051154242)
+const VILLAGES := [
+	{"id":"bogiston","name":"Боғистон","center":Vector2(-250,800),"level":34.0,"region":Rect2i(-306,744,113,122),
+	 "homes":[
+		{"id":"bog_home_01","name":"Хонаи Рустам ва Мавлуда","center":Vector2(-279,776),"household":"bog_family_01"},
+		{"id":"bog_home_02","name":"Хонаи Саид ва Зебо","center":Vector2(-221,776),"household":"bog_family_02"},
+		{"id":"bog_home_03","name":"Хонаи Азиз ва Мадина","center":Vector2(-279,824),"household":"bog_family_03"}],
+	 "community":Vector2(-221,824),"service":"bakery","service_name":"Нонвойхона ва дӯкони Боғистон"},
+	{"id":"chashmasor","name":"Чашмасор","center":Vector2(280,1530),"level":92.0,"region":Rect2i(224,1474,113,122),
+	 "homes":[
+		{"id":"cha_home_01","name":"Хонаи Сомон ва Нигина","center":Vector2(251,1506),"household":"cha_family_01"},
+		{"id":"cha_home_02","name":"Хонаи Юсуф ва Ситора","center":Vector2(309,1506),"household":"cha_family_02"},
+		{"id":"cha_home_03","name":"Хонаи Ҷамшед ва Фирӯза","center":Vector2(251,1554),"household":"cha_family_03"}],
+	 "community":Vector2(309,1554),"service":"workshop","service_name":"Устохона ва чойхонаи Чашмасор"}
+]
+# x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
+const ROADS := [
+	{"id":"valley","name":"Роҳи водӣ","width":3.3,"points":[
+		Vector3(0,6.5,194),Vector3(0,7.2,216),Vector3(0,8.2,260),Vector3(-45,11,345),
+		Vector3(-125,18,465),Vector3(-210,26,600),Vector3(-250,33,720),Vector3(-250,34,752),
+		Vector3(-250,34,848),Vector3(-205,37,940),Vector3(-90,47,1060),Vector3(55,61,1175),
+		Vector3(190,75,1300),Vector3(280,88,1430),Vector3(280,92,1482),Vector3(280,92,1578)]},
+	{"id":"orchard","name":"Роҳи боғ","width":2.6,"points":[
+		Vector3(-210,26,600),Vector3(-330,27,625),Vector3(-410,29,700),Vector3(-380,31,795),Vector3(-294,34,800)]},
+	{"id":"spring","name":"Роҳи чашма","width":2.4,"points":[
+		Vector3(280,92,1578),Vector3(355,97,1640),Vector3(450,105,1690),Vector3(505,109,1770)]},
+	{"id":"meadow","name":"Роҳи чарогоҳ","width":2.5,"points":[
+		Vector3(190,75,1300),Vector3(320,76,1325),Vector3(405,81,1400),Vector3(370,88,1495),Vector3(324,92,1530)]}
+]
+const STREAM := [Vector3(510,108.6,1790),Vector3(485,101.6,1680),Vector3(425,90,1530),
+	Vector3(415,79,1415),Vector3(385,74.6,1325),Vector3(260,65,1205),Vector3(135,50,1095),
+	Vector3(-150,38,1000),Vector3(-95,27,900),Vector3(-140,23,735),Vector3(-155,18,600),
+	Vector3(-110,13,460),Vector3(-45,6.5,320),Vector3(65,1.0,230)]
+const LANDMARKS := [
+	{"id":"orchard","name":"Боғи зардолу","position":Vector3(-405,29,720),"kind":"orchard"},
+	{"id":"farm","name":"Хоҷагии Боғистон","position":Vector3(-350,29,690),"kind":"farm"},
+	{"id":"meadow","name":"Чарогоҳи боло","position":Vector3(380,79,1380),"kind":"pasture"},
+	{"id":"spring","name":"Чашмаи Сафо","position":Vector3(505,109,1770),"kind":"spring"},
+	{"id":"bridge","name":"Пули сангини водӣ","position":BRIDGE_CENTER,"kind":"bridge"},
+	{"id":"rest_valley","name":"Сояи бед","position":Vector3(-36,11,360),"kind":"rest"}
+]
+
+static func contains_position(at: Vector3, margin := 0.0) -> bool:
+	return at.is_finite() and BOUNDS.grow(margin).has_point(Vector2(at.x,at.z)) and at.y>-20.0 and at.y<500.0
+
+static func _segment(p: Vector2, a: Vector3, b: Vector3) -> Vector2:
+	var start := Vector2(a.x,a.z)
+	var span := Vector2(b.x-a.x,b.z-a.z)
+	var t := clampf((p-start).dot(span)/maxf(span.length_squared(),0.001),0.0,1.0)
+	return Vector2(p.distance_to(start+span*t),t)
+
+static func road_sample(x: float, z: float) -> Vector3:
+	var p := Vector2(x,z)
+	var sample := Vector3(100000.0,0.0,ROAD_HALF_WIDTH)
+	for road in ROADS:
+		var pts: Array = road.points
+		for i in range(pts.size()-1):
+			var hit := _segment(p,pts[i],pts[i+1])
+			if hit.x<sample.x:
+				sample=Vector3(hit.x,lerpf(pts[i].y,pts[i+1].y,hit.y),float(road.width))
+	for site in VILLAGES:
+		var c: Vector2=site.center
+		var loop:=absf(Vector2(x-c.x,maxf(absf(z-c.y)-26.0,0.0)).length()-12.0)
+		if loop<sample.x: sample=Vector3(loop,float(site.level),3.0)
+	return sample
+
+static func road_distance(x: float, z: float) -> float:
+	return road_sample(x,z).x
+
+static func stream_sample(x: float, z: float) -> Vector2:
+	var p:=Vector2(x,z)
+	var sample:=Vector2(100000.0,0.0)
+	for i in range(STREAM.size()-1):
+		var hit:=_segment(p,STREAM[i],STREAM[i+1])
+		if hit.x<sample.x: sample=Vector2(hit.x,lerpf(STREAM[i].y,STREAM[i+1].y,hit.y))
+	return sample
+
+static func _landform(x: float,z: float) -> float:
+	var rise:=maxf(z-180.0,0.0)*0.050
+	var valley:=sin(z*.0037)*95.0-70.0
+	var ridge:=pow(clampf(absf(x-valley)/680.0,0.0,1.4),2.0)*(38.0+z*.055)
+	var hills:=sin(x*.009+z*.005)*7.0+cos(x*.018-z*.011)*3.6+sin(x*.041+z*.019)*.75
+	var ground:=7.0+rise+ridge+hills
+	for site in VILLAGES:
+		var d: Vector2=Vector2(x,z)-site.center
+		var blend:=1.0-smoothstep(48.0,76.0,maxf(absf(d.x),absf(d.y)))
+		ground=lerpf(ground,float(site.level),blend)
+	var orchard:=1.0-smoothstep(49.0,82.0,Vector2(x+380,z-718).length())
+	ground=lerpf(ground,29.0+sin(z*.027)*.45,orchard)
+	var stream:=stream_sample(x,z)
+	var bank_width:=clampf(absf(ground-stream.y)*2.4+9.0,15.0,85.0)
+	ground=lerpf(ground,stream.y-.30,1.0-smoothstep(1.7,bank_width,stream.x))
+	var road:=road_sample(x,z)
+	var shoulder_width:=clampf(absf(ground-road.y)*2.8+11.0,15.0,95.0)
+	ground=lerpf(ground,road.y,1.0-smoothstep(road.z,road.z+shoulder_width,road.x))
+	# Keep an open stream bed below a separate physical bridge deck.
+	var local:=bridge_coordinates(x,z)
+	var cut:=(1.0-smoothstep(13.0,19.0,absf(local.y)))*(1.0-smoothstep(4.3,8.0,absf(local.x)))
+	ground=lerpf(ground,minf(ground,stream.y-.35),cut)
+	return ground
+
+static func height(x: float,z: float) -> float:
+	if x>=LEGACY_BOUNDS.position.x and x<=LEGACY_BOUNDS.end.x and z>=LEGACY_BOUNDS.position.y and z<=LEGACY_BOUNDS.end.y:
+		return Shore.height(x,z)
+	var value:=_landform(x,z)
+	# Exact source height at the old rectangle edge and a C1 transition outside.
+	var edge:=Vector2(clampf(x,-120,120),clampf(z,-24,216))
+	var distance:=Vector2(x,z).distance_to(edge)
+	if distance<48.0:
+		value=lerpf(Shore.height(edge.x,edge.y),value,smoothstep(0.0,48.0,distance))
+	# The north exit is continuous with the newly graded final22m of the old site.
+	if z>216 and z<280 and absf(x)<12:
+		var road:=road_sample(x,z)
+		var target:=lerpf(Shore.height(x,216),road.y,smoothstep(0.0,12.0,z-216.0))
+		value=lerpf(value,target,1.0-smoothstep(road.z,road.z+7.0,road.x))
+	return value
+
+static func bridge_coordinates(x:float,z:float) -> Vector2:
+	var d:=Vector2(x-BRIDGE_CENTER.x,z-BRIDGE_CENTER.z)
+	return Vector2(d.dot(Vector2(BRIDGE_AXIS.y,-BRIDGE_AXIS.x)),d.dot(BRIDGE_AXIS))
+
+static func bridge_deck(x:float,z:float) -> float:
+	var local:=bridge_coordinates(x,z)
+	return BRIDGE_CENTER.y+local.y*10.0/Vector2(115,120).length() if absf(local.x)<3.8 and absf(local.y)<19 else -INF
+
+static func walk_height(x:float,z:float) -> float:
+	return maxf(height(x,z),bridge_deck(x,z))
+
+static func normal(x: float,z: float,r := 0.3) -> Vector3:
+	return Vector3(height(x-r,z)-height(x+r,z),2.0*r,height(x,z-r)-height(x,z+r)).normalized()
+
+static func biome(x: float,z: float) -> StringName:
+	if LEGACY_BOUNDS.has_point(Vector2(x,z)): return &"shore"
+	if Vector2(x+380,z-718).length()<100.0: return &"orchard"
+	if stream_sample(x,z).x<22.0: return &"riparian"
+	if x>250 and z>1250 and z<1510: return &"pasture"
+	if absf(x)>530 or z>1800: return &"mountain"
+	return &"meadow"
+
+static func surface(at: Vector3) -> StringName:
+	if LEGACY_BOUNDS.has_point(Vector2(at.x,at.z)): return Shore.surface(at)
+	var road:=road_sample(at.x,at.z)
+	if road.x<road.z: return &"gravel"
+	if stream_sample(at.x,at.z).x<1.8: return &"water"
+	return &"ground"
+
+static func points() -> Array[Dictionary]:
+	var result: Array[Dictionary]=[]
+	for site in VILLAGES:
+		result.append({"id":site.id,"name":site.name,"position":Vector3(site.center.x,site.level,site.center.y)})
+		result.append({"id":str(site.id)+"_service","name":site.service_name,"position":Vector3(site.community.x,site.level,site.community.y)})
+		for home in site.homes: result.append({"id":home.id,"name":home.name,"position":Vector3(home.center.x,site.level,home.center.y)})
+	for place in LANDMARKS: result.append(place.duplicate(true))
+	return result
+
+static func road_path(from: Vector3,to: Vector3) -> Array[Vector3]:
+	# Dijkstra over the actual published road graph, with nearest-segment insertion.
+	var vertices: Array[Vector3]=[]
+	var edges: Dictionary={}
+	for road in ROADS:
+		var previous:=-1
+		for point: Vector3 in road.points:
+			var index:=vertices.find(point)
+			if index<0: index=vertices.size();vertices.append(point);edges[index]=[]
+			if previous>=0:
+				edges[previous].append(index);edges[index].append(previous)
+			previous=index
+	var anchors: Array[int]=[]
+	for endpoint in [from,to]:
+		var nearest:=INF
+		var segment:=Vector2i(-1,-1)
+		var point:=Vector3.ZERO
+		for a: int in edges.keys():
+			for b: int in edges[a]:
+				var hit:=_segment(Vector2(endpoint.x,endpoint.z),vertices[a],vertices[b])
+				if hit.x<nearest:
+					nearest=hit.x;segment=Vector2i(a,b);point=vertices[a].lerp(vertices[b],hit.y)
+		var idx:=vertices.size()
+		vertices.append(point);edges[idx]=[segment.x,segment.y]
+		edges[segment.x].erase(segment.y);edges[segment.y].erase(segment.x)
+		edges[segment.x].append(idx);edges[segment.y].append(idx);anchors.append(idx)
+	var costs: Dictionary={anchors[0]:0.0}
+	var previous: Dictionary={}
+	var queue: Array[int]=[anchors[0]]
+	while not queue.is_empty():
+		queue.sort_custom(func(a,b):return costs[a]<costs[b])
+		var at: int=queue.pop_front()
+		if at==anchors[1]: break
+		for next: int in edges[at]:
+			var cost: float=costs[at]+vertices[at].distance_to(vertices[next])
+			if not costs.has(next) or cost<costs[next]:
+				costs[next]=cost;previous[next]=at
+				if next not in queue: queue.append(next)
+	var path: Array[Vector3]=[to]
+	var cursor:=anchors[1]
+	while cursor!=anchors[0] and previous.has(cursor):
+		path.push_front(vertices[cursor]);cursor=previous[cursor]
+	path.push_front(vertices[anchors[0]])
+	path.push_front(from)
+	return path

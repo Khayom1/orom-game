@@ -2,6 +2,7 @@ extends Node
 ## Binds the vehicle, physical handset and LAN world to the existing lakeshore.
 ## All normal input still passes through the original movement/interaction system.
 const Vehicle = preload("res://game/vehicle.gd")
+const RuralPickup = preload("res://game/rural_pickup.gd")
 const Lan = preload("res://game/lan_session.gd")
 const Visual = preload("res://game/character_visual.gd")
 const ResidentActivity = preload("res://game/resident_activity.gd")
@@ -55,6 +56,13 @@ func setup(owner_game: Node3D) -> void:
 	if settlement!=null:
 		for car in settlement.vehicles:
 			if car is RigidBody3D and fleet.size()<Lan.MAX_VEHICLES: fleet.append(car)
+	if game.get("rural_world")!=null:
+		var work_car:=RuralPickup.new()
+		work_car.configure_owned({"id":"bogiston_pickup","owner":"bog_aziz","home":"bog_home_03","at":Vector2(-235,840),"yaw":0.0,"color":Color(.60,.34,.13)},game._shore_height,game.climate)
+		work_car.position=Vector3(-235,game._shore_height(-235,840)+.68,840)
+		work_car.audio_enabled=not game.smoke_test and not game.inspection
+		work_car.rotation.y=0;work_car.freeze=true;work_car.set_meta("stream_frozen",true)
+		game.add_child(work_car);fleet.append(work_car)
 	for i in fleet.size():
 		var car: RigidBody3D=fleet[i]
 		car.set_meta("fleet_index",i)
@@ -63,13 +71,13 @@ func setup(owner_game: Node3D) -> void:
 			car.set_meta("map_name","Мошини соҳил")
 		else:
 			car.set_meta("vehicle_id",str(car.get("vehicle_id")))
-			car.set_meta("map_name","Мошини Наврӯз" if str(car.get("owner_id"))=="navruz" else "Мошини Баҳром")
+			car.set_meta("map_name",{"navruz":"Мошини Наврӯз","bahrom":"Мошини Баҳром","bog_aziz":"Пикапи Азиз"}.get(str(car.get("owner_id")),"Мошин"))
 		car.board_requested.connect(_board_requested.bind(car))
 		car.exit_requested.connect(_exit_requested)
 	car_camera = Camera3D.new()
 	car_camera.name = "VehicleCamera"
 	car_camera.near = 0.06
-	car_camera.far = 240.0
+	car_camera.far = 640.0
 	car_camera.fov = 69.0
 	game.add_child(car_camera)
 	lan = Lan.new()
@@ -94,6 +102,8 @@ func setup(owner_game: Node3D) -> void:
 		game.add_child(phone)
 		phone.setup(game.player,game.climate,game.soundscape,game.life,game.lodges)
 		phone.set_lan(lan)
+		phone.rural_life=game.get("rural_life")
+		phone.products=self
 		phone.state_changed.connect(_phone_state)
 		phone.connect("notification_requested",func(text: String): game._show_subtitle(text,"",3.3))
 	game.controls.context_pressed.connect(game.interaction.capture_context_target)
@@ -102,6 +112,9 @@ func setup(owner_game: Node3D) -> void:
 	if game.get("village")!=null:
 		if game.village.voice_requested.is_connected(game.soundscape.voice): game.village.voice_requested.disconnect(game.soundscape.voice)
 		game.village.voice_requested.connect(_play_voice)
+	if game.get("rural_life")!=null:
+		if game.rural_life.voice_requested.is_connected(game.soundscape.voice):game.rural_life.voice_requested.disconnect(game.soundscape.voice)
+		game.rural_life.voice_requested.connect(_play_voice)
 	for resident in game.life.humans:
 		var activity:=ResidentActivity.new()
 		resident.add_child(activity)
@@ -153,6 +166,9 @@ func handle_action(action: StringName) -> bool:
 					_request_panel.rpc_id(1,"lodge",game.lodges.doors.find(target))
 				elif game.get("settlement")!=null and target in game.settlement.doors:
 					_request_panel.rpc_id(1,"village",game.settlement.doors.find(target))
+				elif game.get("rural_world")!=null:
+					var rural_address: Vector2i=game.rural_world.door_address(target)
+					if rural_address.x>=0:_request_panel.rpc_id(1,"rural",rural_address.y,rural_address.x)
 				return true
 		&"exit_vehicle":
 			if seat>=0 and not transition:
@@ -192,6 +208,7 @@ func _cycle_camera() -> void:
 	else: game.player.toggle_camera()
 
 func _process(_delta: float) -> void:
+	if _ready_complete and _client(): _reconcile_rural_driver()
 	if _phone_focus_pending:_try_phone_focus()
 
 func _try_phone_focus() -> void:
@@ -422,14 +439,14 @@ func _sync_world() -> void:
 	var village_doors: Array=[]
 	if game.get("settlement")!=null:
 		for door in game.settlement.doors: village_doors.append(door.is_open)
-	lan.publish_world_state({"clock":game.climate.elapsed_seconds,"vehicle":fleet[0].get_network_state(),"vehicles":cars,"loans":loans,"residents":residents,"doors":doors,"village_doors":village_doors,"village":game.village.capture_state() if game.get("village")!=null else {},"objects":objects.capture_state() if objects!=null else {}})
+	lan.publish_world_state({"clock":game.climate.elapsed_seconds,"vehicle":fleet[0].get_network_state(),"vehicles":cars,"loans":loans,"residents":residents,"doors":doors,"village_doors":village_doors,"village":game.village.capture_state() if game.get("village")!=null else {},"objects":objects.capture_state() if objects!=null else {},"rural_world":game.rural_world.capture_state() if game.get("rural_world")!=null else {},"rural_life":game.rural_life.capture_state() if game.get("rural_life")!=null else {}})
 
 func _configure_fleet_access() -> void:
 	var rows: Array=[]
 	for car in fleet:
 		var positions: Array[Vector3]=[]
 		for i in 4: positions.append(car.get_seat_position(i))
-		rows.append({"positions":positions,"speed":car.movement_speed(),"available":bool(car.get("guest_access")) if car.has_method("set_guest_access") else true})
+		rows.append({"positions":positions,"speed":car.movement_speed(),"available":bool(car.get("guest_access")) if car.has_method("set_guest_access") else true,"reserved":[not str(car.get_meta("npc_driver_reserved","")).is_empty(),false,false,false]})
 	lan.configure_fleet_access(rows)
 
 func _world_state(snapshot: Dictionary) -> void:
@@ -447,6 +464,8 @@ func _world_state(snapshot: Dictionary) -> void:
 			if loans[i] is bool and fleet[i].has_method("set_guest_access"): fleet[i].set_guest_access(loans[i])
 	if game.get("village")!=null and snapshot.get("village") is Dictionary: game.village.receive_state(snapshot.village)
 	if objects!=null and snapshot.get("objects") is Dictionary: objects.receive_state(snapshot.objects)
+	if game.get("rural_world")!=null and snapshot.get("rural_world") is Dictionary:game.rural_world.receive_state(snapshot.rural_world)
+	if game.get("rural_life")!=null and snapshot.get("rural_life") is Dictionary:game.rural_life.receive_state(snapshot.rural_life)
 	world_target=snapshot
 
 func _peer_state(id: int, state: Dictionary) -> void:
@@ -570,6 +589,8 @@ func _seats_changed(owners: Dictionary) -> void:
 		for index in car.occupants.keys():
 			var actor=car.occupants[index]
 			if actor==game.player: continue
+			# A host NPC is a separate authority, never an ENet peer ID.
+			if is_instance_valid(actor) and game.get("rural_life")!=null and game.rural_life.owns(actor): continue
 			var owner_id:=0
 			for id in remote_guests:
 				if remote_guests[id]==actor: owner_id=id
@@ -581,6 +602,17 @@ func _seats_changed(owners: Dictionary) -> void:
 		var car: RigidBody3D=fleet[int(index/4)]
 		if id!=lan.local_peer_id() and remote_guests.has(id) and car.seat_of(remote_guests[id])<0:
 			car.assign_network_occupant(remote_guests[id],int(index)%4)
+
+func _reconcile_rural_driver() -> void:
+	if game.get("rural_life")==null:return
+	for car in fleet:
+		if str(car.get_meta("vehicle_id",""))!="bogiston_pickup":continue
+		var actor:=_owner_by_id("bog_aziz")
+		var seated:bool=actor!=null and bool(actor.get_meta("npc_trip_active",false)) and str(actor.get_meta("npc_vehicle_id",""))=="bogiston_pickup" and int(actor.get_meta("npc_vehicle_seat",-1))==0
+		if seated and car.seat_of(actor)!=0:car.assign_network_occupant(actor,0)
+		elif not seated:
+			var old:Node3D=car.occupants.get(0)
+			if is_instance_valid(old) and str(old.get("actor_id"))=="bog_aziz":car.assign_network_occupant(null,0)
 
 func _remote_controls(id: int, accelerator: float, steer: float, brake: float) -> void:
 	var car_index: int=lan.driver_vehicle(id)
@@ -600,6 +632,7 @@ func _session_changed(state: String, message: String) -> void:
 		game.life.set_process(not replica)
 		if objects!=null: objects.role_changed(replica)
 		if game.get("village")!=null: game.village.role_changed(replica)
+		if game.get("rural_life")!=null: game.rural_life.role_changed(replica)
 	_update_loan_session(state)
 	if state in ["offline","failed","disconnected"]:
 		for id in remote_guests.keys(): _peer_left(id)
@@ -610,6 +643,8 @@ func _session_changed(state: String, message: String) -> void:
 	if state!=previous: game._show_subtitle(message,"",3.0)
 
 func _can_start_session() -> String:
+	if game.get("rural_life")!=null and game.rural_life.has_method("prepare_world_restore") and not game.rural_life.prepare_world_restore():
+		return "То таваққуф ва фаромадани соҳиби мошин каме мунтазир шавед."
 	if seat>=0 or transition:
 		return "Барои оғоз ё пайвастани LAN аввал аз мошин фароед."
 	if game.interaction.held!=null or game.interaction.busy:
@@ -627,6 +662,10 @@ func _request_panel(kind: String,index: int,car_index:=0) -> void:
 		panels=fleet[car_index].doors
 	elif kind=="lodge": panels=game.lodges.doors
 	elif kind=="village" and game.get("settlement")!=null: panels=game.settlement.doors
+	elif kind=="rural" and game.get("rural_world")!=null:
+		var panel: Node3D=game.rural_world.door_at(car_index,index)
+		if panel==null:return
+		panels=[panel];index=0
 	else: return
 	if index<0 or index>=panels.size(): return
 	var panel=panels[index]
@@ -650,8 +689,8 @@ func _request_equipment(kind: String) -> void:
 	elif kind=="horn": fleet[car_index].honk()
 
 func request_vehicle_loan(owner: Node3D) -> void:
-	if owner==null or not is_instance_valid(owner) or game.get("village")==null: return
-	if owner not in game.village.humans or not owner.has_method("lending_offer"): return
+	if owner==null or not is_instance_valid(owner): return
+	if not ((game.get("village")!=null and owner in game.village.humans) or (game.get("rural_life")!=null and game.rural_life.owns(owner))) or not owner.has_method("lending_offer"):return
 	if owner.lending_offer().is_empty(): return
 	var owner_id:=str(owner.get("actor_id"))
 	if _client(): _request_loan.rpc_id(1,owner_id)
@@ -663,6 +702,13 @@ func _owner_by_id(owner_id: String) -> Node3D:
 	if game.get("village")!=null:
 		for resident in game.village.humans:
 			if str(resident.get("actor_id"))==owner_id: return resident
+	if game.get("rural_life")!=null:
+		if game.rural_life.has_method("resident_by_id"):
+			var found:Node3D=game.rural_life.resident_by_id(owner_id)
+			if found!=null:return found
+		for simulation in game.rural_life.near_sites.values():
+			for resident in simulation.humans:
+				if str(resident.get("actor_id"))==owner_id:return resident
 	return null
 
 @rpc("any_peer","call_remote","reliable",2)
@@ -681,7 +727,7 @@ func _grant_loan(peer_id: int,owner_id: String) -> bool:
 	var owner: Node3D=_owner_by_id(owner_id)
 	var actor: Node3D=game.player if peer_id==1 else remote_guests.get(peer_id)
 	if owner==null or actor==null: return false
-	if not game.village.action_available(owner,actor): return false
+	if not game._actor_available(owner,actor): return false
 	if actor.global_position.distance_to(owner.global_position)>3.1: return false
 	var car_index:=-1
 	for i in range(1,fleet.size()):
@@ -744,6 +790,11 @@ func _play_voice(path: String, at: Vector3, pitch: float) -> void:
 			if d<distance:
 				distance=d
 				active_speaker=human.avatar
+	if game.get("rural_life")!=null:
+		for simulation in game.rural_life.near_sites.values():
+			for human in simulation.humans:
+				var d:float=(human.global_position+Vector3.UP*1.4).distance_to(at)
+				if d<distance:distance=d;active_speaker=human.avatar
 	game.soundscape.voice(path,at,pitch)
 
 func _notification(what: int) -> void:
@@ -764,3 +815,69 @@ func _rpc_allowed(id: int,kind: String,interval: int) -> bool:
 	if now-int(_rpc_times.get(key,-10000))<interval: return false
 	_rpc_times[key]=now
 	return true
+
+func request_rural_service(site_id:String,action:String) -> void:
+	if _client():_request_rural_service.rpc_id(1,site_id,action)
+
+@rpc("any_peer","call_remote","reliable",2)
+func _request_rural_service(site_id:String,action:String) -> void:
+	var sender:=multiplayer.get_remote_sender_id()
+	if not lan.is_host() or not lan.peers.has(sender) or not remote_guests.has(sender) or not _rpc_allowed(sender,"rural_service",750):return
+	if site_id not in ["bogiston","chashmasor",""] or action not in ["bread","tea","eat"] or game.get("rural_life")==null:return
+	var profile:=str(lan.peers[sender].get("profile",""))
+	if profile.is_empty():return
+	var result: Dictionary
+	if action=="eat": result=game.rural_life.eat_for_peer(profile,remote_guests[sender])
+	else:result=game.rural_life.service_for_peer(profile,site_id,remote_guests[sender],action)
+	_rural_service_result.rpc_id(sender,result)
+
+@rpc("authority","call_remote","reliable",2)
+func _rural_service_result(result:Dictionary) -> void:
+	if not _client() or str(result.get("text","")).length()>400:return
+	if result.get("inventory") is Dictionary and game.get("rural_life")!=null:game.rural_life.apply_service_inventory(result.inventory)
+	game._show_subtitle(str(result.get("text","")),"",4.5)
+	if phone!=null and phone.ui.current_app=="companion":phone.ui.open_app("companion")
+
+func eat_rural_food() -> Dictionary:
+	if game.get("rural_life")==null:return {"ok":false,"text":"Захира дастрас нест."}
+	if _client():request_rural_service("","eat");return {"ok":false,"text":"Дархост фиристода шуд."}
+	return game.rural_life.eat_food(game.player)
+
+func request_rural_talk(actor:Node3D,kind:StringName) -> void:
+	if _client() and actor!=null and kind in [&"talk",&"observe"]:
+		_request_rural_talk.rpc_id(1,str(actor.get("actor_id")),str(kind))
+
+@rpc("any_peer","call_remote","reliable",2)
+func _request_rural_talk(actor_id:String,kind:String) -> void:
+	var sender:=multiplayer.get_remote_sender_id()
+	if not lan.is_host() or not lan.peers.has(sender) or not remote_guests.has(sender) or not _rpc_allowed(sender,"rural_talk",1400):return
+	if actor_id.length()>32 or kind not in ["talk","observe"] or game.get("rural_life")==null:return
+	var actor:=_owner_by_id(actor_id)
+	if actor==null or not game.rural_life.owns(actor):return
+	var profile:=str(lan.peers[sender].get("profile",""))
+	if profile.is_empty():return
+	var result:Dictionary=game.rural_life.interact_for_peer(profile,actor,&"talk",remote_guests[sender])
+	if not result.get("ok",false):return
+	# Only authored output from the host. Never accept client-provided speech paths.
+	_rural_talk_result.rpc_id(sender,actor_id,str(result.get("text","")).left(500),str(result.get("speaker","")).left(80),clampf(float(result.get("duration",4)),1,12),str(result.get("voice_path","")),clampf(float(result.get("pitch",1)),.7,1.4))
+
+@rpc("authority","call_remote","reliable",2)
+func _rural_talk_result(actor_id:String,text:String,speaker:String,duration:float,voice_path:String,pitch:float) -> void:
+	if not _client() or actor_id.length()>32 or text.length()>500 or speaker.length()>80 or not is_finite(duration) or not is_finite(pitch):return
+	game._show_subtitle(text,speaker,clampf(duration,1,12))
+	var actor:=_owner_by_id(actor_id)
+	if actor!=null and voice_path.begins_with("res://assets/audio/voices/tg/") and ResourceLoader.exists(voice_path):_play_voice(voice_path,actor.global_position+Vector3.UP*1.4,clampf(pitch,.7,1.4))
+
+func prepare_world_restore() -> void:
+	# Restoration is a deliberate world replacement, including the local camera
+	# and capsule; do not leave a stale seat transition running in the old world.
+	for car in fleet:
+		var index:int=car.seat_of(game.player)
+		if index>=0:car.assign_network_occupant(null,index)
+		car.reset_controls()
+	seat=-1;transition=false;_exiting=false;_awaiting_exit=false;_phone_focus_pending=false
+	if phone!=null:phone.put_away()
+	game.player.collision_shape.set_deferred("disabled",false)
+	game.player.avatar.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)
+	game.player.avatar.position=Vector3.ZERO;game.player.sitting=false
+	game.player.camera.make_current();game.player.reset_motion();game.controls.reset_input()

@@ -5,6 +5,9 @@ const Shore = preload("res://game/shore.gd")
 const FoliageShader = preload("res://shaders/foliage.gdshader")
 const TerrainShader = preload("res://shaders/terrain.gdshader")
 const VISUAL := "res://assets/visual/"
+var tree_leaf_width:=1.0
+var tree_leaf_length:=1.0
+var tree_detail:=2
 var _height: Callable
 var _player: CharacterBody3D
 var _grass_material: ShaderMaterial
@@ -211,8 +214,14 @@ func _leaf(builder: SurfaceTool, at: Vector3, direction: Vector3, length: float,
 		at + forward * length * 0.29 + side * width * 0.88,
 		at + forward * length * 0.52 + normal * width * 0.20]
 	var uv: Array[Vector2] = [Vector2(0.5,0),Vector2(0,0.38),Vector2(0.1,0.92),Vector2(0.5,1),Vector2(1,0.80),Vector2(1,0.29),Vector2(0.5,0.52)]
-	for edge in 6:
-		for index in [edge, (edge + 1) % 6, 6]:
+	var edge_ids:Array=[0,1,2,3,4,5] if tree_detail==2 else [0,1,3,5]
+	if tree_detail==0:
+		for index in [0,1,3,0,3,5]:
+			var t:=uv[index].y
+			_vertex(builder,points[index],normal,uv[index],Color(.1+t*.9,hue,0,.70+t*.3))
+		return
+	for edge in edge_ids.size():
+		for index in [edge_ids[edge],edge_ids[(edge+1)%edge_ids.size()],6]:
 			var t := uv[index].y
 			_vertex(builder, points[index], normal, uv[index], Color(0.1 + t * 0.9, hue, 0, 0.70 + t * 0.3))
 
@@ -220,15 +229,22 @@ func _leafy_twig(wood: SurfaceTool, leaves: SurfaceTool, start: Vector3, directi
 	var forward := direction.normalized()
 	var points: Array[Vector3] = [start, start + forward * length * 0.36 + Vector3.UP * 0.1,
 		start + forward * length * 0.73, start + forward * length - Vector3.UP * length * 0.20]
-	_branch(wood, points, 0.018, 0.0025, 5, Color(0.87, 0.92, 0.79))
+	if tree_detail>0:_branch(wood, points, 0.018, 0.0025, 5 if tree_detail==2 else 3, Color(0.87, 0.92, 0.79))
 	var side := forward.cross(Vector3.UP).normalized()
 	for j in 8:
 		var t := 0.12 + j * 0.105
 		var anchor := start + forward * length * t - Vector3.UP * length * 0.2 * t * t
 		for sign_value: float in [-1.0, 1.0]:
 			var leaf_direction := (forward * 0.35 + side * sign_value + Vector3.UP * rng.randf_range(-0.65, 0.45)).normalized()
-			_leaf(leaves, anchor, leaf_direction, rng.randf_range(0.18, 0.31), rng.randf_range(0.045, 0.075), rng.randf_range(0.15, 0.95))
-	_leaf(leaves, points[-1], forward - Vector3.UP * 0.2, 0.24, 0.055, rng.randf())
+			# Consume the same random sequence at every LOD so branch positions,
+			# lean and silhouette stay aligned. Simplify actual leaf geometry only.
+			var leaf_length:=rng.randf_range(0.18,0.31)*tree_leaf_length
+			var leaf_width:=rng.randf_range(0.045,0.075)*tree_leaf_width
+			var hue:=rng.randf_range(0.15,0.95)
+			if tree_detail==2 or j%(2 if tree_detail==1 else 3)==0:
+				var footprint:=1.0 if tree_detail==2 else 1.32
+				_leaf(leaves,anchor,leaf_direction,leaf_length*footprint,leaf_width*footprint,hue)
+	_leaf(leaves, points[-1], forward - Vector3.UP * 0.2, 0.24*tree_leaf_length, 0.055*tree_leaf_width, rng.randf())
 
 func _tree_mesh(seed_value: int) -> Array[ArrayMesh]:
 	var rng := RandomNumberGenerator.new()
@@ -243,13 +259,13 @@ func _tree_mesh(seed_value: int) -> Array[ArrayMesh]:
 	for i in 10:
 		var t := float(i) / 9.0
 		trunk.append(Vector3(sin(t * 5.0) * 0.10, t * height, cos(t * 4.0) * 0.08) + lean * t * t)
-	_branch(wood, trunk, 0.27, 0.025, 9, Color(0.85, 0.83, 0.75))
+	_branch(wood, trunk, 0.27, 0.025, [4,6,9][tree_detail], Color(0.85, 0.83, 0.75))
 	# Uneven buttress roots join the ground without a visible cylinder base.
 	for root_index in 5:
 		var angle := root_index * 1.256 + rng.randf_range(-0.2, 0.2)
 		var direction := Vector3(cos(angle), 0, sin(angle))
 		var root_points: Array[Vector3] = [Vector3(0, 0.34, 0), direction * 0.35 + Vector3.UP * 0.10, direction * rng.randf_range(0.65, 0.95) - Vector3.UP * 0.03]
-		_branch(wood, root_points, 0.15, 0.018, 7, Color(0.72, 0.74, 0.66))
+		if tree_detail>0:_branch(wood, root_points, 0.15, 0.018, 7 if tree_detail==2 else 4, Color(0.72, 0.74, 0.66))
 	for branch_index in 11:
 		var angle := branch_index * 2.399 + rng.randf_range(-0.4, 0.4)
 		var t := 0.34 + branch_index * 0.049
@@ -260,7 +276,7 @@ func _tree_mesh(seed_value: int) -> Array[ArrayMesh]:
 		for k in 6:
 			var s := float(k) / 5.0
 			points.append(start + direction * length * s + Vector3.UP * (sin(s * 2.1) * length * 0.42 - s * s * 0.25))
-		_branch(wood, points, 0.095 * (1.1 - t * 0.5), 0.009, 7, Color(0.93, 0.91, 0.80))
+		_branch(wood, points, 0.095 * (1.1 - t * 0.5), 0.009, [3,4,7][tree_detail], Color(0.93, 0.91, 0.80))
 		for fork in 4:
 			var along := 0.35 + fork * 0.19
 			var anchor := start + direction * length * along + Vector3.UP * (sin(along * 2.1) * length * 0.42 - along * along * 0.25)

@@ -1,4 +1,5 @@
 extends Node
+const Rural=preload("res://game/rural_layout.gd")
 ## One finite stone body per world, host-owned physics and exclusive LAN claims.
 ## The original interaction's authored contact event remains the pickup/release
 ## commit point. Clients never predict a free rigid body's physical trajectory.
@@ -406,7 +407,7 @@ func _valid_stone_row(row: Dictionary) -> bool:
 	var index:=int(row.get("id",-1))
 	if index<0 or index>=stones.size() or not row.get("at") is Transform3D or not row.get("v") is Vector3 or not row.get("w") is Vector3:return false
 	var at:Transform3D=row.at
-	return at.origin.is_finite() and at.origin.length()<600 and at.basis.is_finite() and row.v.is_finite() and row.w.is_finite() and int(row.get("owner",-1))>=0 and str(row.get("phase","")) in ["free","reserved","held","releasing"] and row.has("revision") and row.has("token") and row.has("wet") and row.has("skips")
+	return Rural.contains_position(at.origin,5.0) and at.basis.is_finite() and row.v.is_finite() and row.w.is_finite() and int(row.get("owner",-1))>=0 and str(row.get("phase","")) in ["free","reserved","held","releasing"] and row.has("revision") and row.has("token") and row.has("wet") and row.has("skips")
 
 func _physics_process(delta: float) -> void:
 	if game==null or not _connected() or _paused:return

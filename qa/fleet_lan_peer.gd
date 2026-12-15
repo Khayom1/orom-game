@@ -82,8 +82,8 @@ func run() -> void:
 	lan.chat_received.connect(func(value:Dictionary):messages.append(str(value.text)))
 	game.village.subtitle_requested.connect(func(text:String,_speaker:String,_duration:float):loan_responses.append(text))
 	await frames(40)
-	check(game.initialized and product.fleet.size()==3 and game.village.humans.size()==6,"Complete village main scene has three cars and six new residents")
-	if product.fleet.size()!=3: await finish();return
+	check(game.initialized and product.fleet.size()==4 and game.village.humans.size()==6,"Complete village main scene has four cars and six Sarband residents")
+	if product.fleet.size()!=4: await finish();return
 	check(product.fleet[0].get_meta("vehicle_id")=="beach" and product.fleet[1].get_meta("vehicle_id")=="family_01_car" and product.fleet[2].get_meta("vehicle_id")=="family_03_car","Fleet IDs are stable despite scene creation order")
 	if role=="host": await host_run()
 	else: await client_run()
@@ -193,7 +193,7 @@ func client_run() -> void:
 	check(lan.join("127.0.0.1","FLEET_CLIENT",port)==OK,"Client connects with real loopback ENet")
 	check(await wait_for(func():return lan.state=="connected",18.0),"Client receives authoritative session")
 	if lan.state!="connected":return
-	check(await wait_for(func():return product.world_target.get("vehicles",[]).size()==3),"All three car states are replicated")
+	check(await wait_for(func():return product.world_target.get("vehicles",[]).size()==4),"All four car states are replicated")
 	check(product.fleet.all(func(car):return not car.network_authority and car.freeze),"Every client car disables conflicting physics")
 	check(not game.village.humans[0].is_physics_processing(),"Village replica disables local AI")
 	lan.request_seat(4)
@@ -248,6 +248,6 @@ func client_run() -> void:
 	check(product.fleet.all(func(car):return car.network_authority),"All cars return to standalone authority")
 	check(lan.join("127.0.0.1","FLEET_CLIENT",port)==OK,"Same player reconnects explicitly")
 	check(await wait_for(func():return lan.state=="connected" and product.fleet[1].guest_access and product.fleet[2].guest_access,18.0),"Late snapshot restores current host loans")
-	check(await wait_for(func():return product.world_target.get("vehicles",[]).size()==3 and product.world_target.get("village",{}).get("people",[]).size()==6),"Late join receives complete fleet and household people")
+	check(await wait_for(func():return product.world_target.get("vehicles",[]).size()==4 and product.world_target.get("village",{}).get("people",[]).size()==6),"Late join receives complete fleet and household people")
 	await say(1,"FLEET_REJOINED")
 	check(await wait_for(func():return messages.has("FLEET_DONE")),"Host acknowledges complete shared world")

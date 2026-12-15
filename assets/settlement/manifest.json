@@ -18,8 +18,8 @@
     {
       "file": "game/settlement.gd",
       "kind": "generator code",
-      "bytes": 23706,
-      "sha256": "45dd0b23dbb5701eba7a9155b49dbc43ca6b21a1461fb650c972316c59abf18e"
+      "bytes": 28163,
+      "sha256": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d"
     },
     {
       "file": "game/settlement_door.gd",
@@ -42,14 +42,14 @@
     {
       "file": "game/model.gd",
       "kind": "generator code",
-      "bytes": 6636,
-      "sha256": "db3b9fe95824b8f56792c66f781f5cdfe4411f4367c9338b4cfccdd07b0338d0"
+      "bytes": 8026,
+      "sha256": "6e1f9fda918e070a8d2e5a662310bc82b5979238ae70bbe7b2c827e1cfa48dc2"
     },
     {
       "file": "game/nature.gd",
       "kind": "generator code",
-      "bytes": 18378,
-      "sha256": "bd6fa2e4eabc4cab78ae116f35b044573965547fbea5f8be1cb8ebed80849ad8"
+      "bytes": 19255,
+      "sha256": "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c"
     },
     {
       "file": "shaders/foliage.gdshader",

@@ -1,3 +1,45 @@
+## 2026-12-15 — rural world implementation checkpoint
+
+Accepted recovery source: `8b9c6b2dd525649f27d14a4eff33bc956e1bf824`,
+[successful run49483302613](https://github.com/Khayom1/orom-game/actions/runs/49483302613).
+All four artifactZIPs passed independent digest/size/CRC verification; actual
+ARM64 APK164591575bytes has SHA256
+`05d8957d796ee68dd990c7e6d94ca2b64bfacce2e83a4d2a16467b436e04c534`.
+Its embedded source and unchanged development certificate were checked.
+Android x86_64:11input,20phone,23voice checks;2real permission-controlled calls,
+37valid PCM packets, silent hangup and offline restart. Actual32.95s movie has
+17gameplay checks, H264/AAC engine mix, no substituted soundtrack.44distinct
+final workflow gate markers and no uncaught engine errors were found.
+These accepted artifacts are a recovery point, not proof for this newer code.
+
+This rural candidate adds a1536×2048m district,2.79km of connected graded roads,
+Bogiston/Chashmasor,6new furnished homes/services,12new household people,
+world streaming, treeLOD, actual bridge, live whole-world phone map/Companion,
+a distinct finite-cargo pickup and actual owner driving/delivery. Atomic world
+save and guest/offline restoration retain homes, relationships, cars and cargo.
+Protocol9 preserves host authority and per-peer private bags/conversations.
+
+Local actual evidence before publication: layout,43terrainstream,14content,
+41population,32pickup,5pickup-audio,31driver,9loop,7grade,14delivery,
+7carry,10continuous-travel,28fleet-policy,90full-fleet-LAN and21two-process
+cold-save checks. Delivery uses two explicitly staged scheduled cycles, not
+48minutes of continuous gameplay. Fullmain travel used1547.64m of real tyre-force
+movement with one initial staged start only; all four tyres stayed supported,
+both town loads and departure unload succeeded, and final safe exit passed.
+The typed NPC reservation was corrected after actual ruralLAN exposed bool(String).
+New ruralLAN and exact-source Android acceptance are recorded by their own CI.
+
+Rendered review exposed foliage penetrating bakery walls and excessive distant
+tree detail. Full canopy envelopes now clear rural interiors; shared geometric
+LODs use25/75/190m ranges.48baked settlement meshes avoid the observed112ms
+runtime construction spike. Use [OROM_05_RURAL.md](OROM_05_RURAL.md),
+[OROM_REQUIREMENTS_LEDGER.md](OROM_REQUIREMENTS_LEDGER.md),
+[RURAL_LIFE.md](RURAL_LIFE.md), [RURAL_DRIVER.md](RURAL_DRIVER.md) and
+[WORLD_STREAM_05.md](WORLD_STREAM_05.md) for contracts and honest remaining work.
+
+No physical Galaxy A35, two-phone acoustic call or production-signing validation
+is claimed. DraftPR2 remains on feature/orom-sarband; main is unchanged.
+
 ## 2026-12-15 — crossing-crowd correction after the village CI gate
 
 Candidate `7b2860ff58b34dbeb6827a6265e8a276e228acd1` failed run `49481592463` before Android export. The unchanged residents fixture found three original beach guests pinned at the central lodge approach; the accepted `324d56b` APK remains a separate preserved baseline.

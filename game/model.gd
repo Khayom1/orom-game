@@ -6,6 +6,8 @@ const TEXTURES := {
 	"deck": preload("res://assets/surfaces/wood_floor_deck.jpg"),
 	"slate": preload("res://assets/surfaces/roof_slates_02.jpg")
 }
+var cached_mesh: ArrayMesh
+var bake_path := ""
 var batches := {}
 var materials := {}
 
@@ -19,6 +21,16 @@ func material(kind: String) -> StandardMaterial3D:
 		mat.albedo_texture = TEXTURES[kind]
 		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	match kind:
+		"plaster":
+			mat.albedo_texture=preload("res://assets/rural/plaster.tres")
+			mat.normal_enabled=true
+			mat.normal_texture=preload("res://assets/rural/plaster_normal.tres")
+			mat.normal_scale=.22;mat.roughness=.92;mat.metallic_specular=.16
+		"stone":
+			mat.albedo_texture=preload("res://assets/surfaces/dry_river_pebbles.jpg")
+			mat.normal_enabled=true
+			mat.normal_texture=preload("res://assets/surfaces/dry_river_pebbles_normal.jpg")
+			mat.normal_scale=.25;mat.roughness=.91
 		"metal":
 			mat.metallic = 0.65
 			mat.roughness = 0.245
@@ -60,6 +72,7 @@ func _vert(st: SurfaceTool, p: Vector3, uv: Vector2, n: Vector3, pigment: Color)
 
 # Clockwise faces as viewed from outside, all dimensions are full sizes.
 func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color, kind := "matte", repeats := Vector2.ONE) -> void:
+	if cached_mesh!=null: return
 	var st := _tool(kind)
 	var n := (c-a).cross(b-a).normalized()
 	var pigment := tint.srgb_to_linear()
@@ -71,6 +84,7 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color, kind := "
 	_vert(st,d,repeats,n,pigment)
 
 func triangle(a: Vector3, b: Vector3, c: Vector3, tint: Color, kind := "matte") -> void:
+	if cached_mesh!=null: return
 	var st := _tool(kind)
 	var n := (c-a).cross(b-a).normalized()
 	var pigment := tint.srgb_to_linear()
@@ -79,10 +93,12 @@ func triangle(a: Vector3, b: Vector3, c: Vector3, tint: Color, kind := "matte") 
 	_vert(st,c,Vector2(1,1),n,pigment)
 
 func panel(center: Vector3, u: Vector3, v: Vector3, tint: Color, kind := "matte") -> void:
+	if cached_mesh!=null: return
 	var tile := 2.25 if kind != "slate" else 3.1
 	quad(center-u-v, center-u+v, center+u+v, center+u-v, tint, kind, Vector2(u.length(),v.length())*2.0/tile)
 
 func box(at: Vector3, size: Vector3, tint: Color, kind := "matte", orientation := Basis.IDENTITY) -> void:
+	if cached_mesh!=null: return
 	var x := orientation.x * size.x * 0.5
 	var y := orientation.y * size.y * 0.5
 	var z := orientation.z * size.z * 0.5
@@ -94,12 +110,14 @@ func box(at: Vector3, size: Vector3, tint: Color, kind := "matte", orientation :
 	panel(at-y, x, z, tint, kind)
 
 func beam(a: Vector3, b: Vector3, width: float, depth: float, tint: Color, kind := "matte") -> void:
+	if cached_mesh!=null: return
 	if a.is_equal_approx(b): return
 	var up := Vector3.UP if absf((b-a).normalized().y)<0.99 else Vector3.FORWARD
 	var axis := Basis.looking_at(a-b, up)
 	box((a+b)*0.5, Vector3(width,depth,a.distance_to(b)), tint, kind, axis)
 
 func rod(a: Vector3, b: Vector3, radius: float, color: Color, kind := "matte", sides := 8, tip := -1.0) -> void:
+	if cached_mesh!=null: return
 	if tip < 0.0: tip = radius
 	if a.is_equal_approx(b): return
 	var axis := (b-a).normalized()
@@ -115,6 +133,7 @@ func rod(a: Vector3, b: Vector3, radius: float, color: Color, kind := "matte", s
 # Rounded cuboid with soft normals for upholstery and painted bodywork. The
 # flat area is a single quad on each side, bevel detail is confined to the rim.
 func soft_box(at: Vector3, size: Vector3, radius: float, tint: Color, kind := "matte", orientation := Basis.IDENTITY) -> void:
+	if cached_mesh!=null: return
 	var r := minf(radius, minf(size.x,minf(size.y,size.z))*0.495)
 	var half := size * 0.5
 	var core := half - Vector3.ONE*r
@@ -140,11 +159,22 @@ func soft_box(at: Vector3, size: Vector3, radius: float, tint: Color, kind := "m
 func finish(parent: Node3D, title: String, distance := 0.0, shadow := true) -> MeshInstance3D:
 	var result := MeshInstance3D.new()
 	result.name = title
-	var geometry := ArrayMesh.new()
+	var geometry := cached_mesh if cached_mesh!=null else ArrayMesh.new()
 	for kind in batches:
 		var st: SurfaceTool = batches[kind]
 		st.index()
 		st.commit(geometry)
+		geometry.surface_set_name(geometry.get_surface_count()-1,kind)
+	result.mesh=geometry
+	if cached_mesh!=null:
+		# Shared vertex/index buffers; per-site live materials retain weather/light state.
+		for i in geometry.get_surface_count():
+			var kind:=geometry.surface_get_name(i)
+			if materials.has(kind): result.set_surface_override_material(i,materials[kind])
+	if not bake_path.is_empty():
+		DirAccess.make_dir_recursive_absolute(bake_path.get_base_dir())
+		var status:=ResourceSaver.save(geometry,bake_path,ResourceSaver.FLAG_COMPRESS)
+		if status!=OK: push_error("Cannot bake settlement mesh: "+bake_path)
 	result.mesh = geometry
 	result.visibility_range_end = distance
 	if not shadow:

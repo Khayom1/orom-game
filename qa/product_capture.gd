@@ -250,7 +250,7 @@ func _run() -> void:
 	touch(Vector2(160,528),false,70)
 	await seconds(.5)
 	check("actual player walks through expanded village",game.player.global_position.z>village_start.z+2.0 and game.player.is_on_floor())
-	check("village keeps six household residents and three independent cars",game.village.humans.size()==6 and game.products.fleet.size()==3)
+	check("village keeps six household residents, three original cars and a distinct rural pickup",game.village.humans.size()==6 and game.products.fleet.size()==4 and game.products.fleet[3].get_meta("vehicle_id")=="bogiston_pickup")
 	await image_capture("village")
 	stage("Телефон — харитаи зиндаи деҳа")
 	await hud(&"phone");await seconds(.7)
@@ -260,6 +260,37 @@ func _run() -> void:
 	await seconds(.8)
 	check("village map uses real homes and live car positions",phone.map_points().any(func(point):return str(point.id)=="home_03") and phone.map_points().any(func(point):return str(point.id)=="vehicle:family_03_car"))
 	await image_capture("village-maps")
+	await hud(&"phone");await seconds(.6)
+	stage("Гузариши санҷишӣ ба деҳаи Боғистон",true)
+	game.player.set_physics_process(false)
+	game.player.global_position=Vector3(-250,34.05,755)
+	game.player.reset_motion();game.player.yaw=PI;game.player.pitch=-.04
+	game.player.first_person=false
+	game._update_rural_observers()
+	var ready:=false
+	var until:=Time.get_ticks_msec()+35000
+	while Time.get_ticks_msec()<until:
+		ready=game.world_stream.is_area_ready(game.player.position,8) and game.rural_world.sites.has("bogiston")
+		if ready:break
+		await frames(1)
+	if not check("rural cut waits for real streamed terrain and all physical buildings",ready):await finish();return
+	game.player.set_physics_process(true)
+	await seconds(.5)
+	stage("Боғистон — сокинон, нонвойхона ва мошини боркаш")
+	var rural_start:Vector3=game.player.global_position
+	touch(Vector2(160,570),true,70);drag(Vector2(160,528),Vector2(0,-42),70)
+	await seconds(2.2);touch(Vector2(160,528),false,70)
+	await seconds(.5)
+	check("player actually walks on the loaded rural village road",game.player.position.z>rural_start.z+2.0 and game.player.is_on_floor())
+	check("distant village records have become six single physical people",game.rural_life.near_sites.has("bogiston") and game.rural_life.near_sites.bogiston.humans.size()==6)
+	await image_capture("bogiston")
+	stage("Харитаи тамоми водӣ — се деҳа ва роҳҳои воқеӣ")
+	await hud(&"phone");await seconds(.7)
+	await hud(&"camera");await hud(&"camera");await seconds(.9)
+	await screen(Vector2(240,976));await seconds(.2)
+	await screen(Vector2(70,407));await seconds(.8)
+	check("rural phone map exposes both new villages and the working pickup",phone.map_points().any(func(point):return str(point.id)=="bogiston") and phone.map_points().any(func(point):return str(point.id)=="chashmasor") and phone.map_points().any(func(point):return str(point.id)=="vehicle:bogiston_pickup"))
+	await image_capture("rural-maps")
 	await hud(&"phone");await seconds(.6)
 	await finish()
 

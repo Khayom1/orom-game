@@ -49,7 +49,11 @@ static func height(x: float, z: float) -> float:
 	var graded := lerpf(original,Village.LEVEL,settlement)
 	var approach := (1.0-smoothstep(3.5,8.0,absf(x))) * smoothstep(74.0,80.0,z) * (1.0-smoothstep(114.0,122.0,z))
 	var road_height := lerpf(3.92,Village.LEVEL,smoothstep(76.0,116.0,z))
-	return lerpf(graded,road_height,approach)
+	var result := lerpf(graded,road_height,approach)
+	# A continuous drivable northern exit connects the original settlement to the district.
+	var exit_grade := (1.0-smoothstep(3.3,10.3,absf(x))) * smoothstep(190.0,198.0,z)
+	var exit_height := 6.5+smoothstep(198.0,216.0,z)*0.7
+	return lerpf(result,exit_height,exit_grade)
 
 static func surface(at: Vector3) -> StringName:
 	if at.y < -0.035: return &"water"

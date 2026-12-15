@@ -18,6 +18,17 @@ var walk_points: Array[Vector3] = []
 var vehicles: Array[Node3D] = []
 var doors: Array[Node3D] = []
 var nav_region: Rect2i = Layout.NAV_REGION
+var site_level := Layout.LEVEL
+var site_center := Layout.CENTER
+var home_definitions: Array = Layout.HOMES
+var community_center := Layout.COMMUNITY
+var parking_definitions: Array = Layout.PARKING
+var site_id := "sarband"
+var site_name := "Деҳаи Сарбанд"
+var service_kind := "tea"
+var service_name := "ЧОЙХОНАИ ДЕҲА"
+var service_counter := Vector3.ZERO
+var service_staff := Vector3.ZERO
 var lights: Array[OmniLight3D] = []
 var buildings: Array[Node3D] = []
 var _roof_bounds: Array[AABB] = []
@@ -34,27 +45,55 @@ var _grass_mesh: ArrayMesh
 var _light_level := 0.0
 var _light_clock := 0.0
 var quality := 1
+var bake_meshes := false
+var _art_serial := 0
+var incremental_build := false
+var is_built := false
+var _build_cursor := 0
+var build_max_usec := 0
 
 func configure(terrain_height: Callable, climate_model: RefCounted = null) -> void:
 	_height = terrain_height
 	_climate = climate_model
 
+func configure_site(definition: Dictionary) -> void:
+	site_id=str(definition.id)
+	site_name=str(definition.name)
+	site_level=float(definition.level)
+	site_center=definition.center
+	home_definitions=definition.homes
+	community_center=definition.community
+	parking_definitions=definition.get("parking",[])
+	nav_region=definition.region
+	service_kind=str(definition.get("service","tea"))
+	service_name=str(definition.get("service_name","Чойхона"))
+
 func _ready() -> void:
-	name = "SarbandVillage"
+	name = site_id.capitalize()+"Village"
 	_materials_setup()
-	for index in Layout.HOMES.size(): _build_home(index)
-	_build_teahouse()
-	for data in Layout.PARKING:
-		var car := OwnedCar.new()
-		car.configure_owned(data,ground_height,_climate)
-		car.position = Vector3(data.at.x,Layout.LEVEL+0.68,data.at.y)
-		car.rotation.y = data.yaw
-		add_child(car)
-		vehicles.append(car)
-	for z in [115.0,144.0,164.0,194.0]:
-		walk_points.append(Vector3(-6.1,Layout.LEVEL+0.02,z))
-		walk_points.append(Vector3(6.1,Layout.LEVEL+0.02,z))
+	if not incremental_build:
+		while not is_built: _build_next()
 	set_process(true)
+
+func _build_next() -> void:
+	var started:=Time.get_ticks_usec()
+	if _build_cursor<home_definitions.size():
+		_build_home(_build_cursor)
+	elif _build_cursor==home_definitions.size():
+		_build_teahouse()
+	else:
+		for data in parking_definitions:
+			var car:=OwnedCar.new()
+			car.configure_owned(data,ground_height,_climate)
+			car.position=Vector3(data.at.x,site_level+.68,data.at.y)
+			car.rotation.y=data.yaw
+			add_child(car);vehicles.append(car)
+		for z in [site_center.y-39.0,site_center.y-10.0,site_center.y+10.0,site_center.y+40.0]:
+			walk_points.append(Vector3(site_center.x-6.1,site_level+.02,z))
+			walk_points.append(Vector3(site_center.x+6.1,site_level+.02,z))
+		is_built=true
+	_build_cursor+=1
+	build_max_usec=maxi(build_max_usec,Time.get_ticks_usec()-started)
 
 func _materials_setup() -> void:
 	var art := Model.new()
@@ -73,9 +112,14 @@ func _materials_setup() -> void:
 	# Every plot instances those same meshes; it does not add Nature's beach map.
 	var generator := Nature.new()
 	generator._create_materials()
+	if site_id!="sarband":
+		generator.tree_leaf_width=2.2;generator.tree_leaf_length=1.55
 	_tree_meshes = generator._tree_mesh(18043)
 	_grass_mesh = generator._grass_mesh()
 	_leaf_material = generator._leaf_material
+	if site_id!="sarband":
+		_leaf_material.set_shader_parameter("root_color",Color(.12,.24,.09))
+		_leaf_material.set_shader_parameter("tip_color",Color(.32,.43,.17))
 	_grass_material = generator._grass_material
 	_bark_material = generator._bark_material
 	generator.free()
@@ -83,13 +127,17 @@ func _materials_setup() -> void:
 func _art() -> RefCounted:
 	var result := Model.new()
 	result.materials = _materials
+	var cache_path:="res://assets/rural/baked/%s_%02d.res"%[site_id,_art_serial]
+	_art_serial+=1
+	if bake_meshes: result.bake_path=cache_path
+	elif ResourceLoader.exists(cache_path): result.cached_mesh=load(cache_path)
 	return result
 
 func ground_height(x: float, z: float) -> float:
 	for box in _floor_bounds:
 		if x>=box.position.x and x<=box.end.x and z>=box.position.z and z<=box.end.z:
-			return Layout.LEVEL
-	return float(_height.call(x,z)) if _height.is_valid() else Layout.LEVEL
+			return site_level
+	return float(_height.call(x,z)) if _height.is_valid() else site_level
 
 func under_roof(at: Vector3) -> bool:
 	for box in _roof_bounds:
@@ -110,7 +158,10 @@ func vehicle_for_owner(actor_id: String) -> Node3D:
 	return null
 
 func map_points() -> Array[Dictionary]:
-	return Layout.points()
+	if site_id=="sarband": return Layout.points()
+	var result: Array[Dictionary]=[{"id":site_id,"name":site_name,"position":Vector3(site_center.x,site_level,site_center.y)}]
+	for home in home_definitions: result.append({"id":home.id,"name":home.name,"position":Vector3(home.center.x,site_level,home.center.y)})
+	return result
 
 func set_observer(at: Vector3) -> void:
 	_observer = at
@@ -125,6 +176,9 @@ func update_climate(state: Dictionary) -> void:
 	for car in vehicles: car.set_weather(float(state.get("wetness",0.0)),float(state.get("rain",0.0)))
 
 func _process(delta: float) -> void:
+	if not is_built:
+		_build_next()
+		return
 	_light_clock += delta
 	if _light_clock<0.25: return
 	_light_clock = 0
@@ -138,14 +192,14 @@ func _process(delta: float) -> void:
 func _root(title: String, center: Vector2) -> Node3D:
 	var node := Node3D.new()
 	node.name = title
-	node.position = Vector3(center.x,Layout.LEVEL,center.y)
-	node.rotation.y = -PI/2 if center.x<0 else PI/2
+	node.position = Vector3(center.x,site_level,center.y)
+	node.rotation.y = -PI/2 if center.x<site_center.x else PI/2
 	add_child(node)
 	buildings.append(node)
 	return node
 
 func _solid(art: RefCounted, body: StaticBody3D, at: Vector3, size: Vector3, color: Color, kind := "matte") -> void:
-	art.box(at,size,color,kind)
+	art.box(at,size,color,"plaster" if kind=="matte" and color==PLASTER else kind)
 	Model.collider(body,at,size)
 
 func _bounds(node: Node3D, local: AABB) -> AABB:
@@ -240,8 +294,8 @@ func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D
 			_solid(art,body,Vector3(side*5.8,1.43,z),Vector3(.20,2.86,.20),DARK,"cedar")
 			art.beam(Vector3(side*5.8,2.18,z),Vector3(side*5.22,2.87,z),.11,.12,WOOD,"cedar")
 	art.box(Vector3(0,4.52,-.96),Vector3(.18,.13,13.32),DARK,"cedar")
-	art.triangle(Vector3(-6,2.9,5.2),Vector3(0,4.45,5.2),Vector3(6,2.9,5.2),PLASTER)
-	art.triangle(Vector3(6,2.9,-5.2),Vector3(0,4.45,-5.2),Vector3(-6,2.9,-5.2),PLASTER)
+	art.triangle(Vector3(-6,2.9,5.2),Vector3(0,4.45,5.2),Vector3(6,2.9,5.2),PLASTER,"plaster")
+	art.triangle(Vector3(6,2.9,-5.2),Vector3(0,4.45,-5.2),Vector3(-6,2.9,-5.2),PLASTER,"plaster")
 	_solid(art,body,Vector3(0,2.92,0),Vector3(11.9,.14,10.35),LINEN,"cedar")
 	art.box(Vector3(0,2.86,-7.13),Vector3(11.7,.18,.20),DARK,"cedar")
 	# A shallow carved porch frieze is batched with the timber, never per motif.
@@ -289,7 +343,7 @@ func _bed(art: RefCounted, body: StaticBody3D, x: float, accent: Color) -> void:
 	art.rod(Vector3(x-1.37,.37,3.69),Vector3(x-1.13,.37,3.69),.016,Color("b59a65"),"metal",6)
 
 func _build_home(index: int) -> void:
-	var data: Dictionary = Layout.HOMES[index]
+	var data: Dictionary = home_definitions[index]
 	var node := _root(str(data.id),data.center)
 	var body := StaticBody3D.new();body.collision_layer=1;node.add_child(body)
 	var structure := _art();var furniture := _art();var glass := _art()
@@ -354,10 +408,11 @@ func _fence(art: RefCounted, body: StaticBody3D, a: Vector3, b: Vector3) -> void
 
 func _garden(node: Node3D, body: StaticBody3D, accent: Color, seed_index: int) -> void:
 	var art := _art()
+	var rear:=7.6 if site_id=="sarband" else 11.2
 	for side in [-1,1]:
-		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*8.35,0,7.6))
+		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*8.35,0,rear))
 		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*6.0,0,-11.7))
-	_fence(art,body,Vector3(-8.35,0,7.6),Vector3(8.35,0,7.6))
+	_fence(art,body,Vector3(-8.35,0,rear),Vector3(8.35,0,rear))
 	# A wide front opening leaves enough clearance for the owned SUV and people.
 	for side in [-1,1]:
 		for z in [-8.7,-3.3]:
@@ -374,7 +429,9 @@ func _garden(node: Node3D, body: StaticBody3D, accent: Color, seed_index: int) -
 	art.box(Vector3(-3.6,.010,-9.48),Vector3(2.2,.018,4.6),Color("b8b49e"),"stone")
 	for k in 6:art.box(Vector3(-3.6,.021,-7.5-k*.68),Vector3(2.2,.004,.014),Color("8e8b79"))
 	art.finish(node,"Боғча деворча ва сангфарш",62.0)
-	var placements := [Transform3D(Basis(Vector3.UP,seed_index)*.60,Vector3(-7.0,0,5.8)),Transform3D(Basis(Vector3.UP,1.7+seed_index)*.58,Vector3(7.0,0,5.8))]
+	# Keep the full branch envelope beyond the rear wall/roof, not just the trunk.
+	var tree_z:=5.8 if site_id=="sarband" else 9.5
+	var placements := [Transform3D(Basis(Vector3.UP,seed_index)*(.60 if site_id=="sarband" else .90),Vector3(-7.0,0,tree_z)),Transform3D(Basis(Vector3.UP,1.7+seed_index)*(.58 if site_id=="sarband" else .86),Vector3(7.0,0,tree_z))]
 	for layer in 2:
 		var instances := MultiMesh.new()
 		instances.transform_format = MultiMesh.TRANSFORM_3D
@@ -399,23 +456,23 @@ func _garden(node: Node3D, body: StaticBody3D, accent: Color, seed_index: int) -
 	patch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;node.add_child(patch)
 
 func _build_teahouse() -> void:
-	var node := _root("VillageTeahouse",Layout.COMMUNITY)
+	var node := _root("VillageTeahouse",community_center)
 	var body := StaticBody3D.new();body.collision_layer=1;node.add_child(body)
 	var shell := _art();var furniture := _art();var glass := _art()
 	var accent := Color("47726c")
 	_shell(node,shell,glass,body,accent)
-	Model.sign_text(node,Vector3(0,2.55,-5.34),"ЧОЙХОНАИ ДЕҲА",.31,DARK)
+	Model.sign_text(node,Vector3(0,2.55,-5.34),service_name,.27,DARK)
 	# Several accessible tables share a central1.6m aisle and the same entrance.
 	for table in 3:
 		var z := -3.1+table*3.0
 		_table(furniture,body,Vector3(2.3,0,z),Vector3(2.1,.60,.78))
 		_bench(furniture,body,Vector3(2.3,0,z+1.49),0,accent,2.5)
-		for seat in 2:community_seats.append(_seat(node,"tea_%d_%d"%[table,seat],Vector3(1.68+seat*1.24,.02,z+.78),0,true))
+		for seat in 2:community_seats.append(_seat(node,("" if site_id=="sarband" else site_id+"_")+"tea_%d_%d"%[table,seat],Vector3(1.68+seat*1.24,.02,z+.78),0,true))
 		for cup in 3:furniture.rod(Vector3(1.8+cup*.38,.61,z),Vector3(1.8+cup*.38,.72,z),.055,LINEN,"matte",10,.075)
 		furniture.rod(Vector3(2.8,.61,z),Vector3(2.8,.87,z),.12,accent,"matte",12,.075)
 		_lamp(node,furniture,Vector3(2.3,2.45,z))
 	_bench(furniture,body,Vector3(2.1,0,-5.75),0,accent,3.8)
-	for i in 3:community_seats.append(_seat(node,"tea_porch_%d"%i,Vector3(.85+i*1.25,.02,-6.48),0,false))
+	for i in 3:community_seats.append(_seat(node,("" if site_id=="sarband" else site_id+"_")+"tea_porch_%d"%i,Vector3(.85+i*1.25,.02,-6.48),0,false))
 	_solid(furniture,body,Vector3(-4.9,.52,2.8),Vector3(1.20,1.04,3.3),WOOD,"cedar")
 	furniture.box(Vector3(-4.9,1.08,2.8),Vector3(1.3,.08,3.4),Color("c5bea7"),"stone")
 	for shelf in 3:
@@ -425,13 +482,44 @@ func _build_teahouse() -> void:
 	for index in 2:
 		var x := -2.0+index*4.2
 		_bench(furniture,body,Vector3(x,0,-10.1),PI,accent,2.6)
-		for j in 2:community_seats.append(_seat(node,"tea_yard_%d_%d"%[index,j],Vector3(x-.62+j*1.24,.02,-9.38),PI,false))
+		for j in 2:community_seats.append(_seat(node,("" if site_id=="sarband" else site_id+"_")+"tea_yard_%d_%d"%[index,j],Vector3(x-.62+j*1.24,.02,-9.38),PI,false))
+	service_counter=node.to_global(Vector3(-3.8,.02,2.8))
+	service_staff=node.to_global(Vector3(-4.0,.02,4.55))
+	_service_details(node,furniture,body)
 	shell.finish(node,"Чойхона айвон ва бом",182)
 	furniture.finish(node,"Мизу курсӣ ва чойник",28)
 	glass.finish(node,"Шишаи чойхона",58,false)
 	_garden(node,body,accent,3)
 	walk_points.append(node.to_global(Vector3(-3.6,.02,-8.9)))
 	walk_points.append(node.to_global(Vector3(-1.0,.02,-3.0)))
+
+func _service_details(node: Node3D, art: RefCounted, body: StaticBody3D) -> void:
+	if service_kind=="bakery":
+		# A clay tandoor with a recessed mouth, stand, kneading board and bread rack.
+		Model.collider(body,Vector3(-4.8,.55,-2.0),Vector3(1.45,1.10,1.45))
+		art.rod(Vector3(-4.8,.12,-2.0),Vector3(-4.8,.98,-2.0),.73,Color("a96d45"),"matte",20,.59)
+		art.rod(Vector3(-4.8,.985,-2.0),Vector3(-4.8,1.01,-2.0),.43,Color("39261e"),"matte",20)
+		art.rod(Vector3(-4.8,1.012,-2.0),Vector3(-4.8,1.025,-2.0),.29,Color("191713"),"matte",20)
+		for shelf in 3:
+			art.box(Vector3(-5.15,.65+shelf*.43,0),Vector3(1.22,.06,1.25),WOOD,"cedar")
+			for bread in 3:
+				var at:=Vector3(-5.15,.72+shelf*.43,-.42+float(bread)*.42)
+				art.rod(at,at+Vector3.UP*.06,.18,Color("c78e48"),"matte",18,.16)
+				art.rod(at+Vector3.UP*.061,at+Vector3.UP*.068,.07,Color("976634"),"matte",12)
+		art.rod(Vector3(-5.0,1.13,2.8),Vector3(-4.3,1.13,2.8),.04,Color("b28c55"),"cedar",10)
+	elif service_kind=="workshop":
+		# A useful village maintenance counter; tools are fixed scenery, never advertised pickups.
+		for row in 3:
+			for i in 5:
+				var p:=Vector3(-5.76,1.25+row*.32,-2.3+i*.38)
+				art.rod(p,p+Vector3.UP*.21,.026,Color("89999b"),"metal",8)
+				art.box(p+Vector3.UP*.23,Vector3(.035,.06,.12),Color("b0b9b5"),"metal")
+		for i in 3:
+			var p:=Vector3(-4.95,.18+float(i)*.20,-3.25)
+			art.rod(p,p+Vector3.UP*.18,.46,Color("22282a"),"rubber",20)
+			art.rod(p+Vector3.UP*.181,p+Vector3.UP*.185,.23,Color("484d4a"),"metal",16)
+		Model.collider(body,Vector3(-4.95,.40,-3.25),Vector3(.95,.80,.95))
+		art.box(Vector3(-4.9,1.15,2.6),Vector3(.55,.17,.32),Color("41646b"),"metal")
 
 func diagnostics() -> Dictionary:
 	var meshes := find_children("*","MeshInstance3D",true,false)

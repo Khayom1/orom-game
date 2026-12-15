@@ -64,7 +64,7 @@ func apply(state: Dictionary, eye: Vector3, delta: float, indoors: bool) -> void
 	env.ambient_light_color = Color(0.54, 0.66, 0.96).lerp(Color(0.85, 0.90, 0.99), day)
 	env.ambient_light_energy = lerpf(0.14, 0.63, day) * (1.0 - 0.21 * clouds)
 	env.tonemap_exposure = 1.04
-	env.fog_density = 0.0018 + mist * 0.071 + strength * 0.012
+	env.fog_density = (0.00072 if eye.z>216.0 else 0.0018) + mist * 0.071 + strength * 0.012
 	env.fog_light_color = Color(0.106, 0.165, 0.29).lerp(Color(0.77, 0.82, 0.87).lerp(golden, dusk * 0.65), day)
 	env.fog_light_energy = lerpf(0.61, 0.86 - clouds * 0.40, day)
 	# Integral of wind, so a gust never jumps the clouds to a new position.
