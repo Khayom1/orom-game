@@ -2,7 +2,9 @@
 """Bounded real two-peer host-background regression; never exports an APK."""
 from __future__ import annotations
 import argparse
+from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -12,10 +14,14 @@ import signal
 import socket
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+QA_RESOURCE = 'res://qa/lan_host_focus_peer.gd'
+PEER_SECONDS, RUNNER_SECONDS, OUTER_SECONDS = 90, 105, 120
+CLEANUP_TERM_SECONDS, CLEANUP_KILL_SECONDS = 2.5, 1.0
 ENGINE = 'f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3'
 ENGINE_BUILD = '7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3'
 SOURCES = ('project.godot', 'game/main.gd', 'game/product_world.gd',
@@ -34,7 +40,32 @@ def sha(path):
 
 
 def write(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+    path=Path(path); temporary=path.with_name(path.name+'.tmp')
+    temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+    temporary.replace(path)
+
+
+def controller_snapshot():
+    commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,timeout=15).strip()
+    tree=subprocess.check_output(['git','rev-parse',commit+'^{tree}'],cwd=ROOT,text=True,timeout=15).strip()
+    rows={}
+    for name in ('tools/test_lan_host_focus.py','tools/host_focus_inputs.py',QA_RESOURCE.removeprefix('res://')):
+        path=ROOT/name;data=path.read_bytes()
+        mode,kind,oid,_=subprocess.check_output(['git','ls-tree',commit,'--',name],cwd=ROOT,text=True,timeout=15).split()
+        require(kind=='blob' and mode in ('100644','100755') and not path.is_symlink() and
+                hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==oid and
+                bool(path.stat().st_mode & stat.S_IXUSR)==(mode=='100755'),'Uncommitted controller/fixture input: '+name)
+        rows[name]={'git_blob':oid,'mode':mode,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+    return {'commit':commit,'tree':tree,'files':rows}
+
+
+def local_inputs(project,source):
+    # Lazy load only after controller_snapshot bound this pure checker to Git.
+    path=ROOT/'tools/host_focus_inputs.py'
+    spec=importlib.util.spec_from_file_location('orom_host_focus_inputs',path)
+    checker=importlib.util.module_from_spec(spec);spec.loader.exec_module(checker)
+    identity=checker.ci_identity(project,source['commit'],ROOT,os.environ)
+    return checker.snapshot(project,source,identity)
 
 
 def source_snapshot(project, commit):
@@ -150,38 +181,137 @@ def verify_peer(report, raw_log, role, script_sha, expected_sources):
                  'host lifecycle never evicts driver'} <= labels, 'Required client phase missing')
 
 
-def stop(process):
-    if process.poll() is None:
-        os.killpg(process.pid,signal.SIGTERM)
-        try: process.wait(timeout=3)
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=3)
-    return {'pid':process.pid,'returncode':process.returncode,'reaped':process.poll() is not None}
+class RunInterrupted(RuntimeError):
+    pass
+
+
+def group_present(process):
+    try:
+        os.killpg(process.pid,0)
+        return True
+    except ProcessLookupError:
+        return False
+
+
+def cleanup_peers(peers):
+    """TERM both owned groups before one shared wait, then KILL/reap survivors.
+
+    The total wait is2.5+1.0s, inside the original outer5s grace. A process
+    that cannot be reaped is recorded as failed cleanup, never hidden.
+    """
+    started=time.monotonic();rows=[]
+    for role,process,log,command in peers:
+        row={'role':role,'pid':process.pid,'command':command,'timed_out':process.poll() is None,
+             'term_sent':False,'kill_sent':False,'errors':[]}
+        rows.append(row)
+        try:
+            os.killpg(process.pid,signal.SIGTERM);row['term_sent']=True
+        except ProcessLookupError:pass
+        except OSError as error:row['errors'].append(type(error).__name__+': '+str(error))
+    def active():
+        result=False
+        for row,(_,process,_,_) in zip(rows,peers):
+            process.poll()
+            try:present=group_present(process)
+            except OSError as error:
+                present=True
+                note=type(error).__name__+': '+str(error)
+                if note not in row['errors']:row['errors'].append(note)
+            result=result or present or process.returncode is None
+        return result
+    deadline=started+CLEANUP_TERM_SECONDS
+    while active() and time.monotonic()<deadline:time.sleep(.01)
+    for row,(_,process,_,_) in zip(rows,peers):
+        try:
+            if group_present(process):
+                os.killpg(process.pid,signal.SIGKILL);row['kill_sent']=True
+        except ProcessLookupError:pass
+        except OSError as error:row['errors'].append(type(error).__name__+': '+str(error))
+    deadline=started+CLEANUP_TERM_SECONDS+CLEANUP_KILL_SECONDS
+    while active() and time.monotonic()<deadline:time.sleep(.01)
+    for row,(_,process,log,_) in zip(rows,peers):
+        row['returncode']=process.poll();row['reaped']=process.returncode is not None
+        try:row['group_gone']=not group_present(process)
+        except OSError as error:
+            row['group_gone']=False;row['errors'].append(type(error).__name__+': '+str(error))
+        try:
+            if not log.closed:log.close()
+        except OSError as error:row['errors'].append(type(error).__name__+': '+str(error))
+    return {'peers':rows,'elapsed_seconds':time.monotonic()-started,
+            'term_wait_seconds':CLEANUP_TERM_SECONDS,'kill_wait_seconds':CLEANUP_KILL_SECONDS,
+            'all_reaped':all(r['reaped'] and r['group_gone'] and not r['errors'] for r in rows)}
+
+
+def register_peer(peers,role,command,log,project,env,on_registered=None):
+    # Defer the Python interruption until ownership and the launch receipt are
+    # recorded. Do not block the OS signal mask: exec would pass that blocked
+    # mask to the peer, preventing ordinary TERM cleanup.
+    pending=[]
+    def defer(signum,_frame):pending.append(signum)
+    old={sig:signal.signal(sig,defer) for sig in (signal.SIGTERM,signal.SIGINT)}
+    try:
+        process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,cwd=project,
+                                 env=env,stdin=subprocess.DEVNULL,start_new_session=True)
+        peers.append((role,process,log,command))
+        if on_registered is not None:on_registered(process)
+        return process
+    finally:
+        for sig,handler in old.items():signal.signal(sig,handler)
+        if pending:signal.raise_signal(pending[0])
+
+
+def parser():
+    result=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    result.add_argument('--godot',type=Path,required=True)
+    result.add_argument('--project',type=Path,default=ROOT)
+    result.add_argument('--commit',required=True)
+    inputs=result.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--prepared-receipt',type=Path)
+    inputs.add_argument('--prepared-local',action='store_true')
+    result.add_argument('--output',type=Path,required=True)
+    return result
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--godot',type=Path,required=True)
-    parser.add_argument('--project',type=Path,default=ROOT)
-    parser.add_argument('--commit',required=True)
-    parser.add_argument('--prepared-receipt',type=Path,required=True)
-    parser.add_argument('--output',type=Path,required=True)
-    args=parser.parse_args(argv)
+    args=parser().parse_args(argv)
+    args.project=args.project.absolute();args.godot=args.godot.absolute();args.output=args.output.absolute()
     require(not args.output.exists(),'Fresh output required; failed evidence may not be overwritten')
     args.output.mkdir(parents=True)
-    started=time.monotonic(); peers=[]; proof={'passed':False,'native_started':False,'scope':'New isolated host-background functional regression; not the original rural replay or a performance/device test'}
-    script=ROOT/'qa/lan_host_focus_peer.gd'
+    started=time.monotonic();peers=[];interrupted=False;cleaned=False
+    before=inputs=controller=None
+    proof={'schema':'orom-lan-host-focus-run-v1','passed':False,'native_started':False,
+           'started_utc':datetime.now(timezone.utc).isoformat(),
+           'input_mode':'ci-local-import' if args.prepared_local else 'external-prepared-receipt',
+           'bounds':{'peer_seconds':PEER_SECONDS,'runner_seconds':RUNNER_SECONDS,'outer_seconds':OUTER_SECONDS,'outer_kill_grace_seconds':5},
+           'scope':'New isolated host-background functional regression; not the original rural replay or a performance/device test'}
+    script=ROOT/QA_RESOURCE.removeprefix('res://')
+    def interrupt(signum,_frame):
+        nonlocal interrupted
+        interrupted=True
+        raise RunInterrupted('Outer signal '+str(signum))
+    old_handlers={sig:signal.signal(sig,interrupt) for sig in (signal.SIGTERM,signal.SIGINT)}
+    def ignore_interrupts():
+        for sig in old_handlers:signal.signal(sig,signal.SIG_IGN)
+    def snapshots():
+        current=source_snapshot(args.project,args.commit)
+        prepared=local_inputs(args.project,current) if args.prepared_local else input_snapshot(args.project,args.prepared_receipt,args.commit)
+        return current,prepared
     try:
         require(sha(args.godot)==ENGINE,'Wrong official engine')
-        before=source_snapshot(args.project,args.commit)
-        inputs=input_snapshot(args.project,args.prepared_receipt,args.commit)
+        controller=controller_snapshot()
+        before,inputs=snapshots()
         script_sha=sha(script)
-        proof.update(source_before=before,inputs_before=inputs,engine_before=ENGINE,script_sha256=script_sha)
+        if args.prepared_local:
+            require(controller['commit']==args.commit and controller['tree']==before['tree'],'CI controller must be selected source')
+            require(script_sha==before['files'][QA_RESOURCE.removeprefix('res://')]['sha256'],'CI fixture must be selected source')
+        proof.update(source_before=before,inputs_before=inputs,controller_before=controller,
+                     engine_before=ENGINE,script_sha256=script_sha)
         write(args.output/'proof.json',proof)
         with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as reservation:
             reservation.bind(('127.0.0.1',0));port=reservation.getsockname()[1]
         with tempfile.TemporaryDirectory(prefix='orom-host-focus-') as data:
             try:
+                proof['launches']=[]
                 for role in ('host','client'):
                     log=(args.output/(role+'.log')).open('x')
                     env=os.environ.copy()
@@ -189,42 +319,64 @@ def main(argv=None):
                     env['XDG_CONFIG_HOME']=str(Path(data)/role/'config')
                     command=[str(args.godot),'--headless','--verbose','--path',str(args.project),
                              '--script',str(script),'--',role,str(port),str(args.output)]
-                    process=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,cwd=args.project,env=env,start_new_session=True)
-                    peers.append((role,process,log,command));proof['native_started']=True
+                    def registered(process):
+                        proof['native_started']=True
+                        proof['launches'].append({'role':role,'pid':process.pid,'command':command,'utc':datetime.now(timezone.utc).isoformat()})
+                        write(args.output/'proof.json',proof)
+                    try:process=register_peer(peers,role,command,log,args.project,env,registered)
+                    except BaseException:
+                        if not any(entry[2] is log for entry in peers):log.close()
+                        raise
                     if role=='host':time.sleep(.8)
-                deadline=time.monotonic()+105
+                deadline=time.monotonic()+RUNNER_SECONDS
                 while any(p.poll() is None for _,p,_,_ in peers) and time.monotonic()<deadline:time.sleep(.1)
             finally:
-                proof['cleanup']=[]
-                for role,process,log,command in peers:
-                    timed_out=process.poll() is None
-                    proof['cleanup'].append({'role':role,'timed_out':timed_out,'command':command,**stop(process)})
-                    log.close()
-        proof['source_after']=source_snapshot(args.project,args.commit)
-        proof['inputs_after']=input_snapshot(args.project,args.prepared_receipt,args.commit)
-        proof['engine_after']=sha(args.godot)
-        require(proof['source_after']==before and proof['inputs_after']==inputs and
-                proof['engine_after']==ENGINE and sha(script)==script_sha,'Source, inputs, fixture or engine mutated')
-        require(len(proof['cleanup'])==2 and all(r['returncode']==0 and not r['timed_out'] and r['reaped'] for r in proof['cleanup']), 'Native peer failed or timed out')
+                if interrupted:ignore_interrupts()
+                cleanup=cleanup_peers(peers);cleaned=True
+                proof['cleanup']=cleanup['peers'];proof['cleanup_summary']=cleanup
+                proof['native_started']=bool(peers)
+                write(args.output/'proof.json',proof)
+        require(len(proof['cleanup'])==2 and proof['cleanup_summary']['all_reaped'] and
+                all(r['returncode']==0 and not r['timed_out'] for r in proof['cleanup']), 'Native peer failed or timed out')
         expected={name:before['files'][name]['sha256'] for name in SOURCES}
         for role in ('host','client'):
             report=json.loads((args.output/(role+'.json')).read_text())
             verify_peer(report,(args.output/(role+'.log')).read_text(),role,script_sha,expected)
         proof['passed']=True
     except Exception as error:
-        proof['failure']=str(error)
+        proof['failure']=type(error).__name__+': '+str(error)
     finally:
-        for _,process,log,_ in peers:
-            stop(process)
-            if not log.closed:log.close()
+        ignore_interrupts()
+        if not cleaned:
+            cleanup=cleanup_peers(peers);proof['cleanup']=cleanup['peers'];proof['cleanup_summary']=cleanup
+        proof['native_started']=bool(peers)
+        proof['interrupted']=interrupted
+        if interrupted:
+            proof['passed']=False
+            proof['post_integrity']='Not attempted after outer interruption; owned cleanup takes priority inside original5s grace.'
+        else:
+            try:
+                if before is not None:
+                    proof['source_after'],proof['inputs_after']=snapshots()
+                    require(proof['source_after']==before and proof['inputs_after']==inputs,'Source/prepared inputs changed')
+                if controller is not None:
+                    proof['controller_after']=controller_snapshot()
+                    require(proof['controller_after']==controller,'Controller/fixture source changed')
+                proof['engine_after']=sha(args.godot)
+                require(proof['engine_after']==ENGINE,'Official engine changed')
+                require(proof['cleanup_summary']['all_reaped'],'Owned peer cleanup failed')
+            except Exception as error:
+                proof['passed']=False;proof['integrity_failure']=type(error).__name__+': '+str(error)
         proof['wall_seconds']=time.monotonic()-started
+        proof['finished_utc']=datetime.now(timezone.utc).isoformat()
         proof['outputs']={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in args.output.iterdir()
-                          if p.is_file() and p.name!='proof.json'}
-        write(args.output/'proof.json',proof)
+                          if p.is_file() and p.name not in ('proof.json','proof.json.tmp')}
+        try:write(args.output/'proof.json',proof)
+        finally:
+            for sig,handler in old_handlers.items():signal.signal(sig,handler)
     print('OROM_LAN_HOST_FOCUS_OK' if proof['passed'] else 'OROM_LAN_HOST_FOCUS_FAILED')
-    if not proof['passed']: print(json.dumps({'failure':proof.get('failure')}))
+    if not proof['passed']:print(json.dumps({'failure':proof.get('failure'),'integrity_failure':proof.get('integrity_failure')}))
     return 0 if proof['passed'] else 1
 
 
-if __name__=='__main__':
-    raise SystemExit(main())
+if __name__=='__main__':raise SystemExit(main())
