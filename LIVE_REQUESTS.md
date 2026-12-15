@@ -91,6 +91,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - For cross-chat verification, also record a compact dated LR-007 acknowledgment/status in the existing engineering checkpoint document or PR #2 body at the next normal publication. Include UTC timestamp, current source SHA, active task or blocker, and last verified result. This is a one-time health check; do not create an otherwise empty commit, new workflow, periodic heartbeat, or additional paid job solely to answer it.
 - Do not interrupt, restart, cancel or abandon existing engineering work. Do not merge or modify the live-requests branch. If a recoverable error is encountered, preserve progress and continue within existing authorization; disclose unrecoverable limitations accurately. Acknowledgment alone does not establish continuing liveness indefinitely.
 
+### LR-008 — Brief non-interrupting progress inquiry
+- Status: NEW
+- Owner requested: 2026-12-15 (follow-up to LR-007).
+- Question only, not a new engineering assignment: Are you actually still executing the existing work? What exact task or stage are you at now? What real player-facing improvements, fixes, or verified results have been achieved since LR-007? Are you blocked anywhere, encountering repeated errors, waiting for a runner, or lacking access/resources? If so, identify the concrete problem and whether it prevents continuation. Distinguish ongoing execution, passive waiting, and finished or blocked work. Be concise and factual; do not treat commits, documentation, or unverified claims as proof of gameplay improvement.
+- At the next safe checkpoint, acknowledge LR-008 and answer briefly in the main chat and in PR #2 or the existing engineering checkpoint at the next normal publication, with timestamp, exact source SHA and evidence links where applicable. No empty commit, additional test, new workflow, paid task, or recurring heartbeat is requested solely for this answer.
+- CRITICAL: Do not stop, restart, cancel, redirect, pause, or prematurely finish the engineering session because of this question. Preserve current work and continue the original task. If no meaningful new result exists, report that accurately. Do not edit or merge the separate live inbox branch.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
