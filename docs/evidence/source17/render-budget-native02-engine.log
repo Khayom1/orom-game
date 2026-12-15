@@ -1,0 +1,7 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS actual Mobile Vulkan required <null>
+PASS actual output Window and readback are2340x1080 { "label": "initial", "window": [2340, 1080], "readback": [2340, 1080], "reported_texture": [3510.0, 1620.0], "logical_ui": [1560.0, 720.0], "stretch": [1.5, 1.5], "mode": 1, "aspect": 4 }
+PASS actual main volume handler preserves settled resolution <null>
+PASS actual main explicit quality handler restores valid ceiling <null>

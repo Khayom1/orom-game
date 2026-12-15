@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic Python artifact/negative tests; no engine/display/import/native performance run",
+  "started_utc": "2026-12-15T17:13:32.807190+00:00",
+  "finished_utc": "2026-12-15T17:13:38.075642+00:00",
+  "wall_seconds": 5.26851766999971,
+  "returncode": 0,
+  "sources_before": {
+    "tools/render_budget_probe.py": "3e0600c31cd475d403d9fcc627f57d932c20d4854e2687ed3d6c248c98322027",
+    "tests/test_render_budget_probe.py": "60961f98e90f8a88b395a08edeffc63c2b32495f304b905576edcb1bff8ddde1"
+  },
+  "sources_after": {
+    "tools/render_budget_probe.py": "3e0600c31cd475d403d9fcc627f57d932c20d4854e2687ed3d6c248c98322027",
+    "tests/test_render_budget_probe.py": "60961f98e90f8a88b395a08edeffc63c2b32495f304b905576edcb1bff8ddde1"
+  },
+  "source_unchanged": true,
+  "log_sha256": "f1ca497f1aec6750979c6d1a76d7bc4d28fb745773fcfeba0f8ef05a57577538"
+}
