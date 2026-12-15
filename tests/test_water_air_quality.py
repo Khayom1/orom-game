@@ -192,7 +192,7 @@ class WaterAirEvidenceTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError): AIR.verify_calibration(bad, self.root, self.output)
 
     def profile_fixture(self):
-        report = self.report_header(); report.update(resolution=[1280, 720],
+        report = self.report_header(); report.update(resolution=[1280, 720], engine_max_fps=0,
             before_water_sha256=AIR.STAR.UNCHANGED['shaders/water.gdshader'], after_water_sha256=AIR.STAR.WATER_AIR_SHA256, passes=[])
         start_us, start_draw = 100, 0
         for view in ('shore-fog', 'continuation-fog'):
@@ -202,6 +202,7 @@ class WaterAirEvidenceTests(unittest.TestCase):
                 photo['settling'] = {'ready': True, 'actual_draws': 24, 'stable_consecutive': 12}
                 intervals = [20000 + (j % 4) * 100 for j in range(60)]
                 report['passes'].append({'view': view, 'pass': i, 'candidate': candidate, 'fixed_fps': False, 'movie_path': '',
+                    'engine_max_fps_before': 0, 'engine_max_fps_after': 0, 'engine_max_fps_samples': [0] * 60,
                     'sample_frames': 60, 'frame_intervals_us': intervals, 'start_us': start_us, 'end_us': start_us + sum(intervals), 'elapsed_us': sum(intervals),
                     'draw_index_before': start_draw, 'draw_indices': list(range(start_draw + 1, start_draw + 61)),
                     'resources': [dict(zip(AIR.COUNTERS, (40, 10000, 1000, 2000))) for _ in range(60)],
@@ -214,6 +215,19 @@ class WaterAirEvidenceTests(unittest.TestCase):
         result = AIR.verify_profile(self.profile_fixture(), self.root, self.output)
         self.assertTrue(result['passed']); self.assertEqual(len(result['observations']), 8)
         self.assertTrue(all(row['after_to_before_wall_ratio'] == 1 for row in result['ratios']))
+
+    def test_nonzero_missing_or_boolean_actual_cap_cannot_pass_uncapped_experiment(self):
+        report = self.profile_fixture()
+        for kind in ('final', 'before', 'after', 'during', 'missing', 'boolean'):
+            bad = copy.deepcopy(report)
+            if kind == 'final': bad['engine_max_fps'] = 30
+            elif kind == 'before': bad['passes'][0]['engine_max_fps_before'] = 30
+            elif kind == 'after': bad['passes'][1]['engine_max_fps_after'] = 60
+            elif kind == 'during': bad['passes'][2]['engine_max_fps_samples'][30] = 30
+            elif kind == 'missing': bad['passes'][3].pop('engine_max_fps_samples')
+            else: bad['engine_max_fps'] = False
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, 'actual frame cap'):
+                AIR.verify_profile(bad, self.root, self.output)
 
     def test_partial_reordered_fixed_or_duplicated_draws_fail(self):
         report = self.profile_fixture()

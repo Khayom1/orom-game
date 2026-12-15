@@ -29,18 +29,22 @@ func measure(view: String, pass_index: int, candidate: bool) -> bool:
 	var start_us := Time.get_ticks_usec()
 	var previous_us := start_us
 	var start_draw := Engine.get_frames_drawn()
+	var cap_before := Engine.max_fps
 	var intervals: Array[int] = []
 	var draw_counts: Array[int] = []
+	var actual_caps: Array[int] = []
 	var resources: Array[Dictionary] = []
 	for i in SAMPLE_FRAMES:
 		await frames(1)
 		var now := Time.get_ticks_usec()
 		intervals.append(now - previous_us); previous_us = now
 		draw_counts.append(Engine.get_frames_drawn())
+		actual_caps.append(Engine.max_fps)
 		resources.append(Proof.stats())
 		if not time_left(): break
 	var complete := intervals.size() == SAMPLE_FRAMES and intervals.all(func(value): return value > 0)
 	check(label + " records60 actual ordinary draw intervals", complete, {"frames": intervals.size(), "elapsed_us": previous_us - start_us})
+	check(label + " remains explicitly uncapped throughout measurement", cap_before == 0 and Engine.max_fps == 0 and actual_caps.all(func(value): return value == 0))
 	check(label + " keeps the exact scene optical and material identity", identity == state_identity() and material_id == game.water_material.get_instance_id() and game.water_material.get_shader_parameter("weather_haze") == common_haze)
 	passes.append({"view": view, "pass": pass_index, "candidate": candidate,
 		"photo": picture.row, "optical": identity, "material_id": material_id,
@@ -48,6 +52,7 @@ func measure(view: String, pass_index: int, candidate: bool) -> bool:
 		"sample_frames": intervals.size(), "frame_intervals_us": intervals,
 		"start_us": start_us, "end_us": previous_us, "elapsed_us": previous_us - start_us,
 		"draw_index_before": start_draw, "draw_indices": draw_counts,
+		"engine_max_fps_before": cap_before, "engine_max_fps_after": Engine.max_fps, "engine_max_fps_samples": actual_caps,
 		"resources": resources, "fixed_fps": false, "movie_path": Engine.get_write_movie_path()})
 	progress()
 	return complete and time_left()
@@ -65,6 +70,9 @@ func run() -> void:
 	if not check("reference is the actual previous full water caller", reference != null and reference.code.sha256_text() == Air.BEFORE_SHA): await finish(); return
 	game = Scene.instantiate(); game.inspection = true; root.add_child(game)
 	game.settings.quality = 1; game.settings.adaptive = false; game.settings.fps = 0; game._apply_settings()
+	# The shipping selector0 means30FPS. Only this disclosed shader experiment
+	# overrides the real engine cap after applying the identical scene settings.
+	Engine.max_fps = 0
 	game.frame_sampling_active = false; game.controls.hud_visible = false; game.set_process(false)
 	game.player.enabled = false; game.player.visible = false; game.player.set_physics_process(false)
 	game.rural_life.delivery.enabled = false
@@ -99,6 +107,7 @@ func finish() -> void:
 	check("all declared source and prepared raw inputs remain unchanged", unchanged)
 	check("both original water views complete the full60-frame ABBA", passes.size() == 8, passes.size())
 	check("separate shader profile respects its300s wall bound", time_left(), Time.get_ticks_msec() - started)
+	check("shader experiment remains explicitly uncapped at teardown", Engine.max_fps == 0, Engine.max_fps)
 	var passed := checks.all(func(row): return row.passed)
 	var result := {"passed": passed, "checks": checks, "passes": passes, "pictures": pictures, "loading": loading,
 		"source_hashes": source_before, "asset_hashes": assets_before, "source_unchanged": unchanged,
@@ -106,6 +115,7 @@ func finish() -> void:
 		"renderer": RenderingServer.get_current_rendering_method(), "display_server": DisplayServer.get_name(),
 		"engine": Engine.get_version_info().string, "adapter": RenderingServer.get_video_adapter_name(),
 		"resolution": [1280, 720], "elapsed_wall_seconds": (Time.get_ticks_msec() - started) / 1000.0,
+		"engine_max_fps": Engine.max_fps,
 		"scope": "Actual full main-scene Mobile ABBA of only previous versus corrected water air, same current sky/weather on both sides. Two staged existing shore/continuation cameras after real world loading; simulation frozen and inspection mode excludes active gameplay, persistence and audio. Raw actual60-frame intervals and counters are measured, never inferred from a cap. No invented timing pass threshold, physical A35 claim, or substitution for original47/131 and Night42/58 regressions."}
 	FileAccess.open(output + "/water-profile.json", FileAccess.WRITE).store_string(JSON.stringify(result, "\t"))
 	if is_instance_valid(game): game.queue_free()

@@ -209,6 +209,8 @@ def verify_calibration(report, root, output):
 
 def verify_profile(report, root, output):
     native_report(report, 'water ABBA')
+    require(type(report.get('engine_max_fps')) is int and report['engine_max_fps'] == 0,
+            'Water shader experiment final actual frame cap is not zero')
     require(report.get('resolution') == [1280, 720] and report.get('before_water_sha256') == STAR.UNCHANGED['shaders/water.gdshader']
             and report.get('after_water_sha256') == STAR.WATER_AIR_SHA256, 'ABBA shader/viewport identity changed')
     rows = report.get('passes', [])
@@ -220,6 +222,10 @@ def verify_profile(report, root, output):
                 'Water pass order is not the complete ABBA')
         require(row.get('fixed_fps') is False and row.get('movie_path') == '' and row.get('sample_frames') == 60,
                 'Water timing uses an artificial cadence or incomplete sampling')
+        require(all(type(row.get(k)) is int and row[k] == 0 for k in ('engine_max_fps_before', 'engine_max_fps_after'))
+                and len(row.get('engine_max_fps_samples', [])) == 60
+                and all(type(value) is int and value == 0 for value in row['engine_max_fps_samples']),
+                'Water shader experiment sampled actual frame cap is not zero')
         intervals = row.get('frame_intervals_us', [])
         require(len(intervals) == 60 and all(type(v) is int and v > 0 for v in intervals), 'Invalid actual water frame intervals')
         require(all(type(row.get(k)) is int for k in ('start_us', 'end_us', 'elapsed_us'))
