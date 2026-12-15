@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 13:22:35 UTC",
+  "updated_utc": "2026-12-15 13:42:28 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-  "baseline_acceptance": "Native gameplay/imported-character gates passed in49544759209; full exact-source Android/render/soak acceptance pending at preparation",
+  "baseline_acceptance": "Original source16 run49544759209 native gates, Mesa render, signed ARM64 export/provenance and1440-second soak passed; Android evidence and full delivery acceptance still pending.",
   "coordination_branch": "coordination/orom-05-parallel",
   "lead_protected_branches": [
     "main",
@@ -19,8 +19,8 @@
       "role": "OROM Terrain",
       "branch": "parallel/orom-terrain-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "RESERVED_FOR_LAUNCH",
-      "actually_launched": false,
+      "state": "CLAIMED_IMPLEMENTING_REPORTED",
+      "actually_launched": true,
       "allowed_paths": "- `game/world_stream.gd`.\n- `shaders/rural_terrain.gdshader`, `shaders/terrain.gdshader`.\n- `tools/build_distant_ridges.py`, derivative-ҳои мавҷудаи `assets/surfaces/distant_ridges.*`.\n- Файлҳои нав бо prefix-и `game/terrain_quality_*`, `shaders/terrain_quality_*`, `tools/terrain_quality_*`, `qa/terrain_quality_*`, `tests/test_terrain_quality_*`.\n- `assets/terrain_quality/**` бо manifest/license-и худ; `docs/TERRAIN_QUALITY_*.md`.\n- Ягон файли game/rural_world.gd, foliage/water shader, orchard controller ё layout берун аз ин ownership нест.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, water/foliage/orchard, save/LAN, phone/controls/performance, workflow/export/signing/delivery shared edits",
       "dependencies": [
@@ -30,15 +30,22 @@
       "status_path": "coordination/status/TERRAIN-01.md",
       "handoff_path": "coordination/handoffs/TERRAIN-01.md",
       "proposal_path": "coordination/proposals/TERRAIN-01.md",
-      "prompt": "coordination/prompts/OROM_TERRAIN_START.md"
+      "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
+      "claim_observed_utc": "2026-12-15 13:42:28 UTC",
+      "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
+      "last_observed_head": "e372325a5453dc132d516214f6e6bf63d38872e7",
+      "last_verified_product_result": "No scoped product change or native/render PASS submitted at observed checkpoint; initial environment/ownership claim read directly.",
+      "lead_messages_path": "coordination/messages/TERRAIN-01.md",
+      "response_path": "coordination/status/TERRAIN-01.md",
+      "pending_lead_message": "LEAD-TERRAIN-001"
     },
     {
       "id": "FAUNA-01",
       "role": "OROM Fauna",
       "branch": "parallel/orom-fauna-quality",
       "prepared_head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "RESERVED_FOR_LAUNCH",
-      "actually_launched": false,
+      "state": "CLAIMED_IMPLEMENTING_REPORTED",
+      "actually_launched": true,
       "allowed_paths": "- `game/rural_goat.gd`, `game/rural_fauna.gd`.\n- `tools/build_rural_goat.py`, `tools/rural_fauna_assets.py`.\n- `shaders/goat_coat.gdshader`, `shaders/goat_details.gdshader`, `assets/rural_fauna/**`.\n- Файлҳои нав бо prefix-и `game/fauna_quality_*`, `shaders/fauna_quality_*`, `tools/fauna_quality_*`, `qa/fauna_quality_*`, `tests/test_fauna_quality_*`.\n- `assets/audio/fauna/**` бо manifest/license-и худ; `docs/FAUNA_QUALITY_*.md`.\n- Садои NPC, transport-и LAN, world save ва human character visual берун аз ownership мебошанд.",
       "forbidden_shared_paths": "See complete standalone prompt and README; no game/main, rural_world, character_visual, world_save, LAN/rural_life/layout/profiles, phone/performance, workflow/export/signing/delivery shared edits",
       "dependencies": [
@@ -49,10 +56,18 @@
       "status_path": "coordination/status/FAUNA-01.md",
       "handoff_path": "coordination/handoffs/FAUNA-01.md",
       "proposal_path": "coordination/proposals/FAUNA-01.md",
-      "prompt": "coordination/prompts/OROM_FAUNA_START.md"
+      "prompt": "coordination/prompts/OROM_FAUNA_START.md",
+      "claim_observed_utc": "2026-12-15 13:42:28 UTC",
+      "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
+      "last_observed_head": "7fad8ea19c91833b93805426f434025a3321893b",
+      "last_verified_product_result": "No scoped product change or native/render PASS submitted at observed checkpoint; initial environment/ownership claim read directly.",
+      "lead_messages_path": "coordination/messages/FAUNA-01.md",
+      "response_path": "coordination/status/FAUNA-01.md",
+      "pending_lead_message": "LEAD-FAUNA-001"
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
   "ci_policy": "Helper-only meaningful commits carry[skip ci] before opening/synchronizing draft PR. Full combined source acceptance stays pending. No workflow edits; integration lead creates unskipped integration commit and runs all original gates.",
-  "handoff_review": "Separate draft PRs target feature/orom-sarband after actual scoped validation; never merge or push shared branches."
+  "handoff_review": "Separate draft PRs target feature/orom-sarband after actual scoped validation; never merge or push shared branches.",
+  "communication_protocol": "coordination/COMMUNICATION.md"
 }

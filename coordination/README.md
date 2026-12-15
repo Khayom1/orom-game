@@ -4,7 +4,9 @@ Prepared 2026-12-15 13:22:35 UTC for **LR-016**. This branch contains coordinati
 
 ## Source and actual readiness
 
-Both helper branches were created from `1cefb799ad4b6519b02ead0aded31d546c5cdf31`. Their initial HEAD is exactly that commit. No helper chat has been launched by the lead. State: **RESERVED_FOR_LAUNCH / READY FOR OWNER TO START**. Each helper must first inspect current branch state, initialize its own status/handoff in its own branch, and validate the available runtime. Source16 native gates passed; its full Android/render/1440-second acceptance was still executing in run49544759209 when these materials were prepared. Do not call it an already accepted final APK.
+Both helper branches were created from `1cefb799ad4b6519b02ead0aded31d546c5cdf31`. **Owner-launched claims verified at 2026-12-15 13:42:28 UTC: TERRAIN-01 and FAUNA-01 have each written their own status and reported initial shell/GitHub access.** Registry records observed HEAD/status blobs. Claims do not prove product improvements or continuous execution. Lead did not launch chats. Source16 Android acceptance continues independently; native/render/export/soak stages passed.
+
+[Two-way protocol](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/COMMUNICATION.md) · [Terrain messages](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/messages/TERRAIN-01.md) · [Fauna messages](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/messages/FAUNA-01.md)
 
 - [Complete OROM Terrain launch prompt](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/prompts/OROM_TERRAIN_START.md)
 - [Complete OROM Fauna launch prompt](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/prompts/OROM_FAUNA_START.md)
@@ -19,8 +21,8 @@ TERRAIN-01 owns only the precise terrain/shore paths in its prompt. FAUNA-01 own
 
 Only the lead changes this branch's README/TASKS/prompts. Helpers write status, handoff and proposals **in their own branches**, at the three task-specific paths in TASKS.json. This avoids a shared status document and competing branch ref writes. Initial status files are intentionally not claimed on behalf of an unstarted session.
 
-- [Terrain live status location](https://github.com/Khayom1/orom-game/blob/parallel/orom-terrain-quality/coordination/status/TERRAIN-01.md) — helper initializes after launch.
-- [Fauna live status location](https://github.com/Khayom1/orom-game/blob/parallel/orom-fauna-quality/coordination/status/FAUNA-01.md) — helper initializes after launch.
+- [Terrain live status location](https://github.com/Khayom1/orom-game/blob/parallel/orom-terrain-quality/coordination/status/TERRAIN-01.md) — actual claim read directly; see latest file for subsequent progress.
+- [Fauna live status location](https://github.com/Khayom1/orom-game/blob/parallel/orom-fauna-quality/coordination/status/FAUNA-01.md) — actual claim read directly; see latest file for subsequent progress.
 
 Read the latest file/branch before writing; use a fresh content SHA or current parent and non-force fast-forward. Never reset another change. If a ref advances unexpectedly, inspect the new state rather than overwrite it.
 
