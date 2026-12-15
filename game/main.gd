@@ -1,5 +1,9 @@
 extends Node3D
 
+const Shore = preload("res://game/shore.gd")
+const Climate = preload("res://game/climate.gd")
+const Atmosphere = preload("res://game/atmosphere.gd")
+const BeachDetail = preload("res://game/beach_detail.gd")
 const Player = preload("res://game/player.gd")
 const Controls = preload("res://game/touch_controls.gd")
 const CharacterVisual = preload("res://game/character_visual.gd")
@@ -21,7 +25,11 @@ var life: Node3D
 var nature: Node3D
 var soundscape: Node
 var water_material: ShaderMaterial
-var terrain_material: Material
+var terrain_material: ShaderMaterial
+var climate := Climate.new()
+var atmosphere: Atmosphere
+var beach: BeachDetail
+var foot := -1.0
 var sky_material: ShaderMaterial
 var rock_scene: PackedScene
 var world_environment: WorldEnvironment
@@ -34,6 +42,7 @@ var seats: Array[Node3D] = []
 var photo: Texture2D
 var photo_high: Texture2D
 var initialized := false
+var inspection := false # Set by isolated SceneTree tests before _ready.
 var smoke_test := false
 var visual_test := false
 var android_test := false
@@ -74,6 +83,11 @@ func _ready() -> void:
 	_create_water()
 	_create_shore()
 	_create_player()
+	beach = BeachDetail.new()
+	add_child(beach)
+	atmosphere = Atmosphere.new()
+	add_child(atmosphere)
+	atmosphere.setup(world_environment.environment, sun, sky_material, water_material, terrain_material)
 	_create_ui()
 	interaction=Interaction.new()
 	add_child(interaction)
@@ -81,7 +95,7 @@ func _ready() -> void:
 	interaction.performed.connect(_interaction_performed)
 	soundscape=Soundscape.new()
 	add_child(soundscape)
-	soundscape.setup(player,not smoke_test)
+	soundscape.setup(player,not smoke_test and not inspection)
 	player.stepped.connect(_step)
 	stones=Node3D.new()
 	add_child(stones)
@@ -91,13 +105,13 @@ func _ready() -> void:
 		add_child(nature)
 		nature.setup(_shore_height,player)
 	life=LivingWorld.new()
-	life.save_enabled=not smoke_test and not android_test
+	life.save_enabled=not smoke_test and not android_test and not inspection
 	add_child(life)
 	life.setup(player,_shore_height)
 	interaction.actor_available=life.action_available
-	# This authored photographic environment is a morning location. Elapsed time,
-	# weather, needs and wildlife continue; a false visual day/night cycle does not.
-	life.time_scale=0.0
+	life.time_scale = 0.0
+	life.automatic_weather = false
+	_update_climate(0.0)
 	if life.has_method("register_seat"):
 		for seat in seats: life.register_seat(seat.global_position,float(seat.get_meta("facing",0.0)))
 	life.subtitle_requested.connect(_show_subtitle)
@@ -108,7 +122,7 @@ func _ready() -> void:
 	initialized=true
 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
 	if smoke_test: _run_smoke_test.call_deferred()
-	elif not android_test: _show_subtitle("Соҳил шуморо интизор аст. Оҳиста қадам занед.","",5.0)
+	elif not android_test and not inspection: _show_subtitle("Соҳил шуморо интизор аст. Оҳиста қадам занед.","",5.0)
 
 func _create_environment() -> void:
 	world_environment = WorldEnvironment.new()
@@ -144,15 +158,11 @@ func _create_environment() -> void:
 
 func _create_water() -> void:
 	var surface := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(220.0, 180.0)
-	plane.subdivide_width = 112
-	plane.subdivide_depth = 92
-	surface.mesh = plane
-	surface.position = Vector3(0.0, 0.0, -86.0)
+	surface.mesh = Shore.lake_mesh()
 	water_material = ShaderMaterial.new()
 	water_material.shader = WATER
 	water_material.set_shader_parameter("photograph", photo)
+	water_material.set_shader_parameter("bed", preload("res://assets/surfaces/coast_sand_02.jpg"))
 	surface.material_override = water_material
 	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(surface)
@@ -169,62 +179,38 @@ func _create_player() -> void:
 	camera=player.camera
 
 func _shore_height(x:float,z:float) -> float:
-	var shoreline:=1.1+sin(x*0.47)*0.58+sin(x*1.12)*0.18
-	var beach:=clampf((z-shoreline)*0.16,-3.2,0.82)
-	var upland:=smoothstep(8.0,28.0,z)*(0.95+sin(x*0.16)*0.50+sin(z*0.21)*0.25)
-	var edge:=pow(maxf(0.0,absf(x)-23.0)/9.0,2.0)*3.8+pow(maxf(0.0,z-28.0),2.0)*0.025
-	return beach+upland+edge+sin(x*1.7+z*0.8)*0.035
+	return Shore.height(x, z)
 
 func _create_shore() -> void:
-	var builder:=SurfaceTool.new()
-	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in range(80):
-		for x in range(96):
-			var px:=-32.0+float(x)*2.0/3.0
-			var pz:=-14.0+float(z)*0.6
-			_add_ground_vertex(builder,px,pz)
-			_add_ground_vertex(builder,px+2.0/3.0,pz)
-			_add_ground_vertex(builder,px+2.0/3.0,pz+0.6)
-			_add_ground_vertex(builder,px,pz)
-			_add_ground_vertex(builder,px+2.0/3.0,pz+0.6)
-			_add_ground_vertex(builder,px,pz+0.6)
-	builder.generate_normals()
-	builder.generate_tangents()
-	var ground:=MeshInstance3D.new()
-	ground.mesh=builder.commit()
-	if ResourceLoader.exists("res://shaders/terrain.gdshader"):
-		var mat:=ShaderMaterial.new()
-		mat.shader=load("res://shaders/terrain.gdshader")
-		mat.set_shader_parameter("soil_albedo",load(VISUAL+"ground_diff.jpg"))
-		mat.set_shader_parameter("soil_normal",load(VISUAL+"ground_normal.jpg"))
-		mat.set_shader_parameter("soil_roughness",load(VISUAL+"ground_rough.jpg"))
-		terrain_material=mat
-	else:
-		var mat:=StandardMaterial3D.new()
-		mat.albedo_texture=load(VISUAL+"ground_diff.jpg")
-		mat.normal_enabled=true
-		mat.normal_texture=load(VISUAL+"ground_normal.jpg")
-		mat.roughness=0.95
-		terrain_material=mat
-	ground.material_override=terrain_material
-	add_child(ground)
-	ground.create_trimesh_collision()
+	terrain_material = ShaderMaterial.new()
+	terrain_material.shader = preload("res://shaders/terrain.gdshader")
+	terrain_material.set_shader_parameter("soil_albedo", load(VISUAL+"ground_diff.jpg"))
+	terrain_material.set_shader_parameter("soil_normal", load(VISUAL+"ground_normal.jpg"))
+	terrain_material.set_shader_parameter("soil_roughness", load(VISUAL+"ground_rough.jpg"))
+	terrain_material.set_shader_parameter("sand", preload("res://assets/surfaces/sand_01.jpg"))
+	terrain_material.set_shader_parameter("sand_normal", preload("res://assets/surfaces/sand_01_normal.jpg"))
+	terrain_material.set_shader_parameter("coarse", preload("res://assets/surfaces/coast_sand_02.jpg"))
+	terrain_material.set_shader_parameter("stone", preload("res://assets/surfaces/dry_river_pebbles.jpg"))
+	terrain_material.set_shader_parameter("stone_normal", preload("res://assets/surfaces/dry_river_pebbles_normal.jpg"))
+	Shore.build_land(self,terrain_material)
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=314159
-	for i in range(48):
+	for i in range(106):
 		var side:=-1.0 if i%2==0 else 1.0
-		var x:=side*rng.randf_range(2.0,29.0)
-		var z:=rng.randf_range(-0.5,20.0)
+		var x:=side*rng.randf_range(2.0,29.0) if i<48 else side*rng.randf_range(27.0,109.0)
+		var z:=rng.randf_range(-0.5,20.0) if i<48 else rng.randf_range(-1.5,82.0)
 		var diameter:=rng.randf_range(0.28,1.5) if i<32 else rng.randf_range(1.1,2.8)
+		if Shore.open_ground(x,z) or (absf(x)<7.0 and z<5.0) or (absf(x)<15 and z>7): continue
 		var rock:=_rock_instance(diameter)
 		rock.position=Vector3(x,_shore_height(x,z)-diameter*0.05,z)
 		rock.rotation.y=rng.randf_range(-PI,PI)
 		add_child(rock)
 		for mesh in rock.find_children("*","MeshInstance3D",true,false):
 			mesh.lod_bias=0.45
+			mesh.visibility_range_end=46.0 if diameter<1.1 else 90.0
 			if diameter<0.50 or z>18.0: mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_rock_collision(rock,diameter*0.44,diameter*0.24)
-	for at in [Vector2(-4,5.2),Vector2(5,5.6),Vector2(-8,12),Vector2(9,16)]:
+	for at in [Vector2(-4,5.2),Vector2(5,5.6),Vector2(-8,8.2),Vector2(15,7.3)]:
 		var marker:=Node3D.new()
 		marker.position=Vector3(at.x,_shore_height(at.x,at.y)+0.02,at.y)
 		marker.set_meta("facing",0.0)
@@ -238,7 +224,8 @@ func _create_shore() -> void:
 		marker.add_child(seat)
 		_seat_collision(marker)
 	# Terrain has tangible outer ridges; hidden collision prevents leaving its finite mesh.
-	for pair in [[Vector3(-32,3,10),Vector3(0.5,12,50)],[Vector3(32,3,10),Vector3(0.5,12,50)],[Vector3(0,3,34),Vector3(65,12,0.5)],[Vector3(0,-1,-14),Vector3(65,6,0.5)]]:
+	for pair in [[Vector3(-120,10,48),Vector3(0.5,64,144)], [Vector3(120,10,48),Vector3(0.5,64,144)],
+			[Vector3(0,15,120),Vector3(240,86,0.5)], [Vector3(0,-1,-24),Vector3(240,9,0.5)]]:
 		var body:=StaticBody3D.new()
 		body.position=pair[0]
 		var collision:=CollisionShape3D.new()
@@ -271,23 +258,25 @@ func _seat_collision(marker:Node3D) -> void:
 	marker.add_child(support)
 
 func _create_pickups() -> void:
-	for i in range(16):
-		var x:=-5.0+float(i%8)*1.4
-		var z:=3.8+float(i/8)*2.4
+	var spots := [
+		Vector2(-6.1, 3.9), Vector2(-4.2, 3.5), Vector2(-3.9, 3.1), Vector2(-1.3, 2.5),
+		Vector2(1.8, 3.4), Vector2(2.3, 3.2), Vector2(2.94, 4.38), Vector2(7.27,3.71),
+		Vector2(-7.8, 5.5), Vector2(-5.1, 6.2), Vector2(-2.6, 6.8), Vector2(-1.7, 5.8),
+		Vector2(0.6, 6.2), Vector2(3.2, 5.3), Vector2(6.0, 6.6), Vector2(8.1, 4.0)]
+	for i in spots.size():
+		var x: float = spots[i].x
+		var z: float = spots[i].y
 		var stone:=Stone.new()
 		stone.terrain_height=_shore_height
 		stone.position=Vector3(x,_shore_height(x,z)+0.045,z)
 		stones.add_child(stone)
-		var model:=_rock_instance(0.17)
+		var model:=_rock_instance(0.118 + 0.014*(i % 4))
+		model.rotation.y = i * 2.4
 		for mesh in model.find_children("*","MeshInstance3D",true,false): mesh.lod_bias=0.15
 		model.position.y=-0.04
 		stone.add_child(model)
 		stone.touched_water.connect(_add_ripple)
 		stone.disturbed.connect(_disturbance)
-
-func _add_ground_vertex(builder: SurfaceTool, x: float, z: float) -> void:
-	builder.set_uv(Vector2(x * 0.5, z * 0.5))
-	builder.add_vertex(Vector3(x, _shore_height(x, z), z))
 
 func _rock_instance(diameter: float) -> Node3D:
 	var holder := Node3D.new()
@@ -388,6 +377,10 @@ func _interaction_performed(kind:StringName,target:Node3D) -> void:
 		_add_ripple(Vector2(interaction.last_water_point.x,interaction.last_water_point.z),0.38)
 
 func _step(at:Vector3,surface:StringName,intensity:float) -> void:
+	if surface != &"water":
+		surface = Shore.surface(at)
+		foot = -foot
+		beach.stamp(at, atan2(-player.velocity.x,-player.velocity.z), foot)
 	soundscape.event(surface,at,intensity)
 	if life!=null: life.notify_event(at,intensity*0.4,&"footstep")
 	if surface==&"water": _add_ripple(Vector2(at.x,at.z),intensity*0.25)
@@ -402,17 +395,30 @@ func _add_ripple(at:Vector2,power:float) -> void:
 	ripple_count+=1
 	if soundscape!=null and power>0.2: soundscape.event(&"splash",Vector3(at.x,0,at.y),power)
 
+func _update_climate(foreground: float) -> void:
+	climate.advance(foreground)
+	var state := climate.conditions
+	life.hour = state.hour
+	life.wind = state.wind
+	life.rain = state.rain
+	life.fog = state.fog
+	life.storm_approaching = state.rain_in > 0.0 and state.rain_in < 1.25
+	atmosphere.apply(state, camera.global_position, foreground, false)
+	beach.advance(foreground,state.rain)
+	terrain_material.set_shader_parameter("breeze", state.wind + 0.3)
+	terrain_material.set_shader_parameter("clock_seconds", clock_seconds)
+
 func _process(delta:float) -> void:
 	if not initialized: return
 	var wall_interval:=_record_frame_interval()
-	clock_seconds=fmod(clock_seconds+delta,36000.0)
+	clock_seconds=fmod(clock_seconds+wall_interval,36000.0)
+	_update_climate(wall_interval)
 	water_material.set_shader_parameter("clock_seconds",clock_seconds)
 	water_material.set_shader_parameter("breeze",life.wind+0.3)
 	if nature!=null: nature.set_wind(life.wind+0.2)
 	for i in range(ripples.size()):
 		ripples[i].advance(delta)
 		water_material.set_shader_parameter("impulse_%d"%i,ripples[i].shader_data())
-	if terrain_material is ShaderMaterial: terrain_material.set_shader_parameter("rain_wetness",life.rain)
 	if save_clock>=0:
 		save_clock-=delta
 		if save_clock<0: _save_settings()
@@ -511,6 +517,8 @@ func _apply_settings() -> void:
 	soundscape.set_level("Voices",float(settings.voice_volume))
 	soundscape.set_level("Music",float(settings.music_volume))
 	if nature!=null: nature.set_quality(q)
+	beach.set_quality(q)
+	atmosphere.quality=q
 	if q==2 and photo_high==null and ResourceLoader.exists(VISUAL+"panorama_8k.jpg"):
 		photo_high=load(VISUAL+"panorama_8k.jpg")
 	var selected:Texture2D=photo_high if q==2 and photo_high!=null else photo
@@ -521,12 +529,12 @@ func _apply_settings() -> void:
 
 func _load_settings() -> void:
 	var config:=ConfigFile.new()
-	if not smoke_test and not android_test and config.load("user://orom.cfg")==OK:
+	if not smoke_test and not android_test and not inspection and config.load("user://orom.cfg")==OK:
 		for key in settings:
 			settings[key]=config.get_value("settings",key,settings[key])
 
 func _save_settings() -> void:
-	if smoke_test or android_test: return
+	if smoke_test or android_test or inspection: return
 	var config:=ConfigFile.new()
 	for key in settings: config.set_value("settings",key,settings[key])
 	config.save("user://orom.cfg")

@@ -1,5 +1,9 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, depth_draw_opaque;
+render_mode unshaded, cull_disabled, depth_draw_opaque, fog_disabled;
+#include "res://shaders/shore.gdshaderinc"
+#include "res://shaders/lake_sky.gdshaderinc"
+uniform sampler2D bed : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float rain = 0.0;
 uniform sampler2D photograph : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec4 impulse_0 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform vec4 impulse_1 = vec4(0.0, 0.0, 100.0, 0.0);
@@ -35,10 +39,6 @@ float swell(vec2 p, float t) {
     return (sin(dot(p, vec2(1.6, 1.0)) + t * 0.75 + sin(warp_a) * 0.75) * 0.019 +
             sin(dot(p, vec2(-0.8, 2.4)) + t * 0.97 + sin(warp_b) * 0.85) * 0.011) * breeze;
 }
-vec2 panorama_uv(vec3 d) {
-    vec3 v = normalize(d);
-    return vec2(fract(atan(v.x, -v.z) / TAU + 0.5), acos(clamp(v.y, -1.0, 1.0)) / PI);
-}
 vec3 filtered_reflection(vec3 direction, float minimum_lod) {
     vec2 uv = panorama_uv(direction);
     vec2 dx = dFdx(uv);
@@ -55,7 +55,7 @@ vec3 filtered_reflection(vec3 direction, float minimum_lod) {
 }
 void vertex() {
     vec3 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-    VERTEX.y += swell(p.xz, clock_seconds);
+    VERTEX.y += swell(p.xz, clock_seconds) + swash(p.xz, clock_seconds, breeze);
     world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 void fragment() {
@@ -79,19 +79,36 @@ void fragment() {
     vec3 view_dir = normalize(CAMERA_POSITION_WORLD - world_pos);
     float distance_to_eye = length(CAMERA_POSITION_WORLD - world_pos);
     grad *= 1.0 - smoothstep(25.0, 85.0, distance_to_eye);
+    float d = p.y - coast(p.x);
+    float depth = max(0.0, world_pos.y - bank_height(p));
+    // Approach, crest and draw-down share the actual vertex displacement.
+    float breaking = smoothstep(-4.2, -0.35, d);
+    grad.y += breaking * 0.078 * cos(t * 1.49 - d * 1.92 + sin(p.x * 0.73 + t * 0.25) * 0.60);
+    vec3 chop = texture(field, p * 0.087 + drift * 2.0).rgb;
+    vec3 secondary = texture(field, p.yx * 0.121 - drift * 2.2).rgb;
+    grad += (chop.rg + secondary.gr - 1.0) * (0.085 * breeze + 0.025) *
+        (1.0 - smoothstep(9.0, 70.0, distance_to_eye));
+    grad += (vec2(chop.b, secondary.b) - 0.5) * (0.066 * rain);
     vec3 normal = normalize(vec3(-grad.x, 1.0, -grad.y));
     vec3 ray = reflect(-view_dir, normal);
-    vec3 reflection = filtered_reflection(ray, 0.9 + smoothstep(12.0, 65.0, distance_to_eye) * 1.8);
-    float fresnel = 0.025 + 0.975 * pow(1.0 - max(dot(normal, view_dir), 0.0), 5.0);
-    vec3 shallow = vec3(0.035, 0.14, 0.125);
-    vec3 deep = vec3(0.025, 0.075, 0.085);
-    float shore = 1.1 + sin(p.x * 0.47) * 0.58 + sin(p.x * 1.12) * 0.18;
-    float depth = max(0.0, (shore - p.y) * 0.16);
-    vec3 body = mix(shallow, deep, smoothstep(0.1, 2.2, depth));
-    vec3 color = mix(body, reflection * 0.92, clamp(0.38 + fresnel * 0.62, 0.0, 1.0));
-    vec3 horizon = filtered_reflection(vec3(ray.x, 0.025, ray.z), 2.0);
-    float foam = (1.0 - smoothstep(0.04, 0.19, depth)) * smoothstep(0.0, 0.025, depth);
-    foam *= pow(sin(p.y * 8.0 + t * 0.8 + sin(p.x * 2.0)) * 0.5 + 0.5, 6.0) * 0.28;
-    color = mix(color, vec3(0.68, 0.74, 0.68), foam);
-    ALBEDO = mix(color, horizon, smoothstep(95.0, 170.0, distance_to_eye) * 0.62);
+    vec3 photo = filtered_reflection(ray, 0.9 + smoothstep(12.0, 65.0, distance_to_eye) * 1.8);
+    vec3 reflection = lit_sky(ray, photo, true);
+    float fresnel = 0.025 + 0.975 * pow(1.0 - clamp(dot(normal, view_dir), 0.0, 1.0), 5.0);
+    float light = (0.065 + 0.935 * sky_state.x) * (1.0 - sky_state.z * 0.56);
+    vec3 shallows = texture(bed, p * 0.263 + grad * 0.16).rgb * vec3(0.78, 0.92, 0.84);
+    shallows *= 0.9 + 0.21 * smoothstep(0.45, 0.87, chop.r + secondary.g - 0.42);
+    vec3 body = mix(shallows, vec3(0.032, 0.175, 0.143), smoothstep(0.0, 0.55, depth));
+    body = mix(body, vec3(0.018, 0.072, 0.093), smoothstep(0.48, 2.7, depth));
+    vec3 color = mix(body * light, reflection, clamp(0.08 + fresnel * 0.84 + 0.14 * smoothstep(0.13, 0.96, depth), 0.0, 1.0));
+    float foam = 1.0 - smoothstep(0.012, 0.066, depth + (chop.g - 0.5) * 0.042);
+    float crests = smoothstep(0.046, 0.097, world_pos.y) * (1.0 - smoothstep(0.12, 0.35, depth));
+    foam = max(foam, crests * 0.72) * smoothstep(0.24, 0.83, secondary.g + 0.31 * chop.b);
+    color = mix(color, vec3(0.81, 0.88, 0.84) * light, foam * 0.58);
+    float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));
+    color = mix(color, lake_horizon() * 0.79, air);
+    // Beyond the simulated waves meet the exact camera ray of the photographic
+    // backdrop. The far edge no longer cuts a straight stripe across the lake.
+    vec3 distant = landscape_light(textureLod(photograph, panorama_uv(-view_dir), 0.9).rgb);
+    distant = mix(distant, lake_horizon() * 0.8, mist);
+    ALBEDO = mix(color, distant, smoothstep(95.0, 205.0, distance_to_eye));
 }

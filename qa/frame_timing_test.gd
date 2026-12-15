@@ -12,6 +12,7 @@ func check(label: String, passed: bool, detail: Variant = "") -> void:
 
 func _run() -> void:
 	var game = MainScene.instantiate()
+	game.inspection = true
 	root.add_child(game)
 	game.set_process(false)
 	# The real scene initializes normally. Disable persistence for lifecycle checks.

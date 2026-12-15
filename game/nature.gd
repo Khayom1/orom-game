@@ -1,4 +1,5 @@
 extends Node3D
+const Shore = preload("res://game/shore.gd")
 ## Authored organic geometry, batched grass and a short recovering GPU foot trail.
 ## This generator is original OROM code; its sole texture input is licensed soil.
 const FoliageShader = preload("res://shaders/foliage.gdshader")
@@ -20,6 +21,7 @@ var _last_player := Vector3.ZERO
 var _wind := 0.65
 var _quality := 1
 var grass_instances := 0
+var grass_clearance := INF
 var tree_count := 0
 var reed_instances := 0
 
@@ -110,39 +112,49 @@ func _create_grass() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 512991
 	# Twenty bounded patches can cull independently; 4000 clumps = 40000 triangles.
-	var row_counts := [320, 250, 150, 80]
+	var row_counts := [255, 285, 150, 80]
 	for row in 4:
 		for column in 5:
 			var count: int = row_counts[row]
-			var center := Vector3(-24.0 + column * 12.0, 0, 5.0 + row * 8.0)
+			var center := Vector3(-24.0 + column * 12.0, 0, 10.0 + row * 8.0)
 			var batch := MultiMesh.new()
 			batch.transform_format = MultiMesh.TRANSFORM_3D
 			batch.use_custom_data = true
 			batch.mesh = mesh
 			batch.instance_count = count
+			var used := 0
 			for i in count:
 				var x := center.x
 				var z := center.z
-				for attempt in 24:
+				var found := false
+				for attempt in 12:
 					x = center.x + rng.randf_range(-5.95, 5.95)
 					z = center.z + rng.randf_range(-3.9, 3.9)
 					var trail_x := sin(z * 0.22) * 2.0
-					if absf(x - trail_x) > 1.65 + rng.randf_range(0, 0.28) and _height_at(x, z) > 0.11:
+					if absf(x - trail_x) > 1.65 + rng.randf_range(0, 0.28) and z > Shore.waterline(x) + 6.98 + rng.randf_range(0.0, 1.05) and not Shore.open_ground(x,z):
+						found = true
 						break
+				if not found: continue
 				var scale_y := rng.randf_range(0.70, 1.38)
+				grass_clearance = minf(grass_clearance, z-Shore.waterline(x))
 				var transform := Transform3D(Basis(Vector3.UP, rng.randf_range(-PI, PI)).scaled(Vector3(rng.randf_range(0.75, 1.2), scale_y, rng.randf_range(0.75, 1.2))), Vector3(x - center.x, _height_at(x, z) - 0.025, z - center.z))
-				batch.set_instance_transform(i, transform)
-				batch.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), 0, 1))
+				batch.set_instance_transform(used, transform)
+				batch.set_instance_custom_data(used, Color(rng.randf(), rng.randf(), 0, 1))
+				used += 1
+			if used == 0: continue
+			batch.visible_instance_count = used
 			var patch := MultiMeshInstance3D.new()
 			patch.name = "Meadow_%d_%d" % [column, row]
 			patch.position = center
 			patch.multimesh = batch
+			patch.set_meta("valid_clumps", used)
 			patch.material_override = _grass_material
 			patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			patch.extra_cull_margin = 0.8
 			add_child(patch)
 			_patches.append(patch)
-			grass_instances += count
+			grass_instances += used
+			patch.multimesh.custom_aabb = AABB(Vector3(-6.5,-1.0,-4.6),Vector3(13,10,9.2))
 
 func _branch(builder: SurfaceTool, points: Array[Vector3], start_radius: float, end_radius: float, sides: int, color: Color) -> void:
 	var distance_along := 0.0
@@ -262,9 +274,9 @@ func _tree_mesh(seed_value: int) -> Array[ArrayMesh]:
 
 func _create_trees() -> void:
 	var variants: Array = [_tree_mesh(4517), _tree_mesh(9043), _tree_mesh(11779)]
-	var placements := [Vector4(-13, 16, 1.05, 0.3), Vector4(18, 20, 1.15, -1.1),
+	var placements := [Vector4(-21.5, 18, 1.05, 0.3), Vector4(18, 20, 1.15, -1.1),
 		Vector4(-24, 28, 1.2, 2.2), Vector4(9, 30, 0.9, 0.8), Vector4(25, 9, 1.0, -2.0),
-		Vector4(-8, 8, 0.31, 1.1), Vector4(9, 12, 0.36, -0.6), Vector4(-19, 8, 0.38, 2.7)]
+		Vector4(-10, 8.6, 0.31, 1.1), Vector4(13.5, 8.9, 0.36, -0.6), Vector4(-19, 8, 0.38, 2.7)]
 	for i in placements.size():
 		var placement: Vector4 = placements[i]
 		var tree := Node3D.new()
@@ -315,8 +327,8 @@ func _create_reeds() -> void:
 	rng.seed = 8741
 	for i in 72:
 		var side := -1.0 if i % 2 == 0 else 1.0
-		var x := side * rng.randf_range(7.0, 20.0)
-		var z := 2.4 + sin(x * 0.47) * 0.58 + rng.randf_range(0.0, 1.0)
+		var x := side * (rng.randf_range(17.5, 22.0) if i%3 else rng.randf_range(8.1, 9.6))
+		var z := Shore.waterline(x) + rng.randf_range(-0.48, 0.9)
 		var size := rng.randf_range(0.65, 1.1)
 		reeds.set_instance_transform(i, Transform3D(Basis(Vector3.UP, rng.randf_range(-PI, PI)).scaled(Vector3.ONE * size), Vector3(x, _height_at(x,z), z)))
 		reeds.set_instance_custom_data(i, Color(rng.randf(), 0.5, 0, 1))
@@ -335,7 +347,7 @@ func set_quality(index: int) -> void:
 	var densities := [0.60, 0.85, 1.0]
 	var distances := [25.0, 36.0, 48.0]
 	for patch in _patches:
-		patch.multimesh.visible_instance_count = int(patch.multimesh.instance_count * densities[_quality])
+		patch.multimesh.visible_instance_count = int(patch.get_meta("valid_clumps",patch.multimesh.instance_count) * densities[_quality])
 		patch.visibility_range_end = distances[_quality]
 		patch.visibility_range_end_margin = 3.0
 	for tree in _trees:

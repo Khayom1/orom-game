@@ -1,39 +1,65 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
-
+#include "res://shaders/shore.gdshaderinc"
 uniform sampler2D soil_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D soil_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D soil_roughness : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float texture_scale : hint_range(0.1, 2.0) = 0.54;
-uniform float wet_height : hint_range(0.0, 1.0) = 0.28;
-uniform float rain_wetness : hint_range(0.0, 1.0) = 0.0;
+uniform sampler2D soil_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D soil_roughness : filter_linear_mipmap, repeat_enable;
+uniform sampler2D sand : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D sand_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D coarse : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D field : filter_linear_mipmap, repeat_enable;
+uniform float rain_wetness = 0.0;
+uniform float clock_seconds = 0.0;
+uniform float breeze = 0.55;
 varying vec3 world_position;
+varying float steepness;
 
 void vertex() {
-	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    steepness = 1.0 - NORMAL.y;
 }
 
 void fragment() {
-	vec2 p = world_position.xz;
-	vec2 first = p * texture_scale;
-	vec2 second = vec2(-p.y, p.x) * texture_scale * 0.731 + vec2(2.17, 7.31);
-	float macro = 0.5 + 0.25 * sin(p.x * 0.19 + sin(p.y * 0.13)) + 0.25 * sin(p.y * 0.27 - p.x * 0.11);
-	float blend = smoothstep(0.23, 0.77, macro) * 0.64;
-	vec3 soil = mix(texture(soil_albedo, first).rgb, texture(soil_albedo, second).rgb, blend);
-	float path_center = sin(p.y * 0.22) * 2.0;
-	float path_noise = sin(p.y * 1.21 + sin(p.x * 1.7)) * 0.12;
-	float path = 1.0 - smoothstep(0.80, 1.65, abs(p.x - path_center) + path_noise);
-	float wet = 1.0 - smoothstep(-0.02, wet_height, world_position.y);
-	wet = max(wet, rain_wetness * 0.65);
-	vec3 dry = soil * mix(vec3(0.65, 0.72, 0.52), vec3(0.91, 0.88, 0.70), macro);
-	vec3 worn = mix(soil * vec3(0.80, 0.70, 0.53), vec3(0.24, 0.19, 0.12), 0.20);
-	vec3 ground = mix(dry, worn, path * 0.72);
-	ALBEDO = ground * mix(1.0, 0.48, wet);
-	vec3 n1 = texture(soil_normal, first).rgb;
-	vec3 n2 = texture(soil_normal, second).rgb;
-	n2.xy = vec2(n2.y, 1.0 - n2.x);
-	NORMAL_MAP = mix(n1, n2, blend);
-	NORMAL_MAP_DEPTH = mix(0.85, 0.34, path * 0.5 + wet * 0.5);
-	ROUGHNESS = mix(0.90 + texture(soil_roughness, first).r * 0.09, 0.52, wet);
-	SPECULAR = mix(0.16, 0.35, wet);
+    vec2 p = world_position.xz;
+    vec3 noise = texture(field, p * 0.023).rgb;
+    float fleck = texture(field, p * 0.24).g;
+    float macro = noise.r * 0.63 + noise.g * 0.27 + fleck * 0.10;
+    float d = p.y - coast(p.x);
+    float beach = 1.0 - smoothstep(5.85, 8.18, d + (macro - 0.5) * 4.1);
+    float road_d = abs(length(vec2(max(abs(p.x) - 62.0, 0.0), p.y - 44.5)) - 32.0);
+    float road = 1.0 - smoothstep(2.35, 3.25, road_d + noise.g * 0.55 - 0.26);
+    float rut = 1.0 - smoothstep(0.12, 0.39, abs(road_d - 0.91) + (noise.r - 0.5) * 0.28);
+    float path = 1.0 - smoothstep(0.36, 1.64, abs(p.x - sin(p.y * 0.22) * 2.0) + noise.g * 0.47);
+    path *= smoothstep(4.5, 9.0, p.y) * (1.0 - smoothstep(14.0, 18.5, p.y));
+    float path_width = abs(mod(p.x, 10.0) - 5.0);
+    float approaches = (1.0 - smoothstep(0.58, 1.22, path_width + noise.g * 0.37)) *
+        smoothstep(11.0, 13.0, p.y) * (1.0 - smoothstep(16.0, 19.0, p.y)) * (1.0 - step(15.1, abs(p.x + 5.0)));
+    float track = max(road, max(path, approaches));
+    vec2 soil_uv = p * 0.46;
+    vec3 grass = texture(soil_albedo, soil_uv).rgb * mix(vec3(0.37, 0.59, 0.40), vec3(0.92, 0.89, 0.64), macro);
+    vec3 grit = texture(coarse, p * 0.263).rgb;
+    vec3 fine = texture(sand, p * 0.37 + noise.rg * 0.017).rgb;
+    float pebbles = smoothstep(0.49, 0.74, macro + 0.12 * fleck) * (1.0 - smoothstep(0.8, 3.4, abs(d - 1.85)));
+    pebbles = max(pebbles * beach, smoothstep(0.16, 0.34, steepness) * 0.71);
+    vec2 gravel_uv = p * 0.80;
+    vec3 stones = texture(stone, gravel_uv).rgb;
+    vec3 gold = mix(fine * vec3(1.06, 0.95, 0.80), grit * vec3(1.43, 1.28, 1.08), smoothstep(0.24, 0.83, macro) * 0.8);
+    vec3 ground = mix(grass, gold, beach);
+    vec3 dirt = mix(grit * vec3(1.11, 0.94, 0.76), fine * vec3(0.68, 0.60, 0.50), rut * 0.62 + 0.06);
+    ground = mix(ground, dirt * (0.92 + 0.21 * macro), track);
+    ground = mix(ground, stones, pebbles);
+    float height = world_position.y;
+    float runup = swash(p, clock_seconds, breeze);
+    float damp = 1.0 - smoothstep(0.105, 0.32, height + 0.14 * (macro - 0.5) - 0.022 * fleck);
+    float film = 1.0 - smoothstep(0.024, 0.125, height - max(runup, swash(p, clock_seconds - 0.76, breeze)) * 0.77);
+    float wet = max(damp * 0.87, rain_wetness * (0.55 + macro * 0.45));
+    float glaze = max(film, rain_wetness * smoothstep(0.52, 0.85, macro + rut * 0.17));
+    ALBEDO = ground * mix(vec3(1.0), vec3(0.42, 0.39, 0.34), wet);
+    vec3 n = mix(texture(soil_normal, soil_uv).rgb, texture(sand_normal, p * 0.37).rgb, max(beach, track));
+    NORMAL_MAP = mix(n, texture(stone_normal, gravel_uv).rgb, pebbles);
+    NORMAL_MAP_DEPTH = mix(0.82, 0.26, max(wet, glaze)) + pebbles * 0.27;
+    ROUGHNESS = mix(0.78 + texture(soil_roughness, soil_uv).r * 0.17, 0.21, max(glaze, wet * 0.58));
+    SPECULAR = mix(0.16, 0.48, max(glaze, wet));
 }

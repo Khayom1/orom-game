@@ -61,7 +61,7 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5) -> void:
 	var name:="ripple.ogg"
 	var bus:="Effects"
 	match kind:
-		&"ground":
+		&"ground",&"gravel",&"wood",&"sand":
 			footsteps=(footsteps+1)%3
 			name="step_%d.ogg"%footsteps
 		&"water": name="step_water.ogg"

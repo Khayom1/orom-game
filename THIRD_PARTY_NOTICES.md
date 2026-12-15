@@ -9,6 +9,10 @@ OROM prepares these assets on the build machine and packages the processed files
 | Lakeside Dawn | Photographic distant sky/backdrop, environment lighting source and approximate water reflection | [Poly Haven: Lakeside Dawn](https://polyhaven.com/a/lakeside_dawn) |
 | Forest Ground 01 (`forrest_ground_01`) | Soil albedo, normal and roughness; the soil texture also contributes to original tree bark material | [Poly Haven: Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) |
 | Rock 07 | Scanned mesh and material for shore rocks, resting rocks and finite carried pebbles | [Poly Haven: Rock 07](https://polyhaven.com/a/rock_07) |
+| Beach, track and river bed | Sand, coarse grains, submerged sediment and rounded stones | [Sand 01](https://polyhaven.com/a/sand_01), [Coast Sand 02](https://polyhaven.com/a/coast_sand_02), [Dry River Pebbles](https://polyhaven.com/a/dry_river_pebbles) |
+| Lakeside architecture | Deck, cedar and roof surfaces | [Wood Floor Deck](https://polyhaven.com/a/wood_floor_deck), [Japanese Cedar Planks](https://polyhaven.com/a/japanese_cedar_planks), [Roof Slates 02](https://polyhaven.com/a/roof_slates_02) |
+
+The 1K maps in `assets/surfaces` are unmodified Poly Haven downloads. Their authors, exact URLs and SHA-256 values are in `assets/surfaces/sources.json`. OROM generates the separate periodic noise field for clouds and waves with `tools/cloud_field.py`.
 
 These assets are provided under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The asset manifest `assets/visual/asset_manifest.json` records source URLs, provider MD5 values, SHA-256 values, sizes and processed-file hashes. `tools/fetch_assets.py`, `tools/tonemap.py` and `tools/optimize_rock.py` prepare the files. Changes include tone mapping/resizing, format conversion, texture preparation and mesh optimization.
 
