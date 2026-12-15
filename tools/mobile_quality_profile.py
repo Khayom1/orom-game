@@ -63,8 +63,49 @@ def optional_timing(row, name):
     return float(raw)
 
 
+def validate_system_snapshots(report):
+    """Keep measured lifecycle state distinct from the deliberate final shutdown."""
+    snapshots = report.get("system_snapshots", {})
+    require(isinstance(snapshots, dict), "Missing ordinary-system snapshots")
+    for phase in ("before_sample", "before_teardown", "after_teardown"):
+        row = snapshots.get(phase, {})
+        require(isinstance(row, dict) and row.get("inspection") is False and
+                row.get("world_save_enabled") is True, "Ordinary main systems missing at " + phase)
+        require(row.get("time_scale") == 1 and row.get("physics_ticks_per_second") == 60,
+                "Simulation changed at " + phase)
+        finite(row.get("at_usec"), "Snapshot timestamp " + phase, True)
+        require(row.get("soundscape_enabled") is (phase != "after_teardown"),
+                "Live soundscape and explicit shutdown are distinct at " + phase)
+    before, final, after = (snapshots[p] for p in ("before_sample", "before_teardown", "after_teardown"))
+    retirement = report.get("audio_retirement", {})
+    require(isinstance(retirement, dict) and retirement.get("retired") is True,
+            "Actual native audio retirement must complete")
+    started = finite(retirement.get("started_usec"), "Retirement started", True)
+    finished = finite(retirement.get("finished_usec"), "Retirement finished", True)
+    count = finite(retirement.get("requested_native_playbacks"), "Requested native playbacks")
+    require(count == int(count), "Native playback count must be integral")
+    blocks = report.get("blocks", [])
+    require(isinstance(blocks, list) and blocks and all(isinstance(b, dict) for b in blocks),
+            "No sampled lifecycle interval")
+    first_sample = finite(blocks[0].get("started_usec"), "First sample timestamp", True)
+    last_sample = finite(blocks[-1].get("post_sampling_usec"), "Last sample timestamp", True)
+    require(before["at_usec"] <= first_sample and
+            final["at_usec"] >= last_sample and
+            before["at_usec"] <= final["at_usec"] <= started <= finished <= after["at_usec"],
+            "Lifecycle snapshots do not bracket the actual samples and shutdown")
+    for field in ("inspection", "world_save_enabled", "soundscape_enabled"):
+        require(report.get(field) is after[field], "Final live state differs from after-teardown snapshot: " + field)
+    checks = report.get("checks", [])
+    ordinary = [c for c in checks if c.get("test") == "ordinary source16 systems active"]
+    retired = [c for c in checks if c.get("test") == "ambient native playback retirement"]
+    require(len(ordinary) == 1 and ordinary[0].get("passed") is True and ordinary[0].get("detail") == before,
+            "Original pre-sample ordinary-system assertion is missing or mismatched")
+    require(len(retired) == 1 and retired[0].get("passed") is True and retired[0].get("detail") == count,
+            "Original native retirement assertion is missing or mismatched")
+
+
 def validate_report(report, expected_case, expected_frames, resolution):
-    require(report.get("schema") == "orom-mobile-quality-profile-v1", "Unexpected report schema")
+    require(report.get("schema") == "orom-mobile-quality-profile-v2", "Unexpected report schema")
     require(report.get("complete") is True and report.get("passed") is True, "Incomplete or failed actual observation")
     require(report.get("checks") and all(c.get("passed") is True for c in report["checks"]), "A gameplay/readiness assertion failed")
     require(report.get("renderer") == "mobile" and report.get("driver") == "vulkan", "Actual Mobile/Vulkan required")
@@ -72,7 +113,7 @@ def validate_report(report, expected_case, expected_frames, resolution):
     require(report.get("window_size") == list(resolution), "Display/window size mismatch")
     require(report.get("engine", {}).get("hash") == "7d41c59c4f2762e707da2cbd0c386c186294d15f1" or
             str(report.get("engine", {}).get("hash", "")).startswith("7d41c59c4"), "Unexpected engine build")
-    require(report.get("inspection") is False and report.get("world_save_enabled") is True and report.get("soundscape_enabled") is True, "Ordinary main systems must be enabled before controlled static freezing")
+    validate_system_snapshots(report)
     require(report.get("time_scale") == 1 and report.get("physics_ticks_per_second") == 60, "Simulation time changed")
     preparation = report.get("preparation", {})
     stream = preparation.get("stream", {})

@@ -29,6 +29,10 @@ var active_query_index := -1
 var initial_weather: Dictionary = {}
 var measurement_started_usec := 0
 var preparation: Dictionary = {}
+var ordinary_before_sample: Dictionary = {}
+var ordinary_before_teardown: Dictionary = {}
+var ordinary_after_teardown: Dictionary = {}
+var audio_retirement: Dictionary = {}
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -138,8 +142,11 @@ func counters() -> Dictionary:
 	values.sampling_cost_us=Time.get_ticks_usec()-begin
 	return values
 
+func system_snapshot() -> Dictionary:
+	return {"at_usec":Time.get_ticks_usec(),"inspection":game.inspection,"world_save_enabled":game.world_save.enabled,"soundscape_enabled":game.soundscape.enabled,"time_scale":Engine.time_scale,"physics_ticks_per_second":Engine.physics_ticks_per_second}
+
 func report() -> Dictionary:
-	return {"schema":"orom-mobile-quality-profile-v1","passed":checks.all(func(c):return c.passed),"complete":phase=="done","case":args,"checks":checks,"blocks":blocks,"stream_observations":stream_rows,"preparation":preparation,
+	return {"schema":"orom-mobile-quality-profile-v2","passed":checks.all(func(c):return c.passed),"complete":phase=="done","case":args,"checks":checks,"blocks":blocks,"stream_observations":stream_rows,"preparation":preparation,"system_snapshots":{"before_sample":ordinary_before_sample,"before_teardown":ordinary_before_teardown,"after_teardown":ordinary_after_teardown},"audio_retirement":audio_retirement,
 		"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"display":DisplayServer.get_name(),"debug_build":OS.is_debug_build(),"resolution":[root.size.x,root.size.y],"window_size":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y],"visible_rect":[root.get_visible_rect().size.x,root.get_visible_rect().size.y],"scaled_3d_size_estimate":[floori(root.size.x*root.scaling_3d_scale),floori(root.size.y*root.scaling_3d_scale)],"scaled_3d_size_note":"floor(window dimension × viewport scale); allocation alignment may differ; source viewport values are preserved","settings":game.settings.duplicate(),"max_fps":Engine.max_fps,"physics_ticks_per_second":Engine.physics_ticks_per_second,"time_scale":Engine.time_scale,"vsync_mode":DisplayServer.window_get_vsync_mode(),"audio_driver":AudioServer.get_driver_name(),"inspection":game.inspection,"world_save_enabled":game.world_save.enabled,"soundscape_enabled":game.soundscape.enabled,"user_data_dir":OS.get_user_data_dir(),"initial_weather":initial_weather,
 		"scope":{"static":"All scene processing frozen after physical/stream readiness. ABBA changes Environment.fog_enabled only. Sky/water mist, sun, exposure, geometry and camera remain authored and identical. This isolates depth fog rendering, not whole-weather or shipping CPU cost.","motion":"Ordinary scene, fresh user data, actual keyboard/multitouch controls, one disclosed initial placement. Audio, AI, physics, stream and persistence remain active. Balanced30, fixed0.85 scale; adaptive deliberately disabled for comparability. Authored weather continues to advance.","timing":"Monotonic frame_post_draw intervals, not presentation timing. Performance monitors may be delayed up to1s; they are sampled values, not independently instrumented script sections. Viewport GPU/CPU queries are measured native values only; nonpositive/unavailable is null. GPU query on software Vulkan is software-renderer timing, never phone hardware. Observer overhead is retained in wall intervals and separately recorded."}}
 
@@ -207,12 +214,17 @@ func wait_ready(at:Vector3, stable_required:int) -> bool:
 func finish() -> void:
 	motion=false;key(KEY_W,false);key(KEY_SPACE,false)
 	if is_instance_valid(car):car.set_controls(0,0,1)
+	ordinary_before_teardown=system_snapshot()
 	var audio:Node=game.soundscape
+	audio_retirement={"started_usec":Time.get_ticks_usec()}
 	var retired:int=audio.shutdown()
 	var until:=Time.get_ticks_msec()+3000
 	while not audio.playbacks_retired() and Time.get_ticks_msec()<until:
 		OS.delay_msec(10);await process_frame
-	require("ambient native playback retirement",audio.playbacks_retired(),retired)
+	var retired_ok:bool=audio.playbacks_retired()
+	audio_retirement.merge({"requested_native_playbacks":retired,"retired":retired_ok,"finished_usec":Time.get_ticks_usec()})
+	ordinary_after_teardown=system_snapshot()
+	require("ambient native playback retirement",retired_ok,retired)
 	phase="done";save_report()
 	var okay:bool=checks.all(func(c):return c.passed)
 	game.queue_free()
@@ -256,7 +268,8 @@ func _run() -> void:
 	RenderingServer.render_loop_enabled=true
 	game.player.set_physics_process(true);game.player.enabled=true
 	for i in 30:await physics_frame
-	require("ordinary source16 systems active",not game.inspection and game.world_save.enabled and game.soundscape.enabled and Engine.time_scale==1.0)
+	ordinary_before_sample=system_snapshot()
+	require("ordinary source16 systems active",not game.inspection and game.world_save.enabled and game.soundscape.enabled and Engine.time_scale==1.0,ordinary_before_sample)
 	require("phone renderers remain disabled while pocketed",game.products.phone.screen_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED and game.products.phone.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED)
 	if mode=="static":
 		game.frame_sampling_active=false;game.climate.elapsed_seconds=(14.4-Climate.START_HOUR)*60 if args.get("weather","fog")=="fog" else (9.0-Climate.START_HOUR)*60

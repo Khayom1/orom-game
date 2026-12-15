@@ -140,3 +140,64 @@ parse-и candidate, candidate-и муваффақ ва raw-и11+124 санҷиш
 - `manifest.json` hash/андозаи ҳар member-ро дорад; ZIP CRC санҷида шуд.
 - Ҳар proof raw-и худро нигоҳ медорад. Натиҷаи candidate-ро ба source16-и
   бетағйир ё APK-и нави ҳанӯз насохташуда нисбат надиҳед.
+
+
+## 15 декабр,15:40–15:48UTC: actual Mobile ва ислоҳи metadata
+
+Controller-и `bc4b18d55d313ebf9213032e497ef4494ad263dd` observer-и аслии
+`609096315a12f36700b4a2782319eacace3e09a8`-ро бетағйир истифода кард.
+Ду checkout/input-view мустақил буданд; ҳар кадом1215 input-ро hash санҷида,
+1010 файли набударо аз donor-и тағйирнопазир link кард. Import/asset-и нав
+эҷод нашуд. Source16 ва candidate ҳамон Godot4.6.3/llvmpipeLLVM19.1.7,
+1280×720, scale0.85 (estimate1088×612), physics60Hz ва time_scale1 доштанд.
+
+Source16 gate-и аслии90с-ро нагузашт ва ягон measured block надошт.
+Turn2-и **preconditioning-и paused/builders-only**80,654.923мс гирифт;
+дар89,766.944мс19cell омода ва71cell дар навбат буд. Раванд115.036с, exit1,
+бе runtime error/leak анҷом ёфт. Root дар15:40:50–15:40:59UTC санҷиши Python-и
+8.918с дошт; ин overlap дар phase-и пеш аз ҳама sample буд. Shader-cache
+writes мушоҳида шуданд, вале онҳо сабаби ягонаи stall-ро исбот намекунанд.
+
+Бо иҷозати ҷудогона candidate-и exact
+`b351629552a24459efcce7f8f8c5fee30aa2dad7` бо cache/userdata-и нави худ иҷро
+шуд. Readiness дар78,643.231мс гузашт. Native marker ва12 assertion гузашт,
+275.016с, exit0, audio retirement3, source/engine/ICD бетағйир. Аммо Python
+validator натиҷаро **рад кард**: `finish()` пеш аз final `report()` soundscape-ро
+дуруст shutdown мекард, вале validator final `soundscape_enabled`-ро ҳамчун
+ҳолати вақти sample мехонд. Raw-и аслӣ `false` мемонад; онро ба `true`
+иваз кардан ё ин run-ро retrospectively PASS номидан ҷоиз нест.
+
+Чор60-frame block-и воқеӣ нигоҳ дошта шуданд; ин рақамҳо аз run-и
+validator-refused мебошанд ва танҳо ташхисанд:
+
+| Block | FPS-и мушоҳидашуда | p50,мс | p95,мс | p99,мс |
+|---|---:|---:|---:|---:|
+|00 fogOFF|4.8796|202.299|268.722|287.106|
+|01 fogON|3.9526|232.106|389.464|530.571|
+|02 fogON|5.3230|179.415|246.327|281.038|
+|03 fogOFF|5.5413|174.900|235.759|247.114|
+
+Ҳар block213draw/466,738primitive дошт. Native viewport GPU-query-и software
+renderer тақрибан167.7–225.7мс mean буд; viewport CPU-query1.1–3.5мс.
+Ин timestamp-ҳо Mali/GalaxyA35 нестанд. Фарқи зиёди ду block-и якхела
+имкон намедиҳад, ки ҳамаи фарқро fog ё capsule номем. Source16 sample надорад,
+бинобар ин **paired FPS gain вуҷуд надорад**. Walk/drive/2340×1080 оғоз нашуданд.
+
+Ислоҳи observer schema-v2 танҳо metadata ва validator-ро ҷудо мекунад:
+
+- `system_snapshots.before_sample` ҳамон native assertion-и аслиро бо ҳолати
+  воқеии inspection/persistence/audio/60Hz/time_scale пайваст мекунад;
+- `before_teardown` баъди охирин sample, пеш аз shutdown сабт мешавад;
+- `after_teardown` ва `audio_retirement` shutdown-и воқеӣ, native retirement,
+  count ва timestamp-ҳоро алоҳида нигоҳ медоранд;
+- validator ҳарду live snapshot-ро `soundscape_enabled=true`, post-shutdown-ро
+  `false` ва retirement-ро `true` талаб мекунад. Timeline бояд sample-ҳоро
+  иҳота кунад. Missing/live-disabled/forged-retirement metadata рад мешавад.
+
+34 санҷиши Python воқеан PASS; observer-и нав ҳанӯз дар муҳаррик иҷро нашудааст.
+90с readiness,120с sample,24warm draw,60frame,20wall-second motion, actual
+input/physics/geometry ва тамоми шартҳои пешина тағйир наёфтанд. Schema-v1
+ва proof-и ноком ҳифз мешаванд; report-и v2 танҳо аз иҷрои нави воқеӣ меояд.
+Натиҷаҳои нави local ҳоло дар `/tmp/orom-lr022-pair01` ва
+`/tmp/orom-lr022-candidate01` мебошанд; receipt-и durable-и ин ду run баъд аз
+нигоҳдории воқеӣ илова мешавад. Онҳо ба архиви native-и боло дохил нестанд.

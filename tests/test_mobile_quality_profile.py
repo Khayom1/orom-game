@@ -9,10 +9,10 @@ SPEC.loader.exec_module(PROFILE)
 
 
 def fixture():
-    report = {"schema": "orom-mobile-quality-profile-v1", "complete": True, "passed": True,
-              "checks": [{"passed": True}], "renderer": "mobile", "driver": "vulkan", "display": "X11",
+    report = {"schema": "orom-mobile-quality-profile-v2", "complete": True, "passed": True,
+              "checks": [], "renderer": "mobile", "driver": "vulkan", "display": "X11",
               "resolution": [1280, 720], "window_size": [1280, 720], "engine": {"hash": "7d41c59c4"},
-              "inspection": False, "world_save_enabled": True, "soundscape_enabled": True,
+              "inspection": False, "world_save_enabled": True, "soundscape_enabled": False,
               "time_scale": 1, "physics_ticks_per_second": 60, "settings": {"quality": 1, "adaptive": False},
               "preparation": {"render_loop_disabled": True, "stable_turns": 6, "stream": {"backdrop_ready": True, "queued_cells": 0, "worker_active": False, "finalizing": False}, "world": {"decor_pending": False, "sites_building": []}},
               "max_fps": 30, "case": {"mode": "static", "place": "village"}, "blocks": []}
@@ -32,7 +32,18 @@ def fixture():
         report["blocks"].append({"label": str(n), "raw": rows, "fog_enabled": enabled, "fog_density": .03,
                                  "camera_position": [4, 8, 114], "camera_basis": "fixed", "shadow_distance": 42,
                                  "warmup_draws": 24, "started_usec": start, "last_draw_usec": start + 2_400_000,
+                                 "post_sampling_usec": start + 2_401_000,
                                  "first_frame": 0, "last_frame": 60, "observed_fps": 25})
+    live = {"inspection": False, "world_save_enabled": True, "soundscape_enabled": True,
+            "time_scale": 1, "physics_ticks_per_second": 60}
+    before = dict(live, at_usec=900_000)
+    final = dict(live, at_usec=13_000_000)
+    after = dict(live, at_usec=13_010_001, soundscape_enabled=False)
+    report["system_snapshots"] = {"before_sample": before, "before_teardown": final, "after_teardown": after}
+    report["audio_retirement"] = {"started_usec": 13_000_001, "finished_usec": 13_010_000,
+                                  "requested_native_playbacks": 3, "retired": True}
+    report["checks"] = [{"test": "ordinary source16 systems active", "passed": True, "detail": before},
+                        {"test": "ambient native playback retirement", "passed": True, "detail": 3}]
     return report
 
 
@@ -117,6 +128,74 @@ class MobileQualityProfileTest(unittest.TestCase):
 
     def test_pending_terrain_cannot_be_called_steady(self):
         r = fixture(); r["preparation"]["stream"]["queued_cells"] = 36
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_explicit_shutdown_false_is_distinct_from_live_sample(self):
+        r = fixture()
+        self.assertFalse(r["soundscape_enabled"])
+        self.assertTrue(r["system_snapshots"]["before_sample"]["soundscape_enabled"])
+        self.assertEqual(len(self.validate(r)), 4)
+
+    def test_legacy_final_false_without_snapshots_is_not_live_audio_proof(self):
+        r = fixture(); del r["system_snapshots"]; del r["audio_retirement"]
+        r["checks"][0]["detail"] = None
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_audio_disabled_during_sample_refused(self):
+        r = fixture(); r["system_snapshots"]["before_sample"]["soundscape_enabled"] = False
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_audio_disabled_before_teardown_refused(self):
+        r = fixture(); r["system_snapshots"]["before_teardown"]["soundscape_enabled"] = False
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_post_shutdown_live_audio_claim_refused(self):
+        r = fixture(); r["system_snapshots"]["after_teardown"]["soundscape_enabled"] = True
+        r["soundscape_enabled"] = True
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_unretired_native_audio_refused(self):
+        r = fixture(); r["audio_retirement"]["retired"] = False
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_retirement_before_sampling_finished_refused(self):
+        r = fixture(); r["system_snapshots"]["before_teardown"]["at_usec"] = 1_000_000
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_after_snapshot_before_retirement_finished_refused(self):
+        r = fixture(); r["system_snapshots"]["after_teardown"]["at_usec"] = 13_000_002
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_missing_original_live_system_assertion_refused(self):
+        r = fixture(); r["checks"] = r["checks"][1:]
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_unbound_original_live_system_assertion_refused(self):
+        r = fixture(); r["checks"][0]["detail"] = dict(r["system_snapshots"]["before_sample"], at_usec=1)
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_retirement_count_must_match_native_assertion(self):
+        r = fixture(); r["audio_retirement"]["requested_native_playbacks"] = 2
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_fractional_retirement_count_refused(self):
+        r = fixture(); r["audio_retirement"]["requested_native_playbacks"] = 2.5
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_disabled_persistence_cannot_be_hidden_by_final_state(self):
+        r = fixture(); r["system_snapshots"]["before_sample"]["world_save_enabled"] = False
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_changed_pre_sample_simulation_cannot_be_hidden_by_final_state(self):
+        r = fixture(); r["system_snapshots"]["before_sample"]["time_scale"] = 2
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_missing_sample_boundary_refused(self):
+        r = fixture(); del r["blocks"][-1]["post_sampling_usec"]
+        with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_nonfinite_lifecycle_timestamp_refused(self):
+        r = fixture(); r["system_snapshots"]["before_sample"]["at_usec"] = float("nan")
         with self.assertRaises(PROFILE.Refusal): self.validate(r)
 
 
