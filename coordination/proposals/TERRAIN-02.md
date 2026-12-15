@@ -1,6 +1,6 @@
 # TERRAIN-02 — shared integration dependency
 
-UTC: 2026-12-15 16:38:17 UTC. Candidate SOURCE_ONLY, native/render validation pending.
+UTC: 2026-12-15 17:26 UTC. Candidate d964731b51d2ebe6df500731193ad194baf840f0 has143 passed native image checks/50 directly reviewed originals; original gameplay and cost remain pending. This source-list dependency is still proposed, not applied by the helper.
 
 The new product file `shaders/terrain_quality_wet.gdshaderinc` must enter the lead-owned `tools/rural_assets.py` SOURCES list alongside the existing rural/coast/projection shader dependencies. Regenerate `assets/rural/manifest.json` from the actual reviewed combined tree, then run its unchanged original `--check` and combined native/render gates. The helper does not edit either shared file or copy a stale manifest. Existing C4 source-list additions remain retained.
 

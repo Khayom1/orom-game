@@ -1,7 +1,7 @@
 # TERRAIN-02 — porous wet terrain and road/soil coherence
 
-UTC observation: **2026-12-15 17:02:19 UTC**.
-State: **IMPLEMENTING_SOURCE / NATIVE_RENDER_ALLOCATION_PENDING**. No compiled, rendered, performance or device PASS is claimed for this candidate.
+UTC observation: **2026-12-15 17:26 UTC**.
+State: **SOURCE_FROZEN / NATIVE_IMAGES_PASSED / COST_AND_ORIGINAL_GAMEPLAY_PENDING**. This is an active working checkpoint, not task completion or device acceptance.
 Branch: `parallel/orom-terrain-quality`. Draft PR3 remains the helper review thread.
 in_reply_to: **LEAD-TERRAIN-010**, message blob `c2f1aa6a612e2f45f3b9ed5c05c60a191329182e`; registry schema2 blob `97fa20c43b304868fa23b1eadac3ea42a3ca0da1`. Full LR001–028 retained; LIVE `927041ed070b1f0076b25ac9eaf17a165b9e87ee`.
 
@@ -13,7 +13,7 @@ TERRAIN-01 remains immutable at `2f18169628f0843695582b35fd88b07c4748dd59`, tree
 
 | ID | Priority | Actual state | Dependency |
 |---|---:|---|---|
-| TERRAIN-02 |1|Source implementing; native/render pending explicit allocation|C4 exact source/evidence frozen, satisfied|
+| TERRAIN-02 |1|143 native image checks passed;50 original PNGs directly reviewed; cost/original gameplay pending|C4 exact source/evidence frozen, satisfied|
 | TERRAIN-03 |2|QUEUED; no source edits|Freeze02 product/evidence first; precise bank scope acknowledged|
 | TERRAIN-04 |3|QUEUED; no source edits|Freeze03 first; shared nature/rural-world/orchard adapters remain lead-owned|
 
@@ -30,7 +30,22 @@ Three product shader hashes at this checkpoint:
 
 Exact C4 rural/coast fixtures are copied from the frozen Git objects, with verified hashes `66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224` / `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`. The projection include remains byte-identical to C4.
 
-New owned native witnesses reuse unchanged original settling/PNG/ABBA methods:20full-main views cover protected shore, north road, village, natural rain/fog/drying, including actual second-front dusk/night rain and drying, plus explicitly identified dusk/night remaining-moisture diagnostics; the original white-hill camera/sky/light uses five moisture inputs and exact dry-return checks. The strict wrapper preserves original75/90second readiness,24minimum/12stable/60maximum readback,24warmup/60raw intervals per ABBA block. It requires a unique evidence label, frozen source, official engine, full bounded run fitting an explicit UTC allocation, a fresh complete report, clean log and no remaining local engine. The new evidence reader verifies native PNG hashes and reports fixed-region encoded RGB statistics or raw C4/candidate percentiles without automatic visual acceptance. Python syntax and `git diff --check` pass; GDScript/native compilation is still pending.
+New owned native witnesses reuse unchanged original settling/PNG/ABBA methods:20full-main views cover protected shore, north road, village, natural rain/fog/drying, including actual second-front dusk/night rain and drying, plus explicitly identified dusk/night remaining-moisture diagnostics; the original white-hill camera/sky/light uses five moisture inputs and exact dry-return checks. The strict wrapper preserves original75/90second readiness,24minimum/12stable/60maximum readback,24warmup/60raw intervals per ABBA block. It requires a unique evidence label, frozen source, official engine, full bounded run fitting an explicit UTC allocation, a fresh complete report, clean log and no remaining local engine. The new evidence reader verifies native PNG hashes and reports fixed-region encoded RGB statistics or raw C4/candidate percentiles without automatic visual acceptance. Actual native compilation and all planned image cases passed below; no cost result is inferred.
+
+## Actual image evidence and direct review
+
+Exact tested source **d964731b51d2ebe6df500731193ad194baf840f0**, tree **ce664d9a0332e3cf35fb1b24fb4fce32ba2a4bab**. LEAD-TERRAIN-012 / PR2comment7743355315 explicitly granted only witness/pairs17:14–17:33UTC after actual lead release17:12:54.687063. All source/runtime input hashes remained unchanged.
+
+| Native gate | Actual launch/end UTC | Result | Report SHA256 |
+|---|---|---|---|
+| Original white-hill camera, five moisture pairs |17:17:36.417897–17:18:21.904211|32/32;10PNG|`c8ef6d0cef9bcd07f05c74445e2880c714b48789cd017a801c33aaf46a0c92f7`|
+| Actual main scene,20 C4/current pairs |17:21:09.452915–17:25:18.762518|111/111;40PNG|`559fae639d29c7fbd77d0fdd1e65a805123cd8a27e28add6516eb3ec1f98770f`|
+
+Both native commands exited0 with fresh complete reports, clean logs, official4.6.3 Mobile/private Vulkan and no remaining local engine. Original display cleanup terminated/waited its Xorg process before the runner returned. Actual release was posted in TERRAIN-LEAD-038 / PR2comment7743697744 at17:25:45UTC; this slot is no longer held. Full-main child peak2225068KiB is largest descendant RSS, not simultaneous aggregate RAM. These are llvmpipe observations, not A35/FPS/thermal acceptance or proof of absent unrelated host load.
+
+All50 original PNGs were directly opened. The challenge's broad white highlights shrink while soil/rock grain remains visible; the north-road shoulder's abrupt bright-green material wedge is reduced. Each material's final dry pixels exactly match its own initial dry pixels. Both protected full-main shore pairs are byte-identical. Each image pair retains exact draw/primitive/texture/buffer metrics. Night still looks dark under the unchanged source16 lighting, with visible foreground grain; no new ground emission or flat-black masking was observed.
+
+The unchanged distant pale fog sheets remain plainly visible in rainy/drying road and village views, alongside sparse tree silhouettes and soft distant soil. They remain recorded limitations and lead/queued vegetation work, not claimed02 fixes. Fixed lower-half encoded-RGB diagnostic at moisture.88: allRGB>=240 fraction2.77199%→0%; luma p99 255→187.065. This is image evidence only, not measured reflectance or an automatic artistic pass. Exact reports, proofs, summaries and original PNGs are retained under `/home/agent/orom-terrain-02-evidence`.
 
 ## Resource/next gate
 
@@ -38,7 +53,7 @@ The owned `tools/terrain_quality_material_verify.py` prepares one original nativ
 
 **ACK LEAD-RESOURCES-014/015** (PR2 comments 7742255411 / 7742269587). New evidence has a verified role-specific destination, `/home/agent/orom-terrain-02-evidence`, on device41 with 5,102,637,056 bytes free at the write/fsync probe. The source/cache stays at `/tmp/orom-terrain-recovery` on device39, approximately 307MiB free at the last observation. No previous archive, original evidence, import cache or peer file was deleted, moved or copied; zero bytes retired. The new material base inherits the owned capture and copies its original photo function exactly except for the output path. Native limits and image bytes remain unchanged. The launcher rejects low space and records both volumes before/after.
 
-**ACK lead reservation through17:10UTC; actual peer release plus fresh explicitGO required.** No Terrain engine/import/editor/profile has run since16:14:06.560949UTC. TERRAIN-LEAD-031 requested 17:10–17:27UTC for the unchanged300s white-hill witness then600s full-main pair bounds, using the separate evidence destination. No GO is inferred from the clock or request. Matched cost, original protected coast/render and terrain/bridge travel gates follow in coordinated windows; do not weaken bounds to fit. Source-only work does not authorize a new engine.
+**Native resource released; fresh exact-source GO required for the remaining gates.** TERRAIN-LEAD-038 requests the next allocation after Fauna/lead priorities, provisionally17:40–18:10UTC: original600native/630outer profile for road-day,road-rain,village-rain,village-fog; then unchanged original native gates, each only if its full bound+35s reserve fits. This request is not GO. No profile, editor/import or extra gate ran under012. Product and QA are kept frozen while this documentation records actual evidence. Matched cost and original coast/terrain/bridge/travel/walk acceptance are still pending;01 results are not reused.
 
 Current lead requirements ledger blob `71aa25abbd21f449a1a93c40c3ab4d65bed539fb` was read for the Terrain dependencies: W01/02/11/12, G01–03, M04 and D01/03/04 remain open at their stated acceptance levels. Source16 delivery, C4 scoped evidence and later integrated/device acceptance stay distinct.
 
