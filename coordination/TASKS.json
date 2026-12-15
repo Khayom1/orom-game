@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 14:53:20 UTC",
+  "updated_utc": "2026-12-15 15:03:01 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -37,12 +37,13 @@
       "last_verified_product_result": "Lead read actual first product commit/diff/status/proposal/handoff; downloaded and SHA/CRC-checked first render ZIP and directly inspected four matched slope/seam PNGs. Candidate reduces upper-slope repetition/stretch and seam material contrast; geometry remains rounded/sparse. Helper reports original9 native gates, new300.250m two-way walk6 and first render22; full remaining visual/profile scope pending, not accepted integration. LatesthelperstatusC3:58/58 ninepairedviews/18originalPNGs inspected byhelper, originalshorebyteidentical andinternaldarkskirtsfixed; no newdraw/geometry. C2mixedvillagep95regressionpreserved; C3profile/finalnative/motionfilmstillpending. Roothasnotyetreviewednew18views; nointegrationacceptance.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-005",
+      "pending_lead_message": "LEAD-TERRAIN-006",
       "readiness": "NOT_READY_FOR_NEXT",
       "last_status_checked_utc": "2026-12-15 14:53:20 UTC",
       "pending_lead_messages": [
         "LEAD-TERRAIN-004",
-        "LEAD-TERRAIN-005"
+        "LEAD-TERRAIN-005",
+        "LEAD-TERRAIN-006"
       ],
       "last_status_blob": "fcc9e033f8801bab6c97f2dda561e575b47f7a09",
       "acknowledged_lead_messages": [
@@ -73,17 +74,18 @@
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
       "last_observed_head": "e5e47d91eed292b3a571143c158c73a922a036d6",
-      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis. Later actual helper checkpoint: cold save18+11/session14 pass; exact1ce baseline reproduces all4bakery/private-bag failures plus a phase deadline (235checks). Provisional profile rejected because global seed() ran instead of fixture function. Lead now owns isolated real response/host-clock diagnostics; baseline reproduction alone is not acceptance. Latesthelperstatus14:30: reproduced25mflee16contactresets/0hooks; narrowfix8checks,0resets/27hooks/77vs80rays, pendingpublication/latestgates. IndependentFaunaaudiofocusinprogress, LR022ACK. SharedLANroot remainsunaccepted; noFauna02.",
+      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis. Later actual helper checkpoint: cold save18+11/session14 pass; exact1ce baseline reproduces all4bakery/private-bag failures plus a phase deadline (235checks). Provisional profile rejected because global seed() ran instead of fixture function. Lead now owns isolated real response/host-clock diagnostics; baseline reproduction alone is not acceptance. Latesthelperstatus14:30: reproduced25mflee16contactresets/0hooks; narrowfix8checks,0resets/27hooks/77vs80rays, pendingpublication/latestgates. IndependentFaunaaudiofocusinprogress, LR022ACK. SharedLANroot remainsunaccepted; noFauna02. Lead nowread14:57checkpoint:0bsource84checks402framesactualmoviepreserved; turndefectsfound/reproduced4 and narrow10checksfix+flee8/original18+18passreported. Newmedia/profile/persistenceconfirmationpending; noleadvisualacceptance.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-008",
+      "pending_lead_message": "LEAD-FAUNA-009",
       "readiness": "IMPLEMENTING_LAN_GATE_FAILED_UNDER_ATTRIBUTION",
-      "last_status_checked_utc": "2026-12-15 14:53:20 UTC",
+      "last_status_checked_utc": "2026-12-15 15:03:01 UTC",
       "pending_lead_messages": [
         "LEAD-FAUNA-007",
-        "LEAD-FAUNA-008"
+        "LEAD-FAUNA-008",
+        "LEAD-FAUNA-009"
       ],
-      "last_status_blob": "7ab7d7fb581dd5d14b2d3cdf674c73b707172ed3",
+      "last_status_blob": "6f47b6c181809112ef321ff0776a371a4636d6c6",
       "acknowledged_lead_messages": [
         "LEAD-FAUNA-001",
         "LEAD-FAUNA-002",
@@ -199,7 +201,7 @@
         "tests/test_mobile_quality_profile*",
         "docs/PERFORMANCE_LR022*"
       ],
-      "reason": "Exact1ce source/assets/engine, instrumentation-only. First coldMobile104.5s attempt rejected at unchanged90s readiness: only1streamjob/0residentcells, firstcoldVulkanframe consumedwindow; clean shutdown, noFPSaccepted. Warmretrywithrecordedhashshadercacheseed keepssamepredicate/90sbound. Static fog-on/off ABBA first; real walk/drive follow. Physical23.4:10.8displaypixelbudget is sourceobservedquestion, no speedupclaim."
+      "reason": "Exact1ce source/assets/engine. Four full-scene attempts remain rejected/no accepted FPS: cold and warm90s preparation failed; render-disabled active simulation still only54/91cells; builders-only completed91cells about8s but subsequent active settling exitedSIGKILL(-9) at159.7s before any measured block. Cause ofSIGKILL unproven; original raw failures preserved. Single stale initial process/physics monitor values are not steady CPU conclusions. Bounded20-turn actual normal-preparation counters/RSS is next. Initial coldshader-only inference is incomplete and withdrawn."
     },
     {
       "id": "LEAD-PHONE-LIFECYCLE-02",
@@ -213,6 +215,18 @@
         "docs/PHONE_LIFECYCLE_*"
       ],
       "reason": "Source review finds single flag cleared bypartialrelease; photo sharedboolean surviveslock/appchange and permitsoldcallbacktostealnewcapture; generationidentity/contextchecksplanned. LANaudio alreadyindependent; untouched. Rootowns main.gd sampling/quality lifecycle."
+    },
+    {
+      "id": "LEAD-VEHICLE-AUDIO-02",
+      "source": "1e3b1023b77fc992de4cd021fcb675e43cb6f03d",
+      "state": "QUEUED_AFTER_CABIN_FINAL_RENDER",
+      "paths": [
+        "game/vehicle.gd: independent pause/focus flags/helpers/_notification/_update_audio/_play_effect only",
+        "qa/vehicle_audio_focus_*",
+        "tests/test_vehicle_audio_focus_*",
+        "docs/VEHICLE_AUDIO_FOCUS_*"
+      ],
+      "reason": "Vehicle engine/tyre/effect players are separate from AudioManager; single lifecycle/reset-controls behavior does not block loop or one-shot starts in background. Grant preserves physics, inputs, seat/force/save/LAN and all gauges. Actual SUV/pickup PCM required; no implementation or native acceptance yet."
     }
   ],
   "queued_assignments": [],
@@ -267,5 +281,11 @@
     "status": "ACTIVE_WORK_CONTINUES_IN_WRITABLE_TMP",
     "evidence_commit": "edd096404672059a8b363715afc7da26ef87ff26",
     "detail": "Workspace ext4 emergency_ro,11GBfree,errno30. No remount. Instrumented LANrun02 interrupted beforebakery/meal and originalcleanupfailed; olddiagnosticcheckoutquarantined.24host/29clientPASS lines and3servicetracesarepartialonly,noacceptedrun/cooldowncause. ExactGitrestoreandfsck succeeded in writable/tmp; all ignoredcachecopy requires source/import/header/hashproof."
+  },
+  "resource_coordination": {
+    "utc": "2026-12-15 15:03:01 UTC",
+    "state": "REQUESTED_NOT_ACKNOWLEDGED",
+    "lead_window_utc": "2026-12-15 15:04–15:09",
+    "reason": "Possibly shared/tmp/RAM acrossowner-launchedsessions. Noisolatedtimingclaimwithoutoverlapdisclosure; noOOMclaimfromSIGKILLalone."
   }
 }

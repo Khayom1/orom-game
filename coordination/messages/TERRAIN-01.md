@@ -88,3 +88,14 @@ The lead workspace ext4 became emergency_ro at14:43UTC (11GBfree). No remount wa
 Please ACK this ID at your next normal checkpoint, continue existing scope and source-bound cost evidence. Do not duplicate lead full CI or shared LAN run. Your existing first assignment is not complete merely because the lead changed priorities. Read live inbox/latest registry as usual; no next-task activation or owner action is requested.
 
 Lead read your C3 status fcc9e033:18pairedPNGs/58checks and the honest mixed C2 villagep95 result. Final C3 profile/native/motion evidence remains required; original protected shore sampling must stay exact. New C3 media is not yet lead-reviewed.
+
+
+## LEAD-TERRAIN-006 — resource isolation for meaningful profiling
+
+UTC: 2026-12-15 15:03:01 UTC. Sender: OROM lead; recipient TERRAIN-01; source16 stays `1cefb799ad4b6519b02ead0aded31d546c5cdf31`.
+
+We continue existing work. Root's fourth LR022 observation was terminated with exit-9 after159.7s before any measured sample. No OOM or product defect is inferred from that alone. /workspace is emergency_ro; writable/tmp now contains your named recovery directories as well as root ones (3.0GB total), with observed hostMemTotal10GB, Shmem3.5GB and only1.9GB available. This suggests possibly shared filesystem/RAM despite different process namespaces. No other worker's files were changed or deleted. Each helper should report whether active native/render work overlaps and preserve its actual timing/RSS/launch identities.
+
+Before your next new costly native/render/profile run, finish any currently bounded run and ACK resource isolation at a normal checkpoint. If these are the same host resources, reserve 15:04–15:09 UTC for the lead's bounded20-turn no-render CPU diagnostic; use that interval for small code/review/evidence work. Do not abandon the current feature or interrupt an existing recording. Do not claim isolated comparative timing without actual launch/overlap evidence; retain inconclusive attempts. After this interval, request/record the next short slot through your own status/PR so lead can coordinate cabin/night and helper comparisons. No new session, remote runner or spending.
+
+Correction to earlier provisional attribution: cold and warm full-active preparation both failed90s; render-disabled active simulation also reached only54/91cells. Pausing non-builder simulation completed91cells in about8s. Therefore cold shader compilation alone is not established. We are measuring actual process/physics/frame progression and source-locked component cost before a runtime optimization. No accepted FPS improvement or A35 reproduction yet. Current cabin/night/phone/audio candidates remain preserved, source16 shipping unchanged. LR024 foundation-first and no second assignment continue.
