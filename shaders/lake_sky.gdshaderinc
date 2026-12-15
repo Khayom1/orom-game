@@ -1,5 +1,6 @@
 // Shared by the sky and lake. Godot Mobile uses linear scene colours here.
 uniform sampler2D field : filter_linear_mipmap, repeat_enable;
+uniform sampler2D ridges : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 dir_to_sun = vec3(0.65, 0.47, -0.6);
 uniform vec4 sky_state = vec4(1.0, 0.0, 0.2, 0.0); // day, twilight, cloud cover, approaching front
 uniform vec2 drift = vec2(0.0);
@@ -22,15 +23,38 @@ vec3 lake_horizon() {
     return sky * (1.0 - sky_state.z * 0.44);
 }
 
-// Composite the light sky behind the dark silhouette of the photographed ridges.
+// Original layered alpine atlas. Coverage is geometric, never a brightness key.
+// Exactly the same angular samples are used by sky and lake reflections.
+vec4 ridge_sample(vec3 ray, bool reflection) {
+    vec2 uv = panorama_uv(ray);
+    uv.y = (0.34 - ray.y) / 0.358;
+    float lod = 0.0;
+    if (reflection) {
+        vec2 dx = dFdx(uv);
+        vec2 dy = dFdy(uv);
+        dx.x = fract(dx.x + 0.5) - 0.5;
+        dy.x = fract(dy.x + 0.5) - 0.5;
+        vec2 dimensions = vec2(textureSize(ridges, 0));
+        dx *= dimensions;
+        dy *= dimensions;
+        float footprint = max(dot(dx, dx), dot(dy, dy));
+        lod = clamp(0.5 * log2(max(footprint, 1.0)) + 0.9, 1.25, 9.0);
+    }
+    vec4 land = textureLod(ridges, vec2(uv.x, clamp(uv.y, 0.001, 0.999)), lod);
+    land.a *= 1.0 - smoothstep(0.333, 0.34, ray.y);
+    return land;
+}
+
 // A west-to-east pressure front occludes the sun before the first drops fall.
 vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
+    bool below_horizon = ray.y < 0.0;
+    // The background lake mirrors the same ridges. This extends the finite
+    // playable water mesh without a flat photographic horizon stripe.
+    ray.y = abs(ray.y);
     float day = sky_state.x;
     float dusk = sky_state.y;
     float cover = sky_state.z;
-    float ridge = smoothstep(0.26, 0.51, max(texel.b, texel.r * 0.87));
-    ridge = max(ridge, smoothstep(0.32, 0.74, ray.y));
-    ridge *= smoothstep(-0.004, 0.007, ray.y);
+    vec4 land = ridge_sample(ray, reflection);
     float y = max(ray.y, 0.0);
     float height = sqrt(min(1.0, y * 1.25));
     vec3 zenith = mix(vec3(0.0016, 0.004, 0.019), vec3(0.042, 0.18, 0.48), day);
@@ -64,6 +88,9 @@ vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
     float disk = smoothstep(0.99982, 0.99994, cosine);
     vec3 orb = mix(vec3(1.45, 1.75, 2.3), sunlight * 10.0, day);
     color += (disk * orb + pow(cosine, 310.0) * orb * 0.07) * (1.0 - clouds);
-    color = mix(landscape_light(texel), color, ridge);
+    vec3 stone = landscape_light(land.rgb);
+    stone = mix(stone, stone * vec3(1.23, 0.83, 0.66), dusk * 0.57);
+    color = mix(color, stone, land.a);
+    if (below_horizon) color *= vec3(0.68, 0.77, 0.82);
     return mix(color, horizon * 0.8, mist * (1.0 - smoothstep(0.0, 0.63, y)));
 }

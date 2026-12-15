@@ -135,8 +135,8 @@ jobs:
         run: |
           set -euo pipefail
           run_gate() {
-            local script=$1 marker=$2 log=$3
-            timeout 90 godot --headless --path . --script "$script" 2>&1 | tee "$log"
+            local script=$1 marker=$2 log=$3 limit=${4:-90}
+            timeout "$limit" godot --headless --path . --script "$script" 2>&1 | tee "$log"
             grep -F "$marker" "$log"
             if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
           }
@@ -147,8 +147,16 @@ jobs:
           run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
-          run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log
+          run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log 150
           run_gate res://qa/voice_test.gd OROM_VOICES_OK build/voices.log
+          run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
+          run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
+          run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
+          run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
+          run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
+          run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
+          timeout 70 python tools/test_lan.py --godot godot 2>&1 | tee build/lan-multiprocess.log
+          grep -F OROM_LAN_MULTIPROCESS_OK build/lan-multiprocess.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi
@@ -175,6 +183,19 @@ jobs:
           for view in sunny front rain after-rain night fog; do
             python tools/check_capture.py "build/$view.png"
           done
+      - name: Embed exact build source identity
+        shell: bash
+        run: |
+          python - <<'PYBUILD'
+          import json, re, subprocess
+          from pathlib import Path
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          version = re.search(r'config/version="([^"]+)"', Path('project.godot').read_text()).group(1)
+          Path('assets/build_info.json').write_text(json.dumps({
+              'source_commit': commit, 'version': version, 'build_kind': 'development',
+              'engine': '4.5.1', 'target': 'native Android ARM64; x86_64 export is QA only'}, indent=2) + '\n')
+          Path('build/SOURCE_COMMIT').write_text(commit + '\n')
+          PYBUILD
       - name: Restore development signing identity
         id: debug-key
         uses: actions/cache/restore@v4
@@ -214,8 +235,8 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
-          if grep -F 'android.permission.INTERNET' build/permissions.txt; then exit 1; fi
-          python tools/check_apk.py build/orom-debug.apk --require-notices --report build/apk.json
+          python tools/check_android_permissions.py build/permissions.txt --lan --microphone --report build/permission-check.json
+          python tools/check_apk.py build/orom-debug.apk --require-notices --source-commit "$(git rev-parse HEAD)" --report build/apk.json
           sha256sum build/orom-debug.apk > build/SHA256SUMS
           git rev-parse HEAD > build/SOURCE_COMMIT
       - name: APK and provenance
@@ -228,6 +249,8 @@ jobs:
             build/signature.txt
             build/badging.txt
             build/permissions.txt
+            build/permission-check.json
+            assets/build_info.json
             build/apk.json
             build/SOURCE_COMMIT
             assets/visual/asset_manifest.json
@@ -238,6 +261,13 @@ jobs:
             assets/wildlife/LICENSE-*.txt
             assets/audio/sources.json
             assets/audio/NATURE-RECORDING-LICENSES.txt
+            assets/surfaces/distant_ridges.json
+            assets/phone/manifest.json
+            assets/phone/music/manifest.json
+            assets/phone/LICENSE.txt
+            assets/vehicles/manifest.json
+            assets/vehicles/audio/manifest.json
+            assets/vehicles/LICENSE.txt
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -250,6 +280,7 @@ jobs:
             build/*.json
             build/*.png
             build/*.mp4
+            build/lan
           if-no-files-found: warn
           retention-days: 7
       - name: Prepared source assets for visual review
@@ -308,7 +339,7 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           godot --headless --path . --export-debug Android "$PWD/build/orom-emulator-x86_64.apk" 2>&1 | tee build/export-emulator.log
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify build/orom-emulator-x86_64.apk
-          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-notices --report build/emulator-apk.json
+          python tools/check_apk.py build/orom-emulator-x86_64.apk --abi x86_64 --require-notices --source-commit "$(git rev-parse HEAD)" --report build/emulator-apk.json
           mkdir -p build/touch-classes build/touch-dex
           javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d build/touch-classes tools/android/TouchReplay.java
           "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class

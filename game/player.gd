@@ -151,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	idle_time = idle_time + delta if locomotion_speed < 0.1 else 0.0
 	exertion = move_toward(exertion, 1.0 if running and locomotion_speed > 3.0 else 0.0, delta * 0.12)
 	if avatar != null and avatar.has_method("update_motion"):
+		if avatar.has_method("set_swimming"): avatar.set_swimming(swimming)
 		var body_facing:=seated_facing if sitting else yaw
 		if not sitting and not first_person and Vector2(velocity.x,velocity.z).length()>0.2:
 			body_facing=atan2(-velocity.x,-velocity.z)

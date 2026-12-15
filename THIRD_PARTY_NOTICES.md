@@ -6,7 +6,7 @@ OROM prepares these assets on the build machine and packages the processed files
 
 | Asset | Use in OROM | Source |
 | --- | --- | --- |
-| Lakeside Dawn | Photographic distant sky/backdrop, environment lighting source and approximate water reflection | [Poly Haven: Lakeside Dawn](https://polyhaven.com/a/lakeside_dawn) |
+| Lakeside Dawn | Environment lighting source; retained photographic inputs for historical asset provenance | [Poly Haven: Lakeside Dawn](https://polyhaven.com/a/lakeside_dawn) |
 | Forest Ground 01 (`forrest_ground_01`) | Soil albedo, normal and roughness; the soil texture also contributes to original tree bark material | [Poly Haven: Forest Ground 01](https://polyhaven.com/a/forrest_ground_01) |
 | Rock 07 | Scanned mesh and material for shore rocks, resting rocks and finite carried pebbles | [Poly Haven: Rock 07](https://polyhaven.com/a/rock_07) |
 | Beach, track and river bed | Sand, coarse grains, submerged sediment and rounded stones | [Sand 01](https://polyhaven.com/a/sand_01), [Coast Sand 02](https://polyhaven.com/a/coast_sand_02), [Dry River Pebbles](https://polyhaven.com/a/dry_river_pebbles) |
@@ -16,7 +16,7 @@ The 1K maps in `assets/surfaces` are unmodified Poly Haven downloads. Their auth
 
 These assets are provided under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The asset manifest `assets/visual/asset_manifest.json` records source URLs, provider MD5 values, SHA-256 values, sizes and processed-file hashes. `tools/fetch_assets.py`, `tools/tonemap.py` and `tools/optimize_rock.py` prepare the files. Changes include tone mapping/resizing, format conversion, texture preparation and mesh optimization.
 
-The panorama is a photographic backdrop. It is not a claim that the distant terrain is modeled or explorable, and an 8K source image does not imply 8K runtime rendering.
+Version0.5 uses an original layered ridge atlas for the visible distant mountains and shared water-horizon reflection. The photographic panorama remains an asset input and illumination reference. Neither the atlas nor an8K source image implies explorable distant terrain or8K runtime rendering.
 
 ## Microsoft Rocketbox humans, motion and sparrow — MIT
 
@@ -85,3 +85,14 @@ Tajik dialogue text, offline decision/perception logic, interaction code and pro
 ## Engine and build tools
 
 The shipped game uses [Godot Engine under its MIT license](https://godotengine.org/license/); Godot's own third-party notices continue to apply to the official Android export template. Blender, Python, FFmpeg, NumPy, SciPy, Pillow, Node, Java and the Android SDK are build-time tools. Their use does not change the licensing of the input assets listed here. Preserve the relevant notices when redistributing the prepared assets or APK.
+
+
+## OROM 0.5 original vehicle, handset, horizon and music — CC0
+
+The unbranded Sarband4x4 geometry, blue handset geometry, app icons, wallpaper, layered distant ridges, synthesized vehicle effects and three instrumental tracks were authored for OROM. No manufacturer logos, proprietary vehicle meshes, Samsung screenshots, third-party app icons or sampled commercial music are included. Original visual/audio assets are dedicated under CC0-1.0 to the extent copyright applies. Code remains under the repository code license.
+
+- `assets/vehicles/manifest.json` records the GLB SHA256, dimensions, moving assemblies and explicit approximation status; `assets/vehicles/audio/manifest.json` records original sound hashes. Reproduction: `tools/build_vehicle.py` and `tools/vehicle_audio.py`.
+- `assets/phone/LICENSE.txt`, `assets/phone/manifest.json` and `assets/phone/music/manifest.json` record phone UI and music attribution/hashes. Reproduction: `game/phone_model.gd` and `tools/phone_music.py`. The music is synthetic original composition, not a recorded Tajik performer.
+- `assets/surfaces/distant_ridges.json` records the original horizon atlas hash and generator `tools/build_distant_ridges.py`. The ridge atlas is a background, not terrain geometry or a photograph of a claimed location.
+
+Toyota, Samsung, One UI, Google Maps and Google Play names describe user references only. This game does not represent an official licensed model, actual operating system, external mapping service, VPN service, app installation service or endorsement.

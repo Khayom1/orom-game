@@ -248,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	var animation_interval := 0.0 if distance_to_player < 12.0 else (0.066 if distance_to_player<26.0 else 0.18)
 	if avatar != null and _animation_timer >= animation_interval:
 		if avatar.has_method("update_motion"):
+			if avatar.has_method("set_swimming"): avatar.set_swimming(swimming)
 			var wading := global_position.y < -0.04 and float(ecosystem.call("ground", global_position.x, global_position.z)) < -0.06
 			if avatar.has_method("activity"):
 				avatar.activity(state if route.is_empty() else "walk", swimming, ecosystem.rain, ecosystem.wind)

@@ -39,20 +39,6 @@ float swell(vec2 p, float t) {
     return (sin(dot(p, vec2(1.6, 1.0)) + t * 0.75 + sin(warp_a) * 0.75) * 0.019 +
             sin(dot(p, vec2(-0.8, 2.4)) + t * 0.97 + sin(warp_b) * 0.85) * 0.011) * breeze;
 }
-vec3 filtered_reflection(vec3 direction, float minimum_lod) {
-    vec2 uv = panorama_uv(direction);
-    vec2 dx = dFdx(uv);
-    vec2 dy = dFdy(uv);
-    // Longitude wraps at the panorama seam; that jump is not a giant footprint.
-    dx.x = fract(dx.x + 0.5) - 0.5;
-    dy.x = fract(dy.x + 0.5) - 0.5;
-    vec2 dimensions = vec2(textureSize(photograph, 0));
-    dx *= dimensions;
-    dy *= dimensions;
-    float footprint = max(dot(dx, dx), dot(dy, dy));
-    float lod = max(minimum_lod, 0.5 * log2(max(footprint, 1.0)) + 0.65);
-    return textureLod(photograph, uv, min(lod, 9.0)).rgb;
-}
 void vertex() {
     vec3 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
     VERTEX.y += swell(p.xz, clock_seconds) + swash(p.xz, clock_seconds, breeze);
@@ -91,8 +77,7 @@ void fragment() {
     grad += (vec2(chop.b, secondary.b) - 0.5) * (0.066 * rain);
     vec3 normal = normalize(vec3(-grad.x, 1.0, -grad.y));
     vec3 ray = reflect(-view_dir, normal);
-    vec3 photo = filtered_reflection(ray, 0.9 + smoothstep(12.0, 65.0, distance_to_eye) * 1.8);
-    vec3 reflection = lit_sky(ray, photo, true);
+    vec3 reflection = lit_sky(ray, vec3(0.0), true);
     float fresnel = 0.025 + 0.975 * pow(1.0 - clamp(dot(normal, view_dir), 0.0, 1.0), 5.0);
     float light = (0.065 + 0.935 * sky_state.x) * (1.0 - sky_state.z * 0.56);
     vec3 shallows = texture(bed, p * 0.263 + grad * 0.16).rgb * vec3(0.78, 0.92, 0.84);
@@ -106,9 +91,8 @@ void fragment() {
     color = mix(color, vec3(0.81, 0.88, 0.84) * light, foam * 0.58);
     float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));
     color = mix(color, lake_horizon() * 0.79, air);
-    // Beyond the simulated waves meet the exact camera ray of the photographic
-    // backdrop. The far edge no longer cuts a straight stripe across the lake.
-    vec3 distant = landscape_light(textureLod(photograph, panorama_uv(-view_dir), 0.9).rgb);
-    distant = mix(distant, lake_horizon() * 0.8, mist);
+    // Blend to the same geometric horizon as the sky, never back to the raw
+    // old photograph (which contained foreground trees and baked sunlight).
+    vec3 distant = lit_sky(-view_dir, vec3(0.0), true);
     ALBEDO = mix(color, distant, smoothstep(95.0, 205.0, distance_to_eye));
 }

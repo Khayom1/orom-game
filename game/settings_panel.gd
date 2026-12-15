@@ -47,7 +47,6 @@ func _ready() -> void:
 	_toggle(&"adaptive","Мутобиқсозии худкори сифат")
 	_slider(&"sensitivity","Ҳассосияти нигоҳ",0.4,2.0,0.1)
 	_slider(&"touch_scale","Андозаи тугмаҳо",0.85,1.35,0.05)
-	_toggle(&"left_handed","Ҷойстик дар тарафи рост")
 	_toggle(&"invert_y","Самти амудии баръакс")
 	_toggle(&"subtitles","Зернависҳои тоҷикӣ")
 	_slider(&"nature_volume","Садои табиат",0.0,1.0,0.05)

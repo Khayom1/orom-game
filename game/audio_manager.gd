@@ -13,6 +13,8 @@ var footsteps:=0
 var layer_players := {}
 var streams := {}
 var indoor := false
+var speech_capture: AudioEffectCapture
+var speech_energy := 0.0
 var weather := {"daylight":1.0, "wind":0.22, "rain":0.0, "fog":0.0}
 
 func setup(body:Node3D,play_audio:bool=true) -> void:
@@ -46,7 +48,7 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 		music.stream.loop=true
 	music.volume_db=-15
 	add_child(music)
-	if enabled and music.stream!=null: music.play()
+	# Music starts only from an explicit phone/radio Play action.
 	for layer in ["leaves","rain","night","room"]:
 		var output := AudioStreamPlayer.new()
 		output.bus = "Nature"
@@ -62,6 +64,10 @@ func setup(body:Node3D,play_audio:bool=true) -> void:
 		voice.max_distance=32.0
 		add_child(voice)
 		players.append(voice)
+	# This captures the rendered speech bus, not the microphone.
+	speech_capture = AudioEffectCapture.new()
+	speech_capture.buffer_length = 0.16
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("Voices"),speech_capture)
 	# Footsteps and surf must never steal an active line from the speech bus.
 	speaker=AudioStreamPlayer3D.new()
 	speaker.bus="Voices"
@@ -125,6 +131,14 @@ func _mix(output: AudioStreamPlayer, target: float, delta: float) -> void:
 
 func _process(delta:float) -> void:
 	if not enabled: return
+	var amplitude := 0.0
+	if speech_capture != null:
+		var frames := speech_capture.get_frames_available()
+		if frames>0:
+			var samples := speech_capture.get_buffer(frames)
+			for sample in samples: amplitude += sample.length_squared()*0.5
+			amplitude = sqrt(amplitude/maxf(float(samples.size()),1.0))
+	speech_energy = lerpf(speech_energy,clampf(amplitude*5.5,0.0,1.0),1.0-exp(-delta*18.0))
 	if nature!=null and listener!=null:
 		var target:=lerpf(-6.0,-17.0,clampf((listener.global_position.z-1.0)/22.0,0.0,1.0))
 		var attenuation: float = (13.0 if indoor else 0.0) + weather.fog * 4.0
@@ -139,14 +153,22 @@ func _process(delta:float) -> void:
 func _notification(what:int) -> void:
 	if nature==null: return
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		speaker.stream_paused=true
 		nature.stream_paused=true
 		music.stream_paused=true
 		wind.stream_paused=true
 		for output in players: output.stream_paused=true
 		for layer in layer_players.values(): layer.stream_paused=true
 	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
+		speaker.stream_paused=false
 		nature.stream_paused=false
 		music.stream_paused=false
 		wind.stream_paused=false
 		for output in players: output.stream_paused=false
 		for layer in layer_players.values(): layer.stream_paused=false
+
+func _exit_tree() -> void:
+	var bus := AudioServer.get_bus_index("Voices")
+	if bus>=0 and speech_capture != null:
+		for i in range(AudioServer.get_bus_effect_count(bus)-1,-1,-1):
+			if AudioServer.get_bus_effect(bus,i)==speech_capture: AudioServer.remove_bus_effect(bus,i)

@@ -48,6 +48,25 @@ class AndroidArchiveTests(unittest.TestCase):
             self.assertEqual(result["purpose"], "emulator_validation_only")
             self.assertFalse(result["device_performance_verified"])
 
+    def test_provenance_checks_the_actual_packaged_commit(self):
+        commit = 'a' * 40
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.archive(folder)
+            with self.assertRaisesRegex(ValueError, 'provenance'):
+                inspect_apk(path, source_commit=commit)
+            with ZipFile(path, 'a') as archive:
+                archive.writestr('assets/assets/build_info.json', json.dumps({
+                    'source_commit': commit, 'build_kind': 'development', 'version': '0.5.0'}))
+            result = inspect_apk(path, source_commit=commit)
+            self.assertEqual(result['packaged_build_info']['source_commit'], commit)
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                inspect_apk(path, source_commit='b' * 40)
+
+    def test_provenance_does_not_accept_an_abbreviated_commit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, 'full lowercase Git SHA'):
+                inspect_apk(self.archive(folder), source_commit='200f89d')
+
     def with_notices(self, path, replacement=None):
         source_root = Path(__file__).resolve().parents[1]
         with ZipFile(path, "a") as archive:
@@ -68,7 +87,7 @@ class AndroidArchiveTests(unittest.TestCase):
             path = self.with_notices(self.archive(folder))
             result = inspect_apk(path, require_notices=True)
             self.assertTrue(result["license_notice_check_required"])
-            self.assertEqual(len(result["packaged_license_notices"]), 6)
+            self.assertEqual(len(result["packaged_license_notices"]), 9)
             self.assertTrue(all(len(item["sha256"]) == 64 for item in result["packaged_license_notices"]))
 
     def test_speech_license_without_noncommercial_notice_is_rejected(self):

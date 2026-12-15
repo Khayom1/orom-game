@@ -1,6 +1,7 @@
 extends Node3D
 ## Weather lighting, cloud motion and a finite, one-draw rain volume.
 const FIELD = preload("res://assets/surfaces/cloud_field.png")
+const RIDGES = preload("res://assets/surfaces/distant_ridges.png")
 var env: Environment
 var sunlight: DirectionalLight3D
 var sky: ShaderMaterial
@@ -20,6 +21,8 @@ func setup(environment: Environment, sun: DirectionalLight3D, sky_material: Shad
 	earth = terrain
 	for mat in [sky, water, earth]:
 		mat.set_shader_parameter("field", FIELD)
+	for mat in [sky, water]:
+		mat.set_shader_parameter("ridges", RIDGES)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL

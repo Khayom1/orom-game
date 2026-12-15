@@ -3,11 +3,24 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/vehicles/LICENSE.txt": (
+        "OROM Sarband 4x4", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
+        "not a licensed or dimensionally exact Toyota", "tools/build_vehicle.py",
+    ),
+    "assets/phone/LICENSE.txt": (
+        "OROM original phone assets", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
+        "not an official Samsung model", "not recorded human performance",
+    ),
+    "assets/surfaces/distant_ridges.json": (
+        '"license": "CC0-1.0"', '"creator": "OROM project"',
+        "fictional; not a photographic replica of Sarband", '"sha256":',
+    ),
     "assets/audio/speech.json": (
         "facebook/mms-tts-tgk", "Meta AI", "VITS synthesis",
         "https://creativecommons.org/licenses/by-nc/4.0/", "low/ask_01.ogg", "high/greet_01.ogg",
@@ -58,7 +71,8 @@ def inspect_notices(apk: ZipFile) -> list[dict]:
     return notices
 
 
-def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bool = False) -> dict:
+def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bool = False,
+                source_commit: str | None = None) -> dict:
     with ZipFile(path) as apk:
         corrupted = apk.testzip()
         if corrupted is not None:
@@ -84,6 +98,18 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
         if any(name.lower().endswith((".html", ".htm")) for name in assets):
             raise ValueError("Unexpected web document in native game")
         notices = inspect_notices(apk) if require_notices else []
+        build_info = None
+        if source_commit is not None:
+            if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+                raise ValueError("Expected source commit must be a full lowercase Git SHA")
+            try:
+                build_info = json.loads(apk.read("assets/assets/build_info.json"))
+            except (KeyError, ValueError, UnicodeDecodeError) as error:
+                raise ValueError("Missing or invalid packaged source commit provenance") from error
+            if not isinstance(build_info, dict) or build_info.get("source_commit") != source_commit:
+                raise ValueError("Packaged source commit does not match the requested source commit")
+            if build_info.get("build_kind") != "development" or not build_info.get("version"):
+                raise ValueError("Packaged build identity lacks version or development status")
     return {
         "file": path.name,
         "abi": expected_abi,
@@ -96,6 +122,7 @@ def inspect_apk(path: Path, expected_abi: str = "arm64-v8a", require_notices: bo
         "device_performance_verified": False,
         "license_notice_check_required": require_notices,
         "packaged_license_notices": notices,
+        "packaged_build_info": build_info,
     }
 
 
@@ -105,9 +132,10 @@ def main() -> None:
     parser.add_argument("--abi", choices=("arm64-v8a", "x86_64"), default="arm64-v8a")
     parser.add_argument("--report", type=Path)
     parser.add_argument("--require-notices", action="store_true",
-                        help="Require actual packaged Rocketbox/conversion/meshoptimizer and field-recording notices")
+                        help="Require actual packaged original-asset, Rocketbox, speech and recording license notices")
+    parser.add_argument("--source-commit", help="Require matching full Git SHA inside the actual APK")
     args = parser.parse_args()
-    result = inspect_apk(args.apk, args.abi, args.require_notices)
+    result = inspect_apk(args.apk, args.abi, args.require_notices, args.source_commit)
     if args.report:
         args.report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Native {args.abi} APK verified: {result['bytes'] / 1024**2:.1f} MiB")

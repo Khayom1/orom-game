@@ -1,5 +1,6 @@
 extends Node3D
 
+const ProductWorld = preload("res://game/product_world.gd")
 const Lodges = preload("res://game/lodges.gd")
 const Shore = preload("res://game/shore.gd")
 const Climate = preload("res://game/climate.gd")
@@ -17,6 +18,7 @@ const Stone = preload("res://game/stone.gd")
 const WATER = preload("res://shaders/water.gdshader")
 const SKY = preload("res://shaders/panorama.gdshader")
 const VISUAL := "res://assets/visual/"
+var products: Node
 var player: CharacterBody3D
 var controls: Control
 var camera: Camera3D
@@ -127,6 +129,10 @@ func _ready() -> void:
 	life.voice_requested.connect(soundscape.voice)
 	_load_settings()
 	_apply_settings()
+	products=ProductWorld.new()
+	products.name="WorldSystems"
+	add_child(products)
+	products.setup(self)
 	initialized=true
 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
 	if smoke_test: _run_smoke_test.call_deferred()
@@ -354,6 +360,7 @@ func _create_ui() -> void:
 		_show_subtitle("Нишондиҳандаҳо дар дастгоҳ нигоҳ дошта шуданд." if saved else "Нигоҳ доштани нишондиҳандаҳо муяссар нашуд.","",4.0))
 
 func _handle_action(action:StringName) -> void:
+	if products!=null and products.handle_action(action): return
 	match action:
 		&"jump": player.request_jump()
 		&"camera": player.toggle_camera()
@@ -372,6 +379,7 @@ func _toggle_settings() -> void:
 	controls.enabled=not settings_panel.visible
 	controls.reset_input()
 	player.enabled=not settings_panel.visible
+	if products!=null: products._update_input()
 
 func _show_subtitle(text:String,speaker:String="",duration:float=4.0) -> void:
 	subtitle.text=(speaker+" · " if not speaker.is_empty() else "")+text
@@ -417,7 +425,7 @@ func _update_climate(foreground: float) -> void:
 	life.rain = state.rain
 	life.fog = state.fog
 	life.storm_approaching = state.rain_in > 0.0 and state.rain_in < 1.25
-	var inside := lodges.under_roof(player.global_position)
+	var inside: bool = lodges.under_roof(player.global_position) or (products!=null and products.seat>=0)
 	atmosphere.apply(state, camera.global_position, foreground, inside)
 	lodges.light_scene(state, camera.global_position)
 	soundscape.update_environment(state,inside)
@@ -567,7 +575,8 @@ func _notification(what:int) -> void:
 	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
 		_reset_frame_sampling(true)
 	elif what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
-		_toggle_settings()
+		if products!=null and products.phone!=null and products.phone.focus_mode: products.phone.back()
+		else: _toggle_settings()
 
 func _test_key(code:Key,pressed:bool) -> void:
 	var event:=InputEventKey.new()

@@ -89,7 +89,7 @@ func _run() -> void:
 	controls.left_handed = true
 	var mirrored := Vector2(931, 518)
 	touch(4, mirrored, true)
-	check("left-handed layout mirrors dynamic region", controls.movement_finger == 4 and controls.stick_origin == mirrored)
+	check("legacy layout cannot move strict lower-left-quarter joystick", controls.movement_finger == -1 and controls.look_finger == 4)
 	touch(4, mirrored, false)
 	controls.left_handed = false
 	player.position = Vector3(0, 0.1, 2.0)

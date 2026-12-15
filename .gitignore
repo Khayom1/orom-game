@@ -22,3 +22,5 @@ assets/audio/foley/
 
 # CI development signing identity is never source or an artifact.
 .ci-test-signing/
+# Generated in CI and embedded in the APK to bind it to its exact source.
+assets/build_info.json

@@ -49,6 +49,20 @@ var _arm_pose_map: Array[int] = []
 var _meshes: Array[MeshInstance3D] = []
 var _blink_meshes: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
+var _phone_target := Vector3.ZERO
+var _phone_weight := 0.0
+var _phone_desired := 0.0
+var _phone_basis := Basis.IDENTITY
+var _drive_targets: Array[Vector3] = []
+var _drive_weight := 0.0
+var _drive_desired := 0.0
+var _swimming := false
+var _swim_weight := 0.0
+var _speech_energy := 0.0
+var _mouth_meshes: Array[Dictionary] = []
+var _feet_offset := {"L":0.0,"R":0.0}
+var _vertical_speed := 0.0
+
 
 
 func _ready() -> void:
@@ -79,6 +93,7 @@ func _ready() -> void:
 		mesh.extra_cull_margin = 1.8
 		_meshes.append(mesh)
 		_cache_blinks(mesh)
+		_cache_mouth(mesh)
 	if model_index == 0:
 		var arm_scene := load("res://assets/characters/player_arms.glb") as PackedScene
 		if arm_scene != null:
@@ -144,6 +159,28 @@ func _cache_blinks(mesh: MeshInstance3D) -> void:
 			right = index
 	if left >= 0 or right >= 0:
 		_blink_meshes.append({"mesh": mesh, "left": left, "right": right})
+
+
+func _cache_mouth(mesh: MeshInstance3D) -> void:
+	if mesh.mesh == null: return
+	for i in mesh.mesh.get_blend_shape_count():
+		if "JawOpen" in mesh.mesh.get_blend_shape_name(i):
+			_mouth_meshes.append({"mesh":mesh,"index":i})
+
+func set_speech_energy(level: float) -> void:
+	_speech_energy = clampf(level,0.0,1.0)
+
+func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY) -> void:
+	_phone_target = target
+	_phone_desired = clampf(weight,0.0,1.0)
+	_phone_basis=grip_basis
+
+func set_driving_pose(right: Vector3, left: Vector3, weight: float) -> void:
+	_drive_targets.assign([right,left])
+	_drive_desired = clampf(weight,0.0,1.0)
+
+func set_swimming(active: bool) -> void:
+	_swimming = active
 
 
 func set_first_person(enabled: bool) -> void:
@@ -227,6 +264,10 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	var contact_action: String = ""
 	var finished_action: String = ""
 	animation_clock += delta
+	_vertical_speed = velocity.y
+	_phone_weight = move_toward(_phone_weight,_phone_desired,delta*4.8)
+	_drive_weight = move_toward(_drive_weight,_drive_desired,delta*4.8)
+	_swim_weight = move_toward(_swim_weight,1.0 if _swimming else 0.0,delta*3.8)
 	rotation.y = lerp_angle(rotation.y, yaw + PI, 1.0 - exp(-delta * 13.0))
 	if first_person != _first_person:
 		set_first_person(first_person)
@@ -260,8 +301,12 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if action_name == "" or action_name in ["pickup", "throw", "place", "touch"]:
 		if sitting:
 			_play("sit_chair_idle", 0.32)
+		elif _swimming:
+			_play("idle_breathe",0.35)
 		elif not on_floor:
-			_play("run" if speed > 2.5 else "walk", 0.18, 0.35)
+			_play("idle",0.16)
+		elif _phone_weight > 0.2 and speed < 0.1:
+			_play("phone_text",0.3)
 		elif speed > 2.7 and not in_water:
 			_play("run", 0.18, clampf(speed / 3.3, 0.85, 1.45))
 		elif speed > 0.10:
@@ -279,6 +324,8 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	skeleton.reset_bone_poses()
 	animator.advance(delta)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
+	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
+		_ground_feet(delta)
 	if _first_person and arms_skeleton != null:
 		for bone in range(_arm_pose_map.size()):
 			if _arm_pose_map[bone] >= 0:
@@ -300,6 +347,10 @@ func _tick_blink(delta: float) -> void:
 		_blink_wait = _rng.randf_range(2.7, 6.8)
 	_blink_phase = minf(_blink_phase + delta / 0.17, 1.0)
 	var close: float = sin(_blink_phase * PI)
+	for item in _mouth_meshes:
+		var mouth := item.mesh as MeshInstance3D
+		var current := mouth.get_blend_shape_value(item.index)
+		mouth.set_blend_shape_value(item.index,lerpf(current,_speech_energy*0.66,1.0-exp(-delta*19.0)))
 	for item in _blink_meshes:
 		var mesh := item["mesh"] as MeshInstance3D
 		if item["left"] >= 0:
@@ -323,7 +374,34 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	if chest >= 0:
 		var breath: float = sin(animation_clock * (1.6 + exertion * 1.6)) * (0.0025 + exertion * 0.004)
 		rig.set_bone_pose_scale(chest, Vector3(1.0, 1.0 + breath, 1.0 + breath))
-	if action_name == "door" and _has_interaction_target:
+	if _drive_weight > 0.01 and _drive_targets.size() == 2:
+		_reach_hand(rig,bones,"R",_drive_targets[0],_drive_weight)
+		_reach_hand(rig,bones,"L",_drive_targets[1],_drive_weight)
+	elif _phone_weight > 0.01:
+		_reach_hand(rig,bones,"R",_phone_target,_phone_weight,Vector3(-0.48,-1.0,0.08))
+		# Rocketbox finger bones extend along hand X. The wrist stays below
+		# the handset and fingers wrap up its back, outside the touch surface.
+		var wrist: int=bones.get("R Hand",-1)
+		if wrist>=0:
+			var pose:=rig.get_bone_global_pose(wrist)
+			var axes:=rig.global_basis.inverse()*_phone_basis
+			var grip:=Basis(axes.y,axes.x,-axes.z).orthonormalized()
+			pose.basis=pose.basis.orthonormalized().slerp(grip,_phone_weight)
+			rig.set_bone_global_pose(wrist,pose)
+	elif _swim_weight > 0.01:
+		# Upright sculling: finite joint-driven swimming, no underwater walk loop.
+		var stroke := animation_clock*2.2
+		for side in ["R","L"]:
+			var sign_x := -1.0 if side=="R" else 1.0
+			var target := global_transform*Vector3(sign_x*(0.35+0.18*sin(stroke)),1.03+0.10*cos(stroke),0.38+0.15*cos(stroke))
+			_reach_hand(rig,bones,side,target,_swim_weight*0.94)
+			var thigh: int = bones.get(side+" Thigh",-1)
+			var calf: int = bones.get(side+" Calf",-1)
+			if thigh>=0:
+				rig.set_bone_pose_rotation(thigh,rig.get_bone_pose_rotation(thigh)*Quaternion(Vector3.RIGHT,_swim_weight*(0.18+0.21*sin(stroke+sign_x))))
+			if calf>=0:
+				rig.set_bone_pose_rotation(calf,rig.get_bone_pose_rotation(calf)*Quaternion(Vector3.RIGHT,-_swim_weight*(0.40+0.15*cos(stroke+sign_x))))
+	elif action_name == "door" and _has_interaction_target:
 		_reach_right_hand(rig, bones, _interaction_target, sin(PI*action_progress))
 	elif action_name in ["pickup", "place", "touch"]:
 		var reach: float = sin(action_progress * PI)
@@ -343,7 +421,12 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	elif _carrying:
 		_reach_right_hand(rig, bones, global_transform * Vector3(-0.28, 1.10, 0.42), 0.92)
 	elif not grounded:
-		_reach_right_hand(rig, bones, global_transform * Vector3(-0.40, 1.12, 0.22), 0.35)
+		var lift := clampf(_vertical_speed/6.0,-1.0,1.0)
+		_reach_hand(rig,bones,"R",global_transform*Vector3(-0.46,1.20+0.17*lift,0.15),0.65)
+		_reach_hand(rig,bones,"L",global_transform*Vector3(0.46,1.20+0.17*lift,0.15),0.65)
+		for side in ["L","R"]:
+			var calf: int = bones.get(side+" Calf",-1)
+			if calf>=0: rig.set_bone_pose_rotation(calf,rig.get_bone_pose_rotation(calf)*Quaternion(Vector3.RIGHT,-0.3-maxf(lift,0.0)*0.4))
 
 
 func _crouch_for_reach(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
@@ -401,9 +484,12 @@ func _crouch_for_reach(rig: Skeleton3D, bones: Dictionary, weight: float) -> voi
 
 
 func _reach_right_hand(rig: Skeleton3D, bones: Dictionary, world_target: Vector3, weight: float) -> void:
-	var upper: int = int(bones.get("R UpperArm", -1))
-	var lower: int = int(bones.get("R Forearm", -1))
-	var hand: int = int(bones.get("R Hand", -1))
+	_reach_hand(rig,bones,"R",world_target,weight)
+
+func _reach_hand(rig: Skeleton3D, bones: Dictionary, side: String, world_target: Vector3, weight: float, pole_hint:=Vector3.ZERO) -> void:
+	var upper: int = int(bones.get(side+" UpperArm", -1))
+	var lower: int = int(bones.get(side+" Forearm", -1))
+	var hand: int = int(bones.get(side+" Hand", -1))
 	if upper < 0 or lower < 0 or hand < 0 or weight <= 0.001:
 		return
 	var shoulder_pose: Transform3D = rig.get_bone_global_pose(upper)
@@ -417,7 +503,8 @@ func _reach_right_hand(rig: Skeleton3D, bones: Dictionary, world_target: Vector3
 	if offset.length_squared() < 0.0001:
 		return
 	var direction: Vector3 = offset.normalized()
-	var pole := Vector3(-1.0, -0.30, 0.12)
+	var pole := Vector3(-1.0 if side=="R" else 1.0, -0.30, 0.12)
+	if not pole_hint.is_zero_approx(): pole=pole_hint
 	var perpendicular: Vector3 = (pole - direction * pole.dot(direction)).normalized()
 	var along: float = (upper_length * upper_length - lower_length * lower_length + distance * distance) / (2.0 * distance)
 	var height: float = sqrt(maxf(upper_length * upper_length - along * along, 0.0))
@@ -455,3 +542,45 @@ func diagnostics() -> Dictionary:
 	return {"authored_skin": ready_for_animation, "model": model_index,
 		"bones": skeleton.get_bone_count() if skeleton != null else 0,
 		"clip": active_clip, "action": action_name, "first_person_arms": _first_person and arms != null}
+
+func _ground_feet(delta: float) -> void:
+	# Close actors only; two support rays, never a second body simulation.
+	var view := get_viewport().get_camera_3d()
+	if view != null and view.global_position.distance_squared_to(global_position)>196.0: return
+	var owner_body := get_parent() as PhysicsBody3D
+	for side in ["L","R"]:
+		var upper: int = _bones.get(side+" Thigh",-1)
+		var lower: int = _bones.get(side+" Calf",-1)
+		var foot_id: int = _bones.get(side+" Foot",-1)
+		if upper<0 or lower<0 or foot_id<0: continue
+		var foot := skeleton.get_bone_global_pose(foot_id)
+		var world := skeleton.global_transform*foot.origin
+		var query := PhysicsRayQueryParameters3D.create(world+Vector3.UP*0.28,world-Vector3.UP*0.33,1|16)
+		if owner_body!=null: query.exclude=[owner_body.get_rid()]
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		var wanted := 0.0
+		if not hit.is_empty() and world.y-global_position.y < 0.23:
+			wanted = clampf((hit.position as Vector3).y+0.065-world.y,-0.16,0.19)
+		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
+		if absf(_feet_offset[side])<0.003: continue
+		var destination := skeleton.to_local(world+Vector3.UP*float(_feet_offset[side]))
+		var hip := skeleton.get_bone_global_pose(upper)
+		var knee := skeleton.get_bone_global_pose(lower)
+		var first := hip.origin.distance_to(knee.origin)
+		var second := knee.origin.distance_to(foot.origin)
+		var vector := destination-hip.origin
+		var distance := clampf(vector.length(),absf(first-second)+0.002,first+second-0.002)
+		var direction := vector.normalized()
+		var pole := Vector3.BACK
+		var perpendicular := (pole-direction*pole.dot(direction)).normalized()
+		var along := (first*first-second*second+distance*distance)/(2.0*distance)
+		var desired := hip.origin+direction*along+perpendicular*sqrt(maxf(first*first-along*along,0.0))
+		hip.basis = Basis(Quaternion((knee.origin-hip.origin).normalized(),(desired-hip.origin).normalized()))*hip.basis
+		skeleton.set_bone_global_pose(upper,hip)
+		knee=skeleton.get_bone_global_pose(lower)
+		var adjusted := skeleton.get_bone_global_pose(foot_id)
+		knee.basis=Basis(Quaternion((adjusted.origin-knee.origin).normalized(),(destination-knee.origin).normalized()))*knee.basis
+		skeleton.set_bone_global_pose(lower,knee)
+		adjusted=skeleton.get_bone_global_pose(foot_id)
+		adjusted.basis=foot.basis
+		skeleton.set_bone_global_pose(foot_id,adjusted)

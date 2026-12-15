@@ -13,6 +13,7 @@ var pending_action: StringName = &""
 var pending_stone: RigidBody3D
 var pending_water := Vector3.ZERO
 var actor_available:Callable
+var pinned_mechanism: Node3D
 
 func setup(body: CharacterBody3D,hud: Control) -> void:
 	player=body
@@ -240,3 +241,21 @@ func _commit_release(throwing:bool) -> void:
 	performed.emit(&"throw" if throwing else &"place",held)
 	held=null
 	if player.avatar!=null and player.avatar.has_method("set_carrying"): player.avatar.call("set_carrying",false)
+
+func capture_context_target() -> void:
+	refresh_context()
+	pinned_mechanism = target if action == &"vehicle_enter" else null
+
+func execute_vehicle_press(hold: bool) -> bool:
+	var saved := pinned_mechanism
+	pinned_mechanism = null
+	if not is_instance_valid(saved) or busy: return false
+	refresh_context()
+	if target != saved or action != &"vehicle_enter": return false
+	if hold:
+		if not saved.has_method("hold_use"): return false
+		var used: bool = saved.hold_use(player)
+		if used: performed.emit(&"vehicle_hold",saved)
+		refresh_context()
+		return used
+	return execute(&"vehicle_enter")
