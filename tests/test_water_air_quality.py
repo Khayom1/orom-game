@@ -36,6 +36,22 @@ class WaterAirSourceTests(unittest.TestCase):
             self.assertNotEqual(value, after)
             with self.subTest(a=a), self.assertRaises(ValueError): AIR.STAR.normalize_authorized_water_air(value)
 
+    def test_clear_guard_cannot_be_widened_to_hide_thin_mist_or_rain(self):
+        after = (ROOT / 'shaders/water.gdshader').read_text()
+        for old, new in (('mist == 0.0', 'mist <= 0.01'),
+                         ('rain == 0.0', 'rain <= 0.01'),
+                         ('mist == 0.0 && rain == 0.0', 'weather_haze.a <= 0.0')):
+            with self.subTest(condition=new), self.assertRaises(ValueError):
+                AIR.STAR.normalize_authorized_water_air(after.replace(old, new))
+
+    def test_active_thin_weather_is_never_relabelled_as_disabled_or_clear(self):
+        for distance in (0.01, 25.0, 95.0, 150.0, 205.0, 850.0, 1200.0):
+            clear = AIR.prediction(AIR.COLORS[0], distance, 0, 0, 0)
+            for mist, rain in ((1e-7, 0), (0, 1e-7), (1e-7, 1e-7), (.37, .02)):
+                with self.subTest(distance=distance, mist=mist, rain=rain):
+                    self.assertNotEqual(clear, AIR.prediction(AIR.COLORS[0], distance, mist, rain, 1e-9))
+                    self.assertEqual(clear, AIR.prediction(AIR.COLORS[0], distance, mist, rain, 0))
+
     def test_missing_duplicate_or_unknown_comment_cannot_hide_in_normalization(self):
         after = (ROOT / 'shaders/water.gdshader').read_text()
         for value in (after.replace(AIR.STAR.WATER_AIR_AFTER, ''),

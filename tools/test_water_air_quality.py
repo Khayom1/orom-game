@@ -50,11 +50,15 @@ def source_checks(root=ROOT):
         match = re.search(r'^const ' + name + r' := ("(?:\\.|[^"\\])*")$', helper, re.M)
         require(match is not None and json.loads(match[1]) == expected,
                 'Native calibration does not insert the exact production block')
-    # No new production declaration or lookup; the added exp and mix are explicit.
-    require(current.count('exp(') == original.count('exp(') + 1
-            and current.count('mix(') == original.count('mix(') + 1,
-            'Water air adds an unaccounted operation')
-    checks.append({'test': 'only exact water air changes; one extra exponential and mix', 'passed': True})
+    # The exact authorized block has mutually exclusive uniform paths:
+    # original clear=1 exp/mix, disabled weather=1, active weather=2.
+    # Static source contains three; no fragment executes all three.
+    require(current.count('exp(') == original.count('exp(') + 2
+            and current.count('mix(') == original.count('mix(') + 2
+            and STAR.WATER_AIR_AFTER.count('if (mist == 0.0 && rain == 0.0) {') == 1
+            and STAR.WATER_AIR_AFTER.count('if (weather_haze.a > 0.0) {') == 1,
+            'Water air adds an unaccounted operation or changes a uniform branch')
+    checks.append({'test': 'exact clear path and bounded weather-only exponential/mix work', 'passed': True})
     return checks
 
 

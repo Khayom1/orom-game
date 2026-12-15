@@ -69,9 +69,9 @@ def normalize_authorized_weather(source):
 
 # Exact approved surface-to-eye water correction after weather20b. The whole
 # caller must reverse to the original immutable c670 bytes; no broad stripping.
-WATER_AIR_SHA256 = 'fc22529264a94354525745341d6950607af6c18427114182aafd83172fb46fb3'
+WATER_AIR_SHA256 = 'b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd'
 WATER_AIR_BEFORE = '    float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));\n    color = mix(color, lake_horizon() * 0.79, air);\n'
-WATER_AIR_AFTER = '    float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);\n    color = mix(color, lake_horizon() * 0.79, clear_air);\n    float weather_extinction = weather_haze.a > 0.0 ? max(0.0, mist * 0.071 + rain * 0.012) : 0.0;\n    float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);\n    color = mix(color, weather_haze.rgb, weather_air);\n'
+WATER_AIR_AFTER = '    // Clear weather retains the original operation order and skips all\n    // weather blending. Both controls are constant across the water draw.\n    if (mist == 0.0 && rain == 0.0) {\n        float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));\n        color = mix(color, lake_horizon() * 0.79, air);\n    } else {\n        float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);\n        color = mix(color, lake_horizon() * 0.79, clear_air);\n        if (weather_haze.a > 0.0) {\n            float weather_extinction = max(0.0, mist * 0.071 + rain * 0.012);\n            float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);\n            color = mix(color, weather_haze.rgb, weather_air);\n        }\n    }\n'
 
 def normalize_authorized_water_air(source):
     original_sha = UNCHANGED['shaders/water.gdshader']

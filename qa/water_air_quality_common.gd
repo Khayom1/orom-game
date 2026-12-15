@@ -1,9 +1,9 @@
 extends RefCounted
 ## Source-bound support for the separate water-to-eye optical witness.
 const BEFORE_SHA := "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
-const AFTER_SHA := "fc22529264a94354525745341d6950607af6c18427114182aafd83172fb46fb3"
+const AFTER_SHA := "b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd"
 const BEFORE_BLOCK := "    float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));\n    color = mix(color, lake_horizon() * 0.79, air);\n"
-const AFTER_BLOCK := "    float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);\n    color = mix(color, lake_horizon() * 0.79, clear_air);\n    float weather_extinction = weather_haze.a > 0.0 ? max(0.0, mist * 0.071 + rain * 0.012) : 0.0;\n    float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);\n    color = mix(color, weather_haze.rgb, weather_air);\n"
+const AFTER_BLOCK := "    // Clear weather retains the original operation order and skips all\n    // weather blending. Both controls are constant across the water draw.\n    if (mist == 0.0 && rain == 0.0) {\n        float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));\n        color = mix(color, lake_horizon() * 0.79, air);\n    } else {\n        float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);\n        color = mix(color, lake_horizon() * 0.79, clear_air);\n        if (weather_haze.a > 0.0) {\n            float weather_extinction = max(0.0, mist * 0.071 + rain * 0.012);\n            float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);\n            color = mix(color, weather_haze.rgb, weather_air);\n        }\n    }\n"
 const COLORS := [Vector3(0.04, 0.08, 0.12), Vector3(0.40, 0.50, 0.65)]
 const HORIZON := Vector3(0.30, 0.45, 0.60)
 const HAZE := Vector3(0.20, 0.25, 0.30)

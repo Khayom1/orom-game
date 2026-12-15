@@ -7,15 +7,35 @@ Its only production change is the manual air term in
 `shaders/water.gdshader`. The existing water geometry, wave and ripple motion,
 bed texture, Fresnel/reflection, foam, shader uniforms, texture bindings and
 95–205 m continuation are unchanged. The complete new caller SHA256 is
-`fc22529264a94354525745341d6950607af6c18427114182aafd83172fb46fb3`.
+`b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd`.
 
-The source-only checkpoint has106 passing Python tests, including22 new
-water admission/math tests. The separate static controller passed without
-launching an engine. Godot parsing, actual calibration, full-water timing,
-the retained full-scene visual regressions and visual review are pending.
-No actual Mobile or physical-phone acceptance is inferred from those Python
-fixtures. The earlier weather47/131 results and signed-ID supplement apply
-to their original source only; every false original receipt is preserved.
+The clear-weather successor has147 passing Python tests in its private
+source-only review copy: all145 retained water/weather/Night/verification/raw
+fixtures plus two added strict-guard/thin-weather regressions. The rural asset
+manifest check passes18 files with the new water bytes/hash. No Godot process
+ran for this successor. Parsing, actual calibration, the original131 scene
+assertions, Night42/Deband58 and full-water ABBA remain required for its exact
+published source. No physical-phone result is inferred from Python fixtures.
+
+The preceding df5 verification run49619619927 actually ran the fc225292 water
+caller. Exact source/raw/import preparation and native42/47 plus water optical69
+passed. The full weather scene capture completed130/131 assertions and all10
+pairs/14 calibration frames in204.632s, with no timeout/runtime error. The sole
+failure was strict clear-water continuation parity: red151→150 at(134,476),
+one channel of the1280×720 frame. The other four clear scene guards matched
+byte-for-byte. Night and ABBA were skipped. The failed source is preserved in
+Librarylibfile_42fbf2609ee48191a71a2118f227907f, ZIP SHA256
+174953a9c5d9d735eee7ddeaef199a562575a219124c2defb6009d58447f3085.
+No native assertion, raw reference, optical tolerance, image crop or original
+bound was weakened to accommodate that failure.
+
+The original weather source20b47/131 proof applies only to20b. The df5 images
+show coherent adverse-weather surface/background scattering, but not overall
+art acceptance: clear scenes retain a hard terrain/backdrop join and sparse
+village detail. A separate original-PNG audit independently reproduced the
+failure and verified all66 images, all582 source files and both optical
+collections. A CPU arithmetic explanation does not prove GPU pixel parity;
+this successor requires a fresh original native observation before acceptance.
 
 ## Actual cause and bounded change
 
@@ -37,10 +57,17 @@ background treatment and this surface-to-eye leg represent different
 segments of the approximate light path.
 
 This preserves an authored clear-air approximation and composes the added
-weather layer. It is not a full multiple-scattering simulation. The change
-adds exactly one exponential and one colour mix per water fragment. It
-adds no draw, texture, uniform or geometry; actual execution cost must still
-be measured. No far terrain/skirt change is part of this candidate.
+weather layer. It is not a full multiple-scattering simulation. The clear
+successor uses a draw-constant `mist == 0.0 && rain == 0.0` branch to retain the
+original two clear statements and avoid executing a zero-opacity weather mix.
+For nonzero mist/rain it computes the existing clear-air base and applies the
+weather layer only when `weather_haze.a > 0.0`; disabled weather still returns
+to clear even if mist/rain inputs are nonzero. Tiny positive weather is never
+rounded to a clear threshold. The actual source paths contain one exponential
+and mix for clear/disabled weather, and two for active weather. Three occur
+syntactically because the original clear branch is mutually exclusive with
+the two-layer branch. Driver execution and full-scene cost must be measured.
+No new draw, texture, uniform, geometry or far-terrain/skirt change is added.
 
 ## Exact source compatibility
 
