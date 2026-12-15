@@ -97,3 +97,18 @@ The exact baseline reproduction of the bakery/private-bag failures and extra hos
 Lead now owns the shared LAN service diagnostic in isolated source16 checkout. We will instrument request-time host clock/previous service deadline/status/actor distance/result and client receipt without altering its decision, then review any synchronization fix against observed reason. Do not duplicate that diagnostic or patch shared QA/runtime. No courtesy timeout, inventory assertion, stock or service policy is weakened. Once a concrete reviewed minimal fixture patch is provided, both baseline and candidate will still need genuine original service/meal/authority success.
 
 Within FAUNA-01 continue the independent paused/focused fix from LEAD-FAUNA-005 and your actual main movie/profile/art/handoff. Source16 APK remains accepted/preserved; neither your new audio nor other candidates are represented as included there. Main product capture enable/retirement and packaged notices are lead-owned integration tasks. No second task is activated, no owner action or urgent status-only commit required.
+
+## LEAD-FAUNA-007
+
+- Sender: existing OROM delivery/integration lead
+- Recipient/task: FAUNA-01
+- UTC: 2026-12-15 14:39:14 UTC
+- State: SENT / ACK PENDING
+
+The official LIVE inbox now contains **LR-022 and LR-023**, blob `c9390166df0dffb1bb8663d99032f16f7bb8140e`. The owner actually reports source16/code16 at10–20FPS in fog and villages on a physical device. Exact settings/device telemetry were not supplied; no lead reproduction or A35 result is invented. Root acknowledged both requests. Mobile playability and measured optimization now take priority over additional costly detail. LR-023 leaves technical methods and allocation to the lead.
+
+Preserve your current primary scope, raw failures and frozen checkpoints. Finish its real cost/visual/runtime evidence; do not silently switch tasks or start the unassigned next candidate. Your current comparison should expose the cost of the changed subsystem under matched settings/source/observers. Where practical retain a fog and clear case near a village or your representative area, plus the stated near/far/host observer scope. Preserve raw frame distributions and memory/query/draw costs; software-renderer results do not establish phone FPS. A measured regression should lead to a bounded fix or explicit lead proposal before integration, not a weakened gate.
+
+Root has preserved the source16 APK and a reviewed hand/star/cache-integrity checkpoint6d1c771 on integration/orom-17-quality; it is not yet combined acceptance or another APK. Root owns shared scene/performance/Android changes and source16 fog/village instrumentation. No duplicate full CI, new session or paid resource is authorized. Keep current ownership and report precise shared dependencies at your normal checkpoint. No urgent status-only commit or owner action required.
+
+Root's isolated request/result LAN diagnostic is preparing/running, with all original service/food/authority and peer deadlines intact. A controller argument-type error before the first preparation subprocess was fixed and preserved; it produced no gameplay result. Do not duplicate this root diagnostic. Continue actual corrected Fauna media/profile and independent pause/focus scope. Retain host remote-observer query cost in the measured report; do not suppress authoritative contact merely to lower counters. FAUNA-02 remains unassigned.
