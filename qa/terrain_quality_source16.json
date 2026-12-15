@@ -1,0 +1,18 @@
+{
+  "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "purpose": "Exact source16 terrain shader bytes used in fresh matched local rendering; no historical device or release acceptance implied.",
+  "files": [
+    {
+      "source": "shaders/rural_terrain.gdshader",
+      "blob": "2068aa083619f4fad614e2b42daef84eabad4b70",
+      "fixture": "qa/terrain_quality_rural_source16.gdshader",
+      "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
+    },
+    {
+      "source": "shaders/terrain.gdshader",
+      "blob": "85fc461e12c7660ca63635e68d870bc29e2a8018",
+      "fixture": "qa/terrain_quality_coast_source16.gdshader",
+      "sha256": "b2ecad36deaa24c1925037f71e65d0fccf43f367b0b98e5472d34827b84598d3"
+    }
+  ]
+}
