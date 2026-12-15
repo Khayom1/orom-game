@@ -37,7 +37,13 @@ def main():
     parser.add_argument("--views", default="seam,village,north-road")
     parser.add_argument("--only", help="Comma-separated original observer labels for a diagnosed retry")
     parser.add_argument("--tag", default="", help="Evidence label suffix; preserves earlier raw logs/proofs")
+    parser.add_argument("--fog-comparison", action="store_true", help="Profile actual fog and disabled-fog diagnostic in the same frozen scene")
+    parser.add_argument("--reference-c3", action="store_true", help="Require exact pixel equivalence to the frozen C3 material checkpoint")
     args = parser.parse_args()
+    if args.fog_comparison and args.suite != "profile":
+        parser.error("fog comparison requires profile suite")
+    if args.reference_c3 and args.suite not in {"profile", "pairs"}:
+        parser.error("C3 comparison requires pairs or profile suite")
     if args.tag and not re.fullmatch(r"[a-z0-9-]+", args.tag):
         parser.error("tag must contain lowercase letters, digits or hyphens")
     if not os.environ.get("OROM_GODOT"):
@@ -65,8 +71,12 @@ def main():
         options = ["--prefix=" + label]
         if args.views:
             options.append("--views=" + args.views)
+        if args.reference_c3:
+            options.append("--reference-c3")
         if args.suite == "profile":
             options.append("--profile")
+            if args.fog_comparison:
+                options.append("--fog-comparison")
         runs = [(label, "qa/terrain_quality_capture.gd", "OROM_TERRAIN_QUALITY_CAPTURE_OK", options)]
     rows = []
     for label, script, marker, options in runs:

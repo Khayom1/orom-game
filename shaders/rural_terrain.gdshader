@@ -28,6 +28,20 @@ void fragment() {
     vec2 p=world_position.xz;
     vec3 dx=dFdx(world_position);
     vec3 dy=dFdy(world_position);
+    if (backdrop) {
+        if (dot(coverage_edge,coverage_edge)>.000000000001) {
+            // Keep render-only walls at loaded/unloaded boundaries only.
+            // Sampling2cm across the edge cannot skip another64m cell.
+            vec2 side=normalize(coverage_edge)*.02;
+            float a=textureLod(detail_coverage,(p-side-coverage_bounds.xy)/coverage_bounds.zw,0.0).r;
+            float b=textureLod(detail_coverage,(p+side-coverage_bounds.xy)/coverage_bounds.zw,0.0).r;
+            if (abs(a-b)<.5) { discard; }
+        } else if (textureLod(detail_coverage,(p-coverage_bounds.xy)/coverage_bounds.zw,0.0).r>.5) {
+            discard;
+        }
+    }
+    // Derivatives stay above divergent discard. Projection/lighting work is
+    // needed only for surviving pixels, never for the covered HLOD surface.
     vec3 world_normal=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.0)).xyz);
     // Only the real exterior curtain needs vertical projection/lighting.
     // Internal LOD skirts hide coarse/fine height differences and must retain
@@ -51,20 +65,7 @@ void fragment() {
             BINORMAL=(VIEW_MATRIX*vec4(cross(tangent,world_normal),0.0)).xyz;
         }
     }
-    mat3 world_basis=mat3(normalize((INV_VIEW_MATRIX*vec4(TANGENT,0.0)).xyz),normalize((INV_VIEW_MATRIX*vec4(BINORMAL,0.0)).xyz),world_normal);
     vec3 projection=terrain_quality_weights(world_normal);
-    if (backdrop) {
-        if (dot(coverage_edge,coverage_edge)>.000000000001) {
-            // Keep render-only walls at loaded/unloaded boundaries only.
-            // Sampling2cm across the edge cannot skip another64m cell.
-            vec2 side=normalize(coverage_edge)*.02;
-            float a=textureLod(detail_coverage,(p-side-coverage_bounds.xy)/coverage_bounds.zw,0.0).r;
-            float b=textureLod(detail_coverage,(p+side-coverage_bounds.xy)/coverage_bounds.zw,0.0).r;
-            if (abs(a-b)<.5) { discard; }
-        } else if (textureLod(detail_coverage,(p-coverage_bounds.xy)/coverage_bounds.zw,0.0).r>.5) {
-            discard;
-        }
-    }
     // Same metre-scale variation as the retained upper shore. Vertical walls
     // also vary with height, rather than stretching one xz texel down64m.
     vec3 noise=textureGrad(field,p*.023,dx.xz*.023,dy.xz*.023).rgb;
@@ -107,7 +108,17 @@ void fragment() {
     ALBEDO=ground*mix(vec3(1.0),vec3(.50,.47,.42),wet);
     vec3 normal=textureGrad(soil_normal,soil_uv,dx.xz*.46,dy.xz*.46).rgb;
     float rock_normal_weight=max(rock,road*.34);
-    if (rock_normal_weight>0.0) { normal=mix(normal,terrain_quality_normal(rock_normal,world_position,dx,dy,projection,.80,world_normal,world_basis),rock_normal_weight); }
+    if (rock_normal_weight>0.0) {
+        vec3 stones_normal;
+        if (projection.y==1.0) {
+            stones_normal=textureGrad(rock_normal,p*.80,dx.xz*.80,dy.xz*.80).rgb;
+        } else {
+            // Only a genuinely blended projection needs this world basis.
+            mat3 world_basis=mat3(normalize((INV_VIEW_MATRIX*vec4(TANGENT,0.0)).xyz),normalize((INV_VIEW_MATRIX*vec4(BINORMAL,0.0)).xyz),world_normal);
+            stones_normal=terrain_quality_normal(rock_normal,world_position,dx,dy,projection,.80,world_normal,world_basis);
+        }
+        normal=mix(normal,stones_normal,rock_normal_weight);
+    }
     NORMAL_MAP=normal;
     NORMAL_MAP_DEPTH=mix(.72,.25,max(wet,film));
     ROUGHNESS=mix(.79+textureGrad(soil_roughness,soil_uv,dx.xz*.46,dy.xz*.46).r*.15,.24,max(film,wet*.65));

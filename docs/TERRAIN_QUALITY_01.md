@@ -1,5 +1,7 @@
 # TERRAIN-01: slope projection and surface continuity
 
+Current milestone: C4 pixel-equivalent cost correction, final cost/original gates pending. See the latest section below and task status; historical C1/C2/C3 results are not silently relabelled as C4 acceptance.
+
 ## Product changes
 
 Source baseline is `1cefb799ad4b6519b02ead0aded31d546c5cdf31` (source16). Only the two owned terrain shaders and a new owned include change product behaviour. Terrain arrays, authoritative heights, physical shapes, surveyed roads, bridges, water, buildings, stream jobs/pins/coverage, worker lifecycle and all other gameplay source are unchanged.
@@ -99,3 +101,26 @@ Original gates and workflows remain unchanged. Every helper checkpoint carries `
 
 - [Godot4.6 textureGrad and explicit gradients](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/shader_functions.html#shader-func-texturegrad)
 - [Godot4.6 spatial NORMAL, tangent basis and compressed normal maps](https://docs.godotengine.org/en/4.6/tutorials/shaders/shader_reference/spatial_shader.html)
+
+
+## C3 fog cost, recovery and C4 equivalent-pixel correction
+
+C3 recovered actual village at14.65h natural post-rain fog passed17capture checks, with four original stills directly opened. Then the same frozen scene/camera/light/weather/geometry disabled only Environment.fog_enabled for a diagnostic; no game setting is changed. All141draws/415973primitives match across8ABBAblocks and both fog states. Each state/material pools120raw actual intervals, no outliers removed; p99 uses sorted index118/120. Readback occurs outside the timed blocks, followed by24warmupdraws.
+
+| C3 scene | source16 p50/p95/p99 ms | C3 p50/p95/p99 ms | change p50/p95/p99 |
+|---|---:|---:|---:|
+| Natural fog |212.201 /434.467 /590.124|197.489 /452.653 /724.351|−6.93% /+4.19% /+22.75%|
+| Same scene, fog-disabled diagnostic |234.391 /434.537 /531.665|187.657 /356.374 /730.527|−19.94% /−17.99% /+37.40%|
+
+These are mixed tails, not unqualified optimization acceptance. Whole-host/driver tail noise is uncontrolled and120samples are a short observation. Dense fog visibly leaves inherited pale flat hill silhouettes; no claim of complete fog art-direction repair. The four originals,480raw intervals, source/asset proof, full logs and C3shader bytes are preserved in terrain-quality-checkpoints/c3-fog-cost. Do not pool with older C2 or the incomplete three-view attempt.
+
+The original workspace mount entered ext4 emergency_ro. Both shell and apply_patch failed withErrno30; statvfs still reported11.2GBfree and no read-only flag, while /proc/mounts identifiedemergency_ro. The then-running three-view profile returned120 after8completed seam/road blocks, without final report/proof/marker. Its incomplete data is retained and excluded from final acceptance. Supported same-session/tmp staging copied only this session's own project; all1014runtime/asset/import inputs match prior C3visual proof, git fsck passes and official engine/Mesa bytes match. Original read-only tree retained; no remount, new session or paid environment. This does not establish causality for native travel timing or a game deadlock.
+
+C3 final original native replay passed8gates and a300.250741m actual keyboard walk6:696/696bridgecontacts,409+409seam observations,0unsupported,maxsupporterror0.023914m. Original vehicle travel hit unchanged240s twice; recovered attempt's final printtick15600 was37.94m from destination. Those are FAIL, unlike the separately preserved earlier C1PASS223.94s. A source16shader control is prepared with exact reference hashes and finally-restoration; no third identical C3retry, physics edit or increased bound. The actual original rural provenance check also exits1 against the deliberately unchanged shared source16manifest; lead-owned refresh remains mandatory.
+
+C4 changes only the rural shader's execution order. Explicit world gradients remain before divergent coverage discard; normal/projection/lighting work now runs only for surviving fragments. The world tangent basis is constructed only when rock-normal projection actually blends multiple planes; exact flat normal samples are reused directly. No sample scale, pixel formula, texture resolution, physical array, world content, climate or draw submission changes. Rural SHA25666f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224; coast25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635 and includefdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9 unchanged.
+
+Actual C3/C4 comparison passed33checks in251.3s for seam,north-road,village-fog,exterior-diagnostic. Four pairs have identical originalPNGbytes; four unique after-images were directly reviewed. Baseline C3rural reference is byte-identical to committed b3e62ff and its coast/include dependencies are hash-guarded. This is visual equivalence, not a speedup claim. Final C4 isolated cost and originalnative/5observer checks remain pending. All prior failures and known art/device/provenance limits remain visible.
+
+
+Resource qualification (LEAD-TERRAIN-006): prior isolated timing excluded other engines only within Terrain, not across the apparently shared host. Peer overlap was not excluded, so C2/C3 timing and timeout attribution remain inconclusive. C4capture ended15:04:45UTC; current engine work idle during lead15:04–15:09CPU interval. PR2comment7739513359 requests a coordinated15:10–15:20UTC C4fog slot; require ACK and actual launch/end identities. ACK LEAD-TERRAIN-005/006; LR024 foundation and no next assignment retained.

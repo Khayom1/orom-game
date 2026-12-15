@@ -19,7 +19,7 @@ Then run `python tools/rural_assets.py` and `python tools/rural_assets.py --chec
 
 Current candidate SHA256:
 
-- `shaders/rural_terrain.gdshader`: `0916d9d7de4f8e242e0ef3b4a0547d7a5297f3ba613e1fd33919e3fe9f6fd2d1`
+- `shaders/rural_terrain.gdshader`: `66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224`
 - `shaders/terrain.gdshader`: `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`
 - `shaders/terrain_quality_projection.gdshaderinc`: `fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9`
 

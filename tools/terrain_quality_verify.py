@@ -48,7 +48,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", default=os.environ.get("OROM_GODOT"), required=not os.environ.get("OROM_GODOT"))
     parser.add_argument("--output", default="build/terrain-quality-native")
+    parser.add_argument("--only", help="Comma-separated original gate names for a retained, diagnosed retry")
     args = parser.parse_args()
+    gates = GATES
+    if args.only:
+        selected = set(args.only.split(","))
+        unknown = selected - {row[0] for row in GATES}
+        if unknown:
+            parser.error("unknown gates: " + ",".join(sorted(unknown)))
+        gates = [row for row in GATES if row[0] in selected]
     engine = Path(args.engine).resolve()
     if digest(engine) != ENGINE_SHA:
         raise SystemExit("Official Godot4.6.3 executable hash mismatch; no tests started")
@@ -56,10 +64,11 @@ def main():
     destination.mkdir(parents=True, exist_ok=True)
     receipt = {"utc": datetime.now(timezone.utc).isoformat(), "engine": str(engine),
                "engine_sha256": digest(engine), "source_hashes": sources(), "gates": [],
+               "selected_gates": [row[0] for row in gates],
                "head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "working_diff": subprocess.check_output(["git", "diff", "--stat"], cwd=ROOT, text=True),
                "scope": "Original CI native scope gates, same bounds, plus real two-way seam/bridge walking. Fixed simulation only in gameplay tests; no performance inference. Android/integration/device checks not run."}
-    for name, marker, seconds, fixed in GATES:
+    for name, marker, seconds, fixed in gates:
         command = [str(engine), "--headless", "--path", str(ROOT)]
         if fixed:
             command += ["--fixed-fps", "60"]

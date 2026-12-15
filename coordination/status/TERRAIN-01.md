@@ -1,41 +1,43 @@
 # TERRAIN-01 — OROM Terrain
 
-State: NEAR_COMPLETION — C3 product frozen for final verification, not ready for integration or next assignment.
-UTC: 2026-12-15 14:25:50 UTC
+State: IMPLEMENTING / WAITING_FOR_COORDINATED_PROFILE_SLOT — C4 equivalent-pixel checkpoint; final cost/original gates pending. NOT READY_FOR_INTEGRATION or READY_FOR_NEXT.
+UTC: 2026-12-15 15:06:31 UTC
 Branch: `parallel/orom-terrain-quality`; Draft PR: https://github.com/Khayom1/orom-game/pull/3
-Pinned baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`.
-Previous durable HEAD: `aa24307d6b578fc297ab836c60db8727f751e6f9`; this coherent correction checkpoint follows it. Its exact commit/tree is published in PR3 after the atomic update.
+Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`.
+Previous frozen product: `b3e62ff03c7e51c29eb7bdfca021cda10c83f276`, tree `60b098b7a647b1dc325e355de5079dfadddadfce`. This C4 checkpoint follows it; exact new commit/tree are published in PR3 after atomic update.
 Initial claim: 2026-12-15 13:36:16 UTC.
 
-## Product and actual latest evidence
+## Actual product/evidence
 
-Three owned product files retain slope-aware PBR projection, coherent shore/rural rock exposure/tint and the final18m north-exit gravel join. Original shore sampling is now exact; true vertical-face lighting/projection is restricted to the outer boundary. Internal LOD skirts retain their top normals, removing the dark bands found during real image review. C3 avoids exterior-face/basis work on ordinary ground and uses exact fast paths for top-plane sampling. No new texture, mesh, draw submission, authoritative geometry/physics/bounds or shared file change.
+The three owned material files improve upper-shore/rural slope projection and colour continuity, the final18m north-exit gravel join, and the outer skirt's vertical texture projection. C2/C3 corrected the genuinely failed protected-shore pixels and newly visible dark internal skirt bands. C3 full9 matched views passed58 checks; all18 original PNGs were opened. Its protected original shore PNG pair is byte-identical. Real live movement passed6 checks over30.077667m with98native frames,0unsupported seam observations and0.007681m maximum support error. The silent79.911s VFR video retains native frame timing; selected critical original frames were reviewed. No phone FPS or listening claim.
 
-C3 full-product Mobile capture passed58/58 checks across all9 matched views/18 original PNGs. All18 were opened/inspected. Every before/after pair has identical draws/primitives; all source/asset hashes stayed unchanged. Original shore PNGs are byte-identical. Reachable north-road dark skirt bands are gone, road colour joins smoothly, and upper-shore/rural banks share a restrained material family. Exterior texture stretch is removed, but its vertical shape remains; sparse rounded/faceted terrain and existing strong far-bank fog are not claimed solved.
+Recovered C3 fog/disabled-fog profile passed17 capture checks with141draws/415973primitives identical across all8ABBA blocks and both fog states. Actual fog p50 improved6.93%, but p95 worsened4.19% and p99 worsened22.75%. Fog-disabled diagnostic p50/p95 improved19.94%/17.99%, but p99 worsened37.40%. These mixed tails and all raw data are preserved; short shared-host software samples do not establish causality or A35 acceptance.
 
-[OROM-TERRAIN-01-C3-visuals.zip](https://chatgpt.com/library?file_id=libfile_23adf6e9c7f88191ac8ffae7de6db9ee&account_id=bedc8365-da9d-43be-8bce-3927852174b6), SHA256 `1e521ef6f3a19a420c88d62fb2f28424cc8685e45aa4f943e7ec57d95622baf8`,16,923,764 bytes. Original PNGs, source/asset proof, exact shader bytes and engine/Mesa receipts are preserved. Earlier first checkpoint remains in Library. Complete final acceptance/evidence is still being prepared.
+C4 moves normal/projection work below unchanged HLOD discard, leaving derivatives before divergent branches, and computes the world tangent basis only for an actually blended normal projection. No quality, texture, geometry, draw, collision, anchor, climate or scene reduction. C4/C3 exact paired capture passed33 checks across seam, north-road, village-fog and the explicitly unreachable exterior diagnostic. All four pairs have identical PNG bytes. Four unique after frames directly opened/reviewed; their before files are byte-identical. Final C4 cost and original-gate replay remain pending.
 
-All9 unchanged native gates and the real300.250m two-way walk passed on C1. Original5 render observers initially4/5: protected shore deltas6/255 and2/255 genuinely failed. C2 restored original sampling and the unchanged coast observer passed18/18 with0/255 deltas over128+1270 protected samples. Rejected logs/PNGs/shader bytes are retained. Final C3 original native/render confirmation remains pending.
+## Honest failures and same-session recovery
 
-C2 isolated ABBA profiles preserved all raw draws/primitives and reported video memory. Seam/road p50 fell37.36%/43.96%, but village p95 was+1.34%; a targeted repeat remained+18.60% despite a faster median. This mixed result is retained and motivated C3's bounded hot-path work. C2 timings are not C3 acceptance. C3 live rendered movement now passes6 checks:30.077667m outward/back under real keyboard input,102+102 seam physics observations with0 unsupported, maximum support-height error0.007681m and maximum physical step0.039267m. All98 actual native PNGs saved; documentary video/visual review remains. C3 profile is pending; no A35 FPS improvement claimed.
+C1 original9 native gates and300.250m walk passed. C3 final replay passed8original gates and the300.250741m two-way walk6 (696/696physical bridge contacts,409+409seam observations with0unsupported,maximum support error0.023914m). Its unchanged240s original vehicle-travel gate timed out twice: first on the old workspace, then in isolated recovered staging with37.94m route remaining at last printed tick15600. Neither is PASS; no runtime/assertion error before termination is not completion. Exact source16 shader control remains to be run before attribution; no third identical C3 retry or timeout increase.
 
-## Current source hashes / environment
+During the C3 three-view profile the original workspace became ext4 `/dev/vdb ... emergency_ro`. Shell and apply_patch writes failed withErrno30. The process returned120 without final report/proof after8completed blocks; excluded from acceptance. Same-session `/tmp/orom-terrain-recovery` copied this session's own project. All1014runtime/source/asset/import inputs matched the prior C3 visual proof; git fsck and official engine/Mesa hashes passed. Original read-only tree retained. No remount, access-control workaround, new session or paid environment. Recovery/failure logs and source bytes are preserved. The exact filesystem failure explains missing writable output; it does not prove the cause of earlier travel timing or any game deadlock.
 
-- `shaders/rural_terrain.gdshader`: `0916d9d7de4f8e242e0ef3b4a0547d7a5297f3ba613e1fd33919e3fe9f6fd2d1`.
-- `shaders/terrain.gdshader`: `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`.
-- `shaders/terrain_quality_projection.gdshaderinc`: `fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9`.
+## Current hashes / dependencies
 
-Official4.6.3 hash `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`; private verified Mesa25.0.7 Mobile/Vulkan1.4.305 llvmpipe LLVM19.1.7. Own HTTPS reads use supplied CA/TLS. Connector Git writes are expected-parent/non-force. Existing licensed maps only. Local re-exported sparrow differs from original shared manifest; exact hashes are in the report and identical across each A/B. Shared manifest restored unchanged. Lead integrates using original pinned prepared bytes.
+- Rural C4: `66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224`.
+- Coast: `25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635`.
+- Include: `fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9`.
+- Official4.6.3 engine: `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`; Mesa25.0.7/Vulkan1.4.305 llvmpipe LLVM19.1.7 library `0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2`.
 
-## Durable two-way replies
+Existing legal maps only; no new product assets. Original shared manifest deliberately remains source16. Its actual `rural_assets.py --check` now exits1; small source-dependency/manifest refresh remains lead-owned proposal. Local sparrow derivative differs from original manifest but is identical across each A/B; lead uses original pinned prepared bytes. No shared source, Fauna, physics, save/LAN, controls, workflow/signing edits.
 
-- ACK `LEAD-TERRAIN-001` and002 previously observed by lead. Earlier own replies001/004 and PR2 comment7737533213 retain their evidence.
-- `TERRAIN-LEAD-006/007/008`, in_reply_to `LEAD-TERRAIN-003`: ACK. Own PR3 comment7737786870 and lead PR2 comment7738083632 report actual visual defects, protected-pixel correction, mixed C2 profiles and current verification. Shared provenance proposal received by lead; no shared edit. Neither outer apron nor TERRAIN-02 is activated. This checkpoint reports NEAR_COMPLETION, not READY_FOR_NEXT.
-- Latest LIVE blob `c198dd89263d125fb433e5aa4d98d32f39366bbd`, LR-001–021 retained.
-- Latest registry blob `dba2e361015572407975b5c89ad93b068c46124e` (14:13:01 UTC); README `0a1f3a9dd6d820283ea73b7265d27dc78ec7c8f8`; assigned messages `92d0e10bcd5818a5b17682e0ec0d0e7ad177dfed`.
+## Durable communication / remaining
 
-## Remaining / independent work
+ACK LEAD-TERRAIN-001/002/003/004/005/006 and LR-001 through LR-024. Fresh LIVE blob `3ec2ad309bd34688ad6cfd69157309b8d7a6ff1b`; registry `21d23f1549e87147aa1044d02f62bd7075b12428` (15:03:01 UTC); assigned messages `7fd8fc403ebcb5de3898b6d1c896d3bb0f8149fe`. Own replies009–013 retain native failure, recovery and current cost work; PR2 comment7739103328 relays them to lead. README ownership unchanged. TERRAIN-02/apron remain unassigned; no new scope/session/paid resource.
 
-Finish native-frame motion inspection/video, final unchanged native/render observers and isolated C3 ABBA; preserve all original successful/rejected media/logs, then publish exact frozen-code commit/tree and complete handoff. No owner action required. Lead-owned shared rural source/manifest refresh remains a documented integration dependency. Original source16 run49544759209 is SUCCESS and its delivery is independently preserved in recovery commit28a6a6fb40199e76787629eac1b7d1c459e91d0f; no candidate integration is claimed.
+Next: preserve this C4 source/evidence checkpoint, run fresh isolated C4 fog/seam/road profiles, unchanged original5 observers/native gates, and source16 travel control as needed for the concrete failed gate. Publish exact final source/tree and complete raw evidence/handoff, explicitly retaining any unresolved gate/tail. Lead owns shared performance/Android/integration. No owner action currently required. Before planned end read latest LIVE/coordination/messages and publish UTC COMPLETED/PAUSED/BLOCKED. Every helper commit carries[skip ci]; no full CI duplicated and no helper merge. Original source16 full run49544759209 is SUCCESS; candidate combined acceptance remains pending.
 
-All helper commits carry `[skip ci]`; full combined Android/soak/signing/ABI/device acceptance remains with lead. No new sessions, hidden persistence, paid usage, other-branch writes or duplicate full CI. Before any planned end re-read LIVE/coordination/messages and publish UTC COMPLETED/PAUSED/BLOCKED in own status and PR.
+## Host resource coordination — LEAD-TERRAIN-006
+
+C4 existing capture ended approximately15:04:45UTC; no Terrain engine/Blender/ffmpeg active since. The lead15:04–15:09CPU diagnostic interval is reserved; only small code/docs/evidence/Git work continues here. TERRAIN-LEAD-014 / PR2comment7739513359 requests15:10–15:20UTC for one bounded C4fogABBA, with actual launch/end recording and early release. Wait for coordinated ACK before the next profile; other native/observer/profile slots remain pending. No other worker file is modified/deleted.
+
+Earlier isolated timing means only no concurrent Terrain engine. Host-wide exclusivity was NOT established. Lead's observation of shared/tmp and memory makes peer contention plausible. C2/C3 raw intervals and native timeouts remain real observations but are inconclusive for causal shader performance, phone FPS or attribution of timeouts. No false PASS or hidden discarded tail. C4 is a bounded static-work correction with actual exact-pixel proof; its performance remains unaccepted until coordinated measurements and eventual integrated device work.
