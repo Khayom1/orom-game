@@ -9,6 +9,7 @@ const Rural=preload("res://game/rural_layout.gd")
 const Settlement=preload("res://game/settlement.gd")
 const Service=preload("res://game/rural_service.gd")
 const Nature=preload("res://game/nature.gd")
+const Vegetation=preload("res://game/terrain_quality_vegetation_meshes.gd")
 const Model=preload("res://game/model.gd")
 const Bridge=preload("res://game/rural_bridge.gd")
 const Ripple=preload("res://game/ripple.gd")
@@ -62,14 +63,10 @@ func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream:
 	observers=[player.global_position]
 	var generator:=Nature.new()
 	generator._create_materials()
-	generator.tree_leaf_width=2.3
-	generator.tree_leaf_length=1.55
-	_tree_meshes=generator._tree_mesh(41508)
-	_tree_lods.append(_tree_meshes)
-	for detail in [1,0]:
-		generator.tree_detail=detail;_tree_lods.append(generator._tree_mesh(41508))
-	_grass_mesh=generator._grass_mesh()
-	_leaf=generator._leaf_material;_grass=generator._grass_material;_bark=generator._bark_material
+	_tree_lods=Vegetation.tree_lods(41508)
+	_tree_meshes=_tree_lods[0]
+	_grass_mesh=Vegetation.ground_clump()
+	_leaf=Vegetation.leaf_material();_grass=generator._grass_material;_bark=generator._bark_material
 	_leaf.set_shader_parameter("root_color",Color(.12,.24,.09))
 	_leaf.set_shader_parameter("tip_color",Color(.32,.43,.17))
 	generator.free()

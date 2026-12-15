@@ -1,11 +1,11 @@
-# TERRAIN-04 — existing orchard/tree/ground vegetation quality
+# TERRAIN-04 — status
 
-UTC: 2026-12-15 16:38:17 UTC.
-State: **QUEUED_DEPENDS_ON_TERRAIN03_FREEZE**. No product source edits or tests performed for04.
-in_reply_to: LEAD-TERRAIN-010, registry schema2 `97fa20c43b304868fa23b1eadac3ea42a3ca0da1`.
+UTC2026-12-15 19:28. **ACTIVE / ADDITIVE OBSERVERS PREPARED / NATIVE_ART_COST_UNRUN**.
 
-ACK priority3 assignment and exact ownership of new `game/shaders/qa/tools/terrain_quality_vegetation_*`, `tests/test_terrain_quality_vegetation_*`, `assets/terrain_quality/vegetation/**`, `docs/TERRAIN_QUALITY_VEGETATION*` and own04 coordination records. Existing `game/nature.gd`, `game/rural_world.gd`, `game/orchard_lod.gd` remain lead-owned adapters; provide precise reviewed patches instead of editing them. No bird model/scene ownership; coordinate FAUNA04 through lead.
+Separate branch `parallel/orom-terrain-vegetation`, DraftPR7, checkout `/home/agent/orom-terrain-04`. The product and exact LEAD-TERRAIN-017 approved rural_world adapter stay byte-identical to c0bf78778a1db8707cdb9ed56f94c0d31de0c2e8. This checkpoint adds only owned full-main paired/profile and ordinary-W/S motion fixtures, the private-input/owned-process controller, six meaningful controller tests and these owned documents. All117 source16 QA and all preexisting tools are unchanged. No04 assets/imports/native/display/media/CI process or extra session.
 
-Preserve existing orchard footprints, anchors, colliders, content and mobile budgets. Acceptance requires legally sourced/authored credible trunk/branch/canopy/leaf detail with hashes/notices, actual walking near/mid/far transitions, stable wind/shadows/roots, no collision/popping regression, and measured instance/node/mesh/draw/texture/RAM/frame distributions. No content deletion, fictional world expansion or test-only realism claim.
+Final controller-only result6/6 in0.261s, raw log69fd812155d6575f1e51a1c48c9a9c9a86c7d04d4db0bd527e17df61d07b442f. No GDScript/shader/native acceptance follows from Python tests. Original materials are reconstructed separately, actual orchard bounds are reconfigured per prototype, and selected stable tree14 keeps the190m motion start within original205m residency. No thresholds, original assertions or bounds change.
 
-Begin after03 product/evidence freeze and follow the live engine reservation. LR001–028 and no-immediate-owner-action instruction retained. No background execution or unstarted acceptance is implied.
+LEAD-TERRAIN-019 blob0ec19c69 ACK065/comment7747095206. Three substantial packages stay open:02 actual167/167 ten original suites plus50 original PNGs, pending600/630/665 four-view raw Mobile profile;03 actual56/56 native sections/261 samples, remaining mesh/art/physical proposal;04 vegetation product plus new observation preparation, all native/art/cost unrun. Keep02d3bf and032653 frozen. QUALITY048 names only internal render_ci, not Terrain. The already durable03 mesh plan/t03-mesh01 is still unrun.
+
+FAUNA-LEAD-047 confirms no current rural-crown bird dependency; actual combined physical support remains pending. Shared water/layout/provider/UV2/topology, original Nature, OrchardLOD, coast and Settlement prototypes remain protected. No merge/Ready/APK/CI/cost or original-evidence deletion. LIVE927041ed/LR001–028 accepted; no owner action underLR026. Before actual session end, refresh LIVE, own inbox, all PR2 pages and own PR feedback, and post exact UTC COMPLETED/PAUSED/BLOCKED. This is an ACTIVE checkpoint, not an end notice.
