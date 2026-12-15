@@ -1,6 +1,6 @@
 # TERRAIN-03 — authored stream-bank detail, first source checkpoint
 
-State: **IMPLEMENTED SOURCE / NOT NATIVE OR ART ACCEPTED**. This is a continuing task, not completion. Observation: 2026-12-15 17:45 UTC.
+State: **IMPLEMENTED SOURCE / NOT NATIVE OR ART ACCEPTED**. This is a continuing task, not completion. Observation: 2026-12-15 17:51 UTC.
 
 ## Isolation and authority
 
@@ -25,6 +25,8 @@ The change preserves candidate placement RNG sequence, reach/load/keep/instance/
 `qa/terrain_quality_bank_reference.gd` contains the original three mesh functions copied unchanged from d3bf; its added header identifies the source. SHA256 `a0f683325e0c4f8fc4caa63fcedf0f02644f2680178b9b380147b272021e62d3`. The original rush shader is copied byte-for-byte as `qa/terrain_quality_bank_reference.gdshader`, SHA256 `6620956fbfa1256fa428a1a96c23fcc193412f247bc9fef3ab6e5cbb3f98bdf4`. Original fixtures are untouched.
 
 The new full-main capture prepares eight creek/mouth low/near/far/day/rain/night views, exchanging only existing bank meshes and the rush shader against those exact references. It reuses original90s scene/pixel bounds and24minimum/12stable/60maximum pixel settling and24warm/60raw ABBA; an explicitly separate30s bank readiness bound finishes the actual existing staging. Placement fingerprints and texture allocation must stay equal. Geometry/draw/buffer counters are recorded honestly because the explicit deformation cull margin can change edge visibility. A distant elevated camera is labeled as a staged diagnostic. Frozen pairs cannot establish live wind/contact/retirement continuity, whole-game cost or A35 performance. No capture or cost report exists yet.
+
+The next source preparation adds `tools/terrain_quality_bank_run.py`: unique evidence directories, exact clean commit/complete runtime file guard, pinned official engine/private Vulkan, full native60/600 and renderer outer630 bounds,35s additional cleanup/evidence reserve, source/engine/runtime hashes and owned process-group cleanup receipts. `--prepare-only` prints argv and explicitly does not validate source/assets/imports. The separate sparse checkout cannot pass its actual-launch completeness guard. No original wrapper or02 input is changed. The capture also requires exact original reference hashes and places the far-view observer at the distant camera location. Pebble construction reuses a bounded local4x8 ring table per stone, removing duplicate trigonometry while retaining every face and no persistent cache; actual native build-time effect remains unmeasured.
 
 ## Physical edge remains unresolved
 

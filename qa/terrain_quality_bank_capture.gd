@@ -57,6 +57,7 @@ func run()->void:
 	check("native Mobile rendering",RenderingServer.get_current_rendering_method()=="mobile" and DisplayServer.get_name()!="headless",RenderingServer.get_video_adapter_name())
 	if not checks[-1].passed:quit(1);return
 	sources=hashes(SOURCE_FILES+BANK_SOURCE_FILES);assets=hashes(ASSET_FILES)
+	check("exact original d3bf mesh and shader references",FileAccess.get_sha256("res://qa/terrain_quality_bank_reference.gd")=="a0f683325e0c4f8fc4caa63fcedf0f02644f2680178b9b380147b272021e62d3" and FileAccess.get_sha256("res://qa/terrain_quality_bank_reference.gdshader")=="6620956fbfa1256fa428a1a96c23fcc193412f247bc9fef3ab6e5cbb3f98bdf4")
 	old_rushes=OriginalMeshes._make_reeds();old_pebbles=OriginalMeshes._make_pebbles()
 	new_rushes=BankMeshes.reeds();new_pebbles=BankMeshes.pebbles()
 	check("same original native mesh formats and vertex counts",old_rushes.surface_get_format(0)==new_rushes.surface_get_format(0) and old_pebbles.surface_get_format(0)==new_pebbles.surface_get_format(0) and old_rushes.surface_get_array_len(0)==new_rushes.surface_get_array_len(0) and old_pebbles.surface_get_array_len(0)==new_pebbles.surface_get_array_len(0))
@@ -70,7 +71,7 @@ func run()->void:
 	var definitions:Array[Dictionary]=[
 		{"id":"creek-low","at":Vector3(423.3,85.0,1475.5),"target":Vector3(421.4,84.6,1472.5),"observer":Vector3(420,84.5,1472.5),"hour":8.5},
 		{"id":"creek-near","at":Vector3(425,87.5,1477),"target":Vector3(419,84.5,1470),"observer":Vector3(420,84.5,1472.5),"hour":8.5},
-		{"id":"creek-far","at":eye(451,1521,2.2),"target":Vector3(420,84.7,1472.5),"observer":Vector3(420,84.5,1472.5),"hour":8.5},
+		{"id":"creek-far","at":eye(451,1521,2.2),"target":Vector3(420,84.7,1472.5),"observer":eye(451,1521,.05),"hour":8.5},
 		{"id":"creek-rain","at":Vector3(423.3,85.0,1475.5),"target":Vector3(421.4,84.6,1472.5),"observer":Vector3(420,84.5,1472.5),"hour":12.5},
 		{"id":"creek-night","at":Vector3(425,87.5,1477),"target":Vector3(419,84.5,1470),"observer":Vector3(420,84.5,1472.5),"hour":23.0},
 		{"id":"mouth-low","at":Vector3(253,1.4,24),"target":Vector3(247,.5,31),"observer":Vector3(249,.8,26),"hour":8.5},

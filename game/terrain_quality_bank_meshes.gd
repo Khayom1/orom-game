@@ -62,12 +62,19 @@ static func pebbles() -> ArrayMesh:
 	for pebble in 3:
 		var center:Vector3=[Vector3(-.10,.026,.055),Vector3(.07,.019,-.09),Vector3(.18,.033,.13)][pebble]
 		var scale:Vector3=[Vector3(.13,.061,.097),Vector3(.069,.045,.057),Vector3(.11,.075,.078)][pebble]
+		# Reuse one bounded 4x8 ring table while emitting the same 32 faces.
+		# This removes repeated trigonometry without a persistent cache/buffer.
+		var rings:Array[PackedVector3Array]=[]
+		for lat in 4:
+			var ring:=PackedVector3Array()
+			for side in 8:ring.append(_stone_vertex(center,scale,lat,side,pebble))
+			rings.append(ring)
 		for lat in 3:
 			for side in 8:
-				var p:=_stone_vertex(center,scale,lat,side,pebble)
-				var q:=_stone_vertex(center,scale,lat,side+1,pebble)
-				var r:=_stone_vertex(center,scale,lat+1,side,pebble)
-				var s:=_stone_vertex(center,scale,lat+1,side+1,pebble)
+				var p:Vector3=rings[lat][side]
+				var q:Vector3=rings[lat][(side+1)%8]
+				var r:Vector3=rings[lat+1][side]
+				var s:Vector3=rings[lat+1][(side+1)%8]
 				var tone:=Color.WHITE.darkened(.035*pebble)
 				if lat>0:_triangle(st,p,r,q,tone)
 				if lat<2:_triangle(st,q,r,s,tone)
