@@ -93,10 +93,30 @@ The bounded material correction now explicitly multiplies the face atlas into
 emission. The capture observer measures actual numeral/background contrast and
 waits for actual driver wrist contact plus visible forearm pixels before its
 cold idle still. These are observation/readiness checks; they do not reposition
-hands, alter the camera, hide steering hardware or change animation. Final
-Mobile rendering of this correction is **pending** the next shared engine slot.
-The one-line material change has not invalidated the byte-identical force,
-seat, door or control functions. The final integrated CI must bind all results
+hands, alter the camera, hide steering hardware or change animation.
+
+The final six-view capture of exact candidate `1e3b1023b77fc992de4cd021fcb675e43cb6f03d`
+completed in 70.79 seconds on actual Mobile software Vulkan with unchanged source
+and engine bytes. All six original PNGs were inspected. The dark face and subdued
+night backlight are now distinct: the measured numeral maximum is 0.480984 and
+blank-face median is 0.060522. Daytime markings, actual speed/RPM response,
+steering-hardware occlusion and parked pickup alignment passed. The corrected cold
+idle frame contains both real forearms after three actual drawn frames.
+
+**Overall capture remains rejected: 22 of 23 checks passed.** At steering angle
+−0.509954 rad (wheel rotation 4.589586 rad), the unchanged full-turn hand solver
+leaves the right wrist 97.55 mm and left wrist 49.36 mm from their original wheel
+targets. The right forearm projects below the image. The original 35 mm tolerance
+was retained; no hand mesh was hidden or repositioned. Straight driving and night
+skin-contact checks passed. This isolates a real steering-contact issue for the
+lead's separate character/steering correction; it does not claim that correction
+is complete. The raw failed report, camera/vehicle transforms and all six PNGs are
+preserved in `OROM_cabin_1e3_final_capture_steering_rejected.zip` with its hash in
+the evidence manifest. There were no runtime errors or resource-leak warnings.
+
+The instrument appearance is a scoped improvement; this is not an accepted whole
+cabin release. The one-line material change leaves the force, seat, door, control
+and hand-target functions byte-identical. Final integrated CI must bind all results
 to the combined commit. No device performance claim follows from these tests.
 
 Planned native gate: `godot --headless --audio-driver Dummy --path . --script
