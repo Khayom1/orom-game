@@ -37,6 +37,27 @@ func _run() -> void:
 	check("main scene initializes complete vehicle phone and LAN",game.initialized and phone!=null and vehicle.doors.size()==6 and product.lan.state=="offline")
 	check("offline start opens no microphone or session",not product.lan.is_connected_session() and product.lan._mic_player==null and not product.lan.microphone_enabled and not product.lan._microphone_requested)
 	check("music stays opt-in on cold start",not game.soundscape.music.playing and not phone.music.playing)
+	# Reproduce the Android slow-frame case: close focus is requested before the
+	# physical draw/contact blend is complete. Inspect actual evaluated fingers.
+	game.player.first_person=false
+	product.handle_action(&"phone");product.handle_action(&"camera");product.handle_action(&"camera")
+	check("early focus request waits for evaluated hand contact",product._phone_focus_pending and not phone.focus_mode and phone.hold_weight<.999)
+	await frames(50)
+	check("pending focus automatically opens only with clear evaluated grip",phone.focus_mode and not product._phone_focus_pending and game.player.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform))
+	product.handle_action(&"camera");phone.put_away();await frames(35)
+	for cancellation in ["pocket","pause","settings","camera"]:
+		game.player.first_person=false
+		product.handle_action(&"phone");product.handle_action(&"camera");product.handle_action(&"camera")
+		var was_pending:bool=product._phone_focus_pending and not phone.focus_mode
+		match cancellation:
+			"pocket":phone.put_away()
+			"pause":product.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+			"settings":game._handle_action(&"settings")
+			"camera":product.handle_action(&"camera")
+		check(cancellation+" cancels unfinished focus without later camera takeover",was_pending and not product._phone_focus_pending and not phone.focus_mode)
+		if cancellation=="pause":product.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+		if cancellation=="settings":game._toggle_settings()
+		phone.put_away();await frames(35)
 	product.handle_action(&"phone")
 	await frames(35)
 	check("phone action draws real handset while walking remains available",phone.is_open and phone.hold_weight>0.95 and game.player.enabled)
@@ -92,6 +113,10 @@ func _run() -> void:
 	check("actual brake stops integrated car",vehicle.linear_velocity.length()<1.2,vehicle.linear_velocity.length())
 	product.handle_action(&"camera");await frames(5)
 	check("car camera toggles to interior",product.interior)
+	product.handle_action(&"phone");product.handle_action(&"camera");await frames(50)
+	check("seated driver focus releases steering IK and reaches real handset",phone.focus_mode and game.player.avatar._drive_weight==0.0 and game.player.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform))
+	phone.put_away();await frames(30)
+	check("pocketing from driver focus restores steering pose and cabin camera",game.player.avatar._drive_weight>.99 and root.get_camera_3d()==product.car_camera and not phone.focus_mode)
 	product.handle_action(&"exit_vehicle");await frames(95)
 	check("safe exit restores on-foot physics and HUD",product.seat==-1 and not game.player.collision_shape.disabled and not game.controls.vehicle_mode and game.player.enabled)
 	check("offline exit clears vehicle occupancy",vehicle.occupants.is_empty())
@@ -125,6 +150,10 @@ func _run() -> void:
 	vehicle.doors[1].use(game.player,&"vehicle_enter");await frames(85)
 	check("host passenger seat is granted by shared authority",product.seat==1 and int(product.lan.seat_owners.get(1,0))==1)
 	check("passenger has no accelerator or steering authority",not game.controls.driver_controls and not game.controls.action_centers().has(&"accelerate"))
+	product.interior=false
+	product.handle_action(&"phone");product.handle_action(&"camera");product.handle_action(&"camera");await frames(50)
+	check("seated passenger focus completes with clear contact",phone.focus_mode and game.player.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform) and not game.controls.driver_controls)
+	phone.put_away();await frames(25)
 	product.handle_action(&"exit_vehicle");await frames(95)
 	check("LAN release acknowledgement finishes local exit",product.seat==-1 and not product._awaiting_exit and product.lan.seat_owners.is_empty())
 	product.lan.leave();await frames(4)

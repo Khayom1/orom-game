@@ -3,7 +3,7 @@ import unittest
 
 from PIL import Image
 
-from tools.android_phone_test import projected_point, verify_photo
+from tools.android_phone_test import projected_point, verify_photo, verify_live_preview
 
 
 class AndroidPhoneEvidenceTests(unittest.TestCase):
@@ -40,6 +40,24 @@ class AndroidPhoneEvidenceTests(unittest.TestCase):
                        {'phone_focus': True}):
             with self.subTest(sample=sample), self.assertRaises(ValueError):
                 projected_point(sample, 'camera')
+
+    def test_live_preview_rejects_black_screen_even_if_camera_file_exists(self):
+        sample = {'phone_focus': True, 'phone_touch_points': {
+            'gallery': [500, 620], 'shutter': [600, 620], 'home': [600, 700]}}
+        output = io.BytesIO()
+        Image.new('RGB', (1280, 720), (0, 0, 0)).save(output, format='PNG')
+        with self.assertRaisesRegex(ValueError, 'black or uniform'):
+            verify_live_preview(output.getvalue(), sample)
+
+    def test_live_preview_uses_observed_screen_region(self):
+        sample = {'phone_focus': True, 'rendered_frames': 42, 'phone_touch_points': {
+            'gallery': [500, 620], 'shutter': [600, 620], 'home': [600, 700]}}
+        output = io.BytesIO()
+        Image.linear_gradient('L').resize((1280, 720)).convert('RGB').save(output, format='PNG')
+        result = verify_live_preview(output.getvalue(), sample)
+        self.assertEqual(result['rendered_frames'], 42)
+        self.assertLess(result['actual_screen_bounds'][0], 500)
+        self.assertGreater(max(result['rgb_standard_deviation']), 4)
 
 
 if __name__ == '__main__':

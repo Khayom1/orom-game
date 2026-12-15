@@ -127,3 +127,54 @@ contacts, remote occupant contacts, pelvis/cushion alignment and exit reset.
 The cabin's78-degree lens and slight downward neutral view expose the real
 instruments while retaining the road. These are bounded procedural corrections,
 not a professional authored boarding animation claim.
+
+## Android voice-harness checkpoint on 595b5bd
+
+[Run 49462373786](https://github.com/Khayom1/orom-game/actions/runs/49462373786)
+on `595b5bd1b4a47b041f97834a509f7911b7174673` passed all native gameplay,
+shared-object, import and Vulkan scene/weather gates. It exported a signed
+ARM64 APK of 164676535 bytes, SHA256
+`498504f2fb38315a6b64d29200082e89e337ffe934ce65144b3beb5ddbdd6973`, with the same
+development certificate as f47931f. Independent archive inspection verified
+the exact source identity, ARM64 ELF libraries and nine packaged license notices.
+
+The separate Android x86_64 input/lifecycle test passed with three simultaneous
+touch owners, physical movement and zero resumed-position drift. Its phone
+test passed 19 checks, including a newly captured 360x640 JPEG and identical
+saved bytes after native restart. The added voice helper then failed after
+1.618 seconds on the assertion that the legacy global `mobile_data` setting
+must equal `0`. The raw value was not saved, so it is not known whether that
+setting was absent, stale or otherwise different. This happened before Join,
+Call, microphone permission or native capture; none of those is a PASS for
+this run. The subsequent movie/profile step was skipped. The whole run is
+therefore failed despite its usable intermediate ARM64 artifact.
+
+The follow-up must record actual Android network/radio evidence before asserting
+cellular isolation, preserve the airplane/offline gates, then rerun the full
+workflow. Do not relabel this checkpoint or its APK as the final successful run.
+
+The follow-up harness now preserves the raw TelephonyRegistry and Connectivity
+dumps, verifies positive radio power-off/inactive data and no current cellular
+network agent, and treats legacy settings as diagnostics. Thirteen parser tests
+reject active, missing and stale evidence. No Android setting is rewritten just
+to satisfy a comparison. Actual platform execution of this correction remains
+the responsibility of the subsequent run.
+
+Inspection also caught a capture-order issue: the first Android Camera screenshot
+showed a black preview even though the later saved photograph was real. A local
+renderer probe reproduced the one-draw propagation delay through the world/UI
+viewports. The Android harness now observes three actual rendered frames after
+app opening and validates pixels inside the physical screen's preview before
+pressing the shutter. The new validator rejects that observed black screenshot;
+it does not infer preview success from the saved JPEG or assume a device FPS.
+
+The native Home capture additionally exposed premature Phone Focus: the camera
+could switch while the draw/hand blend was only 0.30–0.93, leaving the wrist
+3–10 cm off the case and fingers crossing its glass. The gameplay controller
+now waits for the actual evaluated grip and completed draw before changing to
+the close camera. Pending requests cancel on pocketing, pause or context changes;
+driver steering IK releases while the phone is in hand. An actual first-focus
+render is clear, and 45 integrated checks now cover on-foot, driver, passenger,
+cancellation and restored controls; the 16 existing hand checks still pass.
+The rear lens can still include part of the physical holding forearm at its
+lower edge. It is the full body, not an erroneous duplicate first-person skin.

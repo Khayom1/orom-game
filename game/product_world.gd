@@ -31,12 +31,15 @@ var _exit_point := Vector3.ZERO
 var _paused := false
 var _ready_complete := false
 var _awaiting_exit := false
+var _phone_focus_pending := false
 var _rpc_times := {}
 var resident_activities: Array[Node3D]=[]
 var objects: Node
 
 func setup(owner_game: Node3D) -> void:
 	game = owner_game
+	# Resolve a requested close view after the handset has updated for this draw.
+	process_priority=10
 	vehicle = Vehicle.new()
 	vehicle.configure(game._shore_height, game.climate)
 	vehicle.position = Vector3(12,game._shore_height(12,12.5)+0.65,12.5)
@@ -103,6 +106,7 @@ func handle_action(action: StringName) -> bool:
 			_cycle_camera()
 			return true
 		&"settings":
+			_phone_focus_pending=false
 			if phone!=null and phone.focus_mode:
 				phone.set_focus(false)
 				return false
@@ -143,19 +147,38 @@ func handle_action(action: StringName) -> bool:
 
 func _cycle_camera() -> void:
 	if transition: return
+	if _phone_focus_pending:
+		_phone_focus_pending=false
+		if seat>=0:interior=false
+		else:game.player.first_person=false
+		return
 	if phone!=null and phone.is_open:
 		if phone.focus_mode:
 			phone.set_focus(false)
 			if seat>=0: interior=false
 			else: game.player.first_person=false
 		elif (seat>=0 and interior) or (seat<0 and game.player.first_person):
-			phone.set_focus(true)
+			_phone_focus_pending=true
+			_try_phone_focus()
 		elif seat>=0: interior=true
 		else: game.player.first_person=true
 	elif seat>=0: interior=not interior
 	else: game.player.toggle_camera()
 
+func _process(_delta: float) -> void:
+	if _phone_focus_pending:_try_phone_focus()
+
+func _try_phone_focus() -> void:
+	if not _ready_complete or phone==null or not phone.is_open or _paused or transition or game.settings_panel.visible:
+		_phone_focus_pending=false
+		return
+	if phone.hold_weight<0.999 or not game.player.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform):
+		return
+	_phone_focus_pending=false
+	phone.set_focus(true)
+
 func _phone_state(_open: bool, focused: bool) -> void:
+	if not _open or focused:_phone_focus_pending=false
 	game.controls.phone_focus=focused
 	game.controls.reset_input()
 	if focused:
@@ -244,7 +267,7 @@ func _physics_process(delta: float) -> void:
 				if _exiting: seat_blend=1.0-seat_blend
 			player.avatar.global_position=player.global_position+vehicle.global_basis*Vehicle.SEAT_ANIMATION_OFFSET*seat_blend
 			var grips: Array[Vector3] = vehicle.steering_hand_targets()
-			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 else 0.0)
+			player.avatar.set_driving_pose(grips[0],grips[1],1.0 if seat==0 and not (phone!=null and phone.is_open) else 0.0)
 			player.avatar.set_swimming(false)
 			player.avatar.update_motion(delta,Vector3.ZERO,not _exiting,false,true,player.yaw,interior and not focus)
 			var drive: Vector3 = game.controls.drive_input()
@@ -541,6 +564,7 @@ func _notification(what: int) -> void:
 	if not _ready_complete: return
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		_paused=true
+		_phone_focus_pending=false
 		vehicle.reset_controls()
 		if phone!=null: phone.set_focus(false)
 		_update_input()

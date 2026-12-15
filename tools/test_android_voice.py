@@ -76,6 +76,66 @@ def permission_button(xml: bytes, width: int, height: int) -> tuple[int, int, st
     return None
 
 
+def cellular_isolation(registry: str, connectivity: str, airplane: str) -> dict:
+    """Prove live radio/path isolation; a legacy preference is not this state.
+
+    Section names and constants follow AOSP android-15.0.0_r1's
+    TelephonyRegistry.dump, ConnectivityService.doDump/dumpNetworks,
+    TelephonyManager and ServiceState. Historical logs and pending network
+    requests are deliberately outside the observed current state.
+    """
+    if airplane != '1':
+        raise ValueError('Airplane mode is not enabled')
+
+    def section(text: str, start: str, end: str) -> str:
+        match = re.search(r'^\s*' + re.escape(start) + r'\s*$([\s\S]*?)^\s*'
+                          + re.escape(end) + r'\s*$', text, re.MULTILINE)
+        if match is None:
+            raise ValueError('Missing complete current-state section: ' + start)
+        return match.group(1)
+
+    current = section(registry, 'last known state:', 'local logs:')
+    matches = list(re.finditer(r'^\s*Phone Id=(\d+)\s*$', current, re.MULTILINE))
+    if not matches:
+        raise ValueError('No observed modem state in TelephonyRegistry')
+    radio = re.findall(r'^\s*mRadioPowerState=(-?\d+)\s*$', current, re.MULTILINE)
+    radio_off = len(radio) == 1 and radio[0] == '0'
+    phones = []
+    for index, match in enumerate(matches):
+        block = current[match.end():matches[index + 1].start() if index + 1 < len(matches) else len(current)]
+        data = re.findall(r'^\s*mDataConnectionState=(-?\d+)\s*$', block, re.MULTILINE)
+        if len(data) != 1 or data[0] not in ('-1', '0'):
+            raise ValueError(f'Phone {match.group(1)} has active or unobserved cellular data: {data}')
+        service = re.search(r'^\s*mServiceState=(.*)$', block, re.MULTILINE)
+        voice_reg = re.search(r'\bmVoiceRegState=3\(POWER_OFF\)', service.group(1)) if service else None
+        data_reg = re.search(r'\bmDataRegState=3\(POWER_OFF\)', service.group(1)) if service else None
+        registration_off = bool(voice_reg and data_reg)
+        # DATA_UNKNOWN is the documented initial/no-connection value. It is
+        # never sufficient by itself: require positively observed power-off.
+        # The registry's scalar radio field cannot prove every modem in a
+        # multi-modem guest, so that case requires each modem's service state.
+        if not registration_off and not (len(matches) == 1 and radio_off):
+            raise ValueError(f'Phone {match.group(1)} lacks positive radio power-off evidence')
+        phones.append({'phone_id': int(match.group(1)), 'data_connection_state': int(data[0]),
+                       'power_off_source': 'voice_and_data_registration' if registration_off else 'radio_power_state'})
+    networks = section(connectivity, 'Current Networks:', 'Status for known UIDs:')
+    agents = [line.strip() for line in networks.splitlines() if line.lstrip().startswith('NetworkAgentInfo{')]
+    if networks.strip() and not agents:
+        raise ValueError('Current Networks is nonempty but contains no recognized network agents')
+    transports = []
+    for agent in agents:
+        match = re.search(r'\bnc\{.*?\bTransports:\s*([A-Z_]+(?:[|&][A-Z_]+)*)', agent)
+        if match is None:
+            raise ValueError('Current network agent has unobserved transport capabilities')
+        values = re.split(r'[|&]', match.group(1))
+        if 'CELLULAR' in values:
+            raise ValueError('A current cellular network agent is still present')
+        transports.append(values)
+    return {'airplane_mode': True, 'modems': phones, 'radio_power_state': radio,
+            'current_network_transports': transports, 'cellular_agent_present': False,
+            'evidence': 'TelephonyRegistry current modem state + ConnectivityService current agents'}
+
+
 class AndroidVoiceTest(AndroidPhoneTest):
     def __init__(self, output: Path, package: str, activity: str, width: int, height: int, godot: str):
         super().__init__(output, package, activity, width, height)
@@ -91,6 +151,8 @@ class AndroidVoiceTest(AndroidPhoneTest):
         self.timeline: list[dict] = []
         self.started = time.monotonic()
         self.clean_restored = False
+        self.network_observation: dict = {}
+        self.focus_restore_events: list[dict] = []
 
     def remaining(self) -> float:
         left = self.deadline - time.monotonic()
@@ -105,7 +167,8 @@ class AndroidVoiceTest(AndroidPhoneTest):
     def wait(self, name: str, predicate=lambda _: True, timeout: int = 25, fresh: bool = True) -> dict:
         sample = super().wait(name, predicate, min(timeout, max(1, int(self.remaining()))), fresh)
         self.timeline.append({'event': name, 'elapsed_seconds': round(time.monotonic() - self.started, 3),
-                              **{key: value for key, value in sample.items() if key.startswith(('lan_', 'microphone_'))}})
+                              **{key: value for key, value in sample.items()
+                                 if key.startswith(('lan_', 'microphone_')) or key in ('phone_open', 'phone_focus')}})
         return sample
 
     def ui_tap(self, x: float, y: float) -> None:
@@ -168,6 +231,78 @@ class AndroidVoiceTest(AndroidPhoneTest):
             time.sleep(.35)
         raise TimeoutError(last_error)
 
+    def verify_cellular_isolation(self) -> None:
+        # svc data uses the telephony service. Its effective state can differ
+        # from the legacy global mobile_data setting (including subscription
+        # variants). Preserve raw evidence before assertions, then observe the
+        # actual modem and network agents. No setting is rewritten to pass QA.
+        deadline = min(time.monotonic() + 12, self.deadline)
+        attempt = 0
+        failure = 'No live network observation'
+        while time.monotonic() < deadline:
+            raw = {}
+            for name, command in (
+                ('global-settings', ('shell', 'settings', 'list', 'global')),
+                ('telephony-registry', ('shell', 'dumpsys', 'telephony.registry')),
+                ('connectivity', ('shell', 'dumpsys', 'connectivity')),
+            ):
+                raw[name] = self.adb(*command, timeout=6).decode(errors='replace')
+                (self.output / f'network-{attempt}-{name}.txt').write_text(raw[name])
+            if attempt == 0:
+                # Extra native telephony policy detail for diagnosis, separate
+                # from the current radio/path proof used by the gate.
+                phone = self.adb('shell', 'dumpsys', 'phone', timeout=6).decode(errors='replace')
+                (self.output / 'network-phone.txt').write_text(phone)
+            settings = dict(line.split('=', 1) for line in raw['global-settings'].splitlines() if '=' in line)
+            self.network_observation = {'legacy_mobile_data': settings.get('mobile_data'),
+                                        'mobile_data_preferences': {key: value for key, value in settings.items()
+                                                                    if re.fullmatch(r'mobile_data\d*', key)},
+                                        'airplane_mode_on': settings.get('airplane_mode_on'),
+                                        'wifi_on': settings.get('wifi_on'), 'attempt': attempt}
+            try:
+                self.network_observation['effective_state'] = cellular_isolation(
+                    raw['telephony-registry'], raw['connectivity'], settings.get('airplane_mode_on', ''))
+            except ValueError as cause:
+                failure = str(cause)
+                self.network_observation['error'] = failure
+                (self.output / f'network-{attempt}-observation.json').write_text(
+                    json.dumps(self.network_observation, indent=2) + '\n')
+                attempt += 1
+                time.sleep(.4)
+                continue
+            (self.output / f'network-{attempt}-observation.json').write_text(
+                json.dumps(self.network_observation, indent=2) + '\n')
+            self.record('Cellular radio and current network path remain isolated during local Wi-Fi',
+                        True, self.network_observation)
+            return
+        self.record('Cellular radio and current network path remain isolated during local Wi-Fi',
+                    False, {'error': failure, 'observation': self.network_observation})
+
+    def ensure_phone_focus(self, context: str) -> None:
+        # ProductWorld intentionally leaves Phone Focus when Android takes
+        # application focus (including its permission dialog). Return through
+        # the player's actual camera control, without pocketing/reopening the
+        # phone, invoking game methods, or changing microphone/call intent.
+        if self.latest.get('phone_focus') is True:
+            self.focus_restore_events.append({'context': context, 'needed': False, 'camera_taps': 0})
+            return
+        self.record(context + ': Android retained the open handset', self.latest.get('phone_open') is True)
+        observation = {'context': context, 'needed': True, 'camera_taps': 0, 'restored': False}
+        self.focus_restore_events.append(observation)
+        for index in range(3):
+            self.replay('camera')
+            observation['camera_taps'] += 1
+            try:
+                self.wait(f'{context}-refocus-{index}', lambda state: state.get('phone_open') is True
+                          and state.get('phone_focus') is True, timeout=4)
+            except TimeoutError:
+                continue
+            observation['restored'] = True
+            break
+        self.record(context + ': actual camera HUD returns to Phone Focus', observation['restored'], observation)
+        self.wait(context + '-focus-ready', lambda state: state.get('phone_focus') is True
+                  and 'home' in state.get('phone_touch_points', {}), timeout=8)
+
     def run(self, userdata: Path) -> None:
         baseline = self.wait('voice-baseline')
         self.record('Voice QA starts after offline phone validation with microphone closed',
@@ -183,10 +318,7 @@ class AndroidVoiceTest(AndroidPhoneTest):
         # Airplane mode remains enabled; only the local emulator Wi-Fi link is
         # used. The service rejects DNS/public addresses and this literal maps
         # solely to the CI host, which listens on a real ENet socket.
-        self.record('Cellular data stays off during the isolated LAN phase',
-                    self.adb('shell', 'settings', 'get', 'global', 'mobile_data').decode().strip() == '0')
-        self.record('Airplane mode remains enabled during local Wi-Fi validation',
-                    self.adb('shell', 'settings', 'get', 'global', 'airplane_mode_on').decode().strip() == '1')
+        self.verify_cellular_isolation()
         self.focus_phone('voice-phone')
         self.tap('home')
         self.wait('voice-home', lambda state: state.get('phone_app') == '')
@@ -214,6 +346,7 @@ class AndroidVoiceTest(AndroidPhoneTest):
             self.wait('voice-permission-granted', lambda state: state.get('microphone_permission_granted') is True,
                       timeout=20)
             self.record('Android reports RECORD_AUDIO granted after the system dialog tap', True)
+            self.ensure_phone_focus('voice-permission-return')
         else:
             self.capture_status = 'unavailable'
             self.unavailable_reason = 'The Android native audio driver reports no capture capability'
@@ -257,6 +390,7 @@ class AndroidVoiceTest(AndroidPhoneTest):
                 self.capture_status = 'verified_virtual_native_input'
         self.wait('voice-before-hangup', lambda state: state.get('phone_app') == 'phone'
                   and state.get('lan_call_state') == 'active')
+        self.ensure_phone_focus('voice-hangup-controls')
         self.ui_tap(231, 576)
         stopped = self.wait('voice-hung-up', lambda state: state.get('lan_call_state') == 'ended'
                             and state.get('microphone_active') is False
@@ -345,9 +479,11 @@ class AndroidVoiceTest(AndroidPhoneTest):
                   'capture_status': self.capture_status, 'unavailable_reason': self.unavailable_reason,
                   'native_capture_verified': self.capture_status == 'verified_virtual_native_input',
                   'permission_dialog_tapped': self.permission_clicked,
+                  'focus_restore_events': self.focus_restore_events,
                   'physical_microphone_tested': False, 'acoustic_quality_tested': False,
                   'physical_galaxy_a35_test': False, 'synthetic_voice_injected': False,
                   'offline_restored': self.clean_restored, 'error': error,
+                  'network_observation': self.network_observation,
                   'elapsed_seconds': round(time.monotonic() - self.started, 3),
                   'checks': self.checks, 'timeline': self.timeline, 'callee': self.peer_report}
         (self.output / 'android-voice-report.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')

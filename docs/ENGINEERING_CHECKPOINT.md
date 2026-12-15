@@ -163,3 +163,22 @@ offset and~0.41m missing wheel reach. Vehicle-only visual compensation now align
 the pelvis/cushion and full/FP wrists for local and remote occupants, and resets
 outside the vehicle. Actual integrated checks grow to36; original41vehicle
 physics checks remain passing. Camera eye/collision/seat anchors are preserved.
+
+### Native Android call-harness correction
+
+595b5bd / Actions49462373786 passed strict native gameplay/shared-object/render
+gates and produced a verified ARM64 APK. Separate native Android input/lifecycle
+and 19 phone/photo/persistence checks passed. The new call harness failed before
+Join after 1.618 seconds because it required the legacy global `mobile_data`
+setting to be exactly `0`; that raw setting was not recorded. No native
+microphone permission or PCM capture was attempted, and final movie/profile
+steps were skipped. This is a failed complete run, not a final delivery PASS.
+The narrowly scoped follow-up records actual radio/connectivity evidence and
+retains the offline/airplane requirements before retrying the full workflow.
+
+Actual Android screenshot inspection also exposed first-frame view timing.
+The follow-up validates camera preview pixels only after observed render frames,
+and defers Phone Focus until the real evaluated hand grip clears the glass.
+On-foot, driver, passenger and cancellation checks bring Product to 45; hand
+contact remains 16/16. The first displayed Focus frame was inspected in a real
+local render. Native Android outcomes still require the new exact-source run.

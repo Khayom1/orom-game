@@ -177,6 +177,23 @@ func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY) 
 	_phone_desired = clampf(weight,0.0,1.0)
 	_phone_basis=grip_basis
 
+func phone_contact_ready(target: Vector3, handset: Transform3D) -> bool:
+	# Focus must not expose an authored texting palm while its contact blend is
+	# still crossing the screen. This tests the evaluated rig, not a wall timer.
+	if not ready_for_animation or _phone_weight<0.999 or _drive_weight>0.001:
+		return false
+	var hand:int=_bones.get("R Hand",-1)
+	if hand<0 or not _bones.has("grip_R"):return false
+	var wrist:=skeleton.global_transform*skeleton.get_bone_global_pose(hand).origin
+	if wrist.distance_to(target)>.025:return false
+	var inverse:=handset.affine_inverse()
+	for finger:Dictionary in _bones.grip_R:
+		var pose:=skeleton.get_bone_global_pose(int(finger.index))
+		var at:=inverse*(skeleton.global_transform*(pose.origin+pose.basis.x*.010))
+		if at.z>-.003:return false
+	return true
+
+
 func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[]) -> void:
 	_drive_targets.assign([right,left])
 	_drive_desired = clampf(weight,0.0,1.0)

@@ -56,6 +56,33 @@ def verify_photo(item: dict, data: bytes) -> dict:
             'world_position': item.get('world_position'), 'world_time': item.get('world_time')}
 
 
+def verify_live_preview(data: bytes, sample: dict) -> dict:
+    """Inspect the actual display's daytime shore preview, excluding UI chrome.
+
+    A saved JPEG alone does not prove the in-world screen showed a live preview.
+    Use three observed points on the same plane to locate its inner rectangle.
+    This reads pixels without modifying the captured Android screenshot.
+    """
+    a, b, c = (projected_point(sample, name) for name in ('gallery', 'shutter', 'home'))
+    ux = tuple((b[i] - a[i]) / 162 for i in (0, 1))
+    uy = tuple((c[i] - b[i]) / 97 for i in (0, 1))
+    corners = [tuple(a[i] + (x - 78) * ux[i] + (y - 875) * uy[i] for i in (0, 1))
+               for x, y in ((30, 130), (450, 130), (30, 710), (450, 710))]
+    box = (math.ceil(min(p[0] for p in corners)), math.ceil(min(p[1] for p in corners)),
+           math.floor(max(p[0] for p in corners)), math.floor(max(p[1] for p in corners)))
+    with Image.open(io.BytesIO(data)) as screenshot:
+        screenshot.load()
+        left, top, right, bottom = box
+        if not (0 <= left < right <= screenshot.width and 0 <= top < bottom <= screenshot.height
+                and right - left >= 32 and bottom - top >= 32):
+            raise ValueError('Live preview projection is outside the actual screenshot')
+        stats = ImageStat.Stat(screenshot.crop(box).convert('RGB'))
+        if max(stats.mean) <= 12 or max(stats.stddev) <= 4:
+            raise ValueError('Expected daytime shore preview is still black or uniform')
+    return {'actual_screen_bounds': list(box), 'rgb_mean': stats.mean,
+            'rgb_standard_deviation': stats.stddev, 'rendered_frames': sample.get('rendered_frames')}
+
+
 class AndroidPhoneTest:
     def __init__(self, output: Path, package: str, activity: str, width: int, height: int):
         self.output, self.package, self.activity = output, package, activity
@@ -154,9 +181,18 @@ class AndroidPhoneTest:
         self.tap('home')
         self.wait('phone-home-return', lambda state: state.get('phone_app') == '')
         self.tap('dock_camera')
-        self.wait('phone-camera', lambda state: state.get('phone_app') == 'camera')
+        opened = self.wait('phone-camera-open', lambda state: state.get('phone_app') == 'camera')
         self.record('Android dock touch opens in-world camera', True)
+        # The camera viewport, UI viewport and physical phone consume successive
+        # draw results. A physics diagnostic can precede that first displayed
+        # texture; wait for observed rendered frames, never an assumed FPS.
+        if type(opened.get('rendered_frames')) is not int:
+            raise ValueError('Native display frame evidence is missing')
+        self.wait('phone-camera', lambda state: state.get('phone_app') == 'camera'
+                  and state.get('rendered_frames', -1) >= opened['rendered_frames'] + 3)
         self.screenshot('phone-camera')
+        preview = verify_live_preview((self.output / 'phone-camera.png').read_bytes(), self.latest)
+        self.record('Actual Android screen shows live world preview before shutter', True, preview)
         self.tap('shutter')
         self.wait('phone-photograph', lambda state: state.get('phone_media_count') == before_count + 1)
         self.record('Real shutter touch adds one saved photograph', True)

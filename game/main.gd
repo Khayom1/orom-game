@@ -493,6 +493,7 @@ func diagnostics() -> Dictionary:
 		if android_test:
 			# Observations for native Android permission/call QA. No diagnostic
 			# field starts a call, requests permission or injects audio samples.
+			result.rendered_frames=Engine.get_frames_drawn()
 			var lan=products.lan
 			result.lan_call_state=lan.call_state
 			result.lan_call_peer=lan.call_peer
