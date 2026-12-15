@@ -1,0 +1,113 @@
+# Ҳалқаҳои ранги осмони шаб: номзади маҳдуди LEAD-NIGHT-02
+
+## Ҳолат ва далели қаблӣ
+
+Ислоҳи ситораҳо дар commit-и ҷудогонаи
+`97e6a8d45e1b158a74c1a3f31739caa68dc847d5` нигоҳ дошта шудааст. Он 42 санҷиши
+воқеии Mobile, 12 санҷиши Python ва баррасии мустақими ҳамаи 10 PNG-ро
+гузашт. Ин кори пайдарпай он далелро бознависӣ намекунад. Файли
+`qa/night_sky_quality_stars_only.gdshaderinc` байт ба байт ҳамон шейдери
+қабулшуда аст, SHA256:
+
+`1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc`
+
+**Номзади ҳозираи debanding танҳо санҷиши статикӣ дорад. Компилятсияи
+Godot, панҷ ҷуфти нави Mobile ва ҳаракати камера ҳанӯз иҷро нашудаанд.**
+Ҳеҷ натиҷаи визуалӣ, APK ё беҳбудии суръат барои он даъво намешавад.
+
+## Сабаби мушаххас
+
+Дар тасвирҳои воқеии пешу паси ислоҳи ситораҳо ҳалқаҳои калон дар градиенти
+торики осмон ва гирди моҳ дида мешаванд. Онҳо пеш аз ислоҳи ситораҳо низ
+мавҷуд буданд. Канали моҳ ва абри shader байни он ду марҳила айнан
+якхела буд.
+
+Манбаи дақиқи Godot 4.6.3 роҳи мувофиқро нишон медиҳад:
+
+| Қисм | Далел аз манбаи расмӣ |
+| --- | --- |
+| Буфери Mobile | [`render_forward_mobile.cpp`](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/forward_mobile/render_forward_mobile.cpp) `_render_buffers_get_preferred_color_format` формати `A2B10G10R10_UNORM_PACK32`-ро интихоб мекунад. |
+| Миқёси қиматҳо | [`render_scene_buffers_rd.cpp`](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.cpp) дар роҳи маъмулии Mobile бе HDR2D multiplier-и 2-ро бармегардонад. |
+| Навиштани осмон | [`environment/sky.glsl`](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/shaders/environment/sky.glsl) RGB-и осмонро пеш аз навиштан бо 0.5 миқёс мекунад. |
+| Табдили охирин | [`effects/tonemap.glsl`](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/shaders/effects/tonemap.glsl) multiplier, exposure, Filmic ва sRGB-ро татбиқ мекунад. |
+| Built-in-и қонунӣ | [`environment/sky.cpp`](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/environment/sky.cpp) `FRAGCOORD`-ро ба координати воқеии fragment ва `use_debanding`-ро ба macro-и дахлдор мепайвандад. |
+
+Дар саҳнаи воқеӣ exposure=1.04, white=1 ва mapper=Filmic сабт шудаанд.
+Сатҳҳои пайдарпайи 10-bit, пас аз multiplier=2 ва ҳамин curve, ба
+RGB-кодҳои `0, 8, 15, 21, 26, 30, 34, 37, 40, 43, 46, 49, 52…` табдил
+меёбанд. Аз 960 ҷузъи RGB-и 320 пиксели қатори торики акси аслии AFTER,
+954-то маҳз ба ҳамин сатҳҳо рост меоянд; 6-тои дигар қиматҳои мобайнӣ
+ҳастанд, ки ба bilinear scaling-и 0.85 мувофиқанд. Сатр y=360, x=340…519 ва 760…899 аст. Ин хондани
+PNG-и аслӣ мебошад, на тасвири аз нав сохташуда. Мувофиқати манбаъ ва
+рақамҳо сабаби квантонӣ шудани ранги хаттиро дастгирӣ мекунад.
+
+## Ҳудуди тағйир
+
+Танҳо `lit_sky` як offset-и хурди пеш аз квантонӣ мегирад. Қимат аз
+координати бутуни воқеии fragment ва омехтаи устувори uint32 ҳисоб мешавад.
+Он вақт, texture-и нав, sine, derivative ё маълумоти камераро ҳамчун тухми
+тасодуфӣ истифода намебарад. Ҳисоби худи ситораҳо бетағйир мемонад.
+
+Ҳадди offset дар ранги хаттии саҳна ±1/1023 аст. Баъди multiplier=0.5-и
+Mobile ин ба ним қадами буфери 10-bit баробар мешавад. Offset ба ҳамаи
+каналҳо якхела дода мешавад, то grain-и рангаи ҷудогона илова нашавад.
+Миёнаи намунаи 512×288 пиксел `6.0688199e-7` ва variance-и он
+`3.1865820e-7` аст; variance-и uniform-и пешбинишуда `3.1851323e-7` мебошад.
+Ин санҷиши статикӣ аст ва ба ҷойи дидани рендер намеистад.
+
+Offset танҳо дар қисми намоёни осмони болои уфуқ, ҳангоми daylight<0.18,
+бо fade-и мулоим ва `(1−ridge alpha)` фаъол мешавад. Роҳи reflection,
+`lit_sky_prepared`, нимсфераи поён ва рӯз натиҷаи пешинаро бармегардонанд.
+Баданаи `lit_sky_filtered`, моҳ, абр, туман, exposure, water ва public
+shader signatures тағйир намеёбанд. Дар абри шаб низ grain-и хурди дохили
+ҳамин ҳадд интизор аст; ин тағйири cloud density ё contrast нест.
+
+Render mode-и умумии `use_debanding` интихоб нашуд: дар манбаи расмӣ он
+ба тамоми баромади sky, аз ҷумла рӯз/cubemap таъсир мекунад ва amplitude-и
+пеш аз multiplier-и ±1/255 дорад. Ин аз ҳудуди night-only-и ҳозира васеътар
+аст. Танзими умумии project ё main тағйир дода намешавад.
+
+## Санҷиш ва қабули ҳанӯз интизор
+
+20 санҷиши Python, аз ҷумла ҳамаи 12 санҷиши қаблии ситораҳо, гузаштаанд.
+Онҳо reference-и дақиқ, ҳифзи helper-ҳои қабулшуда, ҳадди ним-bin,
+тақсимоти бе offset-и миёна, wrap-и uint32 бо golden-и мустақили BigInt,
+қиматҳои Filmic/sRGB ва fractional-level quantization-ро месанҷанд.
+
+```bash
+python3 -m unittest discover -s tests -p 'test_night_sky_quality_*.py' -v
+python3 tools/night_sky_quality_deband_probe.py \
+  --moon-before build/night-sky-quality-moon-night-before.png \
+  --moon-after build/night-sky-quality-moon-night-after.png \
+  --output build/night-sky-quality/deband-static-review.json
+```
+
+Гейти нав: `qa/night_sky_quality_deband_capture.gd`, marker
+`OROM_NIGHT_SKY_DEBAND_RENDER_OK`, report `build/night-sky-deband-render.json`.
+Он ҳамон панҷ ҷуфти камера/ҳаво/соат, 24 draw-и ҳадди ақал ва 12 мушоҳидаи
+пайдарпайи пикселҳои устуворро талаб мекунад. Ҳаддҳои қаблии рӯз, об ва
+resource allocation бетағйиранд. Барои ҳар ҷуфти шаб фарқи маҳаллии
+канал ≤9 code value ва фарқи миёнаи ҳар канал/luma ≤1 code value талаб
+мешавад; ин ба маънои exact-zero будани шаб нест. Тасвирҳои рӯз ва
+944-намунаи об бояд ҳамон ҳадди сахти қаблиро нигоҳ доранд.
+
+Камераи staged дар 24 draw воқеан ±1.25° ҳаракат мекунад. Ҳар framebuffer,
+pose ва monotonic interval нигоҳ дошта мешавад; пас аз бозгашт ба pose-и
+аввал image бояд exact-identical бошад. Ин ҳаракати камераи fixture аст,
+на далели input-и плеер ё FPS. Баъд аз рендер ҳамаи PNG-и аслӣ ва ҳаракат
+бояд бевосита дида шаванд: кам шудани ҳалқаҳо набояд бо grain-и намоёни
+номатлуб, shimmering, brightening, тағйири моҳ ё гум шудани ситораҳо
+иваз гардад. Агар чунин таъсир пайдо шавад, номзад қабул намешавад ва
+commit-и 97e6 ҳамоно fallback-и санҷидашуда мемонад.
+
+Барои дархости LR022/023 ҷуфти соҳили шаб инчунин дар ҳар марҳила
+60 interval-и воқеии monotonic-ро пас аз warm/stable image ва се draw-и
+холӣ сабт мекунад. Дар дохили ченкунӣ screenshot readback нест. Counter-и
+расмии `viewport_get_measured_render_time_cpu/gpu` ва frame-setup CPU
+алоҳида нигоҳ дошта мешаванд; zero/nonfinite ҳамчун unavailable қайд
+мешавад. Манбаи API — [RenderingServer 4.6.3](https://github.com/godotengine/godot/blob/4.6.3-stable/doc/classes/RenderingServer.xml).
+CPU-и viewport танҳо кори renderer аст, на AI/audio/autosave. Timer-и GPU
+дар llvmpipe ченаки GPU-и физикии телефон нест. Frame cap, ҳамаи raw
+intervalҳо, draw call, primitives ва camera/lighting metadata сабт мешаванд.
+Ин муқоисаи кӯтоҳи пайдарпайи як саҳнаи яхкардашуда аст: аз вақти ҳалқаи
+омодагӣ ё ин намунаи маҳдуд беҳбудии суръати маҳсулот хулоса намешавад.
