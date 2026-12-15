@@ -25,6 +25,7 @@ import render_budget_probe as probe
 
 BASE = "ecb3a8d438dae6a98a5faa086573f52f3b5a7345"
 PINS = {
+    "assets/rural/manifest.json": "af4edb931b8f659c7475e508b669d06b1b57256f1b1ad46d24aa98b5d33688cc",
     "game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
     "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
     "game/render_budget.gd": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f",
@@ -33,6 +34,7 @@ PINS = {
     "tools/host_focus_inputs.py": "afc0c397b942f36cf6c4e0b2d57ee48be9eec9bb762fc76ad8d8f8611cd48968",
 }
 SUPPORT = {
+    "assets/rural/manifest.json",
     ".github/workflows/render-budget-verification.yml",
     "tools/run_render_budget_ci.py", "tools/host_focus_inputs.py",
     "tools/restore_verified_raw_assets.py", "tests/test_verified_raw_assets.py",

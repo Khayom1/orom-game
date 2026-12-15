@@ -89,6 +89,31 @@ class BackendTests(unittest.TestCase):
 
 
 class SourceAndFailureTests(unittest.TestCase):
+    def test_exact_reviewed_rural_metadata_is_admitted(self):
+        fake = {'files': {name: {'sha256': sha} for name, sha in ci.PINS.items()}}
+        fake['files']['tools/run_render_budget_ci.py'] = {'sha256': ci.probe.sha(Path(ci.__file__))}
+        with mock.patch.object(ci.probe, 'source_snapshot', return_value=fake), \
+             mock.patch.object(ci.probe, 'git', return_value=b'assets/rural/manifest.json\n'):
+            self.assertIs(ci.source(ROOT, 'a' * 40, 'b' * 40), fake)
+
+    def test_rural_metadata_admission_rejects_other_row_and_hash_drift(self):
+        original = json.loads((ROOT / 'assets/rural/manifest.json').read_text())
+        for target in ('game/rural_layout.gd', 'game/world_stream.gd'):
+            with self.subTest(target=target):
+                changed = json.loads(json.dumps(original))
+                row = next(item for item in changed['files'] if item['file'] == target)
+                row['sha256'] = '0' * 64
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / 'manifest.json'
+                    path.write_text(json.dumps(changed, ensure_ascii=False, indent=2) + '\n')
+                    fake = {'files': {name: {'sha256': sha} for name, sha in ci.PINS.items()}}
+                    fake['files']['assets/rural/manifest.json']['sha256'] = ci.probe.sha(path)
+                    fake['files']['tools/run_render_budget_ci.py'] = {'sha256': ci.probe.sha(Path(ci.__file__))}
+                    with mock.patch.object(ci.probe, 'source_snapshot', return_value=fake), \
+                         mock.patch.object(ci.probe, 'git', return_value=b'assets/rural/manifest.json\n'):
+                        with self.assertRaisesRegex(ValueError, 'Immutable observed input changed: assets/rural/manifest.json'):
+                            ci.source(ROOT, 'a' * 40, 'b' * 40)
+
     def test_runtime_or_observer_changes_do_not_hide_in_the_adapter_commit(self):
         fake = {'files': {name: {'sha256': sha} for name, sha in ci.PINS.items()}}
         with mock.patch.object(ci.probe, 'source_snapshot', return_value=fake), \

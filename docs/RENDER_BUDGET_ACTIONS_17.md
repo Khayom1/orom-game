@@ -282,3 +282,26 @@ The original provenance check now passes for all 20 files, and the original
 130 Python checks passed again before publication. No local native replay was
 run. The reserved execution ref remains under the lead's separate approval;
 complete hosted rendering and physical-device performance remain unaccepted.
+
+### Exact metadata admission, before any hosted replay
+
+The two-file provenance successor `88e68a80d20075a72c588ba2c33a283a02fde758`
+passed the unchanged 20-file provenance and 130 Python gates. Full local source
+admission then refused it with `Unexpected runtime or observer change in CI
+adapter`: the adapter still compared against `ecb3` and its support set did not
+include the corrected manifest. The refusal is preserved with SHA-256
+`d5a8bac07fd7921fe1f7ce5a89b2b1161734a465ef7a7c80a6cf806e88b9580f`.
+The reserved run ref was held; this refusal did not trigger a hosted attempt.
+
+The reviewed amendment retains the same `ecb3` base and adds only
+`assets/rural/manifest.json` to the adapter's support set **and** its exact
+SHA-256 pin `af4edb931b8f659c7475e508b669d06b1b57256f1b1ad46d24aa98b5d33688cc`.
+The source admission can accept only those reviewed manifest bytes. Two focused
+regression tests exercise acceptance of the exact metadata and rejection when
+either another generator row or the stream row's hash drifts. All original
+130 checks remain; no runtime, workflow, original observer, image requirement
+or deadline changes are part of this amendment.
+
+The unchanged original 130 tests plus the two focused admission regressions
+passed: 132/132 in 5.304 s. The original 20-file rural provenance check passed.
+These are source/observer checks; this amendment launched no local native test.
