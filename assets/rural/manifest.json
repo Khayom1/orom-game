@@ -24,8 +24,13 @@
     },
     {
       "file": "game/rural_world.gd",
-      "bytes": 22912,
-      "sha256": "b63a1efb260ee2eb7260efe6dd216cacd03796e96904f7e86aabfbf5bf4871b8"
+      "bytes": 24014,
+      "sha256": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86"
+    },
+    {
+      "file": "game/orchard_lod.gd",
+      "bytes": 6680,
+      "sha256": "ed7dc02863a1b0ed7cc469291de2121bb11c0f3ea47d6861c11e89439691b5b4"
     },
     {
       "file": "game/rural_bridge.gd",
@@ -79,8 +84,8 @@
     },
     {
       "file": "shaders/water.gdshader",
-      "bytes": 5272,
-      "sha256": "ccfa0e2cb133583756ac134862403c1b6893e419e223b025dea40803bb65f01f"
+      "bytes": 5936,
+      "sha256": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
     },
     {
       "file": "shaders/shore.gdshaderinc",

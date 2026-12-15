@@ -87,6 +87,18 @@ void fragment() {
     color = mix(color, lake_horizon() * 0.79, air);
     // Blend to the same geometric horizon as the sky, never back to the raw
     // old photograph (which contained foreground trees and baked sunlight).
-    vec3 distant = lit_sky(-view_dir, vec3(0.0), true);
-    ALBEDO = mix(color, distant, smoothstep(95.0, 205.0, distance_to_eye));
+    // The distant sky contributes nothing inside95m. Hoist its angular
+    // derivatives before the varying-distance branch, then skip only the
+    // derivative-free lighting and explicit-LOD samples with zero weight.
+    vec3 distant_ray = -view_dir;
+    vec3 distant_folded = vec3(distant_ray.x, abs(distant_ray.y), distant_ray.z);
+    vec2 distant_uv = ridge_uv(distant_folded);
+    float distant_lod = ridge_reflection_lod(distant_uv);
+    float distant_weight = smoothstep(95.0, 205.0, distance_to_eye);
+    ALBEDO = color;
+    if (distant_weight > 0.0) {
+        vec4 distant_land = ridge_sample_lod(distant_folded, distant_uv, distant_lod);
+        vec3 distant = lit_sky_prepared(distant_ray, vec3(0.0), true, distant_land);
+        ALBEDO = mix(color, distant, distant_weight);
+    }
 }

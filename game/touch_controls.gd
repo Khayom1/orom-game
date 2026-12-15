@@ -195,7 +195,11 @@ func _input(event: InputEvent) -> void:
 					if vehicle_mode: _activate(&"exit_vehicle")
 					else: _begin_action(&"context", -3)
 				KEY_Q: _activate(&"secondary")
-				KEY_ESCAPE: _activate(&"settings")
+				KEY_ESCAPE:
+					_activate(&"settings")
+					# Opening the panel must consume this same key; otherwise its
+					# newly active unhandled-key handler immediately closes it.
+					get_viewport().set_input_as_handled()
 				KEY_F: action_requested.emit(&"photo")
 	queue_redraw()
 

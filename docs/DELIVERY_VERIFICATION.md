@@ -10,11 +10,13 @@ successfully and its actual raw results must already have been reviewed.
 
 Supply the complete 40-character commit, numeric Actions run, a Git object
 database containing that commit and the original 0.4 commit, and one downloaded
-CI directory. It contains the four original artifact ZIPs, their unchanged
+CI directory. It contains the five original artifact ZIPs, their unchanged
 extracted directories, provider-bound `*-receipt.json` files, raw
 `workflow-job.log`, and `verified-run.json` identifying the exact successful run.
-The four artifact names are `orom-android-arm64`, `orom-build-evidence`,
-`orom-android-evidence`, and `orom-native-product-evidence`.
+The artifact names are `orom-android-arm64`, `orom-build-evidence`,
+`orom-android-evidence`, `orom-native-product-evidence`, and `orom-offline-soak`.
+Both the Android job and the independent ordinary-day job must succeed at the
+same source. A previous single-job run cannot stand in for this acceptance.
 
 ```bash
 python tools/inspect_delivery.py \
@@ -58,6 +60,22 @@ be combined with `--output`. The inspector rejects every output form, including
   swimming, phone mixer, spatial/context mixer, coast material comparison and
   NPC obstacle recovery. Their reports must contain passed individual checks.
   Missing reports, failed checks or changed-source reports cause refusal.
+- Wrapper-driven cold-settings and actual normal-mode performance gates retain
+  their real Python invocation and GDScript source identity. Three cold process
+  reports/logs must agree; the partial and completed owner-style recordings
+  must contain actual intervals, separately retained Settings time, normal
+  sound/AI/autosave observations and the embedded CI source. Average/tail/stutter
+  statistics are recomputed from raw intervals. Actual Android touch snapshots
+  separately establish ON/OFF and30/60/120cap selection. A selected cap never
+  substitutes for measured rendering or physical panel presentation timing.
+- The complete ordinary-day artifact must contain all25 minute observations,
+ 1440real seconds, unchanged tracked source/engine, normal time/audio/saving
+  modes, and same-process OS/socket samples spanning the day. The five-second
+  observer permits at most15seconds of scheduling gap; missing or truncated
+  observations fail. The actual last autosave must survive as the main file or
+  its ordinary backup, match the reported SHA/length, and have a valid payload
+  checksum. Headless Dummy playback does not establish rendered FPS or acoustic
+  quality. A70-second prefix or an interrupted20-minute run cannot pass.
 - Captured code hashes are compared with actual Git blob bytes. Ignored prepared
   asset hashes remain explicitly identified as CI-recorded asset provenance;
   they are not falsely called tracked source. Grip/swim views, coast images and

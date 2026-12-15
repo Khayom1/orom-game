@@ -6,12 +6,13 @@ claim. Tests do not establish visual quality or Galaxy A35 performance.
 
 | System | Implemented and preserved | Evidence / next concrete gate | Remaining limits |
 |---|---|---|---|
-| Android baseline | Native ARM64 offline product, existing development signer pinned before/after export, source identity, strict permission/ABI/license checks | 15aa5d2 accepted run49500119146; four artifactZIPs/ARM64/v2-v3 signature/Android11+20+23/native41.2s actual mixed-audio movie independently verified; official0.2 signer separately checked | No physical Galaxy A35 or ARM64 installation target;0.2 has a different signer and cannot receive an ordinary in-place0.5 update; no production key |
+| Android baseline | Native ARM64 offline product, existing development signer pinned before/after export, source identity, strict permission/ABI/license checks | Recovery89b6485/code11/run49512732095 independently accepted: ARM64/v2-v3/source/notices, Android11+20+23 and actual44.7s mixed-audio movie. Newer source15 CI49526134628 failed herd teardown before APK export; source16 needs its own complete run | No physical Galaxy A35 or ARM64 installation target;0.2 has a different signer and cannot receive an ordinary in-place0.5 update; no production key |
 | Controls / player | Hidden lower-left-quarter dynamic joystick, continuous speed, independent touch, first/third/focus cameras, actual local-depth buoyant swimming and physics-timed jump | Native swim35, rural water28, NPC27, actual main swim render11, jump15/render5; exact-source Android replay required | Several action transitions remain procedural; no fully retargeted seated/sleeping motion capture |
 | Beach / weather | Original shoreline, wet/dry sand, footprints/ripples, lodging, atmospheric fronts,24active-minute day | Exact old shore anchors retained; climate and guest arrival gates | Ground deformation is a bounded visual approximation; no full fluid simulation |
 | Rural world | Continuous1536×2048m district,2.79km named roads, Bogiston/Chashmasor plus original Sarband, orchards, stream, three bridges, hills, spring | Fresh13layout checks; continuous1547.679m input-driven trip crosses all three physical decks and passes10 checks | Fictional authored geography; rural architecture remains stylized, not photogrammetry |
 | Elevated water | Shared finite surface provider, continuous incised bed, wading, explicitly requested hand contact, physical stone skips/sinking, pooled ripples, continuous lake mouth | Fresh28water,14stone,7actual-render checks;361geometry samples have under3mm maximum surface error | Shallow authored stream, not fluid simulation; rectangular water footprint is conservative at banks |
 | Streaming / budget |64m cells, worker geometry, bounded physics/observers/pins, near/medium/coarse terrain, whole-world visual HLOD, incremental buildings,48prebaked meshes; bounded staged vegetation construction and internal coarse-edge coverage | Fresh16seam checks and6actual paired-render checks; retained output/collision/resource gates for staged vegetation | No A35 FPS, battery or thermal claim; main-thread budget is soft and reported; temporary coarse boundary faces remain less detailed than loaded ground |
+| Owner performance controls | Independent persistent upper-left render FPS switch,30/60/120caps; explicit30–300s ordinary-game recordings with raw render intervals, menu separation, p50/95/99 and sampled memory | Native39 instrumentation,21cold-setting/input assertions and22actual Mobile UI/ordinary-benchmark checks passed locally; exact-source CI replay and Android touch gates remain required | Render callback timing is not compositor/GPU completion timing. No A35 minimum30 or actual120claim; battery/thermal unavailable. Scenario labels are owner-selected, not automatic proof of travel |
 | Buildings | Original3cabins, Sarband3homes/tea,6newhomes and bakery/workshop/tea, real doors, interiors, lamps and furniture | Existing household tests plus12new content checks; physical roof/support | Sleep is supported bed-edge rest, not lying sleep; some furniture is scenery |
 | People / families |6beachguests+6Sarbandadults+12newadults, stable homes/relations/jobs/needs/food, near physical/far bounded routes, persistent memory; physical local obstacle detours/waiting without discarding owned goals | Actual31obstacle checks plus retained crowd8/swim27/village35/rural41/beach16 and unchanged delivery14; final observer movie/platform gates required | No generated conversational AI; new personal facts use authored Tajik subtitles; planning time cap is soft |
 | NPC ownership / trips | Existing owner permission plus distinct working pickup, finite cargo, actual owner approach/boarding/steering/exit | Loaded physical fixtures, actual grade/loop tests, delivery dispatcher gate | One actual scheduled local delivery route passes14checks across two staged scheduled cycles; no general road traffic, bus or tractor fleet claim |
@@ -27,6 +28,19 @@ claim. Tests do not establish visual quality or Galaxy A35 performance.
 | Safety / privacy | No paid API, no external account/ads/commerce, no arbitrary RPC node/object creation, bounded payloads/coordinate validation, host authority | Existing adversarial LAN and APK permission gates; rural privacy tests | Physical device and real two-phone network conditions remain untested |
 
 ## Work currently being closed
+
+The source16 continuation preserves all earlier systems. It additionally fixes
+paused music restarting, the pointed player thumb target, invisible pocketed
+handset pose work, and Escape immediately reclosing Settings. The orchard uses
+conservative per-tree color LOD with original meshes/colliders; the water avoids
+zero-weight distant-sky shading. Same-scene render acceptance still requires
+the exact-source A/B gate, including observed lighting convergence. A failed
+first comparison is retained rather than relabeled successful.
+
+The normal24-minute observer is now a separate source-bound CI job with durable
+minute/process records and ordinary audio/autosave. A70-second local prefix is
+only harness validation. The previous20-minute partial observation and the
+lost local source15 profile packet cannot stand in for complete new evidence.
 
 - Preserve verified NPC delivery/cold recovery, private per-profile conversation
   memory and the corrected typed driver reservation in the final full-source gate.
@@ -82,3 +96,21 @@ and performance evidence remain independent gates. See NPC_OBSTACLES_LR006.md.
 official0.2/accepted0.5 certificate mismatch. Missing signing cache now stops
 the build rather than silently breaking future updates. No physical-device
 backup/restore or safe uninstall is inferred from certificate inspection.
+
+**LR-007/LR-008/LR-011:** one-time factual health/recovery acknowledgments are in
+PR2 with dated source/run state. They are not a continuing liveness promise.
+**LR-009/LR-010:** accepted in full; ambitious world/human/graphics/audio work
+and physical-device performance acceptance remain open. Owner FPS/benchmark
+instrumentation does not establish artistic parity or physical A35 performance.
+**LR-012:** accepted on15December2026 from inbox blob
+`4ebaa1feceb6e2f4a48b5fd5e69af9680d6d0e5c`. Coherent source is preserved in Git,
+important generated evidence in durable owner storage, and recoverable executor
+failures are diagnosed without bypassing access/security/session boundaries.
+The engineering checkout recovery does not assert control over the owner's
+ChatGPT Android connection. The separate inbox remains owner-managed.
+
+**LR-013:** read and acknowledged at2026-12-15T12:47:58Z; PR2 records actual
+44/44 completed render work, last durable529e922 source, executing FPS/display
+validation and pending herd/full-day/Android gates. No genuine blocker or owner
+action was needed at that checkpoint. Recoverable QA failures and true access/
+execution blockers remain distinct; notify through PR2 if a real blocker arises.

@@ -12,6 +12,7 @@ const Nature=preload("res://game/nature.gd")
 const Model=preload("res://game/model.gd")
 const Bridge=preload("res://game/rural_bridge.gd")
 const Ripple=preload("res://game/ripple.gd")
+const OrchardLOD=preload("res://game/orchard_lod.gd")
 const DECOR_SIZE:=64.0
 const SITE_LOAD:=280.0
 const SITE_UNLOAD:=340.0
@@ -54,6 +55,7 @@ var _stream_impulses:Array=[]
 var _next_stream_impulse:=0
 var _landmark_nodes: Dictionary={}
 var _landmark_queue: Array[Dictionary]=[]
+var _render_viewports:Array[Viewport]=[]
 
 func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream: Node3D) -> void:
 	player=observer;climate=climate_model;stream=terrain_stream
@@ -78,6 +80,23 @@ func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream:
 	for definition in Rural.BRIDGES:
 		var bridge:=Bridge.new();bridge.configure(definition);add_child(bridge)
 	set_process(true)
+
+func set_render_camera_sources(main_viewport:Viewport,phone_viewport:SubViewport=null)->void:
+	_render_viewports.clear()
+	if is_instance_valid(main_viewport):_render_viewports.append(main_viewport)
+	if is_instance_valid(phone_viewport) and phone_viewport!=main_viewport:_render_viewports.append(phone_viewport)
+
+func _render_cameras()->Array[Camera3D]:
+	# Registered once after ProductWorld setup. Current cameras also follow
+	# First Person, chase and Phone Focus changes without tree traversal.
+	if _render_viewports.is_empty():set_render_camera_sources(get_viewport())
+	var cameras:Array[Camera3D]=[]
+	for viewport in _render_viewports:
+		if not is_instance_valid(viewport):continue
+		if viewport is SubViewport and (viewport as SubViewport).render_target_update_mode==SubViewport.UPDATE_DISABLED:continue
+		var camera:=viewport.get_camera_3d()
+		if is_instance_valid(camera) and camera not in cameras:cameras.append(camera)
+	return cameras
 
 func set_observers(values: Array[Vector3]) -> void:
 	observers.clear()
@@ -256,11 +275,10 @@ func _instances(node: Node3D,mesh: Mesh,material: Material,positions: Array[Tran
 	node.add_child(visual)
 
 func _tree_instances(node:Node3D,positions:Array[Transform3D]) -> void:
-	for lod in 3:
-		var begin:float=[0.0,25.0,75.0][lod]
-		var end:float=[25.0,75.0,190.0][lod]
-		for layer in 2:
-			_instances(node,_tree_lods[lod][layer],_bark if layer==0 else _leaf,positions,end,"TreeLOD%d_%d"%[lod,layer],begin)
+	# Only the fixed30-tree orchard uses this path. Staged rural decor keeps
+	# its separately verified layout, construction budget and batch semantics.
+	var group:=OrchardLOD.new();group.name="OrchardLOD";node.add_child(group)
+	group.configure(_tree_lods,_bark,_leaf,positions,_render_cameras)
 	# The original broad canopy shape casts a cheap branch/leaf shadow. Do not
 	# submit every folded close-up leaf again to both mobile shadow cascades.
 	for layer in 2:

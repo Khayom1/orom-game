@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'assets/rural/manifest.json'
-SOURCES = ['game/rural_layout.gd', 'game/rural_world.gd', 'game/rural_bridge.gd', 'game/rural_banks.gd',
+SOURCES = ['game/rural_layout.gd', 'game/rural_world.gd', 'game/orchard_lod.gd', 'game/rural_bridge.gd', 'game/rural_banks.gd',
            'game/world_stream.gd', 'game/settlement.gd', 'game/model.gd', 'game/nature.gd',
            'shaders/rural_terrain.gdshader', 'shaders/rural_stream.gdshader', 'shaders/rural_rushes.gdshader',
            'shaders/lake_motion.gdshaderinc', 'shaders/water.gdshader', 'shaders/shore.gdshaderinc',

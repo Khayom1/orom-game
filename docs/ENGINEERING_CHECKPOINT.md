@@ -1,3 +1,108 @@
+## 2026-12-15 — source16 continuation, real FPS and durable recovery
+
+Parent `5ca979591d8760753b10b6f8de190d0eee429306`, APK code16.
+The existing rural world, swimming, NPC detours, finite objects, vehicle physics,
+phone apps, LAN, source binding and signing identity are preserved. This source
+adds30/60/120 selectable caps, an independent persistent render-FPS overlay and
+an explicit owner-operated ordinary-game benchmark. It records actual monotonic
+render intervals, separate menu time, tail/stutter statistics, normal audio/AI/
+autosave and exact embedded source. Battery/thermal remain unavailable and no
+physical A35 speed or display-presentation claim is made.
+
+Actual ordinary-main validation found two product defects. Paused phone music
+reported playing=false despite an allocated paused Vorbis playback, so the old
+resume action restarted/replaced it; resume now reuses the same playback and
+position. A single Escape opened Settings and then closed it again through the
+newly visible panel's unhandled-key callback; the opening handler now consumes
+that event. The actual three-cold-process settings/input regression passes21
+checks, and the ordinary phone-idle/music gate passes17 with clean retirement.
+The meter's39 native checks use explicitly synthetic clock fixtures for its
+arithmetic and are not real-device performance measurements.
+
+Actual Mobile GUI input now passes22 checks: FPS ON/OFF, all three caps,
+350ms active stall, ordinary movement while recording, explicit partial Stop,
+and automatic30-second recording. The complete segment contains152 real
+render intervals over30.006124s,5.065633FPS,p50194.242ms,p95248.476ms and
+p99285.615ms on Linux llvmpipe. Adaptive scale changes.79to.60 are disclosed;
+this is not a fixed-resolution performance comparison or A35 measurement.
+The meter separately retains the exact4Hz displayed window and a bounded
+eight-entry actual slow-frame ring; latest per-frame samples may legitimately
+differ. The deliberate stall retained a real598.160ms interval even after a
+shorter290.863ms frame. All four original screenshots were opened: compact safe-position FPS4.5,
+stall2.9, OFF absent, and saved-report panel. The final screenshot shows the
+report heading, not its full scrollable metrics. Audio driver is Dummy; normal
+audio services are enabled, which is not subjective listening evidence.
+
+The player thumb target moves along the physical handset edge instead of
+stretching the original skin. All eight matched before/after views were opened:
+the sharp peak is reduced, contacts remain bounded, but coarse close-up palm/
+forearm art remains. Settled pocketed phone poses no longer recompute invisible
+hand/lens transforms; clock, saving, music and LAN keep running. Orchard color
+LOD uses conservative transformed canopy bounds, both active cameras, stable
+buckets and hysteresis while retaining every original tree/trunk/shadow. Water
+skips distant-sky lighting only where its blend weight is zero, keeping angular
+derivatives outside the branch. Final actual A/B acceptance remains mandatory.
+
+The first A/B run failed its unchanged near-water/near-orchard pixel gates.
+An unchanged-reference probe reproduced the water difference on dry sand too:
+frames2–8 appeared stable, then incremental lighting changed again9–13. Capture
+readiness now observes at least24 actual frames and12 consecutive identical
+pixel observations, bounded60frames/90s per side. The one-LSB pair criterion,
+original production sky, all geometry checks and60-frame ABBA sampler remain.
+The initial orchard difference was not assumed fixed from this water result;
+its full stable rerun subsequently passed44/44 with clean exit. All six water
+pairs and the near orchard are byte-identical;18 actual PNGs and8 ABBA passes
+were saved. Independent verification recomputed all timings and433 per-frame
+convergence observations against saved pixels. The source23-file inventory
+matches recovery529e922;26 evidence files were durably preserved as
+OROM-source16-render-comparison.zip,15511110bytes,SHA256
+298e2faa93c88c77092954bf6e2b38cbf4f5850588c746016e4178b1d9e94c9b.
+Water local A7.83/7.57FPS versusB8.95/9.38 improved in this sample. Orchard
+A5.008/5.004 versusB4.970/4.879 did not improve FPS despite8.50% fewer
+primitives and two extra draws. Near protection adds21,924primitives at the
+edge view. Keep this resource/quality tradeoff separate from a speedup claim.
+The root opened the11 unique candidate/reference views; pixel-identical
+counterparts were independently compared, not regenerated.
+
+Source15 Actions49526134628 passed native gameplay gates but failed herd
+teardown before APK export with six resources in use. Product capture now calls
+the existing audio shutdown/retirement contract before scene deletion. An initial local
+attempt retired three actual ambient streams without leaks but failed the
+unchanged herd/terrain readiness check and remains rejected. The final local
+capture passes4/4, including the unchanged35s readiness/four actual bodies,
+three ambient playbacks retired, clean exit and547unchanged source/resource
+hashes. Actual retirement took12291ms because one rendering frame outlasted
+the soft1000ms between-frame check; it is not a hard1s wall deadline. The
+exact-source full workflow must still replay native/render/Android gates.
+
+The earlier executor replacement lost /tmp and /home/agent local evidence. All
+19 isolated candidate files were recovered and saved at recovery commit
+b7e03fcf9258b6e2ec2d1a891f46c4c5728de769; later edits continue from that preserved
+work. A second49-file immutable snapshot is preserved at
+529e922568c8ba131bc86a900ba99f38cc713bb1; every remote blob was byte-verified.
+Official4.6.3, its pinned engine hash,94 original prepared assets and fresh
+imports were independently restored. Raw CI15, the actual phone before/after,
+local receipts and a deliberately partial70-second normal observer were saved
+durably; their receipt names/limits are in RECOVERY_16.md. The older source15
+local profile/raw20-minute soak packet was lost. Historical observed statistics
+are not being presented as a retained final evidence packet.
+
+The complete ordinary24-real-minute soak is a separate CI job with normal
+soundscape/AI/autosave, immutable-source inventories,25 durable minute records
+and bounded same-process OS/socket observations. Its heartbeat SHA, actual
+last save/main-or-backup checksum, ordinary modes and full duration are checked
+independently. No full-day PASS exists at this source preparation checkpoint.
+Source16 local Python224/224 passed after the independent convergence, display
+snapshot, Godot JSON numeric-schema and complete-day artifact verifier fixes.
+Final exact-source platform results still must come from the new run.
+
+LR-001–LR-013 are accepted from the separate current inbox, which is neither
+edited nor merged. LR-010 was acknowledged explicitly; LR-011 andLR-012 have
+dated fallback status in PR2. Main remains unchanged and PR2 stays Draft. This
+checkpoint is not full artistic, auditory, A35, Android or unlimited-world
+completion. RECOVERY_16.md and the OROM requirements ledger preserve concrete remaining
+work rather than silently dropping it.
+
 ## 2026-12-15 — verify the observed profiling backend
 
 Parent `14c6c8215d49e73c56b21c37a4ebb135e00f0c17`, APK code15.
@@ -714,3 +819,12 @@ No Android capture or final APK acceptance is claimed by this checkpoint.
 Primary source:
 https://github.com/godotengine/godot/blob/4.6.3-stable/platform/android/java/lib/src/main/java/org/godotengine/godot/GodotActivity.kt
 https://github.com/godotengine/godot/blob/4.6.3-stable/platform/android/export/export_plugin.cpp
+
+
+### Live request recovery communication
+
+LR-013 was freshly read and acknowledged2026-12-15T12:47:58Z in main chat
+and PR2. No genuine engineering blocker or required owner action existed at
+that time. Local execution and pendingCI/full-day/Android acceptance were
+explicitly distinguished. LR-012 durable recovery continues without hidden
+processes, redundant jobs or any inbox mutation/merge.

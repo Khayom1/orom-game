@@ -1,5 +1,6 @@
 import json
 import copy
+import hashlib
 import contextlib
 import io
 from pathlib import Path
@@ -691,11 +692,249 @@ class PackagerIntegrityTests(unittest.TestCase):
         self.assertIn("/blob/"+commit+"/docs/PROOF.md",row["url"])
         self.assertNotIn("committed docs",json.dumps(proof))
 
+    def test_phone_idle_requires_complete_unchanged_source_inventory(self):
+        repo,commit,native,product,hashes,floor = self.source_gate_fixture(
+            "qa/phone_idle_test.gd", "phone-idle.json", "OROM_PHONE_IDLE_OK")
+        valid={"passed":True,"checks":[{"passed":True}],"source_hashes":hashes,"source_unchanged":True}
+        path=native/"phone-idle.json"
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            path.write_text(json.dumps(valid));pack.inspect_required_gates(repo,commit,native,product)
+            for mutation in ("changed", "missing", "wrong"):
+                bad=copy.deepcopy(valid)
+                if mutation=="changed":bad["source_unchanged"]=False
+                elif mutation=="missing":bad["source_hashes"].pop("game.py")
+                else:bad["source_hashes"]["game.py"]="f"*64
+                path.write_text(json.dumps(bad))
+                with self.subTest(mutation=mutation),self.assertRaises(pack.Refusal):
+                    pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_declared_skin_inventory_cannot_omit_an_original_asset(self):
+        repo,_=self.make_repo()
+        (repo/"skin.gd").write_text('const ASSETS := ["assets/a.glb","assets/b.png"]\n')
+        pack.git(repo,"add","skin.gd");pack.git(repo,"commit","-m","skin inventory fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        hashes={"assets/a.glb":"a"*64,"assets/b.png":"b"*64}
+        pack.verify_declared_gate_sources(repo,commit,"skin.gd",hashes,"skin",constant="ASSETS",allow_prepared_assets=True)
+        for bad in ({"assets/a.glb":"a"*64},{**hashes,"assets/unrelated.glb":"c"*64}):
+            with self.assertRaises(pack.Refusal):
+                pack.verify_declared_gate_sources(repo,commit,"skin.gd",bad,"skin",constant="ASSETS",allow_prepared_assets=True)
+
+    def test_render_work_rejects_reordered_missing_or_invented_timings(self):
+        rows=[]
+        for stage,kind in (("coast-day","water"),("orchard-profile","orchard")):
+            for index in range(4):
+                rows.append({"stage":stage,"kind":kind,"pass_index":index,"candidate":index in (1,2),
+                    "simulation_frozen":True,"inspection":True,"sample_frames":60,"render_scale":.85,
+                    "raw_frame_intervals_ms":[40.0]*60,"raw_draw_calls":[30]*60,"raw_primitives":[100]*60,
+                    "elapsed_seconds":2.4,"mean_fps":25.0,"frame_p50_ms":40.0,"frame_p95_ms":40.0,
+                    "median_draw_calls":30,"median_primitives":100,
+                    "stream":{"backdrop_ready":True,"worker_active":False,"finalizing":False,"queued_cells":0,"queued_unloads":0}})
+        valid={"measurements":rows,"loading":[{"stage":"coast","wall_ms":100},{"stage":"orchard","wall_ms":200}]}
+        self.assertEqual(pack.inspect_render_work_measurements(valid)["passes"],8)
+        variants=[]
+        bad=copy.deepcopy(valid);bad["measurements"]=rows[1:];variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["mean_fps"]=120;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["raw_frame_intervals_ms"][5]=850;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["stream"]["worker_active"]=True;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["inspection"]=False;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["loading"]=[];variants.append(bad)
+        for bad in variants:
+            with self.assertRaises(pack.Refusal):pack.inspect_render_work_measurements(bad)
+
     def test_verified_copy_refuses_changed_source(self):
         source=self.root/"input.json";source.write_text("original")
         proof={"bytes":source.stat().st_size,"sha256":pack.digest(source)}
         source.write_text("modified")
         with self.assertRaises(pack.Refusal):pack.copy_verified(source,self.root/"copy.json",proof)
+
+    def test_render_readiness_requires_observed_stability_and_matching_saved_pixels(self):
+        from PIL import Image
+        # Small explicit admission fixture. It is not a screenshot or a claim
+        # about a real engine run; real captures must pass the separate gate.
+        def side(name, channel):
+            image=Image.new("RGBA",(2,2),(channel,20,30,255));image.save(self.root/name)
+            sha=hashlib.sha256(image.tobytes()).hexdigest()
+            frames=[{"actual_draw":i,"sha256_pixels":sha,"elapsed_wall_ms":i*10,
+                     "unchanged_from_previous":i>1,"stable_streak":i-1} for i in range(1,25)]
+            return {"path":"res://build/"+name,"image_channels":4,"image_format":"RGBA8",
+                    "image_size":[2,2],"pixel_sha256":sha,"settling":{
+                        "ready":True,"minimum_draws":24,"required_stable_observations":12,
+                        "maximum_draws":60,"maximum_wall_ms":90000,"actual_draws":24,
+                        "stable_consecutive_observations":23,"elapsed_wall_ms":241,"observations":frames}}
+        valid={"image_pairs":[{"stage":"water-near-day","before":side("before.png",10),
+                               "after":side("after.png",11),"difference":{"maximum_channel_delta":1}}]}
+        self.assertEqual(pack.inspect_render_settling(self.root,valid)["observed_frames"],48)
+        variants=[]
+        bad=copy.deepcopy(valid);bad["image_pairs"][0]["after"]["settling"]["ready"]=False;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["image_pairs"][0]["after"]["settling"]["observations"][20]["sha256_pixels"]="f"*64;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["image_pairs"][0]["after"]["settling"]["observations"][-1]["elapsed_wall_ms"]=90001;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["image_pairs"][0]["after"]["settling"]["observations"].pop();variants.append(bad)
+        bad=copy.deepcopy(valid);bad["image_pairs"][0]["difference"]["maximum_channel_delta"]=0;variants.append(bad)
+        for bad in variants:
+            with self.assertRaises(pack.Refusal):pack.inspect_render_settling(self.root,bad)
+        Image.new("RGBA",(2,2),(12,20,30,255)).save(self.root/"after.png")
+        with self.assertRaises(pack.Refusal):pack.inspect_render_settling(self.root,valid)
+        valid["image_pairs"][0]["after"]=side("after.png",12)
+        valid["image_pairs"][0]["difference"]["maximum_channel_delta"]=2
+        with self.assertRaises(pack.Refusal):pack.inspect_render_settling(self.root,valid)
+
+    def test_owner_benchmark_recomputes_real_intervals_and_keeps_menu_time_separate(self):
+        # Explicit admission fixture with hand-calculated statistics, not a
+        # runtime performance measurement or generated game evidence.
+        base={"available":True,"quantile_method":"nearest_rank","initial_cap_frame_budget_ms":1000/30,
+              "slow_frames_over_250_ms":0}
+        gameplay=dict(base,sample_count=4,duration_seconds=.33,average_fps=4000/330,
+                      frame_p50_ms=20,frame_p95_ms=200,frame_p99_ms=200,p99_equivalent_fps=5,
+                      maximum_frame_ms=200,slow_frames_over_50_ms=2,slow_frames_over_100_ms=1,
+                      frames_over_1_5x_initial_cap_budget=2)
+        menus=dict(base,sample_count=1,duration_seconds=.05,average_fps=20,
+                   frame_p50_ms=50,frame_p95_ms=50,frame_p99_ms=50,p99_equivalent_fps=20,
+                   maximum_frame_ms=50,slow_frames_over_50_ms=0,slow_frames_over_100_ms=0,
+                   frames_over_1_5x_initial_cap_budget=0)
+        valid={"raw_frame_intervals_ms":[10,50,20,100,200],"raw_settings_menu_flags":[0,1,0,0,0],
+               "initial_state":{"settings":{"effective_frame_cap":30}},"gameplay":gameplay,"menus":menus}
+        self.assertEqual(pack.inspect_benchmark_metrics(valid)["gameplay"]["sample_count"],4)
+        godot_numbers=copy.deepcopy(valid)
+        godot_numbers["raw_settings_menu_flags"]=[0.0,1.0,0.0,0.0,0.0]
+        godot_numbers["initial_state"]["settings"]["effective_frame_cap"]=30.0
+        self.assertEqual(pack.inspect_benchmark_metrics(godot_numbers)["gameplay"]["sample_count"],4)
+        variants=[]
+        wrong=copy.deepcopy(valid);wrong["gameplay"]["average_fps"]=30;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_settings_menu_flags"][1]=0;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_frame_intervals_ms"][-1]=float("nan");variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["gameplay"]["frame_p99_ms"]=20;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["gameplay"]["slow_frames_over_100_ms"]=0;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_settings_menu_flags"][1]=True;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["raw_settings_menu_flags"][1]=.5;variants.append(wrong)
+        wrong=copy.deepcopy(valid);wrong["initial_state"]["settings"]["effective_frame_cap"]=30.5;variants.append(wrong)
+        for wrong in variants:
+            with self.assertRaises(pack.Refusal):pack.inspect_benchmark_metrics(wrong)
+
+        shipping={"inspection":False,"audio_enabled":True,"autosave_enabled":True,
+                  "beach_ai_processing":True,"autosave_error":"","autosave_remote_write_blocked":False}
+        owner=copy.deepcopy(godot_numbers)
+        owner.update(kind="owner_operated_shipping_playtest",timing_source="monotonic_rendering_server_frame_post_draw",
+                     presentation_frame_timing={"available":False},scenario_source="owner_selected_label_not_automatic_activity_verification",
+                     build={"source_commit":COMMIT,"embedded_build_info":True},
+                     device={"engine":"4.6.3-stable (official)","engine_build":pack.PROFILE_ENGINE_BUILD,
+                             "renderer":"mobile","display_server":"X11","physical_device_independently_verified":False},
+                     thermal={"available":False},battery={"available":False},requested_gameplay_seconds=30.0,
+                     wall_duration_seconds=.38,end_reason="owner_stopped",completed_requested_duration=False)
+        owner["initial_state"]["shipping"]=shipping;owner["initial_state"]["settings"]["time_scale"]=1.0
+        owner["final_state"]=copy.deepcopy(owner["initial_state"])
+        owner["observations"]=[{"state":copy.deepcopy(owner["initial_state"])}]
+        self.assertEqual(pack.inspect_owner_benchmark(owner,COMMIT)["gameplay"]["sample_count"],4)
+        for duration in (True,30.5,float("nan"),301.0):
+            owner["requested_gameplay_seconds"]=duration
+            with self.assertRaises(pack.Refusal):pack.inspect_owner_benchmark(owner,COMMIT)
+
+    def test_cold_settings_wrapper_requires_actual_three_phase_logs_and_source(self):
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture(
+            "qa/performance_settings_test.gd","performance-settings.json","OROM_PERFORMANCE_SETTINGS_OK")
+        wrapper=repo/"tools/test_performance_settings.py";wrapper.parent.mkdir()
+        wrapper.write_text("command = ['godot', '--script', 'res://qa/performance_settings_test.gd']\n")
+        workflow=repo/".github/workflows/android.yml"
+        workflow.write_text("timeout 150 python tools/test_performance_settings.py --godot godot\n"
+                            "grep -F OROM_PERFORMANCE_SETTINGS_OK build/performance-settings.log\n")
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","ordinary wrapper admission fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        rows=[]
+        for phase in ("write","read","off"):
+            row={"passed":True,"phase":phase,"checks":[{"passed":True}],"source_unchanged":True,
+                 "source_hashes":hashes,"saved_settings":{"show_fps":phase=="write","fps":2 if phase=="write" else 0,"diagnostics":False}}
+            pack.write_json(native/("performance-settings-"+phase+".json"),row)
+            log=native/("performance-settings-"+phase+".log");log.write_text("OROM_PERFORMANCE_SETTINGS_PHASE_OK\n")
+            rows.append(dict(row,exit_code=0,clean_log=True,raw_log_sha256=pack.digest(log)))
+        report={"passed":True,"native_processes":3,"engine_sha256":pack.PROFILE_ENGINE_SHA256,
+                "engine_unchanged":True,"source_unchanged":True,"source_hashes":hashes,"phases":rows}
+        path=native/"performance-settings.json";pack.write_json(path,report)
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            actual=pack.inspect_required_gates(repo,commit,native,product)
+            self.assertEqual(actual["required_reports"][path.name]["processes"],3)
+            report["phases"]=rows[:-1];pack.write_json(path,report)
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+            report["phases"]=rows;pack.write_json(path,report)
+            (native/"performance-settings-read.log").write_text("OROM_PERFORMANCE_SETTINGS_PHASE_OK\nchanged\n")
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_render_label_checks_its_real_display_snapshot_separately_from_latest_window(self):
+        # Legitimate4Hz text refresh while the newer frame-window is already
+        # different. Both arithmetic paths remain exact and caps are absent.
+        value={"warming":False,"window_intervals":2,"window_ms":500,"fps":4.0,"observed_intervals":11,
+               "displayed_measurement":{"warming":False,"window_intervals":3,"window_ms":1000,
+                                          "fps":3.0,"observed_index":10,"draw_index":120}}
+        self.assertEqual(pack.inspect_display_measurement(value,"FPS: 3.0")["latest_observed_index"],11)
+        for label in ("FPS: 4.0","FPS: 30","FPS: NaN","FPS: …","3.0"):
+            with self.assertRaises(pack.Refusal):pack.inspect_display_measurement(value,label)
+        for field,wrong in (("observed_index",12),("window_ms",900),("warming",True),("window_intervals",True)):
+            bad=copy.deepcopy(value);bad["displayed_measurement"][field]=wrong
+            with self.assertRaises(pack.Refusal):pack.inspect_display_measurement(bad,"FPS: 3.0")
+
+    def test_complete_day_cannot_accept_a_partial_stale_or_leaking_artifact(self):
+        # Tiny explicit files exercise artifact admission, not a real-time run.
+        repo,_=self.make_repo();actual=Path(__file__).resolve().parents[1]
+        for name in ("tools/run_session_soak.py","qa/session_soak.gd"):
+            target=repo/name;target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes((actual/name).read_bytes())
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","observer admission fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        root=self.root/"soak";root.mkdir()
+        before={"source_commit":commit,"tracked":{name:pack.digest(repo/name) for name in pack.source_tree(repo,commit)},
+                "prepared_assets":{"assets/fixture.ogg":{"bytes":1,"sha256":"a"*64}}}
+        pack.write_json(root/"source-before.json",before);pack.write_json(root/"source-after.json",before)
+        opaque = b"explicit test fixture, not an actual Godot world"
+        save_bytes = b"OROMWORLD2" + len(opaque).to_bytes(4,"little") + hashlib.sha256(opaque).digest() + opaque
+        save_file = root/"OROM-world-v2.save";save_file.write_bytes(save_bytes)
+        modes={"inspection":False,"smoke_test":False,"android_test":False,"time_scale":1.0,"max_fps":30,
+               "frame_sampling_active":True,"soundscape_enabled":True,"guest_saving_enabled":True,
+               "household_saving_enabled":True,"world_saving_enabled":True}
+        snapshots=[{"minute":i,"elapsed_seconds":float(i*60),"clock_delta_seconds":float(i*60),"invariant_failures":0,
+                    "runtime_mode":dict(modes),"persistence":{"checksum_valid":i>0,"saves":i,
+                    "bytes":len(save_bytes),"sha256":pack.digest(save_file)}} for i in range(25)]
+        native={"source_commit":commit,"passed":True,"completed":True,"duration_required_seconds":1440,
+                "samples_written":25,"checks":[{"passed":True}],"first":snapshots[0],"last":snapshots[-1],
+                "display":"headless","audio_driver":"Dummy","failures":{}}
+        proof={"source_commit":commit,"passed":True,"source_stable":True,"engine_stable":True,"observer_errors":[],
+               "physical_android":False,"engine_sha256_before":pack.PROFILE_ENGINE_SHA256,"engine_sha256_after":pack.PROFILE_ENGINE_SHA256,
+               "required_duration_seconds":1440,"process_deadline_seconds":1590,"process_exit_code":0,"observed_heartbeats":289,
+               "python_harness_sha256":pack.digest(repo/"tools/run_session_soak.py"),"native_harness_sha256":pack.digest(repo/"qa/session_soak.gd")}
+        heartbeats=[{"pid":72,"process_elapsed_seconds":float(i),"owned_ip_sockets":[],
+                     "metrics":{"VmRSS_kib":100,"VmHWM_kib":110,"VmSize_kib":200,"Threads":4}} for i in range(0,1441,5)]
+        heartbeat_file=root/"process-heartbeats.jsonl"
+        heartbeat_file.write_text("".join(json.dumps(row)+"\n" for row in heartbeats))
+        (root/"session-soak.log").write_text("OROM_OFFLINE_SOAK_OK\n")
+        def write_case(rows,report,extra_log=""):
+            pack.write_json(root/"session-soak.json",report)
+            (root/"observations.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
+            (root/"engine.log").write_text("".join("OROM_SOAK_PROGRESS "+json.dumps({"minute":r["minute"],"elapsed_seconds":r["elapsed_seconds"]})+"\n" for r in rows)+"OROM_SESSION_SOAK_OK\n"+extra_log)
+            for name,field in (("session-soak.json","native_report_sha256"),("observations.jsonl","observations_sha256"),("engine.log","raw_log_sha256"),("process-heartbeats.jsonl","process_heartbeats_sha256")):
+                proof[field]=pack.digest(root/name)
+            pack.write_json(root/"source-proof.json",proof)
+        write_case(snapshots,native)
+        self.assertEqual(pack.inspect_offline_soak(repo,commit,root)["real_seconds"],1440)
+        write_case(snapshots[:-1],native)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        stale=copy.deepcopy(native);stale["source_commit"]="e"*40;write_case(snapshots,stale)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        write_case(snapshots,native,"ERROR: 6 resources still in use at exit\n")
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        failed=copy.deepcopy(native);failed["failures"]={"normal_save":"failed"};write_case(snapshots,failed)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        altered=copy.deepcopy(snapshots);altered[12]["runtime_mode"]["soundscape_enabled"]=False
+        write_case(altered,native)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        write_case(snapshots,native)
+        save_file.write_bytes(save_bytes[:-1]+b"!")
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        damaged=copy.deepcopy(snapshots);damaged[-1]["persistence"]["sha256"]=pack.digest(save_file)
+        report=copy.deepcopy(native);report["last"]=damaged[-1];write_case(damaged,report)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
+        save_file.write_bytes(save_bytes);save_file.rename(root/"OROM-world-v2.save.bak")
+        write_case(snapshots,native)
+        self.assertEqual(pack.inspect_offline_soak(repo,commit,root)["ordinary_save"]["bytes"],len(save_bytes))
+        heartbeat_file.write_text(json.dumps(heartbeats[0])+"\n");proof["observed_heartbeats"]=1
+        write_case(snapshots,native)
+        with self.assertRaises(pack.Refusal):pack.inspect_offline_soak(repo,commit,root)
 
 
 if __name__=="__main__":unittest.main()
