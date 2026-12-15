@@ -39,7 +39,7 @@ func capture(id:String,caption:String,inspection:=true) -> void:
 	await process_frame;await RenderingServer.frame_post_draw
 	var picture:=root.get_texture().get_image();var path:="res://build/grip-"+phase+"-"+id+".png"
 	var saved:=picture!=null and not picture.is_empty() and picture.save_png(path)==OK
-	var state:=hand_state();state.merge({"id":id,"path":path,"saved":saved,"sha256":FileAccess.get_sha256(path),"inspection_camera":inspection})
+	var state:=hand_state();state.merge({"id":id,"path":path,"saved":saved,"sha256":FileAccess.get_sha256(path),"inspection_camera":inspection,"first_person_skin":game.player.avatar._first_person})
 	rows.append(state);print("GRIP_CAPTURE "+JSON.stringify(state))
 	RenderingServer.set_render_loop_enabled(false)
 func run() -> void:
@@ -65,7 +65,15 @@ func run() -> void:
 	while not phone.focus_mode and Time.get_ticks_msec()<until:await process_frame
 	check(phone.focus_mode,"Actual camera input reaches Phone Focus after genuine contact")
 	if phone.focus_mode:await capture("phone-focus","Phone Focus",false)
-	press(KEY_P);await frames(7);game.player.first_person=false;await capture("phone-pocketing","Баргардонидан ба ҷайб")
+	# Use the ordinary camera action before an external pocket inspection. The
+	# player correctly keeps FP arms while its real SpringArm is still near the
+	# eye; an external QA camera must not photograph that transitional skin.
+	press(KEY_C)
+	until=Time.get_ticks_msec()+5000
+	while game.player.camera.global_position.distance_to(game.player.pivot.global_position)<.60 and Time.get_ticks_msec()<until:await process_frame
+	await frames(2)
+	check(not phone.focus_mode and not game.player.first_person and not game.player.avatar._first_person,"Native camera transition reaches Third Person before external pocket inspection")
+	press(KEY_P);await frames(7);await capture("phone-pocketing","Баргардонидан ба ҷайб")
 	await frames(40)
 	check(not phone.is_open and not phone.focus_mode,"Phone pocketing releases focus and input")
 	# Move an existing finite pickup into an explicit inspection location, then
@@ -87,6 +95,7 @@ func run() -> void:
 	await frames(42)
 	check(game.interaction.held==null and not stone.held and not stone.freeze,"Normal place contact restores finite-body physics")
 	check(clear_views,"Every close inspection camera has a clear physical view of the actor")
+	check(rows.filter(func(row):return row.inspection_camera).all(func(row):return not row.first_person_skin),"Every external inspection frame shows the existing full skinned body")
 	var ok:=checks.all(func(row):return row.passed) and rows.all(func(row):return row.saved)
 	FileAccess.open("res://build/grip-"+phase+"-render.json",FileAccess.WRITE).store_string(JSON.stringify({"completed":ok,"phase":phase,"source_files":source,"checks":checks,"views":rows,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"physical_A35":false,"scope":"Actual main scene/native input with staged starting positions and close inspection cameras. Completion verifies actions/captures, not artistic approval; inspect every image."},"\t"))
 	game.soundscape.shutdown();phone.music.stop();phone.music.stream=null

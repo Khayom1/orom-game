@@ -230,6 +230,7 @@ func _create_player() -> void:
 	player=Player.new()
 	player.position=Vector3(0,_shore_height(0,8)+0.1,8)
 	player.terrain_height=_walk_height
+	player.water_bed_height=Rural.height
 	player.water_height=Rural.water_height
 	add_child(player)
 	var avatar:=CharacterVisual.new()

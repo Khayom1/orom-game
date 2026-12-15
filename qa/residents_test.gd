@@ -36,7 +36,9 @@ func _run() -> void:
 	await wait_seconds(6.5)
 	check("phone user stops by the water",guests[2].state=="phone" and guests[2].route.is_empty(),guests[2].position)
 	await wait_seconds(13.0)
-	check("swimmer enters deep water and floats",swimmer.swimming and swimmer.position.z < -5.8 and absf(swimmer.position.y+0.72)<0.17,swimmer.position)
+	var swimmer_head:Vector3=swimmer.avatar.head_position_world()
+	var head_clearance:float=swimmer_head.y-swimmer.water_level
+	check("swimmer enters deep water and floats",swimmer.swimming and swimmer.position.z < -5.8 and not swimmer.is_on_floor() and absf(swimmer.position.y-swimmer.swim_motion.float_target())<0.17 and head_clearance>.04 and head_clearance<.48,{"position":swimmer.position,"target":swimmer.swim_motion.float_target(),"head_above_water":head_clearance})
 	check("angler actually reached dry shore", angler.route.is_empty() and angler.position.distance_to(angler.destination)<0.35,angler.position)
 	check("morning bird calls audible within range",calls>0,calls)
 	game.player.position=Vector3(life.WATER_BAYS[0],0.1,-0.43)

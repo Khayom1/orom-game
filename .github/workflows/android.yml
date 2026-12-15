@@ -161,6 +161,9 @@ jobs:
           }
           run_fixed_gate res://qa/jump_motion_test.gd OROM_JUMP_MOTION_OK build/jump-motion.log 120
           run_fixed_gate res://qa/held_pose_test.gd OROM_HELD_POSE_OK build/held-pose.log 150
+          run_fixed_gate res://qa/swimming_test.gd OROM_SWIMMING_OK build/swimming-native.log 120
+          run_fixed_gate res://qa/swim_objects_test.gd OROM_SWIM_OBJECTS_OK build/swim-objects.log 150
+          run_fixed_gate res://qa/npc_swimming_test.gd OROM_NPC_SWIMMING_OK build/npc-swimming.log 90
           run_fixed_gate res://qa/footprints_test.gd OROM_FOOTPRINTS_OK build/footprints-native.log 120
           run_fixed_gate res://qa/vehicle_dynamics_test.gd OROM_VEHICLE_DYNAMICS_OK build/vehicle-dynamics.log 120
           run_fixed_gate res://qa/vehicle_parking_world_test.gd OROM_VEHICLE_PARKING_WORLD_OK build/vehicle-parking-world.log 150
@@ -261,6 +264,9 @@ jobs:
           render --fixed-fps 60 --script res://qa/footprints_capture.gd 2>&1 | tee build/footprints-render.log
           grep -F OROM_FOOTPRINTS_RENDER_OK build/footprints-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/footprints-render.log; then exit 1; fi
+          render --fixed-fps 60 --script res://qa/swimming_capture.gd -- --label=verified --expect-corrected 2>&1 | tee build/swimming-render.log
+          grep -F OROM_SWIMMING_RENDER_OK build/swimming-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/swimming-render.log; then exit 1; fi
           render --script res://qa/weather_capture.gd 2>&1 | tee build/sky.log
           grep -F 'OROM_WEATHER_RENDER_OK' build/sky.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/sky.log; then exit 1; fi

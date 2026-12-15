@@ -45,11 +45,11 @@ func _run() -> void:
 	await steps(60)
 	check("settled phone activity has real world handset",activity.phone_prop!=null and activity.phone_prop.visible and activity.phone_amount>0.99 and npc.avatar._phone_weight>0.95,activity.diagnostics())
 	check("resident phone can be photographed by main phone lens",activity.phone_prop.find_children("*","GeometryInstance3D",true,false).all(func(m):return m.layers==1))
-	var wrist: Vector3 = npc.avatar.get_hand_transform().origin
-	var grip: Vector3 = activity.phone_prop.to_global(Vector3(0.034,-0.083,-0.045))
-	check("real phone wrist reaches intended grip",wrist.distance_to(grip)<0.16,{"wrist":wrist,"grip":grip,"distance":wrist.distance_to(grip)})
-	check("authored phone animation is selected",npc.avatar.animator.current_animation=="phone_text",npc.avatar.animator.current_animation)
 	var rig: Skeleton3D = npc.avatar.skeleton
+	var wrist: Vector3 = rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Bip01 R Hand")).origin
+	var grip: Vector3 = activity.phone_prop.to_global(activity.PhoneModel.GRIP_OFFSET)
+	check("real phone wrist reaches intended grip",wrist.distance_to(grip)<0.025,{"wrist":wrist,"grip":grip,"distance":wrist.distance_to(grip)})
+	check("authored phone animation is selected",npc.avatar.animator.current_animation=="phone_text",npc.avatar.animator.current_animation)
 	var left_hand := rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Bip01 L Hand")).origin
 	check("unused texting arm rests below and beside phone focus",left_hand.y < activity.phone_prop.global_position.y-0.35 and left_hand.x < npc.global_position.x-0.22,{"left_wrist":left_hand,"phone":activity.phone_prop.global_position})
 	npc.facing = PI*.5

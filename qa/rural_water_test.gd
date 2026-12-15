@@ -67,6 +67,7 @@ func _run() -> void:
 	box(Vector3(0,-3.5,-8),Vector3(24,1,18))
 	controls=Controls.new();root.add_child(controls)
 	player=Player.new();player.controls=controls;player.terrain_height=Rural.walk_height
+	player.water_bed_height=Rural.height
 	player.water_height=Rural.water_height;player.position=CREEK+Vector3.UP*.2;world.add_child(player)
 	player.stepped.connect(func(at:Vector3,surface:StringName,power:float):steps.append({"at":at,"surface":surface,"power":power}))
 	var level:=Rural.water_height(CREEK.x,CREEK.z)
@@ -103,10 +104,12 @@ func _run() -> void:
 	check("removing local water clears wading without moving the body",not player.in_water and not player.swimming and player.is_on_floor())
 	player.water_height=Rural.water_height
 	player.terrain_height=func(_x:float,_z:float)->float:return -3.0
+	player.water_bed_height=func(_x:float,_z:float)->float:return -3.0
 	place(Vector3(0,-.72,-8),true,0);await frames(90)
 	key(KEY_W,true);await frames(50);key(KEY_W,false)
-	check("original deep lake buoyancy and swimming speed remain intact",player.swimming and player.in_water and absf(player.position.y+.72)<.06 and player.locomotion_speed>1.65 and player.locomotion_speed<1.95,{"feet":player.position,"speed":player.locomotion_speed})
+	check("deep lake uses surface-relative physical draft and retains swimming speed",player.swimming and player.in_water and absf(player.position.y-player.swim_motion.float_target())<.06 and player.locomotion_speed>1.65 and player.locomotion_speed<1.95,{"feet":player.position,"target_y":player.swim_motion.float_target(),"speed":player.locomotion_speed})
 	player.terrain_height=Rural.walk_height
+	player.water_bed_height=Rural.height
 	var dry:=Vector3(CREEK.x+5,Rural.height(CREEK.x+5,CREEK.z)+.08,CREEK.z)
 	place(dry);await settle()
 	check("return to real dry inland ground has no phantom swimming",player.is_on_floor() and not player.in_water and not player.swimming and not is_finite(player.water_level))

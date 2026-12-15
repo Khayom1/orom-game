@@ -238,8 +238,13 @@ func _try_phone_focus() -> void:
 
 func _phone_state(_open: bool, focused: bool) -> void:
 	if not _open or focused:_phone_focus_pending=false
+	var focus_changed:bool=game.controls.phone_focus!=focused
 	game.controls.phone_focus=focused
-	game.controls.reset_input()
+	# Drawing/pocketing a handheld prop does not change input ownership. In
+	# particular, automatic water pocketing must not discard the held joystick
+	# finger or keyboard direction. Entering/leaving Phone Focus still clears
+	# every owner so screen touches cannot become locomotion on release.
+	if focus_changed:game.controls.reset_input()
 	if focused:
 		game.player.avatar.set_first_person(false)
 		game.player.reset_motion()
@@ -461,7 +466,11 @@ func _pose() -> String:
 	return "walk" if game.player.locomotion_speed>0.15 else "idle"
 
 func _publish_player() -> void:
-	lan.publish_player_state({"position":game.player.global_position,"velocity":game.player.velocity,"yaw":game.player.yaw,"pose":_pose()})
+	var pose:=_pose()
+	# Third-person swimming can travel across the look direction. Replicate the
+	# evaluated torso heading so the remote inclined body faces the same way.
+	var facing:float=game.player.avatar.rotation.y-PI if pose=="swim" and game.player.avatar!=null else game.player.yaw
+	lan.publish_player_state({"position":game.player.global_position,"velocity":game.player.velocity,"yaw":facing,"pose":pose})
 
 func _sync_world() -> void:
 	if not lan.is_connected_session(): return
@@ -576,8 +585,9 @@ func _update_remote(delta: float) -> void:
 			visual.set_driving_pose(grips[0],grips[1],1.0 if remote_seat==0 else 0.0)
 		else:
 			visual.set_driving_pose(Vector3.ZERO,Vector3.ZERO,0.0)
-		visual.set_swimming(state.pose=="swim" and remote_seat<0)
-		visual.update_motion(delta,Vector3.ZERO if remote_seat>=0 else state.velocity,seated,state.pose=="swim" and remote_seat<0,state.pose!="jump",facing,false)
+		actor.prepare_network_swim(delta,state.pose=="swim" and remote_seat<0)
+		visual.update_motion(delta,Vector3.ZERO if remote_seat>=0 else state.velocity,seated,actor.in_water and remote_seat<0,state.pose!="jump" and not actor.swimming,facing,false)
+		actor.sync_swim_collision()
 	if _client():
 		var residents: Array=world_target.get("residents",[])
 		for i in mini(residents.size(),game.life.humans.size()):
@@ -590,10 +600,11 @@ func _update_remote(delta: float) -> void:
 			human.route.clear()
 			human.velocity=state.get("velocity",Vector3.ZERO)
 			human.seated=bool(state.get("seated",false))
-			human.swimming=bool(state.get("swimming",false))
+			human.prepare_network_swim(delta,bool(state.get("swimming",false)))
 			if human.avatar!=null:
-				human.avatar.set_swimming(bool(state.get("swimming",false)))
-				human.avatar.update_motion(delta,state.get("velocity",Vector3.ZERO),bool(state.get("seated",false)),bool(state.get("swimming",false)),true,human.facing,false)
+				human.avatar.update_motion(delta,state.get("velocity",Vector3.ZERO),bool(state.get("seated",false)),human.in_water,not human.swimming,human.facing,false)
+			human.sync_swim_collision()
+			human.emit_water_stroke()
 		var panels: Array=world_target.get("doors",[])
 		for i in mini(panels.size(),game.lodges.doors.size()):
 			game.lodges.doors[i]._set_open(bool(panels[i]),1000.0)

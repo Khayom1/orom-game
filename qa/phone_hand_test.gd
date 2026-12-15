@@ -4,6 +4,7 @@ extends SceneTree
 const Visual=preload("res://game/character_visual.gd")
 const Phone=preload("res://game/phone.gd")
 const Model=preload("res://game/phone_model.gd")
+const HandSkin=preload("res://qa/hand_skin.gd")
 var checks: Array[Dictionary]=[]
 func _initialize()->void:_run.call_deferred()
 func check(label:String,passed:bool,detail:Variant="")->void:
@@ -35,6 +36,9 @@ func _run()->void:
 					maximum_z=maxf(maximum_z,point.z)
 					if digit==0:thumb_maximum=maxf(thumb_maximum,point.z)
 			check("actual model %d yaw %.1f digits stay behind screen"%[model_index,yaw],maximum_z < -.006,{"foremost_digit_z":maximum_z,"thumb_z":thumb_maximum,"screen_front_z":.0043})
+			var skin:Dictionary=HandSkin.phone_contacts(avatar,phone.model.global_transform,HandSkin.points(avatar,"R"))
+			check("actual model %d yaw %.1f weighted skin clears glass and solid case"%[model_index,yaw],skin.vertices>100 and skin.screen_intrusions==0 and skin.deep_case_intrusions==0,skin)
+			check("actual model %d yaw %.1f all five digit surfaces contact the case"%[model_index,yaw],skin.digits.size()==5 and skin.digits.values().all(func(distance):return distance<.008),skin.digits)
 			var left:=heading.inverse()*(rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Bip01 L Hand")).origin)
 			check("actual model %d yaw %.1f unused arm clears phone camera"%[model_index,yaw],left.y<1.02 and left.x<-.22,left)
 			if model_index==0:

@@ -1,3 +1,33 @@
+## 2026-12-15 — shared swimming and measured hand contacts
+
+Parent2939ff8c54bdc96bb9b9c80dbf74109ea9698d88, APK code11, wire protocol10
+unchanged. This source integrates actual local-depth buoyant swimming, coherent
+skin/capsule/head camera motion, coordinated strokes/treading and automatic
+wade/shore transitions. It completes measured phone/stone palm orientation and
+bounded five-digit contact against the actual weighted skin. Existing physical
+parking, jump, lit footprints, world streaming, herd and all prior phone/LAN/
+save systems remain present.
+
+Fresh local gates: swimming35, full-main swim/phone/stone14, retained rural-water28, NPC swimming27, real
+whole-scene ProductLAN61, hand24, held21, Product45 and resident prop18.
+Actual main shoreline AFTER11 checks/24 frames were independently inspected.
+[SWIMMING_LR004.md](SWIMMING_LR004.md), [NPC_SWIMMING_LR004.md](NPC_SWIMMING_LR004.md)
+and [HELD_POSES_LR002.md](HELD_POSES_LR002.md) distinguish input-driven evidence,
+initial failed fixtures and remaining art/Android limits. New required workflow
+gates cover swimming, carried objects, NPC water and actual rendered entry/
+turn/tread/exit. This checkpoint still requires its own full Android run.
+
+The latest independently accepted recovery Android remains15aa5d2/run49500119146;
+its exact APK and evidence are retained, not relabeled as this source.
+LR-001 is acknowledged/complete; LR-002 and004 have new local corrections;
+LR-003 remains locally verified; LR-005 and006 were separately acknowledged from
+the latest owner inbox. Their bounded terrain/audio and real parked-car NPC
+navigation work continues separately. In particular, an actual mixed-audio
+movie was opened with the video tool, which explicitly omitted audio because
+this model environment does not support audio input. Subjective listening is
+pending; numerical audio checks cannot substitute for it. Keep reading the
+separate live-requests branch after milestones and before final delivery.
+
 ## 2026-12-15 — live gameplay quality checkpoint
 
 Parent2d3a7975eedab6211e6c18e5c08ae5f4d1ce36d2, APK code10. The recovered

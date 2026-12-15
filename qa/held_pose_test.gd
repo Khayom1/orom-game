@@ -2,6 +2,7 @@ extends SceneTree
 ## LR-002: native input drives the real Player, finite pickups and imported skin.
 ## Numeric contacts complement the separately inspected full-scene renders.
 const Scene=preload("res://game/main.tscn")
+const HandSkin=preload("res://qa/hand_skin.gd")
 var game:Node3D
 var phone:Node3D
 var checks:Array[Dictionary]=[]
@@ -64,12 +65,12 @@ func stone_trials()->void:
 	var pickups:=stone_contacts.filter(func(row):return row.action=="pickup")
 	check("pickup contacts the selected center before attachment without a distant pop",pickups.size()==1 and pickups[0].pickup_gap<.035,pickups)
 	var rig:Skeleton3D=game.player.avatar.skeleton
-	var hand:Transform3D=rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Bip01 R Hand"))
+	var palm:Dictionary=HandSkin.palm_surface(game.player.avatar,"R",HandSkin.points(game.player.avatar,"R"))
 	var finger_gaps:Array[float]=[]
 	for digit in range(1,5):
 		var pose:Transform3D=rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Bip01 R Finger%d2"%digit))
 		finger_gaps.append((pose.origin+pose.basis.x*.012).distance_to(stone.position))
-	check("actual palm supports the stone and curled fingertips surround it",hand.basis.z.normalized().dot(Vector3.UP)>.95 and stone.global_basis.y.dot(Vector3.UP)>.95 and finger_gaps.filter(func(gap):return gap<.12).size()>=3,{"palm_up":hand.basis.z.normalized().dot(Vector3.UP),"finger_gaps":finger_gaps})
+	check("actual palm supports the stone and curled fingertips surround it",palm.sampled_vertices>10 and (palm.normal as Vector3).dot(Vector3.UP)>.95 and stone.global_basis.y.dot(Vector3.UP)>.95 and finger_gaps.filter(func(gap):return gap<.12).size()>=3,{"measured_skin_palm":palm,"finger_gaps":finger_gaps})
 	game.player.first_person=false;key(KEY_D,true)
 	var max_gap:=0.0
 	for i in 35:

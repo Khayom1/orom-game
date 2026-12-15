@@ -4,6 +4,8 @@ extends RefCounted
 const Model = preload("res://game/model.gd")
 const SIZE := Vector3(0.0780,0.1617,0.0082)
 const SCREEN := Vector2(0.0695,0.1495)
+# Wrist frame shared by the player, resident prop and measured digit contacts.
+const GRIP_OFFSET := Vector3(0.100,-0.025,-0.035)
 const LAYER := 1 << 19
 
 static func _outline(width: float, height: float, radius: float) -> PackedVector2Array:

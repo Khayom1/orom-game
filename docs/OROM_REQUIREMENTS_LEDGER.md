@@ -6,8 +6,8 @@ claim. Tests do not establish visual quality or Galaxy A35 performance.
 
 | System | Implemented and preserved | Evidence / next concrete gate | Remaining limits |
 |---|---|---|---|
-| Android baseline | Native ARM64 offline product, persistent development signing cache, source identity, strict permission/ABI/license checks | 8b9c6b2 accepted run49483302613; four artifactZIPs/ARM64/source/signature/Android11+20+23/native32.95s movie independently verified | No physical Galaxy A35 or ARM64 installation target available; no production key |
-| Controls / player | Hidden lower-left-quarter dynamic joystick, continuous speed, separate camera touch, context, first/third person, phone focus, foot IK/gaze, swim/jump | Retained movement, touch, animation, Android replay gates | Several action transitions remain procedural; no fully retargeted seated/sleeping motion capture |
+| Android baseline | Native ARM64 offline product, persistent development signing cache, source identity, strict permission/ABI/license checks | 15aa5d2 accepted run49500119146; four artifactZIPs/ARM64/v2-v3 signature/Android11+20+23/native41.2s actual mixed-audio movie independently verified | No physical Galaxy A35 or ARM64 installation target available; no production key |
+| Controls / player | Hidden lower-left-quarter dynamic joystick, continuous speed, independent touch, first/third/focus cameras, actual local-depth buoyant swimming and physics-timed jump | Native swim35, rural water28, NPC27, actual main swim render11, jump15/render5; exact-source Android replay required | Several action transitions remain procedural; no fully retargeted seated/sleeping motion capture |
 | Beach / weather | Original shoreline, wet/dry sand, footprints/ripples, lodging, atmospheric fronts,24active-minute day | Exact old shore anchors retained; climate and guest arrival gates | Ground deformation is a bounded visual approximation; no full fluid simulation |
 | Rural world | Continuous1536×2048m district,2.79km named roads, Bogiston/Chashmasor plus original Sarband, orchards, stream, three bridges, hills, spring | Fresh13layout checks; continuous1547.679m input-driven trip crosses all three physical decks and passes10 checks | Fictional authored geography; rural architecture remains stylized, not photogrammetry |
 | Elevated water | Shared finite surface provider, continuous incised bed, wading, explicitly requested hand contact, physical stone skips/sinking, pooled ripples, continuous lake mouth | Fresh28water,14stone,7actual-render checks;361geometry samples have under3mm maximum surface error | Shallow authored stream, not fluid simulation; rectangular water footprint is conservative at banks |
@@ -48,11 +48,29 @@ acknowledged with the exact location in the main chat; its connection-test
 acceptance requires no game code. Re-read after significant checkpoints and
 before finishing; newly read IDs must be acknowledged and verified individually.
 
-**LR-002: in progress.** The latest owner inbox was read and acknowledged in chat.
-The requested phone grip, parked-car drift, stone handling and jump-animation
-defects require reproduced causes, implementation and actual rendered gameplay.
-The related client-clock defect has been reproduced and corrected with10focused
-checks and the unchanged real LAN timing assertion. Vehicle drift was separately
-reproduced on10-degree slopes and at the actual beach parking spot; its repair
-and the hand/jump reviews are not complete at this checkpoint. Existing work is
-preserved, and unrelated new expansion is not taking priority over these fixes.
+**LR-002: corrected locally, broad audit/platform acceptance still active.**
+Actual weighted-skin phone/stone contacts, low-speed physical tyre support and
+physics-timed jump have native and inspected rendered evidence. The same audit
+also corrected the guest climate double advance and non-focus phone pocketing
+that cancelled a held movement input. See QUALITY_LIVE_REQUESTS.md for exact
+source boundaries and initial failures; no cosmetic/perfect-art claim is made.
+
+**LR-003: implemented, locally rendered/verified.** Actual sole contacts, lit
+nonemissive marks, suitable surfaces and day/night/fade pass20native/14render
+checks; exact-source Android gates remain required.
+
+**LR-004: implemented, locally played/rendered.** Shared actual water motion,
+coherent skin/capsule/head, wade/swim/shore transitions, held object ownership,
+NPC and real LAN swim heading are integrated.35player/28rural-water/27NPC/
+61realLAN and11full-main render checks passed locally. New platform acceptance
+must belong to this source. See SWIMMING_LR004.md.
+
+**LR-005: active, auditory acceptance explicitly pending.** Actual mixed audio
+was supplied to the supported video review tool, which reported audio input is
+not available to this model. RMS/asset/event checks cannot establish pleasant
+sound. Bounded visual/audio root-cause work and matched final software profiling
+continue. No physical A35 frame rate, acoustics, battery or thermal claim.
+
+**LR-006: active.** The actual-main parked-car reproduction and bounded
+collision-aware detour/wait/retry correction are underway across the shared
+human controller. No route-flag-only, collision-bypass or teleport acceptance.

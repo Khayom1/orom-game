@@ -1,5 +1,8 @@
 extends CharacterBody3D
 ## Staggered activity selection and collision-aware locomotion for each guest.
+const WaterMotion = preload("res://game/swim_motion.gd")
+const WaterLayout = preload("res://game/rural_layout.gd")
+const BODY_HEIGHT := 1.70
 var ecosystem: Node3D
 var actor_id := "farzona"
 var model_index := 1
@@ -17,6 +20,12 @@ var state := "walk"
 var bay := -1
 var seated := false
 var swimming := false
+var in_water := false
+var water_level := -INF
+var water_height: Callable
+var water_bed_height: Callable
+var swim_motion := WaterMotion.new()
+var collision_shape: CollisionShape3D
 var _last_routine := ""
 var _next_outing := 0.0
 var _step_distance := 0.0
@@ -39,6 +48,7 @@ var visuals_enabled := true
 var rng := RandomNumberGenerator.new()
 var _decision_timer := 0.0
 var _animation_timer := 0.0
+var _previous_stroke_phase := 0.0
 var _blocked_seconds := 0.0
 var _greeting_cooldown := 0.0
 var _last_position := Vector3.ZERO
@@ -61,17 +71,89 @@ func _ready() -> void:
 	_decision_timer = float(model_index) * 0.13
 	var shape := CapsuleShape3D.new()
 	shape.radius = 0.30
-	shape.height = 1.70
-	var collider := CollisionShape3D.new()
-	collider.shape = shape
-	collider.position.y = 0.85
-	add_child(collider)
+	shape.height = BODY_HEIGHT
+	collision_shape = CollisionShape3D.new()
+	collision_shape.shape = shape
+	collision_shape.position.y = BODY_HEIGHT * .5
+	add_child(collision_shape)
 	if visuals_enabled and ResourceLoader.exists("res://game/character_visual.gd"):
 		var visual_script: Script = load("res://game/character_visual.gd")
 		avatar = visual_script.new() as Node3D
 		avatar.set("model_index", model_index)
 		add_child(avatar)
 	_last_position = global_position
+
+func water_surface_at(x: float, z: float) -> float:
+	var value: Variant
+	if water_height.is_valid():
+		value=water_height.call(x,z)
+	else:
+		var observer: Node=ecosystem.get("player") as Node if ecosystem!=null else null
+		value=observer.water_surface_at(x,z) if observer!=null and observer.has_method("water_surface_at") else WaterLayout.water_height(x,z)
+	if not value is float and not value is int:return -INF
+	return float(value) if is_finite(float(value)) else -INF
+
+func _water_bed_at(x: float, z: float) -> float:
+	var provider:=water_bed_height
+	if not provider.is_valid() and ecosystem!=null:
+		var observer: Node=ecosystem.get("player") as Node
+		if observer!=null and observer.has_method("water_surface_at"):
+			var shared: Variant=observer.get("water_bed_height")
+			if shared is Callable and shared.is_valid():provider=shared
+	var value: Variant=provider.call(x,z) if provider.is_valid() else WaterLayout.height(x,z)
+	if not value is float and not value is int:return INF
+	return float(value) if is_finite(float(value)) else INF
+
+func _sample_water() -> void:
+	water_level=water_surface_at(global_position.x,global_position.z)
+	var ground_y:=_water_bed_at(global_position.x,global_position.z)
+	# An upright, physically supported actor may be standing on a rock or deck.
+	# A prone capsule's origin is not its floor contact, so retain the true bed.
+	if is_on_floor() and swim_motion.weight<.01:ground_y=global_position.y
+	swim_motion.sample(water_level,ground_y,global_position.y)
+	swimming=swim_motion.active
+	in_water=swim_motion.in_water
+
+func prepare_network_swim(delta: float, active: bool) -> void:
+	# Authoritative snapshots own position/velocity and the swim decision. A
+	# replica only advances presentation; it never applies buoyancy or movement.
+	swimming=active
+	water_level=water_surface_at(global_position.x,global_position.z)
+	var bed:=_water_bed_at(global_position.x,global_position.z)
+	in_water=active or (is_finite(water_level) and global_position.y<water_level+.10 and bed<water_level-.08)
+	swim_motion.active=active
+	swim_motion.in_water=in_water
+	swim_motion.level=water_level
+	swim_motion.bed=bed
+	swim_motion.depth=maxf(water_level-bed,0) if is_finite(water_level) and is_finite(bed) else 0.0
+	swim_motion.immersion=maxf(water_level-global_position.y,0) if is_finite(water_level) else 0.0
+	swim_motion.advance(delta,Vector2(velocity.x,velocity.z).length())
+	if avatar!=null:
+		avatar.set_swimming(active)
+		avatar.set_swim_motion(swim_motion.weight,swim_motion.glide)
+
+func sync_swim_collision() -> void:
+	if collision_shape==null:return
+	var heading:float=avatar.rotation.y-PI if avatar!=null else facing
+	collision_shape.transform=swim_motion.capsule_transform(BODY_HEIGHT,heading)
+
+func emit_water_stroke() -> void:
+	if avatar==null or not avatar.get("swim_pose") is RefCounted:return
+	var phase:float=avatar.swim_pose.phase
+	var crossed:=_previous_stroke_phase<.40 and phase>=.40
+	_previous_stroke_phase=phase
+	if not swimming or swim_motion.weight<.5 or not crossed:return
+	var observer:Node3D=ecosystem.get("player") as Node3D if ecosystem!=null else null
+	if observer==null or global_position.distance_to(observer.global_position)>=14.0:return
+	var rig:Skeleton3D=avatar.skeleton
+	for side:String in ["L","R"]:
+		if side=="R" and (avatar._carrying or avatar.action_name in ["pickup","place","throw"]):continue
+		var bone:=rig.find_bone("Bip01 "+side+" Hand")
+		if bone<0:continue
+		var hand:Vector3=rig.global_transform*rig.get_bone_global_pose(bone).origin
+		var surface:=water_surface_at(hand.x,hand.z)
+		if is_finite(surface) and absf(hand.y-surface)<.32:
+			stepped.emit(Vector3(hand.x,surface,hand.z),facing,-1.0 if side=="L" else 1.0,true)
 
 func decision_scores(context: Dictionary) -> Dictionary:
 	var hour := float(context.get("hour", 9.0))
@@ -204,9 +286,11 @@ func _physics_process(delta: float) -> void:
 		direction.x += (lane-global_position.x)*0.31
 		direction.z += (-9.1-global_position.z)*0.51
 		direction = direction.limit_length(1.0)
+	_sample_water()
 	var speed := 3.45 if state == "flee" else (0.76 if state == "shore" else 1.17)
 	if state == "shelter": speed = 1.63
 	if swimming: speed=1.13
+	elif in_water:speed=minf(speed,1.10)
 	# Keep a following distance at shared doorways. A stopped actor yields the
 	# approach to the person already passing through, avoiding reciprocal pushes.
 	if not route.is_empty() and ecosystem.lodges != null:
@@ -234,10 +318,14 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, direction.z * speed, delta * 5.5)
 	if direction.length_squared() > 0.01:
 		facing = lerp_angle(facing, atan2(-direction.x, -direction.z), minf(delta * 4.0, 1.0))
-	var ground_y: float = ecosystem.ground(global_position.x,global_position.z)
-	swimming = ground_y < -1.15 and global_position.y < -0.45
+	swim_motion.advance(delta,Vector2(velocity.x,velocity.z).length())
+	var physical_facing:=facing
+	if avatar!=null:
+		physical_facing=lerp_angle(avatar.rotation.y,facing+PI,1.0-exp(-minf(delta,.25)*13.0))-PI
+	collision_shape.transform=swim_motion.capsule_transform(BODY_HEIGHT,physical_facing)
+	floor_snap_length=0.0 if swimming else .45
 	if swimming:
-		velocity.y = clampf((-0.72-global_position.y)*4.2,-1.6,1.6)
+		velocity.y = swim_motion.buoyant_velocity(delta,global_position.y,velocity.y)
 	else:
 		velocity.y = -0.5 if is_on_floor() else velocity.y - 18.0 * delta
 	move_and_slide()
@@ -245,12 +333,12 @@ func _physics_process(delta: float) -> void:
 	var moved := Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length()
 	_blocked_seconds = _blocked_seconds + delta if direction.length_squared() > 0.1 and moved < 0.0015 else 0.0
 	_last_position = global_position
-	_step_distance += moved
-	if _step_distance> (1.10 if swimming else 0.73):
+	_step_distance = 0.0 if swimming else _step_distance+moved
+	if not swimming and _step_distance>0.73:
 		_step_distance=0.0
 		_left_foot = not _left_foot
 		if distance_to_player<14.0:
-			stepped.emit(global_position,facing,-1.0 if _left_foot else 1.0, swimming or global_position.y < 0.0)
+			stepped.emit(global_position,facing,-1.0 if _left_foot else 1.0,in_water)
 	if route.is_empty() and state=="shelter" and has_seat and not seated and global_position.distance_to(seat_position)>0.06:
 		_blocked_seconds+=delta
 		if state_age>3.0 and _decision_timer<delta*1.3:
@@ -263,13 +351,18 @@ func _physics_process(delta: float) -> void:
 		_decision_timer = 0.0
 	_animation_timer += delta
 	var animation_interval := 0.0 if distance_to_player < 12.0 else (0.066 if distance_to_player<26.0 else 0.18)
+	# A tilted contact shape must follow the same heading/pitch as its skin,
+	# including turning and the short bank transition; dry walkers retain LOD.
+	if swim_motion.weight>.001:animation_interval=0.0
 	if avatar != null and _animation_timer >= animation_interval:
 		if avatar.has_method("update_motion"):
 			if avatar.has_method("set_swimming"): avatar.set_swimming(swimming)
-			var wading := global_position.y < -0.04 and float(ecosystem.call("ground", global_position.x, global_position.z)) < -0.06
+			if avatar.has_method("set_swim_motion"):avatar.set_swim_motion(swim_motion.weight,swim_motion.glide)
 			if avatar.has_method("activity"):
 				avatar.activity(state if route.is_empty() else "walk", swimming, ecosystem.rain, ecosystem.wind)
-			avatar.call("update_motion", _animation_timer, velocity, seated, wading, is_on_floor(), facing, false, 0.8 if state == "flee" else 0.0)
+			avatar.call("update_motion", _animation_timer, velocity, seated,in_water,is_on_floor(),facing,false,0.8 if state == "flee" else 0.0)
+			sync_swim_collision()
+			emit_water_stroke()
 		_animation_timer = 0.0
 		if avatar.has_method("set_gaze_target") and state=="attend" and _attended_observer(player_ref)!=null:
 			avatar.call("set_gaze_target", _attended_observer(player_ref).global_position + Vector3.UP * 1.40)

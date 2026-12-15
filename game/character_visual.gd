@@ -5,7 +5,10 @@ extends Node3D
 signal action_event(action: String, phase: String)
 
 const JumpPose = preload("res://game/jump_pose.gd")
+const SwimPose = preload("res://game/swim_pose.gd")
 var jump_pose := JumpPose.new()
+var swim_pose := SwimPose.new()
+var _physical_swim_pose := Vector2(-1,-1)
 var jump_preparation := 0.0
 var jump_phase: StringName = &"grounded"
 
@@ -54,6 +57,7 @@ var _arm_pose_map: Array[int] = []
 var _meshes: Array[MeshInstance3D] = []
 var _blink_meshes: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
+const PhoneModel = preload("res://game/phone_model.gd")
 var held_pose_update: Callable
 var _phone_target := Vector3.ZERO
 var _phone_weight := 0.0
@@ -212,6 +216,13 @@ func set_jump_preparation(weight: float) -> void:
 func set_swimming(active: bool) -> void:
 	_swimming = active
 
+func set_swim_motion(weight: float, glide: float) -> void:
+	_physical_swim_pose = Vector2(clampf(weight,0,1),clampf(glide,0,1))
+
+func head_position_world() -> Vector3:
+	var head: int = _bones.get("Head",-1)
+	return skeleton.global_transform*skeleton.get_bone_global_pose(head).origin if head>=0 else global_position+Vector3.UP*1.55
+
 
 func set_first_person(enabled: bool) -> void:
 	_first_person = enabled and arms != null
@@ -295,10 +306,13 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	var finished_action: String = ""
 	animation_clock += delta
 	_vertical_speed = velocity.y
-	jump_pose.advance(delta, velocity, on_floor, not sitting and not _swimming, jump_preparation)
+	swim_pose.advance(delta,_swimming,velocity,_physical_swim_pose)
+	_physical_swim_pose = Vector2(-1,-1)
+	_swim_weight = swim_pose.weight
+	swim_pose.apply_body(self)
+	jump_pose.advance(delta, velocity, on_floor, not sitting and _swim_weight<.01, jump_preparation)
 	jump_phase = jump_pose.phase
 	_drive_weight = move_toward(_drive_weight,_drive_desired,delta*4.8)
-	_swim_weight = move_toward(_swim_weight,1.0 if _swimming else 0.0,delta*3.8)
 	rotation.y = lerp_angle(rotation.y, yaw + PI, 1.0 - exp(-delta * 13.0))
 	# The player's handset uses this already evaluated body heading and updates
 	# its world target before this same skin solve. NPC prop blending is retained.
@@ -336,7 +350,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if action_name == "" or action_name in ["pickup", "throw", "place", "touch"]:
 		if sitting:
 			_play("sit_chair_idle", 0.32)
-		elif _swimming:
+		elif _swimming or _swim_weight>.12:
 			_play("idle_breathe",0.35)
 		elif not on_floor:
 			_play("idle",0.16)
@@ -359,6 +373,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	skeleton.reset_bone_poses()
 	animator.advance(delta)
 	jump_pose.apply_legs(skeleton, _bones)
+	swim_pose.apply_legs(skeleton,_bones)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta)
@@ -398,7 +413,7 @@ func _tick_blink(delta: float) -> void:
 func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		sitting: bool, grounded: bool, exertion: float) -> void:
 	var head: int = int(bones.get("Head", -1))
-	if head >= 0 and _has_gaze and not _first_person:
+	if head >= 0 and _has_gaze and not _first_person and _swim_weight<.2:
 		var head_pose: Transform3D = rig.get_bone_global_pose(head)
 		var target: Vector3 = rig.to_local(_gaze_target) - head_pose.origin
 		if target.length_squared() > 0.001:
@@ -410,6 +425,9 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	if chest >= 0:
 		var breath: float = sin(animation_clock * (1.6 + exertion * 1.6)) * (0.0025 + exertion * 0.004)
 		rig.set_bone_pose_scale(chest, Vector3(1.0, 1.0 + breath, 1.0 + breath))
+	# Free limbs follow the physical stroke first. Explicit held-object and
+	# release poses below retain final authority over the occupied right arm.
+	swim_pose.apply_arms(self,rig,bones)
 	if _drive_weight > 0.01 and _drive_targets.size() == 2:
 		_reach_hand(rig,bones,"R",_drive_targets[0],_drive_weight)
 		_reach_hand(rig,bones,"L",_drive_targets[1],_drive_weight)
@@ -420,23 +438,17 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		_grip_fingers(rig,bones,"L",_grip_strength,_drive_weight)
 	elif _phone_weight > 0.01:
 		_reach_hand(rig,bones,"R",_phone_target,_phone_weight,Vector3(-0.48,-1.0,0.08))
-		# Rocketbox finger bones extend along hand X. The wrist stays below
-		# the handset and fingers wrap up its back, outside the touch surface.
+		# Actual weighted skin calibration: hand X follows the fingers, hand Y
+		# is the palm normal. The palm faces the case; fingers cross its back.
 		var wrist: int=bones.get("R Hand",-1)
 		if wrist>=0:
 			var pose:=rig.get_bone_global_pose(wrist)
 			var axes:=rig.global_basis.inverse()*_phone_basis
-			var grip:=Basis(axes.y,-axes.x,axes.z).orthonormalized()
+			var grip:=Basis(-axes.x,axes.z,axes.y).orthonormalized()
 			pose.basis=pose.basis.orthonormalized().slerp(grip,_phone_weight)
 			rig.set_bone_global_pose(wrist,pose)
-		_grip_fingers(rig,bones,"R",0.40,_phone_weight)
-		# Oppose the thumb behind the case. A free texting thumb reached through
-		# the touchscreen on the player mesh despite acceptable wrist position.
-		var thumb: int = rig.find_bone("Bip01 R Finger0")
-		if thumb>=0:
-			var rest := rig.get_bone_rest(thumb).basis.get_rotation_quaternion()
-			var thumb_goal := Quaternion(Vector3.UP,0.45)*rest*Quaternion(Vector3.BACK,0.10)
-			rig.set_bone_pose_rotation(thumb,rig.get_bone_pose_rotation(thumb).slerp(thumb_goal,_phone_weight))
+		_grip_fingers(rig,bones,"R",0.28,_phone_weight)
+		_phone_finger_contacts(rig,bones,_phone_weight)
 		# The authored texting clip raises BOTH arms. Its unused left forearm
 		# crossed the close handset camera and occluded the touch screen/selfie.
 		# Rest that hand alongside the body while the user operates the screen.
@@ -444,23 +456,10 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		_reach_hand(rig,bones,"L",rest_hand,_phone_weight,Vector3(1.0,-0.8,0.10))
 		_pose_hand_basis(rig,bones,"L",global_basis*Basis(Vector3.DOWN,Vector3.LEFT,Vector3.FORWARD),_phone_weight)
 		_grip_fingers(rig,bones,"L",0.05,_phone_weight)
-	elif _swim_weight > 0.01:
-		# Upright sculling: finite joint-driven swimming, no underwater walk loop.
-		var stroke := animation_clock*2.2
-		for side in ["R","L"]:
-			var sign_x := -1.0 if side=="R" else 1.0
-			var target := global_transform*Vector3(sign_x*(0.35+0.18*sin(stroke)),1.03+0.10*cos(stroke),0.38+0.15*cos(stroke))
-			_reach_hand(rig,bones,side,target,_swim_weight*0.94)
-			var thigh: int = bones.get(side+" Thigh",-1)
-			var calf: int = bones.get(side+" Calf",-1)
-			if thigh>=0:
-				rig.set_bone_pose_rotation(thigh,rig.get_bone_pose_rotation(thigh)*Quaternion(Vector3.RIGHT,_swim_weight*(0.18+0.21*sin(stroke+sign_x))))
-			if calf>=0:
-				rig.set_bone_pose_rotation(calf,rig.get_bone_pose_rotation(calf)*Quaternion(Vector3.RIGHT,-_swim_weight*(0.40+0.15*cos(stroke+sign_x))))
 	elif action_name == "door" and _has_interaction_target:
 		_reach_right_hand(rig, bones, _interaction_target, sin(PI*action_progress))
 	elif action_name in ["pickup", "place"]:
-		_stone_action_pose(rig,bones,sitting)
+		_stone_action_pose(rig,bones,sitting or _swim_weight>.1)
 	elif action_name == "touch":
 		# Water contact keeps its separately validated local-surface reach.
 		var reach: float = sin(action_progress * PI)
@@ -486,14 +485,60 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		jump_pose.apply_balance(self, rig, bones)
 
 
+func _phone_finger_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
+	var handset:=Transform3D(_phone_basis,_phone_target-_phone_basis*PhoneModel.GRIP_OFFSET)
+	var inverse:=handset.affine_inverse()
+	for digit in range(1,5):
+		var base:int=rig.find_bone("Bip01 R Finger%d"%digit)
+		if base<0:continue
+		var at:Vector3=inverse*(rig.global_transform*rig.get_bone_global_pose(base)).origin
+		# Distal finger pads rest on the real back/left edge; their joints never
+		# get stretched. The pole arches the knuckle away from the glass.
+		var target:=handset*Vector3(-.027,clampf(at.y,-.066,.056),-.011)
+		_place_digit(rig,bones,"R",digit,target,-_phone_basis.z,-_phone_basis.x,weight)
+	# Opposing thumb pad contacts the side frame outside the touch rectangle.
+	_place_digit(rig,bones,"R",0,handset*Vector3(.044,.010,-.012),_phone_basis.x-_phone_basis.z*.45,-_phone_basis.y,weight)
+
+func _place_digit(rig: Skeleton3D, bones: Dictionary, side: String, digit: int,
+		target_world: Vector3, pole_world: Vector3, tip_direction: Vector3, weight: float) -> void:
+	if weight<=.001:return
+	var key:="digit_%s_%d"%[side,digit]
+	if not bones.has(key):
+		var found:Array[int]=[]
+		for joint in 3:found.append(rig.find_bone("Bip01 %s Finger%d%s"%[side,digit,"" if joint==0 else str(joint)]))
+		bones[key]=found
+	var ids:Array=bones[key]
+	if ids.any(func(index):return index<0):return
+	var base:=rig.get_bone_global_pose(ids[0]);var middle:=rig.get_bone_global_pose(ids[1]);var tip:=rig.get_bone_global_pose(ids[2])
+	var target:=rig.to_local(target_world);var offset:=target-base.origin
+	var first:=base.origin.distance_to(middle.origin);var second:=middle.origin.distance_to(tip.origin)
+	if first<.001 or second<.001 or offset.length_squared()<.000001:return
+	var distance:=clampf(offset.length(),absf(first-second)+.0005,first+second-.0005)
+	var direction:=offset.normalized();var pole:=rig.global_basis.inverse()*pole_world
+	var perpendicular:=pole-direction*pole.dot(direction)
+	if perpendicular.length_squared()<.000001:perpendicular=direction.cross(Vector3.RIGHT if absf(direction.x)<.9 else Vector3.UP)
+	perpendicular=perpendicular.normalized()
+	var along:=(first*first-second*second+distance*distance)/(2.0*distance)
+	var bend:=base.origin+direction*along+perpendicular*sqrt(maxf(first*first-along*along,0))
+	var turn:=Quaternion((middle.origin-base.origin).normalized(),(bend-base.origin).normalized())
+	base.basis=Basis(Quaternion.IDENTITY.slerp(turn,weight))*base.basis;rig.set_bone_global_pose(ids[0],base)
+	middle=rig.get_bone_global_pose(ids[1]);tip=rig.get_bone_global_pose(ids[2])
+	turn=Quaternion((tip.origin-middle.origin).normalized(),(target-middle.origin).normalized())
+	middle.basis=Basis(Quaternion.IDENTITY.slerp(turn,weight))*middle.basis;rig.set_bone_global_pose(ids[1],middle)
+	tip=rig.get_bone_global_pose(ids[2])
+	var desired:Vector3=(rig.global_basis.inverse()*tip_direction).normalized()
+	turn=Quaternion(tip.basis.x.normalized(),desired)
+	tip.basis=Basis(Quaternion.IDENTITY.slerp(turn,weight))*tip.basis;rig.set_bone_global_pose(ids[2],tip)
+
+
 func _stone_hand_basis(tilt:=0.0) -> Basis:
-	# Rocketbox hand X runs toward the fingers; hand Z is the palm normal.
-	# Keep the palm under the finite stone, rather than attaching it to the
-	# back of a hanging open hand. A small pickup tilt clears the ground.
-	return (global_basis*Basis(Vector3.RIGHT,tilt)*Basis(Vector3.BACK,Vector3.RIGHT,Vector3.UP)).orthonormalized()
+	# Weighted skin and bind-pose measurements on BOTH hands establish X as
+	# finger direction and +Y as the palm normal (the fingers curl toward +Y).
+	# The small pickup tilt keeps the heel of the real palm clear of the ground.
+	return (global_basis*Basis(Vector3.RIGHT,tilt)*Basis(Vector3.BACK,Vector3.UP,Vector3.LEFT)).orthonormalized()
 
 func _stone_grip_offset(hand_basis: Basis) -> Vector3:
-	return hand_basis.x*.065+hand_basis.z*.055
+	return hand_basis.x*.065+hand_basis.y*.055
 
 func _stone_carry_pose(rig: Skeleton3D, bones: Dictionary) -> void:
 	var basis:=_stone_hand_basis()
@@ -664,7 +709,7 @@ func hand_transform() -> Transform3D:
 		if _carrying or action_name in ["pickup","place","throw"]:
 			var palm:=pose.basis.orthonormalized()
 			pose.origin+=_stone_grip_offset(palm)
-			pose.basis=Basis(palm.y,palm.z,palm.x).orthonormalized()
+			pose.basis=Basis(palm.z,palm.y,-palm.x).orthonormalized()
 		else:
 			pose.origin += pose.basis.x.normalized() * 0.045
 		return pose

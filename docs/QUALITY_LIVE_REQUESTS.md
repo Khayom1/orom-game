@@ -3,13 +3,13 @@
 Official owner inbox: [live-requests/LIVE_REQUESTS.md](https://github.com/Khayom1/orom-game/blob/live-requests/LIVE_REQUESTS.md).
 Read the current branch again after significant engineering stages and before
 finishing. Never merge or edit the owner's inbox branch. The main chat has
-independently acknowledged LR-001, LR-002, LR-003 and LR-004. This document is an
+independently acknowledged LR-001 through LR-006. This document is an
 engineering evidence ledger, not a replacement for the owner's request text.
 
 ## Source and platform boundary
 
-The immediate parent is `2d3a7975eedab6211e6c18e5c08ae5f4d1ce36d2`.
-This checkpoint uses APK version code10. The latest fully accepted Android
+The immediate parent is `2939ff8c54bdc96bb9b9c80dbf74109ea9698d88`.
+This checkpoint uses APK version code11. The latest fully accepted Android
 recovery baseline is `15aa5d200590c773afb73d49235f07c763a1eaeb`, Actions
 [49500119146](https://github.com/Khayom1/orom-game/actions/runs/49500119146).
 Its native gates, actual Mobile/Vulkan renders, ARM64 export, Android x86_64
@@ -33,8 +33,8 @@ functional check, not device FPS, battery, temperature or acoustic proof.
 
 | Reproduced defect | Durable change | Actual evidence |
 | --- | --- | --- |
-| A phone that was correct while idle left the hand during movement and pocketing. | Evaluate the handset and hand targets after the actual body heading, in the same physics pose; reach the accessible pocket before showing the phone; retain contact while lowering it. | 300 moving samples, maximum wrist error0.44mm; native held-pose21, retained Product45, Phone50 and Hand16. Rendered AFTER grip review is tracked in the linked hand document. |
-| A stone sat on the back of an open hand. | A palm-up cupped grip follows the evaluated hand; pickup revalidates actual contact before attaching the same finite stone; placement raycasts a real supporting surface. | Actual pickup contact12.9mm, supported release85.6mm above the surface, physical throw12.17m/s; retained Interaction25. |
+| A phone that was correct while idle left the hand during movement and pocketing. | Evaluate the handset and hand targets after the actual body heading, in the same physics pose; reach the accessible pocket before showing the phone; retain contact while lowering it. | Final moving maximum wrist error0.340mm; native held-pose21, Product45 and Hand24. The final actual skin proves five digit contacts0.3–2.9mm from the case with zero glass/case intrusions. Phone50 was retained before the final calibration; exact-source CI reruns it. |
+| A stone sat on the back of an open hand. | A palm-up cupped grip uses the actual weighted-skin palm normal (+HandY), follows the evaluated hand, revalidates contact before attaching the same finite stone, and raycasts a real supporting surface on placement. | Actual skin palm dot world-up0.9978, physical throw12.17m/s and finite stone ownership. Retained Interaction25 precedes the final palm calibration and remains required in CI. |
 | Stationary SUV and pickup slid down a modest cross-slope. | Tyres counter bounded contact forces at low speed, with contact-point velocity relative to the centre of mass and surface-dependent grip. No body freeze or velocity reset. | Dynamics36 covers18 parked variants and18 dynamics cases; actual-main parking9. Default parked drift fell from0.30257m to0.000089m over10 simulated seconds; real35-degree wet sliding and airborne gravity remain. |
 | Jump had straight legs and an abrupt wing-like arm pose. | Physics-timed anticipation, takeoff, ascent, descent, impact and recovery; two-bone leg solve uses real joint lengths and a forward knee pole. | Native jump15, retained Movement23 and imported-character112; actual input/render5 with inspected standing and running sequences. Rise0.95076m and run travel4.6667m; landing emits one bounded event. |
 
@@ -58,10 +58,14 @@ The broader audit also found and fixed the double advancement of a connected
 guest's climate in the parent checkpoint. Current review reproduced upright
 deep-water locomotion and excessive exposure of skin in local GL views. Water
 is handled under LR-004; lighting needs a matched renderer/camera comparison.
-The actual held-object AFTER capture passes6 action/visibility checks; close
-inspection confirms the movement/pocket synchronization improvement, but finger
-contact around the case and stone centering still need a bounded calibration.
-Those images are an intermediate correction, not perfect grip acceptance.
+The final held-object AFTER capture passes8 action/visibility checks across12
+views; close inspection confirms palm support, contact around the phone case,
+clear First Person/Phone Focus glass and synchronized pocketing. An early
+inspection-camera timing artifact was preserved and corrected with the actual
+C camera action. The final source receipt identifies the later ProductWorld
+input-ownership fix, so the images establish the frozen hand implementation,
+not an exact-final whole-source render. The new CI must render the combined
+source. Skin lighting remains harsh in local OpenGL views.
 LR-002 remains active until its remaining visual and exact-source platform
 checks are accepted. Existing features and regression assertions are retained.
 
@@ -88,20 +92,60 @@ See [the full footprint record](FOOTPRINTS_05.md). Local implementation/render
 acceptance is complete; the new commit's Mobile/Vulkan/Android gates are still
 required before packaging its final APK.
 
-## LR-004: observed, implementation in progress
+## LR-004: implemented and locally played/rendered
 
-A full-scene shore→wade→swim→turn→idle→shore route now captures the actual
-old behavior, using ordinary movement/look input after the initial placement.
-The deep-water head sits0.867m above the surface with an upright body and
-`idle_breathe` animation. The existing mode flag and lateral motion therefore
-do not constitute credible swimming. This checkpoint does not claim to fix it.
+The original full-scene shore→wade→swim→turn→idle→shore sequence reproduced
+upright deep-water motion with the head0.867m above the lake. The corrected
+shared local-depth model uses a buoyancy spring, coherent inclined capsule and
+skin, coordinated strokes, idle treading and an evaluated-head camera. It
+retains genuine shallow wading and dry bridge support. The actual AFTER route
+passes11 rendered checks/24 frames: moving head0.0945m above water, idle0.1861m,
+continuous input-driven turn and return, and one entry/exit without flicker.
 
-Next integration uses local bed and water height, threshold hysteresis,
-surface-relative buoyancy, a pitched body/collision shape, coordinated strokes,
-idle treading and a head-aligned camera. Raised bridge support, water below
-bridges, shallow creeks, carried-object ownership, NPC and LAN behavior must
-all retain their tests. Actual before/after entry, turning, idle and exit views
-are mandatory before accepting LR-004.
+Fresh native35 covers physically collidable water at0m and80m; retained rural
+water28 covers elevated creeks and dry/underwater bridges. NPC27 and actual
+whole-main two-process ProductLAN61 verify the shared water pose and unchanged
+snapshot authority. All original51 ProductLAN assertions remain. A separate
+main-scene phone/stone gate verifies automatic pocketing, owned-object contact
+and input-driven release. The gate also reproduced a genuine older input bug:
+non-focus pocketing cleared every input owner and stopped a held walking input
+at the water boundary. Only an actual focus-ownership change now clears owners;
+ordinary draw/pocket preserves the joystick/keyboard direction. Focus entry and
+exit still cancel stale input.
+
+See [SWIMMING_LR004.md](SWIMMING_LR004.md) and
+[NPC_SWIMMING_LR004.md](NPC_SWIMMING_LR004.md) for measurements and initial
+failures. Local implementation and inspected swimming motion are accepted;
+exact-source Android, final audiovisual evidence and physical-device behavior
+are separate gates. No silent image sequence establishes sound quality.
+
+## LR-005: broader perceptual quality audit remains active
+
+The live inbox was freshly read and LR-005 separately acknowledged. The actual
+native gameplay movie from accepted15aa5d2 was opened with the video review
+tool; it reports a real41.2s audio track, but explicitly returned
+"audio content omitted because you do not support audio input". Consequently
+subjective listening and auditory acceptance remain pending in this environment.
+Actual mixed audio, event/material/spatial checks, clip/mix analysis and precise
+asset provenance remain useful technical checks but cannot establish pleasant
+sound. No paid audio service is used.
+
+A bounded coast material comparison and actual sound-trigger/mix audit are in
+progress. Mobile/Vulkan versus localGL skin exposure was inspected; a blind
+global lighting darkening was rejected because actual Mobile skin exposure is
+substantially different. Matched final performance still requires frozen source,
+identical scene/settings and frame-time distributions, not fixed simulation
+speed or a physical A35 claim.
+
+## LR-006: actual parked-car navigation correction remains active
+
+LR-006 was freshly read and separately acknowledged. Source inspection found
+that a blocked human discarded its route after1.4s and could lose its original
+destination. The current work reproduces the owner's parked-car case in the
+assembled main scene before introducing bounded collision-aware detours, retry
+and safe waiting. It is not included as a finished navigation fix here. Original
+human/crowd/doorway physics and goals remain required; no teleport, collision
+bypass or synthetic route flag is accepted as proof.
 
 ## Completed prior stream-bank work
 
@@ -117,8 +161,8 @@ license and material lineage.
 ## Continuation and acceptance
 
 1. Preserve this working checkpoint and update Draft PR2; read the live inbox.
-2. Complete/inspect held-object AFTER views, then integrate and actually render
-   LR-004 without overwriting the preserved player/hand/foot changes.
+2. Run exact-source combined held-object/swimming/native/LAN/Android gates;
+   preserve the earlier player/hand/foot/camera/ownership corrections.
 3. Address concrete additional visual defects found by matched scene review.
 4. Run the full new-source Actions pipeline and independently verify artifacts,
    logs, signatures, source identity, native Android input/media/two calls and
