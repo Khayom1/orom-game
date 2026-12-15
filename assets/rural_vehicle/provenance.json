@@ -14,8 +14,8 @@
   "assets": [
     {
       "path": "assets/rural_vehicle/rural_pickup.glb",
-      "bytes": 938004,
-      "sha256": "33d2705ee75eec9259cbf9d9693c279f32ad262b973c1fcd41ee08b68526c085"
+      "bytes": 947300,
+      "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f"
     },
     {
       "path": "assets/rural_vehicle/audio/engine.ogg",
@@ -46,8 +46,8 @@
   "sources": [
     {
       "path": "tools/build_rural_pickup.py",
-      "bytes": 18945,
-      "sha256": "6f040a729b40e552ac679f03f4e17efc4725e2837f74f572278be1436f2480d4"
+      "bytes": 19896,
+      "sha256": "2f208d3004e345aad891a643e141ed790c4256c26e866fe1f2ac6d3a33fdf0e9"
     },
     {
       "path": "tools/rural_meshlib.py",
@@ -75,5 +75,10 @@
       "sha256": "83972d86105b7278f19d38ccd34e68b56383f3d2e696642ad68af96b2a84564e"
     }
   ],
-  "limits": "A source hash verifies the authored recipe; this does not assert cross-version bit-identical Blender or Vorbis encoding. Rebuilt binaries must be inspected, tested and re-pinned."
+  "limits": "A source hash verifies the authored recipe; this does not assert cross-version bit-identical Blender or Vorbis encoding. Rebuilt binaries must be inspected, tested and re-pinned.",
+  "steering_rim_successor": {
+    "tool": "tools/steering_quality_rim_patch.py",
+    "proof": "assets/vehicles/instruments/rim_patch.json",
+    "method": "Existing original BIN and positions retained; only rim indices/normals appended. Historical Blender generation metadata above is unchanged; no new Blender re-export was performed."
+  }
 }

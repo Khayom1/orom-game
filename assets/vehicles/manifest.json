@@ -33,8 +33,8 @@
     "WheelRR"
   ],
   "file": "sarband_4x4.glb",
-  "sha256": "b9003570609deee6ba07519b271750e43eb48158aa8fb7d473ef1fb429f1f10b",
-  "bytes": 2194248,
+  "sha256": "f7d525306d492b1c8fb1d92a19ef58d99ef105fb51a5bc1930a5b7ffb6966773",
+  "bytes": 2206064,
   "coordinate_system": "Godot +X right, +Y up, -Z forward; body origin about 0.65 m above level road",
   "wheel_radius_m": 0.44,
   "wheelbase_m": 2.9,
@@ -125,5 +125,6 @@
       -0.9
     ]
   },
-  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json."
+  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json.",
+  "steering_rim_refinement": "Only fixed-frame rim indices/normals appended. Exact positions, pivots, materials and non-rim geometry retained; reversible proof assets/vehicles/instruments/rim_patch.json. No Blender re-export."
 }
