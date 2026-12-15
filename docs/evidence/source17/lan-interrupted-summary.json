@@ -1,0 +1,101 @@
+{
+  "utc": "2026-12-15T14:53:20.691401+00:00",
+  "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "run": "local-service-diagnostic-02",
+  "accepted": false,
+  "completed": false,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "original_runtime_sha256": "94fa114a21fc76a605ca1eda67460ccc178fa936055d94ef3b955f673b1bd23f",
+  "instrumented_runtime_sha256": "55a9ee11ef88f5c1ee40072ca4d912cf0fee344aef140fb756e93eeb8103dce3",
+  "interruption": "Workspace ext4 emergency_ro; errno30 on source restoration. No completed reports. Quarantined original instrumented checkout.",
+  "logs": {
+    "client.log": {
+      "bytes": 30150,
+      "sha256": "622273845fa82f4d3772248c99760d9bc62c4e750f77e5e3b6ac15a793016c5c",
+      "pass_lines": 29,
+      "last_line": "PASS Acknowledged phase message: RURAL_DOOR_OPEN "
+    },
+    "host.log": {
+      "bytes": 47479,
+      "sha256": "df376a01ba054f6f61046e2286f9ee4f327c2549faa129f72ee4803c1043b0ac",
+      "pass_lines": 24,
+      "last_line": "RURAL_STAFF_PROGRESS { \"hour\": 12.0339849166666, \"clock_seconds\": 85.7182146666667, \"rain\": 0.0, \"wind\": 0.26690318230818, \"people\": [{ \"id\": \"bog_rustam\", \"position\": (-228.3848, 34.00082, 827.6745), \"activity\": \"work\", \"goal\": \"bogiston_staff\", \"arrived\": false, \"hunger\": 0.3568, \"fatigue\": 0.37033333333331, \"route_points\": 5 }, { \"id\": \"bog_mavluda\", \"position\": (-226.3587, 34.00093, 827.6098), \"activity\": \"work\", \"goal\": \"bogiston_assistant\", \"arrived\": false, \"hunger\": 0.4368, \"fatigue\": 0.44033333333331, \"route_points\": 4 }, { \"id\": \"cha_somon\", \"position\": (301.2048, 92.00081, 1557.7), \"activity\": \"work\", \"goal\": \"chashmasor_staff\", \"arrived\": false, \"hunger\": 0.3568, \"fatigue\": 0.37108333333331, \"route_points\": 5 }, { \"id\": \"cha_nigina\", \"position\": (303.2897, 92.00094, 1557.611), \"activity\": \"work\", \"goal\": \"chashmasor_assistant\", \"arrived\": false, \"hunger\": 0.4368, \"fatigue\": 0.44108333333331, \"route_points\": 4 }], \"bakery\": { \"id\": \"bogiston\", \"kind\": \"bakery\", \"name\": \"Нонвойхона ва дӯкони Боғистон\", \"open\": false, \"scheduled\": true, \"staff_present\": false, \"staff\": [], \"stock\": 12, \"capacity\": 24, \"hours\": \"06:30–16:30\", \"reason\": \"staff_away\" }, \"workshop\": { \"id\": \"chashmasor\", \"kind\": \"workshop\", \"name\": \"Устохона ва чойхонаи Чашмасор\", \"open\": false, \"scheduled\": true, \"staff_present\": false, \"staff\": [], \"stock\": 12, \"capacity\": 24, \"hours\": \"09:00–17:30\", \"reason\": \"staff_away\" } }"
+    }
+  },
+  "events": [
+    {
+      "peer": "client",
+      "kind": "OROM_SERVICE_DIAG_CLIENT_REQUEST",
+      "event": {
+        "action": "bread",
+        "bag": {
+          "bread": 0,
+          "last_service": -100.0,
+          "meals": 0,
+          "tea_visits": 0
+        },
+        "client_clock": 16.6653903333333,
+        "lan_state": "connected",
+        "site": "bogiston",
+        "wall_msec": 27423
+      }
+    },
+    {
+      "peer": "client",
+      "kind": "OROM_SERVICE_DIAG_CLIENT_RESULT",
+      "event": {
+        "client_clock": 16.9088153333333,
+        "result": {
+          "inventory": {
+            "bread": 0,
+            "last_service": -100.0,
+            "meals": 0,
+            "tea_visits": 0
+          },
+          "ok": false,
+          "reason": "too_far",
+          "text": "Ба пештахта наздиктар биёед."
+        },
+        "wall_msec": 27562
+      }
+    },
+    {
+      "peer": "host",
+      "kind": "OROM_SERVICE_DIAG_HOST_RESULT",
+      "event": {
+        "action": "bread",
+        "actual_remote_distance": 910.333740234375,
+        "host_clock": 11.9666666666667,
+        "previous_bag": {},
+        "result": {
+          "inventory": {
+            "bread": 0,
+            "last_service": -100.0,
+            "meals": 0,
+            "tea_visits": 0
+          },
+          "ok": false,
+          "reason": "too_far",
+          "text": "Ба пештахта наздиктар биёед."
+        },
+        "service": {
+          "capacity": 24,
+          "hours": "06:30–16:30",
+          "id": "bogiston",
+          "kind": "bakery",
+          "name": "Нонвойхона ва дӯкони Боғистон",
+          "open": false,
+          "reason": "staff_away",
+          "scheduled": true,
+          "staff": [],
+          "staff_present": false,
+          "stock": 12
+        },
+        "since_last_service": 111.966666666667,
+        "site": "bogiston",
+        "wall_msec": 28349
+      }
+    }
+  ],
+  "interpretation": "Only distant service rejection reached; no evidence establishing the later bakery cooldown cause. Exact original assertions and deadlines remained unchanged."
+}
