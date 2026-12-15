@@ -90,6 +90,25 @@ func _run() -> void:
 	check("passenger has exit but no driving controls",controls.drive_input()==Vector3.ZERO and controls.action_centers().has(&"exit_vehicle") and not controls.action_centers().has(&"accelerate"))
 	controls.vehicle_mode=false;controls.reset_input()
 	check("on-foot HUD restored without Store map or run buttons",controls.action_centers().has(&"jump") and controls.action_centers().has(&"phone") and not controls.action_centers().has(&"store") and not controls.action_centers().has(&"map") and not controls.action_centers().has(&"sprint"))
+	var jump_at:Vector2=controls.action_centers()[&"jump"]
+	touch(20,origin,true);drag(20,origin+Vector2(0,-80))
+	touch(21,Vector2(850,350),true);touch(22,jump_at,true)
+	check("ordinary shore jump owns its independent action finger",controls.action_fingers.get(22)==&"jump" and actions.back()==&"jump")
+	actions.clear();controls.set_swimming_mode(true)
+	check("deep-water HUD exposes camera but no unusable jump or phone",not controls.action_centers().has(&"jump") and not controls.action_centers().has(&"phone") and controls.action_centers().has(&"camera"))
+	check("water transition retires only hidden action owners",not controls.action_fingers.has(22) and controls.movement_finger==20 and controls.look_finger==21 and controls.movement().length()>.9)
+	for code:Key in [KEY_SPACE,KEY_P]:
+		var event:=InputEventKey.new();event.physical_keycode=code;event.pressed=true
+		Input.parse_input_event(event);Input.flush_buffered_events()
+		event=InputEventKey.new();event.physical_keycode=code;event.pressed=false
+		Input.parse_input_event(event);Input.flush_buffered_events()
+	touch(22,jump_at,false)
+	check("hidden swim actions reject key presses and stale touch release",actions.is_empty())
+	controls.set_swimming_mode(false)
+	check("shore restores actions without reviving the old action owner",controls.action_centers().has(&"jump") and controls.action_centers().has(&"phone") and not controls.action_fingers.has(22) and controls.movement_finger==20 and controls.look_finger==21)
+	touch(23,jump_at,true);touch(23,jump_at,false)
+	check("a fresh shore touch activates jump once",actions==[&"jump"])
+	controls.reset_input()
 	var passed:=true
 	for result in checks: passed=passed and result.passed
 	DirAccess.make_dir_recursive_absolute("res://build")

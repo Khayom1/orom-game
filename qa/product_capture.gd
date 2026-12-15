@@ -14,6 +14,11 @@ var checks: Array[Dictionary] = []
 var samples: Array[Dictionary] = []
 var passed := true
 var herd_only := false
+var quality_only := false
+var quality_active := false
+var quality_phase := ""
+var motion_samples: Array[Dictionary] = []
+var contact_events: Array[Dictionary] = []
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -22,6 +27,8 @@ func frames(count: int) -> void:
 	for i in count:
 		await process_frame
 		frames_written+=1
+		if quality_active:
+			motion_samples.append(motion_observation())
 		if frames_written%FPS==0:
 			samples.append({"seconds":float(frames_written)/FPS,"vehicle_position":game.products.vehicle.global_position,"speed_mps":game.products.vehicle.movement_speed(),"seat":game.products.seat,"phone":phone.is_open,"focus":phone.focus_mode,"media":phone.store.media.size()})
 
@@ -52,6 +59,36 @@ func key(code: Key, pressed: bool) -> void:
 	var event:=InputEventKey.new()
 	event.physical_keycode=code;event.pressed=pressed
 	Input.parse_input_event(event);Input.flush_buffered_events()
+
+func look_by(angle: float) -> void:
+	# Use the same desktop look input as a real second-hand camera action;
+	# only the disclosed initial cut assigns the player's heading directly.
+	var button:=InputEventMouseButton.new()
+	button.button_index=MOUSE_BUTTON_RIGHT;button.pressed=true
+	Input.parse_input_event(button);Input.flush_buffered_events()
+	var motion:=InputEventMouseMotion.new()
+	var multiplier: float=.0028*game.player.sensitivity*1280.0/root.size.x
+	motion.relative=Vector2(-angle/maxf(multiplier,.0001),0)
+	Input.parse_input_event(motion);Input.flush_buffered_events()
+	button=InputEventMouseButton.new()
+	button.button_index=MOUSE_BUTTON_RIGHT;button.pressed=false
+	Input.parse_input_event(button);Input.flush_buffered_events()
+
+func motion_observation() -> Dictionary:
+	var player: CharacterBody3D=game.player
+	return {"seconds":float(frames_written)/FPS,"phase":quality_phase,"position":player.global_position,"velocity":player.velocity,"grounded":player.is_on_floor(),"in_water":player.in_water,"swimming":player.swimming,"water_y":player.water_level if is_finite(player.water_level) else null,"water_depth":player.swim_motion.depth,"swim_weight":player.swim_motion.weight,"swim_glide":player.swim_motion.glide,"jump_count":player.jump_count,"jump_phase":player.avatar.jump_phase,"first_person":player.first_person,"camera_y":player.camera.global_position.y,"yaw":player.yaw}
+
+func motion_wait(condition: Callable, limit_seconds: float) -> bool:
+	# Every intermediate frame stays rendered and audible in the movie.
+	# A failure stops the segment; no forced pose/state/position repairs.
+	for i in roundi(limit_seconds*FPS):
+		await frames(1)
+		if bool(condition.call()): return true
+	return false
+
+func motion_contact(at: Vector3, surface: StringName, intensity: float) -> void:
+	if quality_active:
+		contact_events.append({"seconds":float(frames_written)/FPS,"phase":quality_phase,"position":at,"surface":str(surface),"intensity":intensity})
 
 func hud(action: StringName, hold_seconds:=0.10) -> void:
 	var point: Vector2=game.controls.action_centers()[action]
@@ -129,9 +166,12 @@ func _run() -> void:
 	game.player.first_person=false
 	overlay()
 	herd_only=OS.get_cmdline_user_args().has("--herd-only")
+	quality_only=OS.get_cmdline_user_args().has("--quality-only")
 	if herd_only:
 		caption.text="OROM 0.5 · мушоҳидаи муҳаррик · саҳнаи санҷишӣ"
 		await observe_herd();await finish();return
+	if quality_only:
+		await movement_quality();await finish();return
 	stage("Соҳил — қадам ва садои муҳит",true)
 	await seconds(0.55)
 	var initial: Vector3=game.player.global_position
@@ -242,6 +282,7 @@ func _run() -> void:
 	game.player.first_person=false
 	await seconds(1.40)
 	await image_capture("exit")
+	if not await movement_quality():await finish();return
 	stage("Гузариши санҷишӣ ба деҳаи Сарбанд",true)
 	game.player.global_position=Vector3(5,game._walk_height(5,122)+.05,122)
 	game.player.reset_motion();game.player.yaw=PI;game.player.pitch=-.04
@@ -300,6 +341,84 @@ func _run() -> void:
 	await observe_herd()
 	await finish()
 
+func movement_quality() -> bool:
+	stage("Гузариши санҷишӣ ба лаби об — ҳаракати воқеӣ",true)
+	game.controls.reset_input()
+	key(KEY_W,false);key(KEY_SPACE,false);key(KEY_SHIFT,false)
+	# One declared starting placement. All following jump/water travel uses
+	# shipped controls, CharacterBody collision and buoyancy; no body rewrites.
+	game.player.global_position=Vector3(0,game._shore_height(0,3)+.025,3)
+	game.player.reset_motion();game.player.yaw=0;game.player.pitch=-.12
+	game.player.first_person=false;game.player.camera.make_current()
+	game.player.stepped.connect(motion_contact)
+	quality_active=true;quality_phase="shore"
+	var supported:=await motion_wait(func():return game.player.is_on_floor(),1.5)
+	if not check("quality cut starts on real dry supported shore",supported and not game.player.in_water and game.products.seat==-1,motion_observation()):return false
+	var swim_entries_before: int=game.player.swim_motion.entries
+	var swim_exits_before: int=game.player.swim_motion.exits
+	await seconds(.30)
+	stage("Паридан — такяи пой, парвоз ва фуруд")
+	quality_phase="jump"
+	var jump_start: Vector3=game.player.global_position
+	var jump_before: int=game.player.jump_count
+	await hud(&"jump",.08)
+	await seconds(.20)
+	check("movie shows a genuinely airborne jump frame",not game.player.is_on_floor() and game.player.position.y>jump_start.y+.55,motion_observation())
+	await image_capture("jump-airborne")
+	await seconds(.85)
+	var peak: float=jump_start.y
+	for row:Dictionary in motion_samples:
+		if str(row.phase)=="jump":peak=maxf(peak,row.position.y)
+	if not check("real HUD jump leaves ground and lands once",game.player.jump_count==jump_before+1 and peak-jump_start.y>.55 and game.player.is_on_floor(),{"rise_m":peak-jump_start.y,"jump_count":game.player.jump_count-jump_before,"final":motion_observation()}):return false
+	await image_capture("jump-landed")
+	stage("Об — аз қадамзанӣ то шиноварӣ")
+	quality_phase="wading";key(KEY_W,true)
+	var reached:=await motion_wait(func():return game.player.in_water and game.player.global_position.y<-.35,6.0)
+	if not check("continuous real forward input reaches supported wading",reached and not game.player.swimming and game.player.is_on_floor(),motion_observation()):return false
+	await image_capture("wading")
+	quality_phase="entry"
+	reached=await motion_wait(func():return game.player.swimming,7.0)
+	if not check("real depth automatically starts buoyant swimming",reached,motion_observation()):return false
+	stage("Шиноварӣ — ҳаракати дасту пой ва лаппиши об")
+	quality_phase="stroke"
+	reached=await motion_wait(func():return game.player.global_position.z< -10.5,7.0)
+	if not check("movie swimmer reaches deep water without floor walking",reached and game.player.swimming and not game.player.is_on_floor() and game.player.swim_motion.glide>.8,motion_observation()):return false
+	check("deep-water movie HUD omits unavailable jump and phone",not game.controls.action_centers().has(&"jump") and not game.controls.action_centers().has(&"phone") and game.controls.action_centers().has(&"camera"))
+	await image_capture("swimming")
+	stage("Гардиш ва истироҳат дар об")
+	quality_phase="turn"
+	var turn_start: Vector3=game.player.global_position
+	look_by(PI*.5)
+	await seconds(.75)
+	check("real look input turns the moving swimmer",game.player.swimming and game.player.global_position.x<turn_start.x-.5,{"start":turn_start,"end":game.player.global_position})
+	key(KEY_W,false);quality_phase="treading"
+	reached=await motion_wait(func():return Vector2(game.player.velocity.x,game.player.velocity.z).length()<.03 and game.player.swim_motion.glide<.10,2.0)
+	if not check("input release treads water without floor contact",reached and game.player.swimming and not game.player.is_on_floor(),motion_observation()):return false
+	await seconds(.45);await image_capture("treading")
+	stage("Намуди шахси аввал — сатҳи воқеии об")
+	quality_phase="first-person-water"
+	await hud(&"camera");await seconds(.45)
+	if not check("actual camera HUD selects a clear first-person water eye",game.player.first_person and game.player.camera.is_current() and game.player.camera.global_position.y>game.player.water_level+.02,motion_observation()):return false
+	await image_capture("water-first-person")
+	look_by(PI*.5);key(KEY_W,true)
+	await seconds(.80)
+	await hud(&"camera");await seconds(.25)
+	stage("Бозгашт — оби тунук ва қадами соҳил")
+	quality_phase="return"
+	reached=await motion_wait(func():return not game.player.swimming and game.player.in_water,10.0)
+	if not check("actual return input restores wading automatically",reached and not game.player.first_person,motion_observation()):return false
+	await image_capture("water-return")
+	reached=await motion_wait(func():return not game.player.in_water and game.player.is_on_floor(),6.0)
+	key(KEY_W,false)
+	if not check("continuous water route returns to dry supported shore",reached and game.player.swim_motion.entries==swim_entries_before+1 and game.player.swim_motion.exits==swim_exits_before+1,motion_observation()):return false
+	quality_phase="landed";await seconds(.55)
+	check("physical shore return restores usable jump and phone HUD",game.controls.action_centers().has(&"jump") and game.controls.action_centers().has(&"phone"))
+	await image_capture("shore-return")
+	check("actual movement emits dry contacts and water-stroke contacts",contact_events.any(func(row):return row.surface!="water") and contact_events.filter(func(row):return row.surface=="water").size()>=2,{"events":contact_events.size(),"water_events":contact_events.filter(func(row):return row.surface=="water").size(),"scope":"Real player events feed the shipped mixer. Audible quality is judged from the captured engine mix separately."})
+	quality_active=false
+	game.player.stepped.disconnect(motion_contact)
+	return passed
+
 func observe_herd() -> void:
 	stage("Гузариши санҷишӣ ба чарогоҳи боло",true)
 	game.controls.reset_input();game.player.set_physics_process(false)
@@ -327,16 +446,19 @@ func observe_herd() -> void:
 	camera.queue_free();game.player.camera.make_current()
 
 func finish() -> void:
+	key(KEY_W,false);key(KEY_SPACE,false);key(KEY_SHIFT,false)
 	game.controls.reset_input()
-	var report:={"passed":passed,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scope":"Staged actual Godot gameplay with captured engine mix; Linux software renderer, no physical Android or real-time FPS claim","encoded_fps":FPS,"frames":frames_written,"seconds":float(frames_written)/FPS,"lighting":"repeatable morning; simulation and input active, weather wall-clock paused for MovieMaker","audio":"Godot MovieMaker master mix; not externally spliced sounds","checks":checks,"stages":stages,"samples":samples}
+	var report:={"passed":passed,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scope":"Staged actual Godot gameplay with captured engine mix; Linux software renderer, no physical Android or real-time FPS claim","encoded_fps":FPS,"frames":frames_written,"seconds":float(frames_written)/FPS,"lighting":"repeatable morning; simulation and input active, weather wall-clock paused for MovieMaker","audio":"Godot MovieMaker master mix; not externally spliced sounds","checks":checks,"stages":stages,"samples":samples,"motion_samples":motion_samples,"contact_events":contact_events}
 	if FileAccess.file_exists("res://assets/build_info.json"):
 		report["build_info"]=JSON.parse_string(FileAccess.get_file_as_string("res://assets/build_info.json"))
 	DirAccess.make_dir_recursive_absolute("res://build")
 	if herd_only:
 		report.scope="Actual assembled herd observation after disclosed player/camera cut; no animal pose/state override; still rendering, no audio/video claim"
 		report.erase("audio");report.erase("encoded_fps")
-	FileAccess.open("res://build/gameplay-herd.json" if herd_only else "res://build/gameplay.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	if quality_only:
+		report.scope="Focused native jump/wade/swim/turn/tread/first-person/return route after one labelled placement; all intermediate frames rendered with actual engine mix. This is not the complete product movie or performance measurement."
+	FileAccess.open("res://build/gameplay-herd.json" if herd_only else ("res://build/gameplay-quality.json" if quality_only else "res://build/gameplay.json"),FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	game.queue_free()
 	await process_frame
-	if passed: print("OROM_PRODUCT_HERD_CAPTURE_OK" if herd_only else "OROM_PRODUCT_CAPTURE_OK: real touch, photograph, gallery, map, panels, force drive, exit, herd and native audio")
+	if passed: print("OROM_PRODUCT_HERD_CAPTURE_OK" if herd_only else ("OROM_PRODUCT_QUALITY_CAPTURE_OK" if quality_only else "OROM_PRODUCT_CAPTURE_OK: real touch, photograph, gallery, map, panels, force drive, exit, jump, water route, herd and native audio"))
 	quit(0 if passed else 1)

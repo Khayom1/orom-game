@@ -263,6 +263,7 @@ func _update_input() -> void:
 	game.controls.phone_focus=focus
 	game.controls.vehicle_mode=seat>=0
 	game.controls.driver_controls=seat==0
+	game.controls.set_swimming_mode(game.player.swimming and seat<0)
 	game.controls.queue_redraw()
 
 func _board_requested(actor: Node3D, index: int, source: RigidBody3D=null) -> void:

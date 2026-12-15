@@ -7,6 +7,7 @@ const HOLD_SECONDS := 0.48
 var vehicle_mode := false
 var driver_controls := false
 var phone_focus := false
+var swimming_mode := false
 var reverse_selected := false
 var deferred_presses: Dictionary = {}
 var _mouse_action: StringName = &""
@@ -52,11 +53,25 @@ func stick_rest() -> Vector2:
 	var factor := control_scale()
 	return Vector2(140.0 * factor, s.y - 132.0 * factor)
 
+func set_swimming_mode(active: bool) -> void:
+	if swimming_mode == active: return
+	swimming_mode = active
+	if active:
+		# These actions become unavailable in deep water. Retire only their
+		# owners; the original swim/look fingers must continue without a lift.
+		for owner: int in action_fingers.keys():
+			if action_fingers[owner] in [&"jump", &"phone"]:
+				_release_finger(owner, true)
+		if _mouse_action in [&"jump", &"phone"]: _mouse_action = &""
+		feedback.erase(&"jump")
+		feedback.erase(&"phone")
+	queue_redraw()
+
 func action_centers() -> Dictionary:
 	var s := viewport_size()
 	var f := control_scale()
-	var common := {&"phone": Vector2(s.x-196.0*f,56.0*f),
-		&"camera": Vector2(s.x-124.0*f,56.0*f), &"settings": Vector2(s.x-52.0*f,56.0*f)}
+	var common := {&"camera": Vector2(s.x-124.0*f,56.0*f), &"settings": Vector2(s.x-52.0*f,56.0*f)}
+	if not swimming_mode: common[&"phone"] = Vector2(s.x-196.0*f,56.0*f)
 	if phone_focus: return common
 	if vehicle_mode:
 		common[&"exit_vehicle"] = Vector2(s.x-98.0*f,s.y-225.0*f)
@@ -67,7 +82,7 @@ func action_centers() -> Dictionary:
 			common[&"horn"] = Vector2(s.x-300.0*f,s.y-100.0*f)
 			common[&"lights"] = Vector2(s.x-300.0*f,s.y-225.0*f)
 		return common
-	common[&"jump"] = Vector2(s.x-98.0*f,s.y-100.0*f)
+	if not swimming_mode: common[&"jump"] = Vector2(s.x-98.0*f,s.y-100.0*f)
 	common[&"context"] = Vector2(s.x-98.0*f,s.y-222.0*f)
 	common[&"secondary"] = Vector2(s.x-190.0*f,s.y-190.0*f)
 	return common
@@ -205,6 +220,7 @@ func drive_input() -> Vector3:
 	return Vector3(throttle,steering,brake)
 
 func _activate(action: StringName) -> void:
+	if swimming_mode and action in [&"jump", &"phone"]: return
 	feedback[action] = 0.2
 	if action == &"reverse": reverse_selected = not reverse_selected
 	if action in [&"accelerate",&"brake"]: return

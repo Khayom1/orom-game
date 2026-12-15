@@ -1,3 +1,34 @@
+## 2026-12-15 — swimming controls and complete motion evidence
+
+Parentfe3d99955bd091c4084191210f747eb1421e2999, APK code13. The inspected
+native motion movie exposed a jump button that remained visible underwater
+although jumping was unavailable. The HUD now follows actual swimming state:
+jump/phone disappear in deep water, their stale owners retire, and movement/
+look fingers survive. Returning physically to shore restores usable actions.
+All previous20 controls/14 swim-object checks remain; extended gates26/18
+pass, including a fresh actual airborne jump after continuous shore return.
+
+The full product movie retains its previous24 assertions and adds14 actual
+jump/wade/swim/turn/tread/first-person/shore and contextual HUD assertions.
+The previous private-snapshot focused capture passed12 checks and produced
+20.05s of real frames and engine mix; it predates the HUD correction and is
+not represented as final-source APK evidence. Pale distant angular terrain
+in that real capture is being investigated; no frame is edited or composited.
+
+Portable source-bound baseline/current profiling and independently verifiable
+delivery inspection/assembly are now repository tools. Focused delivery32 and
+profile6 tests pass (full Python159 before the root HUD-only edit). Delivery
+requires all final workflow gates, actual referenced media and source hashes,
+unchanged source/artifact/run binding and the existing development certificate.
+Its LR-006 contract intentionally fails closed until the pending NPC gate is
+published. It cannot turn old15aa evidence into a new release or claim listening.
+
+LR-006 and the newly diagnosed terrain defect remain isolated active work.
+The authoritative inbox was freshly read again at this milestone; it still
+contains LR-001 through LR-006. That branch is not merged or edited. Main stays
+unchanged and PR2 remains Draft. Exact-source Android and final paired profiles
+are pending; no physical A35 or subjective audio acceptance is claimed.
+
 ## 2026-12-15 — contextual audio and coastal material checkpoint
 
 Parent89b6485d1ed5b9313c1d4e9964335bd3ea23105b, APK code12. The shared

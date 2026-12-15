@@ -8,8 +8,8 @@ engineering evidence ledger, not a replacement for the owner's request text.
 
 ## Source and platform boundary
 
-The immediate parent is `89b6485d1ed5b9313c1d4e9964335bd3ea23105b`.
-This checkpoint uses APK version code12. The latest fully accepted Android
+The immediate parent is `fe3d99955bd091c4084191210f747eb1421e2999`.
+This checkpoint uses APK version code13. The latest fully accepted Android
 recovery baseline is `15aa5d200590c773afb73d49235f07c763a1eaeb`, Actions
 [49500119146](https://github.com/Khayom1/orom-game/actions/runs/49500119146).
 Its native gates, actual Mobile/Vulkan renders, ARM64 export, Android x86_64
@@ -93,6 +93,16 @@ acceptance is complete; the new commit's Mobile/Vulkan/Android gates are still
 required before packaging its final APK.
 
 ## LR-004: implemented and locally played/rendered
+
+A preserved actual Mobile movie exposed the unusable jump icon in deep water.
+The controls now omit both jump and phone in the actual swimming state, reject
+their keyboard shortcuts, and retire only their action owners. Movement/look
+ownership survives water entry. Native controls26 and full-main swim/objects18
+passed, including continuous physical return and a new touch launching exactly
+one shore jump. The full movie now retains its previous24 checks and adds14
+motion/HUD checks; the unchanged earlier focused12-check capture remains
+explicitly pre-correction evidence. Final-source CI/render/Android acceptance
+is still required. See GAMEPLAY_CAPTURE_05.md.
 
 The original full-scene shore→wade→swim→turn→idle→shore sequence reproduced
 upright deep-water motion with the head0.867m above the lake. The corrected

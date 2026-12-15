@@ -1,0 +1,877 @@
+#!/usr/bin/env python3
+"""Validate one accepted OROM source/run, then optionally assemble a new delivery.
+
+Inputs are read only. --check-only writes no bundle or reports. The optional
+source archive stays separate from the generated evidence ZIP, which contains
+no copied repository code/documentation. Historical 0.4 proof is segregated.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import types
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ARTIFACTS = ("orom-android-arm64", "orom-build-evidence", "orom-android-evidence", "orom-native-product-evidence")
+BASELINE_COMMIT = "200f89d7a3a46e84c674d93ce3d2e8aedd45a401"
+APKSIG_SHA256 = "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
+RUNTIME_ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|FATAL EXCEPTION|Fatal signal|ANR in com\.orom\.stillwaters|\bERROR:|ObjectDB instances leaked|resources still in use|\b[EF]\s+godot\s*:", re.I)
+EVIDENCE_SUFFIXES = {".json", ".log", ".txt", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".wav", ".ogg", ".avi", ".mp4", ".xml"}
+# This is a release floor, not an option to reuse a pre-fix APK. In addition,
+# every positive native/render gate declared by the selected workflow is read
+# from its own raw log. Counts may grow without making this contract stale.
+REQUIRED_GATES = (
+    ("qa/movement_test.gd", "movement.log", "movement.json", "OROM_MOVEMENT_OK"),
+    ("qa/interaction_test.gd", "interaction.log", "interaction.json", "OROM_INTERACTION_OK"),
+    ("qa/phone_test.gd", "phone.log", "phone.json", "OROM_PHONE_OK"),
+    ("qa/product_test.gd", "product.log", "product.json", "OROM_PRODUCT_OK"),
+    ("qa/held_pose_test.gd", "held-pose.log", "held-pose.json", "OROM_HELD_POSE_OK"),
+    ("qa/phone_hand_test.gd", "phone-hand.log", "phone-hand.json", "OROM_PHONE_HAND_OK"),
+    ("qa/swimming_test.gd", "swimming-native.log", "swimming-native.json", "OROM_SWIMMING_OK"),
+    ("qa/swim_objects_test.gd", "swim-objects.log", "swim-objects.json", "OROM_SWIM_OBJECTS_OK"),
+    ("qa/npc_swimming_test.gd", "npc-swimming.log", "npc-swimming.json", "OROM_NPC_SWIMMING_OK"),
+    ("qa/swimming_capture.gd", "swimming-render.log", "swim-verified-render.json", "OROM_SWIMMING_RENDER_OK"),
+    ("qa/grip_capture.gd", "grip-render.log", "grip-after-render.json", "OROM_GRIP_CAPTURE_OK"),
+    ("qa/phone_audio_test.gd", "phone-audio.log", "phone-audio.json", "OROM_PHONE_AUDIO_OK"),
+    ("qa/audio_context_test.gd", "audio-context.log", "audio-context.json", "OROM_AUDIO_CONTEXT_OK"),
+    ("qa/coast_surface_capture.gd", "coast-surface-render.log", "coast-surface-render.json", "OROM_COAST_SURFACE_RENDER_OK"),
+    ("qa/npc_obstacles_test.gd", "npc-obstacles.log", "npc-obstacles.json", "OROM_NPC_OBSTACLES_OK"),
+)
+JAVA_VERIFY = r'''import com.android.apksig.ApkVerifier;
+import java.io.File;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+public class DeliveryVerifyApk {
+ public static void main(String[] args) throws Exception {
+  ApkVerifier.Result r = new ApkVerifier.Builder(new File(args[0])).build().verify();
+  System.out.print("{\"verified\":"+r.isVerified()+",\"v1\":"+r.isVerifiedUsingV1Scheme()+",\"v2\":"+r.isVerifiedUsingV2Scheme()+",\"v3\":"+r.isVerifiedUsingV3Scheme()+",\"signers\":[");
+  for(int i=0;i<r.getSignerCertificates().size();i++) {
+   if(i>0)System.out.print(",");
+   var c=r.getSignerCertificates().get(i);
+   System.out.print("{\"sha256\":\""+HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(c.getEncoded()))+"\",\"public_key_algorithm\":\""+c.getPublicKey().getAlgorithm()+"\"}");
+  }
+  System.out.println("],\"error_count\":"+r.getErrors().size()+",\"warning_count\":"+r.getWarnings().size()+"}");
+  for(var e:r.getErrors())System.err.println(e);
+  if(!r.isVerified())System.exit(1);
+ }
+}'''
+
+
+class Refusal(RuntimeError):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise Refusal(message)
+
+
+def digest(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def read_json(path: Path):
+    require(path.is_file() and not path.is_symlink(), f"Missing/unsafe JSON: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def one(root: Path, filename: str) -> Path:
+    found = sorted(path for path in root.rglob(filename) if path.is_file())
+    require(len(found) == 1, f"Expected one {filename} under {root}, found {found}")
+    require(not found[0].is_symlink(), f"Symlink input: {found[0]}")
+    return found[0]
+
+
+def run(command: list[str], timeout=120) -> bytes:
+    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
+    require(result.returncode == 0, f"Command failed ({result.returncode}): {command[0]}\n{result.stderr.decode(errors='replace')[-4000:]}")
+    return result.stdout
+
+
+def git(repo: Path, *args: str) -> bytes:
+    return run(["git", "-C", str(repo), *args])
+
+
+def source_module(repo: Path, commit: str, path: str):
+    data = git(repo, "show", f"{commit}:{path}")
+    module = types.ModuleType("orom_delivery_" + Path(path).stem)
+    module.__file__ = f"git:{commit}:{path}"
+    exec(compile(data, module.__file__, "exec"), module.__dict__)
+    return module
+
+
+def source_tree(repo: Path, commit: str) -> dict[str, str]:
+    result = {}
+    for entry in git(repo, "ls-tree", "-rz", "--full-tree", commit).split(b"\0"):
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            mode, kind, blob = metadata.decode().split()
+            require(kind == "blob" and mode != "120000", "Source archive contains a link/submodule")
+            result[name.decode()] = blob
+    return result
+
+
+def verify_source_hashes(repo, commit, recorded, label, *, allow_prepared_assets=False):
+    """Compare recorded SHA-256s to exact Git blob bytes, not dirty worktree."""
+    require(isinstance(recorded, dict) and recorded, f"Missing source hashes: {label}")
+    tree = source_tree(repo, commit)
+    checked, prepared = {}, {}
+    for name, value in recorded.items():
+        relative = str(archive_name(name.removeprefix("res://")))
+        sha = value.get("sha256") if isinstance(value, dict) else value
+        require(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha), f"Invalid source hash: {label}/{relative}")
+        if relative not in tree:
+            require(allow_prepared_assets and relative.startswith("assets/"), f"Uncommitted source in report: {label}/{relative}")
+            prepared[relative] = sha
+            continue
+        data = git(repo, "cat-file", "blob", tree[relative])
+        require(hashlib.sha256(data).hexdigest() == sha, f"Stale source hash: {label}/{relative}")
+        if isinstance(value, dict) and "git_blob" in value:
+            require(value["git_blob"] == tree[relative], f"Wrong source Git blob: {label}/{relative}")
+        checked[relative] = sha
+    return {"verified_git_files": checked, "prepared_asset_hashes_recorded_by_CI": prepared,
+            "prepared_asset_scope": "Untracked prepared assets are recorded by this exact artifact/run; they are not described as Git blobs."}
+
+
+def archive_name(name: str) -> PurePosixPath:
+    clean = name[:-1] if name.endswith("/") else name
+    require(clean and "\\" not in clean and "\x00" not in clean and not clean.startswith("/")
+            and all(part not in ("", ".", "..") for part in clean.split("/"))
+            and not re.match(r"^[A-Za-z]:", clean), f"Unsafe ZIP path: {name!r}")
+    return PurePosixPath(clean)
+
+
+def secret_path(name: str) -> bool:
+    path = PurePosixPath(name.lower())
+    return any(part in (".git", ".ci-test-signing", ".ssh", ".env") for part in path.parts) or path.suffix in (".keystore", ".jks", ".p12", ".pfx", ".key")
+
+
+def evidence_file_allowed(name: str) -> bool:
+    """Only generated proof/media; Git-backed code/docs and archives stay out."""
+    path = PurePosixPath(name)
+    if secret_path(name):
+        return False
+    if path.name in ("SOURCE_COMMIT", "SHA256SUMS"):
+        return True
+    if path.name.upper().startswith(("LICENSE", "THIRD_PARTY_NOTICES", "README")):
+        return False
+    return path.suffix.lower() in EVIDENCE_SUFFIXES
+
+
+def inspect_archive(archive: Path, extracted: Path | None = None) -> dict:
+    require(archive.is_file() and not archive.is_symlink(), f"Missing artifact ZIP: {archive}")
+    members = {}
+    with ZipFile(archive) as bundle:
+        require(bundle.testzip() is None, f"ZIP CRC failure: {archive}")
+        names = set()
+        for item in bundle.infolist():
+            relative = archive_name(item.filename)
+            require(str(relative) not in names, f"Duplicate ZIP member: {item.filename}")
+            names.add(str(relative))
+            require(not stat.S_ISLNK(item.external_attr >> 16), f"Symlink ZIP member: {item.filename}")
+            require(not secret_path(item.filename), f"Private signing material: {item.filename}")
+            if item.is_dir():
+                continue
+            with bundle.open(item) as stream:
+                sha = hashlib.file_digest(stream, "sha256").hexdigest()
+            members[str(relative)] = {"bytes": item.file_size, "sha256": sha}
+            if extracted is not None:
+                actual = extracted.joinpath(*relative.parts)
+                require(actual.resolve().is_relative_to(extracted.resolve()) and actual.is_file() and not actual.is_symlink(), f"Missing/unsafe extracted member: {actual}")
+                require(actual.stat().st_size == item.file_size and digest(actual) == sha, f"Extracted artifact differs from ZIP: {actual}")
+        if extracted is not None:
+            actual_names = {str(p.relative_to(extracted)) for p in extracted.rglob("*") if p.is_file()}
+            require(actual_names == set(members), f"Unexpected extracted files: {sorted(actual_names ^ set(members))[:8]}")
+    return {"file": archive.name, "bytes": archive.stat().st_size, "sha256": digest(archive), "members": members}
+
+
+def artifact_identity(receipt: dict, name: str, commit: str, run_id: int, index: dict | None):
+    require(receipt.get("name") == name and receipt.get("crc_verified") is True, f"Unverified/wrong receipt: {name}")
+    if "source_commit" in receipt:
+        require(receipt["source_commit"] == commit, f"Stale artifact source: {name}")
+    workflow = receipt.get("workflow_run")
+    if not isinstance(workflow, dict):
+        require(isinstance(index, dict), f"Receipt {name} lacks run identity; provide --artifact-index")
+        rows = [r for r in index.get("artifacts", []) if r.get("id") == receipt.get("id") and r.get("name") == name]
+        require(len(rows) == 1, f"Artifact index cannot bind receipt: {name}")
+        workflow = rows[0].get("workflow_run", index.get("workflow_run"))
+        require(rows[0].get("digest") == receipt.get("digest"), f"Artifact-index digest differs: {name}")
+    require(isinstance(workflow, dict) and workflow.get("id") == run_id and workflow.get("head_sha") == commit, f"Artifact belongs to another run/source: {name}")
+
+
+def verify_signature(apk, jar, jar_sha, expected_cert, ci_signature):
+    require(digest(jar) == jar_sha, "apksig JAR hash differs from explicit verifier pin")
+    with tempfile.TemporaryDirectory(prefix="orom-apksig-") as directory:
+        java = Path(directory) / "DeliveryVerifyApk.java"
+        java.write_text(JAVA_VERIFY, encoding="utf-8")
+        proof = json.loads(run(["java", "--class-path", str(jar), str(java), str(apk)], 180))
+    require(proof.get("verified") is True and proof.get("error_count") == 0 and (proof.get("v2") is True or proof.get("v3") is True), "Independent cryptographic signature validation failed")
+    certificates = [r.get("sha256") for r in proof.get("signers", [])]
+    require(certificates == [expected_cert], f"Unexpected APK signer: {certificates}")
+    actual_ci = re.findall(r"certificate SHA-256 digest:\s*([0-9a-f]{64})", ci_signature.read_text())
+    require(actual_ci == certificates, "Independent signer differs from CI apksigner output")
+    proof.update({"verifier": "Independent local com.android.apksig 8.6.1", "verifier_jar_sha256": jar_sha, "apk_sha256": digest(apk), "expected_previous_development_certificate": expected_cert})
+    return proof
+
+
+def check_report(report, label):
+    require(isinstance(report, dict), f"Report is not an object: {label}")
+    if "passed" in report:
+        require(report["passed"] is True, f"Failed report: {label}")
+    if "failures" in report:
+        require(report["failures"] == [], f"Nonempty failures: {label}")
+    for flag in ("completed", "source_stable"):
+        if flag in report:
+            require(report[flag] is True, f"Incomplete/unstable report: {label}")
+    checks = report.get("checks")
+    if isinstance(checks, list):
+        require(checks and all(isinstance(c, dict) and c.get("passed") is True for c in checks), f"Failed/empty checks: {label}")
+        return len(checks)
+    if isinstance(checks, dict):
+        require(checks and all(value is True for value in checks.values()), f"Failed/empty check mapping: {label}")
+        return len(checks)
+    if isinstance(checks, int) and not isinstance(checks, bool):
+        require(checks > 0 and report.get("failures") == [], f"Unverified numeric check count: {label}")
+        return checks
+    raise Refusal(f"No verifiable checks: {label}")
+
+
+def workflow_gates(text):
+    """Read the existing shell gate forms; never execute workflow commands."""
+    gates = {}
+    wrapped = re.compile(r"^\s*run_(?:fixed_)?gate\s+res://([\w./-]+)\s+(OROM_[A-Z0-9_]+_OK)\s+build/([\w./-]+\.log)(?:\s+\d+)?\s*$")
+    asserted = re.compile(r"^\s*grep\s+-F\s+(['\"]?)(OROM_[A-Z0-9_]+_OK)\1\s+build/([\w./-]+\.log)\s*$")
+    for line in text.splitlines():
+        row = wrapped.fullmatch(line)
+        if row:
+            script, marker, log = row.groups()
+        else:
+            row = asserted.fullmatch(line)
+            if not row:
+                continue
+            _, marker, log = row.groups(); script = None
+        key = (log, marker)
+        gates[key] = {"log": log, "marker": marker, "script": script or gates.get(key, {}).get("script")}
+    require(gates, "Exact-source workflow declares no recognized required gates")
+    return list(gates.values())
+
+
+def require_gate_marker(path, marker):
+    lines = [re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line).strip()
+             for line in path.read_text(errors="replace").splitlines()]
+    success = re.compile(r"^" + re.escape(marker) + r"(?:$|[\s:{])")
+    require(any(success.search(line) for line in lines), f"Missing actual gate result {marker}: {path}")
+    require(not any(re.match(r"^(?:FAIL\b|OROM_[A-Z0-9_]+_FAILED\b)", line) for line in lines), f"Failed assertion retained in gate log: {path}")
+    return {"file": path.name, "marker": marker, "sha256": digest(path), "bytes": path.stat().st_size}
+
+
+def media_references(value):
+    """Only explicitly saved native media; user:// paths have separate checks."""
+    if isinstance(value, dict):
+        path = value.get("path")
+        if isinstance(path, str) and path.startswith("res://build/"):
+            name = str(archive_name(path.removeprefix("res://")))
+            if PurePosixPath(name).suffix.lower() in {".png", ".jpg", ".jpeg", ".wav", ".avi", ".mp4"}:
+                yield value
+        for child in value.values():
+            yield from media_references(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from media_references(child)
+
+
+def inspect_report_media(root, report, label):
+    found = {}
+    for row in media_references(report):
+        name = PurePosixPath(row["path"]).name
+        path = one(root, name)
+        require(row.get("saved", True) is True, f"Unsaved capture in {label}: {name}")
+        actual = {"sha256": digest(path), "bytes": path.stat().st_size}
+        if "sha256" in row:
+            require(row["sha256"] == actual["sha256"], f"Captured media hash mismatch: {label}/{name}")
+        if "bytes" in row:
+            require(row["bytes"] == actual["bytes"], f"Captured media length mismatch: {label}/{name}")
+        if path.suffix == ".wav":
+            import wave
+            import numpy as np
+            with wave.open(str(path), "rb") as wav:
+                require(wav.getsampwidth() == 2 and wav.getnchannels() in (1, 2), f"Unexpected mixer PCM format: {name}")
+                frames, channels, rate = wav.getnframes(), wav.getnchannels(), wav.getframerate()
+                pcm = np.frombuffer(wav.readframes(frames), dtype="<i2").astype(np.float64) / 32768.0
+            require(pcm.size == frames * channels and frames > 0, f"Missing mixer PCM: {name}")
+            rms = float(np.sqrt(np.mean(pcm * pcm))); peak = float(np.max(np.abs(pcm)))
+            # Capture stores float PCM then quantizes to16 bits in one fixture.
+            # A one-LSB tolerance permits that documented conversion, not a
+            # fabricated silent substitute for a non-silent capture.
+            for metric, computed in (("rms", rms), ("peak", peak)):
+                if metric in row:
+                    require(abs(float(row[metric]) - computed) <= 1.1 / 32767.0, f"Reported {metric} differs from actual WAV: {name}")
+            if "samples" in row:
+                require(row["samples"] == pcm.size, f"Mixer sample count differs: {name}")
+            if "frames" in row:
+                require(row["frames"] == frames, f"Mixer frame count differs: {name}")
+            actual.update({"frames": frames, "channels": channels, "sample_rate": rate, "decoded_rms": rms, "decoded_peak": peak})
+        elif path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
+            from PIL import Image
+            with Image.open(path) as image:
+                image.verify()
+                actual["dimensions"] = list(image.size)
+        found[name] = actual
+    return found
+
+
+def inspect_required_gates(repo, commit, native, product):
+    workflow = git(repo, "show", f"{commit}:.github/workflows/android.yml").decode()
+    tree = source_tree(repo, commit)
+    declared = workflow_gates(workflow)
+    declared_pairs = {(r["log"], r["marker"]) for r in declared}
+    for script, log, report, marker in REQUIRED_GATES:
+        require(script in tree and "res://" + script in workflow, f"Final source lacks required QA invocation: {script}")
+        require((log, marker) in declared_pairs, f"Final workflow omits required gate: {marker}")
+    logs = []
+    for row in declared:
+        matches = [p for root in (native, product) for p in root.rglob(PurePosixPath(row["log"]).name) if p.is_file()]
+        require(len(matches) == 1, f"Missing/ambiguous declared gate log: {row['log']}")
+        logs.append(require_gate_marker(matches[0], row["marker"]))
+    reports = {}
+    for _, _, name, _ in REQUIRED_GATES:
+        path = one(native, name); report = read_json(path)
+        result = {"checks": check_report(report, name), "sha256": digest(path)}
+        if "source_before" in report:
+            require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
+            result["source_proof"] = verify_source_hashes(repo, commit, report["source_before"], name, allow_prepared_assets=True)
+        elif "source_files" in report:
+            result["source_proof"] = verify_source_hashes(repo, commit, report["source_files"], name)
+        elif "phone_source_sha256" in report:
+            result["source_proof"] = verify_source_hashes(repo, commit, {"game/phone.gd": report["phone_source_sha256"]}, name)
+        if name == "grip-after-render.json":
+            require(report.get("phase") == "after" and report.get("completed") is True, "Before/incomplete grip evidence cannot prove final correction")
+            expected = {"phone-opening", "phone-held", "phone-moving-right", "phone-moving-back", "phone-first-person", "phone-focus", "phone-pocketing", "stone-reaching", "stone-held", "stone-moving", "stone-first-person", "stone-placing"}
+            require(expected <= {row.get("id") for row in report.get("views", [])}, "Missing phone/stone transition or first-person grip view")
+        if name == "swim-verified-render.json":
+            expected = {"shore", "wading", "entry", "stroke", "turn", "treading", "return", "land"}
+            require(expected <= {row.get("view") for row in report.get("observations", [])}, "Missing continuous swimming route capture phase")
+        result["media"] = inspect_report_media(native, report, name)
+        if name == "coast-surface-render.json":
+            from PIL import Image
+            for scenario in ("rim-before", "rim-after", "coast-before", "coast-after", "night-before", "night-after"):
+                picture = one(native, "coast-surface-" + scenario + ".png")
+                with Image.open(picture) as image:
+                    image.verify()
+                result["media"][picture.name] = {"sha256": digest(picture), "bytes": picture.stat().st_size}
+        reports[name] = result
+    return {"scope": "Exact-source technical gates and media integrity. This does not assert artistic approval or subjective listening.", "workflow_sha256": hashlib.sha256(workflow.encode()).hexdigest(), "declared_gate_logs": logs, "required_reports": reports}
+
+
+def inspect_visual_receipt(ci, commit, run_id):
+    path = ci / "visual-inspection.json"
+    if not path.exists():
+        return {"status": "pending", "scope": "Technical verification does not invent visual approval. A reviewer must open actual final images separately."}
+    report = read_json(path)
+    require(report.get("source_commit") == commit and report.get("run_id") == run_id, "Stale visual inspection receipt")
+    reviews = report.get("reviews", [])
+    require(isinstance(reviews, list) and reviews, "Empty visual inspection receipt")
+    for row in reviews:
+        require(isinstance(row, dict) and row.get("source_sha") == commit, "Wrong-source visual review")
+        name = str(archive_name(row.get("artifact_relative_path", "")))
+        relative = PurePosixPath(name)
+        require(relative.parts[0] in ARTIFACTS and relative.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}, "Visual review does not identify a final artifact image")
+        image_path = ci.joinpath(*relative.parts)
+        require(image_path.is_file() and not image_path.is_symlink() and digest(image_path) == row.get("file_sha256"), f"Reviewed image differs: {name}")
+        require(all(isinstance(row.get(key), str) and row[key].strip() for key in ("reviewer", "observed_notes", "accepted_scope", "limitations")), f"Visual review lacks its observed scope/limits: {name}")
+    return {"status": "recorded", "sha256": digest(path), "reviews": reviews,
+            "scope": "Attributed inspection of these exact images only; no automatic artistic or subjective audio claim."}
+
+
+def inspect_movie_motion(report, product):
+    observations = report.get("motion_samples", [])
+    phases = {row.get("phase") for row in observations}
+    require({"jump", "wading", "stroke", "treading", "first-person-water", "return", "landed"} <= phases, "Full product movie lacks the new continuous movement route")
+    require(any(row.get("phase") == "jump" and row.get("grounded") is False for row in observations), "Movie has no actual airborne jump observation")
+    require(any(row.get("phase") == "stroke" and row.get("swimming") is True and row.get("grounded") is False for row in observations), "Movie has no unsupported swimmer observation")
+    require(any(row.get("phase") == "first-person-water" and row.get("first_person") is True and row.get("water_y") is not None and row.get("camera_y", -math.inf) > row["water_y"] for row in observations), "Movie has no clear first-person water camera")
+    contacts = report.get("contact_events", [])
+    require(sum(row.get("surface") == "water" for row in contacts) >= 2 and any(row.get("surface") not in (None, "water") for row in contacts), "Movie lacks actual dry/water sound-trigger observations")
+    images = {}
+    for name in ("jump-airborne", "jump-landed", "wading", "swimming", "treading", "water-first-person", "water-return", "shore-return"):
+        path = one(product, "gameplay-" + name + ".png")
+        from PIL import Image
+        with Image.open(path) as image:
+            image.verify()
+        images[path.name] = {"sha256": digest(path), "bytes": path.stat().st_size}
+    return {"phases": sorted(phases), "observations": len(observations), "contact_events": len(contacts), "stills": images,
+            "scope": "Real route and captured engine mix; phase assertions and numerical PCM do not replace subjective visual/audio inspection."}
+
+
+def scan_logs(root: Path, workflow=False):
+    paths = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file() and (p.suffix == ".log" or p.name == "logcat.txt" or p.name.startswith("voice-logcat")))
+    results = []
+    for path in paths:
+        lines = path.read_text(errors="replace").splitlines()
+        # Raw logcat includes all Android processes, including Google services
+        # failing their external requests during the intentional offline test.
+        # Attribute parsed records to the observed game PIDs; keep other
+        # process errors verbatim and separately classified, never erase them.
+        logcat = re.compile(r"^\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+\s+(\d+)\s+\d+\s+([VDIWEF])\s+([^:]+):\s*(.*)$")
+        parsed = [logcat.match(line) for line in lines]
+        game_pids = {row[1] for row in parsed if row and row[3].strip().lower() in {"godot", "orom"}}
+        for row in parsed:
+            if row and row[3].strip() == "ActivityManager":
+                started = re.search(r"Start proc (\d+):com\.orom\.stillwaters(?:[/ :]|$)", row[4])
+                if started: game_pids.add(started[1])
+        critical = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|FATAL EXCEPTION|Fatal signal|ObjectDB instances leaked|resources still in use|ANR in com\.orom\.stillwaters", re.I)
+        external_messages = []
+        for number, line in enumerate(lines, 1):
+            if RUNTIME_ERRORS.search(line):
+                clean = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line)
+                clean = re.sub(r"^\d{4}-\d{2}-\d{2}T[0-9:.]+Z\s+", "", clean).strip()
+                if workflow and re.match(r"^(?:if\s+)?grep\s+-Ei\s+(['\"])[^\n]+\1\s+", clean):
+                    # Only a literal command at the start of a printed shell
+                    # line. An engine error mentioning grep/re.search is still
+                    # an error, including errors later in the same raw log.
+                    continue
+                row = parsed[number - 1]
+                if (game_pids and row and row[1] not in game_pids
+                        and row[3].strip().lower() not in {"godot", "orom"}
+                        and row[2] != "F" and not critical.search(line)):
+                    external_messages.append({"line": number, "process_id": int(row[1]), "severity": row[2], "tag": row[3].strip(), "message": row[4], "classification": "Different Android process; raw message retained and not classified as a game error"})
+                    continue
+                raise Refusal(f"Runtime error in {path}:{number}: {line[:350]}")
+        results.append({"file": str(path.name if root.is_file() else path.relative_to(root)), "sha256": digest(path), "bytes": path.stat().st_size, "observed_game_process_ids": sorted(map(int,game_pids)), "classified_external_process_messages": external_messages})
+    require(results, f"No raw runtime logs under {root}")
+    return results
+
+
+def ffprobe(path):
+    return json.loads(run(["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-show_format", "-of", "json", str(path)]))
+
+
+def inspect_movie(path, media):
+    require(media.get("passed") is True and media.get("output", {}).get("sha256") == digest(path) and media["output"].get("bytes") == path.stat().st_size, "Native movie hash/length mismatch")
+    probe = ffprobe(path)
+    video = [s for s in probe["streams"] if s["codec_type"] == "video"]
+    audio = [s for s in probe["streams"] if s["codec_type"] == "audio"]
+    require(len(video) == 1 and len(audio) == 1, "Native movie must contain real video and audio")
+    v, a = video[0], audio[0]
+    require(v["codec_name"] == "h264" and a["codec_name"] == "aac", "Unexpected native movie codecs")
+    require(int(v["nb_read_frames"]) == int(media["video"]["frames"]) and v["width"] == media["video"]["width"] and v["height"] == media["video"]["height"], "Native movie frame/dimension mismatch")
+    require(abs(float(probe["format"]["duration"]) - float(media["video"]["duration_seconds"])) < .15, "Native movie duration mismatch")
+    import numpy as np
+    pcm = np.frombuffer(run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-f", "f32le", "-acodec", "pcm_f32le", "-"], 180), dtype="<f4")
+    require(pcm.size and bool(np.isfinite(pcm).all()), "Invalid native movie audio")
+    rms, peak = float(np.sqrt(np.mean(pcm ** 2))), float(np.max(np.abs(pcm)))
+    require(rms > .001 and peak < 1, "Native movie audio is silent or clipped")
+    return {"sha256": digest(path), "bytes": path.stat().st_size, "video_frames": int(v["nb_read_frames"]), "duration_seconds": float(probe["format"]["duration"]), "dimensions": [v["width"], v["height"]], "audio_codec": a["codec_name"], "decoded_audio_rms": rms, "decoded_audio_peak": peak, "scope": "Native-engine mix; no physical speaker or LAN acoustic certification"}
+
+
+def inspect_phone_media(native):
+    from PIL import Image
+    import numpy as np
+    report = read_json(one(native, "phone-render.json")); check_report(report, "phone-render.json")
+    videos = [r for r in report.get("media", []) if r.get("type") == "video"]
+    photos = [r for r in report.get("media", []) if r.get("type") == "photo"]
+    require(len(videos) == 1 and len(photos) >= 2, "Phone render lacks real photo/video records")
+    pictures = []
+    for filename in ("phone-camera-rear.jpg", "phone-camera-selfie.jpg"):
+        path = one(native, filename)
+        with Image.open(path) as image:
+            image.load()
+            require(any(image.size == (p["width"], p["height"]) for p in photos), f"Phone image dimensions mismatch: {filename}")
+            require(float(np.asarray(image.convert("RGB")).std()) > 1, f"Blank phone image: {filename}")
+            pictures.append({"file": filename, "dimensions": list(image.size), "bytes": path.stat().st_size, "sha256": digest(path)})
+    path = one(native, "phone-camera-video.avi"); probe = ffprobe(path)
+    video = [s for s in probe["streams"] if s["codec_type"] == "video"]
+    row = videos[0]
+    require(len(video) == 1 and all(s["codec_type"] != "audio" for s in probe["streams"]) and row.get("audio") is False, "Phone AVI must be honestly labelled silent")
+    require(video[0]["codec_name"] == "mjpeg" and int(video[0]["nb_read_frames"]) == row["frames"], "Phone AVI frame/codec mismatch")
+    require(abs(float(probe["format"]["duration"]) - float(row["duration"])) < .20, "Phone AVI duration mismatch")
+    return {"photos": pictures, "video": {"file": path.name, "sha256": digest(path), "bytes": path.stat().st_size, "frames": int(video[0]["nb_read_frames"]), "duration_seconds": float(probe["format"]["duration"]), "dimensions": [video[0]["width"], video[0]["height"]], "audio": False}, "scope": "Actual in-phone captures, separate from native gameplay MP4"}
+
+
+def profile_valid(report, commit, label):
+    require(report.get("source_commit") == commit and report.get("physical_A35") is False, f"Wrong source/platform profile: {label}")
+    rows = report.get("samples", [])
+    require(rows, f"Empty profile: {label}")
+    names = [r.get("scenario") for r in rows]
+    require(all(isinstance(n, str) and n for n in names) and len(names) == len(set(names)), f"Invalid profile scenarios: {label}")
+    for row in rows:
+        require(int(row.get("sample_frames", 0)) > 0, f"Empty profile sample: {label}")
+        for key in ("frame_p50_ms", "frame_p95_ms", "mean_fps"):
+            v = row.get(key)
+            require(isinstance(v, (int, float)) and math.isfinite(v) and v > 0, f"Invalid {key}: {label}")
+
+
+def inspect_local_profiles(args):
+    files = []
+    result = {"comparison_available": False, "limitations": "Short shared-host software samples; renderer/cache preparation differ where documented. No A35 FPS, thermal/battery or controlled memory saving is inferred."}
+    if args.local_profile_dir is not None:
+        root = args.local_profile_dir
+        path = root / f"profile-{args.commit[:7]}.json"
+        after = read_json(path); profile_valid(after, args.commit, str(path))
+        proof_path = root / f"profile-source-{args.commit[:7]}.json"; proof = read_json(proof_path)
+        require(proof.get("source_commit") == args.commit and proof.get("verified_against_git_tree") is True and proof.get("unchanged_after_capture") is True and proof.get("files"), "Local profile lacks exact-source before/after proof")
+        tree = source_tree(args.repo, args.commit)
+        required = {name for name in tree if name.startswith(("game/", "assets/", "shaders/")) or name in ("project.godot", "export_presets.cfg", "qa/profile_route.gd", "tools/local_render.py")}
+        require(required <= set(proof["files"]), "Profile source proof omits tracked runtime/configuration files")
+        verify_source_hashes(args.repo, args.commit, proof["files"], "local profile")
+        files += [(path, "local-current/" + path.name), (proof_path, "local-current/" + proof_path.name)]
+        log = root / f"profile-{args.commit[:7]}.log"; scan_logs(log)
+        files.append((log, "local-current/" + log.name))
+        for row in after["samples"]:
+            image = root / ("profile-" + row["scenario"] + ".png")
+            require(image.is_file(), f"Missing local profile image: {image}")
+            files.append((image, "local-current/" + image.name))
+        result["current"] = after; result["current_source_proof"] = proof
+    if args.baseline_dir is not None:
+        root = args.baseline_dir; path = root / "profile04-engine46.json"
+        before = read_json(path); profile_valid(before, BASELINE_COMMIT, str(path))
+        proof = read_json(root / "profile04-engine46-source-proof.json")
+        require(proof.get("source_commit") == BASELINE_COMMIT and proof.get("has_run") is True and proof.get("source_unchanged_after_capture") is True and proof.get("engine_unchanged") is True, "0.4 baseline lacks preserved source/engine proof")
+        require(digest(path) == proof.get("profile_sha256") and digest(root / "profile04-engine46-coast.png") == proof.get("capture_sha256"), "0.4 baseline file hashes differ")
+        require(proof.get("all_assets_unchanged_after_capture") is True and proof.get("tracked_source_sha256_before") == proof.get("tracked_source_sha256_after") and proof.get("all_assets_sha256_before") == proof.get("all_assets_sha256_after"), "0.4 source/assets changed during profiling")
+        require(proof.get("engine_sha256_before") == proof.get("engine_sha256_after") and re.fullmatch(r"[0-9a-f]{64}", str(proof.get("engine_sha256_after", ""))), "0.4 engine identity differs")
+        require(proof.get("hdr_before") == proof.get("hdr_after") and proof.get("hdr_import_before") == proof.get("hdr_import_after") and proof.get("hdr_before", {}).get("bytes", 0) > 0, "0.4 HDR source/import is missing or changed")
+        require(set(proof.get("tracked_files", {})) == set(source_tree(args.repo, BASELINE_COMMIT)), "0.4 tracked-source proof is incomplete")
+        verify_source_hashes(args.repo, BASELINE_COMMIT, proof["tracked_files"], "historical 0.4 profile")
+        log = root / "profile04-engine46-run.log"
+        require(digest(log) == proof.get("raw_log_sha256"), "0.4 raw profile log hash differs")
+        scan_logs(log)
+        for path in sorted(root.glob("profile04-engine46*")):
+            if path.is_file() and evidence_file_allowed(path.name):
+                files.append((path, "historical-0.4/" + path.name))
+        result["baseline_0_4_same_engine_evaluation"] = before
+        if "current" in result:
+            current = result["current"]
+            engine = before.get("engine") == current.get("engine")
+            renderer = before.get("renderer") == current.get("renderer")
+            binary = proof.get("engine_sha256_after") == result["current_source_proof"].get("engine_sha256_before_and_after")
+            result.update({"comparison_available": engine and renderer and binary, "same_engine_version": engine, "same_engine_binary": binary, "same_renderer": renderer})
+    return result, files
+
+
+def inspect_voice(voice):
+    count = check_report(voice, "android-voice-report.json")
+    require(voice.get("runtime_log_captured") is True and voice.get("runtime_errors") == [] and not voice.get("error") and voice.get("offline_restored") is True and voice.get("synthetic_voice_injected") is False, "Android voice log/isolation failed")
+    require(voice.get("capture_status") == "verified_virtual_native_input" and voice.get("native_capture_verified") is True and voice.get("native_calls_verified") == 2 and voice.get("native_capture_restart_verified") is True and voice.get("permission_dialog_tapped") is True, "Two actual permitted native capture cycles must be proven")
+    require(voice.get("physical_microphone_tested") is False and voice.get("acoustic_quality_tested") is False, "Unexpected physical acoustic claim in emulator report")
+    peer = voice.get("callee", {}); calls = peer.get("calls", [])
+    require(peer.get("invalid_packets") == 0 and peer.get("synthetic_audio_sent") is False and len(calls) == 2 and peer.get("received_bytes") == peer.get("received_packets", 0) * 440, "Invalid/synthetic callee PCM proof")
+    for number, call in enumerate(calls, 1):
+        require(call.get("index") == number and call.get("active") is True and call.get("ended") is True and call.get("received_packets", 0) >= 10 and call.get("received_bytes") == call["received_packets"] * 440, f"Missing fresh native PCM on call {number}")
+        require(isinstance(call.get("packets_at_start"), int) and isinstance(call.get("packets_at_end"), int)
+                and call["packets_at_end"] - call["packets_at_start"] == call["received_packets"], f"Call {number} packet delta is inconsistent")
+    require(calls[1]["packets_at_start"] >= calls[0]["packets_at_end"], "Second call reused earlier packet totals")
+    require(sum(call["received_packets"] for call in calls) == peer["received_packets"]
+            and sum(call["received_bytes"] for call in calls) == peer["received_bytes"], "Per-call PCM totals disagree with receiver")
+    observations = []
+    for second in (False, True):
+        observed = [r for r in voice.get("timeline", []) if ("second" in str(r.get("event", ""))) == second and r.get("microphone_active") is True and r.get("microphone_player_playing") is True and r.get("microphone_capture_available") is True and r.get("microphone_permission_granted") is True and r.get("microphone_capture_pushed_frames", 0) > 0 and r.get("lan_call_state") == "active" and r.get("audio_driver") not in (None, "", "Dummy")]
+        require(observed, f"No positive native capture buffer on call {2 if second else 1}")
+        observations.append(max(observed, key=lambda r: r["microphone_capture_pushed_frames"]))
+    return {"checks": count, "native_calls": 2, "received_packets": peer["received_packets"], "received_bytes": peer["received_bytes"], "capture_observations": observations, "physical_microphone_tested": False, "acoustic_quality_tested": False, "synthetic_pcm_injected": False}
+
+
+def inspect(args):
+    require(re.fullmatch(r"[0-9a-f]{40}", args.commit), "--commit must be the full lowercase Git SHA")
+    require(args.run > 0 and re.fullmatch(r"[0-9a-f]{64}", args.expected_certificate_sha256), "Invalid run or expected signer")
+    require(git(args.repo, "rev-parse", args.commit + "^{commit}").decode().strip() == args.commit, "Commit absent from explicit repository")
+    proof_path = args.acceptance or args.ci / "verified-run.json"; accepted = read_json(proof_path)
+    require(accepted.get("source_commit") == args.commit and accepted.get("id") == args.run and accepted.get("status") == "completed" and accepted.get("conclusion") == "success" and accepted.get("raw_runtime_logs_accepted") is True, "Missing completed exact-source/run acceptance")
+    index = read_json(args.artifact_index) if args.artifact_index else None
+    receipts, archives = {}, {}
+    for name in ARTIFACTS:
+        receipt = read_json(args.ci / (name + "-receipt.json")); artifact_identity(receipt, name, args.commit, args.run, index)
+        proof = inspect_archive(args.ci / (name + ".zip"), args.ci / name)
+        require(receipt.get("downloaded_zip_sha256") == proof["sha256"] and receipt.get("downloaded_zip_bytes") == proof["bytes"] and receipt.get("digest") == "sha256:" + proof["sha256"], f"Artifact download identity mismatch: {name}")
+        if "size_in_bytes" in receipt:
+            require(receipt["size_in_bytes"] == proof["bytes"], f"Provider artifact length mismatch: {name}")
+        require(receipt.get("files") == len(proof["members"]), f"Artifact member count mismatch: {name}")
+        receipts[name], archives[name] = receipt, proof
+    arm, native, android, product = (args.ci / n for n in ARTIFACTS)
+    required_gates = inspect_required_gates(args.repo, args.commit, native, product)
+    for root in (arm, product):
+        require(one(root, "SOURCE_COMMIT").read_text().strip() == args.commit, f"Embedded source mismatch: {root}")
+        require(read_json(one(root, "build_info.json")).get("source_commit") == args.commit, f"Build-info source mismatch: {root}")
+    checker = source_module(args.repo, args.commit, "tools/check_apk.py")
+    apk = one(arm, "orom-debug.apk"); apk_proof = checker.inspect_apk(apk, require_notices=True, source_commit=args.commit)
+    require(len(apk_proof["packaged_license_notices"]) == len(checker.NOTICE_REQUIREMENTS), "Packaged notices differ from exact-source requirements")
+    require(read_json(one(arm, "apk.json")).get("sha256") == apk_proof["sha256"], "CI APK report hash mismatch")
+    sums = one(arm, "SHA256SUMS").read_text().split()
+    require(len(sums) == 2 and sums[0] == apk_proof["sha256"] and Path(sums[1]).name == apk.name, "APK SHA256SUMS mismatch")
+    permission_checker = source_module(args.repo, args.commit, "tools/check_android_permissions.py")
+    permissions = permission_checker.inspect_permissions(one(arm, "permissions.txt").read_text(), lan=True, microphone=True)
+    require(permissions.get("permissions") == read_json(one(arm, "permission-check.json")).get("permissions"), "CI manifest permission evidence disagrees")
+    package = re.search(r"package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", one(arm, "badging.txt").read_text())
+    require(package is not None and package[1] == "com.orom.stillwaters" and package[3] == apk_proof["packaged_build_info"]["version"], "APK package/version provenance mismatch")
+    signature = verify_signature(apk, args.apksig_jar, args.apksig_sha256, args.expected_certificate_sha256, one(arm, "signature.txt"))
+    native_reports = []
+    for path in sorted(native.rglob("*.json")):
+        report = read_json(path)
+        if isinstance(report, dict) and "checks" in report:
+            native_reports.append({"report": str(path.relative_to(native)), "checks": check_report(report, str(path))})
+    require(native_reports, "No native gate reports")
+    input_report = read_json(one(android, "android-input-report.json")); phone_report = read_json(one(android, "android-phone-report.json"))
+    input_checks = check_report(input_report, "android-input-report.json"); phone_checks = check_report(phone_report, "android-phone-report.json")
+    voice = inspect_voice(read_json(one(android, "android-voice-report.json")))
+    emulator = read_json(one(android, "emulator-apk.json"))
+    require(emulator.get("abi") == "x86_64" and emulator.get("packaged_build_info", {}).get("source_commit") == args.commit and emulator.get("android_test_argument_required") is True, "Wrong-source/non-QA Android emulator export")
+    photo = phone_report.get("photograph", {}); path = one(android, "phone-captured-world.jpg")
+    require(digest(path) == photo.get("sha256") and path.stat().st_size == photo.get("bytes"), "Actual Android photo hash mismatch")
+    from PIL import Image
+    with Image.open(path) as image:
+        image.load(); require(image.size == (photo.get("width"), photo.get("height")), "Android photo dimensions mismatch")
+    logs = {name: scan_logs(args.ci / name) for name in ARTIFACTS[1:]}
+    logs["accepted_workflow"] = scan_logs(args.ci / "workflow-job.log", workflow=True)
+    movie_report = read_json(one(product, "gameplay.json")); check_report(movie_report, "gameplay.json")
+    media = read_json(one(product, "gameplay-media.json"))
+    require(movie_report.get("build_info", {}).get("source_commit") == args.commit and media.get("source_commit") == args.commit, "Native movie belongs to another source")
+    movie = one(product, Path(media["output"]["file"]).name); movie_proof = inspect_movie(movie, media)
+    require(0 <= movie_proof["video_frames"] - movie_report.get("frames", -999) <= 1, "Movie frame count differs from actual scene report")
+    movie_proof["motion_route"] = inspect_movie_motion(movie_report, product)
+    profile = read_json(one(product, "profile.json")); profile_valid(profile, args.commit, "CI native profile")
+    local_profiles, profile_files = inspect_local_profiles(args)
+    return {"source_commit": args.commit, "source_tree": git(args.repo, "rev-parse", args.commit + "^{tree}").decode().strip(), "run_id": args.run, "run_url": f"https://github.com/Khayom1/orom-game/actions/runs/{args.run}", "accepted_run": accepted,
+            "package": {"name": package[1], "version_code": int(package[2]), "version": package[3]}, "apk": apk_proof, "signature": signature, "permissions_from_verified_CI_aapt2_dump": permissions,
+            "packaged_notice_count": len(apk_proof["packaged_license_notices"]), "receipts": receipts, "artifact_archive_proof": archives, "native_gate_reports": native_reports, "required_gate_proof": required_gates,
+            "android": {"platform": "Android x86_64 emulator; delivered ABI separately verified ARM64", "input_checks": input_checks, "phone_checks": phone_checks, "voice": voice, "actual_photo": photo, "physical_Galaxy_A35_tested": False},
+            "raw_log_checks": logs, "native_movie": movie_proof, "phone_media": inspect_phone_media(native), "ci_profile": profile, "local_profile_comparison": local_profiles, "visual_inspection": inspect_visual_receipt(args.ci, args.commit, args.run),
+            "_apk_path": apk, "_movie_path": movie, "_profile_files": profile_files, "_acceptance_path": proof_path}
+
+
+def public_proof(proof):
+    return {key: value for key, value in proof.items() if not key.startswith("_")}
+
+
+def zip_tree(root, target):
+    with ZipFile(target, "w", ZIP_DEFLATED, compresslevel=6) as bundle:
+        for path in sorted(root.rglob("*")):
+            if path.is_file():
+                bundle.write(path, str(path.relative_to(root)))
+    with ZipFile(target) as bundle:
+        require(bundle.testzip() is None, f"Output ZIP CRC failure: {target}")
+
+
+def make_source_zip(repo, commit, path):
+    prefix = "orom-game-" + commit[:12] + "/"
+    git(repo, "archive", "--format=zip", "--prefix=" + prefix, "--output=" + str(path), commit)
+    proof = inspect_archive(path)
+    with ZipFile(path) as bundle:
+        require(bundle.comment.decode() == commit, "Source ZIP lacks exact Git commit comment")
+    proof.update({"source_commit": commit, "source_tree": git(repo, "rev-parse", commit + "^{tree}").decode().strip(), "scope": "Exact committed source; ignored CI-prepared assets are rebuilt by pinned workflow. Separate source ZIP must not be uploaded to Library."})
+    return proof
+
+
+def source_links(repo, commit, tree):
+    links = {}
+    for entry in git(repo, "ls-tree", "-rz", "--full-tree", commit).split(b"\0"):
+        if not entry:
+            continue
+        metadata, raw_name = entry.split(b"\t", 1); name = raw_name.decode()
+        if name in ("README.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "LICENSE.md") or name.startswith("docs/") and name.endswith(".md"):
+            links[name] = {"git_blob": metadata.decode().split()[2], "url": f"https://github.com/Khayom1/orom-game/blob/{commit}/{name}"}
+    return {"source_commit": commit, "source_tree": tree, "source_archive_url": f"https://github.com/Khayom1/orom-game/archive/{commit}.zip", "files": links, "storage_scope": "Repository files are linked, not embedded; the separate local source archive is excluded from Library evidence."}
+
+
+def guide_tajik(proof, apk_name, source_name, movie_name):
+    package, apk, android = proof["package"], proof["apk"], proof["android"]
+    scenarios = ", ".join(row["scenario"] for row in proof["ci_profile"]["samples"])
+    commit = proof["source_commit"]
+    return f'''# OROM {package["version"]} — насб ва шарҳи далелҳо
+
+## Манбаи ҳамин баста
+
+- Commit: `{commit}`; Git tree: `{proof["source_tree"]}`.
+- [GitHub Actions-и қабулшуда]({proof["run_url"]}).
+- APK: `{apk_name}`; ABI: **ARM64-v8a**; package: `{package["name"]}`; versionCode: **{package["version_code"]}**.
+- SHA-256-и APK: `{apk["sha256"]}`.
+- SHA-256-и шаҳодатномаи имзо: `{proof["signature"]["signers"][0]["sha256"]}`.
+- Аз худи APK **{proof["packaged_notice_count"]}** ҳуҷҷати зарурии иҷозатнома аз рӯйи талаботи ҳамин commit хонда ва санҷида шуд.
+
+Ин APK-и development-и имзошуда аст. Калиди production эҷод ё ба баста гузошта нашудааст. Калиди хусусӣ ва keystore дохил нестанд.
+
+## Насб ва навсозӣ
+
+1. Файли APK-ро ба телефони Android-и ARM64 гузаронед ва hash-ро бо `SHA256SUMS.txt` муқоиса кунед.
+2. Файлро аз My Files ё download-и худ кушоед. Агар Android иҷозати насб аз ҳамин манбаъро пурсад, онро барои барномаи кушояндаи APK диҳед ва баъд аз насб боз хомӯш кунед.
+3. Барои навсозӣ имзо бояд мувофиқ ва versionCode барои Android қобили қабул бошад. Хатои имзоро бо пок кардани маълумоти бозӣ ҳал накунед: аввал имзои насби пешинаро муқоиса кунед. Ҳазфи барнома метавонад сабти ҷаҳон ва Gallery-ро пок кунад.
+4. Бозии якнафара интернет, ҳисоби беруна ё пардохт талаб намекунад. Balanced ҳадафи 30 FPS дорад; устувории он дар Galaxy A35-и ҷисмонӣ ҳанӯз чен нашудааст.
+
+Manifest танҳо INTERNET барои socket-и LAN ва RECORD_AUDIO барои занги интихобкардаи бозигарро талаб мекунад. Дар оғози офлайн микрофон фаъол намешавад; иҷозат ҳангоми оғози воқеии занг пурсида мешавад.
+
+## Идоракунӣ ва смартфон
+
+Ҷойстик ҳангоми ламс дар чоряки чапи поён пайдо мешавад. Кашиши кам қадами ором ва кашиши пурра давидан медиҳад; ангушти дигар камераро идора мекунад. Амалҳои гирифтан, нишастан, дар, мошин ва суҳбат аз вазъият пайдо мешаванд. Пахши кӯтоҳи дари мошин ба курсӣ менишонад; нигоҳ доштан танҳо дарро мекушояд ё мебандад.
+
+Телефонро аз иконкаи худ бароред. Камера байни намуди якум, сеюм ва Phone Focus мегузарад; расидани даст ба телефон бояд анҷом ёбад. Дар Phone Focus ба экрани 3D ламс кунед. Home/Back бармегардонад; Gallery аксҳои воқеии гирифташударо нигоҳ медорад. Харита дар телефон аст. Companion миқдори нони худи бозигар ва амали захираи ҷаҳонро нишон медиҳад.
+
+## LAN ва занг
+
+Дӯстон ба як Wi-Fi ё Hotspot-и маҳаллӣ пайваст мешаванд. Дар танзимоти телефони дохили бозӣ як нафар Host мекунад; дигарон IP-и маҳаллии нишон додашударо ворид намуда Join мекунанд. Занг ва паём танҳо ба тамоси дохилии ҳамон сессия меравад. Мубодилаи ҷойгиршавӣ ихтиёрӣ аст. Пас аз қатъи пайвастшавӣ ҷаҳони шахсӣ барқарор мешавад; далели рафтори дақиқ ва маҳдудиятҳо дар ҳуҷҷатҳои ҳамин commit ҳастанд.
+
+## Кадом далел чӣ маъно дорад
+
+| Далел | Маҳдудияти даъво |
+|---|---|
+| APK-и ARM64 | ABI, hash, имзои cryptographic ва манбаи дохили файл санҷида шудаанд; насб дар A35-и ҷисмонӣ анҷом нашудааст. |
+| Android x86_64 | {android["input_checks"]} санҷиши input, {android["phone_checks"]} санҷиши телефон ва {android["voice"]["checks"]} санҷиши занг; ду capture-и воқеии микрофони emulator бо {android["voice"]["received_packets"]} бастаи PCM ба қабулкунанда расиданд. Ин санҷиши сифати акустикии ду телефони ҷисмонӣ нест. |
+| `{movie_name}` | Видеои муҳаррики native бо садои воқеии муҳаррик; {proof["native_movie"]["video_frames"]} frame, {proof["native_movie"]["duration_seconds"]:.3f} сония. |
+| Camera-и телефон | JPEG ва AVI-и воқеии дохили ҷаҳон; AVI **бе аудио** аст ва аз видеои gameplay ҷудо нигоҳ дошта шудааст. |
+| Profiling | Саҳнаҳои {scenarios}; муҳит ва renderer дар report сабтанд. FPS-и software renderer натиҷаи A35 нест. |
+| Baseline 0.4 | Агар илова шуда бошад, дар `historical-0.4` бо commit-и ҷудогона аст. Он APK-и нав ё далели хусусиятҳои 0.5 нест. Фарқи cache/import ченаки назоратшудаи сарфаи RAM намесозад. |
+
+`release.json`, report-ҳои хом, screenshot-ҳо, receipt-ҳои artifact, provenance ва `EVIDENCE_MANIFEST.json` пайванди манбаъро нигоҳ медоранд. `SHA256SUMS.txt` hash-и файлҳои таҳвилшударо медиҳад. Native ва Android алоҳидаанд; мавқеъ ё камераҳои махсуси санҷишӣ дар report-ҳои худ шарҳ доранд.
+
+## Код, иҷозатномаҳо ва корҳои боқимонда
+
+[Коди дақиқи ҳамин commit](https://github.com/Khayom1/orom-game/tree/{commit}) ва [бойгонии GitHub](https://github.com/Khayom1/orom-game/archive/{commit}.zip) манбаи коданд. Файли алоҳидаи `{source_name}` низ танҳо ҳамин commit-ро дорад; он ба evidence ZIP дохил нест. Ассетҳои тайёршавандаи CI аз workflow ва манбаъҳои hash-pinned боз сохта/гирифта мешаванд. Ҳуҷҷатҳо нусхабардорӣ нашудаанд: `SOURCE_LINKS.json` URL ва Git blob-и дақиқи онҳоро медиҳад. Иҷозатномаҳои воқеии дохили APK дар `packaged-notices` ҳастанд.
+
+Моделҳо ва ҳаракатҳои асосии инсон Rocketbox/MIT, қисме аз сатҳҳо Poly Haven/CC0, садоҳои табиат public-domain ё CC BY 3.0 мебошанд. Геометрия ва мусиқии нави аслии OROM иҷозатномаҳои ҳуҷҷатшудаи худро доранд. 121 клипи тоҷикӣ аз як base voice-и Meta MMS-TTS-TGK омада, **CC BY-NC 4.0** мемонанд; пеш аз нашри тиҷоратӣ бояд иваз ё ҳуқуқи мувофиқ гирифта шаванд. Онҳо сабти овозҳои чанд инсони воқеӣ нестанд.
+
+Намуди LC200/A35 ва услуби интерфейс reference мебошанд, на replica-и иҷозатдор ё Android/One UI-и воқеӣ. Истироҳати канори кат хоби дарозкашида нест. Як масири расондани бор тамоми нақлиёти худмухторро ифода намекунад. Host migration, Opus/AEC, мубодилаи LAN-и Gallery, portrait depth, сабти MP4-и дохили телефон ва ченкунии гармшавӣ/батареяи A35 ҳанӯз даъво намешаванд. [Рӯйхати талабот ва маҳдудиятҳо](https://github.com/Khayom1/orom-game/blob/{commit}/docs/OROM_REQUIREMENTS_LEDGER.md) ва handoff-и ҳамин commit-ро хонед.
+'''
+
+
+def copy_verified(source: Path, target: Path, expected: dict):
+    require(not source.is_symlink(), f"Symlink changed during copy: {source}")
+    target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, target)
+    require(target.stat().st_size == expected["bytes"] and digest(target) == expected["sha256"], f"File changed during copying: {source}")
+
+
+def assemble(args, proof):
+    require(not args.output.is_symlink(), "Output must not be a symlink")
+    destination = args.output.resolve()
+    require(not destination.exists(), f"Output exists; refusing overwrite: {destination}")
+    for root in (args.ci, args.repo, args.baseline_dir, args.local_profile_dir):
+        if root is not None:
+            require(not destination.is_relative_to(root.resolve()), f"Output must be outside immutable inputs: {root}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    stem = f"OROM-{proof['package']['version']}-{args.commit[:12]}"
+    require(re.fullmatch(r"[A-Za-z0-9._-]+", stem), "Unsafe version filename")
+    with tempfile.TemporaryDirectory(prefix=".orom-stage-", dir=destination.parent) as directory:
+        stage = Path(directory) / "delivery"; stage.mkdir()
+        apk_name, movie_name, source_name = stem + "-arm64.apk", stem + "-gameplay.mp4", stem + "-source.zip"
+        copy_verified(proof["_apk_path"], stage / apk_name, {"bytes": proof["_apk_path"].stat().st_size, "sha256": proof["apk"]["sha256"]})
+        copy_verified(proof["_movie_path"], stage / movie_name, proof["native_movie"])
+        source_proof = make_source_zip(args.repo, args.commit, stage / source_name)
+        evidence = stage / "evidence"; evidence.mkdir(); excluded = []
+        for name in ARTIFACTS:
+            root = args.ci / name
+            for path in sorted(root.rglob("*")):
+                if not path.is_file():
+                    continue
+                relative = str(path.relative_to(root))
+                if path in (proof["_apk_path"], proof["_movie_path"]) or not evidence_file_allowed(relative):
+                    excluded.append({"artifact": name, "member": relative, "sha256": digest(path), "reason": "Separately delivered APK/movie, QA-only binary, or Git-backed source/docs/archive excluded from generated evidence"})
+                    continue
+                copy_verified(path, evidence / name / relative, proof["artifact_archive_proof"][name]["members"][relative])
+            shutil.copy2(args.ci / (name + "-receipt.json"), evidence / (name + "-receipt.json"))
+        shutil.copy2(proof["_acceptance_path"], evidence / "verified-run.json")
+        for name in ("workflow-job.log", "workflow-job-audit.json", "visual-inspection.json", "android-independent-audit.json", "phone-media-independent-check.json"):
+            path = args.ci / name
+            if path.is_file():
+                if path.suffix == ".json":
+                    report = read_json(path)
+                    if "source_commit" in report:
+                        require(report["source_commit"] == args.commit, f"Stale supplemental inspection: {name}")
+                    if "run_id" in report:
+                        require(report["run_id"] == args.run, f"Wrong-run supplemental inspection: {name}")
+                shutil.copy2(path, evidence / name)
+        if args.artifact_index:
+            shutil.copy2(args.artifact_index, evidence / "artifact-provider-index.json")
+        with ZipFile(proof["_apk_path"]) as apk:
+            for notice in proof["apk"]["packaged_license_notices"]:
+                relative = archive_name(notice["resource"].removeprefix("res://"))
+                path = evidence / "packaged-notices" / str(relative); path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(apk.read(notice["apk_member"]))
+                require(digest(path) == notice["sha256"], "Extracted packaged notice hash differs")
+        write_json(evidence / "SOURCE_LINKS.json", source_links(args.repo, args.commit, proof["source_tree"]))
+        for path, relative in proof["_profile_files"]:
+            require(evidence_file_allowed(relative), f"Unexpected source file in profile evidence: {path}")
+            copy_verified(path, evidence / "software-profiles" / relative, {"bytes": path.stat().st_size, "sha256": digest(path)})
+        images = stage / "screenshots"; images.mkdir(); selected = []
+        preferred = ("gameplay-phone-home.png", "gameplay-driving-cabin.png", "gameplay-shore.png", "gameplay-village.png", "phone-selfie.png", "night.png", "rural-bogiston.png", "rural-chashmasor.png", "rural-bakery.png", "rural-phone-map.png", "rural-life-carried-flour.png", "rural-water-creek.png", "rural-fauna-drinking.png", "grip-after-phone-moving-right.png", "grip-after-stone-held.png", "coast-surface-rim-after.png", "coast-surface-coast-after.png", "gameplay-jump-airborne.png", "gameplay-swimming.png", "gameplay-water-first-person.png", "gameplay-shore-return.png")
+        from PIL import Image
+        for name in preferred:
+            found = [path for artifact in ("orom-native-product-evidence", "orom-build-evidence") for path in (args.ci / artifact).rglob(name)]
+            if not found:
+                continue
+            original = found[0]
+            with Image.open(original) as image:
+                image.verify()
+            artifact = original.relative_to(args.ci).parts[0]
+            member = str(original.relative_to(args.ci / artifact))
+            copy_verified(original, images / name, proof["artifact_archive_proof"][artifact]["members"][member])
+            selected.append({"file": "screenshots/" + name, "original": str(original.relative_to(args.ci)), "sha256": digest(original)})
+        require(selected, "No source-bound screenshot candidates")
+        release = public_proof(proof)
+        release.update({"source_archive": source_proof, "selected_screenshots": selected, "excluded_source_duplicate_or_QA_files": excluded, "assembly_scope": "Inputs read only; cryptographic APK verification; separate exact-commit source archive; historical baseline segregated; no repository code/docs in generated evidence ZIP."})
+        write_json(evidence / "release.json", release); write_json(evidence / "signature-independent.json", proof["signature"])
+        write_json(evidence / "apk-independent-check.json", proof["apk"]); write_json(evidence / "native-gate-summary.json", proof["native_gate_reports"])
+        guide = guide_tajik(proof, apk_name, source_name, movie_name)
+        (stage / "INSTALL_AND_EVIDENCE_TG.md").write_text(guide, encoding="utf-8")
+        (evidence / "INSTALL_AND_EVIDENCE_TG.md").write_text(guide, encoding="utf-8")
+        (stage / "SOURCE_COMMIT").write_text(args.commit + "\n")
+        manifest = {str(p.relative_to(evidence)): {"bytes": p.stat().st_size, "sha256": digest(p)} for p in sorted(evidence.rglob("*")) if p.is_file()}
+        write_json(evidence / "EVIDENCE_MANIFEST.json", {"source_commit": args.commit, "run_id": args.run, "files": manifest})
+        zip_tree(evidence, stage / (stem + "-evidence.zip"))
+        inventory = {str(p.relative_to(stage)): {"bytes": p.stat().st_size, "sha256": digest(p)} for p in sorted(stage.rglob("*")) if p.is_file()}
+        write_json(stage / "DELIVERY_MANIFEST.json", {"source_commit": args.commit, "run_id": args.run, "files": inventory, "do_not_upload_to_library": [source_name]})
+        sums = [(name, info["sha256"]) for name, info in inventory.items()] + [("DELIVERY_MANIFEST.json", digest(stage / "DELIVERY_MANIFEST.json"))]
+        (stage / "SHA256SUMS.txt").write_text("".join(sha + "  " + name + "\n" for name, sha in sorted(sums)))
+        require(not destination.exists(), "Output appeared during validation; refusing overwrite")
+        os.rename(stage, destination)
+    return {"source_commit": args.commit, "run_id": args.run, "output": str(destination), "apk": str(destination / apk_name), "source_zip_do_not_upload_to_library": str(destination / source_name), "movie": str(destination / movie_name), "evidence_zip": str(destination / (stem + "-evidence.zip")), "guide": str(destination / "INSTALL_AND_EVIDENCE_TG.md"), "packaged_notice_count": proof["packaged_notice_count"], "files": len(inventory) + 2}
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    p.add_argument("--ci", type=Path, required=True, help="One downloaded accepted-run directory, never modified")
+    p.add_argument("--repo", type=Path, required=True, help="Git object database containing explicit commit")
+    p.add_argument("--commit", required=True); p.add_argument("--run", type=int, required=True)
+    p.add_argument("--output", type=Path, help="New output outside all inputs")
+    p.add_argument("--check-only", action="store_true")
+    p.add_argument("--acceptance", type=Path, help="Defaults to CI/verified-run.json")
+    p.add_argument("--artifact-index", type=Path, help="Required for old receipts lacking workflow_run")
+    p.add_argument("--apksig-jar", type=Path, required=True); p.add_argument("--apksig-sha256", default=APKSIG_SHA256)
+    p.add_argument("--expected-certificate-sha256", required=True)
+    p.add_argument("--baseline-dir", type=Path, help="Optional explicit historical 0.4 profile04-engine46 directory")
+    p.add_argument("--local-profile-dir", type=Path, help="Optional exact-final-source profile-{commit[:7]} directory")
+    return p
+
+
+def main(argv=None, *, inspect_only=False):
+    args = parser().parse_args(argv)
+    try:
+        if inspect_only:
+            require(args.output is None, "The inspector is read only; use assemble_delivery.py for explicit assembly")
+            args.check_only = True
+        require(not (args.check_only and args.output is not None), "--check-only cannot be combined with --output")
+        require(args.check_only or args.output is not None, "Choose --check-only or provide --output")
+        proof = inspect(args)
+        if args.check_only:
+            result = {"validated": True, "validation_scope": "Exact-source technical/artifact checks; subjective review remains separately attributed", "assembly_performed": False, "source_commit": args.commit, "run_id": args.run, "apk_sha256": proof["apk"]["sha256"], "signature": proof["signature"], "packaged_notice_count": proof["packaged_notice_count"], "native_reports": len(proof["native_gate_reports"]), "required_gate_reports": len(proof["required_gate_proof"]["required_reports"]), "android": proof["android"], "visual_inspection": proof["visual_inspection"], "profile_scenarios": [r["scenario"] for r in proof["ci_profile"]["samples"]], "baseline_comparison_available": proof["local_profile_comparison"]["comparison_available"]}
+        else:
+            result = assemble(args, proof)
+        print(json.dumps(result, ensure_ascii=False, indent=2)); return 0
+    except (Refusal, OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+        print("OROM_DELIVERY_REFUSED: " + str(error), file=sys.stderr); return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

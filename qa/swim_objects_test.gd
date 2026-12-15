@@ -52,8 +52,25 @@ func run()->void:
 	await ticks(45)
 	check("water entry finishes the normal pocket gesture and frees controls",not phone.is_open and not phone.focus_mode and not phone.model.visible and phone.grip_weight==0 and game.player.enabled)
 	check("automatic pocketing preserves the original movement finger",game.controls.movement_finger==42 and game.controls.movement().length()>.9)
+	check("actual deep swimming hides jump and phone while preserving camera",not game.controls.action_centers().has(&"jump") and not game.controls.action_centers().has(&"phone") and game.controls.action_centers().has(&"camera"))
+	var jumps_before:int=game.player.jump_count
+	press(KEY_SPACE);press(KEY_P);await ticks(5)
+	check("unavailable swim shortcuts neither jump nor reopen the handset",game.player.jump_count==jumps_before and game.player.jump_buffer==0.0 and not phone.is_open and game.controls.movement_finger==42)
 	touch_move(false);await ticks(100)
 	check("pocketing leaves the actual body and eye above the water",game.player.avatar.head_position_world().y>game.player.water_level+.04 and game.player.camera.global_position.y>game.player.water_level+.04)
+	key(KEY_S,true)
+	for i in 1500:
+		await ticks(1)
+		if not game.player.swimming and game.player.position.z>7:break
+	key(KEY_S,false);await ticks(30)
+	check("continuous physical return restores on-shore jump and phone",not game.player.swimming and game.player.is_on_floor() and game.player.position.z>7 and game.controls.action_centers().has(&"jump") and game.controls.action_centers().has(&"phone"),game.player.position)
+	var jump_touch:=InputEventScreenTouch.new();jump_touch.index=43
+	jump_touch.position=game.controls.action_centers().get(&"jump",Vector2.ZERO);jump_touch.pressed=true
+	Input.parse_input_event(jump_touch);Input.flush_buffered_events()
+	await ticks(12)
+	check("fresh restored shore button produces one actual airborne jump",game.player.jump_count==jumps_before+1 and not game.player.is_on_floor() and not game.player.swimming,game.player.position)
+	jump_touch=InputEventScreenTouch.new();jump_touch.index=43;jump_touch.pressed=false
+	Input.parse_input_event(jump_touch);Input.flush_buffered_events();await ticks(60)
 	# A disclosed second shore staging starts a separate actual finite pickup.
 	await shore()
 	press(KEY_P);await ticks(42);touch_move(true);await ticks(2)
