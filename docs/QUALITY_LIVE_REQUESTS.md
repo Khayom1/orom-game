@@ -8,8 +8,8 @@ engineering evidence ledger, not a replacement for the owner's request text.
 
 ## Source and platform boundary
 
-The immediate parent is `fe3d99955bd091c4084191210f747eb1421e2999`.
-This checkpoint uses APK version code13. The latest fully accepted Android
+The immediate parent is `bdcf3bfa4d929734fb8f9b6c13fb22777e8bbfcc`.
+This checkpoint uses APK version code14. The latest fully accepted Android
 recovery baseline is `15aa5d200590c773afb73d49235f07c763a1eaeb`, Actions
 [49500119146](https://github.com/Khayom1/orom-game/actions/runs/49500119146).
 Its native gates, actual Mobile/Vulkan renders, ARM64 export, Android x86_64
@@ -26,8 +26,16 @@ and validate the new exact source. No physical Galaxy A35 is available.
 
 All local captures below use the official Godot4.6.3 binary SHA256
 `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`,
-verified before and after rendering. Local OpenGL/llvmpipe is a visual and
-functional check, not device FPS, battery, temperature or acoustic proof.
+verified before and after rendering. Both earlier OpenGL and newer
+Mobile/Vulkan llvmpipe evidence record their actual backend separately. Neither
+establishes device FPS, battery, temperature or acoustic quality.
+
+The original0.2 run49384814653 APK was separately downloaded only to verify
+upgrade compatibility. Its valid v2/v3 signer is different from the accepted
+0.5 signer. The new workflow pins the existing public development fingerprint
+before export and after apksigner verification, refusing a missing/replaced key.
+No production key was created. See ANDROID_UPGRADE_05.md; no physical backup,
+restore or in-place update is claimed from certificate inspection.
 
 ## LR-002: implemented corrections and retained verification
 
@@ -40,6 +48,13 @@ functional check, not device FPS, battery, temperature or acoustic proof.
 
 Details: [phone and stones](HELD_POSES_LR002.md),
 [vehicle parking](VEHICLE_PARKING_LR002.md).
+
+The broader real-movie audit also reproduced a first-frame camera race that
+exposed detached FP arms from a third-person camera. Initializing the camera's
+actual SpringArm offset fixes that startup state. Native8 and actual Mobile9
+passed; root inspected the first BEFORE/AFTER frames and ordinary FP view.
+See [the cold-start correction](PLAYER_STARTUP_05.md). This is a concrete
+product correction discovered by viewing the movie rather than a test-only fix.
 
 `game/jump_pose.gd` and `game/limb_ik.gd` are original procedural code, not a
 new motion-capture asset. A grounded50ms preload preserves the existing5.7m/s
@@ -151,15 +166,25 @@ substantially different. Matched final performance still requires frozen source,
 identical scene/settings and frame-time distributions, not fixed simulation
 speed or a physical A35 claim.
 
-## LR-006: actual parked-car navigation correction remains active
+## LR-006: implemented physical detours; final platform acceptance pending
 
-LR-006 was freshly read and separately acknowledged. Source inspection found
-that a blocked human discarded its route after1.4s and could lose its original
-destination. The current work reproduces the owner's parked-car case in the
-assembled main scene before introducing bounded collision-aware detours, retry
-and safe waiting. It is not included as a finished navigation fix here. Original
-human/crowd/doorway physics and goals remain required; no teleport, collision
-bypass or synthetic route flag is accepted as proof.
+The actual-main reproduction found that a blocked human discarded its route
+after1.4s and could select swimming instead of reaching its original destination.
+The shared human controller now preserves that goal while bounded local
+body-motion queries find supported detours. A fully blocked passage produces
+safe waiting and backoff, with renewed progress when it clears. Urgent needs,
+weather and explicit conversation can still change the goal. Physical collisions
+remain enabled; ordinary doors retain their normal opening behaviour.
+
+The actual31-check gate covers the assembled main SUV, low movable barriers,
+moving obstructions, blocked passages/removal, doorway access, several people,
+terrain bounds and original-goal arrival. Retained crowd8, NPCswim27, village35,
+rural41, beach16 and the unchanged two-cycle delivery14 passed. Local planning
+has three active jobs and48 reserved physics queries per tick; the1.8ms time
+budget is soft. A34.945ms shared-host outlier remains in the record, not an
+Android timing guarantee. The real observer capture and final exact-source CI
+are distinct gates; consult NPC_OBSTACLES_LR006.md for their source receipts,
+initial rejected QA and remaining limits.
 
 ## Completed prior stream-bank work
 

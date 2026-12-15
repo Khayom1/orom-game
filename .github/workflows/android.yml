@@ -8,15 +8,16 @@ permissions:
   contents: read
 concurrency:
   group: android-${{ github.ref }}
-  # Preserve the published checkpoint's evidence while the next source queues.
-  cancel-in-progress: false
+  # A verified recovery APK is retained in its completed run. Prefer the newest
+  # feature source over obsolete in-flight feature builds; never cancel main.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
     # The first-party feature branch builds on push; avoid an identical PR run.
     # Forks and other pull requests retain the normal pull_request gate.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'feature/orom-sarband'
     runs-on: ubuntu-24.04
-    timeout-minutes: 65
+    timeout-minutes: 80
     env:
       GODOT_VERSION: '4.6.3'
       GODOT_RELEASE: '4.6.3-stable'
@@ -160,10 +161,16 @@ jobs:
             if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' "$log"; then exit 1; fi
           }
           run_fixed_gate res://qa/jump_motion_test.gd OROM_JUMP_MOTION_OK build/jump-motion.log 120
+          run_gate res://qa/player_startup_test.gd OROM_PLAYER_STARTUP_OK build/player-startup-native.log 90
           run_fixed_gate res://qa/held_pose_test.gd OROM_HELD_POSE_OK build/held-pose.log 150
           run_fixed_gate res://qa/swimming_test.gd OROM_SWIMMING_OK build/swimming-native.log 120
           run_fixed_gate res://qa/swim_objects_test.gd OROM_SWIM_OBJECTS_OK build/swim-objects.log 150
           run_fixed_gate res://qa/npc_swimming_test.gd OROM_NPC_SWIMMING_OK build/npc-swimming.log 90
+          run_fixed_gate res://qa/npc_obstacles_test.gd OROM_NPC_OBSTACLES_OK build/npc-obstacles.log 180
+          run_gate res://qa/coast_haze_test.gd OROM_COAST_HAZE_OK build/coast-haze-native.log 60
+          run_gate res://qa/coast_boundary_test.gd OROM_COAST_BOUNDARY_OK build/coast-boundary-native.log 120
+          run_gate res://qa/coast_boundary_equivalence_test.gd OROM_COAST_BOUNDARY_EQUIVALENCE_OK build/coast-boundary-equivalence.log 120
+          run_gate res://qa/coast_boundary_profile.gd OROM_COAST_BOUNDARY_PROFILE_OK build/coast-boundary-worker-profile.log 120
           run_fixed_gate res://qa/footprints_test.gd OROM_FOOTPRINTS_OK build/footprints-native.log 120
           run_fixed_gate res://qa/vehicle_dynamics_test.gd OROM_VEHICLE_DYNAMICS_OK build/vehicle-dynamics.log 120
           run_fixed_gate res://qa/vehicle_parking_world_test.gd OROM_VEHICLE_PARKING_WORLD_OK build/vehicle-parking-world.log 150
@@ -258,6 +265,12 @@ jobs:
           for view in scene first-person lakeshore resting settings; do
             python tools/check_capture.py "build/$view.png"
           done
+          render --script res://qa/player_startup_test.gd 2>&1 | tee build/player-startup-render.log
+          grep -F OROM_PLAYER_STARTUP_OK build/player-startup-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/player-startup-render.log; then exit 1; fi
+          for view in first-frame settled first-person returned; do
+            python tools/check_capture.py "build/player-startup-after-$view.png"
+          done
           render --fixed-fps 60 --script res://qa/jump_capture.gd -- --label=verified 2>&1 | tee build/jump-render.log
           grep -F OROM_JUMP_RENDER_OK build/jump-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/jump-render.log; then exit 1; fi
@@ -274,6 +287,12 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/coast-surface-render.log; then exit 1; fi
           for view in rim-before rim-after coast-before coast-after night-before night-after; do
             python tools/check_capture.py "build/coast-surface-$view.png"
+          done
+          render --script res://qa/coast_haze_capture.gd 2>&1 | tee build/coast-haze-render.log
+          grep -F OROM_COAST_HAZE_RENDER_OK build/coast-haze-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/coast-haze-render.log; then exit 1; fi
+          for view in far-day-before far-day-after coast-day-before coast-day-after rain-before rain-after fog-before fog-after night-before night-after; do
+            python tools/check_capture.py "build/coast-haze-$view.png"
           done
           render --script res://qa/weather_capture.gd 2>&1 | tee build/sky.log
           grep -F 'OROM_WEATHER_RENDER_OK' build/sky.log
@@ -368,10 +387,13 @@ jobs:
           chmod 700 .ci-test-signing
           key="$PWD/.ci-test-signing/orom-debug.keystore"
           if [ ! -f "$key" ]; then
-            keytool -genkeypair -keystore "$key" -alias androiddebugkey -storepass android -keypass android -dname 'CN=OROM Debug,O=Development,C=US' -keyalg RSA -keysize 2048 -validity 3650
+            echo "Existing OROM development signing key is missing. Restore its secure backup/cache; refusing to generate an incompatible replacement." >&2
+            exit 1
           fi
           chmod 600 "$key"
           keytool -list -keystore "$key" -storepass android -alias androiddebugkey >/dev/null
+          keytool -exportcert -keystore "$key" -storepass android -alias androiddebugkey -file "$RUNNER_TEMP/orom-development-certificate.der"
+          python tools/check_development_signing.py --certificate "$RUNNER_TEMP/orom-development-certificate.der" --report build/development-signing-before.json
           # Development only: never upload this key with artifacts or commit it.
           echo "OROM_DEBUG_KEYSTORE=$key" >> "$GITHUB_ENV"
       - name: Persist development signing identity
@@ -391,6 +413,7 @@ jobs:
           godot --headless --path . --export-debug Android "$PWD/build/orom-debug.apk" 2>&1 | tee build/export.log
           test -s build/orom-debug.apk
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --print-certs build/orom-debug.apk | tee build/signature.txt
+          python tools/check_development_signing.py --signature-report build/signature.txt --report build/development-signing.json
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump badging build/orom-debug.apk | tee build/badging.txt
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump permissions build/orom-debug.apk | tee build/permissions.txt
           python tools/check_android_permissions.py build/permissions.txt --lan --microphone --report build/permission-check.json
@@ -410,6 +433,8 @@ jobs:
             build/permission-check.json
             assets/build_info.json
             build/apk.json
+            build/development-signing-before.json
+            build/development-signing.json
             build/SOURCE_COMMIT
             assets/visual/asset_manifest.json
             assets/characters/manifest.json
@@ -564,6 +589,14 @@ jobs:
           for view in shore phone-home camera gallery maps door seated driving-cabin exit village village-maps bogiston rural-maps herd; do
             python tools/check_capture.py "build/gameplay-$view.png"
           done
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --fixed-fps 20 --write-movie "$PWD/build/npc-obstacles.avi" --script res://qa/npc_obstacles_capture.gd 2>&1 | tee build/npc-obstacles-capture.log
+          grep -F OROM_NPC_OBSTACLES_CAPTURE_OK build/npc-obstacles-capture.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/npc-obstacles-capture.log; then exit 1; fi
+          python tools/encode_product_video.py --input build/npc-obstacles.avi --output build/OROM-NPC-obstacles.mp4 --report build/npc-obstacles-media.json --source-commit "$orom_source_commit" 2>&1 | tee build/npc-obstacles-video.log
+          grep -F OROM_PRODUCT_VIDEO_OK build/npc-obstacles-video.log
+          for view in start waiting detour arrived; do
+            python tools/check_capture.py "build/npc-obstacles-$view.png"
+          done
           # A fresh process, without MovieMaker or fixed FPS, measures actual
           # software-render wall intervals. It is not Galaxy A35 performance.
           timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/profile_route.gd -- "$orom_source_commit" 2>&1 | tee build/profile.log
@@ -602,6 +635,15 @@ jobs:
             build/gameplay-*.png
             build/product-movie.log
             build/product-video.log
+            build/OROM-NPC-obstacles.mp4
+            build/npc-obstacles-capture.json
+            build/npc-obstacles-media.json
+            build/npc-obstacles-capture.log
+            build/npc-obstacles-video.log
+            build/npc-obstacles-start.png
+            build/npc-obstacles-waiting.png
+            build/npc-obstacles-detour.png
+            build/npc-obstacles-arrived.png
             build/profile.json
             build/profile.log
             build/profile-*.png

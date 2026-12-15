@@ -3,6 +3,8 @@ extends CharacterBody3D
 const WaterMotion = preload("res://game/swim_motion.gd")
 const WaterLayout = preload("res://game/rural_layout.gd")
 const BODY_HEIGHT := 1.70
+const ObstacleSteering = preload("res://game/npc_obstacle_steering.gd")
+var obstacle_steering := ObstacleSteering.new()
 var ecosystem: Node3D
 var actor_id := "farzona"
 var model_index := 1
@@ -171,7 +173,7 @@ func decision_scores(context: Dictionary) -> Dictionary:
 		"alert": 0.22 + alarm * (1.05 + courage * 0.7) if alarm > 0.17 else -1.0,
 		"flee": alarm * 2.1 - courage * 0.65 if alarm > 0.30 else -1.0,
 		"attend": 1.40 if float(context.get("clock", 0.0)) < conversation_until else -1.0,
-		"yield": 1.2 if sees_player and perceived_distance < space_needed * 0.68 else -1.0
+		"yield": 1.2 if route.is_empty() and sees_player and perceived_distance < space_needed * 0.68 else -1.0
 	}
 	var routine := str(context.get("routine",""))
 	if routine != "" and (routine != _last_routine or float(context.clock)>_next_outing):
@@ -262,8 +264,9 @@ func _physics_process(delta: float) -> void:
 		var seat_offset := route[0] - seat_position
 		seat_offset.y = 0.0
 		var final_seat_step := state in ["rest","shelter"] and has_seat and route.size() == 1 and seat_offset.length() < 0.05
-		if difference.length() < (0.035 if final_seat_step else 0.28):
+		if difference.length() < (0.035 if final_seat_step else obstacle_steering.waypoint_tolerance(self)):
 			route.pop_front()
+			obstacle_steering.waypoint_reached()
 		else:
 			direction = difference.normalized()
 			if final_seat_step:
@@ -314,6 +317,7 @@ func _physics_process(delta: float) -> void:
 	if final_seat_distance >= 0.0:
 		# Brake toward the actual foot marker, not the coarse path tolerance.
 		speed = minf(speed, final_seat_distance * 3.5)
+	direction=obstacle_steering.steer(self,delta,direction,speed,final_seat_distance)
 	velocity.x = move_toward(velocity.x, direction.x * speed, delta * 5.5)
 	velocity.z = move_toward(velocity.z, direction.z * speed, delta * 5.5)
 	if direction.length_squared() > 0.01:
@@ -343,12 +347,9 @@ func _physics_process(delta: float) -> void:
 		_blocked_seconds+=delta
 		if state_age>3.0 and _decision_timer<delta*1.3:
 			route=ecosystem.guide(self,seat_position)
-	if _blocked_seconds > 1.4:
-		# A dynamic obstacle may occupy a valid static route: yield, then choose another goal.
-		route.clear()
-		state_age = state_duration + 1.0
-		_blocked_seconds = 0.0
-		_decision_timer = 0.0
+	# A temporary obstacle is not a reason to lose the owned destination or seat.
+	# The bounded local planner brakes, detours, or waits for passage to reopen.
+	_blocked_seconds=minf(_blocked_seconds,10.0)
 	_animation_timer += delta
 	var animation_interval := 0.0 if distance_to_player < 12.0 else (0.066 if distance_to_player<26.0 else 0.18)
 	# A tilted contact shape must follow the same heading/pitch as its skin,
@@ -370,6 +371,9 @@ func _physics_process(delta: float) -> void:
 			avatar.call("set_gaze_target", player_ref.global_position + Vector3.UP * 1.40)
 		elif avatar.has_method("clear_gaze_target"):
 			avatar.call("clear_gaze_target")
+
+func _exit_tree() -> void:
+	obstacle_steering.reset()
 
 func _settle_at_seat() -> bool:
 	if state not in ["rest","shelter"] or not has_seat or not route.is_empty() or not is_on_floor():
@@ -416,7 +420,10 @@ func _decide() -> void:
 	while not heard_memory.is_empty() and now - float(heard_memory[0].at) > 90.0:
 		heard_memory.pop_front()
 	var desired := preferred_state(context)
+	# Passing people are handled by local walking clearance. Suppressing that
+	# candidate leaves danger, conversation and weather decisions available.
 	var urgent := desired in ["flee", "yield", "attend","shelter"] or (state=="shelter" and not bool(context.get("shelter",false)))
+	if obstacle_steering.retains_goal(self) and not urgent:return
 	if not ecosystem.nav_ready: return
 	if state_age < 3.5 and not urgent: return
 	if desired==state and state=="shelter" and seated: return

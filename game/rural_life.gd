@@ -166,6 +166,7 @@ func live_record(person: Node3D) -> Dictionary:
 	value.position=person.global_position;value.velocity=person.velocity;value.yaw=person.facing
 	value.fatigue=person.fatigue;value.social=person.social_need;value.wander=person.wander_need;value.home_need=person.home_need
 	value.activity=person.daily_activity;value.goal=person.goal_id;value.arrived=person.arrived;value.alarm=person.alarm
+	value.route=person.route.duplicate()
 	value.sees_player=person.sees_player;value.player_distance=person.perceived_distance;value.personal_space=person.personal_space
 	value.conversation_until=person.conversation_until
 	return value
@@ -213,7 +214,7 @@ func scheduled_open(id: String) -> bool:
 func choose_activity(value: Dictionary,simulation: Node3D=null) -> String:
 	if float(value.get("conversation_until",0))>clock_seconds:return "conversation"
 	if float(value.alarm)>.55:return "flee"
-	if bool(value.get("sees_player",false)) and float(value.get("player_distance",100))<float(value.get("personal_space",1.25))*.57:return "yield"
+	if value.route.is_empty() and bool(value.get("sees_player",false)) and float(value.get("player_distance",100))<float(value.get("personal_space",1.25))*.57:return "yield"
 	if _night(value):return "night_rest"
 	if _shelter():return "shelter"
 	if float(value.hunger)>.57:

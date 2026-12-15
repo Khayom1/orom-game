@@ -6,14 +6,14 @@ claim. Tests do not establish visual quality or Galaxy A35 performance.
 
 | System | Implemented and preserved | Evidence / next concrete gate | Remaining limits |
 |---|---|---|---|
-| Android baseline | Native ARM64 offline product, persistent development signing cache, source identity, strict permission/ABI/license checks | 15aa5d2 accepted run49500119146; four artifactZIPs/ARM64/v2-v3 signature/Android11+20+23/native41.2s actual mixed-audio movie independently verified | No physical Galaxy A35 or ARM64 installation target available; no production key |
+| Android baseline | Native ARM64 offline product, existing development signer pinned before/after export, source identity, strict permission/ABI/license checks | 15aa5d2 accepted run49500119146; four artifactZIPs/ARM64/v2-v3 signature/Android11+20+23/native41.2s actual mixed-audio movie independently verified; official0.2 signer separately checked | No physical Galaxy A35 or ARM64 installation target;0.2 has a different signer and cannot receive an ordinary in-place0.5 update; no production key |
 | Controls / player | Hidden lower-left-quarter dynamic joystick, continuous speed, independent touch, first/third/focus cameras, actual local-depth buoyant swimming and physics-timed jump | Native swim35, rural water28, NPC27, actual main swim render11, jump15/render5; exact-source Android replay required | Several action transitions remain procedural; no fully retargeted seated/sleeping motion capture |
 | Beach / weather | Original shoreline, wet/dry sand, footprints/ripples, lodging, atmospheric fronts,24active-minute day | Exact old shore anchors retained; climate and guest arrival gates | Ground deformation is a bounded visual approximation; no full fluid simulation |
 | Rural world | Continuous1536×2048m district,2.79km named roads, Bogiston/Chashmasor plus original Sarband, orchards, stream, three bridges, hills, spring | Fresh13layout checks; continuous1547.679m input-driven trip crosses all three physical decks and passes10 checks | Fictional authored geography; rural architecture remains stylized, not photogrammetry |
 | Elevated water | Shared finite surface provider, continuous incised bed, wading, explicitly requested hand contact, physical stone skips/sinking, pooled ripples, continuous lake mouth | Fresh28water,14stone,7actual-render checks;361geometry samples have under3mm maximum surface error | Shallow authored stream, not fluid simulation; rectangular water footprint is conservative at banks |
 | Streaming / budget |64m cells, worker geometry, bounded physics/observers/pins, near/medium/coarse terrain, whole-world visual HLOD, incremental buildings,48prebaked meshes; bounded staged vegetation construction and internal coarse-edge coverage | Fresh16seam checks and6actual paired-render checks; retained output/collision/resource gates for staged vegetation | No A35 FPS, battery or thermal claim; main-thread budget is soft and reported; temporary coarse boundary faces remain less detailed than loaded ground |
 | Buildings | Original3cabins, Sarband3homes/tea,6newhomes and bakery/workshop/tea, real doors, interiors, lamps and furniture | Existing household tests plus12new content checks; physical roof/support | Sleep is supported bed-edge rest, not lying sleep; some furniture is scenery |
-| People / families |6beachguests+6Sarbandadults+12newadults, stable homes/relations/jobs/needs/food, near physical/far bounded routes, persistent memory | Real path and needs tests; cold-save and new two-process rural tests | No generated conversational AI; new personal facts use authored Tajik subtitles |
+| People / families |6beachguests+6Sarbandadults+12newadults, stable homes/relations/jobs/needs/food, near physical/far bounded routes, persistent memory; physical local obstacle detours/waiting without discarding owned goals | Actual31obstacle checks plus retained crowd8/swim27/village35/rural41/beach16 and unchanged delivery14; final observer movie/platform gates required | No generated conversational AI; new personal facts use authored Tajik subtitles; planning time cap is soft |
 | NPC ownership / trips | Existing owner permission plus distinct working pickup, finite cargo, actual owner approach/boarding/steering/exit | Loaded physical fixtures, actual grade/loop tests, delivery dispatcher gate | One actual scheduled local delivery route passes14checks across two staged scheduled cycles; no general road traffic, bus or tractor fleet claim |
 | Vehicle | Sarband4×4, independently owned household SUVs, original Dehqon pickup with different body/cabin/bed,4doors/hood/tailgate/suspension/lights/audio | Real tyre/load/brake/mixer tests, cockpit inspection; bridge and long travel | Models are original approximations, not licensed exact Toyota assets; no live rendered mirrors |
 | Phone UI | Physical blue handset, draw/pocket, pages/folders/dock/Finder/widgets/quick panel, responsive touch | Retained native phone/hand/Android input gates | Original OneUI-inspired simulation, not Samsung OS; no external Android installs |
@@ -71,6 +71,14 @@ not available to this model. RMS/asset/event checks cannot establish pleasant
 sound. Bounded visual/audio root-cause work and matched final software profiling
 continue. No physical A35 frame rate, acoustics, battery or thermal claim.
 
-**LR-006: active.** The actual-main parked-car reproduction and bounded
-collision-aware detour/wait/retry correction are underway across the shared
-human controller. No route-flag-only, collision-bypass or teleport acceptance.
+**LR-006: implemented and native-verified; final combined-source acceptance
+pending.** Actual31checks establish original-goal arrival around the unchanged
+main SUV, support/body-aware detours, blocked passage waiting/removal and
+household reservation continuity. Original crowd, swimming, resident and
+two-cycle delivery gates pass. The actual observer movie, final Android source
+and performance evidence remain independent gates. See NPC_OBSTACLES_LR006.md.
+
+**Upgrade safety:** ANDROID_UPGRADE_05.md records the independently downloaded
+official0.2/accepted0.5 certificate mismatch. Missing signing cache now stops
+the build rather than silently breaking future updates. No physical-device
+backup/restore or safe uninstall is inferred from certificate inspection.

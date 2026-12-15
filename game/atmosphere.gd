@@ -65,7 +65,13 @@ func apply(state: Dictionary, eye: Vector3, delta: float, indoors: bool) -> void
 	env.ambient_light_energy = lerpf(0.14, 0.63, day) * (1.0 - 0.21 * clouds)
 	env.tonemap_exposure = 1.04
 	env.fog_density = (0.00072 if eye.z>216.0 else 0.0018) + mist * 0.071 + strength * 0.012
-	env.fog_light_color = Color(0.106, 0.165, 0.29).lerp(Color(0.77, 0.82, 0.87).lerp(golden, dusk * 0.65), day)
+	# Clear-air scattering should share the cool blue/olive distant-ridge
+	# palette. The old pale neutral fog turned real terrain into a white sheet
+	# in front of the atlas, which is already authored with aerial depth.
+	# Keep optical density, sun, exposure and adverse-weather tint unchanged.
+	var weather_tint:=smoothstep(0.0,0.025,maxf(mist,strength))
+	var aerial_tint:=Color(0.39,0.50,0.57).lerp(Color(0.77,0.82,0.87),weather_tint)
+	env.fog_light_color = Color(0.106, 0.165, 0.29).lerp(aerial_tint.lerp(golden, dusk * 0.65), day)
 	env.fog_light_energy = lerpf(0.61, 0.86 - clouds * 0.40, day)
 	# Integral of wind, so a gust never jumps the clouds to a new position.
 	drift += Vector2(0.0044, 0.0014) * delta * (0.27 + state.wind)

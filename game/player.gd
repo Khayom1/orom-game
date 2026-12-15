@@ -78,6 +78,9 @@ func _ready() -> void:
 	camera.far = 640.0
 	camera.fov = 65.0
 	spring_arm.add_child(camera)
+	# The first avatar tick runs before SpringArm applies its camera offset.
+	# Start at the intended distance so that tick cannot expose FP-only arms.
+	camera.position.z = spring_arm.spring_length
 	camera.current = true
 
 func request_jump() -> void:

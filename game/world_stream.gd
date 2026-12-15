@@ -560,6 +560,12 @@ class MeshBuilder:
 			if not bool(job.get("backdrop",false)) and (absf(rect.position.y-216.0)<0.001 or absf(rect.end.y+24.0)<0.001):
 				xs=merge_axis(xs,legacy_axis(rect.position.x,rect.end.x,true))
 			var base:=verts.size()
+			var boundary_quads:Array[Dictionary]=[]
+			var plain_top_indices:=PackedInt32Array()
+			var refine_west:=bool(job.get("backdrop",false)) and absf(rect.end.x+120.0)<.001
+			var refine_east:=bool(job.get("backdrop",false)) and absf(rect.position.x-120.0)<.001
+			var refine_north:=bool(job.get("backdrop",false)) and absf(rect.position.y-216.0)<.001
+			var refined_edges:Dictionary={}
 			var heights:=PackedFloat64Array()
 			heights.resize(xs.size()*zs.size())
 			for iz in zs.size():
@@ -596,9 +602,65 @@ class MeshBuilder:
 						# The native Godot heightmap uses the other diagonal.
 						# Match its real triangles, not just its corner heights.
 						if regular:top=PackedInt32Array([a,a+1,a+xs.size(),a+1,a+xs.size()+1,a+xs.size()])
-						indices.append_array(top)
+						if bool(job.get("backdrop",false)):
+							var touches_edge:=(((refine_west and ix==xs.size()-1) or (refine_east and ix==1)) and zs[iz-1]<216.0 and zs[iz]>-24.0) or (refine_north and iz==1 and xs[ix-1]>=-120.0 and xs[ix]<=120.0)
+							if touches_edge:boundary_quads.append({"quad":PackedInt32Array([a,a+1,a+xs.size()+1,a+xs.size()]),"offset":plain_top_indices.size()})
+							plain_top_indices.append_array(PackedInt32Array([a,a+1,a+xs.size()+1,a,a+xs.size()+1,a+xs.size()]))
+						else:indices.append_array(top)
 						if job.physics and heightmap.is_empty():
 							for index in top:faces.append(verts[index])
+			# Only the coarse horizon's legacy-facing triangles need refinement.
+			# A32m chord across the resident1.0/1.2m edge can rise above its
+			# valley and expose a false vertical wall. Fan those edge triangles
+			# through the existing legacy vertices; keep the rest of the world
+			# coarse. This changes no height callable, detail mesh or collision.
+			var read_offset:=0
+			for boundary:Dictionary in boundary_quads:
+				var quad:PackedInt32Array=boundary.quad
+				indices.append_array(plain_top_indices.slice(read_offset,int(boundary.offset)))
+				read_offset=int(boundary.offset)+6
+				var split_side:=-1
+				var values:=PackedFloat32Array()
+				for side in 4:
+					var va:Vector3=verts[quad[side]]+origin
+					var vb:Vector3=verts[quad[(side+1)%4]]+origin
+					var vertical:=absf(va.x-vb.x)<.001 and (absf(va.x+120.0)<.001 or absf(va.x-120.0)<.001)
+					var horizontal:=absf(va.z-vb.z)<.001 and absf(va.z-216.0)<.001 and minf(va.x,vb.x)>=-120.001 and maxf(va.x,vb.x)<=120.001
+					if vertical:values=merge_axis(PackedFloat32Array(),legacy_axis(minf(va.z,vb.z),maxf(va.z,vb.z),false))
+					elif horizontal:values=merge_axis(PackedFloat32Array(),legacy_axis(minf(va.x,vb.x),maxf(va.x,vb.x),true))
+					else:continue
+					if values.is_empty():continue
+					split_side=side
+					if (vertical and va.z>vb.z) or (horizontal and va.x>vb.x):values.reverse()
+					break
+				if split_side<0:
+					indices.append_array(PackedInt32Array([quad[0],quad[1],quad[2],quad[0],quad[2],quad[3]]))
+					continue
+				var a:int=quad[split_side];var b:int=quad[(split_side+1)%4]
+				var va:Vector3=verts[a]+origin;var vb:Vector3=verts[b]+origin
+				var side_vertices:=PackedInt32Array([a])
+				for value in values:
+					var x:float=va.x if absf(va.x-vb.x)<.001 else value
+					var z:float=value if absf(va.x-vb.x)<.001 else va.z
+					var y:=height_at(height,x,z)
+					var n:=Vector3(float(height.call(x-.3,z))-float(height.call(x+.3,z)),.6,float(height.call(x,z-.3))-float(height.call(x,z+.3))).normalized()
+					side_vertices.append(verts.size());verts.append(Vector3(x,y,z)-origin);normals.append(n)
+					var tangent:=Vector3.RIGHT.slide(n).normalized()
+					tangents.append_array(PackedFloat32Array([tangent.x,tangent.y,tangent.z,-1.0]))
+					var road:=Rural.road_sample(x,z)
+					var road_weight:=1.0-smoothstep(road.z-.2,road.z+1.2,road.x)
+					var biome:float={&"shore":0.0,&"meadow":.2,&"orchard":.4,&"riparian":.6,&"pasture":.8,&"mountain":1.0}.get(Rural.biome(x,z),.2)
+					colors.append(Color(road_weight,smoothstep(.12,.38,1.0-n.y),biome,1.0));uvs.append(Vector2(x,z)*.25)
+				side_vertices.append(b)
+				refined_edges[Vector2i(a,b)]=side_vertices
+				# Fan from the opposite corner; the unchanged other triangle
+				# keeps the original diagonal and winding of this boundary quad.
+				var anchor:int=quad[2] if split_side in [0,3] else quad[0]
+				for i in side_vertices.size()-1:
+					indices.append_array(PackedInt32Array([side_vertices[i],side_vertices[i+1],anchor]))
+				if split_side in [0,1]:indices.append_array(PackedInt32Array([quad[0],quad[2],quad[3]]))
+				else:indices.append_array(PackedInt32Array([quad[0],quad[1],quad[2]]))
+			indices.append_array(plain_top_indices.slice(read_offset))
 			# Skirts are render-only. They cover coarse/fine T-junctions without
 			# becoming invisible walls in the player's or suspension's physics.
 			var edge:=PackedInt32Array()
@@ -606,6 +668,17 @@ class MeshBuilder:
 			for iz in range(1,zs.size()):edge.append(base+iz*xs.size()+xs.size()-1)
 			for ix in range(xs.size()-2,-1,-1):edge.append(base+(zs.size()-1)*xs.size()+ix)
 			for iz in range(zs.size()-2,0,-1):edge.append(base+iz*xs.size())
+			if not refined_edges.is_empty():
+				var exact_edge:=PackedInt32Array()
+				for i in edge.size():
+					var a:=edge[i];var b:=edge[(i+1)%edge.size()]
+					var points:PackedInt32Array=refined_edges.get(Vector2i(a,b),PackedInt32Array())
+					if points.is_empty() and refined_edges.has(Vector2i(b,a)):
+						points=refined_edges[Vector2i(b,a)].duplicate();points.reverse()
+					if points.is_empty():exact_edge.append(a)
+					else:
+						for k in points.size()-1:exact_edge.append(points[k])
+				edge=exact_edge
 			for i in edge.size():
 				var a:=edge[i];var b:=edge[(i+1)%edge.size()]
 				var lower:=verts.size()

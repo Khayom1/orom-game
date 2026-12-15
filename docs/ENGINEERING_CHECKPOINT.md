@@ -1,3 +1,63 @@
+## 2026-12-15 — physical NPC recovery and guarded Android upgrades
+
+Parent `bdcf3bfa4d929734fb8f9b6c13fb22777e8bbfcc`, APK code14,
+LAN protocol10 unchanged. The existing world, player, phone, audio, swimming,
+save, vehicle and LAN work is retained. The shared human controller now keeps
+its original destination when a physical obstacle blocks the route. It brakes,
+finds a supported local detour or waits and retries. Actual body motion queries
+retain car/wall/prop collisions; requestable walking doors still open normally.
+Household furniture reservations survive transient personal-space encounters.
+
+Actual native31 checks passed, including the complete main-scene parked SUV,
+low props, newly arriving player, fully blocked passage/removal, household
+preemption and bounded concurrent searches. Retained crowd8/NPCswim27/
+village35/rural41/beach16 and unchanged two-cycle delivery14 passed. The prior
+delivery failure and rejected visual-test phase assertion are preserved. The
+observer movie is a separate actual engine gate; its accepted source receipt,
+four images and original mixed audio are required by final delivery validation.
+See NPC_OBSTACLES_LR006.md for exact observations and soft timing limits.
+
+Reviewing that movie found detached FP arms in the first shipping startup
+frame. A cold main-scene trace reproduced the order: avatar evaluation saw a
+zero camera offset before SpringArm placed it3.5m away. Initializing the actual
+camera offset before enabling it fixes the cause. Native8 and actual Mobile9
+passed, with root-inspected BEFORE/AFTER first frames and retained FP/TP input.
+See PLAYER_STARTUP_05.md; warmed-up screenshot tests alone missed this defect.
+
+The additional actual water-eye audit separated a coarse boundary geometry
+error from a visibly mismatched clear-air haze colour. Corrected coarse edge
+fans retain detailed/physical terrain. Fair-weather haze now matches the distant
+ridge colours; rain, fog and night retain their earlier colour. Native haze8,
+boundary11 and retained seam16 passed. The paired Mobile render passed18;
+final combined-source CI must recapture it. COAST_HAZE_LR005.md distinguishes
+the visible correction, unchanged pixels, extra geometry and worker timings.
+
+The original official0.2 APK was downloaded and its real v2/v3 certificate
+verified. It differs from the accepted0.5 development certificate, so an ordinary
+in-place update from that APK is incompatible. The build now requires the
+existing signing key and pins its public certificate before export and after
+apksigner verification; it never silently generates a replacement. No production
+key or private signing material was published. ANDROID_UPGRADE_05.md describes
+the observed difference and an optional owner-controlled backup approach whose
+physical restore is explicitly untested.
+
+Delivery inspection now binds the native obstacle/coast source inventories,
+real observer media and actual matched-profile output format to the selected
+Git commit. Final local Python175/175, focused delivery48 and all five asset
+manifest gates pass. The independent source-bound0.4/current comparison must run only
+after this checkout is clean and all other local engine jobs have stopped.
+Final Actions, independent artifact inspection, actual image review and final
+delivery remain required. No physical A35 or subjective listening acceptance.
+The recovered89b6485 workflow49512732095 completed successfully while this
+checkpoint was prepared; its ARM64 APK/embedded source,13notices and Android
+11/20/23 checks were independently inspected. It remains an intermediate source.
+With that recovery run retained, feature-branch concurrency now favours the
+newest source instead of spending another full run on an obsolete checkpoint;
+main runs are never cancelled by this rule. Cancellation is not recorded as a
+successful test and final acceptance still requires the entire newest run.
+The fresh official inbox still contains LR-001 through LR-006; it is not edited
+or merged. PR2 remains Draft and main is unchanged.
+
 ## 2026-12-15 — swimming controls and complete motion evidence
 
 Parentfe3d99955bd091c4084191210f747eb1421e2999, APK code13. The inspected

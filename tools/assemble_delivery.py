@@ -24,6 +24,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ARTIFACTS = ("orom-android-arm64", "orom-build-evidence", "orom-android-evidence", "orom-native-product-evidence")
 BASELINE_COMMIT = "200f89d7a3a46e84c674d93ce3d2e8aedd45a401"
+PROFILE_ENGINE_SHA256 = "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
 APKSIG_SHA256 = "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
 RUNTIME_ERRORS = re.compile(r"SCRIPT ERROR|Parse Error|Shader compilation failed|FATAL EXCEPTION|Fatal signal|ANR in com\.orom\.stillwaters|\bERROR:|ObjectDB instances leaked|resources still in use|\b[EF]\s+godot\s*:", re.I)
 EVIDENCE_SUFFIXES = {".json", ".log", ".txt", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".wav", ".ogg", ".avi", ".mp4", ".xml"}
@@ -45,7 +46,15 @@ REQUIRED_GATES = (
     ("qa/phone_audio_test.gd", "phone-audio.log", "phone-audio.json", "OROM_PHONE_AUDIO_OK"),
     ("qa/audio_context_test.gd", "audio-context.log", "audio-context.json", "OROM_AUDIO_CONTEXT_OK"),
     ("qa/coast_surface_capture.gd", "coast-surface-render.log", "coast-surface-render.json", "OROM_COAST_SURFACE_RENDER_OK"),
+    ("qa/coast_haze_test.gd", "coast-haze-native.log", "coast-haze-native.json", "OROM_COAST_HAZE_OK"),
+    ("qa/coast_boundary_test.gd", "coast-boundary-native.log", "coast-boundary-native.json", "OROM_COAST_BOUNDARY_OK"),
+    ("qa/coast_boundary_equivalence_test.gd", "coast-boundary-equivalence.log", "coast-boundary-equivalence.json", "OROM_COAST_BOUNDARY_EQUIVALENCE_OK"),
+    ("qa/coast_boundary_profile.gd", "coast-boundary-worker-profile.log", "coast-boundary-worker-profile.json", "OROM_COAST_BOUNDARY_PROFILE_OK"),
+    ("qa/coast_haze_capture.gd", "coast-haze-render.log", "coast-haze-render.json", "OROM_COAST_HAZE_RENDER_OK"),
+    ("qa/player_startup_test.gd", "player-startup-native.log", "player-startup-native.json", "OROM_PLAYER_STARTUP_OK"),
+    ("qa/player_startup_test.gd", "player-startup-render.log", "player-startup-render.json", "OROM_PLAYER_STARTUP_OK"),
     ("qa/npc_obstacles_test.gd", "npc-obstacles.log", "npc-obstacles.json", "OROM_NPC_OBSTACLES_OK"),
+    ("qa/npc_obstacles_capture.gd", "npc-obstacles-capture.log", "npc-obstacles-capture.json", "OROM_NPC_OBSTACLES_CAPTURE_OK"),
 )
 JAVA_VERIFY = r'''import com.android.apksig.ApkVerifier;
 import java.io.File;
@@ -74,6 +83,10 @@ class Refusal(RuntimeError):
 def require(condition, message):
     if not condition:
         raise Refusal(message)
+
+
+def finite_positive(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
 
 
 def digest(path: Path) -> str:
@@ -142,8 +155,12 @@ def verify_source_hashes(repo, commit, recorded, label, *, allow_prepared_assets
             continue
         data = git(repo, "cat-file", "blob", tree[relative])
         require(hashlib.sha256(data).hexdigest() == sha, f"Stale source hash: {label}/{relative}")
-        if isinstance(value, dict) and "git_blob" in value:
-            require(value["git_blob"] == tree[relative], f"Wrong source Git blob: {label}/{relative}")
+        if isinstance(value, dict):
+            for key in ("git_blob", "blob"):
+                if key in value:
+                    require(value[key] == tree[relative], f"Wrong source Git blob: {label}/{relative}")
+            if "bytes" in value:
+                require(type(value["bytes"]) is int and value["bytes"] == len(data), f"Wrong source byte count: {label}/{relative}")
         checked[relative] = sha
     return {"verified_git_files": checked, "prepared_asset_hashes_recorded_by_CI": prepared,
             "prepared_asset_scope": "Untracked prepared assets are recorded by this exact artifact/run; they are not described as Git blobs."}
@@ -236,7 +253,7 @@ def check_report(report, label):
         require(report["passed"] is True, f"Failed report: {label}")
     if "failures" in report:
         require(report["failures"] == [], f"Nonempty failures: {label}")
-    for flag in ("completed", "source_stable"):
+    for flag in ("completed", "source_stable", "source_unchanged"):
         if flag in report:
             require(report[flag] is True, f"Incomplete/unstable report: {label}")
     checks = report.get("checks")
@@ -289,6 +306,9 @@ def media_references(value):
             name = str(archive_name(path.removeprefix("res://")))
             if PurePosixPath(name).suffix.lower() in {".png", ".jpg", ".jpeg", ".wav", ".avi", ".mp4"}:
                 yield value
+        for name in value.get("files", []) if isinstance(value.get("files"), list) else []:
+            if isinstance(name, str) and name.startswith("res://build/"):
+                yield from media_references({"path": name})
         for child in value.values():
             yield from media_references(child)
     elif isinstance(value, list):
@@ -336,6 +356,75 @@ def inspect_report_media(root, report, label):
     return found
 
 
+def verify_declared_gate_sources(repo, commit, script, recorded, label):
+    text = git(repo, "show", f"{commit}:{script}").decode()
+    declared = re.search(r"(?m)^\s*const\s+SOURCES\s*(?::=|=)\s*(\[[^\]]*\])", text)
+    require(declared is not None, f"Gate has no declared source inventory: {label}")
+    inventory = json.loads(declared[1])
+    require(isinstance(inventory, list) and inventory and all(isinstance(path, str) for path in inventory), f"Invalid source inventory: {label}")
+    require(isinstance(recorded, dict) and set(recorded) == set(inventory), f"Report omits or changes its declared source inventory: {label}")
+    return verify_source_hashes(repo, commit, recorded, label)
+
+
+def inspect_boundary_worker_profile(report):
+    """Validate measured CPU work without inventing a performance threshold."""
+    require(report.get("engine_sha256") == PROFILE_ENGINE_SHA256 and report.get("engine_unchanged") is True,
+            "Coast worker profile lacks the unchanged official engine")
+    require(report.get("display") == "headless" and report.get("timing_threshold_applied") is False
+            and report.get("errors") == [], "Coast worker profile is not clean threshold-free CPU evidence")
+    samples = report.get("samples", [])
+    order = [(name, index) for index, names in enumerate((
+        ("baseline", "unoptimized", "optimized"), ("optimized", "baseline", "unoptimized"),
+        ("unoptimized", "optimized", "baseline"), ("baseline", "optimized", "unoptimized"))) for name in names]
+    require(isinstance(samples, list) and all(isinstance(row, dict) and type(row.get("round")) is int for row in samples)
+            and [(row.get("variant"), row.get("round")) for row in samples] == order,
+            "Coast worker profile omits or reorders its twelve real jobs")
+    for row in samples:
+        require(row.get("worker_main") is False and finite_positive(row.get("worker_ms"))
+                and row.get("horizon_nodes") == 1, "Coast worker job lacks actual off-thread work or native finalization")
+        stages = row.get("main_stage_ms", [])
+        require(isinstance(stages, list) and len(stages) == 3
+                and all(isinstance(ms, (int, float)) and not isinstance(ms, bool) and math.isfinite(ms) and ms >= 0 for ms in stages),
+                "Coast worker job lacks all three measured native finalization stages")
+        require(all(type(row.get(key)) is int and row[key] > 0 for key in ("vertices", "triangles", "array_bytes")),
+                "Coast worker job has no actual mesh output")
+    for name in ("baseline", "unoptimized", "optimized"):
+        rows = [row for row in samples if row["variant"] == name and row["round"] > 0]
+        times = sorted(row["worker_ms"] for row in rows)
+        stages = sorted(row["main_stage_ms"][0] for row in rows)
+        expected = {"samples": len(rows), "worker_median_ms": times[len(times) // 2], "worker_min_ms": times[0],
+                    "worker_max_ms": times[-1], "mesh_finalize_median_ms": stages[len(stages) // 2], "mesh_finalize_max_ms": stages[-1]}
+        require(report.get(name) == expected, f"Coast worker {name} summary differs from its measured rows")
+    return {"jobs": len(samples), "engine_sha256": report["engine_sha256"], "timing_threshold_applied": False,
+            "scope": "Headless CPU worker and native mesh finalization only; no renderer, Android or FPS inference."}
+
+
+def inspect_player_startup(report, rendered):
+    require(report.get("phase") == "after" and report.get("rendered") is rendered
+            and report.get("first_frame_defect_observed") is False, "Before/incorrect-mode startup evidence cannot prove the fix")
+    observations = report.get("observations", [])
+    require(isinstance(observations, list) and all(isinstance(row, dict) for row in observations), "Invalid startup observations")
+    first = [row for row in observations if row.get("event") == "first_completed_frame"]
+    created = [row for row in observations if row.get("event") == "main_ready_before_first_draw"]
+    require(len(first) == 1 and len(created) == 1, "Startup observation omits the actual first frame")
+    for row in (created[0], first[0]):
+        modes = row.get("body_shadow_modes", [])
+        require(row.get("first_person_intent") is False and row.get("first_person_arms") is False
+                and row.get("arms_visible") is False and row.get("camera_is_current") is True
+                and finite_positive(row.get("camera_distance")) and row["camera_distance"] > .75
+                and isinstance(modes, list) and modes and all(mode == 1 for mode in modes),
+                "Startup first frame still exposes close-camera proxies or hides the body")
+    require(created[0].get("draw_events") == 0 and created[0].get("physics_events") == 0,
+            "Startup state was staged after simulation/rendering")
+    if rendered:
+        require(report.get("renderer") == "mobile" and first[0].get("draw_events") == 1,
+                "Startup capture skipped the first actual Mobile frame")
+        expected = {"res://build/player-startup-after-" + label + ".png" for label in ("first-frame", "settled", "first-person", "returned")}
+        require({row.get("path") for row in report.get("views", [])} == expected, "Startup capture omits a camera transition view")
+    return {"first_frame_camera_distance": first[0]["camera_distance"], "rendered": rendered,
+            "scope": "Actual first cold scene frame and native camera transitions; no warmup frames omitted."}
+
+
 def inspect_required_gates(repo, commit, native, product):
     workflow = git(repo, "show", f"{commit}:.github/workflows/android.yml").decode()
     tree = source_tree(repo, commit)
@@ -350,14 +439,30 @@ def inspect_required_gates(repo, commit, native, product):
         require(len(matches) == 1, f"Missing/ambiguous declared gate log: {row['log']}")
         logs.append(require_gate_marker(matches[0], row["marker"]))
     reports = {}
-    for _, _, name, _ in REQUIRED_GATES:
-        path = one(native, name); report = read_json(path)
+    for script, _, name, _ in REQUIRED_GATES:
+        evidence = product if name == "npc-obstacles-capture.json" else native
+        path = one(evidence, name); report = read_json(path)
         result = {"checks": check_report(report, name), "sha256": digest(path)}
-        if "source_before" in report:
+        if name in ("npc-obstacles.json", "npc-obstacles-capture.json"):
+            require(report.get("source_stable") is True, "NPC obstacle gate lacks stable-source proof")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, "qa/npc_obstacles_test.gd", report.get("sources"), name)
+        elif name in ("coast-haze-native.json", "coast-boundary-native.json", "coast-boundary-equivalence.json", "coast-boundary-worker-profile.json", "coast-haze-render.json"):
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
+            if name != "coast-haze-render.json":
+                require(report.get("source_unchanged") is True, f"Native coast gate lacks unchanged-source proof: {name}")
+            if name == "coast-boundary-worker-profile.json":
+                result["worker_profile"] = inspect_boundary_worker_profile(report)
+        elif name in ("player-startup-native.json", "player-startup-render.json"):
+            require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
+            result["startup"] = inspect_player_startup(report, name == "player-startup-render.json")
+        elif "source_before" in report:
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_source_hashes(repo, commit, report["source_before"], name, allow_prepared_assets=True)
         elif "source_files" in report:
             result["source_proof"] = verify_source_hashes(repo, commit, report["source_files"], name)
+        elif "source_hashes" in report:
+            result["source_proof"] = verify_source_hashes(repo, commit, report["source_hashes"], name)
         elif "phone_source_sha256" in report:
             result["source_proof"] = verify_source_hashes(repo, commit, {"game/phone.gd": report["phone_source_sha256"]}, name)
         if name == "grip-after-render.json":
@@ -367,7 +472,17 @@ def inspect_required_gates(repo, commit, native, product):
         if name == "swim-verified-render.json":
             expected = {"shore", "wading", "entry", "stroke", "turn", "treading", "return", "land"}
             require(expected <= {row.get("view") for row in report.get("observations", [])}, "Missing continuous swimming route capture phase")
-        result["media"] = inspect_report_media(native, report, name)
+        result["media"] = inspect_report_media(evidence, report, name)
+        if name == "player-startup-render.json":
+            require(len(result["media"]) == 4 and all(row.get("dimensions") == [1280, 720] for row in result["media"].values()),
+                    "Startup first-frame/camera images differ from the declared viewport")
+        if name == "coast-haze-render.json":
+            labels = {phase + "-" + side for phase in ("far-day", "coast-day", "rain", "fog", "night") for side in ("before", "after")}
+            require(report.get("renderer") == "mobile" and {row.get("label") for row in report.get("samples", [])} == labels, "Coast haze capture lacks its matched clear/rain/fog/night views")
+            require(set(report.get("files", [])) == {"res://build/coast-haze-" + label + ".png" for label in labels}, "Coast haze file inventory is incomplete")
+            require(all(row.get("dimensions") == [1280, 720] for row in result["media"].values()), "Coast haze image dimensions differ")
+        if name == "npc-obstacles-capture.json":
+            result["observer_movie"] = inspect_npc_movie(evidence, report, commit)
         if name == "coast-surface-render.json":
             from PIL import Image
             for scenario in ("rim-before", "rim-after", "coast-before", "coast-after", "night-before", "night-after"):
@@ -462,7 +577,7 @@ def ffprobe(path):
     return json.loads(run(["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-show_format", "-of", "json", str(path)]))
 
 
-def inspect_movie(path, media):
+def inspect_movie(path, media, *, minimum_rms=.001):
     require(media.get("passed") is True and media.get("output", {}).get("sha256") == digest(path) and media["output"].get("bytes") == path.stat().st_size, "Native movie hash/length mismatch")
     probe = ffprobe(path)
     video = [s for s in probe["streams"] if s["codec_type"] == "video"]
@@ -476,8 +591,49 @@ def inspect_movie(path, media):
     pcm = np.frombuffer(run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-f", "f32le", "-acodec", "pcm_f32le", "-"], 180), dtype="<f4")
     require(pcm.size and bool(np.isfinite(pcm).all()), "Invalid native movie audio")
     rms, peak = float(np.sqrt(np.mean(pcm ** 2))), float(np.max(np.abs(pcm)))
-    require(rms > .001 and peak < 1, "Native movie audio is silent or clipped")
+    require(rms > minimum_rms and peak < 1, "Native movie audio is silent or clipped")
     return {"sha256": digest(path), "bytes": path.stat().st_size, "video_frames": int(v["nb_read_frames"]), "duration_seconds": float(probe["format"]["duration"]), "dimensions": [v["width"], v["height"]], "audio_codec": a["codec_name"], "decoded_audio_rms": rms, "decoded_audio_peak": peak, "scope": "Native-engine mix; no physical speaker or LAN acoustic certification"}
+
+
+def inspect_npc_movie(root, capture, commit):
+    media = read_json(one(root, "npc-obstacles-media.json"))
+    require(media.get("source_commit") == commit, "NPC observer movie records another source")
+    require(Path(str(media.get("input", {}).get("file", ""))).name == "npc-obstacles.avi"
+            and Path(str(media.get("output", {}).get("file", ""))).name == "OROM-NPC-obstacles.mp4"
+            and media.get("audio_source") == "Original Godot MovieMaker master mix retained, no external soundtrack", "NPC movie lacks its distinct native capture/mix provenance")
+    require(capture.get("renderer") == "mobile" and capture.get("encoded_fps") == 20
+            and type(capture.get("frames_observed")) is int and capture["frames_observed"] > 0
+            and media.get("video", {}).get("encoded_fps") == 20, "NPC capture/encoding cadence differs")
+    require(type(capture.get("arrival_frame")) is int and capture["arrival_frame"] > 0
+            and type(capture.get("closing_frames")) is int and capture["closing_frames"] >= 20
+            and capture["arrival_frame"] + capture["closing_frames"] == capture["frames_observed"], "NPC observer lacks its completed-goal/closing phase boundary")
+    observations = capture.get("samples")
+    require(isinstance(observations, list) and observations, "NPC movie lacks actual route observations")
+    previous = -1
+    for row in observations:
+        frame = row.get("frame")
+        require(type(frame) is int and previous < frame <= capture["arrival_frame"]
+                and isinstance(row.get("seconds"), (int, float)) and math.isclose(row["seconds"], frame / 20, abs_tol=1e-6), "NPC observation frame/time sequence is inconsistent")
+        previous = frame
+    # The encoder's existing numerical floor is used for this additional quiet
+    # observer clip. The primary gameplay movie retains its stricter .001 floor.
+    movie = inspect_movie(one(root, "OROM-NPC-obstacles.mp4"), media, minimum_rms=.00001)
+    require(movie["dimensions"] == [1280, 720] and movie["duration_seconds"] > 15
+            and movie["video_frames"] - capture["frames_observed"] == 8
+            and math.isclose(movie["video_frames"] / movie["duration_seconds"], 20, abs_tol=.02), "NPC encoded frames/duration do not cover its observed route")
+    from PIL import Image
+    pictures = {}
+    for view in ("start", "waiting", "detour", "arrived"):
+        path = one(root, "npc-obstacles-" + view + ".png")
+        with Image.open(path) as image:
+            image.load()
+            require(image.size == (1280, 720), "NPC observer still dimensions differ")
+        pictures[path.name] = {"sha256": digest(path), "bytes": path.stat().st_size}
+    return {"movie": movie, "media_report_sha256": digest(one(root, "npc-obstacles-media.json")),
+            "observed_frames": capture["frames_observed"], "arrival_frame": capture["arrival_frame"], "closing_frames": capture["closing_frames"],
+            "additional_movie_frames": movie["video_frames"] - capture["frames_observed"],
+            "route_observations": len(observations), "stills": pictures,
+            "scope": "Actual staged observer route and original numerical engine mix. Goal observations stop at arrival; the known eight MovieMaker teardown frames follow the report, verified in the completed native capture. No real-time device or subjective listening claim."}
 
 
 def inspect_phone_media(native):
@@ -517,10 +673,159 @@ def profile_valid(report, commit, label):
             require(isinstance(v, (int, float)) and math.isfinite(v) and v > 0, f"Invalid {key}: {label}")
 
 
+def profile_file_inventory(value, label, *, assets=False):
+    require(isinstance(value, dict) and value, f"Missing file inventory: {label}")
+    for name, entry in value.items():
+        relative = archive_name(name)
+        require(not assets or relative.parts[0] == "assets", f"Non-asset in inventory: {label}/{name}")
+        require(isinstance(entry, dict) and type(entry.get("bytes")) is int and entry["bytes"] >= 0
+                and re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))), f"Invalid file fingerprint: {label}/{name}")
+
+
+def inspect_comparator_profiles(args, historical):
+    """Validate the paired tool's actual format, never rename older evidence.
+
+    The historical packet anchors preserved 0.4 raw assets and its external
+    sampler. Its old timings are not substituted for either new engine run.
+    """
+    root = args.local_profile_dir
+    proof_path = root / "source-proof.json"
+    proof = read_json(proof_path)
+    require(proof.get("passed") is True and proof.get("baseline_commit") == BASELINE_COMMIT
+            and proof.get("current_commit") == args.commit, "Paired profile is unfinished or records another source")
+    require(historical is not None and args.baseline_dir is not None, "Paired profile needs its preserved historical baseline packet")
+    before = read_json(root / "before.json")
+    final_fields = {"passed", "outputs", "baseline_profile", "current_profile", "engine_sha256_after"}
+    final_fields.update(key + "_after" for key in ("baseline_source", "current_source", "baseline_assets", "current_assets", "backend_files"))
+    require(before == {key: value for key, value in proof.items() if key not in final_fields}, "Paired before/after receipt fields differ")
+    source_checks = {}
+    for label, commit in (("baseline", BASELINE_COMMIT), ("current", args.commit)):
+        source = proof.get(label + "_source_before")
+        require(source == proof.get(label + "_source_after"), f"Paired {label} source changed during capture")
+        require(isinstance(source, dict) and set(source) == set(source_tree(args.repo, commit)), f"Paired {label} source inventory is not the complete selected Git tree")
+        profile_file_inventory(source, label + " source")
+        require(all(isinstance(row.get("blob"), str) for row in source.values()), f"Missing paired {label} Git blob identities")
+        source_checks[label] = verify_source_hashes(args.repo, commit, source, "paired " + label)
+        assets = proof.get(label + "_assets_before")
+        require(assets == proof.get(label + "_assets_after"), f"Paired {label} raw assets/import settings changed")
+        profile_file_inventory(assets, label + " assets", assets=True)
+        tracked_assets = {name for name in source if name.startswith("assets/")}
+        require(tracked_assets <= set(assets), f"Paired {label} omits tracked raw assets/import settings")
+        for name in tracked_assets:
+            require(assets[name] == {key: source[name][key] for key in ("bytes", "sha256")}, f"Paired {label} asset differs from its Git source: {name}")
+    require(proof["baseline_assets_before"] == historical.get("all_asset_files_after"), "Paired 0.4 raw assets differ from the retained baseline packet")
+    for name, field in (("assets/visual/lighting.hdr", "hdr_after"), ("assets/visual/lighting.hdr.import", "hdr_import_after")):
+        require(proof["baseline_assets_before"].get(name) == historical.get(field)
+                and isinstance(historical.get(field), dict) and historical[field].get("bytes", 0) > 0, "Paired baseline HDR source/import is missing or changed")
+    wrapper = git(args.repo, "show", f"{args.commit}:tools/local_render.py").decode()
+    pin = re.search(r"(?m)^ENGINE_SHA256\s*=\s*['\"]([0-9a-f]{64})['\"]", wrapper)
+    require(pin is not None and pin[1] == PROFILE_ENGINE_SHA256
+            and proof.get("engine_sha256_before") == PROFILE_ENGINE_SHA256
+            and proof.get("engine_sha256_after") == PROFILE_ENGINE_SHA256, "Paired profile did not retain the pinned official engine binary")
+    backend = proof.get("backend_files_before")
+    require(isinstance(backend, dict) and backend == proof.get("backend_files_after"), "Paired native backend changed")
+    for name, sha in backend.items():
+        require(isinstance(name, str) and PurePosixPath(name).is_absolute() and "\x00" not in name
+                and re.fullmatch(r"[0-9a-f]{64}", str(sha)), "Invalid explicit native-backend fingerprint")
+    if backend:
+        require(any(name.endswith(".json") for name in backend) and any(not name.endswith(".json") for name in backend), "Explicit Vulkan ICD lacks its library fingerprint")
+    historical_path = args.baseline_dir / "profile04-engine46-source-proof.json"
+    old_harness_path = args.baseline_dir / "profile04-external-harness.gd"
+    require(digest(historical_path) == proof.get("historical_baseline_proof_sha256")
+            and old_harness_path.is_file() and not old_harness_path.is_symlink()
+            and digest(old_harness_path) == historical.get("external_harness_sha256")
+            and digest(old_harness_path) == proof.get("historical_baseline_harness_sha256"), "Paired profile changed or substituted historical evidence/harness")
+    outputs = proof.get("outputs")
+    profile_file_inventory(outputs, "paired outputs")
+    required = {"before.json", "baseline04.json", "current.json", "baseline04.log", "current.log", "baseline04-harness.gd", "current-harness.gd", "baseline04-runner.py", "current-runner.py"}
+    require(required <= set(outputs) and "source-proof.json" not in outputs, "Paired profile output inventory is incomplete")
+    require(all(path.is_file() and not path.is_symlink() for path in root.iterdir()), "Paired output contains a directory/link")
+    require(set(outputs) == {path.name for path in root.iterdir()} - {"source-proof.json"}, "Paired output inventory has missing or unlisted files")
+    for name, entry in outputs.items():
+        require(PurePosixPath(name).name == name and not secret_path(name), "Unsafe paired output filename")
+        path = root / name
+        require(path.stat().st_size == entry["bytes"] and digest(path) == entry["sha256"], f"Paired output bytes changed: {name}")
+    # The copied harness is permitted to redirect filenames/add metadata only.
+    # Reconstruct it with the exact selected tool, so a matching self-reported
+    # hash alone cannot bless altered samples, settings or staged scene setup.
+    comparator = source_module(args.repo, args.commit, "tools/profile_compare.py")
+    original_current = git(args.repo, "show", f"{args.commit}:qa/profile_route.gd").decode()
+    original_baseline = old_harness_path.read_text()
+    require(hashlib.sha256(original_current.encode()).hexdigest() == proof.get("source_profiler_sha256"), "Paired sampler does not match the selected Git profiler")
+    require(comparator.measurement_code(original_current) == comparator.measurement_code(original_baseline), "Paired coast measurement operations differ")
+    def coast_setup(text):
+        pieces = text.split("func _run() -> void:", 1)
+        require(len(pieces) == 2 and 'await sample("coast")' in pieces[1], "Unrecognized coast setup in paired harness")
+        return pieces[1].split('await sample("coast")', 1)[0]
+    require(coast_setup(original_current) == coast_setup(original_baseline), "Paired coast scene/camera/settings setup differs")
+    output_directory = None
+    for label, original, commit, field in (("baseline04", original_baseline, BASELINE_COMMIT, "baseline"), ("current", original_current, args.commit, "current")):
+        path = root / (label + "-harness.gd")
+        require(digest(path) == proof.get(field + "_harness_sha256"), f"Paired {label} external harness changed")
+        text = path.read_text()
+        matches = re.findall(r'FileAccess\.open\(("(?:[^"\\]|\\.)*"),\s*FileAccess\.WRITE\)', text)
+        require(len(matches) == 1, f"Paired {label} harness report destination is ambiguous")
+        target = Path(json.loads(matches[0]))
+        require(target.is_absolute() and target.name == label + ".json", f"Unexpected paired {label} output destination")
+        require(output_directory is None or target.parent == output_directory, "Paired harnesses did not write one shared output directory")
+        output_directory = target.parent
+        require(text == comparator.external_harness(original, output_directory, label, commit), f"Paired {label} harness changed measurement/scene operations")
+    reports = {label: read_json(root / (label + ".json")) for label in ("baseline04", "current")}
+    old, new = reports["baseline04"], reports["current"]
+    require(old == proof.get("baseline_profile") and new == proof.get("current_profile"), "Paired standalone and receipt reports disagree")
+    require(proof.get("renderer") in ("mobile", "gl_compatibility"), "Unknown paired renderer")
+    for key in ("engine", "renderer", "adapter", "resolution", "quality", "physics_backend_setting", "physics_ticks", "platform"):
+        require(key in old and old[key] == new.get(key), f"Paired profiling conditions differ: {key}")
+    require(old["renderer"] == proof["renderer"] and old["engine"] == "4.6.3-stable (official)"
+            and old["platform"] == "Linux" and old["resolution"] == [1280, 720]
+            and isinstance(old["adapter"], str) and old["adapter"]
+            and all(isinstance(old[key], str) and old[key] for key in ("quality", "physics_backend_setting"))
+            and type(old["physics_ticks"]) is int and old["physics_ticks"] > 0, "Paired actual engine/backend/settings are invalid")
+    from PIL import Image
+    for label, commit in (("baseline04", BASELINE_COMMIT), ("current", args.commit)):
+        report = reports[label]
+        profile_valid(report, commit, "paired " + label)
+        require(report.get("label") == label and report["samples"][0]["scenario"] == "coast", f"Paired {label} lacks its real first coast sample")
+        log = root / (label + ".log")
+        scan_logs(log); require_gate_marker(log, "OROM_PROFILE_OK " + label)
+        lines = [re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", line).strip() for line in log.read_text().splitlines()]
+        for phase in ("BEFORE", "AFTER"):
+            require(lines.count("OROM_LOCAL_ENGINE_" + phase + " sha256=" + PROFILE_ENGINE_SHA256) == 1, f"Paired {label} lacks actual engine integrity {phase.lower()}")
+        rendered = [line for line in lines if re.match(r"^(?:Vulkan .* - (?:Forward )?Mobile|OpenGL API .* - Compatibility) - Using Device", line)]
+        require(len(rendered) == 1 and ((rendered[0].startswith("Vulkan ")) == (proof["renderer"] == "mobile"))
+                and report["adapter"] in rendered[0], f"Paired {label} raw renderer/adapter differs from its report")
+        samples = [json.loads(line.removeprefix("OROM_PROFILE_SAMPLE ")) for line in lines if line.startswith("OROM_PROFILE_SAMPLE ")]
+        expected = [{key: value for key, value in row.items() if key != "staged_load_and_sample_wall_ms"} for row in report["samples"]]
+        require(samples == expected, f"Paired {label} raw timing samples differ from its report")
+        for row in report["samples"]:
+            elapsed = row.get("elapsed_seconds")
+            require(isinstance(elapsed, (int, float)) and math.isfinite(elapsed) and elapsed > 0
+                    and row["sample_frames"] == 60 and math.isclose(row["mean_fps"], 60 / elapsed, rel_tol=1e-6)
+                    and row["frame_p95_ms"] >= row["frame_p50_ms"]
+                    and isinstance(row.get("render_scale"), (int, float)) and 0 < row["render_scale"] <= 2, f"Paired {label} has inconsistent timing/scale: {row['scenario']}")
+            name = label + "-" + row["scenario"] + ".png"
+            require(name in outputs, f"Paired {label} has no hashed scenario image: {row['scenario']}")
+            with Image.open(root / name) as image:
+                image.load()
+                require(image.format == "PNG" and image.size == tuple(report["resolution"])
+                        and max(hi - lo for lo, hi in image.convert("RGB").getextrema()) >= 20, f"Blank/invalid paired scenario image: {name}")
+    for key in ("sample_frames", "render_scale"):
+        require(old["samples"][0][key] == new["samples"][0][key], f"Paired coast sample settings differ: {key}")
+    files = [(root / name, "paired-current-0.4/" + name) for name in sorted(outputs) if evidence_file_allowed(name)]
+    files.append((proof_path, "paired-current-0.4/source-proof.json"))
+    return {"comparison_available": True, "format": "profile_compare.source-proof",
+            "current": new, "baseline_0_4_same_engine_evaluation": old, "current_source_proof": proof,
+            "verified_source_inventories": source_checks, "same_engine_version": True, "same_engine_binary": True,
+            "same_renderer": True, "same_measurement_and_coast_setup": True, "output_sha256": digest(proof_path),
+            "limitations": "Fresh sequential paired coast samples on the recorded shared-host software backend; original 0.4 source and recorded prepared assets retained. No A35 FPS, causal speedup, battery/thermal or controlled memory-saving claim. Generated asset/backend fingerprints are recorded inputs, not additional Git blobs."}, files
+
+
 def inspect_local_profiles(args):
     files = []
     result = {"comparison_available": False, "limitations": "Short shared-host software samples; renderer/cache preparation differ where documented. No A35 FPS, thermal/battery or controlled memory saving is inferred."}
-    if args.local_profile_dir is not None:
+    paired = args.local_profile_dir is not None and any((args.local_profile_dir / name).exists() for name in ("source-proof.json", "before.json", "baseline04.json", "current.json"))
+    historical = None
+    if args.local_profile_dir is not None and not paired:
         root = args.local_profile_dir
         path = root / f"profile-{args.commit[:7]}.json"
         after = read_json(path); profile_valid(after, args.commit, str(path))
@@ -542,6 +847,7 @@ def inspect_local_profiles(args):
         root = args.baseline_dir; path = root / "profile04-engine46.json"
         before = read_json(path); profile_valid(before, BASELINE_COMMIT, str(path))
         proof = read_json(root / "profile04-engine46-source-proof.json")
+        historical = proof
         require(proof.get("source_commit") == BASELINE_COMMIT and proof.get("has_run") is True and proof.get("source_unchanged_after_capture") is True and proof.get("engine_unchanged") is True, "0.4 baseline lacks preserved source/engine proof")
         require(digest(path) == proof.get("profile_sha256") and digest(root / "profile04-engine46-coast.png") == proof.get("capture_sha256"), "0.4 baseline file hashes differ")
         require(proof.get("all_assets_unchanged_after_capture") is True and proof.get("tracked_source_sha256_before") == proof.get("tracked_source_sha256_after") and proof.get("all_assets_sha256_before") == proof.get("all_assets_sha256_after"), "0.4 source/assets changed during profiling")
@@ -562,6 +868,11 @@ def inspect_local_profiles(args):
             renderer = before.get("renderer") == current.get("renderer")
             binary = proof.get("engine_sha256_after") == result["current_source_proof"].get("engine_sha256_before_and_after")
             result.update({"comparison_available": engine and renderer and binary, "same_engine_version": engine, "same_engine_binary": binary, "same_renderer": renderer})
+    if paired:
+        old_result = result.get("baseline_0_4_same_engine_evaluation")
+        result, paired_files = inspect_comparator_profiles(args, historical)
+        result["historical_0_4_retained_packet"] = old_result
+        files += paired_files
     return result, files
 
 
@@ -709,7 +1020,7 @@ def guide_tajik(proof, apk_name, source_name, movie_name):
 
 1. Файли APK-ро ба телефони Android-и ARM64 гузаронед ва hash-ро бо `SHA256SUMS.txt` муқоиса кунед.
 2. Файлро аз My Files ё download-и худ кушоед. Агар Android иҷозати насб аз ҳамин манбаъро пурсад, онро барои барномаи кушояндаи APK диҳед ва баъд аз насб боз хомӯш кунед.
-3. Барои навсозӣ имзо бояд мувофиқ ва versionCode барои Android қобили қабул бошад. Хатои имзоро бо пок кардани маълумоти бозӣ ҳал накунед: аввал имзои насби пешинаро муқоиса кунед. Ҳазфи барнома метавонад сабти ҷаҳон ва Gallery-ро пок кунад.
+3. APK-и расмии 0.2 аз run `49384814653` имзои дигар дорад ва ба ҳамин APK **бевосита навсозӣ намешавад**. Имзои санҷидашудаи он `bc6763b04e3c13a4035d15b427f55ea3dbbb690cd22837fa792f3fc96c314562` аст; имзои баста дар боло нишон дода шудааст. То мавҷуд будани нусхаи эҳтиётии санҷидашуда насби пешинаро нигоҳ доред ва маълумоти онро пок накунед. Ҳазфи барнома метавонад ҷаҳон ва Gallery-ро нобуд кунад; муваффақияти backup ё барқароркунӣ дар телефони шумо санҷида нашудааст. Навсозиҳои 0.5 бо калиди development-и қабулшуда метавонанд дар ҷой насб шаванд, агар versionCode ҳам мувофиқ бошад. [Дастури гузариш аз 0.2](https://github.com/Khayom1/orom-game/blob/{commit}/docs/ANDROID_UPGRADE_05.md)-ро хонед.
 4. Бозии якнафара интернет, ҳисоби беруна ё пардохт талаб намекунад. Balanced ҳадафи 30 FPS дорад; устувории он дар Galaxy A35-и ҷисмонӣ ҳанӯз чен нашудааст.
 
 Manifest танҳо INTERNET барои socket-и LAN ва RECORD_AUDIO барои занги интихобкардаи бозигарро талаб мекунад. Дар оғози офлайн микрофон фаъол намешавад; иҷозат ҳангоми оғози воқеии занг пурсида мешавад.
@@ -851,7 +1162,7 @@ def parser():
     p.add_argument("--apksig-jar", type=Path, required=True); p.add_argument("--apksig-sha256", default=APKSIG_SHA256)
     p.add_argument("--expected-certificate-sha256", required=True)
     p.add_argument("--baseline-dir", type=Path, help="Optional explicit historical 0.4 profile04-engine46 directory")
-    p.add_argument("--local-profile-dir", type=Path, help="Optional exact-final-source profile-{commit[:7]} directory")
+    p.add_argument("--local-profile-dir", type=Path, help="Optional exact-source profile_compare output (requires --baseline-dir), or legacy profile-{commit[:7]} directory")
     return p
 
 

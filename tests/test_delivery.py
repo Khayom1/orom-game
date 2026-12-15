@@ -5,6 +5,7 @@ import io
 from pathlib import Path
 import subprocess
 import tempfile
+import types
 import unittest
 import warnings
 from unittest.mock import patch
@@ -149,6 +150,183 @@ class PackagerIntegrityTests(unittest.TestCase):
         report={"source_commit":"c"*40,"physical_A35":False,"samples":[{"scenario":"coast","sample_frames":60,"frame_p50_ms":12,"frame_p95_ms":18,"mean_fps":60}]}
         with self.assertRaises(pack.Refusal):pack.profile_valid(report,COMMIT,"fixture")
 
+    def paired_profile_fixture(self):
+        """Small Git/PNG receipts only; this fixture never runs a game/profile."""
+        from PIL import Image, ImageDraw
+        repo,unused=self.make_repo()
+        (repo/"assets/visual").mkdir(parents=True)
+        (repo/"assets/visual/lighting.hdr").write_bytes(b"fixture HDR fingerprint; not rendered\n")
+        (repo/"assets/visual/lighting.hdr.import").write_bytes(b"fixture import settings\n")
+        pack.git(repo,"add","assets");pack.git(repo,"commit","-m","baseline fixture")
+        baseline=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        actual=Path(__file__).resolve().parents[1]
+        for name in ("qa/profile_route.gd","tools/profile_compare.py","tools/local_render.py"):
+            target=repo/name;target.parent.mkdir(exist_ok=True);target.write_bytes((actual/name).read_bytes())
+        (repo/"game.py").write_text("current committed fixture\n")
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","current fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        historical=self.root/"historical";historical.mkdir()
+        paired=self.root/"paired";paired.mkdir()
+        def fingerprint(path):
+            return {"bytes":path.stat().st_size,"sha256":pack.digest(path)}
+        def snapshot(sha):
+            return {name:{"blob":blob,"bytes":len(data),"sha256":pack.hashlib.sha256(data).hexdigest()}
+                    for name,blob in pack.source_tree(repo,sha).items()
+                    for data in [pack.git(repo,"cat-file","blob",blob)]}
+        assets={str(path.relative_to(repo)):fingerprint(path) for path in (repo/"assets").rglob("*") if path.is_file()}
+        sources={"baseline":snapshot(baseline),"current":snapshot(commit)}
+        row={"scenario":"coast","sample_frames":60,"elapsed_seconds":2.0,"frame_p50_ms":32.0,"frame_p95_ms":40.0,"mean_fps":30.0,"render_scale":.85,"median_draw_calls":10,"median_primitives":100,"engine_static_mib":20,"reported_video_mib":15}
+        report={"physical_A35":False,"engine":"4.6.3-stable (official)","platform":"Linux","renderer":"mobile","adapter":"llvmpipe (fixture)","resolution":[1280,720],"quality":"fixture settings","physics_backend_setting":"GodotPhysics3D","physics_ticks":60,"samples":[row]}
+        original=(repo/"qa/profile_route.gd").read_text()
+        prefix,tail=original.split('\tawait sample("coast")',1)
+        old_harness=prefix+'\tawait sample("coast")\n'+tail[tail.index('\tvar result:={'):]
+        old_path=historical/"profile04-external-harness.gd";old_path.write_text(old_harness)
+        image=Image.new("RGB",(1280,720),(20,40,60));ImageDraw.Draw(image).rectangle((640,0,1279,719),fill=(120,150,190))
+        old_image=historical/"profile04-engine46-coast.png";image.save(old_image)
+        old_report=dict(report,source_commit=baseline,label="historical",renderer="gl_compatibility")
+        old_report_path=historical/"profile04-engine46.json";pack.write_json(old_report_path,old_report)
+        old_log=historical/"profile04-engine46-run.log";old_log.write_text("OROM_PROFILE_OK historical\n")
+        old_proof={"source_commit":baseline,"has_run":True,"source_unchanged_after_capture":True,"engine_unchanged":True,"all_assets_unchanged_after_capture":True,
+                   "tracked_source_sha256_before":"a"*64,"tracked_source_sha256_after":"a"*64,"all_assets_sha256_before":"b"*64,"all_assets_sha256_after":"b"*64,
+                   "engine_sha256_before":pack.PROFILE_ENGINE_SHA256,"engine_sha256_after":pack.PROFILE_ENGINE_SHA256,
+                   "tracked_files":sources["baseline"],"all_asset_files_after":assets,
+                   "hdr_before":assets["assets/visual/lighting.hdr"],"hdr_after":assets["assets/visual/lighting.hdr"],
+                   "hdr_import_before":assets["assets/visual/lighting.hdr.import"],"hdr_import_after":assets["assets/visual/lighting.hdr.import"],
+                   "profile_sha256":pack.digest(old_report_path),"capture_sha256":pack.digest(old_image),"raw_log_sha256":pack.digest(old_log),"external_harness_sha256":pack.digest(old_path)}
+        old_proof_path=historical/"profile04-engine46-source-proof.json";pack.write_json(old_proof_path,old_proof)
+        generator=pack.source_module(repo,commit,"tools/profile_compare.py")
+        for label,source,sha in (("baseline04",old_harness,baseline),("current",original,commit)):
+            (paired/(label+"-harness.gd")).write_text(generator.external_harness(source,paired,label,sha))
+            (paired/(label+"-runner.py")).write_text("# test fixture; never executed\n")
+            measured=dict(report,source_commit=sha,label=label)
+            pack.write_json(paired/(label+".json"),measured)
+            (paired/(label+".log")).write_text("OROM_LOCAL_ENGINE_BEFORE sha256="+pack.PROFILE_ENGINE_SHA256+"\nVulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (fixture)\nOROM_PROFILE_SAMPLE "+json.dumps(row)+"\nOROM_PROFILE_OK "+label+"\nOROM_LOCAL_ENGINE_AFTER sha256="+pack.PROFILE_ENGINE_SHA256+"\n")
+            image.save(paired/(label+"-coast.png"))
+        before={"scope":"Unit fixture only; no engine/native measurements", "baseline_commit":baseline,"current_commit":commit,"renderer":"mobile","engine_sha256_before":pack.PROFILE_ENGINE_SHA256,
+                "source_profiler_sha256":pack.digest(repo/"qa/profile_route.gd"),"historical_baseline_proof_sha256":pack.digest(old_proof_path),"historical_baseline_harness_sha256":pack.digest(old_path),
+                "baseline_harness_sha256":pack.digest(paired/"baseline04-harness.gd"),"current_harness_sha256":pack.digest(paired/"current-harness.gd"),"backend_files_before":{"/fixture/icd.json":"a"*64,"/fixture/lvp.so":"b"*64}}
+        for label in ("baseline","current"):
+            before[label+"_source_before"]=sources[label]
+            before[label+"_assets_before"]=copy.deepcopy(assets)
+        pack.write_json(paired/"before.json",before)
+        proof=copy.deepcopy(before)
+        for key in ("baseline_source","current_source","baseline_assets","current_assets","backend_files"):
+            proof[key+"_after"]=copy.deepcopy(before[key+"_before"])
+        proof.update(passed=True,engine_sha256_after=pack.PROFILE_ENGINE_SHA256,baseline_profile=pack.read_json(paired/"baseline04.json"),current_profile=pack.read_json(paired/"current.json"))
+        proof["outputs"]={path.name:fingerprint(path) for path in paired.iterdir()}
+        pack.write_json(paired/"source-proof.json",proof)
+        args=types.SimpleNamespace(repo=repo,commit=commit,baseline_dir=historical,local_profile_dir=paired)
+        return args,baseline,proof
+
+    def reseal_profile_fixture(self,args,proof,*,before=False,outputs=()):
+        if before:
+            initial=pack.read_json(args.local_profile_dir/"before.json")
+            pack.write_json(args.local_profile_dir/"before.json",{key:proof[key] for key in initial if key in proof})
+            outputs=(*outputs,"before.json")
+        for name in outputs:
+            path=args.local_profile_dir/name
+            proof["outputs"][name]={"bytes":path.stat().st_size,"sha256":pack.digest(path)}
+        pack.write_json(args.local_profile_dir/"source-proof.json",proof)
+
+    def test_paired_profile_format_is_read_only_and_does_not_reuse_historical_timing(self):
+        args,baseline,proof=self.paired_profile_fixture()
+        original={str(path):pack.digest(path) for root in (args.local_profile_dir,args.baseline_dir) for path in root.iterdir()}
+        (args.repo/"game.py").write_text("dirty workspace is not the selected Git tree\n")
+        with patch.object(pack,"BASELINE_COMMIT",baseline):result,files=pack.inspect_local_profiles(args)
+        self.assertTrue(result["comparison_available"])
+        self.assertEqual(result["format"],"profile_compare.source-proof")
+        self.assertEqual(result["baseline_0_4_same_engine_evaluation"]["renderer"],"mobile")
+        self.assertEqual(result["historical_0_4_retained_packet"]["renderer"],"gl_compatibility")
+        self.assertEqual(set(result["verified_source_inventories"]["current"]["verified_git_files"]),set(proof["current_source_before"]))
+        self.assertTrue(all(pack.evidence_file_allowed(name) for _,name in files))
+        self.assertIn("paired-current-0.4/baseline04.json",{name for _,name in files})
+        self.assertFalse(any(path.suffix in (".py",".gd") for path,_ in files))
+        self.assertEqual(original,{str(path):pack.digest(path) for root in (args.local_profile_dir,args.baseline_dir) for path in root.iterdir()})
+
+    def test_paired_profile_complete_exact_sources_and_unchanged_assets_are_required(self):
+        args,baseline,valid=self.paired_profile_fixture()
+        variants=[]
+        for label in ("baseline","current"):
+            for damage in ("missing","sha256","blob","bytes"):
+                bad=copy.deepcopy(valid)
+                for suffix in ("before","after"):
+                    value=bad[label+"_source_"+suffix]
+                    if damage=="missing":value.pop("game.py")
+                    else:value["game.py"][damage]={"sha256":"f"*64,"blob":"f"*40,"bytes":999}[damage]
+                variants.append(bad)
+        bad=copy.deepcopy(valid);bad["current_assets_after"]["assets/visual/lighting.hdr"]["sha256"]="f"*64;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["current_source_after"]["game.py"]["sha256"]="f"*64;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["baseline_assets_before"].pop("assets/visual/lighting.hdr");bad["baseline_assets_after"].pop("assets/visual/lighting.hdr");variants.append(bad)
+        with patch.object(pack,"BASELINE_COMMIT",baseline):
+            for bad in variants:
+                self.reseal_profile_fixture(args,bad,before=True)
+                with self.subTest(damage=bad),self.assertRaises(pack.Refusal):pack.inspect_local_profiles(args)
+
+    def test_paired_profile_rejects_engine_backend_commit_and_renderer_mismatch(self):
+        args,baseline,valid=self.paired_profile_fixture()
+        variants=[]
+        bad=copy.deepcopy(valid);bad["engine_sha256_before"]="f"*64;bad["engine_sha256_after"]="f"*64;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["backend_files_after"]["/fixture/lvp.so"]="f"*64;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["current_commit"]="f"*40;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["renderer"]="gl_compatibility";variants.append(bad)
+        with patch.object(pack,"BASELINE_COMMIT",baseline):
+            for bad in variants:
+                self.reseal_profile_fixture(args,bad,before=True)
+                with self.subTest(damage=bad),self.assertRaises(pack.Refusal):pack.inspect_local_profiles(args)
+            self.reseal_profile_fixture(args,copy.deepcopy(valid),before=True)
+            bad=copy.deepcopy(valid);bad["current_profile"]["physics_ticks"]=30
+            pack.write_json(args.local_profile_dir/"current.json",bad["current_profile"])
+            self.reseal_profile_fixture(args,bad,outputs=("current.json",))
+            with self.assertRaisesRegex(pack.Refusal,"conditions differ"):pack.inspect_local_profiles(args)
+
+    def test_paired_profile_missing_or_mutated_output_cannot_be_hidden_by_hashes(self):
+        args,baseline,valid=self.paired_profile_fixture()
+        root=args.local_profile_dir
+        original_log=(root/"current.log").read_text()
+        variants=(original_log+"ERROR: concrete native failure\n",
+                  original_log.replace("OROM_LOCAL_ENGINE_AFTER","REMOVED_ENGINE_AFTER"),
+                  original_log.replace("Vulkan 1.4.305 - Forward Mobile","OpenGL API 4.5 - Compatibility"),
+                  original_log.replace('"mean_fps": 30.0','"mean_fps": 29.0'))
+        with patch.object(pack,"BASELINE_COMMIT",baseline):
+            runner=root/"current-runner.py";original_runner=runner.read_text()
+            runner.write_text(original_runner+"# changed after capture\n")
+            with self.assertRaisesRegex(pack.Refusal,"output bytes changed"):pack.inspect_local_profiles(args)
+            runner.write_text(original_runner)
+            for changed in variants:
+                (root/"current.log").write_text(changed)
+                self.reseal_profile_fixture(args,copy.deepcopy(valid),outputs=("current.log",))
+                with self.subTest(log=changed),self.assertRaises(pack.Refusal):pack.inspect_local_profiles(args)
+            (root/"current.log").write_text(original_log)
+            self.reseal_profile_fixture(args,copy.deepcopy(valid),outputs=("current.log",))
+            (root/"unlisted.json").write_text("{}")
+            with self.assertRaisesRegex(pack.Refusal,"unlisted files"):pack.inspect_local_profiles(args)
+            (root/"unlisted.json").unlink()
+            from PIL import Image
+            Image.new("RGB",(1280,720),(0,0,0)).save(root/"current-coast.png")
+            self.reseal_profile_fixture(args,copy.deepcopy(valid),outputs=("current-coast.png",))
+            with self.assertRaisesRegex(pack.Refusal,"Blank/invalid"):pack.inspect_local_profiles(args)
+            (root/"source-proof.json").unlink()
+            with self.assertRaisesRegex(pack.Refusal,"Missing/unsafe JSON"):pack.inspect_local_profiles(args)
+
+    def test_paired_profile_resigned_harness_cannot_change_sampler(self):
+        args,baseline,proof=self.paired_profile_fixture()
+        path=args.local_profile_dir/"current-harness.gd"
+        path.write_text(path.read_text().replace("for frame in 60:","for frame in 1:"))
+        proof["current_harness_sha256"]=pack.digest(path)
+        self.reseal_profile_fixture(args,proof,before=True,outputs=(path.name,))
+        with patch.object(pack,"BASELINE_COMMIT",baseline),self.assertRaisesRegex(pack.Refusal,"changed measurement/scene"):pack.inspect_local_profiles(args)
+
+    def test_legacy_current_profile_still_supported(self):
+        repo,commit=self.make_repo();root=self.root/"legacy";root.mkdir()
+        report={"source_commit":commit,"physical_A35":False,"samples":[{"scenario":"coast","sample_frames":60,"frame_p50_ms":12,"frame_p95_ms":18,"mean_fps":60}]}
+        pack.write_json(root/("profile-"+commit[:7]+".json"),report)
+        pack.write_json(root/("profile-source-"+commit[:7]+".json"),{"source_commit":commit,"verified_against_git_tree":True,"unchanged_after_capture":True,"files":{"game.py":pack.digest(repo/"game.py")}})
+        (root/("profile-"+commit[:7]+".log")).write_text("OROM_PROFILE_OK legacy\n")
+        (root/"profile-coast.png").write_bytes(b"historical filename contract fixture")
+        result,files=pack.inspect_local_profiles(types.SimpleNamespace(repo=repo,commit=commit,baseline_dir=None,local_profile_dir=root))
+        self.assertEqual(result["current"],report);self.assertFalse(result["comparison_available"])
+        self.assertEqual(len(files),4)
+
     def make_repo(self):
         repo=self.root/"repo";repo.mkdir()
         def command(*args):
@@ -208,6 +386,207 @@ class PackagerIntegrityTests(unittest.TestCase):
         commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
         with patch.object(pack,"REQUIRED_GATES",(("game.py","phone-audio.log","phone-audio.json","OROM_PHONE_AUDIO_OK"),)):
             with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,self.root,self.root)
+
+    def test_npc_sources_require_complete_stable_exact_commit_hashes(self):
+        repo,commit=self.make_repo()
+        workflow=repo/".github/workflows";workflow.mkdir(parents=True)
+        (workflow/"android.yml").write_text("run_fixed_gate res://qa/npc_obstacles_test.gd OROM_NPC_OBSTACLES_OK build/npc-obstacles.log 180\n")
+        (repo/"qa").mkdir();(repo/"qa/npc_obstacles_test.gd").write_text('const SOURCES=["game.py","docs/PROOF.md"]\n')
+        subprocess.check_call(["git","-C",str(repo),"add",".github","qa"],stdout=subprocess.DEVNULL)
+        subprocess.check_call(["git","-C",str(repo),"commit","-m","NPC gate fixture"],stdout=subprocess.DEVNULL)
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        hashes={name:pack.digest(repo/name) for name in ("game.py","docs/PROOF.md")}
+        (repo/"game.py").write_text("dirty local code is not the selected commit\n")
+        native=self.root/"native";native.mkdir();product=self.root/"product";product.mkdir()
+        (native/"npc-obstacles.log").write_text("OROM_NPC_OBSTACLES_OK\n")
+        output=native/"npc-obstacles.json"
+        valid={"passed":True,"checks":[{"test":"fixture","passed":True}],"source_stable":True,"sources":hashes}
+        floor=(("qa/npc_obstacles_test.gd","npc-obstacles.log","npc-obstacles.json","OROM_NPC_OBSTACLES_OK"),)
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            output.write_text(json.dumps(valid))
+            proof=pack.inspect_required_gates(repo,commit,native,product)
+            self.assertEqual(proof["required_reports"]["npc-obstacles.json"]["source_proof"]["verified_git_files"],hashes)
+            variants=[]
+            for field in ("sources","source_stable"):
+                bad=copy.deepcopy(valid);bad.pop(field);variants.append(bad)
+            bad=copy.deepcopy(valid);bad["source_stable"]=False;variants.append(bad)
+            bad=copy.deepcopy(valid);bad["sources"].pop("docs/PROOF.md");variants.append(bad)
+            bad=copy.deepcopy(valid);bad["sources"]["game.py"]="f"*64;variants.append(bad)
+            for bad in variants:
+                output.write_text(json.dumps(bad))
+                with self.subTest(report=bad),self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def source_gate_fixture(self,script,report_name,marker):
+        repo,unused=self.make_repo()
+        path=repo/script;path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text('const SOURCES:=["game.py","docs/PROOF.md"]\n')
+        log_name=report_name.replace(".json",".log")
+        workflow=repo/".github/workflows/android.yml";workflow.parent.mkdir(parents=True)
+        workflow.write_text("run_fixed_gate res://"+script+" "+marker+" build/"+log_name+" 180\n")
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","source inventory fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        native=self.root/"native";native.mkdir();product=self.root/"product";product.mkdir()
+        (native/log_name).write_text(marker+"\n")
+        hashes={name:pack.digest(repo/name) for name in ("game.py","docs/PROOF.md")}
+        return repo,commit,native,product,hashes,((script,log_name,report_name,marker),)
+
+    def test_coast_native_source_hashes_are_complete_exact_and_unchanged(self):
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture("qa/coast_haze_test.gd","coast-haze-native.json","OROM_COAST_HAZE_OK")
+        path=native/"coast-haze-native.json"
+        valid={"passed":True,"checks":[{"test":"fixture","passed":True}],"source_hashes":hashes,"source_unchanged":True}
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            pack.write_json(path,valid)
+            self.assertEqual(pack.inspect_required_gates(repo,commit,native,product)["required_reports"][path.name]["source_proof"]["verified_git_files"],hashes)
+            variants=[]
+            for field in ("source_hashes","source_unchanged"):
+                row=copy.deepcopy(valid);row.pop(field);variants.append(row)
+            row=copy.deepcopy(valid);row["source_unchanged"]=False;variants.append(row)
+            row=copy.deepcopy(valid);row["source_hashes"].pop("game.py");variants.append(row)
+            row=copy.deepcopy(valid);row["source_hashes"]["game.py"]="f"*64;variants.append(row)
+            for row in variants:
+                pack.write_json(path,row)
+                with self.subTest(report=row),self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_coast_haze_string_file_refs_require_all_matched_images(self):
+        from PIL import Image
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture("qa/coast_haze_capture.gd","coast-haze-render.json","OROM_COAST_HAZE_RENDER_OK")
+        labels=[name+"-"+side for name in ("far-day","coast-day","rain","fog","night") for side in ("before","after")]
+        files=["res://build/coast-haze-"+name+".png" for name in labels]
+        for name in files:Image.new("RGB",(1280,720),(40,60,80)).save(native/Path(name).name)
+        report={"passed":True,"checks":[{"test":"fixture","passed":True}],"source_hashes":hashes,"renderer":"mobile","samples":[{"label":name} for name in labels],"files":files}
+        path=native/"coast-haze-render.json";pack.write_json(path,report)
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            proof=pack.inspect_required_gates(repo,commit,native,product)["required_reports"][path.name]
+            self.assertEqual(len(proof["media"]),10)
+            report["files"]=files[:-1];pack.write_json(path,report)
+            with self.assertRaisesRegex(pack.Refusal,"file inventory"):pack.inspect_required_gates(repo,commit,native,product)
+            report["files"]=files;pack.write_json(path,report)
+            (native/Path(files[-1]).name).unlink()
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_coast_equivalence_requires_its_declared_unchanged_sources(self):
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture("qa/coast_boundary_equivalence_test.gd","coast-boundary-equivalence.json","OROM_COAST_BOUNDARY_EQUIVALENCE_OK")
+        path=native/"coast-boundary-equivalence.json"
+        valid={"passed":True,"checks":[{"test":"native array fixture","passed":True}],"source_hashes":hashes,"source_unchanged":True}
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            pack.write_json(path,valid)
+            proof=pack.inspect_required_gates(repo,commit,native,product)
+            self.assertEqual(proof["required_reports"][path.name]["source_proof"]["verified_git_files"],hashes)
+            for field in ("source_unchanged","source_hashes"):
+                bad=copy.deepcopy(valid);bad.pop(field);pack.write_json(path,bad)
+                with self.subTest(missing=field),self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def worker_profile_fixture(self):
+        samples=[]
+        orders=(("baseline","unoptimized","optimized"),("optimized","baseline","unoptimized"),("unoptimized","optimized","baseline"),("baseline","optimized","unoptimized"))
+        for index,names in enumerate(orders):
+            for name in names:
+                samples.append({"variant":name,"round":index,"worker_ms":100.+len(samples),"worker_main":False,"main_stage_ms":[.5+index,.02,.04],"vertices":100,"triangles":150,"array_bytes":2400,"horizon_nodes":1})
+        report={"passed":True,"checks":[{"test":"worker fixture","passed":True}],"engine_sha256":pack.PROFILE_ENGINE_SHA256,"engine_unchanged":True,"display":"headless","timing_threshold_applied":False,"errors":[],"samples":samples}
+        for name in ("baseline","unoptimized","optimized"):
+            rows=[row for row in samples if row["variant"]==name and row["round"]>0]
+            worker=sorted(row["worker_ms"] for row in rows);stages=sorted(row["main_stage_ms"][0] for row in rows)
+            report[name]={"samples":3,"worker_median_ms":worker[1],"worker_min_ms":worker[0],"worker_max_ms":worker[-1],"mesh_finalize_median_ms":stages[1],"mesh_finalize_max_ms":stages[-1]}
+        return report
+
+    def test_worker_profile_is_source_bound_actual_cpu_work_without_timing_threshold(self):
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture("qa/coast_boundary_profile.gd","coast-boundary-worker-profile.json","OROM_COAST_BOUNDARY_PROFILE_OK")
+        valid=self.worker_profile_fixture();valid.update(source_hashes=hashes,source_unchanged=True)
+        path=native/"coast-boundary-worker-profile.json"
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            pack.write_json(path,valid)
+            proof=pack.inspect_required_gates(repo,commit,native,product)["required_reports"][path.name]
+            self.assertEqual(proof["worker_profile"]["jobs"],12)
+            self.assertEqual(proof["source_proof"]["verified_git_files"],hashes)
+            bad=copy.deepcopy(valid);bad["source_hashes"].pop("game.py");pack.write_json(path,bad)
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_worker_profile_rejects_wrong_engine_missing_jobs_and_forged_summary(self):
+        valid=self.worker_profile_fixture();variants=[]
+        for key,value in (("engine_sha256","0"*64),("engine_unchanged",False),("timing_threshold_applied",True),("display","X11"),("errors",["native failure"])):
+            bad=copy.deepcopy(valid);bad[key]=value;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["samples"].pop();variants.append(bad)
+        bad=copy.deepcopy(valid);bad["samples"][0]["worker_main"]=True;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["samples"][0]["main_stage_ms"]=[.2];variants.append(bad)
+        bad=copy.deepcopy(valid);bad["optimized"]["worker_median_ms"]=1.;variants.append(bad)
+        for bad in variants:
+            with self.subTest(report=bad),self.assertRaises(pack.Refusal):pack.inspect_boundary_worker_profile(bad)
+
+    def startup_fixture(self,rendered):
+        created={"event":"main_ready_before_first_draw","physics_events":0,"draw_events":0,"first_person_intent":False,"first_person_arms":False,"arms_visible":False,"body_shadow_modes":[1,1],"camera_is_current":True,"camera_distance":3.5}
+        first=dict(created,event="first_completed_frame",physics_events=1,draw_events=1 if rendered else 0)
+        return {"passed":True,"checks":[{"test":"first-frame fixture","passed":True}],"phase":"after","rendered":rendered,"renderer":"mobile","first_frame_defect_observed":False,"observations":[created,first],"views":[{"path":"res://build/player-startup-after-"+name+".png","saved":True} for name in ("first-frame","settled","first-person","returned")] if rendered else []}
+
+    def test_startup_gate_checks_actual_first_frame_full_source_inventory_and_images(self):
+        from PIL import Image
+        repo,commit,native,product,hashes,floor=self.source_gate_fixture("qa/player_startup_test.gd","player-startup-render.json","OROM_PLAYER_STARTUP_OK")
+        report=self.startup_fixture(True);report.update(source_before=hashes,source_after=hashes)
+        for row in report["views"]:Image.new("RGB",(1280,720),(40,60,80)).save(native/Path(row["path"]).name)
+        path=native/"player-startup-render.json";pack.write_json(path,report)
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            proof=pack.inspect_required_gates(repo,commit,native,product)["required_reports"][path.name]
+            self.assertEqual(len(proof["media"]),4)
+            self.assertEqual(proof["source_proof"]["verified_git_files"],hashes)
+            bad=copy.deepcopy(report);bad["source_before"].pop("game.py");bad["source_after"]=bad["source_before"];pack.write_json(path,bad)
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+            pack.write_json(path,report);(native/"player-startup-after-first-frame.png").unlink()
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_startup_before_or_warmed_observation_cannot_claim_first_frame_fix(self):
+        self.assertFalse(pack.inspect_player_startup(self.startup_fixture(False),False)["rendered"])
+        valid=self.startup_fixture(True);variants=[]
+        for key,value in (("phase","before"),("first_frame_defect_observed",True),("rendered",False)):
+            bad=copy.deepcopy(valid);bad[key]=value;variants.append(bad)
+        for key,value in (("arms_visible",True),("body_shadow_modes",[3,3]),("draw_events",2),("camera_distance",0.0)):
+            bad=copy.deepcopy(valid);bad["observations"][1][key]=value;variants.append(bad)
+        for bad in variants:
+            with self.subTest(report=bad),self.assertRaises(pack.Refusal):pack.inspect_player_startup(bad,True)
+
+    def test_npc_observer_movie_stays_distinct_and_requires_source_cadence_and_stills(self):
+        from PIL import Image
+        video=self.root/"OROM-NPC-obstacles.mp4";video.write_bytes(b"unit fixture; media decoding mocked")
+        media={"source_commit":COMMIT,"input":{"file":"build/npc-obstacles.avi"},"output":{"file":"build/OROM-NPC-obstacles.mp4"},"video":{"encoded_fps":20},"audio_source":"Original Godot MovieMaker master mix retained, no external soundtrack"}
+        path=self.root/"npc-obstacles-media.json";pack.write_json(path,media)
+        capture={"renderer":"mobile","encoded_fps":20,"frames_observed":352,"arrival_frame":332,"closing_frames":20,"samples":[{"frame":40,"seconds":2.0},{"frame":329,"seconds":16.45}]}
+        for name in ("start","waiting","detour","arrived"):Image.new("RGB",(1280,720),(40,60,80)).save(self.root/("npc-obstacles-"+name+".png"))
+        decoded={"dimensions":[1280,720],"duration_seconds":18.0,"video_frames":360}
+        with patch.object(pack,"inspect_movie",return_value=decoded) as check:
+            proof=pack.inspect_npc_movie(self.root,capture,COMMIT)
+            self.assertEqual(proof["additional_movie_frames"],8)
+            check.assert_called_once_with(video,media,minimum_rms=.00001)
+            bad=copy.deepcopy(media);bad["source_commit"]="f"*40;pack.write_json(path,bad)
+            with self.assertRaisesRegex(pack.Refusal,"another source"):pack.inspect_npc_movie(self.root,capture,COMMIT)
+            pack.write_json(path,media)
+            bad=copy.deepcopy(capture);bad["samples"][1]["seconds"]=19.0
+            with self.assertRaisesRegex(pack.Refusal,"sequence"):pack.inspect_npc_movie(self.root,bad,COMMIT)
+            bad=copy.deepcopy(capture);bad["encoded_fps"]=30
+            with self.assertRaisesRegex(pack.Refusal,"cadence"):pack.inspect_npc_movie(self.root,bad,COMMIT)
+            bad=copy.deepcopy(capture);bad["closing_frames"]=19
+            with self.assertRaisesRegex(pack.Refusal,"phase boundary"):pack.inspect_npc_movie(self.root,bad,COMMIT)
+            for tail in (7,9):
+                count=capture["frames_observed"]+tail
+                check.return_value=dict(decoded,video_frames=count,duration_seconds=count/20)
+                with self.subTest(tail=tail),self.assertRaisesRegex(pack.Refusal,"encoded frames"):pack.inspect_npc_movie(self.root,capture,COMMIT)
+            check.return_value=decoded
+            (self.root/"npc-obstacles-arrived.png").unlink()
+            with self.assertRaises(pack.Refusal):pack.inspect_npc_movie(self.root,capture,COMMIT)
+
+    def test_npc_observer_gate_reads_product_artifact_and_native_source_inventory(self):
+        repo,commit,native,product,hashes,unused=self.source_gate_fixture("qa/npc_obstacles_test.gd","npc-obstacles-capture.json","OROM_NPC_OBSTACLES_CAPTURE_OK")
+        (repo/"qa/npc_obstacles_capture.gd").write_text('const Proof=preload("res://qa/npc_obstacles_test.gd")\n')
+        (repo/".github/workflows/android.yml").write_text("render --script res://qa/npc_obstacles_capture.gd\ngrep -F OROM_NPC_OBSTACLES_CAPTURE_OK build/npc-obstacles-capture.log\n")
+        pack.git(repo,"add",".");pack.git(repo,"commit","-m","observer artifact fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        (native/"npc-obstacles-capture.log").rename(product/"npc-obstacles-capture.log")
+        report={"passed":True,"checks":[{"test":"fixture","passed":True}],"sources":hashes,"source_stable":True}
+        path=product/"npc-obstacles-capture.json";pack.write_json(path,report)
+        floor=(("qa/npc_obstacles_capture.gd","npc-obstacles-capture.log",path.name,"OROM_NPC_OBSTACLES_CAPTURE_OK"),)
+        with patch.object(pack,"REQUIRED_GATES",floor),patch.object(pack,"inspect_npc_movie",return_value={"fixture":True}) as movie:
+            proof=pack.inspect_required_gates(repo,commit,native,product)
+            movie.assert_called_once_with(product,report,commit)
+            self.assertEqual(proof["required_reports"][path.name]["source_proof"]["verified_git_files"],hashes)
+            path.rename(native/path.name)
+            with self.assertRaises(pack.Refusal):pack.inspect_required_gates(repo,commit,native,product)
 
     def test_mixer_file_bytes_and_reported_energy_are_checked(self):
         import wave

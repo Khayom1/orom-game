@@ -310,7 +310,7 @@ func decision_context(resident: Node3D) -> Dictionary:
 func select_activity(resident: Node3D) -> String:
 	if clock_seconds < resident.conversation_until: return "conversation"
 	if resident.alarm > 0.55: return "flee"
-	if resident.sees_player and resident.perceived_distance < resident.personal_space*0.57: return "yield"
+	if resident.route.is_empty() and resident.sees_player and resident.perceived_distance < resident.personal_space*0.57: return "yield"
 	if _night(resident): return "night_rest"
 	if needs_shelter(): return "shelter"
 	if resident.fatigue > 0.79: return "home_rest"
