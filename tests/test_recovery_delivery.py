@@ -226,6 +226,14 @@ class NetworkTests(unittest.TestCase):
             R.GitHub("token", opener=opener).json(R.API_ROOT + "/actions/runs/1")
         self.assertEqual(len(opener.requests), 1)
 
+    def test_unknown_transport_diagnostic_remains_generic(self):
+        error = urllib.error.HTTPError("https://ok.blob.core.windows.net/a?sig=SECRET",
+                                       403, "Bearer PRIVATE", {}, None)
+        diagnostic = R.failure_diagnostic(error)
+        self.assertEqual(diagnostic, "HTTPError")
+        self.assertNotIn("SECRET", diagnostic)
+        self.assertNotIn("PRIVATE", diagnostic)
+
     def test_http_error_never_discloses_signed_url(self):
         error = urllib.error.HTTPError("https://ok.blob.core.windows.net/a?sig=SECRET",
                                        403, "Forbidden", {}, None)
@@ -479,6 +487,33 @@ class SourceLogAuditTests(unittest.TestCase):
             with self.assertRaises(self.assembler.Refusal):
                 R.audit_logs(self.assembler, root,
                              {row["name"]: row for row in jobs_fixture()["jobs"]})
+
+    def test_actual_late_teardown_reason_survives_safe_diagnostic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_logs(root)
+            (root / "workflow-soak-job.log").write_text(
+                "OROM_OFFLINE_SOAK_OK\nERROR: 6 resources still in use at exit\n")
+            with self.assertRaises(self.assembler.Refusal) as failure:
+                R.audit_logs(self.assembler, root,
+                             {row["name"]: row for row in jobs_fixture()["jobs"]})
+            diagnostic = R.failure_diagnostic(failure.exception)
+            self.assertIn("Source16 verifier:", diagnostic)
+            self.assertIn("6 resources still in use at exit", diagnostic)
+            self.assertIn("workflow-soak-job.log:2", diagnostic)
+
+    def test_known_verifier_reason_redacts_signed_urls_and_tokens(self):
+        error = self.assembler.Refusal(
+            "APK evidence rejected at step 7: https://example.blob.core.windows.net/a?sig=SIGNEDSECRET "
+            "Authorization: Bearer TOKENVALUE access_token=BARESECRET "
+            "github_pat_PRIVATEVALUE ghp_PRIVATEVALUE\n" + "x" * 3000)
+        diagnostic = R.failure_diagnostic(error)
+        self.assertIn("APK evidence rejected at step 7", diagnostic)
+        for secret in ("SIGNEDSECRET", "TOKENVALUE", "BARESECRET", "PRIVATEVALUE",
+                       "https://", "\n"):
+            self.assertNotIn(secret, diagnostic)
+        self.assertLessEqual(len(diagnostic), 2000)
+        self.assertIn("[redacted URL]", diagnostic)
 
     def test_literal_error_grep_command_is_not_false_runtime_failure(self):
         with tempfile.TemporaryDirectory() as directory:

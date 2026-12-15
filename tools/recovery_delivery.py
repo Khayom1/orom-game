@@ -784,6 +784,28 @@ def parser():
     return result
 
 
+def failure_diagnostic(error):
+    """Retain actionable trusted-verifier failures without leaking credentials."""
+    known_verifier = (type(error).__module__ == "orom_source16_assembler"
+                      and type(error).__name__ == "Refusal")
+    if not isinstance(error, Refusal) and not known_verifier:
+        # HTTP/transport exceptions may embed their complete signed URL.
+        return type(error).__name__
+    message = ("Source16 verifier: " if known_verifier else "") + str(error)
+    message = re.sub(r"https?://[^\s<>\"']+", "[redacted URL]", message, flags=re.I)
+    message = re.sub(
+        r"\b(?:authorization\s*:\s*)?(?:bearer|token)\s+[A-Za-z0-9._~+/=-]+",
+        "[redacted authorization]", message, flags=re.I)
+    message = re.sub(r"\b(?:github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9_]+)\b",
+                     "[redacted token]", message)
+    message = re.sub(
+        r"\b(?:sig|signature|access_token|token|x-amz-signature|x-amz-credential|jwt)"
+        r"\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s&]+)",
+        "[redacted credential]", message, flags=re.I)
+    message = re.sub(r"[\x00-\x1f\x7f]+", " ", message).strip()
+    return message[:2000]
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
     args._created_output = False
@@ -797,9 +819,9 @@ def main(argv=None):
     except (Refusal, OSError, ValueError, TypeError, KeyError, BadZipFile,
             subprocess.SubprocessError, RuntimeError) as error:
         # Do not stringify transport exceptions: they can contain signed URLs.
-        message = str(error) if isinstance(error, Refusal) else type(error).__name__
-        # Exact-source assembler Refusal is a separate class; give safe class
-        # identity here, while its untouched raw evidence remains inspectable.
+        message = failure_diagnostic(error)
+        # Known source16 verifier reasons stay actionable; API/storage failures
+        # remain generic. Unmodified raw evidence is retained separately.
         if args._created_output and args.output.exists() and args.output.is_dir():
             failure = args.output / "COLLECTION_FAILED.json"
             if not failure.exists():
