@@ -1,6 +1,6 @@
 # TERRAIN-02 — porous wet terrain and continuous road materials
 
-Source preparation checkpoint: **2026-12-15 16:57:28 UTC**.
+Source preparation checkpoint: **2026-12-15 17:02:19 UTC**.
 Assignment: LEAD-TERRAIN-010 / LR027–028. Status: **IMPLEMENTING_SOURCE, native/visual/cost acceptance pending allocation**.
 
 ## Problem and actual prior evidence
@@ -34,6 +34,8 @@ The strict launcher requires a fresh unique output prefix, a frozen candidate, e
 Lead resource messages014/015 authorize a new role-specific evidence directory on the separate `/home/agent` volume. `/home/agent/orom-terrain-02-evidence` passed the actual write/fsync probe with approximately4.75GiB free; the source and import/shader caches remain at `/tmp/orom-terrain-recovery`. No old evidence, duplicate archive or cache was removed or moved. The new `terrain_quality_material_base.gd` retains the original photo body byte-for-byte except for the PNG destination line. Both source/cache and evidence free space are guarded and recorded in each proof. This path change is not a cache reset, new runtime or relaxation of readiness/readback limits.
 
 ## Scope and sequencing
+
+The additional native launcher runs the original coast, terrain, water, bank, travel and walk fixtures without editing their assertions, output paths or original hard bounds. It protects each previous fixed-path report in a verified, fsynced copy before the fixture runs; accepts only a new complete report and clean native exit; then restores the previous report bytes and mtime. New reports/proofs live on the separate evidence volume with exact source and engine hashes. The original240s travel and180s walk still use their original fixed60 simulation strictly for physics behavior, never as a rendered-performance claim. Only its AST and no-engine argv preparation have run at this checkpoint.
 
 TERRAIN02 is the only current implementation. TERRAIN03 bank/stream and TERRAIN04 vegetation assignments are real queued packages with dependency freezes, not parallel processes. Their new path grants are acknowledged in own status files. Existing shared layouts, water authority, bridges, nature/orchard adapters, save/LAN, workflow/export and Android controls remain with their designated owners.
 
