@@ -92,5 +92,154 @@ class ExactNightWeatherCompatibility(unittest.TestCase):
                 self.assertTrue(any(row['test'] == label and not row['passed'] for row in checks))
 
 
+class NightRenderCompositionContracts(unittest.TestCase):
+    ORIGINAL_CHECK_LINES = {'qa/night_sky_quality_capture.gd': ['return check("actual terrain/content finishes before the frozen '
+                                         'comparison",true,loading)',
+                                         'return check("actual terrain/content finishes before the frozen '
+                                         'comparison",false,game.world_stream.diagnostics())',
+                                         'check(label+" reaches stable actual rendered pixels",ready,settling)',
+                                         'if not check(label+" saves the actual '
+                                         'framebuffer",image.save_png(path)==OK):return {}',
+                                         'check(label+" retains identical camera climate lights and '
+                                         'exposure",state==optical(),state)',
+                                         'check(label+" retains geometry draw calls and texture/buffer '
+                                         'allocations",before.row.draw_calls==after.row.draw_calls and '
+                                         'before.row.primitives==after.row.primitives and '
+                                         'before.row.texture_bytes==after.row.texture_bytes and '
+                                         'before.row.buffer_bytes==after.row.buffer_bytes,{"before":before.row,"after":after.row})',
+                                         'if label=="day":check("daylight render remains '
+                                         'unchanged",bool(delta.valid) and delta.maximum_channel_delta<=1,delta)',
+                                         'elif label in ["coast-night","moon-night"]:check(label+" has an actual '
+                                         'visible star-field change",bool(delta.valid) and '
+                                         'delta.changed_channels>0,delta)',
+                                         'check("night lake reflection remains unchanged at actual clear water '
+                                         'rays",water.unobstructed_lake_samples>100 and '
+                                         'water.maximum_channel_delta<=1.01,water)',
+                                         'if not check("actual Mobile rendering '
+                                         'required",RenderingServer.get_current_rendering_method()=="mobile" and '
+                                         'DisplayServer.get_name()!="headless",RenderingServer.get_video_adapter_name()):quit(2);return',
+                                         'if not check("before include is the exact source16 '
+                                         'file",source_before["qa/night_sky_quality_before.gdshaderinc"]==BASELINE_INCLUDE_SHA):quit(2);return',
+                                         'if not check("all declared shader/game/asset bytes are '
+                                         'present",source_before.values().all(func(value):return '
+                                         'str(value).length()==64) and '
+                                         'asset_before.values().all(func(value):return '
+                                         'str(value).length()==64)):quit(2);return',
+                                         'check("frozen scene retains real static collision for the lake '
+                                         'witness",static_bodies>100,static_bodies)',
+                                         'check("native audio playbacks retire before scene '
+                                         'shutdown",audio.playbacks_retired(),{"playbacks":retiring,"elapsed_ms":Time.get_ticks_msec()-retire_begin})',
+                                         'check("all declared source/asset bytes are unchanged during '
+                                         'comparison",source_unchanged)',
+                                         'check("all five actual matched scenarios '
+                                         'completed",pairs.size()==5,pairs.size())'],
+     'qa/night_sky_quality_deband_capture.gd': ['return check("actual terrain/content finishes before the frozen '
+                                                'comparison",true,loading)',
+                                                'return check("actual terrain/content finishes before the frozen '
+                                                'comparison",false,game.world_stream.diagnostics())',
+                                                'check(label+" reaches stable actual rendered '
+                                                'pixels",ready,settling)',
+                                                'if not check(label+" saves the actual '
+                                                'framebuffer",image.save_png(path)==OK):return {}',
+                                                'check(phase+" clear-night sample keeps60 finite actual intervals '
+                                                'and identical view",intervals.size()==60 and '
+                                                'intervals.all(func(v):return is_finite(v) and v>0.0) and '
+                                                'state==optical(),row)',
+                                                'check(label+" retains identical camera climate lights and '
+                                                'exposure",state==optical(),state)',
+                                                'check(label+" retains geometry draw calls and texture/buffer '
+                                                'allocations",before.row.draw_calls==after.row.draw_calls and '
+                                                'before.row.primitives==after.row.primitives and '
+                                                'before.row.texture_bytes==after.row.texture_bytes and '
+                                                'before.row.buffer_bytes==after.row.buffer_bytes,{"before":before.row,"after":after.row})',
+                                                'if label=="day":check("daylight render remains '
+                                                'unchanged",bool(delta.valid) and '
+                                                'delta.maximum_channel_delta<=1,delta)',
+                                                'elif label in ["coast-night","moon-night"]:check(label+" has an '
+                                                'actual visible quantization-dither change",bool(delta.valid) and '
+                                                'delta.changed_channels>0,delta)',
+                                                'check(label+" keeps bounded grain without a mean brightness '
+                                                'shift",bool(delta.valid) and delta.maximum_channel_delta<=9 and '
+                                                'delta.maximum_mean_rgb_delta<=1.0 and '
+                                                'absf(delta.mean_luma_delta)<=1.0,delta)',
+                                                'check("night lake reflection remains unchanged at actual clear '
+                                                'water rays",water.unobstructed_lake_samples>100 and '
+                                                'water.maximum_channel_delta<=1.01,water)',
+                                                'if not check("actual Mobile rendering '
+                                                'required",RenderingServer.get_current_rendering_method()=="mobile" '
+                                                'and '
+                                                'DisplayServer.get_name()!="headless",RenderingServer.get_video_adapter_name()):quit(2);return',
+                                                'if not check("before include is the exact accepted97e6 star-only '
+                                                'file",source_before["qa/night_sky_quality_stars_only.gdshaderinc"]==BASELINE_INCLUDE_SHA):quit(2);return',
+                                                'if not check("all declared shader/game/asset bytes are '
+                                                'present",source_before.values().all(func(value):return '
+                                                'str(value).length()==64) and '
+                                                'asset_before.values().all(func(value):return '
+                                                'str(value).length()==64)):quit(2);return',
+                                                'if not check("only the legal sky entry point supplies explicit '
+                                                'screen pixels",panorama_source.count(pixel_call)==1):await '
+                                                'finish();return',
+                                                'if not check("before panorama caller is byte-exact accepted97e6 '
+                                                'source",baseline_panorama.sha256_text()==BASELINE_PANORAMA_SHA):await '
+                                                'finish();return',
+                                                'check("frozen scene retains real static collision for the lake '
+                                                'witness",static_bodies>100,static_bodies)',
+                                                'check("bounded real camera motion records all24 actual '
+                                                'framebuffers",motion.size()==24,{"frames":motion.size(),"maximum_yaw_degrees":1.25,"scope":"Staged '
+                                                'camera-only sweep, actual monotonic draw intervals; not physical '
+                                                'player input or performance evidence."})',
+                                                'check("motion keeps camera origin fixed and preserves both sweep '
+                                                'directions",motion.size()==24 and motion.all(func(row):return '
+                                                'Vector3(row.camera_origin[0],row.camera_origin[1],row.camera_origin[2]).distance_to(base.origin)<.00001 '
+                                                'and absf(row.yaw_radians)<=deg_to_rad(1.25001)) and '
+                                                'motion[5].yaw_radians>0.0 and motion[17].yaw_radians<0.0)',
+                                                'check("same returned camera has no time-dependent dither '
+                                                'flicker",delta.valid and delta.maximum_channel_delta==0,delta)',
+                                                'check("native audio playbacks retire before scene '
+                                                'shutdown",audio.playbacks_retired(),{"playbacks":retiring,"elapsed_ms":Time.get_ticks_msec()-retire_begin})',
+                                                'check("all declared source/asset bytes are unchanged during '
+                                                'comparison",source_unchanged)',
+                                                'check("all five actual matched scenarios '
+                                                'completed",pairs.size()==5,pairs.size())',
+                                                'check("both bounded post-warm timing samples '
+                                                'completed",measurements.size()==2,measurements.size())']}
+
+    def test_every_original_night_and_deband_acceptance_check_is_retained_verbatim(self):
+        for relative, lines in self.ORIGINAL_CHECK_LINES.items():
+            current = (ROOT / relative).read_text()
+            for line in lines:
+                with self.subTest(path=relative, check=line): self.assertIn(line, current)
+
+    def test_only_two_known_raw_references_reconstruct_the_complete_composed_digests(self):
+        pairs = {
+            'qa/night_sky_quality_before.gdshaderinc': '95b1ab7ec7b3fd1c045b7060bcf1d8f69fae30e0de6d16dbe5e7bf8ab68c07e5',
+            'qa/night_sky_quality_stars_only.gdshaderinc': 'b1f79e5831a5b829f03283752764290bdb01aadde4bcae96631a80732019bf01',
+        }
+        helper = (ROOT / 'qa/night_weather_composition.gd').read_text()
+        anchor = 'uniform float mist = 0.0;\n'
+        for relative, expected in pairs.items():
+            raw = (ROOT / relative).read_text()
+            self.assertEqual(raw.count(anchor), 1)
+            self.assertEqual(raw.count(STAR.WEATHER_OLD_RETURN), 1)
+            composed = raw.replace(anchor, anchor + STAR.WEATHER_UNIFORM_BLOCK).replace(STAR.WEATHER_OLD_RETURN, STAR.WEATHER_NEW_RETURN)
+            self.assertEqual(hashlib.sha256(composed.encode()).hexdigest(), expected)
+            self.assertIn(expected, helper)
+            self.assertIn(hashlib.sha256(raw.encode()).hexdigest(), helper)
+            self.assertEqual(composed.replace(STAR.WEATHER_UNIFORM_BLOCK, '').replace(STAR.WEATHER_NEW_RETURN, STAR.WEATHER_OLD_RETURN), raw)
+
+    def test_both_actual_render_observers_bind_shared_composition_and_material_parity(self):
+        for relative in self.ORIGINAL_CHECK_LINES:
+            source = (ROOT / relative).read_text()
+            for required in ['res://qa/night_weather_composition.gd', 'qa/night_weather_composition_test.gd',
+                             'Weather.compose(', 'Weather.restore(', 'Weather.observe(',
+                             'before_weather==after_weather and bool(before_weather.valid)',
+                             '"weather_composition":Weather.metadata(weather_composition)']:
+                self.assertIn(required, source)
+            self.assertNotIn('weather_haze", Vector4.ZERO', source)
+            self.assertNotIn('weather_haze",Vector4.ZERO', source)
+            self.assertIn('if not variant(false):return false', source)
+            self.assertIn('if not variant(true):return false', source)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -2,6 +2,7 @@ extends SceneTree
 ## Matched native images of accepted97e6 stars with/without bounded night dither.
 ## The game scene, weather, camera and cubemap illumination remain the same.
 const Scene=preload("res://game/main.tscn")
+const Weather=preload("res://qa/night_weather_composition.gd")
 const Shore=preload("res://game/shore.gd")
 const Climate=preload("res://game/climate.gd")
 const CurrentSky=preload("res://shaders/panorama.gdshader")
@@ -9,7 +10,7 @@ const CurrentWater=preload("res://shaders/water.gdshader")
 const BASELINE_COMMIT="97e6a8d45e1b158a74c1a3f31739caa68dc847d5"
 const BASELINE_INCLUDE_SHA="1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc"
 const BASELINE_PANORAMA_SHA="bb735066795321723305d71d3cb85eb342e47c0abbc77a316613858566d074ac"
-const SOURCES:=["game/main.gd","game/atmosphere.gd","game/climate.gd","game/shore.gd","game/world_stream.gd","game/rural_world.gd","game/rural_layout.gd","game/village_layout.gd","game/audio_manager.gd","shaders/lake_sky.gdshaderinc","shaders/lake_motion.gdshaderinc","shaders/panorama.gdshader","shaders/water.gdshader","shaders/terrain.gdshader","shaders/rural_terrain.gdshader","assets/surfaces/cloud_field.png","assets/surfaces/distant_ridges.png","tools/cloud_field.py","tools/night_sky_quality_probe.py","tools/night_sky_quality_deband_probe.py","tests/test_night_sky_quality_deband.py","qa/night_sky_quality_stars_only.gdshaderinc","qa/night_sky_quality_deband_capture.gd"]
+const SOURCES:=["game/main.gd","game/atmosphere.gd","game/climate.gd","game/shore.gd","game/world_stream.gd","game/rural_world.gd","game/rural_layout.gd","game/village_layout.gd","game/audio_manager.gd","shaders/lake_sky.gdshaderinc","shaders/lake_motion.gdshaderinc","shaders/panorama.gdshader","shaders/water.gdshader","shaders/terrain.gdshader","shaders/rural_terrain.gdshader","assets/surfaces/cloud_field.png","assets/surfaces/distant_ridges.png","tools/cloud_field.py","tools/night_sky_quality_probe.py","tools/night_sky_quality_deband_probe.py","tests/test_night_sky_quality_deband.py","qa/night_sky_quality_stars_only.gdshaderinc","qa/night_sky_quality_deband_capture.gd","qa/night_weather_composition.gd","qa/night_weather_composition_test.gd"]
 const SKY_PARAMETERS:=["field","ridges","dir_to_sun","sky_state","drift","mist","light_probe"]
 const WATER_PARAMETERS:=["field","ridges","dir_to_sun","sky_state","drift","mist","bed","rain","clock_seconds","breeze","impulse_0","impulse_1","impulse_2","impulse_3","impulse_4","impulse_5","impulse_6","impulse_7"]
 const PHOTO_MIN_DRAWS:=24
@@ -31,6 +32,9 @@ var source_before:Dictionary={}
 var asset_before:Dictionary={}
 var loading:Dictionary={}
 var started:=0
+var weather_composition:Dictionary={}
+var weather_contract:Dictionary={}
+var last_weather:Dictionary={}
 
 func _initialize()->void:run.call_deferred()
 func check(label:String,ok:bool,detail:Variant="")->bool:
@@ -49,7 +53,7 @@ func stats()->Dictionary:
 	return {"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),"buffer_bytes":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)}
 func optical()->Dictionary:
 	var env:Environment=game.world_environment.environment
-	return {"sun_transform":str(game.sun.global_transform),"sun_energy":game.sun.light_energy,"sun_color":str(game.sun.light_color),"ambient_energy":env.ambient_light_energy,"ambient_color":str(env.ambient_light_color),"exposure":env.tonemap_exposure,"white":env.tonemap_white,"mapper":env.tonemap_mode,"fog_color":str(env.fog_light_color),"fog_density":env.fog_density,"sky_state":str(game.sky_material.get_shader_parameter("sky_state")),"drift":str(game.sky_material.get_shader_parameter("drift")),"camera_origin":[lens.global_position.x,lens.global_position.y,lens.global_position.z],"camera_basis":str(lens.global_basis),"fov":lens.fov,"near":lens.near,"far":lens.far,"clock":game.clock_seconds,"scale":root.scaling_3d_scale}
+	return {"sun_transform":str(game.sun.global_transform),"sun_energy":game.sun.light_energy,"sun_color":str(game.sun.light_color),"ambient_energy":env.ambient_light_energy,"ambient_color":str(env.ambient_light_color),"exposure":env.tonemap_exposure,"white":env.tonemap_white,"mapper":env.tonemap_mode,"fog_color":str(env.fog_light_color),"fog_density":env.fog_density,"sky_state":str(game.sky_material.get_shader_parameter("sky_state")),"drift":str(game.sky_material.get_shader_parameter("drift")),"camera_origin":[lens.global_position.x,lens.global_position.y,lens.global_position.z],"camera_basis":str(lens.global_basis),"fov":lens.fov,"near":lens.near,"far":lens.far,"clock":game.clock_seconds,"scale":root.scaling_3d_scale,"weather_haze":Weather.observe(game.sky_material,game.water_material,bool(weather_composition.get("active",false)))}
 func retain_static_collision(node:Node)->int:
 	var count:=0
 	if node is StaticBody3D:node.disable_mode=CollisionObject3D.DISABLE_MODE_KEEP_ACTIVE;count=1
@@ -58,11 +62,17 @@ func retain_static_collision(node:Node)->int:
 func save_parameters()->void:
 	for key:String in SKY_PARAMETERS:sky_parameters[key]=game.sky_material.get_shader_parameter(key)
 	for key:String in WATER_PARAMETERS:water_parameters[key]=game.water_material.get_shader_parameter(key)
-func variant(candidate:bool)->void:
+	weather_contract=Weather.observe(game.sky_material,game.water_material,bool(weather_composition.get("active",false)))
+func variant(candidate:bool)->bool:
 	game.sky_material.shader=CurrentSky if candidate else previous_sky
 	game.water_material.shader=CurrentWater if candidate else previous_water
 	for key:String in sky_parameters:game.sky_material.set_shader_parameter(key,sky_parameters[key])
 	for key:String in water_parameters:game.water_material.set_shader_parameter(key,water_parameters[key])
+	last_weather=Weather.restore(game.sky_material,game.water_material,weather_contract)
+	if not bool(last_weather.valid):
+		check("night variant restores the exact common weather input",false,last_weather)
+		return false
+	return true
 func climate(hour:float)->void:
 	game.climate.elapsed_seconds=(hour-Climate.START_HOUR)*60.0
 	game.clock_seconds=hour*60.0
@@ -182,20 +192,25 @@ func measure_clear_night(phase:String)->void:
 func capture_pair(label:String,hour:float,eye:Vector3,target:Vector3)->bool:
 	lens.global_position=eye;lens.look_at(target);lens.make_current();climate(hour)
 	var state:=optical()
-	variant(false);var before:=await photo(label+"-before")
+	if not variant(false):return false
+	var before_weather:=last_weather.duplicate(true)
+	var before:=await photo(label+"-before")
 	if before.is_empty() or not before.row.settling.ready:return false
 	if label=="coast-night":await measure_clear_night("before")
-	variant(true);var after:=await photo(label+"-after")
+	if not variant(true):return false
+	var after_weather:=last_weather.duplicate(true)
+	var after:=await photo(label+"-after")
 	if after.is_empty() or not after.row.settling.ready:return false
 	if label=="coast-night":await measure_clear_night("after")
 	var delta:=difference(before.image,after.image)
+	check(label+" keeps identical validated weather on both sky/water variants",before_weather==after_weather and bool(before_weather.valid),{"before":before_weather,"after":after_weather})
 	check(label+" retains identical camera climate lights and exposure",state==optical(),state)
 	check(label+" retains geometry draw calls and texture/buffer allocations",before.row.draw_calls==after.row.draw_calls and before.row.primitives==after.row.primitives and before.row.texture_bytes==after.row.texture_bytes and before.row.buffer_bytes==after.row.buffer_bytes,{"before":before.row,"after":after.row})
 	if label=="day":check("daylight render remains unchanged",bool(delta.valid) and delta.maximum_channel_delta<=1,delta)
 	elif label in ["coast-night","moon-night"]:check(label+" has an actual visible quantization-dither change",bool(delta.valid) and delta.changed_channels>0,delta)
 	if label!="day":
 		check(label+" keeps bounded grain without a mean brightness shift",bool(delta.valid) and delta.maximum_channel_delta<=9 and delta.maximum_mean_rgb_delta<=1.0 and absf(delta.mean_luma_delta)<=1.0,delta)
-	var row:={"stage":label,"hour":hour,"before":before.row,"after":after.row,"optical":state,"difference":delta}
+	var row:={"stage":label,"hour":hour,"before":before.row,"after":after.row,"optical":state,"difference":delta,"weather_composition":{"before":before_weather,"after":after_weather}}
 	if label=="water-night":
 		var water:=water_difference(before.image,after.image);row.water=water
 		check("night lake reflection remains unchanged at actual clear water rays",water.unobstructed_lake_samples>100 and water.maximum_channel_delta<=1.01,water)
@@ -216,10 +231,11 @@ func run()->void:
 	if not check("only the legal sky entry point supplies explicit screen pixels",panorama_source.count(pixel_call)==1):await finish();return
 	var baseline_panorama:=panorama_source.replace(pixel_call,original_call)
 	if not check("before panorama caller is byte-exact accepted97e6 source",baseline_panorama.sha256_text()==BASELINE_PANORAMA_SHA):await finish();return
-	previous_sky=Shader.new()
-	previous_sky.code=baseline_panorama.replace("res://shaders/lake_sky.gdshaderinc","res://qa/night_sky_quality_stars_only.gdshaderinc")
-	previous_water=Shader.new()
-	previous_water.code=FileAccess.get_file_as_string("res://shaders/water.gdshader").replace("res://shaders/lake_sky.gdshaderinc","res://qa/night_sky_quality_stars_only.gdshaderinc")
+	weather_composition=Weather.compose(FileAccess.get_file_as_string("res://qa/night_sky_quality_stars_only.gdshaderinc"),FileAccess.get_file_as_string("res://shaders/lake_sky.gdshaderinc"),BASELINE_INCLUDE_SHA)
+	if not check("reference preserves raw original bytes and only composes exact authorized weather",bool(weather_composition.valid),Weather.metadata(weather_composition)):quit(2);return
+	previous_sky=Weather.reference_shader(baseline_panorama,weather_composition)
+	previous_water=Weather.reference_shader(FileAccess.get_file_as_string("res://shaders/water.gdshader"),weather_composition)
+	if not check("both original shader callers contain exactly one validated in-memory reference",previous_sky!=null and previous_water!=null):quit(2);return
 	game=Scene.instantiate();game.inspection=true;root.add_child(game)
 	game.settings.quality=1;game.settings.adaptive=false;game.settings.fps=0;game._apply_settings()
 	game.frame_sampling_active=false;game.controls.hud_visible=false;game.set_process(false)
@@ -246,7 +262,8 @@ func run()->void:
 	await finish()
 
 func motion_proof(eye:Vector3,direction:Vector3)->void:
-	lens.global_position=eye;lens.look_at(eye+direction*100.0);climate(22.6);variant(true)
+	lens.global_position=eye;lens.look_at(eye+direction*100.0);climate(22.6)
+	if not variant(true):return
 	var base:=lens.global_transform
 	var before:=await photo("motion-start")
 	if before.is_empty() or not before.row.settling.ready:return
@@ -283,7 +300,7 @@ func finish()->void:
 	check("all five actual matched scenarios completed",pairs.size()==5,pairs.size())
 	check("both bounded post-warm timing samples completed",measurements.size()==2,measurements.size())
 	var passed:=checks.all(func(row):return row.passed)
-	var report:={"passed":passed,"checks":checks,"files":files,"image_pairs":pairs,"motion_frames":motion,"measurements":measurements,"loading":loading,"source_hashes":source_before,"asset_hashes":asset_before,"source_unchanged":source_unchanged,"reference_commit":BASELINE_COMMIT,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"resolution":[1280,720],"quality":"Balanced30 cap,0.85 render scale,adaptive disabled","elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"visual_review":"pending independent inspection of actual PNGs","scope":"Actual full main scene, identical staged camera/climate/material parameters. Only the accepted97e6 star-only include or its bounded night-dither follow-up differs. Simulation is frozen after real terrain/content loading; autosave and soundscape are disabled by inspection mode. Actual same-view mean/output bounds and a camera sweep are included. Stable-image/resource guards are not artistic acceptance, historical APK reproduction, astronomical accuracy, a shipping CPU benchmark or physical Galaxy A35 performance evidence."}
+	var report:={"passed":passed,"checks":checks,"files":files,"image_pairs":pairs,"motion_frames":motion,"measurements":measurements,"loading":loading,"source_hashes":source_before,"asset_hashes":asset_before,"source_unchanged":source_unchanged,"reference_commit":BASELINE_COMMIT,"weather_composition":Weather.metadata(weather_composition),"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"resolution":[1280,720],"quality":"Balanced30 cap,0.85 render scale,adaptive disabled","elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"visual_review":"pending independent inspection of actual PNGs","scope":"Actual full main scene, identical staged camera/climate/material parameters. Only the accepted97e6 star implementation or its bounded night-dither follow-up differs; when the exact separately reviewed weather patch is present, both immutable reference/candidate shaders receive that identical in-memory treatment. Original97e6 reference bytes remain unchanged, and independent weather optical/clear-image gates remain required. Simulation is frozen after real terrain/content loading; autosave and soundscape are disabled by inspection mode. Actual same-view mean/output bounds and a camera sweep are included. Stable-image/resource guards are not artistic acceptance, historical APK reproduction, astronomical accuracy, a shipping CPU benchmark or physical Galaxy A35 performance evidence."}
 	FileAccess.open("res://build/night-sky-deband-render.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	if is_instance_valid(game):game.queue_free()
 	for i in 12:await process_frame

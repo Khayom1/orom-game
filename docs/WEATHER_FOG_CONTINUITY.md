@@ -6,7 +6,7 @@ This isolated candidate is based on exact c670d0ac1ce588bbc58f3b82781f8aa2d5dd81
 Only game/atmosphere.gd and shaders/lake_sky.gdshaderinc change at runtime.
 The frozen Night02 and cabin worktrees remain untouched.
 
-Eight exact-reference/scope guards and56 focused Python composition/verifier tests pass.
+Eight exact-reference/scope guards and59 focused Python composition/verifier tests pass.
 **No native parser, shader compile, actual render, water-seam inspection,
 performance comparison, Android build or device result has been obtained for
 this candidate.** The Python tests use explicitly synthetic image fixtures to
@@ -166,6 +166,60 @@ byte-identical to the c496 candidate during this compatibility follow-up.
 Reproduce the static composition checks without an engine:
 
     python3 -m unittest tests.test_night_sky_quality_static tests.test_night_sky_quality_deband tests.test_night_weather_compatibility tests.test_weather_fog_quality -v
+
+## Actual night-render comparison after weather integration
+
+The two existing night observers also need the same optical treatment on both
+sides of their comparison. Their accepted c670 `cloud-night` view at hour44.1
+records geometry density0.00960948783904314, against clear0.0018. This is rain
+about0.65079 with zero mist. The new1200m weather opacity is about0.999915,
+while the old include's final mist mix has zero weight. Comparing those two
+different weather paths would attribute the fog change to star/dither behavior.
+The original parameter-copy lists also omitted the new weather uniform.
+
+`qa/night_weather_composition.gd` now validates the complete raw reference and
+current include hashes before preparing a shader. For the exact weather
+candidate only, it inserts the exact authorized uniform block and final mix
+into the immutable reference **in memory**, at the existing include site.
+Reversing those two changes must reproduce every original byte. The completed
+composed include must also match its independently predeclared full digest:
+
+| Immutable reference | Raw SHA-256 | Composed SHA-256 |
+|---|---|---|
+| source16 | 1fa4396bbf7d20f185cdc663c5e8a7f09539c767d4abac2aadf3e39cff7c91c3 | 95b1ab7ec7b3fd1c045b7060bcf1d8f69fae30e0de6d16dbe5e7bf8ab68c07e5 |
+| accepted97e6 stars | 1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc | b1f79e5831a5b829f03283752764290bdb01aadde4bcae96631a80732019bf01 |
+
+The raw files, their required original identities, both actual panorama callers
+and every original image/resource assertion remain unchanged. The two observers
+record the real common weather Vector4, restore it after every shader switch on
+both sky and water, and assert the before/after values are identical. A missing,
+nonfinite, differently typed, mismatched or changed common value fails. Clear
+weather is not forced into the cloudy case, and no pixel tolerance is widened.
+Their reports identify both raw and composed source hashes and explicitly scope
+the comparison to night behavior under the same separately validated weather.
+
+The standalone `qa/night_weather_composition_test.gd` is prepared for a bounded
+native run. It tests both exact references, altered/missing/duplicate source
+components, changed defaults, altered star code, double composition, missing
+or duplicated include sites, post-validation mutations, real ShaderMaterial
+switch/restoration, clear return and invalid optical inputs. Marker:
+`OROM_NIGHT_WEATHER_COMPOSITION_OK`; report:
+`build/night-weather-composition.json`. This gate is **not yet executed** at
+this source checkpoint. Its future native result will not replace either night
+render or the independent ten weather pairs/fourteen calibration images.
+
+All59 static Python tests pass. The three added checks bind both exact composed
+digests, retain every original night assertion verbatim, and bind both render
+observers to the shared restore/parity contract. The actual native/image
+comparison remains pending. Production weather code and the independent weather
+capture/calibration/controller are unchanged by this QA composition follow-up.
+
+The local prepared view was linked only after checking every file against the
+completed c670 native-render receipt:1,218 raw/imported/metadata entries,
+368,281,771 logical bytes. Only23,271 bytes of UID/class metadata were privately
+copied. No editor/importer was launched and no donor file was written. The
+external preparation receipt is not part of the source artifact; every actual
+weather attempt independently fingerprints its resolved inputs again.
 
 ## Primary sources
 
