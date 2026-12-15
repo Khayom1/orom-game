@@ -101,3 +101,84 @@ A brief extra fixture assumption that every coworker would finish his commute
 within eight more seconds was removed: conversation is allowed while walking,
 and the service already requires actual staff arrival. No interaction, service, ownership or physics
 acceptance criterion was weakened.
+
+## Pasture authority and offline restoration
+
+The gate now retains its original rural sequence, then visits the pasture after
+the NPC driver has completed its supported exit. Only the visiting player's
+position is staged. Host animal positions, goals, needs and physical arrival
+flags are never assigned by this phase.
+
+The added checks require all four authoritative goat capsules to activate from
+the remote human observer while the host's own player remains over 500m away.
+The client must receive four validated native records and interpolate four
+visible bodies whose collision layers and masks are zero. Several real world
+packets must arrive; the complete world keeps the existing 48,000-byte raw
+limit. The first observed fauna packet was 1,568 bytes inside a 24,548-byte raw
+world compressed to 4,827 bytes, so production uses reliable ENet fragmentation
+rather than assuming one UDP datagram.
+
+A malformed animal position must leave the whole live herd unchanged. The
+client cannot publish an authoritative world through the public service API,
+and receiving animal snapshots cannot overwrite its private food inventory or
+enable guest world saves. Departing the pasture must retire both local visual
+bodies and host physical bodies, along with their refuge.
+
+Before joining, the client fixture gives its own valid offline herd a distinct
+clock and needs marker; no position changes. This disclosed marker distinguishes
+restoring the local checkpoint from accidentally keeping the host's animals.
+After disconnect, the test waits for the real WorldSave terrain-ready restore,
+then verifies the local needs/clock and absence of remote pasture physics at
+the restored coast. Standalone cold-save and actual drinking tests remain
+separate evidence.
+
+## Guest clock regression exposed by the extended run
+
+The first complete extended run passed every fauna check but failed the retained
+client-clock comparison: 101/101 host checks and 126/127 client checks. Both native
+processes exited cleanly and the verified executable hash remained unchanged.
+That failed run is preserved under `build/rural-lan-before-clock-fix/`.
+
+The main scene advanced the client climate by its local wall interval after the
+host snapshot had already installed authoritative elapsed time. A slow client
+frame could therefore add the same elapsed period again. The deterministic
+`qa/clock_authority_test.gd` reproduced this through the real main climate path
+and ProductWorld snapshot callback: a 1.25-second guest frame advanced the
+received clock by 1.25 seconds. Four of its ten checks failed before the fix.
+This harness explicitly stages the guest role; it is not presented as socket
+transport evidence. Its host branch uses a real local ENet listener.
+
+The narrow correction passes zero foreground advancement to the climate while
+the local session is a connected guest. Host/offline time still advances at the
+original rate, and the next host snapshot updates both guest time and weather.
+The deterministic gate passes all ten checks with a clean exit; the original
+0.5-second network assertion remains unchanged and now records exact clock
+values and the last frame interval on failure.
+
+```sh
+timeout 35 godot --headless --path . --script res://qa/clock_authority_test.gd
+```
+
+Marker: `OROM_CLOCK_AUTHORITY_OK`. Reports are
+`build/clock-authority-before.{json,log}` and `build/clock-authority.{json,log}`.
+A complete actual LAN rerun was required after this fix; the failed extended
+run alone did not satisfy acceptance.
+
+The subsequent complete rerun passed **228/228** checks: **101 host and 127
+client**, both native exit 0, no script/native/MTU/leak errors, in **143.55s**
+runner wall time. It preserved the original rural checks and their thresholds.
+The unchanged clock comparison measured identical local/snapshot values even
+after a 298.886ms frame. All new pasture, guest-save, private-inventory,
+interpolation and offline-restoration checks passed. The observed full payload
+was 24,536–24,548 raw bytes and 4,814–4,845 compressed bytes; maximum measured
+client goat interpolation distance was 0.0340m. These are bounded integration
+observations, not worst-case network, hardware FPS or Android guarantees.
+
+The private executable's SHA-256 was unchanged before and after the run:
+`f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`.
+`build/rural-lan-engine-integrity.json` records the source hashes too. Its
+`source_stable` is deliberately false because another agent corrected two LAN
+transport comment lines during execution. Replacing exactly those comments
+reconstructs the recorded starting SHA; code and protocol 10 are identical.
+That explicit review is in `build/rural-lan-source-change-review.json`.
+The resulting commit still requires its own complete CI run.

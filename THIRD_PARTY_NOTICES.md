@@ -127,3 +127,16 @@ The earlier Sarband4×4 remains a separate original LC200-inspired vehicle.
 No new natural human voice recording is claimed. The existing121 synthetic
 Tajik speech clips remain derived from Meta MMS-TTS-TGK under CC BY-NC4.0;
 new household facts without a matching licensed clip use honest subtitles.
+
+
+## Original OROM pasture goat — CC0-1.0
+
+`assets/rural_fauna/goat.glb` is original procedural anatomical art authored for
+OROM with Blender, not a downloaded third-party model. The coat markings,
+15-bone skeleton, horns, ears, eyes, beard and split hooves are original. The
+asset is dedicated under CC0 1.0 Universal; its complete notice is packaged as
+`assets/rural_fauna/LICENSE.txt`. See the generator, manifest and source hashes
+in `tools/build_rural_goat.py` and `assets/rural_fauna/provenance.json`.
+The separate timber refuge reuses existing cedar/slate materials under their
+previously recorded licenses. No animal recording or captured animation is
+included or represented as authentic animal performance.

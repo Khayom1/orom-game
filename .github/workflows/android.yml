@@ -105,6 +105,7 @@ jobs:
           python tools/settlement_assets.py --check
           python tools/rural_assets.py --check
           python tools/rural_vehicle_assets.py --check
+          python tools/rural_fauna_assets.py --check
       - name: Preserve validated assets before platform tests
         if: steps.assets.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -158,6 +159,7 @@ jobs:
           run_gate res://tests/character_runtime.gd OROM_CHARACTER_OK build/character-runtime.log
           run_gate res://qa/frame_timing_test.gd OROM_FRAME_TIMING_OK build/frame-timing.log
           run_gate res://qa/climate_test.gd OROM_CLIMATE_OK build/climate.log
+          run_gate res://qa/clock_authority_test.gd OROM_CLOCK_AUTHORITY_OK build/clock-authority.log 60
           run_gate res://qa/lodge_test.gd OROM_LODGES_OK build/lodges.log
           run_gate res://qa/residents_test.gd OROM_RESIDENTS_OK build/residents.log 150
           run_gate res://qa/guest_crowd_test.gd OROM_GUEST_CROWD_OK build/guest-crowd.log 90
@@ -184,6 +186,8 @@ jobs:
           run_gate res://qa/world_stream_seam_test.gd OROM_WORLD_STREAM_SEAM_OK build/world-stream-seam.log 120
           run_gate res://qa/rural_decor_test.gd OROM_RURAL_DECOR_OK build/rural-decor.log 180
           run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
+          run_gate res://qa/rural_fauna_test.gd OROM_RURAL_FAUNA_OK build/rural-fauna.log 120
+          run_gate res://qa/rural_fauna_world_test.gd OROM_RURAL_FAUNA_WORLD_OK build/rural-fauna-world.log 120
           run_gate res://qa/rural_life_test.gd OROM_RURAL_LIFE_OK build/rural-life.log 180
           timeout 120 godot --headless --fixed-fps 60 --path . --script res://qa/rural_pickup_test.gd 2>&1 | tee build/rural-pickup.log
           grep -F OROM_RURAL_PICKUP_OK build/rural-pickup.log
@@ -285,6 +289,16 @@ jobs:
           for view in bogiston orchard; do
             python tools/check_capture.py "build/terrain-$view-after.png"
           done
+          render --script res://qa/rural_fauna_capture.gd 2>&1 | tee build/rural-fauna-render.log
+          grep -F OROM_RURAL_FAUNA_RENDER_OK build/rural-fauna-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/rural-fauna-render.log; then exit 1; fi
+          for view in herd portrait graze; do
+            python tools/check_capture.py "build/rural-fauna-$view.png"
+          done
+          render --fixed-fps 20 --script res://qa/product_capture.gd -- --herd-only 2>&1 | tee build/product-herd-render.log
+          grep -F OROM_PRODUCT_HERD_CAPTURE_OK build/product-herd-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-herd-render.log; then exit 1; fi
+          python tools/check_capture.py build/gameplay-herd.png
       - name: Embed exact build source identity
         shell: bash
         run: |
@@ -374,6 +388,9 @@ jobs:
             assets/rural/manifest.json
             assets/rural/LICENSE.txt
             assets/rural/baked/manifest.json
+            assets/rural_fauna/manifest.json
+            assets/rural_fauna/provenance.json
+            assets/rural_fauna/LICENSE.txt
             assets/rural_vehicle/manifest.json
             assets/rural_vehicle/LICENSE.txt
             assets/rural_vehicle/audio/manifest.json
@@ -499,7 +516,7 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-movie.log; then exit 1; fi
           python tools/encode_product_video.py --source-commit "$orom_source_commit" 2>&1 | tee build/product-video.log
           grep -F OROM_PRODUCT_VIDEO_OK build/product-video.log
-          for view in shore phone-home camera gallery maps door seated driving-cabin exit village village-maps; do
+          for view in shore phone-home camera gallery maps door seated driving-cabin exit village village-maps bogiston rural-maps herd; do
             python tools/check_capture.py "build/gameplay-$view.png"
           done
           # A fresh process, without MovieMaker or fixed FPS, measures actual

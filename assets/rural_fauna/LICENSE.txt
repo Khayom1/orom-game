@@ -1,0 +1,13 @@
+OROM original rural fauna asset
+
+The original goat geometry, coat markings, skeleton and generated asset in this
+directory were authored for the OROM project. The authors dedicate this asset
+to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+No third-party model, photograph, texture, animation, recording, proprietary
+animal character, or manufacturer mark is included. Blender is the authoring
+tool, not an asset source. The generator remains available in the repository.
+
+This dedication covers the original asset. Existing OROM building materials
+reused by the separate timber refuge retain their own recorded licenses.

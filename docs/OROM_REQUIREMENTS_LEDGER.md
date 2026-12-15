@@ -22,7 +22,7 @@ claim. Tests do not establish visual quality or Galaxy A35 performance.
 | Calls / messages | Actual LAN calls, permission on demand, bounded PCM microphone transport, history/messages/location consent | Accepted Android two-call microphone lifecycle and real process networking gates retained | No encrypted transport, Opus/AEC, media transfer or host migration; synthetic Android audio is transport proof |
 | Music / creative apps |3original optional offline tracks, music transport, notes/calculator/clock/flashlight, internal app store | Existing phone persistence/app gates | No claim of professional recorded Tajik music performance or functional external VPN |
 | Audio / speech | Existing spatial environment/foley,121Tajik clips, vehicle RPM/tyres/horn, real mixer evidence | Actual native audio movie/mixer tests; manifest/license hashes | One Meta MMS base voice with register/pitch variations; CC BY-NC4.0 prevents an unrestricted commercial speech release |
-| Nature | Existing birds/shore life; rural tree/grass instancing, weather response | Retained wildlife and streaming/render tests | Farm goats are in implementation; no broad ecosystem/fish/reproduction claim yet |
+| Nature | Existing birds/shore life; rural tree/grass instancing; four original15-bone goats with real near capsules, needs, drinking contact, refuge and distant simulation | Fresh fauna18/full-world18, cold-save29 and228two-process LAN checks; actual main-herd render3 | Stylized animal anatomy/procedural gait; no animal audio, fur simulation, foot IK or broad ecosystem/reproduction claim |
 | World persistence | Atomic length/SHA256-checked file plus backup, terrain prefetch, stable doors/cars/cargo/families, guest/offline isolation; private vehicle loans survive cancelled Join and temporary Host grants | Retained21two-process recovery checks plus fresh14session checks using actual ENet and atomic save files | Rural candidate still needs its own exact-source Android build; local proof is not Android acceptance |
 | Safety / privacy | No paid API, no external account/ads/commerce, no arbitrary RPC node/object creation, bounded payloads/coordinate validation, host authority | Existing adversarial LAN and APK permission gates; rural privacy tests | Physical device and real two-phone network conditions remain untested |
 
@@ -32,8 +32,8 @@ claim. Tests do not establish visual quality or Galaxy A35 performance.
   memory and the corrected typed driver reservation in the final full-source gate.
 - Complete final two-process rural LAN and rendered quality inspection; actual
   bridge/continuous1.55km travel already passed10native checks.
-- Finish the small real farm herd if verified; do not present an unfinished
-  animal asset as a completed ecosystem.
+- Preserve the verified small farm herd in final source-bound Android tests;
+  it is a bounded pasture simulation, not a complete ecosystem.
 - Rebuild provenance, re-run preserved tests, publish source checkpoint, execute
   real Android Actions, independently download and inspect exact-source outputs.
 - Collect final native screenshots/movie/profiling with source identity and
@@ -47,3 +47,12 @@ Do not merge or overwrite that branch. LR-001 was read on15December2026 and
 acknowledged with the exact location in the main chat; its connection-test
 acceptance requires no game code. Re-read after significant checkpoints and
 before finishing; newly read IDs must be acknowledged and verified individually.
+
+**LR-002: in progress.** The latest owner inbox was read and acknowledged in chat.
+The requested phone grip, parked-car drift, stone handling and jump-animation
+defects require reproduced causes, implementation and actual rendered gameplay.
+The related client-clock defect has been reproduced and corrected with10focused
+checks and the unchanged real LAN timing assertion. Vehicle drift was separately
+reproduced on10-degree slopes and at the actual beach parking spot; its repair
+and the hand/jump reviews are not complete at this checkpoint. Existing work is
+preserved, and unrelated new expansion is not taking priority over these fixes.

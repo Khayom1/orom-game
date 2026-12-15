@@ -20,7 +20,7 @@
     }
   ],
   "processed_file": "assets/wildlife/sparrow.glb",
-  "processed_sha256": "29d9dea2cb6cafdfb3ecf34455ef768eda000d802635a785442e162b7d959d09",
+  "processed_sha256": "7bd8f525bf536c04af10efda8d18f9132fb1d7a0772d8c967e2003d0a3fca947",
   "rig": "Authored 41-bone sparrow skeleton with skin weights",
   "animation": "OROM procedural bone animation on the licensed rig; source FBX has no motion clips",
   "runtime_network": false

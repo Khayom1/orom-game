@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Local software renderer for visual inspection only, never phone performance."""
 import os
+import hashlib
 from pathlib import Path
+import shutil
 import socket
 import secrets
 import subprocess
@@ -10,6 +12,20 @@ import tempfile
 import time
 
 ROOT=Path(__file__).resolve().parents[1]
+# Official4.6.3 Linux x86_64 member, independently verified against the release
+# archive. A version banner alone did not detect a corrupted shared executable.
+ENGINE_SHA256='f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3'
+
+def verify_engine(engine):
+    location=shutil.which(engine)
+    if location is None:
+        raise RuntimeError('Godot executable is unavailable: '+engine)
+    location=Path(location).resolve()
+    with location.open('rb') as stream:
+        actual=hashlib.file_digest(stream,'sha256').hexdigest()
+    if actual!=ENGINE_SHA256:
+        raise RuntimeError('Godot executable integrity failed; this render is not accepted evidence. Expected '+ENGINE_SHA256+', got '+actual)
+    return str(location),actual
 CONFIG='''Section "ServerFlags"
  Option "AutoAddDevices" "false"
  Option "DontVTSwitch" "true"
@@ -39,6 +55,8 @@ EndSection
 
 def main():
     engine=os.environ.get('OROM_GODOT','godot')
+    engine,digest=verify_engine(engine)
+    print('OROM_LOCAL_ENGINE_BEFORE sha256='+digest,flush=True)
     version=subprocess.check_output([engine,'--version'],text=True,timeout=15).strip()
     if not version.startswith('4.6.3.stable.'):
         raise RuntimeError('OROM render evidence requires Godot 4.6.3; set OROM_GODOT to that executable. Found: '+version)
@@ -64,6 +82,10 @@ def main():
                 return result.returncode
             finally:
                 server.terminate();server.wait(timeout=5)
+                # Reject a binary that changed while the process was running,
+                # even if the renderer exited0 and saved plausible screenshots.
+                _,digest=verify_engine(engine)
+                print('OROM_LOCAL_ENGINE_AFTER sha256='+digest,flush=True)
 
 if __name__=='__main__':
     raise SystemExit(main())

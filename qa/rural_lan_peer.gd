@@ -18,6 +18,8 @@ var _finished:=false
 var _stage_sequence:=0
 var peer_id:=0
 var profile:=""
+var offline_herd:Dictionary={}
+var fauna_evidence:Dictionary={}
 
 func _initialize() -> void:
 	var args:=OS.get_cmdline_user_args();role=args[0];port=int(args[1])
@@ -186,6 +188,7 @@ func host_run() -> void:
 	check(bag.bread==0 and bag.meals==1 and bag.tea_visits==1 and life.inventory.meals==0 and life.inventory.tea_visits==0,"Private bread consumption never changes host bag",bag)
 	await driver_phase()
 	check(lan.metrics.world_raw_bytes<lan.MAX_WORLD_BYTES and lan.metrics.world_wire_bytes<lan.MAX_WORLD_BYTES,"Driver and both villages remain within bounded actual transport",lan.metrics)
+	await fauna_host_phase()
 	await say(peer_id,"RURAL_DONE")
 	check(await wait_for(func():return lan.peers.size()==1,12),"Disconnect releases distant peer ownership")
 
@@ -232,14 +235,23 @@ func driver_phase() -> void:
 	check(car.occupants.is_empty() and not car.has_meta("npc_driver_reserved"),"Finishing NPC trip releases its actual seat reservation")
 
 func client_run() -> void:
+	# A disclosed local-world marker distinguishes genuine restoration from
+	# retaining the host's herd. It never moves a goat or changes host state.
+	var fauna:Node3D=game.rural_fauna
+	var local:Dictionary=fauna.capture_state();local.clock=500.0
+	for row:Dictionary in local.goats:
+		row.hunger=.73;row.thirst=.21;row.fatigue=.08;row.until=560.0
+	check(fauna.restore_state(local),"Client prepares a distinct valid offline herd before joining")
+	offline_herd=fauna.capture_state()
 	check(lan.join("127.0.0.1","RURAL_CLIENT",port)==OK,"Client connects over actual local socket")
+	check(game.world_save._remote and var_to_bytes(game.world_save._offline.rural_fauna)==var_to_bytes(offline_herd),"Connecting preserves the original offline herd before any host snapshot")
 	await stage(Vector3(300,0,1574))
 	if not await wait_for(func():return lan.state=="connected",25):check(false,"Rural session handshake completed");return
 	check(await wait_for(func():return local_site("chashmasor") and product.world_target.get("rural_life",{}).get("people",[]).size()==12,35),"Client loads local real village and twelve host records")
 	if not local_site("chashmasor"):return
 	check(life._replica and life.near_sites.chashmasor._replica and life.near_sites.chashmasor.humans.all(func(actor):return not actor.is_physics_processing()),"Rural replica never runs competing NPC physics")
 	check(not game.rural_world.sites.has("bogiston") and game.world_stream.diagnostics().physics_cells<60,"Distant host village does not load local world physics")
-	check(absf(game.climate.elapsed_seconds-float(product.world_target.clock))<.5,"Client clock follows real host world time")
+	check(absf(game.climate.elapsed_seconds-float(product.world_target.clock))<.5,"Client clock follows real host world time",{"local_seconds":game.climate.elapsed_seconds,"snapshot_seconds":product.world_target.clock,"received_worlds":lan.metrics.received_worlds,"last_frame_ms":game.frame_samples[-1] if not game.frame_samples.is_empty() else -1.0})
 	var places:Array=product.phone.map_points();var ids:Array=[]
 	for point in places:ids.append(str(point.id))
 	check(ids.has("bogiston") and ids.has("chashmasor") and ids.has("bog_home_01") and ids.has("cha_home_03") and ids.has("vehicle:bogiston_pickup"),"Actual phone map covers homes and independently live rural pickup",ids)
@@ -306,9 +318,66 @@ func client_run() -> void:
 	check(await wait_for(func():return owner!=null and car.seat_of(owner)==0 and bool(owner.get_meta("npc_trip_active",false)) and car.movement_speed()>.2,10),"Client puts the actual named owner in the replicated moving cabin")
 	check(not car.network_authority and car.freeze and not lan.seat_owners.has(12),"Replica never grants competing car physics or peer ownership")
 	await say(1,"RURAL_DRIVER_SEEN")
+	await fauna_client_phase()
 	check(await wait_for(func():return messages.has("RURAL_DONE"),25),"Host completes bounded NPC exit and transport checks")
 	lan.leave();await frames(5)
 	check(not life._replica and life.inventory.tea_visits==0 and life.inventory.meals==0,"Leaving LAN restores the original offline private inventory")
+	check(await wait_for(func():return game.world_save._pending.is_empty() and not game.world_save._remote,12),"Leaving LAN completes real terrain-ready offline world restoration")
+	var restored:Dictionary=fauna.capture_state()
+	var matched:bool=not fauna._replica and absf(float(restored.clock)-float(offline_herd.clock))<1.0
+	for i in 4:
+		matched=matched and restored.goats[i].id==offline_herd.goats[i].id
+		for field in ["hunger","thirst","fatigue"]:matched=matched and absf(float(restored.goats[i][field])-float(offline_herd.goats[i][field]))<.01
+	check(matched,"Disconnect restores local herd needs and clock instead of persisting the host herd",restored)
+	check(await wait_for(func():return fauna.bodies.is_empty() and fauna._refuge==null,5),"Offline coast return leaves no remote pasture physics or duplicate goats")
+
+func fauna_host_phase() -> void:
+	var fauna:Node3D=game.rural_fauna
+	check(not fauna._replica and fauna.records.size()==4 and fauna.bodies.is_empty(),"Host retains four far herd records without distant animal physics",fauna.diagnostics())
+	await say(peer_id,"RURAL_FAUNA_READY")
+	check(await wait_for(func():return messages.has("RURAL_FAUNA_NEAR"),25),"Remote human reaches the actual pasture over pose packets")
+	var ready:=await wait_for(func():return fauna.bodies.size()==4 and fauna.bodies.values().all(func(body):return body.is_on_floor()),12)
+	check(ready,"Remote observer alone activates all four real host goat capsules",fauna.diagnostics())
+	var authority:bool=fauna.bodies.size()==4
+	for body in fauna.bodies.values():authority=authority and not body.replica and body.collision_layer==4 and body.collision_mask!=0
+	check(authority and game.player.position.distance_to(Vector3(367,80,1380))>500,"Host owns near animal physics while its own player remains far away")
+	var before:float=fauna.clock;await frames(20)
+	check(fauna.clock>before and fauna.valid_state(fauna.capture_state()),"Only the host continues real herd time and bounded needs")
+	check(await wait_for(func():return messages.has("RURAL_FAUNA_SEEN"),15),"Client verifies actual four-goat wire snapshot and passive replicas")
+	check(lan.world_state.get("rural_fauna",{}).get("goats",[]).size()==4 and lan.metrics.world_raw_bytes<lan.MAX_WORLD_BYTES,"Full production packet includes four goats within the retained48000-byte bound",lan.metrics)
+	fauna_evidence={"near":fauna.diagnostics(),"world_raw_bytes":lan.metrics.world_raw_bytes,"world_wire_bytes":lan.metrics.world_wire_bytes}
+	await say(peer_id,"RURAL_FAUNA_RETURN")
+	check(await wait_for(func():return messages.has("RURAL_FAUNA_FAR"),20),"Client departs the pasture through ordinary observer updates")
+	check(await wait_for(func():return fauna.bodies.is_empty() and fauna._refuge==null,6),"Last remote observer departure unloads authoritative herd capsules and refuge")
+
+func fauna_client_phase() -> void:
+	var fauna:Node3D=game.rural_fauna
+	check(await wait_for(func():return messages.has("RURAL_FAUNA_READY"),25),"Authoritative pasture phase follows the retained driver proof")
+	await stage(Vector3(360,0,1388))
+	check(await wait_for(func():return fauna.bodies.size()==4 and product.world_target.get("rural_fauna",{}).get("goats",[]).size()==4,15),"Client receives four native animal records and real visible replicas")
+	await say(1,"RURAL_FAUNA_NEAR")
+	var before:int=lan.metrics.received_worlds
+	check(await wait_for(func():return lan.metrics.received_worlds>=before+3,6),"Several new host snapshots carry the live herd")
+	var passive:bool=fauna._replica and fauna.bodies.size()==4
+	var worst:=0.0
+	for body in fauna.bodies.values():
+		passive=passive and body.replica and body.collision_layer==0 and body.collision_mask==0
+		worst=maxf(worst,body.position.distance_to(body.record.position))
+	check(passive and worst<.65,"Client interpolates host animals without physical impulses or competing authority",{"maximum_replica_error_m":worst,"bodies":fauna.bodies.size()})
+	var received:Dictionary=product.world_target.get("rural_fauna",{})
+	check(fauna.valid_state(received) and var_to_bytes(received).size()<8192 and fauna.clock==float(received.clock),"Received herd identities, needs and clock pass strict bounded validation")
+	var prior:Dictionary=fauna.capture_state();var malformed:=prior.duplicate(true);malformed.goats[2].position=Vector3(NAN,0,0)
+	check(not fauna.receive_state(malformed) and var_to_bytes(prior)==var_to_bytes(fauna.capture_state()),"Invalid fauna packet cannot partially overwrite the live replicated herd")
+	var sent:int=lan.metrics.sent_worlds
+	lan.publish_world_state({"rural_fauna":prior})
+	check(lan.metrics.sent_worlds==sent,"Client public API cannot transmit an authoritative herd world")
+	check(life.inventory.meals==1 and life.inventory.tea_visits==1 and game.world_save._remote and game.world_save.save_now()==ERR_UNAVAILABLE,"Animal snapshots preserve private bag and block guest world saves")
+	fauna_evidence={"near":fauna.diagnostics(),"maximum_replica_error_m":worst,"world_raw_bytes":lan.metrics.world_raw_bytes,"world_wire_bytes":lan.metrics.world_wire_bytes}
+	await say(1,"RURAL_FAUNA_SEEN")
+	check(await wait_for(func():return messages.has("RURAL_FAUNA_RETURN"),15),"Host completes actual herd authority checks")
+	await stage(Vector3(-250,0,800))
+	check(await wait_for(func():return fauna.bodies.is_empty() and fauna._refuge==null,6),"Distant client visit retires all visual goat bodies and refuge")
+	await say(1,"RURAL_FAUNA_FAR")
 
 func finish() -> void:
 	if lan!=null:lan.leave()
@@ -325,6 +394,6 @@ func finish() -> void:
 	check(audio_refs.all(func(ref):return ref.get_ref()==null),"Full-world teardown retires actual native audio")
 	var passed:=checks.all(func(row):return row.passed)
 	DirAccess.make_dir_recursive_absolute("res://build/rural-lan")
-	FileAccess.open("res://build/rural-lan/"+role+".json",FileAccess.WRITE).store_string(JSON.stringify({"role":role,"passed":passed,"checks":checks,"metrics":metrics,"stream":stream_state,"elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"engine":Engine.get_version_info().string,"scope":"Real two-process headless ENet main scenes, player and owner positions staged; no physical Android pair."},"\t"))
+	FileAccess.open("res://build/rural-lan/"+role+".json",FileAccess.WRITE).store_string(JSON.stringify({"role":role,"passed":passed,"checks":checks,"metrics":metrics,"stream":stream_state,"fauna":fauna_evidence,"elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"engine":Engine.get_version_info().string,"scope":"Real two-process headless ENet main scenes, player and owner positions staged; no physical Android pair."},"\t"))
 	print("OROM_RURAL_LAN_PEER_OK" if passed else "OROM_RURAL_LAN_PEER_FAILED")
 	quit(0 if passed else 1)

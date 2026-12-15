@@ -1,5 +1,5 @@
 extends SceneTree
-## Staged native gameplay capture. The two setup cuts are labelled in-frame.
+## Staged native gameplay capture. Every location cut is labelled in-frame.
 ## Inputs use the shipped HUD/phone screen/keyboard; the movie retains Godot's
 ## actual mix. MovieMaker's fixed rate is an encoding choice, never an FPS result.
 const Scene = preload("res://game/main.tscn")
@@ -13,6 +13,7 @@ var stages: Array[Dictionary] = []
 var checks: Array[Dictionary] = []
 var samples: Array[Dictionary] = []
 var passed := true
+var herd_only := false
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -127,6 +128,10 @@ func _run() -> void:
 	game.player.pitch=-0.10
 	game.player.first_person=false
 	overlay()
+	herd_only=OS.get_cmdline_user_args().has("--herd-only")
+	if herd_only:
+		caption.text="OROM 0.5 · мушоҳидаи муҳаррик · саҳнаи санҷишӣ"
+		await observe_herd();await finish();return
 	stage("Соҳил — қадам ва садои муҳит",true)
 	await seconds(0.55)
 	var initial: Vector3=game.player.global_position
@@ -292,7 +297,34 @@ func _run() -> void:
 	check("rural phone map exposes both new villages and the working pickup",phone.map_points().any(func(point):return str(point.id)=="bogiston") and phone.map_points().any(func(point):return str(point.id)=="chashmasor") and phone.map_points().any(func(point):return str(point.id)=="vehicle:bogiston_pickup"))
 	await image_capture("rural-maps")
 	await hud(&"phone");await seconds(.6)
+	await observe_herd()
 	await finish()
+
+func observe_herd() -> void:
+	stage("Гузариши санҷишӣ ба чарогоҳи боло",true)
+	game.controls.reset_input();game.player.set_physics_process(false)
+	game.player.global_position=Vector3(360,game._walk_height(360,1375)+.06,1375)
+	game.player.reset_motion();game._update_rural_observers()
+	var fauna:Node3D=game.rural_fauna
+	var ready:=false;var until:=Time.get_ticks_msec()+35000
+	while Time.get_ticks_msec()<until:
+		ready=game.world_stream.is_area_ready(game.player.position,8) and fauna.bodies.size()==4
+		if ready:break
+		await frames(1)
+	if not check("herd cut waits for actual terrain and four living bodies",ready):return
+	game.player.last_safe_position=game.player.global_position;game.player.set_physics_process(true)
+	var first:Node3D=fauna.bodies.pasture_01
+	var camera:=Camera3D.new();camera.near=.08;camera.fov=62;game.add_child(camera)
+	camera.global_position=first.global_position+Vector3(3.8,1.8,-4.5)
+	camera.look_at(first.global_position+Vector3.UP*.65);camera.make_current()
+	stage("Чарогоҳ — чор буз ва паноҳгоҳи борон")
+	var before:float=fauna.clock
+	await seconds(3.0)
+	check("assembled herd keeps four real skins and active simulation during observation",fauna.bodies.size()==4 and fauna.clock-before>2.5 and fauna.bodies.values().all(func(body):return body.skeleton!=null and body.skeleton.get_bone_count()==15),fauna.diagnostics())
+	var projected:Vector2=camera.unproject_position(first.global_position+Vector3.UP*.65)
+	check("actual observed goat is inside the captured frame",not camera.is_position_behind(first.global_position) and Rect2(Vector2.ZERO,Vector2(root.size)).has_point(projected),projected)
+	await image_capture("herd")
+	camera.queue_free();game.player.camera.make_current()
 
 func finish() -> void:
 	game.controls.reset_input()
@@ -300,8 +332,11 @@ func finish() -> void:
 	if FileAccess.file_exists("res://assets/build_info.json"):
 		report["build_info"]=JSON.parse_string(FileAccess.get_file_as_string("res://assets/build_info.json"))
 	DirAccess.make_dir_recursive_absolute("res://build")
-	FileAccess.open("res://build/gameplay.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	if herd_only:
+		report.scope="Actual assembled herd observation after disclosed player/camera cut; no animal pose/state override; still rendering, no audio/video claim"
+		report.erase("audio");report.erase("encoded_fps")
+	FileAccess.open("res://build/gameplay-herd.json" if herd_only else "res://build/gameplay.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	game.queue_free()
 	await process_frame
-	if passed: print("OROM_PRODUCT_CAPTURE_OK: real touch, photograph, gallery, map, panels, force drive, exit and native audio")
+	if passed: print("OROM_PRODUCT_HERD_CAPTURE_OK" if herd_only else "OROM_PRODUCT_CAPTURE_OK: real touch, photograph, gallery, map, panels, force drive, exit, herd and native audio")
 	quit(0 if passed else 1)

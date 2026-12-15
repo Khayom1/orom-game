@@ -7,6 +7,7 @@ const Rural = preload("res://game/rural_layout.gd")
 const WorldStream = preload("res://game/world_stream.gd")
 const RuralWorld = preload("res://game/rural_world.gd")
 const RuralLife = preload("res://game/rural_life.gd")
+const RuralFauna = preload("res://game/rural_fauna.gd")
 const WorldSave = preload("res://game/world_save.gd")
 const VillageLayout = preload("res://game/village_layout.gd")
 const Settlement = preload("res://game/settlement.gd")
@@ -46,6 +47,7 @@ var village: Node3D
 var world_stream: Node3D
 var rural_world: Node3D
 var rural_life: Node3D
+var rural_fauna: Node3D
 var world_save: Node
 var foot := -1.0
 var sky_material: ShaderMaterial
@@ -154,6 +156,8 @@ func _ready() -> void:
 	rural_life.subtitle_requested.connect(_show_subtitle)
 	rural_life.voice_requested.connect(soundscape.voice)
 	rural_life.stepped.connect(_guest_step)
+	rural_fauna=RuralFauna.new();rural_fauna.name="PastureLives"
+	add_child(rural_fauna);rural_fauna.setup(player,climate,world_stream)
 	rural_world.service_requested.connect(_rural_service_requested)
 	interaction.actor_available=_actor_available
 	life.time_scale = 0.0
@@ -498,7 +502,9 @@ func _add_ripple(at:Vector2,power:float) -> void:
 	if soundscape!=null and power>0.2:soundscape.event(&"splash",Vector3(at.x,level,at.y),power)
 
 func _update_climate(foreground: float) -> void:
-	climate.advance(foreground)
+	# Received host time already includes elapsed play. A stalled guest render
+	# must not add its own whole wall interval to that authoritative snapshot.
+	climate.advance(0.0 if products!=null and products.lan!=null and products.lan.state=="connected" else foreground)
 	var state := climate.conditions
 	life.hour = state.hour
 	life.wind = state.wind
@@ -509,6 +515,7 @@ func _update_climate(foreground: float) -> void:
 	var inside: bool = lodges.under_roof(player.global_position) or village_inside or (products!=null and products.seat>=0)
 	if village!=null: village.apply_conditions(state)
 	if rural_life!=null: rural_life.apply_conditions(state)
+	if rural_fauna!=null: rural_fauna.apply_conditions(state)
 	if world_stream!=null: world_stream.update_climate(state)
 	if settlement!=null:
 		settlement.update_climate(state)
@@ -561,6 +568,7 @@ func _update_rural_observers() -> void:
 		for actor in products.remote_guests.values():
 			if is_instance_valid(actor): locations.append(actor.global_position)
 	if rural_life!=null:rural_life.set_observers(locations)
+	if rural_fauna!=null:rural_fauna.set_observers(locations) # Human observers only, before driver/home retention pins.
 	# A real NPC trip retains its actual road support and home content even
 	# when all human observers look elsewhere. It consumes one bounded slot.
 	if rural_life!=null and rural_life.get("driver")!=null and rural_life.driver.is_active():
@@ -612,6 +620,7 @@ func diagnostics() -> Dictionary:
 	result.version=ProjectSettings.get_setting("application/config/version","")
 	result.rural=rural_world.diagnostics() if rural_world!=null else {}
 	result.rural_population=rural_life.diagnostics() if rural_life!=null else {}
+	result.rural_fauna=rural_fauna.diagnostics() if rural_fauna!=null else {}
 	result.world_save=world_save.diagnostics() if world_save!=null else {}
 	result.village_residents=village.humans.size() if village!=null else 0
 	result.village_navigation_ready=village.nav_ready if village!=null else false

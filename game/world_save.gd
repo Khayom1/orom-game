@@ -45,6 +45,7 @@ func capture_state() -> Dictionary:
 	return {"version":2,"time":game.climate.elapsed_seconds,"player":{"position":at,"yaw":game.player.yaw,"first_person":game.player.first_person},"cars":cars,
 		"lodge_doors":lodge_doors,"village_doors":village_doors,"rural_world":game.rural_world.capture_state(),
 		"rural_life":game.rural_life.save_state() if game.rural_life!=null else {},
+		"rural_fauna":game.rural_fauna.capture_state() if game.get("rural_fauna")!=null else {},
 		"rural_trip":game.rural_life.capture_trip_state() if game.rural_life.has_method("capture_trip_state") else {},
 		"guests":game.life.dialogue.snapshot(),"households":game.village._memory_snapshot()}
 
@@ -78,6 +79,8 @@ func _valid(value: Dictionary) -> bool:
 	if not value.player.get("first_person",false) is bool:return false
 	if not game.rural_world.valid_state(value.rural_world):return false
 	if game.rural_life!=null and not game.rural_life._validate_saved(value.rural_life):return false
+	if value.has("rural_fauna"):
+		if not value.rural_fauna is Dictionary or game.get("rural_fauna")==null or not game.rural_fauna.valid_state(value.rural_fauna):return false
 	var trip:Variant=value.get("rural_trip",{})
 	if not trip is Dictionary or var_to_bytes(trip).size()>8192:return false
 	if game.rural_life.has_method("valid_trip_state") and not game.rural_life.valid_trip_state(trip,value.rural_life,value.cars):return false
@@ -119,6 +122,7 @@ func _finish_restore() -> void:
 	if game.rural_life!=null:
 		game.rural_life.restore_state(value.rural_life)
 		if game.rural_life.has_method("restore_trip_state"):game.rural_life.restore_trip_state(value.get("rural_trip",{}))
+	if game.get("rural_fauna")!=null:game.rural_fauna.restore_state(value.get("rural_fauna",game.rural_fauna.default_state()))
 	game.life.dialogue.restore(value.guests)
 	game.village._restore_memory(value.households)
 	game._update_climate(0)

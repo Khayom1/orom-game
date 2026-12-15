@@ -1,0 +1,49 @@
+{
+  "creator": "OROM project",
+  "asset_license": "CC0-1.0",
+  "originality": "Original goat anatomy, vertex coat markings and15-bone rig; no downloaded asset or recording.",
+  "regenerate": [
+    "blender --background --python tools/build_rural_goat.py",
+    "python3 tools/rural_fauna_assets.py --write-manifest"
+  ],
+  "limits": "Rebuilt assets need new hashes, native inspection and animation tests. Cross-version Blender byte identity is not promised.",
+  "assets": [
+    {
+      "path": "assets/rural_fauna/goat.glb",
+      "bytes": 492308,
+      "sha256": "e4975bac2a66920f4931cbc2a992ffa5d4a2b65a4c4a935a1a186b5b861d4a50"
+    },
+    {
+      "path": "assets/rural_fauna/manifest.json",
+      "bytes": 782,
+      "sha256": "d27e60c9fbdb21f9214e0686435cc3fd58471304fc1967f119c3d426a4962990"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tools/build_rural_goat.py",
+      "bytes": 10607,
+      "sha256": "a6499a15cb5b5fb94687720b2a2976b75b42df499aec2a22b58a23a840156079"
+    },
+    {
+      "path": "tools/rural_fauna_assets.py",
+      "bytes": 2753,
+      "sha256": "4ad0a9ce2b8e72e87ecfb37dc59147ecb4a63a1d711e8cc60d7278071edcd792"
+    },
+    {
+      "path": "assets/rural_fauna/LICENSE.txt",
+      "bytes": 671,
+      "sha256": "271032b8f0e0c0e95042fc58f0a8adfdbc994d29ac06316811845f866c598e70"
+    },
+    {
+      "path": "shaders/goat_coat.gdshader",
+      "bytes": 381,
+      "sha256": "b14a5c962486f1b2431e8647a63fc52d8ba10e92fb972cb38574fab86502eb8c"
+    },
+    {
+      "path": "shaders/goat_details.gdshader",
+      "bytes": 390,
+      "sha256": "7e3cceec4d1338ae50f6e6d943db8f13b1a551624886264a0ee41011216756f7"
+    }
+  ]
+}

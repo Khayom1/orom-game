@@ -1,3 +1,47 @@
+## 2026-12-15 — persistent pasture and client clock correction
+
+Parent: `d340b8b892c0c2df69d5bb55cdfdbe9a16d3ff86`, published water/streaming
+checkpoint. This candidate uses APK code9 and LAN protocol10. Four original
+CC0 goats now share one11834-triangle,15-bone skin; nearby bodies use actual
+terrain collision, while stable needs/identity continue without distant physics.
+Real drinking contact, a roofed storm refuge, local save/backup and host-owned
+LAN snapshots are integrated. The existing v2 world save migrates the optional
+herd field, and guests recover their own offline herd after disconnect.
+
+Fresh final evidence on independently extracted Godot4.6.3 with the executable
+hash unchanged before/after: fauna18, full-main18, two-process cold-save29,
+session14, actual main-herd render3 and real two-process rural LAN228
+(101host+127client). All180 retained LAN checks remain, plus48herd checks.
+The full world packet was24.5KB raw / about4.8KB compressed, below the retained
+48KB bound. The last replica observation error was0.0340m. No physical A35 or
+two-phone acoustic/thermal result is inferred from these native runs.
+
+The expanded real LAN test exposed an older client-clock bug: after receiving
+the host snapshot, a slow local frame advanced the guest climate again. An
+isolated production callback reproduction showed1.25s and2s erroneous additions.
+Guests now evaluate received climate with zero extra advance; host/offline time
+continues at the existing24-active-minute day. Ten focused checks and the
+unchanged0.5s transport comparison pass. This is a concrete LR-002 broader-audit
+fix; the entire request remains in progress until grips, drift and jump are
+implemented and visibly verified.
+
+The tracked sparrow output hash was stale relative to the independently verified
+prepared937 artifact. Its raw source revision/hashes/license stay unchanged;
+the recorded processed hash now matches that actual1830568-byte41-bone GLB.
+Two new asset gates caught the original mismatch, then passed after correction.
+
+A shared local Godot executable unexpectedly changed bytes and later failed to
+start. That sample was rejected. Final fresh profiling uses private verified
+copies; `tools/local_render.py` now checks the exact official binary hash before
+and after every capture, and was tested against the actual corrupted file.
+Accepted new0.4 coast comparison data preserves all230 tracked original blobs,
+472prepared/import assets and the original HDR bytes. Final0.5 comparison and
+exact-source Android acceptance remain separate pending steps.
+
+LR-001 is complete; LR-002 is acknowledged and active. The owner inbox remains
+separate at `live-requests/LIVE_REQUESTS.md` and must be read again after this
+publication. No source from the inbox branch is merged.
+
 ## 2026-12-15 — recovered water, crossing and streaming checkpoint
 
 Parent published source: `15aa5d200590c773afb73d49235f07c763a1eaeb`.

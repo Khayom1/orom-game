@@ -18,7 +18,7 @@ signal vehicle_control_received(peer_id: int, throttle: float, steering: float, 
 signal voice_packet_received(peer_id: int, pcm: PackedByteArray)
 
 const Rural=preload("res://game/rural_layout.gd")
-const PROTOCOL_VERSION := 9
+const PROTOCOL_VERSION := 10
 const DEFAULT_PORT := 24565
 const MAX_PLAYERS := 4
 const MAX_VEHICLES := 4
@@ -511,8 +511,8 @@ func publish_world_state(value: Dictionary) -> void:
 func _transmit_world(target: int = 0, initial: bool = false) -> void:
 	if _world_wire.is_empty():
 		return
-	# Current six-resident/car world fits one compressed datagram. A future large
-	# snapshot uses ENet's reliable fragmentation, never oversized unreliable UDP.
+	# The assembled rural world exceeds a single compressed datagram. Large
+	# snapshots use ENet's reliable fragmentation, never oversized unreliable UDP.
 	# Joining also gets a reliable baseline before ordinary pose snapshots arrive.
 	if initial or _world_wire.size() > WORLD_DATAGRAM_BYTES:
 		if target > 0: _receive_world_reliable.rpc_id(target, _world_wire, _world_sequence)

@@ -9,6 +9,10 @@ from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/rural_fauna/LICENSE.txt": (
+        "OROM original rural fauna asset", "CC0 1.0 Universal",
+        "https://creativecommons.org/publicdomain/zero/1.0/", "No third-party model",
+    ),
     "assets/rural/LICENSE.txt": (
         "OROM original rural world art", "CC0 1.0 Universal",
         "https://creativecommons.org/publicdomain/zero/1.0/", "not relicensed",

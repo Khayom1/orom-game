@@ -439,7 +439,7 @@ func _sync_world() -> void:
 	var village_doors: Array=[]
 	if game.get("settlement")!=null:
 		for door in game.settlement.doors: village_doors.append(door.is_open)
-	lan.publish_world_state({"clock":game.climate.elapsed_seconds,"vehicle":fleet[0].get_network_state(),"vehicles":cars,"loans":loans,"residents":residents,"doors":doors,"village_doors":village_doors,"village":game.village.capture_state() if game.get("village")!=null else {},"objects":objects.capture_state() if objects!=null else {},"rural_world":game.rural_world.capture_state() if game.get("rural_world")!=null else {},"rural_life":game.rural_life.capture_state() if game.get("rural_life")!=null else {}})
+	lan.publish_world_state({"clock":game.climate.elapsed_seconds,"vehicle":fleet[0].get_network_state(),"vehicles":cars,"loans":loans,"residents":residents,"doors":doors,"village_doors":village_doors,"village":game.village.capture_state() if game.get("village")!=null else {},"objects":objects.capture_state() if objects!=null else {},"rural_world":game.rural_world.capture_state() if game.get("rural_world")!=null else {},"rural_life":game.rural_life.capture_state() if game.get("rural_life")!=null else {},"rural_fauna":game.rural_fauna.capture_state() if game.get("rural_fauna")!=null else {}})
 
 func _configure_fleet_access() -> void:
 	var rows: Array=[]
@@ -466,6 +466,7 @@ func _world_state(snapshot: Dictionary) -> void:
 	if objects!=null and snapshot.get("objects") is Dictionary: objects.receive_state(snapshot.objects)
 	if game.get("rural_world")!=null and snapshot.get("rural_world") is Dictionary:game.rural_world.receive_state(snapshot.rural_world)
 	if game.get("rural_life")!=null and snapshot.get("rural_life") is Dictionary:game.rural_life.receive_state(snapshot.rural_life)
+	if game.get("rural_fauna")!=null and snapshot.get("rural_fauna") is Dictionary:game.rural_fauna.receive_state(snapshot.rural_fauna)
 	world_target=snapshot
 
 func _peer_state(id: int, state: Dictionary) -> void:
@@ -633,6 +634,7 @@ func _session_changed(state: String, message: String) -> void:
 		if objects!=null: objects.role_changed(replica)
 		if game.get("village")!=null: game.village.role_changed(replica)
 		if game.get("rural_life")!=null: game.rural_life.role_changed(replica)
+		if game.get("rural_fauna")!=null: game.rural_fauna.role_changed(replica)
 	_update_loan_session(state)
 	if state in ["offline","failed","disconnected"]:
 		for id in remote_guests.keys(): _peer_left(id)
