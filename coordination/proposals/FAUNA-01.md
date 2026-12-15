@@ -188,3 +188,44 @@ checks through teardown. Preserve raw peer logs, JSON, both runtime identities
 and the exact reviewed fixture diff. A baseline failure alone does not turn the
 candidate gate green; neither the provisional diagnosis nor isolated Fauna
 success substitutes for that final combined acceptance.
+
+
+## FAUNA-LAN-UPDATE-20261215 — lead diagnostic now confirms the clock mismatch
+
+The lead's LEAD-RELEASE-009 / PR2comment7740913575 and LEAD-FAUNA-012
+(message blob6773f21a00d33199417b785a4a29453a8fe81515) were read directly.
+They report original source16 LAN03 ending15:51:35.226UTC with12 actual
+service traces and5downstream failures. Bakery was open/staffed, stock12,
+peer distance1.79794m; host elapsed19.896912s was below the unchanged20s
+courtesy condition while the client had advanced its own clock.
+
+Thus the prior proposal006 clock-domain explanation is now supported by the
+lead's actual request/rejection trace. The Fauna helper did not reproduce or
+change this shared diagnostic. The lead reports a QA correction based on actual
+host ACK last_service+21 under original24/205/220 bounds; uninstrumented native
+acceptance remains pending. No cooldown, food/stock/security or authority policy
+is weakened. Historical candidate228/4 and baseline235/5 remain FAILED; these
+are separate from the later lead diagnostic's228/5 result. A final Fauna runtime
+LAN success is still not established. Shared ownership stays with the lead.
+
+## LR-027 — substantial quality portfolio proposed to the lead
+
+UTC: 2026-12-15 16:27:54 UTC. Full LIVE63c1a840996a127f8e818098a2686f94e9b52b45 read.
+ACK/READY_FOR_NEXT after durable first handoff is PR2comment7741822152 and
+PR4comment7741822668. This supersedes the previous one-follow-on limit. Exact
+IDs, starting source, branch and ownership sequencing remain lead-assigned.
+The prior hens idea is not silently activated. No simultaneous engine or source
+edit is implied by three open packages. FrozenFAUNA01 source9128/product94b5
+and original evidence remain recoverable.
+
+| Proposed substantial outcome | Owned scope proposed | Dependencies and actual acceptance |
+| --- | --- | --- |
+| Credible supported stance/weight | `game/rural_goat.gd`, `game/fauna_quality_gait.gd`, matching scoped QA/tools | Begin from frozen9128; fix narrow edge-bearing/flat18/reentry visual weight, retain capsule/support/save/LAN IDs and original bounds; actual moving close views and per-foot/cost evidence |
+| Higher-quality goat anatomy/materials | `tools/build_rural_goat.py`, `assets/rural_fauna/**`, owned goat shaders, scoped QA/tools | Follow a frozen stance candidate; refine rounded muzzle/body, planar ears, bead eyes, faceted horns, heavy hooves and pale-coat distinction; legal originals/15-bone compatibility and matched triangle/draw/memory/native views |
+| Lower measured Fauna simulation cost | owned manager/goat/gait/navigation/audio and scoped profile/QA/tools | Preserve or follow frozen preceding product; target measured near-rest240poses/1920solves per60intervals, retain support reacquisition/remote-near authority/moving contacts/behavior/audio retirement; matched raw near/mid/far/fog and active-search cost plus actual native behavior |
+
+These are substantial product proposals, not claimed assigned/completed tasks.
+The lead may choose better priorities underLR023/027. Shared main/world physics,
+LAN/save/layout/character/terrain/shipping/Android/workflows remain outside this
+scope. No new species/map/content is preferred over current foundation quality.
+No owner action, paid resource, new external session or duplicateCI is needed.

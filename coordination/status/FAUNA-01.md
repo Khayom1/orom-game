@@ -1,12 +1,60 @@
 # FAUNA-01 — OROM Fauna
 
-- State: **IMPLEMENTING — substantive native/model checkpoint**
-- UTC: 2026-12-15 15:57 UTC
+- State: **BLOCKED for shared integration — local FAUNA01 implementation/media verified; LR027 portfolio coordination active**
+- UTC: 2026-12-15 16:27:54 UTC
 - Branch: `parallel/orom-fauna-quality`
 - Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
 - Prior durable claim: `7fad8ea19c91833b93805426f434025a3321893b`
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
+
+
+## 2026-12-15 16:27:54 UTC — completed local main capture / durable FAUNA01 handoff / LR027
+
+Frozen tested QA9128dede07eb8beb06a2b84cb4275b5b8950de0b/tree323f74a6e8d57cfc43971649af2852d13ff56fbe;
+product/assets unchanged94b5. The next publication changes only the five owned
+handoff/status/proposal/engineering/audio documentation files; exact SHA/tree
+will be recorded in PR4/PR2 without rewriting the test launch provenance.
+
+Candidate05 actually ran16:17:01.175155–16:19:48.095844UTC,166.912s,exit0,
+no timeout at original360souter. Terrain/lead actual releases preceded launch.
+No Fauna engine remains; release is PR2comment7741732612. All100checks pass
+(98original +2additional cleanup/checkpoint),375samples/27PNGs/11stages,
+all4IDs and original80refuge frames. Six cleanup frames retire main WeakRef.
+FinalJSON8,836,653B/complete, matching progress, finalized402frame/26.8s AVI
+withPCM and exactfooter. Preserved low-disk warning, noengine/script/leak errors.
+
+Final JSONSHA12335066906782da0806afa7dadd35dd6dd67da71fbd3b4bf248410d9f693dfa;
+AVISHA7a51d66a1791c6160e6a39d9974cfe17fdb6e03683ee2fe175ecb58f3e389e10.
+All30report +5launcher hashes match exactpublished/current bytes (32unique).
+All52 checkpoints succeed. Actual2bleats91hoofs/291playback observations,
+91same-frame supported-stance matches, all6playbacks/3Fauna retired504ms.
+Whole-main max plantedXZ3.483mm/target47.448mm remains separate from the
+focused turn result. Weak visual weight/narrow-edge bearing and stylized art,
+subjective listening/A35/combinedrelease remain explicit limitations.
+
+Final evidence92,754,555B/265entries is saved in Library
+libfile_46fb665d2fcc8191b185fc2a06ba2ad8, SHA256
+e237b6741ba57fab4eb0c719cab5f714c3fb6de764525f9084e9ce8333129be9.
+MP4libfile_b31bfee053ac81918db36cca8014b1fd,11,954,923B,
+SHA256c6f909a8dd4abe7bb0adc39621f61ab2f444f4b7c3a22c173c8f1f6baa07e60f.
+ZIP CRC/allmemberSHA and fullMP4decode pass. Earlier raw failed03/incomplete04
+remain unchanged in source9128Libraryarchive. Full evidence/commands/files/
+licenses/sharedpatches are in coordination/handoffs/FAUNA-01.md.
+
+ACK LR027 at LIVE63c1a840996a127f8e818098a2686f94e9b52b45, PR2comment
+7741822152/PR4comment7741822668: three substantial open assigned packages are
+requested, with one primary implementation and preserved resource reservations.
+Three evidence-based gait/anatomy/simulation-cost packages are proposed to the
+lead, awaiting exact registryassignment at this read; oldhens is not activated.
+Current session continues this authorized coordination/independent work rather
+than stopping at first success. LR026: no immediate owner action needed.
+
+At16:24:33UTC helperActions0, repo explicitin_progress0/queued0. Lead's separate
+localNight observer is reported after ourrelease; no claim that all other host
+activity is absent. SharedLAN remainsFAILED/unaccepted under lead's confirmed
+clock-domainQA correction; package notices/fullintegratedAndroid/device are
+lead-owned. No shared source, Terrain file, paidservice or duplicateCI changed.
 
 ## 2026-12-15 15:57 UTC — native writer verified / full recording still pending
 

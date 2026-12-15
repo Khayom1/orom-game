@@ -351,7 +351,54 @@ requires the full report, matching completed progress, clean exit/marker and a
 properly finalized movie with audio; a valid AVI header alone cannot pass.
 The14 lightweight Python completion regressions pass; replay rejects incomplete
 04 and completed-but-failed03, and accepts the existing valid profile04 contract.
-Native writer verification/fresh main replay are recorded in the next checkpoint.
+Native writer03 subsequently passes all three parses and9/9 checks, with
+364,888values/10,297,521bytes semantically verified. Intentional nonfinite oracle
+warnings remain. Its four source hashes bind to published9128.
+
+### Completed candidate05 — source9128
+
+Actual16:17:01.175155–16:19:48.095844UTC,166.912s,exit0,unchanged360souter,
+no timeout. Explicit Terrain terminal release and lead no-engine confirmation
+preceded the granted16:17–16:24 interval. No host-wide exclusivity is inferred.
+The preserved native warning reports685.0MiB disk space; no native/script/leak
+errors occurred. Source and official engine stayed unchanged.
+
+All100 checks pass. The first98 names/order and33 static original check calls
+are unchanged; two additions require actual world retirement and successful
+checkpoints. All52 incremental checkpoints succeed. The report preserves375
+consecutive observations (frames20–394), all4IDs in every sample,27 original
+images,11 stages and14 bounded waits. The original80-frame refuge function is
+unchanged; four actual arrivals and dependent night recovery now pass.
+
+Final JSON8,836,653bytes, SHA256
+`12335066906782da0806afa7dadd35dd6dd67da71fbd3b4bf248410d9f693dfa`.
+Completed progress matches that hash. Thirty report and5launcher source hashes
+match both Git blobs and local files (32unique files). Properly finalized AVI
+has402frames/26.8s and1,286,400stereo48kHz PCM frames, with matching footer;
+SHA256 `7a51d66a1791c6160e6a39d9974cfe17fdb6e03683ee2fe175ecb58f3e389e10`.
+Frame accounting is19setup +375gameplay +2audio-retirement +6cleanup =402.
+Movie encoding15fps is not real-time or physical-device performance.
+
+Actual main WeakRef retires over the original6cleanup frames, render395→401.
+Static memory changes194,023,323→95,079,902bytes, a net observation. Writer
+8,192character buffer/1,080stores/4.0549s completes atomically. Max childRSS
+2,144,188KiB is not aggregate host/GPU memory or a demonstrated causal reduction
+from the interrupted04 attempt. No OOM root cause is inferred.
+
+The native soundtrack has2bleats,91hoofs and291advancing playback observations.
+All91 hoof events match a same-goat supported stance marker in the same frame,
+maximumXZ0.0002516544m. This does not replace exact callback-time/skinned-sole
+proof. Master1,257,984frames,peak0.135822758,RMS0.012697223,zero discarded;
+actual movie PCM1,286,400frames,RMS0.012556180,peak0.135803223,all finite.
+Six playbacks/3Fauna actually retire; manager retirement is observed at504ms.
+
+Whole-main contact audit includes5148supported/3903planted feet, maximum
+plantedXZ3.483mm and target47.448mm. All27picture hashes match;25 are unchanged
+from04 and both changed frames are directly reviewed. Picture-only bearing
+samples cover416 finite hoof sets/416hits/6656authored vertices. Weak visible
+weight, narrow-edge bearing, simplified anatomy and obscured bank-mouth views
+remain explicit; no continuous natural-gait or subjective-listening approval.
+
 
 ### Native image and bearing limitations
 

@@ -75,7 +75,7 @@ audio.diagnostics()
 The manager calls `update_context` at its existing bounded decision interval,
 including on a guest. `play_audio` respects the assembled game's existing
 soundscape enabled flag so inspection/smoke fixtures keep their documented
-audio scope. Root owns the manager/gait hook changes. The audio script's own
+audio scope. The Fauna manager and gait wire these owned hooks. The audio script's own
 exit handler stops sources, releases streams and clears its cache. Explicit
 capture teardown may also observe `playbacks_retired()`; all retained
 observations are weak references. Application pause and loss of focus are
@@ -200,6 +200,29 @@ and an artifact hash manifest. The preceding failed regression is preserved at
 the sibling `pause-focus-red01/`. Earlier attempts were not overwritten. This session evidence path
 is separate from the working output directory, which later test runs may
 replace.
+
+## Completed source9128 full-main audio
+
+Candidate05 completed100/100 checks with a matching full report/checkpoint,
+finalized402-frame AVI and exit0. The actual2bleats/91hoofevents and291 advancing
+native playback observations are recorded. All91hoofevents match a supported
+stance sole-center marker for the same goat in the same recorded frame;
+maximumXZ difference0.0002516544m. This is same-frame marker alignment, not
+exact callback-time or renderer-skinned sole proof.
+
+Master probe:1,257,984frames,RMS0.0126972234612574,peak0.135822758078575,
+zero discarded. The finalized original movie's stereo48kHz PCM decodes to
+1,286,400 finite frames,RMS0.012556179579046142,peak0.13580322265625. These
+windows differ and must not be conflated. All6 native playbacks including3Fauna
+retire, with manager retirement observed at504ms; main WeakRef clears over
+its original6cleanup frames. The strict launcher/source/engine/footer proofs
+pass, with a preserved low-disk warning but no engine/script/leak errors.
+
+All30 report and5 launcher hashes match published9128;14 audio runtime/QA/
+generator/asset files still match the retained29-check proof. Complete original
+AVI/JSON/PNG and read-only audio review are in the final Library packet linked
+from `coordination/handoffs/FAUNA-01.md`. No separate sound was spliced into the
+movie. Subjective listening and physical-device acoustics remain pending.
 
 ## Retained failures and correction
 
