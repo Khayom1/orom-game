@@ -280,9 +280,41 @@ def uid_map(data):
 def import_config(data):
     parser = configparser.RawConfigParser(interpolation=None, strict=True)
     # Godot multiline Dictionary values are not INI continuations. We need only
-    # single-line literal fields, while hashing every original sidecar byte.
-    text = re.sub(r"(?m)^metadata=\{\n.*?^\}\n", "", data.decode(), flags=re.S)
-    text = re.sub(r"(?m)^_subresources=\{\n.*?^\}\n", "", text, flags=re.S)
+    # single-line binding fields, while hashing every original sidecar byte.
+    # Preserve a key for duplicate detection, and consume only known dictionary
+    # fields with balanced delimiters. Embedded scene settings can be nested;
+    # a regex stopping at the first closing brace is not a ConfigFile parser.
+    lines, clean, index = data.decode().splitlines(keepends=True), [], 0
+    while index < len(lines):
+        line = lines[index]
+        match = re.fullmatch(r"(metadata|_subresources|generator_parameters)=\{\s*", line)
+        index += 1
+        if not match:
+            clean.append(line)
+            continue
+        stack, quoted, escaped = ["{"], False, False
+        while stack and index < len(lines):
+            line = lines[index]; index += 1
+            for at, char in enumerate(line):
+                if quoted:
+                    if escaped:
+                        escaped = False
+                    elif char == "\\":
+                        escaped = True
+                    elif char == '"':
+                        quoted = False
+                elif char == '"':
+                    quoted = True
+                elif char in "{[":
+                    stack.append(char)
+                elif char in "}]":
+                    require(stack and stack.pop() == {"}": "{", "]": "["}[char], "Malformed import dictionary")
+                    if not stack:
+                        require(not line[at + 1:].strip(), "Trailing import dictionary data")
+                        break
+        require(not stack and not quoted, "Unterminated import dictionary")
+        clean.append(match[1] + "={}\n")
+    text = "".join(clean)
     try:
         parser.read_string(text)
     except configparser.Error as error:
@@ -337,7 +369,10 @@ def prepared_snapshot(root, receipt_path, receipt_sha, source):
     for name in sorted(rows):
         if not name.endswith(".import"):
             continue
-        config = import_config(read(root / name))
+        try:
+            config = import_config(read(root / name))
+        except Refusal as error:
+            raise Refusal("Import sidecar " + name + ": " + str(error)) from error
         require(config.has_section("deps") and config.has_section("remap") and config.has_section("params"), "Incomplete import sidecar")
         raw = res_path(json_data(config["deps"]["source_file"]))
         dest = [res_path(value) for value in json_data(config["deps"]["dest_files"])]

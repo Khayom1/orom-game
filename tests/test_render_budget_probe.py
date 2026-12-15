@@ -76,6 +76,40 @@ def fixture_report():
     return report, images
 
 
+class ImportDictionaries(unittest.TestCase):
+    def test_real_rock_generator_parameters_preserve_binding_fields(self):
+        # Reproduces the legal generator_parameters field in the actual rock
+        # texture sidecar that the first prepared-only invocation rejected.
+        data = b'[remap]\nmetadata={\n"imported_formats": ["s3tc_bptc", "etc2_astc"],\n"vram_texture": true\n}\ngenerator_parameters={\n"md5": "47b78c0cd2a335a7fe868c927adb56fe"\n}\n[deps]\nsource_file="res://assets/visual/rock/rock_rock_07_arm_1k.jpg"\n[params]\ncompress/mode=2\n'
+        config = P.import_config(data)
+        self.assertEqual(config['deps']['source_file'], '"res://assets/visual/rock/rock_rock_07_arm_1k.jpg"')
+        self.assertEqual(config['params']['compress/mode'], '2')
+
+    def test_nested_scene_values_and_quoted_braces(self):
+        config = P.import_config(b'[params]\n_subresources={\n"nodes": {\n"one": {"value": "}\\\"[", "array": [{"two": 1}]}\n}\n}\nscale=1.0\n')
+        self.assertEqual(config['params']['scale'], '1.0')
+
+    def test_duplicate_dictionary_key_still_rejected(self):
+        with self.assertRaises(P.Refusal):
+            P.import_config(b'[remap]\nmetadata={\n}\nmetadata={\n}\n')
+
+    def test_unterminated_dictionary_is_rejected(self):
+        with self.assertRaises(P.Refusal):
+            P.import_config(b'[remap]\nmetadata={\n"nested": {\n}\n[deps]\nsource_file="res://other"\n')
+
+    def test_mismatched_dictionary_delimiter_is_rejected(self):
+        with self.assertRaises(P.Refusal):
+            P.import_config(b'[remap]\nmetadata={\n"array": [1}\n}\n')
+
+    def test_trailing_binding_cannot_hide_behind_dictionary(self):
+        with self.assertRaises(P.Refusal):
+            P.import_config(b'[remap]\nmetadata={\n} path="res://other"\n')
+
+    def test_unknown_multiline_dictionary_is_not_silently_ignored(self):
+        with self.assertRaises(P.Refusal):
+            P.import_config(b'[remap]\nunreviewed={\n"path": "res://other"\n}\n')
+
+
 class Artifacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
