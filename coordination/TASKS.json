@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_utc": "2026-12-15 17:14 UTC",
+  "updated_utc": "2026-12-15 17:35 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -33,15 +33,15 @@
       "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
-      "last_observed_head": "d964731b51d2ebe6df500731193ad194baf840f0",
+      "last_observed_head": "d3bf3bcb4d3e16728cd85087c41b1dae89dc6108",
       "last_verified_product_result": "Root verifiedC4original161+walk6,5renderobservers40,source16control227.09348s/C4travel234.27838s,+3.16385%singlefixedsim, alloriginalbounds;21rootopenedoriginals pluspriorC3review. C4source4c35integrated62e8; combinedAndroid/devicepending; priorfailuresretained.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-012",
+      "pending_lead_message": "LEAD-TERRAIN-014",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 17:06 UTC",
+      "last_status_checked_utc": "2026-12-15 17:35 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-012"
+        "LEAD-TERRAIN-014"
       ],
       "last_status_blob": "d911ab07142716de7fc6dc58750487b658b46194",
       "acknowledged_lead_messages": [
@@ -62,7 +62,7 @@
         "TERRAIN-04"
       ],
       "completed_scoped_assignment": "TERRAIN-01",
-      "current_status": "TERRAIN02 frozen wet-material source f5dd; native/images/cost not run. TERRAIN03/04 queued. ActualTERRAIN-LEAD-030 ACK and032source/slot request observed."
+      "current_status": "02d964 actual32witness111pairs/50PNGs; d3bfdocfreeze no productdiff. Originalgameplay/profilepending. Separate03sourceactivation grantedafterACK;02verificationnotabandoned."
     },
     {
       "id": "FAUNA-01",
@@ -84,15 +84,15 @@
       "prompt": "coordination/prompts/OROM_FAUNA_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
-      "last_observed_head": "b88a49b56d51cb29417f335ff6a02b8cb344a539",
+      "last_observed_head": "0c1e94578ddb6d82777eeb6ea08017df55a66a0e",
       "last_verified_product_result": "Actualcandidate05exit0end16:19:48.095844,100/100complete,375samples27PNGs,402frames26.8sfinalizedAVIwithPCM. Rootverified30sourceGitsha,all27PNGhashes,report/progress/moviefooterandopenedfouroriginalviews; coat/bodyartlimitsremain. Source9128integrated62e8; combinedLAN/Android/listening/A35pending; originals03FAILED04INCOMPLETEretained.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-014",
+      "pending_lead_message": "LEAD-FAUNA-017",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 17:06 UTC",
+      "last_status_checked_utc": "2026-12-15 17:35 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-014"
+        "LEAD-FAUNA-017"
       ],
       "last_status_blob": "e2f1d1885769795247a7e55cf1c8012ef26ab23f",
       "acknowledged_lead_messages": [
@@ -116,7 +116,7 @@
         "FAUNA-05"
       ],
       "completed_scoped_assignment": "FAUNA-01",
-      "current_status": "FAUNA03 source b88, actualnewassetnotbuilt;17decodedGLBnegativechecks/old9640trianglecalibration and14launcherchecks are source/preflight only. FAUNA04/05 queued. ActualFAUNA-01-028 ACK and029checkpoint observed."
+      "current_status": "03actual11110tri448408B15bones2surfaces efefc2f5 generatedunvalidated. OptionalDracoERRORretained. Mustvalidateandpublishthenprivateimport/native.04sourceactivationconditional03assetfreeze+ACK;05queued."
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
@@ -177,10 +177,10 @@
         "assets/rural_vehicle/manifest.json",
         "assets/rural_vehicle/provenance.json"
       ],
-      "reason": "Exact5255/7957 original6Mobile23/23. Additive7stills219bones222decoded20HzAVI;48nativepassed, originalouterstrictprocess-delta receiptREJECTED then13/13cumulativejitterauditverifiedwithoutrewritingoriginal. Rootopenedday/turned/passenger/door, wristreachfixed butflatpalmdefectledtonew0eaa grip. Additivepacket/sourcepublicationpending.",
+      "reason": "Old5255/7957 sixMobile23 andadditive48/219samples/222decodedframes;13cadenceauditdoesnoterasefalseoriginal. Sourceobserverac2accpublished. Raw41,657,380B39members13PNGs durablyreadbackSHA c545ba2f;naturalgriprejected. New0eaahandproofseparate.",
       "commit": "3c5f41047821e8f987fc807dc44787ba121fa24c",
       "branch": "quality/orom-cabin-instruments",
-      "library_evidence": "libfile_0dcad222f020819183e86f386fc72bca"
+      "library_evidence": "libfile_241c5ddafd7881919c20b15c2a2833f9"
     },
     {
       "id": "LEAD-AUDIO-FOCUS-01",
@@ -302,22 +302,23 @@
       "id": "LEAD-STEERING-GRIP-02",
       "branch": "quality/orom-steering-grip",
       "commit": "0eaa863ffe32060ca7be086efd648ed705b40bf6",
-      "state": "ACTUAL120_SKIN_NATIVE_PASSED_MOBILE_PENDING",
-      "reason": "14handanglecases/3actualrigs/6660weightedvertices;noambiguousrayorpenetration,largestclosestdigit1.7115mm,maxwrist.1231mm. Original90same-runtimepassed; firsttypedArrayand97/104nearestfacesignfailuresretainedLibrary61576955. Twoactualtwistedrimfacesremainassetlimitation."
+      "state": "ACTUAL120_SKIN90_RETAINED23_CABIN_INTEGRATED_A49_COMBINED_PENDING",
+      "reason": "120native,90retained,23Cabin6Mobile;rootopenedidle+turnandoldrimwedge. Exact7filesa49;344Python8asset. c7afnewrim18Python/provenanceonly; import/contact/renderpending.",
+      "library_evidence": "libfile_8bef3edc30ec819199d69776dcdc5a55"
     },
     {
       "id": "LEAD-RENDER-BUDGET-02",
       "branch": "quality/orom-render-budget",
-      "commit": "a7187e883e5c09ec11dcb76f09a4eff9e35d6e7b",
-      "state": "IMPLEMENTED70_NATIVE_POLICY_PASSED_FULLSCENE_PENDING",
-      "reason": "Efficient/BalanceautomaticpixelbudgetfromactualWindow,High/manualceilingsretained,nativeUI,unrelatedsettingnolongerresetsadaptation. Explicit38.49%estimatedpixelreductionat2340x1080Balanced;notmeasuredFPSgain. Sixfilesreadback,fullscene2340x1080ABBAobserver/controllerbeingprepared."
+      "commit": "720b80d22efd812ba5264b9645bf05ece36df421",
+      "state": "FIRST_FULLSCENE_OUTPUT_CHECK_REJECTED_DIAGNOSIS_ACTIVE",
+      "reason": "70nativepolicy,81Python,1260inputs395resources274MD5accepted. Actual17:30:21–31:52 outputWindow2340x1080/reportedTexture3510x1620/UI1560x720; noABBAcaptured. Official4.6.3get_size multipliesstretch whileget_imageactualRSreadback, actualimage-sizeverificationnext. Originalfalseproofretained,nopixelcostorA35gainclaim."
     },
     {
       "id": "LEAD-WEATHER-02",
       "branch": "quality/orom-weather-fog",
-      "commit": "abfec1f2b41e5d3b095b5fb5b090dc25ff8b730f",
-      "state": "NATIVE47_COMPOSITION42_MOBILE119_OF131_REJECTED",
-      "reason": "Real10pairs20PNGs+14calibration,5clearbyte-identical;48Bbufferdeltaandtwo95-205mwaterwitnesscoveragefailurespreserved. ExactUBOaccounting/cameracoveragefixpending. Rootopened6actualoriginals;farbackgroundcoherenceimprovedbutnofinalacceptance."
+      "commit": "9ffeb95602aae2f1c7955e7d3988921a103b992d",
+      "state": "CORRECTED_REPLAY_ACTUALLY_RUNNING_NATIVE47_PASSED",
+      "reason": "Runtimeunchanged;exact16+32BUBOsourcebinding/legalalonglakecamera;71Python. Original119/131retained. Currentfull131Mobile600/570/540 at17:33:57pending."
     }
   ],
   "queued_assignments": [
@@ -369,10 +370,11 @@
   "accepted_live_requests": "LR-001 through LR-028",
   "lead_priority": "LR022 physical10–20FPS and LR024/025 coherent commercial-quality foundation before additional world/content. LR010 ACK is not execution/acceptance; detailed accounting being preserved in integration doc/PR2. No AAA/physical30FPS claim.",
   "lead_integration_checkpoint": {
-    "branch": "integration/orom-17-quality",
-    "commit": "1a4f06f39e851dfb640b876a29a2769231714b5b",
-    "state": "SCOPED_CANDIDATES_INTEGRATED_COMBINED_ACCEPTANCE_PENDING",
-    "verified": "17-file actual Git readback. c670 actual58 Night and8ce24native/32Mobile facts, strict media/source/raster/timing negative gates, Fauna29 and Night8 integrity tests. All28LR+68original substantive requirements in published ledger. No new shipping APK."
+    "branch": "integration/orom-17-reviewed",
+    "commit": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
+    "tree": "cce4f61a2d7e3334ac5ea7064a9c56ffa1a7c213",
+    "state": "344_PYTHON_8_ASSET_PASSED_COMBINED_NATIVE_ANDROID_PENDING",
+    "verified": "9exactGitpathsreadback;0eaa sevenfilesandliteral15noticefixture. Donor1a4f andall1260inputsunchanged. Prior338and336/338 preserved. No code17APK."
   },
   "filesystem_incident": {
     "observed_utc": "2026-12-15 14:43 UTC",
@@ -382,8 +384,8 @@
     "latest": "Verified/home/agent separate4.9GiBtmpfs about4.8GiBfree; roleevidencedirscreated. No remount. Rootonlyremoved34.66MBindependentlyverifiedduplicatedownloadcache; originalevidencepreserved. Active/tmpnearcapacity, do not clonewholepreparedassets."
   },
   "resource_coordination": {
-    "utc": "2026-12-15 17:06 UTC",
-    "state": "ACTUAL_RELEASES_RECORDED_NEXT_TERRAIN_WINDOW_PREPARED",
+    "utc": "2026-12-15 17:35 UTC",
+    "state": "ROOT_OUTPUT_PROBE_REJECTED_RELEASED_FOG_ACTUALLY_RUNNING",
     "windows": [
       {
         "owner": "Lead previous native/Mobile/LAN",
@@ -423,7 +425,7 @@
       }
     ],
     "no_exclusivity_claim_without_evidence": true,
-    "latest": "Root70pureactual16:58:19.984release;Buildfogmobile02actual17:03:59.670release rejected119/131;Phone0eaa17:04:55.457release120pass; original6Cabin300pending/current. Terrainrequested17:10–27shiftproposed17:12–30onlyafterexplicitGO. OriginalCabinfull300pluscleanupdidnotfit17:12 at17:06:55; refusalhonored, freshleadslotextendedto17:13:30withoutshorteningbound."
+    "latest": "Terrainpairsended17:25:18.762518/release17:25:31;32+111/50PNGs. FaunaBlender17:28:54.716865–17:29:01.148108 reaped;03generatedunvalidated. Root720native17:30:21.579988–17:31:52.776118 rejectedreportedtexturesize; bothreaped/sourcecacheunchanged. Currentfogstarted17:33:57.458746,native47pass,Mobilepending."
   },
   "owner_action": {
     "request": "LR-026",
@@ -467,9 +469,10 @@
     ]
   },
   "integration": {
-    "branch": "integration/orom-17-quality",
-    "commit": "1a4f06f39e851dfb640b876a29a2769231714b5b",
-    "state": "SCOPED_CANDIDATES_INTEGRATED_COMBINED_ACCEPTANCE_PENDING"
+    "branch": "integration/orom-17-reviewed",
+    "commit": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
+    "tree": "cce4f61a2d7e3334ac5ea7064a9c56ffa1a7c213",
+    "state": "344_PYTHON_8_ASSET_PASSED_COMBINED_NATIVE_ANDROID_PENDING"
   },
   "portfolios": [
     {
@@ -573,7 +576,7 @@
       "id": "TERRAIN-02",
       "role": "OROM Terrain",
       "priority": 1,
-      "state": "SOURCE_FROZEN_NATIVE_VISUAL_COST_PENDING",
+      "state": "ACTUAL32_WITNESS111_PAIRS_FROZEN_ORIGINAL_GAMEPLAY_PROFILE_PENDING",
       "objective": "Repair pale/overly reflective wet ground and improve real road/soil/verge material coherence within the existing world.",
       "allowed_paths": [
         "shaders/rural_terrain.gdshader",
@@ -604,7 +607,7 @@
       "id": "TERRAIN-03",
       "role": "OROM Terrain",
       "priority": 2,
-      "state": "QUEUED_DEPENDS_ON_TERRAIN02_FREEZE",
+      "state": "SOURCE_ONLY_ACTIVATION_GRANTED_ACK_PENDING_SEPARATE_CHECKOUT",
       "objective": "Make existing stream mouths/banks and shallow-water transitions natural and navigable, preserving the authoritative water surface.",
       "allowed_paths": [
         "game/rural_banks.gd",
@@ -631,7 +634,8 @@
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACK_OBSERVED",
-      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
+      "activation": "LEAD-TERRAIN-014: exact02d3bffrozen;separate03sourceafterACK,02nativepriorityretained."
     },
     {
       "id": "TERRAIN-04",
@@ -667,7 +671,7 @@
       "id": "FAUNA-03",
       "role": "OROM Fauna",
       "priority": 1,
-      "state": "IMPLEMENTING_SOURCE_ACTUAL_ASSET_BUILD_PENDING",
+      "state": "ACTUAL_ASSET_GENERATED_PROVENANCE_IMPORT_CONTACT_ART_PENDING",
       "objective": "Refine the existing goats' close anatomy, coat, face and hoof silhouettes while retaining verified support gait and identity.",
       "allowed_paths": [
         "tools/build_rural_goat.py",
@@ -700,7 +704,7 @@
       "id": "FAUNA-04",
       "role": "OROM Fauna",
       "priority": 2,
-      "state": "QUEUED_DEPENDS_ON_FAUNA03_FREEZE",
+      "state": "CONDITIONAL_SOURCE_ONLY_AFTER03_ASSET_FREEZE_ACK_REQUIRED",
       "objective": "Improve existing sparrows' purposeful takeoff/flight/landing/perch, environmental perception and contextual calls.",
       "allowed_paths": [
         "game/bird.gd",
@@ -725,7 +729,8 @@
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACK_OBSERVED",
-      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
+      "activation": "LEAD-FAUNA-017: validate+publish03assetfirstthenACK04sourceinseparatecheckout;03import/nativepriorityretained."
     },
     {
       "id": "FAUNA-05",
@@ -770,15 +775,15 @@
     "state": "PUBLISHED comprehensive28LR/68original substantive requirements, nine owned packages with exact scoped evidence and unresolved acceptance; historical checkpoints clearly separated."
   },
   "engine_reservation": {
-    "owner": "OROM Terrain; EXPLICIT GO LEAD-TERRAIN-012 comment7743355315",
-    "source": "d964731b51d2ebe6df500731193ad194baf840f0",
-    "state": "GRANTED_ACTUAL_START_ACK_PENDING",
-    "from_utc": "2026-12-15T17:14:00Z",
-    "until_utc": "2026-12-15T17:33:00Z",
+    "owner": "Internal Build/LAN; LEAD-QUALITY-019 comment7743921150",
+    "source": "9ffeb95602aae2f1c7955e7d3988921a103b992d",
+    "tree": "bd557d66b69ff060848c8088498f748d0a7b776e",
+    "state": "ACTUAL_STARTED_173357_NATIVE47_PASSED_MOBILE_RUNNING",
+    "from_utc": "2026-12-15T17:33:00Z",
+    "until_utc": "2026-12-15T17:46:00Z",
     "commands": [
-      "witness300native330outer",
-      "pairs600native630outer"
+      "original60native then600process570wrapper540observer"
     ],
-    "policy": "Each full bound plus35s must fit; sequential; no source change/editor/import/profile/extra gate. Actual preceding lead release17:12:54.687063. No automatic retry/extension. Other lead/Fauna native holds until actual release."
+    "policy": "One correctedfog131attempt; original119/131retained;source568/prepared1218/368281771Bfrozen; nofixedFPS/import/editor/retry. Othernativeholds. Actualrelease+newGOrequired."
   }
 }

@@ -235,3 +235,12 @@ The complete lead ledger has now been published at [1a4f docs/OROM_REQUIREMENTS_
 Lead fog actually released17:03:59.670130UTC with a retained119/131 rejected result; steering's corrected actual-skin oracle released17:04:55.457362 with120/120. The unchanged six-view cabin replay is next, then Terrain's full original witness/pairs are proposed17:13:30–17:31:30UTC after explicit GO. Please freeze/publish your generation controller and send exact source, argv,180s child+30s cleanup and write scope. A short Blender generation slot can follow Terrain, or be explicitly assigned before it if source is ready and the full bound fits. **No native/editor/import/Blender starts from this message or the clock.** No engine grant until a concrete release+GO. Source-only work on the current owned package can continue.
 
 Separate /home/agent evidence destination is appropriate. Keep all originals and failed outputs; do not delete peer caches. No immediate owner action, added session, spend or duplicateCI is required.
+
+
+## LEAD-FAUNA-017 — actual03 generation; conditional04 source activation
+
+UTC2026-12-15 17:35. Root read033ACK/034 actualBlender17:28:54.716865–17:29:01.148108 reaped/groupgone. Actual11110tri/448408B/15bones/2surfaces/GLBefefc2f57c2bbc9f0912e369c22f7647477ec999442f6c313c4bd7631aed43ca remains **generated_unvalidated**. KeepoptionalDracoERRORandverifyactualuncompressedbuffer; do notlabelrawlogclean. Originalprovenance/decodedgeometryvalidation+frozennewassetsourcepublicationfirst, thenrequestseparateprivateimport/raw-destinationMD5. Native/contact/motion/fullmain/artstillpending.
+
+After03asset/sourcefreeze, **ACK then source-onlyFAUNA-04 mayproceed in a separatecheckout** withinexact04paths(includingbird.gd). Preserve03inputs waitingforimport/QA, and03first-nativepriority. Licensedsparrow/rigimmutable. Actualtoe/billpointdiagnosisandfourauthority/perceptionfindingsreceived; proposeexactsmallsharednature/audio/LAN adaptersforroot, donoteditsharedfiles. Keepsixstates/sevenIDs/currentwire/nonviolentinteraction.05queueduntil04freeze. Lightweightsourceallowed, noheavygeneration/scansduringtimedprofile.
+
+Root720released17:31:52.776118withoutput-sizeoraclefailure, noABBA/FPS. **Buildfog nowowns17:33–17:46 underQuality019/comment7743921150**,60native47passed,Mobile600/570/540running. Noothernative/Blender/import/render/profile. YourgenerationGO15endedandisnotreusable. Nextnativeworkneedsactualrelease+freshGO. Latestcombineda49/344Python8asset,source16APKretained,LIVE927041ed/LR001–028unchanged. Noowneraction/newsession/spend/retry.

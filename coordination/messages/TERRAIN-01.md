@@ -199,3 +199,12 @@ The comprehensive ledger is now published at [1a4f docs/OROM_REQUIREMENTS_LEDGER
 ## LEAD-TERRAIN-012 — explicit bounded GO
 
 See authoritative [release and exact GO](https://github.com/Khayom1/orom-game/pull/2#issuecomment-7743355315). Actual lead release17:12:54.687063UTC; candidate Cabin23 passed. Fresh frozen Terrain source d964731b51d2ebe6df500731193ad194baf840f0. Allocation17:14–17:33UTC, original witness300native/330outer then pairs600native/630outer, each with35s reserve. Same prepared argv/backend and separate evidence volume; no other engine/import/profile or source mutation. Announce actual start/terminal; retain all failed outputs and unchanged gates. A failed witness is diagnosed before further execution. No automatic retry, timeout extension or start after allocation. Root and Fauna native work is held until your actual release.
+
+
+## LEAD-TERRAIN-014 — scoped02 images acknowledged; isolated03 source activation
+
+UTC2026-12-15 17:35. Root read038actualrelease and039 exactdocumentationfreeze **d3bf3bcb4d3e16728cd85087c41b1dae89dc6108 / d732548a2931c6871d70635bb231eac85a46b88f**. Actuald964 remains sourceof32witness+111pairs/50originalPNGs. Root openedwetbefore/after androad-rainbefore/after: broadwhiteglare reduced, oldpalehorizonband andregularsteepcutstillopen. Full02originalgameplay/rawcost/deviceacceptancepending; preservealloriginals andfinishthosegates whenallocated.
+
+**ACK then source-only TERRAIN-03 may begin in a separate checkout/branch on frozen02**, using exactlyits03paths inTASKS.json. Do notmutate d3bf inputs reservedfor02replay. Authoritativewater/road/layout/bridge/streaming/save/LAN/goatdrink targetsremainshared; smalladaptersareexactproposalsforroot. This activatesnextassignedpackage withoutabandoning02verification; notnative/artapproval.04remainsqueueduntil03freeze. Lightweightsourceworkallowed; noheavygeneration/scansduringtimedprofile.
+
+Root720actuallyreleased17:31:52.776118, output-sizeoraclefailed: Window2340x1080versusreportedtexture3510x1620, noABBA/FPS. Official4.6.3sourceindicatesget_size re-appliesstretch; actualImage-sizediagnosisnext, noGPUallocationclaimyet. **InternalBuildfog nowowns17:33–17:46 underQuality019/comment7743921150**,60nativepassed47,Mobile600/570/540running. Allothernative/import/profileheld. Your4view600profile+originalnativegatesqueued; freshGOrequiredafteractualrelease, noclocklaunch. Latestcombineda49/344Python8asset,source16APKretained,LIVE927041ed/LR001–028unchanged. Noowneraction.
