@@ -6,11 +6,13 @@ is rejected. Runtime/assets/import settings are hashed before and after each
 run. No Godot process may compete with the profile suite.
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import resource
 import subprocess
 import sys
 import time
@@ -25,10 +27,30 @@ def sha(path):
 
 
 def inputs():
-    paths = [ROOT / "project.godot"]
+    paths = [ROOT / "project.godot", Path(__file__).resolve(), ROOT / "tools/local_render.py"]
     for directory in ["game", "shaders", "qa", "assets"]:
         paths.extend(path for path in (ROOT / directory).rglob("*") if path.is_file())
     return {str(path.relative_to(ROOT)): {"sha256": sha(path), "bytes": path.stat().st_size} for path in sorted(paths)}
+
+
+def host_snapshot():
+    result = {}
+    memory = Path("/proc/meminfo")
+    if memory.exists():
+        wanted = {"MemTotal", "MemAvailable", "Shmem", "SwapTotal", "SwapFree"}
+        result["memory_kib"] = {line.split(":", 1)[0]: int(line.split(":", 1)[1].split()[0])
+                                for line in memory.read_text().splitlines()
+                                if line.split(":", 1)[0] in wanted}
+    boot = Path("/proc/sys/kernel/random/boot_id")
+    if boot.exists():
+        result["boot_id_sha256"] = sha(boot)
+    for name in ["cpu.max", "memory.max", "cpu.stat"]:
+        path = Path("/sys/fs/cgroup") / name
+        if path.exists():
+            result[name] = path.read_text().strip()
+    result["launcher_pid_namespace"] = os.readlink("/proc/self/ns/pid")
+    result["launcher_pid"] = os.getpid()
+    return result
 
 
 def main():
@@ -39,6 +61,7 @@ def main():
     parser.add_argument("--tag", default="", help="Evidence label suffix; preserves earlier raw logs/proofs")
     parser.add_argument("--fog-comparison", action="store_true", help="Profile actual fog and disabled-fog diagnostic in the same frozen scene")
     parser.add_argument("--reference-c3", action="store_true", help="Require exact pixel equivalence to the frozen C3 material checkpoint")
+    parser.add_argument("--coordination-slot", help="Actual lead ACK/message and UTC slot; records coordination, not cross-namespace proof of exclusivity")
     args = parser.parse_args()
     if args.fog_comparison and args.suite != "profile":
         parser.error("fog comparison requires profile suite")
@@ -89,8 +112,14 @@ def main():
             command += ["--"] + options
         log_path = ROOT / "build" / (label + ".log")
         began = time.monotonic()
+        launch_utc = datetime.now(timezone.utc).isoformat()
+        host_before = host_snapshot()
+        usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
         with log_path.open("w") as log:
             run = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=int(env["OROM_RENDER_TIMEOUT"]) + 30)
+        end_utc = datetime.now(timezone.utc).isoformat()
+        usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        host_after = host_snapshot()
         text = log_path.read_text()
         after = inputs()
         errors = BAD.findall(text)
@@ -100,6 +129,16 @@ def main():
                "log": str(log_path.relative_to(ROOT)), "log_sha256": sha(log_path),
                "engine_sha256": sha(Path(env["OROM_GODOT"])), "icd": env.get("VK_ICD_FILENAMES", "system default"),
                "suite": args.suite, "device_acceptance": False}
+        row.update({"launch_utc": launch_utc, "end_utc": end_utc,
+                    "head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                    "coordination_slot": args.coordination_slot,
+                    "host_before": host_before, "host_after": host_after,
+                    "host_exclusivity_verified": False,
+                    "host_scope": "No other Terrain engine; external process namespaces cannot be enumerated here. Slot/peer ACK and actual launch/end records must be considered; a reservation alone is not proof of no overlap.",
+                    "child_resources": {"user_cpu_seconds": usage_after.ru_utime - usage_before.ru_utime,
+                                        "system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime,
+                                        "largest_child_peak_rss_kib": usage_after.ru_maxrss,
+                                        "scope": "RUSAGE_CHILDREN. Largest descendant peak, not summed simultaneous RSS; cumulative maximum across this runner invocation (one profile or multiple observers)."}})
         if env.get("VK_ICD_FILENAMES"):
             icd = Path(env["VK_ICD_FILENAMES"])
             row["icd_sha256"] = sha(icd)

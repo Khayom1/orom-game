@@ -10,9 +10,11 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import subprocess
 import time
 from datetime import datetime, timezone
+from terrain_quality_render import host_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE_SHA = "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
@@ -39,7 +41,8 @@ def digest(path):
 def sources():
     paths = [ROOT / "shaders/terrain.gdshader", ROOT / "shaders/rural_terrain.gdshader",
              ROOT / "shaders/terrain_quality_projection.gdshaderinc", ROOT / "game/world_stream.gd",
-             ROOT / "game/rural_layout.gd", ROOT / "game/shore.gd", Path(__file__).resolve()]
+             ROOT / "game/rural_layout.gd", ROOT / "game/shore.gd", Path(__file__).resolve(),
+             ROOT / "tools/terrain_quality_render.py"]
     paths += [ROOT / "qa" / (row[0] + ".gd") for row in GATES]
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
@@ -49,6 +52,7 @@ def main():
     parser.add_argument("--engine", default=os.environ.get("OROM_GODOT"), required=not os.environ.get("OROM_GODOT"))
     parser.add_argument("--output", default="build/terrain-quality-native")
     parser.add_argument("--only", help="Comma-separated original gate names for a retained, diagnosed retry")
+    parser.add_argument("--coordination-slot", help="Actual lead reservation/ACK; does not prove host-wide exclusivity")
     args = parser.parse_args()
     gates = GATES
     if args.only:
@@ -67,7 +71,10 @@ def main():
                "selected_gates": [row[0] for row in gates],
                "head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "working_diff": subprocess.check_output(["git", "diff", "--stat"], cwd=ROOT, text=True),
+               "coordination_slot": args.coordination_slot, "host_exclusivity_verified": False,
+               "host_scope": "Only this Terrain session's engine launches are controlled. Other process namespaces and host load require peer timing records; a reservation alone is not proof of no overlap.",
                "scope": "Original CI native scope gates, same bounds, plus real two-way seam/bridge walking. Fixed simulation only in gameplay tests; no performance inference. Android/integration/device checks not run."}
+    (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     for name, marker, seconds, fixed in gates:
         command = [str(engine), "--headless", "--path", str(ROOT)]
         if fixed:
@@ -75,6 +82,9 @@ def main():
         command += ["--script", "res://qa/" + name + ".gd"]
         log_path = destination / (name + ".log")
         begin = time.monotonic()
+        launch_utc = datetime.now(timezone.utc).isoformat()
+        host_before = host_snapshot()
+        usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
         timed_out = False
         with log_path.open("w") as log:
             try:
@@ -83,6 +93,8 @@ def main():
             except subprocess.TimeoutExpired:
                 timed_out = True
                 code = 124
+        end_utc = datetime.now(timezone.utc).isoformat()
+        usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
         text = log_path.read_text()
         errors = ERRORS.findall(text)
         passed = code == 0 and marker in text and not errors
@@ -90,6 +102,12 @@ def main():
                "exit_code": code, "marker": marker, "marker_present": marker in text, "passed": passed,
                "runtime_errors": errors, "assertions_passed": len(re.findall(r"(?m)^PASS ", text)),
                "elapsed_wall_seconds": time.monotonic() - begin, "log": str(log_path.relative_to(ROOT)),
+               "launch_utc": launch_utc, "end_utc": end_utc,
+               "host_before": host_before, "host_after": host_snapshot(),
+               "child_resources": {"user_cpu_seconds": usage_after.ru_utime - usage_before.ru_utime,
+                                   "system_cpu_seconds": usage_after.ru_stime - usage_before.ru_stime,
+                                   "largest_child_peak_rss_kib": usage_after.ru_maxrss,
+                                   "scope": "RUSAGE_CHILDREN cumulative largest peak across this runner; not concurrent summed RSS."},
                "log_sha256": digest(log_path)}
         receipt["gates"].append(row)
         (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")

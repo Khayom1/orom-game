@@ -31,6 +31,7 @@ def digest(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", required=True)
+    parser.add_argument("--coordination-slot", help="Actual lead reservation/ACK for this bounded control")
     args = parser.parse_args()
     destination = ROOT / "build/terrain-quality-native-source16-control"
     if destination.exists():
@@ -49,14 +50,19 @@ def main():
         "candidate_working_diff": subprocess.check_output(["git", "diff", "--stat"], cwd=ROOT, text=True),
         "previous_product_checkpoint": "b3e62ff03c7e51c29eb7bdfca021cda10c83f276",
         "candidate_hashes": {name: digest(data) for name, data in originals.items()},
+        "coordination_slot": args.coordination_slot,
         "source16_hashes": {name: digest(data) for name, data in references.items()},
         "scope": "Same recovered project, assets, official engine, original QA and fixed60 simulation/240s bound. Only two owned terrain shaders temporarily restored to exact source16. New unreferenced helper remains unused. No candidate result inferred from a baseline pass or failure.",
     }
+    (ROOT / "build/terrain-quality-source16-control-start.json").write_text(
+        json.dumps(receipt, indent=2) + "\n")
     try:
         for target, data in references.items():
             (ROOT / target).write_bytes(data)
         command = [sys.executable, "tools/terrain_quality_verify.py", "--engine", args.engine,
                    "--only=rural_travel_test", "--output", str(destination.relative_to(ROOT))]
+        if args.coordination_slot:
+            command += ["--coordination-slot", args.coordination_slot]
         receipt["command"] = command
         result = subprocess.run(command, cwd=ROOT)
         receipt["test_runner_exit_code"] = result.returncode

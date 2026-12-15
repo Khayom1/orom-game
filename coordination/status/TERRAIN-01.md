@@ -1,10 +1,10 @@
 # TERRAIN-01 — OROM Terrain
 
 State: IMPLEMENTING / WAITING_FOR_COORDINATED_PROFILE_SLOT — C4 equivalent-pixel checkpoint; final cost/original gates pending. NOT READY_FOR_INTEGRATION or READY_FOR_NEXT.
-UTC: 2026-12-15 15:06:31 UTC
+UTC: 2026-12-15 15:17:43 UTC
 Branch: `parallel/orom-terrain-quality`; Draft PR: https://github.com/Khayom1/orom-game/pull/3
 Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`.
-Previous frozen product: `b3e62ff03c7e51c29eb7bdfca021cda10c83f276`, tree `60b098b7a647b1dc325e355de5079dfadddadfce`. This C4 checkpoint follows it; exact new commit/tree are published in PR3 after atomic update.
+Frozen C4 product: `4c35cce813c30798ce52deed14fee8e61f04ab94`, tree `77017cbc06afc46a53108420c0e1999291428934`. Previous C3 is `b3e62ff03c7e51c29eb7bdfca021cda10c83f276`. Subsequent owned wrapper changes record coordinated launches/resources without changing product shaders or original gates.
 Initial claim: 2026-12-15 13:36:16 UTC.
 
 ## Actual product/evidence
@@ -38,6 +38,10 @@ Next: preserve this C4 source/evidence checkpoint, run fresh isolated C4 fog/sea
 
 ## Host resource coordination — LEAD-TERRAIN-006
 
-C4 existing capture ended approximately15:04:45UTC; no Terrain engine/Blender/ffmpeg active since. The lead15:04–15:09CPU diagnostic interval is reserved; only small code/docs/evidence/Git work continues here. TERRAIN-LEAD-014 / PR2comment7739513359 requests15:10–15:20UTC for one bounded C4fogABBA, with actual launch/end recording and early release. Wait for coordinated ACK before the next profile; other native/observer/profile slots remain pending. No other worker file is modified/deleted.
+C4 existing capture ended approximately15:04:45UTC; no Terrain engine/Blender/ffmpeg active since. Small code/docs/source verification continues. The unacknowledged request014 for15:10–15:20UTC is superseded by TERRAIN-LEAD-016 / PR2comment7739768266: requested15:25–15:35UTC, after Fauna's proposed15:18–15:24 replay. Wait for coordinated ACK before the next profile; other native/observer/control slots remain pending. No other worker file is modified/deleted.
+
+Owned render/native runners now retain actual UTC launch/end, child CPU/peak RSS, host memory/boot fingerprint and exact slot/peer message. RUSAGE_CHILDREN peak is cumulative largest descendant peak, not summed simultaneous RSS. Root cgroup limit files were absent, so no limits are inferred. Small-process snapshot MemTotal10,206,448KiB/MemAvailable5,796,072KiB/Shmem3,284,160KiB/no swap; boot_idSHA2565d3d4923c2bb2cba0fdefb4dc9e622f89c0aaa3452400d894d3b8f9a08226533. Updated owned Python parses; original QA/bounds/source untouched. C4cost/native has NOT yet run under this instrumentation.
+
+Durable C4checkpoint ZIP: [OROM-TERRAIN-01-C4-checkpoint.zip](https://chatgpt.com/library?file_id=libfile_5b2be55346648191aa751f5d9fa4cad8&account_id=bedc8365-da9d-43be-8bce-3927852174b6),10,025,286bytes/79files, SHA2564e549c138e4a35ddc85e17ad02e5a780877720efd48b06d39fd931870b17e5e1. CRC verified; exact source,8original C4frames, C3fog raw data and native/storage failures. PR3comment7739641491 reports this checkpoint.
 
 Earlier isolated timing means only no concurrent Terrain engine. Host-wide exclusivity was NOT established. Lead's observation of shared/tmp and memory makes peer contention plausible. C2/C3 raw intervals and native timeouts remain real observations but are inconclusive for causal shader performance, phone FPS or attribution of timeouts. No false PASS or hidden discarded tail. C4 is a bounded static-work correction with actual exact-pixel proof; its performance remains unaccepted until coordinated measurements and eventual integrated device work.

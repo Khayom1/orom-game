@@ -31,6 +31,10 @@ def main():
     report = json.loads(args.report.read_text())
     if not report["passed"]:
         raise SystemExit("Capture report failed; it cannot be summarized as validated input")
+    proof_path = args.report.with_name(args.report.stem + "-proof.json")
+    proof = json.loads(proof_path.read_text())
+    if not proof["passed"]:
+        raise SystemExit("Wrapper proof failed; do not promote incomplete data")
     result = {
         "report": args.report.name,
         "report_sha256": hashlib.sha256(args.report.read_bytes()).hexdigest(),
@@ -46,6 +50,12 @@ def main():
         "percentiles": "p50 is median; p95/p99 are zero-based floor(.95*N)/floor(.99*N), capped at N-1. All intervals retained; no outlier removal.",
         "scope": report["scope"],
         "physical_device_acceptance": False,
+        "wrapper_proof_sha256": hashlib.sha256(proof_path.read_bytes()).hexdigest(),
+        "coordination_slot": proof.get("coordination_slot"),
+        "launch_utc": proof.get("launch_utc"), "end_utc": proof.get("end_utc"),
+        "host_exclusivity_verified": proof.get("host_exclusivity_verified", False),
+        "host_scope": proof.get("host_scope", "External host load/overlap was not excluded."),
+        "child_resources": proof.get("child_resources"),
         "views": [],
     }
     labels = list(dict.fromkeys(row["view"] for row in report["measurements"]))
