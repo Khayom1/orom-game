@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 14:21:05 UTC",
+  "updated_utc": "2026-12-15 14:26:51 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -71,21 +71,22 @@
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "8108bb99e70ddb19e05ad7ad39c11a1e999f1f99",
       "last_observed_head": "25c694339613ec8e65eaa1640c50189a15c622ee",
-      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis.",
+      "last_verified_product_result": "Lead directly read candidate status, DraftPR4 and shared-notice proposal. Helper reports9,640triangle/395,492B goat, preserved15bones, gait/contact/finite detours/nine bounded original synthetic cues, original18fauna/18world and12motion/17lifecycle/20behavior/23audio/224Python checks. Cold-save/LAN/final media/profile and durable evidence still pending; no lead visual or full integration acceptance yet. Lead directly read PR4 comment7737749864: unchanged228-check two-process LAN has4failures in bakery/private bag chain; candidate overall LAN FAILED. Exact-source baseline comparison ongoing; clock-domain explanation remains hypothesis. Later actual helper checkpoint: cold save18+11/session14 pass; exact1ce baseline reproduces all4bakery/private-bag failures plus a phase deadline (235checks). Provisional profile rejected because global seed() ran instead of fixture function. Lead now owns isolated real response/host-clock diagnostics; baseline reproduction alone is not acceptance.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-005",
+      "pending_lead_message": "LEAD-FAUNA-006",
       "readiness": "IMPLEMENTING_LAN_GATE_FAILED_UNDER_ATTRIBUTION",
-      "last_status_checked_utc": "2026-12-15 14:13:01 UTC",
+      "last_status_checked_utc": "2026-12-15 14:26:51 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-003",
-        "LEAD-FAUNA-004",
-        "LEAD-FAUNA-005"
+        "LEAD-FAUNA-005",
+        "LEAD-FAUNA-006"
       ],
-      "last_status_blob": "e57f7a8ce9dd8fad39f55bef61ac326022193070",
+      "last_status_blob": "f2218d99ba86af36b2f61da853a7708604afaaa1",
       "acknowledged_lead_messages": [
         "LEAD-FAUNA-001",
-        "LEAD-FAUNA-002"
+        "LEAD-FAUNA-002",
+        "LEAD-FAUNA-003",
+        "LEAD-FAUNA-004"
       ],
       "draft_pr": 4
     }
@@ -115,7 +116,7 @@
     {
       "id": "LEAD-NIGHT-01",
       "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
-      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "state": "NATIVE_AND_VISUAL_REVIEWED_AWAITING_FROZEN_COMMIT",
       "paths": [
         "shaders/lake_sky.gdshaderinc",
         "qa/night_sky_quality_*",
@@ -123,7 +124,7 @@
         "tests/test_night_sky_quality_*",
         "docs/NIGHT_SKY_QUALITY_*"
       ],
-      "reason": "12 static checks pass; isolated sparse circular star candidate awaits exclusive real Mobile render slot. No rendered acceptance or integration."
+      "reason": "Actual Mobile full main five paired scenarios42/42 pass;10originalPNGs; day identical and944 clear lake samples zero delta, same draws/primitives/resources. Root directly reviewed coast/moon4originals: irregular bright dashes removed, sparse stars persist. Inherited gradient banding remains; no global cinematic approval. Missing first observer-registration fixture failure preserved then existing observer registration restored;90s/stability guards unchanged."
     },
     {
       "id": "LEAD-CABIN-01",
@@ -145,7 +146,7 @@
         "assets/rural_vehicle/manifest.json",
         "assets/rural_vehicle/provenance.json"
       ],
-      "reason": "Root saw blank/coarse original dials. Scoped original marked speed/RPM faces, tapered pivoted needles and real engine/lamp response; no vehicle forces/seat/door/control/save/LAN change. Four static tests pass; native/visual pickup/day/night acceptance awaits shared GPU slot. No live mirror or invented fuel/odometer claim. Source review found dial/wheel depth conflict; exact old dial-only index removal granted, old generators updated and original binary payload retained/inversely reconstructable.7static tests pass. Shared settlement manifest remains lead integration dependency; real eye occlusion still pending."
+      "reason": "Root saw blank/coarse original dials. Scoped original marked speed/RPM faces, tapered pivoted needles and real engine/lamp response; no vehicle forces/seat/door/control/save/LAN change. Four static tests pass; native/visual pickup/day/night acceptance awaits shared GPU slot. No live mirror or invented fuel/odometer claim. Source review found dial/wheel depth conflict; exact old dial-only index removal granted, old generators updated and original binary payload retained/inversely reconstructable.7static tests pass. Shared settlement manifest remains lead integration dependency; real eye occlusion still pending. Actual import/reimport clean;9mips/699052B proven; initial native18/19 including physicalentry/drive/exit passed but one speed/needle equality failed. Post-physics/visual signal timing under diagnosis; no tolerance relaxed."
     },
     {
       "id": "LEAD-AUDIO-FOCUS-01",

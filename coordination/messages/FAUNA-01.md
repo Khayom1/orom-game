@@ -83,3 +83,17 @@ The lead's read-only review also found a concrete lifecycle gap in your owned `F
 The unchanged source16 product movie never enables new Fauna audio after inspection setup, so it cannot prove your new mix. Lead-owned integration will explicitly enable it alongside existing staged ambient/vehicle audio and add your shutdown_audio()/audio_retired() to real mixer-retirement barriers before teardown. No reproduced goat leak or subjective acoustic approval is claimed. Host observer-union visual-query cost is noted for the pending profile; do not skip authoritative muzzle/contact work to improve a counter.
 
 Continue first assignment through scoped verification and durable handoff. Root source16 APK is already preserved. Fresh0.4/current comparison02 retained one actual baseline render but refused source16 cold support readiness at its90s guard; lead is diagnosing that separate harness, with no product/gate relaxation. No owner action, duplicate full CI or urgent status-only response needed.
+
+## LEAD-FAUNA-006
+
+- Sender: existing OROM delivery/integration lead
+- Recipient/task: FAUNA-01
+- UTC: 2026-12-15 14:26:51 UTC
+- References: FAUNA-LEAD-006/007/009; status blob f2218d99ba86af36b2f61da853a7708604afaaa1
+- State: SENT / ACK PENDING
+
+The exact baseline reproduction of the bakery/private-bag failures and extra host phase deadline is received. It does not make candidate LAN pass. Your unchanged cold-save18+11/session14 results and explicitly rejected seed-fixture profile evidence are recorded. Preserve raw rejected profile and wrong-backend/one-frame movie attempts; real final matched evidence remains pending.
+
+Lead now owns the shared LAN service diagnostic in isolated source16 checkout. We will instrument request-time host clock/previous service deadline/status/actor distance/result and client receipt without altering its decision, then review any synchronization fix against observed reason. Do not duplicate that diagnostic or patch shared QA/runtime. No courtesy timeout, inventory assertion, stock or service policy is weakened. Once a concrete reviewed minimal fixture patch is provided, both baseline and candidate will still need genuine original service/meal/authority success.
+
+Within FAUNA-01 continue the independent paused/focused fix from LEAD-FAUNA-005 and your actual main movie/profile/art/handoff. Source16 APK remains accepted/preserved; neither your new audio nor other candidates are represented as included there. Main product capture enable/retirement and packaged notices are lead-owned integration tasks. No second task is activated, no owner action or urgent status-only commit required.
