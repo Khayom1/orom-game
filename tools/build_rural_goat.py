@@ -321,8 +321,12 @@ def main():
             for split in [-1,1]:
                 cloven_hoof('Cloven toe '+limb+' '+letter,side*.185,z-.018,split,keratin,f'{limb}_{letter}_lower')
                 tube('Dewclaw '+limb+' '+letter,[(side*.185+split*.023,.155,z+.043),(side*.185+split*.023,.137,z+.052)],[.011,.004],keratin,f'{limb}_{letter}_lower',(.10,.081,.063,1),5)
-    mouth=[skin_anchor(body,(x,1.035,-1.30),(0,0,1),.0008) for x in [-.045,-.022,0,.022,.045]]
-    tube('Mouth seam',mouth,[.0022,.0025,.0025,.0025,.0022],keratin,'head',(.055,.036,.030,1),6)
+    # Five coarse anchors buried the end chords inside the narrowed muzzle.
+    # Sample the actual skin more closely while retaining lip corners and inset.
+    mouth_x=[-.045+i*.09/22 for i in range(23)]
+    mouth_x[0],mouth_x[11],mouth_x[-1]=-.045,0.,.045
+    mouth=[skin_anchor(body,(x,1.035,-1.30),(0,0,1),.0008) for x in mouth_x]
+    tube('Mouth seam',mouth,[.0022]+[.0025]*21+[.0022],keratin,'head',(.055,.036,.030,1),6)
     feature_anchors['mouth_seam']=[list(p) for p in mouth]
     tube('Raised tapering tail',[(0,.88,.60),(0,.95,.75),(0,1.02,.84),(0,1.025,.88)],[.060,.045,.027,.003],coat,'tail',(.76,.76,.76,1),10)
     tube('Beard',[(0,.995,-.90),(0,.91,-.88),(0,.86,-.86)],[.047,.029,.001],coat,'head',(.8,.8,.8,1),9)

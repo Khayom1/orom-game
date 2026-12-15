@@ -1,5 +1,36 @@
 # FAUNA-03 — working handoff, NOT READY FOR PRODUCT INTEGRATION
 
+## Mesh02 source freeze preparation — 2026-12-15 17:41 UTC
+
+Published predecessor63e0bf602a718ba9d1f273105effeed97553c415 preserves the
+rejected actual mesh01. The next recipe is SHA256
+`a5ceea90004057bc550dc3c363ea4cdf22373cba87b8bb65a0672c5625ba0855`.
+It retains the opaque RGBA/pigment corrections below and makes one additional
+anatomy repair:23 uniformly spaced mouth anchors replace five coarse chords,
+with the same x endpoints±0.045m, central0, y1.035m,0.8mm inset,2.2/2.5mm
+radii,six sides and head weighting. No other geometry,rest/bind,sole,muzzle
+contact marker or runtime changed. Expected total11326 triangles,not yet baked.
+
+Read-only evaluation of the actual mesh01 head's19 triangle-plane envelope
+breakpoints bounds maximum additional centreline inset21.720→1.152mm.
+Twenty-three is the smallest tested symmetric odd grid under1.5mm extra inset;
+216 triangles are added. This is a geometric source justification, not visual
+acceptance: a sampled front centroid remains2.105mm inside along Z because
+the tube spans curved skin in Y. Nostril protrusion also requires native review.
+Analysis report SHA256
+`a1aaeabb1015eace616b3424eefb057bbc8b015f55d2f6d7894a789edd4a2652`;
+breakpoint report `00bfaad31fe5d06daf0495588747e5b99e8b5f705987099f9f33df1e3c8e1462`.
+Source AST/compile and complete minimal diff were reviewed. No second bake,
+import,render,native contact pass or current-provenance acceptance is claimed.
+The mesh01 artifact and its true old-recipe provenance remain untouched.
+
+LEAD-FAUNA-017 was fully read and ACKed in PR2comment7744128929. After a valid03
+asset/source freeze and explicit activation ACK,04 source work may proceed in a
+separate checkout with immutable sparrow/rig,six states,seven IDs,current wire.
+03 import/native/art keeps first priority;05 remains queued. Quality020 and the
+actual release/newGO protocol apply; generation015 is over and is not reusable.
+LIVE927041ed/LR001–028 was read unchanged at this checkpoint. No owner action.
+
 ## Actual mesh01 and corrected export recipe — 2026-12-15 17:34:30 UTC
 
 **State: MESH01_MATERIAL_REJECTED / CORRECTED_SOURCE_READY / REBUILD_AND_NATIVE_PENDING.**
