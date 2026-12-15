@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_utc": "2026-12-15 18:01 UTC",
+  "updated_utc": "2026-12-15 18:34 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -33,15 +33,15 @@
       "prompt": "coordination/prompts/OROM_TERRAIN_START.md",
       "claim_observed_utc": "2026-12-15 13:42:28 UTC",
       "claim_status_blob": "18c32cbb7c498b84371baeb057c744ef7fb37508",
-      "last_observed_head": "2653af23ab81d90a36624dc390f40d8f81cebccc",
+      "last_observed_head": "b5e054dec8e6641bcc350ff01eb4f9f5256ddc7d",
       "last_verified_product_result": "Root verifiedC4original161+walk6,5renderobservers40,source16control227.09348s/C4travel234.27838s,+3.16385%singlefixedsim, alloriginalbounds;21rootopenedoriginals pluspriorC3review. C4source4c35integrated62e8; combinedAndroid/devicepending; priorfailuresretained.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-016",
+      "pending_lead_message": "LEAD-TERRAIN-017",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 18:01 UTC",
+      "last_status_checked_utc": "2026-12-15 18:34 UTC",
       "pending_lead_messages": [
-        "LEAD-TERRAIN-016"
+        "LEAD-TERRAIN-017"
       ],
       "last_status_blob": "d911ab07142716de7fc6dc58750487b658b46194",
       "acknowledged_lead_messages": [
@@ -62,7 +62,7 @@
         "TERRAIN-04"
       ],
       "completed_scoped_assignment": "TERRAIN-01",
-      "current_status": "02 d3bf frozen: actual32+111 images, profile/original gameplay pending.03 ownedmesh/bank source and real production cross-section witness frozen2653; native/art/physical edge unresolved.04 separate source activation granted afterACK, preserving02/03 verification."
+      "current_status": "02 actual32+111 frozen;originalgameplay/profilepending.03 productionphysicalsectionwitness prepared/unrun.04b5e0 ownedhelper/shader frozen; exact small rural_world setup adapter authorized underLEAD-TERRAIN-017 inisolatedbranch, originalQA/budgets/perches required."
     },
     {
       "id": "FAUNA-01",
@@ -88,11 +88,11 @@
       "last_verified_product_result": "Actualcandidate05exit0end16:19:48.095844,100/100complete,375samples27PNGs,402frames26.8sfinalizedAVIwithPCM. Rootverified30sourceGitsha,all27PNGhashes,report/progress/moviefooterandopenedfouroriginalviews; coat/bodyartlimitsremain. Source9128integrated62e8; combinedLAN/Android/listening/A35pending; originals03FAILED04INCOMPLETEretained.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-020",
+      "pending_lead_message": "LEAD-FAUNA-022",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 18:01 UTC",
+      "last_status_checked_utc": "2026-12-15 18:34 UTC",
       "pending_lead_messages": [
-        "LEAD-FAUNA-020"
+        "LEAD-FAUNA-022"
       ],
       "last_status_blob": "e2f1d1885769795247a7e55cf1c8012ef26ab23f",
       "acknowledged_lead_messages": [
@@ -116,7 +116,7 @@
         "FAUNA-05"
       ],
       "completed_scoped_assignment": "FAUNA-01",
-      "current_status": "03 generated mesh02 d076d4f2:11326tri/432784B/15bones/2opaque surfaces, decoded/provenance/material14+static56 passed. Freshimport/posed/native/art pending.04 source active in separate sparsecheckout;05 queued."
+      "current_status": "03 originalimport actualPASS18:22:35.626885, currentraw/SCN/MD5 proof91466932; geometry/posed/fullmainartpending.04 independentbirdsource ongoing;05 queued. No repeat03import."
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
@@ -309,16 +309,35 @@
     {
       "id": "LEAD-RENDER-BUDGET-02",
       "branch": "quality/orom-render-budget",
-      "commit": "720b80d22efd812ba5264b9645bf05ece36df421",
-      "state": "FIRST_FULLSCENE_OUTPUT_CHECK_REJECTED_DIAGNOSIS_ACTIVE",
-      "reason": "70nativepolicy,81Python,1260inputs395resources274MD5accepted. Actual17:30:21–31:52 outputWindow2340x1080/reportedTexture3510x1620/UI1560x720; noABBAcaptured. Official4.6.3get_size multipliesstretch whileget_imageactualRSreadback, actualimage-sizeverificationnext. Originalfalseproofretained,nopixelcostorA35gainclaim."
+      "commit": "1623660a19dc18c3d4eec63dd885897c747f25a2",
+      "state": "70_NATIVE_POLICY_97_PYTHON_ACTUAL_MOBILE_READY_FAILURE_PRESERVED",
+      "reason": "Actual2340/1280/2340 settings/output6checks passed; unchanged90s readiness failed4pendingcells at18:15. ZeroABBA/images;2,236,036KiBobservedRSS/HWM. Headless diagnostic laterloads73cells13.213s, no permanentstall. NoFPS/visualgain. Preparing explicit portable public-runner proof, oldgates unchanged.",
+      "library_evidence": "libfile_6051e1908dc08191bb6f77315d41bd7c"
     },
     {
       "id": "LEAD-WEATHER-02",
       "branch": "quality/orom-weather-fog",
-      "commit": "9ffeb95602aae2f1c7955e7d3988921a103b992d",
-      "state": "CORRECTED_REPLAY_ACTUALLY_RUNNING_NATIVE47_PASSED",
-      "reason": "Runtimeunchanged;exact16+32BUBOsourcebinding/legalalonglakecamera;71Python. Original119/131retained. Currentfull131Mobile600/570/540 at17:33:57pending."
+      "commit": "20b78279246de268527fec28eaf77f97b619b640",
+      "state": "ACTUAL47_NATIVE131_MOBILE_REVIEWED_INTEGRATED3E4",
+      "reason": "Actual47native+131Mobile34PNG; signedRefCounted-ID oracle originalfalse preserved, independently corrected audit. Root openedfourPNG; fog horizoncoherenceimproved, bluewater/farcurtain residual triggers separatewatercandidate. Water810c source+23Python only, realrun49616079703 underway.",
+      "library_evidence": "libfile_b28cbab8305481919c261e5df7b543f3"
+    },
+    {
+      "id": "LEAD-STEERING-RIM-03",
+      "commit": "92e65f50c2dd23e210076b4cf5212e50c81363fc",
+      "state": "IMPORTED48_BAKE120_SKIN90_STEERING_PASSED_SIX_RENDER_SIGKILL",
+      "reason": "Closed planar torus replaces malformed frame-flip rim; original raw-model provenance checked. Actual serialimport217headers,48bake,120+90native pass. SixMobile attempt failed-9 before285s; noPNG/noartacceptance. Publicstandard runner alternative prepared, no retry.",
+      "library_evidence": [
+        "libfile_325a333e568c819183cb5e8d1bafc3a7",
+        "libfile_bfb10b3b9b588191b1219207d3059129"
+      ]
+    },
+    {
+      "id": "LEAD-LAN-HOST-FOREGROUND-01",
+      "branch": "quality/orom-lan-host-foreground",
+      "commit": "1344cb5244e61829450987b931d4b7dcb820b099",
+      "state": "SOURCE_RUNTIME_FIX_NATIVE_PENDING_INPUT_CLEANUP_ADAPTER",
+      "reason": "10added1removed production watchdog/backgroundthrottle fix;25synthetic. Original fullmain two-processfixture prepared, nativeunrun. Runner's inheritedSIGTERM cleanup defect corrected with81Pythonchecks in isolatedsuccessor, publicationpending. Originalcourtesy311433 replay retained/unrun."
     }
   ],
   "queued_assignments": [
@@ -370,11 +389,11 @@
   "accepted_live_requests": "LR-001 through LR-028",
   "lead_priority": "LR022 physical10–20FPS and LR024/025 coherent commercial-quality foundation before additional world/content. LR010 ACK is not execution/acceptance; detailed accounting being preserved in integration doc/PR2. No AAA/physical30FPS claim.",
   "lead_integration_checkpoint": {
-    "branch": "integration/orom-17-reviewed",
-    "commit": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
-    "tree": "cce4f61a2d7e3334ac5ea7064a9c56ffa1a7c213",
-    "state": "344_PYTHON_8_ASSET_PASSED_COMBINED_NATIVE_ANDROID_PENDING",
-    "verified": "9exactGitpathsreadback;0eaa sevenfilesandliteral15noticefixture. Donor1a4f andall1260inputsunchanged. Prior338and336/338 preserved. No code17APK."
+    "branch": "integration/orom-17-weather",
+    "commit": "3e4bb53cf2a23beceea7b5f0f0bb834888ab9e9a",
+    "tree": "a2f3778428282eef772c59b77d34f1d7bb4fa1fe",
+    "state": "REVIEWED_FOG_DELIVERY_COMPOSED_COMBINED_TESTS_ANDROID_PENDING",
+    "verified": "Exact23 weather/review and3delivery files independently read back; preceding a49 passed344Python+8asset, not claimed as3e4 acceptance. Source16 APK remains accepted. Newwater/rim/budget/hostfocus/helper02+ not integrated."
   },
   "filesystem_incident": {
     "observed_utc": "2026-12-15 14:43 UTC",
@@ -384,8 +403,8 @@
     "latest": "Verified/home/agent separate4.9GiBtmpfs about4.8GiBfree; roleevidencedirscreated. No remount. Rootonlyremoved34.66MBindependentlyverifiedduplicatedownloadcache; originalevidencepreserved. Active/tmpnearcapacity, do not clonewholepreparedassets."
   },
   "resource_coordination": {
-    "utc": "2026-12-15 17:35 UTC",
-    "state": "ROOT_OUTPUT_PROBE_REJECTED_RELEASED_FOG_ACTUALLY_RUNNING",
+    "utc": "2026-12-15 18:34 UTC",
+    "state": "REPEATED_LOCAL_MOBILE_SIGKILL_ALTERNATIVE_PUBLIC_RUNNER_ACTIVE",
     "windows": [
       {
         "owner": "Lead previous native/Mobile/LAN",
@@ -425,7 +444,7 @@
       }
     ],
     "no_exclusivity_claim_without_evidence": true,
-    "latest": "Terrainpairsended17:25:18.762518/release17:25:31;32+111/50PNGs. FaunaBlender17:28:54.716865–17:29:01.148108 reaped;03generatedunvalidated. Root720native17:30:21.579988–17:31:52.776118 rejectedreportedtexturesize; bothreaped/sourcecacheunchanged. Currentfogstarted17:33:57.458746,native47pass,Mobilepending."
+    "latest": "653596328 exact durable duplicate/archive file bytes retired; all raw originals/source/cache preserved. Actual serial configured import succeeded18:07:42,48bake18:10:05,120+90native18:11:17. Root render03 failed unchanged90s readiness(noFPS/images), durable6051e190. Fauna03 originalimport succeeded18:22:35.626885, receipt91466932. Phoneoriginal6SIGKILL released18:30:13.124089, durablebfb10b3b. Headless root observation95samples released18:31:39.006965, all73cells settled13.213s. None is A35 performance. Waterverification49616079703 failed18:33:59 before native due distro Blender numpy dependency; precise setupfixunderreview, originalfailedrunpreserved."
   },
   "owner_action": {
     "request": "LR-026",
@@ -514,7 +533,7 @@
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACTIVE_LEAD_IMPLEMENTATION",
       "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
-      "current_evidence": "Steering0eaa actual120skinchecks11.825s exit0,original90retained; original6Cabin23 rerun next; fullbody/closeupmoviepending. Fogabfec native47/composition42 passed; actualMobile119/131 rejected48Buniformallocation/waterraycoverage, source/evidencepreserved. Rootopened6originalfogPNGsscopecoherenceimproved, nofinalacceptance."
+      "current_evidence": "0eaaoldgrip remainsina49; revisedrim92e65 actual120+90pass butoriginal-six SIGKILL/noimages, source preserved. Weather20b actual47+131/34PNG integrated3e4; separatewater810c newclearair/weathercolor candidate runningexact48f verificationjob49616079703. No A35/visual completion claim."
     },
     {
       "id": "LEAD-PERFORMANCE-02",
@@ -651,7 +670,7 @@
       "id": "TERRAIN-04",
       "role": "OROM Terrain",
       "priority": 3,
-      "state": "SOURCE_ONLY_ACTIVATION_GRANTED_AFTER_ACK_SEPARATE_CHECKOUT",
+      "state": "OWNED_SOURCE_PUBLISHED_EXACT_SHARED_SETUP_ADAPTER_AUTHORIZED",
       "objective": "Improve close and distant appearance of existing Tajik orchards/trees/ground vegetation with stable mobile LOD and wind/contact behavior.",
       "allowed_paths": [
         "new game/terrain_quality_vegetation_*",
@@ -661,7 +680,8 @@
         "new tests/test_terrain_quality_vegetation_*",
         "assets/terrain_quality/vegetation/**",
         "docs/TERRAIN_QUALITY_VEGETATION*",
-        "own coordination/status,handoffs,proposals/TERRAIN-04.md"
+        "own coordination/status,handoffs,proposals/TERRAIN-04.md",
+        "game/rural_world.gd: exactly one Vegetation preload and generator setup replacement from b5e0 coordination/proposals/TERRAIN-04.md under LEAD-TERRAIN-017"
       ],
       "dependencies": [
         "Existing orchard footprint/anchors/colliders and budgets remain; no map expansion.",
@@ -676,13 +696,13 @@
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACK_OBSERVED",
       "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
-      "activation": "LEAD-TERRAIN-016; separatecheckout from2653, existing04ownedpaths only, no shared adapters applied;02/03nativefirst."
+      "activation": "LEAD-TERRAIN-017/root full source review; candidate only, shore Nature unchanged, original meshes/instances/colliders/QA retained. Full combined/art/perch/budget verification required."
     },
     {
       "id": "FAUNA-03",
       "role": "OROM Fauna",
       "priority": 1,
-      "state": "MESH02_STATIC_VALIDATED_SOURCE_FROZEN_PRIVATE_IMPORT_PENDING",
+      "state": "ACTUAL_ORIGINAL_IMPORT_SOURCE_CACHE_MATCH_PASSED_POSED_ART_NATIVE_PENDING",
       "objective": "Refine the existing goats' close anatomy, coat, face and hoof silhouettes while retaining verified support gait and identity.",
       "allowed_paths": [
         "tools/build_rural_goat.py",
@@ -788,10 +808,17 @@
   },
   "engine_reservation": {
     "owner": "none",
-    "state": "ALL_ENGINES_HELD_FOR_RESOURCE_RECOVERY",
-    "last_actual_release": "2026-12-15T17:51:28.630696Z",
-    "reason": "Fullscene2340 render and later configured reimport were externallySIGKILLed; kernel cause unconfirmed. No old allocation may auto-start.",
-    "remedies": "Only exact completed Library-verified archive copies may be retired under Resource018/019, preserving raw evidence/source/cache. Phone prepares explicit transient import-only serial settings plus RSS monitoring. /var is tmpfs, not a remedy.",
-    "next_go": "Requires actual remedy/receipts and fresh explicit lead window with full original bounds."
+    "state": "LOCAL_RELEASED_LONG_MOBILE_HELD_REMOTE_VERIFICATION_RUNNING",
+    "last_actual_release": "2026-12-15T18:31:39.006965Z",
+    "reason": "Phone original-six exited SIGKILL before original deadline; no proven kernel cause. Root headless scheduling diagnostic completed: 73 cells+backdrop ready13.213s after observer; no permanent scheduler stall reproduced.",
+    "remote_run": {
+      "id": 49616079703,
+      "commit": "48f06b2a11a33928459d7ab2735b1487aed89d27",
+      "runner": "standard public ubuntu-latest",
+      "state": "failed_setup_before_native",
+      "scope": "water optical/weather/Night verification only",
+      "failure": "Distro Blender glTF importer lacks distro Python numpy; pip in setup-python3.12 is separate. Failed run/artifact preserved; minimal aptdependency+actual Blender import preflight successor authorized for review, no retry yet."
+    },
+    "next_go": "Fresh explicit full-bound local grant only; no automatic retry. Phone prepares separate public standard visual verification."
   }
 }
