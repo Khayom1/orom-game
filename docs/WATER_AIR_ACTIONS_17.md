@@ -103,7 +103,7 @@ not a relabelling of a composed observer's actual count.
 One artifact, `orom-water-air-verification`, preserves the workflow source ID,
 all full/partial logs and JSON receipts, toolchain/package/backend records,
 all declared original PNGs, progress files and before/after input fingerprints.
-It is uploaded on failure as well as success, uncompressed, with7-day retention.
+It is uploaded on failure as well as success, uncompressed, with1-day retention.
 The final summary requires all seven observation stages and their independent
 controller receipts; workflow green alone is insufficient.
 

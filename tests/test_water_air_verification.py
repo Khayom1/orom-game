@@ -54,6 +54,7 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(upload['if'], 'always()')
         self.assertEqual(upload['with']['name'], 'orom-water-air-verification')
         self.assertEqual(upload['with']['compression-level'], 0)
+        self.assertEqual(upload['with']['retention-days'], 1)
 
 
 class SourceAdmissionTests(unittest.TestCase):

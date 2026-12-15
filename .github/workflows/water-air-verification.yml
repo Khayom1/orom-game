@@ -206,4 +206,4 @@ jobs:
             build/night-sky-deband-motion
           if-no-files-found: warn
           compression-level: 0
-          retention-days: 7
+          retention-days: 1
