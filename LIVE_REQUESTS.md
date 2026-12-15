@@ -37,6 +37,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Do not claim visual quality or playability is verified solely because code compiles or automated tests pass. If a visual/runtime check cannot be performed, explicitly disclose it and leave the corresponding verification incomplete.
 - Do not mark LR-002 complete until implementation and actual verification support completion. Preserve the ongoing engineering branch and the separate inbox branch.
 
+### LR-003 — Correct footprint rendering and surface logic
+- Status: NEW
+- Reported: 2026-12-15
+- Owner observation: Footprints are visually incorrect: they appear only at night and resemble light glowing upward from the ground rather than actual footprints.
+- Request: Investigate and fix the root cause of the footprint rendering and spawning behavior. Ensure footprints look natural in daylight and at night, respond correctly to lighting and surface materials, and do not emit unintended light. Spawn footprints at actual foot-ground contact where the terrain logically retains marks (for example mud, snow, or sand where implemented); avoid permanent marks on unsuitable surfaces. Correct orientation, placement, depth or decal appearance, lifetime/fading, and any floating, clipping, or rendering artifacts. Do not merely hide the existing effect at night.
+- Acceptance: Acknowledge LR-003 in the main chat independently of LR-002. Verify actual rendered gameplay in daytime and nighttime and on relevant terrain/weather conditions, including walk/run foot contact and footprint persistence/fading. Add regression coverage where practical and report concrete test evidence and any unverified checks. Integrate this request with the LR-002 gameplay quality audit without abandoning existing tasks. Mark complete only after implementation and verification.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
