@@ -43,3 +43,7 @@ The owner launches two independent GPT-6 Pro chats manually. No Codex/Work is re
 The lead keeps source16 delivery work active. Preserve its exact-source accepted APK/evidence first. Review helper diffs, source/asset provenance and real scoped results independently. Integrate using a new non-skip commit; no direct helper merge or feature push. Resolve shared patches deliberately, run the original combined native/render/Android/soak/signing/ABI/privacy/persistence/LAN gates. Helpers must not alter workflows or lower gates to obtain PASS.
 
 The current workflow has an unfiltered pull_request event. Draft status alone is insufficient to avoid a duplicate full run. Read CI_POLICY.md before opening/synchronizing a helper PR. Helper skips remain pending and cannot count as release approval.
+
+## Rolling continuity — LR-021
+
+[Rolling backlog and transition gate](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/ROLLING_BACKLOG.md) retains one primary task per helper. Next candidates are not active or queued until real near-completion evidence and a safe handoff are examined. Check lead message002 for readiness/evidence requests and specific observed visual findings.

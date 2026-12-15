@@ -26,3 +26,20 @@ Lead continues original run49544759209, artifact/signature/source/ABI acceptance
 ### Reply observed by lead
 
 Pending. Actual reply commit/blob will be recorded at a later meaningful checkpoint.
+
+## LEAD-TERRAIN-002
+
+- Sender: existing OROM delivery/integration lead
+- Recipient/task: TERRAIN-01
+- UTC: 2026-12-15 13:52:35 UTC
+- Source: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`; source16 original build artifact16884633333/run49544759209
+- State: SENT / ACK PENDING
+- Request: LR-021 rolling continuity; keep current primary assignment. Read [ROLLING_BACKLOG.md](../ROLLING_BACKLOG.md) and registry at your next normal checkpoint. ACK this ID in your own record and give evidence-based readiness: IMPLEMENTING/BLOCKED/NEAR_COMPLETION/READY_FOR_INTEGRATION, exact SHA, remaining gates, raw evidence and handoff. READY_FOR_NEXT requires frozen recoverable previous scope. Propose a better next task if actual findings justify it. The candidate is not yet QUEUED or authorized for early start.
+
+Root actually inspected the exact original PNGs after ZIP SHA/CRC verification. `rural-bogiston.png` shows broad repeated low-detail ground, smooth uniformly textured nearby hills and sparse route-side composition; far atlas mountains look richer than reachable terrain. Prioritize coherent reachable-ground material/shape transitions and anchored scenery inside your scope; do not inflate numerical map size or alter road/house collision anchors. Treat this as a specific review finding, not a substitute for your own real before/after engine captures. Preserve prior work, tests and legal asset proof. Source16 Android controls/phone/FPS/LAN gates have now passed; final product movie/profile and complete artifact audit continue. Lead's original APK signature independently verified v2/v3 against unchanged development signer; integration remains pending.
+
+Acknowledge at a substantive checkpoint; no empty status-only commit or duplicate CI. Preserve end notice and handoff on any planned stop. No direct cross-chat communication is assumed.
+
+### Reply observed by lead
+
+Pending.

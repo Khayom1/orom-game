@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_utc": "2026-12-15 13:42:28 UTC",
+  "updated_utc": "2026-12-15 13:52:35 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -37,7 +37,13 @@
       "last_verified_product_result": "No scoped product change or native/render PASS submitted at observed checkpoint; initial environment/ownership claim read directly.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-001"
+      "pending_lead_message": "LEAD-TERRAIN-001",
+      "readiness": "UNKNOWN_FROM_LATEST_CLAIM_ONLY",
+      "last_status_checked_utc": "2026-12-15 13:52:35 UTC",
+      "pending_lead_messages": [
+        "LEAD-TERRAIN-001",
+        "LEAD-TERRAIN-002"
+      ]
     },
     {
       "id": "FAUNA-01",
@@ -63,11 +69,84 @@
       "last_verified_product_result": "No scoped product change or native/render PASS submitted at observed checkpoint; initial environment/ownership claim read directly.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-001"
+      "pending_lead_message": "LEAD-FAUNA-001",
+      "readiness": "UNKNOWN_FROM_LATEST_CLAIM_ONLY",
+      "last_status_checked_utc": "2026-12-15 13:52:35 UTC",
+      "pending_lead_messages": [
+        "LEAD-FAUNA-001",
+        "LEAD-FAUNA-002"
+      ]
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
   "ci_policy": "Helper-only meaningful commits carry[skip ci] before opening/synchronizing draft PR. Full combined source acceptance stays pending. No workflow edits; integration lead creates unskipped integration commit and runs all original gates.",
   "handoff_review": "Separate draft PRs target feature/orom-sarband after actual scoped validation; never merge or push shared branches.",
-  "communication_protocol": "coordination/COMMUNICATION.md"
+  "communication_protocol": "coordination/COMMUNICATION.md",
+  "rolling_backlog": "coordination/ROLLING_BACKLOG.md",
+  "lead_product_candidates": [
+    {
+      "id": "LEAD-HAND-01",
+      "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "paths": [
+        "game/character_visual.gd",
+        "qa/hand_quality_*",
+        "tools/hand_quality_*",
+        "tests/test_hand_quality_*",
+        "docs/HAND_QUALITY_*"
+      ],
+      "reason": "Root inspected exactsource16 close handset captures: thenar folding/palm silhouette needs refinement. Separate worktree; static skin analysis in progress; no final native/render acceptance."
+    },
+    {
+      "id": "LEAD-NIGHT-01",
+      "source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "state": "LOCAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "paths": [
+        "shaders/lake_sky.gdshaderinc",
+        "qa/night_sky_quality_*",
+        "tools/night_sky_quality_*",
+        "tests/test_night_sky_quality_*",
+        "docs/NIGHT_SKY_QUALITY_*"
+      ],
+      "reason": "Root inspected source16nightcapture: large dense stars resemble snow. Separate worktree; preserve day/reflection/derivative safety; realrender still required."
+    }
+  ],
+  "queued_assignments": [],
+  "next_candidates": [
+    {
+      "id": "TERRAIN-02",
+      "role": "OROM Terrain",
+      "state": "CANDIDATE_NOT_ASSIGNED",
+      "objective": "Natural road verges, erosion/drainage transitions and close-detail distribution along real inter-village journeys, with bounded streamed rendering cost.",
+      "activation": "Only after actual TERRAIN-01 near-completion evidence, frozen implementation/scoped verification/handoff, and explicit lead message.",
+      "proposed_paths": [
+        "game/world_stream.gd",
+        "shaders/rural_terrain.gdshader",
+        "game/terrain_quality_*",
+        "shaders/terrain_quality_*",
+        "tools/terrain_quality_*",
+        "qa/terrain_quality_*",
+        "tests/test_terrain_quality_*",
+        "assets/terrain_quality/**",
+        "docs/TERRAIN_QUALITY_*"
+      ],
+      "conflicts_reviewed": "No Fauna, hand or night shader edits. Same Terrain-owned paths are sequential only, after primary candidate freeze."
+    },
+    {
+      "id": "FAUNA-02",
+      "role": "OROM Fauna",
+      "state": "CANDIDATE_NOT_ASSIGNED",
+      "objective": "A small functional poultry-coop/feed/water life cycle with regionally appropriate hens, original legal art and bounded audio/AI cost, after goats are actually accepted within scope.",
+      "activation": "Only after actual FAUNA-01 near-completion evidence, frozen scoped verification/handoff and an explicit path-specific grant. New save/LAN integration contract requires lead review first.",
+      "proposed_new_paths": [
+        "game/farm_hens_*",
+        "tools/farm_hens_*",
+        "qa/farm_hens_*",
+        "tests/test_farm_hens_*",
+        "assets/farm_hens/**",
+        "docs/FARM_HENS_*"
+      ],
+      "conflicts_reviewed": "New prefixes not reserved to another task; existing rural_fauna/save/LAN/world edits are not granted. Shared integration remains a proposal."
+    }
+  ]
 }
