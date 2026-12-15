@@ -43,3 +43,10 @@ This remains an isolated candidate, not an accepted APK or lead integration. Rev
 At this candidate's inherited source, `bird._choose_next()` obtains perches only from `living_world.bird_perch_point(index)`. That function uses `lodges.marker_perches`, or a shore ground fallback. Lodges creates those markers on its porch rails alongside actual rail colliders; no code reads rural_world._tree_lods, generated branch geometry or orchard anchors. The approved adapter changes none of those provider/marker/collider paths. This is a source dependency finding, not a new physical contact pass. FAUNA04's current revised bird helper must still confirm the same provider semantics through root and run its actual support/landing fixtures with the combined candidate.
 
 Inspected unchanged SHA256: bird8bd79d38f767e0760357de83ba9f15a76fc0e424014027e89dd15e828bd4e88b; living_worldb87034384ffcc3ee8047a8a82bd87cbbdf52fcc32e27c62367ba772ccdeeb89b; lodgesfe6faa0695bb13b6049da37cf3fad2297b6138eeead3feaa30f1e8230fbe4e0e; settlementdbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d. No bird or perch implementation is edited.
+
+
+### Source dependency confirmation and remaining resource preparation
+
+FAUNA-LEAD-047/comment7745813417 independently confirms current birds still use the Lodge-rail/shore-ground providers above, not generated rural crowns. No bird adapter is required for this source change. This is not an actual combined landing/toe-contact pass.
+
+LEAD-TERRAIN-019 authorizes additive meaningful observation preparation while c0 product and017 adapter stay intact. The new owned fixtures/controller are described in docs/TERRAIN_QUALITY_VEGETATION.md. The04 checkout still lacks assets/imports. A future exact-source private-copy approval can use the identical assets Git tree0b16674d02a01348c50674db7c2f2af5ddd51376 and verified02 original raw/cache bytes, with independent inodes, no hardlinks/symlinks, no editor/shader cache, full byte hashes and no engine. No copy is performed by this proposal. All execution requires a separate fresh named GO after actual previous release; exact full plans follow publication of this additive checkpoint.
