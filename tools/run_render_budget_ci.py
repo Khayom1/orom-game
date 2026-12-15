@@ -30,10 +30,11 @@ PINS = {
     "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
     "game/render_budget.gd": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f",
     "qa/render_budget_capture.gd": "703fe600e605fe0f61f0e813bfcdbf068f6a5d6aaf10650ac5c47a7499ddd9d7",
-    "tools/render_budget_probe.py": "2694f030dcaa78c0c0d0170c5959b84b219d00c776e93370bb36d26d399c0025",
+    "tools/render_budget_probe.py": "2dd4185d217efbde1841c4c2f3bb7d98e9888ba34efe8de2e5472609e3ed41f1",
     "tools/host_focus_inputs.py": "afc0c397b942f36cf6c4e0b2d57ee48be9eec9bb762fc76ad8d8f8611cd48968",
 }
 SUPPORT = {
+    "tools/render_budget_probe.py",
     "assets/rural/manifest.json",
     ".github/workflows/render-budget-verification.yml",
     "tools/run_render_budget_ci.py", "tools/host_focus_inputs.py",
@@ -233,7 +234,9 @@ def run(args):
                              "capture_sha256": PINS[probe.QA], "declared_source_hashes": source_hashes,
                              "xorg_config_sha256": probe.digest(probe.XORG_CONFIG.encode()),
                              "output_size": list(probe.SIZE), "readiness_deadline_seconds": 90,
-                             "unchanged_original_controller": PINS["tools/render_budget_probe.py"]}
+                             "controller_sha256": PINS["tools/render_budget_probe.py"],
+                             "previous_controller_sha256": "2694f030dcaa78c0c0d0170c5959b84b219d00c776e93370bb36d26d399c0025",
+                             "controller_change_scope": "Authenticated display startup only, within the same15s deadline"}
             if args.stage == "run":
                 proof.update(launch_requested=True, phase="native_running", cleanup_pending=True)
                 phase_receipt(receipt, proof)

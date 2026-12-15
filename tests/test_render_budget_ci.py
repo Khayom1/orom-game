@@ -383,4 +383,117 @@ class InterruptionAndDeadlineTests(unittest.TestCase):
         self.signal_fixture('native', signal.SIGTERM)
 
 
+class DisplayReadinessTests(unittest.TestCase):
+    def display_case(self, run, start=0.0, server=None, connect=None):
+        temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
+        output = Path(temporary.name)
+        clock = {'now': start}
+        server = server or mock.Mock()
+        server.poll.return_value = None
+        def sleep(seconds): clock['now'] += seconds
+        calls = []
+        def invoke(command, **kwargs):
+            calls.append(kwargs['timeout'])
+            return run(command, kwargs, clock, server)
+        error = None
+        with mock.patch.object(ci.probe.time, 'monotonic', side_effect=lambda: clock['now']), \
+             mock.patch.object(ci.probe.time, 'sleep', side_effect=sleep), \
+             mock.patch.object(ci.probe.socket, 'create_connection', side_effect=connect, return_value=mock.MagicMock()), \
+             mock.patch.object(ci.probe.subprocess, 'run', side_effect=invoke):
+            try: ci.probe.wait_owned_display(server, 1474, {'DISPLAY': '127.0.0.1:1474'}, output, 15.0)
+            except ValueError as caught: error = caught
+        return output, json.loads((output/'display-readiness.json').read_text()), error, calls
+
+    def test_tcp_listener_alone_does_not_accept_pending_x11_startup(self):
+        def probe(command, options, clock, _server):
+            clock['now'] += options['timeout']
+            if clock['now'] < 2.5:
+                raise subprocess.TimeoutExpired(command, options['timeout'], output=b'partial X11 response')
+            return subprocess.CompletedProcess(command, 0, b'dimensions: 2340x1080 pixels', b'')
+        output, receipt, error, calls = self.display_case(probe)
+        self.assertIsNone(error); self.assertTrue(receipt['ready'])
+        self.assertEqual(receipt['deadline_monotonic'], 15.0)
+        self.assertEqual(calls, [1.0, 1.0, 1.0])
+        self.assertEqual([row['timed_out'] for row in receipt['attempts']], [True, True, False])
+        self.assertEqual((output/receipt['attempts'][0]['log']).read_bytes(), b'partial X11 response')
+        self.assertIn(b'2340x1080', (output/'display-info.log').read_bytes())
+
+    def test_final_probe_is_clamped_to_remaining_original_deadline(self):
+        def probe(command, options, clock, _server):
+            clock['now'] += options['timeout']
+            raise subprocess.TimeoutExpired(command, options['timeout'], stderr=b'not ready')
+        output, receipt, error, calls = self.display_case(probe, start=14.75)
+        self.assertIn('readiness timeout', str(error)); self.assertFalse(receipt['ready'])
+        self.assertEqual(calls, [.25]); self.assertEqual(receipt['finished_monotonic'], 15.0)
+        self.assertEqual(receipt['deadline_monotonic'], 15.0)
+        self.assertEqual((output/receipt['attempts'][0]['log']).read_bytes(), b'not ready')
+        self.assertFalse((output/'display-info.log').exists())
+
+    def test_expired_startup_deadline_launches_no_protocol_probe(self):
+        output, receipt, error, calls = self.display_case(lambda *_: self.fail('Probe after deadline'), start=15.0)
+        self.assertIn('readiness timeout', str(error)); self.assertFalse(receipt['ready'])
+        self.assertEqual(calls, []); self.assertEqual(receipt['attempts'], [])
+
+    def test_dead_owned_server_cannot_pass_after_valid_probe_output(self):
+        def probe(command, _options, clock, server):
+            clock['now'] += .1; server.poll.return_value = 9
+            return subprocess.CompletedProcess(command, 0, b'dimensions: 2340x1080 pixels', b'')
+        output, receipt, error, calls = self.display_case(probe)
+        self.assertIn('Owned Xorg exited', str(error)); self.assertFalse(receipt['ready'])
+        self.assertEqual(len(calls), 1); self.assertFalse((output/'display-info.log').exists())
+        self.assertEqual(receipt['attempts'][0]['returncode'], 0)
+
+    def test_wrong_actual_resolution_is_rejected_without_retry(self):
+        def probe(command, _options, clock, _server):
+            clock['now'] += .1
+            return subprocess.CompletedProcess(command, 0, b'dimensions: 1280x720 pixels', b'')
+        output, receipt, error, calls = self.display_case(probe)
+        self.assertIn('not2340x1080', str(error)); self.assertFalse(receipt['ready'])
+        self.assertEqual(len(calls), 1); self.assertIn(b'1280x720', (output/'display-info.log').read_bytes())
+
+    def test_authentication_failures_remain_failures_until_absolute_deadline(self):
+        def probe(command, options, clock, _server):
+            clock['now'] += options['timeout']
+            return subprocess.CompletedProcess(command, 1, b'', b'Authorization required')
+        output, receipt, error, calls = self.display_case(probe)
+        self.assertIn('readiness timeout', str(error)); self.assertFalse(receipt['ready'])
+        self.assertLessEqual(receipt['finished_monotonic'], 15.0)
+        self.assertTrue(all(row['returncode'] == 1 for row in receipt['attempts']))
+        self.assertTrue(all((output/row['log']).read_bytes() == b'Authorization required' for row in receipt['attempts']))
+        self.assertFalse((output/'display-info.log').exists())
+
+    def test_display_admission_failure_reaps_real_python_fixture_and_removes_auth(self):
+        # The only executed child here is Python, not Xorg or Godot. It tests
+        # actual ownership cleanup after the real run_native startup boundary.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); project = root/'project'; project.mkdir(); (project/'build').mkdir()
+            output = root/'output'; output.mkdir()
+            args = types.SimpleNamespace(project=project, godot=Path(sys.executable), icd=root/'fixture-icd.json')
+            backend = {'library': {'path': sys.executable}}
+            children = []; original_popen = subprocess.Popen
+            def child(_command, **options):
+                process = original_popen([sys.executable, '-c', 'import time; time.sleep(30)'], **options)
+                children.append(process); return process
+            try:
+                with mock.patch.object(ci.probe.shutil, 'which', return_value=sys.executable), \
+                     mock.patch.object(ci.probe, 'free_display', return_value=1474), \
+                     mock.patch.object(ci.probe.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0)), \
+                     mock.patch.object(ci.probe.subprocess, 'Popen', side_effect=child), \
+                     mock.patch.object(ci.probe, 'wait_owned_display', side_effect=ValueError('genuine fixture admission failure')):
+                    with self.assertRaisesRegex(ValueError, 'genuine fixture admission failure'):
+                        ci.probe.run_native(args, output, backend, ci.probe.time.monotonic()+660)
+                self.assertEqual(len(children), 1)
+                self.assertIsNotNone(children[0].poll())
+                with self.assertRaises(ProcessLookupError): os.killpg(children[0].pid, 0)
+                launch = json.loads((output/'launch.json').read_text())
+                self.assertFalse(launch['native_started'])
+                self.assertTrue(launch['display_cleanup']['reaped'])
+                self.assertTrue(launch['authority_removed'])
+                self.assertFalse((output/'authority').exists())
+            finally:
+                for process in children:
+                    if process.poll() is None:
+                        os.killpg(process.pid, signal.SIGKILL); process.wait(timeout=2)
+
+
 if __name__ == '__main__': unittest.main()

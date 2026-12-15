@@ -305,3 +305,57 @@ or deadline changes are part of this amendment.
 The unchanged original 130 tests plus the two focused admission regressions
 passed: 132/132 in 5.304 s. The original 20-file rural provenance check passed.
 These are source/observer checks; this amendment launched no local native test.
+
+## Hosted attempt 3: authenticated display startup remains a real gate
+
+[Run 49634283225](https://github.com/Khayom1/orom-game/actions/runs/49634283225),
+attempt 1, job `152863542082`, tested exact source
+`99d6fe8ce1f810ac197a745611410b9c339e11ea` and failed at
+2026-12-15 20:03:07 UTC. All 132 Python checks passed in 2.929 s.
+Provenance, fresh import/reimport, the 48-mesh settlement bake and 217 imported
+texture-header checks passed, followed by all 70 original native output-policy
+checks. The 679 source files and 1,316 prepared files (418,114,333 bytes) stayed
+unchanged, as did the actual hosted backend.
+
+Full-main rendering never started. The original controller observed an open
+owned TCP listener, then its single authenticated `xdpyinfo` request timed out
+after five seconds. The original Xorg log records GLX initialization at
+monotonic 262.061 and initialized swrast at 267.004 (4.943 s), followed by input
+setup through 267.303. The evidence therefore supports an X11 startup race:
+the TCP listener was available before the authenticated protocol was ready.
+The remaining Xorg input/keymap warnings have no separately established cause.
+The owned Xorg process was reaped with exit 0 and its authorization file was
+removed. There are zero full-main checks, images and timing intervals from this
+attempt; no rendering, scene-quality or physical-device acceptance is inferred.
+
+The original 39-member artifact `16925315806` is 634,629 bytes with SHA-256
+`0ed74c1016130259175eff6087b72573f5ebc590218fa2c6568ed5f04eea4258`.
+The full decoded job log is 212,306 bytes with SHA-256
+`c694b54473c905672f479abcab037f8adc2f837c86e64fafdec688af95341518`.
+The independently reviewed evidence bundle SHA-256 is
+`d2711dc2ae850dc81bd5b88b2a56ba342755f4a2ad999e96eea04f276db5fd1b`.
+It preserves the original ZIP/log, metadata and all nine proof-output hashes.
+
+### Proposed startup correction, preserving native and render requirements
+
+Only the display-admission portion of `tools/render_budget_probe.py` changes.
+A single absolute 15-second startup deadline now covers both TCP availability
+and a successful authenticated `xdpyinfo` response from the surviving owned
+server. Queries have at most one second and are clamped to the remaining
+deadline; it is never reset or extended. Failed/timed-out probes retain their
+output and receipts. A dead server, expired deadline, unsuccessful authentication
+or wrong actual 2340x1080 dimensions cannot admit the native child.
+
+The same MIT-MAGIC-COOKIE-1 authentication, Xorg configuration, backend, 600-second
+native budget, 660-second outer budget with five-second kill grace, 90-second
+scene readiness, original capture/ABBA assertions, eight images and 480 intervals
+remain. The adapter records the new exact controller hash and previous hash
+`2694f030dcaa78c0c0d0170c5959b84b219d00c776e93370bb36d26d399c0025`,
+and permits this controller path only together with its exact SHA-256 pin.
+
+Seven focused tests cover pending protocol readiness after TCP bind, final
+probe deadline clamping, expired admission, owned-server death, wrong dimensions,
+authentication failure and actual owned Python-child/auth-file cleanup. All
+previous 132 tests remain, and all 139 passed in 4.882 s. Only a Python child
+ran in the new cleanup fixture; this source proposal ran no Xorg, Godot or
+Blender process and launched no hosted replay.

@@ -668,6 +668,57 @@ def release_owned(child, server, authority):
     return result
 
 
+def wait_owned_display(server, number, env, output, deadline):
+    """One absolute startup deadline covers TCP and authenticated X11 readiness."""
+    started = time.monotonic()
+    receipt = {"ready": False, "started_monotonic": started,
+               "deadline_monotonic": deadline, "attempts": []}
+    try:
+        while True:
+            require(server.poll() is None, "Owned Xorg exited before readiness")
+            remaining = deadline - time.monotonic()
+            require(remaining > 0, "Owned authenticated display readiness timeout")
+            try:
+                with socket.create_connection(("127.0.0.1", 6000 + number), min(.2, remaining)):
+                    pass
+            except OSError as error:
+                receipt["attempts"].append({"phase": "tcp", "error": str(error)})
+                time.sleep(min(.05, max(0.0, deadline - time.monotonic())))
+                continue
+            remaining = deadline - time.monotonic()
+            require(remaining > 0, "Owned authenticated display readiness timeout")
+            limit = min(1.0, remaining)
+            attempt = {"phase": "authenticated_x11", "timeout_seconds": limit,
+                       "started_monotonic": time.monotonic()}
+            try:
+                info = subprocess.run(["xdpyinfo"], env=env, capture_output=True, timeout=limit)
+                raw = info.stdout + info.stderr
+                attempt.update(returncode=info.returncode, timed_out=False)
+            except subprocess.TimeoutExpired as error:
+                raw = (error.stdout or b"") + (error.stderr or b"")
+                attempt.update(returncode=None, timed_out=True)
+            attempt["finished_monotonic"] = time.monotonic()
+            name = "display-probe-%03d.log" % (len(receipt["attempts"]) + 1)
+            (output / name).write_bytes(raw)
+            attempt.update(log=name, **record(raw))
+            receipt["attempts"].append(attempt)
+            require(server.poll() is None, "Owned Xorg exited before readiness")
+            require(time.monotonic() < deadline, "Owned authenticated display readiness timeout")
+            if not attempt["timed_out"] and attempt["returncode"] == 0:
+                (output / "display-info.log").write_bytes(raw)
+                require(re.search(rb"dimensions:\s+2340x1080\s+pixels", info.stdout), "Actual owned display is not2340x1080")
+                receipt["ready"] = True
+                return
+            time.sleep(min(.05, max(0.0, deadline - time.monotonic())))
+    except BaseException as error:
+        receipt["failure"] = type(error).__name__ + ": " + str(error)
+        raise
+    finally:
+        receipt["finished_monotonic"] = time.monotonic()
+        receipt["elapsed_seconds"] = time.monotonic() - started
+        write(output / "display-readiness.json", receipt)
+
+
 def run_native(args, output, backend, deadline):
     binaries = {}
     for binary in ("Xorg", "xauth", "xdpyinfo"):
@@ -704,17 +755,7 @@ def run_native(args, output, backend, deadline):
                                        "-listen", "tcp", "-auth", str(authority), "-config", str(config), "-logfile", str(output / "xorg.log")],
                                       stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         ready = time.monotonic() + 15
-        while True:
-            require(server.poll() is None, "Owned Xorg exited before readiness")
-            try:
-                with socket.create_connection(("127.0.0.1", 6000 + number), .2):
-                    break
-            except OSError:
-                require(time.monotonic() < ready, "Owned display readiness timeout")
-                time.sleep(.05)
-        info = subprocess.run(["xdpyinfo"], env=env, capture_output=True, timeout=5)
-        (output / "display-info.log").write_bytes(info.stdout + info.stderr)
-        require(info.returncode == 0 and re.search(rb"dimensions:\s+2340x1080\s+pixels", info.stdout), "Actual owned display is not2340x1080")
+        wait_owned_display(server, number, env, output, ready)
         require(deadline - time.monotonic() >= NATIVE_SECONDS + 5, "Insufficient outer budget before native launch")
         start = time.monotonic(); proof["started_utc"] = datetime.now(timezone.utc).isoformat()
         with (output / "engine.log").open("wb") as log:
