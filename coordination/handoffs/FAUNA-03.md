@@ -21,6 +21,22 @@ neither shader writes ALPHA or enables transparency.
 
 ## Evidence prepared and remaining
 
+The source checkpoint now includes the strict decoded-GLB checker and its17
+focused mutation/reordering tests, the bounded Blender generation controller,
+and the independent posed pair observer/runner. Generation is limited to180s
+plus30s cleanup; pairs use180s native,210s wrapper and215s remaining slot.
+Both controllers require a fresh explicitly assigned window and committed,
+unchanged source. Preparation does not execute a version/import/native process.
+Only the owned process group is cleaned up, with unconfirmed release reported
+as such. Neither controller grants resource permission.
+
+The art observer produces20 same-camera pairs/40 PNGs using both exact GLB and
+shader triples through the same runtime import path. Its optional static
+bearing bake maps actual registered Skin binds and records availability
+separately from art capture success. It does not claim collision, gait,
+rendered-shadow or physical-device acceptance. Native parse/import/framing and
+all new images are still pending.
+
 Source parses and the mesh author's pure-coordinate topology checks are
 preliminary. A decoded exported-GLB contract will verify exact named hierarchy,
 rest/inverse binds, actual indexed weights/geometry/sole points and the original

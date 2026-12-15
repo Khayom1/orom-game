@@ -1,7 +1,7 @@
 # FAUNA-03 — OROM Fauna
 
 - State: **SOURCE_IMPLEMENTING / ASSET_BUILD_AND_NATIVE_PENDING**.
-- Observation: 2026-12-15 16:44:49 UTC.
+- Observation: 2026-12-15 17:01:06 UTC.
 - Branch: `parallel/orom-fauna-quality`; Draft PR4.
 - Starting source: `864454ff9fdeb652a171fb6d2cff1732c4e6705e`, tree `8f967fcabdfdb2b2a420ec365c0fde13ce7d14f5`.
 - Frozen preceding runtime/assets: `94b5f9798a7fe426354247a9efb699dcb2ca08f1`; tested QA: `9128dede07eb8beb06a2b84cb4275b5b8950de0b`.
@@ -63,6 +63,31 @@ comprehensive refresh; this status does not treat those old rows as current
 product acceptance. Exact01 evidence is available in its completed handoff.
 
 ## Next concrete gate
+
+Source checkpoint01 is published at
+`b88a49b56d51cb29417f335ff6a02b8cb344a539`, tree
+`2ffcf4c3ebbdf13b77780c4043f24e4c41d1978b`; PR2 comment7742602804 and PR4
+comment7742603339 record the exact source-only boundary. Local634f is retained
+as an equivalent checkpoint. Fourteen original launcher tests passed; original
+capture scenario/contact/finish functions match9128 byte-for-byte.
+
+The new decoded-GLB validator and17 mutation/reordering tests are ready. All17
+passed in8.120seconds, and the unchanged reference passed at9640triangles and
+395492bytes. No FAUNA03 asset is built yet. The turn observer now adds an
+unknown-asset digest refusal; its original motion/contact gates are intact.
+The exact bounded generation and posed-pair controllers are now implemented.
+Generation has180s child plus30s cleanup; pairs have180s native,210s wrapper and
+215s required slot remainder. Actual launch requires a committed clean tracked
+tree and explicit current allocation; no automatic wait/retry. Before/after
+model copies, logs and failed outputs are preserved. Unconfirmed child/group
+release remains a failure, not a fabricated end time.
+
+The pair runner's actual preparation returned0 without starting any native
+process or creating its output directory; it correctly disclosed its then-new
+untracked files. Native syntax, runtime import, registered skin,40 PNGs and
+original gameplay remain pending. The decoded old-reference calibration receipt
+is SHA9381ed331982ada4726df95903ab88a4299edcbcad57f7f3d21e22323dcf054e;
+it does not accept the unbuilt03 asset.
 
 Freeze and publish the source checkpoint with [skip ci], request a bounded
 Blender generation slot, decode and verify the actual export, then freeze that

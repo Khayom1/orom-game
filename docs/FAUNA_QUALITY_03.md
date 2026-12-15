@@ -40,6 +40,30 @@ in place, with the new decoded-GLB checker enforcing the stricter package cap.
 
 ## Verification boundary
 
+The additive `tools/fauna_quality_mesh_contract.py` now decodes the GLB's
+actual dense indexed attributes and composes the exported node hierarchy. Its
+immutable reference is read directly from Git9128 and checked against the
+known asset SHA. Named local/global transforms and inverse binds compare
+exactly, independently of node/joint ordering. The64 unique bottom points
+must be actually indexed, each rigidly weighted to its retained lower bone.
+Both material routes stay OPAQUE, including the author alpha tags.
+
+Seventeen focused in-memory checks passed in8.120seconds, including deliberate
+changes to geometry, weights, binds, hierarchy, opacity, indices, unsupported
+data and budgets. The unchanged reference also passed the CLI at9640triangles,
+395492bytes and16points per foot. This is validation of the checker against
+the frozen input, not acceptance of the unbuilt new asset. The old export's
+RGB values above1.0 are reported openly; no silent clamp or general Khronos
+conformance claim is made. Its nearest rest-skinned coat point is6.636mm from
+the muzzle marker; the candidate distance will be reported without introducing
+an arbitrary new pass threshold.
+
+The native turn observer also refuses an unknown model digest before using
+its authored ring recipe. A new digest may be admitted only after the exported
+geometry/rig comparison passes. Its original64-frame motion observations,
+contact bounds, callbacks and checks remain unchanged; this is an additive
+asset-binding guard.
+
 Pure source and coordinate checks cannot prove successful remeshing, all
 attachment ray hits, shading, face character, skin contact or animation.
 The next sequence is bounded authorized Blender generation, strict export and
@@ -59,6 +83,30 @@ Primary API references: [GLTFDocument4.6](https://docs.godotengine.org/en/4.6/cl
 [MeshInstance3D4.6](https://docs.godotengine.org/en/4.6/classes/class_meshinstance3d.html),
 [Skin4.6](https://docs.godotengine.org/en/4.6/classes/class_skin.html),
 [glTF2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html).
+
+## Prepared commands and bounds
+
+`tools/fauna_quality_generate.py` pins the Blender file hash and exact Git HEAD,
+preserves the three asset files before and after the run, and launches the
+generator with factory startup, two threads and an explicit Python exception
+exit code. Its180s child and30s cleanup budgets must fit the assigned UTC
+window. No version/import/native command executes during `--prepare-only`.
+Generation success remains `generated_unvalidated`; root runs original and
+additive asset checks after actual engine release and publishes the real asset.
+
+`tools/fauna_quality_surface_render.py` then snapshots the exact old/new model
+and shader triples into a fresh external evidence directory. Its180s native,
+210s wrapper and215s slot requirement preserve a bounded cleanup margin. It
+rejects uncommitted/changed required source and incomplete/mismatched evidence,
+and checks original PNG identities and40 unique expected files. Backend,
+adapter, import settings, lights, camera, palette, rest pose and optional bake
+limits are recorded. Only direct original image review can judge anatomy.
+
+Both controllers require caller-supplied coordination references, but those
+strings are not permission. The operator must first read explicit lead GO and
+actual preceding release. An elapsed clock or prepared command never starts
+work automatically. No complete source/cache clone or shipping branch changes
+are needed for these tools.
 
 ## Continuity and integration
 

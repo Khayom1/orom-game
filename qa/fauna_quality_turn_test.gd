@@ -1,5 +1,5 @@
 extends SceneTree
-## Actual imported goat03, ordinary capsule motion and native animation at15fps.
+## Actual imported goat, ordinary capsule motion and native animation at15fps.
 ## Disclosed plane/observer/goals reproduce the opposing initial heading and
 ## later steering change seen in candidate02 refuge frames265–288. No direct
 ## animate/contact call; callbacks are compared with the evaluated sole after
@@ -7,6 +7,7 @@ extends SceneTree
 const Goat=preload("res://game/rural_goat.gd")
 const Fauna=preload("res://game/rural_fauna.gd")
 const Layout=preload("res://game/rural_layout.gd")
+const BEARING_ASSET_SHA256S:=["eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"]
 const KEYS=["front_L","rear_L","front_R","rear_R"]
 const SOLES=[Vector3(-.185,.003,-.413),Vector3(-.185,.003,.407),Vector3(.185,.003,-.413),Vector3(.185,.003,.407)]
 const TEST_INDEX:=2
@@ -151,6 +152,12 @@ func measure(label:String,count:int)->void:
 
 func _run()->void:
 	Engine.max_fps=0
+	# A changed export must first pass the decoded geometry/rig contract. Keep
+	# the original contour and all original motion/contact thresholds intact.
+	var asset_sha:=FileAccess.get_sha256("res://assets/rural_fauna/goat.glb")
+	if not BEARING_ASSET_SHA256S.has(asset_sha):
+		push_error("Turn bearing recipe has no reviewed exported-mesh contract for "+asset_sha);quit(2);return
+	check("authored bearing contour belongs to the reviewed exported mesh",true,{"asset_sha256":asset_sha,"contract_checker":"tools/fauna_quality_mesh_contract.py","scope":"Exported geometry/rig binding; motion and support still require the original native observations below."})
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--fauna-quality-run="):run_tag=argument.get_slice("=",1)
 	for i in run_tag.length():
