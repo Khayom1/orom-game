@@ -59,6 +59,7 @@ var _memory_open: Array[int] = []
 var _memory_found: Array[int] = []
 var _memory_turns := 0
 var _memory_generation := 0
+var _memory_timer: Timer
 var _memory_label: Label
 var _breath_label: Label
 var _breath_orb: Control
@@ -710,6 +711,7 @@ func _memory_reset() -> void:
 	# An older mismatch timer owns only its original round. Restarting must
 	# invalidate it before a new pair can be selected on the rebuilt screen.
 	_memory_generation+=1
+	_memory_cancel_timer()
 	_memory_deck.clear();_memory_found.clear();_memory_open.clear();_memory_turns=0
 	open_app("memory")
 
@@ -728,12 +730,34 @@ func _memory_flip(index: int) -> void:
 	_memory_generation+=1
 	var generation:=_memory_generation
 	var pending:Array[int]=_memory_open.duplicate()
-	await get_tree().create_timer(0.85).timeout
+	# A child owns the delay so destroying this UI also destroys its callback.
+	# Keep the original0.85s idle delay and always-processing policy.
+	var timer:=Timer.new()
+	timer.one_shot=true
+	timer.process_mode=Node.PROCESS_MODE_ALWAYS
+	timer.process_callback=Timer.TIMER_PROCESS_IDLE
+	add_child(timer);_memory_timer=timer
+	timer.timeout.connect(_memory_finish_mismatch.bind(timer,generation,pending),CONNECT_ONE_SHOT)
+	timer.start(0.85)
+
+func _memory_finish_mismatch(timer: Timer, generation: int, pending: Array[int]) -> void:
+	if _memory_timer==timer:_memory_timer=null
+	timer.queue_free()
 	if generation!=_memory_generation or _memory_open!=pending:return
 	if current_app=="memory":
 		for id in pending:
 			if id<_memory_cards.size() and is_instance_valid(_memory_cards[id]):_memory_cards[id].text="?"
 	_memory_open.clear()
+
+func _memory_cancel_timer() -> void:
+	if is_instance_valid(_memory_timer):
+		_memory_timer.stop()
+		_memory_timer.queue_free()
+	_memory_timer=null
+
+func _exit_tree() -> void:
+	_memory_generation+=1
+	_memory_cancel_timer()
 
 func _breathing_app() -> void:
 	_breath_orb=_panel(content,Rect2(114,238,252,252),Color("b3dfd2"),126)

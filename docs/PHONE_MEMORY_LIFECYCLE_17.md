@@ -8,7 +8,9 @@
 барномаи ихтиёрии **Ҷуфтҳо**. Телефон, Camera, Gallery, Maps, зангҳо, LAN,
 нигоҳдории файл, физика, renderer ва аниматсияи даст дигар намешаванд.
 
-**Санҷиши рафтории native ҳоло ҳам тасдиқ нашудааст.** Аввалин invocation-и
+**Successor-и нави ownership ҳанӯз native қабул нашудааст.** Таърихи
+санҷишҳои воқеии қаблӣ ва ташхиси timer дар поён нигоҳ дошта шудааст.
+Аввалин invocation-и
 BEFORE дар2026-12-15 соати19:23:20UTC аз baseline3e4 ва fixture-и нашршудаи
 cf11 оғоз шуд. Godot онро пеш аз иҷро дар сатри159 рад кард: `weakref(ui)`
 бо `:=` ҳамчун Variant бароварда мешуд ва warning ҳамчун error ҳисоб мешавад.
@@ -18,12 +20,12 @@ cf11 оғоз шуд. Godot онро пеш аз иҷро дар сатри159 �
 ва source/cache-и бетағйири пешу пас ҳифз шудаанд. Ин baseline-и рафтории
 ноком нест ва аз он натиҷаи маҳсулот бароварда намешавад.
 
-Successor танҳо навъи возеҳи `WeakRef`-ро ба ҳамон як сатри QA илова мекунад.
-Runtime-и phone UI ҳамоно SHA256
+Дар successor-и1d1 танҳо навъи возеҳи `WeakRef` ба ҳамон як сатри QA илова шуд.
+Runtime-и phone UI дар ҳамон commit SHA256
 `cded2b8707abe7677cf85e2f73b621171fe1020705a156cd81372e32feb7a8d5`
-аст. Ҳеҷ assertion, callback, timer, каданс ё timeout тағйир намеёбад. Ду
-view-и нав бояд ҳамин fixture-и ислоҳшударо истифода баранд; output-и кӯҳна
-иваз карда намешавад. Pair-и нав то иҷозати навбат **UNRUN** мемонад.
+буд. Ҳеҷ assertion, callback, timer, каданс ё timeout дар он иваз нашуд. Ду
+view ҳамон fixture-и ислоҳшударо истифода мебурданд; output-и кӯҳна
+иваз нашуд. Натиҷаи воқеии навбат дар QA050 сабт шудааст.
 Source review ё санҷиши Python далели иҷрои fixture дар Godot нест.
 
 ## Натиҷаи аслии QA050 ва teardown-и санҷиш
@@ -49,7 +51,67 @@ Timer-и таҳти root табдил дода, ҳамон муҳлати15s в�
 пеш аз quit барои анҷоми callback ва deletion дода мешаванд. Ҳама33 assertion,
 интизориҳои0.95s, истеҳсолии0.85s, runtime ва leak gate бетағйиранд. Ин ислоҳи
 ownership-и fixture аст; ҳал шудани leak танҳо баъди native-и нави пок
-тасдиқ мешавад. Pair-и нав ҳоло **UNRUN** аст.
+тасдиқ мешуд. Натиҷаи воқеии ҳамин successor дар QA053 дар поён сабт аст.
+
+## QA053 ва QA058: соҳиби дақиқи timer муайян шуд
+
+QA053 baseline3e4-ро бо fixture-иc6d иҷро кард: боз27 аз33 гузашт ва ҳамон
+шаш хатои UI такрор шуд. Watchdog-и owned воқеан озод шуда буд, аммо leak-и
+`SceneTreeTimer` боқӣ монд. AFTER иҷро нашуд. Далели аслии446373-byte:
+`OROM-Phone-Memory-QA053-Original-Before-Timer-Leak.zip`, SHA256
+`8f2747582f2836c74df91052da5ed3cf84f114809d82e87761a9126fe85d9858`,
+файли устувор `libfile_c54934a91b688191978ceae258d1bf33`.
+
+QA058 як view-и **танҳо ташхисӣ** аз baseline3e4 сохт. Wrapper-и synchronous
+ҳамон timer-и истеҳсолии0.85-ро бармегардонд; observer танҳо ID ва WeakRef-ро
+сабт мекард. Ягон reference-и қавӣ, signal connection, timeout-и маҷбурӣ,
+тағйири ҳолат ё муҳлати нав илова нашуд. Ҳама33 assertion ва teardown-и
+аслӣ нигоҳ дошта шуданд. Ин view-и хусусии1c47a039 натиҷаи acceptance-и
+baseline ё маҳсулот нест; patch-и дақиқи он дар бастаи далел мавҷуд аст.
+
+Дар муҳаррики воқеӣ ҳафт timer-и истеҳсолӣ ва шаш timer-и0.95-и QA сабт
+шуданд. Ҳама шаш timer-и QA ва шаш comparison-и пешина озод шуданд.
+Танҳо comparison-и охирин, ки пеш аз нобуд шудани PhoneUI сохта шуд,
+баъд аз expiry бо `time_left=0` зинда монд. WeakRef-и UI аллакай null буд.
+ID-и signed64-и он `-9223371941006538878` аст; ҳамон64 bit ҳамчун unsigned
+`9223372132703012738` мешавад — маҳз ID-и leak дар log-и муҳаррик.
+Watchdog низ озод шуд. Ин далел манбаи production-ро аз helper-и QA ҷудо
+мекунад. Натиҷаи native ҳамоно failure/exit1 боқӣ мемонад.
+
+Раванд дар2026-12-15 соати19:55:44.283604UTC озод шуд, баъд ҳамаи676 source
+ва1260 input/cache пешу пас якхела санҷида шуданд. Report SHA256:
+`01acce9df230b144cbc0a1c1206584a7d3a3dd0d65ebcb663b1e3a16cb1251e0`.
+Бастаи аслии310177-byte
+`OROM-Phone-Memory-QA058-Actual-Timer-Attribution.zip`, SHA256
+`e781ded873bf724e29e4241fe900f1650a3d3e46ef0f9e6de00fbf6e7958c89c`,
+файли устувор `libfile_3a1e3a5fd10c8191b6af4f65726b1229` ҳамаи ID, WeakRef
+snapshot, log, source patch, process receipt ва input audit-ро нигоҳ медорад.
+
+Манбаи upstream-и теги4.6.3 бо source identifier-и binary-и воқеӣ яксон
+набудааст. Кодҳои cancellation-и upstream танҳо фарзияи механизми дохилиро
+дастгирӣ мекунанд; хулосаи боло аз ID-и воқеӣ ва log-и ҳамон binary аст.
+
+## Ислоҳи ownership дар маҳсулот
+
+Comparison ҳоло `Timer`-и фарзанди худи PhoneUI дорад. Timeout ба method-и
+одии callback пайваст аст; coroutine-и UI ба SceneTreeTimer овезон намемонад.
+Timer ҳамон0.85 сония, idle processing ва `PROCESS_MODE_ALWAYS`-ро истифода
+мебарад. Generation ва ҷуфти pending ҳанӯз ба callback баста мешаванд.
+Callback timer-ро озод мекунад ва танҳо ҳолати мувофиқи ҳамон даврро тоза
+мекунад. «Аз нав» пеш аз сохтани даври нав timer-ро stop/queue_free мекунад;
+`_exit_tree` низ онро қатъу озод мекунад. Соҳибии Node ба нобудшавии UI
+пайваст аст. Ин source ягон hook ё instrumentation-и QA058 надорад.
+
+Fixture-иc6d, SHA256
+`9759e7edf0835e45d9af949efe5b4783ff01ebe333d288481d18512d1812fc81`,
+бо ҳамаи33 assertion ва интизориҳои аслии0.95 бетағйир мемонад. Candidate
+танҳо бо PASS-и ҳамаи33, return0, набудани error/leak, source/cache-и якхела
+ва озодшавии воқеии child қабул шуда метавонад. Ҳоло ин successor **UNRUN**
+аст; failure-ҳои қаблӣ аз нав ҳамчун PASS номгузорӣ намешаванд.
+
+Ҳангоми integration танҳо delta-и phone UI ва QA/docs-и вобастаро гиред.
+`product_world.gd`-и навтарини қабулшудаи host-pause ва дигар ислоҳҳои
+ҷамъшударо нигоҳ доред; тамоми дарахти кӯҳнаи3e4-ро ҷойгузин накунед.
 
 ## Хатогиҳои мушаххас
 
@@ -80,7 +142,7 @@ Callback-и деромада танҳо баъди мувофиқ омадани
 ## Regression-и омодашуда
 
 `qa/phone_memory_lifecycle_test.gd` худи Phone, PhoneUI, PhoneStore, Button-ҳо
-ва SceneTreeTimer-и истеҳсолиро истифода мебарад. Барои transform-и бадан
+ва timer-и воқеии истеҳсолии Godot-ро истифода мебарад. Барои transform-и бадан
 Node3D-и хурд бо yaw, sitting ва Camera3D мавҷуд аст; персонаж, main world,
 рендер ва Android touch дар ин fixture санҷида намешаванд. Button-и воқеӣ
 signal-и пайвастшудаи худро dispatch мекунад. Fixture deck ё selected-card
