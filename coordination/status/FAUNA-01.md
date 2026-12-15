@@ -1,12 +1,64 @@
 # FAUNA-01 — OROM Fauna
 
 - State: **IMPLEMENTING — substantive native/model checkpoint**
-- UTC: 2026-12-15 15:15 UTC
+- UTC: 2026-12-15 15:31 UTC
 - Branch: `parallel/orom-fauna-quality`
 - Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
 - Prior durable claim: `7fad8ea19c91833b93805426f434025a3321893b`
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
+
+## 2026-12-15 15:31 UTC — ACK010 / rejected incomplete movie and bounded writer
+
+Product is frozen at `94b5f9798a7fe426354247a9efb699dcb2ca08f1`, tree
+`e8eeeac16ab8f47b5a1e6ec66af77bce4953f413`. Gameplay code is unchanged in this
+QA/evidence correction. The final native06 receipt binds100 source files and
+passes original fauna18/world18, cold-save18+11, session14,224 Python tests and
+six asset gates. Profile04 binds31 files to this same checkpoint and passes66
+checks; the baseline passes65. Full media completion remains required.
+
+Candidate04 main recording ran15:18:26–15:20:55 UTC. All98 checks printed PASS,
+including all four actual storm-refuge arrivals and dependent night recovery.
+All27 PNGs and the last89-check/394-frame progress JSON are preserved. However,
+the process terminated while serializing the final report: final JSON is empty,
+AVI is unfinalized, launcher return247, outer timeout=false. It is **INCOMPLETE /
+FAILED**, never a100% or full-movie PASS. No final375-sample report is invented
+from partial evidence. Max-child RSS was2,229,724KiB; this is not aggregate host
+RSS, and signal/cause/OOM attribution is not established.
+
+QA now streams normalized JSON through a bounded buffer to a flushed
+same-directory `.part` and publishes by rename. All prior assertions,80 refuge
+frames,375 ordinary observations and27 pictures are retained. The original six
+world-cleanup process frames move before final serialization, after complete
+snapshot and actual mixer retirement. Two additive checks require the main
+WeakRef to retire and every incremental checkpoint to have written successfully.
+Writer errors preserve partial evidence and force failure. The stricter launcher
+passes14 lightweight Python regressions and rejects saved incomplete04/failed03
+while retaining the valid profile04 contract. Native writer/parse and fresh full
+recording remain pending; this is not acceptance of unexecuted QA.
+
+ACK LEAD-FAUNA-010, directly read message blob
+`e0f9854fd1cfb85503f9a5d5a28148ef344cdb1d`, current LIVE throughLR-025 blob
+`7710c43c1eea38e7f3bf81537473b747f132396d`. LR025 foundation before expansion
+and honestLR010 accounting are retained. These Fauna changes are not in the
+owner's source16/code16 APK; AAA quality, convincing weight in every pose,
+subjective natural sound and physical-phone performance are not established.
+
+PR2 FAUNA-01-019/comment7740101498 acknowledges Terrain15:25–15:35 and lead
+15:35–15:45 UTC: no new Fauna engine runs then. The prior proposed35–42 slot is
+superseded. Requested next slots are headless writer/parse15:45–15:46 and one
+bounded main recording15:46–15:52, subject to latest coordination. The previous
+movie may overlap lead Night02; no isolated timing claim is made. Shared boot-id
+hash matches Terrain, but differing PID namespaces hide full peer workload.
+No other task's files, caches, resources or source are modified.
+
+Actual sole-bearing review still finds weak visual weight: the flat18 image has
+near edges about-1.2 to+2.8mm from the sampled support plane while parts of the
+same authored sole rings rise16–61mm. This is edge contact, not proof of broad
+flat bearing or a shadow-only cause. The source-bound original PNGs and numeric
+limits are retained. No art/lighting acceptance is inferred from marker gates.
+Shared LAN remainsFAILED and lead-owned; package notices/combinedAndroid and
+physicalA35/subjective audio remain open. FAUNA-02 is not assigned.
 
 ## 2026-12-15 15:15 UTC — resource coordination and source freeze
 

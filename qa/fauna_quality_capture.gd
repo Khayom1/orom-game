@@ -8,6 +8,7 @@ extends SceneTree
 const Scene=preload("res://game/main.tscn")
 const Layout=preload("res://game/rural_layout.gd")
 const Climate=preload("res://game/climate.gd")
+const EvidenceJson=preload("res://qa/fauna_quality_json.gd")
 const IDS:=["pasture_01","pasture_02","pasture_03","pasture_04"]
 const FPS:=15
 const ENGINE_SHA256:="f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
@@ -56,6 +57,8 @@ var native_voice_samples:=0
 var mixed_pcm_frames:=0
 var mixed_peak:=0.0
 var mixed_energy:=0.0
+var evidence_write_errors:Array[Dictionary]=[]
+var progress_writes:=0
 
 func _initialize()->void:_run.call_deferred()
 
@@ -110,33 +113,19 @@ func timing_preflight()->void:
 
 func progress()->void:
 	if output_prefix.is_empty():return
-	var file:=FileAccess.open(output_prefix+"-progress.json",FileAccess.WRITE)
-	if file!=null:
-		file.store_string(JSON.stringify(json_value({"complete":false,"label":label,"segment":segment,"run":run_tag,"phase":phase,"frames":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"wall_seconds":float(Time.get_ticks_usec()-started_usec)/1000000.0,"checks":checks,"stages":stages,"waits":waits,"pictures":pictures,"source_hashes":source_before,"engine_sha256":engine_before}),"\t"))
-		file.close()
+	var result:Dictionary=EvidenceJson.write_atomic(output_prefix+"-progress.json",{"complete":false,"label":label,"segment":segment,"run":run_tag,"phase":phase,"frames":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"wall_seconds":float(Time.get_ticks_usec()-started_usec)/1000000.0,"checks":checks,"stages":stages,"waits":waits,"pictures":pictures,"source_hashes":source_before,"engine_sha256":engine_before})
+	if result.ok:progress_writes+=1
+	else:
+		evidence_write_errors.append(result)
+		push_error("Cannot write atomic Fauna progress evidence: "+str(result))
 
 func check(name:String,ok:bool,detail:Variant="")->bool:
 	checks.append({"test":name,"passed":ok,"detail":detail})
 	print(("PASS " if ok else "FAIL ")+name+" "+str(detail))
 	return ok
 
-func json_value(value:Variant)->Variant:
-	if value is Vector3:return [value.x,value.y,value.z]
-	if value is Vector2:return [value.x,value.y]
-	if value is Vector2i:return [value.x,value.y]
-	if value is float and not is_finite(value):return null
-	if value is Dictionary:
-		var result:Dictionary={}
-		for key in value:result[str(key)]=json_value(value[key])
-		return result
-	if value is Array:
-		var result:Array=[]
-		for item in value:result.append(json_value(item))
-		return result
-	return value
-
 func hashes()->Dictionary:
-	var files:Array[String]=["qa/fauna_quality_capture.gd","game/main.gd","game/rural_goat.gd","game/rural_fauna.gd","game/rural_layout.gd","game/world_stream.gd","game/climate.gd","game/audio_manager.gd","project.godot","assets/rural_fauna/goat.glb","assets/rural_fauna/manifest.json","assets/rural_fauna/provenance.json","assets/rural_fauna/LICENSE.txt","shaders/goat_coat.gdshader","shaders/goat_details.gdshader"]
+	var files:Array[String]=["qa/fauna_quality_capture.gd","qa/fauna_quality_json.gd","game/main.gd","game/rural_goat.gd","game/rural_fauna.gd","game/rural_layout.gd","game/world_stream.gd","game/climate.gd","game/audio_manager.gd","project.godot","assets/rural_fauna/goat.glb","assets/rural_fauna/manifest.json","assets/rural_fauna/provenance.json","assets/rural_fauna/LICENSE.txt","shaders/goat_coat.gdshader","shaders/goat_details.gdshader"]
 	for folder in ["game","shaders"]:
 		for name in DirAccess.get_files_at("res://"+folder):
 			if name.begins_with("fauna_quality_") and not name.ends_with(".uid"):files.append(folder+"/"+name)
@@ -703,14 +692,36 @@ func finish()->void:
 	report.contacts_audit=contacts_audit
 	report.segment_contract={"anatomy":"12 rest views plus native graze","flat":"one actual level route","slope":"one actual sloped route","drink":"four actual bank approaches and contacts","refuge":"storm approach then night rest","streaming":"near fixture then far and re-entry with no further herd writes","all":"the six preceding segments in that order; each begins from its own disclosed fixture"}
 	report.retry_scope="A segment is diagnostic evidence for its named scope only, never a substitute for a successful all run or the unchanged product capture. Fixed simulation fixtures are repeated; readiness latency, physics, AI, gaze, audio and render work remain measured differences."
-	var output:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)
-	if output!=null:output.store_string(JSON.stringify(json_value(report),"\t"));output.close()
-	else:report.passed=false;push_error("Cannot write fauna capture report")
-	var checkpoint:=FileAccess.open(output_prefix+"-progress.json",FileAccess.WRITE)
-	if checkpoint!=null:
-		checkpoint.store_string(JSON.stringify({"complete":true,"passed":report.passed,"report":output_prefix+".json","sha256":FileAccess.get_sha256(output_prefix+".json")},"\t"));checkpoint.close()
-	print("FAUNA_CAPTURE_REPORT ",output_prefix+".json")
+	# The complete observation snapshot contains values, never live scene nodes.
+	# Retain the existing six cleanup frames, but release the large main world
+	# before serialization. No gameplay scenario, sample, wait or contact gate
+	# is shortened. This avoids an unnecessary memory peak; it does not establish
+	# why the earlier process was terminated during final report serialization.
+	var world_ref:=weakref(game)
+	var cleanup:={"static_memory_before":Performance.get_monitor(Performance.MEMORY_STATIC),"process_frames":6,"engine_render_frame_before":Engine.get_frames_drawn()}
 	game.queue_free()
 	for i in 6:await process_frame
+	cleanup.world_freed=world_ref.get_ref()==null
+	cleanup.static_memory_after=Performance.get_monitor(Performance.MEMORY_STATIC)
+	cleanup.engine_render_frame_after=Engine.get_frames_drawn()
+	cleanup.scope="Original six process-frame cleanup, after all gameplay/audio/source/timing checks and before bounded evidence writing. Performance memory is Godot static allocation, not process/GPU/host RSS. Cleanup draws are not gameplay samples."
+	check("main world is freed before evidence serialization",cleanup.world_freed,cleanup)
+	check("all incremental evidence checkpoints were written atomically",evidence_write_errors.is_empty() and progress_writes>0,{"completed_writes":progress_writes,"errors":evidence_write_errors})
+	report.cleanup=cleanup;report.passed=checks.all(func(row):return row.passed)
+	report.evidence_serialization={"writer":"qa/fauna_quality_json.gd","method":"Recursive direct traversal with bounded text buffer, flushed same-directory .part rename; no complete normalized copy or report-sized string.","checkpoint_writes":progress_writes,"cleanup_before_serialization":true}
+	var write_started:=Time.get_ticks_usec()
+	var written:Dictionary=EvidenceJson.write_atomic(output_prefix+".json",report)
+	written.wall_usec=Time.get_ticks_usec()-write_started
+	if not written.ok:report.passed=false;push_error("Cannot write fauna capture report: "+str(written))
+	if written.ok:
+		var checkpoint:Dictionary=EvidenceJson.write_atomic(output_prefix+"-progress.json",{"complete":true,"passed":report.passed,"report":output_prefix+".json","sha256":FileAccess.get_sha256(output_prefix+".json"),"writer":written})
+		if not checkpoint.ok:
+			report.passed=false;push_error("Cannot finalize fauna capture progress evidence: "+str(checkpoint))
+			EvidenceJson.write_atomic(output_prefix+"-writer-error.json",{"stage":"final-checkpoint","checkpoint":checkpoint,"report_sha256":FileAccess.get_sha256(output_prefix+".json"),"accepted":false,"scope":"The completed report alone is not capture acceptance; final checkpoint, clean native exit and finalized movie are required."})
+		print("FAUNA_CAPTURE_REPORT ",output_prefix+".json")
+	else:
+		# Preserve the last large valid progress snapshot on final-write failure.
+		EvidenceJson.write_atomic(output_prefix+"-writer-error.json",written)
+	print("FAUNA_CAPTURE_WRITER ",JSON.stringify(written))
 	print("OROM_FAUNA_QUALITY_CAPTURE_OK" if report.passed else "OROM_FAUNA_QUALITY_CAPTURE_FAILED")
 	quit(0 if report.passed else 1)

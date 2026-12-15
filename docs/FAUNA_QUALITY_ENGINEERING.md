@@ -285,6 +285,92 @@ The source-bound raw review contains all distributions, draw/primitive, audio,
 memory and query costs. Final reviewed runtime and full-main results belong in
 the handoff; scoped media/profile success never replaces combined acceptance.
 
+### Final navigation-source profile04
+
+After the cleared-route correction, profile04 passes66 checks, with all31
+reported source hashes matching published94b5f979. The baseline05 passes65 and
+uses the same profile harness/15 authored fixture fields. Both use official
+4.6.3 Mobile/Vulkan llvmpipe,1280×720 at0.85 scale,60 raw intervals/scenario,
+no fixed FPS or MovieMaker. The profile is a1056-triangle focused pasture,
+not the full village, physical phone or LAN transport.
+
+| Scenario | Baseline p50/p95/p99 ms | Candidate04 p50/p95/p99 ms | Candidate gait ms/interval |
+| --- | --- | --- | --- |
+| Near rest |118.864/192.880/252.591|51.158/73.753/91.410|0.481|
+| Near walk |153.435/243.953/435.042|60.774/116.607/281.900|0.892|
+| Mid walk |108.581/197.164/280.666|36.129/58.189/110.119|0.312|
+| Far logic |62.743/128.442/178.178|29.173/55.477/179.995|0|
+| Near walk, fog |114.423/267.122/446.351|63.792/107.258/261.255|1.043|
+| Remote near, local far |31.841/84.679/219.645|19.366/36.646/44.694|0.599|
+
+These are observed host intervals, not attributable speedup or phoneFPS.
+Byte-identical far images with zero physical goats still have very different
+median timing, directly demonstrating confounding. Far p99 is slightly worse;
+repeated/lagged physics-monitor far median0.702→5.602ms and fogp95
+61.224→64.759ms also remain explicit. The60 observations span unequal simulated
+time and route arrivals. Static memory includes retained QA dictionaries.
+
+Actual runtime work remains bounded but nonzero: near rest240poses/1920solves;
+near walk240/1525,mid80/524,fog240/1514,remote240/1446,farzero. Far has zero
+physical bodies/gait/nav/audio work. Remote keeps ordinary authoritative gait
+because another observer is near, while local-far audio is suppressed. Normal
+navigation queries peak8/40; recorded maximum slice3558µs exceeds the2200µs
+soft pre-query allowance, which is not a hard native-call bound. These windows
+contain no active grid search, detour or cleared-route event; the separate
+recovery RED/GREEN supplies that branch's proof. Pool4, peak2 voices and
+unchanged textures/about0.1845MiB lower near GPU buffers are recorded.
+
+### Incomplete rich capture04 and bounded evidence writing
+
+The exact94b5f979 full-main recording printed98PASS/0FAIL and saved27 original
+PNGs. Unlike03, all four goats reached actual refuge inside the unchanged80
+frames and night recovery passed. Nevertheless, the process terminated during
+final report serialization: the output JSON is0bytes, progress contains89 checks
+at frame394, AVI is unfinalized and the launcher failed with247. No375-sample
+final report or clean completion is inferred. Max-child RSS2,229,724KiB and
+actual15:18:26–15:20:55 UTC execution are recorded; possible leadNight02 overlap
+and shared host memory prevent attributing a cause from those observations.
+
+The old writer built a second normalized dictionary/array tree and one complete
+JSON string while the full main scene remained alive. The QA-only replacement
+walks retained values directly with an8192-character text buffer, preserves
+vector/nonfinite/key normalization, flushes to `.part`, and publishes by
+same-directory rename. It checks failures and retains partial artifacts. This
+removes an avoidable allocation peak, not a demonstratedOOM root cause.
+Per-dictionary keys and the largest scalar still require memory; no fsync or
+power-loss guarantee is claimed. Real retained375sample/27picture input is used
+for native semantic round-trip verification, explicitly not to reconstruct a
+successful gameplay result from partial captures.
+
+The complete gameplay snapshot and all98 original assertions are retained.
+Only the original six world-cleanup process frames move before serialization,
+after actual mixer retirement. Two additional checks observe world retirement
+and successful incremental evidence writes. Cleanup draws are separately
+recorded and never added to the gameplay sample timeline. Final acceptance
+requires the full report, matching completed progress, clean exit/marker and a
+properly finalized movie with audio; a valid AVI header alone cannot pass.
+The14 lightweight Python completion regressions pass; replay rejects incomplete
+04 and completed-but-failed03, and accepts the existing valid profile04 contract.
+Native writer verification/fresh main replay are recorded in the next checkpoint.
+
+### Native image and bearing limitations
+
+The actual flat18 frame still looks lightly suspended. Same-frame authored
+bearing rings resolve closest edges around-1.2 to+2.8mm from the native support
+plane, while the highest points of those rings reach16–61mm. This supports
+narrow edge contact, not four wholly airborne soles, broad flat bearing or
+convincing weight. The diagnostic is16 authored bottom-ring points transformed
+through the imported rig, with one local mask1 support plane per foot. It is
+not a decoded render-skin readback or ground samples below every vertex.
+
+Reentry also includes an instant with three lifted feet and one near-plane
+edge; a still does not establish sustained flight or natural continuous gait.
+Actual images remain necessary alongside contact gates. Smooth rounded bodies,
+flat ears, bead-like eyes, faceted horns, heavy dark hooves and reduced pale-coat
+distinction remain visible artistic limits. No shared-lighting change or
+shadow-only explanation is claimed. The original native before/after portraits
+are preserved independently; posed shape evidence is not new gait proof.
+
 Raw failed attempts remain evidence: initial step reach error, leaked temporary
 test manager, accelerated teardown before native audio retirement, hidden-travel
 reacquisition jump, parser errors, and one queued audio block at pause transition.
