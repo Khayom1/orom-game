@@ -463,6 +463,31 @@ def validate_photo(photo, index, directory):
             "observed_draws": len(observations), "stable_tail": stable, "settle_wall_ms": wall}
 
 
+def validate_outputs(report):
+    rows = report.get("output_observations")
+    expected = [("initial", [2340, 1080]), ("resized-small", [1280, 720]), ("restored", [2340, 1080])]
+    require(isinstance(rows, list) and len(rows) == len(expected), "Missing actual image readback stages")
+    for row, (label, size) in zip(rows, expected):
+        require(row.get("label") == label and row.get("window") == row.get("readback") == size,
+                "Actual Window/image readback size mismatch")
+        require(integer(row.get("mode")) == 1 and integer(row.get("aspect")) == 4,
+                "Actual canvas_items/expand output mode changed")
+        logical, stretch, reported = (row.get(key) for key in ("logical_ui", "stretch", "reported_texture"))
+        require(all(isinstance(value, list) and len(value) == 2 for value in (logical, stretch, reported)),
+                "Missing actual canvas/proxy size observations")
+        for axis in range(2):
+            require(numeric(logical[axis]) > 0 and numeric(stretch[axis]) > 0 and
+                    abs(logical[axis] * stretch[axis] - size[axis]) < .001,
+                    "Canvas transform does not map logical UI to Window")
+            # Official4.6.3 viewport.cpp blob996d44455b3a9d1257939d6b0da061dc29d5ab05:
+            # Window ViewportTexture::get_size re-applies stretch; get_image
+            # instead reads the actual renderer texture. Do not use the proxy
+            # dimension to prove an actual pixel allocation or resize images.
+            require(integer(reported[axis]) == math.ceil(size[axis] * stretch[axis]),
+                    "Reported texture dimension disagrees with pinned engine semantics")
+    return rows
+
+
 def validate_report(report, directory, source_hashes):
     require(report.get("schema") == "orom-render-budget-image-cost-v1" and report.get("passed") is True,
             "Missing/refused/incomplete native report")
@@ -474,7 +499,7 @@ def validate_report(report, directory, source_hashes):
     require(names.count(readiness_label) == 2 and
             len([name for name in names if name != readiness_label]) == len(set(names) - {readiness_label}),
             "Duplicate/missing native checks")
-    required = {"actual Mobile Vulkan required", "actual output Window and texture are2340x1080",
+    required = {"actual Mobile Vulkan required", "actual output Window and readback are2340x1080",
                 "actual main volume handler preserves settled resolution", "actual main explicit quality handler restores valid ceiling",
                 "actual surface signal restores720p ceiling", "actual surface signal clamps prior adaptive fraction",
                 "audio retires before scene teardown", "all eight ABBA blocks and originals completed", "declared source unchanged"}
@@ -483,6 +508,7 @@ def validate_report(report, directory, source_hashes):
     require(report.get("renderer") == "mobile" and report.get("driver") == "vulkan" and report.get("display") == "X11" and
             "llvmpipe" in str(report.get("adapter", "")).lower(), "Wrong actual renderer/display/adapter")
     require(report.get("window") == report.get("screen") == list(SIZE), "Wrong actual Window/screen size")
+    outputs = validate_outputs(report)
     version = report.get("engine", {})
     require(all(version.get(k) == v for k, v in {"major": 4, "minor": 6, "patch": 3, "status": "stable", "build": "official", "hash": BUILD}.items()), "Wrong actual engine build")
     require(0 < numeric(report.get("elapsed_wall_seconds")) <= NATIVE_SECONDS, "Native report wall budget violated")
@@ -538,7 +564,8 @@ def validate_report(report, directory, source_hashes):
                         "p99_ms": quantile(.99), "mean_ms": math.fsum(intervals) / 60})
         image_rows.append(validate_photo(photo, index, directory))
     require(math.fsum(row["wall_seconds"] for row in results) <= report["elapsed_wall_seconds"], "Measured rows exceed total native duration")
-    return {"blocks": results, "images": image_rows, "checks": len(checks), "scope": SCOPE, "visual_review": "pending"}
+    return {"blocks": results, "images": image_rows, "output_observations": outputs,
+            "checks": len(checks), "scope": SCOPE, "visual_review": "pending"}
 
 
 def validate_log(text):

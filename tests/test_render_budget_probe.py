@@ -37,7 +37,7 @@ def resource(dependencies=()):
 
 
 def fixture_report():
-    required = ["actual Mobile Vulkan required", "actual output Window and texture are2340x1080",
+    required = ["actual Mobile Vulkan required", "actual output Window and readback are2340x1080",
                 "actual main volume handler preserves settled resolution", "actual main explicit quality handler restores valid ceiling",
                 "actual surface signal restores720p ceiling", "actual surface signal clamps prior adaptive fraction",
                 "audio retires before scene teardown", "all eight ABBA blocks and originals completed", "declared source unchanged",
@@ -50,6 +50,13 @@ def fixture_report():
               "elapsed_wall_seconds": 100., "engine": {"major": 4, "minor": 6, "patch": 3, "status": "stable", "build": "official", "hash": P.BUILD},
               "loading": [{"wall_ms": 1600, "stream": {"backdrop_ready": True, "worker_active": False, "finalizing": False,
                             "queued_cells": 0, "queued_unloads": 0}, "content": {"decor_pending": False, "sites_building": []}} for _ in range(2)]}
+    report["output_observations"] = [
+        {"label": label, "window": size, "readback": size, "reported_texture": reported,
+         "logical_ui": logical, "stretch": stretch, "mode": 1, "aspect": 4}
+        for label, size, reported, logical, stretch in [
+            ("initial", [2340, 1080], [3510, 1620], [1560, 720], [1.5, 1.5]),
+            ("resized-small", [1280, 720], [1280, 720], [1280, 720], [1, 1]),
+            ("restored", [2340, 1080], [3510, 1620], [1560, 720], [1.5, 1.5])]]
     images = {}
     for index, label in enumerate(P.LABELS):
         scale = P.scale_for(index)
@@ -142,6 +149,21 @@ class Artifacts(unittest.TestCase):
 
     def test_missing_block(self):
         self.rejected(lambda r: r["blocks"].pop())
+
+    def test_reported_proxy_size_cannot_substitute_for_actual_image(self):
+        self.rejected(lambda r: r["output_observations"][0].update(readback=[3510, 1620]))
+
+    def test_missing_resize_readback(self):
+        self.rejected(lambda r: r["output_observations"].pop(1))
+
+    def test_actual_restored_image_cannot_retain_old_window(self):
+        self.rejected(lambda r: r["output_observations"][2].update(readback=[1280, 720]))
+
+    def test_rewritten_stretch_does_not_hide_proxy_mismatch(self):
+        self.rejected(lambda r: r["output_observations"][0].update(stretch=[1, 1]))
+
+    def test_viewport_output_mode_cannot_replace_native_canvas_ui(self):
+        self.rejected(lambda r: r["output_observations"][0].update(mode=2))
 
     def test_missing_original_photo(self):
         self.rejected(lambda r: r["photos"].pop())

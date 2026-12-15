@@ -18,6 +18,7 @@ var checks:Array[Dictionary]=[]
 var blocks:Array[Dictionary]=[]
 var photos:Array[Dictionary]=[]
 var loadings:Array[Dictionary]=[]
+var output_observations:Array[Dictionary]=[]
 var source_before:Dictionary={}
 var started:=0
 
@@ -33,6 +34,18 @@ func hashes()->Dictionary:
 func draw()->void:
 	await process_frame
 	await RenderingServer.frame_post_draw
+func observe_output(label:String)->Dictionary:
+	# In official4.6.3, ViewportTexture.get_size applies canvas stretch again
+	# for Window. Read actual rendered pixels; retain that reported size too.
+	var texture:ViewportTexture=root.get_texture()
+	var image:Image=texture.get_image()
+	var pixels:Vector2i=image.get_size() if image!=null and not image.is_empty() else Vector2i.ZERO
+	var reported:Vector2=texture.get_size()
+	var logical:Vector2=root.get_visible_rect().size
+	var stretch:Vector2=root.get_stretch_transform().get_scale()
+	var row:={"label":label,"window":[root.size.x,root.size.y],"readback":[pixels.x,pixels.y],"reported_texture":[reported.x,reported.y],"logical_ui":[logical.x,logical.y],"stretch":[stretch.x,stretch.y],"mode":root.content_scale_mode,"aspect":root.content_scale_aspect}
+	output_observations.append(row)
+	return row
 func optical()->Dictionary:
 	var environment:Environment=game.world_environment.environment
 	return {"camera":str(lens.global_transform),"fov":lens.fov,"near":lens.near,"far":lens.far,"clock":game.clock_seconds,"sun":str(game.sun.global_transform),"energy":game.sun.light_energy,"fog":environment.fog_enabled,"fog_density":environment.fog_density,"fog_color":str(environment.fog_light_color),"exposure":environment.tonemap_exposure,"viewport":str(root.size),"ui_rect":str(root.get_visible_rect()),"stretch":root.content_scale_mode,"shadow_distance":game.sun.directional_shadow_max_distance}
@@ -130,7 +143,8 @@ func run()->void:
 	lens=Camera3D.new();lens.fov=65;lens.near=.075;lens.far=850;game.add_child(lens)
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
 	await draw()
-	if not check("actual output Window and texture are2340x1080",root.size==SIZE and root.get_texture().get_size()==Vector2(SIZE) and game._render_surface_size()==SIZE,{"window":str(root.size),"texture":str(root.get_texture().get_size()),"screen":str(DisplayServer.screen_get_size()),"ui_rect":str(root.get_visible_rect())}):await finish();return
+	var initial_output:=observe_output("initial")
+	if not check("actual output Window and readback are2340x1080",root.size==SIZE and initial_output.readback==[SIZE.x,SIZE.y] and game._render_surface_size()==SIZE,initial_output):await finish();return
 	game.adaptive_scale=.62;root.scaling_3d_scale=.62
 	var volume:float=game.settings.nature_volume
 	game._setting_changed(&"nature_volume",.37)
@@ -140,11 +154,13 @@ func run()->void:
 	if not check("actual main explicit quality handler restores valid ceiling",is_equal_approx(root.scaling_3d_scale,2.0/3.0)):await finish();return
 	root.size=Vector2i(1280,720)
 	await draw()
-	if not check("actual surface signal restores720p ceiling",root.size==Vector2i(1280,720) and is_equal_approx(root.scaling_3d_scale,.85)):await finish();return
+	var small_output:=observe_output("resized-small")
+	if not check("actual surface signal restores720p ceiling",root.size==Vector2i(1280,720) and small_output.readback==[1280,720] and is_equal_approx(root.scaling_3d_scale,.85),small_output):await finish();return
 	game.adaptive_scale=.73;root.scaling_3d_scale=.73
 	root.size=SIZE
 	await draw()
-	if not check("actual surface signal clamps prior adaptive fraction",root.size==SIZE and root.get_texture().get_size()==Vector2(SIZE) and is_equal_approx(root.scaling_3d_scale,.60)):await finish();return
+	var restored_output:=observe_output("restored")
+	if not check("actual surface signal clamps prior adaptive fraction",root.size==SIZE and restored_output.readback==[SIZE.x,SIZE.y] and is_equal_approx(root.scaling_3d_scale,.60),restored_output):await finish();return
 	game._setting_changed(&"quality",1)
 	if not await scenario("coast-day",8.5,Vector3(64,Shore.height(64,38)+3,38),Vector3(111,Shore.height(111,64),64)):await finish();return
 	if not await scenario("village-fog",14.65,Vector3(-250,Rural.height(-250,760)+1.62,760),Vector3(-250,44,945)):await finish();return
@@ -160,6 +176,7 @@ func finish()->void:
 	var passed:=checks.all(func(row):return row.passed)
 	var screen:=DisplayServer.screen_get_size()
 	var report:={"schema":"orom-render-budget-image-cost-v1","passed":passed,"checks":checks,"blocks":blocks,"photos":photos,"loading":loadings,"source_before":source_before,"source_after":hashes(),"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"display":DisplayServer.get_name(),"adapter":RenderingServer.get_video_adapter_name(),"window":[root.size.x,root.size.y],"screen":[screen.x,screen.y],"elapsed_wall_seconds":float(Time.get_ticks_msec()-started)/1000.0,"scope":"Full real main scene at2340x1080. Disclosed render-scale policy comparison in two frozen views, ABBA,24 warm/60 actual measured draws each. Actual stable output images retained. Native UI remains at the same output size. Includes renderer LOD responses if any. No ordinary AI/save/audio CPU, Android, physical A35 FPS/heat, or automatic visual acceptance claim."}
+	report.output_observations=output_observations
 	FileAccess.open("res://build/render-budget-render.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	if is_instance_valid(game):game.queue_free()
 	for i in 12:await process_frame
