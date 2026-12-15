@@ -114,6 +114,72 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('build/cabin-quality-*.png', upload['with']['path'])
         self.assertIn('!build/steering-visual-verification/*-display/authority', upload['with']['path'])
 
+    def backend_suffix(self, workflow=None):
+        job = (workflow or self.workflow)['jobs']['verify-steering']
+        step = next(s for s in job['steps'] if s.get('name') == 'Select and record the actual installed64-bit lavapipe')
+        before, delimiter, suffix = step['run'].partition('\nPY\n')
+        self.assertTrue(delimiter)
+        self.assertIn("Path(os.environ['GITHUB_ENV']).open('a')", before)
+        return suffix
+
+    def run_backend_environment_suffix(self, suffix, inherited=None):
+        # Execute the actual post-selection shell, including its pipe, with a
+        # synthetic environment-only controller. This does not launch Vulkan.
+        with tempfile.TemporaryDirectory(prefix='steering environment ') as folder:
+            root = Path(folder)
+            proof = root / 'build/steering-visual-verification'
+            proof.mkdir(parents=True)
+            selected = proof / 'runner-lavapipe.json'
+            selected.write_text('{"fixture": "environment visibility only"}\n')
+            environment_file = root / 'step environment'
+            environment_file.write_text('VK_ICD_FILENAMES=' + str(selected) + '\nLIBGL_ALWAYS_SOFTWARE=1\n')
+            (root / 'tools').mkdir()
+            (root / 'tools/run_steering_visual_verification.py').write_text('''import json, os, sys
+from pathlib import Path
+selected = Path(os.environ['GITHUB_WORKSPACE']) / 'build/steering-visual-verification/runner-lavapipe.json'
+values = dict(line.split('=', 1) for line in Path(os.environ['GITHUB_ENV']).read_text().splitlines())
+actual = os.environ.get('VK_ICD_FILENAMES')
+if not actual:
+    raise RuntimeError('prepared fixture: current step missing explicit Vulkan ICD')
+assert actual == values['VK_ICD_FILENAMES'] == str(selected)
+assert selected.is_file()
+assert os.environ.get('LIBGL_ALWAYS_SOFTWARE') == values['LIBGL_ALWAYS_SOFTWARE'] == '1'
+assert sys.argv[1:] == ['--stage', 'prepared', '--verification-commit', 'e' * 40, '--godot', 'godot']
+(selected.parent / 'environment-observed.json').write_text(json.dumps({'vk': actual, 'software': os.environ['LIBGL_ALWAYS_SOFTWARE'], 'argv': sys.argv[1:]}))
+''')
+            (root / 'bin').mkdir()
+            (root / 'bin/python').symlink_to(sys.executable)
+            env = os.environ.copy()
+            for name in ('VK_ICD_FILENAMES', 'LIBGL_ALWAYS_SOFTWARE'):
+                env.pop(name, None)
+            env.update(inherited or {})
+            env.update(GITHUB_WORKSPACE=str(root), GITHUB_ENV=str(environment_file), GITHUB_SHA='e' * 40,
+                       PATH=str(root / 'bin') + os.pathsep + env['PATH'])
+            result = subprocess.run(['bash', '-c', 'set -euo pipefail\n' + suffix], cwd=root, env=env,
+                                    capture_output=True, text=True, timeout=8)
+            observed = proof / 'environment-observed.json'
+            return result, json.loads(observed.read_text()) if observed.exists() else None, str(selected)
+
+    def test_selected_vulkan_environment_reaches_current_step_with_spaces(self):
+        result, observed, selected = self.run_backend_environment_suffix(self.backend_suffix())
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(observed['vk'], selected)
+        self.assertEqual(observed['software'], '1')
+
+    def test_original_e282_environment_file_does_not_export_current_step(self):
+        original = subprocess.check_output(['git', 'show', 'e282548e4d4a5e09a9957e8c03ffab9a105d22c5:.github/workflows/steering-visual-verification.yml'], cwd=ROOT, text=True)
+        result, observed, _selected = self.run_backend_environment_suffix(self.backend_suffix(yaml.safe_load(original)))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('current step missing explicit Vulkan ICD', result.stdout + result.stderr)
+        self.assertIsNone(observed)
+
+    def test_selected_vulkan_environment_replaces_stale_inherited_values(self):
+        result, observed, selected = self.run_backend_environment_suffix(self.backend_suffix(), {
+            'VK_ICD_FILENAMES': '/synthetic/incorrect-other-driver.json', 'LIBGL_ALWAYS_SOFTWARE': '0'})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(observed['vk'], selected)
+        self.assertEqual(observed['software'], '1')
+
 
 class SourceTests(unittest.TestCase):
     def setUp(self):

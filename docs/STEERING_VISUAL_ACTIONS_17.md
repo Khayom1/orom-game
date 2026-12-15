@@ -268,3 +268,49 @@ movie. Original wrist/contact tests do not by themselves establish believable pa
 The new close views have no invented historical counterparts. The old rim/hand images and
 all prior parser, parity and SIGKILL failures remain separate evidence rather than being
 renamed as this candidate's result.
+
+## Actual e282 Actions failure and the current-step environment correction
+
+The root-authorized QUALITY049 push ran exact verification commit
+`e282548e4d4a5e09a9957e8c03ffab9a105d22c5` in Actions run `49627505121`, job
+`152839249103`, attempt1. Its product is exact `630b799db7b5f894a378be0904af00b847ecbcd5`.
+This attempt failed and has no visual acceptance. Its original evidence remains intact:
+
+| Original evidence | Identity |
+| --- | --- |
+| Provider artifact | `16921666380`,4,966,611 bytes,SHA256 `15f9c931c91ea771c2c960a93d88ca81216fc6651d668ac46746d8c7a8805cf7` |
+| Original members | 70, retained with their paths, sizes and byte hashes |
+| Complete raw job log | 169,483 bytes,SHA256 `b0521dd856146721eeb40d4acc2fccac38d7580e28bd3c34c21ae77edff21683` |
+| Durable failure bundle | `OROM-Steering-CI-e282-49627505121-Original-Failure.zip`,3,155,623 bytes,SHA256 `6de7a48400259b7093a8fc8cef08789e72a0e7fc41ade0da14e9c1cdcdd3bc6f` |
+| Durable file identifier | `libfile_c6b80fabf79881919be2c9ee8250f444` |
+
+The actual source binding and78 required Python tests passed. Original raw restoration and
+all9 downstream provenance commands passed. Fresh initial import, configuration and reimport,
+217 imported-texture header checks, and the48-mesh bake with actual body validation passed.
+The backend selector then resolved the actual installed64-bit `libvulkan_lvp.so`, validated
+its ELF header, wrote the original/resolved ICD files and recorded their byte hashes. The
+prepared controller immediately failed with `ValueError: One explicit Vulkan ICD is required`.
+Actual skin120, steering90, six-view, thirteen-view and movie phases were skipped.
+
+The cause is confined to the workflow's environment transfer. The selector appended
+`VK_ICD_FILENAMES` and `LIBGL_ALWAYS_SOFTWARE` to `GITHUB_ENV`; the prepared controller runs
+later in that **same shell step**, before Actions applies that file to subsequent steps.
+The correction exports those exact two values in the current shell after the selector
+finishes. The selected path is quoted and remains the same recorded
+`build/steering-visual-verification/runner-lavapipe.json`. The existing `GITHUB_ENV` write is
+retained for all later steps. The strict selector, single-ICD requirement, library validation,
+controller, display ownership helper, source checks and original process limits are unchanged.
+
+Three new focused regressions execute the actual workflow's post-selection shell, including
+its prepared-controller pipeline, with a clearly synthetic environment-only Python probe.
+They do not start an engine or Vulkan. The actual corrected shell passes with an otherwise
+unset Vulkan environment and a workspace path containing spaces, and replaces deliberately
+stale inherited driver/software values with the selected values. The byte-original e282
+workflow suffix, read from its immutable Git commit, fails the same probe even when the
+environment file already contains the correct values. These three tests passed in0.191s.
+No original test or failure gate was removed or weakened, and the old failure is not counted
+as candidate success. The required full suite remains in the next authorized Actions job.
+
+At source review, the corrected workflow has **not run in Actions**. It requires a separate
+root-reviewed normal ref update; there is no automatic retry. All native, rendered image,
+movie, visual-quality, Android and physical-device acceptance remains pending for that run.

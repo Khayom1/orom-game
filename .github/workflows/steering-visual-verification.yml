@@ -148,6 +148,9 @@ jobs:
           with Path(os.environ['GITHUB_ENV']).open('a') as stream:
               stream.write('VK_ICD_FILENAMES=' + str(resolved) + '\nLIBGL_ALWAYS_SOFTWARE=1\n')
           PY
+          # GITHUB_ENV applies to later steps; this controller shares the shell.
+          export VK_ICD_FILENAMES="$GITHUB_WORKSPACE/build/steering-visual-verification/runner-lavapipe.json"
+          export LIBGL_ALWAYS_SOFTWARE=1
           python tools/run_steering_visual_verification.py --stage prepared --verification-commit "$GITHUB_SHA" --godot godot 2>&1 | tee build/steering-visual-verification/prepared-controller.log
       - name: Original actual-skin120 and retained steering90 native checks
         shell: bash
