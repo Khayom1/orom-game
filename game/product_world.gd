@@ -397,8 +397,8 @@ func _prepare_held_pose(delta: float) -> void:
 		# Deep swimming needs the free arm. Pocket the owned phone through the
 		# same reversible gesture; a held stone is never silently discarded.
 		phone.put_away()
-	phone.sync_held_pose(delta,player.avatar.global_rotation.y-PI,seat!=0 or player.avatar._drive_weight<.001)
-	player.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis())
+	if phone.sync_held_pose(delta,player.avatar.global_rotation.y-PI,seat!=0 or player.avatar._drive_weight<.001):
+		player.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis())
 
 func _update_car_camera(delta: float, focus: bool) -> void:
 	if focus: return

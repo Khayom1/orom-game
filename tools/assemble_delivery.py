@@ -39,6 +39,10 @@ REQUIRED_GATES = (
     ("qa/product_test.gd", "product.log", "product.json", "OROM_PRODUCT_OK"),
     ("qa/held_pose_test.gd", "held-pose.log", "held-pose.json", "OROM_HELD_POSE_OK"),
     ("qa/phone_hand_test.gd", "phone-hand.log", "phone-hand.json", "OROM_PHONE_HAND_OK"),
+    ("qa/phone_idle_test.gd", "phone-idle.log", "phone-idle.json", "OROM_PHONE_IDLE_OK"),
+    ("qa/phone_close_capture.gd", "phone-close-render.log", "phone-close-after.json", "OROM_PHONE_CLOSE_CAPTURE_OK"),
+    ("qa/orchard_lod_test.gd", "orchard-lod.log", "orchard-lod.json", "OROM_ORCHARD_LOD_OK"),
+    ("qa/render_work_capture.gd", "render-work.log", "render-work.json", "OROM_RENDER_WORK_OK"),
     ("qa/swimming_test.gd", "swimming-native.log", "swimming-native.json", "OROM_SWIMMING_OK"),
     ("qa/swim_objects_test.gd", "swim-objects.log", "swim-objects.json", "OROM_SWIM_OBJECTS_OK"),
     ("qa/npc_swimming_test.gd", "npc-swimming.log", "npc-swimming.json", "OROM_NPC_SWIMMING_OK"),
@@ -357,14 +361,14 @@ def inspect_report_media(root, report, label):
     return found
 
 
-def verify_declared_gate_sources(repo, commit, script, recorded, label):
+def verify_declared_gate_sources(repo, commit, script, recorded, label, *, constant="SOURCES", allow_prepared_assets=False):
     text = git(repo, "show", f"{commit}:{script}").decode()
-    declared = re.search(r"(?m)^\s*const\s+SOURCES\s*(?::=|=)\s*(\[[^\]]*\])", text)
+    declared = re.search(r"(?m)^\s*const\s+" + re.escape(constant) + r"\s*(?::=|=)\s*(\[[^\]]*\])", text)
     require(declared is not None, f"Gate has no declared source inventory: {label}")
     inventory = json.loads(declared[1])
     require(isinstance(inventory, list) and inventory and all(isinstance(path, str) for path in inventory), f"Invalid source inventory: {label}")
     require(isinstance(recorded, dict) and set(recorded) == set(inventory), f"Report omits or changes its declared source inventory: {label}")
-    return verify_source_hashes(repo, commit, recorded, label)
+    return verify_source_hashes(repo, commit, recorded, label, allow_prepared_assets=allow_prepared_assets)
 
 
 def inspect_boundary_worker_profile(report):
@@ -426,6 +430,43 @@ def inspect_player_startup(report, rendered):
             "scope": "Actual first cold scene frame and native camera transitions; no warmup frames omitted."}
 
 
+def inspect_render_work_measurements(report):
+    """Retain real ABBA observations, without treating a timing target as fact."""
+    rows = report.get("measurements")
+    expected = [(stage, kind, index, index in (1, 2))
+                for stage, kind in (("coast-day", "water"), ("orchard-profile", "orchard")) for index in range(4)]
+    require(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+            and [(row.get("stage"), row.get("kind"), row.get("pass_index"), row.get("candidate")) for row in rows] == expected,
+            "Render work omits/reorders actual ABBA passes")
+    for row in rows:
+        require(row.get("simulation_frozen") is True and row.get("inspection") is True
+                and row.get("sample_frames") == 60 and finite_positive(row.get("render_scale"))
+                and math.isclose(row["render_scale"], .85, abs_tol=1e-6),
+                "Render work scope or sampling settings differ")
+        intervals = row.get("raw_frame_intervals_ms", [])
+        calls = row.get("raw_draw_calls", [])
+        primitives = row.get("raw_primitives", [])
+        require(all(isinstance(values, list) and len(values) == 60 and all(finite_positive(value) for value in values)
+                    for values in (intervals, calls, primitives)), "Render work is missing raw interval/submission samples")
+        elapsed = row.get("elapsed_seconds")
+        require(finite_positive(elapsed) and 0 <= elapsed - sum(intervals) / 1000 < .05,
+                "Render work wall duration differs from actual intervals")
+        metrics = {"mean_fps": 60 / elapsed, "frame_p50_ms": sorted(intervals)[30],
+                   "frame_p95_ms": sorted(intervals)[57], "median_draw_calls": sorted(calls)[30],
+                   "median_primitives": sorted(primitives)[30]}
+        require(all(finite_positive(row.get(key)) and math.isclose(row[key], value, rel_tol=1e-5, abs_tol=.001)
+                    for key, value in metrics.items()), "Render work summaries differ from raw measurements")
+        stream = row.get("stream", {})
+        require(stream.get("backdrop_ready") is True and stream.get("worker_active") is False
+                and stream.get("finalizing") is False and stream.get("queued_cells") == 0
+                and stream.get("queued_unloads") == 0, "Render timing still includes unfinished terrain streaming")
+    loading = report.get("loading", [])
+    require(isinstance(loading, list) and [row.get("stage") for row in loading] == ["coast", "orchard"]
+            and all(finite_positive(row.get("wall_ms")) for row in loading), "Render work omits separate streaming observations")
+    return {"passes": len(rows), "samples_per_pass": 60, "timing_threshold_applied": False,
+            "scope": "Same-scene frozen-simulation rendering ABBA; excludes autosave and ambient/vehicle audio. No Android FPS inference."}
+
+
 def inspect_required_gates(repo, commit, native, product):
     workflow = git(repo, "show", f"{commit}:.github/workflows/android.yml").decode()
     tree = source_tree(repo, commit)
@@ -457,6 +498,12 @@ def inspect_required_gates(repo, commit, native, product):
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_before"), name)
             result["startup"] = inspect_player_startup(report, name == "player-startup-render.json")
+        elif name in ("phone-idle.json", "phone-close-after.json", "orchard-lod.json", "render-work.json"):
+            require(report.get("source_unchanged") is True, f"New runtime gate lacks unchanged-source proof: {name}")
+            result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
+            if name == "phone-close-after.json":
+                result["skin_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("asset_hashes"), name,
+                    constant="ASSETS", allow_prepared_assets=True)
         elif "source_before" in report:
             require(report.get("source_before") == report.get("source_after"), f"Runtime source changed during gate: {name}")
             result["source_proof"] = verify_source_hashes(repo, commit, report["source_before"], name, allow_prepared_assets=True)
@@ -474,6 +521,22 @@ def inspect_required_gates(repo, commit, native, product):
             expected = {"shore", "wading", "entry", "stroke", "turn", "treading", "return", "land"}
             require(expected <= {row.get("view") for row in report.get("observations", [])}, "Missing continuous swimming route capture phase")
         result["media"] = inspect_report_media(evidence, report, name)
+        if name == "phone-close-after.json":
+            require(report.get("phase") == "after" and report.get("renderer") == "mobile"
+                    and {row.get("view") for row in report.get("samples", [])} == {"home", "camera", "back-contact", "first-person"},
+                    "Phone close capture lacks all four actual Mobile views")
+            require(len(result["media"]) == 4 and all(row.get("dimensions") == [1280, 720] for row in result["media"].values()),
+                    "Phone close images differ from the declared viewport")
+        if name == "render-work.json":
+            require(report.get("renderer") == "mobile" and report.get("resolution") == [1280, 720]
+                    and report.get("reference_commit") == "5ca979591d8760753b10b6f8de190d0eee429306",
+                    "Render work evidence has the wrong renderer, viewport or reference")
+            require({row.get("stage") for row in report.get("image_pairs", [])} == {
+                "water-near-day", "water-blend-day", "water-longitude-seam", "water-rain", "water-fog", "water-night", "orchard-near", "orchard-profile", "orchard-edge"},
+                "Render work evidence omits a matched visual condition")
+            require(len(result["media"]) == 18 and all(row.get("dimensions") == [1280, 720] for row in result["media"].values()),
+                    "Render work requires all eighteen original Mobile images")
+            result["measurements"] = inspect_render_work_measurements(report)
         if name == "player-startup-render.json":
             require(len(result["media"]) == 4 and all(row.get("dimensions") == [1280, 720] for row in result["media"].values()),
                     "Startup first-frame/camera images differ from the declared viewport")

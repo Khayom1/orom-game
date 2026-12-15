@@ -448,6 +448,17 @@ func observe_herd() -> void:
 func finish() -> void:
 	key(KEY_W,false);key(KEY_SPACE,false);key(KEY_SHIFT,false)
 	game.controls.reset_input()
+	# AudioServer retires stopped Vorbis playbacks on its mixing thread.
+	# The still-only herd path starts ambient loops too. Observe the existing
+	# shutdown contract before freeing its weak-reference owner; one idle
+	# frame is not a guarantee that native playback resources have retired.
+	var audio:Node=game.soundscape
+	var retire_started:=Time.get_ticks_msec()
+	var retiring_count:int=audio.shutdown()
+	while not audio.playbacks_retired() and Time.get_ticks_msec()-retire_started<1000:
+		# Keep any closing frames in the real movie/report frame accounting.
+		await frames(1)
+	check("native ambient playbacks retire before engine shutdown",audio.playbacks_retired(),{"playbacks":retiring_count,"elapsed_ms":Time.get_ticks_msec()-retire_started})
 	var report:={"passed":passed,"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scope":"Staged actual Godot gameplay with captured engine mix; Linux software renderer, no physical Android or real-time FPS claim","encoded_fps":FPS,"frames":frames_written,"seconds":float(frames_written)/FPS,"lighting":"repeatable morning; simulation and input active, weather wall-clock paused for MovieMaker","audio":"Godot MovieMaker master mix; not externally spliced sounds","checks":checks,"stages":stages,"samples":samples,"motion_samples":motion_samples,"contact_events":contact_events}
 	if FileAccess.file_exists("res://assets/build_info.json"):
 		report["build_info"]=JSON.parse_string(FileAccess.get_file_as_string("res://assets/build_info.json"))

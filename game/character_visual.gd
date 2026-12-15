@@ -497,7 +497,11 @@ func _phone_finger_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -
 		var target:=handset*Vector3(-.027,clampf(at.y,-.066,.056),-.011)
 		_place_digit(rig,bones,"R",digit,target,-_phone_basis.z,-_phone_basis.x,weight)
 	# Opposing thumb pad contacts the side frame outside the touch rectangle.
-	_place_digit(rig,bones,"R",0,handset*Vector3(.044,.010,-.012),_phone_basis.x-_phone_basis.z*.45,-_phone_basis.y,weight)
+	# The player's short thumb chain folded sharply above its palm at y=.010.
+	# A lower point on the same real side frame preserves contact and relaxes
+	# that joint without changing the wrist, mesh or other four finger targets.
+	var thumb_y:float=-.018 if model_index==0 else .010
+	_place_digit(rig,bones,"R",0,handset*Vector3(.044,thumb_y,-.012),_phone_basis.x-_phone_basis.z*.45,-_phone_basis.y,weight)
 
 func _place_digit(rig: Skeleton3D, bones: Dictionary, side: String, digit: int,
 		target_world: Vector3, pole_world: Vector3, tip_direction: Vector3, weight: float) -> void:

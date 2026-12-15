@@ -691,6 +691,55 @@ class PackagerIntegrityTests(unittest.TestCase):
         self.assertIn("/blob/"+commit+"/docs/PROOF.md",row["url"])
         self.assertNotIn("committed docs",json.dumps(proof))
 
+    def test_phone_idle_requires_complete_unchanged_source_inventory(self):
+        repo,commit,native,product,hashes,floor = self.source_gate_fixture(
+            "qa/phone_idle_test.gd", "phone-idle.json", "OROM_PHONE_IDLE_OK")
+        valid={"passed":True,"checks":[{"passed":True}],"source_hashes":hashes,"source_unchanged":True}
+        path=native/"phone-idle.json"
+        with patch.object(pack,"REQUIRED_GATES",floor):
+            path.write_text(json.dumps(valid));pack.inspect_required_gates(repo,commit,native,product)
+            for mutation in ("changed", "missing", "wrong"):
+                bad=copy.deepcopy(valid)
+                if mutation=="changed":bad["source_unchanged"]=False
+                elif mutation=="missing":bad["source_hashes"].pop("game.py")
+                else:bad["source_hashes"]["game.py"]="f"*64
+                path.write_text(json.dumps(bad))
+                with self.subTest(mutation=mutation),self.assertRaises(pack.Refusal):
+                    pack.inspect_required_gates(repo,commit,native,product)
+
+    def test_declared_skin_inventory_cannot_omit_an_original_asset(self):
+        repo,_=self.make_repo()
+        (repo/"skin.gd").write_text('const ASSETS := ["assets/a.glb","assets/b.png"]\n')
+        pack.git(repo,"add","skin.gd");pack.git(repo,"commit","-m","skin inventory fixture")
+        commit=pack.git(repo,"rev-parse","HEAD").decode().strip()
+        hashes={"assets/a.glb":"a"*64,"assets/b.png":"b"*64}
+        pack.verify_declared_gate_sources(repo,commit,"skin.gd",hashes,"skin",constant="ASSETS",allow_prepared_assets=True)
+        for bad in ({"assets/a.glb":"a"*64},{**hashes,"assets/unrelated.glb":"c"*64}):
+            with self.assertRaises(pack.Refusal):
+                pack.verify_declared_gate_sources(repo,commit,"skin.gd",bad,"skin",constant="ASSETS",allow_prepared_assets=True)
+
+    def test_render_work_rejects_reordered_missing_or_invented_timings(self):
+        rows=[]
+        for stage,kind in (("coast-day","water"),("orchard-profile","orchard")):
+            for index in range(4):
+                rows.append({"stage":stage,"kind":kind,"pass_index":index,"candidate":index in (1,2),
+                    "simulation_frozen":True,"inspection":True,"sample_frames":60,"render_scale":.85,
+                    "raw_frame_intervals_ms":[40.0]*60,"raw_draw_calls":[30]*60,"raw_primitives":[100]*60,
+                    "elapsed_seconds":2.4,"mean_fps":25.0,"frame_p50_ms":40.0,"frame_p95_ms":40.0,
+                    "median_draw_calls":30,"median_primitives":100,
+                    "stream":{"backdrop_ready":True,"worker_active":False,"finalizing":False,"queued_cells":0,"queued_unloads":0}})
+        valid={"measurements":rows,"loading":[{"stage":"coast","wall_ms":100},{"stage":"orchard","wall_ms":200}]}
+        self.assertEqual(pack.inspect_render_work_measurements(valid)["passes"],8)
+        variants=[]
+        bad=copy.deepcopy(valid);bad["measurements"]=rows[1:];variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["mean_fps"]=120;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["raw_frame_intervals_ms"][5]=850;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["stream"]["worker_active"]=True;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["measurements"][0]["inspection"]=False;variants.append(bad)
+        bad=copy.deepcopy(valid);bad["loading"]=[];variants.append(bad)
+        for bad in variants:
+            with self.assertRaises(pack.Refusal):pack.inspect_render_work_measurements(bad)
+
     def test_verified_copy_refuses_changed_source(self):
         source=self.root/"input.json";source.write_text("original")
         proof={"bytes":source.stat().st_size,"sha256":pack.digest(source)}

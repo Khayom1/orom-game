@@ -179,6 +179,8 @@ func _ready() -> void:
 	products.name="WorldSystems"
 	add_child(products)
 	products.setup(self)
+	# Visual detail follows this client's live cameras, separately from LAN residency.
+	rural_world.set_render_camera_sources(get_viewport(),products.phone.camera_viewport)
 	world_save=WorldSave.new();world_save.name="WorldCheckpoint";add_child(world_save);world_save.setup(self)
 	initialized=true
 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")

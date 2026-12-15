@@ -191,6 +191,7 @@ jobs:
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
           run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
+          run_fixed_gate res://qa/phone_idle_test.gd OROM_PHONE_IDLE_OK build/phone-idle.log 150
           run_gate res://qa/companion_test.gd OROM_COMPANION_OK build/companion.log
           run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
           run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
@@ -209,6 +210,7 @@ jobs:
           run_gate res://qa/world_stream_seam_test.gd OROM_WORLD_STREAM_SEAM_OK build/world-stream-seam.log 120
           run_gate res://qa/rural_decor_test.gd OROM_RURAL_DECOR_OK build/rural-decor.log 180
           run_gate res://qa/rural_content_test.gd OROM_RURAL_CONTENT_OK build/rural-content.log 120
+          run_gate res://qa/orchard_lod_test.gd OROM_ORCHARD_LOD_OK build/orchard-lod.log 120
           run_gate res://qa/rural_banks_test.gd OROM_RURAL_BANKS_OK build/rural-banks.log 120
           run_gate res://qa/rural_fauna_test.gd OROM_RURAL_FAUNA_OK build/rural-fauna.log 120
           run_gate res://qa/rural_fauna_world_test.gd OROM_RURAL_FAUNA_WORLD_OK build/rural-fauna-world.log 120
@@ -311,6 +313,15 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/grip-render.log; then exit 1; fi
           python tools/check_capture.py build/grip-after-stone-held.png
           python tools/check_capture.py build/grip-after-phone-moving-right.png
+          render --script res://qa/phone_close_capture.gd 2>&1 | tee build/phone-close-render.log
+          grep -F OROM_PHONE_CLOSE_CAPTURE_OK build/phone-close-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/phone-close-render.log; then exit 1; fi
+          for view in home camera back-contact first-person; do
+            python tools/check_capture.py "build/phone-close-after-$view.png"
+          done
+          timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' godot --path . --rendering-method mobile --rendering-driver vulkan --audio-driver Dummy --resolution 1280x720 --script res://qa/render_work_capture.gd 2>&1 | tee build/render-work-render.log
+          grep -F OROM_RENDER_WORK_OK build/render-work-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/render-work-render.log; then exit 1; fi
           render --script res://qa/village_capture.gd 2>&1 | tee build/village-render.log
           grep -F OROM_VILLAGE_RENDER_OK build/village-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-render.log; then exit 1; fi
@@ -356,7 +367,7 @@ jobs:
           for view in herd portrait graze; do
             python tools/check_capture.py "build/rural-fauna-$view.png"
           done
-          render --fixed-fps 20 --script res://qa/product_capture.gd -- --herd-only 2>&1 | tee build/product-herd-render.log
+          render --verbose --fixed-fps 20 --script res://qa/product_capture.gd -- --herd-only 2>&1 | tee build/product-herd-render.log
           grep -F OROM_PRODUCT_HERD_CAPTURE_OK build/product-herd-render.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-herd-render.log; then exit 1; fi
           python tools/check_capture.py build/gameplay-herd.png

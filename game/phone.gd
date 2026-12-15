@@ -35,6 +35,7 @@ var hold_weight:=0.0
 var grip_weight:=0.0
 var pose_driven_externally:=false
 var _gesture_weight:=0.0
+var _pose_settled:=false
 var _body_heading:=0.0
 var _lift_allowed:=true
 var selfie:=false
@@ -115,12 +116,14 @@ func setup(body: Node3D, climate_model: RefCounted, audio: Node = null, world_li
 	ui=PhoneUI.new();screen_viewport.add_child(ui);ui.setup(self)
 	model.visible=false
 	set_brightness(float(store.settings.brightness),false)
+	_pose_settled=false
 	_update_pose(0)
 
 func toggle() -> void:
 	if is_open:put_away()
 	else:
 		is_open=true;screen_on=true
+		_pose_settled=false
 		_update_viewports()
 		state_changed.emit(is_open,focus_mode)
 
@@ -182,17 +185,21 @@ func _update_viewports() -> void:
 	screen_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and not _background else SubViewport.UPDATE_DISABLED
 	camera_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS if is_open and screen_on and ui!=null and ui.current_app=="camera" and not _background else SubViewport.UPDATE_DISABLED
 
-func sync_held_pose(delta: float, facing: float, can_lift:=true) -> void:
+func sync_held_pose(delta: float, facing: float, can_lift:=true) -> bool:
 	# The player's evaluated body rotation, handset transform and wrist target
 	# are sampled in one physics pose. An idle/process pass must not move the
 	# phone again after the skin has already solved its hand contact.
 	pose_driven_externally=true
 	_body_heading=facing
 	_lift_allowed=can_lift
-	_update_pose(delta)
+	return _update_pose(delta)
 
-func _update_pose(delta: float) -> void:
-	if player==null or model==null:return
+func _update_pose(delta: float) -> bool:
+	if player==null or model==null:return false
+	# Once the release pose has been delivered, neither the concealed handset
+	# nor its disabled lens needs a transform write. Opening immediately wakes
+	# this path; service timers, saves, music and LAN remain in their own loops.
+	if _pose_settled and not is_open:return false
 	# Reach the actual trouser pocket before lifting the handset. Reversing
 	# this single gesture lowers the phone before releasing the hand, including
 	# an interrupted opening. Both curves are continuous and bounded.
@@ -226,6 +233,10 @@ func _update_pose(delta: float) -> void:
 			lens.global_basis=Basis(Vector3.UP,facing+_camera_yaw)*Basis(Vector3.RIGHT,_camera_pitch)
 			lens.fov=78.0 if camera_mode!="portrait" else 43.0
 	flashlight.visible=flashlight_enabled and is_open
+	# Return true on the final pocket tick too: the avatar must receive zero
+	# grip once before later settled ticks skip that redundant pose assignment.
+	_pose_settled=not is_open and _gesture_weight==0.0
+	return true
 
 func _process(delta: float) -> void:
 	if ui==null or _background:return

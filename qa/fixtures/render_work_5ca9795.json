@@ -1,0 +1,24 @@
+{
+  "source_commit": "5ca979591d8760753b10b6f8de190d0eee429306",
+  "scope": "Exact published source15 reference bytes, retained for bounded same-world water/orchard A/B. No original profile replacement.",
+  "files": [
+    {
+      "original": "shaders/water.gdshader",
+      "fixture": "qa/fixtures/water_5ca9795.gdshader",
+      "sha256": "ccfa0e2cb133583756ac134862403c1b6893e419e223b025dea40803bb65f01f",
+      "git_blob": "82345a5f5f9b61a5e8eb7f474d12d44f903de2fb"
+    },
+    {
+      "original": "shaders/lake_sky.gdshaderinc",
+      "fixture": "qa/fixtures/lake_sky_5ca9795.gdshaderinc",
+      "sha256": "183848b1f8fbf3b3bf181d5133c03da2fc7629f0b5a600df624b44b191976946",
+      "git_blob": "4c642e940b1c76cc998fbe50c092d27403a35aa7"
+    },
+    {
+      "original": "game/rural_world.gd",
+      "fixture": "qa/fixtures/rural_world_5ca9795.gd",
+      "sha256": "b63a1efb260ee2eb7260efe6dd216cacd03796e96904f7e86aabfbf5bf4871b8",
+      "git_blob": "cf3ef0735327668aa75cbca4fadf3ab5d2cd6fd4"
+    }
+  ]
+}

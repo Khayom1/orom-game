@@ -25,28 +25,42 @@ vec3 lake_horizon() {
 
 // Original layered alpine atlas. Coverage is geometric, never a brightness key.
 // Exactly the same angular samples are used by sky and lake reflections.
-vec4 ridge_sample(vec3 ray, bool reflection) {
+vec2 ridge_uv(vec3 ray) {
     vec2 uv = panorama_uv(ray);
     uv.y = (0.34 - ray.y) / 0.358;
-    float lod = 0.0;
-    if (reflection) {
-        vec2 dx = dFdx(uv);
-        vec2 dy = dFdy(uv);
-        dx.x = fract(dx.x + 0.5) - 0.5;
-        dy.x = fract(dy.x + 0.5) - 0.5;
-        vec2 dimensions = vec2(textureSize(ridges, 0));
-        dx *= dimensions;
-        dy *= dimensions;
-        float footprint = max(dot(dx, dx), dot(dy, dy));
-        lod = clamp(0.5 * log2(max(footprint, 1.0)) + 0.9, 1.25, 9.0);
-    }
+    return uv;
+}
+
+// Call in uniform control flow. The water's optional distant-horizon path
+// calculates this footprint before deciding whether its blend has any weight.
+float ridge_reflection_lod(vec2 uv) {
+    vec2 dx = dFdx(uv);
+    vec2 dy = dFdy(uv);
+    dx.x = fract(dx.x + 0.5) - 0.5;
+    dy.x = fract(dy.x + 0.5) - 0.5;
+    vec2 dimensions = vec2(textureSize(ridges, 0));
+    dx *= dimensions;
+    dy *= dimensions;
+    float footprint = max(dot(dx, dx), dot(dy, dy));
+    return clamp(0.5 * log2(max(footprint, 1.0)) + 0.9, 1.25, 9.0);
+}
+
+vec4 ridge_sample_lod(vec3 ray, vec2 uv, float lod) {
     vec4 land = textureLod(ridges, vec2(uv.x, clamp(uv.y, 0.001, 0.999)), lod);
     land.a *= 1.0 - smoothstep(0.333, 0.34, ray.y);
     return land;
 }
 
+vec4 ridge_sample(vec3 ray, bool reflection) {
+    vec2 uv = ridge_uv(ray);
+    float lod = 0.0;
+    if (reflection) lod = ridge_reflection_lod(uv);
+    return ridge_sample_lod(ray, uv, lod);
+}
+
 // A west-to-east pressure front occludes the sun before the first drops fall.
-vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
+// All texture reads in this body use explicit LOD; it contains no derivatives.
+vec3 lit_sky_prepared(vec3 ray, vec3 texel, bool reflection, vec4 land) {
     bool below_horizon = ray.y < 0.0;
     // The background lake mirrors the same ridges. This extends the finite
     // playable water mesh without a flat photographic horizon stripe.
@@ -54,7 +68,6 @@ vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
     float day = sky_state.x;
     float dusk = sky_state.y;
     float cover = sky_state.z;
-    vec4 land = ridge_sample(ray, reflection);
     float y = max(ray.y, 0.0);
     float height = sqrt(min(1.0, y * 1.25));
     vec3 zenith = mix(vec3(0.0016, 0.004, 0.019), vec3(0.042, 0.18, 0.48), day);
@@ -93,4 +106,9 @@ vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
     color = mix(color, stone, land.a);
     if (below_horizon) color *= vec3(0.68, 0.77, 0.82);
     return mix(color, horizon * 0.8, mist * (1.0 - smoothstep(0.0, 0.63, y)));
+}
+
+vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {
+    vec3 folded_ray = vec3(ray.x, abs(ray.y), ray.z);
+    return lit_sky_prepared(ray, texel, reflection, ridge_sample(folded_ray, reflection));
 }
