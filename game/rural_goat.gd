@@ -24,9 +24,15 @@ var _motion_speed:=0.0
 var _gaze:=0.0
 var _last_visual_distance:=0.0
 var _drink_correction:=0.0
+var _herd_guarded:=false
+var _bound_manager_id:=0
 
 func _ready() -> void:
 	name="Goat_"+str(record.get("id","unknown"))
+	# Keep the existing isolated motion/contact adapter contract. Production
+	# RuralFauna supplies this complete extension; a clear-route adapter still
+	# owns its disclosed route and the same ordinary physical capsule.
+	_bind_manager_contract()
 	add_to_group("orom_rural_goat")
 	set_meta("orom_kind","animal");set_meta("display_name","Бузи чарогоҳ")
 	collision_layer=0 if replica else 4;collision_mask=0 if replica else 1|4|16
@@ -60,8 +66,15 @@ func _collect(node:Node) -> void:
 	if node is MeshInstance3D:meshes.append(node)
 	for child in node.get_children():_collect(child)
 
+func _bind_manager_contract() -> void:
+	_bound_manager_id=manager.get_instance_id() if is_instance_valid(manager) else 0
+	_herd_guarded=_bound_manager_id!=0 and manager.has_method("constrain_motion") and manager.has_method("turn_allowed") and manager.has_method("activity_unobstructed")
+
 func _physics_process(delta:float) -> void:
-	if manager==null or record.is_empty():return
+	if not is_instance_valid(manager):
+		_bound_manager_id=0;_herd_guarded=false;return
+	if record.is_empty() or not is_finite(delta) or delta<=0.0:return
+	if _bound_manager_id!=manager.get_instance_id():_bind_manager_contract()
 	if replica:
 		var before:=global_position
 		global_position=global_position.lerp(record.position,1.0-exp(-delta*10.0))
@@ -76,20 +89,29 @@ func _physics_process(delta:float) -> void:
 	if not arrived:
 		var speed:=2.2 if record.state=="flee" else .85
 		desired=offset.normalized()*minf(speed,offset.length()/maxf(delta,.001))
-		desired=manager.steer(self,desired)
+	# Arrived animals still have a physical body. They must participate in
+	# temporary hazard/spacing decisions without losing their durable activity.
+	desired=manager.steer(self,desired)
 	if manager.stream!=null and not manager.stream.is_area_ready(global_position+desired*.5,1.2):desired=Vector3.ZERO
 	velocity.x=move_toward(velocity.x,desired.x,delta*4.0)
 	velocity.z=move_toward(velocity.z,desired.z,delta*4.0)
+	if _herd_guarded:
+		var constrained:Vector3=manager.constrain_motion(self,Vector3(velocity.x,0,velocity.z),delta)
+		velocity.x=constrained.x;velocity.z=constrained.z
 	velocity.y=-.6 if is_on_floor() else maxf(velocity.y-18.0*delta,-14.0)
 	var previous:=global_position
 	move_and_slide()
 	var moved:=Vector2(global_position.x-previous.x,global_position.z-previous.z).length()
 	_distance+=moved;_motion_speed=moved/maxf(delta,.001)
 	if Vector2(velocity.x,velocity.z).length()>.06:
-		rotation.y=lerp_angle(rotation.y,atan2(-velocity.x,-velocity.z),minf(delta*5.0,1.0))
-	elif arrived and record.state=="drink":rotation.y=lerp_angle(rotation.y,-PI*.5,minf(delta*4.0,1.0))
+		var wanted:=lerp_angle(rotation.y,atan2(-velocity.x,-velocity.z),minf(delta*5.0,1.0))
+		if not _herd_guarded or manager.turn_allowed(self,wanted):rotation.y=wanted
+	elif arrived and record.state=="drink":
+		var wanted:=lerp_angle(rotation.y,-PI*.5,minf(delta*4.0,1.0))
+		if not _herd_guarded or manager.turn_allowed(self,wanted):rotation.y=wanted
 	record.position=global_position;record.velocity=velocity;record.yaw=rotation.y
-	record.arrived=arrived and Vector2(velocity.x,velocity.z).length()<.18
+	var remaining:=Vector2(record.goal.x-global_position.x,record.goal.z-global_position.z)
+	record.arrived=remaining.length()<.22 and Vector2(velocity.x,velocity.z).length()<.18 and (not _herd_guarded or manager.activity_unobstructed(record))
 
 func _process(delta:float) -> void:
 	if skeleton==null or record.is_empty():return
