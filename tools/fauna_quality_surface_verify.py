@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draft: preserve evidence around one unchanged original Fauna fixture gate.
+"""Preserve evidence around one original or additive FAUNA-05 fixture gate.
 
 Install/commit under tools only after the source freeze is released. This
 external draft permits preparation but refuses native execution. No editor,
@@ -8,6 +8,7 @@ import, render/profile/full-main support, or automatic coordination waiting.
 import argparse
 import ast
 from datetime import datetime, timezone
+import hashlib
 import importlib.util
 import json
 import os
@@ -23,6 +24,24 @@ from types import SimpleNamespace
 sys.dont_write_bytecode = True
 GATES = ('fauna', 'world', 'motion', 'flee', 'turn', 'recovery', 'behavior',
          'lifecycle', 'audio', 'session-save')
+HERD_COMMON_SOURCES = ('qa/fauna_quality_json.gd', 'qa/fauna_quality_herd_launch.gd',
+                       'game/rural_fauna.gd', 'game/rural_goat.gd',
+                       'game/fauna_quality_gait.gd', 'game/fauna_quality_navigation.gd',
+                       'game/fauna_quality_audio.gd', 'game/rural_layout.gd', 'project.godot',
+                       'shaders/goat_coat.gdshader', 'shaders/goat_details.gdshader',
+                       'assets/rural_fauna/goat.glb', 'assets/rural_fauna/manifest.json')
+HERD_GATES = {
+    'herd-spacing': {'script': 'qa/fauna_quality_herd_spacing_test.gd', 'seconds': 125,
+                     'timing': 'fixed60', 'marker': 'OROM_FAUNA_QUALITY_HERD_SPACING_OK',
+                     'sources': HERD_COMMON_SOURCES},
+    'herd-vehicle': {'script': 'qa/fauna_quality_herd_vehicle_test.gd', 'seconds': 150,
+                     'timing': 'ordinary60', 'marker': 'OROM_FAUNA_QUALITY_HERD_VEHICLE_OK',
+                     'sources': HERD_COMMON_SOURCES + ('qa/fauna_quality_herd_decision_probe.gd', 'game/vehicle.gd',
+                         'game/vehicle_door.gd', 'game/shore.gd', 'qa/fauna_quality_recovery_test.gd',
+                         'qa/fauna_quality_behavior_test.gd', 'qa/fauna_quality_capture.gd',
+                         'qa/vehicle_dynamics_test.gd',
+                         'assets/vehicles/sarband_4x4.glb', 'assets/vehicles/manifest.json')},
+}
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_ARCHIVE_FILES = 512
 
@@ -189,11 +208,151 @@ def report_proof(path, gate, digest):
     return result
 
 
+def herd_gate(repo, engine, gate, run_tag, source, launch):
+    """Two exact argv forms; user/native flags cannot be appended or forwarded."""
+    if gate not in HERD_GATES or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', run_tag):
+        raise ValueError('Unknown herd gate or invalid fresh run tag')
+    if not re.fullmatch(r'[0-9a-f]{40}', source) or not launch.is_absolute() or launch.name != 'launch.json':
+        raise ValueError('Herd gates require an exact source and absolute launch.json')
+    item = HERD_GATES[gate]
+    command = [str(engine), '--headless', '--path', str(repo), '--script', 'res://' + item['script']]
+    command += ['--fixed-fps', '60'] if item['timing'] == 'fixed60' else ['--max-fps', '60']
+    command += ['--', '--fauna-quality-run=' + run_tag, '--fauna-quality-source=' + source,
+                '--fauna-quality-launch=' + str(launch)]
+    stem = 'build/fauna-quality-' + gate + '-' + run_tag
+    outputs = [stem + '.json', stem + '-progress.json', stem + '.json.part', stem + '-progress.json.part']
+    return command, item['seconds'], item['marker'], outputs
+
+
+def fresh_herd_outputs(paths):
+    for path in paths:
+        if path.exists() or path.is_symlink():
+            raise ValueError('Refusing a reused tagged report/progress/partial path: ' + str(path))
+
+
+def source_names(values):
+    """Normalize the two QA source maps without allowing aliases or traversal."""
+    if not isinstance(values, dict) or not values:
+        raise ValueError('Herd source map must be a nonempty object')
+    normalized = {}
+    for key, value in values.items():
+        if not isinstance(key, str) or not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{64}', value):
+            raise ValueError('Source map requires named SHA256 strings')
+        name = key.removeprefix('res://')
+        if not name or Path(name).is_absolute() or '\\' in name or any(part in ('', '.', '..') for part in name.split('/')):
+            raise ValueError('Source name is outside the checkout: ' + key)
+        if name in normalized:
+            raise ValueError('Aliased duplicate source name: ' + name)
+        normalized[name] = value
+    return normalized
+
+
+def vehicle_cache_inputs(repo, cache):
+    """Read this SUV's actual raw/cache MD5 binding before readiness or launch."""
+    relative = 'assets/vehicles/sarband_4x4.glb'
+    source = repo / relative
+    remap = repo / (relative + '.import')
+    if remap.is_symlink():
+        raise ValueError('Unexpected SUV import-remap symlink')
+    text = remap.read_text()
+    mapping = cache.section(text, 'remap'); deps = cache.section(text, 'deps')
+    path = cache.value(mapping, 'path')
+    if (cache.value(mapping, 'importer') != 'scene' or cache.value(mapping, 'type') != 'PackedScene'
+            or cache.value(deps, 'source_file') != 'res://' + relative
+            or not isinstance(path, str)
+            or not re.fullmatch(r'res://\.godot/imported/sarband_4x4\.glb-[0-9a-f]{32}\.scn', path)
+            or cache.value(deps, 'dest_files') != [path]):
+        raise ValueError('Unexpected SUV PackedScene cache remap; do not import automatically')
+    scene = repo / path.removeprefix('res://')
+    files = [remap, scene, scene.with_suffix('.md5')]
+    for filename in files:
+        if filename.is_symlink() or not filename.is_file() or not filename.resolve().is_relative_to(repo):
+            raise ValueError('Required regular SUV cache input is unavailable: ' + str(filename))
+    if source.is_symlink() or not source.is_file() or not source.resolve().is_relative_to(repo):
+        raise ValueError('Required regular SUV raw input is unavailable')
+    metadata = files[2].read_text()
+    recorded_source = cache.value(metadata, 'source_md5')
+    recorded_destination = cache.value(metadata, 'dest_md5')
+    if not all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{32}', value)
+               for value in (recorded_source, recorded_destination)):
+        raise ValueError('Malformed SUV source/destination MD5 metadata')
+    for filename, expected in ((source, recorded_source), (scene, recorded_destination)):
+        with filename.open('rb') as stream:
+            actual = hashlib.file_digest(stream, 'md5').hexdigest()
+        if actual != expected:
+            raise ValueError('Stale SUV source/destination MD5 binding: ' + str(filename))
+    return files
+
+
+def herd_partials_absent(repo, outputs, archived):
+    # An empty directory has an empty inventory, and a dangling link has
+    # exists()==false. Both still represent a partial path and must fail.
+    return not any(name in archived or (repo / name).exists() or (repo / name).is_symlink()
+                   for name in outputs[2:])
+
+
+def herd_marker(log, marker, report_path, check_count):
+    status = re.compile(r'\bOROM_FAUNA_QUALITY_HERD_(?:SPACING|VEHICLE)_(?:OK|FAILED)\b')
+    lines = [line for line in log.splitlines() if status.search(line)]
+    return type(check_count) is int and check_count > 0 and lines == [
+        marker + ' checks=' + str(check_count) + ' failures=0 report=' + report_path]
+
+
+def herd_report_proof(path, progress_path, plan, launch, launch_sha, digest):
+    """Require the new receipt contract; original aggregates remain untouched."""
+    result = {'path': str(path), 'passed': False, 'parsed': False, 'errors': []}
+    try:
+        blobs = []
+        for filename in (path, progress_path, launch):
+            if filename.is_symlink() or not filename.is_file() or not 0 < filename.stat().st_size <= MAX_ARCHIVE_BYTES:
+                raise ValueError('Required bounded regular evidence file is absent: ' + str(filename))
+            raw = filename.read_bytes()
+            if len(raw) > MAX_ARCHIVE_BYTES:
+                raise ValueError('Evidence grew beyond the declared archive bound')
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError('Herd evidence must be a JSON object: ' + str(filename))
+            blobs.append((raw, data))
+        (raw, data), (progress_raw, progress), (launch_raw, stored_plan) = blobs
+        result.update(bytes=len(raw), sha256=digest(raw), parsed=True,
+                      progress_bytes=len(progress_raw), progress_sha256=digest(progress_raw))
+        if digest(launch_raw) != launch_sha or stored_plan != plan:
+            raise ValueError('Stored launch bytes changed after the exact argv was committed')
+        identity = {key: plan[key] for key in ('run_tag', 'source_commit', 'gate', 'fixture_script')}
+        identity.update(launch_manifest_path=str(launch), launch_manifest_sha256=launch_sha)
+        for name, document in (('report', data), ('progress', progress)):
+            if document.get('complete') is not True or document.get('passed') is not True:
+                raise ValueError('Herd ' + name + ' is not literally complete=true/passed=true')
+            if type(document.get('failed')) is not int or document['failed'] != 0:
+                raise ValueError('Herd ' + name + ' requires integer failed=0')
+            if any(document.get(key) != value for key, value in identity.items()):
+                raise ValueError('Herd ' + name + ' does not bind the exact tagged script/source/launch')
+        checks = data.get('checks')
+        if not isinstance(checks, list) or not checks or any(not isinstance(row, dict) or row.get('passed') is not True for row in checks):
+            raise ValueError('Every nonempty herd check row must have literal passed=true')
+        result['check_count'] = len(checks)
+        if progress.get('sha256') != digest(raw):
+            raise ValueError('Completed progress does not bind the actual final report bytes')
+        if data.get('engine_sha256') != plan['engine_sha256']:
+            raise ValueError('Report engine bytes differ from the pinned launcher engine')
+        before = source_names(data.get('source_before'))
+        after = source_names(data.get('source_after'))
+        required = {HERD_GATES[plan['gate']]['script'], *HERD_GATES[plan['gate']]['sources']}
+        if before != after or not required.issubset(before):
+            raise ValueError('Herd source/input proof changed or omits required fixture/runtime inputs')
+        if any(plan['source_hashes'].get(name) != value for name, value in before.items()):
+            raise ValueError('Herd source/input hash does not equal the actual launch snapshot')
+        result.update(passed=True, all_check_rows_passed=True, source_count=len(before), identity=identity)
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError) as error:
+        result['errors'].append(str(error))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', required=True, type=Path)
     parser.add_argument('--godot', required=True, type=Path)
-    parser.add_argument('--gate', choices=GATES, required=True)
+    parser.add_argument('--gate', choices=GATES + tuple(HERD_GATES), required=True)
     parser.add_argument('--output-dir', required=True, type=Path)
     parser.add_argument('--source', required=True)
     parser.add_argument('--coordination-slot', required=True)
@@ -218,7 +377,12 @@ def main():
     cache_installed = repo / 'tools/fauna_quality_surface_cache.py'
     cache_path = cache_installed if cache_installed.is_file() else Path(__file__).with_name('fauna_quality_surface_cache.py')
     cache = module(cache_path, 'fauna_surface_cache_proof')
-    command, bound, marker, outputs = original_gate(original_path, repo, engine, args.gate)
+    additive = args.gate in HERD_GATES
+    launch_path = output / 'launch.json'
+    if additive:
+        command, bound, marker, outputs = herd_gate(repo, engine, args.gate, output.name, args.source, launch_path)
+    else:
+        command, bound, marker, outputs = original_gate(original_path, repo, engine, args.gate)
     start = controls.timestamp(args.not_before); end = controls.timestamp(args.end_by)
     check_slot(start, end, bound + 35, args.prepare_only)
     if controls.sha(engine) != original.ENGINE_SHA:
@@ -231,12 +395,30 @@ def main():
         if path.is_symlink() or not path.resolve().is_relative_to(repo / 'build'):
             parser.error('Only the original gate\'s own regular build output paths can be preserved')
         inventory(path, controls.sha)
+    if additive:
+        fresh_herd_outputs(owned)
     installed = repo / 'tools/fauna_quality_surface_verify.py'
     fixture = repo / command[command.index('--script') + 1].removeprefix('res://')
     required = [installed, original_path, repo / 'tools/fauna_quality_surface_render.py',
                 repo / 'tools/local_render.py', cache_installed, repo / 'project.godot', fixture]
+    cache_inputs = []
+    input_errors = []
+    if additive:
+        required += [repo / name for name in HERD_GATES[args.gate]['sources']]
+        required.append(repo / 'tests/test_fauna_quality_herd_controller.py')
+        required = list(dict.fromkeys(required))
+        cache_inputs = [Path(item['path']) for item in cache_before.get('files', {}).values()]
+        if args.gate == 'herd-vehicle':
+            try:
+                cache_inputs += vehicle_cache_inputs(repo, cache)
+            except (OSError, ValueError, TypeError, UnicodeError) as error:
+                input_errors.append('SUV cache input proof: ' + str(error))
+        if input_errors and not args.prepare_only:
+            parser.error('; '.join(input_errors))
     before = original.source_hashes()
     before.update({str(path.relative_to(repo)): controls.sha(path) for path in required if path.is_file()})
+    if additive:
+        before.update({str(path.relative_to(repo)): controls.sha(path) for path in cache_inputs})
     head, dirty = controls.git_state()
     if head != args.source:
         parser.error('Current HEAD does not equal the exact --source pinned by the coordination GO')
@@ -246,6 +428,8 @@ def main():
                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         committed = committed and found.returncode == 0 and path.is_file() and controls.digest(found.stdout) == controls.sha(path)
     runnable = Path(__file__).resolve() == installed and committed and not dirty
+    if additive:
+        runnable = runnable and cache_before['passed'] and not input_errors
     if not args.prepare_only and not runnable:
         parser.error('External draft cannot execute: install/commit after freeze and keep tracked source clean')
     plan = {'schema': 1, 'gate': args.gate, 'native_argv': command, 'native_timeout_seconds': bound,
@@ -259,6 +443,12 @@ def main():
             'output_dir': str(output), 'prepare_only': args.prepare_only, 'engine_launched': False,
             'preservation': 'Verified prior copies, fresh fixed output paths, verified fresh archives, then byte-identical prior restoration only after confirmed process-group release.',
             'limits': 'One unchanged headless fixture. No editor/import execution, posed renderer, full-main, profile, LAN, cold-save, broad Python or asset suite. Read-only goat cache proof does not replace the separately coordinated import job or its geometry contract.'}
+    if additive:
+        plan.update(run_tag=output.name, fixture_script='res://' + HERD_GATES[args.gate]['script'],
+                    timing_mode=HERD_GATES[args.gate]['timing'], report_path='res://' + outputs[0],
+                    progress_path='res://' + outputs[1], input_errors=input_errors,
+                    preservation='Refuse any existing tagged report, progress or .part. Preserve new files in place and verified archives only after actual process-group release. No original output is cleared or reused.',
+                    limits='One additive headless herd fixture only. Exact launcher argv proves fixed60 spacing or ordinary60 vehicle mode; consumed engine flags are not inferred from Godot argument APIs. No editor/import, rendering, performance, LAN, private cache creation or original gate changes.')
     if args.prepare_only:
         print(json.dumps(plan, indent=2)); return 0
     receipt = {'passed': False, 'plan': plan, 'prior': {}, 'fresh': {}, 'restore': {}, 'errors': [],
@@ -267,6 +457,7 @@ def main():
                'process_release': {'released': False, 'state': 'NOT STARTED', 'released_utc': None}}
     process = None
     native_start = 0.0
+    launch_sha = None
     cleared = set()
     output_created = False
     cancelled = []
@@ -286,14 +477,23 @@ def main():
             output_created = True
             with (output / 'launch.json').open('x') as file:
                 json.dump(plan, file, indent=2); file.write('\n')
+            if additive:
+                launch_sha = controls.sha(launch_path)
+                receipt['launch_manifest_sha256'] = launch_sha
+                fresh_herd_outputs(owned)
             # Copy every prior artifact before clearing any fixed path.
             for path in owned:
+                if additive:
+                    continue
                 if cancelled:
                     raise ValueError('Cancelled before launch; prior artifacts are retained')
                 if path.exists():
                     relative = path.relative_to(repo)
                     receipt['prior'][str(relative)] = copy_verified(path, output / 'prior' / relative, controls.sha)
             for path in owned:
+                if additive:
+                    cleared.add(str(path.relative_to(repo)))
+                    continue
                 if cancelled:
                     raise ValueError('Cancelled before launch; verified prior artifacts will be restored')
                 relative = str(path.relative_to(repo))
@@ -316,6 +516,11 @@ def main():
                 check_slot(start, end, bound + 35, False)
                 if cancelled:
                     raise ValueError('Cancelled before launch; no native process started')
+                if additive:
+                    fresh_herd_outputs(owned)
+                    expected = herd_gate(repo, engine, args.gate, output.name, args.source, launch_path)
+                    if (command, bound, marker, outputs) != expected or controls.sha(launch_path) != launch_sha:
+                        raise ValueError('Exact herd argv/bounds/launch manifest changed; no process started')
                 process = subprocess.Popen(command, cwd=repo, stdout=log, stderr=subprocess.STDOUT,
                                            start_new_session=True)
                 receipt['process_release'] = {'released': False, 'state': 'NOT RELEASED',
@@ -360,8 +565,8 @@ def main():
                 if str(relative) not in cleared:
                     continue
                 try:
-                    if path.exists():
-                        receipt['fresh'][str(relative)] = copy_verified(path, output / 'fresh' / relative, controls.sha, remove=True)
+                    if path.exists() or (additive and path.is_symlink()):
+                        receipt['fresh'][str(relative)] = copy_verified(path, output / 'fresh' / relative, controls.sha, remove=not additive)
                     backup = output / 'prior' / relative
                     if str(relative) in receipt['prior']:
                         restored = copy_verified(backup, path, controls.sha)
@@ -379,7 +584,17 @@ def main():
             receipt.update(log_sha256=controls.sha(log_path) if output_created and log_path.exists() else None,
                            marker_found=marker in log, error_or_fail_log=bool(original.BAD_LOG.search(log)))
             report_relative = Path(outputs[0]) / 'results.json' if args.gate == 'audio' else Path(outputs[0])
-            receipt['fresh_report'] = report_proof(output / 'fresh' / report_relative, args.gate, controls.digest)
+            if additive:
+                receipt['fresh_report'] = herd_report_proof(output / 'fresh' / report_relative,
+                    output / 'fresh' / outputs[1], plan, launch_path, launch_sha, controls.digest)
+                receipt['marker_found'] = herd_marker(log, marker, plan['report_path'], receipt['fresh_report'].get('check_count'))
+                progress_archive = receipt['fresh'].get(outputs[1], {}).get('.', {})
+                progress_matches = bool(progress_archive) and all(receipt['fresh_report'].get('progress_' + key) == progress_archive[key] for key in ('sha256', 'bytes'))
+                partials_absent = herd_partials_absent(repo, outputs, receipt['fresh'])
+                receipt['fresh_report'].update(progress_archive_matches=progress_matches, partials_absent=partials_absent)
+                receipt['fresh_report']['passed'] = receipt['fresh_report']['passed'] and progress_matches and partials_absent
+            else:
+                receipt['fresh_report'] = report_proof(output / 'fresh' / report_relative, args.gate, controls.digest)
             report_key = 'results.json' if args.gate == 'audio' else '.'
             archived = receipt['fresh'].get(outputs[0], {}).get(report_key, {})
             receipt['fresh_report']['archive_hash_matches'] = bool(archived) and all(
@@ -391,6 +606,8 @@ def main():
         try:
             after = original.source_hashes()
             after.update({str(path.relative_to(repo)): controls.sha(path) for path in required if path.is_file()})
+            if additive:
+                after.update({str(path.relative_to(repo)): controls.sha(path) for path in cache_inputs})
             head_after, dirty_after = controls.git_state()
             receipt.update(source_after=after, source_unchanged=before == after, head_after=head_after,
                            tracked_status_after=dirty_after, head_unchanged=head_after == args.source and not dirty_after)

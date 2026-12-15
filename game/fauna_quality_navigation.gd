@@ -11,6 +11,68 @@ const MAX_PATH:=48
 const CELLS_PER_TICK:=12
 const MAX_QUERIES_PER_TICK:=40
 const SOFT_WORK_USEC:=2200
+# Conservative horizontal torso outline measured from frozen mesh02d076d4f2:
+# all2444 rest torso/shoulder/rump vertices require radius<=.269366m about
+# this segment. This is a planning outline, not a replacement floor collider
+# or a claim that ears, grazing head, posed legs and all slopes are enclosed.
+const HERD_TORSO_RADIUS:=.28
+const HERD_TORSO_FRONT:=.40
+const HERD_TORSO_REAR:=.43
+
+static func horizontal(value:Vector3) -> Vector2:
+	return Vector2(value.x,value.z)
+
+static func torso_segment(at:Vector3,yaw:float) -> PackedVector2Array:
+	var forward:=Vector2(-sin(yaw),-cos(yaw))
+	var center:=horizontal(at)
+	return PackedVector2Array([center+forward*HERD_TORSO_FRONT,center-forward*HERD_TORSO_REAR])
+
+static func nearest_segment_point(at:Vector2,start:Vector2,end:Vector2) -> Vector2:
+	var direction:=end-start
+	var squared:=direction.length_squared()
+	return start if squared<.00000001 else start+direction*clampf((at-start).dot(direction)/squared,0.0,1.0)
+
+static func segment_separation(a:PackedVector2Array,b:PackedVector2Array) -> Vector2:
+	# Difference of the closest points, directed from b to a. For a fixed pair
+	# of convex segments this is also the distance gradient under translation.
+	var ab:=a[1]-a[0];var cd:=b[1]-b[0]
+	var cross:=ab.cross(cd)
+	if absf(cross)>.00000001:
+		var offset:=b[0]-a[0]
+		var u:=offset.cross(cd)/cross;var v:=offset.cross(ab)/cross
+		if u>=0.0 and u<=1.0 and v>=0.0 and v<=1.0:return Vector2.ZERO
+	var nearest:=a[0]-nearest_segment_point(a[0],b[0],b[1])
+	for candidate:Vector2 in [a[1]-nearest_segment_point(a[1],b[0],b[1]),
+			nearest_segment_point(b[0],a[0],a[1])-b[0],nearest_segment_point(b[1],a[0],a[1])-b[1]]:
+		if candidate.length_squared()<nearest.length_squared():nearest=candidate
+	return nearest
+
+static func segment_clearance(a:PackedVector2Array,b:PackedVector2Array) -> float:
+	return segment_separation(a,b).length()-HERD_TORSO_RADIUS*2.0
+
+static func torso_clearance(a:Vector3,a_yaw:float,b:Vector3,b_yaw:float) -> float:
+	return segment_clearance(torso_segment(a,a_yaw),torso_segment(b,b_yaw))
+
+static func swept_box_time(center:Vector2,half:Vector2,right:Vector2,forward:Vector2,velocity:Vector2,
+		other_center:Vector2,other_half:Vector2,other_right:Vector2,other_forward:Vector2,
+		other_velocity:Vector2,horizon:float) -> float:
+	# Exact continuous SAT for the two fixed-orientation projected rectangles.
+	# Callers inflate rotating vehicle bounds separately; no physics query.
+	var offset:=other_center-center;var relative:=other_velocity-velocity
+	var enter:=0.0;var leave:=horizon
+	for axis:Vector2 in [right,forward,other_right,other_forward]:
+		var extent:=absf(right.dot(axis))*half.x+absf(forward.dot(axis))*half.y
+		extent+=absf(other_right.dot(axis))*other_half.x+absf(other_forward.dot(axis))*other_half.y
+		var separation:=offset.dot(axis);var rate:=relative.dot(axis)
+		if absf(rate)<.00001:
+			if absf(separation)>extent:return INF
+			continue
+		var first:=(-extent-separation)/rate;var last:=(extent-separation)/rate
+		if first>last:
+			var swap:=first;first=last;last=swap
+		enter=maxf(enter,first);leave=minf(leave,last)
+		if enter>leave:return INF
+	return enter if leave>=0.0 and enter<=horizon else INF
 static var _frame:=-1
 static var _reserved:=0
 static var _spent_usec:=0
