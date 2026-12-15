@@ -79,6 +79,13 @@ class WeatherFogEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Pinned UBO shader source changed'):
             FOG.uniform_buffer_contract(self.root)
 
+    def test_extra_sampler_cannot_escape_by_living_outside_the_ubo(self):
+        self.sources()
+        path = self.root / 'shaders/shore.gdshaderinc'
+        path.write_text('uniform sampler2D unauthorized_texture;\n' + path.read_text())
+        with self.assertRaisesRegex(ValueError, 'unexpected sampler uniform'):
+            FOG.uniform_buffer_contract(self.root)
+
     def test_texture_drift_is_not_paid_for_by_the_uniform_delta(self):
         row = self.resource_pair(); row['after']['texture_bytes'] += 1
         with self.assertRaisesRegex(ValueError, 'Texture allocation changed'):

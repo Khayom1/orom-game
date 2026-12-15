@@ -309,5 +309,6 @@ replace a real collision query, actual rendered pixels or wave-depth inspection.
 The full original 131-check, ten-pair, fourteen-calibration replay is still
 required and has not yet been run for this correction.
 
-All 70 focused Python tests now pass. Neither production weather file, either
+All 71 focused Python tests now pass, including rejection of extra sampler
+uniforms outside the UBO. Neither production weather file, either
 actual shader caller, nor any immutable reference changed during this QA repair.

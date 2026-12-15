@@ -165,6 +165,8 @@ def uniform_buffer_contract(root=ROOT):
             layout = uniform_layout(expand(path, old))
             expected = common + ([] if old else [('vec4', 'weather_haze')]) + (water if kind == 'water' else [])
             require([(r['type'], r['name']) for r in layout['uniforms']] == expected, 'Changed UBO declaration order or unexpected uniform')
+            require(layout['samplers_outside_ubo'] == ['field', 'ridges', 'bed' if kind == 'water' else 'light_probe'],
+                    'Changed texture binding order or unexpected sampler uniform')
             name = kind + '_' + variant
             require(layout['ubo_bytes'] == UNIFORM_BUFFER_BYTES[name], 'Compiler-derived exact UBO size changed')
             layouts[name] = layout
