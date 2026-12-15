@@ -243,6 +243,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Proposed target for the existing Galaxy A35/mobile performance requirement: at least sustained playable 30 FPS in representative village and fog scenes on an appropriate mobile preset, with stable frame pacing; pursue higher performance where feasible. This is an engineering target, not a claim already achieved. Retain comparable before/after source, device/backend, settings, route, scene/time/weather, resolution, frame-time distribution and raw evidence. Actual physical-device acceptance remains pending until a supported device run or owner retest confirms it; if physical access is unavailable, publish exact emulator/software limits and a testable APK only after meaningful implementation and normal integrated gates. Never equate software rendering with A35 performance.
 - Coordinate OROM Terrain and OROM Fauna to preserve their current scope and measure costs of their changes before integration. The lead owns shared performance/Android work and should allocate safe non-overlapping tasks as needed. Continue existing LR-001–LR-021 without abandonment, preserve evidence, no duplicate full CI or additional paid resources, and do not merge the live inbox. Report actual fixes, measured results and remaining blockers in PR #2 and the normal checkpoint. No immediate session restart or stop requested.
 
+
+### LR-023 — Owner clarification: lead autonomy for LR-022
+- Status: NEW
+- Owner direction: Resolve the actual 10–20 FPS issue reported in LR-022 and substantially improve mobile optimization. The main GPT-6 Pro engineer independently decides the technical approach, priorities, timing, task allocation and coordination of OROM Terrain and OROM Fauna. The owner-side messenger communicates the desired result, not a mandatory engineering plan or division of work.
+- Preserve ongoing assignments and completed work; avoid unnecessary interruption, conflicting edits or abandoned tasks. Interpret LR-022's proposed implementation methods and allocation as suggestions, not compulsory instructions. The lead may choose a better approach based on measured evidence and current dependencies, within existing authorization and cost constraints.
+- Deliver real verified performance improvement, disclose limitations of physical-device verification, and acknowledge LR-023 at a normal checkpoint. No new session, restart or immediate interruption requested.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
