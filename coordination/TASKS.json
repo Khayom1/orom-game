@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_utc": "2026-12-15 19:11 UTC",
+  "updated_utc": "2026-12-15 19:36 UTC",
   "lead": "Existing OROM delivery/integration session; no background identity assumed",
   "repository": "Khayom1/orom-game",
   "baseline": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
@@ -37,9 +37,9 @@
       "last_verified_product_result": "Root verifiedC4original161+walk6,5renderobservers40,source16control227.09348s/C4travel234.27838s,+3.16385%singlefixedsim, alloriginalbounds;21rootopenedoriginals pluspriorC3review. C4source4c35integrated62e8; combinedAndroid/devicepending; priorfailuresretained.",
       "lead_messages_path": "coordination/messages/TERRAIN-01.md",
       "response_path": "coordination/status/TERRAIN-01.md",
-      "pending_lead_message": "LEAD-TERRAIN-019",
+      "pending_lead_message": "LEAD-TERRAIN-021",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 19:11 UTC",
+      "last_status_checked_utc": "2026-12-15 19:35 UTC",
       "pending_lead_messages": [
         "LEAD-TERRAIN-019"
       ],
@@ -64,7 +64,7 @@
         "TERRAIN-04"
       ],
       "completed_scoped_assignment": "TERRAIN-01",
-      "current_status": "02actual167passedcostpending;03actual56/261physicalsurvey passed with0.491m analytic deviation, noedgefix.04c0bfsource unchanged/nativerenderpending."
+      "current_status": "T02 original167pass and50PNGretained; originalMobilecostpending. T03 original56/261surveyaccepted; boundednativebedproposalongoing. T04 originalmat/sourceand6ownedprocesschecksprepared; native/artcostpending. Noenginewithoutnewgrant."
     },
     {
       "id": "FAUNA-01",
@@ -90,9 +90,9 @@
       "last_verified_product_result": "Actualcandidate05exit0end16:19:48.095844,100/100complete,375samples27PNGs,402frames26.8sfinalizedAVIwithPCM. Rootverified30sourceGitsha,all27PNGhashes,report/progress/moviefooterandopenedfouroriginalviews; coat/bodyartlimitsremain. Source9128integrated62e8; combinedLAN/Android/listening/A35pending; originals03FAILED04INCOMPLETEretained.",
       "lead_messages_path": "coordination/messages/FAUNA-01.md",
       "response_path": "coordination/status/FAUNA-01.md",
-      "pending_lead_message": "LEAD-FAUNA-025",
+      "pending_lead_message": "LEAD-FAUNA-027",
       "readiness": "THREE_ASSIGNED_ACK_OBSERVED_CURRENT_SOURCE_IMPLEMENTING_NEXT_TWO_QUEUED",
-      "last_status_checked_utc": "2026-12-15 19:11 UTC",
+      "last_status_checked_utc": "2026-12-15 19:35 UTC",
       "pending_lead_messages": [
         "LEAD-FAUNA-025"
       ],
@@ -121,7 +121,7 @@
         "FAUNA-05"
       ],
       "completed_scoped_assignment": "FAUNA-01",
-      "current_status": "03actual40PNG originalposedpassed, artunaccepted;043originalfauna headlessallocated.04perceptionstarvationfixactive;05separatesourceACK049."
+      "current_status": "F03 original18native/98posedchecksacceptedscopes, anatomyartandremainingworld/motionstillpending. F04 strongestoccludedsourcebugrepairactive. F05crowding/hazardworkactiveafterpublication, noenginewithoutgrant."
     }
   ],
   "additional_claim_policy": "Within owned paths autonomous. Outside scope propose exact paths/dependencies/acceptance in own proposal record; only lead changes registry before implementation or ownership transfer.",
@@ -315,13 +315,13 @@
       "id": "LEAD-RENDER-BUDGET-02",
       "branch": "quality/orom-render-budget",
       "commit": "1623660a19dc18c3d4eec63dd885897c747f25a2",
-      "state": "NATIVE70_PASS_MOBILE03_FAILED_HOSTED_ADAPTER_UNDER_REVIEW",
-      "reason": "Native03 failed the unchanged90s readiness gate; full packet Library6051e190. Separate95-sample headless diagnostic reached73cells+backdrop in13.213s, Librarya6536c2d; no Mobile cause or A35 FPS conclusion. Review a88c passed677-source/raw-archive admission and123 synthetic tests; independent late-interruption/plan-expiry/download-cap fixes are being made before any cloud GO.",
-      "library_evidence": "libfile_6051e1908dc08191bb6f77315d41bd7c",
+      "state": "ORIGINAL_HOSTED_RENDER_SECOND_READY_FAILED_BOUNDED_STREAM_REPAIR_PUBLISHED",
+      "reason": "a34 actual70nativepass but25/27fullrenderfails second90sregion,46queued. Alloriginal4coastPNG240samplespreserved. Mainfinalization0.410ms/stage versus2msbudgetexposesone-stage/framecadencewaste. New1965boundedstagebatchkeepsallgeometry/readiness andoneworker; QAecb3 unrun. Fulloriginal600/660eightblocksstillrequired.",
+      "library_evidence": "libfile_51cdbee5f9f081918798368322279c51",
       "verification": {
-        "branch": "quality/orom-render-budget-verification",
-        "commit": "a88c8940309945da12a5129504342349e8570c7f",
-        "state": "REVIEW_FIXES_PENDING_NO_ACTIONS"
+        "commit": "a34ca550146573b947de93f51c77feb9a98f6cd6",
+        "state": "ACTUAL_FAILED_SECOND_READY",
+        "run": 49622827512
       }
     },
     {
@@ -334,32 +334,59 @@
     },
     {
       "id": "LEAD-STEERING-RIM-03",
-      "commit": "92e65f50c2dd23e210076b4cf5212e50c81363fc",
-      "state": "SOURCE_NATIVE120_90_PASS_ORIGINAL6_SIGKILL_RETAINED",
-      "reason": "Exact92e65 import/bake/native120+90 passed. Original6 Mobile child was SIGKILLed after234.516099s before285s bound; final resource/input proof released18:30:13.124089, no PNG/report. Librarybfb10b3b retains the failure. Exact-raw public-runner original6/additional13 adapter remains under review.",
+      "commit": "630b799db7b5f894a378be0904af00b847ecbcd5",
+      "state": "NATIVE120_90_PRESERVED_PUBLIC_SUCCESSOR_BACKEND_FAILURE_UNDER_REVIEW",
+      "reason": "92e65runtime/modelunchanged;630b correctsexactone staleSUVsettlementmanifestrecord tobakedf7d2206064B. cdde publicrun49624014041 failedprovenancepreimport preserved. New7supportonlyverificatione282/run49627505121 nowpassespreviousboundary; original120/90/6views23/13views48movie/audioacceptancepending.e282actualstage9failed, originalasset/provenance/import/bakeallpassed; actualfailureunderreview.",
       "library_evidence": [
         "libfile_325a333e568c819183cb5e8d1bafc3a7",
-        "libfile_bfb10b3b9b588191b1219207d3059129"
+        "libfile_bfb10b3b9b588191b1219207d3059129",
+        "libfile_4e86eb6db3a08191bde2fa7705fa272f"
       ],
       "verification": {
         "branch": "quality/orom-steering-visual-verification",
-        "raw_helper_commit": "8e26cc46974baef4148b99182d6cc3202b267a37",
-        "state": "SOURCE_ONLY_NO_ACTIONS"
+        "commit": "e282548e4d4a5e09a9957e8c03ffab9a105d22c5",
+        "run": 49627505121,
+        "state": "ACTUAL_FAILED_BACKEND_SELECTION_AFTER_IMPORT"
       }
     },
     {
       "id": "LEAD-LAN-HOST-FOREGROUND-01",
       "branch": "quality/orom-lan-host-foreground",
       "commit": "1344cb5244e61829450987b931d4b7dcb820b099",
-      "state": "RUNTIME1344_FROZEN_READY_DRIVER_FIXTURE_PREPARED",
-      "reason": "Actual BEFORE run02 received122 zero-gas packets because its sole W event preceded boarding completion; this is not lifecycle-bug reproduction. Groups released18:38:52.551069; failure Library7f56bc09. Controller4d6f/new fixturee22ed04 requires actual READY_DRIVER within unchanged20s and observes real W input;101 synthetic tests passed. Plan03 SHA408379bf over unchanged a49/1344 views is unrun. Original courtesy311433 remains queued."
+      "state": "ACTUAL_BEFORE45_OF55_AFTER55_OF55_CLIENT22_BOTH_ACCEPTED",
+      "reason": "Runtime1344; observer4d4 includes original54+21 plus one finalACK-releaseeach. BEFORE ten real blocked/throttle/quietresume failures, AFTER all77. 117Pythonchecks. Bothinitial/resumedW actuallydrive, blockedpacketstimestampunchanged,550mswatchdog maintained, explicitfinalreceipt and processreaping. LocalLinuxlifecycleacceptanceonly, not AndroidOS events.",
+      "library_evidence": "libfile_dd736cf9ad44819189e9d9d749c0b45e"
     },
     {
       "id": "LEAD-WATER-AIR-03",
-      "branch": "quality/orom-water-air-cap",
-      "commit": "810c8fa6b2a9a72ad661558d4972119338e4c563",
-      "state": "FROZEN_SOURCE_REMOTE_VERIFICATION_RUNNING",
-      "reason": "Weather haze color controls extinction while clear water remains unchanged. Exact-raw verificationdf5/run49619619927 passed initial native/calibration workflow steps; full weather/Night/ABBA and original image audit pending. Both setup failures are preserved."
+      "branch": "quality/orom-water-clear-guard",
+      "commit": "f812ade55037ab8a8ceb66327cff3b39b5a0e374",
+      "state": "ORIGINAL_NATIVE_RENDER_PROFILE_ACCEPTED_INTEGRATION_PREPARING",
+      "reason": "c9f publicrun49625285403 success; original837members120PNG/480intervals independentlyaudited. Fiveclearpairszerochannelchanges; exactcleararithmetic retained. All42/47/131/69/49/65/54native/rendergatespass. Rootopenedoriginalfogbefore/after,clearafter,moonnightafter. Fogcoherencefixed, farlandedge/coarsesand/AAA/A35notaccepted.",
+      "library_evidence": "libfile_329032e093dc8191bac97740a8e81388"
+    },
+    {
+      "branch": "quality/orom-stream-stage-budget",
+      "commit": "ecb3a8d438dae6a98a5faa086573f52f3b5a7345",
+      "state": "PUBLISHED_REVIEWED_NATIVE_PAIR_QUEUED",
+      "paths": [
+        "game/world_stream.gd: _process only plus3diagnostics",
+        "qa/stream_finalize_budget_test.gd",
+        "docs/STREAM_FINALIZE_BUDGET_17.md"
+      ],
+      "reason": "Runtime1965 same2000us/max3stages/oneworker, all25othermethodsbuilderunchanged. QAonlyecb3 owns195sTimer beforefirstnative, exactold/newfixtureidentical. Actual10FPScadence stresscap nofixedfps, original90s/1.5sready, actualmeshhashandnativecollidercomparison. No latencygainclaim untilrun.",
+      "id": "LEAD-STREAM-BUDGET-03"
+    },
+    {
+      "branch": "quality/orom-phone-memory",
+      "commit": "1d1ee312d2417206280e02c1a5f699e5911cef61",
+      "state": "GENUINE_BEFORE_SIX_STATE_FAILURES_QA_TIMER_TEARDOWN_REPAIR",
+      "reason": "Runtimecf11 phoneUIcded generationboundmismatch andrestoredfaces/score.047typedWeakRefparsefailurepreserved;050actual33checks27pass6expectedstatefailures plusoneunattributedSceneTreeTimerleak. AFTERnotlaunched, no falsepairacceptance. QAowned15sTimer+twoordinaryframes successor pending, unchanged33assertions and0.85runtime. Otherphoneapps andlifecycle stillcombinedacceptancerequired.",
+      "library_evidence": [
+        "libfile_ace93cb54284819189373fa16f1e4f33",
+        "libfile_dec23281fa408191a7719208b9ed0e94"
+      ],
+      "id": "LEAD-PHONE-MEMORY-03"
     }
   ],
   "queued_assignments": [
@@ -425,8 +452,8 @@
     "latest": "Verified/home/agent separate4.9GiBtmpfs about4.8GiBfree; roleevidencedirscreated. No remount. Rootonlyremoved34.66MBindependentlyverifiedduplicatedownloadcache; originalevidencepreserved. Active/tmpnearcapacity, do not clonewholepreparedassets."
   },
   "resource_coordination": {
-    "utc": "2026-12-15 18:53:58 UTC",
-    "state": "TERRAIN02_ORIGINAL_HEADLESS_SEQUENCE_RUNNING",
+    "utc": "2026-12-15 19:35 UTC",
+    "state": "ORIGINAL_A49_COURTESY_ONE_NATIVE_ATTEMPT",
     "windows": [
       {
         "owner": "Lead previous native/Mobile/LAN",
@@ -466,7 +493,7 @@
       }
     ],
     "no_exclusivity_claim_without_evidence": true,
-    "latest": "Terrain02 alone under QUALITY037 until19:05 or actual release. Travel10/10 on d3bf passed1547.536m and three bridges. Source-only tests and brief read-only archive scans may overlap: no isolated performance claim. Water third attempt49619619927 is progressing; both earlier setup failures are durable."
+    "latest": "QUALITY051 PR2comment7747277431: internal render_ci only, original a49 courtesy205/220/280+5 after phone050 actualrelease19:30:05.179695. Source16 original104+129 actualpass. Publicsteering049 independent. Root stream bounded2ms scheduling fix1965 with QA-owned-watchdog successor ecb3 is published, native pair unrun; no readiness/geometry/worker-budget relaxation.051prelaunchrefusedinsufficientremainingwindow;051Aextended19:45noengineyet."
   },
   "owner_action": {
     "request": "LR-026",
@@ -555,7 +582,7 @@
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACTIVE_LEAD_IMPLEMENTATION",
       "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
-      "current_evidence": "Waterdf5 actual130/131 render failed strict clear RGB1-LSB guard;42+47+69passed, Night/ABBA skipped; originalZIP/artifact preserved. Narrow uniform clear-path successor source under review. Steering cdde exact663source/78Python passed; reviewed public verification ref created. Genuine LANhost BEFORE target repro has9 intended failures plus independent DONE-flush race; fixture successor pending. Phone memory reset/reopen timer race being repaired in separate private3e4 source."
+      "current_evidence": "Waterc9f actualalloriginalgatespassed120PNG480intervals; root directlyinspectedfog/clear/moon, narrowwateraccepted and integratedsourcepreparationassigned. LAN1344 original BEFORE45/55+22/22 -> AFTER55/55+22/22 with actualW/pause/focus/ownership/packet facts; libfile_dd736c…. PhoneUIcf11 genuine six reopening/stalerounddefects reproduced, pair02 stopped on fixturetimerleak beforeAFTER; ownedTimer QA successor ongoing. Steering630b staleoneSUVmanifest corrected, publice282originalrun active."
     },
     {
       "id": "LEAD-PERFORMANCE-02",
@@ -567,7 +594,7 @@
         "game/player.gd: scoped capsule/physics work",
         "game/npc.gd: scoped capsule/physics work",
         "game/swim_motion.gd: scoped capsule/physics work",
-        "game/world_stream.gd: only after explicit per-change Terrain handoff; currently frozen",
+        "game/world_stream.gd: lead-owned _process batching only; all helper-owned topology/height/coverage/geometry methods unchanged",
         "qa/mobile_quality_profile*",
         "tools/mobile_quality_profile*",
         "tests/test_mobile_quality_profile*",
@@ -591,7 +618,7 @@
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACTIVE_LEAD_IMPLEMENTATION",
       "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
-      "current_evidence": "a34ca550/tree424ac538 exact677source and130Python passed. Public standard run49622827512 passed originalraw/freshimports/bake/backend selection and is executing retained native policy+fullmain ABBA. All600/660+5,90sreadiness and480intervals/8PNGs unchanged. Originalwalk regression and localnative03failure retained; noA35 gain."
+      "current_evidence": "Originala34 fullscene failedsecond90sreadiness; firstregion73.369s, maxstage0.410ms. Runtime1965 runs atmost3 ready mainthreadstages withinexisting2000us softbudget then starts same one worker immediately; all25 othermethods and entireMeshBuilderbyteunchanged. QA-onlyecb3 owned195sTimer published; source-boundpairplanprepared noengine yet. Original43 and full600/660eightblocks stillrequired. Partialcoast intervals not fullperformanceacceptance; A35targetunverified."
     },
     {
       "id": "LEAD-DELIVERY-03",
@@ -621,7 +648,8 @@
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
       "receipt_state": "ACTIVE_LEAD_IMPLEMENTATION",
-      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership."
+      "engine_permission": "No native/editor/import/profile launch without a fresh explicit lead allocation; source review and bounded implementation may proceed within ownership.",
+      "current_evidence": "Source16 originalruralLAN actual104/104+129/129, hostcourtesy21.029s measuredcorrecthostclock; durablelibfile_b8359e8d08208191891db07eee8fb054. Combineda49 under051 originalrun now. Fullintegration3e4 remainsunshipped; waterf812 acceptedscopes integrationpreparationactive. Same-sourceARM64code17/fullworkflow/24minsoak notyetexecuted."
     },
     {
       "id": "TERRAIN-02",
@@ -684,7 +712,7 @@
         "Bounded instancing/texture/geometry cost; no obstruction of routes or hidden water/shore physics mismatch."
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
-      "receipt_state": "ACK063 actual040child19:05:37.547573–19:05:42.181055,56/56,261rows31productionmeshes. Root836boundfiles/log/reportauditpassed;1271privateinputsunchanged. Native/near rendererror0.000017698m; analytic/nativebederror0.491487634m retained; physical_edge_fixed=false.",
+      "receipt_state": "ACK063 actual040child19:05:37.547573–19:05:42.181055,56/56,261rows31productionmeshes. Root836boundfiles/log/reportauditpassed;1271privateinputsunchanged. Native/near rendererror0.000017698m; analytic/nativebederror0.491487634m retained; physical_edge_fixed=false. Complementarywatercalleraudit identifiesactualfinitebridge-loweroffsets+1.60/+1.65m where analyticdepth.42 vs native.05522/.03111 cross.08/.10predicates; maximum.491m pointitselfdry. Actor/contactprobe needed beforeacceptingphysicalrepair.",
       "engine_permission": "040 completed/released; only source/evidence/proposal work now. No sharedphysical edit or nextnative permission.",
       "activation": "03 first coherent2653 freeze preserves02 replay; all sharedphysical edits remain proposals."
     },
@@ -724,7 +752,7 @@
       "id": "FAUNA-03",
       "role": "OROM Fauna",
       "priority": 1,
-      "state": "ORIGINAL_IMPORT_AND_POSED_40PNG_PASSED_ART_AND_NATIVE_PENDING",
+      "state": "ORIGINAL_IMPORT_POSED_AND_FAUNA18_PASSED_ART_AND_REMAINING_NATIVE_PENDING",
       "objective": "Refine the existing goats' close anatomy, coat, face and hoof silhouettes while retaining verified support gait and identity.",
       "allowed_paths": [
         "tools/build_rural_goat.py",
@@ -750,8 +778,8 @@
         "Stay within original two-surface and roughly<=12000-triangle budget; any texture justified/mipped/manifested and measured; no photorealism claim from tests alone."
       ],
       "assigned_utc": "2026-12-15 16:31:37 UTC",
-      "receipt_state": "Actual039posed98checks20pairs40PNG32.6524s with rootCRC/hash/source review; correct muzzle improved but ribbon ears/hornpinch/coarsehoovesremain. Original40PNG packetsdurablelibfile_31bc0ec652808191b4562f272f33e700 andhelperlibfile_f133f252ac248191b9847f5766675aa2. Originalfirstfauna gate underfresh043 only.",
-      "engine_permission": "QUALITY043 FAUNAhelperonly19:10–19:16UTC, frozen1ad8, originalfauna150s/185admission/5cleanup, outputfauna03-original-fauna-next01; noimport/othergate/render/duplicate.",
+      "receipt_state": "Originalfauna043 actual19:11:37.633858–19:12:24.702879,18/18, exact1ad8, freshreport582c5c86…; rootverifiedall107sourceandpriorreportrestoration. 40posedimages/98checksretained; ears/horn/hoovesartopen. All otheroriginalworld/motion/flee/recovery/save/audio/fullmainunaccepted.",
+      "engine_permission": "043 actualcompleted/released; nextoriginalworld/motion mayprepare exactunchangedplan, noenginewithoutfreshgrant.",
       "current_source": "1ad8cc555cf1c7b226aa51678bb8af42cd612149",
       "art_followup": "LEAD-FAUNA025: preservefrozen1ad8 and alloriginalnative; separate bounded ears/horn/hoof proposal after narrow04sensesfix;15bones/twoopaquematerials<=12000tri preserved."
     },
@@ -832,35 +860,41 @@
     "state": "PUBLISHED comprehensive28LR/68original substantive requirements, nine owned packages with exact scoped evidence and unresolved acceptance; historical checkpoints clearly separated."
   },
   "engine_reservation": {
-    "owner": "External FAUNA helper only",
-    "state": "ORIGINAL_FAUNA03_ONE_HEADLESS_GATE_ALLOCATED",
-    "not_before": "2026-12-15T19:10:00Z",
-    "end_by": "2026-12-15T19:16:00Z",
-    "last_actual_release": "Internalhost-focusBEFORE bothgroupsreaped/gone19:08:50.073911UTC; T03released19:05:42.181055; F03posedreleased19:03:38.971046.",
-    "reason": "QUALITY043/comment7746652762. Exact1ad8; originalfauna150/185/5; no othergate/import/render. InternalLAN prepares narrowteardownhandshake beforeAFTER.",
+    "owner": "Internal render_ci only",
+    "state": "QUALITY051A_SAME_ORIGINAL_A49_ATTEMPT_WINDOW_EXTENDED",
+    "not_before": "2026-12-15T19:34:00Z",
+    "end_by": "2026-12-15T19:45:00Z",
+    "last_actual_release": "Phone050 stopped19:30:05.179695 beforeAFTER after genuine six-state failures plus strict timer-leak failure; source16courtesy048 retired19:28:25.922638.",
+    "reason": "PR2comment7747277431; exacta49c07b/treecce4f61; plan311433; original205/220/280+5; no local renderer/import/editor/secondnative or retry.051 controller prelaunchrefusal19:35:15.798:284.202remaining<280+5, noengine/output.051Aexplicitend19:45 preservesfullbound.",
     "remote_runs": [
-      {
-        "id": 49619619927,
-        "commit": "df5a690e39b66bb8ee2a9348ca9bf1b97f73456f",
-        "state": "FAILED_ORIGINAL_RENDER130_OF131_STRICT_CLEAR1LSB",
-        "artifact": 16918795720,
-        "library": "libfile_42fbf2609ee48191a71a2118f227907f",
-        "scope": "Originalraw42+47+69passed; allPNG/sourceaudited; Night/ABBA skipped; noautomaticretry."
-      },
       {
         "id": 49622827512,
         "commit": "a34ca550146573b947de93f51c77feb9a98f6cd6",
-        "state": "RUNNING_ORIGINAL_NATIVE_AND_ABBA",
-        "runner": "publicstandardubuntu-24.04",
-        "observed_utc": "2026-12-15T19:07:10Z"
+        "state": "FAILED_ORIGINAL_SECOND_REGION_READINESS25_OF27",
+        "library": "libfile_51cdbee5f9f081918798368322279c51",
+        "scope": "Native70pass; four coast blocks/240intervals/4PNGs exist; second original90s readiness failed with46queued. No full480/8view or A35acceptance."
       },
       {
+        "id": 49624014041,
         "commit": "cddeaa978a3a371f2eb9d9deada0310a1285d3b2",
-        "state": "REVIEWED_RESERVED_RUN_REF_CREATED_ACTUAL_RUN_ID_PENDING",
-        "ref": "verification/orom-steering-visual-run",
-        "runner": "publicstandardubuntu-24.04"
+        "state": "FAILED_STALE_SETTLEMENT_SUV_MANIFEST_BEFORE_IMPORT",
+        "library": "libfile_4e86eb6db3a08191bde2fa7705fa272f",
+        "scope": "78Pythonpass; no native/render result. ExactoneJSONrecord corrected630b, model/licensing/gatesunchanged."
+      },
+      {
+        "id": 49625285403,
+        "commit": "c9f64f229917d04eb492de1acb6b4c83efe54ed8",
+        "state": "SUCCESS_ALL_ORIGINAL_WATER_WEATHER_NIGHT_ABBA",
+        "library": "libfile_329032e093dc8191bac97740a8e81388",
+        "scope": "42composition47weather-native131weather-render69water-optical49Night65deband54ABBA; original120PNG/480uncappedrawintervals; all5clearpairsbyte/pixelexact. Runtimef812 narrowwateraccepted; landedge/artremainopen."
+      },
+      {
+        "id": 49627505121,
+        "commit": "e282548e4d4a5e09a9957e8c03ffab9a105d22c5",
+        "state": "FAILED_BACKEND_SELECTION_AFTER_ALL_IMPORT_BAKE_SUCCESS",
+        "scope": "Allprovenanceandfreshimport/configure/reimport/texture/bakePASS; backendstep9failed19:29:53 beforeallnative/render. Originalartifact/logretrievalpending; no retry."
       }
     ],
-    "next_go": "Fresh specific grant afteractualrelease. CorrectedLANBEFORE/AFTER/courtesy, remainingFauna03/04, Terrain02Mobile/03bank/04originalacceptanceallremain."
+    "next_go": "Fresh grant after actual051release. Phoneowned-watchdog fixture repair/pair03, rootstream before/afterpair+original43, T02Mobile, T03originalmesh, F03originalworld/motion and F04perception remain queued. No gate inherited from unrelatedscope."
   }
 }
