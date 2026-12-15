@@ -156,3 +156,54 @@ original or new name, with identical types and arity.
 This corrects the compiler contract. Visual acceptance and all original
 pixel, resource and mean limits still require a new actual run. No retry was
 performed during the reserved external Terrain window, 15:25–15:35 UTC.
+
+## Corrected c670: actual result on 2026-12-15
+
+The preceding rejection and pending descriptions record the earlier checkpoints.
+The corrected exact source `c670d0ac1ce588bbc58f3b82781f8aa2d5dd8158` subsequently
+ran from 16:23:14.230790 to 16:26:34.602358 UTC. The unchanged 600-second native
+bound was retained. It completed in 200.363 seconds with **58/58 assertions,
+exit 0 and no engine/shader/leak errors**. The official 4.6.3 engine, private
+Mesa backend, all 553 tracked source blobs and all raw/imported inputs matched
+their before/after inventories. This was actual Forward Mobile/Vulkan on
+llvmpipe, with no fixed-FPS mode; it is not a physical phone result.
+
+Original evidence is in `build/night-sky-deband/corrected-c670-attempt1/`.
+The native report SHA256 is
+`834dcf97bfa2a97e9f6930efb2170e0d274d7260049c306e67b8732cc8e3d4c9`;
+the complete child log SHA256 is
+`66988edb10417ab207232b7e54fe7fd50e3e6eb5e9d0e5d21c0ec32b389da6ab`.
+The original report remains unmodified; a separate review receipt records
+which originals were opened and their visual limitations.
+
+All five paired views met the original limits. Day output is exactly unchanged;
+all 944 unobstructed water-ray pixels are exactly unchanged. Maximum night
+channel differences are 7 for coast, 8 for moon and 6 for cloud, within the
+unchanged limit of 9. The largest signed mean channel difference is
+0.664577/255 in the moon view, below 1/255. Draw calls, primitives and measured
+resource allocations match within every pair. All 24 staged camera samples
+were captured, and the returned camera image is exactly identical to the start.
+
+Direct inspection of the ten paired originals shows fewer broad gradient/halo
+bands while the sparse stars, moon, clouds and shoreline remain. **Fine fixed
+grain is visible**, especially across the dark blue sky. This is a deliberate
+bounded tradeoff, not acceptance of the entire sky as cinematic or physically
+accurate. Motion start, return and representative original frames were also
+opened; this is not a played-back movie or proof of every possible camera speed.
+The numeric motion and exact-return checks remain separate from that inspection.
+
+The short sequential coast samples contain 60 actual intervals per phase:
+
+| Metric | Before | After |
+|---|---:|---:|
+| Mean FPS from elapsed intervals | 10.567589 | 9.827522 |
+| p50 interval, ms | 90.266 | 96.127 |
+| p95 interval, ms | 142.761 | 136.772 |
+| p99 interval, ms | 178.296 | 167.292 |
+| Draw calls / primitives | 52 / 130762 | 52 / 130762 |
+
+These samples do **not** demonstrate a speed improvement: the after median is
+higher. They are a limited frozen-scene software-renderer observation, with
+inspection-mode audio/autosave/AI exclusions. Cold preparation/settling times
+are not benchmark results. Physical A35 performance, sustained shipping cost,
+and final integrated weather behaviour remain outside this isolated proof.
