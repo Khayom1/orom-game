@@ -1,0 +1,1638 @@
+{
+  "changes": [
+    {
+      "integrated": {
+        "bytes": 1010,
+        "mode": "100644",
+        "oid": "7af82dacee83fb25d6e769e954f42b961080f71f",
+        "sha256": "3148b497716cd8bc4d73f71aa71b6fbf5e7c162b0394456f9fe71e677bc9a3b2"
+      },
+      "path": "assets/audio/fauna/LICENSE.txt",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 37484,
+        "mode": "100644",
+        "oid": "970ccc977e08b6b947cb740d19faac254aaf86be",
+        "sha256": "e056a1d72feef5810ffde45572a6663971bc53475106266a9cf313bfb08cd466"
+      },
+      "path": "assets/audio/fauna/bleat_0.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 45164,
+        "mode": "100644",
+        "oid": "54d24fb308e62091c2c462618cb47e05b27467cf",
+        "sha256": "730d51a3f467d6cc7f5834364ec52768e5bad6ac8c09cb0f246255f062464d06"
+      },
+      "path": "assets/audio/fauna/bleat_1.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 50924,
+        "mode": "100644",
+        "oid": "ddfdd39c26e7628ac84dae567a742543f181563a",
+        "sha256": "29d65313c573fe8b8c98c00dd05903a1aa7e63a94974b4c4603ea5f98b1ad394"
+      },
+      "path": "assets/audio/fauna/bleat_2.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 7244,
+        "mode": "100644",
+        "oid": "595c2ce6857b07b34d24cfa5340bcb1891a39209",
+        "sha256": "f130da99c66e2be4a3ea778799b1b3bbea15ff788ceb8694111657531df19bcb"
+      },
+      "path": "assets/audio/fauna/hoof_ground_0.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 7244,
+        "mode": "100644",
+        "oid": "3896269cb9ff7905d194470e98b178f6f71ecb36",
+        "sha256": "e3b073e89bcb415b77256c4c2014003dbf3fee0f07165d01644d0b9a0dc45e19"
+      },
+      "path": "assets/audio/fauna/hoof_ground_1.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 7244,
+        "mode": "100644",
+        "oid": "6dd3c26379cc8dab51ead00b6e580078ee134f34",
+        "sha256": "869be7d731f63599daa595fa04bae19dffa463e1c1d785f6976daa34aae85c98"
+      },
+      "path": "assets/audio/fauna/hoof_ground_2.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 5804,
+        "mode": "100644",
+        "oid": "b4da942c288a2e918599205abac3432c1f912cbd",
+        "sha256": "26e145db1fbfe90c872ea990709f29e86c7b078dd745b8045809c20d9028c2ed"
+      },
+      "path": "assets/audio/fauna/hoof_hard_0.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 5804,
+        "mode": "100644",
+        "oid": "322effb3807af244ab5ed4111dabf798395e71bd",
+        "sha256": "933f20b6e1a7fc3ca53e3b6726f35e578ffbd271b4d53cab5ae5c03446670992"
+      },
+      "path": "assets/audio/fauna/hoof_hard_1.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 5804,
+        "mode": "100644",
+        "oid": "2dc999cd2476d70031e33aab0b44914393b81320",
+        "sha256": "266aaf96b3d46a5ba3860f77538b27186aa7059212210b401036335e0620c599"
+      },
+      "path": "assets/audio/fauna/hoof_hard_2.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 9822,
+        "mode": "100644",
+        "oid": "bd16ff1cc4d9c12753d984bef3fe6adb84f87e46",
+        "sha256": "81c3ed39648da5304bfe3da7df2349ce82eab3414a6090db5dc6e76b9f74664e"
+      },
+      "path": "assets/audio/fauna/manifest.json",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 3876,
+        "mode": "100644",
+        "oid": "813ec3a9cda13c2e43043f38405c285dd03160a7",
+        "sha256": "8f4792ae1860824e2f83e38eb9b42aba3a41ca12a43cb6d3c104a878eaa28907"
+      },
+      "path": "assets/rural/manifest.json",
+      "source16": {
+        "bytes": 3536,
+        "mode": "100644",
+        "oid": "49781f37efcf4e945e411ac00943e12c3cbcf912",
+        "sha256": "56e759ba47676df9e6c5a84ad98f922910776b2aec191075f712cc6cd3b9cd48"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 395492,
+        "mode": "100644",
+        "oid": "46900cda912057f7fdaecdcb4ff3223eecdd5a00",
+        "sha256": "eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"
+      },
+      "path": "assets/rural_fauna/goat.glb",
+      "source16": {
+        "bytes": 492308,
+        "mode": "100644",
+        "oid": "3f5bee6d4ba6ba5154d1d48e09349850e5ff6e6e",
+        "sha256": "e4975bac2a66920f4931cbc2a992ffa5d4a2b65a4c4a935a1a186b5b861d4a50"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 2331,
+        "mode": "100644",
+        "oid": "c6a37a296fdbd3124043f3cb78ba8ff08fa763ff",
+        "sha256": "3611d81cd572653461d3d44f2153782e070ba6b1861e36f53e66ee5ae253cfa8"
+      },
+      "path": "assets/rural_fauna/manifest.json",
+      "source16": {
+        "bytes": 782,
+        "mode": "100644",
+        "oid": "17564cc2eb2511e9ce2daf14472e87897d56486b",
+        "sha256": "d27e60c9fbdb21f9214e0686435cc3fd58471304fc1967f119c3d426a4962990"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 1638,
+        "mode": "100644",
+        "oid": "80cb40566fe74d54d06fc152d130cf70d215889d",
+        "sha256": "658a82a3cfb0b7d05c9c8de11f216e2c758975c35561373a71374d4709cdb0b2"
+      },
+      "path": "assets/rural_fauna/provenance.json",
+      "source16": {
+        "bytes": 1637,
+        "mode": "100644",
+        "oid": "e6a4acce7945e4a4cf2c20e4a164757621e5c2f7",
+        "sha256": "19e4182db3aa5bbea3f2e13a1f9ab0f07bbc8a05fe981c2058df3f3e127085d4"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 2613,
+        "mode": "100644",
+        "oid": "7dc326b256be9089085df9d2590fc29b9dbfe458",
+        "sha256": "9a41d5dd5de7ba5be5e5cd174c670443c071ee098264af96ed5b2d86bcaca711"
+      },
+      "path": "assets/rural_vehicle/manifest.json",
+      "source16": {
+        "bytes": 2381,
+        "mode": "100644",
+        "oid": "7558e5e6584e9ae35f616047a5d4d16fa8db1cb2",
+        "sha256": "34d4899ad54fc1634a0abb19d78d088a64f61792c2bcae2ad9549bc5b1cb0ea7"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 2770,
+        "mode": "100644",
+        "oid": "bce952274996d9b875106c59170cc4ac442a80fe",
+        "sha256": "7108e15b67aaeff8e4682eb39ed24f88b09a5d5aabb54c54c8b6ccdcb536cc67"
+      },
+      "path": "assets/rural_vehicle/provenance.json",
+      "source16": {
+        "bytes": 2770,
+        "mode": "100644",
+        "oid": "00e62e32c4195d925233fdd05eea4d9f1a19c819",
+        "sha256": "ba918fe2be9009b3b877ba44588471fdac11516a1249f2b6aab48ce2b6573686"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 938004,
+        "mode": "100644",
+        "oid": "f00f6ba5b560e8c6e6619ad540699e18994f2382",
+        "sha256": "33d2705ee75eec9259cbf9d9693c279f32ad262b973c1fcd41ee08b68526c085"
+      },
+      "path": "assets/rural_vehicle/rural_pickup.glb",
+      "source16": {
+        "bytes": 917304,
+        "mode": "100644",
+        "oid": "be73e758cfd70962f17c3f42607a0cf0603a7365",
+        "sha256": "5f7f81a987ae44ee329faecfc7d664673cf58e129c4c1d1b89094bbb75ab0fae"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 4217,
+        "mode": "100644",
+        "oid": "b0538c2b044f01defbc0a199712eddfbd2544751",
+        "sha256": "9a570eb9f7d960d09b26b64c1019ca02d8b4737912639b872282c2a1d8c7a1c4"
+      },
+      "path": "assets/settlement/manifest.json",
+      "source16": {
+        "bytes": 4217,
+        "mode": "100644",
+        "oid": "5c558f2336a318a2f15f4a4d27c089ec8eddc5b4",
+        "sha256": "da848d756e047b60f3661b3aa60af2e3e45a8a79ddd62a73908439fec687747a"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 770,
+        "mode": "100644",
+        "oid": "16296763327d12e1fc0099cbc1ecbb751f34d4e2",
+        "sha256": "e5aebbc63dc64959df24a56240289d69e161780709727e2d9c60dbba49b0952d"
+      },
+      "path": "assets/vehicles/instruments/LICENSE.txt",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 12452,
+        "mode": "100644",
+        "oid": "7947c9e2fd46d16d52babaddc39cbe6c9c2ee68a",
+        "sha256": "c5dcc8ad00ebe276b202ce7cecdf3f9fd158b90ba7e2d96efa1902bc1ed6a072"
+      },
+      "path": "assets/vehicles/instruments/dial_faces.svg",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 1414,
+        "mode": "100644",
+        "oid": "e7bd9eb62bb91124142c9aebe0915a0c0f371fd9",
+        "sha256": "62487a0b302def6286ef1ae81cbd467baebcedab952d7341cfab820472ac562c"
+      },
+      "path": "assets/vehicles/instruments/manifest.json",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 116416,
+        "mode": "100644",
+        "oid": "4e4d722404c8ec97a80f74d0aa234a9eef9727a5",
+        "sha256": "ff7a29b61ec66b4a966b883c5466fbafffd763530cf2c1fbfd8cda1cbd5190df"
+      },
+      "path": "assets/vehicles/instruments/model_patch.json",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 2360,
+        "mode": "100644",
+        "oid": "b18da16d5b763d44130a4275c5430cf722b9183b",
+        "sha256": "c5678995e61e638c1c4f5ff17f454bff02d24e06b04d4cefe3e0ba4f24e4d087"
+      },
+      "path": "assets/vehicles/manifest.json",
+      "source16": {
+        "bytes": 2128,
+        "mode": "100644",
+        "oid": "93e9b8028f4ea599c58b7d3a86fed1abf56c674b",
+        "sha256": "d9371b2ae0919e3717da8f1799ffd616603e03b1b97d65a8b4ce65561bcd79b2"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 2194248,
+        "mode": "100644",
+        "oid": "3194989918fedd75b04948f60c8bd0e422baf896",
+        "sha256": "b9003570609deee6ba07519b271750e43eb48158aa8fb7d473ef1fb429f1f10b"
+      },
+      "path": "assets/vehicles/sarband_4x4.glb",
+      "source16": {
+        "bytes": 2173160,
+        "mode": "100644",
+        "oid": "6c7f5323ef2b152650a61577db288ec94ea1ac7f",
+        "sha256": "aded79603ca2a40901d9441605398f7d27fb074565933463057939bf2b63edea"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 1767,
+        "mode": "100644",
+        "oid": "e1f69bf7577c02531c13be4e100af139ca9bef05",
+        "sha256": "9af503d9eaa63043238175da1371d3fa1a467c847c693dcd6dd1af7ac11f4ed1"
+      },
+      "path": "export_presets.cfg",
+      "source16": {
+        "bytes": 1635,
+        "mode": "100644",
+        "oid": "8374bcbe9cb4c22b2e2504a533dbb7af8d1508d0",
+        "sha256": "6f623a41052a5e3cbc81071c3805cff7c0e21786625f68ab0f8e10b1f9d67621"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 13208,
+        "mode": "100644",
+        "oid": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+        "sha256": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7"
+      },
+      "path": "game/audio_manager.gd",
+      "source16": {
+        "bytes": 12050,
+        "mode": "100644",
+        "oid": "71c9e43fa0a97afdc2470ceb908e7797216ecb5b",
+        "sha256": "e6ff1bbd0b1142dd657789610bb106412f525724806481234f39f322ec67ebf2"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 41059,
+        "mode": "100644",
+        "oid": "e7e5f2cf36cd1d2b11df6491e91276944308f389",
+        "sha256": "41c93cbdc9ca339d43b2d0bdf479a1d5a16142e998604ff019362b564461e584"
+      },
+      "path": "game/character_visual.gd",
+      "source16": {
+        "bytes": 36819,
+        "mode": "100644",
+        "oid": "b88c32077f128d36797df232a13ffc72615fd27f",
+        "sha256": "0a4585ae6dd8bd9870335e0010fe179333fecc6f27c3161ca36355e49c1a9b83"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 11214,
+        "mode": "100644",
+        "oid": "f2a15b06f88f985dd7637384011b6f2324bd1ab0",
+        "sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6"
+      },
+      "path": "game/fauna_quality_audio.gd",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 15963,
+        "mode": "100644",
+        "oid": "4e57c3227c60132866a2de38d06a8f09733ebca5",
+        "sha256": "24b27b20d0794064aa832c47d69872add8be9fed762b07d52a91ba08e288c0c2"
+      },
+      "path": "game/fauna_quality_gait.gd",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 10229,
+        "mode": "100644",
+        "oid": "9a95c3549c27126a3742dfa6f0c298fe6ba7d465",
+        "sha256": "b0405924aef293e0edf523677341c1db57679e01a784b9d3c46fca43b3a4f428"
+      },
+      "path": "game/fauna_quality_navigation.gd",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 44783,
+        "mode": "100644",
+        "oid": "483a429f0cdeb05057fa68fedcc441ea32ab4521",
+        "sha256": "51ddc59b93eca65f93ef245ab4118bbd2af69d62e5da9dc678073eca9b958646"
+      },
+      "path": "game/main.gd",
+      "source16": {
+        "bytes": 44198,
+        "mode": "100644",
+        "oid": "3362dc4afc352e17d9ef073d6a8a38520ca53425",
+        "sha256": "e05d64d9900bbfa122bc468039fa1d791da004b2feb307cf575e1183ae4a9cac"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 20752,
+        "mode": "100644",
+        "oid": "53698e8d3f7d32e7327e7a5d6c4c493073e70c31",
+        "sha256": "2c8c98cd7a658ebb1f5d93ef0feca0614b622bafd3d072c8ab24940906dad726"
+      },
+      "path": "game/npc.gd",
+      "source16": {
+        "bytes": 20574,
+        "mode": "100644",
+        "oid": "2aeda440480b64b6a1f491120ecd65649d544f66",
+        "sha256": "90a4cc59fe8c538b48403eb547840f4cde955790a8e6dbeb9700df61f6d07975"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 32602,
+        "mode": "100644",
+        "oid": "d879d00143460e111aa0336fe415d726ecae03ec",
+        "sha256": "eac9421019c6867c43e7d282f8c73ed9f887fd26de642488eaebb9e7243a65ac"
+      },
+      "path": "game/phone.gd",
+      "source16": {
+        "bytes": 31069,
+        "mode": "100644",
+        "oid": "80a5d3fc81775a5d413eb0f44505ce9ab830c67a",
+        "sha256": "a93819af643cf4544acc047047de177d2c6439b7bf65af1a48952fb5a304ff76"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 11540,
+        "mode": "100644",
+        "oid": "e3bd1f5cebfc1464847e6c6aa3fdb9ed51c125c8",
+        "sha256": "05f7669cb9a63a48a30f951038a6c79ab84917b1c91a407f82b92e686b9c93ac"
+      },
+      "path": "game/player.gd",
+      "source16": {
+        "bytes": 11330,
+        "mode": "100644",
+        "oid": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+        "sha256": "0427a4d7502dae264862de28f28ff0f56e3a81c47f3635d7aa4509ccc189303d"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 44412,
+        "mode": "100644",
+        "oid": "f155ab6be052bf14593d0552d6760b85d970b41b",
+        "sha256": "ce509b2f9b6b919750f339579ddd1172fee90c277b50ca151f06649a18208dc6"
+      },
+      "path": "game/product_world.gd",
+      "source16": {
+        "bytes": 44169,
+        "mode": "100644",
+        "oid": "61d6bc12d135aa99d0ba0f8bf1da84e1cd924468",
+        "sha256": "94fa114a21fc76a605ca1eda67460ccc178fa936055d94ef3b955f673b1bd23f"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 11630,
+        "mode": "100644",
+        "oid": "d409af507ffba4e229272fea55e552b4f14e45c8",
+        "sha256": "a46ff44f379db7409684460160973738d18639513c85f1c83cb1be1a539d2066"
+      },
+      "path": "game/resident_activity.gd",
+      "source16": {
+        "bytes": 11624,
+        "mode": "100644",
+        "oid": "630260f2168cc398fa39562ad23e521c86cea07d",
+        "sha256": "9ccc0837ff31c62f9063fe9c652d2e861b2a77be2ce3dd0523706c261d6732d4"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 4293,
+        "mode": "100644",
+        "oid": "bd56d3920aefa8576f03b3fa5972058d2e9f27fc",
+        "sha256": "83972d86105b7278f19d38ccd34e68b56383f3d2e696642ad68af96b2a84564e"
+      },
+      "path": "game/rural_carry_visual.gd",
+      "source16": {
+        "bytes": 4243,
+        "mode": "100644",
+        "oid": "c8b20ccc0bc7ed488ee8ad146d57dffe6edcc862",
+        "sha256": "40d7d1be229007bac4bcee2443ef1f3039eb3fb6c08fdb54096e98c3d64588e6"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 18450,
+        "mode": "100644",
+        "oid": "f65cdb235947ca6cf3c3a257a9d02f3243327ac5",
+        "sha256": "8852b4b014bec10daf17fcc78d9d83dba10bcadc8e50d52a30eeb7d6d8596416"
+      },
+      "path": "game/rural_fauna.gd",
+      "source16": {
+        "bytes": 12987,
+        "mode": "100644",
+        "oid": "bb9e8154d117ca458adf48bf015f0c5668defc6f",
+        "sha256": "4c011b6e27cf3e0b11e6c4e63ffd1548fc0e1a5d57806eddab9096be56c0690b"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 8898,
+        "mode": "100644",
+        "oid": "fe0f38d68ed35616e1e2f28e7685a5b071ea4573",
+        "sha256": "875c9f1adce764b330532e4a72ab15b4315d6b8b8be387fe672b67b809931dc6"
+      },
+      "path": "game/rural_goat.gd",
+      "source16": {
+        "bytes": 6866,
+        "mode": "100644",
+        "oid": "0a9bb4545335829f747fdf45f02a695ff3fe9519",
+        "sha256": "802153309b214674d76067a9c1771ce4a45a4770a689fcd3dbe0fd024ea28afc"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 3688,
+        "mode": "100644",
+        "oid": "f5d725786ecbca768e46b76cee2a30d6eb7a7850",
+        "sha256": "2e97d7d8e91b133dd2174824e66fb15fe1c39fb8f0adb25635023e3d4758e3d3"
+      },
+      "path": "game/swim_motion.gd",
+      "source16": {
+        "bytes": 3394,
+        "mode": "100644",
+        "oid": "57a38584c9ef5470c4af4eb8498a6ccb6d0486ea",
+        "sha256": "bad0dcdb75adbc14d4e796f46a8f1419bc9ca6f29a7acdf2a7bbb3c84c426041"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 31349,
+        "mode": "100644",
+        "oid": "127c6cd45f9ef7b7a6400b56fb4e408ed3462ec0",
+        "sha256": "cd283409aa287ee6664add3d384e2556dcf47b306f372e9c381a60c66fe12fcf"
+      },
+      "path": "game/vehicle.gd",
+      "source16": {
+        "bytes": 28860,
+        "mode": "100644",
+        "oid": "329daf75b7020e2f95649265c0f8eb884b6c2f9d",
+        "sha256": "e9eb30dce1c256e71dedc75c0d74aaab3f4da9e27c9f9c8433a785871b73f0d2"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 7423,
+        "mode": "100644",
+        "oid": "2dc211706e6eb24a714857ed64237334b363a2b1",
+        "sha256": "8f27340c1c19b75b86cbabe156ab7fae52978eee15004131f8d37475fb7e4f0d"
+      },
+      "path": "game/vehicle_instruments.gd",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "bytes": 557,
+        "mode": "100644",
+        "oid": "6c272c9295b4d976ba2bc09891d35f97bff2756d",
+        "sha256": "28018e2206e57d34d71fef5d0c95824a71072413e0a6058b8e45baea7debb823"
+      },
+      "path": "shaders/goat_coat.gdshader",
+      "source16": {
+        "bytes": 381,
+        "mode": "100644",
+        "oid": "412f819eede3f1790976c7e1a69a923a0626b8e4",
+        "sha256": "b14a5c962486f1b2431e8647a63fc52d8ba10e92fb972cb38574fab86502eb8c"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 9705,
+        "mode": "100644",
+        "oid": "13ba056b4ed3c70d2fd1510e780bc5c08ffbe2c3",
+        "sha256": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c"
+      },
+      "path": "shaders/lake_sky.gdshaderinc",
+      "source16": {
+        "bytes": 5276,
+        "mode": "100644",
+        "oid": "6ae1e5ac5b8336d5db511ddb1856c629fcd82f57",
+        "sha256": "1fa4396bbf7d20f185cdc663c5e8a7f09539c767d4abac2aadf3e39cff7c91c3"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 353,
+        "mode": "100644",
+        "oid": "fc3667e0ac8f652cac0027ff5b22ff5881bb8b68",
+        "sha256": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c"
+      },
+      "path": "shaders/panorama.gdshader",
+      "source16": {
+        "bytes": 339,
+        "mode": "100644",
+        "oid": "a4da9324256fae47e759a30a9e9b2600dfc61017",
+        "sha256": "bb735066795321723305d71d3cb85eb342e47c0abbc77a316613858566d074ac"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 7096,
+        "mode": "100644",
+        "oid": "3a26da54cd1dc1b82373f28e78660ef19287fd65",
+        "sha256": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224"
+      },
+      "path": "shaders/rural_terrain.gdshader",
+      "source16": {
+        "bytes": 3925,
+        "mode": "100644",
+        "oid": "2068aa083619f4fad614e2b42daef84eabad4b70",
+        "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 6936,
+        "mode": "100644",
+        "oid": "01ddf6295ef00ce342af0d590cb3b3f2f2866567",
+        "sha256": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635"
+      },
+      "path": "shaders/terrain.gdshader",
+      "source16": {
+        "bytes": 5586,
+        "mode": "100644",
+        "oid": "85fc461e12c7660ca63635e68d870bc29e2a8018",
+        "sha256": "b2ecad36deaa24c1925037f71e65d0fccf43f367b0b98e5472d34827b84598d3"
+      }
+    },
+    {
+      "integrated": {
+        "bytes": 3317,
+        "mode": "100644",
+        "oid": "ddfd638911b4b86ee0e6c4749b87ede72ad94f82",
+        "sha256": "fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9"
+      },
+      "path": "shaders/terrain_quality_projection.gdshaderinc",
+      "source16": null
+    }
+  ],
+  "common_inputs": {
+    "assets_and_import_sidecars": {
+      "files": 599,
+      "sha256": "9bfb834f3dce0fac1d928f8bbcab95b68684e81c302d6c199fafd281e455ee47"
+    },
+    "imported_cache": {
+      "files": 595,
+      "sha256": "0a5c40df848ec1985437c9a0b63ca0d50e7fab85fbeccfd8353fe11aab4dee45"
+    }
+  },
+  "context": {
+    "integrated": {
+      ".godot/extension_list.cfg": null,
+      ".godot/global_script_class_cache.cfg": {
+        "bytes": 8,
+        "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+      },
+      ".godot/uid_cache.bin": {
+        "bytes": 23086,
+        "sha256": "1e7ae9b87fbf25deeb85d7f9ccdb677e41cde23c2853b7d77e9d8627c0036f2d"
+      }
+    },
+    "source16": {
+      ".godot/extension_list.cfg": null,
+      ".godot/global_script_class_cache.cfg": {
+        "bytes": 8,
+        "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+      },
+      ".godot/uid_cache.bin": {
+        "bytes": 23086,
+        "sha256": "1e7ae9b87fbf25deeb85d7f9ccdb677e41cde23c2853b7d77e9d8627c0036f2d"
+      }
+    }
+  },
+  "direct_path_loaders": {
+    "integrated": [
+      {
+        "asset": "assets/audio/fauna/bleat_0.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/bleat_1.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/bleat_2.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/hoof_ground_0.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/hoof_ground_1.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/hoof_ground_2.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/hoof_hard_0.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/hoof_hard_1.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/audio/fauna/hoof_hard_2.wav",
+        "resolution": "Bounded authored SOURCE+sample direct res:// path; not UID resolution",
+        "source": "game/fauna_quality_audio.gd",
+        "source_sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6",
+        "tokens": [
+          "const SOURCE:=\"res://assets/audio/fauna/\"",
+          "load(SOURCE+sample) as AudioStreamWAV",
+          "\"bleat_%d.wav\"%variant",
+          "\"hoof_%s_%d.wav\"%[\"hard\" if hard else \"ground\",variant]"
+        ]
+      },
+      {
+        "asset": "assets/rural_fauna/goat.glb",
+        "resolution": "Exact direct res:// path",
+        "source": "game/rural_goat.gd",
+        "source_sha256": "875c9f1adce764b330532e4a72ab15b4315d6b8b8be387fe672b67b809931dc6",
+        "tokens": [
+          "res://assets/rural_fauna/goat.glb"
+        ]
+      },
+      {
+        "asset": "assets/rural_vehicle/rural_pickup.glb",
+        "resolution": "Exact direct res:// path",
+        "source": "game/rural_pickup.gd",
+        "source_sha256": "89a290b43310b499085d367f939acbfcfda1d4cfcfe084e272a382bd4946d615",
+        "tokens": [
+          "res://assets/rural_vehicle/rural_pickup.glb"
+        ]
+      },
+      {
+        "asset": "assets/vehicles/instruments/dial_faces.svg",
+        "resolution": "Exact direct res:// path",
+        "source": "game/vehicle_instruments.gd",
+        "source_sha256": "8f27340c1c19b75b86cbabe156ab7fae52978eee15004131f8d37475fb7e4f0d",
+        "tokens": [
+          "res://assets/vehicles/instruments/dial_faces.svg"
+        ]
+      },
+      {
+        "asset": "assets/vehicles/sarband_4x4.glb",
+        "resolution": "Exact direct res:// path",
+        "source": "game/vehicle.gd",
+        "source_sha256": "cd283409aa287ee6664add3d384e2556dcf47b306f372e9c381a60c66fe12fcf",
+        "tokens": [
+          "res://assets/vehicles/sarband_4x4.glb"
+        ]
+      }
+    ],
+    "source16": [
+      {
+        "asset": "assets/rural_fauna/goat.glb",
+        "resolution": "Exact direct res:// path",
+        "source": "game/rural_goat.gd",
+        "source_sha256": "802153309b214674d76067a9c1771ce4a45a4770a689fcd3dbe0fd024ea28afc",
+        "tokens": [
+          "res://assets/rural_fauna/goat.glb"
+        ]
+      },
+      {
+        "asset": "assets/rural_vehicle/rural_pickup.glb",
+        "resolution": "Exact direct res:// path",
+        "source": "game/rural_pickup.gd",
+        "source_sha256": "89a290b43310b499085d367f939acbfcfda1d4cfcfe084e272a382bd4946d615",
+        "tokens": [
+          "res://assets/rural_vehicle/rural_pickup.glb"
+        ]
+      },
+      {
+        "asset": "assets/vehicles/sarband_4x4.glb",
+        "resolution": "Exact direct res:// path",
+        "source": "game/vehicle.gd",
+        "source_sha256": "e9eb30dce1c256e71dedc75c0d74aaab3f4da9e27c9f9c8433a785871b73f0d2",
+        "tokens": [
+          "res://assets/vehicles/sarband_4x4.glb"
+        ]
+      }
+    ]
+  },
+  "format_sources": {
+    "files": {
+      "core/io/file_access_compressed.cpp": "8062d97b7afe0cbc2ae4d45b0c39412cfff60078",
+      "core/io/resource_format_binary.cpp": "8446e1041362f34dd31f600ee9958d0a1d1ccf76",
+      "core/io/resource_format_binary.h": "35e66e73e69e7f135e7361123e92391bc99dc5b7",
+      "core/io/resource_uid.cpp": "4a03a4b83430af226b16481cdb4945b823b9b21e"
+    },
+    "ref": "4.6.3-stable"
+  },
+  "integrated": {
+    "commit": "1a4f06f39e851dfb640b876a29a2769231714b5b",
+    "tree": "1f5440ddfa7d008c58c8fed3cfbd0281b85d10ef"
+  },
+  "origin": {
+    "rebinding_application_receipt_sha256": "a1dd5b27eeedd02cf980dc9d79f3179bed41c4525fb32ffe4a100fa6cebf763d",
+    "resource_preparation": "13 raw bundles read from actual exact source16 and integrated1a4f inputs; no import/editor/export. Fresh candidate is not yet natively benchmarked by this controller.",
+    "reviewed_rebinding_plan_sha256": "afbb1a927ae11fab12737192bdb15ce2eb5720c07dc2c3c6fafe1391d96c3d39",
+    "source16_inventory": "Accepted local observed-warm walk, original source16 inputs-before source inventory, not an Android receipt",
+    "source16_inventory_sha256": "231658a26dc4d50925d38cd818154af2b7892bf2983d00e6ef7f5288495d4545"
+  },
+  "resources": [
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 7971,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "ec5e8d31698d2c626ebc32a7e662a5e6",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/bleat_0.wav-0d177306d55a6a223648b6199bca153b.md5",
+          "sha256": "1c667577b0808cabd4a256b0be25e67183bf18ac90d800c6315c7c7c59187c68"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 7975,
+          "path": ".godot/imported/bleat_0.wav-0d177306d55a6a223648b6199bca153b.sample",
+          "sha256": "d42451a4737f9dafd5ae54b834c8379e4c6eafe498939d0a6b006c80d8c94b90"
+        },
+        "raw": {
+          "bytes": 37484,
+          "path": "assets/audio/fauna/bleat_0.wav",
+          "sha256": "e056a1d72feef5810ffde45572a6663971bc53475106266a9cf313bfb08cd466"
+        },
+        "sidecar": {
+          "bytes": 497,
+          "path": "assets/audio/fauna/bleat_0.wav.import",
+          "sha256": "d910434d2766b308b92911411a5c67995b504a56f57b496c637d13a81f3e50c6"
+        },
+        "source_md5": "edd99e255d93d8b0fe0218099db247a2",
+        "type": "AudioStreamWAV",
+        "uid": "uid://sihww3bdc2ki",
+        "uid_integer": 1280379712750115496
+      },
+      "path": "assets/audio/fauna/bleat_0.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 9531,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "2c0e9e5f85e4b115188fdda456de9dad",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/bleat_1.wav-8948d70ebdd55cf213bfce6e0067bee3.md5",
+          "sha256": "07c2f86490480976dcde8eaedb995267e7efc683c7004de77e97b2f7690821eb"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 9535,
+          "path": ".godot/imported/bleat_1.wav-8948d70ebdd55cf213bfce6e0067bee3.sample",
+          "sha256": "f6ec2a99c5d5fcabc64a56e0b00383b7f00ebebf7ed92a3562fd95b7b6a97e9a"
+        },
+        "raw": {
+          "bytes": 45164,
+          "path": "assets/audio/fauna/bleat_1.wav",
+          "sha256": "730d51a3f467d6cc7f5834364ec52768e5bad6ac8c09cb0f246255f062464d06"
+        },
+        "sidecar": {
+          "bytes": 498,
+          "path": "assets/audio/fauna/bleat_1.wav.import",
+          "sha256": "7e7f8b129c7526900921eaa53c2a8cabeb633a08e741e6afbcfac755c337f364"
+        },
+        "source_md5": "aeb19cebb2a2bae2f01cc9166a773c7e",
+        "type": "AudioStreamWAV",
+        "uid": "uid://ccoe44tunfxop",
+        "uid_integer": 4942416552668154111
+      },
+      "path": "assets/audio/fauna/bleat_1.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 10683,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "d37f621b954717d5f09acbad00969028",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/bleat_2.wav-38ad4c0f57850dd854e9666977c10b85.md5",
+          "sha256": "b07003ac3b3c34e98d1d0d6837cf91ef710d680db47c765469d303a25f552883"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 10687,
+          "path": ".godot/imported/bleat_2.wav-38ad4c0f57850dd854e9666977c10b85.sample",
+          "sha256": "b07495e7c6f8937a200145b33ae27f17ed95f059b3854cc1d8353d39370eeb46"
+        },
+        "raw": {
+          "bytes": 50924,
+          "path": "assets/audio/fauna/bleat_2.wav",
+          "sha256": "29d65313c573fe8b8c98c00dd05903a1aa7e63a94974b4c4603ea5f98b1ad394"
+        },
+        "sidecar": {
+          "bytes": 498,
+          "path": "assets/audio/fauna/bleat_2.wav.import",
+          "sha256": "89d385b5a9b89afe6f80f43cbdb6b26681ae9d6386fade14c1d477a566883e67"
+        },
+        "source_md5": "64d57d679773fe1118a7ac3c68760536",
+        "type": "AudioStreamWAV",
+        "uid": "uid://cu2mvqvfkjd6b",
+        "uid_integer": 6233123418147057907
+      },
+      "path": "assets/audio/fauna/bleat_2.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1851,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "18f84c76247e7a39e2e3f3c900e0f74b",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/hoof_ground_0.wav-48e1faf5f3ee59bc951a1e8685f2d946.md5",
+          "sha256": "fd9803a317d914078db76f333a8ab2037fa0769e5c6f766f0ebe9a30b8c6fee8"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 1855,
+          "path": ".godot/imported/hoof_ground_0.wav-48e1faf5f3ee59bc951a1e8685f2d946.sample",
+          "sha256": "c876c048b9df74a4d22b543a18d26970f59cd56a2b3d0af916e7e849b3922a40"
+        },
+        "raw": {
+          "bytes": 7244,
+          "path": "assets/audio/fauna/hoof_ground_0.wav",
+          "sha256": "f130da99c66e2be4a3ea778799b1b3bbea15ff788ceb8694111657531df19bcb"
+        },
+        "sidecar": {
+          "bytes": 516,
+          "path": "assets/audio/fauna/hoof_ground_0.wav.import",
+          "sha256": "e8267d83e5faf73f1a4b29fbb760f6b0fe4a9eedd80e054c61030283ef5dbf5c"
+        },
+        "source_md5": "cd1d32a6b041f7c60408a31709e0e40a",
+        "type": "AudioStreamWAV",
+        "uid": "uid://c4d0xmxm470vu",
+        "uid_integer": 6816070630626264274
+      },
+      "path": "assets/audio/fauna/hoof_ground_0.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1851,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "52178f22d90ac6614419239553aeeb70",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/hoof_ground_1.wav-bfbc20c49f9aab3925ab8ecdfb48abea.md5",
+          "sha256": "9be731de2b8f77101323cf5a4ecb1b4da63f6e1124734e780fddf6d7fe4be19e"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 1855,
+          "path": ".godot/imported/hoof_ground_1.wav-bfbc20c49f9aab3925ab8ecdfb48abea.sample",
+          "sha256": "693c1b784176d49028715bca290e5e4efa43d9d24869ee8cae0e6d34cc805e39"
+        },
+        "raw": {
+          "bytes": 7244,
+          "path": "assets/audio/fauna/hoof_ground_1.wav",
+          "sha256": "e3b073e89bcb415b77256c4c2014003dbf3fee0f07165d01644d0b9a0dc45e19"
+        },
+        "sidecar": {
+          "bytes": 515,
+          "path": "assets/audio/fauna/hoof_ground_1.wav.import",
+          "sha256": "1856aa59505e1911eb7917d586c1e709f40f3d3235753326f57af6400a5eb5fb"
+        },
+        "source_md5": "de072ecd604edb40863ed7aebf5b02e3",
+        "type": "AudioStreamWAV",
+        "uid": "uid://ri2oatbivjmi",
+        "uid_integer": 1211389753206638028
+      },
+      "path": "assets/audio/fauna/hoof_ground_1.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1851,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "001926ba03ff63654a509692079e9a23",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/hoof_ground_2.wav-e0dea8abca016b9047203d2227259f06.md5",
+          "sha256": "694f1285c8e56ec92ee154cc06e4397e29e311ad5539a213f9f4b982b61d27be"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 1855,
+          "path": ".godot/imported/hoof_ground_2.wav-e0dea8abca016b9047203d2227259f06.sample",
+          "sha256": "ed73f359151473a6191ef5fd089db77b051a23c86a9d427206459f694361c572"
+        },
+        "raw": {
+          "bytes": 7244,
+          "path": "assets/audio/fauna/hoof_ground_2.wav",
+          "sha256": "869be7d731f63599daa595fa04bae19dffa463e1c1d785f6976daa34aae85c98"
+        },
+        "sidecar": {
+          "bytes": 516,
+          "path": "assets/audio/fauna/hoof_ground_2.wav.import",
+          "sha256": "fdaccb4a01d22c4443dc348d7687ef42a1b618c7e2732956439a620f9b815e37"
+        },
+        "source_md5": "98817c003a40103acccafbe3297e8166",
+        "type": "AudioStreamWAV",
+        "uid": "uid://boky88md12al1",
+        "uid_integer": 3391226163171729256
+      },
+      "path": "assets/audio/fauna/hoof_ground_2.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1563,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "aaa07d23361adb58298a6e6cd314c921",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/hoof_hard_0.wav-83d8351f2a3430d8d058e40cf92a7a2b.md5",
+          "sha256": "8cc7a76333edc77ba72479c6275fe56a14d9f4218b6a323c3d530e224a5a7eb9"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 1567,
+          "path": ".godot/imported/hoof_hard_0.wav-83d8351f2a3430d8d058e40cf92a7a2b.sample",
+          "sha256": "da96c69e9877565988b77d19fe57820e15ef04bcb110c872e270104af61c60aa"
+        },
+        "raw": {
+          "bytes": 5804,
+          "path": "assets/audio/fauna/hoof_hard_0.wav",
+          "sha256": "26e145db1fbfe90c872ea990709f29e86c7b078dd745b8045809c20d9028c2ed"
+        },
+        "sidecar": {
+          "bytes": 509,
+          "path": "assets/audio/fauna/hoof_hard_0.wav.import",
+          "sha256": "d2e20737f44996fa396b714eb16f44d231a3b8c743b8dda6a5c737cfdf8997da"
+        },
+        "source_md5": "a8802a1ef47894c89370fe9682fa7515",
+        "type": "AudioStreamWAV",
+        "uid": "uid://nb710cquumdm",
+        "uid_integer": 916510036386390914
+      },
+      "path": "assets/audio/fauna/hoof_hard_0.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1563,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "203b8c88215c497cd38630bce42fa811",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/hoof_hard_1.wav-50fdd0be8b01c6a938cadfa07b082480.md5",
+          "sha256": "6d273159477032cbd97c203a265a5c265d818b158ce5e2a887b89bda35fe63dd"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 1567,
+          "path": ".godot/imported/hoof_hard_1.wav-50fdd0be8b01c6a938cadfa07b082480.sample",
+          "sha256": "e1b2e00dff07dba9480bbdd181a53d042177782b52a05f26924e5cdb9b28d24a"
+        },
+        "raw": {
+          "bytes": 5804,
+          "path": "assets/audio/fauna/hoof_hard_1.wav",
+          "sha256": "933f20b6e1a7fc3ca53e3b6726f35e578ffbd271b4d53cab5ae5c03446670992"
+        },
+        "sidecar": {
+          "bytes": 510,
+          "path": "assets/audio/fauna/hoof_hard_1.wav.import",
+          "sha256": "1cef9662fa49efb8c7ecab0acfec05a2d89eed57c9d549e78d70b9d736bc4dc4"
+        },
+        "source_md5": "a38bb0db036f0f0de96cb23830c595f3",
+        "type": "AudioStreamWAV",
+        "uid": "uid://dm8a5cy1n7lyc",
+        "uid_integer": 8069706357758782190
+      },
+      "path": "assets/audio/fauna/hoof_hard_1.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1563,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 1,
+          "magic": "RSRC",
+          "self_uid": 18446744073709551615,
+          "string_count": 11,
+          "type": "AudioStreamWAV"
+        },
+        "dest_md5": "3faf82e1f92899276dd2c469c292f72d",
+        "importer": "wav",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/hoof_hard_2.wav-24cbb5a1b07dfae5cb14406ea84b3d74.md5",
+          "sha256": "9cf4bf51e715415a97ad1f5f8a48ad63319bc9978c83be4f3b4d0644dede939e"
+        },
+        "params_sha256": "ca1c078de145b82be9c989a268fd9a26d91363e99ece6f26125e4ddef1a9e260",
+        "payload": {
+          "bytes": 1567,
+          "path": ".godot/imported/hoof_hard_2.wav-24cbb5a1b07dfae5cb14406ea84b3d74.sample",
+          "sha256": "2ea316162cb17a8c54873ce58a4a2f3334c772babe9033d12093f77e1637ff05"
+        },
+        "raw": {
+          "bytes": 5804,
+          "path": "assets/audio/fauna/hoof_hard_2.wav",
+          "sha256": "266aaf96b3d46a5ba3860f77538b27186aa7059212210b401036335e0620c599"
+        },
+        "sidecar": {
+          "bytes": 510,
+          "path": "assets/audio/fauna/hoof_hard_2.wav.import",
+          "sha256": "e0cee2aea2fa2d945106c8c94479b9fde026918963f02853524e6274fb22815c"
+        },
+        "source_md5": "d707260c8cc0445f09d69b15669f1e68",
+        "type": "AudioStreamWAV",
+        "uid": "uid://dkejkwgyh4yaq",
+        "uid_integer": 7869973475233315016
+      },
+      "path": "assets/audio/fauna/hoof_hard_2.wav",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 375925,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 5,
+          "magic": "RSCC",
+          "self_uid": 18446744073709551615,
+          "string_count": 179,
+          "type": "PackedScene"
+        },
+        "dest_md5": "f012a9bb6411325add30ac24cbb1f9ec",
+        "importer": "scene",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/goat.glb-b004277a32d87fc107474ea9b6daafa8.md5",
+          "sha256": "8e8f5517283413ab3b6de1e3cee87949bc2748e16ada8b4bc24a6ae352af2972"
+        },
+        "params_sha256": "b54634f5eaeb12d53ce0137afcc231f5489242671e261a30c1aa864e1cbe04aa",
+        "payload": {
+          "bytes": 181867,
+          "path": ".godot/imported/goat.glb-b004277a32d87fc107474ea9b6daafa8.scn",
+          "sha256": "e62d6c283767427d4b71b0173ab333b3a690b704e1bb00089829872c5a022ead"
+        },
+        "raw": {
+          "bytes": 395492,
+          "path": "assets/rural_fauna/goat.glb",
+          "sha256": "eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"
+        },
+        "sidecar": {
+          "bytes": 1037,
+          "path": "assets/rural_fauna/goat.glb.import",
+          "sha256": "01fbcb1c01912efd4e2b76f95bdc250d3e76badd9939a4bf884898ae5c1e54be"
+        },
+        "source_md5": "498ee2558eaf0dd202e2723eaa9bd712",
+        "type": "PackedScene",
+        "uid": "uid://d1c2hy0jwedpv",
+        "uid_integer": 8989953900157286783
+      },
+      "path": "assets/rural_fauna/goat.glb",
+      "source16": {
+        "binary": {
+          "decoded_bytes": 464701,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 5,
+          "magic": "RSCC",
+          "self_uid": 18446744073709551615,
+          "string_count": 179,
+          "type": "PackedScene"
+        },
+        "dest_md5": "8a4a24281c6adff0160431c2d24ab494",
+        "importer": "scene",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/goat.glb-b004277a32d87fc107474ea9b6daafa8.md5",
+          "sha256": "001c4d2dce699a148a86a69e69a843fb5aed52283189471e86eb8db8fcfca274"
+        },
+        "params_sha256": "b54634f5eaeb12d53ce0137afcc231f5489242671e261a30c1aa864e1cbe04aa",
+        "payload": {
+          "bytes": 213962,
+          "path": ".godot/imported/goat.glb-b004277a32d87fc107474ea9b6daafa8.scn",
+          "sha256": "c1c306bcba825fa20eae4e1dcb9f1ac278f6706ba33eb31f2e09434d1f67f881"
+        },
+        "raw": {
+          "bytes": 492308,
+          "path": "assets/rural_fauna/goat.glb",
+          "sha256": "e4975bac2a66920f4931cbc2a992ffa5d4a2b65a4c4a935a1a186b5b861d4a50"
+        },
+        "sidecar": {
+          "bytes": 1037,
+          "path": "assets/rural_fauna/goat.glb.import",
+          "sha256": "01fbcb1c01912efd4e2b76f95bdc250d3e76badd9939a4bf884898ae5c1e54be"
+        },
+        "source_md5": "38b126dc61c784dd359a00dca5418a0c",
+        "type": "PackedScene",
+        "uid": "uid://d1c2hy0jwedpv",
+        "uid_integer": 8989953900157286783
+      }
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 1697607,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 49,
+          "magic": "RSCC",
+          "self_uid": 18446744073709551615,
+          "string_count": 132,
+          "type": "PackedScene"
+        },
+        "dest_md5": "7602f92620a568441a0a526165c4a27e",
+        "importer": "scene",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/rural_pickup.glb-908878557781bb15f6bb2ace586b198e.md5",
+          "sha256": "0234ce71a9b126ef5b87772b609d1c40e57c2a7080b9eb38c0fd2cf9717999e8"
+        },
+        "params_sha256": "b54634f5eaeb12d53ce0137afcc231f5489242671e261a30c1aa864e1cbe04aa",
+        "payload": {
+          "bytes": 943696,
+          "path": ".godot/imported/rural_pickup.glb-908878557781bb15f6bb2ace586b198e.scn",
+          "sha256": "2e41e59dc457aa211ea06d389c6bc190d849b33917319c4f611eeb2c0428911c"
+        },
+        "raw": {
+          "bytes": 938004,
+          "path": "assets/rural_vehicle/rural_pickup.glb",
+          "sha256": "33d2705ee75eec9259cbf9d9693c279f32ad262b973c1fcd41ee08b68526c085"
+        },
+        "sidecar": {
+          "bytes": 1063,
+          "path": "assets/rural_vehicle/rural_pickup.glb.import",
+          "sha256": "ee8aefbc610b02a9eae9eb63fb8a3f9557b779a84776a7a35bc6c27832dd3306"
+        },
+        "source_md5": "7ed84dc0b47ade14c3e112a49348a99d",
+        "type": "PackedScene",
+        "uid": "uid://dvhrow3yvx6tr",
+        "uid_integer": 8648736801635780635
+      },
+      "path": "assets/rural_vehicle/rural_pickup.glb",
+      "source16": {
+        "binary": {
+          "decoded_bytes": 1716023,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 49,
+          "magic": "RSCC",
+          "self_uid": 18446744073709551615,
+          "string_count": 132,
+          "type": "PackedScene"
+        },
+        "dest_md5": "83f31bc7a639a69a3ad22d7879221392",
+        "importer": "scene",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/rural_pickup.glb-908878557781bb15f6bb2ace586b198e.md5",
+          "sha256": "08d2671e426191da2479a959c5c515010f05051a8ef4503291d5155120353ee2"
+        },
+        "params_sha256": "b54634f5eaeb12d53ce0137afcc231f5489242671e261a30c1aa864e1cbe04aa",
+        "payload": {
+          "bytes": 955483,
+          "path": ".godot/imported/rural_pickup.glb-908878557781bb15f6bb2ace586b198e.scn",
+          "sha256": "47780bd70b767774e98a6f2f18c0948b69a53abf7f7199fb46dafa207c914d0a"
+        },
+        "raw": {
+          "bytes": 917304,
+          "path": "assets/rural_vehicle/rural_pickup.glb",
+          "sha256": "5f7f81a987ae44ee329faecfc7d664673cf58e129c4c1d1b89094bbb75ab0fae"
+        },
+        "sidecar": {
+          "bytes": 1063,
+          "path": "assets/rural_vehicle/rural_pickup.glb.import",
+          "sha256": "4f2a17adb79cd54ecff381fbd70db358f09158976133468a35b585b9c9ea991e"
+        },
+        "source_md5": "c62ee132008bb11eec10b9961c42a09b",
+        "type": "PackedScene",
+        "uid": "uid://cg6ji3go6sf0w",
+        "uid_integer": 5258532359477253820
+      }
+    },
+    {
+      "integrated": {
+        "binary": {
+          "external_resources": [],
+          "format": 1,
+          "height": 256,
+          "magic": "GST2",
+          "width": 512
+        },
+        "dest_md5": "2c576a4b970bb04ccf75063c20458a03",
+        "importer": "texture",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/dial_faces.svg-35cb717c69c1bf0a0ec4a85e7ec15deb.md5",
+          "sha256": "84f0c993bc41eac20aa843f9fc0c681ce5209814605268fff52f45396b4eccb1"
+        },
+        "params_sha256": "1ed7d50187d146a983aab8531270b42d85f59148aa593d66aa0c065171eb9f30",
+        "payload": {
+          "bytes": 23524,
+          "path": ".godot/imported/dial_faces.svg-35cb717c69c1bf0a0ec4a85e7ec15deb.ctex",
+          "sha256": "1b748bdbde5e1f4c6a5c0c5372e3343fdbc8a56dc0ea0670e7bee793529c45ce"
+        },
+        "raw": {
+          "bytes": 12452,
+          "path": "assets/vehicles/instruments/dial_faces.svg",
+          "sha256": "c5dcc8ad00ebe276b202ce7cecdf3f9fd158b90ba7e2d96efa1902bc1ed6a072"
+        },
+        "sidecar": {
+          "bytes": 1057,
+          "path": "assets/vehicles/instruments/dial_faces.svg.import",
+          "sha256": "364ccde279263ca1f99b15eb7ab47600336e236377b834af4129a2b3568775f0"
+        },
+        "source_md5": "9c963481291f639f3c8ca7421bad6e25",
+        "type": "CompressedTexture2D",
+        "uid": "uid://wk27xbk58xs1",
+        "uid_integer": 1566496051864587714
+      },
+      "path": "assets/vehicles/instruments/dial_faces.svg",
+      "source16": null
+    },
+    {
+      "integrated": {
+        "binary": {
+          "decoded_bytes": 2295872,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 47,
+          "magic": "RSCC",
+          "self_uid": 18446744073709551615,
+          "string_count": 132,
+          "type": "PackedScene"
+        },
+        "dest_md5": "a10afe6e46dc8c53ddaf992ce0b7bb85",
+        "importer": "scene",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/sarband_4x4.glb-aed91137935e222a9b1671b31595148a.md5",
+          "sha256": "056c2c35fa664960aeb887b822dcdcbc69d196c104f4205c66b09055f3aed032"
+        },
+        "params_sha256": "b54634f5eaeb12d53ce0137afcc231f5489242671e261a30c1aa864e1cbe04aa",
+        "payload": {
+          "bytes": 1328672,
+          "path": ".godot/imported/sarband_4x4.glb-aed91137935e222a9b1671b31595148a.scn",
+          "sha256": "9da61027444704d218c256a894d5f32b548e42ebca25d4b9fd8d20e193510ff2"
+        },
+        "raw": {
+          "bytes": 2194248,
+          "path": "assets/vehicles/sarband_4x4.glb",
+          "sha256": "b9003570609deee6ba07519b271750e43eb48158aa8fb7d473ef1fb429f1f10b"
+        },
+        "sidecar": {
+          "bytes": 1055,
+          "path": "assets/vehicles/sarband_4x4.glb.import",
+          "sha256": "81d4544f71a4fb6829ed359892013a4d9dcdcfd7513ad4d94f2f72fb48cd11fe"
+        },
+        "source_md5": "5a6fd5d97344826cf95e3e99e5a83cc8",
+        "type": "PackedScene",
+        "uid": "uid://dldrchv4hbxmw",
+        "uid_integer": 7938568626256070114
+      },
+      "path": "assets/vehicles/sarband_4x4.glb",
+      "source16": {
+        "binary": {
+          "decoded_bytes": 2300144,
+          "engine": [
+            4,
+            6
+          ],
+          "external_resources": [],
+          "flags": 3,
+          "format": 6,
+          "import_metadata_offset": 0,
+          "internal_resources": 47,
+          "magic": "RSCC",
+          "self_uid": 18446744073709551615,
+          "string_count": 132,
+          "type": "PackedScene"
+        },
+        "dest_md5": "230145b6b74f22a9a035d7d4055c8953",
+        "importer": "scene",
+        "md5": {
+          "bytes": 91,
+          "path": ".godot/imported/sarband_4x4.glb-aed91137935e222a9b1671b31595148a.md5",
+          "sha256": "6c63f099386b23d72afc560725988ede63983ce7747cf4d620d1ea56049de251"
+        },
+        "params_sha256": "b54634f5eaeb12d53ce0137afcc231f5489242671e261a30c1aa864e1cbe04aa",
+        "payload": {
+          "bytes": 1330900,
+          "path": ".godot/imported/sarband_4x4.glb-aed91137935e222a9b1671b31595148a.scn",
+          "sha256": "f8e1a6a3d53ff38d624e5a45264aeb92f3a104a6f87fcdd194e6c9970da4a995"
+        },
+        "raw": {
+          "bytes": 2173160,
+          "path": "assets/vehicles/sarband_4x4.glb",
+          "sha256": "aded79603ca2a40901d9441605398f7d27fb074565933463057939bf2b63edea"
+        },
+        "sidecar": {
+          "bytes": 1054,
+          "path": "assets/vehicles/sarband_4x4.glb.import",
+          "sha256": "7601ba2b74072d03f8667cc0017f4c2a9182d789dfabb6b5ae0861223fd35461"
+        },
+        "source_md5": "db1f0e2a7cc8261e562a6493cbd16d6b",
+        "type": "PackedScene",
+        "uid": "uid://qx1pt5is6wni",
+        "uid_integer": 1172108659948961458
+      }
+    }
+  ],
+  "schema": "orom-lr022-integrated-inputs-v1",
+  "scope": "Whole integrated quality-cost comparison against source16. Changed hand, cabin, fauna, terrain, sky and lifecycle work is explicit. This is not a capsule-only/Terrain-only causal comparison. Same6fa9 observer, authored initial weather/route, normal callbacks for motion,60Hz target,time_scale1, 24warm draws,at least60real intervals and20wall seconds for motion; 90s readiness/120s sample/360s process/600s native queue. External owned display must impose660s total. Software Vulkan is not A35 evidence.",
+  "source16": {
+    "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "tree": "f8faa0893de3858cf0817f9612856d8917aff082"
+  }
+}
