@@ -528,24 +528,29 @@ def preview(ci, output, proof, receipts, controller, maximum=MAX_PREVIEW_BYTES):
                   "provider and verified-download receipt")
 
     wanted_images = (
+        "phone-close-after-home.png", "phone-close-after-camera.png",
+        "phone-close-after-back-contact.png", "phone-close-after-first-person.png",
+        "performance-fps-on.png", "performance-fps-stall.png",
+        "performance-fps-off.png", "performance-benchmark-summary.png",
+        "render-work-water-near-day-before.png", "render-work-water-near-day-after.png",
+        "render-work-orchard-profile-before.png", "render-work-orchard-profile-after.png",
         "scene.png", "lakeshore.png", "rain.png", "night.png",
         "phone-home.png", "phone-selfie.png", "phone-camera.png",
         "gameplay-driving-cabin.png", "gameplay-village.png", "gameplay-herd.png",
         "gameplay-jump-airborne.png", "gameplay-swimming.png",
         "gameplay-water-first-person.png", "gameplay-shore-return.png",
         "rural-fauna-drinking.png", "rural-life-carried-flour.png",
-        "render-work-water-near-after.png", "render-work-orchard-profile-after.png",
     )
     wanted_reports = (
         "apk.json", "permission-check.json", "development-signing.json",
         "android-input-report.json", "android-phone-report.json",
         "android-voice-report.json", "android-performance-report.json",
         "gameplay.json", "gameplay-media.json", "profile.json",
-        "render-work.json", "orchard-lod.json", "performance-render.json",
+        "render-work.json", "orchard-lod.json", "phone-close-after.json", "performance-render.json",
         "performance-render-proof.json",
     )
-    for suffixes, kind in ((wanted_images, "original rendered image"),
-                           (wanted_reports, "original technical report")):
+    for suffixes, kind in ((wanted_reports, "original technical report"),
+                           (wanted_images, "original rendered image")):
         for filename in suffixes:
             for artifact in ARTIFACTS:
                 for path in sorted((ci / artifact).rglob(filename)):

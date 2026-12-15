@@ -11,6 +11,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import random
 from pathlib import Path
 import stat
 import tempfile
@@ -382,6 +383,57 @@ class OutputSafetyTests(unittest.TestCase):
                 result = R.main(["--repo", str(ROOT), "--output", str(target)])
             self.assertEqual(result, 2)
             self.assertFalse(target.exists())
+
+
+class PreviewTests(unittest.TestCase):
+    def fixture(self, directory):
+        from PIL import Image
+        ci = Path(directory) / "ci"
+        ci.mkdir()
+        for name in R.ARTIFACTS:
+            (ci / name).mkdir()
+            R.fresh_json(ci / (name + "-receipt.json"), {"id": 10, "name": name})
+        for name in ("verified-run.json", "artifact-provider-index.json", "workflow-job-audit.json"):
+            R.fresh_json(ci / name, {"fixture": True})
+        artifact = "orom-build-evidence"
+        members = {}
+        for seed, name in enumerate(("phone-close-after-home.png", "scene.png")):
+            path = ci / artifact / name
+            Image.frombytes("RGB", (140, 140), random.Random(seed).randbytes(140 * 140 * 3)).save(path)
+            members[name] = {"bytes": path.stat().st_size, "sha256": R.sha256(path)}
+        proof = {"apk": {"sha256": "1" * 64}, "signature": {"verified": True},
+                 "packaged_notice_count": 13, "native_gate_reports": [],
+                 "required_gate_proof": {"required_reports": {}},
+                 "artifact_archive_proof": {artifact: {"members": members}}}
+        receipts = {artifact: {"id": 10, "downloaded_zip_sha256": "2" * 64}}
+        controller = {"controller_commit": "3" * 40, "recovery_workflow_run_id": 99}
+        return ci, proof, receipts, controller
+
+    def test_new_feature_original_png_prioritized_under_budget(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ci, proof, receipts, controller = self.fixture(directory)
+            output = Path(directory) / "preview"
+            result = R.preview(ci, output, proof, receipts, controller, maximum=600 * 1024)
+            new = "orom-build-evidence/phone-close-after-home.png"
+            self.assertIn(new, [row["path"] for row in result["files"]])
+            self.assertIn("orom-build-evidence/scene.png",
+                          [row["path"] for row in result["omitted"]])
+            self.assertEqual((output / new).read_bytes(), (ci / new).read_bytes())
+            self.assertEqual(result["review_status"], "pending")
+            self.assertEqual(sum(path.stat().st_size for path in output.rglob("*")
+                                 if path.is_file()) <= 600 * 1024, True)
+            self.assertFalse((ci / "visual-inspection.json").exists())
+            actual = {str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()}
+            self.assertEqual(actual, {row["path"] for row in result["files"]} | {"PREVIEW_MANIFEST.json"})
+
+    def test_image_not_matching_original_archive_inventory_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ci, proof, receipts, controller = self.fixture(directory)
+            proof["artifact_archive_proof"]["orom-build-evidence"]["members"][
+                "phone-close-after-home.png"]["sha256"] = "0" * 64
+            with self.assertRaises(R.Refusal):
+                R.preview(ci, Path(directory) / "preview", proof, receipts, controller)
+            self.assertFalse((Path(directory) / "preview" / "PREVIEW_MANIFEST.json").exists())
 
 
 class SourceLogAuditTests(unittest.TestCase):
