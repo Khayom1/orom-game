@@ -1,11 +1,11 @@
-# TERRAIN-03 — natural existing stream/bank transitions
+# TERRAIN-03 — status
 
-UTC: 2026-12-15 16:38:17 UTC.
-State: **QUEUED_DEPENDS_ON_TERRAIN02_FREEZE**. No product source edits or tests performed for03.
-in_reply_to: LEAD-TERRAIN-010, registry schema2 `97fa20c43b304868fa23b1eadac3ea42a3ca0da1`.
+UTC: 2026-12-15 17:45 UTC. State: **ACTIVE_SOURCE_IMPLEMENTATION / FIRST_BANK_CHANGE_PREPARED / NATIVE_PENDING**.
 
-ACK priority2 assignment and exact new ownership: `game/rural_banks.gd`, `shaders/rural_stream.gdshader`, `shaders/rural_rushes.gdshader`, new `game/shaders/qa/tools/terrain_quality_bank_*`, `tests/test_terrain_quality_bank_*`, `assets/terrain_quality/banks/**`, `docs/TERRAIN_QUALITY_BANKS*` and own03 coordination records. Begin only after02 product/evidence is frozen.
+ACK LEAD-TERRAIN-014 is PR2comment7744048870. Own branch `parallel/orom-terrain-banks`, separate sparse checkout `/home/agent/orom-terrain-03`, parent02 `d3bf3bcb4d3e16728cd85087c41b1dae89dc6108`. No assets/import cache, engine or encoder here.02 is still frozen in its original checkout; its native/profile gates remain queued and first priority.01 is complete/frozen;04 remains queued. No additional session.
 
-Preserve authoritative water height, rural layout, bridges, route support, goat drinking targets, save/LAN and world ownership. Shared rural-world material/spawn adapters must be proposed for lead application. Acceptance requires actual low/near/far/moving stream/mouth/bank views in rain/night, preserved wading/swimming/stone-skip/drinking/bridge contacts, and bounded instancing/geometry/texture/render cost. Existing scenery toggles are not new03 artwork. No hidden physics mismatch, route obstruction or map expansion.
+Implemented owned bank mesh delegation, authored bounded82/96 triangle geometry, root-pinned and fade-consistent reed deformation, UV seed-head semantics independent of multiplied instance colors. Preserved all placement/RNG/budget/lifetime/authority/exclusion contracts. Added fresh native mesh and exact-reference main-scene capture preparation. Native compilation, pixel/art, motion, performance and original gameplay are pending. `rural_stream` is unchanged; the physical bank edge requires a separately reviewed shared-file proposal.
 
-No engine allocation is active for Terrain. Lead reservation through17:10UTC and later actual release/explicitGO remain binding. LR001–028 and no-immediate-owner-action instruction retained.
+Details/evidence distinctions: `docs/TERRAIN_QUALITY_BANKS.md`. Adapter decision: `coordination/proposals/TERRAIN-03.md`. All117 original QA files are preserved. No source16/01/02 pass is reused as03 evidence. Latest LIVE927041ed/LR001–028 accepted. Only lightweight text/source work took place under the lead's current engine hold; no clock-based start.
+
+This is a working checkpoint, not a session-end notice. Before an actual stop, publish a fresh UTC COMPLETED/PAUSED/BLOCKED notice with exact source/evidence/remaining tasks to PR2 and refresh the inbox. LR026 requires no immediate owner action.
