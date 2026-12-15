@@ -225,6 +225,66 @@ target, with actual physical A35 acceptance still pending.
 
 ## Failure preservation and current scope
 
+### Cleared temporary obstruction — full-main failure and bounded recovery
+
+The complete `d9fbc218` main capture `candidate03` is **FAILED 96/98**,
+despite passing the new full-framing and evaluated-foot audits. In the rain
+approach, goat04 stops near `(357.363,1370.310)` for roughly four simulated
+seconds, then resumes. The other three goats reach cover; the original
+80-frame refuge check and its dependent night check correctly fail. The movie,
+all27 originals, per-frame trajectory and exact source are retained unchanged.
+
+The active navigation search previously sampled/validated its entire bounded
+grid without rechecking a route vacated by a temporary blocker. A new native
+regression uses the ordinary authority manager, all four imported goats and a
+real removable cross-barrier. Removing that collider after search starts
+reproduces the unnecessary wait: **18 decision ticks /237 physics ticks /
+3.950 simulated seconds**,350 navigation queries by resumption. The animal is
+never repositioned after initial placement, and the destination is retained.
+This fixture models a temporary obstacle; the original goat-pair interaction
+still requires the full-main replay.
+
+While an existing search is active, the helper now rechecks its ordinary
+0.9m direct horizon (1.15m for fleeing) using the same raised capsule and actual
+body-motion validation. A clear result cancels only the obsolete search and
+resumes ordinary movement. Blocked routes keep sampling; unavailable budget
+defers work. The shared40-query reservation,169-cell grid,12 cells per slice,
+one active job and2200µs soft budget are unchanged. `cleared_routes` is a
+disposable diagnostic counter, not a new save/LAN field.
+
+The regression passes **10/10** after the correction: **1 decision tick /
+16 physics ticks /0.2667 simulated seconds**,3 queries by resumption, one
+cancelled obsolete search and no unnecessary detour. All identity, collision,
+original-goal and resource-bound checks pass. RED/GREEN executable QA and
+thresholds are identical; two explanatory comments were added after RED and
+both exact file hashes are preserved. The unchanged20-check behavior gate also
+passes, retaining its1.476m parked-SUV detour, two real detours and16.06mm maximum
+physics step. Native wall time is not the fixed simulation's elapsed time.
+
+### Source-bound six-scenario profile checkpoint
+
+`baseline05` on exact1ce and `candidate03` on exactd9 complete65/66 checks with
+identical authored routes, camera/observers, settings, fog recipe and tooling.
+They include near rest/walk, mid walk, zero-body far logic, fog walk and the
+actual near-remote observer union while the local camera/ear stays far. Each
+retains60 raw monotonic rendered intervals. These reports predate the temporary
+obstruction correction above and are not relabeled as its final profile.
+
+The far images are byte-identical and both contain zero physical goats, yet
+observed p95 changes128.442→41.650ms. This is direct evidence of substantial
+host/sequence variance. Candidate idle p99 worsens252.591→463.914ms; sampled
+physics monitors also have adverse, repeated/lagged values. No causal speedup
+or phone result follows. Sixty rendered samples cover unequal simulation
+durations and actual turn counts. Richer retained QA dictionaries also prevent
+attributing static-memory growth to a runtime leak.
+
+Measured candidate gait cost remains explicit: near-idle240 poses/1920 solves
+and0.775ms summed gait timer per rendered interval; near walk0.734ms,
+mid0.312ms, fog1.003ms, remote0.636ms; far has zero bodies/poses/solves/rays.
+The source-bound raw review contains all distributions, draw/primitive, audio,
+memory and query costs. Final reviewed runtime and full-main results belong in
+the handoff; scoped media/profile success never replaces combined acceptance.
+
 Raw failed attempts remain evidence: initial step reach error, leaked temporary
 test manager, accelerated teardown before native audio retirement, hidden-travel
 reacquisition jump, parser errors, and one queued audio block at pause transition.

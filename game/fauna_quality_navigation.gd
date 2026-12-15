@@ -21,6 +21,7 @@ var waiting:=false
 var searches:=0
 var detours:=0
 var failed_searches:=0
+var cleared_routes:=0
 var physics_queries:=0
 var max_slice_usec:=0
 var _goal:=Vector3.INF
@@ -69,7 +70,17 @@ func _update(actor:CharacterBody3D,target:Vector3,delta:float,suitable:Callable)
 		if actor.global_position.distance_to(_origin)>.35:
 			_cancel_search();_retry=.4
 		else:
-			_advance(actor)
+			# Another goat or a moving prop may have left the route while the
+			# bounded grid job was sampling. Revalidate the ordinary direct
+			# horizon before spending more slices on a now-unneeded detour.
+			# Both casts still reserve from the same shared query/time budget.
+			var direct_end:=actor.global_position+offset.normalized()*minf(offset.length(),1.15 if actor.record.state=="flee" else .9)
+			direct_end.y=Layout.walk_height(direct_end.x,direct_end.z)+.018
+			var direct_clearance:=_cast_clear(actor,actor.global_position,direct_end)
+			if direct_clearance>0:
+				waiting=false;_path.clear();_cancel_search();cleared_routes+=1
+			elif direct_clearance==0:
+				_advance(actor)
 		return
 	var next:Vector3=_path[0] if not _path.is_empty() else _goal
 	var delta_to:=_horizontal(next-actor.global_position)
@@ -228,4 +239,4 @@ func _cancel_search() -> void:
 	_phase="";_grid=null;_heights.clear();_validation.clear();_cursor=0
 
 func diagnostics() -> Dictionary:
-	return {"waiting":waiting,"searching":not _phase.is_empty(),"waypoints":_path.size(),"searches":searches,"detours":detours,"failed_searches":failed_searches,"physics_queries":physics_queries,"max_slice_usec":max_slice_usec,"grid_cells":CELLS,"query_limit":MAX_QUERIES_PER_TICK,"peak_reserved_queries":_peak_reserved,"active_job_limit":1,"soft_work_usec":SOFT_WORK_USEC}
+	return {"waiting":waiting,"searching":not _phase.is_empty(),"waypoints":_path.size(),"searches":searches,"detours":detours,"failed_searches":failed_searches,"cleared_routes":cleared_routes,"physics_queries":physics_queries,"max_slice_usec":max_slice_usec,"grid_cells":CELLS,"query_limit":MAX_QUERIES_PER_TICK,"peak_reserved_queries":_peak_reserved,"active_job_limit":1,"soft_work_usec":SOFT_WORK_USEC}

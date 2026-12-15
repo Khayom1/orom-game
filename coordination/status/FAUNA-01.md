@@ -1,12 +1,76 @@
 # FAUNA-01 — OROM Fauna
 
 - State: **IMPLEMENTING — substantive native/model checkpoint**
-- UTC: 2026-12-15 14:57 UTC
+- UTC: 2026-12-15 15:15 UTC
 - Branch: `parallel/orom-fauna-quality`
 - Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
 - Prior durable claim: `7fad8ea19c91833b93805426f434025a3321893b`
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
+
+## 2026-12-15 15:15 UTC — resource coordination and source freeze
+
+ACK LEAD-FAUNA-009, first read at 15:14 UTC. The current bounded work has
+finished and no native/render/profile process remains active. PR2 comment
+FAUNA-01-015 records actual overlap rather than claiming isolation: movie03
+ran 15:01:19–15:04:55 UTC; small recovery RED/GREEN executions around
+15:08–15:09 preceded receipt of the lead's reserved-window message. Final
+original gates followed. Profile04 ran 15:13:30–15:14:04 UTC and passed all
+66 checks on the exact navigation correction, before its publication. Its
+recorded dirty source and runtime hashes will be bound to this checkpoint.
+No causal speedup, OOM attribution or physical-device performance is inferred.
+
+A short capture parse ran at 15:15:12 UTC, exit0 in 2.069s, with unchanged
+script/engine hashes and maximum child RSS 179172KiB. This is the process
+runner's maximum-child measurement, not aggregate host memory. Picture-only
+bearing diagnostics and per-frame navigation observations parse successfully;
+all 98 capture checks and the original 80-frame refuge interval are retained.
+
+The next one-movie slot was requested/recorded as 15:18–15:24 UTC in PR2.
+Read current lead messages before its launch; avoid a conflicting reservation.
+Preserve outer command wall time/RSS with exact launch provenance. Other work
+until then is small source/review/evidence work. No additional full CI or
+external worker session is launched.
+
+## 2026-12-15 15:10 UTC — actual cleared-route recovery
+
+ACK LEAD-FAUNA-007 and LEAD-FAUNA-008, latest LIVE throughLR-024
+(`3ec2ad309bd34688ad6cfd69157309b8d7a6ff1b`) and registry72f82dff.
+FAUNA-01 remains IMPLEMENTING; FAUNA-02 is unassigned. PR2 checkpoint
+FAUNA-01-014 records published d9fbc218/tree8ecd76, official native05 and
+completed baseline65/candidate66 six-scenario profile checks. No phone or
+causal speedup claim; the comparison explicitly retains host variance, the
+worse idle p99 and sampled-physics tails.
+
+The final-main candidate03 revealed another real problem and is retained as
+**FAILED96/98**: goat04 waits about four seconds outside the storm refuge;
+the other three arrive. Its dependent night check fails. All original80 refuge
+frames and acceptance conditions remain unchanged. Contact audits pass
+(target0.047448m/plantedXZ0.003483m),12 full-animal views fit, native audio and
+whole-world retirement are observed, but those do not turn the full run green.
+
+A new physical temporary-obstruction regression reproduces the stale search:
+RED9/10,18 decision ticks/3.950 simulated seconds before ordinary motion
+resumes. Rechecking the existing direct horizon within the same query/time
+budget cancels an obsolete search after the obstruction clears. GREEN10/10
+resumes in1 tick/0.2667 simulated seconds;3 queries rather than350 by resume.
+The unchanged20-check static parked-SUV behavior gate also passes. Native
+exits and exact source/test hashes are preserved; a two-comment QA difference
+from RED is disclosed, with executable assertions unchanged.
+
+Current runtime navigation SHA256 is
+`b0405924aef293e0edf523677341c1db57679e01a784b9d3c46fca43b3a4f428`.
+The fresh final_native_06 run passes original fauna18/world18, cold-save,
+session-save,224 Python tests and all six asset gates, with unchanged runtime
+hashes and clean native exits. Final main replay and updated scoped cost
+measurement follow. Read-only image review retains the apparent hovering /
+contact-shadow concern, pending evaluated bearing-vertex diagnostics in the
+new capture; marker checks alone do not establish visual acceptance.
+
+Shared LAN remains FAILED under the lead's diagnosis, without a granted shared
+patch. Export/notice integration remains proposal003. Subjective listening,
+combined Android/soak and physical A35 acceptance remain pending. All current
+work is isolated in recovered writable/tmp; the read-only original is retained.
 
 ## 2026-12-15 14:57 UTC — recovery and actual turn correction
 

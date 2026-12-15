@@ -11,6 +11,10 @@ const Climate=preload("res://game/climate.gd")
 const IDS:=["pasture_01","pasture_02","pasture_03","pasture_04"]
 const FPS:=15
 const ENGINE_SHA256:="f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
+const BEARING_ASSET_SHA256:="eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"
+const BEARING_KEYS:=["front_L","rear_L","front_R","rear_R"]
+const BEARING_SOLES:=[Vector3(-.185,.003,-.413),Vector3(-.185,.003,.407),Vector3(.185,.003,-.413),Vector3(.185,.003,.407)]
+const BEARING_OUTLINE:=[Vector2(-.62,-1),Vector2(.62,-1),Vector2(1,-.68),Vector2(1,.58),Vector2(.64,1),Vector2(-.64,1),Vector2(-1,.58),Vector2(-1,-.68)]
 var game:Node3D
 var fauna:Node3D
 var lens:Camera3D
@@ -190,11 +194,13 @@ func remove_audio_probe()->void:
 
 func observation()->Dictionary:
 	var rows:Array[Dictionary]=[]
+	var navigation:Dictionary=fauna.diagnostics().get("navigation",{}) if fauna.has_method("diagnostics") else {}
 	for row:Dictionary in fauna.records:
 		var item:={"id":row.id,"position":row.position,"goal":row.goal,"velocity":row.velocity,"state":row.state,"arrived":row.arrived,"thirst":row.thirst,"hunger":row.hunger,"fatigue":row.fatigue,"phase":row.phase}
 		var body:CharacterBody3D=fauna.bodies.get(row.id)
 		if body!=null:
 			item.body_position=body.global_position;item.on_floor=body.is_on_floor()
+			item.navigation={"available":navigation.has(row.id),"diagnostics":navigation.get(row.id,{})}
 			item.muzzle=body.muzzle_position();item.water_y=Layout.water_height(item.muzzle.x,item.muzzle.z)
 			if body.has_method("gait_diagnostics"):item.gait=body.gait_diagnostics()
 			if body.has_method("foot_positions"):item.feet=body.foot_positions()
@@ -267,6 +273,87 @@ func retreat_anatomy_camera(body:Node3D,remaining:int)->int:
 		update_camera();retreats+=1
 	return retreats
 
+func bearing_projection(point:Vector3)->Dictionary:
+	return {"world":point,"screen_px":lens.unproject_position(point),"behind_camera":lens.is_position_behind(point)}
+
+func picture_bearing_geometry(observed:Dictionary,target_id:String)->Dictionary:
+	# Picture-only QA: reuse turn_test.prepare_sole_markers' exact authored
+	# octagonal toe recipe and the imported rig's actual rest/pose transforms.
+	# These are not decoded mesh arrays or a renderer readback of skinned vertices.
+	var asset_sha:String=source_before.get("assets/rural_fauna/goat.glb","")
+	var result:={"frame":observed.frame,"engine_render_frame":observed.engine_render_frame,"physics_frame":observed.physics_frame,"target_id":target_id,"goats":[],"qa_support_ray_queries":0,"available":not before_mode and asset_sha==BEARING_ASSET_SHA256,"asset_sha256":asset_sha,
+		"recipe_source":"qa/fauna_quality_turn_test.gd:prepare_sole_markers / tools/build_rural_goat.py:cloven_hoof",
+		"recipe_source_sha256":FileAccess.get_sha256("res://qa/fauna_quality_turn_test.gd") if FileAccess.file_exists("res://qa/fauna_quality_turn_test.gd") else "",
+		"generator_sha256":FileAccess.get_sha256("res://tools/build_rural_goat.py"),
+		"scope":"16 authored bottom-ring vertices per rigid lower-bone hoof, evaluated through the imported Skeleton3D global rest inverse and current global bone pose. One short mask-1 native support ray per foot, only at original PNG observations. These QA queries are additional capture cost, excluded from runtime gait counters and focused profile budgets.",
+		"limit":"The matching authored asset hash binds this recipe to the imported model. It does not decode imported mesh/skin arrays or inspect rendered skin/shadow pixels. A single hit defines a local collider plane, not terrain samples beneath every vertex. Clearance and screen projections must be compared with the original PNG; they do not establish a shadow-only cause for a visible gap."}
+	if not result.available:
+		result.unavailable_reason="Baseline has a different hoof shape, or the authored asset hash does not match this bearing recipe."
+		return result
+	for row:Dictionary in observed.goats:
+		var body:CharacterBody3D=fauna.bodies.get(row.id)
+		if body==null:continue
+		var rig:Skeleton3D=body.get("skeleton") as Skeleton3D
+		var geometry:={"id":row.id,"target":str(row.id)==target_id,"body_position":body.global_position,"available":rig!=null,"gait_pose_calls":row.get("gait",{}).get("pose_calls",null),"feet":[]}
+		if rig==null:
+			geometry.unavailable_reason="No imported Skeleton3D on this physical body."
+			result.goats.append(geometry);continue
+		for i in BEARING_KEYS.size():
+			var key:String=BEARING_KEYS[i]
+			var bone:int=rig.find_bone(key+"_lower")
+			var runtime_foot:Dictionary={}
+			for foot:Dictionary in row.get("feet",[]):
+				if str(foot.key)==key:runtime_foot=foot;break
+			var foot_geometry:={"key":key,"lower_bone":bone,"available":bone>=0,"runtime_stance":runtime_foot.get("stance",null),"runtime_supported":runtime_foot.get("supported",null),"runtime_sole_center":runtime_foot.get("position",null),"vertices":[]}
+			if bone<0:
+				geometry.feet.append(foot_geometry);continue
+			var inverse:Transform3D=rig.get_bone_global_rest(bone).affine_inverse()
+			var pose:Transform3D=rig.global_transform*rig.get_bone_global_pose(bone)
+			var center:Vector3=pose*(inverse*BEARING_SOLES[i])
+			var vertices:Array[Vector3]=[];var finite:=center.is_finite()
+			for split in [-1,1]:
+				for point:Vector2 in BEARING_OUTLINE:
+					var rest:Vector3=BEARING_SOLES[i]+Vector3(float(split)*.027+point.x*.023*.88,0,point.y*(.074 if point.y<0 else .064))
+					var world:Vector3=pose*(inverse*rest)
+					vertices.append(world);finite=finite and world.is_finite()
+			foot_geometry.finite=finite;foot_geometry.vertex_count=vertices.size()
+			if not finite:
+				foot_geometry.available=false;foot_geometry.unavailable_reason="Nonfinite evaluated bearing geometry; no support ray issued."
+				geometry.feet.append(foot_geometry);continue
+			var ray_from:=center+Vector3.UP*.62;var ray_to:=center-Vector3.UP*.95
+			var query:=PhysicsRayQueryParameters3D.create(ray_from,ray_to,1)
+			var hit:Dictionary=body.get_world_3d().direct_space_state.intersect_ray(query)
+			result.qa_support_ray_queries+=1
+			foot_geometry.center=bearing_projection(center)
+			foot_geometry.support_ray={"from":ray_from,"to":ray_to,"collision_mask":1,"hit":not hit.is_empty(),"qa_only":true}
+			var minimum:=INF;var maximum:=-INF;var closest:=INF
+			var low_point:=Vector3.ZERO;var close_point:=Vector3.ZERO
+			for index in vertices.size():
+				var point:Vector3=vertices[index]
+				var vertex:=bearing_projection(point);vertex.index=index
+				vertex.toe_split=-1 if index<8 else 1;vertex.outline_index=index%8
+				if not hit.is_empty():
+					var clearance:float=(point-(hit.position as Vector3)).dot(hit.normal)
+					vertex.signed_plane_clearance_m=clearance
+					if clearance<minimum:minimum=clearance;low_point=point
+					maximum=maxf(maximum,clearance)
+					if absf(clearance)<closest:closest=absf(clearance);close_point=point
+				foot_geometry.vertices.append(vertex)
+			if not hit.is_empty():
+				var collider:Object=hit.get("collider")
+				foot_geometry.support_plane={"position":hit.position,"normal":hit.normal,"ground_facing":(hit.normal as Vector3).dot(Vector3.UP)>=.64,"collider_path":str((collider as Node).get_path()) if collider is Node else "","collider_class":collider.get_class() if collider!=null else "","shape":hit.get("shape",-1)}
+				foot_geometry.minimum_clearance_m=minimum;foot_geometry.maximum_clearance_m=maximum
+				foot_geometry.lowest_bearing_point=bearing_projection(low_point)
+				foot_geometry.closest_bearing_point=bearing_projection(close_point)
+				foot_geometry.closest_absolute_clearance_m=closest
+				var plane_point:Vector3=close_point-(hit.normal as Vector3)*(close_point-(hit.position as Vector3)).dot(hit.normal)
+				foot_geometry.closest_point_on_plane=bearing_projection(plane_point)
+			geometry.feet.append(foot_geometry)
+		result.goats.append(geometry)
+	result.sampled_engine_render_frame=Engine.get_frames_drawn();result.sampled_physics_frame=Engine.get_physics_frames()
+	result.same_observed_frame=frames_written==int(observed.frame) and Engine.get_frames_drawn()==int(observed.engine_render_frame) and Engine.get_physics_frames()==int(observed.physics_frame)
+	return result
+
 func picture(name:String,anatomy_body:Node3D=null,retreats:=0)->void:
 	# Count the still's native draw in the same evidence timeline as the movie.
 	await frames(1)
@@ -274,11 +361,14 @@ func picture(name:String,anatomy_body:Node3D=null,retreats:=0)->void:
 	if anatomy_body!=null:
 		framing=anatomy_framing(anatomy_body);framing.retreat_steps=retreats
 		check(name+" conservative mesh bounds clear title and caption",framing.passed,framing)
+	var observed:=observation()
+	var target_id:String=str(anatomy_body.get("record").get("id","")) if anatomy_body!=null else following_id
+	var bearing_geometry:=picture_bearing_geometry(observed,target_id)
 	var image:=root.get_texture().get_image()
 	var path:=output_prefix+"-"+name+".png"
 	var saved:bool=image!=null and not image.is_empty() and image.save_png(path)==OK
 	check(name+" native image saved",saved)
-	var entry:={"name":name,"path":path,"sha256":FileAccess.get_sha256(path) if saved else "","frame":frames_written,"observation":observation()}
+	var entry:={"name":name,"path":path,"sha256":FileAccess.get_sha256(path) if saved else "","frame":frames_written,"observation":observed,"bearing_geometry":bearing_geometry}
 	if not framing.is_empty():entry.anatomy_framing=framing
 	pictures.append(entry)
 	progress()
