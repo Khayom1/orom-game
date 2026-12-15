@@ -12,6 +12,7 @@ var stream:Node3D
 var premature:=false
 var before:Dictionary={}
 var completed:=false
+var watchdog:Timer
 
 func _initialize()->void:run.call_deferred()
 func hashes()->Dictionary:
@@ -79,8 +80,11 @@ func run()->void:
 	var started:=Time.get_ticks_msec()
 	var old_cap:=Engine.max_fps
 	Engine.max_fps=10
-	create_timer(195.0).timeout.connect(func():
+	watchdog=Timer.new();watchdog.one_shot=true;watchdog.wait_time=195.0
+	root.add_child(watchdog)
+	watchdog.timeout.connect(func():
 		if not completed:push_error("Streaming cadence observer watchdog expired");quit(2))
+	watchdog.start()
 	world=Node3D.new();root.add_child(world)
 	var material:=StandardMaterial3D.new();material.albedo_color=Color(.4,.5,.25)
 	Shore.build_land(world,material)
@@ -96,7 +100,9 @@ func run()->void:
 	check("shutdown joins the one worker and removes every owned cell",stream._thread==null and stream._cells.is_empty() and stream._final.is_empty() and stream._queue.is_empty())
 	world.queue_free();await process_frame;await process_frame
 	check("runtime and observer sources unchanged",hashes()==before)
-	completed=true;Engine.max_fps=old_cap
+	completed=true;watchdog.stop();watchdog.queue_free()
+	await process_frame;await process_frame
+	Engine.max_fps=old_cap
 	var passed:=checks.all(func(row):return row.passed) and observations.size()==2
 	var report:={"passed":passed,"checks":checks,"observations":observations,"source_before":before,"source_after":hashes(),"engine":Engine.get_version_info().string,"elapsed_wall_ms":Time.get_ticks_msec()-started,"scope":"Real production terrain worker/mesh/HeightMap/legacy collision and canonical coast-to-village observer transition at disclosed10FPS process cap; no fixed-fps or clock override, no forced ready/geometry/queue state. Isolated streaming latency and unchanged geometry; not full-main render cost, mobile FPS, AI or Android acceptance."}
 	DirAccess.make_dir_recursive_absolute("res://build")

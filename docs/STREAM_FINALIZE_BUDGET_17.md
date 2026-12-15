@@ -75,3 +75,12 @@ native resource operations; batching cannot guarantee a 30 FPS phone result.
 **At this source checkpoint the new GDScript has not yet run.** Source review
 and publication are followed by exact-source native verification. No reduction
 in loading time or preservation of runtime behavior is claimed from this text.
+
+## Watchdog ownership before the first native attempt
+
+The observer owns a one-shot `Timer` node with the same 195-second deadline,
+then explicitly stops and frees it and advances two normal process frames
+before exit. This prevents an outstanding anonymous SceneTreeTimer from
+contaminating the strict no-leak gate, a teardown risk observed in a separate
+phone fixture. No stream runtime, readiness deadline, assertion, source
+comparison or process limit changes. Neither streaming phase has run yet.
