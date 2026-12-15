@@ -145,3 +145,43 @@ The rejected raw log SHA256 is
 `d875ddeb6e81b9878450972d9f56d8e340ad03d9da88ce2595378cfc068e6922`;
 the retained 90-check report SHA256 is
 `85975d853ff9f6bc64fea1936900cd35915a9be77871e06abfe6dc2eb2395f17`.
+
+## Repaired fixture exposed an unreliable solid-sign calculation
+
+The typed-array-only checkpoint
+`5a038a69934c012231c4aff3d05a2c7cf04b4b9e` ran the full oracle from
+16:55:29.524903 to 16:55:33.910842 UTC. It completed 104 checks with seven
+failures, exit 1 and no engine/resource errors. All failures were left-hand
+penetration classifications. The palm support/facing, five individual digit
+contacts, opposition, phalanx lengths and release checks passed. This remains
+a **rejected native result**, preserved with the original thresholds, raw
+report and unchanged source/assets/import/engine receipts under
+`build/steering-grip/native-5a038a-first/`.
+
+Read-only inspection of the unchanged imported wheel found two twisted rim
+faces, 430 and 435. The original tube generator switches its cross-section
+reference axis at `abs(tangent.y) == 0.95`; those local faces are a real mesh
+defect, left unchanged by this driving-pose task. The nearest face plane cannot
+reliably determine solid membership near those concave edges. An actual
+weighted-skin diagnostic point in the open wheel centre,
+`(-0.121570, 0.039806, 0.007305)` in wheel space, was reported 41.94 mm inside
+by that plane, while three independent rays through the same triangles had
+zero intersections. The diagnostic reproduced four false left-hand signs;
+it does not replace the native pose measurements or accept the artwork.
+
+The corrected QA keeps the actual imported triangle distances and all selected
+skin vertices. Solid membership now requires three independent ray-parity
+results to agree, deduplicating only coincident shared-edge intersections.
+Ambiguous classification fails explicitly. Topological edge closure, actual
+tube-centre/near-surface interior controls, the central void, an exterior point
+and the reproduced false-sign point are checked before the hands. No triangle
+is excluded to make a hand pass; parallel-ray triangles follow the normal
+ray/triangle intersection rule. The 2 mm penetration threshold and every
+palm/digit/length criterion remain unchanged.
+
+Every hand vertex records its position, nearest triangle point, unsigned
+distance, old nearest-face sign, three ray counts, solid sign and ambiguity.
+This preserves the original measurement for audit instead of erasing the
+disagreement. Runtime, wheel geometry and all original 90/23-check gates are
+unchanged. The corrected solid-membership oracle still awaits native execution,
+and no palm-contact or Mobile art acceptance is claimed by these static checks.
