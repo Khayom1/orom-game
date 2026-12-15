@@ -1,0 +1,114 @@
+# One isolated public-runner water verification
+
+This verification branch is descended from the source-only water candidate
+`98d8b14ebdfd5630449a2c7694403df04233e926`, then its exact one-record provenance
+successor `74b46a96b18c8a04752fbf99ba648d23f6633cfe`, then the new-observer cap
+correction `810c8fa6b2a9a72ad661558d4972119338e4c563`.
+
+The last correction changes only the additional timing QA: shipping selector0
+means30 FPS, so that explicitly uncapped shader experiment sets the real engine
+cap to0 after applying settings and records/requires0 in all480 samples, every
+block boundary and the final report. The original weather and Night observers
+remain byte-identical. The original rural asset verifier now passes18 records;
+there is no stale-provenance exception. Native/render acceptance is pending.
+
+## Review and launch boundary
+
+Review branch: `quality/orom-water-air-verification`.
+Reserved run branch: `verification/orom-water-air-run`.
+Workflow: `.github/workflows/water-air-verification.yml`.
+
+Only a push to the reserved run branch matches the workflow. Publishing the
+review branch does not launch it. Do not create or update the reserved ref
+until the lead approves the reviewed commit. There is no PR, schedule,
+repository-dispatch, main-branch edit or automatic source16 rerun.
+
+A newly introduced `workflow_dispatch` workflow needs default-branch presence
+for its initial dispatch. The explicit reserved push ref avoids modifying main:
+[GitHub workflow event documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch).
+
+The job is admitted only for the actual public `Khayom1/orom-game` repository
+and exact reserved ref. It uses standard `ubuntu-latest`, read-only repository
+permission, a65-minute overall bound, and no self-hosted/larger/private runner,
+paid service, deployment, APK export, signer or private API. Standard public
+Actions runner execution is the intended zero-cost route. No workflow has been
+launched by preparing these files.
+
+## Exact inputs and original preparation
+
+The checkout is the triggering full commit. The controller requires its parent
+candidate tree and verifies that the only changes are these five support files:
+the YAML, this document, the controller, its tests and the exact previously
+reviewed `recovery_owned_display.py` (SHA256
+`cff1377990e80717194ad4f70e25be5b8f2ec735571a7abe1b88bcd0d8b81f13`).
+Every tracked file's actual Git blob, mode and SHA256 must match the checkout.
+
+Engine download is the same official4.6.3 Linux release used by Android CI. Its
+official SHA512 list, archive SHA256 and executable SHA256 are checked. No
+Android SDK or1.26GB export-template archive is downloaded. The same licensed
+asset cache key and original cold asset preparation are reused without cache
+save ownership. All original asset verifiers, including rural provenance, run.
+
+`build/.gdignore` is created before import. The normal first import, compression
+settings, second import and deterministic48 settlement-mesh bake are retained.
+Source16's raw evidence is not copied into this checkout or imported as art.
+
+The actual system64-bit lavapipe ICD is selected unambiguously. If its library
+path is relative, only that path is resolved in a copied ICD; the original JSON,
+resolved JSON and actual implementation SHA256 are recorded. Mesa/package
+versions are recorded rather than represented as the prior local backend.
+Sources, prepared assets/imported files, engine and Vulkan implementation are
+bound before and after every accepted stage and again at final admission.
+
+## Required sequential observations
+
+The workflow executes these concrete commands; every attempt directory is
+fresh. A failure stops subsequent observations, while the final artifact upload
+still preserves complete or partial originals.
+
+```bash
+python tools/run_water_air_verification.py --stage source --source-commit "$GITHUB_SHA"
+python tools/run_water_air_verification.py --stage prepared --source-commit "$GITHUB_SHA" --godot godot
+python tools/run_water_air_verification.py --stage composition --source-commit "$GITHUB_SHA" --godot godot
+python tools/test_weather_fog_quality.py --stage native --attempt actions-native --godot godot
+python tools/test_water_air_quality.py --stage calibration --attempt actions-calibration --godot godot --local-render
+python tools/test_weather_fog_quality.py --stage render --attempt actions-render --godot godot --local-render
+python tools/run_water_air_verification.py --stage night-stars --source-commit "$GITHUB_SHA" --godot godot
+python tools/run_water_air_verification.py --stage night-deband --source-commit "$GITHUB_SHA" --godot godot
+python tools/test_water_air_quality.py --stage profile --attempt actions-profile --godot godot --local-render
+python tools/run_water_air_verification.py --stage summary --source-commit "$GITHUB_SHA" --godot godot
+```
+
+| Observation | Retained bound | Required evidence |
+|---|---|---|
+| Native reference composition |15 s child|Original42 checks, exact declared source hashes|
+| Native weather |60 s child|Original47 checks|
+| New water optical calibration |110 observer /120 wrapper /140 process seconds|32 original synthetic-card images with independent known-colour/ray-distance verification|
+| Full weather |540 observer /570 wrapper /600 process seconds|Original131 checks,10 full-scene pairs,14 calibration images, five exact clear guards and real95–205m ray coverage|
+| Stars |15 startup /600 child /650 outer seconds|All original42 checks plus the reviewed common-weather checks; five pairs/10 original PNGs|
+| Debanding |15 startup /600 child /650 outer seconds|All original58 checks plus common-weather checks;10 pair PNGs,24 motion PNGs, two endpoint PNGs and two60-frame samples|
+| New water cost |300 observer /320 wrapper /340 process seconds|Two-view ABBA,480 real uncapped intervals, original resource/identity/pixel guards; actual ratios, no invented speed threshold|
+
+Both Night invocations preserve their exact historical engine arguments; Stars
+has `--verbose --display-driver x11`, while Deband does not. Neither has fixed-FPS
+or MovieMaker. The display wrapper retains15-second authenticated readiness,
+actual600-second child timing and child/server cleanup. The outer controller
+retains25-second terminate and5-second kill grace. Each stage records actual
+start/end/exit/raw-log hashes; every original native check must pass, including
+additional common-weather checks. The historical42/58 are minimum counts,
+not a relabelling of a composed observer's actual count.
+
+## Artifact and acceptance limits
+
+One artifact, `orom-water-air-verification`, preserves the workflow source ID,
+all full/partial logs and JSON receipts, toolchain/package/backend records,
+all declared original PNGs, progress files and before/after input fingerprints.
+It is uploaded on failure as well as success, uncompressed, with7-day retention.
+The final summary requires all seven observation stages and their independent
+controller receipts; workflow green alone is insufficient.
+
+This is exact-candidate Linux software Vulkan validation. It produces no APK,
+does not deploy or merge anything, does not replace source16's accepted artifact,
+and is not physical Galaxy A35 performance, ordinary gameplay, battery or audio
+evidence. The actual shore/continuation/fog and clear/night images still require
+direct review. Original rejected local receipts remain unchanged.
