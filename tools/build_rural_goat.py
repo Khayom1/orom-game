@@ -99,26 +99,83 @@ def nasal_geometry(sections,sides=16):
     faces.append(tuple(range(len(vertices)-1,len(vertices)-sides-1,-1)))
     return vertices,faces
 
+def _vector_add(a,b):return tuple(x+y for x,y in zip(a,b))
+def _vector_sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def _vector_scale(a,s):return tuple(x*s for x in a)
+def _vector_dot(a,b):return sum(x*y for x,y in zip(a,b))
+def _vector_cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def _vector_unit(a):
+    size=math.sqrt(_vector_dot(a,a))
+    assert size>1.e-10,'Degenerate authored surface frame'
+    return _vector_scale(a,1./size)
+
+def horn_geometry(side,sides=12):
+    """Same thirteen centres/radii, with a continuous transported ring frame.
+
+    The previous tube swapped its global reference axis when tangentY crossed
+    .94. Adjacent ring indexing then rotated64/116degrees and pinched the wall.
+    Projecting the previous radial axis onto each new normal plane removes
+    that discontinuity without adding rings or changing the existing root.
+    """
+    positions=[];radii=[]
+    for i in range(13):
+        t=i/12
+        positions.append((side*(.075+.07*t),1.25+.31*math.sin(t*1.46),-.75+.21*t*t))
+        radii.append(.040*(1-t)**.68+.001)
+    vertices=[];previous=None
+    for i,center in enumerate(positions):
+        axis=_vector_unit(_vector_sub(positions[min(i+1,12)],positions[max(0,i-1)]))
+        if previous is None:
+            u=_vector_unit(_vector_cross(axis,(1.,0.,0.)))
+        else:
+            u=_vector_unit(_vector_sub(previous,_vector_scale(axis,_vector_dot(previous,axis))))
+        v=_vector_cross(axis,u);previous=u
+        for j in range(sides):
+            angle=j*math.tau/sides
+            radial=_vector_add(_vector_scale(u,math.cos(angle)),_vector_scale(v,math.sin(angle)))
+            vertices.append(_vector_add(center,_vector_scale(radial,radii[i])))
+    faces=[tuple(range(sides-1,-1,-1))]
+    for i in range(12):
+        for j in range(sides):
+            faces.append((i*sides+j,i*sides+(j+1)%sides,(i+1)*sides+(j+1)%sides,(i+1)*sides+j))
+    faces.append(tuple(range(12*sides,13*sides)))
+    return vertices,faces
+
 def ear_geometry(side,root):
     """A thin closed leaf with a curved spine, cupped interior and attached root.
 
     Alpha is an exposed-skin mask only on the coat surface:1 outside/rim,
     falling to0 inside the bowl. It never changes rendering transparency.
     """
-    spine=[(root[0],root[1],root[2],.014),
-           (side*.151,1.213,-.704,.043),(side*.229,1.192,-.684,.059),
-           (side*.307,1.153,-.660,.051),(side*.371,1.132,-.640,.028),
-           (side*.403,1.145,-.627,.003)]
+    # Build a smooth canonical right ear, then mirror its actual attached root.
+    # The bowl opens obliquely forward/up. Old globally-Z width was edge-on in
+    # the front view even though the mesh had a small vertical cup.
+    controls=[(abs(root[0]),root[1],root[2]),(.185,1.225,-.715),
+              (.340,1.125,-.642),(.401,1.155,-.624)]
+    spine=[];frames=[];rows=8
+    for i in range(rows):
+        t=i/(rows-1);s=1-t
+        weights=(s*s*s,3*s*s*t,3*s*t*t,t*t*t)
+        center=tuple(sum(weights[k]*controls[k][axis] for k in range(4)) for axis in range(3))
+        tangent=_vector_unit(tuple(3*s*s*(controls[1][axis]-controls[0][axis])+6*s*t*(controls[2][axis]-controls[1][axis])+3*t*t*(controls[3][axis]-controls[2][axis]) for axis in range(3)))
+        opening=(0.,.64,-.7683749085)
+        normal=_vector_unit(_vector_sub(opening,_vector_scale(tangent,_vector_dot(opening,tangent))))
+        across_axis=_vector_unit(_vector_cross(tangent,normal))
+        width=.014*s+.002*t+.052*math.sin(math.pi*t)**1.1
+        spine.append((*center,width));frames.append((across_axis,normal))
     across=[-1.,-.72,-.35,0.,.35,.72,1.];columns=len(across)
     vertices=[];fur=[]
     for outer in [False,True]:
         for i,(x,y,z,width) in enumerate(spine):
             fullness=min(1.,math.sin(math.pi*i/(len(spine)-1))/.95)
+            across_axis,normal=frames[i]
             for t in across:
                 bowl=1.-t*t
                 depth=-.017*fullness*bowl
-                thickness=.0035+.003*fullness*bowl
-                vertices.append((x,y+depth-(thickness if outer else 0.),z+t*width))
+                thickness=.004+.0035*fullness*bowl
+                at=_vector_add((x,y,z),_vector_scale(across_axis,t*width))
+                at=_vector_add(at,_vector_scale(normal,depth-(thickness if outer else 0.)))
+                vertices.append((side*at[0],at[1],at[2]))
                 fur.append(1. if outer else 1.-fullness*(1.-smooth(.58,.98,abs(t))))
     count=len(spine)*columns;faces=[]
     for i in range(len(spine)-1):
@@ -172,21 +229,30 @@ def hoof_geometry(x,z,split):
     outline=[(-.62,-1),(.62,-1),(1,-.68),(1,.58),(.64,1),(-.64,1),(-1,.58),(-1,-.68)]
     upper=[(-.56,-1),(.56,-1),(1,-.65),(1,.54),(.60,1),(-.60,1),(-1,.54),(-1,-.65)]
     verts=[]
-    rings=[(.003,.88,1.0,0.),(.014,1.,1.,0.),(.073,.86,.85,.010),(.102,.59,.67,.017)]
+    rings=[(.003,.88,1.0,0.),(.014,1.,1.,0.),(.046,.97,.96,.003),
+           (.073,.86,.85,.010),(.102,.59,.67,.017)]
     for ring,(y,width,length,back) in enumerate(rings):
         for u,v in (outline if ring<2 else upper):
             forward=.074 if v<0 else .064
             verts.append((x+split*.027+u*.023*width,y,z+v*forward*length+back))
     # Ring winding points down on the bearing surface and up on the coronet.
     faces=[tuple(range(8))]
-    for ring in range(3):
+    for ring in range(len(rings)-1):
         for j in range(8):faces.append((ring*8+j,(ring+1)*8+j,(ring+1)*8+(j+1)%8,ring*8+(j+1)%8))
-    faces.append(tuple(range(31,23,-1)))
+    faces.append(tuple(range(len(verts)-1,len(verts)-9,-1)))
     return verts,faces
 
 def cloven_hoof(name,x,z,split,mat,bone):
     verts,faces=hoof_geometry(x,z,split)
     obj=mesh(name,verts,faces,mat,bone,(.072,.058,.046,1))
+    # Restrained longitudinal keratin/rim variation is authored into the same
+    # opaque vertex-color surface; all sixteen bearing points stay unchanged.
+    for vertex,entry in zip(obj.data.vertices,obj.data.color_attributes['Coat'].data):
+        p=unpoint(vertex.co)
+        rim=smooth(.050,.098,p.y)
+        groove=.5+.5*math.cos(math.atan2((p.x-x-split*.027)/.023,(p.z-z)/.074)*8.)
+        value=.070+.031*rim+.006*groove*(1.-rim)
+        entry.color=(value,value*(.058/.072),value*(.046/.072),1.)
     # Caps stay visually flat; the bevels catch ordinary scene light.
     obj.data.polygons[0].use_smooth=False;obj.data.polygons[-1].use_smooth=False
     return obj
@@ -288,10 +354,8 @@ def main():
         ear=mesh('Cupped ear '+letter,verts,faces,coat,'ear_'+letter,(.32,.5,.32,1))
         for vertex,entry,mask in zip(ear.data.vertices,ear.data.color_attributes['Coat'].data,fur):
             colour=coat_color(unpoint(vertex.co));entry.color=(colour[0],colour[1],colour[2],mask)
-        hp=[];hr=[]
-        for i in range(13):
-            t=i/12;hp.append((side*(.075+.07*t),1.25+.31*math.sin(t*1.46),-.75+.21*t*t));hr.append((.040*(1-t)**.68+.001)*(1+.075*math.sin(i*math.pi)))
-        tube('Curved horn '+letter,hp,hr,keratin,'head',(.29,.235,.17,1),12)
+        horn_verts,horn_faces=horn_geometry(side)
+        mesh('Curved horn '+letter,horn_verts,horn_faces,keratin,'head',(.29,.235,.17,1))
         # A shallow iris and narrow horizontal pupil sit inside the actual skin;
         # lids follow that same remeshed surface rather than an assumed sphere.
         # Detail-surface alpha=.5 is a material tag, never transparency.

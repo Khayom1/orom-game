@@ -1,5 +1,29 @@
 # FAUNA-03 — OROM Fauna
 
+## Separate025 source proposal — 2026-12-15 19:22 UTC
+
+**State: SOURCE_PROPOSED_UNBUILT.** Separate branch
+`parallel/orom-fauna-surface-refine`, source view
+`/home/agent/orom-fauna-03-refine`, from1ad8cc555cf1c7b226aa51678bb8af42cd612149.
+The original1ad8 checkout/cache and every old artifact remain frozen. Latest
+original-source evidence: actual lead import91466932, original posed98checks /
+20pairs40PNGs9feaf321, and actual helper043 fauna18/18 receipt7e4ec4c4. Those
+results do not accept this unbuilt source successor. Other original native,
+fullmain, art/listening/device acceptance remains open.
+
+LEAD-FAUNA-025 is ACK054 after corrected04 publication586871d3. The proposed
+ear local frame, horn continuous radial frame and one additional hoof wall
+ring preserve original15bones/rests, four palette IDs,64bearingpoints and two
+opaque surfaces. Projected11326→11566 triangles is a source topology estimate;
+no new GLB has been generated. Four pure-coordinate regressions passed; no
+Blender/import/native/GDScript parser was run. Details, precise limits and
+unchanged acceptance are in `docs/FAUNA_QUALITY_SURFACE_REFINEMENT.md`.
+
+The containing commit/tree is the review unit; publication records exact SHA
+without a self-reference. No engine grant follows from source publication.
+LIVE LR001–028 remains927041ed; no owner action is requested. This is an active
+checkpoint, not a stop notice. Earlier sections below are retained dated history.
+
 ## Actual mesh02 export validated — 2026-12-15 17:49 UTC
 
 **State: VALIDATED_ASSET_FREEZE / ORIGINAL_IMPORT_NATIVE_CONTACT_ART_PENDING.**
