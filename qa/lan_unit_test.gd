@@ -27,11 +27,27 @@ func run() -> void:
 	var decoded: PackedVector2Array = LAN.decode_voice(pcm)
 	check(decoded.size() == 220 and absf(decoded[2].x) > 0.1, "Actual voice samples survive codec")
 	check(LAN.decode_voice(PackedByteArray([1,2])).is_empty(), "Reject malformed voice packet")
+	var world := {"clock": 245.0,"residents": [],"vehicle":{"transform":[1,0,0,0,1,0,0,0,1,12,1.4,12.5]}}
+	for i in range(6): world.residents.append({"position":Vector3(i*3.7,1.2,i*4.1),"velocity":Vector3.ZERO,"seated":false,"state":1,"yaw":i*0.45})
+	var packed: PackedByteArray = LAN.encode_world(world)
+	check(packed.size() < LAN.WORLD_DATAGRAM_BYTES, "Compressed shared world fits a single ENet datagram")
+	var unpacked: Dictionary = LAN.decode_world(packed)
+	check(unpacked.clock == 245.0 and unpacked.residents[3].position == world.residents[3].position, "Snapshot compression preserves native world vectors")
+	check(LAN.encode_world({"oversized":"x".repeat(49000)}).is_empty(), "Reject excessive uncompressed snapshot")
+	var excessive := packed.duplicate()
+	excessive.encode_u32(0, 99999999)
+	check(LAN.decode_world(excessive).is_empty(), "Decompression cannot allocate beyond fixed world budget")
+	check(LAN.decode_world(PackedByteArray([1,2,3])).is_empty(), "Reject truncated compressed snapshot header")
 	var service = LAN.new()
 	service.name = "LAN"
 	service.storage_path = "user://OROM-lan-unit.json"
 	root.add_child(service)
 	check(service.state == "offline" and service.peers.is_empty(), "Cold start is offline")
+	service._accept_world(packed, 12)
+	var stale: Dictionary = world.duplicate(true)
+	stale.clock = 1.0
+	service._accept_world(LAN.encode_world(stale), 11)
+	check(service.world_state.clock == 245.0, "Out-of-order world packets cannot rewind the simulation")
 	check(not service.microphone_enabled and not service._microphone_requested, "Cold start never opens microphone")
 	check(service._voice_budget(123) and service._voice_budget(123), "Voice allows two-packet bursts at 30 FPS")
 	for i in range(4): service._voice_budget(123)

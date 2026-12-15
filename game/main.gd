@@ -43,8 +43,6 @@ var active_ripple := 0
 var ripple_count := 0
 var stones: Node3D
 var seats: Array[Node3D] = []
-var photo: Texture2D
-var photo_high: Texture2D
 var initialized := false
 var inspection := false # Set by isolated SceneTree tests before _ready.
 var smoke_test := false
@@ -75,12 +73,11 @@ func _ready() -> void:
 	Engine.max_fps = 30
 	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	get_viewport().scaling_3d_scale = 0.85
-	for name in ["panorama_4k.jpg","lighting.hdr","ground_diff.jpg","ground_normal.jpg","ground_rough.jpg","rock/rock.glb"]:
+	for name in ["lighting.hdr","ground_diff.jpg","ground_normal.jpg","ground_rough.jpg","rock/rock.glb"]:
 		if not ResourceLoader.exists(VISUAL+name):
 			push_error("Missing licensed world asset: "+name)
 			get_tree().quit(2)
 			return
-	photo = load(VISUAL+"panorama_4k.jpg")
 	rock_scene = load(VISUAL+"rock/rock.glb")
 	for i in range(8): ripples.append(Ripple.new())
 	_create_environment()
@@ -144,7 +141,6 @@ func _create_environment() -> void:
 	var sky := Sky.new()
 	sky_material = ShaderMaterial.new()
 	sky_material.shader = SKY
-	sky_material.set_shader_parameter("photograph", photo)
 	sky_material.set_shader_parameter("light_probe", load(VISUAL + "lighting.hdr"))
 	sky.sky_material = sky_material
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
@@ -175,7 +171,6 @@ func _create_water() -> void:
 	surface.mesh = Shore.lake_mesh()
 	water_material = ShaderMaterial.new()
 	water_material.shader = WATER
-	water_material.set_shader_parameter("photograph", photo)
 	water_material.set_shader_parameter("bed", preload("res://assets/surfaces/coast_sand_02.jpg"))
 	surface.material_override = water_material
 	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -488,7 +483,29 @@ func diagnostics() -> Dictionary:
 	var sorted:=frame_samples.duplicate()
 	sorted.sort()
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
-	return {"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
+	var result:={"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
+	result.version=ProjectSettings.get_setting("application/config/version","")
+	if products!=null:
+		result.vehicle_seat=products.seat
+		result.vehicle_speed=products.vehicle.movement_speed()
+		result.lan_state=products.lan.state
+		result.microphone_active=products.lan.microphone_enabled
+		if products.phone!=null:
+			result.phone_open=products.phone.is_open
+			result.phone_focus=products.phone.focus_mode
+			result.phone_app=products.phone.ui.current_app
+			result.phone_media_count=products.phone.store.media.size()
+			result.phone_gallery_viewing=is_instance_valid(products.phone.ui._media_picture)
+			if android_test and products.phone.focus_mode:
+				# Read-only projection for native MotionEvent validation. The test
+				# still taps the real screen; this never changes app/game state.
+				var points:={"maps":Vector2(70,407),"dock_camera":Vector2(410,907),"shutter":Vector2(240,875),"gallery":Vector2(78,875),"home":Vector2(240,972),"dock_gallery":Vector2(296,907),"gallery_thumb":Vector2(88,274),"map_zoom":Vector2(425,182),"lens":Vector2(402,877)}
+				var projected:={}
+				for key in points:
+					var pixel: Vector2=products.phone.focus_camera.unproject_position(products.phone.screen_to_global(points[key]))
+					projected[key]=[pixel.x,pixel.y]
+				result.phone_touch_points=projected
+	return result
 
 func _write_diagnostics(path:String) -> bool:
 	# Readers must see one complete frame, never a truncated file between writes.
@@ -546,12 +563,6 @@ func _apply_settings() -> void:
 	beach.set_quality(q)
 	atmosphere.quality=q
 	lodges.quality=q
-	if q==2 and photo_high==null and ResourceLoader.exists(VISUAL+"panorama_8k.jpg"):
-		photo_high=load(VISUAL+"panorama_8k.jpg")
-	var selected:Texture2D=photo_high if q==2 and photo_high!=null else photo
-	sky_material.set_shader_parameter("photograph",selected)
-	water_material.set_shader_parameter("photograph",selected)
-	if q!=2: photo_high=null
 	settings_panel.sync(settings)
 
 func _load_settings() -> void:

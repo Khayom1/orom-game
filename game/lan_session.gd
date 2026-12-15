@@ -17,12 +17,13 @@ signal seat_result(peer_id: int, seat: int, accepted: bool, reason: String)
 signal vehicle_control_received(peer_id: int, throttle: float, steering: float, brake: float)
 signal voice_packet_received(peer_id: int, pcm: PackedByteArray)
 
-const PROTOCOL_VERSION := 5
+const PROTOCOL_VERSION := 6
 const DEFAULT_PORT := 24565
 const MAX_PLAYERS := 4
 const MAX_TEXT := 500
 const MAX_HISTORY := 400
 const MAX_WORLD_BYTES := 48000
+const WORLD_DATAGRAM_BYTES := 1100 # Leave room for RPC and ENet headers below MTU.
 const STATE_INTERVAL_MS := 90
 const VOICE_RATE := 11025
 const VOICE_FRAMES := 220
@@ -48,7 +49,8 @@ var before_session_start := Callable()
 var chat_history: Array[Dictionary] = []
 var call_history: Array[Dictionary] = []
 var metrics := {"sent_states": 0, "received_states": 0, "received_worlds": 0,
-	"sent_voice_packets": 0, "received_voice_packets": 0, "rejected_packets": 0}
+	"sent_voice_packets": 0, "received_voice_packets": 0, "rejected_packets": 0,
+	"world_raw_bytes": 0, "world_wire_bytes": 0, "sent_worlds": 0, "reliable_worlds": 0}
 
 var _enet: ENetMultiplayerPeer
 var _contacts: Dictionary = {}
@@ -60,6 +62,7 @@ var _last_world_send := -1000
 var _last_control_send := -1000
 var _sequence := 0
 var _world_sequence := 0
+var _world_wire := PackedByteArray()
 var _received_world_sequence := -1
 var _message_sequence := 0
 var _session_id := ""
@@ -217,6 +220,7 @@ func leave() -> void:
 	call_peer = 0
 	_sequence = 0
 	_received_world_sequence = -1
+	_world_wire.clear()
 	_last_player_send = -1000
 	_last_world_send = -1000
 	_vehicle_seats.clear()
@@ -292,7 +296,7 @@ func _register(display_name: String, profile: String, protocol: int) -> void:
 	for id in player_states:
 		_receive_player.rpc_id(sender, int(id), player_states[id])
 	if not world_state.is_empty():
-		_receive_world.rpc_id(sender, world_state, _world_sequence)
+		_transmit_world(sender, true)
 	_receive_seats.rpc_id(sender, seat_owners)
 
 func _sync_roster() -> void:
@@ -427,24 +431,80 @@ func _receive_player(id: int, value: Dictionary) -> void:
 		peer_state_changed.emit(id, safe)
 	metrics.received_states += 1
 
+static func encode_world(value: Dictionary) -> PackedByteArray:
+	# Variant bytes preserve native Vector3 without enabling object construction.
+	var raw := var_to_bytes(value)
+	if raw.size() > MAX_WORLD_BYTES:
+		return PackedByteArray()
+	var compressed := raw.compress(FileAccess.COMPRESSION_ZSTD)
+	var payload := PackedByteArray()
+	payload.resize(4)
+	payload.encode_u32(0, raw.size())
+	payload.append_array(compressed)
+	return payload
+
+static func decode_world(payload: PackedByteArray) -> Dictionary:
+	if payload.size() < 8 or payload.size() > MAX_WORLD_BYTES + 256:
+		return {}
+	var expected := payload.decode_u32(0)
+	if expected < 8 or expected > MAX_WORLD_BYTES:
+		return {}
+	var raw := payload.slice(4).decompress(expected, FileAccess.COMPRESSION_ZSTD)
+	if raw.size() != expected or not raw.has_encoded_var(0, false):
+		return {}
+	var value: Variant = raw.decode_var(0, false)
+	return value if value is Dictionary else {}
+
 func publish_world_state(value: Dictionary) -> void:
 	if not is_host() or Time.get_ticks_msec() - _last_world_send < STATE_INTERVAL_MS:
 		return
-	if var_to_bytes(value).size() > MAX_WORLD_BYTES:
+	var payload := encode_world(value)
+	if payload.is_empty():
 		metrics.rejected_packets += 1
 		return
 	_last_world_send = Time.get_ticks_msec()
 	_world_sequence += 1
+	_world_wire = payload
 	world_state = value.duplicate(true)
+	metrics.world_raw_bytes = payload.decode_u32(0)
+	metrics.world_wire_bytes = payload.size()
 	if peers.size() > 1:
-		_receive_world.rpc(value, _world_sequence)
+		_transmit_world()
+
+func _transmit_world(target: int = 0, initial: bool = false) -> void:
+	if _world_wire.is_empty():
+		return
+	# Current six-resident/car world fits one compressed datagram. A future large
+	# snapshot uses ENet's reliable fragmentation, never oversized unreliable UDP.
+	# Joining also gets a reliable baseline before ordinary pose snapshots arrive.
+	if initial or _world_wire.size() > WORLD_DATAGRAM_BYTES:
+		if target > 0: _receive_world_reliable.rpc_id(target, _world_wire, _world_sequence)
+		else: _receive_world_reliable.rpc(_world_wire, _world_sequence)
+		metrics.reliable_worlds += 1
+	else:
+		if target > 0: _receive_world.rpc_id(target, _world_wire, _world_sequence)
+		else: _receive_world.rpc(_world_wire, _world_sequence)
+	metrics.sent_worlds += 1
 
 @rpc("authority", "call_remote", "unreliable_ordered", 1)
-func _receive_world(value: Dictionary, sequence: int) -> void:
-	if sequence <= _received_world_sequence or var_to_bytes(value).size() > MAX_WORLD_BYTES:
+func _receive_world(payload: PackedByteArray, sequence: int) -> void:
+	_accept_world(payload, sequence)
+
+@rpc("authority", "call_remote", "reliable", 2)
+func _receive_world_reliable(payload: PackedByteArray, sequence: int) -> void:
+	_accept_world(payload, sequence)
+
+func _accept_world(payload: PackedByteArray, sequence: int) -> void:
+	if sequence <= _received_world_sequence:
+		return
+	var value := decode_world(payload)
+	if value.is_empty():
+		metrics.rejected_packets += 1
 		return
 	_received_world_sequence = sequence
 	world_state = value
+	metrics.world_raw_bytes = payload.decode_u32(0)
+	metrics.world_wire_bytes = payload.size()
 	metrics.received_worlds += 1
 	world_state_received.emit(value)
 

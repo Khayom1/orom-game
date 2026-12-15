@@ -92,10 +92,12 @@ func _run() -> void:
 	phone.set_screen(true)
 	phone.open_app("music");phone.music_select(0)
 	await process_frame
+	var playback_refs:Array[WeakRef]=[weakref(phone.music.get_stream_playback())]
 	check("offline music loads an actual stream",phone.music.stream!=null and phone.music_length()>20 and phone.music.playing)
 	phone.toggle_music()
 	check("music pause does not stop/delete stream",phone.music.stream_paused and phone.music.stream!=null)
 	phone.music_next(1)
+	playback_refs.append(weakref(phone.music.get_stream_playback()))
 	check("music next selects another original track",phone.music_title()=="Шодии соҳил" and phone.music.playing and not phone.music.stream_paused)
 	# Unit-fixture media validates storage/encoding, not a gameplay screenshot.
 	var image:=Image.create(120,200,false,Image.FORMAT_RGB8);image.fill(Color(0.1,0.3,0.8))
@@ -124,8 +126,15 @@ func _run() -> void:
 	var report:=FileAccess.open("res://build/phone.json",FileAccess.WRITE)
 	report.store_string(JSON.stringify({"passed":not failed,"checks":checks,"source":"Godot 4.5.1 isolated live phone/app/media runtime; fixture encoding is not gameplay capture"}, "\t"));report.close()
 	print("PHONE_QA_VIDEO=",ProjectSettings.globalize_path(path))
-	phone.music.stop();phone.music.stream=null
-	for frame in 4:await process_frame
+	phone.music.stream_paused=false;phone.music.stop();phone.music.stream=null
+	# Headless frames can finish before AudioServer's mixing thread retires
+	# the stopped Vorbis playback. Wait one bounded audio-drain window.
+	var drain_start:=Time.get_ticks_msec()
+	while Time.get_ticks_msec()-drain_start<1000:
+		var alive:=false
+		for playback in playback_refs:alive=alive or playback.get_ref()!=null
+		if not alive:break
+		await process_frame
 	stage.queue_free();await process_frame
 	await process_frame
 	if not failed:print("OROM_PHONE_OK: ",checks.size()," functional phone checks")

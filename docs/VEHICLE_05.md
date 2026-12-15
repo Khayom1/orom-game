@@ -28,7 +28,7 @@ subjective realism and loudspeaker quality require listening on the phone.
 `qa/vehicle_audio_test.gd` additionally captures actual Godot mixer PCM. Five
 checks passed: non-silent engine, driving RPM/pitch and rolling output, horn,
 out-of-range attenuation, and mute. Near-engine RMS was ~0.168, versus 0.0 out
-of range and muted; no clipping was observed (peak below0.45). The 5 generated
+of range and muted; no clipping was observed (peak below 0.45). The 5 generated
 WAV excerpts and JSON are under build/vehicle-audio*. Dummy is the audio device,
 but these are real engine-mixed samples, not manually spliced source OGGs.
 
@@ -81,6 +81,12 @@ Non-finite or malformed transforms are rejected. `assign_network_occupant(actor,
 map for late join/disconnect without replaying user-action speed/reach checks.
 Calling it with a null actor clears a seat; it does not teleport the actor.
 `occupants` is local actor coordination, not a substitute for LAN authorization.
+`movement_speed()` uses the host velocity on frozen replicas, so a moving replica
+rejects entry/exit before a network request. Unchanged authority does not reset
+controls. Interpolated remote actors carry `network_proxy` metadata and retain
+chassis/panel collision exclusions through seat release; otherwise interpolation
+from an occupied seat could inject a false physics impulse. Suspension support
+rays exclude the human collision layer, independently of those body exclusions.
 
 ## Actual checks
 

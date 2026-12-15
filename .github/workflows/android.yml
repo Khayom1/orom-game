@@ -100,6 +100,7 @@ jobs:
             test -s "assets/audio/$recording.ogg"
           done
           python -m unittest discover -s tests -v
+          python tools/phone_assets.py --check
       - name: Preserve validated assets before platform tests
         if: steps.assets.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -157,6 +158,8 @@ jobs:
           run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
           timeout 70 python tools/test_lan.py --godot godot 2>&1 | tee build/lan-multiprocess.log
           grep -F OROM_LAN_MULTIPROCESS_OK build/lan-multiprocess.log
+          timeout 120 python tools/test_product_lan.py --godot godot 2>&1 | tee build/product-lan.log
+          grep -F OROM_PRODUCT_LAN_OK build/product-lan.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
           grep -F 'OROM_SMOKE_OK' build/smoke.log
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/smoke.log; then exit 1; fi
@@ -281,6 +284,8 @@ jobs:
             build/*.png
             build/*.mp4
             build/lan
+            build/product-lan
+            build/vehicle-audio-*.wav
           if-no-files-found: warn
           retention-days: 7
       - name: Prepared source assets for visual review
@@ -345,7 +350,7 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output build/touch-dex build/touch-classes/com/orom/qa/TouchReplay.class
           jar cf build/orom-input.jar -C build/touch-dex classes.dex
       - name: Android offline cold start, multi-touch and lifecycle
-        timeout-minutes: 10
+        timeout-minutes: 14
         run: |
           sudo chown "$USER" /dev/kvm
           tools/emulator.sh build/orom-emulator-x86_64.apk

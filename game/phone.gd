@@ -151,7 +151,7 @@ func set_screen(enabled: bool) -> void:
 	_update_viewports()
 
 func hand_target() -> Vector3:
-	return model.to_global(Vector3(0.023,-0.092,-0.027)) if is_instance_valid(model) else global_position
+	return model.to_global(Vector3(-0.024,-0.075,-0.040)) if is_instance_valid(model) else global_position
 
 func grip_basis() -> Basis:
 	return model.global_basis if is_instance_valid(model) else Basis.IDENTITY
@@ -177,7 +177,7 @@ func _update_pose(delta: float) -> void:
 	var facing:=float(player.get("yaw")) if player.get("yaw")!=null else player.rotation.y
 	var rotation_basis:=Basis(Vector3.UP,facing)
 	var pocket:=Vector3(0.21,0.76,-0.06)
-	var held:=Vector3(0.16,1.34,-0.43 if not selfie else -0.56)
+	var held:=Vector3(0.16,1.34,-0.33 if not selfie else -0.45)
 	if bool(player.get("sitting")):held.y-=0.29;pocket.y-=0.26
 	var pose:=Transform3D(rotation_basis,player.global_position)
 	model.global_position=pose*(pocket.lerp(held,ease)+Vector3(0,sin(_clock*1.55)*0.0008*ease,0))
@@ -480,6 +480,7 @@ func music_select(index: int) -> void:
 	_track=posmod(index,music_tracks.size())
 	var path:String=music_tracks[_track].file
 	if not ResourceLoader.exists(path):_notify("Оҳанг дастрас нест.");return
+	music.stream_paused=false;music.stop()
 	music.stream=load(path)
 	music.stream_paused=false;music.play()
 	if soundscape!=null and soundscape.get("music")!=null:soundscape.music.stop()
@@ -627,5 +628,6 @@ func diagnostics() -> Dictionary:
 
 func _exit_tree() -> void:
 	if is_instance_valid(music):
+		music.stream_paused=false
 		music.stop()
 		music.stream=null

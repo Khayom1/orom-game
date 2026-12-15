@@ -4,6 +4,7 @@ extends Node
 const Vehicle = preload("res://game/vehicle.gd")
 const Lan = preload("res://game/lan_session.gd")
 const Visual = preload("res://game/character_visual.gd")
+const ResidentActivity = preload("res://game/resident_activity.gd")
 var game
 var vehicle: RigidBody3D
 var phone: Node3D
@@ -29,6 +30,7 @@ var _paused := false
 var _ready_complete := false
 var _awaiting_exit := false
 var _rpc_times := {}
+var resident_activities: Array[Node3D]=[]
 
 func setup(owner_game: Node3D) -> void:
 	game = owner_game
@@ -72,6 +74,11 @@ func setup(owner_game: Node3D) -> void:
 	game.controls.context_pressed.connect(game.interaction.capture_context_target)
 	game.life.voice_requested.disconnect(game.soundscape.voice)
 	game.life.voice_requested.connect(_play_voice)
+	for resident in game.life.humans:
+		var activity:=ResidentActivity.new()
+		resident.add_child(activity)
+		activity.setup(resident,game.player)
+		resident_activities.append(activity)
 	_ready_complete = true
 
 func handle_action(action: StringName) -> bool:
@@ -334,10 +341,17 @@ func _peer_state(id: int, state: Dictionary) -> void:
 		actor.name="Guest_%d"%id
 		game.add_child(actor)
 		actor.global_position=state.position
+		# Interpolated network avatars must never inject teleport impulses into
+		# host-authoritative rigid suspension, even just after a seat release.
+		vehicle.add_collision_exception_with(actor)
+		for panel in vehicle.doors: panel.leaf.add_collision_exception_with(actor)
 		var visual:=Visual.new()
 		visual.model_index=1+(remote_guests.size()%6)
 		actor.add_child(visual)
 		actor.avatar=visual
+		var activity:=ResidentActivity.new()
+		actor.add_child(activity)
+		activity.setup(actor,game.player)
 		remote_guests[id]=actor
 		remote_targets[id]=visual
 	remote_states[id]=state
@@ -364,6 +378,10 @@ func _update_remote(delta: float) -> void:
 		var remote_seat: int=vehicle.seat_of(actor)
 		var target: Vector3=vehicle.seat_transform(remote_seat).origin if remote_seat>=0 else state.position
 		actor.global_position=actor.global_position.lerp(target,1.0-exp(-delta*13.0))
+		actor.state="phone" if state.pose=="phone" else "walk"
+		actor.velocity=state.velocity
+		actor.facing=state.yaw
+		actor.seated=state.pose in ["sit","drive"]
 		visual.set_swimming(state.pose=="swim")
 		visual.update_motion(delta,state.velocity,state.pose in ["sit","drive"],state.pose=="swim",state.pose!="jump",state.yaw,false)
 	if _client():
@@ -374,6 +392,11 @@ func _update_remote(delta: float) -> void:
 			var human=game.life.humans[i]
 			human.global_position=human.global_position.lerp(state.position,1.0-exp(-delta*12.0))
 			human.facing=float(state.get("yaw",0.0))
+			human.state=str(state.get("state","view"))
+			human.route.clear()
+			human.velocity=state.get("velocity",Vector3.ZERO)
+			human.seated=bool(state.get("seated",false))
+			human.swimming=bool(state.get("swimming",false))
 			if human.avatar!=null:
 				human.avatar.set_swimming(bool(state.get("swimming",false)))
 				human.avatar.update_motion(delta,state.get("velocity",Vector3.ZERO),bool(state.get("seated",false)),bool(state.get("swimming",false)),true,human.facing,false)

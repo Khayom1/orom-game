@@ -6,6 +6,7 @@ var controls: Control
 var target: Node3D
 var action: StringName = &""
 var held: RigidBody3D
+var item_available: Callable
 var last_water_point := Vector3.ZERO
 var scan_clock := 0.0
 var busy := false
@@ -100,6 +101,7 @@ func refresh_context() -> void:
 		for node in get_tree().get_nodes_in_group(group):
 			if not node is Node3D or not node.is_visible_in_tree(): continue
 			if group=="orom_stone" and (node.held or node.linear_velocity.length()>0.5): continue
+			if group=="orom_stone" and item_available.is_valid() and not item_available.call(node,player): continue
 			if group=="orom_seat" and not _seat_available(node): continue
 			if group=="orom_human" and node.get("state")==&"flee": continue
 			if group in ["orom_human","orom_bird"] and actor_available.is_valid() and not bool(actor_available.call(node,player)): continue
@@ -210,6 +212,7 @@ func _commit_pickup() -> void:
 	if not is_instance_valid(pending_stone) or is_instance_valid(held) or not player.enabled or not player.is_on_floor(): return
 	if player.global_position.distance_to(pending_stone.global_position)>0.95 or not _line_clear(player.global_position+Vector3.UP,pending_stone.global_position,pending_stone): return
 	if pending_stone.held or pending_stone.linear_velocity.length()>0.8: return
+	if item_available.is_valid() and not item_available.call(pending_stone,player): return
 	held=pending_stone
 	held.pick_up()
 	held.global_transform=hand_transform()

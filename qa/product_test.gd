@@ -35,7 +35,7 @@ func _run() -> void:
 	var phone=product.phone
 	var vehicle=product.vehicle
 	check("main scene initializes complete vehicle phone and LAN",game.initialized and phone!=null and vehicle.doors.size()==6 and product.lan.state=="offline")
-	check("offline start opens no microphone or session",not product.lan.is_connected_session() and product.lan.get("_microphone")==null)
+	check("offline start opens no microphone or session",not product.lan.is_connected_session() and product.lan._mic_player==null and not product.lan.microphone_enabled and not product.lan._microphone_requested)
 	check("music stays opt-in on cold start",not game.soundscape.music.playing and not phone.music.playing)
 	product.handle_action(&"phone")
 	await frames(35)

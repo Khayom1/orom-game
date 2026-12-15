@@ -56,6 +56,8 @@ var _phone_basis := Basis.IDENTITY
 var _drive_targets: Array[Vector3] = []
 var _drive_weight := 0.0
 var _drive_desired := 0.0
+var _grip_strength := 0.72
+var _grip_bases: Array[Basis] = []
 var _swimming := false
 var _swim_weight := 0.0
 var _speech_energy := 0.0
@@ -175,9 +177,11 @@ func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY) 
 	_phone_desired = clampf(weight,0.0,1.0)
 	_phone_basis=grip_basis
 
-func set_driving_pose(right: Vector3, left: Vector3, weight: float) -> void:
+func set_driving_pose(right: Vector3, left: Vector3, weight: float, grip_strength:=0.72, grip_bases: Array[Basis]=[]) -> void:
 	_drive_targets.assign([right,left])
 	_drive_desired = clampf(weight,0.0,1.0)
+	_grip_strength = clampf(grip_strength,0.0,1.0)
+	_grip_bases.assign(grip_bases)
 
 func set_swimming(active: bool) -> void:
 	_swimming = active
@@ -377,6 +381,11 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 	if _drive_weight > 0.01 and _drive_targets.size() == 2:
 		_reach_hand(rig,bones,"R",_drive_targets[0],_drive_weight)
 		_reach_hand(rig,bones,"L",_drive_targets[1],_drive_weight)
+		if _grip_bases.size()==2:
+			_pose_hand_basis(rig,bones,"R",_grip_bases[0],_drive_weight)
+			_pose_hand_basis(rig,bones,"L",_grip_bases[1],_drive_weight)
+		_grip_fingers(rig,bones,"R",_grip_strength,_drive_weight)
+		_grip_fingers(rig,bones,"L",_grip_strength,_drive_weight)
 	elif _phone_weight > 0.01:
 		_reach_hand(rig,bones,"R",_phone_target,_phone_weight,Vector3(-0.48,-1.0,0.08))
 		# Rocketbox finger bones extend along hand X. The wrist stays below
@@ -388,6 +397,14 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 			var grip:=Basis(axes.y,axes.x,-axes.z).orthonormalized()
 			pose.basis=pose.basis.orthonormalized().slerp(grip,_phone_weight)
 			rig.set_bone_global_pose(wrist,pose)
+		_grip_fingers(rig,bones,"R",0.40,_phone_weight)
+		# The authored texting clip raises BOTH arms. Its unused left forearm
+		# crossed the close handset camera and occluded the touch screen/selfie.
+		# Rest that hand alongside the body while the user operates the screen.
+		var rest_hand := global_transform*Vector3(0.30,0.86,0.015)
+		_reach_hand(rig,bones,"L",rest_hand,_phone_weight,Vector3(1.0,-0.8,0.10))
+		_pose_hand_basis(rig,bones,"L",global_basis*Basis(Vector3.DOWN,Vector3.LEFT,Vector3.FORWARD),_phone_weight)
+		_grip_fingers(rig,bones,"L",0.05,_phone_weight)
 	elif _swim_weight > 0.01:
 		# Upright sculling: finite joint-driven swimming, no underwater walk loop.
 		var stroke := animation_clock*2.2
@@ -482,6 +499,34 @@ func _crouch_for_reach(rig: Skeleton3D, bones: Dictionary, weight: float) -> voi
 		foot_pose.basis = planted.basis
 		rig.set_bone_global_pose(foot, foot_pose)
 
+
+## Original bounded hand-contact poses. Absolute rest-relative finger targets
+## are blended over the authored clip; reset_bone_poses prevents accumulation.
+func _pose_hand_basis(rig: Skeleton3D, bones: Dictionary, side: String, world_basis: Basis, weight: float) -> void:
+	var hand: int = bones.get(side+" Hand",-1)
+	if hand<0 or weight<=0.001: return
+	var pose := rig.get_bone_global_pose(hand)
+	var goal := (rig.global_basis.inverse()*world_basis).orthonormalized()
+	pose.basis = pose.basis.orthonormalized().slerp(goal,clampf(weight,0.0,1.0))
+	rig.set_bone_global_pose(hand,pose)
+
+func _grip_fingers(rig: Skeleton3D, bones: Dictionary, side: String, strength: float, weight: float) -> void:
+	if weight<=0.001: return
+	var key := "grip_"+side
+	if not bones.has(key):
+		var fingers: Array[Dictionary] = []
+		for finger in 5:
+			for joint in 3:
+				var title := "Bip01 %s Finger%d%s"%[side,finger,"" if joint==0 else str(joint)]
+				var index := rig.find_bone(title)
+				if index>=0: fingers.append({"index":index,"thumb":finger==0,"joint":joint})
+		bones[key]=fingers
+	for finger: Dictionary in bones[key]:
+		var angle: float = ([0.36,0.55,0.42] if finger.thumb else [0.60,1.10,0.72])[int(finger.joint)]*strength
+		var rest := rig.get_bone_rest(int(finger.index)).basis.get_rotation_quaternion()
+		var goal := rest*Quaternion(Vector3.BACK,angle)
+		var before := rig.get_bone_pose_rotation(int(finger.index))
+		rig.set_bone_pose_rotation(int(finger.index),before.slerp(goal,clampf(weight,0.0,1.0)))
 
 func _reach_right_hand(rig: Skeleton3D, bones: Dictionary, world_target: Vector3, weight: float) -> void:
 	_reach_hand(rig,bones,"R",world_target,weight)

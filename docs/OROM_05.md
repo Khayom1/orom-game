@@ -48,3 +48,9 @@ Files in `build/` are transient local evidence until packed by CI. Tests do not 
 ## Reproduction and handoff
 
 Use Godot4.5.1 and the checked-in workflow. Keep exact source/asset hashes. Do not weaken gate assertions to pass CI. The only old gate budget change is resident150seconds. Export ARM64 before the isolated x86_64 validation adjustment; keep its original frame-pacing settings. Validate `assets/build_info.json`, external `SOURCE_COMMIT`, APK SHA256, ELF ABI, apksigner and permission allowlist together. Revisit current PR/head before continuing, because later checkpoints supersede this file's initial local counts.
+
+## Subsequent integration correction
+
+Checkpoint ab4b889's Android run49457953753 failed at a real Vorbis shutdown resource error after49 phone assertions, before APK export. Three clean repetitions verified the subsequent playback-retirement fix. This failure is preserved, not relabeled successful.
+
+The next checkpoint adds51 production-world LAN integration assertions and fixes remote-avatar collision impulses, grows vehicle checks to41, LAN unit49/three-process72, and adds18 resident prop checks. Full Android phone interaction/persistence is now a required platform step. A shared-objects module is being developed separately; only a later explicitly tested checkpoint may claim replicated stones/birds.

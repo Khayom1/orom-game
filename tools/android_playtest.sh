@@ -76,9 +76,13 @@ adb_cmd shell am start -W -n "$activity"
 sleep 3
 snapshot return
 telemetry return pre-home
+python tools/check_android_metrics.py "$out"
+finish_recording
+# New product paths are driven by native MotionEvents, using only read-only
+# projection diagnostics from the real handset. App-private JPEG bytes and a
+# genuine force-stop/cold restart establish persistence, not file presence alone.
+python tools/android_phone_test.py "$out" --package "$pkg" --activity "$activity" --width "$width" --height "$height"
 adb_cmd shell dumpsys meminfo "$pkg" >"$out/memory.txt"
 adb_cmd logcat -d >"$out/logcat.txt"
 if grep -E 'FATAL EXCEPTION|Fatal signal|SCRIPT ERROR|Shader compilation failed|QueuePresentKHR failed|Couldn.t present to Vulkan queue|ANR in com.orom' "$out/logcat.txt"; then exit 1; fi
-python tools/check_android_metrics.py "$out"
-finish_recording
 echo OROM_ANDROID_OK

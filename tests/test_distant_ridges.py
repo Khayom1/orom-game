@@ -17,4 +17,4 @@ class DistantRidges(unittest.TestCase):
             alpha=image.getchannel('A')
             self.assertEqual(alpha.crop((0,0,4096,1)).getextrema(),(0,0))
             self.assertEqual(alpha.crop((0,511,4096,512)).getextrema(),(255,255))
-            self.assertGreater(len(set(alpha.crop((0,260,4096,261)).getdata())),1)
+            self.assertGreater(len(set(alpha.crop((0,260,4096,261)).tobytes())),1)

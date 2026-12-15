@@ -251,7 +251,7 @@ func assign_network_occupant(actor: Node3D, index: int) -> bool:
 	if index<0 or index>3: return false
 	var previous: Node3D = occupants.get(index)
 	if previous == actor: return true
-	if is_instance_valid(previous) and previous is PhysicsBody3D:
+	if is_instance_valid(previous) and previous is PhysicsBody3D and not previous.get_meta("network_proxy",false):
 		remove_collision_exception_with(previous)
 		for door in doors: door.leaf.remove_collision_exception_with(previous)
 	occupants.erase(index)
@@ -324,7 +324,7 @@ func leave(actor: Node3D) -> bool:
 		set_drive_input(0,0,1)
 		engine_running = false
 	# Root restores actor at the validated exit point before enabling collisions.
-	if actor is PhysicsBody3D:
+	if actor is PhysicsBody3D and not actor.get_meta("network_proxy",false):
 		remove_collision_exception_with(actor)
 		for door in doors: door.leaf.remove_collision_exception_with(actor)
 	occupancy_changed.emit(index,null)
@@ -399,7 +399,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	for index in 4:
 		var anchor: Vector3 = ANCHORS[index]
 		var anchor_world := state.transform*anchor
-		var query := PhysicsRayQueryParameters3D.create(anchor_world,anchor_world-up*(SPRING_TRAVEL+WHEEL_RADIUS),1|4|16)
+		# People (layer 4) are not road support, even when a network proxy is
+		# temporarily interpolated below a tyre. Body exceptions do not affect rays.
+		var query := PhysicsRayQueryParameters3D.create(anchor_world,anchor_world-up*(SPRING_TRAVEL+WHEEL_RADIUS),1|16)
 		query.exclude = [get_rid()]
 		for door in doors: query.exclude.append(door.leaf.get_rid())
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)

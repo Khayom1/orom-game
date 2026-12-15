@@ -98,6 +98,9 @@ public final class TouchReplay {
     }
 
     private void tap(float x, float y) throws Exception {
+        if (!Float.isFinite(x) || !Float.isFinite(y) || x < 0 || y < 0 || x > 1280 || y > 720) {
+            throw new IllegalArgumentException("Touch coordinate outside the observed landscape viewport");
+        }
         float[][] point = {{x, y}};
         event(MotionEvent.ACTION_DOWN, point);
         SystemClock.sleep(100);
@@ -105,14 +108,19 @@ public final class TouchReplay {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 3) {
-            throw new IllegalArgumentException("TouchReplay <move-look|camera|jump> <width> <height>");
+        if (args.length != 3 && args.length != 5) {
+            throw new IllegalArgumentException("TouchReplay <move-look|camera|phone|jump|tap> <width> <height> [x y]");
         }
         TouchReplay replay = new TouchReplay(Integer.parseInt(args[1]), Integer.parseInt(args[2]));
         switch (args[0]) {
             case "move-look": replay.moveAndLook(); break;
             case "camera": replay.tap(1156.0f, 56.0f); break;
+            case "phone": replay.tap(1084.0f, 56.0f); break;
             case "jump": replay.tap(1182.0f, 620.0f); break;
+            case "tap":
+                if (args.length != 5) throw new IllegalArgumentException("tap requires x and y");
+                replay.tap(Float.parseFloat(args[3]), Float.parseFloat(args[4]));
+                break;
             default: throw new IllegalArgumentException("Unknown replay " + args[0]);
         }
     }

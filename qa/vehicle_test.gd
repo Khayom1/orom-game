@@ -46,6 +46,32 @@ func _run() -> void:
 	check("stationary body supported above ground by springs",car.position.y>0.5 and car.position.y<0.9 and car.linear_velocity.length()<0.08,car.position)
 	check("detailed authored model and six independently articulated panels",car.art!=null and car.doors.size()==6 and car.wheels.size()==4,{"panels":car.doors.size(),"wheels":car.wheels.size()})
 	check("vehicle discoverable on phone map",car.is_in_group("orom_vehicle"))
+	# A network interpolation proxy can overlap under the tyre for a frame; it
+	# must never become suspension support or inject a giant spring impulse.
+	var proxy := CharacterBody3D.new()
+	proxy.collision_layer = 4
+	proxy.collision_mask = 0
+	proxy.set_meta("network_proxy",true)
+	var proxy_shape := CollisionShape3D.new()
+	var proxy_box := BoxShape3D.new()
+	proxy_box.size = Vector3(0.24,0.44,0.24)
+	proxy_shape.shape = proxy_box
+	proxy.add_child(proxy_shape)
+	world.add_child(proxy)
+	proxy.global_position = car.global_transform*car.ANCHORS[0]
+	proxy.global_position.y = 0.22
+	car.add_collision_exception_with(proxy)
+	for panel in car.doors: panel.leaf.add_collision_exception_with(proxy)
+	var supported_height: float = car.position.y
+	await frames(3)
+	check("human proxy is never suspension road support",car.compression[0]<0.25 and absf(car.position.y-supported_height)<0.04,{"compression":car.compression[0],"height_delta":car.position.y-supported_height})
+	car.assign_network_occupant(proxy,1)
+	car.assign_network_occupant(null,1)
+	var exceptions_survive: bool = proxy in car.get_collision_exceptions()
+	for panel in car.doors: exceptions_survive=exceptions_survive and proxy in panel.leaf.get_collision_exceptions()
+	check("remote passenger release retains interpolation collision exclusions",exceptions_survive)
+	proxy.queue_free()
+	await frames(30)
 	var requests: Array[int] = []
 	car.board_requested.connect(func(_actor:Node3D,seat:int):requests.append(seat))
 	var door: Node3D = car.doors[0]

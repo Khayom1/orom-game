@@ -54,7 +54,7 @@ def main():
                     except OSError: time.sleep(.1)
                 env=os.environ.copy();env['DISPLAY']='127.0.0.1:'+str(display);env['LIBGL_ALWAYS_SOFTWARE']='1'
                 args=sys.argv[1:] or ['--','--visual-test']
-                result=subprocess.run([engine,'--path',str(ROOT),'--rendering-method','gl_compatibility','--rendering-driver','opengl3','--audio-driver','Dummy','--resolution','1280x720',*args],env=env,timeout=180)
+                result=subprocess.run([engine,'--path',str(ROOT),'--rendering-method','gl_compatibility','--rendering-driver','opengl3','--audio-driver','Dummy','--resolution','1280x720',*args],env=env,timeout=min(600,max(30,int(os.environ.get("OROM_RENDER_TIMEOUT","180")))))
                 return result.returncode
             finally:
                 server.terminate();server.wait(timeout=5)

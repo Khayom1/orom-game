@@ -16,6 +16,7 @@
 - Танҳо мизбон snapshot-и ҷаҳонро мефиристад. ProductWorld вақт, иқлим, NPC, дар ва мошинро аз он пайваст мекунад. Муштарӣ физикаи мошин ва AI-и сокинони худро ҳамчун манбаи ҳақиқат иҷро намекунад.
 - Курсиҳои мошинро мизбон ҷудо мекунад. Наздикӣ ба курсӣ, суръати мошин, холӣ будани курсӣ ва як курсӣ барои як бозигар санҷида мешаванд. Газ, тормоз ва рул танҳо аз соҳиби курсии ронанда қабул мегарданд.
 - Фаромадани одӣ тасдиқи мизбонро интизор мешавад; суръати зиёда аз 1,2 м/с рад мегардад. Қатъи пайвасти мусофир соҳибии курсиро маҷбуран тоза мекунад. Root bridge инчунин холӣ ва бехатар будани ҷойи берунро месанҷад.
+- Snapshot-и ҷаҳон пеш аз ирсол бо Zstd зич мешавад; snapshot-и ҷорӣ ба як datagram-и ENet меғунҷад. Барои snapshot-и калонтар аз 1100 byte fragmentation-и reliable истифода мешавад; checkpoint-и аввали пайвастшавӣ низ reliable аст. Decompression ҳеҷ гоҳ аз 48 KB зиёд намешавад ва snapshot-и деррасида вақтро ақиб намегардонад.
 - Snapshot-и ҷаҳон аз 48 KB, паёми матнӣ аз 500 аломат ва таърихи маҳаллӣ аз 400 паём зиёд намешавад. RPC-ҳои амал ва овоз маҳдудияти басомад доранд.
 
 Ин меъморӣ барои дӯстони боэътимод дар шабакаи маҳаллӣ аст. ENet дар ин версия рамзгузории end-to-end ё санҷиши ҳисоби беруна надорад. Паёмҳо ва овоз ба peer-ҳои бегона фиристода намешаванд; мизбон ҳамоно воситаи ирсоли ҷаласа аст. Муҳофизати пурраи anti-cheat ё сервери оммавӣ эълон намешавад.
@@ -43,13 +44,15 @@ Codec-и зичшудаи Opus, echo cancellation-и касбӣ ва санҷи�
 
 ## Далели QA
 
-`qa/lan_unit_test.gd` дар Godot 4.5.1 43 санҷишро гузаронд: socket-и воқеии host, cold start-и офлайн, рад шудани IP-и беруна/координати вайрон, PCM codec, маҳдудияти burst, тасдиқи курсӣ, рад кардани фаромадани мошини ҳаракаткунанда ва cleanup.
+`qa/lan_unit_test.gd` дар Godot 4.5.1 49 санҷишро гузаронд: socket-и воқеии host, cold start-и офлайн, рад шудани IP-и беруна/координати вайрон, PCM codec, маҳдудияти burst, тасдиқи курсӣ, рад кардани фаромадани мошини ҳаракаткунанда, зичкунӣ/барқароркунии Vector3, ҳадди decompression, рад кардани snapshot-и кӯҳна ва cleanup.
 
-`tools/test_lan.py` се процесси ҷудогонаи Godot-ро бо ENet дар `127.0.0.1` иҷро мекунад. 66 санҷиши host/client/observer гузаштанд: roster, мавқеъҳо, snapshot-и вақт/ҳаво, паёми тоҷикӣ, direct reply, location opt-in/revoke, рақобати курсӣ, рад кардани гази мусофир, занг/қабул/қатъ, packet-и PCM-и воқеан интиқолшуда бо byte-ҳои яксон, пинҳон мондани паём ва занг аз бозигари сеюм, reconnect ва таърихи маҳаллӣ.
+`tools/test_lan.py` се процесси ҷудогонаи Godot-ро бо ENet дар `127.0.0.1` иҷро мекунад. 72 санҷиши host/client/observer гузаштанд: roster, мавқеъҳо, snapshot-и вақт/ҳаво, паёми тоҷикӣ, direct reply, location opt-in/revoke, рақобати курсӣ, рад кардани гази мусофир, занг/қабул/қатъ, ду packet-и пайдарпайи PCM дар як кадр бо byte-ҳои яксон, занги оғози client ва hangup-и фаврӣ, пинҳон мондани паём ва занг аз бозигари сеюм, reconnect ва таърихи маҳаллӣ.
 
-Далелҳо дар artifact-и CI: `build/lan/results.json`, `host/client/observer.json` ва логҳои ҳамном. Инҳо санҷиши **се процесси Linux** мебошанд. Онҳо кори Wi-Fi-и ду телефони Android, расидани popup-и иҷозати микрофон ё сифати садои физикии Galaxy A35-ро исбот намекунанд. Ҳамаи ин санҷишҳои дастгоҳӣ боқӣ мемонанд.
+`tools/test_product_lan.py` ду саҳнаи пурраи `main.tscn`-ро дар процессҳои алоҳида иҷро кард: 51/51 санҷиш гузашт. Онҳо мошини физикии муштарак, ронанда ва мусофир, газ/тормози воқеӣ, рад шудани фаромадан ҳангоми ҳаракат, тасдиқи фаромадан, collision/HUD, дари дурдаст, NPC/борон/вақт, актёрҳои воқеии ҳамбозӣ, телефон/паём ва барқароршавии single-player-ро санҷиданд. Ҳамин санҷиш хатои воқеиро ёфт: ҳаракати proxy-и дурдаст ба мошин зарбаи физикии ғайритабиӣ медод. Collision-и proxy аз мошин ҷудо шуд ва ray-и подвеска инсонро ҳамчун замин қабул намекунад. Snapshot-и пурраи 1876-byte ба 767-byte фишурда шуд; ин рақамҳои ҳамин саҳнаи QA мебошанд.
 
-Манбаъҳои API: [Godot 4.5 ENet](https://docs.godotengine.org/en/4.5/tutorials/networking/high_level_multiplayer.html), [AudioEffectCapture](https://docs.godotengine.org/en/4.5/classes/class_audioeffectcapture.html), [AudioStreamMicrophone](https://docs.godotengine.org/en/4.5/classes/class_audiostreammicrophone.html), [AudioStreamGenerator](https://docs.godotengine.org/en/4.5/classes/class_audiostreamgenerator.html), [OS.request_permission](https://docs.godotengine.org/en/4.5/classes/class_os.html#class-os-method-request-permission).
+Далелҳо дар artifact-и CI: `build/lan/results.json`, `host/client/observer.json` ва логҳои ҳамном; `build/product-lan/results.json` ва логҳои ду саҳна. Инҳо санҷиши **се процесси Linux** мебошанд. Онҳо кори Wi-Fi-и ду телефони Android, расидани popup-и иҷозати микрофон ё сифати садои физикии Galaxy A35-ро исбот намекунанд. Ҳамаи ин санҷишҳои дастгоҳӣ боқӣ мемонанд.
+
+Манбаъҳои API: [Godot 4.5 ENet](https://docs.godotengine.org/en/4.5/tutorials/networking/high_level_multiplayer.html), [AudioEffectCapture](https://docs.godotengine.org/en/4.5/classes/class_audioeffectcapture.html), [AudioStreamMicrophone](https://docs.godotengine.org/en/4.5/classes/class_audiostreammicrophone.html), [AudioStreamGenerator](https://docs.godotengine.org/en/4.5/classes/class_audiostreamgenerator.html), [PackedByteArray](https://docs.godotengine.org/en/4.5/classes/class_packedbytearray.html), [OS.request_permission](https://docs.godotengine.org/en/4.5/classes/class_os.html#class-os-method-request-permission).
 
 ## Android ва имзои сохтмон
 

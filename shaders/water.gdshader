@@ -4,7 +4,6 @@ render_mode unshaded, cull_disabled, depth_draw_opaque, fog_disabled;
 #include "res://shaders/lake_sky.gdshaderinc"
 uniform sampler2D bed : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float rain = 0.0;
-uniform sampler2D photograph : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec4 impulse_0 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform vec4 impulse_1 = vec4(0.0, 0.0, 100.0, 0.0);
 uniform vec4 impulse_2 = vec4(0.0, 0.0, 100.0, 0.0);
