@@ -1,0 +1,12 @@
+# TERRAIN-04 — reviewable source handoff
+
+Source-only candidate on `parallel/orom-terrain-vegetation`, separate sparse checkout from03 2653af23ab81d90a36624dc390f40d8f81cebccc. Exact published commit/tree and product hashes will accompany its PR2 checkpoint and Draft PR. This document is part of that commit, not a self-referential SHA claim.
+
+- Product: original authored `game/terrain_quality_vegetation_meshes.gd` and `shaders/terrain_quality_vegetation_leaves.gdshader`. No new licensed input, image, model, node, collider or persistent recipe cache. Same3x2 mesh interface and original leaf uniform interface; root keeps the existing bark material.
+- Prepared fixture: `qa/terrain_quality_vegetation_mesh.gd` compares actual generated original/current arrays and Mobile native buffer bytes, nondegenerate winding, pinned common leaf roots, determinism and ground clump budgets. It has not run. All original tests remain unchanged.
+- Integration decision: exact root-only rural_world setup replacement in the own proposal. Shared rural trees would change; separate coast Nature trees would not. No adapter or shared manifest update is applied by Terrain. Coordinate FAUNA04 perch contracts through root.
+- Remaining: compile/import/native buffers, unchanged original orchard and gameplay gates, actual near/far walking/LOD/contact/wind/shadows/day/rain/night art and source-bound raw frame/RAM cost. No accepted04 images, physical device result or performance claim exists.
+
+Keep02d3bf and03 2653 immutable.02 holds actual50PNG image acceptance only; native gameplay/four-view profile remains first native priority.03's production2/4/8/32m mesh/native-ray survey is prepared, not a measurement, and shared bank physical changes remain proposals.01 retains all original evidence, including failed runs and durable archived packaging. The two exact redundant ZIP copies retired under018 have a complete Library restoration receipt, recorded in the04 technical document.
+
+Use only a new explicit source-specific lead GO plus actual previous process-group release. Full original bounds must fit, no retries or deadline extension. The latest observed grant at this checkpoint is Fauna import-only QUALITY030, not Terrain GO. No Ready/merge/CI/APK/other session or spend. Before a real session end, refresh all PR2 comment pages, own inbox and LIVE, and post exact completion/paused/blocked status with remaining native/art work.

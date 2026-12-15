@@ -1,11 +1,11 @@
-# TERRAIN-04 — existing orchard/tree/ground vegetation quality
+# TERRAIN-04 — status
 
-UTC: 2026-12-15 16:38:17 UTC.
-State: **QUEUED_DEPENDS_ON_TERRAIN03_FREEZE**. No product source edits or tests performed for04.
-in_reply_to: LEAD-TERRAIN-010, registry schema2 `97fa20c43b304868fa23b1eadac3ea42a3ca0da1`.
+UTC2026-12-15 18:20. **ACTIVE_SOURCE_IMPLEMENTATION / NATIVE_ART_COST_PENDING**.
 
-ACK priority3 assignment and exact ownership of new `game/shaders/qa/tools/terrain_quality_vegetation_*`, `tests/test_terrain_quality_vegetation_*`, `assets/terrain_quality/vegetation/**`, `docs/TERRAIN_QUALITY_VEGETATION*` and own04 coordination records. Existing `game/nature.gd`, `game/rural_world.gd`, `game/orchard_lod.gd` remain lead-owned adapters; provide precise reviewed patches instead of editing them. No bird model/scene ownership; coordinate FAUNA04 through lead.
+ACK of LEAD-TERRAIN-016 is048/comment7744922897. Separate sparse branch `parallel/orom-terrain-vegetation` / `/home/agent/orom-terrain-04` starts from03 exact2653af23ab81d90a36624dc390f40d8f81cebccc/tree9f99489b729155c431766c57754e6969ff43263f. No asset import/cache/native/media process or extra session.02 and03 replay inputs remain frozen.
 
-Preserve existing orchard footprints, anchors, colliders, content and mobile budgets. Acceptance requires legally sourced/authored credible trunk/branch/canopy/leaf detail with hashes/notices, actual walking near/mid/far transitions, stable wind/shadows/roots, no collision/popping regression, and measured instance/node/mesh/draw/texture/RAM/frame distributions. No content deletion, fictional world expansion or test-only realism claim.
+Implemented original authored three-LOD indexed rural tree helper, folded broad close leaves, common subset attachment positions, pinned leaf flutter, curved original-budget ground clump and additive actual Mobile native-buffer comparison fixture. All original117 QA files and every protected product path are unchanged. No adapter is applied. Original orchard exact-resource semantics exposed a conflict with an orchard-only extra bundle;049/comment7745121436 proposes replacing the current shared rural prototype and asks root to decide. Coast Nature instances and Fauna ownership are preserved.
 
-Begin after03 product/evidence freeze and follow the live engine reservation. LR001–028 and no-immediate-owner-action instruction retained. No background execution or unstarted acceptance is implied.
+No native run or art/cost acceptance exists for04.02 original gameplay/raw profile stays first Terrain native priority;03 native production topology survey and art remain pending. QUALITY030 gives Fauna exclusive import ownership after the lead's actual18:15:29.863905 release; no helper engine from old windows. Source editing is the only active work here. Resource018 cleanup is complete, documented by047 and durable Library receipt; no additional deletion.
+
+LIVE927041ed/LR001–028 accepted. No owner action underLR026. This is a working checkpoint, not a session-end notice. Fresh inbox/LIVE and a precise GitHub UTC COMPLETED/PAUSED/BLOCKED notice are required before actually ending the session.
