@@ -114,8 +114,12 @@ func refresh_context() -> void:
 		if target.is_in_group("orom_mechanism"):
 			_publish("",target.action_for(player))
 		elif target.is_in_group("orom_human"):
-			controls.context_icon="talk"
-			_publish("Суҳбат",&"talk")
+			if target.has_method("lending_offer") and not str(target.call("lending_offer")).is_empty():
+				controls.context_icon="key"
+				_publish("Иҷозати мошин",&"borrow_vehicle")
+			else:
+				controls.context_icon="talk"
+				_publish("Суҳбат",&"talk")
 		elif target.is_in_group("orom_bird"): _publish("Мушоҳида",&"observe")
 		elif target.is_in_group("orom_seat"): _publish("Нишастан",&"sit")
 		else: _publish("Гирифтан",&"pickup")
@@ -167,7 +171,7 @@ func execute(kind:StringName) -> bool:
 			pending_water=last_water_point
 			_set_hand_target(pending_water)
 			_start_action(&"touch")
-		&"talk",&"observe": performed.emit(kind,target)
+		&"talk",&"observe",&"borrow_vehicle": performed.emit(kind,target)
 		_: return false
 	refresh_context()
 	return true

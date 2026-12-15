@@ -17,9 +17,11 @@ signal seat_result(peer_id: int, seat: int, accepted: bool, reason: String)
 signal vehicle_control_received(peer_id: int, throttle: float, steering: float, brake: float)
 signal voice_packet_received(peer_id: int, pcm: PackedByteArray)
 
-const PROTOCOL_VERSION := 7
+const PROTOCOL_VERSION := 8
 const DEFAULT_PORT := 24565
 const MAX_PLAYERS := 4
+const MAX_VEHICLES := 3
+const SEATS_PER_VEHICLE := 4
 const TRANSPORT_CHANNELS := 5
 const MAX_TEXT := 500
 const MAX_HISTORY := 400
@@ -47,6 +49,7 @@ var microphone_enabled := false
 var microphone_detail := "Микрофон хомӯш"
 var storage_path := "user://OROM-lan.json"
 var before_session_start := Callable()
+var before_vehicle_action := Callable()
 var chat_history: Array[Dictionary] = []
 var call_history: Array[Dictionary] = []
 var metrics := {"sent_states": 0, "received_states": 0, "received_worlds": 0,
@@ -72,6 +75,8 @@ var _last_port := DEFAULT_PORT
 var _connecting_since := 0
 var _vehicle_seats: Array[Vector3] = []
 var _vehicle_speed := 0.0
+var _vehicle_speeds: Array[float] = []
+var _vehicle_access: Array[bool] = []
 var _microphone_requested := false
 var _microphone_permission_pending := false
 var _application_paused := false
@@ -251,6 +256,8 @@ func leave() -> void:
 	_last_player_send = -1000
 	_last_world_send = -1000
 	_vehicle_seats.clear()
+	_vehicle_speeds.clear()
+	_vehicle_access.clear()
 	_set_status("offline", "Танҳо бозӣ")
 	seats_changed.emit({})
 	peers_changed.emit()
@@ -647,18 +654,45 @@ func _display_message(message: Dictionary) -> Dictionary:
 	return result
 
 func configure_vehicle_access(positions: Array, speed: float) -> void:
-	if not is_host() or positions.size() != 4 or not is_finite(speed):
-		return
-	var valid: Array[Vector3] = []
-	for point in positions:
-		if not point is Vector3 or not point.is_finite():
-			return
-		valid.append(point)
-	_vehicle_seats = valid
-	_vehicle_speed = absf(speed)
+	configure_fleet_access([{"positions":positions,"speed":speed,"available":true}])
+
+func configure_fleet_access(vehicles: Array) -> void:
+	if not is_host() or vehicles.is_empty() or vehicles.size()>MAX_VEHICLES: return
+	var positions: Array[Vector3]=[]
+	var speeds: Array[float]=[]
+	var access: Array[bool]=[]
+	for value in vehicles:
+		if not value is Dictionary: return
+		var points: Variant=value.get("positions")
+		var speed: Variant=value.get("speed")
+		if not points is Array or points.size()!=SEATS_PER_VEHICLE or not (speed is float or speed is int): return
+		if not is_finite(float(speed)): return
+		for point in points:
+			if not point is Vector3 or not point.is_finite(): return
+			positions.append(point)
+		speeds.append(absf(float(speed)))
+		access.append(value.get("available",false)==true)
+	# Replace atomically only after every car has a finite, complete safety row.
+	_vehicle_seats=positions
+	_vehicle_speeds=speeds
+	_vehicle_access=access
+	_vehicle_speed=speeds[0] # Legacy single-car diagnostics.
+
+func peer_seat(id: int) -> int:
+	for index in seat_owners:
+		if int(seat_owners[index])==id: return int(index)
+	return -1
+
+func driver_vehicle(id: int) -> int:
+	var index:=peer_seat(id)
+	return int(index/SEATS_PER_VEHICLE) if index>=0 and index%SEATS_PER_VEHICLE==0 else -1
+
+func _seat_vehicle_speed(index: int) -> float:
+	var vehicle_index:=int(index/SEATS_PER_VEHICLE)
+	return _vehicle_speeds[vehicle_index] if index>=0 and vehicle_index<_vehicle_speeds.size() else INF
 
 func request_seat(seat: int) -> Error:
-	if not is_connected_session() or seat < 0 or seat > 3:
+	if not is_connected_session() or seat < 0 or seat >= MAX_VEHICLES*SEATS_PER_VEHICLE:
 		return ERR_INVALID_PARAMETER
 	if is_host():
 		_claim_seat(1, seat)
@@ -673,12 +707,15 @@ func _request_seat(seat: int) -> void:
 		_claim_seat(sender, seat)
 
 func _claim_seat(id: int, seat: int) -> void:
+	if before_vehicle_action.is_valid(): before_vehicle_action.call()
 	var reason := ""
-	if seat < 0 or seat > 3 or _vehicle_seats.size() != 4:
+	if seat < 0 or seat >= _vehicle_seats.size():
 		reason = "Мошин дастрас нест"
+	elif not _vehicle_access[int(seat/SEATS_PER_VEHICLE)]:
+		reason = "Аввал аз соҳиби мошин иҷозат пурсед"
 	elif seat_owners.has(seat) or seat_owners.values().has(id):
 		reason = "Курсӣ банд аст"
-	elif _vehicle_speed > 1.2:
+	elif _seat_vehicle_speed(seat) > 1.2:
 		reason = "Аввал мошинро боздоред"
 	elif not player_states.has(id) or player_states[id].position.distance_to(_vehicle_seats[seat]) > 3.5:
 		reason = "Ба дар наздиктар биёед"
@@ -709,7 +746,9 @@ func _release_seat() -> void:
 		_release_seat_host(multiplayer.get_remote_sender_id(), false)
 
 func _release_seat_host(id: int, forced: bool = true) -> void:
-	if not forced and _vehicle_speed > 1.2:
+	if not forced and before_vehicle_action.is_valid(): before_vehicle_action.call()
+	var owned_seat:=peer_seat(id)
+	if not forced and owned_seat>=0 and _seat_vehicle_speed(owned_seat) > 1.2:
 		if id == 1:
 			seat_result.emit(id, -1, false, "Аввал мошинро боздоред")
 		elif peers.has(id):
@@ -733,12 +772,18 @@ func _sync_seats() -> void:
 
 @rpc("authority", "call_remote", "reliable", 0)
 func _receive_seats(value: Dictionary) -> void:
-	if value.size() <= 4:
-		seat_owners = value.duplicate()
-		seats_changed.emit(seat_owners.duplicate())
+	if value.size()>MAX_PLAYERS: return
+	var unique: Array[int]=[]
+	for index in value:
+		if not index is int or index<0 or index>=MAX_VEHICLES*SEATS_PER_VEHICLE: return
+		var id: Variant=value[index]
+		if not id is int or id<=0 or id in unique: return
+		unique.append(id)
+	seat_owners = value.duplicate()
+	seats_changed.emit(seat_owners.duplicate())
 
 func send_vehicle_controls(throttle: float, steering: float, brake: float) -> void:
-	if not is_connected_session() or int(seat_owners.get(0, 0)) != local_peer_id():
+	if not is_connected_session() or driver_vehicle(local_peer_id())<0:
 		return
 	if Time.get_ticks_msec() - _last_control_send < 45:
 		return
@@ -757,7 +802,7 @@ func _drive(throttle: float, steering: float, brake: float) -> void:
 		_accept_controls(sender, throttle, steering, brake)
 
 func _accept_controls(id: int, throttle: float, steering: float, brake: float) -> void:
-	if int(seat_owners.get(0, 0)) != id or not is_finite(throttle) or not is_finite(steering) or not is_finite(brake):
+	if driver_vehicle(id)<0 or not is_finite(throttle) or not is_finite(steering) or not is_finite(brake):
 		metrics.rejected_controls += 1
 		return
 	vehicle_control_received.emit(id, clampf(throttle, -1, 1), clampf(steering, -1, 1), clampf(brake, 0, 1))

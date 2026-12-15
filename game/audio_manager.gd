@@ -141,6 +141,10 @@ func _process(delta:float) -> void:
 	speech_energy = lerpf(speech_energy,clampf(amplitude*5.5,0.0,1.0),1.0-exp(-delta*18.0))
 	if nature!=null and listener!=null:
 		var target:=lerpf(-6.0,-17.0,clampf((listener.global_position.z-1.0)/22.0,0.0,1.0))
+		# Preserve the established beach mix, then let actual inland distance
+		# reduce surf. The village should hear wind/trees, not nearby shoreline.
+		var inland:=maxf(0.0,listener.global_position.z-25.0)
+		target-=minf(24.0,20.0*log(1.0+inland/25.0)/log(10.0))
 		var attenuation: float = (13.0 if indoor else 0.0) + weather.fog * 4.0
 		_mix(nature,target-attenuation,delta)
 		_mix(wind,-28.0 + 20.0*weather.wind - attenuation,delta)

@@ -3,6 +3,9 @@ extends Node3D
 const ProductWorld = preload("res://game/product_world.gd")
 const Lodges = preload("res://game/lodges.gd")
 const Shore = preload("res://game/shore.gd")
+const VillageLayout = preload("res://game/village_layout.gd")
+const Settlement = preload("res://game/settlement.gd")
+const VillageResidents = preload("res://game/village_residents.gd")
 const Climate = preload("res://game/climate.gd")
 const Atmosphere = preload("res://game/atmosphere.gd")
 const BeachDetail = preload("res://game/beach_detail.gd")
@@ -33,6 +36,8 @@ var climate := Climate.new()
 var atmosphere: Atmosphere
 var beach: BeachDetail
 var lodges: Lodges
+var settlement: Node3D
+var village: Node3D
 var foot := -1.0
 var sky_material: ShaderMaterial
 var rock_scene: PackedScene
@@ -100,6 +105,11 @@ func _ready() -> void:
 	lodges = Lodges.new()
 	add_child(lodges)
 	lodges.door_sound.connect(func(p: Vector3, opening: bool): soundscape.event(&"slide" if opening else &"latch",p,0.78))
+	settlement=Settlement.new()
+	settlement.configure(_shore_height,climate)
+	add_child(settlement)
+	settlement.add_to_group("orom_map_provider")
+	settlement.door_sound.connect(func(p: Vector3, opening: bool): soundscape.event(&"slide" if opening else &"latch",p,0.78))
 	player.stepped.connect(_step)
 	stones=Node3D.new()
 	add_child(stones)
@@ -115,7 +125,15 @@ func _ready() -> void:
 	life.setup(player,_shore_height)
 	for human in life.humans:
 		human.stepped.connect(_guest_step)
-	interaction.actor_available=life.action_available
+	village=VillageResidents.new()
+	village.name="VillageHouseholds"
+	village.save_enabled=not smoke_test and not android_test and not inspection
+	add_child(village)
+	village.setup(player,_shore_height,settlement,climate)
+	village.subtitle_requested.connect(_show_subtitle)
+	village.voice_requested.connect(soundscape.voice)
+	village.stepped.connect(_guest_step)
+	interaction.actor_available=_actor_available
 	life.time_scale = 0.0
 	life.automatic_weather = false
 	_update_climate(0.0)
@@ -179,7 +197,7 @@ func _create_water() -> void:
 func _create_player() -> void:
 	player=Player.new()
 	player.position=Vector3(0,_shore_height(0,8)+0.1,8)
-	player.terrain_height=_shore_height
+	player.terrain_height=_walk_height
 	add_child(player)
 	var avatar:=CharacterVisual.new()
 	avatar.model_index=0
@@ -189,6 +207,9 @@ func _create_player() -> void:
 
 func _shore_height(x:float,z:float) -> float:
 	return Shore.height(x, z)
+
+func _walk_height(x:float,z:float) -> float:
+	return settlement.ground_height(x,z) if settlement!=null else Shore.height(x,z)
 
 func _create_shore() -> void:
 	terrain_material = ShaderMaterial.new()
@@ -201,6 +222,8 @@ func _create_shore() -> void:
 	terrain_material.set_shader_parameter("coarse", preload("res://assets/surfaces/coast_sand_02.jpg"))
 	terrain_material.set_shader_parameter("stone", preload("res://assets/surfaces/dry_river_pebbles.jpg"))
 	terrain_material.set_shader_parameter("stone_normal", preload("res://assets/surfaces/dry_river_pebbles_normal.jpg"))
+	terrain_material.set_shader_parameter("village_center",VillageLayout.CENTER)
+	terrain_material.set_shader_parameter("village_road",Vector3(VillageLayout.ROAD_END,VillageLayout.ROAD_RADIUS,VillageLayout.ROAD_HALF_WIDTH))
 	Shore.build_land(self,terrain_material)
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=314159
@@ -233,8 +256,10 @@ func _create_shore() -> void:
 		marker.add_child(seat)
 		_seat_collision(marker)
 	# Terrain has tangible outer ridges; hidden collision prevents leaving its finite mesh.
-	for pair in [[Vector3(-120,10,48),Vector3(0.5,64,144)], [Vector3(120,10,48),Vector3(0.5,64,144)],
-			[Vector3(0,15,120),Vector3(240,86,0.5)], [Vector3(0,-1,-24),Vector3(240,9,0.5)]]:
+	var depth := Shore.MAX_Z-Shore.MIN_Z
+	var midpoint := (Shore.MAX_Z+Shore.MIN_Z)*0.5
+	for pair in [[Vector3(-Shore.EXTENT_X,10,midpoint),Vector3(0.5,64,depth)], [Vector3(Shore.EXTENT_X,10,midpoint),Vector3(0.5,64,depth)],
+			[Vector3(0,15,Shore.MAX_Z),Vector3(Shore.EXTENT_X*2,86,0.5)], [Vector3(0,-1,Shore.MIN_Z),Vector3(Shore.EXTENT_X*2,9,0.5)]]:
 		var body:=StaticBody3D.new()
 		body.position=pair[0]
 		var collision:=CollisionShape3D.new()
@@ -383,27 +408,40 @@ func _show_subtitle(text:String,speaker:String="",duration:float=4.0) -> void:
 
 func _interaction_performed(kind:StringName,target:Node3D) -> void:
 	if kind in [&"talk",&"observe"] and target!=null:
-		life.interact(target,kind,player)
+		if village!=null and village.owns(target): village.interact(target,kind,player)
+		else: life.interact(target,kind,player)
+	elif kind==&"borrow_vehicle" and target!=null and products!=null:
+		products.request_vehicle_loan(target)
 	elif kind==&"water":
 		_add_ripple(Vector2(interaction.last_water_point.x,interaction.last_water_point.z),0.38)
 
+func _actor_available(actor: Node3D, observer: Node3D=null) -> bool:
+	if village!=null and village.owns(actor): return village.action_available(actor,observer)
+	return life.action_available(actor,observer)
+
+func _foot_surface(at: Vector3) -> StringName:
+	if (settlement!=null and settlement.under_roof(at+Vector3.UP*0.8)) or (lodges!=null and lodges.cabin_index(at)>=0): return &"wood"
+	return Shore.surface(at)
+
 func _guest_step(at: Vector3, facing: float, side: float, water: bool) -> void:
-	var surface := &"water" if water else Shore.surface(at)
+	var surface := &"water" if water else _foot_surface(at)
 	if water: _add_ripple(Vector2(at.x,at.z),0.085)
-	else: beach.stamp(at,facing,side)
+	elif surface==&"sand": beach.stamp(at,facing,side)
 	soundscape.event(surface,at,0.21)
 
 func _step(at:Vector3,surface:StringName,intensity:float) -> void:
 	if surface != &"water":
-		surface = Shore.surface(at)
+		surface = _foot_surface(at)
 		foot = -foot
-		beach.stamp(at, atan2(-player.velocity.x,-player.velocity.z), foot)
+		if surface==&"sand": beach.stamp(at, atan2(-player.velocity.x,-player.velocity.z), foot)
 	soundscape.event(surface,at,intensity)
 	if life!=null: life.notify_event(at,intensity*0.4,&"footstep")
+	if village!=null: village.notify_event(at,intensity*0.4,&"footstep")
 	if surface==&"water": _add_ripple(Vector2(at.x,at.z),intensity*0.25)
 
 func _disturbance(at:Vector3,loudness:float,kind:StringName) -> void:
 	if life!=null: life.notify_event(at,loudness,kind)
+	if village!=null: village.notify_event(at,loudness,kind)
 	if kind==&"impact": soundscape.event(kind,at,loudness)
 
 func _add_ripple(at:Vector2,power:float) -> void:
@@ -420,11 +458,16 @@ func _update_climate(foreground: float) -> void:
 	life.rain = state.rain
 	life.fog = state.fog
 	life.storm_approaching = state.rain_in > 0.0 and state.rain_in < 1.25
-	var inside: bool = lodges.under_roof(player.global_position) or (products!=null and products.seat>=0)
+	var village_inside: bool = settlement!=null and settlement.under_roof(player.global_position+Vector3.UP*0.8)
+	var inside: bool = lodges.under_roof(player.global_position) or village_inside or (products!=null and products.seat>=0)
+	if village!=null: village.apply_conditions(state)
+	if settlement!=null:
+		settlement.update_climate(state)
+		settlement.set_observer(player.global_position)
 	atmosphere.apply(state, camera.global_position, foreground, inside)
 	lodges.light_scene(state, camera.global_position)
 	soundscape.update_environment(state,inside)
-	player.indoors = lodges.cabin_index(player.global_position) >= 0
+	player.indoors = lodges.cabin_index(player.global_position) >= 0 or village_inside
 	beach.advance(foreground,state.rain)
 	terrain_material.set_shader_parameter("breeze", state.wind + 0.3)
 	terrain_material.set_shader_parameter("clock_seconds", clock_seconds)
@@ -485,7 +528,11 @@ func diagnostics() -> Dictionary:
 	var p95:float=sorted[mini(sorted.size()-1,int(sorted.size()*0.95))] if not sorted.is_empty() else 0.0
 	var result:={"position":[player.position.x,player.position.y,player.position.z],"yaw":player.yaw,"pitch":player.pitch,"on_floor":player.is_on_floor(),"floor":player.is_on_floor(),"movement_finger":controls.movement_finger,"look_finger":controls.look_finger,"move_pointer":controls.movement_finger,"look_pointer":controls.look_finger,"max_touch_count":controls.max_touch_count,"jump_count":player.jump_count,"fps":Engine.get_frames_per_second(),"physics_frames":Engine.get_physics_frames(),"time_ms":Time.get_ticks_msec(),"engine_memory_mib":float(Performance.get_monitor(Performance.MEMORY_STATIC))/1048576.0,"video_memory_mib":float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))/1048576.0,"draw_calls":int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),"triangles":int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),"frame_p95_ms":p95,"frame_sample_count":frame_samples.size(),"frame_timing_source":"monotonic_process_interval","render_scale":get_viewport().scaling_3d_scale,"gpu_time_available":false,"platform":OS.get_name(),"engine":Engine.get_version_info().string,"android_frame_pacing":bool(ProjectSettings.get_setting("display/window/frame_pacing/android/enable_frame_pacing",true)),"physical_device_performance_verified":false}
 	result.version=ProjectSettings.get_setting("application/config/version","")
+	result.village_residents=village.humans.size() if village!=null else 0
+	result.village_navigation_ready=village.nav_ready if village!=null else false
+	result.village_active_lights=settlement.lights.filter(func(light):return light.visible).size() if settlement!=null else 0
 	if products!=null:
+		result.vehicle_count=products.fleet.size()
 		result.vehicle_seat=products.seat
 		result.vehicle_speed=products.vehicle.movement_speed()
 		result.lan_state=products.lan.state
@@ -593,6 +640,7 @@ func _apply_settings() -> void:
 	beach.set_quality(q)
 	atmosphere.quality=q
 	lodges.quality=q
+	if settlement!=null: settlement.quality=q
 	settings_panel.sync(settings)
 
 func _load_settings() -> void:

@@ -3,7 +3,8 @@ extends RefCounted
 ## refer to the same shoreline, cabins and rounded dirt track.
 const EXTENT_X := 120.0
 const MIN_Z := -24.0
-const MAX_Z := 120.0
+const MAX_Z := 216.0
+const Village = preload("res://game/village_layout.gd")
 const CABIN_X := [-15.0, -5.0, 5.0]
 const CABIN_Z := 21.0
 const CABIN_LEVEL := 1.62
@@ -21,7 +22,7 @@ static func in_camp(x: float, z: float) -> bool:
 	return x > -21 and x < 11 and z > 14.5 and z < 27
 
 static func open_ground(x: float, z: float) -> bool:
-	return (track_distance(x, z) < 3.5 or in_camp(x,z)
+	return (track_distance(x, z) < 3.5 or Village.road_distance(x,z) < 3.6 or in_camp(x,z)
 		or (x > 3.5 and x < 13 and z > 7.1 and z < 14.0)
 		or (absf(x) < 4.3 and z < 11.0)
 		or (absf(x) > 10.0 and absf(x) < 16 and z < 7))
@@ -39,11 +40,20 @@ static func height(x: float, z: float) -> float:
 	rolling = lerpf(rolling, road_y, track * 0.82)
 	var rim := smoothstep(94.0, 121.0, absf(x)) * smoothstep(-12.0, 15.0, z) + smoothstep(86.0, 123.0, z)
 	var hills := 12.0 + 4.3 * sin(x * 0.073 + z * 0.105) + 1.1 * sin(x * 0.43 + z * 0.181)
-	return lerpf(rolling + rim * hills, CABIN_LEVEL, pad)
+	var original := lerpf(rolling + rim * hills, CABIN_LEVEL, pad)
+	if z <= 74.0:
+		return original
+	# The existing beach, cabins and loop remain unchanged. Grade a real gentle
+	# approach through the old inland ridge, then a level habitable settlement.
+	var settlement := (1.0-smoothstep(40.0,54.0,absf(x))) * smoothstep(88.0,116.0,z) * (1.0-smoothstep(198.0,216.0,z))
+	var graded := lerpf(original,Village.LEVEL,settlement)
+	var approach := (1.0-smoothstep(3.5,8.0,absf(x))) * smoothstep(74.0,80.0,z) * (1.0-smoothstep(114.0,122.0,z))
+	var road_height := lerpf(3.92,Village.LEVEL,smoothstep(76.0,116.0,z))
+	return lerpf(graded,road_height,approach)
 
 static func surface(at: Vector3) -> StringName:
 	if at.y < -0.035: return &"water"
-	if track_distance(at.x, at.z) < 2.9: return &"gravel"
+	if minf(track_distance(at.x,at.z),Village.road_distance(at.x,at.z)) < 2.9: return &"gravel"
 	if at.z < waterline(at.x) + 7.6: return &"sand"
 	if in_camp(at.x, at.z) and at.z >= 16.0 and at.z < 25.0: return &"wood"
 	return &"ground"
@@ -95,8 +105,8 @@ static func build_land(parent: Node3D, material: Material) -> void:
 	for col in range(-5, 5):
 		var x := col * 24.0
 		var xs := _axis(x, 24, 60 if absf(x+12) < 25 else 20)
-		for row in range(-1, 5):
-			var zs := _axis(row*24.0, 24, 60 if row == 0 else (24 if row == -1 else 16))
+		for row in range(-1, 9):
+			var zs := _axis(row*24.0,24,60 if row==0 else (24 if row==-1 else (16 if row<5 else 10)))
 			var ground := MeshInstance3D.new()
 			ground.mesh = _grid(xs, zs, true)
 			ground.material_override = material

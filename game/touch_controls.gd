@@ -357,7 +357,11 @@ func _draw_icon(action: StringName, c: Vector2, s: float, color: Color) -> void:
 			draw_polyline(PackedVector2Array([c+Vector2(-8,4)*s,c+Vector2(0,12)*s,c+Vector2(8,4)*s]),color,w,true)
 			draw_line(c+Vector2(-14,17)*s,c+Vector2(14,17)*s,color,w,true)
 		&"context":
-			if context_action == &"talk":
+			if context_action == &"borrow_vehicle":
+				draw_arc(c+Vector2(-8,-7)*s,8*s,0,TAU,24,color,w,true)
+				_path(c,s,color,[Vector2(-2,-1),Vector2(13,14),Vector2(18,9)])
+				draw_line(c+Vector2(8,9)*s,c+Vector2(13,4)*s,color,w,true)
+			elif context_action == &"talk":
 				draw_arc(c,15*s,-PI,PI*0.70,28,color,w,true)
 				draw_polyline(PackedVector2Array([c+Vector2(-8,13)*s,c+Vector2(-13,19)*s,c+Vector2(-12,8)*s]),color,w,true)
 				for x in [-6, 0, 6]: draw_circle(c+Vector2(x,0)*s,1.5*s,color)

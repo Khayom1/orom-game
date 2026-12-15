@@ -1,5 +1,25 @@
 # OROM 0.5 — short local rendering measurements
 
+## Village extension measurement scope
+
+The later inland extension adds three houses, a teahouse, six residents and two
+shared-mesh physical cars. Final `qa/profile_route.gd` retains coast, phone-home
+and phone-camera and adds village-street and village-home. Its exact-source
+CI profile is authoritative for that checkout. All software renderer timings
+remain separate from Galaxy A35 performance.
+
+An identical-camera local Compatibility fixture measured household furniture
+and distant-car shadow culling: front579→469 draw calls, interior310→220,
+bedroom132→132, teahouse221→166, night479→479. These are actual frame passes,
+not stored material-surface counts or FPS gains. Near details and physical
+collisions remained, and captured images were inspected. See `SETTLEMENT_05.md`.
+
+Earlier tables below are historical measurements, not the final village result.
+Recovery reimport used the production texture configuration; the historical0.4
+import/cache state was different. Reported video-memory changes cannot be
+presented as a controlled optimization gain. Same-engine, short shared-host
+comparisons are useful workload observations, not physical-device predictions.
+
 Both coast samples use Godot4.5.1, OpenGL Compatibility, Mesa llvmpipe, 1280×720, Balanced, scale0.85 and adaptive resolution disabled. These are short sequential samples on a shared CPU. They are not A35 or Android measurements, controlled benchmark trials, GPU time, battery or thermal measurements.
 
 The0.4 checkout is exactly `200f89d7a3a46e84c674d93ce3d2e8aedd45a401`. The0.5 candidate includes the shared-object module and corrected moving cabin/phone grip. The profiling session records the actual 232 runtime/source-asset/harness Git blob IDs and SHA256 values in `profile-source.json`; delivery verifies those bytes against its final source commit.

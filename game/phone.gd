@@ -505,8 +505,15 @@ func map_points() -> Array[Dictionary]:
 	var points:Array[Dictionary]=[{"id":"beach","name":"Соҳил","position":Vector3(0,0,3)}]
 	var titles: Array[String]=["Чинор","Насим","Садаф"]
 	for i in 3:points.append({"id":"lodge%d"%i,"name":titles[i],"position":Vector3(-15+i*10,1.62,21)})
+	var unlabelled := 0
 	for vehicle in get_tree().get_nodes_in_group("orom_vehicle"):
-		if vehicle is Node3D:points.append({"id":"vehicle","name":"Мошин","position":vehicle.global_position});break
+		if not vehicle is Node3D:continue
+		var identity := str(vehicle.get_meta("vehicle_id",""))
+		var map_id := "vehicle" if identity=="beach" or (identity.is_empty() and unlabelled==0) else ("vehicle:"+identity if not identity.is_empty() else "vehicle:unlabelled%d"%unlabelled)
+		if identity.is_empty():unlabelled+=1
+		points.append({"id":map_id,"name":str(vehicle.get_meta("map_name","Мошин")),"position":vehicle.global_position})
+	for provider in get_tree().get_nodes_in_group("orom_map_provider"):
+		if provider.has_method("map_points"):points.append_array(provider.call("map_points"))
 	for peer in contacts():
 		if peer.get("sharing_location",false) and peer.get("location",null) is Vector3:
 			points.append({"id":"peer%d"%int(peer.peer_id),"name":str(peer.name),"position":peer.location})

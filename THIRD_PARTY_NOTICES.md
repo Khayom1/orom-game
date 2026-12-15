@@ -89,6 +89,16 @@ The shipped game uses [Godot Engine under its MIT license](https://godotengine.o
 
 ## OROM 0.5 original vehicle, handset, horizon and music — CC0
 
+The inland settlement adds original procedural houses, furnishings, teahouse,
+gardens, patterns and household paint variants. This visual geometry is also
+CC0-1.0 to the extent copyright applies; generator code retains the repository
+code license. `assets/settlement/manifest.json` records SHA-256 for the exact
+generators and reused PBR/vehicle files. It introduces no downloaded building
+pack. The existing Poly Haven and original Sarband vehicle notices continue to
+apply. Village people reuse licensed Rocketbox models/animations; their few
+reused Tajik clips retain the same non-commercial MMS notice above. New household
+and lending dialogue without recorded speech is shown as authored text only.
+
 The unbranded Sarband4x4 geometry, blue handset geometry, app icons, wallpaper, layered distant ridges, synthesized vehicle effects and three instrumental tracks were authored for OROM. No manufacturer logos, proprietary vehicle meshes, Samsung screenshots, third-party app icons or sampled commercial music are included. Original visual/audio assets are dedicated under CC0-1.0 to the extent copyright applies. Code remains under the repository code license.
 
 - `assets/vehicles/manifest.json` records the GLB SHA256, dimensions, moving assemblies and explicit approximation status; `assets/vehicles/audio/manifest.json` records original sound hashes. Reproduction: `tools/build_vehicle.py` and `tools/vehicle_audio.py`.

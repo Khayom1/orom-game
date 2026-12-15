@@ -101,6 +101,7 @@ jobs:
           done
           python -m unittest discover -s tests -v
           python tools/phone_assets.py --check
+          python tools/settlement_assets.py --check
       - name: Preserve validated assets before platform tests
         if: steps.assets.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -157,13 +158,20 @@ jobs:
           run_gate res://qa/vehicle_audio_test.gd OROM_VEHICLE_AUDIO_OK build/vehicle-audio.log
           run_gate res://qa/control_context_test.gd OROM_CONTROL_CONTEXT_OK build/control-context.log
           run_gate res://qa/product_test.gd OROM_PRODUCT_OK build/product.log
+          run_gate res://qa/settlement_test.gd OROM_SETTLEMENT_OK build/settlement.log
+          run_gate res://qa/village_vehicle_test.gd OROM_VILLAGE_VEHICLE_OK build/village-vehicle.log
+          run_gate res://qa/village_life_test.gd OROM_VILLAGE_LIFE_OK build/village-life.log 150
+          run_gate res://qa/village_world_test.gd OROM_VILLAGE_WORLD_OK build/village-world.log
           run_gate res://qa/lan_unit_test.gd OROM_LAN_UNIT_OK build/lan-unit.log
+          run_gate res://qa/lan_fleet_test.gd OROM_LAN_FLEET_OK build/lan-fleet.log
           run_gate res://qa/lan_microphone_lifecycle_test.gd OROM_LAN_MICROPHONE_LIFECYCLE_OK build/lan-microphone-lifecycle.log
           run_gate res://qa/lan_capture_test.gd OROM_LAN_CAPTURE_OK build/lan-capture.log
           timeout 70 python tools/test_lan.py --godot godot 2>&1 | tee build/lan-multiprocess.log
           grep -F OROM_LAN_MULTIPROCESS_OK build/lan-multiprocess.log
           timeout 120 python tools/test_product_lan.py --godot godot 2>&1 | tee build/product-lan.log
           grep -F OROM_PRODUCT_LAN_OK build/product-lan.log
+          timeout 160 python tools/test_fleet_lan.py --godot godot 2>&1 | tee build/fleet-lan.log
+          grep -F OROM_FLEET_LAN_OK build/fleet-lan.log
           timeout 120 python tools/test_shared_objects.py --godot godot 2>&1 | tee build/shared-objects.log
           grep -F OROM_SHARED_OBJECTS_OK build/shared-objects.log
           timeout 75 godot --headless --path . -- --smoke-test 2>&1 | tee build/smoke.log
@@ -197,6 +205,18 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/phone-render.log; then exit 1; fi
           for view in home camera selfie gallery; do
             python tools/check_capture.py "build/phone-$view.png"
+          done
+          render --script res://qa/village_capture.gd 2>&1 | tee build/village-render.log
+          grep -F OROM_VILLAGE_RENDER_OK build/village-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-render.log; then exit 1; fi
+          for view in street home teahouse night approach; do
+            python tools/check_capture.py "build/village-$view.png"
+          done
+          render --script res://qa/village_life_capture.gd 2>&1 | tee build/village-life-render.log
+          grep -F OROM_VILLAGE_LIFE_RENDER_OK build/village-life-render.log
+          if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/village-life-render.log; then exit 1; fi
+          for view in family-sofa sofa-contact bed-rest; do
+            python tools/check_capture.py "build/village-$view.png"
           done
       - name: Embed exact build source identity
         shell: bash
@@ -283,6 +303,7 @@ jobs:
             assets/vehicles/manifest.json
             assets/vehicles/audio/manifest.json
             assets/vehicles/LICENSE.txt
+            assets/settlement/manifest.json
           if-no-files-found: error
           retention-days: 7
       - name: Visual and test evidence
@@ -299,6 +320,7 @@ jobs:
             build/phone-camera-video.avi
             build/lan
             build/product-lan
+            build/fleet-lan
             build/shared-objects
             build/vehicle-audio-*.wav
           if-no-files-found: warn
@@ -403,7 +425,7 @@ jobs:
           if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed|ERROR:' build/product-movie.log; then exit 1; fi
           python tools/encode_product_video.py --source-commit "$orom_source_commit" 2>&1 | tee build/product-video.log
           grep -F OROM_PRODUCT_VIDEO_OK build/product-video.log
-          for view in shore phone-home camera gallery maps door seated driving-cabin exit; do
+          for view in shore phone-home camera gallery maps door seated driving-cabin exit village village-maps; do
             python tools/check_capture.py "build/gameplay-$view.png"
           done
           # A fresh process, without MovieMaker or fixed FPS, measures actual
@@ -423,7 +445,7 @@ jobs:
           assert encoded['passed'] and encoded['source_commit'] == source
           path = Path('build/profile.json')
           profile = json.loads(path.read_text())
-          assert profile['label'] == source and len(profile['samples']) == 3
+          assert profile['label'] == source and [row['scenario'] for row in profile['samples']] == ['coast', 'phone-home', 'phone-camera', 'village-street', 'village-home']
           assert not profile['physical_A35']
           profile['source_commit'] = source
           profile['build_info'] = identity

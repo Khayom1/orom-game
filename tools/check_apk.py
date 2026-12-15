@@ -9,6 +9,11 @@ from zipfile import ZipFile
 
 
 NOTICE_REQUIREMENTS = {
+    "assets/settlement/manifest.json": (
+        '"license": "CC0-1.0"', "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Generator code retains the repository code license", "game/settlement.gd",
+        "not photogrammetry", '"sha256":',
+    ),
     "assets/vehicles/LICENSE.txt": (
         "OROM Sarband 4x4", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/",
         "not a licensed or dimensionally exact Toyota", "tools/build_vehicle.py",

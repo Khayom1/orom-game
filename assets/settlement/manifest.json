@@ -1,0 +1,106 @@
+{
+  "asset": "Sarband inland household architecture and gardens",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "dedication": "Original generated visual geometry, patterns and household paint palettes are dedicated to CC0 to the extent copyright applies. Generator code retains the repository code license.",
+  "construction": "Deterministic Godot ArrayMesh batches by material plus shared MultiMesh trees/grass; no external building model or manufacturer geometry is downloaded.",
+  "source_units": "metres, Godot Y-up, settlement floor 6.5m",
+  "original_scope": "Three two-bedroom houses, common teahouse, furnishings, curtains, supported lamps, porches, fences, planting beds and household SUV paint variants.",
+  "reuse_provenance": [
+    "assets/surfaces/sources.json",
+    "assets/visual/asset_manifest.json",
+    "assets/vehicles/manifest.json",
+    "assets/vehicles/audio/manifest.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "reused_license": "CC0-1.0. Vehicle is the original unbranded Sarband 4x4; textures are existing Poly Haven sources, not newly sourced files.",
+  "runtime_geometry_generators": [
+    {
+      "file": "game/settlement.gd",
+      "kind": "generator code",
+      "bytes": 23706,
+      "sha256": "45dd0b23dbb5701eba7a9155b49dbc43ca6b21a1461fb650c972316c59abf18e"
+    },
+    {
+      "file": "game/settlement_door.gd",
+      "kind": "generator code",
+      "bytes": 600,
+      "sha256": "cd9a0fd4cb3be7ead8d8c7951d2f6f0f750820f3877ee8c8343368d5bdf94551"
+    },
+    {
+      "file": "game/village_vehicle.gd",
+      "kind": "generator code",
+      "bytes": 4365,
+      "sha256": "f872a6691fc69948a00a0eeabff042f21c76b2b2dfaa13afd67b5eaf7bf75cb4"
+    },
+    {
+      "file": "game/village_layout.gd",
+      "kind": "generator code",
+      "bytes": 1747,
+      "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    },
+    {
+      "file": "game/model.gd",
+      "kind": "generator code",
+      "bytes": 6636,
+      "sha256": "db3b9fe95824b8f56792c66f781f5cdfe4411f4367c9338b4cfccdd07b0338d0"
+    },
+    {
+      "file": "game/nature.gd",
+      "kind": "generator code",
+      "bytes": 18378,
+      "sha256": "bd6fa2e4eabc4cab78ae116f35b044573965547fbea5f8be1cb8ebed80849ad8"
+    },
+    {
+      "file": "shaders/foliage.gdshader",
+      "kind": "generator code",
+      "bytes": 2504,
+      "sha256": "0666c8bf7159c9e72d2deb0b36a50dfcabcd2ab6e59760040304a5dd1c5e1ad4"
+    }
+  ],
+  "shared_assets": [
+    {
+      "file": "assets/surfaces/japanese_cedar_planks.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 704030,
+      "sha256": "cce8e8c5e5e6ba7956a6edf9fa6121c57fa2bfab0ebd672951bede9e053cbec4"
+    },
+    {
+      "file": "assets/surfaces/wood_floor_deck.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 925789,
+      "sha256": "1f2c623e87b0ee905f6f4ec8664dd19b4b135207c96e86198ff2919770b47166"
+    },
+    {
+      "file": "assets/surfaces/roof_slates_02.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 515626,
+      "sha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+    },
+    {
+      "file": "assets/surfaces/dry_river_pebbles.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 876327,
+      "sha256": "fee6e37afda0396857e0b7ae79fb7eaf3aa40eab71fba0cbb66d43f258f564a6"
+    },
+    {
+      "file": "assets/surfaces/dry_river_pebbles_normal.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 1137689,
+      "sha256": "6e266f6cde5ed79b103533bd14bb4a29fbb5966c00782790bd5db41d12ab4e97"
+    },
+    {
+      "file": "assets/visual/ground_diff.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 3227557,
+      "sha256": "043724d1b9a938f5b2d093b1d3eaa3615500bdffc2e950f6964745724c18a832"
+    },
+    {
+      "file": "assets/vehicles/sarband_4x4.glb",
+      "kind": "existing shared CC0 asset",
+      "bytes": 2173160,
+      "sha256": "aded79603ca2a40901d9441605398f7d27fb074565933463057939bf2b63edea"
+    }
+  ],
+  "limits": "Procedural stylized architecture, not photogrammetry or a documented real village. Bed-edge seated rest is not lying sleep. Household ownership and lending are not autonomous NPC driving."
+}

@@ -237,6 +237,30 @@ func _run() -> void:
 	game.player.first_person=false
 	await seconds(1.40)
 	await image_capture("exit")
+	stage("Гузариши санҷишӣ ба деҳаи Сарбанд",true)
+	game.player.global_position=Vector3(5,game._walk_height(5,122)+.05,122)
+	game.player.reset_motion();game.player.yaw=PI;game.player.pitch=-.04
+	game.player.first_person=false
+	await seconds(.6)
+	stage("Деҳа — хонаҳо, сокинон ва мошинҳои оилавӣ")
+	var village_start:Vector3=game.player.global_position
+	touch(Vector2(160,570),true,70)
+	drag(Vector2(160,528),Vector2(0,-42),70)
+	await seconds(2.1)
+	touch(Vector2(160,528),false,70)
+	await seconds(.5)
+	check("actual player walks through expanded village",game.player.global_position.z>village_start.z+2.0 and game.player.is_on_floor())
+	check("village keeps six household residents and three independent cars",game.village.humans.size()==6 and game.products.fleet.size()==3)
+	await image_capture("village")
+	stage("Телефон — харитаи зиндаи деҳа")
+	await hud(&"phone");await seconds(.7)
+	await hud(&"camera");await hud(&"camera");await seconds(.9)
+	await screen(Vector2(240,976));await seconds(.2)
+	await screen(Vector2(70,407))
+	await seconds(.8)
+	check("village map uses real homes and live car positions",phone.map_points().any(func(point):return str(point.id)=="home_03") and phone.map_points().any(func(point):return str(point.id)=="vehicle:family_03_car"))
+	await image_capture("village-maps")
+	await hud(&"phone");await seconds(.6)
 	await finish()
 
 func finish() -> void:

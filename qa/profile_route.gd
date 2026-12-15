@@ -50,6 +50,17 @@ func _run() -> void:
 		game.products.phone.open_app("camera")
 		await sample("phone-camera")
 		game.products.phone.put_away()
+	if game.get("settlement")!=null:
+		game.player.global_position=Vector3(5,game._walk_height(5,124)+0.05,124)
+		game.player.yaw=PI;game.player.pitch=-0.06;game.player.first_person=true
+		await sample("village-street")
+		var home: Node3D=game.settlement.buildings[0]
+		game.player.global_position=home.to_global(Vector3(-.8,.05,-4.4))
+		var direction: Vector3=home.to_global(Vector3(1.5,1.3,.3))-(game.player.global_position+Vector3.UP*1.62)
+		game.player.yaw=atan2(-direction.x,-direction.z)
+		game.player.pitch=asin(direction.normalized().y)
+		game.player.reset_motion()
+		await sample("village-home")
 	var result:={"label":label,"engine":Engine.get_version_info().string,"platform":OS.get_name(),"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"resolution":[1280,720],"quality":"balanced, adaptive disabled, 30FPS cap","samples":results,"physical_A35":false,"limitations":"Software renderer, shared host CPU, short sequential render samples. These are neither controlled hardware benchmarks nor Android battery/thermal measurements."}
 	var file:=FileAccess.open("res://build/profile.json",FileAccess.WRITE);file.store_string(JSON.stringify(result,"\t"));file.close()
 	print("OROM_PROFILE_OK ",label)

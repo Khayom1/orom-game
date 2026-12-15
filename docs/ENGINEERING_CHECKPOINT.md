@@ -1,5 +1,58 @@
 # OROM engineering checkpoint — 2026-12-14
 
+**Latest continuation: 15 December 2026.** The earlier entries below are retained
+history. The current extension is described in [VILLAGE_05.md](VILLAGE_05.md).
+Its acceptance must come from its own source-bound CI; the independently verified
+pre-village build below is a recovery checkpoint, not evidence for newer code.
+
+## Preserved 0.5 Android baseline before village expansion
+
+Exact source `324d56bb9d17e9da0e01b87d25198626b3cd4d09` completed
+[run49476777677](https://github.com/Khayom1/orom-game/actions/runs/49476777677)
+successfully. All four product/evidence artifact ZIP digests and CRCs were checked
+against GitHub metadata. ARM64 APK:164516815bytes, SHA256
+`1a2dd8c6cd52586adbc6c31ec55ea8095e2fa974ca1ff07dbb6465d8642b196b`.
+Development certificate SHA256:
+`f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162`.
+It matches the earlier0.5development identity; no production key was created.
+
+Native Android x86_64 passed11input,20phone and23voice assertions. Two calls used
+the real Android input driver after the system permission dialog; first capture
+pushed53760frames and delivered12PCMpackets, second capture pushed30720frames
+and delivered24newpackets. Each hangup stopped input/transport; offline cold
+restart kept both LAN and microphone closed. Very low virtual input amplitude
+proves capture/transport/restart, not physical microphone/acoustic quality.
+All raw Android and final workflow logs were inspected with zero uncaught runtime
+errors. The actual25.35s movie retained the engine mix, and its profile explicitly
+identified Linux Mesa llvmpipe. None of these FPS are Galaxy A35 measurements.
+
+## Inland extension implementation checkpoint
+
+After explicit owner authorization, a separate checkout adds a240×240mworld,
+three furnished two-bedroom homes, teahouse, six household residents, ten doors
+and two privately owned physical SUVs. Stable family/home/bed identity, real
+collision routes, indoor weather shelter, bed-edge seated night rest, bounded
+local memory and explicit vehicle lending are implemented. Protocol8 supports
+all three cars/12seats and replicas of the new households/doors. Ordinary village
+dialogue is host/offline; clients can request a validated vehicle loan.
+
+The retained Product45, LAN73, ProductLAN51 and new fleet policy24/full-world90
+checks passed locally. The new main-world13 checks include actual player movement
+through the former boundary, terrain ray support, stable map identities, indoor
+sound/camera/light integration and surf attenuation with distance. Household QA
+also found and corrected furniture approach selection; a retained short-lived
+climate scene exposed an awaited navigation-query lifetime leak, corrected with
+incremental per-physics-frame construction and explicit disposal. Existing test
+assertions and runtime-error gates remain required.
+
+Actual architectural rendering exposed coplanar floor/terrain interference; an
+original raised visual floor finish fixes it. Tables now have modeled tops and
+legs. Near furnishings remain detailed while28m furniture and38m household-car
+shadow ranges limit extra mobile work. Exact source/provenance, final render,
+profile and Android results belong to the subsequent CI and PR acceptance record.
+No photoreal final-art, autonomous NPC driving, lying sleep or physical A35
+performance claim is made.
+
 Base: `84eb4cea51818f897d47fd73f58ed560af9a02db`, PR #2, `feature/orom-sarband`.
 
 ## Movement root cause and correction

@@ -2,6 +2,7 @@ extends Control
 ## The live OROM terrain coordinate system, rendered at interactive map scale.
 signal selected(id: String)
 const Shore = preload("res://game/shore.gd")
+const Village = preload("res://game/village_layout.gd")
 var player_position := Vector3.ZERO
 var heading := 0.0
 var center := Vector2(-1,24)
@@ -110,6 +111,20 @@ func _draw() -> void:
 		track.append(world_to_map(Vector2(Shore.TRACK_END * (1.0 if cos(angle)>0 else -1.0),Shore.TRACK_Z)+Vector2(cos(angle),sin(angle))*Shore.TRACK_RADIUS))
 	draw_polyline(track,Color("c8be9c"),maxf(4.0,zoom*6.0),true)
 	draw_polyline(track,Color("fffcf1"),maxf(2.0,zoom*3.6),true)
+	var village_loop := PackedVector2Array()
+	for i in 73:
+		var angle := TAU*float(i)/72.0
+		var world_at := Village.CENTER+Vector2(sin(angle)*Village.ROAD_RADIUS,(Village.ROAD_END if cos(angle)>=0.0 else -Village.ROAD_END)+cos(angle)*Village.ROAD_RADIUS)
+		village_loop.append(world_to_map(world_at))
+	var link := PackedVector2Array([world_to_map(Vector2(0,76)),world_to_map(Vector2(0,116))])
+	for road in [village_loop,link]:
+		draw_polyline(road,Color("c8be9c"),maxf(4.0,zoom*Village.ROAD_HALF_WIDTH*2.0),true)
+		draw_polyline(road,Color("fffcf1"),maxf(2.0,zoom*3.4),true)
+	for home in Village.HOMES:
+		var corner := world_to_map(home.center-Vector2(4.7,5.0))
+		draw_rect(Rect2(corner,Vector2(9.4,10.0)*zoom),Color("cbb59f"))
+	var tea_corner := world_to_map(Village.COMMUNITY-Vector2(4.7,5.0))
+	draw_rect(Rect2(tea_corner,Vector2(9.4,10.0)*zoom),Color("c4b08d"))
 	for x in Shore.CABIN_X:
 		var a := world_to_map(Vector2(x-4,Shore.CABIN_Z-3.4))
 		draw_rect(Rect2(a,Vector2(8,6.8)*zoom),Color("cbb59f"))
