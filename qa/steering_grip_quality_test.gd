@@ -129,7 +129,8 @@ func _run()->void:
 		var avatar:=Visual.new();avatar.model_index=model;world.add_child(avatar)
 		avatar.global_position=car.seat_transform(0).origin+car.global_basis*Vehicle.SEAT_ANIMATION_OFFSET
 		var skins:Dictionary={"R":HandSkin.points(avatar,"R"),"L":HandSkin.points(avatar,"L")}
-		var angles:Array[float]=[-.51,0.0,.51] if model==0 else [0.0,.51]
+		var angles:Array[float]=[-.51,0.0,.51]
+		if model!=0:angles.assign([0.0,.51])
 		for angle:float in angles:
 			car.steering_angle=angle;car._update_visuals(0.0)
 			var targets:Array[Vector3]=car.steering_hand_targets()

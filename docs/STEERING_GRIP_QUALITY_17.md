@@ -114,3 +114,34 @@ additive observer must be inspected for neutral/left/right steering, both hands,
 torso, seating and release. The existing coarse mesh and static mirror surfaces
 remain separate art limitations. A low contact number alone does not accept a
 natural-looking hand, and this task makes no physical-device FPS claim.
+
+## First native attempt, preserved rejection
+
+Exact candidate `0bc00ee81aa4e9e0f9b1de6f8b18ebdba5dc0a5d` was exercised on
+15 December 2026 with the verified official Godot 4.6.3 executable. The new
+oracle started at 16:51:52.373684 UTC and reached its original 120-second outer
+bound at 16:53:52.388141 UTC. After the triangle-oracle and actual 960-triangle
+rim checks, Godot rejected the fixture's conditional untyped array assignment
+to `Array[float]`. The coroutine stopped before any hand measurements, so this
+attempt establishes **no palm/finger result**. It is retained as a rejection,
+including the original script error and missing final native report.
+
+The correction constructs the typed angle array directly and uses `assign`
+for the two-angle resident cases. It changes no angles, contact thresholds,
+runtime pose, imported model or existing gate. The repaired oracle still needs
+its own actual execution before acceptance.
+
+The unchanged retained steering gate then ran from 16:53:54.050966 to
+16:53:55.369805 UTC: **90/90 passed, exit 0, no engine or resource errors**.
+This is the wrist/limb/seat/release regression only; it does not replace the
+unfinished palm/digit oracle or actual cabin inspection. Both processes used
+`--headless --verbose --audio-driver Dummy --fixed-fps 60` and separate private
+userdata. Full tracked source, raw assets, imported resources and the pinned
+engine hashes were identical before and after each run.
+
+Original receipts live under
+`build/steering-grip/native-0bc-first/{skin-contact,retained-steering}/`.
+The rejected raw log SHA256 is
+`d875ddeb6e81b9878450972d9f56d8e340ad03d9da88ce2595378cfc068e6922`;
+the retained 90-check report SHA256 is
+`85975d853ff9f6bc64fea1936900cd35915a9be77871e06abfe6dc2eb2395f17`.
