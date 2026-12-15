@@ -4,7 +4,7 @@
 This does not replace or modify the project's Android/full acceptance workflow.
 Each attempt has a new directory, raw logs, command/exit/timeout records, exact
 runtime source hashes, and fresh test outputs. Fixed simulation is only used by
-the two deterministic motion/navigation fixtures, never by performance/audio.
+the deterministic motion/navigation fixtures, never by performance/audio.
 """
 from __future__ import annotations
 
@@ -50,6 +50,7 @@ def main() -> int:
         "fauna": (native + ["res://qa/rural_fauna_test.gd"], 150, "OROM_RURAL_FAUNA_OK", ["build/rural-fauna.json"]),
         "world": (native + ["res://qa/rural_fauna_world_test.gd"], 150, "OROM_RURAL_FAUNA_WORLD_OK", ["build/rural-fauna-world.json"]),
         "motion": (native + ["res://qa/fauna_quality_motion_test.gd", "--fixed-fps", "60"], 90, "OROM_FAUNA_QUALITY_MOTION_OK", ["build/fauna-quality-motion.json"]),
+        "flee": (native + ["res://qa/fauna_quality_flee_test.gd", "--fixed-fps", "24"], 90, "OROM_FAUNA_QUALITY_FLEE_OK", ["build/fauna-quality-flee.json"]),
         "behavior": (native + ["res://qa/fauna_quality_behavior_test.gd", "--fixed-fps", "60"], 90, "OROM_FAUNA_QUALITY_BEHAVIOR_OK", ["build/fauna-quality-behavior.json"]),
         "lifecycle": (native + ["res://qa/fauna_quality_lifecycle_test.gd", "--fixed-fps", "60"], 90, "OROM_FAUNA_QUALITY_LIFECYCLE_OK", ["build/fauna-quality-lifecycle.json"]),
         "audio": (native + ["res://qa/fauna_quality_audio_test.gd"], 120, "OROM_FAUNA_QUALITY_AUDIO_OK", ["build/fauna-quality-audio"]),

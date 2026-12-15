@@ -101,7 +101,10 @@ func _process(delta:float) -> void:
 	for mesh in meshes:mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if distance<30.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if not visible:return
 	_animation_timer+=delta
-	if distance>16.0 and _animation_timer<.10:return
+	# Keep a visible fast step's swing sampled at mid-distance without
+	# increasing the ordinary resting/walking or far animation budget.
+	var pose_interval:=.05 if _motion_speed>1.3 and distance<36.0 else .10
+	if distance>16.0 and _animation_timer<pose_interval:return
 	var elapsed:=_animation_timer;_animation_timer=0.0
 	animate(elapsed)
 

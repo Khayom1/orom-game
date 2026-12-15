@@ -62,7 +62,7 @@ func save_capture(label:String,recorded:PackedVector2Array)->Dictionary:
 	captures[label]=result
 	return result
 
-func record_pause_transition(issued_usec:int)->Dictionary:
+func record_mixer_transition(issued_usec:int,label:String,want_silence:bool)->Dictionary:
 	# stream_paused is the command state, not an acknowledgement that the
 	# mixing thread has consumed it. Preserve every transition block instead
 	# of dropping a guessed delay. The retained failure had one audible
@@ -83,21 +83,72 @@ func record_pause_transition(issued_usec:int)->Dictionary:
 				var amplitude:=maxf(absf(point.x),absf(point.y))
 				peak=maxf(peak,amplitude);energy+=point.length_squared()*.5
 				if amplitude>SILENCE_PEAK:last_audible_frame=first+i
-			consecutive=consecutive+1 if peak<=SILENCE_PEAK else 0
+			var rms:=sqrt(energy/float(data.size()))
+			var matches:=peak<=SILENCE_PEAK if want_silence else rms>.0002
+			consecutive=consecutive+1 if matches else 0
 			blocks.append({"first_frame":first,"frames":data.size(),"received_after_request_usec":received_usec-issued_usec,
-				"rms":sqrt(energy/float(data.size())),"peak":peak,"consecutive_silent_blocks":consecutive})
+				"rms":rms,"peak":peak,"consecutive_matching_blocks":consecutive})
 			if consecutive>=PAUSE_SILENT_BLOCKS:
 				acknowledged_usec=received_usec;break
 			if Time.get_ticks_usec()>=deadline:break
 		if acknowledged_usec<0:await process_frame
 	var elapsed_usec:=Time.get_ticks_usec()-issued_usec
-	var result:=save_capture("pause-transition",recorded)
+	var result:=save_capture(label,recorded)
 	result.merge({"acknowledged":acknowledged_usec>=issued_usec and acknowledged_usec<=deadline,
 		"request_ticks_usec":issued_usec,"acknowledged_after_request_usec":acknowledged_usec-issued_usec if acknowledged_usec>=0 else -1,
 		"observation_wall_usec":elapsed_usec,"deadline_msec":PAUSE_DEADLINE_MSEC,"block_frames":PAUSE_BLOCK_FRAMES,
-		"required_silent_blocks":PAUSE_SILENT_BLOCKS,"silence_peak_limit":SILENCE_PEAK,
+		"expectation":"silence" if want_silence else "audible PCM","required_matching_blocks":PAUSE_SILENT_BLOCKS,
+		"silence_peak_limit":SILENCE_PEAK,"audible_block_rms_minimum":.0002,
 		"last_audible_frame":last_audible_frame,"mix_rate":AudioServer.get_mix_rate(),"blocks":blocks})
 	return result
+
+func native_playback_ids()->Array[int]:
+	var result:Array[int]=[]
+	for output:AudioStreamPlayer3D in sound.players:
+		if output.has_stream_playback():result.append(output.get_stream_playback().get_instance_id())
+	result.sort()
+	return result
+
+func pause_focus_case(label:String,focus_first:bool,first_release:int,last_release:int)->void:
+	# Enter both independent blockers, repeat each notification, and release
+	# them in opposite orders. PCM, native identity and the frozen clock must
+	# remain paused until the final blocker clears; no new cue is requested.
+	await seconds(.9);drain();stage_same_scheduled_call();await seconds(.16)
+	var expected_ids:=native_playback_ids()
+	var refs:Array[WeakRef]=[]
+	for output:AudioStreamPlayer3D in sound.players:
+		if output.has_stream_playback():refs.append(weakref(output.get_stream_playback()))
+	var queued:=capture.get_frames_available()
+	var before:=capture.get_buffer(queued) if queued>0 else PackedVector2Array()
+	var first_entry:=Node.NOTIFICATION_APPLICATION_FOCUS_OUT if focus_first else Node.NOTIFICATION_APPLICATION_PAUSED
+	var last_entry:=Node.NOTIFICATION_APPLICATION_PAUSED if focus_first else Node.NOTIFICATION_APPLICATION_FOCUS_OUT
+	var notification_order:="FOCUS_OUT x2, PAUSED x2, RESUMED x2, FOCUS_IN x2" if focus_first else "PAUSED x2, FOCUS_OUT x2, FOCUS_IN x2, RESUMED x2"
+	var pause_issued_usec:=Time.get_ticks_usec()
+	for what in [first_entry,first_entry,last_entry,last_entry]:sound._notification(what)
+	var frozen:float=sound._clock
+	var transition:=await record_mixer_transition(pause_issued_usec,label+"-pause-transition",true)
+	var pre_pause:=save_capture(label+"-before-request",before)
+	var entry_ids:=native_playback_ids()
+	var entry_native:bool=sound.players.any(func(p):return p.stream_paused and p.has_stream_playback())
+	check(label+" duplicate entry notifications keep the same paused native cue",
+		transition.acknowledged and pre_pause.rms>.0002 and not expected_ids.is_empty() and entry_ids==expected_ids and entry_native and is_equal_approx(sound._clock,frozen),
+		{"order":notification_order,"expected_playback_ids":expected_ids,"entry_playback_ids":entry_ids,"clock":frozen,"pre_request_pcm":pre_pause,"transition":transition})
+	sound._notification(first_release);sound._notification(first_release)
+	var held:=await record(.18,label+"-blocked-release")
+	var held_ids:=native_playback_ids()
+	var held_native:bool=sound.players.any(func(p):return p.stream_paused and p.has_stream_playback())
+	check(label+" first release and its duplicate cannot clear the other blocker",
+		held.frames>=PAUSE_BLOCK_FRAMES*PAUSE_SILENT_BLOCKS and held.rms<.00001 and held_native and held_ids==expected_ids and refs.all(func(ref):return ref.get_ref()!=null) and is_equal_approx(sound._clock,frozen),
+		{"order":notification_order,"pcm":held,"expected_playback_ids":expected_ids,"held_playback_ids":held_ids,"clock_before":frozen,"clock_after":sound._clock,"native_paused":held_native})
+	var resume_issued_usec:=Time.get_ticks_usec()
+	sound._notification(last_release);sound._notification(last_release)
+	var resumed_transition:=await record_mixer_transition(resume_issued_usec,label+"-resume-transition",false)
+	var resumed_ids:=native_playback_ids()
+	var same_native:bool=resumed_ids==expected_ids and not expected_ids.is_empty() and refs.all(func(ref):return ref.get_ref()!=null)
+	var resumed:=await record(.32,label+"-resumed")
+	check(label+" final release resumes the same cue within the bounded mixer interval",
+		resumed_transition.acknowledged and same_native and resumed.rms>.0002 and sound._clock>frozen,
+		{"order":notification_order,"expected_playback_ids":expected_ids,"resumed_playback_ids":resumed_ids,"clock_before":frozen,"clock_after":sound._clock,"transition":resumed_transition,"pcm":resumed})
 
 func reset_scene_context()->void:
 	for row:Dictionary in rows:row.state="rest";row.position=Vector3(0,0,-3)
@@ -212,7 +263,7 @@ func run()->void:
 	var pause_issued_usec:=Time.get_ticks_usec()
 	sound._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	var frozen:float=sound._clock
-	var transition:=await record_pause_transition(pause_issued_usec)
+	var transition:=await record_mixer_transition(pause_issued_usec,"pause-transition",true)
 	var pre_pause:=save_capture("pause-before-request",before_pause)
 	check("pause mixer acknowledges two silent blocks within a bounded wall interval",transition.acknowledged and pre_pause.rms>.0002,
 		{"pre_request_pcm":pre_pause,"transition":transition})
@@ -224,17 +275,34 @@ func run()->void:
 	drain();var resumed:=await record(.55,"resumed")
 	check("resume continues the same finite paused cue",resumed.rms>.0002 and sound._clock>frozen,resumed)
 	await seconds(.3)
+	await pause_focus_case("focus-before-resume",false,Node.NOTIFICATION_APPLICATION_FOCUS_IN,Node.NOTIFICATION_APPLICATION_RESUMED)
+	await pause_focus_case("resume-before-focus",true,Node.NOTIFICATION_APPLICATION_RESUMED,Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	await seconds(.3)
 	stage_same_scheduled_call();await seconds(.10)
 	var active_before:int=sound._active_count();sound.retire_id("pasture_01")
 	await seconds(.18)
 	check("stream retirement fades an active cue and retains bounded cooldown state",active_before>0 and sound._active_count()==0 and sound._next_bleat.size()==4,sound.diagnostics())
 	reset_scene_context();await seconds(.12)
 	var query_before:int=sound.occlusion_queries
+	var physics_before:=Engine.get_physics_frames()
+	var tick_rate:=Engine.physics_ticks_per_second
+	var burst_started_usec:=Time.get_ticks_usec()
+	var ray_phase_before:float=sound._ray_clock
+	var ray_credit_before:int=sound._ray_credit
 	for i in 30:
 		sound.hoof_contact(Audio.IDS[i%4],Vector3(0,.015,-2),1.0,&"ground")
 		await seconds(.01)
 	var added:int=sound.occlusion_queries-query_before
-	check("burst events retain four voices nine streams and a bounded occlusion sampler",sound.players.size()==4 and sound.streams.size()<=9 and added<=5,{"queries_over_fixture":added,"diagnostics":sound.diagnostics()})
+	var physics_after:=Engine.get_physics_frames()
+	var physics_elapsed:=float(physics_after-physics_before)/float(tick_rate)
+	# A timer wait is not a fixed physics duration. Keep the production budget:
+	# at most one carried credit plus one per120ms interval crossed, allowing
+	# an unknown starting phase. The retained RED observed six legal queries
+	# where the old fixture assumed thirty timer waits always meant five.
+	var query_budget:=1+ceili(physics_elapsed/.12)
+	check("burst events retain four voices nine streams and a bounded occlusion sampler",sound.players.size()==4 and sound.streams.size()<=9 and ray_credit_before>=0 and ray_credit_before<=1 and added<=query_budget,
+		{"queries_over_fixture":added,"query_budget":query_budget,"physics_frame_before":physics_before,"physics_frame_after":physics_after,"physics_ticks_per_second":tick_rate,
+		"physics_elapsed_seconds":physics_elapsed,"wall_elapsed_usec":Time.get_ticks_usec()-burst_started_usec,"starting_ray_phase_seconds":ray_phase_before,"starting_ray_credit":ray_credit_before,"ending_ray_phase_seconds":sound._ray_clock,"diagnostics":sound.diagnostics()})
 	var all_saved:=true;var finite_mix:=true
 	for result:Dictionary in captures.values():all_saved=all_saved and result.saved;finite_mix=finite_mix and is_finite(result.rms) and result.peak<.99
 	check("engine captures are finite unclipped and have no dropped capture frames",all_saved and finite_mix and capture.get_discarded_frames()==0,capture.get_discarded_frames())

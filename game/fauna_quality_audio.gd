@@ -31,6 +31,8 @@ var _next_call:=0.0
 var _ray_clock:=0.0
 var _ray_cursor:=0
 var _ray_credit:=1
+var _application_paused:=false
+var _application_focused:=true
 var _paused:=false
 var _shut_down:=false
 var _retiring_playbacks:Array[WeakRef]=[]
@@ -209,12 +211,18 @@ func retire_id(id:String)->void:
 
 func _notification(what:int)->void:
 	if _shut_down:return
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		_paused=true
-		for output in players:output.stream_paused=true
-	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
-		_paused=false
-		for output in players:output.stream_paused=false
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:_application_paused=true
+		NOTIFICATION_APPLICATION_RESUMED:_application_paused=false
+		NOTIFICATION_APPLICATION_FOCUS_OUT:_application_focused=false
+		NOTIFICATION_APPLICATION_FOCUS_IN:_application_focused=true
+		_:return
+	# Lifecycle and focus notifications can interleave on a device. Clearing
+	# one blocker must not resume a cue while the other remains active.
+	var paused_now:=_application_paused or not _application_focused
+	if paused_now==_paused:return
+	_paused=paused_now
+	for output in players:output.stream_paused=_paused
 
 func _stop_output(output:AudioStreamPlayer3D)->void:
 	if output.has_stream_playback():_retiring_playbacks.append(weakref(output.get_stream_playback()))
@@ -236,7 +244,7 @@ func playbacks_retired()->bool:
 	return _retiring_playbacks.is_empty()
 
 func diagnostics()->Dictionary:
-	return {"pool":players.size(),"active":_active_count(),"peak_active":max_live_voices,"cached_streams":streams.size(),"bleats":played_bleats,"hooves":played_hooves,"dropped_busy":dropped_busy,"distant":rejected_distant,"cooldown":rejected_cooldown,"occlusion_queries":occlusion_queries,"retiring":_retiring_playbacks.size(),"paused":_paused,"shutdown":_shut_down,"source_kind":"original synthesis; subjective listening pending"}
+	return {"pool":players.size(),"active":_active_count(),"peak_active":max_live_voices,"cached_streams":streams.size(),"bleats":played_bleats,"hooves":played_hooves,"dropped_busy":dropped_busy,"distant":rejected_distant,"cooldown":rejected_cooldown,"occlusion_queries":occlusion_queries,"retiring":_retiring_playbacks.size(),"paused":_paused,"application_paused":_application_paused,"application_focused":_application_focused,"shutdown":_shut_down,"source_kind":"original synthesis; subjective listening pending"}
 
 func _exit_tree()->void:
 	shutdown()

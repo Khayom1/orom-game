@@ -9,6 +9,7 @@ const Layout=preload("res://game/rural_layout.gd")
 const ENGINE_SHA256:="f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3"
 const WARMUP_FRAMES:=18
 const SAMPLE_FRAMES:=60
+const IDS:=["pasture_01","pasture_02","pasture_03","pasture_04"]
 var world:Node3D
 var fauna:Node3D
 var observer:Node3D
@@ -28,6 +29,9 @@ var route_enabled:=false
 var route_points:Dictionary={}
 var route_cursor:Dictionary={}
 var route_events:Array[Dictionary]=[]
+var launch_proof:Dictionary={}
+var launch_path:=""
+var launch_sha:=""
 
 func _initialize()->void:_run.call_deferred()
 
@@ -37,6 +41,38 @@ func valid_tag(value:String)->bool:
 		var code:=value.unicode_at(i)
 		if not (code>=48 and code<=57) and not (code>=65 and code<=90) and not (code>=97 and code<=122) and code!=45 and code!=95:return false
 	return true
+
+func validate_launch()->bool:
+	# Consumed engine flags are not present in OS.get_cmdline_args. Require
+	# the strict process-boundary manifest instead of claiming their absence.
+	launch_path=OS.get_environment("OROM_FAUNA_LAUNCH_MANIFEST");launch_sha=OS.get_environment("OROM_FAUNA_LAUNCH_SHA256")
+	if launch_path.is_empty() or not FileAccess.file_exists(launch_path) or FileAccess.get_sha256(launch_path)!=launch_sha:return false
+	var parsed:Variant=JSON.parse_string(FileAccess.get_file_as_string(launch_path))
+	if not parsed is Dictionary:return false
+	launch_proof=parsed
+	if launch_proof.get("schema")!=1 or launch_proof.get("mode")!="profile" or launch_proof.get("label")!=label or launch_proof.get("run")!=run_tag:return false
+	if launch_proof.get("fixed_fps")!=null or launch_proof.get("engine_sha256")!=ENGINE_SHA256 or launch_proof.get("movie")!="" or not Engine.get_write_movie_path().is_empty():return false
+	var args:Variant=launch_proof.get("native_argv")
+	if not args is Array:return false
+	for argument in args:
+		if str(argument).begins_with("--fixed-fps") or str(argument).begins_with("--write-movie"):return false
+	if not launch_proof.get("source_hashes") is Dictionary:return false
+	for file in launch_proof.source_hashes:
+		if FileAccess.get_sha256("res://"+str(file))!=launch_proof.source_hashes[file]:return false
+	return true
+
+func timing_preflight()->void:
+	var deltas:Array[float]=[];var intervals:Array[float]=[];var previous:=Time.get_ticks_usec()
+	for i in 8:
+		await draw();var now:=Time.get_ticks_usec()
+		deltas.append(root.get_process_delta_time());intervals.append(float(now-previous)/1000000.0);previous=now
+	var okay:bool=intervals.all(func(seconds):return seconds>0.0 and is_finite(seconds)) and Engine.get_write_movie_path().is_empty()
+	var file:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)
+	if file!=null:
+		file.store_string(JSON.stringify({"passed":okay,"preflight_only":true,"scope":"Launcher and eight native timing frames only; no performance acceptance.","process_deltas":deltas,"wall_intervals":intervals,"launch":launch_proof,"launch_sha256":launch_sha},"\t"));file.close()
+	else:okay=false
+	print("OROM_FAUNA_QUALITY_PREFLIGHT_OK" if okay else "OROM_FAUNA_QUALITY_PREFLIGHT_FAILED")
+	quit(0 if okay else 1)
 
 func progress()->void:
 	if output_prefix.is_empty():return
@@ -100,6 +136,11 @@ func audio_node()->Node:
 		if script!=null and script.resource_path=="res://game/fauna_quality_audio.gd":return child
 	return null
 
+func manager_audio_retired()->bool:
+	if fauna.has_method("audio_retired"):return fauna.audio_retired()
+	var sound:=audio_node()
+	return sound==null or sound.playbacks_retired()
+
 func terrain()->void:
 	# Read the same unchanged Layout at the production near-stream 2m spacing.
 	# The focused patch is explicitly not the full streaming implementation.
@@ -130,7 +171,7 @@ func metrics()->Dictionary:
 	var sound:=audio_node()
 	return {"process_seconds":Performance.get_monitor(Performance.TIME_PROCESS),"physics_process_seconds":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),"buffer_bytes":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED),"physics_active_objects":Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS),"physics_collision_pairs":Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),"physics_islands":Performance.get_monitor(Performance.PHYSICS_3D_ISLAND_COUNT),"physics_frames":Engine.get_physics_frames(),"process_frames":Engine.get_process_frames(),"render_frames":Engine.get_frames_drawn(),"fauna_clock":fauna.clock,"fauna":fauna.diagnostics(),"gait_totals":{"available":diagnostics_available>0,"diagnosed_bodies":diagnostics_available,"rays":rays,"solves":solves,"pose_calls":pose_calls,"contact_resets":contact_resets,"rejected_landings":rejected_landings,"touchdowns":touchdowns,"solve_total_usec":solve_total,"solve_max_usec":solve_max},"bodies":rows,"audio":sound.diagnostics() if sound!=null else {"available":false}}
 
-func seed(walking:bool)->void:
+func apply_fixture(walking:bool)->bool:
 	route_enabled=false;route_points.clear();route_cursor.clear();route_events.clear()
 	var state:Dictionary=fauna.default_state()
 	for row:Dictionary in state.goats:
@@ -141,8 +182,19 @@ func seed(walking:bool)->void:
 		row.state="walk" if walking else "rest";row.goal=points[0] if walking else row.position
 		row.arrived=not walking;row.velocity=Vector3.ZERO;row.yaw=0.0;row.until=300.0
 		row.thirst=.20;row.hunger=.35;row.fatigue=.25
-	check("profile fixture retains four valid identities",fauna.restore_state(state))
+	var valid:bool=fauna.valid_state(state) and fauna.restore_state(state)
+	check("profile fixture retains four valid identities",valid)
 	route_enabled=walking
+	return valid
+
+func fixture_matches(walking:bool)->bool:
+	if route_points.size()!=4 or fauna.records.size()!=4:return false
+	for row:Dictionary in fauna.records:
+		if not IDS.has(row.id) or not route_points.has(row.id) or route_points[row.id].size()!=4:return false
+		if row.state!=("walk" if walking else "rest"):return false
+		if walking and not route_points[row.id].has(row.goal):return false
+		if not walking and not row.arrived:return false
+	return true
 
 func percentile(values:Array[float],fraction:float)->float:
 	var sorted:=values.duplicate();sorted.sort()
@@ -151,7 +203,8 @@ func percentile(values:Array[float],fraction:float)->float:
 func sample(name:String,distance:float,walking:bool)->void:
 	profile_phase=name;progress()
 	observer.position=fauna.ground(Vector3(367+distance,0,1382))+Vector3.UP*1.5
-	fauna.set_observers([observer.global_position]);seed(walking)
+	fauna.set_observers([observer.global_position])
+	if not self.apply_fixture(walking):return
 	var target:Vector3=fauna.ground(Vector3(367,0,1382))+Vector3.UP*.65
 	lens.global_position=target+Vector3(6.5,2.6,7.2) if distance<16 else target+Vector3(24,10,24)
 	lens.look_at(target);lens.make_current()
@@ -165,16 +218,29 @@ func sample(name:String,distance:float,walking:bool)->void:
 	var warmup_start:=Time.get_ticks_usec();var warmup_draws:=0
 	while warmup_draws<WARMUP_FRAMES or Time.get_ticks_usec()-warmup_start<1000000:
 		await draw();warmup_draws+=1
+	var matches:=fixture_matches(walking)
+	check(name+" actually has the declared four-ID rest/walk fixture and authored routes",matches,fauna.capture_state())
+	if not matches:return
 	var first:=metrics();var observations:Array[Dictionary]=[];var intervals:Array[float]=[]
 	var start:=Time.get_ticks_usec();var previous:=start
 	for i in SAMPLE_FRAMES:
 		await draw()
 		var now:=Time.get_ticks_usec();var interval:=float(now-previous)/1000.0;previous=now
 		intervals.append(interval)
-		var row:=metrics();row.frame=i;row.monotonic_usec=now;row.interval_ms=interval;observations.append(row)
+		var row:=metrics();row.frame=i;row.monotonic_usec=now;row.interval_ms=interval;row.actual_process_delta_seconds=root.get_process_delta_time();observations.append(row)
 	var elapsed:=float(Time.get_ticks_usec()-start)/1000000.0
 	var last:=metrics()
 	check(name+" records finite positive monotonic rendered intervals",intervals.size()==SAMPLE_FRAMES and intervals.all(func(ms):return is_finite(ms) and ms>0))
+	check(name+" retains its declared activity through the measured window",fixture_matches(walking))
+	if walking:check(name+" exercises actual arrival-triggered route updates",not route_events.is_empty(),route_events)
+	else:
+		var drift:=0.0;var last_by_id:Dictionary={}
+		for body:Dictionary in last.bodies:last_by_id[body.id]=body.position
+		for body:Dictionary in first.bodies:
+			if not last_by_id.has(body.id):drift=INF;break
+			var a:Vector3=body.position;var b:Vector3=last_by_id[body.id]
+			drift=maxf(drift,Vector2(a.x,a.z).distance_to(Vector2(b.x,b.z)))
+		check(name+" remains physically at rest during measurement",drift<.08,{"horizontal_drift_m":drift})
 	var output:=output_prefix+"-"+name+".png"
 	var saved:bool=root.get_texture().get_image().save_png(output)==OK
 	check(name+" saves its original native frame",saved)
@@ -188,10 +254,7 @@ func _run()->void:
 		push_error("Fauna comparison requires actual Mobile/Vulkan; a fallback backend is not accepted")
 		quit(2);return
 	started_usec=Time.get_ticks_usec()
-	var fixed_step_requested:=false
-	for argument in OS.get_cmdline_args():
-		if argument.begins_with("--fixed-fps"):fixed_step_requested=true
-	if DisplayServer.get_name()=="headless" or not Engine.get_write_movie_path().is_empty() or fixed_step_requested:
+	if DisplayServer.get_name()=="headless" or not Engine.get_write_movie_path().is_empty():
 		push_error("Fauna profiling requires native rendered wall time without MovieMaker/fixed FPS");quit(2);return
 	if OS.get_cmdline_user_args().has("--fauna-quality-before"):label="before"
 	for argument in OS.get_cmdline_user_args():
@@ -202,6 +265,12 @@ func _run()->void:
 	if FileAccess.file_exists(output_prefix+".json") or FileAccess.file_exists(output_prefix+"-progress.json"):
 		push_error("This profile run already has evidence; choose a new --fauna-quality-run tag");quit(2);return
 	DirAccess.make_dir_recursive_absolute("res://build")
+	var launched:=validate_launch()
+	check("strict launcher proves profile argv has no fixed step or MovieMaker",launched)
+	if not launched:
+		push_error("Use python3 tools/fauna_quality_render.py profile --run <new-tag>; consumed engine flags cannot be validated through OS.get_cmdline_args")
+		quit(2);return
+	if OS.get_cmdline_user_args().has("--fauna-quality-preflight"):await timing_preflight();return
 	engine_before=FileAccess.get_sha256(OS.get_executable_path());source_before=hashes()
 	check("profile uses pinned official4.6.3 executable",engine_before==ENGINE_SHA256,engine_before)
 	root.size=Vector2i(1280,720);root.scaling_3d_scale=.85;root.msaa_3d=Viewport.MSAA_DISABLED
@@ -225,20 +294,26 @@ func _run()->void:
 	check("all four matching focused scenarios completed",measurements.size()==4)
 	check("source and asset bytes remained unchanged",source_before==hashes())
 	check("official engine remained unchanged",engine_before==FileAccess.get_sha256(OS.get_executable_path()))
+	check("strict launch manifest stayed unchanged",FileAccess.get_sha256(launch_path)==launch_sha)
 	var sound:=audio_node()
 	var audio_end:Dictionary=sound.diagnostics() if sound!=null else {}
 	for node in world.find_children("*","",true,false):
 		if node.is_class("AudioStreamPlayer3D") or node.is_class("AudioStreamPlayer"):
 			if node.has_stream_playback():retiring.append(weakref(node.get_stream_playback()))
+	var fauna_retiring:=0
+	if fauna.has_method("shutdown_audio"):fauna_retiring=fauna.shutdown_audio()
+	elif sound!=null:fauna_retiring=sound.shutdown()
+	for node in world.find_children("*","",true,false):
+		if node.is_class("AudioStreamPlayer3D") or node.is_class("AudioStreamPlayer"):
 			node.stream_paused=false;node.stop();node.stream=null
-	if fauna.has_method("shutdown_audio"):fauna.shutdown_audio()
-	elif sound!=null:sound.shutdown()
 	var deadline:=Time.get_ticks_msec()+1000
-	while Time.get_ticks_msec()<deadline and (not retiring.all(func(value):return value.get_ref()==null) or (sound!=null and not sound.playbacks_retired())):await draw()
-	check("profile audio retires before world teardown",retiring.all(func(value):return value.get_ref()==null) and (sound==null or sound.playbacks_retired()))
+	while Time.get_ticks_msec()<deadline and (not retiring.all(func(value):return value.get_ref()==null) or not manager_audio_retired()):await draw()
+	check("profile audio retires before world teardown",retiring.all(func(value):return value.get_ref()==null) and manager_audio_retired(),{"fauna_owner_retiring":fauna_retiring,"manager_audio_retired":manager_audio_retired()})
 	var asset_manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/rural_fauna/manifest.json"))
 	var report:={"passed":checks.all(func(row):return row.passed),"label":label,"source_commit_supplied_by_runner":OS.get_environment("OROM_FAUNA_SOURCE_COMMIT"),"engine":Engine.get_version_info(),"engine_sha256":engine_before,"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"adapter_api":RenderingServer.get_video_adapter_api_version(),"display":DisplayServer.get_name(),"platform":OS.get_name(),"resolution":[1280,720],"scale":root.scaling_3d_scale,"frame_cap":Engine.max_fps,"vsync_request":"disabled","physics_engine_setting":ProjectSettings.get_setting("physics/3d/physics_engine","DEFAULT"),"direct_space_class":world.get_world_3d().direct_space_state.get_class(),"physics_ticks_per_second":Engine.physics_ticks_per_second,"terrain_triangles":terrain_triangles,"asset_manifest":asset_manifest,"source_hashes":source_before,"checks":checks,"samples":measurements,"audio_end":audio_end,"monitor_limits":"Performance primitives include passes/indices and are not unique asset triangles. Some Performance monitors lag by up to one second or are debug-only. Gait counters are unavailable on the baseline; diagnosed_bodies distinguishes that from measured zero.","scope":"Focused original four IDs on the same 2 m sampled Layout patch. Identical camera/light/observer/conditions/mesh patch and seeded waypoint routes per scenario. Goal changes require actual arrivals. Normal physics/AI/animation/audio remain active; no whole-world main, autosave, weather or Android workload. Dynamic motion samples disclose any timing-dependent differences. Frame intervals use monotonic frame_post_draw wall time, not fixed simulation or presentation timing. Shared-host software-render results are observations, not causal speedup or physical-device acceptance.","physical_A35":false,"subjective_listening":"pending"}
 	report.run=run_tag;report.complete=true;report.wall_seconds=float(Time.get_ticks_usec()-started_usec)/1000000.0
+	report.launch=launch_proof;report.launch_sha256=launch_sha
+	report.memory_limits="Static engine memory includes retained harness observations. Candidate rows contain richer gait/navigation/audio dictionaries; first-to-last growth is not an isolated runtime leak or cost measurement."
 	var output:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)
 	if output!=null:output.store_string(JSON.stringify(json_value(report),"\t"));output.close()
 	else:report.passed=false;push_error("Cannot write Fauna profile report")

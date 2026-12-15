@@ -58,8 +58,21 @@ Hidden travel and temporary loss of support invalidate old world locks. The
 first reacquisition pose does not consume accumulated hidden travel as an
 instantaneous step. Unsupported art-only fixtures keep the authored rest frame
 instead of projecting onto a guessed layout altitude. Stops settle raised feet
-before holding still. Existing visibility, shadow and animation-distance limits
-remain in place; hidden animals add no gait support queries.
+before holding still. Existing visibility and shadow-distance limits remain in
+place; hidden animals add no gait support queries. Ordinary distant animation
+retains its 0.10-second threshold. Fast movement inside 36m uses a 0.05-second
+threshold, subject to the actual available render cadence. A measured elapsed
+travel allowance prevents ordinary 2.2m/s fleeing from looking like a teleport;
+it remains capped at 0.495m. A newly planned swing consumes only subsequent
+travel, not movement already completed before lift-off.
+
+The unchanged native fixed24 regression reproduced this defect on 25c6943:
+4.4067m of supported travel at 25.026–25.591m observer distance caused 16 resets
+and zero touchdown callbacks. The correction preserves that exact motion and
+passes 8/8 unchanged checks: zero resets, 27 actual supported callbacks, 77 rays
+(previously 80), 141 solves (previously 112), and 0.02627m maximum target error.
+At this cadence the threshold yields 12 actual poses per simulated second;
+neither that number nor the fixed simulation rate is a performance benchmark.
 
 Graze/drink head articulation remains compatible with the original rig. Small
 bounded gaze, ear and tail motion adds individual variation. A damped neck
@@ -117,12 +130,12 @@ It does not modify or replace the original workflow or tests.
 
 ```sh
 python3 tools/fauna_quality_verify.py --godot /absolute/godot-4.6.3 \
-  --only fauna,world,motion,behavior,lifecycle,audio --label native_attempt_01
+  --only fauna,world,motion,flee,behavior,lifecycle,audio --label native_attempt_01
 python3 tools/fauna_quality_verify.py --godot /absolute/godot-4.6.3 \
   --only cold-save,session-save,lan --label persistence_attempt_01
 ```
 
-The deterministic motion/behavior/lifecycle fixtures use accelerated fixed
+The deterministic motion/flee/behavior/lifecycle fixtures use accelerated fixed
 simulation. Audio uses real mixer wall time. The unchanged cold-save launcher
 uses two actual native processes; the unchanged LAN launcher uses two full
 production scenes over loopback ENet. They are not mocked transport tests.
@@ -144,7 +157,22 @@ main scene, four stable IDs, ordinary goat controllers and real streamed
 collision. Every initial goal/needs, observer/camera cut and climate fixture is
 disclosed. Its anatomy, flat/slope walking, real bank drinking, weather refuge,
 night and far/reentry segments save original images, raw observations and hashes.
-The optional 15-fps movie is an encoding choice, never performance evidence.
+The 15-fps movie is an encoding choice, never performance evidence. The strict
+launcher records immutable native argument arrays and hashes. MovieMaker logs,
+the actual AVI stream header/audio stream, and measured process-delta records
+are retained separately; a runtime argument query cannot prove consumed engine
+flags. Run each attempt with a new tag:
+
+```sh
+OROM_GODOT=/absolute/godot-4.6.3 VK_ICD_FILENAMES=/absolute/lvp.json \
+  python3 tools/fauna_quality_render.py capture --run candidate01
+OROM_GODOT=/absolute/godot-4.6.3 VK_ICD_FILENAMES=/absolute/lvp.json \
+  python3 tools/fauna_quality_render.py profile --run candidate01
+```
+
+The separate baseline worktree uses these identical three tooling files with
+`--before` and a fresh run tag. `--preflight` checks only eight native timing
+frames; its result is not full scenario or performance acceptance.
 
 The separate profile refuses MovieMaker/fixed-FPS. It measures monotonic rendered
 frame intervals on the same focused four-goat Layout patch, with matched camera,
@@ -155,6 +183,21 @@ passes and are not unique asset triangles. Software Mobile/Vulkan results on
 llvmpipe describe this host; they establish neither causal device speedup nor
 Samsung A35 acceptance. Final whole-world Android, signing/ABI and soak gates
 remain unchanged and belong to the integration lead.
+
+Two earlier 17-check profile reports are rejected as matched comparisons:
+an unqualified `seed(walking)` invoked Godot's global random-seed function, so
+the intended idle/walking fixtures were never applied. The corrected helper is
+explicitly `self.apply_fixture(walking)`; new checks require all four IDs,
+authored routes, actual declared activities before/after measurement, physical
+idle stability, and arrival-triggered route updates. Wrong-backend and knowingly
+overlapping attempts are also retained but excluded. Static memory observations
+include retained QA dictionaries and therefore do not isolate a runtime leak.
+
+LR-022 reports owner-observed 10–20 FPS in source16 Android fog/village scenes.
+That report is a physical-playability concern, not reproduced device telemetry
+here. Scoped Fauna costs must remain explicit before integration; the lead owns
+shared village/fog/Android profiling. A sustained playable 30 FPS is the mobile
+target, with actual physical A35 acceptance still pending.
 
 ## Failure preservation and current scope
 

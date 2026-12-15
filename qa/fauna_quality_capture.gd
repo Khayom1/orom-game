@@ -2,7 +2,7 @@ extends SceneTree
 ## Source-bound views of the shipped main scene. Every staged placement,
 ## need/goal fixture and climate cut is disclosed, while motion/contact and
 ## arrival use the ordinary fauna controller and actual streamed collision.
-## Run through tools/local_render.py with --fixed-fps 15 --write-movie ...avi.
+## Run through tools/fauna_quality_render.py capture --run <unique-tag>.
 ## MovieMaker timing is an encoding choice, never a real FPS measurement.
 ## Godot4.6 APIs: https://docs.godotengine.org/en/4.6/tutorials/animation/creating_movies.html
 const Scene=preload("res://game/main.tscn")
@@ -38,6 +38,20 @@ var retiring:Array[WeakRef]=[]
 var following_id:=""
 var camera_offset:=Vector3.ZERO
 var camera_height:=.65
+var launch_proof:Dictionary={}
+var launch_path:=""
+var launch_sha:=""
+var process_deltas:Array[float]=[]
+var watch_reentry:=false
+var first_reentry:Dictionary={}
+var native_mix:AudioEffectCapture
+var latest_audio_frame:Dictionary={}
+var audio_event_history:Array[Dictionary]=[]
+var seen_audio_events:Dictionary={}
+var native_voice_samples:=0
+var mixed_pcm_frames:=0
+var mixed_peak:=0.0
+var mixed_energy:=0.0
 
 func _initialize()->void:_run.call_deferred()
 
@@ -47,6 +61,48 @@ func valid_tag(value:String)->bool:
 		var code:=value.unicode_at(i)
 		if not (code>=48 and code<=57) and not (code>=65 and code<=90) and not (code>=97 and code<=122) and code!=45 and code!=95:return false
 	return true
+
+func validate_launch()->bool:
+	# OS.get_cmdline_args omits consumed flags in Godot4.6. Verify the strict
+	# launcher's immutable argv/source manifest and the actual engine movie.
+	launch_path=OS.get_environment("OROM_FAUNA_LAUNCH_MANIFEST");launch_sha=OS.get_environment("OROM_FAUNA_LAUNCH_SHA256")
+	if launch_path.is_empty() or not FileAccess.file_exists(launch_path) or FileAccess.get_sha256(launch_path)!=launch_sha:return false
+	var parsed:Variant=JSON.parse_string(FileAccess.get_file_as_string(launch_path))
+	if not parsed is Dictionary:return false
+	launch_proof=parsed
+	if launch_proof.get("schema")!=1 or launch_proof.get("mode")!="capture" or launch_proof.get("label")!=label or launch_proof.get("run")!=run_tag or launch_proof.get("segment")!=segment:return false
+	if launch_proof.get("fixed_fps")!=FPS or launch_proof.get("engine_sha256")!=ENGINE_SHA256:return false
+	var args:Variant=launch_proof.get("native_argv")
+	if not args is Array or args.count("--fixed-fps")!=1 or args.count("--write-movie")!=1:return false
+	var at:int=args.find("--fixed-fps");var movie_at:int=args.find("--write-movie")
+	if at+1>=args.size() or str(args[at+1])!=str(FPS) or movie_at+1>=args.size():return false
+	var actual_movie:=Engine.get_write_movie_path()
+	if actual_movie.is_empty() or str(args[movie_at+1]).simplify_path()!=actual_movie.simplify_path() or launch_proof.get("movie")!=actual_movie:return false
+	if not launch_proof.get("source_hashes") is Dictionary:return false
+	for file in launch_proof.source_hashes:
+		if FileAccess.get_sha256("res://"+str(file))!=launch_proof.source_hashes[file]:return false
+	return true
+
+func timing_ok()->bool:
+	if process_deltas.size()<8 or not is_equal_approx(Engine.time_scale,1.0):return false
+	# Godot's normal physics jitter correction can redistribute process time.
+	# Keep it active. Bound both each step and accumulated drift by one actual
+	# physics tick; exact movie FPS is separately checked by argv/log/ffprobe.
+	var tick:=1.0/float(Engine.physics_ticks_per_second);var total:=0.0
+	for delta in process_deltas:
+		if not is_finite(delta) or absf(delta-1.0/FPS)>tick+.00001:return false
+		total+=delta
+	return absf(total-float(process_deltas.size())/FPS)<=tick+.00001
+
+func timing_preflight()->void:
+	await frames(8)
+	var okay:=check("eight actual process deltas track 15 fps within one physics tick",timing_ok(),process_deltas)
+	var file:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)
+	if file!=null:
+		file.store_string(JSON.stringify({"passed":okay,"preflight_only":true,"scope":"Launcher and eight native timing frames only; no gameplay acceptance.","process_deltas":process_deltas,"movie":Engine.get_write_movie_path(),"launch":launch_proof,"launch_sha256":launch_sha},"\t"));file.close()
+	else:okay=false
+	print("OROM_FAUNA_QUALITY_PREFLIGHT_OK" if okay else "OROM_FAUNA_QUALITY_PREFLIGHT_FAILED")
+	quit(0 if okay else 1)
 
 func progress()->void:
 	if output_prefix.is_empty():return
@@ -95,6 +151,43 @@ func audio_node()->Node:
 		if script!=null and script.resource_path=="res://game/fauna_quality_audio.gd":return child
 	return null
 
+func manager_audio_retired()->bool:
+	if fauna.has_method("audio_retired"):return fauna.audio_retired()
+	var sound:=audio_node()
+	return sound==null or sound.playbacks_retired()
+
+func sample_audio()->void:
+	if native_mix==null:return
+	var available:=native_mix.get_frames_available();var peak:=0.0;var energy:=0.0
+	if available>0:
+		var pcm:=native_mix.get_buffer(available)
+		for point:Vector2 in pcm:
+			energy+=point.length_squared()*.5;peak=maxf(peak,maxf(absf(point.x),absf(point.y)))
+		mixed_pcm_frames+=pcm.size();mixed_energy+=energy;mixed_peak=maxf(mixed_peak,peak)
+	var sound:=audio_node();var voices:Array[Dictionary]=[]
+	if sound!=null:
+		for output:AudioStreamPlayer3D in sound.players:
+			if not output.playing and not output.has_stream_playback():continue
+			var playback_seconds:=output.get_playback_position()
+			if output.playing and not output.stream_paused and output.has_stream_playback() and playback_seconds>0.0:native_voice_samples+=1
+			voices.append({"node":output.name,"playing":output.playing,"paused":output.stream_paused,"has_native_playback":output.has_stream_playback(),"playback_seconds":playback_seconds,"stream":output.stream.resource_path if output.stream!=null else "","bus":output.bus,"volume_db":output.volume_db,"position":output.global_position})
+		for event:Dictionary in sound.events:
+			var key:="%s|%s|%s|%s"%[event.id,event.kind,event.clock,event.sample]
+			if not seen_audio_events.has(key) and audio_event_history.size()<512:
+				seen_audio_events[key]=true
+				var item:=event.duplicate(true);item.capture_frame=frames_written;item.phase=phase;audio_event_history.append(item)
+	var buses:Dictionary={}
+	for name in ["Master","Nature","Effects"]:
+		var index:=AudioServer.get_bus_index(name)
+		if index>=0:buses[name]={"muted":AudioServer.is_bus_mute(index),"volume_db":AudioServer.get_bus_volume_db(index)}
+	latest_audio_frame={"fauna_enabled":sound!=null and bool(sound.enabled),"ambience_enabled":bool(game.soundscape.enabled),"voices":voices,"bus_controls":buses,"master_pcm_frames":available,"master_pcm_rms":sqrt(energy/maxi(available,1)),"master_pcm_peak":peak,"master_discarded_frames":native_mix.get_discarded_frames()}
+
+func remove_audio_probe()->void:
+	if native_mix==null:return
+	for i in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0,i)==native_mix:AudioServer.remove_bus_effect(0,i);break
+	native_mix=null
+
 func observation()->Dictionary:
 	var rows:Array[Dictionary]=[]
 	for row:Dictionary in fauna.records:
@@ -107,7 +200,7 @@ func observation()->Dictionary:
 			if body.has_method("foot_positions"):item.feet=body.foot_positions()
 		rows.append(item)
 	var sound:=audio_node()
-	return {"frame":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"physics_frame":Engine.get_physics_frames(),"encoded_seconds":float(frames_written)/FPS,"phase":phase,"clock":fauna.clock,"goats":rows,"physical":fauna.bodies.size(),"camera":lens.global_position,"camera_basis":[lens.global_basis.x,lens.global_basis.y,lens.global_basis.z],"conditions":fauna.conditions,"audio":sound.diagnostics() if sound!=null else {},"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)}
+	return {"frame":frames_written,"engine_render_frame":Engine.get_frames_drawn(),"physics_frame":Engine.get_physics_frames(),"encoded_seconds":float(frames_written)/FPS,"phase":phase,"clock":fauna.clock,"goats":rows,"physical":fauna.bodies.size(),"camera":lens.global_position,"camera_basis":[lens.global_basis.x,lens.global_basis.y,lens.global_basis.z],"conditions":fauna.conditions,"audio":sound.diagnostics() if sound!=null else {},"native_audio_sample":latest_audio_frame,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)}
 
 func update_camera()->void:
 	if not following_id.is_empty() and fauna.bodies.has(following_id):
@@ -122,6 +215,12 @@ func frames(count:int)->void:
 		await process_frame
 		await RenderingServer.frame_post_draw
 		frames_written+=1
+		process_deltas.append(root.get_process_delta_time())
+		if native_mix!=null:sample_audio()
+		if watch_reentry and is_instance_valid(fauna):
+			for row:Dictionary in fauna.records:
+				if fauna.bodies.has(row.id) and not first_reentry.has(row.id):
+					first_reentry[row.id]={"clock":fauna.clock,"position":fauna.bodies[row.id].global_position,"hunger":row.hunger,"thirst":row.thirst,"fatigue":row.fatigue}
 		if recording and is_instance_valid(fauna):samples.append(observation())
 
 func stage(name:String,note:String,fixture:Dictionary={})->void:
@@ -333,8 +432,20 @@ func streaming()->void:
 	for i in 4:max_travel=maxf(max_travel,before.goats[i].position.distance_to(far.goats[i].position))
 	check("logical travel remains bounded while identity and clock continue",far.clock>=before.clock and max_travel<=2.2*maxf(.1,float(far.clock)-float(before.clock))+.35,{"distance_m":max_travel,"clock_delta":float(far.clock)-float(before.clock),"frames":frames_written-departure_frame})
 	await picture("far-logical")
+	var return_checkpoint:Dictionary=fauna.capture_state()
+	first_reentry.clear();watch_reentry=true
 	stage("reenter","Баргаштан — ҳамон ҳолат ва ҳамон чор шахсият",{"human_observer_cut":Vector3(350,0,1375),"herd_override":false})
 	if not await place_observer(Vector3(350,0,1375)):return
+	watch_reentry=false
+	var continuous:bool=first_reentry.size()==4;var continuity:Array[Dictionary]=[]
+	for row:Dictionary in return_checkpoint.goats:
+		if not first_reentry.has(row.id):continuous=false;continue
+		var entry:Dictionary=first_reentry[row.id];var elapsed:float=float(entry.clock)-float(return_checkpoint.clock)
+		var displacement:float=row.position.distance_to(entry.position)
+		var needs_ok:bool=absf(float(row.hunger)-float(entry.hunger))<=.07*maxf(elapsed,0.0)+.01 and absf(float(row.thirst)-float(entry.thirst))<=.07*maxf(elapsed,0.0)+.01 and absf(float(row.fatigue)-float(entry.fatigue))<=.07*maxf(elapsed,0.0)+.01
+		continuous=continuous and elapsed>=0.0 and displacement<=2.2*elapsed+.35 and needs_ok
+		continuity.append({"id":row.id,"elapsed_seconds":elapsed,"displacement_m":displacement,"needs_continuous":needs_ok,"far_record":row,"first_body":entry})
+	check("first re-entered bodies preserve far identity, needs and bounded physical continuity",continuous,continuity)
 	await frames(7)
 	var stable:bool=fauna.bodies.size()==4 and get_nodes_in_group("orom_rural_goat").size()==4
 	var largest:=0.0
@@ -351,11 +462,6 @@ func _run()->void:
 		quit(2);return
 	started_usec=Time.get_ticks_usec()
 	if DisplayServer.get_name()=="headless":push_error("Fauna capture requires actual native rendering");quit(2);return
-	var arguments:=OS.get_cmdline_args();var requested_fps:=-1
-	for i in arguments.size():
-		if arguments[i]=="--fixed-fps" and i+1<arguments.size():requested_fps=int(arguments[i+1])
-		elif arguments[i].begins_with("--fixed-fps="):requested_fps=int(arguments[i].get_slice("=",1))
-	if requested_fps!=FPS:push_error("Use --fixed-fps 15 for the disclosed capture timeline; this is not an FPS profile");quit(2);return
 	before_mode=OS.get_cmdline_user_args().has("--fauna-quality-before")
 	label="before" if before_mode else "after"
 	for argument in OS.get_cmdline_user_args():
@@ -368,6 +474,10 @@ func _run()->void:
 	if FileAccess.file_exists(output_prefix+".json") or FileAccess.file_exists(output_prefix+"-progress.json"):
 		push_error("This Fauna run already has evidence; choose a new --fauna-quality-run tag");quit(2);return
 	DirAccess.make_dir_recursive_absolute("res://build")
+	if not check("strict launcher proves exact capture argv and unchanged sources",validate_launch()):
+		push_error("Use python3 tools/fauna_quality_render.py capture --run <new-tag>; consumed engine flags cannot be validated through OS.get_cmdline_args")
+		quit(2);return
+	if OS.get_cmdline_user_args().has("--fauna-quality-preflight"):await timing_preflight();return
 	source_before=hashes();engine_before=FileAccess.get_sha256(OS.get_executable_path())
 	first_engine_frame=Engine.get_frames_drawn();root.size=Vector2i(1280,720)
 	game=Scene.instantiate();game.inspection=true;root.add_child(game)
@@ -379,6 +489,10 @@ func _run()->void:
 	for vehicle in game.products.fleet:vehicle.audio_enabled=true
 	var sound:=audio_node()
 	if sound!=null:sound.enabled=true
+	check("inspection enables ordinary ambience and the existing fauna audio layer",bool(game.soundscape.enabled) and (before_mode or (sound!=null and bool(sound.enabled))),{"ambience":game.soundscape.enabled,"fauna_available":sound!=null,"fauna_enabled":sound!=null and bool(sound.enabled)})
+	# Observe the existing Master mix. This copies PCM; no cue, gain, bus
+	# routing, call deadline, radius or cooldown is changed for the capture.
+	native_mix=AudioEffectCapture.new();native_mix.buffer_length=.5;AudioServer.add_bus_effect(0,native_mix)
 	Engine.max_fps=FPS
 	lens=Camera3D.new();lens.name="FaunaQualityCamera";lens.near=.06;game.add_child(lens);game.camera=lens
 	view(Vector3(360,Layout.walk_height(360,1375)+3.2,1375),Vector3(367,Layout.walk_height(367,1382)+.7,1382),54)
@@ -404,23 +518,36 @@ func finish()->void:
 	var audio_summary:Dictionary=final_sound.diagnostics() if final_sound!=null else {}
 	var audio_events:Array=final_sound.events.duplicate(true) if final_sound!=null else []
 	if not before_mode:check("candidate exposes bounded in-engine fauna audio",final_sound!=null and int(audio_summary.get("peak_active",0))<=4,audio_summary)
+	var audio_audit:={"observed_native_playback_samples":native_voice_samples,"observed_events":audio_event_history.size(),"master_pcm_frames":mixed_pcm_frames,"master_pcm_peak":mixed_peak,"master_pcm_rms":sqrt(mixed_energy/maxi(mixed_pcm_frames,1)),"master_discarded_frames":native_mix.get_discarded_frames() if native_mix!=null else 0,"scope":"Native fauna player/playback state and natural emitted events beside copied Master PCM. Master includes ordinary ambience; this is not an isolated-fauna waveform or subjective listening verdict."}
+	if not before_mode and segment=="all":
+		check("full capture observes natural fauna events, native playback and nonzero existing mixer PCM",native_voice_samples>0 and not audio_event_history.is_empty() and mixed_pcm_frames>0 and mixed_peak>.0000001,audio_audit)
 	game.controls.reset_input()
 	for vehicle in game.products.fleet:vehicle.audio_enabled=false
+	# Let each owner retain and retire its actual playbacks before the final
+	# generic cleanup handles other main-scene players such as phone/music.
 	for node in game.find_children("*","",true,false):
 		if node.is_class("AudioStreamPlayer") or node.is_class("AudioStreamPlayer3D") or node.is_class("AudioStreamPlayer2D"):
 			if node.has_stream_playback():retiring.append(weakref(node.get_stream_playback()))
-			node.stream_paused=false;node.stop();node.stream=null
 	game.soundscape.shutdown()
-	if fauna.has_method("shutdown_audio"):fauna.shutdown_audio()
-	elif final_sound!=null:final_sound.shutdown()
+	var fauna_retiring:=0
+	if fauna.has_method("shutdown_audio"):fauna_retiring=fauna.shutdown_audio()
+	elif final_sound!=null:fauna_retiring=final_sound.shutdown()
+	for node in game.find_children("*","",true,false):
+		if node.is_class("AudioStreamPlayer") or node.is_class("AudioStreamPlayer3D") or node.is_class("AudioStreamPlayer2D"):
+			node.stream_paused=false;node.stop();node.stream=null
 	var retire_started:=Time.get_ticks_msec()
-	while Time.get_ticks_msec()-retire_started<1000 and (not retiring.all(func(value):return value.get_ref()==null) or not game.soundscape.playbacks_retired() or (final_sound!=null and not final_sound.playbacks_retired())):
+	while Time.get_ticks_msec()-retire_started<1000 and (not retiring.all(func(value):return value.get_ref()==null) or not game.soundscape.playbacks_retired() or not manager_audio_retired()):
 		await frames(1)
-	check("all actual audio playbacks retire before freeing main",retiring.all(func(value):return value.get_ref()==null) and game.soundscape.playbacks_retired() and (final_sound==null or final_sound.playbacks_retired()),{"observed_playbacks":retiring.size(),"wall_ms":Time.get_ticks_msec()-retire_started})
+	check("all actual audio playbacks retire before freeing main",retiring.all(func(value):return value.get_ref()==null) and game.soundscape.playbacks_retired() and manager_audio_retired(),{"observed_playbacks":retiring.size(),"fauna_owner_retiring":fauna_retiring,"manager_audio_retired":manager_audio_retired(),"wall_ms":Time.get_ticks_msec()-retire_started})
+	remove_audio_probe()
 	check("captured source and assets stayed unchanged",source_before==hashes())
 	check("official executable stayed unchanged",engine_before==FileAccess.get_sha256(OS.get_executable_path()))
+	check("actual process timing tracks 15 fps within one physics tick of cumulative drift",timing_ok(),{"samples":process_deltas.size(),"minimum":process_deltas.min() if not process_deltas.is_empty() else null,"maximum":process_deltas.max() if not process_deltas.is_empty() else null,"physics_tick_seconds":1.0/float(Engine.physics_ticks_per_second)})
+	check("strict launch manifest stayed unchanged",FileAccess.get_sha256(launch_path)==launch_sha)
 	var report:={"passed":checks.all(func(row):return row.passed),"label":label,"segment":segment,"source_commit_supplied_by_runner":OS.get_environment("OROM_FAUNA_SOURCE_COMMIT"),"engine":Engine.get_version_info(),"engine_sha256":engine_before,"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"adapter_api":RenderingServer.get_video_adapter_api_version(),"platform":OS.get_name(),"resolution":[1280,720],"render_scale":root.scaling_3d_scale,"encoded_fps":FPS,"movie_path":Engine.get_write_movie_path(),"frames":frames_written,"first_engine_frame":first_engine_frame,"last_observed_engine_frame":Engine.get_frames_drawn(),"content_start_frame":content_start_frame,"encoded_seconds":float(frames_written)/FPS,"frame_accounting":"Observed draws while this script ran. Startup and final engine teardown can add movie frames; verify container frame count externally.","source_hashes":source_before,"checks":checks,"stages":stages,"samples":samples,"pictures":pictures,"audio_summary":audio_summary,"recent_audio_events":audio_events,"scope":"Actual main, original four IDs, real streamed collision and controller. Labelled state/observer/camera and climate fixtures. Inspection disables autosave; ambient, vehicle and fauna audio enabled. Weather wall clock held for MovieMaker; animal physics runs normally. Original engine mix only. No physical-device or subjective audio acceptance.","subjective_listening":"pending","physical_A35":false}
 	report.run=run_tag;report.complete=true;report.wall_seconds=float(Time.get_ticks_usec()-started_usec)/1000000.0;report.waits=waits
+	report.launch=launch_proof;report.launch_sha256=launch_sha;report.actual_process_deltas_seconds=process_deltas
+	report.audio_audit=audio_audit;report.observed_audio_events=audio_event_history
 	report.segment_contract={"anatomy":"12 rest views plus native graze","flat":"one actual level route","slope":"one actual sloped route","drink":"four actual bank approaches and contacts","refuge":"storm approach then night rest","streaming":"near fixture then far and re-entry with no further herd writes","all":"the six preceding segments in that order; each begins from its own disclosed fixture"}
 	report.retry_scope="A segment is diagnostic evidence for its named scope only, never a substitute for a successful all run or the unchanged product capture. Fixed simulation fixtures are repeated; readiness latency, physics, AI, gaze, audio and render work remain measured differences."
 	var output:=FileAccess.open(output_prefix+".json",FileAccess.WRITE)

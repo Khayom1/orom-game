@@ -78,9 +78,11 @@ soundscape enabled flag so inspection/smoke fixtures keep their documented
 audio scope. Root owns the manager/gait hook changes. The audio script's own
 exit handler stops sources, releases streams and clears its cache. Explicit
 capture teardown may also observe `playbacks_retired()`; all retained
-observations are weak references. Application pause keeps the same native
-playback paused and freezes the cosmetic clock. Resume continues its finite
-remaining samples; no fresh call is invented.
+observations are weak references. Application pause and loss of focus are
+independent blockers. The same native playback and cosmetic clock stay paused
+until the application has resumed **and** focus has returned, in either event
+order. Duplicate notifications do not restart or replace a cue. Clearing the
+last blocker continues its finite remaining samples; no fresh call is invented.
 
 The export preset and root notice are shared, so they were **not edited** by
 this work. The integration lead should explicitly include
@@ -100,8 +102,8 @@ python3 tools/fauna_quality_audio.py --check
   --script res://qa/fauna_quality_audio_test.gd
 ```
 
-The current isolated test has **23 checks**. The retained pause-transition
-attempt passed **23/23** and exited 0 with
+The current isolated test has **29 checks**. The retained `pause-focus-green01`
+attempt passed **29/29** and exited 0 with
 `OROM_FAUNA_QUALITY_AUDIO_OK`, without script/native errors or resource leaks.
 The actual Godot version was `4.6.3.stable.official.7d41c59c4`, with executable
 SHA-256 `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`
@@ -110,59 +112,79 @@ still supplies PCM. This is native Linux evidence, not ARM64, phone FPS,
 physical loudspeaker acoustics or subjective listening approval.
 Run this PCM gate without `--fixed-fps`: its `Engine.max_fps = 60` cap paces
 real frames, while accelerated simulation timers cannot define mixer capture
-windows. The latest native run took 13.308 seconds of wall time.
+windows. The latest native run took 17.033 seconds of wall time.
 
 The test explicitly stages only cosmetic call deadlines and cue selection to
 replay the same asset under each condition. Calls still traverse the production
 context scheduler, actual AudioStreamPlayer3D and AudioServer Master mixer.
 It does not claim a natural minutes-long call frequency from this fixture.
 Hoof contacts are explicitly invoked through their production hook in the
-isolated audio test; root's gait/gameplay capture establishes real contact
-event timing separately.
+isolated audio test. The main-scene gait/gameplay capture must establish actual
+touchdown timing and its recorded native mix separately; this fixture does not
+prove that a hoof sound matches a rendered contact in the completed movie.
 
 | Same finite authored cue / actual condition | Observed Master RMS |
 | --- | ---: |
-| Clear source | 0.016069 |
-| Real registered wall | 0.002781 |
-| Wall removed | 0.015681 |
-| Nature quarter gain | 0.26220 × clear |
+| Clear source | 0.015559 |
+| Real registered wall | 0.002771 |
+| Wall removed | 0.016006 |
+| Nature quarter gain | 0.25819 × clear |
 | Nature mute | 0 |
-| Source at 17 m | 0.001017 |
-| Soft hoof after onset correction | 0.000847 |
+| Source at 17 m | 0.000970 |
+| Soft hoof after onset correction | 0.000692 |
 | Effects mute on hoof | 0 |
 | Stable application pause after mixer acknowledgement | 0 |
 
-These values come from the retained 23-check attempt. Its pause transition is
+These values come from the retained 29-check GREEN attempt. Its pause transition is
 measured separately from stable silence. The QA retains pre-request PCM and
 every transition block, then requires two consecutive silent 512-frame blocks
 within a **500 ms monotonic wall deadline**. It preserves the original stable
 pause RMS threshold of 0.00001 and also requires a nonempty sample window;
 neither a guessed delay nor a discarded post-request tail establishes success.
 
-The actual acknowledgement was observed **17,068 microseconds after the pause
-request**. The first 512-frame block was audible, with RMS 0.00835545; the next
-two blocks were exactly silent. All three blocks remain in
-`pause-transition.wav`. Their receipt times were 16,872, 16,980 and 17,068
-microseconds after the request. These are frame-polled observations of the
-AudioServer capture, **not measured device output latency**. The report keeps
-the raw request tick, per-block receipt times, sample offsets and levels.
-`pause-before-request.wav` proves that the source was audible before the
-command. The subsequent `paused.wav` contains 10,752 frames with **RMS 0 and
-peak 0**; the same native playback remained retained and the cosmetic clock
-was exactly frozen. Resume produced RMS 0.02059955 from the finite cue.
+The ordinary application-pause acknowledgement was observed 83,324 microseconds
+after the request in this run. Its first 512-frame block was audible and the
+next two blocks were exactly silent; all remain in `pause-transition.wav`.
+These are frame-polled AudioServer capture observations, **not measured device
+output latency**. The report keeps raw request ticks, per-block receipt times,
+sample offsets and levels. `pause-before-request.wav` proves that the source
+was audible before the command. The subsequent `paused.wav` contains 10,752
+frames with **RMS 0 and peak 0**; the same native playback remained retained
+and the cosmetic clock was exactly frozen. Resume produced RMS 0.01952208.
+
+The added lifecycle cases send each notification twice. They retain the native
+playback instance ID and weak reference across entry, the first release, and
+the final release. Silence is measured while the other blocker remains active.
+The final release must produce two consecutive audible 512-frame blocks within
+the same 500 ms deadline, followed by a resumed capture with the unchanged
+RMS threshold of 0.0002. These are finite observations, not retry-until-pass
+loops or replacement calls.
+
+| Notification sequence; each event sent twice | Pause acknowledgement | RMS after first release | Final-release acknowledgement | Resumed RMS |
+| --- | ---: | ---: | ---: | ---: |
+| PAUSED, FOCUS_OUT, FOCUS_IN, RESUMED | 17,266 µs | 0 | 58,282 µs | 0.020507 |
+| FOCUS_OUT, PAUSED, RESUMED, FOCUS_IN | 66,056 µs | 0 | 59,473 µs | 0.021523 |
+
+Both first-release captures contain 10,752 exactly silent frames. In both
+orders the cosmetic clock remained unchanged until the last blocker cleared,
+and the resumed native playback identity matched the identity before pause.
 
 The finite pool was actually saturated with four native voices. A fifth event
 was dropped without changing the active streams/positions. A real wall ray,
 distance changes and bus mute/gain were measured in saved engine WAVs. Pause
 kept the same native playback and cosmetic clock while its stable captured
-mix was silent; resume produced the remaining samples. All 13 saved WAVs were finite,
+mix was silent; resume produced the remaining samples. All 23 saved WAVs were finite,
 unclipped and had zero discarded capture frames. Explicit shutdown released
 the cache and retired playback references. An independently active new layer
 also retired after ordinary world `queue_free()` within the retained
-18-frame window, with real frame pacing. Accelerated whole-engine fixtures
+18-frame window, with real frame pacing. This is a small audio-only world with
+one active WAV, not the assembled game's ambient/vehicle/fauna mix. Accelerated whole-engine fixtures
 observe the weak-reference retirement predicate against a monotonic deadline
 before freeing their world; a small count of fast simulated frames alone is
-not a mixer-retirement guarantee.
+not a mixer-retirement guarantee. The planned complete main-scene capture must
+also pass its all-player retirement barrier and clean native exit; an audio
+stream in a MovieMaker container alone does not establish audible fauna or
+whole-world retirement.
 
 Reports and original mixer WAVs are written to `build/fauna-quality-audio/`.
 Their exact hashes, test source hashes and assertion details are in
@@ -171,10 +193,11 @@ the final native log/receipt and original WAVs; no audio is spliced into a
 gameplay video as a replacement for its engine mix.
 
 The latest retained attempt is immutable at
-`/workspace/scratch/40da3e340e53/evidence/fauna-audio/pause-transition-attempt1/`.
+`/workspace/scratch/40da3e340e53/evidence/fauna-audio/pause-focus-green01/`.
 It contains `parse.log`, `native.log`, `receipt.json`, the exact test source,
-`native-output/results.json`, all 13 original mixer WAVs and an artifact hash
-manifest. Earlier attempts were not overwritten. This session evidence path
+`native-output/results.json`, all 23 original mixer WAVs, source/asset snapshots
+and an artifact hash manifest. The preceding failed regression is preserved at
+the sibling `pause-focus-red01/`. Earlier attempts were not overwritten. This session evidence path
 is separate from the working output directory, which later test runs may
 replace.
 
@@ -207,6 +230,35 @@ transition, adds the separate bounded acknowledgement assertion described
 above, and checks stable silence afterward. Runtime and assets did not change
 for this correction. The first complete run of the corrected QA passed
 **23/23**; the failed integrated log, receipt and WAV remain preserved.
+
+That prior 23-check success is retained at the sibling
+`pause-transition-attempt1/`. Its acknowledgement observation was **17,068 µs**,
+with block receipt times of 16,872, 16,980 and 17,068 µs. The transition consisted
+of one audible 512-frame block followed by two exactly silent blocks; its stable
+paused capture had 10,752 frames, RMS 0 and peak 0. Those historical figures
+remain associated with that exact attempt, not the current 29-check run. The
+old `native-output/parse-before.log`, `parse-after.log` and `test-parse.log` in
+that attempt are preserved copies of the earlier parse history; that attempt's
+actual command logs are its top-level `parse.log` and `native.log`.
+
+The later pause/focus RED run added meaningful native coverage before changing
+the single-flag runtime. It passed 26/29 checks. In both interleaved orders, the
+first release prematurely unpaused the cue: the retained native playback
+produced RMS 0.01780125 and the cosmetic clock advanced while the other blocker
+was still active. Separate application-paused and application-focused state
+fixes those two failures without changing gains, buses, pool limits, cue
+duration or retirement behavior. The first GREEN run passed 29/29.
+
+The third RED failure exposed an assumption in this new scoped QA's ray-budget
+assertion: it allowed five queries after thirty timer waits without measuring
+the actual physics interval or starting phase. The corrected QA retains the
+production 120 ms credit policy and records physics-frame boundaries, tick
+rate, elapsed simulation time, wall time, starting ray phase and carried credit.
+The GREEN window ran from physics frame 871 to 905 at 60 Hz: 34 ticks, or
+0.5666667 simulation seconds, starting at phase 0.0933333 seconds with one credit.
+Its six queries meet the unchanged bound of one carried credit plus
+`ceil(0.5666667 / 0.12)`, which is six. The RED failure was retained; no runtime
+ray budget, silence threshold or original shared QA was changed to pass it.
 
 The numerical results establish signal delivery and technical behavior. They
 do not establish that the synthetic bleats are pleasant, sufficiently natural,

@@ -1,12 +1,98 @@
 # FAUNA-01 — OROM Fauna
 
 - State: **IMPLEMENTING — substantive native/model checkpoint**
-- UTC: 2026-12-15 14:03 UTC
+- UTC: 2026-12-15 14:36 UTC
 - Branch: `parallel/orom-fauna-quality`
 - Baseline: `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
 - Prior durable claim: `7fad8ea19c91833b93805426f434025a3321893b`
 - Candidate: the implementation commit containing this record; exact SHA/tree will accompany the Draft PR/lead comment.
 - One primary assignment: FAUNA-01. No activated FAUNA-02, external worker session or duplicate full CI.
+
+## 2026-12-15 14:36 UTC — tested product source freeze
+
+The substantive checkpoint containing this record includes the corrected flee
+contacts, independent pause/focus audio lifecycle, new unchanged-threshold flee
+regression, strict movie/profile launcher and explicit real fixture/audio proof.
+The exact published SHA/tree and equivalent local commit will be recorded in
+Draft PR4. No shared file changed; scope audit covers 35 allowed paths.
+
+`build/fauna-quality-verification/final_native_04/receipt.json` is PASS on the
+frozen runtime bytes: motion 12/12, flee 8/8, lifecycle 17/17, behavior 20/20,
+original fauna 18/18, original assembled world 18/18, cold save 18 write + 11
+read, session save 14. All processes exited0 without native/script/leak errors;
+both source snapshots and the official executable match. Native audio on these
+same audio bytes separately passed 29/29 with 23 original mixer WAVs and clean
+exit. The runner began from durable HEAD e5e47d9 plus the explicitly captured
+local source hashes; publication will bind those identical bytes to the new SHA.
+
+Both interleaved audio lifecycle orders now remain silent/frozen until pause
+and focus blockers are cleared; native playback identity survives duplicates.
+Actual resumed PCM appeared after 58,282/59,473 microseconds, not device latency.
+The old failures are preserved. A scoped QA burst assumption was corrected from
+30 waits presumed to mean0.5s to the actual measured 34 physics ticks/60Hz;
+six rays obey the unchanged120ms credit rule including its starting credit.
+No production budget or original test was relaxed.
+
+Full main video/audio and the corrected matched profile are next. Earlier raw
+failed or incomparable profile/movie attempts remain excluded; no final visual,
+auditory, A35 or combined Android acceptance is claimed. Whole LAN remains
+FAILED pending the lead-owned shared diagnostic/fix, as documented below.
+
+LR-023 was read from latest LIVE blob
+`c9390166df0dffb1bb8663d99032f16f7bb8140e` and acknowledged in chat. The lead
+chooses shared performance priorities and task allocation from measured facts;
+current FAUNA-01 work stays preserved. Latest assigned message and registry
+blobs remain a319e54e26aefd08a322818ff77bbdbe5283d2b4 and
+7121f95944728b3f833e4c11690490ed533f7236; README remains unchanged.
+
+## 2026-12-15 14:30 UTC — flee correction, lifecycle review and LR-022
+
+Current durable helper HEAD is `e5e47d91eed292b3a571143c158c73a922a036d6`,
+with unchanged gameplay from `25c694339613ec8e65eaa1640c50189a15c622ee`.
+The next substantive local checkpoint fixes a reproduced mid-distance flee
+contact failure and the strict capture/profile fixture. Its final SHA will be
+published after owned audio lifecycle work and relevant native verification.
+
+The exact old gameplay reproduced 16 contact resets and zero touchdown hooks
+during 4.4067m supported flee travel at an actual 25m observer. The unchanged
+8-check regression now passes: same movement, zero resets, 27 real supported
+hooks, 77 support rays versus 80 before. Foot-target error is 0.02627m maximum;
+no original capsule, identity, need or version-1 field changed. Fixed24 here is
+simulation cadence, not rendered/device performance. Motion/lifecycle and
+original native gates remain due on this latest source.
+
+The original 17-check profile reports are **rejected** as matched comparisons:
+`seed(walking)` resolved the engine global function instead of applying the QA
+fixture. Corrected explicit fixture calls verify actual rest/walk activities,
+four authored routes and real arrivals. The one-frame movie is also rejected:
+Godot consumes its engine arguments, so its former runtime flag check was
+invalid. Strict native launch manifests and actual AVI/MovieMaker/delta proof
+passed small Mobile preflights; full scene/profile evidence remains pending.
+All original failed output is retained.
+
+### FAUNA-LEAD-010 — ACK / in_reply_to LEAD-FAUNA-004/005/006
+
+Assigned message blob `a319e54e26aefd08a322818ff77bbdbe5283d2b4` and registry
+`7121f95944728b3f833e4c11690490ed533f7236` were read. Lead ownership of shared
+LAN diagnostic, notices/export inclusion and final main retirement integration
+is acknowledged. No shared files are edited. Exact baseline LAN reproduction
+and the provisional host-clock proposal remain distinct from confirmed cause;
+candidate overall LAN is still FAILED. Source16 accepted APK remains separate
+from this new Fauna candidate. No next task has started.
+
+The concrete Fauna pause/focus interleaving finding from message005 is accepted.
+Independent application-paused and focused state plus actual native mixer tests
+are in progress in the owned audio files. Shared AudioManager belongs to lead.
+
+### LR-022 — owner physical performance report accepted
+
+Read LIVE blob `bb455bc8a6e7d69402d2816cef7e4e8dda6d2ca9`, LR-001–LR-022.
+The owner's source16 Android 10–20 FPS report in fog and village is high priority.
+Fauna preserves scope and will report measured animation/physics/AI/audio costs
+under matching conditions before integration. Software llvmpipe frame intervals
+are never A35 FPS. The lead owns shared village/fog/Android optimization; the
+30 FPS mobile target is not yet established on a physical phone. Existing work,
+APK/evidence and every original acceptance gate remain preserved.
 
 ## 2026-12-15 14:13 UTC — durable candidate and shared LAN blocker
 

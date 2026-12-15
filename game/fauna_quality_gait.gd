@@ -82,7 +82,12 @@ func pose(delta:float,speed:float,distance:float,observer_distance:float) -> voi
 	pose_calls+=1
 	var started:=Time.get_ticks_usec()
 	var unobserved_distance:=distance-_last_distance
-	if unobserved_distance>.25:invalidate_contacts()
+	# Mid-distance poses are deliberately less frequent. Ordinary flee travel
+	# at2.2m/s can exceed .25m between them; distinguish that elapsed travel
+	# from a large discontinuity. Hidden/support transitions also invalidate
+	# explicitly, and the capped allowance never carries a stale long stride.
+	var continuous_travel:=maxf(.25,minf(STRIDE*.75,2.2*delta*1.4+.05))
+	if unobserved_distance>continuous_travel:invalidate_contacts()
 	# Hidden travel is already applied to the real capsule. Do not consume it
 	# in a newly acquired visible swing or synthesize a one-frame touchdown.
 	var advance:=0.0 if not _ready_contact else maxf(unobserved_distance,0.0)
@@ -144,6 +149,7 @@ func pose(delta:float,speed:float,distance:float,observer_distance:float) -> voi
 		else:
 			var behind:float=(_nominal(foot)-Vector3(foot.anchor)).dot(forward)
 			var requested:bool=local_phase>=DUTY and (float(foot.last_phase)<DUTY or not _was_moving)
+			var started_swing:=false
 			# A short first step or a sharp turn can exhaust reach before the
 			# regular gait phase. Lift and replant that foot; never drag its lock.
 			if not foot.swing and (requested or behind>STRIDE*DUTY*.47):
@@ -154,8 +160,12 @@ func pose(delta:float,speed:float,distance:float,observer_distance:float) -> voi
 				if not landing.is_empty():
 					foot.swing=true;foot.swing_t=0.0
 					foot.start=foot.anchor;foot.end=landing.position
+					started_swing=true
 			if foot.swing:
-				foot.swing_t=minf(1.0,float(foot.swing_t)+advance/(STRIDE*(1.0-DUTY)))
+				# This landing was planned from the current capsule. Travel that
+				# happened before lift-off belongs to stance, not the new swing.
+				var swing_advance:=0.0 if started_swing else advance
+				foot.swing_t=minf(1.0,float(foot.swing_t)+swing_advance/(STRIDE*(1.0-DUTY)))
 				var t:float=foot.swing_t;var eased:float=t*t*(3.0-2.0*t)
 				foot.target=foot.start.lerp(foot.end,eased)+Vector3.UP*sin(PI*t)*(.075 if speed<1.3 else .12)
 				stance=false
