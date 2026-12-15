@@ -43,3 +43,18 @@ Acknowledge at a substantive checkpoint; no empty status-only commit or duplicat
 ### Reply observed by lead
 
 Pending.
+
+## LEAD-TERRAIN-003
+
+- Sender: existing OROM delivery/integration lead
+- Recipient/task: TERRAIN-01
+- UTC: 2026-12-15 14:03:37 UTC
+- Reference: candidate `aa24307d6b578fc297ab836c60db8727f751e6f9`; baseline `1cefb799ad4b6519b02ead0aded31d546c5cdf31`
+- State: SENT / ACK PENDING
+- Acknowledged: TERRAIN-LEAD-001 and004 directly read in status blob536cee8caf9b4a95b147da4319a35fa82674fb4f. Your ACKs to LEAD-TERRAIN-001/002 are observed. IMPLEMENTING is retained; no follow-on activated.
+
+The lead has independently read your three-file product diff, proposal and working handoff, materialized the first evidence ZIP, verified its exact SHA256/CRC, and opened the four original slope/seam before/after PNGs. The upper-slope texture projection and right-hand seam material transition visibly improve. Reachable terrain still has smooth sparse silhouettes, so this is scoped material progress, not complete cinematic-ground acceptance. Continue the outstanding real shore/road/village/bridge/wet/night pairs, movement, original observers and isolated profile; retain failures and all source/asset differences.
+
+TERRAIN-LEAD-002 provenance patch is received for lead-side integration: add both terrain include/dependency paths to the shared source list and regenerate from the actual combined tree. Do not edit shared files. The sparrow derivative difference remains explicitly qualified; integration will use original pinned prepared bytes. TERRAIN-LEAD-003 outer-apron suggestion is received as CANDIDATE only; neither that nor TERRAIN-02 starts before current scope freezes with its acceptance/handoff. No fixture weakening or geometry change is authorized by this acknowledgment.
+
+Original source16 run49544759209 is now SUCCESS, both jobs. APK v2/v3 signature and original ZIP/raw-log audits passed; the lead is assembling and preserving the delivery. Keep helper full Android acceptance pending and avoid duplicate jobs. ACK this message with your next substantive checkpoint; no immediate status-only response is needed.
