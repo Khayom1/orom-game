@@ -104,6 +104,28 @@ def validate_system_snapshots(report):
             "Original native retirement assertion is missing or mismatched")
 
 
+def validate_pipeline_observations(report):
+    rows = report.get("pipeline_compilation_observations", [])
+    require(isinstance(rows, list), "Invalid native compilation observation list")
+    previous_time = 0
+    previous_counts = {name: 0 for name in ("canvas", "mesh", "surface", "draw", "specialization")}
+    for row in rows:
+        require(isinstance(row, dict), "Invalid native compilation row")
+        started = finite(row.get("at_usec"), "Compilation observation start", True)
+        ended = finite(row.get("finished_usec"), "Compilation observation end", True)
+        cost = finite(row.get("query_cost_us"), "Compilation getter overhead")
+        frame = finite(row.get("frame"), "Compilation observed frame")
+        require(previous_time <= started <= ended and ended - started == cost and frame == int(frame),
+                "Compilation observation timestamp/cost mismatch")
+        require(ended <= report["system_snapshots"]["before_sample"]["at_usec"],
+                "Preparation-only compilation counters entered measured samples")
+        for name, prior in previous_counts.items():
+            value = finite(row.get(name), "Native compilation count " + name)
+            require(value == int(value) and value >= prior, "Native compilation counter decreased or is fractional")
+            previous_counts[name] = value
+        previous_time = ended
+
+
 def validate_report(report, expected_case, expected_frames, resolution):
     require(report.get("schema") == "orom-mobile-quality-profile-v2", "Unexpected report schema")
     require(report.get("complete") is True and report.get("passed") is True, "Incomplete or failed actual observation")
@@ -114,9 +136,12 @@ def validate_report(report, expected_case, expected_frames, resolution):
     require(report.get("engine", {}).get("hash") == "7d41c59c4f2762e707da2cbd0c386c186294d15f1" or
             str(report.get("engine", {}).get("hash", "")).startswith("7d41c59c4"), "Unexpected engine build")
     validate_system_snapshots(report)
+    validate_pipeline_observations(report)
     require(report.get("time_scale") == 1 and report.get("physics_ticks_per_second") == 60, "Simulation time changed")
     preparation = report.get("preparation", {})
     stream = preparation.get("stream", {})
+    require(finite(preparation.get("wall_ms"), "Readiness wall time", True) < 90000,
+            "Actual readiness exceeded the original90s wall-time limit")
     require(preparation.get("render_loop_disabled") is True and preparation.get("stable_turns", 0) >= 6, "Undisclosed or incomplete static preconditioning")
     require(stream.get("backdrop_ready") is True and stream.get("queued_cells") == 0 and stream.get("worker_active") is False and stream.get("finalizing") is False, "Steady-state sample includes unfinished terrain")
     require(preparation.get("world", {}).get("decor_pending") is False and preparation.get("world", {}).get("sites_building") == [], "Steady-state sample includes unfinished scene content")

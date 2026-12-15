@@ -14,7 +14,7 @@ def fixture():
               "resolution": [1280, 720], "window_size": [1280, 720], "engine": {"hash": "7d41c59c4"},
               "inspection": False, "world_save_enabled": True, "soundscape_enabled": False,
               "time_scale": 1, "physics_ticks_per_second": 60, "settings": {"quality": 1, "adaptive": False},
-              "preparation": {"render_loop_disabled": True, "stable_turns": 6, "stream": {"backdrop_ready": True, "queued_cells": 0, "worker_active": False, "finalizing": False}, "world": {"decor_pending": False, "sites_building": []}},
+              "preparation": {"wall_ms": 1234.5, "render_loop_disabled": True, "stable_turns": 6, "stream": {"backdrop_ready": True, "queued_cells": 0, "worker_active": False, "finalizing": False}, "world": {"decor_pending": False, "sites_building": []}},
               "max_fps": 30, "case": {"mode": "static", "place": "village"}, "blocks": []}
     for n, enabled in enumerate((False, True, True, False)):
         rows = []
@@ -55,6 +55,11 @@ class MobileQualityProfileTest(unittest.TestCase):
         out = self.validate(fixture())
         self.assertEqual(out[0]["wall_frame_ms"]["p99"], 40)
         self.assertEqual(out[0]["observed_fps"], 25)
+
+    def test_native_observation_cannot_extend_readiness_deadline(self):
+        report = fixture()
+        report["preparation"]["wall_ms"] = 90000.001
+        with self.assertRaises(PROFILE.Refusal): self.validate(report)
 
     def test_tail_spike_is_retained(self):
         values = [16] * 99 + [250]
@@ -197,6 +202,31 @@ class MobileQualityProfileTest(unittest.TestCase):
     def test_nonfinite_lifecycle_timestamp_refused(self):
         r = fixture(); r["system_snapshots"]["before_sample"]["at_usec"] = float("nan")
         with self.assertRaises(PROFILE.Refusal): self.validate(r)
+
+    def test_native_compilation_counts_remain_counts_not_durations(self):
+        r = fixture();r["pipeline_compilation_observations"] = [
+            {"at_usec":400_000,"finished_usec":400_020,"query_cost_us":20,"frame":2,
+             "canvas":2,"mesh":120,"surface":80,"draw":6,"specialization":10}]
+        self.assertEqual(len(self.validate(r)),4)
+        self.assertEqual(r["pipeline_compilation_observations"][0]["mesh"],120)
+
+    def test_compilation_getter_overhead_must_be_honest(self):
+        r = fixture();r["pipeline_compilation_observations"] = [
+            {"at_usec":400_000,"finished_usec":400_020,"query_cost_us":0,"frame":2,
+             "canvas":2,"mesh":120,"surface":80,"draw":6,"specialization":10}]
+        with self.assertRaises(PROFILE.Refusal):self.validate(r)
+
+    def test_compilation_counts_cannot_be_forged_durations(self):
+        r = fixture();r["pipeline_compilation_observations"] = [
+            {"at_usec":400_000,"finished_usec":400_020,"query_cost_us":20,"frame":2,
+             "canvas":2,"mesh":120.5,"surface":80,"draw":6,"specialization":10}]
+        with self.assertRaises(PROFILE.Refusal):self.validate(r)
+
+    def test_compilation_queries_are_outside_measured_blocks(self):
+        r = fixture();r["pipeline_compilation_observations"] = [
+            {"at_usec":1_000_000,"finished_usec":1_000_020,"query_cost_us":20,"frame":2,
+             "canvas":2,"mesh":120,"surface":80,"draw":6,"specialization":10}]
+        with self.assertRaises(PROFILE.Refusal):self.validate(r)
 
 
 if __name__ == "__main__": unittest.main()

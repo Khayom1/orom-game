@@ -194,10 +194,36 @@ renderer тақрибан167.7–225.7мс mean буд; viewport CPU-query1.1–
   `false` ва retirement-ро `true` талаб мекунад. Timeline бояд sample-ҳоро
   иҳота кунад. Missing/live-disabled/forged-retirement metadata рад мешавад.
 
-34 санҷиши Python воқеан PASS; observer-и нав ҳанӯз дар муҳаррик иҷро нашудааст.
+Revision-и schema-v2 бо34 санҷиши Python воқеан PASS буд; observer-и нав ҳанӯз
+дар муҳаррик иҷро нашудааст.
 90с readiness,120с sample,24warm draw,60frame,20wall-second motion, actual
 input/physics/geometry ва тамоми шартҳои пешина тағйир наёфтанд. Schema-v1
 ва proof-и ноком ҳифз мешаванд; report-и v2 танҳо аз иҷрои нави воқеӣ меояд.
-Натиҷаҳои нави local ҳоло дар `/tmp/orom-lr022-pair01` ва
-`/tmp/orom-lr022-candidate01` мебошанд; receipt-и durable-и ин ду run баъд аз
-нигоҳдории воқеӣ илова мешавад. Онҳо ба архиви native-и боло дохил нестанд.
+Нусхаи durable-и ду run,40member,3,915,046bytes, бо SHA
+`67b8ff32f7850ab5df381cc5dd39598c5dd35bd4b71b8ca7fba950540087fe2e`
+воқеан нигоҳ дошта шуд. Receipt-и пурра дар
+[PERFORMANCE_LR022_MOBILE_EVIDENCE.md](PERFORMANCE_LR022_MOBILE_EVIDENCE.md)
+аст. Онҳо ба архиви native-и боло дохил нестанд.
+
+## Мушоҳидаи маҳдуди compilation дар омодагӣ
+
+Revision-и нав панҷ counter-и аслии Godot4.6.3
+`Performance.PIPELINE_COMPILATIONS_*`-ро танҳо дар milestone-ҳои мавҷудаи
+preparation, камаш ҳар2с, сабт мекунад: canvas,mesh,surface,draw,specialization.
+Инҳо **шумораанд, на вақти compilation**. Getter-ҳои Mobile дар source-и
+расмӣ mutex мегиранд; бинобар ин start/end/query_cost_us низ сабт шуда,
+тамоми overhead дар дохили ҳамон readiness clock мемонад. Пеш аз бозгашти
+success баъди query deadline-и аслии90с аз нав санҷида мешавад; validator
+`preparation.wall_ms < 90000` талаб мекунад. Ҳеҷ query-и нав дар measured
+frame-ҳо нест. Баъзе Performance monitor-ҳо метавонанд то1с дер шаванд.
+Cache write ё counter ба танҳоӣ сабаби stall-ро муайян намекунад.
+
+Манбаъҳои version-pinned:
+
+- [Performance enums ва маъно](https://github.com/godotengine/godot/blob/4.6.3-stable/doc/classes/Performance.xml).
+- [Monitor forwarding](https://github.com/godotengine/godot/blob/4.6.3-stable/main/performance.cpp).
+- [Mobile getter ва mutex](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/renderer_rd/forward_mobile/scene_shader_forward_mobile.cpp).
+
+39 санҷиши observer-и Python воқеан PASS, аз ҷумла timeline-и live/shutdown,
+counter-и integral, query cost-и воқеӣ ва манъи гузаштани deadline. Ин
+revision ҳанӯз native parse/render нашудааст. Runtime-и бозӣ тағйир наёфт.

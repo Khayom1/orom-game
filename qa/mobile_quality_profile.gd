@@ -33,6 +33,7 @@ var ordinary_before_sample: Dictionary = {}
 var ordinary_before_teardown: Dictionary = {}
 var ordinary_after_teardown: Dictionary = {}
 var audio_retirement: Dictionary = {}
+var pipeline_observations: Array[Dictionary] = []
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -142,13 +143,27 @@ func counters() -> Dictionary:
 	values.sampling_cost_us=Time.get_ticks_usec()-begin
 	return values
 
+func pipeline_observation() -> Dictionary:
+	# Actual native counts only, inside the already-timed preparation loop.
+	# These getters may wait for a renderer mutex; retain their full query cost.
+	var started:int=Time.get_ticks_usec()
+	var row:Dictionary={"at_usec":started,"frame":Engine.get_frames_drawn(),
+		"canvas":Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS),
+		"mesh":Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH),
+		"surface":Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE),
+		"draw":Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW),
+		"specialization":Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION)}
+	row.finished_usec=Time.get_ticks_usec();row.query_cost_us=row.finished_usec-started
+	pipeline_observations.append(row)
+	return row
+
 func system_snapshot() -> Dictionary:
 	return {"at_usec":Time.get_ticks_usec(),"inspection":game.inspection,"world_save_enabled":game.world_save.enabled,"soundscape_enabled":game.soundscape.enabled,"time_scale":Engine.time_scale,"physics_ticks_per_second":Engine.physics_ticks_per_second}
 
 func report() -> Dictionary:
-	return {"schema":"orom-mobile-quality-profile-v2","passed":checks.all(func(c):return c.passed),"complete":phase=="done","case":args,"checks":checks,"blocks":blocks,"stream_observations":stream_rows,"preparation":preparation,"system_snapshots":{"before_sample":ordinary_before_sample,"before_teardown":ordinary_before_teardown,"after_teardown":ordinary_after_teardown},"audio_retirement":audio_retirement,
+	return {"schema":"orom-mobile-quality-profile-v2","passed":checks.all(func(c):return c.passed),"complete":phase=="done","case":args,"checks":checks,"blocks":blocks,"stream_observations":stream_rows,"preparation":preparation,"system_snapshots":{"before_sample":ordinary_before_sample,"before_teardown":ordinary_before_teardown,"after_teardown":ordinary_after_teardown},"audio_retirement":audio_retirement,"pipeline_compilation_observations":pipeline_observations,
 		"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"display":DisplayServer.get_name(),"debug_build":OS.is_debug_build(),"resolution":[root.size.x,root.size.y],"window_size":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y],"visible_rect":[root.get_visible_rect().size.x,root.get_visible_rect().size.y],"scaled_3d_size_estimate":[floori(root.size.x*root.scaling_3d_scale),floori(root.size.y*root.scaling_3d_scale)],"scaled_3d_size_note":"floor(window dimension × viewport scale); allocation alignment may differ; source viewport values are preserved","settings":game.settings.duplicate(),"max_fps":Engine.max_fps,"physics_ticks_per_second":Engine.physics_ticks_per_second,"time_scale":Engine.time_scale,"vsync_mode":DisplayServer.window_get_vsync_mode(),"audio_driver":AudioServer.get_driver_name(),"inspection":game.inspection,"world_save_enabled":game.world_save.enabled,"soundscape_enabled":game.soundscape.enabled,"user_data_dir":OS.get_user_data_dir(),"initial_weather":initial_weather,
-		"scope":{"static":"All scene processing frozen after physical/stream readiness. ABBA changes Environment.fog_enabled only. Sky/water mist, sun, exposure, geometry and camera remain authored and identical. This isolates depth fog rendering, not whole-weather or shipping CPU cost.","motion":"Ordinary scene, fresh user data, actual keyboard/multitouch controls, one disclosed initial placement. Audio, AI, physics, stream and persistence remain active. Balanced30, fixed0.85 scale; adaptive deliberately disabled for comparability. Authored weather continues to advance.","timing":"Monotonic frame_post_draw intervals, not presentation timing. Performance monitors may be delayed up to1s; they are sampled values, not independently instrumented script sections. Viewport GPU/CPU queries are measured native values only; nonpositive/unavailable is null. GPU query on software Vulkan is software-renderer timing, never phone hardware. Observer overhead is retained in wall intervals and separately recorded."}}
+		"scope":{"pipeline_compilations":"Actual Performance counts at existing >=2s preparation milestones only, never compilation duration. Native getters can wait for a renderer mutex; query cost stays in readiness wall time and is recorded. Some Performance monitors may lag up to1s. Cache writes/counts alone do not establish stall causality.","static":"All scene processing frozen after physical/stream readiness. ABBA changes Environment.fog_enabled only. Sky/water mist, sun, exposure, geometry and camera remain authored and identical. This isolates depth fog rendering, not whole-weather or shipping CPU cost.","motion":"Ordinary scene, fresh user data, actual keyboard/multitouch controls, one disclosed initial placement. Audio, AI, physics, stream and persistence remain active. Balanced30, fixed0.85 scale; adaptive deliberately disabled for comparability. Authored weather continues to advance.","timing":"Monotonic frame_post_draw intervals, not presentation timing. Performance monitors may be delayed up to1s; they are sampled values, not independently instrumented script sections. Viewport GPU/CPU queries are measured native values only; nonpositive/unavailable is null. GPU query on software Vulkan is software-renderer timing, never phone hardware. Observer overhead is retained in wall intervals and separately recorded."}}
 
 func save_report() -> void:
 	var file:=FileAccess.open(output,FileAccess.WRITE)
@@ -203,8 +218,12 @@ func wait_ready(at:Vector3, stable_required:int) -> bool:
 		var w:Dictionary=game.rural_world.diagnostics()
 		var ready:bool=game.world_stream.is_area_ready(at,12) and bool(s.backdrop_ready) and int(s.queued_cells)==0 and not bool(s.worker_active) and not bool(s.finalizing) and not bool(w.decor_pending) and w.sites_building.is_empty()
 		if Time.get_ticks_usec()>=next_log:
-			print("OROM_MOBILE_QUALITY_PREP ",JSON.stringify({"turns":turns,"elapsed_ms":float(Time.get_ticks_usec()-started)/1000,"rendered_frames":Engine.get_frames_drawn(),"queued":s.queued_cells,"resident":s.resident_cells,"process_monitor_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000,"physics_monitor_ms":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000}))
+			var compiled:Dictionary=pipeline_observation()
+			print("OROM_MOBILE_QUALITY_PREP ",JSON.stringify({"pipeline_compilations":compiled,"turns":turns,"elapsed_ms":float(Time.get_ticks_usec()-started)/1000,"rendered_frames":Engine.get_frames_drawn(),"queued":s.queued_cells,"resident":s.resident_cells,"process_monitor_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000,"physics_monitor_ms":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000}))
 			next_log=Time.get_ticks_usec()+2000000
+		# A native getter can wait for the renderer. Its observation overhead must
+		# not turn a result after the original90s deadline into readiness success.
+		if Time.get_ticks_msec()>=until:break
 		stable=stable+1 if ready else 0
 		if stable>=stable_required:
 			preparation={"render_loop_disabled":not RenderingServer.render_loop_enabled,"simulation_paused":paused,"uncapped_builders_only":Engine.max_fps==0,"wall_ms":float(Time.get_ticks_usec()-started)/1000,"process_turns":turns,"stable_turns":stable,"stream":s,"world":w}
