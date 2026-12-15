@@ -6,13 +6,20 @@ This isolated candidate is based on exact c670d0ac1ce588bbc58f3b82781f8aa2d5dd81
 Only game/atmosphere.gd and shaders/lake_sky.gdshaderinc change at runtime.
 The frozen Night02 and cabin worktrees remain untouched.
 
-Eight exact-reference/scope guards and59 focused Python composition/verifier tests pass.
-**No native parser, shader compile, actual render, water-seam inspection,
-performance comparison, Android build or device result has been obtained for
-this candidate.** The Python tests use explicitly synthetic image fixtures to
-test the verifier, not the game renderer. The separate c670 Night02 controller subsequently reported 58/58 native-render
-checks and clean exit; that result does not validate this new weather candidate
-or replace its own image review.
+The corrected coverage replay at source `9ffeb95602aae2f1c7955e7d3988921a103b992d`
+completed 47 native and 131 actual Mobile checks with clean exits, unchanged
+source/prepared inputs/engine, and all 34 original PNGs. Its outer verifier still
+rejected the signed material IDs; that original failed receipt is preserved.
+This checkpoint corrects only that integer-validation mistake and adds 13
+adversarial cases. It does not run the engine again or replace the original
+receipt. A separately identified supplemental verification may use those same
+unchanged bytes after binding both the old native source and new verifier.
+
+All 84 focused Python tests and eight exact-reference/scope guards pass. Python
+image fixtures test the verifier, not renderer performance. The previous failed
+attempts remain documented below. Artistic inspection, combined Night/fog
+integration, Android and physical-device performance remain separate gates;
+there is no A35 or final-package claim from this isolated candidate.
 
 ## Why the correction is needed
 
@@ -312,3 +319,60 @@ required and has not yet been run for this correction.
 All 71 focused Python tests now pass, including rejection of extra sampler
 uniforms outside the UBO. Neither production weather file, either
 actual shader caller, nor any immutable reference changed during this QA repair.
+
+## Completed coverage replay and signed material identity correction
+
+The frozen corrected replay began at 17:33:57.458746 UTC and ended at
+17:36:57.546468 UTC on 15 December 2026. Native execution completed 47/47 checks
+in 0.417 seconds; actual X11 Mobile/Vulkan rendering completed 131/131 checks
+in 177.124 seconds, within the unchanged 60/600-second controller bounds.
+Both processes exited zero without script/runtime/resource-leak errors. All
+20 scene PNGs and 14 calibration PNGs were saved. The along-lake witness now
+observes 2,180 unoccluded physical water rays in each of its clear/fog views:
+2,167 below 95 m, seven at 95–150 m, three at 150–205 m and three at or beyond
+205 m. No collision mask, interval or minimum-count guard was relaxed.
+
+The outer controller nevertheless exited 1 because its Python-only identity
+check required every material ID to be positive. All ten pairs actually contain
+the exact same two distinct JSON integers, before and after:
+
+```text
+-9223371965283170773
+-9223371964779854295
+```
+
+Official Godot 4.6.3 `ObjectID` stores the RefCounted flag in bit 63 and explicitly
+converts its unsigned representation to Variant's signed 64-bit integer.
+`JSON::_stringify` writes an INT using the integer formatter, independently of
+its FLOAT branch. These recorded IDs therefore have the expected sign and full
+integer precision. The original positive-only condition was wrong. Treating
+the IDs as floats would introduce a different precision/equality bug.
+
+The corrected contract checks **both** recorded arrays: exactly two distinct,
+nonzero Python `int` values in `[-2^63, 2^63-1]`, with the original ordered pair
+exactly equal before and after. Booleans, all floating-point representations,
+fractional/nonfinite/rounded values, strings, missing/extra fields, duplicates,
+out-of-range values and changed/reordered identities fail. Exact 48-byte UBO
+accounting and all texture/draw/primitive guards remain unchanged.
+
+The primary-source record in `qa/fixtures/weather_fog_object_identity.json`
+binds the following actual official Git blobs and file bytes. Both blob hashes
+were independently recomputed from the retrieved bytes and matched the
+provider's `4.6.3-stable` directory metadata:
+
+| Source | Git blob SHA-1 | SHA-256 |
+|---|---|---|
+| `core/object/object_id.h` | `97d75d8aeebff2b3306483419ac2f8913c581fcc` | `ef39c28e4f36d3f9f0362e7751eb1a34321f52946eb3faf8290dd16c426a6167` |
+| `core/io/json.cpp` | `857695e2b95441bf2196e38a40629aeaad554cce` | `f289c8f930db2a7f5cbde413a151497ba4540b0d6214bc91ff42873066e08b36` |
+
+- https://github.com/godotengine/godot/blob/4.6.3-stable/core/object/object_id.h
+- https://github.com/godotengine/godot/blob/4.6.3-stable/core/io/json.cpp
+
+The immutable original outer receipt has SHA-256
+`3d39f02b101fa966521440db21fe07dba04de615462992210a547070eef6eff8`
+and still says `passed:false`. The native render report has SHA-256
+`85e2ada9dbda9d5d359df703fcdde75c5242d80bbecbb712c1297ac39d207232`
+and records all 131 native checks as passed. A supplemental verifier result must
+state its own source/hash, bind those original bytes, and preserve this
+distinction. No runtime, shader, camera, native observer, threshold, material,
+image or original receipt changes in this correction.

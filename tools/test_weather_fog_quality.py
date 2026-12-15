@@ -185,9 +185,16 @@ def verify_resource_pair(row, contract):
     require(second['buffer_bytes'] - first['buffer_bytes'] == contract['sizes']['exact_delta'], 'Actual UBO delta is not exactly48 bytes')
     require(first['texture_bytes'] == second['texture_bytes'], 'Texture allocation changed')
     require(first['draw_calls'] == second['draw_calls'] and first['primitives'] == second['primitives'], 'Added scene geometry/draws')
-    ids = row.get('material_ids_before')
-    require(isinstance(ids, list) and len(ids) == 2 and all(type(v) in (int, float) and math.isfinite(v) and v > 0 and int(v) == v for v in ids)
-            and len(set(ids)) == 2 and ids == row.get('material_ids_after'), 'The two original material identities changed or are missing')
+    ids, after_ids = row.get('material_ids_before'), row.get('material_ids_after')
+    # ObjectID reserves bit63 for RefCounted objects and casts to Variant's
+    # int64; JSON.stringify writes that signed integer exactly. Never accept
+    # a float/bool lookalike, even when Python equality would consider it equal.
+    def valid_ids(values):
+        return (isinstance(values, list) and len(values) == 2
+                and all(type(v) is int and -(1 << 63) <= v < (1 << 63) and v != 0 for v in values)
+                and len(set(values)) == 2)
+    require(valid_ids(ids) and valid_ids(after_ids) and ids == after_ids,
+            'The two original material identities changed or are missing')
     return {'stage': row['stage'], 'buffer_delta_bytes': second['buffer_bytes'] - first['buffer_bytes'], 'material_ids': ids,
             'textures_draws_primitives_unchanged': True}
 
@@ -204,7 +211,8 @@ def inventory(root=ROOT, prepared=False):
     paths.update(root / name for name in (
         'tools/test_weather_fog_quality.py', 'tools/night_sky_quality_probe.py',
         'tools/night_sky_quality_deband_probe.py', 'tests/test_weather_fog_quality.py',
-        'tests/test_night_weather_compatibility.py'))
+        'tests/test_night_weather_compatibility.py',
+        'qa/fixtures/weather_fog_object_identity.json'))
     if prepared:
         paths.update(path for path in (root / 'assets').rglob('*') if path.is_file())
         paths.update(path for path in (root / '.godot/imported').glob('*') if path.is_file() and path.suffix != '.md5')

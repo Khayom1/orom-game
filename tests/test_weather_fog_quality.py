@@ -109,6 +109,81 @@ class WeatherFogEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identities changed'):
             FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
 
+    def test_actual_mobile03_refcounted_signed_ids_are_preserved_exactly(self):
+        values = json.loads('[-9223371965283170773, -9223371964779854295]')
+        self.assertTrue(all(type(value) is int for value in values))
+        self.assertEqual([value & ((1 << 64) - 1) for value in values],
+                         [9223372108426380843, 9223372108929697321])
+        row = self.resource_pair()
+        row['material_ids_before'] = values
+        row['material_ids_after'] = list(values)
+        self.assertEqual(FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())['material_ids'], values)
+
+    def test_nonzero_signed64_boundary_ids_are_not_narrowed_to_53_bits(self):
+        row = self.resource_pair()
+        row['material_ids_before'] = row['material_ids_after'] = [-(1 << 63), (1 << 63) - 1]
+        self.assertEqual(FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())['material_ids'],
+                         [-(1 << 63), (1 << 63) - 1])
+
+    def reject_material_ids(self, values, field='material_ids_before'):
+        row = self.resource_pair()
+        row[field] = values
+        with self.assertRaisesRegex(ValueError, 'identities changed'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_null_object_id_is_rejected_on_either_side(self):
+        for field in ('material_ids_before', 'material_ids_after'):
+            self.reject_material_ids([0, 29], field)
+
+    def test_boolean_ids_cannot_masquerade_as_integer_identity(self):
+        for field in ('material_ids_before', 'material_ids_after'):
+            for values in ([True, 29], [False, 29]):
+                self.reject_material_ids(values, field)
+
+    def test_integral_float_before_is_rejected_despite_python_equality(self):
+        self.reject_material_ids(json.loads('[17.0,29]'))
+
+    def test_integral_float_after_is_rejected_despite_python_equality(self):
+        self.reject_material_ids(json.loads('[17,2.9e1]'), 'material_ids_after')
+
+    def test_fractional_and_nonfinite_ids_are_rejected(self):
+        for value in (17.5, float('nan'), float('inf'), -float('inf')):
+            for field in ('material_ids_before', 'material_ids_after'):
+                self.reject_material_ids([value, 29], field)
+
+    def test_rounded_large_json_number_is_not_an_exact_identity(self):
+        values = json.loads('[-9.223371965283170773e18,-9.223371964779854295e18]')
+        row = self.resource_pair()
+        row['material_ids_before'] = row['material_ids_after'] = values
+        with self.assertRaisesRegex(ValueError, 'identities changed'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_unsigned64_and_below_signed64_ids_are_rejected(self):
+        for value in ((1 << 63), (1 << 64) - 1, -(1 << 63) - 1):
+            for field in ('material_ids_before', 'material_ids_after'):
+                self.reject_material_ids([value, 29], field)
+
+    def test_identity_list_shape_and_strings_are_rejected(self):
+        for values in (None, [], [17], [17, 29, 31], '17,29', {'0': 17, '1': 29}, ['17', 29]):
+            for field in ('material_ids_before', 'material_ids_after'):
+                self.reject_material_ids(values, field)
+
+    def test_missing_material_ids_are_rejected(self):
+        for field in ('material_ids_before', 'material_ids_after'):
+            row = self.resource_pair(); del row[field]
+            with self.assertRaisesRegex(ValueError, 'identities changed'):
+                FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
+    def test_same_pair_in_reversed_roles_is_rejected(self):
+        self.reject_material_ids([29, 17], 'material_ids_after')
+
+    def test_changed_negative_id_is_rejected_without_float_conversion(self):
+        row = self.resource_pair()
+        row['material_ids_before'] = [-9223371965283170773, -9223371964779854295]
+        row['material_ids_after'] = [-9223371965283170772, -9223371964779854295]
+        with self.assertRaisesRegex(ValueError, 'identities changed'):
+            FOG.verify_resource_pair(row, FOG.uniform_buffer_contract())
+
     def test_native_layout_cannot_self_declare_a_larger_budget(self):
         row = self.resource_pair(); row['uniform_buffer_bytes']['exact_delta'] = 64
         row['after']['buffer_bytes'] = 2064
