@@ -83,8 +83,11 @@ void fragment() {
     float crests = smoothstep(0.046, 0.097, world_pos.y) * (1.0 - smoothstep(0.12, 0.35, depth));
     foam = max(foam, crests * 0.72) * smoothstep(0.24, 0.83, secondary.g + 0.31 * chop.b);
     color = mix(color, vec3(0.81, 0.88, 0.84) * light, foam * 0.58);
-    float air = 1.0 - exp(-distance_to_eye * (0.0018 + mist * 0.061 + rain * 0.011));
-    color = mix(color, lake_horizon() * 0.79, air);
+    float clear_air = 1.0 - exp(-distance_to_eye * 0.0018);
+    color = mix(color, lake_horizon() * 0.79, clear_air);
+    float weather_extinction = weather_haze.a > 0.0 ? max(0.0, mist * 0.071 + rain * 0.012) : 0.0;
+    float weather_air = 1.0 - exp(-distance_to_eye * weather_extinction);
+    color = mix(color, weather_haze.rgb, weather_air);
     // Blend to the same geometric horizon as the sky, never back to the raw
     // old photograph (which contained foreground trees and baked sunlight).
     // The distant sky contributes nothing inside95m. Hoist its angular

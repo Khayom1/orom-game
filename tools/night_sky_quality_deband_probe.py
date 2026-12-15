@@ -61,7 +61,7 @@ def source_checks(root=ROOT):
                            'passed': STAR.body(old, name) == STAR.body(new, name)})
     checks.append({'test': 'original uniforms and texture bytes retained after exact weather-only normalization',
                    'passed': re.findall(r'^uniform[^\n]+', old, re.M) == re.findall(r'^uniform[^\n]+', new, re.M)
-                   and all(STAR.panorama_contract((root / name).read_text()) if name == 'shaders/panorama.gdshader' else STAR.digest(root / name) == sha for name, sha in STAR.UNCHANGED.items())})
+                   and all(STAR.panorama_contract((root / name).read_text()) if name == 'shaders/panorama.gdshader' else STAR.water_caller_contract((root / name).read_text()) if name == 'shaders/water.gdshader' else STAR.digest(root / name) == sha for name, sha in STAR.UNCHANGED.items())})
     dither = re.sub(r'//[^\n]*', '', STAR.body(raw_new, 'night_quantization_dither'))
     checks.append({'test': 'dither is static integer-only noise without texture or derivatives',
                    'passed': re.search(r'\b(?:TIME|texture|textureLod|dFdx|dFdy|fwidth|sin|cos)\b', dither) is None

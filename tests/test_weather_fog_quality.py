@@ -333,7 +333,10 @@ class WeatherFogEvidenceTests(unittest.TestCase):
     def test_changed_real_water_caller_is_rejected(self):
         self.sources()
         path = self.root / 'shaders/water.gdshader'
-        path.write_text(path.read_text().replace('mist * 0.061', 'mist * 0.0305'))
+        original = path.read_text()
+        changed = original.replace('mist * 0.071', 'mist * 0.0355')
+        self.assertNotEqual(original, changed)
+        path.write_text(changed)
         with self.assertRaisesRegex(ValueError, 'caller changed'):
             FOG.source_checks(self.root)
 

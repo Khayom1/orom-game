@@ -15,7 +15,7 @@ const SOURCES := [
 	"qa/fixtures/weather_fog_c670/water.gdshader", "qa/fixtures/weather_fog_c670/source.json",
 	"qa/weather_fog_quality_common.gd", "qa/weather_fog_quality_test.gd",
 	"qa/weather_fog_quality_capture.gd", "qa/weather_fog_quality_calibration.gd",
-	"tools/test_weather_fog_quality.py"]
+	"tools/test_weather_fog_quality.py", "tools/night_sky_quality_probe.py"]
 const ASSETS := ["assets/surfaces/cloud_field.png", "assets/surfaces/distant_ridges.png",
 	"assets/visual/lighting.hdr", "assets/surfaces/coast_sand_02.jpg"]
 const SKY_PARAMETERS := ["field", "ridges", "dir_to_sun", "sky_state", "drift", "mist", "light_probe"]
