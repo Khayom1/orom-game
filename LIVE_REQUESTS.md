@@ -447,7 +447,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: demonstrate implemented workflow safeguards with exact commits/configuration and meaningful evidence that conflicting or regressive changes are caught before promotion; report any remaining enforcement limitations honestly. Update status under LR-036/045 and continue substantive game improvements.
 
 ### LR-048 — Minimum 21 playable-world vehicles, seven distinct rural vehicle types
-- Status: ACCEPTED
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / dedicated vehicle modeling, physics, world integration and optimization workers
 - Owner direction: a small vehicle fleet is unacceptable. Deliver more than 20 actual vehicle instances (minimum 21) distributed meaningfully throughout the playable world, representing at least seven genuinely distinct vehicle types, not merely recolors. Use ordinary contemporary rural Tajikistan vehicles as reference, verified from credible current regional sources and lawful assets.
 - Suggested classes: compact hatchback, sedan, station wagon, SUV, pickup, passenger minibus and light cargo truck; adapt to verified local usage while retaining at least seven distinct classes. Use realistic factory-style standard colors (white, silver, gray, black, dark blue, beige and other documented ordinary colors), appropriate materials and proportions. Avoid unlicensed branding/assets and implausible luxury or racing fleets.
@@ -555,3 +555,5 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-047 · ACCEPTED → IN_PROGRESS · Verified Astra Ultra engineer implementing an offline exact-base/changed-path/combined-content preflight with negative Git history fixtures. Remote security configuration unchanged.
 
 - 2026-12-16 UTC · JARVIS · LR-048 · NEW → ACCEPTED · Scope fixed at at least 21 real instances and seven physically distinct types. First qualified worker to implement original sedan and hatchback after LR-046 evidence; shared placement, persistence and streaming will be coordinated separately. No recolor or QA-only counts.
+
+- 2026-12-16 UTC · JARVIS · LR-048 · ACCEPTED → IN_PROGRESS · Two verified Astra Ultra workers implementing compact sedan/hatchback and minibus in disjoint files; separate logical fleet placement, persistence, light cargo, and final native signed-device gate remain.
