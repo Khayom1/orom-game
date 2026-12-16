@@ -1,0 +1,656 @@
+{
+  "motion_references": {
+    "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/game/player.gd": [
+      "100644",
+      "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+      11330,
+      "0427a4d7502dae264862de28f28ff0f56e3a81c47f3635d7aa4509ccc189303d"
+    ],
+    "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot": [
+      "100644",
+      "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      826,
+      "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    ],
+    "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd": [
+      "100644",
+      "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+      12101,
+      "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+    ]
+  },
+  "packages": {
+    "clinic": {
+      "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/README.md": [
+          "100644",
+          "b60da6dfb40c2db116307328e869fbdf412a6751",
+          5660,
+          "e54efeab8c9598cfe65ad5c9601e18a465950c968788e9ee7b5a0dfd582c06ac"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/build.py": [
+          "100644",
+          "f9db4d9adece2b09f3c706ba1a3398d601aa7c02",
+          15798,
+          "fbede69f792133c2af310f30a6407c194714f4cf59cd40b5315a8fe733227782"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/check.py": [
+          "100644",
+          "fb14df7e42438341a326a2af5ea23a96a5d3911d",
+          4409,
+          "5df4fbc8f1836078b30f1033d9c80c909d4bb250cf387b952ff6e70ec1b9877f"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/clinic.json": [
+          "100644",
+          "0b6e3c78acd96fe6075564fa647e27e101308d3b",
+          4964,
+          "27605a91ae28cec6f90917982537944e2ce207e029e55f519072df47ecc68577"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/entry.jpg": [
+          "100644",
+          "a51aafcc1f37d4057f338be8f71fa48e6d5f9727",
+          169360,
+          "acca8d45419fa48c2c1c125f45f0841a65907926c82507c986b4d0b2c0b926b6"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/far.jpg": [
+          "100644",
+          "ba9bef1d93512c40c3604315c96715cd455ddb64",
+          110051,
+          "65c8d6b328e18f9d4458d8b12fcf92955835daf30e61d432ab5d43c2ce8a1a74"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/near.jpg": [
+          "100644",
+          "ccead34ea37877a2e0a6baa97ef9e297fa5d0eac",
+          143284,
+          "5afcbcbb34e3d35112d9e3c0ebf1dbbb43b543e5b16751f908185ca5302a952e"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/reception.jpg": [
+          "100644",
+          "8e31c424d0875bb03ee5457a5d343c61ca41b1fc",
+          157877,
+          "a178d8c9376ac89f0a9ecd1726ee485e3131becff439d06e6cc40901f37d1767"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/render.py": [
+          "100644",
+          "28694d1e5e588af56b33ac51aad7169a965e14dd",
+          2445,
+          "9b4e91dd16486f27cb9537d953361606d68cdb2138c36279a8bbeb3f1c083946"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/suman_far.glb": [
+          "100644",
+          "7cb6652730ded69db92c6fb92db1df0293fbf9af",
+          86000,
+          "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/suman_near.glb": [
+          "100644",
+          "d94e91827ba48ada3b057d30407c560b3ddd0db8",
+          369108,
+          "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732"
+        ]
+      },
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "84f5ec74d1f56dde1b23225dcd097fa08c251030"
+    },
+    "general_canopy": {
+      "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/README.md": [
+          "100644",
+          "0f7591d763c17306e5be930c3bcecb833ba4b190",
+          4320,
+          "935332c8cad535fc24ffdedd60cfb0c77186c188ba84a7112c4af0a0eb1f05d8"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/canopy-contract.json": [
+          "100644",
+          "68dd19c09370ca53e487ac81b0b7a4e2ae26267d",
+          2944,
+          "0450de446d988e15c4f4143f4fe0f33f009fecb1e1d355eeca573e42f4833874"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/independent-evidence.json": [
+          "100644",
+          "cc9109de7e3a3c1cde82e0e3744c594759859788",
+          1136,
+          "40258d988119d6f5f893e4ece32f38d05042f69b1405d50399c6b1170080693a"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/independent_canopy_preflight.py": [
+          "100644",
+          "2508e9c31615b8269ba60cf0f7ed5ce4a2257078",
+          12403,
+          "7ed88258e7f578a5a833cb8fd910cc3967ed807ae529143d860d686ce2e258da"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/static-evidence.json": [
+          "100644",
+          "f04275750d033b7c99eb1cddebe4829fad9c71f3",
+          2951,
+          "25a35ee74601e9b04ee6be1ae2d0b95c94c1988855a37dc111895eed9a775364"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/verify_canopy.py": [
+          "100644",
+          "5cae7fdca7259ee35b608b9284d31c1a1801d699",
+          19725,
+          "0e697a286dea503a2f3b6c356cf5db249d97f2d8f0b0a58d589745751a571f14"
+        ]
+      },
+      "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78"
+    },
+    "grocery_canopy": {
+      "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/README.md": [
+          "100644",
+          "601b831b57620fc0da956d95a60423e9ebcf8561",
+          4111,
+          "2e105ea1ce4461a5465245f5ad1e7f749c56d5da9d3f6324f3b6c86fb13f4f55"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/grocery-canopy-contract.json": [
+          "100644",
+          "b87e7e367f21d1083a91ebe39180570c3c4ab3d3",
+          3147,
+          "ea95969483aeb1d4e4e3529d8dfe142b9407bd95b8bf1dc7948e1853efd0c32e"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/independent-grocery-canopy-result.json": [
+          "100644",
+          "c19c0ea59a9d2c7ebb2334f07de4e52c337fedd4",
+          3127,
+          "c933ff16e0a4feb7868a2c7e1aa605af26045c29728b888383335000f71b6419"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/independent_grocery_canopy.py": [
+          "100644",
+          "d6d5f02d668af256503c906c6ef28584fdfb78d5",
+          14084,
+          "901cfb651145c6cc01d48fbfd809f394cb5035204f977cec12b2581635b6b532"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/static-evidence.json": [
+          "100644",
+          "4cd763c60f3963ba9b6a126f5ebfdd358ea04008",
+          3040,
+          "8bd59f47247f982d2da77ad28856ad211e37dffa3848dbb4ef39b96e936c4d32"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/verify_grocery_canopy.py": [
+          "100644",
+          "993aba61d1f69633fc2200ff8dd5eedf5bd20249",
+          20524,
+          "51dc4f9ce0204f35c9fb873647571cf68b7e6a42f26130adb83c5f51cde3ef2b"
+        ]
+      },
+      "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b"
+    },
+    "grocery_door": {
+      "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/README.md": [
+          "100644",
+          "3ca68bf85c71a30c3630fcd0e37198b0841f29ca",
+          4509,
+          "c19c10c17f900a012b5b7509e992a2cd19473e2e7eccef5ea89547fb47504325"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/build_grocery.py": [
+          "100644",
+          "eea1037af7a2f79988253601f8a30b1b38b8b702",
+          9540,
+          "c5c947ffa4e608ac836766d3866b787d08f32326afd3a247789162a97c514a0a"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-door-leaf-v2.glb": [
+          "100644",
+          "7c5e1f90fe39ff6f3a8a35ec504771ac4a1c0f3f",
+          5564,
+          "e202b979a750ddb6775c309e1856d7fd90df5e434c1f77d853178eac45db6498"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-far-v2.glb": [
+          "100644",
+          "0654bf422999e5e30f78130934d0817d2159e146",
+          40868,
+          "09077a691996f99c8a2e94563be5eff96ce14415425e186a1fad307f7ef95487"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-near-v2.glb": [
+          "100644",
+          "1db7f52b465f5b1b642096f93fa0eef6155a8d07",
+          87728,
+          "18c6554f8dd4d7ea965b5b828247dff00bd77758e10e6f9a7016de4b7cc560d7"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-proxies-v2.json": [
+          "100644",
+          "5319bc9a21c6e51fb7f85783938843f1b5a2a0ab",
+          9026,
+          "3bb16c9c357a265ed6bb079dbbd9b7c93c53c7d05e795731afd1c64b2a17755b"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-swing.svg": [
+          "100644",
+          "415361061a6153ec339b70b4f403ba60780c9bcf",
+          6712,
+          "bee246c6e2503f2facc95db221dc11b5f45353516404c3dd9f4e6483338133e6"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/independent-grocery-result.json": [
+          "100644",
+          "35af6344953a862b39d3ae9f07011fb938e8ce9d",
+          4134,
+          "c9f5c026dd78e243b2e85311a69b57e60331a1c73df9db3d267130cb53786933"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/independent_grocery.py": [
+          "100644",
+          "76bfdcdd9d9fbcd76ca1338da9084706a42001fd",
+          15286,
+          "5256f70b0daf9c329ca06e85a41e8779d7e4dbb0ce4636ccded57eef70a5df51"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/verify_grocery.py": [
+          "100644",
+          "13118b3bf5bdfb0ce7e2baf39d8b13e469412c16",
+          13680,
+          "827c1d218a517c3a766b5d87296cf3acd824a91117f889af025fa22b6ad12c16"
+        ]
+      },
+      "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+    },
+    "hinge": {
+      "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/README.md": [
+          "100644",
+          "dcd40ff12e13b2c1be594c70f16e0ab8ad3cc4d2",
+          4490,
+          "2b2870f7b186041660be95880daf8f7e1421afd85a51bba65dccdd549dc3d3b3"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/build_hinge.py": [
+          "100644",
+          "3f046727b1cd3716c04fd9aea7c2913b15bfc76f",
+          5595,
+          "9a730826495038c952a2d2b33a3b330ca0fc94534cab4f69806dd895d26d2916"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/general-door-leaf-v2.glb": [
+          "100644",
+          "15ed842c3f62f7883e4b028fa9eb32d8387f2c48",
+          5576,
+          "45189d77f7d244caea7df2c15980defcffbb1287a6872ea0783750d48af4e926"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/general-proxies-v2.json": [
+          "100644",
+          "d255be405bcd3dd12112c69002b5d981c53f0c0c",
+          8252,
+          "af4482a98eee64a32e3438c9f334731b85ce9bee4a524200ca8e574957f1cf3b"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/independent-result.json": [
+          "100644",
+          "7d059cb59203fb32a9c009998ca1d75fb85693ee",
+          7009,
+          "75d84208edd6991db922611f872fd15b1694866d34e812c215f665e1b0f3feb7"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/independent_sweep.py": [
+          "100644",
+          "7b0cafe1419ead9d7a967dea654175a560878621",
+          17735,
+          "cdb2233df3c5f906e343f9fba9ea93fe755f3c02804d6ae55805194d6d27d5e9"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/verify_hinge.py": [
+          "100644",
+          "1abde9c9ef73e5db0576050e989b815310e0810a",
+          10050,
+          "cc3e4ae816ecbd69714f94638cb112f24ce0d68927cec2d0f523c8ed6141a1c1"
+        ]
+      },
+      "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4"
+    },
+    "houses": {
+      "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/LICENSE.txt": [
+          "100644",
+          "73e8215ec5a01e299daf676520b9acb812bf1798",
+          288,
+          "4d8f8c9e6f2c01893ed1531128663a562a27a05c07d9a9953d0deeb42f559a5f"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md": [
+          "100644",
+          "88cf2b3ecc2601e195a9f9e4c93c06c809ba338d",
+          4032,
+          "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/build.py": [
+          "100644",
+          "849f46b1fe662ccaf1ba001917313e3c0378e144",
+          12881,
+          "3ea65377b2ba2f6704b28417a5b6001233a34b9bdf6d2b81300da676a37d81ef"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/checks.json": [
+          "100644",
+          "a4d0cab6831203c384ea4137ca7e924ed106f64e",
+          536,
+          "870ff814c3d7f3b8d7e4687d002f4556a7205fefd195144938a1c8f759ee031c"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/courtyards.webp": [
+          "100644",
+          "e0066aa9bd63d4081e10fccdf0b76cd2008ec634",
+          90120,
+          "7ff44dfb60c6f0b45b0e2d255b33db189f696dd48cdf7ee6239cc773198b77d3"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/du_hujra_far.glb": [
+          "100644",
+          "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+          57420,
+          "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/du_hujra_near.glb": [
+          "100644",
+          "0c7d6dd6c234ac338c277105bbeef8b9d7abb427",
+          177368,
+          "16212994471d076b7000aab326a1b2e2e6f2fbb6d11244b91cbdfc9811446b07"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/gil_i_safed_far.glb": [
+          "100644",
+          "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+          31712,
+          "5db1c1a0f278b0ec978405f19cdf88a9f44b21961f9f2560f6b7b598c99e8c4d"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/gil_i_safed_near.glb": [
+          "100644",
+          "e01acff3c649d5056be8ca9a5caee9872808ce66",
+          87120,
+          "0c95a02231f0514e3db1dfc2f28e83c821f3c92788fb0610abfb7753c0d74a16"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/havlii_bogh_far.glb": [
+          "100644",
+          "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+          50864,
+          "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/havlii_bogh_near.glb": [
+          "100644",
+          "b4fc1b9f0b8c3985d86bbea2763f3b3ad667b17a",
+          175140,
+          "ede787c13309feeafe5359699122336d17bda313ba504b1333c31f16529492e6"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json": [
+          "100644",
+          "391b064ad1aa302c01ba456d859207f4ddb447c4",
+          41692,
+          "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/validate.py": [
+          "100644",
+          "a26657469ff537854b84ec2a800416cc59dc78f4",
+          6294,
+          "50ceddc53068e8715541cdf68704082272a276275e54255ad10aa14da0da24dd"
+        ]
+      },
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "34ccbac163fea1a93f12d92373ac59756b175be6"
+    },
+    "legacy": {
+      "commit": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/README.md": [
+          "100644",
+          "7d1eccff6ac8b38320dae0ecc9d7df1a9f6895ac",
+          6607,
+          "3ebcfd6f0175df857bbe20f9a02331fd2a2e086e96b4483cadebd793041cebd1"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/assets.lock.json": [
+          "100644",
+          "6ee81fee0248a94d21b28281b5c869e6e73988e6",
+          66783,
+          "5b8fc5e68126a1409be6bc048ecc4545af34be12b34c62c973233806eb9da5c6"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/expected.json": [
+          "100644",
+          "5fbf926a4a7803fb5a729d1a975ee53ff6ab000b",
+          496,
+          "0b34edac9dc40db95889be0689bcc54d582a35be0ef05c76b80860d68fda8487"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/from_git.py": [
+          "100644",
+          "b3008a8a0bd13f699171bbce728222c3dac22ffc",
+          1569,
+          "8378f8909510133d27dc72d48e98d36a79a692ffbcdee34da5368c5350adbbf7"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/test_gate.py": [
+          "100644",
+          "896006ff6410dd6158fd997da74ee2d68fa4c991",
+          3607,
+          "ba007398cb84a33743ac0beb99f453140d8a00f3079f3bcf7932b2e1b1287c49"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/verify.py": [
+          "100644",
+          "ef8d366cc936b7a4ef289bbea92adbd02cf6d3dc",
+          9088,
+          "5f0a5d4325bd8c6a134f0632423563e4db9e0caf4c45607bdc79bcbd59cc52fc"
+        ]
+      },
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "083a14aefabde631fd9e78b7b840e8b44ecc73c6"
+    },
+    "office_overhead": {
+      "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/README.md": [
+          "100644",
+          "19c10dd98cbf00c7184b9f25427378c9caeb5a15",
+          4721,
+          "fbdc03b211480d55ccf9adbd6df2df3f3f723de392140c6c206ee498bbbbabd6"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/evidence.json": [
+          "100644",
+          "e08b58cce2dd62ba2389a97f97c218b50a060d9c",
+          3966,
+          "f0abd45c67aab3ee7702ed917d9bb777ae5fc6c46aabb28cdc04dc12d9ac1b84"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/independent-evidence.json": [
+          "100644",
+          "3d87778afbd058b6ceda8fff40c9a7e7f3507ff5",
+          2010,
+          "0907ad02ccea35b538439ae93e48539fd1017c387d0a58884a96d7e43b85c53c"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/independent_visitor_preflight.py": [
+          "100644",
+          "c70cf8073740b08367b7dc11277defc3b036e87e",
+          15750,
+          "e3184a411225eb63ef2afa9615aee9abccbe0ad61bfd61bbe97dcdae7fffbbe9"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/placement-v2.json": [
+          "100644",
+          "8b3f08696f01a108523193a9c544c7c9d554b6f6",
+          6070,
+          "c1bde30abb1b11f94bb00a1e5f547928e432aec83f54c5c95842a66798762ea0"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/verify_visitor.py": [
+          "100644",
+          "af5446cdf4cb6e0e645f3eea19c3528b183abeed",
+          16240,
+          "8aba29a4c84cb81248c810fc911ab61c8bb270feb97e2c40d24fc4f780adbb16"
+        ]
+      },
+      "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "tree": "6f69e05f0d9da227d5bfd9a876edda5fec210bfb"
+    },
+    "school": {
+      "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/README.md": [
+          "100644",
+          "a4cb74ea94ffc801a7c31c197dab2c1829192858",
+          5241,
+          "863187647e0d66bad69ee6c911e950d47c0a4cbcaf1e437c8ac95b75f2f1bcd0"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/build.py": [
+          "100644",
+          "f6a1503af1fd46f41a6b0f93e80e6a34ec9addab",
+          15812,
+          "a8ba4e2a7b061ab125d9dd2a9a73f32053c6cf6766e1efdfc4753519127c5202"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/render.py": [
+          "100644",
+          "7d487099919374387d4187d62c70df2b3a9be968",
+          4980,
+          "03dbb25ee3a0a1917f294d272cf72757bb45cc3c05003f251e280e3cd5587654"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school.json": [
+          "100644",
+          "6f5b9929eb5d72430d1167d545be3db59eec8bc0",
+          6958,
+          "d7507179aca9557b388d11cdfdbfd37751ece4ab4f095bcc66a3a627a5e4c8cd"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school.png": [
+          "100644",
+          "3ffc685f7658fb9d63107865bf6a115df6e8d2af",
+          75677,
+          "60cac4931195197de2b35429251ca7c6026dd2ef5a334b863e89a5329b4eac1e"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_far.glb": [
+          "100644",
+          "060456e5fd5c5073d6f56d264d6403ca58c0c6d0",
+          37676,
+          "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_near.glb": [
+          "100644",
+          "8ea41a9bb540c19d8aacbf9667d4f1a3dee9b7c0",
+          262448,
+          "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47"
+        ]
+      },
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "9192b095c8e139e6231250dbf2e056d5bdf3bcbb"
+    },
+    "shop": {
+      "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/README.md": [
+          "100644",
+          "f13d5e67f33ef7baee14a0cd6c7bbacacd66335b",
+          5203,
+          "ef7152a2bd9b8cfbd47fdd675791b9adacfcc68503ed45d8d9520b3afd14b4a1"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/build_shops.py": [
+          "100644",
+          "95cfd2b11d4b19f02569faa682685f174421ac10",
+          20692,
+          "f623bc7ad735c88e2be219d64b8340503fe0feb26b9ff85fd73c50c8ac926171"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-door-leaf.glb": [
+          "100644",
+          "e9c1ea7cb31a261323d62b7719d22f9c0e7c515e",
+          5572,
+          "34a42d9e1acc55fed51a39e6614435ea9ecdf863d036a782c7089cdadf3a672e"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-far.glb": [
+          "100644",
+          "c412e837a7d7a6c41886559fcd34a4ed876c3ba8",
+          45272,
+          "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-near.glb": [
+          "100644",
+          "920e4ff341fcf37ad609daafa427556eb8aabb9b",
+          94376,
+          "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/grocery-door-leaf.glb": [
+          "100644",
+          "56f6f5b2c92ebc2c6cd2180a033650edad10c66d",
+          5556,
+          "a8dc32fe2798d66bff3bf6645f651a983f814449717d824fe15638f4b4c2b93c"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/grocery-far.glb": [
+          "100644",
+          "9457a5500c316307cbdf778f56a950e80a9b0c12",
+          40804,
+          "bbdf2b6ae9b114035e1489a4088b70ae6f5fdefe95a4a1c270507d47dc107e0a"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/grocery-near.glb": [
+          "100644",
+          "d5865d0355b38ab69a201f3a61f42dd452b18fb4",
+          87668,
+          "1ef0b88ce92c247b70ed2a593b87d7d281d88a08f77aff634dec8df33b7fee00"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/shop-inventory.json": [
+          "100644",
+          "754ee6529531a792bf4e24c9f1e0bfa8524460c0",
+          3161,
+          "0c1bb00fd50ccc17f59ddf01abe921ba850d599e7dd129dd3d08a9e18fb95863"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/shop-plate.svg": [
+          "100644",
+          "e8952db8e73846f26f0ee7b2636d50c0343253d6",
+          225619,
+          "6cf206633d3fd92a2aa76e6258e023583962677674fa9965a2365c57660ab788"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/shop-proxies.json": [
+          "100644",
+          "ff28564e6779c3bfbc2b6b56ad6ce06c771f6688",
+          12674,
+          "bf318705fa02954a41a8f4381d6fa2128e1cc75f29b28518e30f8e3ebf1e3899"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/verify_shops.py": [
+          "100644",
+          "bc4bff1137753512f5c9accdc02a75eec3e3c8ef",
+          3979,
+          "c61bb78843bca6db1ea6e829018c661fd7c9162f74af1c5d3a702529cec6bf65"
+        ]
+      },
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b"
+    },
+    "visit": {
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/README.md": [
+          "100644",
+          "45f572b763b68852a6241155fdaf5c61d0813567",
+          4004,
+          "99e7e3a811b62b8eb5af7d4f96e762ab8b49ba99a79170bc8c2557bbb36aaaf0"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/build.cjs": [
+          "100644",
+          "6cc724f3da6b9712747bb6523230b0c1f25c5df7",
+          23968,
+          "27a137acba8dbd7cb9ba26178d3444aaa0e8da18c7851bd91703462208bdec55"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/materials.json": [
+          "100644",
+          "017412d571f40be7acdd4cce6eed9253e6306d07",
+          1163,
+          "6ff3746a1752fb9cb33a187c7c2b26fbb03cf9a096e279c9a6d97848390b28bf"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/placement.json": [
+          "100644",
+          "7ab606155a7838a7625869bdf1753c9f9e601bc3",
+          4067,
+          "ec260ec7d0433d90d7f27ae53566e13a96fdd55a8661a9a9896770527a16e67e"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-far.glb": [
+          "100644",
+          "e10d0a4cdcc64975e52b5f4a3c0ced704628a1ce",
+          36556,
+          "3924a2be0236b91203bf725acdd946f75e9f5abc3b3926c730acc551c52a5eb4"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-near.glb": [
+          "100644",
+          "7b648e2c95e1bc9eb7010b74c3b8eabe06b02f77",
+          132608,
+          "dd31cec27246f784521ac53958a111390a291bcc421f2e80921ec538cb1d3872"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-plate.png": [
+          "100644",
+          "534088b9093af7f656295fa475057cb4d4cce870",
+          105332,
+          "0329ecb4c4c59459b2405929e51f0595249703304e50d34c0308d524b648dfa7"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/validation.json": [
+          "100644",
+          "ccd50ddf83360f6ed564635591fa744d8259c6f6",
+          1085,
+          "9da7de7f0151f8415ef82598c05884e2bffd08697d3cd982cfd152a91da2bfd0"
+        ]
+      },
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "7e92718d391d8c2c6e120e8275d09f1853f29650"
+    }
+  },
+  "repository": "Khayom1/orom-game",
+  "request": "66254af2ff18edba3b141b2e550b456fe7c66871",
+  "schema": "orom.j2.release-source-lock.v1"
+}

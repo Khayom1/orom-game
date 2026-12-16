@@ -1,0 +1,1077 @@
+{
+  "apk_authorized": false,
+  "blocking_source_holds": {
+    "du_hujra": "HOUSE_ENTRANCE_AND_OVERHEAD_REVIEW_REQUIRED",
+    "gil_i_safed": "HOUSE_ENTRANCE_AND_OVERHEAD_REVIEW_REQUIRED",
+    "havlii_bogh": "HOUSE_ENTRANCE_AND_OVERHEAD_REVIEW_REQUIRED"
+  },
+  "buildings": {
+    "clinic": {
+      "base_box_count": 19,
+      "constraints": [
+        "Keep the common ramp wedge, walkable planes and 19 solids across LOD changes.",
+        "Parked-open doors; preserve +Z apron. No native turn or access certification.",
+        "PNG glyph atlas shared across tiers if supported; profile actual memory before use."
+      ],
+      "entry": {
+        "aperture_m": [
+          1.76,
+          2.27
+        ],
+        "floor_m": 0.22,
+        "ramp_rise_run_m": [
+          0.22,
+          3.3
+        ]
+      },
+      "far": {
+        "bounds_m": [
+          [
+            -5.92,
+            0.0,
+            -3.72
+          ],
+          [
+            5.92,
+            4.925,
+            8.73
+          ]
+        ],
+        "bytes": 86000,
+        "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+        "images": 1,
+        "materials": 2,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/suman_far.glb",
+        "primitives": 2,
+        "sha256": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58",
+        "triangles": 1336
+      },
+      "json_pointer": "",
+      "label": "Суман",
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -5.92,
+            0.0,
+            -3.72
+          ],
+          [
+            5.92,
+            4.925,
+            8.73
+          ]
+        ],
+        "bytes": 369108,
+        "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+        "images": 1,
+        "materials": 2,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/suman_near.glb",
+        "primitives": 2,
+        "sha256": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732",
+        "triangles": 5880
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 5660,
+        "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/README.md",
+        "sha256": "e54efeab8c9598cfe65ad5c9601e18a465950c968788e9ee7b5a0dfd582c06ac"
+      },
+      "proxy_contract": {
+        "bytes": 4964,
+        "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/clinic.json",
+        "sha256": "27605a91ae28cec6f90917982537944e2ce207e029e55f519072df47ecc68577"
+      },
+      "source_hold": null,
+      "source_rights": "Original OROM package; no new public licence inferred"
+    },
+    "du_hujra": {
+      "base_box_count": 46,
+      "constraints": [
+        "70 mm level change; not step-free.",
+        "Only shown-open, stationary leaf poses.",
+        "Use compound-local transform; no new household identities or world expansion.",
+        "Native threshold, camera, approach, overhead and moving-leaf tests still required.",
+        "Original compound on hold pending reviewed porch, plinth and inward-vector reconciliation."
+      ],
+      "entry": {
+        "buildings": 2,
+        "entries": 3,
+        "gate_width_m": 1.66,
+        "indoor_y_m": 0,
+        "room_width_height_m": [
+          1.04,
+          2.16
+        ],
+        "yard_y_m": -0.07
+      },
+      "far": {
+        "bounds_m": [
+          [
+            -6.75,
+            -0.17,
+            -6.9
+          ],
+          [
+            6.75,
+            3.481,
+            6.94
+          ]
+        ],
+        "bytes": 57420,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/du_hujra_far.glb",
+        "primitives": 1,
+        "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf",
+        "triangles": 672
+      },
+      "json_pointer": "/compounds/du_hujra",
+      "label": "Ду ҳуҷра, як ҳавлӣ",
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -6.75,
+            -0.17,
+            -6.9
+          ],
+          [
+            6.75,
+            3.481,
+            6.94
+          ]
+        ],
+        "bytes": 177368,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/du_hujra_near.glb",
+        "primitives": 4,
+        "sha256": "16212994471d076b7000aab326a1b2e2e6f2fbb6d11244b91cbdfc9811446b07",
+        "triangles": 2076
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 4032,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md",
+        "sha256": "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+      },
+      "proxy_contract": {
+        "bytes": 41692,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json",
+        "sha256": "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+      },
+      "source_hold": "HOUSE_ENTRANCE_AND_OVERHEAD_REVIEW_REQUIRED",
+      "source_rights": "CC0-1.0; see houses/LICENSE.txt"
+    },
+    "general": {
+      "base_box_count": 20,
+      "constraints": [
+        "Treat the door mesh, leaf boxes, pivot and motion contract as one unit.",
+        "Do not let ordinary walk or the jump envelope bypass an overhead surface.",
+        "Test native obstruction response, approach, ramp and camera before placement.",
+        "Never mix stock pivot or leaf with v2. Same 20 base proxies plus reviewed canopy required.",
+        "Append one shared shop-local sloped convex hull. No AABB, duplicate or locomotion change."
+      ],
+      "entry": {
+        "floor_m": 0.12,
+        "required_route_width_m": 0.9,
+        "static_width_height_m": [
+          1.16,
+          2.16
+        ]
+      },
+      "extra_static_shapes": 1,
+      "far": {
+        "bounds_m": [
+          [
+            -4.21,
+            -0.025,
+            -3.2
+          ],
+          [
+            4.21,
+            3.45164,
+            6.21
+          ]
+        ],
+        "bytes": 45272,
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-far.glb",
+        "primitives": 1,
+        "sha256": "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960",
+        "triangles": 832
+      },
+      "hinge_evidence": {
+        "bytes": 7009,
+        "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/independent-result.json",
+        "sha256": "75d84208edd6991db922611f872fd15b1694866d34e812c215f665e1b0f3feb7"
+      },
+      "hinge_m": [
+        1.131,
+        0.12,
+        2.72
+      ],
+      "historical_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "json_pointer": "",
+      "label": "МОЛҲОИ РӮЗГОР",
+      "leaf": {
+        "bounds_m": [
+          [
+            0.0,
+            0.008,
+            -0.06
+          ],
+          [
+            1.118,
+            2.142,
+            0.045
+          ]
+        ],
+        "bytes": 5576,
+        "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/general-door-leaf-v2.glb",
+        "primitives": 1,
+        "sha256": "45189d77f7d244caea7df2c15980defcffbb1287a6872ea0783750d48af4e926",
+        "triangles": 72
+      },
+      "leaf_boxes": 6,
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -4.21,
+            -0.025,
+            -3.2
+          ],
+          [
+            4.21,
+            3.47464,
+            6.21
+          ]
+        ],
+        "bytes": 94376,
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-near.glb",
+        "primitives": 1,
+        "sha256": "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3",
+        "triangles": 1624
+      },
+      "overhead": {
+        "bytes": 2944,
+        "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/canopy-contract.json",
+        "sha256": "0450de446d988e15c4f4143f4fe0f33f009fecb1e1d355eeca573e42f4833874"
+      },
+      "overhead_evidence": {
+        "bytes": 1136,
+        "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/independent-evidence.json",
+        "sha256": "40258d988119d6f5f893e4ece32f38d05042f69b1405d50399c6b1170080693a"
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 5203,
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/README.md",
+        "sha256": "ef7152a2bd9b8cfbd47fdd675791b9adacfcc68503ed45d8d9520b3afd14b4a1"
+      },
+      "proxy_contract": {
+        "bytes": 8252,
+        "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/general-proxies-v2.json",
+        "sha256": "af4482a98eee64a32e3438c9f334731b85ce9bee4a524200ca8e574957f1cf3b"
+      },
+      "source_hold": null,
+      "source_rights": "Original OROM package; no new public licence inferred",
+      "stock_leaf_reference_only": {
+        "bounds_m": [
+          [
+            0.0,
+            0.008,
+            -0.06
+          ],
+          [
+            1.118,
+            2.142,
+            0.06
+          ]
+        ],
+        "bytes": 5572,
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-door-leaf.glb",
+        "primitives": 1,
+        "sha256": "34a42d9e1acc55fed51a39e6614435ea9ecdf863d036a782c7089cdadf3a672e",
+        "triangles": 72
+      },
+      "yaw_deg_y": [
+        -90,
+        0
+      ]
+    },
+    "gil_i_safed": {
+      "base_box_count": 26,
+      "constraints": [
+        "70 mm level change; not step-free.",
+        "Only shown-open, stationary leaf poses.",
+        "Use compound-local transform; no new household identities or world expansion.",
+        "Native threshold, camera, approach, overhead and moving-leaf tests still required.",
+        "Original compound on hold pending reviewed porch, plinth and inward-vector reconciliation."
+      ],
+      "entry": {
+        "buildings": 1,
+        "entries": 2,
+        "gate_width_m": 1.66,
+        "indoor_y_m": 0,
+        "room_width_height_m": [
+          1.04,
+          2.16
+        ],
+        "yard_y_m": -0.07
+      },
+      "far": {
+        "bounds_m": [
+          [
+            -4.5,
+            -0.17,
+            -5.1
+          ],
+          [
+            4.5,
+            3.631,
+            5.14
+          ]
+        ],
+        "bytes": 31712,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/gil_i_safed_far.glb",
+        "primitives": 1,
+        "sha256": "5db1c1a0f278b0ec978405f19cdf88a9f44b21961f9f2560f6b7b598c99e8c4d",
+        "triangles": 366
+      },
+      "json_pointer": "/compounds/gil_i_safed",
+      "label": "Ҳавлии сафед",
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -4.5,
+            -0.17,
+            -5.1
+          ],
+          [
+            4.5,
+            3.631,
+            5.14
+          ]
+        ],
+        "bytes": 87120,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/gil_i_safed_near.glb",
+        "primitives": 3,
+        "sha256": "0c95a02231f0514e3db1dfc2f28e83c821f3c92788fb0610abfb7753c0d74a16",
+        "triangles": 1010
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 4032,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md",
+        "sha256": "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+      },
+      "proxy_contract": {
+        "bytes": 41692,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json",
+        "sha256": "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+      },
+      "source_hold": "HOUSE_ENTRANCE_AND_OVERHEAD_REVIEW_REQUIRED",
+      "source_rights": "CC0-1.0; see houses/LICENSE.txt"
+    },
+    "grocery": {
+      "base_box_count": 19,
+      "constraints": [
+        "Treat the door mesh, leaf boxes, pivot and motion contract as one unit.",
+        "Do not let ordinary walk or the jump envelope bypass an overhead surface.",
+        "Test native obstruction response, approach, ramp and camera before placement.",
+        "Stock open margin is only 9 mm. Never infer corrected clearance.",
+        "Use both v2 shells, v2 leaf, v2 pivot and v2 contract as a unit.",
+        "Append one shared grocery-local sloped convex hull to the 19 v2 fixed shell shapes."
+      ],
+      "entry": {
+        "floor_m": 0.12,
+        "required_route_width_m": 0.9,
+        "static_width_height_m": [
+          1.2,
+          2.16
+        ]
+      },
+      "extra_static_shapes": 1,
+      "far": {
+        "bounds_m": [
+          [
+            -3.49,
+            -0.025,
+            -2.63
+          ],
+          [
+            3.49,
+            3.67524,
+            5.71
+          ]
+        ],
+        "bytes": 40868,
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-far-v2.glb",
+        "primitives": 1,
+        "sha256": "09077a691996f99c8a2e94563be5eff96ce14415425e186a1fad307f7ef95487",
+        "triangles": 720
+      },
+      "hinge_evidence": {
+        "bytes": 4134,
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/independent-grocery-result.json",
+        "sha256": "c9f5c026dd78e243b2e85311a69b57e60331a1c73df9db3d267130cb53786933"
+      },
+      "hinge_m": [
+        -2.029,
+        0.12,
+        2.22
+      ],
+      "historical_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "json_pointer": "",
+      "label": "ХӮРОКВОРӢ",
+      "leaf": {
+        "bounds_m": [
+          [
+            0.0,
+            0.008,
+            -0.06
+          ],
+          [
+            1.158,
+            2.142,
+            0.045
+          ]
+        ],
+        "bytes": 5564,
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-door-leaf-v2.glb",
+        "primitives": 1,
+        "sha256": "e202b979a750ddb6775c309e1856d7fd90df5e434c1f77d853178eac45db6498",
+        "triangles": 72
+      },
+      "leaf_boxes": 6,
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -3.49,
+            -0.025,
+            -2.63
+          ],
+          [
+            3.49,
+            3.655,
+            5.71
+          ]
+        ],
+        "bytes": 87728,
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-near-v2.glb",
+        "primitives": 1,
+        "sha256": "18c6554f8dd4d7ea965b5b828247dff00bd77758e10e6f9a7016de4b7cc560d7",
+        "triangles": 1476
+      },
+      "overhead": {
+        "bytes": 3147,
+        "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/grocery-canopy-contract.json",
+        "sha256": "ea95969483aeb1d4e4e3529d8dfe142b9407bd95b8bf1dc7948e1853efd0c32e"
+      },
+      "overhead_evidence": {
+        "bytes": 3127,
+        "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/independent-grocery-canopy-result.json",
+        "sha256": "c933ff16e0a4feb7868a2c7e1aa605af26045c29728b888383335000f71b6419"
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 5203,
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/README.md",
+        "sha256": "ef7152a2bd9b8cfbd47fdd675791b9adacfcc68503ed45d8d9520b3afd14b4a1"
+      },
+      "proxy_contract": {
+        "bytes": 9026,
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-proxies-v2.json",
+        "sha256": "3bb16c9c357a265ed6bb079dbbd9b7c93c53c7d05e795731afd1c64b2a17755b"
+      },
+      "replaced_shells_reference_only": {
+        "far": {
+          "bounds_m": [
+            [
+              -3.49,
+              -0.025,
+              -2.63
+            ],
+            [
+              3.49,
+              3.67524,
+              5.71
+            ]
+          ],
+          "bytes": 40804,
+          "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/grocery-far.glb",
+          "primitives": 1,
+          "sha256": "bbdf2b6ae9b114035e1489a4088b70ae6f5fdefe95a4a1c270507d47dc107e0a",
+          "triangles": 720
+        },
+        "near": {
+          "bounds_m": [
+            [
+              -3.49,
+              -0.025,
+              -2.63
+            ],
+            [
+              3.49,
+              3.655,
+              5.71
+            ]
+          ],
+          "bytes": 87668,
+          "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/grocery-near.glb",
+          "primitives": 1,
+          "sha256": "1ef0b88ce92c247b70ed2a593b87d7d281d88a08f77aff634dec8df33b7fee00",
+          "triangles": 1476
+        }
+      },
+      "source_hold": null,
+      "source_rights": "Original OROM package; no new public licence inferred",
+      "stock_leaf_reference_only": {
+        "bounds_m": [
+          [
+            0.0,
+            0.008,
+            -0.06
+          ],
+          [
+            1.038,
+            2.142,
+            0.06
+          ]
+        ],
+        "bytes": 5556,
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/grocery-door-leaf.glb",
+        "primitives": 1,
+        "sha256": "a8dc32fe2798d66bff3bf6645f651a983f814449717d824fe15638f4b4c2b93c",
+        "triangles": 72
+      },
+      "yaw_deg_y": [
+        -90,
+        0
+      ]
+    },
+    "havlii_bogh": {
+      "base_box_count": 42,
+      "constraints": [
+        "70 mm level change; not step-free.",
+        "Only shown-open, stationary leaf poses.",
+        "Use compound-local transform; no new household identities or world expansion.",
+        "Native threshold, camera, approach, overhead and moving-leaf tests still required.",
+        "Original compound on hold pending reviewed porch, plinth and inward-vector reconciliation."
+      ],
+      "entry": {
+        "buildings": 1,
+        "entries": 3,
+        "gate_width_m": 1.66,
+        "indoor_y_m": 0,
+        "room_width_height_m": [
+          1.04,
+          2.16
+        ],
+        "yard_y_m": -0.07
+      },
+      "far": {
+        "bounds_m": [
+          [
+            -5.8,
+            -0.17,
+            -6.2
+          ],
+          [
+            5.8,
+            3.901,
+            6.24
+          ]
+        ],
+        "bytes": 50864,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/havlii_bogh_far.glb",
+        "primitives": 1,
+        "sha256": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0",
+        "triangles": 594
+      },
+      "json_pointer": "/compounds/havlii_bogh",
+      "label": "Ҳавлии боғ",
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -5.8,
+            -0.17,
+            -6.2
+          ],
+          [
+            5.8,
+            3.901,
+            6.24
+          ]
+        ],
+        "bytes": 175140,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/havlii_bogh_near.glb",
+        "primitives": 4,
+        "sha256": "ede787c13309feeafe5359699122336d17bda313ba504b1333c31f16529492e6",
+        "triangles": 2050
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 4032,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md",
+        "sha256": "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+      },
+      "proxy_contract": {
+        "bytes": 41692,
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json",
+        "sha256": "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+      },
+      "source_hold": "HOUSE_ENTRANCE_AND_OVERHEAD_REVIEW_REQUIRED",
+      "source_rights": "CC0-1.0; see houses/LICENSE.txt"
+    },
+    "school": {
+      "base_box_count": 23,
+      "constraints": [
+        "1.58 m turn square is a measured static space, not a swept capsule route.",
+        "No floor tilt. Preserve parked-leaf anchors, clear the approach and verify forecourt."
+      ],
+      "entry": {
+        "axis_clear_m": [
+          1.56,
+          2.245
+        ],
+        "door_center_m": [
+          0,
+          0,
+          2.55
+        ],
+        "turn_square_m": 1.58
+      },
+      "far": {
+        "bounds_m": [
+          [
+            -5.96,
+            -0.25,
+            -4.8
+          ],
+          [
+            5.96,
+            5.1445,
+            4.8
+          ]
+        ],
+        "bytes": 37676,
+        "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_far.glb",
+        "primitives": 1,
+        "sha256": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212",
+        "triangles": 588
+      },
+      "json_pointer": "",
+      "label": "МАКТАБ",
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -5.96,
+            -0.25,
+            -4.82892
+          ],
+          [
+            5.96,
+            5.15556,
+            4.82892
+          ]
+        ],
+        "bytes": 262448,
+        "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "images": 0,
+        "materials": 1,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_near.glb",
+        "primitives": 3,
+        "sha256": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47",
+        "triangles": 4186
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 5241,
+        "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/README.md",
+        "sha256": "863187647e0d66bad69ee6c911e950d47c0a4cbcaf1e437c8ac95b75f2f1bcd0"
+      },
+      "proxy_contract": {
+        "bytes": 6958,
+        "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school.json",
+        "sha256": "d7507179aca9557b388d11cdfdbfd37751ece4ab4f095bcc66a3a627a5e4c8cd"
+      },
+      "source_hold": null,
+      "source_rights": "Original OROM package; no new public licence inferred"
+    },
+    "visitor-office": {
+      "base_box_count": 18,
+      "constraints": [
+        "Fictional public visitor space only; no real site or layout.",
+        "Near whenever occupied or visible through the entrance; far visually closes the mouth.",
+        "The 17 / 11 primitive counts require actual mobile profiling.",
+        "Replace the old 15 boxes with 18, not 15+18. Near on unknown visibility; defer if unavailable."
+      ],
+      "entry": {
+        "floor_m": 0.24,
+        "grade_percent": 7.4074,
+        "static_width_height_m": [
+          1.387,
+          1.99
+        ]
+      },
+      "far": {
+        "bounds_m": [
+          [
+            -4.64,
+            -0.045,
+            -3.58
+          ],
+          [
+            4.64,
+            4.046,
+            7.92
+          ]
+        ],
+        "bytes": 36556,
+        "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "images": 0,
+        "materials": 11,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-far.glb",
+        "primitives": 11,
+        "sha256": "3924a2be0236b91203bf725acdd946f75e9f5abc3b3926c730acc551c52a5eb4",
+        "triangles": 580
+      },
+      "historical_motion_commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "json_pointer": "",
+      "label": "Қабулгоҳ",
+      "lod_contract_pointer": "/visual_lod_policy",
+      "native": "UNVERIFIED",
+      "near": {
+        "bounds_m": [
+          [
+            -4.64,
+            -0.045,
+            -3.58
+          ],
+          [
+            4.64,
+            4.046,
+            7.92
+          ]
+        ],
+        "bytes": 132608,
+        "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "images": 0,
+        "materials": 17,
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-near.glb",
+        "primitives": 17,
+        "sha256": "dd31cec27246f784521ac53958a111390a291bcc421f2e80921ec538cb1d3872",
+        "triangles": 2352
+      },
+      "overhead_evidence": {
+        "bytes": 2010,
+        "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/independent-evidence.json",
+        "sha256": "0907ad02ccea35b538439ae93e48539fd1017c387d0a58884a96d7e43b85c53c"
+      },
+      "placement_authorized": false,
+      "provenance": {
+        "bytes": 4004,
+        "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/README.md",
+        "sha256": "99e7e3a811b62b8eb5af7d4f96e762ab8b49ba99a79170bc8c2557bbb36aaaf0"
+      },
+      "proxy_contract": {
+        "bytes": 6070,
+        "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/placement-v2.json",
+        "sha256": "c1bde30abb1b11f94bb00a1e5f547928e432aec83f54c5c95842a66798762ea0"
+      },
+      "source_hold": null,
+      "source_rights": "Original OROM package; no new public licence inferred",
+      "superseded_reference_only": {
+        "bytes": 4067,
+        "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/placement.json",
+        "sha256": "ec260ec7d0433d90d7f27ae53566e13a96fdd55a8661a9a9896770527a16e67e"
+      }
+    }
+  },
+  "device_acceptance": "UNVERIFIED",
+  "historical_motion_inputs": {
+    "candidate_requirement": "Repeat both doors and all overhead collisions against one J1 candidate SHA.",
+    "files": {
+      "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/game/player.gd": {
+        "blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+        "bytes": 11330,
+        "sha256": "0427a4d7502dae264862de28f28ff0f56e3a81c47f3635d7aa4509ccc189303d"
+      },
+      "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot": {
+        "blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+        "bytes": 826,
+        "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+      },
+      "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd": {
+        "blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+        "bytes": 12101,
+        "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+      }
+    },
+    "scope": "Evidence only. Two player revisions differ. Never combine them as runtime files."
+  },
+  "integration_owner": "JARVIS 1",
+  "lineage_lr084": {
+    "legacy_bytes_rehashed": 17102715,
+    "legacy_files_rehashed": 358,
+    "lock": {
+      "bytes": 66783,
+      "commit": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/assets.lock.json",
+      "sha256": "5b8fc5e68126a1409be6bc048ecc4545af34be12b34c62c973233806eb9da5c6"
+    },
+    "receipt": {
+      "bytes": 496,
+      "commit": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/expected.json",
+      "sha256": "0b34edac9dc40db95889be0689bcc54d582a35be0ef05c76b80860d68fda8487"
+    },
+    "restrictions": [
+      "Low apricot at unrestricted yaw and 4 m is HOLD; require independent fit evidence.",
+      "Use the #94 placement bounds. No bank willow in the tested irrigation layout.",
+      "Keep alternatives exclusive: #69 comparisons, seasonal states and #93 far swaps.",
+      "Keep #92 long-repeat maps optional; do not stack triplets or enable globally.",
+      "Gallery and quality fixtures are evidence only, not playable assets."
+    ],
+    "source_sets": [
+      {
+        "base": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "files": 19,
+        "head": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+        "pr": 49
+      },
+      {
+        "base": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+        "files": 125,
+        "head": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "pr": 64
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 25,
+        "head": "d5ce6ed51695520bb45f8ad606fe148c49d3d47a",
+        "pr": 69
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 30,
+        "head": "84f0351d5660b36647df14403fac173de78c8b2e",
+        "pr": 76
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 15,
+        "head": "3326a10c2b3ff097ca40914fe65e2530f0be4c43",
+        "pr": 79
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 30,
+        "head": "0a66d68c8b4996fe18590a38d97293a530b661fa",
+        "pr": 80
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 43,
+        "head": "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+        "pr": 82
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 43,
+        "head": "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+        "pr": 88
+      },
+      {
+        "base": "84f0351d5660b36647df14403fac173de78c8b2e",
+        "files": 14,
+        "head": "2608206b2ce15857054458ac9a09b447a4b9ce61",
+        "pr": 92
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 9,
+        "head": "ce42720aed09e53db3c81b929a30424c8c3056a6",
+        "pr": 93
+      },
+      {
+        "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "files": 5,
+        "head": "883ace1c91bafc8b5d920898a30ae1f3b03ba8a1",
+        "pr": 94
+      }
+    ]
+  },
+  "lock_sha256": "528ce0c776fd5c7254eda1e65042856f6e2b911809f7abfc381cccd37d299b50",
+  "native_acceptance": "UNVERIFIED",
+  "package_pins": {
+    "clinic": {
+      "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "file_count": 11,
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "84f5ec74d1f56dde1b23225dcd097fa08c251030"
+    },
+    "general_canopy": {
+      "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "file_count": 6,
+      "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78"
+    },
+    "grocery_canopy": {
+      "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "file_count": 6,
+      "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b"
+    },
+    "grocery_door": {
+      "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "file_count": 10,
+      "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+    },
+    "hinge": {
+      "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "file_count": 7,
+      "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4"
+    },
+    "houses": {
+      "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "file_count": 13,
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "34ccbac163fea1a93f12d92373ac59756b175be6"
+    },
+    "legacy": {
+      "commit": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+      "file_count": 6,
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "083a14aefabde631fd9e78b7b840e8b44ecc73c6"
+    },
+    "office_overhead": {
+      "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+      "file_count": 6,
+      "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "tree": "6f69e05f0d9da227d5bfd9a876edda5fec210bfb"
+    },
+    "school": {
+      "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "file_count": 7,
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "9192b095c8e139e6231250dbf2e056d5bdf3bcbb"
+    },
+    "shop": {
+      "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "file_count": 12,
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b"
+    },
+    "visit": {
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "file_count": 8,
+      "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "7e92718d391d8c2c6e120e8275d09f1853f29650"
+    }
+  },
+  "paired_source_preflight": "HOLD",
+  "placement_authorized": false,
+  "request": "66254af2ff18edba3b141b2e550b456fe7c66871",
+  "reviewed_corrections": {
+    "general_canopy": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+    "grocery_canopy": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+    "grocery_door": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+    "office_overhead": "6795574d086892e801b4d0bfdc3fd733708ef99a"
+  },
+  "rules": [
+    "Use metres, +Y up and +Z frontage; retain per-kit origin, transforms and paired proxy data.",
+    "Select one visual tier only. Keep near while occupied, approaching or viewing the interior.",
+    "Do not replace collision, nav or occupancy state with a visual tier.",
+    "Require native integration, traversal, LOD, placement, persistence and performance checks.",
+    "Source catalog only; file and triangle totals are not scene cost, usage or FPS."
+  ],
+  "schema": "orom.j2.integration-catalog.v1",
+  "shell_triangle_sum_excluding_leaves": {
+    "far": 5688,
+    "near": 20654
+  },
+  "static_sources_verified": true,
+  "verified_bytes": 20683719,
+  "verified_files": 453
+}

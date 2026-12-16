@@ -1,0 +1,52 @@
+{
+  "authored_controls_run_separately": 29,
+  "documentation_observation": "regular private chmod 0600 accepted by design of the code; executable bits, path/mode at source and bytes are the checks; README overstates arbitrary chmod rejection",
+  "independent_negative_controls": [
+    "general_swapped_lod_labels",
+    "general_wrong_proxy_digest",
+    "general_imports_grocery_canopy",
+    "general_claims_excess_static_colliders",
+    "general_overshoot",
+    "grocery_stock_near",
+    "grocery_stock_leaf",
+    "grocery_raw_stock_proxy_selection",
+    "office_double_collision_install",
+    "office_native_acceptance_impersonation",
+    "school_new_swept_evidence_not_in_frozen_lock",
+    "house_source_class_promoted",
+    "house_world_placement_added",
+    "house_licensing_change",
+    "catalog_package_parent_swapped",
+    "catalog_unsupported_source_output_path",
+    "drop_motion_references",
+    "promote_historical_references_to_runtime",
+    "promote_evidence_to_device_FPS",
+    "false_boolean_as_string",
+    "false_boolean_as_null",
+    "empty_global_hold_but_buildings_retained",
+    "discard_native_work_requirements",
+    "historical_player_blobs_swapped_in_bundle"
+  ],
+  "independently_rehashed_bytes": 20683719,
+  "independently_rehashed_files": 453,
+  "manifest_sha256": "13d00a8f295d1597dfc930ab3d2d90c7c688d3ed30da39a440efd552b2ba04f7",
+  "mode_replays": {
+    "bundle": {
+      "canonical_sha256": "13d00a8f295d1597dfc930ab3d2d90c7c688d3ed30da39a440efd552b2ba04f7",
+      "hold": 2,
+      "ordinary": 0
+    },
+    "git": {
+      "canonical_sha256": "13d00a8f295d1597dfc930ab3d2d90c7c688d3ed30da39a440efd552b2ba04f7",
+      "hold": 2,
+      "ordinary": 0
+    }
+  },
+  "motion_player_blob_count": 2,
+  "scope": "trusted source identity only; exact frozen HOLD; no placement, native, mobile, or APK authority",
+  "source_holds": [
+    "du_hujra",
+    "gil_i_safed",
+    "havlii_bogh"
+  ]
+}
