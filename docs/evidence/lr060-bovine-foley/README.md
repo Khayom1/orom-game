@@ -55,6 +55,8 @@ separate from this test.
   (determinism, manifest hashes/byte limit, signal boundaries/levels and
   separation of soil/firm/age/forage energy). These are actual WAV/PCM
   data checks, not evidence of sound perceived on a phone.
+- The initial isolated native attempt at `4f341ef6ddd12378f6290c54e2a01e707b7ba24b` did not pass. The 9 s editor limit ended without an affirmative successful editor exit. All six intermediate remaps/sample files nonetheless existed; original SHA-256 matched the published manifest, source and cache MD5 matched each remap receipt, all six cached resources were tagged AudioStreamWAV and held **QOA** payloads with exact expected frame counts. The strict PCM-only mixer rejected them. The resulting native capture contained zero near PCM and nonpassing admission checks; zero far/muted PCM alone is not acceptance.
+- The fix pins PCM16 for these six asset-local `.wav.import` sidecars only, with trimming, normalization, resampling and looping kept off. [Godot 4.6 defaults to lossy QOA for WAV import](https://docs.godotengine.org/en/4.6/classes/class_resourceimporterwav.html#class-resourceimporterwav-property-compress-mode); do not loosen the loader or change project-wide settings. All authored WAVs are unchanged. A wholly fresh successful import, raw source/cache checksum witness and a clean capture are still required.
 - Pending exact isolated Godot import and then
   `godot --headless --path . --script res://qa/livestock_bovine_foley_test.gd`.
   This fixture uses an actual temporary Godot bus and
