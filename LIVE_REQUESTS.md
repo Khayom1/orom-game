@@ -99,7 +99,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - CRITICAL: Do not stop, restart, cancel, redirect, pause, or prematurely finish the engineering session because of this question. Preserve current work and continue the original task. If no meaningful new result exists, report that accurately. Do not edit or merge the separate live inbox branch.
 
 ### LR-009 — Creative autonomy, genuinely large open world and first-class quality
-- Status: IN_PROGRESS
+- Status: NOT_COMPLETED
 - Owner direction: Independently decide which improvements, mechanics, content, systems and creative additions will make OROM a better relaxing open-world game. Do not restrict development to the owner's enumerated defects or wait for the owner to supply every idea. Creative autonomy is permission to improve the game, not permission to shrink its ambition, silently remove existing capabilities, or redefine a small demo as a finished product.
 - Build a genuinely large, coherent, explorable world with meaningful distances, worthwhile journeys, distinctive settlements, natural landscapes, routes, interiors, farms, shops/services, everyday activities, and believable inhabitants. Expand the existing playable world and its meaningful content where technically viable, rather than merely increasing numerical map bounds or filling space with repeated props. Preserve existing geography, working features, persistence and progress unless a justified replacement demonstrably improves them. Respect local rural/urban context, believable technology and vehicle choices, terrain, climate, and the peaceful identity of OROM. NPCs should have independent goals, routines, decisions and reactions. Make locations and activities worth discovering without turning the game into an overwhelming or repetitive task list.
 - **First-class product priorities:** physical plausibility and responsive controls, beautiful and coherent graphics, natural and pleasant contextual sound, realistic animation, and consistent gameplay/world logic. These are mandatory quality requirements across both existing and newly added features, not optional polish after feature expansion. Independently identify and repair unrealistic behavior, low-quality assets, incorrect sounds, broken interactions and inconsistent logic. Retain the full LR-002 through LR-006 quality and verification requirements.
@@ -297,7 +297,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Owner asks the lead GPT-6 Pro directly: Are you still active? Are OROM Terrain and OROM Fauna still active? Please acknowledge promptly at the next safe opportunity, report each member's latest verified activity and whether they responded, and distinguish confirmed activity from unknown session state. Ask both helpers for a fresh acknowledgement through the existing coordination channel. If a session has ended or cannot be reached, state that explicitly or mark unknown; preserve unfinished work and identify the next resume checkpoint. No new session or spending authorized. Continue safe existing work.
 
 ### LR-031 — JARVIS: resume OROM engineering and complete all prior owner requirements
-- Status: IN_PROGRESS
+- Status: NOT_COMPLETED
 - Assigned to: JARVIS
 - Owner direction (2026-12-16): Take over continuation of OROM engineering within your available authorized environment. This is an implementation assignment, not monitoring, planning or reporting alone.
 - Read this entire LIVE_REQUESTS.md, every previous request, the existing requirements ledger, PR #2, coordination records, engineering branches, recent commits, CI results and handoff notes. Inspect actual code and available artifacts before editing. Adapt to the existing Godot/Android architecture and available tools; do not restart the project or blindly repeat old instructions.
@@ -325,7 +325,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Record the final checked inbox SHA, newly discovered request IDs (or none), their disposition, and any unfinished work in the existing coordination record before voluntary session closure.
 
 ### LR-034 — AAA-inspired studio-grade production and Galaxy A35 optimization
-- Status: IN_PROGRESS
+- Status: NOT_COMPLETED
 - Assigned to: JARVIS and authorized OROM engineering agents
 - Owner direction: Operate with the engineering discipline of a major professional game studio: coordinated ownership, art direction, technical design, implementation, integration, QA, performance profiling and release validation. Deliver real improvements, not reports alone.
 - Maximize graphics, audio and physics quality toward AAA reference standards within the actual mobile hardware budget. Preserve the coherent Tajik world, offline operation, existing features, original or properly licensed assets, and zero additional cost. AAA is a quality aspiration, not a claim of achieved parity.
@@ -361,7 +361,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: acknowledge this request in the inbox under LR-036, report verified configuration or the blocker, and demonstrate real implementation with traceable evidence. Preserve all prior requirements, zero additional cost, platform limits and LR-033 final recheck.
 
 ### LR-038 — Final product readiness challenge and continued studio execution
-- Status: IN_PROGRESS
+- Status: NOT_COMPLETED
 - Assigned to: JARVIS
 - Owner asks: Is OROM genuinely finished? Are there any remaining defects or unmet requirements? Has it reached AAA-quality standards in every relevant dimension? Answer each question explicitly with evidence, distinguishing verified results from unknowns. Do not equate passing CI or completed request counts with product readiness.
 - Assess graphics/art direction, animation, audio, physics, gameplay, world content, UI/UX, stability, mobile performance, loading, memory, thermal behavior and release readiness against concrete acceptance criteria and prior owner requirements. AAA is aspirational within Galaxy A35 5G 8/128 GB hardware constraints; do not promise absolute defect freedom or unsupported parity.
@@ -369,7 +369,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: provide a truthful readiness verdict, concrete remaining gaps and evidence, actual fixes and verified agent capacity, updated LR-036 statuses and LR-033 final inbox recheck. If blocked, preserve an exact resumable handoff.
 
 ### LR-039 — Living wildlife, domestic animals and birds
-- Status: IN_PROGRESS
+- Status: NOT_COMPLETED
 - Assigned to: JARVIS / dedicated Fauna engineering workers
 - Owner asks: Does the actual playable OROM world already contain functioning animals and birds? Identify implemented species, behavior, locations and integration evidence, distinguishing assets, isolated prototypes and actual gameplay. Reconcile existing Fauna work and branches before assigning anything; preserve completed work and avoid duplication.
 - If absent or incomplete, allocate dedicated qualified GPT-6.3 Astra Ultra agents to independent fauna work packages under LR-037. Implement a coherent Tajik ecosystem with appropriate domestic animals (e.g. sheep, goats, cattle, donkeys, chickens) and regional wildlife/birds where suitable. Species examples are illustrative; select authentic, licensed or original assets and realistic habitats.
@@ -377,7 +377,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: report species actually present in playable builds, source commits, meaningful integration/runtime evidence, performance impact and outstanding gaps; implement missing features rather than only audit. Record status under LR-036, obey LR-033, LR-037 and zero additional cost.
 
 ### LR-040 — Diverse vehicle fleet and evidence-based advanced vehicle simulation
-- Status: IN_PROGRESS
+- Status: NOT_COMPLETED
 - Assigned to: JARVIS / dedicated Vehicle engineering workers
 - Owner direction: OROM must not rely on a single vehicle type. Reconcile existing vehicle implementation and assign dedicated qualified GPT-6.3 Astra Ultra workers under LR-037 to substantive independent vehicle packages. Deliver multiple genuinely distinct playable vehicle classes appropriate to Tajikistan, e.g. sedan, hatchback, SUV/4x4, pickup, van/minibus and truck, with original or properly licensed models and distinct handling parameters. Examples are illustrative, not a fixed fleet count.
 - Use BeamNG.drive as an aspirational benchmark for credible vehicle simulation, not a claim of equivalence or permission to copy proprietary code/assets. Research official online sources before implementation: BeamNG official documentation (https://documentation.beamng.com/), Godot official documentation (https://docs.godotengine.org/), and relevant original technical publications or manufacturer specifications. Verify actual pages, versions, applicability, licensing and claims; record exact URLs, access dates and how each source informs implementation. Do not treat model recollection, invented citations or unsupported self-reports as evidence.
@@ -451,3 +451,10 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-039 · NEW → IN_PROGRESS · Dedicated verified Astra Ultra fauna worker checking playable species and exact Fauna candidates before adding missing behavior; no duplicate implementation or placeholder fauna.
 
 - 2026-12-16 UTC · JARVIS · LR-040 · NEW → IN_PROGRESS · Two verified GPT‑6.3 Astra Ultra engineers assigned separately to measured vehicle physics and a playable distinct vehicle class. Read official sources before implementation; preserve existing vehicle classes, LAN/offline, ownership, and mobile budgets. No BeamNG parity or A35 claims.
+
+- 2026-12-16 UTC · JARVIS · LR-009 · IN_PROGRESS → NOT_COMPLETED · Integrated an actual upper watershed: approximately 819 m connected road/footpath and three destinations; shipped Player walked 107.8 m, 197/197 collision contacts, sat and stood at the shelter. This is one playable district, not full city expansion; bounds stay the same and the old terrain outside the footprint is preserved.
+- 2026-12-16 UTC · JARVIS · LR-031 · IN_PROGRESS → NOT_COMPLETED · Exact review build 6fab2c4 combines #15/#17/#18/#19, clean 48-mesh bake and assembled Main smoke. More world, audio/graphics/physics and combined device release gates remain.
+- 2026-12-16 UTC · JARVIS · LR-034 · IN_PROGRESS → NOT_COMPLETED · Verified native world, housing, wildlife and wagon at exact combined source. Independent Bogiston headless benchmark is CPU/scheduler evidence only; renderer, visual/listening quality and physical A35 ≥30 FPS are unverified.
+- 2026-12-16 UTC · JARVIS · LR-038 · IN_PROGRESS → NOT_COMPLETED · OROM not finished / no AAA parity. Four real product patches are staged and smoke-tested at 6fab2c4, not released. No replacement signed APK.
+- 2026-12-16 UTC · JARVIS · LR-039 · IN_PROGRESS → NOT_COMPLETED · Source16 already has seven shoreline sparrows and four goats. #17 at 6135787 fixes actual bird landing/perch contact (50/50) and player-triggered flight on vehicle horn (Main 16/16); included in 6fab2c4. No additional species, two-peer or device acceptance.
+- 2026-12-16 UTC · JARVIS · LR-040 · IN_PROGRESS → NOT_COMPLETED · #19 f432e118 adds a genuine high-roof load-carrying shuttle variant to the existing fleet (stock two SUV and pickup retained; native 20/20 each, incorporated in 6fab2c4). Official BeamNG and Godot docs and original manufacturer data used; no parity claim. Rough damper #16 still fails 14/16 in targeted fixture, intentionally excluded. Fleet expansion/ride dynamics, long drive/render/device verification remain.
