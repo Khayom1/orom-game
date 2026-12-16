@@ -343,6 +343,15 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assign non-overlapping scopes, coordinate shared files and branches, review and integrate results, and run meaningful tests. Avoid idle agents, duplicate work and excessive concurrency that reduces quality. Preserve all prior requirements, including LR-033 and LR-034.
 - Acceptance: report actual agent count, verified model/reasoning settings where exposed, assignments, completed changes, integration and test evidence, and any blockers. Do not claim delegation or execution without evidence.
 
+### LR-036 — Mandatory persistent request status tracking in this file
+- Status: NEW
+- Assigned to: JARVIS (lead status coordinator)
+- Owner direction: Record acceptance and subsequent progress for every request directly in LIVE_REQUESTS.md on the live-requests branch. Update each request's Status field promptly at real transitions; do not rely only on chat or PR comments.
+- Standard statuses: NEW (not yet acknowledged); ACCEPTED (received and acknowledged); UNDER_REVIEW (requirements/evidence being reviewed); IN_PROGRESS (actual implementation underway); COMPLETED (acceptance criteria verified); NOT_COMPLETED (failed, blocked or incomplete, with reason and remaining work); REOPENED (requires renewed work or correction). Use only the applicable current status, not a sequence of unsupported claims.
+- For each transition append a concise dated status-history entry with agent, evidence/commit/test reference where available, and blocker or next step where relevant. Reconcile all earlier requests from actual evidence; do not falsely mark historical tasks complete. Record acceptance of this request itself upon reading.
+- Narrow authorization override: JARVIS may edit status fields and append status-history entries in this owner inbox solely for this tracking purpose, superseding earlier no-edit instructions only to that extent. Preserve owner request wording, IDs, history and new entries. Fetch the latest file and use optimistic SHA checks before each update; on conflict refetch and reconcile without overwriting owner changes. Lead coordinates agent updates to avoid concurrent writes. Do not merge the inbox branch or alter unrelated files under this authorization.
+- Acceptance: every acknowledged request has an accurate visible status in this file; changes are traceable, completion is evidence-based, and LR-033 final recheck includes recording current statuses before voluntary session closure.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
