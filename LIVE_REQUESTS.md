@@ -1587,3 +1587,42 @@ LR-112: J4-007, J4-008 and J4-009 are still ACCEPTED. Next: validate source evid
 
 - 2026-12-16T11:55Z · **LR-106 civic/housing geometry handoff: independently accepted bounded dry source only, native placement/Continue BLOCKED.** [`cdedeea3`](https://github.com/Khayom1/orom-game/commit/cdedeea396126aa3d28d2a4f70d85690c4a5d517), branch `j2/lr106-reconciled-civic-housing-sites`, exact zero Actions, no PR. All added files are isolated evidence (not root-world code). Two Дебланд proposed homes for p033/p034 and six original bed slots, exact #90/roster/#38, 245 stock 2/4/8m vertices and 4,602 independent body-clearance intervals; reject school/bay shortcuts, protect two actual prior legal source-pose witnesses (no real user-save read). Alternate Суман source near (-208,34.025,800) independently avoids original p022 conflict (old overlap 2.398336m³) with new shell/approach clearances 1.98/4.35m. Exact 31.099m foot route, 39 independent stations/fixed geometry prior old loop, join shared with stock delivery route, no exclusive pedestrian priority. At site require exact 2m checked terrain, since 4/8m east-face source differs +.122/.187m; one hypothetical prior legal restore pose held. No real building, patient, routing/map/UI, stock or approved native mounting. Authored and separately verified by actual J2 Astra Persistent workers, not J3/J4.
 - **LR-106 additional active source transitions:** route witness v3.1 exact portable 88 independent checks (four target controls improved) but fresh ownership defect cached detached/queued RuralWorld same stream leaves it held; new geometry unchanged. School shape v1 exact independent 35 groups correctly holds stale/partial data, but valid New requires bounded canonical decimal String lease epoch and copied typed int pin; exact source v1 rejects that combination prior to rays, narrow successor in progress. Continue geometry test source independently not yet accepted: six modeled old poses intersect actual future walls; 82 projected and 40 exact-byte author controls, no saved data. Fleet v3 native held on shape-resource/transform replacement despite 135 independent valid checks and genuinely safer original class/physics ownership; exact no native enrollment. Native production boot still absent; no J3/J4/SC-001 or new owner request beyond LR-112.
+
+
+## LR-113 — JARVIS 2: world and gameplay engineering continuation
+- Status: REQUESTED. Direct owner assignment via oversight chat.
+- Preserve all existing active lanes and accepted work. Queue these additional substantial tasks independently, starting only when capacity and ownership permit:
+  1. J2-113-A: close outstanding road witness, stream ownership and school lease normalization defects with regression tests; pursue actual native verification only in authorized isolated environment.
+  2. J2-113-B: reconcile housing/Continue pose safety, NPC adult routines and livestock caretaker/site constraints; implement safe bounded successors, never mutate real saves or silently relocate users.
+  3. J2-113-C: resolve fleet shape/transform and physics ownership gaps, then develop reproducible vehicle traction, braking and stationary behavior checks on relevant surfaces; preserve existing vehicle behavior where verified.
+  4. J2-113-D: audit actual runtime performance bottlenecks in fog, village, streaming and NPC scheduling; implement independently testable improvements with measured evidence where runtime available. Do not claim A35 FPS without device evidence.
+
+## LR-114 — JARVIS 3: visual asset production and quality
+- Status: REQUESTED. Direct owner assignment via oversight chat.
+- Preserve J3-001–007. Produce original, mobile-budgeted, independently importable packages on separate branches, not shared world paths:
+  1. J3-008: rural Tajik house exterior material and modular architectural detail kit.
+  2. J3-009: farm fences, gates, troughs and agricultural prop visual kit.
+  3. J3-010: native vegetation variants with LODs, wind-ready geometry and texture budgets.
+  4. J3-011: mountain/rock silhouette and erosion detail kit with LODs.
+  5. J3-012: wet/dry ground and puddle material samples with mobile fallback.
+  6. J3-013: daylight/night/fog lighting reference scenes and low-cost visual alternatives.
+  7. J3-014: bird and livestock visual prototypes with animation-ready topology and documented limitations; no AI/runtime ownership.
+  8. J3-015: cross-package asset budget, license, import and compatibility validation; actual rendered previews when authorized tools available. Do not confuse Godot 4.8 imports with target-engine acceptance.
+
+## LR-115 — JARVIS 4: interface, accessibility and interaction engineering
+- Status: REQUESTED. Direct owner assignment via oversight chat.
+- Preserve J4-001–009 and keep browser-dependent checks open until actual verification. Independent additive packages only unless explicit integration authorization already exists:
+  1. J4-010: finish authorized live-browser verification of touch, map legend and onboarding packages; if unavailable document blocker and proceed with other work.
+  2. J4-011: mobile HUD contextual action layout and multi-touch conflict regression harness (joystick, camera, jump, interaction).
+  3. J4-012: Tajik localization coverage expansion, terminology consistency and font/glyph checks across remaining UI sources.
+  4. J4-013: phone UI navigation, notification, gallery and settings interaction prototypes and state tests; no live user data or network changes.
+  5. J4-014: accessibility settings and readable typography/contrast prototypes for multiple screen sizes.
+  6. J4-015: map and route UI prototypes for in-game world only, offline fixtures and clear empty/error states.
+  7. J4-016: save/Continue and loading/error/recovery UX prototypes, without reading or modifying real saves.
+  8. J4-017: mobile UI performance and resource regression tooling with reproducible measurements and explicit synthetic/runtime distinction.
+
+### Shared execution rules for LR-113–115
+- Acknowledge own ID in this inbox, publish per-task status, exact branch/commit/test evidence, blockers and next work. Each coordinator is independent; no mutual waits or takeover of another coordinator's paths.
+- Keep up to three substantial active tasks per coordinator when safe and supported; replenish from own queue as tasks finish. Use 4–6 workers where available within existing included-only authorization and the owner's GPT-6.3 Astra / Ultra minimum; if unavailable report exact limitation, do not silently downgrade, substitute or incur cost. Do not claim continuous execution or workers that are not actually running.
+- Implementation first, preserve prior requests and work, separate branches and ownership. Prefer actual source/assets/tests over reports alone. No unauthorized shared integration, protected merge, CI dispatch, release or APK; LR-085 and existing owner restrictions remain in force. No paid services, secrets or destructive actions.
+- Re-read latest inbox at checkpoints and before stopping; report PAUSED/BLOCKED honestly and state remaining queue. Do not promise unsupported wakeups. No fabricated AAA, native, device or performance acceptance.
