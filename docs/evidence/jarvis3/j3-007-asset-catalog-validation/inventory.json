@@ -1,0 +1,347 @@
+{
+  "acceptance": {
+    "device": "not_run",
+    "project_integration": "not_run",
+    "rendered": "not_run",
+    "runtime_lod": "not_provided"
+  },
+  "asset_count": 21,
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "bytes": 321616,
+  "packages": [
+    {
+      "assets": [
+        {
+          "format": "glb",
+          "id": "res://assets/jarvis3/j3-001-lichen-swatch/visual_samples.glb",
+          "mesh_ids": [
+            "res://assets/jarvis3/j3-001-lichen-swatch/visual_samples.glb#mesh/variant_1_near",
+            "res://assets/jarvis3/j3-001-lichen-swatch/visual_samples.glb#mesh/variant_1_far"
+          ],
+          "sha256": "9c5b5460a396b05dd817e9b21956d57c1ec2615cba607e2d99fd6ad5593a0158",
+          "size": 30960
+        }
+      ],
+      "branch": "jarvis3/j3-001-lichen-swatch",
+      "budget_bytes": 262144,
+      "bytes": 30960,
+      "head": "2d9345f7123a909bf1d8b15bc67d7fc78912e83e",
+      "import": {
+        "engine": "4.8.stable.official.6b1d9928d",
+        "fixture_blob": "ef3f77e39ae28deaa78e4901d4856b80cfde3c6a",
+        "published_evidence": "2 native mesh nodes; 78/32 triangles.",
+        "rerun": "passed",
+        "result": "PASS j3-001-lichen-swatch mesh instances: 2"
+      },
+      "inherited_format_replay": "passed",
+      "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+      "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+      "scope": 1,
+      "slug": "j3-001-lichen-swatch"
+    },
+    {
+      "assets": [
+        {
+          "format": "glb",
+          "id": "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb",
+          "mesh_ids": [
+            "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_1_near",
+            "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_1_far",
+            "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_2_near",
+            "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_2_far",
+            "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_3_near",
+            "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_3_far"
+          ],
+          "sha256": "28733cd4572dc306a137d5545690e303ed466686d9a6f011d1962e059fac1811",
+          "size": 60496
+        }
+      ],
+      "branch": "jarvis3/j3-002-dry-slope-debris",
+      "budget_bytes": 524288,
+      "bytes": 60496,
+      "head": "b68ea7e063d8c93ff39b797de6f60aa5f0239dfa",
+      "import": {
+        "engine": "4.8.stable.official.6b1d9928d",
+        "fixture_blob": "3e6b22d0e5dcfa43b3e08958be97a6a071034987",
+        "published_evidence": "6 native mesh nodes; each pair 120/24 triangles.",
+        "rerun": "passed",
+        "result": "PASS j3-002-dry-slope-debris mesh instances: 6"
+      },
+      "inherited_format_replay": "passed",
+      "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+      "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+      "scope": 2,
+      "slug": "j3-002-dry-slope-debris"
+    },
+    {
+      "assets": [
+        {
+          "format": "glb",
+          "id": "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb",
+          "mesh_ids": [
+            "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_1_near",
+            "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_1_far",
+            "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_2_near",
+            "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_2_far",
+            "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_3_near",
+            "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_3_far"
+          ],
+          "sha256": "f507e14c3f3fd35bf659072db8ccee115d7619630681301883f16f1a4cde7586",
+          "size": 70060
+        }
+      ],
+      "branch": "jarvis3/j3-003-riparian-reeds",
+      "budget_bytes": 524288,
+      "bytes": 70060,
+      "head": "7e2713c99c2ffb9147b04de303efe67aa0957c0d",
+      "import": {
+        "engine": "4.8.stable.official.6b1d9928d",
+        "fixture_blob": "1faa8913447465fc2ba25c7c052a13e83cee8528",
+        "published_evidence": "6 native mesh nodes; 88/24, 104/28, 120/32 triangles.",
+        "rerun": "passed",
+        "result": "PASS j3-003-riparian-reeds mesh instances: 6"
+      },
+      "inherited_format_replay": "passed",
+      "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+      "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+      "scope": 3,
+      "slug": "j3-003-riparian-reeds"
+    },
+    {
+      "assets": [
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/foam_1.png",
+          "sha256": "d1451cc78ec785f9edd79ff73fad55d3b78b2b84bf8cbf4c5703f50b22bc7795",
+          "size": 8381
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/foam_2.png",
+          "sha256": "b21ea52492c9f681332fb73337f66134637087d0c17faa1dede2dc03642f3273",
+          "size": 8456
+        },
+        {
+          "format": "gdshader",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/preview.gdshader",
+          "sha256": "1e631afc250aa40100698b98cd87c5a5be163345335b595f77df2fbecc5cf5d8",
+          "size": 490
+        },
+        {
+          "dependencies": [
+            "res://assets/jarvis3/j3-004-water-surface-details/ripple_1.png",
+            "res://assets/jarvis3/j3-004-water-surface-details/foam_1.png",
+            "res://assets/jarvis3/j3-004-water-surface-details/preview.gdshader"
+          ],
+          "format": "tres",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/preview_1.tres",
+          "sha256": "871aff6420ef15de089942bf685b61feabfeaeb4393d222436d5e76bd5effca5",
+          "size": 377
+        },
+        {
+          "dependencies": [
+            "res://assets/jarvis3/j3-004-water-surface-details/ripple_2.png",
+            "res://assets/jarvis3/j3-004-water-surface-details/foam_2.png",
+            "res://assets/jarvis3/j3-004-water-surface-details/preview.gdshader"
+          ],
+          "format": "tres",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/preview_2.tres",
+          "sha256": "5b952c91a6fe23137560adffb188861b49ea9a39ac8be5b151144e1d27e3b0bf",
+          "size": 377
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/ripple_1.png",
+          "sha256": "ca53ff28373f3b90dabad06ed114801616de05fdf061ba467e82a861730f083c",
+          "size": 24092
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-004-water-surface-details/ripple_2.png",
+          "sha256": "90e132bdbf485a8b25869982770effa8a56f5850b02a3d4826d7668d5cf54130",
+          "size": 25410
+        }
+      ],
+      "branch": "jarvis3/j3-004-water-surface-details",
+      "budget_bytes": 524288,
+      "bytes": 67583,
+      "head": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "import": {
+        "engine": "4.8.stable.official.6b1d9928d",
+        "fixture_blob": "24e9d3f25f5120cd09f7085fec14d0114354edfd",
+        "published_evidence": "2 native preview ShaderMaterials and 4 128x128 Texture2D resources.",
+        "rerun": "passed",
+        "result": "PASS j3-004-water-surface-details material resources: 2"
+      },
+      "inherited_format_replay": "passed",
+      "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+      "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+      "scope": 4,
+      "slug": "j3-004-water-surface-details"
+    },
+    {
+      "assets": [
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/cloud_clear.png",
+          "sha256": "62ba71399bc8f74d23bd4a7b2843c055eeae65520026cfb0074412a017dc56ef",
+          "size": 4095
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/cloud_dusk.png",
+          "sha256": "ad34d01f5bbe15e560d781d07b115f38bf35c508c2fe59528a2a9d329f6116fe",
+          "size": 7561
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/cloud_overcast.png",
+          "sha256": "1f993a65a22731a8511127393b6d4839e210cf066f4c1ac17399b1127a4dfaac",
+          "size": 11100
+        },
+        {
+          "format": "gdshader",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/preview.gdshader",
+          "sha256": "ba67a1c134afafeabaafaa61dfef8e38fbce874f01995a5c71a43f7ac19bacce",
+          "size": 380
+        },
+        {
+          "dependencies": [
+            "res://assets/jarvis3/j3-005-weather-sky-samples/sky_clear.png",
+            "res://assets/jarvis3/j3-005-weather-sky-samples/cloud_clear.png",
+            "res://assets/jarvis3/j3-005-weather-sky-samples/preview.gdshader"
+          ],
+          "format": "tres",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/preview_1.tres",
+          "sha256": "c509e6c99eb5674b193640fac3b92761c5407f5de5f77217b2d0f735a281afbc",
+          "size": 383
+        },
+        {
+          "dependencies": [
+            "res://assets/jarvis3/j3-005-weather-sky-samples/sky_overcast.png",
+            "res://assets/jarvis3/j3-005-weather-sky-samples/cloud_overcast.png",
+            "res://assets/jarvis3/j3-005-weather-sky-samples/preview.gdshader"
+          ],
+          "format": "tres",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/preview_2.tres",
+          "sha256": "ffc38b11bea287772b00cf54fb26702ae1e7f3e03746db6dce9dd2f165c55ded",
+          "size": 389
+        },
+        {
+          "dependencies": [
+            "res://assets/jarvis3/j3-005-weather-sky-samples/sky_dusk.png",
+            "res://assets/jarvis3/j3-005-weather-sky-samples/cloud_dusk.png",
+            "res://assets/jarvis3/j3-005-weather-sky-samples/preview.gdshader"
+          ],
+          "format": "tres",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/preview_3.tres",
+          "sha256": "e8edec8fc86a21e9150decb7eeb36acc76b5bb2b9c099ae694ce5d26aef96e20",
+          "size": 381
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/sky_clear.png",
+          "sha256": "6df070dd5e7ad0d64af933feea9d5c880c10cd591d56dd386811b6b8ea1e9377",
+          "size": 722
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/sky_dusk.png",
+          "sha256": "b07de5c859f4a3540c807c0bbc568875f7bffb378789a67833cc57658ea6301a",
+          "size": 720
+        },
+        {
+          "format": "png",
+          "id": "res://assets/jarvis3/j3-005-weather-sky-samples/sky_overcast.png",
+          "sha256": "14b3d2d0e25036d4854ad937afd2226f8d26f0a9856f23fdfed4b4472c3aa673",
+          "size": 650
+        }
+      ],
+      "branch": "jarvis3/j3-005-weather-sky-samples",
+      "budget_bytes": 524288,
+      "bytes": 26381,
+      "head": "a4f8edd8c8bb39356b168ed86f99bc20e667b376",
+      "import": {
+        "engine": "4.8.stable.official.6b1d9928d",
+        "fixture_blob": "3ea02e4ab9a53668a5c79475a0c051f0e8bb31e5",
+        "published_evidence": "3 native preview ShaderMaterials and 6 128x128 Texture2D resources.",
+        "rerun": "passed",
+        "result": "PASS j3-005-weather-sky-samples material resources: 3"
+      },
+      "inherited_format_replay": "passed",
+      "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+      "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+      "scope": 5,
+      "slug": "j3-005-weather-sky-samples"
+    },
+    {
+      "assets": [
+        {
+          "format": "glb",
+          "id": "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb",
+          "mesh_ids": [
+            "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_1_near",
+            "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_1_far",
+            "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_2_near",
+            "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_2_far",
+            "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_3_near",
+            "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_3_far"
+          ],
+          "sha256": "033446cbffd14c69236f754da496455145c769133d653e3265259c4d359c8f0a",
+          "size": 66136
+        }
+      ],
+      "branch": "jarvis3/j3-006-rural-ground-detail",
+      "budget_bytes": 524288,
+      "bytes": 66136,
+      "head": "3b17e77f6cbc124207c1b6ce50b7decaa3e21a7b",
+      "import": {
+        "engine": "4.8.stable.official.6b1d9928d",
+        "fixture_blob": "922c9d70d8aecef080ced5809ef63aaba3ace781",
+        "published_evidence": "6 native mesh nodes; 82/24, 98/28, 110/32 triangles.",
+        "rerun": "passed",
+        "result": "PASS j3-006-rural-ground-detail mesh instances: 6"
+      },
+      "inherited_format_replay": "passed",
+      "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+      "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+      "scope": 6,
+      "slug": "j3-006-rural-ground-detail"
+    }
+  ],
+  "schema_version": 1,
+  "scoped_mesh_aliases": {
+    "variant_1_far": [
+      "res://assets/jarvis3/j3-001-lichen-swatch/visual_samples.glb#mesh/variant_1_far",
+      "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_1_far",
+      "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_1_far",
+      "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_1_far"
+    ],
+    "variant_1_near": [
+      "res://assets/jarvis3/j3-001-lichen-swatch/visual_samples.glb#mesh/variant_1_near",
+      "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_1_near",
+      "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_1_near",
+      "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_1_near"
+    ],
+    "variant_2_far": [
+      "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_2_far",
+      "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_2_far",
+      "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_2_far"
+    ],
+    "variant_2_near": [
+      "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_2_near",
+      "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_2_near",
+      "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_2_near"
+    ],
+    "variant_3_far": [
+      "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_3_far",
+      "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_3_far",
+      "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_3_far"
+    ],
+    "variant_3_near": [
+      "res://assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb#mesh/variant_3_near",
+      "res://assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb#mesh/variant_3_near",
+      "res://assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb#mesh/variant_3_near"
+    ]
+  }
+}

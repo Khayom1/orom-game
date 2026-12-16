@@ -1,0 +1,5 @@
+964de3eda52b9962731cf4320f7cba054d475bc2ef80d7dd795d5f2b8f6fe7e4  docs/evidence/jarvis3/j3-007-asset-catalog-validation/README.md
+6c427901eb289bf3aefd0ae73a301e21a3f384879f1b63a21ed929049d1a1b67  docs/evidence/jarvis3/j3-007-asset-catalog-validation/inventory.json
+9a7cb4fb2720cd4a9c8e54d455555ad98e78b446814218f4ef3deb176e36937c  tests/jarvis3/j3-007-asset-catalog-validation/test_catalog.py
+ef0febaa341197d0de78cf4b9c405d128bb2a7a0a14a54495d539c324060cc93  tools/jarvis3/j3-007-asset-catalog-validation/catalog.py
+3f82b67d85b515393150f8af8095ce4c758e676addd41149c76042594666c620  tools/jarvis3/j3-007-asset-catalog-validation/pins.json

@@ -1,0 +1,101 @@
+[
+  {
+    "scope": 1,
+    "slug": "j3-001-lichen-swatch",
+    "head": "2d9345f7123a909bf1d8b15bc67d7fc78912e83e",
+    "branch": "jarvis3/j3-001-lichen-swatch",
+    "files": {
+      "assets/jarvis3/j3-001-lichen-swatch/MANIFEST.json": "72755925a3bf419f2335790c7d2e22115bd2f62d",
+      "assets/jarvis3/j3-001-lichen-swatch/visual_samples.glb": "e68ae006cb5df4b7827e2eb565eda82529d2a1c1",
+      "docs/evidence/jarvis3/j3-001-lichen-swatch/README.md": "d096af62e334c67e91a193cf250fc9c1e9c90c72",
+      "docs/evidence/jarvis3/j3-001-lichen-swatch/generate.py": "d5229e37e0201f77e5ed75ea2e81a53598778adb",
+      "docs/evidence/jarvis3/j3-001-lichen-swatch/import_check.gd": "ef3f77e39ae28deaa78e4901d4856b80cfde3c6a",
+      "docs/evidence/jarvis3/j3-001-lichen-swatch/verify.py": "1f9fa7aaf15738d623d0a35bfa3d8c86ae25ba27"
+    }
+  },
+  {
+    "scope": 2,
+    "slug": "j3-002-dry-slope-debris",
+    "head": "b68ea7e063d8c93ff39b797de6f60aa5f0239dfa",
+    "branch": "jarvis3/j3-002-dry-slope-debris",
+    "files": {
+      "assets/jarvis3/j3-002-dry-slope-debris/MANIFEST.json": "c7fa9d582a3bc16ed7861923337fb185fb1cb8a4",
+      "assets/jarvis3/j3-002-dry-slope-debris/visual_samples.glb": "a5be9255d520d7662d3636db0a8ec1d6c387f774",
+      "docs/evidence/jarvis3/j3-002-dry-slope-debris/README.md": "8dea84a92988fd5b44365583c604612771332451",
+      "docs/evidence/jarvis3/j3-002-dry-slope-debris/generate.py": "d5229e37e0201f77e5ed75ea2e81a53598778adb",
+      "docs/evidence/jarvis3/j3-002-dry-slope-debris/import_check.gd": "3e6b22d0e5dcfa43b3e08958be97a6a071034987",
+      "docs/evidence/jarvis3/j3-002-dry-slope-debris/verify.py": "1f9fa7aaf15738d623d0a35bfa3d8c86ae25ba27"
+    }
+  },
+  {
+    "scope": 3,
+    "slug": "j3-003-riparian-reeds",
+    "head": "7e2713c99c2ffb9147b04de303efe67aa0957c0d",
+    "branch": "jarvis3/j3-003-riparian-reeds",
+    "files": {
+      "assets/jarvis3/j3-003-riparian-reeds/MANIFEST.json": "268eec588193b9eb05ae38b1b66ff73de36b3cc5",
+      "assets/jarvis3/j3-003-riparian-reeds/visual_samples.glb": "4be4655d98b86c5750c28e9813c96973408b9404",
+      "docs/evidence/jarvis3/j3-003-riparian-reeds/README.md": "fa0a02365d8b8b83994ac437f303e4985a76a72a",
+      "docs/evidence/jarvis3/j3-003-riparian-reeds/generate.py": "d5229e37e0201f77e5ed75ea2e81a53598778adb",
+      "docs/evidence/jarvis3/j3-003-riparian-reeds/import_check.gd": "1faa8913447465fc2ba25c7c052a13e83cee8528",
+      "docs/evidence/jarvis3/j3-003-riparian-reeds/verify.py": "1f9fa7aaf15738d623d0a35bfa3d8c86ae25ba27"
+    }
+  },
+  {
+    "scope": 4,
+    "slug": "j3-004-water-surface-details",
+    "head": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+    "branch": "jarvis3/j3-004-water-surface-details",
+    "files": {
+      "assets/jarvis3/j3-004-water-surface-details/MANIFEST.json": "5ec298deb8f6aba71c401d8e98fa81b23b6e29a4",
+      "assets/jarvis3/j3-004-water-surface-details/foam_1.png": "aeaef0551599b51baa5b7cf8fa3ebced3e6391b8",
+      "assets/jarvis3/j3-004-water-surface-details/foam_2.png": "bcf1d16cfec7539f545809fc47e700675aaf0d16",
+      "assets/jarvis3/j3-004-water-surface-details/preview.gdshader": "8ee6ac2800772b6cb6cae5bac747c6b304423657",
+      "assets/jarvis3/j3-004-water-surface-details/preview_1.tres": "da0653210dbf91c6fb0930e87c11687d60b18590",
+      "assets/jarvis3/j3-004-water-surface-details/preview_2.tres": "a634c735a479497a7ff9573893b882b4ca43b998",
+      "assets/jarvis3/j3-004-water-surface-details/ripple_1.png": "4ef093deba7ec809880affb5c6761322919da95c",
+      "assets/jarvis3/j3-004-water-surface-details/ripple_2.png": "609305c2b51879c67aa2b7fc59fee84e79c37f21",
+      "docs/evidence/jarvis3/j3-004-water-surface-details/README.md": "f84e97738c86549db84e03f9431e75a58af4dc70",
+      "docs/evidence/jarvis3/j3-004-water-surface-details/generate.py": "d5229e37e0201f77e5ed75ea2e81a53598778adb",
+      "docs/evidence/jarvis3/j3-004-water-surface-details/import_check.gd": "24e9d3f25f5120cd09f7085fec14d0114354edfd",
+      "docs/evidence/jarvis3/j3-004-water-surface-details/verify.py": "1f9fa7aaf15738d623d0a35bfa3d8c86ae25ba27"
+    }
+  },
+  {
+    "scope": 5,
+    "slug": "j3-005-weather-sky-samples",
+    "head": "a4f8edd8c8bb39356b168ed86f99bc20e667b376",
+    "branch": "jarvis3/j3-005-weather-sky-samples",
+    "files": {
+      "assets/jarvis3/j3-005-weather-sky-samples/MANIFEST.json": "fa3f63b59d153a10e056765587de581a31d3f955",
+      "assets/jarvis3/j3-005-weather-sky-samples/cloud_clear.png": "37d6a291027102b530a653b2f517653bf160c2a5",
+      "assets/jarvis3/j3-005-weather-sky-samples/cloud_dusk.png": "d4902ab21d9663fd045c717af45b1d7208b52d34",
+      "assets/jarvis3/j3-005-weather-sky-samples/cloud_overcast.png": "333206574b49215a96d51c82d5635e19929510ca",
+      "assets/jarvis3/j3-005-weather-sky-samples/preview.gdshader": "76bbf8062221088605de08ba7643e906d7e5f393",
+      "assets/jarvis3/j3-005-weather-sky-samples/preview_1.tres": "fa80cb53d28d0f09f33bb613dbcedfada84cc4b8",
+      "assets/jarvis3/j3-005-weather-sky-samples/preview_2.tres": "5a3f39efb4fb6e4d0928a556f349f7f9b3628a4b",
+      "assets/jarvis3/j3-005-weather-sky-samples/preview_3.tres": "f8704980ce9a01fe87e824b70771be008ca48586",
+      "assets/jarvis3/j3-005-weather-sky-samples/sky_clear.png": "63b641836adca2eb6421c84426a5b8d2d93253f7",
+      "assets/jarvis3/j3-005-weather-sky-samples/sky_dusk.png": "32671e8cafe5f07a4d7fde37d84b336a2a33f0a7",
+      "assets/jarvis3/j3-005-weather-sky-samples/sky_overcast.png": "056050953b2037e3235e73b1bfba919ad48b08fd",
+      "docs/evidence/jarvis3/j3-005-weather-sky-samples/README.md": "6afbeb52e655cc3d39f507a0135a6d6c03c0dedb",
+      "docs/evidence/jarvis3/j3-005-weather-sky-samples/generate.py": "d5229e37e0201f77e5ed75ea2e81a53598778adb",
+      "docs/evidence/jarvis3/j3-005-weather-sky-samples/import_check.gd": "3ea02e4ab9a53668a5c79475a0c051f0e8bb31e5",
+      "docs/evidence/jarvis3/j3-005-weather-sky-samples/verify.py": "1f9fa7aaf15738d623d0a35bfa3d8c86ae25ba27"
+    }
+  },
+  {
+    "scope": 6,
+    "slug": "j3-006-rural-ground-detail",
+    "head": "3b17e77f6cbc124207c1b6ce50b7decaa3e21a7b",
+    "branch": "jarvis3/j3-006-rural-ground-detail",
+    "files": {
+      "assets/jarvis3/j3-006-rural-ground-detail/MANIFEST.json": "8a4ad1ef6aadcec8937c72a46850875376e3d367",
+      "assets/jarvis3/j3-006-rural-ground-detail/visual_samples.glb": "c4bbb41591637e4d22240b8370f6084f1b71886e",
+      "docs/evidence/jarvis3/j3-006-rural-ground-detail/README.md": "f5a13f5854cf69a8536f30c842594b789adbb768",
+      "docs/evidence/jarvis3/j3-006-rural-ground-detail/generate.py": "d5229e37e0201f77e5ed75ea2e81a53598778adb",
+      "docs/evidence/jarvis3/j3-006-rural-ground-detail/import_check.gd": "922c9d70d8aecef080ced5809ef63aaba3ace781",
+      "docs/evidence/jarvis3/j3-006-rural-ground-detail/verify.py": "1f9fa7aaf15738d623d0a35bfa3d8c86ae25ba27"
+    }
+  }
+]
