@@ -1,0 +1,150 @@
+{
+  "externals": [],
+  "geometry": "one opaque matte glTF primitive per file; baked vertex colors, no textures",
+  "materials_srgb_authoring": {
+    "blue": "#62727d",
+    "carrot": "#ca8f3d",
+    "ceil": "#d4c5a6",
+    "concrete": "#ada897",
+    "crate": "#9b714d",
+    "cream": "#e4d3a7",
+    "dark": "#34403c",
+    "floor": "#bfab8b",
+    "glass": "#555f56",
+    "iron": "#655c55",
+    "jute": "#af9168",
+    "leaf": "#75854b",
+    "lightwood": "#b68654",
+    "masonry": "#9d8a76",
+    "metal-g": "#778887",
+    "metal-m": "#986c60",
+    "paint": "#f4e6be",
+    "patch": "#c3ab8d",
+    "plaster-g": "#d0b696",
+    "plaster-m": "#aeb79c",
+    "red": "#a66043",
+    "shop-interior": "#d7c9ac",
+    "sign-g": "#335955",
+    "sign-m": "#623f31",
+    "trim-g": "#486865",
+    "trim-m": "#4f644e",
+    "wood": "#805a40"
+  },
+  "outputs": {
+    "general-door-leaf.glb": {
+      "bounds_m": [
+        [
+          0,
+          0.008,
+          -0.06
+        ],
+        [
+          1.118,
+          2.142,
+          0.06
+        ]
+      ],
+      "bytes": 5572,
+      "draw_primitives": 1,
+      "sha256": "34a42d9e1acc55fed51a39e6614435ea9ecdf863d036a782c7089cdadf3a672e",
+      "triangles": 72,
+      "vertices": 144
+    },
+    "general-far.glb": {
+      "bounds_m": [
+        [
+          -4.21,
+          -0.025,
+          -3.2
+        ],
+        [
+          4.21,
+          3.4516,
+          6.21
+        ]
+      ],
+      "bytes": 45272,
+      "draw_primitives": 1,
+      "sha256": "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960",
+      "triangles": 832,
+      "vertices": 1399
+    },
+    "general-near.glb": {
+      "bounds_m": [
+        [
+          -4.21,
+          -0.025,
+          -3.2
+        ],
+        [
+          4.21,
+          3.4746,
+          6.21
+        ]
+      ],
+      "bytes": 94376,
+      "draw_primitives": 1,
+      "sha256": "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3",
+      "triangles": 1624,
+      "vertices": 2983
+    },
+    "grocery-door-leaf.glb": {
+      "bounds_m": [
+        [
+          0,
+          0.008,
+          -0.06
+        ],
+        [
+          1.038,
+          2.142,
+          0.06
+        ]
+      ],
+      "bytes": 5556,
+      "draw_primitives": 1,
+      "sha256": "a8dc32fe2798d66bff3bf6645f651a983f814449717d824fe15638f4b4c2b93c",
+      "triangles": 72,
+      "vertices": 144
+    },
+    "grocery-far.glb": {
+      "bounds_m": [
+        [
+          -3.49,
+          -0.025,
+          -2.63
+        ],
+        [
+          3.49,
+          3.6752,
+          5.71
+        ]
+      ],
+      "bytes": 40804,
+      "draw_primitives": 1,
+      "sha256": "bbdf2b6ae9b114035e1489a4088b70ae6f5fdefe95a4a1c270507d47dc107e0a",
+      "triangles": 720,
+      "vertices": 1264
+    },
+    "grocery-near.glb": {
+      "bounds_m": [
+        [
+          -3.49,
+          -0.025,
+          -2.63
+        ],
+        [
+          3.49,
+          3.655,
+          5.71
+        ]
+      ],
+      "bytes": 87668,
+      "draw_primitives": 1,
+      "sha256": "1ef0b88ce92c247b70ed2a593b87d7d281d88a08f77aff634dec8df33b7fee00",
+      "triangles": 1476,
+      "vertices": 2776
+    }
+  },
+  "position_unit": "m"
+}
