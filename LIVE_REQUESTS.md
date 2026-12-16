@@ -588,6 +588,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - For the 12 livestock households, implement realistic recurring care: e.g. three daily care/check/feed/water rounds where appropriate, or morning turnout to suitable pasture, daytime grazing and evening return, with shelter feeding during unsuitable weather. Choose species-appropriate schedules from authoritative regional husbandry sources; water access and welfare must not be reduced to arbitrary three drinks. Adapt to rain, snow, heat, season, pasture availability and household responsibilities. Persist animal ownership and daily state across saves. 
 - Split into independent specialists for fictional histories/roster consistency, property ownership, calendar and planning, weather-aware husbandry, navigation/animation and mobile simulation optimization, with independent review. Preserve previous work and J2 boundaries. Acceptance: all 40 coherent household records, 12 functional livestock households, actual playable multi-day scenarios across weather conditions, ownership and save/reload consistency, measured mobile budgets and exact PR evidence. Do not mark complete for prose alone. Continue under LR-043 and report actual current worker allocation and progress.
 
+### LR-069 — J2 immediate factual progress and active work report
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Owner requests a fresh concise report in this ledger only: actual active workers and assignments, queued packages, completed asset types and counts, exact PRs/commits, independent review results, blockers and remaining work for LR-061 through LR-067. Distinguish local drafts, published assets and integrated gameplay. Report scheduler wake/dispatch evidence and continue substantive authorized work without waiting for a chat reply. No J1 interference or duplicate work.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
