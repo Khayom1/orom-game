@@ -1,0 +1,31 @@
+<!doctype html><html lang="tg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OROM · Нишонаҳои харита</title>
+<style>body{margin:0;background:#f9fbfc;color:#142731;font:1rem system-ui}main{margin:0 auto;max-width:72rem;padding:1rem;display:grid;gap:1rem}.controls{display:flex;gap:.6rem;flex-wrap:wrap}label{display:inline-flex;align-items:center;min-height:44px;gap:.4rem}button,select{font:inherit;min-height:44px;color:inherit;background:white}button{padding:.5rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #18469a}fieldset{min-width:0}#map{display:block;width:100%;height:clamp(14rem,48vw,25rem);background:#e2ebee;border-radius:12px}ol{padding-left:2rem;display:grid;gap:.35rem}p,h1,h2{margin:.25rem 0}#empty[hidden]{display:none}circle{fill:#194657;stroke:#fff;stroke-width:2}text{fill:#fff;text-anchor:middle;dominant-baseline:central;font:700 11px system-ui}</style>
+<main><header><h1>Нишонаҳои харита</h1><p>Деҳаҳо ва нуқтаҳо намунавӣ ҳастанд. Ин харитаи бозӣ нест.</p></header>
+<label>Деҳа <select id="village"><option value="all">Ҳамаи деҳаҳо</option></select></label><fieldset><legend>Намуди ҷой</legend><div class="controls" id="types"></div><button id="reset" type="button">Барқарор кардани филтрҳо</button></fieldset>
+<svg id="map" aria-hidden="true"></svg><section aria-labelledby="result"><h2 id="result">Ҷойҳои пайдошуда</h2><p id="count" role="status"></p><p id="empty" hidden>Ҷое пайдо нашуд. Филтрҳоро тағйир диҳед.</p><ol id="list"></ol></section></main>
+<script type="module">
+import {villages,categories,filter,project} from './map.mjs';
+const el=id=>document.getElementById(id),select=el('village'),types=el('types'),map=el('map');
+for(const [key,name] of Object.entries(villages))select.add(new Option(name,key));
+for(const [key,name] of Object.entries(categories)){
+ const label=document.createElement('label'), input=document.createElement('input');input.type='checkbox';input.value=key;input.checked=true;
+ label.append(input,name);types.append(label);
+}
+const selected=()=>[...types.querySelectorAll('input:checked')].map(x=>x.value);
+function draw(){
+ const result=filter(select.value,selected()), list=el('list');list.replaceChildren();map.replaceChildren();
+ const {width:w,height:h}=map.getBoundingClientRect();
+ if(w>=24&&h>=24)map.setAttribute('viewBox','0 0 '+w+' '+h);
+ for(const [i,[id,v,c,x,y]] of result.entries()){
+  const li=document.createElement('li');li.textContent=categories[c]+' · '+villages[v];list.append(li);
+  if(w<24||h<24)continue;
+  const [cx,cy]=project(x,y,w,h),ns='http://www.w3.org/2000/svg',circle=document.createElementNS(ns,'circle'),text=document.createElementNS(ns,'text');
+  for(const [k,val] of Object.entries({cx,cy,r:11}))circle.setAttribute(k,val);
+  text.setAttribute('x',cx);text.setAttribute('y',cy);text.textContent=i+1;map.append(circle,text);
+ }
+ el('count').textContent='Шумораи ҷойҳо: '+result.length;el('empty').hidden=result.length!==0;
+}
+select.addEventListener('change',draw);types.addEventListener('change',draw);
+el('reset').addEventListener('click',()=>{select.value='all';for(const x of types.querySelectorAll('input'))x.checked=true;draw();});
+new ResizeObserver(draw).observe(map);draw();
+</script></html>
