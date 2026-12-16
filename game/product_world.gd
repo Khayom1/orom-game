@@ -3,6 +3,8 @@ extends Node
 ## All normal input still passes through the original movement/interaction system.
 const VehicleDirectory = preload("res://game/vehicle_directory.gd")
 const Vehicle = preload("res://game/vehicle.gd")
+const Parking=preload("res://game/fleet_parking_stream.gd")
+const FleetCatalog=preload("res://game/fleet_parking_catalog.gd")
 const RuralPickup = preload("res://game/rural_pickup.gd")
 const Lan = preload("res://game/lan_session.gd")
 const Visual = preload("res://game/character_visual.gd")
@@ -10,7 +12,8 @@ const ResidentActivity = preload("res://game/resident_activity.gd")
 const SharedObjects = preload("res://game/shared_objects.gd")
 var game
 var vehicle: RigidBody3D
-var fleet: Array[RigidBody3D]=[]
+var fleet: Array[RigidBody3D]=[] # Four existing legacy/LAN slots. Never append the parked fleet.
+var parking:Node3D
 var phone: Node3D
 var lan: Node
 var car_camera: Camera3D
@@ -134,7 +137,26 @@ func setup(owner_game: Node3D) -> void:
 	objects.name="SharedObjects"
 	add_child(objects)
 	objects.setup(game,self)
+	parking=Parking.new()
+	parking.name="RuralFleetParking"
+	add_child(parking)
+	parking.setup(game)
+	parking.attached.connect(_parked_car_attached)
+	parking.detaching.connect(_parked_car_detaching)
 	_ready_complete = true
+
+func additional_fleet_catalog()->Dictionary:
+	return FleetCatalog.specs()
+
+func _parked_car_attached(car:RigidBody3D)->void:
+	car.board_requested.connect(_board_requested.bind(car))
+	car.exit_requested.connect(_exit_requested)
+	car.wildlife_disturbed.connect(game.life.notify_birds)
+
+func _parked_car_detaching(car:RigidBody3D)->void:
+	# A recently used parked car may still be the idle selection. No caller
+	# should retain a freed body when the normal boarding fallback is used.
+	if vehicle==car and seat<0:vehicle=fleet[0]
 
 func handle_action(action: StringName) -> bool:
 	if not _ready_complete: return false
@@ -273,7 +295,7 @@ func _update_input() -> void:
 func _board_requested(actor: Node3D, index: int, source: RigidBody3D=null) -> void:
 	if actor!=game.player or transition or seat>=0: return
 	if source==null: source=vehicle
-	if source not in fleet: return
+	if source not in fleet and (parking==null or not parking.contains(source)):return
 	if source.has_method("can_guest_board") and not source.can_guest_board(actor):
 		var lender := str(VehicleDirectory.OWNER_NAMES.get(source.get_meta("owner_id",""),"соҳиби мошин"))
 		game._show_subtitle("Аз %s иҷозат пурсед. Харита › Мошинҳо"%lender,"",4.0)
@@ -296,6 +318,7 @@ func _start_board(index: int, accepted_by_host:=false) -> void:
 	elif not vehicle.board(game.player,index):
 		game._show_subtitle("Курсӣ дастрас нест.","",2.5)
 		return
+	if parking!=null and parking.contains(vehicle):parking.wake_after_board(vehicle)
 	seat=index
 	transition=true
 	_exiting=false
@@ -724,6 +747,8 @@ func _can_start_session() -> String:
 		return "Барои оғоз ё пайвастани LAN аввал аз мошин фароед."
 	if game.interaction.held!=null or game.interaction.busy:
 		return "Аввал ашёи дар дастбударо гузоред."
+	if parking!=null and not parking.prepare_lan():
+		return "Аввал мошини умумиро боздоред, баъд LAN-ро оғоз кунед."
 	return ""
 
 @rpc("any_peer","call_remote","reliable",2)
