@@ -398,7 +398,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: report actual agent count/configuration evidence, assignments, official/experienced-developer sources, before/after playable area and content, integrated commits, representative visual/runtime evidence, fixed defects, performance measurements and remaining gaps. Keep LR-036 statuses accurate, comply with LR-033/037/038 and zero additional cost; if model gate or resource limits block work, report and preserve resumable handoff.
 
 ### LR-042 — URGENT regression recovery against yesterday's signed APK
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / lead integration and all affected workers
 - Owner reports a serious regression: the current game world is becoming smaller and some aspects were better in the APK built and signed yesterday (2026-12-15, owner local date). The owner recalls approximately 3 km of city/world extent in that APK; treat this as a reported observation, not a verified measurement. This is an urgent corrective priority over further potentially regressive integration.
 - Locate the exact previously signed APK, its artifact identity, SHA256, signing certificate fingerprint, source commit, export settings and build receipt. Preserve it and its source as an immutable reference; do not overwrite or delete it. If any evidence is missing, independently recover it from authorized existing artifacts/history and state the remaining uncertainty. Preserve current useful work in separate branches.
@@ -503,3 +503,5 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-038 · IN_PROGRESS → NOT_COMPLETED · OROM not finished / no AAA parity. Four real product patches are staged and smoke-tested at 6fab2c4, not released. No replacement signed APK.
 - 2026-12-16 UTC · JARVIS · LR-039 · IN_PROGRESS → NOT_COMPLETED · Source16 already has seven shoreline sparrows and four goats. #17 at 6135787 fixes actual bird landing/perch contact (50/50) and player-triggered flight on vehicle horn (Main 16/16); included in 6fab2c4. No additional species, two-peer or device acceptance.
 - 2026-12-16 UTC · JARVIS · LR-040 · IN_PROGRESS → NOT_COMPLETED · #19 f432e118 adds a genuine high-roof load-carrying shuttle variant to the existing fleet (stock two SUV and pickup retained; native 20/20 each, incorporated in 6fab2c4). Official BeamNG and Godot docs and original manufacturer data used; no parity claim. Rough damper #16 still fails 14/16 in targeted fixture, intentionally excluded. Fleet expansion/ride dynamics, long drive/render/device verification remain.
+
+- 2026-12-16 UTC · JARVIS · LR-042 · NEW → IN_PROGRESS · Two verified GPT-6.3 Astra Ultra workers assigned separately to signed baseline provenance/comparison and actual world regression repair. LR-041 expansion remains queued behind this regression gate. No new APK, merge, or promotion.
