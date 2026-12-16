@@ -324,6 +324,17 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Reserve sufficient capacity for the final check and a safe handoff. If a hard platform limit, explicit stop, or connectivity failure prevents checking or completing new work, respect that limit and record the exact blocker and pending requests where possible. Do not restart sessions automatically, bypass limits or incur additional costs.
 - Acceptance: Record the final checked inbox SHA, newly discovered request IDs (or none), their disposition, and any unfinished work in the existing coordination record before voluntary session closure.
 
+### LR-034 — AAA-inspired studio-grade production and Galaxy A35 optimization
+- Status: NEW
+- Assigned to: JARVIS and authorized OROM engineering agents
+- Owner direction: Operate with the engineering discipline of a major professional game studio: coordinated ownership, art direction, technical design, implementation, integration, QA, performance profiling and release validation. Deliver real improvements, not reports alone.
+- Maximize graphics, audio and physics quality toward AAA reference standards within the actual mobile hardware budget. Preserve the coherent Tajik world, offline operation, existing features, original or properly licensed assets, and zero additional cost. AAA is a quality aspiration, not a claim of achieved parity.
+- Graphics: improve terrain, vegetation, water, weather/fog, lighting, materials, shadows, animation, LOD, texture streaming and visual consistency. Use scalable mobile rendering and measured quality tiers; eliminate visible artifacts and unnecessary GPU work.
+- Audio: improve spatial ambience, environmental transitions, footsteps, water, vehicles, interaction sounds, mixing and synchronization; control voice counts, memory and CPU usage.
+- Physics: improve collision reliability, movement, vehicle traction and suspension, object interactions, animation synchronization and stable simulation; profile CPU cost and avoid unnecessary active bodies.
+- Primary device: Samsung Galaxy A35 5G, 128 GB storage / 8 GB RAM. Prioritize sustained smooth gameplay over expensive visual effects. Target stable 30 FPS (33.3 ms frame budget) in representative demanding scenes, with optional 60 FPS only if measured sustainable. Profile fog, villages, vegetation, vehicles and long sessions; measure frame-time percentiles, CPU/GPU bottlenecks, memory, thermal throttling, loading and APK size. Use adaptive quality, culling, batching, LOD, compression and resource budgets where evidence supports them. Do not assume all 8 GB RAM is available to the game.
+- Acceptance: implement and verify improvements against matched baseline scenes, produce an exact-source Android ARM64 build where supported, report measurable results and visual/audio/runtime evidence, and retain unresolved defects. Physical-device performance must not be claimed without actual Galaxy A35 testing; request owner testing only when necessary. Preserve LR-033 final inbox recheck and all earlier applicable requirements. No unauthorized spending or sessions.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
