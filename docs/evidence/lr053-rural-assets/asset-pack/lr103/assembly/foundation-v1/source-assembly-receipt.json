@@ -1,0 +1,259 @@
+{
+  "APK_or_CI": false,
+  "Godot_engine_started": false,
+  "authority": {
+    "blob": "8ad504eacf91c118596aeb02634b8144a95a4d46",
+    "commit": "3698a430fc7f8ff08ac03f7023f3a3198e061742",
+    "lr": "LR-103",
+    "path": "LIVE_REQUESTS.md"
+  },
+  "base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidate_tree": "3e6c0f04835de982ab9ac30e17a6382577307de9",
+  "canonical_plan_sha256": "a268222187ff60a631af9f7cc3b5ba63f065867901ac325abed9b87ad0e05a18",
+  "changed": {
+    "game/lr099/lan_beacon.gd": {
+      "op": "ADD",
+      "sha256": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32",
+      "source_file": "game/lr099/lan_beacon.gd",
+      "source_group": "lan"
+    },
+    "game/lr099/lan_group_session.gd": {
+      "op": "ADD",
+      "sha256": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27",
+      "source_file": "game/lr099/lan_group_session.gd",
+      "source_group": "lan"
+    },
+    "game/lr099/lan_lobby_policy.gd": {
+      "op": "ADD",
+      "sha256": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa",
+      "source_file": "game/lr099/lan_lobby_policy.gd",
+      "source_group": "lan"
+    },
+    "game/lr099_startup/startup_flow.gd": {
+      "op": "ADD",
+      "sha256": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+      "source_file": "game/lr099_startup/startup_flow.gd",
+      "source_group": "menu"
+    },
+    "game/lr099_startup/startup_menu.gd": {
+      "op": "ADD",
+      "sha256": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30",
+      "source_file": "game/lr099_startup/startup_menu.gd",
+      "source_group": "menu"
+    },
+    "game/lr099_startup/startup_menu.tscn": {
+      "op": "ADD",
+      "sha256": "adf06e8903cb1a7f399386bedbf582017d330ac71c37f8547931fd5c7567e311",
+      "source_file": "game/lr099_startup/startup_menu.tscn",
+      "source_group": "menu"
+    },
+    "game/lr099_startup/startup_policy.gd": {
+      "op": "ADD",
+      "sha256": "ba6e58f2bff3791432e5b9448869535493576eac1828cca586f047a974ce593a",
+      "source_file": "game/lr099_startup/startup_policy.gd",
+      "source_group": "menu"
+    },
+    "game/lr099_startup/startup_settings.gd": {
+      "op": "ADD",
+      "sha256": "5c874f16f93737e347e363d95d991268aac771c420eeafb787d0e37cec3f2c47",
+      "source_file": "game/lr099_startup/startup_settings.gd",
+      "source_group": "menu"
+    },
+    "game/lr103_dialogue/corpus.tg.json": {
+      "op": "ADD",
+      "sha256": "5737db900adc88bec214693b7590dd2e32818c15c52a560fd2fc492219d869f1",
+      "source_file": "corpus.tg.json",
+      "source_group": "dialogue"
+    },
+    "game/lr103_dialogue/dialogue_context_native.gd": {
+      "op": "ADD",
+      "sha256": "00e8568af83de1473dcf4e0af51fb4a8445ddf7268ccc6bcd4a711416062b4f8",
+      "source_file": "dialogue_context_native.gd",
+      "source_group": "dialogue"
+    },
+    "game/lr103_dialogue/dialogue_host_bridge.gd": {
+      "op": "ADD",
+      "sha256": "481ff1f7810227a747c0507483dc1bdba6b88822cec9dbd4cd956bfc0fb07699",
+      "source_file": "dialogue_host_bridge.gd",
+      "source_group": "dialogue"
+    },
+    "game/lr103_legacy/legacy_relationships_bridge.gd": {
+      "op": "ADD",
+      "sha256": "0781094323a3e40bcc69135033af57577c3143c81509007cb06499f8d00f8601",
+      "source_file": "game/legacy_relationships_bridge.gd",
+      "source_group": "legacy"
+    },
+    "game/managed_checkpoint_policy.gd": {
+      "op": "ADD",
+      "sha256": "397604be60f932127857438b126615152b1c501250418d5c0ee8d538f08bb19e",
+      "source_file": "game/managed_checkpoint_policy.gd",
+      "source_group": "checkpoint"
+    },
+    "game/village_identity.gd": {
+      "op": "ADD",
+      "sha256": "b35f32848abcc903dfba5b33d0c4fd880852e2a6d4c027df93dfa91dc45852b3",
+      "source_file": "game/village_identity.gd",
+      "source_group": "village"
+    },
+    "game/village_start_adapter.gd": {
+      "op": "ADD",
+      "sha256": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937",
+      "source_file": "game/village_start_adapter.gd",
+      "source_group": "village"
+    },
+    "game/village_start_policy.gd": {
+      "op": "ADD",
+      "sha256": "97df593cafe5bcff9084f2da3361f51b9109821d97b4cd6592f16d5cb3235f14",
+      "source_file": "game/village_start_policy.gd",
+      "source_group": "village"
+    },
+    "game/world_save.gd": {
+      "after": "fd7db59ce3d2b45c205f3bcca39273dfd7d4cabf3ce9c8a74a616dc9b457e7f4",
+      "before": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb",
+      "hunks": 9,
+      "op": "EXACT_ONE_FILE_PATCH",
+      "patch": "ed1fa7c4d7521af1e5f2fabdaa4e2f7441b72754c1b464d3e435e2e7eb5996c7",
+      "source_group": "checkpoint"
+    }
+  },
+  "default_entry_changed": false,
+  "historical_stock_disk_behavior_unchanged": true,
+  "integration_ready": false,
+  "live_activated": false,
+  "managed_writer_admitted": false,
+  "native_verified": false,
+  "outstanding": {
+    "apk_ci_device_release": {
+      "reason": "No build, CI, PR, APK, A35 or deployment; owner gates unchanged.",
+      "status": "HOLD"
+    },
+    "caption_native": {
+      "reason": "Bridge and corpus optional and inert. Host/site/LOS/presenter playback not verified.",
+      "status": "HOLD"
+    },
+    "catalog_asset_physical": {
+      "reason": "Catalog/intake and actual resource/site collision/LOD and forecourt proofs do not imply integration into this tree.",
+      "status": "HOLD"
+    },
+    "lan_gameplay_voice": {
+      "reason": "Lobby source optional and disconnected. No real hosting, gameplay, voice or mixed versions.",
+      "status": "HOLD"
+    },
+    "main_productworld_input_arbiter": {
+      "reason": "Excluded. Corrected independently accepted Main/ProductWorld diff and owner-scoped wiring are not supplied by this exact assembly cut.",
+      "status": "HOLD"
+    },
+    "shared_lease_native": {
+      "reason": "No verified separate native lease or native execution here; historical public source reconstructed, private state not recovered.",
+      "status": "HOLD"
+    },
+    "stable_installation_previous_saves": {
+      "reason": "No migration, live slot read or write, resident writer admission, or legacy sidecar conversion. Future managed input initially holds checkpoint and both resident writers; do not call admit_managed_solo.",
+      "status": "HOLD"
+    },
+    "startup_adapter_bridge": {
+      "reason": "New/Continue and LAN bridge handshake, authoritative slot/reservation checks, terminal callbacks and real lifecycle not wired.",
+      "status": "HOLD"
+    }
+  },
+  "physical_source_readback_only": true,
+  "private_J1_checkpoint_recovered": false,
+  "project_bytes": 23738647,
+  "project_count": 828,
+  "project_file_manifest_sha256": "609df9036056dfd000a596d49edb268b2ed08cdc22b7510976ddd7eabdc852d6",
+  "proof_level": "exact_public_source_only; no native compilation or playback",
+  "python_normal_and_optimized_same": true,
+  "schema": "orom.lr103.disposable-source-assembly/1",
+  "source_lock_sha256": "1288e58fe021cbed34ccbe787a7df0f5ec7d78d5e6520d8830e33986ca9cd662",
+  "source_refs": {
+    "base": {
+      "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+      "prefix": "",
+      "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+    },
+    "checkpoint": {
+      "commit": "e9fbe20fbaaa6140c5ec10ceffb35f7961be6ac5",
+      "parent": "b886f1a5ab9139c7d7a5f234e783f33c245a64b9",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/checkpoint-gate-v1/",
+      "tree": "59757878222b8e3fb92ade08eadc40c23b9f98e0"
+    },
+    "dialogue": {
+      "commit": "780b96dd8d5342334182140685a2074ed3650bc8",
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/",
+      "tree": "2af86d9e5a747a902aaf7ab1daf38b79893ca69f"
+    },
+    "lan": {
+      "commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/",
+      "tree": "829f5415b416c34a9a2f9b8ed1e8e868cadfe4c8"
+    },
+    "legacy": {
+      "commit": "b886f1a5ab9139c7d7a5f234e783f33c245a64b9",
+      "parent": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/legacy-relationships-v1/",
+      "tree": "7dba10a0bb79fd93fee0c59bd6a383afe50ab70e"
+    },
+    "menu": {
+      "commit": "326613e95d31ff640d1da04733f39d4c8b8e65f9",
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/",
+      "tree": "d6e1fbebe31386c5029f97522fe0500583fa695e"
+    },
+    "village": {
+      "commit": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/",
+      "tree": "6cf39e81232239a21e9c9e301780dec82e7aa3a3"
+    }
+  },
+  "source_tests": {
+    "Godot_engine_started": false,
+    "candidate_tree": "3e6c0f04835de982ab9ac30e17a6382577307de9",
+    "checks": {
+      "identity": 34,
+      "refusal": 29,
+      "transaction": 18
+    },
+    "plan_only_native": false,
+    "runtime_integration": false,
+    "total": 81
+  },
+  "static_dependencies_present": {
+    "game/lr099/lan_beacon.gd": [
+      "game/lr099/lan_lobby_policy.gd"
+    ],
+    "game/lr099/lan_group_session.gd": [
+      "game/lan_session.gd",
+      "game/lr099/lan_beacon.gd",
+      "game/lr099/lan_lobby_policy.gd"
+    ],
+    "game/lr099_startup/startup_flow.gd": [
+      "game/lr099_startup/startup_policy.gd"
+    ],
+    "game/lr099_startup/startup_menu.gd": [
+      "game/lr099_startup/startup_flow.gd",
+      "game/lr099_startup/startup_settings.gd"
+    ],
+    "game/lr099_startup/startup_menu.tscn": [
+      "game/lr099_startup/startup_menu.gd"
+    ],
+    "game/lr099_startup/startup_settings.gd": [
+      "game/lr099_startup/startup_policy.gd"
+    ],
+    "game/village_start_adapter.gd": [
+      "game/village_identity.gd",
+      "game/village_start_policy.gd"
+    ],
+    "game/world_save.gd": [
+      "game/managed_checkpoint_policy.gd",
+      "game/rural_layout.gd"
+    ]
+  },
+  "stock_count": 812,
+  "stock_fallback_entry": "res://game/main.tscn",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "writes_user_data": false
+}

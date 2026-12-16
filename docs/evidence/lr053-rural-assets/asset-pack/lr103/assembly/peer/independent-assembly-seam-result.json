@@ -1,0 +1,31 @@
+{
+  "CI_or_APK": false,
+  "checkpoint_arbiter_seam": {
+    "arbiter_patch": "6ec2f9855318461fd76a61e4b5da0c3c6cec6eb871b10e2a57f76acb4d8493d4",
+    "bytes": 23753234,
+    "count": 829,
+    "derived_main": "399bf13566bbd64cc9dc328b1fe01783633c033fd8248a897f0034ba467f397f",
+    "derived_product_world": "ea8566228126bfa9559824326aea9106705ae89cc72be4e481bd52dfa95b84c6",
+    "desktop_or_android_executed": false,
+    "in_memory_tree": "dda628bacba165064d0129dd28c5d85759608018",
+    "managed_outcomes": [
+      "New: place_once + held",
+      "Continue: checkpoint_restored + restored"
+    ],
+    "policy": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03",
+    "source_only_no_receiver": true,
+    "writer_admission_conflicts_both_orders": true
+  },
+  "foundation": {
+    "bytes": 23738647,
+    "changes": 17,
+    "count": 828,
+    "manifest_sha256": "609df9036056dfd000a596d49edb268b2ed08cdc22b7510976ddd7eabdc852d6",
+    "stock_entry": "res://game/main.tscn",
+    "tree": "3e6c0f04835de982ab9ac30e17a6382577307de9"
+  },
+  "native_executed": false,
+  "real_saves_attempted": false,
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}
