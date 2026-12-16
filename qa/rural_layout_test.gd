@@ -15,7 +15,7 @@ func run() -> void:
 	var road_length:=0.0
 	var highest_grade:=0.0
 	var max_error:=0.0
-	for road in Rural.ROADS:
+	for road in Rural.BASE_ROADS:
 		for i in range(road.points.size()-1):
 			var a: Vector3=road.points[i];var b: Vector3=road.points[i+1]
 			var distance:=Vector2(a.x,a.z).distance_to(Vector2(b.x,b.z))

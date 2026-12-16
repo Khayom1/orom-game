@@ -19,13 +19,13 @@
   "files": [
     {
       "file": "game/rural_layout.gd",
-      "bytes": 14673,
-      "sha256": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5"
+      "bytes": 17882,
+      "sha256": "479cb4694f8699d0ae85896652f030bb8368dcac9d5a048d6be33ede08e32e7d"
     },
     {
       "file": "game/rural_world.gd",
-      "bytes": 27161,
-      "sha256": "2f7e80706394b42d4d32c658024eebcc682a6888c65148b46c30a1c36b3a08cb"
+      "bytes": 30151,
+      "sha256": "920692ed57c70b440e9c62295f183df58aefc76ecd90a9375af890b87446386f"
     },
     {
       "file": "game/orchard_lod.gd",

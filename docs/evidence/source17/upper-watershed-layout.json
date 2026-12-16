@@ -1,0 +1,152 @@
+{
+	"checks": [
+		{
+			"detail": null,
+			"passed": true,
+			"test": "new playable development retains the original district size and rural settlement count"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "original inland settlement definitions remain exact"
+		},
+		{
+			"detail": {
+				"base_sha256": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+				"grid_probes": 7509
+			},
+			"passed": true,
+			"test": "all probed old elevations, roads, and water are exact outside the intentional extension; existing stream bed preserved"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "old valley-to-spring navigation is unchanged"
+		},
+		{
+			"detail": {
+				"added_m": 818.6828870773315,
+				"max_grade": 0.14507550383295476
+			},
+			"passed": true,
+			"test": "upper lane and footpath add useful continuous distance at a modest surveyed grade"
+		},
+		{
+			"detail": {
+				"gravel": 802,
+				"max_error_m": 1.52587890625e-05,
+				"samples": 802
+			},
+			"passed": true,
+			"test": "new road and footpath centerlines meet actual dry gravel terrain after the natural spring approach"
+		},
+		{
+			"detail": 0.359793284714784,
+			"passed": true,
+			"test": "original spring approach is still continuous, with no wall at the grading transition"
+		},
+		{
+			"detail": [
+				"(280.0, 92.0, 1578.0)",
+				"(280.0, 92.0, 1578.0)",
+				"(280.0, 92.0, 1578.0)",
+				"(355.0, 97.0, 1640.0)",
+				"(450.0, 105.0, 1690.0)",
+				"(500.0, 109.0, 1770.0)",
+				"(500.0, 111.0, 1792.0)",
+				"(493.0, 113.0, 1812.0)",
+				"(488.0, 119.5, 1857.0)",
+				"(460.0, 126.7, 1899.0)",
+				"(421.0, 133.5, 1925.0)",
+				"(373.0, 134.0, 1942.0)",
+				"(366.8175, 133.2974, 1944.248)",
+				"(370.0, 134.0, 1953.0)"
+			],
+			"passed": true,
+			"test": "connected shipped navigation reaches ridge_shelter from Chashmasor"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "level, dry and usable stop pad at ridge_shelter"
+		},
+		{
+			"detail": [
+				"(280.0, 92.0, 1578.0)",
+				"(280.0, 92.0, 1578.0)",
+				"(280.0, 92.0, 1578.0)",
+				"(355.0, 97.0, 1640.0)",
+				"(450.0, 105.0, 1690.0)",
+				"(500.0, 109.0, 1770.0)",
+				"(500.0, 111.0, 1792.0)",
+				"(493.0, 113.0, 1812.0)",
+				"(488.0, 119.5, 1857.0)",
+				"(460.0, 126.7, 1899.0)",
+				"(421.0, 133.5, 1925.0)",
+				"(373.0, 134.0, 1942.0)",
+				"(329.0, 129.0, 1958.0)",
+				"(280.0, 123.0, 1970.0)",
+				"(223.0, 117.0, 1983.0)",
+				"(159.0, 112.0, 1982.0)",
+				"(155.0, 112.0, 1973.0)",
+				"(143.0, 112.0, 1958.0)",
+				"(132.0, 113.0, 1948.0)",
+				"(122.0, 113.0, 1945.0)"
+			],
+			"passed": true,
+			"test": "connected shipped navigation reaches ridge_lookout from Chashmasor"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "level, dry and usable stop pad at ridge_lookout"
+		},
+		{
+			"detail": [
+				"(280.0, 92.0, 1578.0)",
+				"(280.0, 92.0, 1578.0)",
+				"(280.0, 92.0, 1578.0)",
+				"(355.0, 97.0, 1640.0)",
+				"(450.0, 105.0, 1690.0)",
+				"(500.0, 109.0, 1770.0)",
+				"(500.0, 111.0, 1792.0)",
+				"(493.0, 113.0, 1812.0)",
+				"(488.0, 119.5, 1857.0)",
+				"(460.0, 126.7, 1899.0)",
+				"(421.0, 133.5, 1925.0)",
+				"(373.0, 134.0, 1942.0)",
+				"(329.0, 129.0, 1958.0)",
+				"(280.0, 123.0, 1970.0)",
+				"(223.0, 117.0, 1983.0)",
+				"(159.0, 112.0, 1982.0)",
+				"(94.0, 105.0, 1972.0)",
+				"(33.0, 102.0, 1960.0)",
+				"(-22.0, 103.0, 1938.0)",
+				"(-82.0, 107.0, 1910.0)",
+				"(-136.0, 111.0, 1874.0)",
+				"(-134.0, 111.0, 1864.0)"
+			],
+			"passed": true,
+			"test": "connected shipped navigation reaches ridge_trailhead from Chashmasor"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "level, dry and usable stop pad at ridge_trailhead"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "source held steady"
+		}
+	],
+	"engine": "4.6.3-stable (official)",
+	"passed": true,
+	"source": {
+		"game/phone_map.gd": "57788845fd310eb699cfc077409b251dfafda97bbd811129bbd6a28889077e5a",
+		"game/rural_layout.gd": "479cb4694f8699d0ae85896652f030bb8368dcac9d5a048d6be33ede08e32e7d",
+		"game/rural_world.gd": "920692ed57c70b440e9c62295f183df58aefc76ecd90a9375af890b87446386f",
+		"game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+		"qa/upper_watershed_layout_test.gd": "840362ded765b191fd4b9cc9ce55ceba73715a8ce71b508cb965bd36d1dc1158"
+	}
+}
