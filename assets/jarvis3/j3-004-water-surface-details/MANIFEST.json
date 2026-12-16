@@ -1,0 +1,36 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files": {
+    "foam_1.png": {
+      "sha256": "d1451cc78ec785f9edd79ff73fad55d3b78b2b84bf8cbf4c5703f50b22bc7795",
+      "size": 8381
+    },
+    "foam_2.png": {
+      "sha256": "b21ea52492c9f681332fb73337f66134637087d0c17faa1dede2dc03642f3273",
+      "size": 8456
+    },
+    "preview.gdshader": {
+      "sha256": "1e631afc250aa40100698b98cd87c5a5be163345335b595f77df2fbecc5cf5d8",
+      "size": 490
+    },
+    "preview_1.tres": {
+      "sha256": "871aff6420ef15de089942bf685b61feabfeaeb4393d222436d5e76bd5effca5",
+      "size": 377
+    },
+    "preview_2.tres": {
+      "sha256": "5b952c91a6fe23137560adffb188861b49ea9a39ac8be5b151144e1d27e3b0bf",
+      "size": 377
+    },
+    "ripple_1.png": {
+      "sha256": "ca53ff28373f3b90dabad06ed114801616de05fdf061ba467e82a861730f083c",
+      "size": 24092
+    },
+    "ripple_2.png": {
+      "sha256": "90e132bdbf485a8b25869982770effa8a56f5850b02a3d4826d7668d5cf54130",
+      "size": 25410
+    }
+  },
+  "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+  "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+  "scope": 4
+}
