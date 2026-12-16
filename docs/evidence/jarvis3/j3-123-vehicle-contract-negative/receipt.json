@@ -1,0 +1,306 @@
+{
+  "archive": {
+    "condition_telemetry_workshop_join": "HOLD_NO_CUSTODIAN_MAPPING",
+    "domain_rules": {
+      "condition_pure_id_pattern": "[A-Za-z0-9][A-Za-z0-9._:-]{0,63}",
+      "envelope_fixture_id_pattern": "fixture:[A-Za-z0-9][A-Za-z0-9_.:-]{0,55}",
+      "envelope_independent_archive_revision": 1,
+      "envelope_published_independent_ids": [
+        "fixture:zar",
+        "fixture:a2",
+        "fixture:kat"
+      ],
+      "telemetry_exact_isolated_id": "lr122:bridge-01",
+      "workshop_cas_fixture_shop_pattern": "LR122-Fixture-[A-Za-z0-9][A-Za-z0-9-]{0,39}",
+      "workshop_cas_fixture_vehicle_pattern": "lr122:fixture-[a-z0-9][a-z0-9-]{0,39}"
+    },
+    "envelope_rejects_archived_workshop_identity": "NON_SYNTHETIC_VEHICLE_ID",
+    "evidence": {
+      "readiness_receipt_sha256": "6c8681c13e6a2e2eccefb29ce98641dabf071816a7fd0e41fa2bfaf98e301432",
+      "workshop_archive_sha256": "b401e4479ed4af9816ff02818875653ffe22aacc4fb6536b18b2de286f04c7ce"
+    },
+    "manifest_sha256": "9dae44fa4603d1f13028419a03d4eb9acea31cf99042dccce08e921673786dc0",
+    "not_exposed_by_workshop_vehicle_view": [
+      "fuel_ml",
+      "odometer_m"
+    ],
+    "observed_consumer_interface_fields": [
+      "schema_version",
+      "vehicle_id",
+      "components"
+    ],
+    "original_archive_condition_battery_bp": 9850,
+    "untested_or_defaulted_by_pure_model": [
+      "profile",
+      "tank_ml",
+      "last_sample_id",
+      "wear_remainder",
+      "fuel_remainder"
+    ],
+    "vehicle_id": "lr122:fixture-alpha",
+    "versions": {
+      "condition_schema_version": 1,
+      "vehicle_generation": 2,
+      "workshop_generation": 2,
+      "workshop_revision": 31
+    },
+    "workshop_id": "LR122-Fixture-Bay"
+  },
+  "cases": {
+    "boolean_schema_version": {
+      "exit_code": 2,
+      "reason": "INVALID_ARCHIVE_VERSION_TYPE_condition_schema_version",
+      "status": "HOLD"
+    },
+    "claimed_lab_permit_refused": {
+      "exit_code": 2,
+      "reason": "FABRICATED_OR_OUT_OF_SCOPE_PERMIT",
+      "status": "HOLD"
+    },
+    "claimed_writer_refused": {
+      "exit_code": 2,
+      "reason": "WRITER_NOT_ADMITTED",
+      "status": "HOLD"
+    },
+    "cross_consumer_same_prefix_is_not_same_vehicle": {
+      "exit_code": 2,
+      "reason": "CROSS_CONSUMER_ID_MISMATCH",
+      "status": "HOLD"
+    },
+    "duplicate_injected_writer": {
+      "exit_code": 2,
+      "reason": "DUPLICATE_REQUEST_FIELD",
+      "status": "HOLD"
+    },
+    "false_authority_field_as_token_refused": {
+      "exit_code": 2,
+      "reason": "FABRICATED_OR_OUT_OF_SCOPE_PERMIT",
+      "status": "HOLD"
+    },
+    "floating_revision_alias": {
+      "exit_code": 2,
+      "reason": "NON_INTEGRAL_OR_NONFINITE_REQUEST",
+      "status": "HOLD"
+    },
+    "forge_telemetry_label_to_match_archive": {
+      "exit_code": 2,
+      "reason": "PUBLISHED_TELEMETRY_ISOLATED_NO_ID_JOIN",
+      "status": "HOLD"
+    },
+    "future_vehicle_generation": {
+      "exit_code": 2,
+      "reason": "STALE_OR_UNATTESTED_ARCHIVE_VERSION_vehicle_generation",
+      "status": "HOLD"
+    },
+    "future_workshop_revision": {
+      "exit_code": 2,
+      "reason": "STALE_OR_UNATTESTED_ARCHIVE_VERSION_workshop_revision",
+      "status": "HOLD"
+    },
+    "integer_unbounded": {
+      "exit_code": 2,
+      "reason": "REQUEST_INTEGER_OUTSIDE_BOUND",
+      "status": "HOLD"
+    },
+    "malformed_request": {
+      "exit_code": 2,
+      "reason": "INVALID_REQUEST_JSON",
+      "status": "HOLD"
+    },
+    "matching_but_different_archive_identity": {
+      "exit_code": 2,
+      "reason": "IDENTITY_NOT_PINNED_TO_ARCHIVE",
+      "status": "HOLD"
+    },
+    "mismatched_workshop_identity": {
+      "exit_code": 2,
+      "reason": "IDENTITY_NOT_PINNED_TO_ARCHIVE",
+      "status": "HOLD"
+    },
+    "missing_all_versions": {
+      "exit_code": 2,
+      "reason": "MISSING_EXACT_ARCHIVE_VERSIONS",
+      "status": "HOLD"
+    },
+    "missing_condition_layout": {
+      "exit_code": 2,
+      "reason": "MISSING_EXACT_ARCHIVE_VERSIONS",
+      "status": "HOLD"
+    },
+    "missing_exact_evidence_binding": {
+      "exit_code": 2,
+      "reason": "MISSING_EXACT_ARCHIVE_EVIDENCE",
+      "status": "HOLD"
+    },
+    "missing_readiness_evidence_key": {
+      "exit_code": 2,
+      "reason": "MISSING_EXACT_ARCHIVE_EVIDENCE",
+      "status": "HOLD"
+    },
+    "missing_workshop_revision": {
+      "exit_code": 2,
+      "reason": "MISSING_EXACT_ARCHIVE_VERSIONS",
+      "status": "HOLD"
+    },
+    "never_apply_telemetry": {
+      "exit_code": 2,
+      "reason": "OPERATION_NOT_ADMITTED",
+      "status": "HOLD"
+    },
+    "never_authorize_native": {
+      "exit_code": 2,
+      "reason": "OPERATION_NOT_ADMITTED",
+      "status": "HOLD"
+    },
+    "never_open_service_order": {
+      "exit_code": 2,
+      "reason": "OPERATION_NOT_ADMITTED",
+      "status": "HOLD"
+    },
+    "never_write_cas": {
+      "exit_code": 2,
+      "reason": "OPERATION_NOT_ADMITTED",
+      "status": "HOLD"
+    },
+    "nonfinite_claim": {
+      "exit_code": 2,
+      "reason": "NON_INTEGRAL_OR_NONFINITE_REQUEST",
+      "status": "HOLD"
+    },
+    "numeric_string_vehicle_generation": {
+      "exit_code": 2,
+      "reason": "INVALID_ARCHIVE_VERSION_TYPE_vehicle_generation",
+      "status": "HOLD"
+    },
+    "old_vehicle_generation": {
+      "exit_code": 2,
+      "reason": "STALE_OR_UNATTESTED_ARCHIVE_VERSION_vehicle_generation",
+      "status": "HOLD"
+    },
+    "old_workshop_generation": {
+      "exit_code": 2,
+      "reason": "STALE_OR_UNATTESTED_ARCHIVE_VERSION_workshop_generation",
+      "status": "HOLD"
+    },
+    "old_workshop_revision": {
+      "exit_code": 2,
+      "reason": "STALE_OR_UNATTESTED_ARCHIVE_VERSION_workshop_revision",
+      "status": "HOLD"
+    },
+    "other_readiness_hash": {
+      "exit_code": 2,
+      "reason": "EXACT_ARCHIVE_EVIDENCE_MISMATCH_readiness_receipt_sha256",
+      "status": "HOLD"
+    },
+    "oversize_request": {
+      "exit_code": 2,
+      "reason": "REQUEST_SIZE_OR_TYPE",
+      "status": "HOLD"
+    },
+    "publish_exact_readonly_observable_overlap": {
+      "exit_code": 0,
+      "reason": "PINNED_ARCHIVE_VIEWS_MATCH_ONLY",
+      "status": "READ_ONLY_SYNTHETIC_OVERLAP"
+    },
+    "published_bridge_cannot_attach": {
+      "exit_code": 2,
+      "reason": "PUBLISHED_TELEMETRY_ISOLATED_NO_ID_JOIN",
+      "status": "HOLD"
+    },
+    "published_envelope_id_cannot_attach": {
+      "exit_code": 2,
+      "reason": "ENVELOPE_NAMESPACE_NO_ID_JOIN",
+      "status": "HOLD"
+    },
+    "rewriting_both_consumer_ids_still_denies": {
+      "exit_code": 2,
+      "reason": "IDENTITY_NOT_PINNED_TO_ARCHIVE",
+      "status": "HOLD"
+    },
+    "same_label_mapping_not_an_alias_grant": {
+      "exit_code": 2,
+      "reason": "IDENTITY_ALIAS_NOT_AUTHORIZED",
+      "status": "HOLD"
+    },
+    "scope_missing": {
+      "exit_code": 2,
+      "reason": "MISSING_EXPLICIT_SCOPE",
+      "status": "HOLD"
+    },
+    "synthetic_is_not_unscoped": {
+      "exit_code": 2,
+      "reason": "UNAPPROVED_SCOPE",
+      "status": "HOLD"
+    },
+    "unexpected_claim_current_parts": {
+      "exit_code": 2,
+      "reason": "UNKNOWN_OR_MISSING_REQUEST_FIELDS",
+      "status": "HOLD"
+    },
+    "unexpected_epoch_cannot_create_auth": {
+      "exit_code": 2,
+      "reason": "UNKNOWN_ARCHIVE_VERSION_FIELDS",
+      "status": "HOLD"
+    },
+    "unrecognized_native_bit": {
+      "exit_code": 2,
+      "reason": "UNKNOWN_OR_MISSING_REQUEST_FIELDS",
+      "status": "HOLD"
+    },
+    "unstated_mapping": {
+      "exit_code": 2,
+      "reason": "IDENTITY_ALIAS_NOT_AUTHORIZED",
+      "status": "HOLD"
+    },
+    "unsupported_condition_version": {
+      "exit_code": 2,
+      "reason": "STALE_OR_UNATTESTED_ARCHIVE_VERSION_condition_schema_version",
+      "status": "HOLD"
+    },
+    "world_scope_rejected": {
+      "exit_code": 2,
+      "reason": "UNAPPROVED_SCOPE",
+      "status": "HOLD"
+    },
+    "wrong_hash_even_when_versions_match": {
+      "exit_code": 2,
+      "reason": "EXACT_ARCHIVE_EVIDENCE_MISMATCH_workshop_archive_sha256",
+      "status": "HOLD"
+    },
+    "wrong_wire_schema": {
+      "exit_code": 2,
+      "reason": "WRONG_REQUEST_SCHEMA",
+      "status": "HOLD"
+    },
+    "wrong_wire_type": {
+      "exit_code": 2,
+      "reason": "REQUEST_OBJECT_REQUIRED",
+      "status": "HOLD"
+    }
+  },
+  "checker_source_sha256": "0e0a8c857592e3bbe8e00a40b0d7fef0409b70730d7855bcd5dde8fff4fcba3e",
+  "condition_sample_emitted": false,
+  "consumer_recheck": {
+    "fields": [
+      "schema_version",
+      "vehicle_id",
+      "components"
+    ],
+    "one_basis_point_change_denied": "OBSERVABLE_CONSUMER_VIEWS_DISAGREE",
+    "original_archived_object_unchanged": true,
+    "same_id_not_sufficient_for_matching_values": true
+  },
+  "current_storage_or_ownership_proved": false,
+  "holds": 45,
+  "live_identity_mapping": false,
+  "manifest_sha256": "9dae44fa4603d1f13028419a03d4eb9acea31cf99042dccce08e921673786dc0",
+  "matrix_source_sha256": "c5aa23973c5671b312ccbd8e7d2e221500280c7600970fb7f8788bc9b99e1d61",
+  "mutating_action_admitted": false,
+  "native_authority": false,
+  "public_cli_cases": 46,
+  "schema": "orom.j3.lr123.vehicle-contract-negative.receipt/1",
+  "service_started_or_completed": false,
+  "stock_authority": false,
+  "stock_or_current_parts_proved": false,
+  "writer_admitted": false
+}

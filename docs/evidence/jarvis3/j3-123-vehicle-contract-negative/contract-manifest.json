@@ -1,0 +1,105 @@
+{
+  "admitted_operation": "COMPARE_ARCHIVED_CONSUMER_VIEWS",
+  "limitations": [
+    "The workshop archive snapshot is a historical synthetic CAS receipt, not a live database.",
+    "Only actual overlapping observable fields of the pinned pure condition validator and workshop vehicle_view are compared.",
+    "No observed equivalence of fuel, odometer, defaulted profile/tank/sample cursor/remainders or live workshop parts is established.",
+    "No alias or retitling across published telemetry, condition envelope or workshop identity domains.",
+    "Any future real operation would require separate owner-approved, writer/current identity/epoch and stock custody attestations plus authenticated current revisions and generation/digests."
+  ],
+  "permissions": {
+    "condition_sample_emitted": false,
+    "current_storage_or_ownership_proved": false,
+    "live_identity_mapping": false,
+    "mutating_action_admitted": false,
+    "native_authority": false,
+    "service_started_or_completed": false,
+    "stock_authority": false,
+    "stock_or_current_parts_proved": false,
+    "writer_admitted": false
+  },
+  "schema": "orom.j3.lr123.vehicle-contract-negative.manifest/1",
+  "scope": "SYNTHETIC_ARCHIVE_READ_ONLY",
+  "sources": [
+    {
+      "blob": "7342966527c4bb1af6d91d06727a8ae6260cedb6",
+      "commit": "0642442ceface9157cd6e620fe55fde0f72805c9",
+      "path": "docs/evidence/jarvis3/j3-123-vehicle-readiness/receipt.json",
+      "role": "readiness_receipt",
+      "sha256": "6c8681c13e6a2e2eccefb29ce98641dabf071816a7fd0e41fa2bfaf98e301432",
+      "tree": "e539db8082dfbd5cafe3ee83eeb5d8ec9805b547"
+    },
+    {
+      "blob": "9d47724b94c53f3ba99294e97cd044de9cdc50c4",
+      "commit": "0642442ceface9157cd6e620fe55fde0f72805c9",
+      "path": "docs/evidence/jarvis3/j3-123-vehicle-readiness/contracts.json",
+      "role": "readiness_contract",
+      "sha256": "ed0ef94976361acd64cd04dd7d3587fc340d3c5fd23a7228ef2edb5d3f53dfd1",
+      "tree": "e539db8082dfbd5cafe3ee83eeb5d8ec9805b547"
+    },
+    {
+      "blob": "6d46879f21b4783f8fdb6fd660966ecba2e20d74",
+      "commit": "9553ee3ba4f9774a74732cc613b13d665ed49f58",
+      "path": "prototypes/jarvis3/j3-122-telemetry-bridge/telemetry.py",
+      "role": "telemetry",
+      "sha256": "d45a723f85456c02324518fe9791b95a1aa2fa50da5e2b47c3ed4932d07874e3",
+      "tree": "039e6c6399d5c8743ba7ef670a948c0c714590fd"
+    },
+    {
+      "blob": "498ec1acdf5b47638dd5a2f9113e6d5b97d196d1",
+      "commit": "9553ee3ba4f9774a74732cc613b13d665ed49f58",
+      "path": "docs/evidence/jarvis3/j3-122-telemetry-bridge/trace.json",
+      "role": "bridge_trace",
+      "sha256": "98476564362f647d997631dcd96770dc37c37bb1f5f52554d6173adefb097eaa",
+      "tree": "039e6c6399d5c8743ba7ef670a948c0c714590fd"
+    },
+    {
+      "blob": "3e61e09d8133f3a848ff84f45e1b6e6ef5942b0a",
+      "commit": "9b7cbdb37500b83706dfb9fe602129b0cd6859d7",
+      "path": "prototypes/jarvis3/j3-122-condition-envelope/condition_envelope.py",
+      "role": "envelope",
+      "sha256": "f029e4e7b2f6f5629ccc08f43b9a3c459f49f3f2953e2b10f552bf866a3eab90",
+      "tree": "bfca1c6e2549e6d7990e0a2a142d7e06303396bd"
+    },
+    {
+      "blob": "2f8f7fb5b8bbdf2751ebbd359d1e81a52ddb5eb7",
+      "commit": "9b7cbdb37500b83706dfb9fe602129b0cd6859d7",
+      "path": "docs/evidence/jarvis3/j3-122-condition-envelope/receipt.json",
+      "role": "envelope_receipt",
+      "sha256": "9d50bdff159a0185e492f507efccbb6360c7e54c374dd0fe73b156ef806bb749",
+      "tree": "bfca1c6e2549e6d7990e0a2a142d7e06303396bd"
+    },
+    {
+      "blob": "89d04efa93fb2c98e989a436b49065e597876b58",
+      "commit": "659ffd894a7335091f322a675ef22678da822ebd",
+      "path": "prototypes/jarvis3/j3-122-workshop-cas/workshop_cas.py",
+      "role": "cas",
+      "sha256": "cce430acc7dd967f2ff27fac69f028c5ad938d7de3507a2a3b99908a8ebd7c2b",
+      "tree": "5f39ed99c67d648b5bc998dfbed8be4f200116a4"
+    },
+    {
+      "blob": "334f3b994e90adb5d3d4cccff9defce002f9239f",
+      "commit": "659ffd894a7335091f322a675ef22678da822ebd",
+      "path": "docs/evidence/jarvis3/j3-122-workshop-cas/demo-receipt.json",
+      "role": "cas_archive",
+      "sha256": "b401e4479ed4af9816ff02818875653ffe22aacc4fb6536b18b2de286f04c7ce",
+      "tree": "5f39ed99c67d648b5bc998dfbed8be4f200116a4"
+    },
+    {
+      "blob": "df3f29b0b07bd6a084b621e4492b46a54d2b66fe",
+      "commit": "d1b37f195c881225d904aa9166df660dc6d450f8",
+      "path": "prototypes/jarvis3/j3-119-vehicle-condition/vehicle_condition.py",
+      "role": "condition",
+      "sha256": "d719f5c9ee4d157c95a79b63a20bf4a035caba2938f8f27846391e66069303d1",
+      "tree": "51521288b4208d92c6c4124bcd86d3702448d257"
+    },
+    {
+      "blob": "3d81e7dfa9820a9e40db8af49974457dcc41f4c5",
+      "commit": "f66511f0df7e6617e4b2ff59b06ca69c30667ddb",
+      "path": "prototypes/jarvis3/j3-119-vehicle-workshop/workshop.py",
+      "role": "workshop",
+      "sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f",
+      "tree": "75df952f2645c0e2aec1c85a01be1fc80a233886"
+    }
+  ]
+}
