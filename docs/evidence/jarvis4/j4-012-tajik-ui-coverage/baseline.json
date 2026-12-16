@@ -1,0 +1,1029 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidates": [
+    {
+      "line": 206,
+      "nfc": true,
+      "path": "game/main.gd",
+      "text": "Соҳил шуморо интизор аст. Оҳиста қадам занед."
+    },
+    {
+      "line": 434,
+      "nfc": true,
+      "path": "game/main.gd",
+      "text": "Барои бозгашт экранро ду бор ламс кунед."
+    },
+    {
+      "line": 437,
+      "nfc": true,
+      "path": "game/main.gd",
+      "text": "Нишондиҳандаҳо дар дастгоҳ нигоҳ дошта шуданд."
+    },
+    {
+      "line": 437,
+      "nfc": true,
+      "path": "game/main.gd",
+      "text": "Нигоҳ доштани нишондиҳандаҳо муяссар нашуд."
+    },
+    {
+      "line": 445,
+      "nfc": true,
+      "path": "game/main.gd",
+      "text": "Натиҷаи санҷиш дар Танзимот омода аст."
+    },
+    {
+      "line": 610,
+      "nfc": true,
+      "path": "game/main.gd",
+      "text": "%d FPS · кадр p95 %.1f мс\nХотираи муҳаррик %.1f МиБ · %d фармони расмкашӣ"
+    },
+    {
+      "line": 46,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Сайри Сарбанд"
+    },
+    {
+      "line": 47,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Шодии соҳил"
+    },
+    {
+      "line": 48,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Шоми ором"
+    },
+    {
+      "line": 467,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Аксгирӣ муҳити рендерро талаб мекунад."
+    },
+    {
+      "line": 476,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Акс дар Галерея нигоҳ дошта шуд."
+    },
+    {
+      "line": 476,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Ҷой намонд ё акс нигоҳ дошта нашуд."
+    },
+    {
+      "line": 481,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Сабти видео муҳити рендерро талаб мекунад."
+    },
+    {
+      "line": 482,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Галерея пур аст. Файлҳои нолозимро ҳазф кунед."
+    },
+    {
+      "line": 505,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Видео дар Галерея нигоҳ дошта шуд (бе садо)."
+    },
+    {
+      "line": 505,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Навор нигоҳ дошта нашуд."
+    },
+    {
+      "line": 534,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Навор хонда нашуд."
+    },
+    {
+      "line": 563,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Оҳанг дастрас нест."
+    },
+    {
+      "line": 578,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Чароғ равшан шуд."
+    },
+    {
+      "line": 578,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Чароғ хомӯш шуд."
+    },
+    {
+      "line": 581,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Соҳил"
+    },
+    {
+      "line": 582,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Чинор"
+    },
+    {
+      "line": 582,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Насим"
+    },
+    {
+      "line": 582,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Садаф"
+    },
+    {
+      "line": 590,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Мошин"
+    },
+    {
+      "line": 609,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Паёми нав · "
+    },
+    {
+      "line": 609,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Дӯст"
+    },
+    {
+      "line": 628,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Дӯсти LAN"
+    },
+    {
+      "line": 631,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Пайвасти LAN дастрас нест."
+    },
+    {
+      "line": 632,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Офлайн"
+    },
+    {
+      "line": 632,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Ҷаҳон кушода аст"
+    },
+    {
+      "line": 632,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Пайвастшавӣ…"
+    },
+    {
+      "line": 632,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Пайваст шуд"
+    },
+    {
+      "line": 632,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Хатои пайвастшавӣ"
+    },
+    {
+      "line": 638,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "LAN дастрас нест."
+    },
+    {
+      "line": 640,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Ҷаҳон барои дӯстон кушода шуд."
+    },
+    {
+      "line": 640,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Кушодани ҷаҳон муяссар нашуд."
+    },
+    {
+      "line": 643,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "LAN дастрас нест."
+    },
+    {
+      "line": 645,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Кӯшиши пайвастшавӣ…"
+    },
+    {
+      "line": 645,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "IP ё пайвастшавиро санҷед."
+    },
+    {
+      "line": 651,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Аввал ба LAN пайваст шавед."
+    },
+    {
+      "line": 654,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Мубодилаи ҷойи бозӣ дархост шуд."
+    },
+    {
+      "line": 654,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Хомӯш кардани мубодила дархост шуд."
+    },
+    {
+      "line": 659,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Паём фиристода нашуд. Пайвастро санҷед."
+    },
+    {
+      "line": 665,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Ҷойи ҳозираи бозӣ фиристода шуд."
+    },
+    {
+      "line": 665,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Ҷойгиршавӣ фиристода нашуд."
+    },
+    {
+      "line": 672,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Ҷойи фиристодашуда"
+    },
+    {
+      "line": 683,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Занги овозӣ дастрас нест."
+    },
+    {
+      "line": 697,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Занги воридотӣ · "
+    },
+    {
+      "line": 698,
+      "nfc": true,
+      "path": "game/phone.gd",
+      "text": "Микрофон ё пайвасти овоз дастрас нест."
+    },
+    {
+      "line": 188,
+      "nfc": true,
+      "path": "game/phone_map.gd",
+      "text": "Бузҳо"
+    },
+    {
+      "line": 341,
+      "nfc": true,
+      "path": "game/phone_map.gd",
+      "text": "%d м"
+    },
+    {
+      "line": 6,
+      "nfc": true,
+      "path": "game/phone_store.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 43,
+      "nfc": true,
+      "path": "game/phone_store.gd",
+      "text": "Соҳили Сарбанд"
+    },
+    {
+      "line": 86,
+      "nfc": true,
+      "path": "game/phone_store.gd",
+      "text": "Соҳили Сарбанд"
+    },
+    {
+      "line": 76,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Партофтан"
+    },
+    {
+      "line": 79,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Бархостан"
+    },
+    {
+      "line": 119,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Иҷозати мошин"
+    },
+    {
+      "line": 122,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Суҳбат"
+    },
+    {
+      "line": 123,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Мушоҳида"
+    },
+    {
+      "line": 124,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Нишастан"
+    },
+    {
+      "line": 125,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Гирифтан"
+    },
+    {
+      "line": 130,
+      "nfc": true,
+      "path": "game/interaction.gd",
+      "text": "Ламси об"
+    },
+    {
+      "line": 91,
+      "nfc": true,
+      "path": "game/touch_controls.gd",
+      "text": "Гузоштан"
+    },
+    {
+      "line": 38,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Танҳо бозӣ"
+    },
+    {
+      "line": 39,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 50,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Микрофон хомӯш"
+    },
+    {
+      "line": 177,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 188,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Ин порт банд аст; рақами дигарро интихоб кунед."
+    },
+    {
+      "line": 194,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Мизбон · Wi-Fi / Hotspot · %d"
+    },
+    {
+      "line": 198,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 202,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "IP-и маҳаллии мизбонро ворид кунед: масалан 192.168.1.10"
+    },
+    {
+      "line": 212,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Пайвастшавӣ оғоз нашуд."
+    },
+    {
+      "line": 218,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Пайвастшавӣ ба %s…"
+    },
+    {
+      "line": 230,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Аввал амали ҷориро анҷом диҳед."
+    },
+    {
+      "line": 264,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Танҳо бозӣ"
+    },
+    {
+      "line": 291,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Мизбон ёфт нашуд. Ба ҳамон Wi-Fi / Hotspot пайваст шавед."
+    },
+    {
+      "line": 295,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Пайваст қатъ шуд. Бозии танҳо дастрас аст; метавонед аз нав пайваст шавед."
+    },
+    {
+      "line": 357,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Пайваст · %d бозигар"
+    },
+    {
+      "line": 364,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 376,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 576,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Ҷойгиршавии ман"
+    },
+    {
+      "line": 578,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Ҷойгиршавии ман"
+    },
+    {
+      "line": 723,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Мошин дастрас нест"
+    },
+    {
+      "line": 725,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Аввал аз соҳиби мошин иҷозат пурсед"
+    },
+    {
+      "line": 727,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Курсӣ банд аст"
+    },
+    {
+      "line": 729,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Аввал мошинро боздоред"
+    },
+    {
+      "line": 731,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Ба дар наздиктар биёед"
+    },
+    {
+      "line": 763,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Аввал мошинро боздоред"
+    },
+    {
+      "line": 765,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Аввал мошинро боздоред"
+    },
+    {
+      "line": 925,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 941,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Дастгоҳи сабти овоз дастрас нест"
+    },
+    {
+      "line": 952,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Иҷозати микрофонро интихоб кунед"
+    },
+    {
+      "line": 978,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Микрофон оғоз нашуд; дастгоҳи сабти овозро санҷед"
+    },
+    {
+      "line": 984,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Микрофон иҷозат надорад; шунидан ҳанӯз имконпазир аст"
+    },
+    {
+      "line": 1021,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Микрофон оғоз нашуд; дастгоҳи сабти овозро санҷед"
+    },
+    {
+      "line": 1026,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Микрофон фаъол · танҳо ин занги LAN"
+    },
+    {
+      "line": 1071,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Микрофон хомӯш"
+    },
+    {
+      "line": 1220,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 1229,
+      "nfc": true,
+      "path": "game/lan_session.gd",
+      "text": "Меҳмон"
+    },
+    {
+      "line": 127,
+      "nfc": true,
+      "path": "game/performance_meter.gd",
+      "text": "Кадрҳои рендершуда · вақти воқеӣ"
+    },
+    {
+      "line": 14,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Роҳгардӣ ва давидан"
+    },
+    {
+      "line": 15,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Шиноварӣ ва соҳил"
+    },
+    {
+      "line": 16,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Сафар байни деҳаҳо"
+    },
+    {
+      "line": 17,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Ҷойи серодам"
+    },
+    {
+      "line": 18,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Даруни хона"
+    },
+    {
+      "line": 19,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Манзараи берун"
+    },
+    {
+      "line": 20,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Шаб ва обу ҳаво"
+    },
+    {
+      "line": 21,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Истифодаи телефон"
+    },
+    {
+      "line": 22,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Бозии пайваста"
+    },
+    {
+      "line": 65,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Санҷиш танҳо ҳангоми бозии рендершуда дастрас аст."
+    },
+    {
+      "line": 68,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Сабти кадрҳо бо вақти маҷбурии санҷиш омехта намешавад."
+    },
+    {
+      "line": 70,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Ин санҷишро аз бозии одӣ оғоз кунед."
+    },
+    {
+      "line": 73,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Барои санҷиши бозии одӣ садо ва нигоҳдории худкор бояд фаъол бошанд."
+    },
+    {
+      "line": 200,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Зиндагии бозиро идора кунед; кадрҳо ва ҳолати воқеӣ сабт мешаванд."
+    },
+    {
+      "line": 209,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Бозии одӣ"
+    },
+    {
+      "line": 210,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Бозӣ %.1f с · деворӣ %.1f с · %d кадр"
+    },
+    {
+      "line": 211,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "FPS миёна %.1f · p99 баробар %.1f"
+    },
+    {
+      "line": 212,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Кадр p50 / p95 / p99: %.1f / %.1f / %.1f мс"
+    },
+    {
+      "line": 213,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Кадрҳои >50 / >100 / >250 мс: %d / %d / %d"
+    },
+    {
+      "line": 214,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Қуллаи намунавии хотира: муҳаррик %.1f / видео %.1f MiB"
+    },
+    {
+      "line": 215,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Дастгоҳ: %s · %s"
+    },
+    {
+      "line": 215,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "номаълум"
+    },
+    {
+      "line": 215,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "номаълум"
+    },
+    {
+      "line": 216,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "номаълум"
+    },
+    {
+      "line": 216,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "номаълум"
+    },
+    {
+      "line": 216,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "номаълум"
+    },
+    {
+      "line": 217,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Экран %s · сифат %s · ҳадд %s FPS"
+    },
+    {
+      "line": 218,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Манбаъ: "
+    },
+    {
+      "line": 218,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "дастрас нест"
+    },
+    {
+      "line": 219,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Танзимот дар вақти сабт тағйир ёфтанд; муқоиса яксон нест."
+    },
+    {
+      "line": 220,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "p99 баробар = 1000 / p99 мс; ин ченкунии намоиши физикии экран нест."
+    },
+    {
+      "line": 221,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Ҳарорат дастрас нест. Натиҷа ба ҳамин сабт ва дастгоҳ тааллуқ дорад."
+    },
+    {
+      "line": 247,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Бозии одӣ"
+    },
+    {
+      "line": 259,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Кадрҳои бозӣ барои натиҷа ҳанӯз кофӣ нестанд."
+    },
+    {
+      "line": 271,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Ҳаҷми натиҷаи санҷиш аз ҳад гузашт."
+    },
+    {
+      "line": 273,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Ҷузвдони санҷиш сохта нашуд."
+    },
+    {
+      "line": 284,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Ҷой барои натиҷаи нав холӣ нашуд."
+    },
+    {
+      "line": 288,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Натиҷа навишта нашуд."
+    },
+    {
+      "line": 291,
+      "nfc": true,
+      "path": "game/device_benchmark.gd",
+      "text": "Нигоҳ доштани натиҷа муяссар нашуд."
+    },
+    {
+      "line": 35,
+      "nfc": true,
+      "path": "game/world_save.gd",
+      "text": "Сабти пешина ҳифз шуд. Сабти нав ғайрифаъол аст."
+    },
+    {
+      "line": 36,
+      "nfc": true,
+      "path": "game/world_save.gd",
+      "text": "Ин сабт бо бозӣ мувофиқ нест. Сабти нав ғайрифаъол аст."
+    },
+    {
+      "line": 244,
+      "nfc": true,
+      "path": "game/world_save.gd",
+      "text": "Барқарорсозӣ нашуд. Сабти пешина ҳифз шуд."
+    },
+    {
+      "line": 299,
+      "nfc": true,
+      "path": "game/world_save.gd",
+      "text": "Бозӣ аз нусхаи эҳтиётӣ барқарор шуд."
+    }
+  ],
+  "coverage_limit": "Static Cyrillic candidate strings only; no English-only, dynamic label, runtime font or translation-completeness guarantee.",
+  "missing_glyphs_in_selected_font": [],
+  "observed_tajik_special": [
+    "ғ",
+    "Қ",
+    "қ",
+    "Ҳ",
+    "ҳ",
+    "Ҷ",
+    "ҷ",
+    "ӣ",
+    "ӯ"
+  ],
+  "selected_font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "sources": [
+    {
+      "candidate_count": 6,
+      "path": "game/main.gd",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    {
+      "candidate_count": 44,
+      "path": "game/phone.gd",
+      "sha256": "6d4aeaf59037da189dcd799d6e72357ef535b6eff023668e8014e00fa5a22488"
+    },
+    {
+      "candidate_count": 2,
+      "path": "game/phone_map.gd",
+      "sha256": "aaf3ed91b46c13fa0401fe8058afaf4cd50e39eac236d98e6a96f1c876c8a8a6"
+    },
+    {
+      "candidate_count": 3,
+      "path": "game/phone_store.gd",
+      "sha256": "4a2fca99b68c1b3153d6e19826abd273b1127cd2bca2ef145c5a0dc82f7711b8"
+    },
+    {
+      "candidate_count": 8,
+      "path": "game/interaction.gd",
+      "sha256": "08095e711dbfd91b72ee0fc7dc169bdac996870b03744685824bac001fbb0cea"
+    },
+    {
+      "candidate_count": 1,
+      "path": "game/touch_controls.gd",
+      "sha256": "bd4499a113f81150f84a869315e8012e440dde29c556b42b5a288e245283f689"
+    },
+    {
+      "candidate_count": 36,
+      "path": "game/lan_session.gd",
+      "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+    },
+    {
+      "candidate_count": 1,
+      "path": "game/performance_meter.gd",
+      "sha256": "5bf465c6965493c45d90d0b5f17110d8607a242c9a3ddf82acd5542c3c97334f"
+    },
+    {
+      "candidate_count": 39,
+      "path": "game/device_benchmark.gd",
+      "sha256": "e0584aab43fd72e4ae27e5e691c2c07d4cbf1a373d0bfb44d9467b47ae845e9e"
+    },
+    {
+      "candidate_count": 4,
+      "path": "game/world_save.gd",
+      "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    }
+  ],
+  "terminology": {
+    "connection": {
+      "forms": {
+        "пайваст шуд": [
+          {
+            "line": 632,
+            "path": "game/phone.gd"
+          }
+        ],
+        "пайваст қатъ шуд": [
+          {
+            "line": 295,
+            "path": "game/lan_session.gd"
+          }
+        ],
+        "пайвасти lan": [
+          {
+            "line": 631,
+            "path": "game/phone.gd"
+          }
+        ],
+        "пайвастшавӣ": [
+          {
+            "line": 632,
+            "path": "game/phone.gd"
+          },
+          {
+            "line": 632,
+            "path": "game/phone.gd"
+          },
+          {
+            "line": 645,
+            "path": "game/phone.gd"
+          },
+          {
+            "line": 212,
+            "path": "game/lan_session.gd"
+          },
+          {
+            "line": 218,
+            "path": "game/lan_session.gd"
+          }
+        ]
+      },
+      "review": true
+    },
+    "offline": {
+      "forms": {
+        "офлайн": [
+          {
+            "line": 632,
+            "path": "game/phone.gd"
+          }
+        ]
+      },
+      "review": false
+    },
+    "settings": {
+      "forms": {
+        "танзимот": [
+          {
+            "line": 445,
+            "path": "game/main.gd"
+          },
+          {
+            "line": 219,
+            "path": "game/device_benchmark.gd"
+          }
+        ]
+      },
+      "review": false
+    },
+    "solo": {
+      "forms": {
+        "бозии танҳо": [
+          {
+            "line": 295,
+            "path": "game/lan_session.gd"
+          }
+        ],
+        "танҳо бозӣ": [
+          {
+            "line": 38,
+            "path": "game/lan_session.gd"
+          },
+          {
+            "line": 264,
+            "path": "game/lan_session.gd"
+          }
+        ]
+      },
+      "review": true
+    }
+  }
+}

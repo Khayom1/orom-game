@@ -1,0 +1,4 @@
+6d03f0298156d4c538fe2b8060dc392601027e2b12c9e0a0d54a8e54a3556557  tools/jarvis4/j4-012-tajik-ui-coverage/audit.py
+1eac5afe1ba5b8936ec404107352904de6cddd67a09dd3c0b2171dfabc4ca232  tests/jarvis4/j4-012-tajik-ui-coverage/test_audit.py
+f125ba88f340480ab914d277d01c6f29b71f4a3dc056df9b885a24b8be8a40ca  docs/evidence/jarvis4/j4-012-tajik-ui-coverage/README.md
+2d7e29c6bded8e9ca33a29d492e5584db58603da3a28fa76a47b4b9788aeed6d  docs/evidence/jarvis4/j4-012-tajik-ui-coverage/baseline.json
