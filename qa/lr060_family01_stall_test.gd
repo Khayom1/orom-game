@@ -126,8 +126,8 @@ func run()->void:
 		if home.id==Building.HOME:parcel=home.duplicate(true);break
 	parcel["site"]=Building.SITE
 	var caregiver:Dictionary=game.rural_life.records.get(Building.CARETAKER,{})
-	var owned:=game.rural_life.capture_state()
-	var wild:=game.rural_fauna.capture_state()
+	var owned:Dictionary=game.rural_life.capture_state()
+	var wild:Dictionary=game.rural_fauna.capture_state()
 	stall=Building.new();game.add_child(stall)
 	var fake:=parcel.duplicate(true);fake.household="bog_family_02"
 	check("wrong-family constructor rejected, actual caregiver/home roster intact",
