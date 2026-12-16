@@ -6,6 +6,7 @@ signal action_event(action: String, phase: String)
 
 const JumpPose = preload("res://game/jump_pose.gd")
 const SwimPose = preload("res://game/swim_pose.gd")
+const NpcGaitPhase = preload("res://game/npc_gait_phase.gd")
 var jump_pose := JumpPose.new()
 var swim_pose := SwimPose.new()
 var _physical_swim_pose := Vector2(-1,-1)
@@ -303,7 +304,8 @@ func _play(clip: String, blend: float = 0.24, speed: float = 1.0) -> void:
 
 
 func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: bool,
-		on_floor: bool, yaw: float, first_person: bool, exertion: float = 0.0) -> void:
+		on_floor: bool, yaw: float, first_person: bool, exertion: float = 0.0,
+		npc_ground_speed: float = -1.0) -> void:
 	if not ready_for_animation:
 		return
 	delta = clampf(delta, 0.0, 0.25)
@@ -326,6 +328,10 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	if first_person != _first_person:
 		set_first_person(first_person)
 	var speed: float = Vector2(velocity.x, velocity.z).length()
+	# Only an authoritative, dry NPC supplies measured travel. Player, LAN
+	# replicas, swimming, chair transitions and action logic retain old inputs.
+	var measure_gait := on_floor and not in_water and npc_ground_speed >= 0.0 and is_finite(npc_ground_speed)
+	var ground_speed := npc_ground_speed if measure_gait else speed
 	# Input always wins: standing/moving cancels an autonomous gesture immediately.
 	if speed > 0.25 and action_name in ["greet", "wave", "talk", "listen", "yawn"]:
 		action_name = ""
@@ -361,11 +367,14 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 			_play("idle",0.16)
 		elif _phone_weight > 0.2 and speed < 0.1:
 			_play("phone_text",0.3)
-		elif speed > 2.7 and not in_water:
-			_play("run", 0.18, clampf(speed / 3.3, 0.85, 1.45))
-		elif speed > 0.10:
-			_play("stroll" if speed < 0.9 else "walk", 0.22, clampf(speed / 1.4, 0.55, 1.55))
-			_idle_age = 0.0
+		elif ground_speed > 0.10:
+			var running := ground_speed > 2.7 and not in_water
+			var clip := ("run" if running else ("stroll" if ground_speed < 0.9 else "walk"))
+			var original_rate := clampf(speed / 3.3, 0.85, 1.45) if running else clampf(speed / 1.4, 0.55, 1.55)
+			var rate := NpcGaitPhase.playback_rate(clip, ground_speed, model_index, body.scale.x, original_rate) if measure_gait and not running else original_rate
+			_play(clip, 0.18 if running else 0.22, rate)
+			if not running:
+				_idle_age = 0.0
 		else:
 			_idle_age += delta
 			if _idle_age > _idle_change:

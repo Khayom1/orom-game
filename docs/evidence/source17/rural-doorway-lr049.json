@@ -1,0 +1,219 @@
+{
+  "scope": "LR-049 near-site resumption for streamed rural residents; not full population, Android, or release sign-off",
+  "base": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+  "base_tree": "33e2263ced32985c9b7975277c0be6fd22a8a8fc",
+  "base_game/rural_residents.gd_sha256": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb",
+  "source_sha256": {
+    "game/rural_residents.gd": "d66f3303bd45d1c1fa524f927bf135500c42fe1fafb54fe0d6b366aa698e6b82",
+    "game/rural_doorway_recovery.gd": "33fe9bf44369f3abc2b7720a0a0ec4d749c816105df3e5d2e461e25d948fa9b2",
+    "qa/rural_doorway_recovery_test.gd": "337b43ef882b0cca9296858628fac08bcc173f58324ed46b4c454e1c3bd98146"
+  },
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4 / Linux x86_64",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "command": "godot --headless --audio-driver Dummy --single-threaded-scene --fixed-fps 60 --path . --script res://qa/rural_doorway_recovery_test.gd",
+  "fixture": [
+    "Fresh isolated user-data directories per pass. Main inspection mode. Observer staged near the real Bogiston house, main wall clock paused, dry schedule 07:21 then 09:12; housemate fatigue raised so the test cannot rely on her opening the door.",
+    "Use real half-second far updates; no assignment of the gardener's pose, route, goal, collision properties, door position or arrival. Freeze far simulation during streaming, resume physical movement on terrain/nav readiness.",
+    "Same QA on both passes. Control uses the base runtime script, with new unreferenced helper file present. The six restore/second-solid checks only run if the first physical trip succeeded and the door re-closed.",
+    "The extra layer-16 AnimatableBody3D in the second pass is a synthetic negative control, not a simulated vehicle drive. The settlement, sliding door, bodies and spatial queries use actual Main systems."
+  ],
+  "cause": "After a far step crossed the plane, the route pointed away. The usual approaching/crossing request did not trigger, while the same closed leaf blocked activation. The invisible resident made zero progress over 135 startup + 480 travel ticks.",
+  "repair": "Use the existing activation overlap check to recognize a lone registered settlement leaf, ask settlement.passage at its threshold, and wait for a later clear probe. Keep original itinerary, mask and normal auto-close. One query object per near site; blocked retry every six physics frames, no polling after completion.",
+  "control_exit": 1,
+  "control": {
+    "log_sha256": "b47b1895cc5be2a3fdce329b5260f09af13e45a1093f17146e80240ddf0a61b6",
+    "checks": [
+      {
+        "detail": [
+          "family_time",
+          "bog_home_02_sofa_a"
+        ],
+        "passed": true,
+        "test": "unloaded gardener starts at an occupied family seat"
+      },
+      {
+        "detail": {
+          "feet": "(-226.6133, 34.02, 779.6)",
+          "goal": "bog_home_02_garden",
+          "next": "(-227.0, 34.02, 779.6)",
+          "past_m": 0.25334228515625
+        },
+        "passed": true,
+        "test": "natural far step ends just past the threshold and points out"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "Main loads the district and near navigation"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "streamed pose matches a real rotated house entrance"
+      },
+      {
+        "detail": {
+          "door_slides": 0,
+          "fraction": 0.0,
+          "pending": [
+            "bog_said"
+          ]
+        },
+        "passed": false,
+        "test": "only an actual passage starts movement"
+      },
+      {
+        "detail": {
+          "displacement_m": 0.0,
+          "goal_error_m": 3.88323879241943,
+          "grounded_ticks": 0,
+          "peak_step_m": 0.0,
+          "walk_ticks": 0
+        },
+        "passed": false,
+        "test": "gardener walks to original plot with floor contact"
+      },
+      {
+        "detail": "",
+        "passed": false,
+        "test": "resident is visible and collisions retain normal layers"
+      },
+      {
+        "detail": 0,
+        "passed": false,
+        "test": "door re-closes, no forced latch"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "matched movement still saves"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "leaving returns to far simulation without active bodies"
+      }
+    ],
+    "passed": 6,
+    "total": 10
+  },
+  "candidate_exit": 0,
+  "candidate": {
+    "log_sha256": "71365d6ce2503c5ec7c6b353c2551918c9d34af8d75ac84890071445fc82945f",
+    "checks": [
+      {
+        "detail": [
+          "family_time",
+          "bog_home_02_sofa_a"
+        ],
+        "passed": true,
+        "test": "unloaded gardener starts at an occupied family seat"
+      },
+      {
+        "detail": {
+          "feet": "(-226.6133, 34.02, 779.6)",
+          "goal": "bog_home_02_garden",
+          "next": "(-227.0, 34.02, 779.6)",
+          "past_m": 0.25334228515625
+        },
+        "passed": true,
+        "test": "natural far step ends just past the threshold and points out"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "Main loads the district and near navigation"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "streamed pose matches a real rotated house entrance"
+      },
+      {
+        "detail": {
+          "door_slides": 1,
+          "fraction": 0.66,
+          "pending": []
+        },
+        "passed": true,
+        "test": "only an actual passage starts movement"
+      },
+      {
+        "detail": {
+          "displacement_m": 3.74831247329712,
+          "goal_error_m": 0.249126732349396,
+          "grounded_ticks": 249,
+          "peak_step_m": 0.0219144932925701,
+          "walk_ticks": 251
+        },
+        "passed": true,
+        "test": "gardener walks to original plot with floor contact"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "resident is visible and collisions retain normal layers"
+      },
+      {
+        "detail": 1,
+        "passed": true,
+        "test": "door re-closes, no forced latch"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "matched movement still saves"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "restore the exact same threshold save"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "restored terrain and navigation ready"
+      },
+      {
+        "detail": {
+          "pending": [
+            "bog_said"
+          ],
+          "slides": 1
+        },
+        "passed": true,
+        "test": "second blocker stays solid; no extra opening or relocation"
+      },
+      {
+        "detail": 10,
+        "passed": true,
+        "test": "blocked retries cost at most ten probes per 60 physics frames"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "removing obstruction resumes the same walker via a fresh opening"
+      },
+      {
+        "detail": [],
+        "passed": true,
+        "test": "no idle recovery probes or pending activation processing"
+      },
+      {
+        "detail": "",
+        "passed": true,
+        "test": "leaving returns to far simulation without active bodies"
+      }
+    ],
+    "passed": 16,
+    "total": 16
+  },
+  "references": [
+    "https://docs.godotengine.org/en/4.6/classes/class_physicsdirectspacestate3d.html#class-physicsdirectspacestate3d-method-intersect-shape",
+    "https://docs.godotengine.org/en/4.6/classes/class_physicsshapequeryparameters3d.html#class-physicsshapequeryparameters3d-property-collision-mask",
+    "https://docs.godotengine.org/en/4.6/classes/class_node.html#class-node-method-set-physics-process",
+    "https://github.com/godotengine/godot/blob/4.6.3-stable/servers/physics_3d/physics_server_3d.cpp#L365-L383",
+    "https://github.com/godotengine/godot/blob/4.6.3-stable/core/config/engine.h#L129"
+  ],
+  "limits": "One existing gardener and one real household, not all homes. Headless avatar visibility flag, not rendered pixels. No LAN peer session, hardware timing, signed APK, A35 run, CI or integrated-candidate claim."
+}

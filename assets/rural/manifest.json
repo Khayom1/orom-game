@@ -24,8 +24,8 @@
     },
     {
       "file": "game/rural_world.gd",
-      "bytes": 30771,
-      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+      "bytes": 31196,
+      "sha256": "18c094713b3d5953d2029664b8d57b7be77822ce8f3c64e26146f3d7f727e357"
     },
     {
       "file": "game/rural_highland_stop.gd",
@@ -54,8 +54,8 @@
     },
     {
       "file": "game/settlement.gd",
-      "bytes": 30759,
-      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+      "bytes": 34918,
+      "sha256": "787b08ba47c6ac78ef1a0871fa6a0989ee46904ff955803205280d8bcd6c59e0"
     },
     {
       "file": "game/model.gd",
