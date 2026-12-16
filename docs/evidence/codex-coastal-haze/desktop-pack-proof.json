@@ -1,0 +1,14 @@
+{
+  "baseline_source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "candidate_files": {
+    "game/atmosphere.gd": "9cebb679fbdbcd0c6d150028e55f5b9c3311dae87c3d6243d81a38e7187b78f0",
+    "shaders/lake_sky.gdshaderinc": "6c2cf07c60312957c70b6e04f802f58df51753967433f7b0a8db58fe42b8d5b5",
+    "shaders/water.gdshader": "f1f3d011593d195a5bd07af128defb46a57290d3732c19eb7d22379ae568ee5c"
+  },
+  "removed_matching_export_entries": [
+    "game/atmosphere.gd.remap",
+    "game/atmosphere.gdc"
+  ],
+  "identical_resources": 765,
+  "capture_script_sha256": "3c845c76c4e2e0b4ac989da9fc3e29c00a0da22f6f5979b1325bc73ecc9973fb"
+}

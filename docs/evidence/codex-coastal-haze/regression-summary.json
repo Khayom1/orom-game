@@ -1,0 +1,43 @@
+{
+  "candidate_source": "607519fc29569a3ac2260eae98d933d3c6c0386a",
+  "native_runtime": "Godot 4.6.3 Linux headless; byte-checked baseline desktop pack plus candidate runtime resources",
+  "report_path_adaptation": "Only res://build was replaced by an absolute writable output directory in copied QA observers.",
+  "native": {
+    "product_test": {
+      "count": 45,
+      "receipt_sha256": "8ce5eaf2c6ff28a0f53111c4e7d0e20bb57705f71492c971accc1a5ffc942616",
+      "pass_line": "OROM_PRODUCT_OK: 45 integrated product checks"
+    },
+    "swimming_test": {
+      "count": 35,
+      "receipt_sha256": "e6a60b34d18ffcd9ae7ce01e65de87c168ff5e61d5b067412c9b7f42b3e5b88c",
+      "pass_line": "OROM_SWIMMING_OK checks=35"
+    },
+    "vehicle_parking_world_test": {
+      "count": 9,
+      "receipt_sha256": "1a004da9b5792a89d87157edee89282d6b757b8090f44c800c8ae9cf73506ff0",
+      "pass_line": "OROM_VEHICLE_PARKING_WORLD_OK checks=9"
+    },
+    "village_life_test": {
+      "count": 35,
+      "receipt_sha256": "daa2f8062be2afb54fd194545cc9c41da2f3daf9e8ebd2093de50ed118cec593",
+      "pass_line": "OROM_VILLAGE_LIFE_OK 35"
+    },
+    "main_smoke": {
+      "exit": 0,
+      "pass_line": "OROM_SMOKE_OK: real input movement, authored humans, finite rigid stones, water, living world"
+    }
+  },
+  "python": {
+    "total": 224,
+    "passed": 220,
+    "skipped": 4
+  },
+  "asset_checks": [
+    "phone_assets",
+    "settlement_assets",
+    "rural_assets",
+    "rural_vehicle_assets",
+    "rural_fauna_assets"
+  ]
+}
