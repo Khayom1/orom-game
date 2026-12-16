@@ -84,8 +84,26 @@ References: [Godot 4.6 CLI](https://docs.godotengine.org/en/4.6/tutorials/editor
 [Linux flock semantics](https://man7.org/linux/man-pages/man2/flock.2.html),
 [Python 3.12 archive filters](https://docs.python.org/3.12/library/tarfile.html#tarfile.data_filter).
 
-Recovery checkpoint: 12/12 fixture tests passed on the reconstructed
-runner. The original cold attempts found missing prepared assets and a
-missing private report directory; the reconstructed runner handles both,
-but its exact-head Godot smoke is pending. No gameplay or APK acceptance
-is claimed.
+## Verified cold evidence
+
+- Runner implementation `4cd21ad0b1490421798ddab1fdaf8bf0f233b960`: 12/12 local fixture tests
+  passed after restoring the coding environment.
+- Exact #30 source `e9421b6f6cc0d0ed65f31fcba5396abb15728cd9`, tree
+  `f0e317910c82972a7c2c1599293429e0090aa631`: 803 Git blobs / 23,499,796 bytes.
+  The tracked checkout stayed clean, with no `.godot` or `build` added.
+- Read-only prepared inputs: 91 approved files / 125,124,868 bytes,
+  manifest SHA-256 `69f6b1e0a21d03c5d3d8cb9a507e41866fa2ff16904fc4f43081c7d771cf3851`.
+- Official Linux `4.6.3.stable.official.7d41c59c4` engine,
+  binary SHA-256 `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`.
+  Engine version, cold editor import, and Main smoke all exited 0.
+- Main reported `OROM_SMOKE_OK`: 1.723 m of actual
+  input-driven movement, 3 ripples, 2 stone skips, 6 authored humans and
+  7 birds in this fixture. Test-log SHA-256
+  `0f38a2e4b3487f38ae0e004e933420d1567b5f234b4660feca3bbcbe97ebb521`;
+  positive private gameplay report SHA-256
+  `d8ce2fba278e02778be5101b646953a45182ec3a2342f23afba6c4bea861a305`.
+  The runner-generated `.gdignore` kept its report folder out of import.
+- Earlier local attempts intentionally remain failures: no licensed
+  inputs, then no private report folder. The restored draft addressed
+  both and ran from a cold snapshot. This headless gate is not a GPU,
+  audio listening, signed APK, A35 or broad release acceptance test.
