@@ -1,0 +1,174 @@
+{
+  "base_tree": "ac9343593a5fd6ac7890b8e1da96b589939626db",
+  "catalog_tree": "8f75a0520a48c1aaa15b818eeff4dda9cb274387",
+  "four_variant_mode_lifecycles": {
+    "bundle_default": {
+      "dry-run": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 0
+      },
+      "rollback": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "os.remove": 226,
+          "os.rmdir": 49
+        },
+        "read_only_subprocess_count": 0
+      },
+      "stage": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "open": 452,
+          "os.chmod": 274,
+          "os.mkdir": 255
+        },
+        "read_only_subprocess_count": 0
+      },
+      "verify": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 0
+      }
+    },
+    "bundle_mat": {
+      "dry-run": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 0
+      },
+      "rollback": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "os.remove": 228,
+          "os.rmdir": 50
+        },
+        "read_only_subprocess_count": 0
+      },
+      "stage": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "open": 456,
+          "os.chmod": 277,
+          "os.mkdir": 257
+        },
+        "read_only_subprocess_count": 0
+      },
+      "verify": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 0
+      }
+    },
+    "git_default": {
+      "dry-run": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 2
+      },
+      "rollback": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "os.remove": 226,
+          "os.rmdir": 49
+        },
+        "read_only_subprocess_count": 2
+      },
+      "stage": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "open": 452,
+          "os.chmod": 274,
+          "os.mkdir": 255
+        },
+        "read_only_subprocess_count": 2
+      },
+      "verify": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 2
+      }
+    },
+    "git_mat": {
+      "dry-run": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 3
+      },
+      "rollback": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "os.remove": 228,
+          "os.rmdir": 50
+        },
+        "read_only_subprocess_count": 3
+      },
+      "stage": {
+        "observed_atomic_boundaries": 1,
+        "python_fs_mutations": {
+          "observed.rename.destination": 1,
+          "observed.rename.source": 1,
+          "open": 456,
+          "os.chmod": 277,
+          "os.mkdir": 257
+        },
+        "read_only_subprocess_count": 3
+      },
+      "verify": {
+        "observed_atomic_boundaries": 0,
+        "python_fs_mutations": {},
+        "read_only_subprocess_count": 3
+      }
+    }
+  },
+  "independent_refusals": 15,
+  "legacy_pairs": 69,
+  "mat_tree": "84cde8dfa2d072ad26368599df2e357d647602f0",
+  "materials": 8,
+  "pinned_input_modes_inodes_and_bytes_unchanged": true,
+  "raw_receipts": {
+    "default": [
+      225,
+      8575134,
+      "a2f83f73e2c1be7aa909f43d581210314f4bc21b977dcd677f01fbceb8d6c9f9"
+    ],
+    "mat": [
+      227,
+      8594594,
+      "0e9c00a87ef2d556202093d0dd350db528f777731deb474150c114e1b2d2762b"
+    ]
+  },
+  "remaining_holds": [
+    "legacy_siting",
+    "mobile",
+    "native",
+    "packaging",
+    "release",
+    "school_forecourt"
+  ],
+  "same_compiled_plan_sha256": "88d1c004665140eb3b83123af35b7f825b796edd6463a7bbf7c1ff97919b6f45",
+  "scope": "sealed source-only lifecycle; trusted stationary private scratch; not crash-recovery or gameplay",
+  "unique_default_only": [
+    "payload/docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/du_hujra_entry_near_indexed.glb"
+  ],
+  "unique_opt_in_only": [
+    "payload/docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/du_hujra_mat_near_indexed.glb",
+    "payload/docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/mat-contract-v3.json",
+    "payload/docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/mat-evidence-v3.json"
+  ],
+  "verified_catalog_commit": "87ceda1d0357d6167d7c74414710edcebabc0fbc"
+}

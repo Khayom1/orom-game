@@ -1,0 +1,63 @@
+{
+  "branches": {
+    "default": {
+      "full_receipt_sha256": "a2f83f73e2c1be7aa909f43d581210314f4bc21b977dcd677f01fbceb8d6c9f9",
+      "payload_bytes": 8575134,
+      "payload_files": 225,
+      "payload_inventory_sha256": "871bf588c720760781958c0603fe35a867e002f7ba3c2271489672cff21551f2",
+      "rollback_receipt_sha256": "c5997b0e7956c261b4069d722242c682386d5d292a6aedbd039ebf37e7594f02",
+      "tree_with_receipt_inventory_sha256": "d821e138882c870631dc2d93acc46d5b02bae2aaf44be4c6d25cace16fe53980",
+      "verified_total_input_files": 497
+    },
+    "du-mat": {
+      "full_receipt_sha256": "0e9c00a87ef2d556202093d0dd350db528f777731deb474150c114e1b2d2762b",
+      "payload_bytes": 8594594,
+      "payload_files": 227,
+      "payload_inventory_sha256": "cebeb79f063895bf50ee6ce5c55bc626811e810c32b3a0cd8de7bf9b4952de57",
+      "rollback_receipt_sha256": "0dc1c5573fa97448284f845d0fd1c508505498f5e76240917326541542cda38d",
+      "tree_with_receipt_inventory_sha256": "6d05aa43c7e91cfe1252a45deadf311860ee9252d315be4d5bd50bdd2431dfed",
+      "verified_total_input_files": 506
+    }
+  },
+  "regressions": {
+    "flat_bundle": {
+      "pass": 29,
+      "skip": 0
+    },
+    "git_optimized_python": {
+      "pass": 28,
+      "skip": 1,
+      "skip_reason": "reject unexpected on-disk directory in flat input only"
+    }
+  },
+  "runs": {
+    "bundle": {
+      "atomic_materialization": true,
+      "dry_run_no_writes": true,
+      "every_staged_byte_verified": true,
+      "exact_default_snapshot_restored_after_optin": true,
+      "optional_read_in": "separate_exact_flat_tree",
+      "phase_sequence": [
+        "default",
+        "du-mat",
+        "default"
+      ],
+      "rollback_restored_empty_root_each_time": true
+    },
+    "git": {
+      "atomic_materialization": true,
+      "dry_run_no_writes": true,
+      "every_staged_byte_verified": true,
+      "exact_default_snapshot_restored_after_optin": true,
+      "optional_read_in": "preloaded_local_git_blobs",
+      "phase_sequence": [
+        "default",
+        "du-mat",
+        "default"
+      ],
+      "rollback_restored_empty_root_each_time": true
+    }
+  },
+  "schema": "orom.j2.materialization-rehearsal/1",
+  "state": "SOURCE_ONLY; native, placement, A35, release and APK unverified or held"
+}

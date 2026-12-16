@@ -1,0 +1,133 @@
+{
+  "pins": {
+    "catalog": {
+      "commit": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "files": {
+        "README.md": {
+          "bytes": 6647,
+          "git_blob": "a81a369a49fe2ba08611378da2b8326c380a0eb0",
+          "mode": "100644",
+          "sha256": "b1e68593375977f71f9b7a083126fd23cbc1ba961d41dbc76fa464788dceb7dd",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/README.md"
+        },
+        "check_delta.py": {
+          "bytes": 36223,
+          "git_blob": "a6a289436023bdcfad9d10438488a8c9832a1b6d",
+          "mode": "100644",
+          "sha256": "8f749674a68d6a99d5a46310e9c2bf0f46ec3b9947ea4a97105c09bbb65fe1e6",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/check_delta.py"
+        },
+        "delta.json": {
+          "bytes": 44320,
+          "git_blob": "81d43e03d46964b1f8219fef21217f4e22896b30",
+          "mode": "100644",
+          "sha256": "f34af08b7af0a692275d3aea2e086217aacf829c2d81dd57c75fa28e93dd203b",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/delta.json"
+        },
+        "delta.lock.json": {
+          "bytes": 17533,
+          "git_blob": "aeebb34b4dea019899ebd5d35a751239222a06c4",
+          "mode": "100644",
+          "sha256": "a9af3a28a314b64b8ca6de491f477ac147e5a1bcbe21fdee043ce46483bde30e",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/delta.lock.json"
+        },
+        "independent-catalog-delta-result.json": {
+          "bytes": 5238,
+          "git_blob": "34747aa3852647a606bdc576ea7ad3ff9976e2fc",
+          "mode": "100644",
+          "sha256": "742f03c2e931f8b0579a4a2a0919c070b168af4decc6346f30d822487b5c5e49",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/independent-catalog-delta-result.json"
+        },
+        "independent_catalog_delta.py": {
+          "bytes": 29770,
+          "git_blob": "2b31ba3071178cae4e170f79fa1f45aab19752f5",
+          "mode": "100644",
+          "sha256": "547336a07656054cb177fca6ed2cc533cc663a80748e16feba475e461b78eda8",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/independent_catalog_delta.py"
+        },
+        "test_delta.py": {
+          "bytes": 15395,
+          "git_blob": "333e361e4f901f19f582ba008a49fcd453175be9",
+          "mode": "100644",
+          "sha256": "f32a41336dad6df1db1dca113d7d62c0a1df1cb5fddf6d555591b5140969bd3a",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2/test_delta.py"
+        }
+      },
+      "parent": "bb500a5ffd037e75d6883c19f6e38558999f7bb0",
+      "tree": "b979a55c1a1edd11e19c80fd77bc385b0097960b"
+    },
+    "mat": {
+      "commit": "d67bc39369146c246ac293c4ca9152c96cf86fb7",
+      "files": {
+        "README.md": {
+          "bytes": 5603,
+          "git_blob": "86796236c54f0ae523c76a35cdf9944cf109315d",
+          "mode": "100644",
+          "sha256": "84ec202ac3770aaa4cfe980d64237ba812624bf87461c94fa33e14c60fe1223b",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/README.md"
+        },
+        "du_hujra_mat_near_indexed.glb": {
+          "bytes": 139820,
+          "git_blob": "43a25fba983f05de36743852554df04f58c1f71e",
+          "mode": "100644",
+          "sha256": "91fdc9abda8ee354f766797a414f166b366a8677456b50b0138f5ebc9f44b471",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/du_hujra_mat_near_indexed.glb"
+        },
+        "independent-entry-mat-result.json": {
+          "bytes": 1802,
+          "git_blob": "af9aed798a750a26217491de59b07a29c1e4f945",
+          "mode": "100644",
+          "sha256": "1bb19799357f427533dbfd81b26056aa38d3f23f7b8316dba0437cdc19767c46",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/independent-entry-mat-result.json"
+        },
+        "independent_entry_mat.py": {
+          "bytes": 14591,
+          "git_blob": "ff77f311436cb0c86500cd9ec9ad6f38685cd40a",
+          "mode": "100644",
+          "sha256": "78b3d9f57a48aeccbe5ca4c00019ff38fd8156c5969b6bcedd983e7522766de6",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/independent_entry_mat.py"
+        },
+        "mat-contract-v3.json": {
+          "bytes": 14872,
+          "git_blob": "64630c7e8a79f3523df077af3301b39c9a1a1084",
+          "mode": "100644",
+          "sha256": "1ec7f4dd84d4a6fbc2a32d6561243abe09f097a7942a69f0792a18069e5d4ac7",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/mat-contract-v3.json"
+        },
+        "mat-evidence-v3.json": {
+          "bytes": 4588,
+          "git_blob": "f48fd7331bb7bd3b1dd5933217d63d5c011d9446",
+          "mode": "100644",
+          "sha256": "6ebd8b4afc433b6b7de163db8fd0536d567629b73fd19d1fc684ddc19236775a",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/mat-evidence-v3.json"
+        },
+        "mat_shift.py": {
+          "bytes": 17538,
+          "git_blob": "0b8c5f865a20af72fdc07e269ca445b46f90647a",
+          "mode": "100644",
+          "sha256": "698a80dd74c8ac5706c3dcd6dbce807a0e03e7766624b1dc2c9faee9dcfdadc3",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/mat_shift.py"
+        },
+        "planview.py": {
+          "bytes": 5948,
+          "git_blob": "96c0f12c49d401cb0644c226ff2eb5d5401c4697",
+          "mode": "100644",
+          "sha256": "cb2674a2ce85991b0c2da354fffe78b6a353ba74dd41bd93045e99dbab0122f7",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/planview.py"
+        },
+        "planview.webp": {
+          "bytes": 78026,
+          "git_blob": "dc89352a9cd9bc926dbfb25ae8437403a8c01055",
+          "mode": "100644",
+          "sha256": "c7b11c0d02fdbd673ebcfd24cf6635aed511e576f35512d4da988896d9b4fe4e",
+          "source_path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3/planview.webp"
+        }
+      },
+      "parent": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "tree": "254850feff306550ba32b314dec608a3c442cf87"
+    }
+  },
+  "repo": "Khayom1/orom-game",
+  "request_git": "09a557063245b8ff5a7da2e96b9dae0f88660aaa",
+  "schema": "orom.j2.consumer-upstream-lock/1"
+}
