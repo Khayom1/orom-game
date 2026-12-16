@@ -1,0 +1,718 @@
+{
+  "schema_version": 1,
+  "population_id": "orom_rural_roster",
+  "routine_templates": {
+    "school_am": [[0,"rest","home"],[390,"family","home_yard"],[465,"learn","school"],[780,"play","home_yard"],[1080,"family","home"],[1260,"rest","home"]],
+    "school_pm": [[0,"rest","home"],[420,"family","home"],[510,"play","home_yard"],[720,"learn","school"],[1080,"family","home"],[1290,"rest","home"]],
+    "paid_early": [[0,"rest","home"],[360,"family","home"],[450,"work","workplace"],[975,"visit","community"],[1110,"family","home"],[1320,"rest","home"]],
+    "paid_day": [[0,"rest","home"],[420,"family","home"],[540,"work","workplace"],[1050,"visit","community"],[1140,"family","home"],[1350,"rest","home"]],
+    "garden": [[0,"rest","home"],[395,"family","home"],[490,"garden","home_yard"],[900,"visit","community"],[1110,"family","home"],[1290,"rest","home"]],
+    "retired": [[0,"rest","home"],[420,"family","home"],[570,"garden","home_yard"],[950,"visit","community"],[1110,"family","home"],[1270,"rest","home"]]
+  },
+  "households": [
+    {
+      "id": "family_01",
+      "site_id": "sarband",
+      "home_binding": {"state":"existing_home","home_id":"home_01"},
+      "members": [
+        {"id":"navruz","name":"Наврӯз","age_years":37,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early","legacy_profile":{"id":"navruz","name":"Наврӯз","home":"home_01","family":"family_01","relative":"mehrona","relative_name":"Меҳрона","model":2,"voice":"daler","social":0.54,"courage":0.65}},
+        {"id":"mehrona","name":"Меҳрона","age_years":34,"life_stage":"adult","day_role":"shop_work","routine":"paid_day","legacy_profile":{"id":"mehrona","name":"Меҳрона","home":"home_01","family":"family_01","relative":"navruz","relative_name":"Наврӯз","model":1,"voice":"farzona","social":0.86,"courage":0.53}},
+        {"id":"family_01_n01","name":"Нозия","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"family_01_n02","name":"Икром","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","navruz","mehrona"],
+        ["parent_of","navruz","family_01_n01"],
+        ["parent_of","mehrona","family_01_n01"],
+        ["parent_of","navruz","family_01_n02"],
+        ["parent_of","mehrona","family_01_n02"]
+      ]
+    },
+    {
+      "id": "family_02",
+      "site_id": "sarband",
+      "home_binding": {"state":"existing_home","home_id":"home_02"},
+      "members": [
+        {"id":"farhod","name":"Фарҳод","age_years":41,"life_stage":"adult","day_role":"woodwork","routine":"paid_day","legacy_profile":{"id":"farhod","name":"Фарҳод","home":"home_02","family":"family_02","relative":"shirin","relative_name":"Ширин","model":4,"voice":"kamol","social":0.63,"courage":0.72}},
+        {"id":"shirin","name":"Ширин","age_years":39,"life_stage":"adult","day_role":"health_service","routine":"paid_day","legacy_profile":{"id":"shirin","name":"Ширин","home":"home_02","family":"family_02","relative":"farhod","relative_name":"Фарҳод","model":3,"voice":"manizha","social":0.71,"courage":0.46}},
+        {"id":"family_02_n01","name":"Баҳринисо","age_years":67,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"family_02_n02","name":"Зуҳра","age_years":14,"life_stage":"adolescent","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","farhod","shirin"],
+        ["parent_of","family_02_n01","farhod"],
+        ["parent_of","farhod","family_02_n02"],
+        ["parent_of","shirin","family_02_n02"]
+      ]
+    },
+    {
+      "id": "family_03",
+      "site_id": "sarband",
+      "home_binding": {"state":"existing_home","home_id":"home_03"},
+      "members": [
+        {"id":"bahrom","name":"Баҳром","age_years":43,"life_stage":"adult","day_role":"mechanic","routine":"paid_day","legacy_profile":{"id":"bahrom","name":"Баҳром","home":"home_03","family":"family_03","relative":"gulnora","relative_name":"Гулнора","model":6,"voice":"firuz","social":0.48,"courage":0.77}},
+        {"id":"gulnora","name":"Гулнора","age_years":39,"life_stage":"adult","day_role":"teaching","routine":"paid_day","legacy_profile":{"id":"gulnora","name":"Гулнора","home":"home_03","family":"family_03","relative":"bahrom","relative_name":"Баҳром","model":5,"voice":"nilufar","social":0.91,"courage":0.58}},
+        {"id":"family_03_n01","name":"Фирдавс","age_years":16,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"family_03_n02","name":"Назокат","age_years":11,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","bahrom","gulnora"],
+        ["parent_of","bahrom","family_03_n01"],
+        ["parent_of","gulnora","family_03_n01"],
+        ["parent_of","bahrom","family_03_n02"],
+        ["parent_of","gulnora","family_03_n02"]
+      ]
+    },
+    {
+      "id": "bog_family_01",
+      "site_id": "bogiston",
+      "home_binding": {"state":"existing_home","home_id":"bog_home_01"},
+      "members": [
+        {"id":"bog_rustam","name":"Рустам","age_years":38,"life_stage":"adult","day_role":"baker","routine":"paid_early","legacy_profile":{"id":"bog_rustam","name":"Рустам","site":"bogiston","home":"bog_home_01","family":"bog_family_01","relative":"bog_mavluda","relative_name":"Мавлуда","model":2,"voice":"daler","social":0.61,"courage":0.65,"job":"baker","job_name":"нонпаз"}},
+        {"id":"bog_mavluda","name":"Мавлуда","age_years":36,"life_stage":"adult","day_role":"shop_work","routine":"paid_day","legacy_profile":{"id":"bog_mavluda","name":"Мавлуда","site":"bogiston","home":"bog_home_01","family":"bog_family_01","relative":"bog_rustam","relative_name":"Рустам","model":1,"voice":"farzona","social":0.85,"courage":0.59,"job":"shopkeeper","job_name":"фурӯшандаи дӯкони деҳа"}},
+        {"id":"bog_family_01_n01","name":"Маҳина","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"bog_family_01_n02","name":"Меҳрзод","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","bog_rustam","bog_mavluda"],
+        ["parent_of","bog_rustam","bog_family_01_n01"],
+        ["parent_of","bog_mavluda","bog_family_01_n01"],
+        ["parent_of","bog_rustam","bog_family_01_n02"],
+        ["parent_of","bog_mavluda","bog_family_01_n02"]
+      ]
+    },
+    {
+      "id": "bog_family_02",
+      "site_id": "bogiston",
+      "home_binding": {"state":"existing_home","home_id":"bog_home_02"},
+      "members": [
+        {"id":"bog_said","name":"Саид","age_years":44,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early","legacy_profile":{"id":"bog_said","name":"Саид","site":"bogiston","home":"bog_home_02","family":"bog_family_02","relative":"bog_zebo","relative_name":"Зебо","model":4,"voice":"kamol","social":0.48,"courage":0.71,"job":"garden","job_name":"боғбон"}},
+        {"id":"bog_zebo","name":"Зебо","age_years":40,"life_stage":"adult","day_role":"gardening","routine":"garden","legacy_profile":{"id":"bog_zebo","name":"Зебо","site":"bogiston","home":"bog_home_02","family":"bog_family_02","relative":"bog_said","relative_name":"Саид","model":3,"voice":"manizha","social":0.73,"courage":0.51,"job":"household","job_name":"нигоҳбони боғчаи хона"}},
+        {"id":"bog_family_02_n01","name":"Даврон","age_years":72,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"bog_family_02_n02","name":"Муниса","age_years":15,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"bog_family_02_n03","name":"Фаридун","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","bog_said","bog_zebo"],
+        ["parent_of","bog_family_02_n01","bog_said"],
+        ["parent_of","bog_said","bog_family_02_n02"],
+        ["parent_of","bog_zebo","bog_family_02_n02"],
+        ["parent_of","bog_said","bog_family_02_n03"],
+        ["parent_of","bog_zebo","bog_family_02_n03"]
+      ]
+    },
+    {
+      "id": "bog_family_03",
+      "site_id": "bogiston",
+      "home_binding": {"state":"existing_home","home_id":"bog_home_03"},
+      "members": [
+        {"id":"bog_aziz","name":"Азиз","age_years":33,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early","legacy_profile":{"id":"bog_aziz","name":"Азиз","site":"bogiston","home":"bog_home_03","family":"bog_family_03","relative":"bog_madina","relative_name":"Мадина","model":6,"voice":"firuz","social":0.58,"courage":0.75,"job":"garden","job_name":"боғбон"}},
+        {"id":"bog_madina","name":"Мадина","age_years":30,"life_stage":"adult","day_role":"gardening","routine":"garden","legacy_profile":{"id":"bog_madina","name":"Мадина","site":"bogiston","home":"bog_home_03","family":"bog_family_03","relative":"bog_aziz","relative_name":"Азиз","model":5,"voice":"nilufar","social":0.82,"courage":0.63,"job":"household","job_name":"нигоҳбони боғчаи хона"}},
+        {"id":"bog_family_03_n01","name":"Баҳора","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","bog_aziz","bog_madina"],
+        ["parent_of","bog_aziz","bog_family_03_n01"],
+        ["parent_of","bog_madina","bog_family_03_n01"]
+      ]
+    },
+    {
+      "id": "cha_family_01",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"existing_home","home_id":"cha_home_01"},
+      "members": [
+        {"id":"cha_somon","name":"Сомон","age_years":46,"life_stage":"adult","day_role":"mechanic","routine":"paid_day","legacy_profile":{"id":"cha_somon","name":"Сомон","site":"chashmasor","home":"cha_home_01","family":"cha_family_01","relative":"cha_nigina","relative_name":"Нигина","model":2,"voice":"daler","social":0.57,"courage":0.76,"job":"mechanic","job_name":"устои деҳа"}},
+        {"id":"cha_nigina","name":"Нигина","age_years":42,"life_stage":"adult","day_role":"tea_service","routine":"paid_day","legacy_profile":{"id":"cha_nigina","name":"Нигина","site":"chashmasor","home":"cha_home_01","family":"cha_family_01","relative":"cha_somon","relative_name":"Сомон","model":1,"voice":"farzona","social":0.87,"courage":0.63,"job":"tea_host","job_name":"мизбони чойхона"}},
+        {"id":"cha_family_01_n01","name":"Сабрина","age_years":17,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"cha_family_01_n02","name":"Беҳрӯз","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"cha_family_01_n03","name":"Абдулло","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","cha_somon","cha_nigina"],
+        ["parent_of","cha_somon","cha_family_01_n01"],
+        ["parent_of","cha_nigina","cha_family_01_n01"],
+        ["parent_of","cha_somon","cha_family_01_n02"],
+        ["parent_of","cha_nigina","cha_family_01_n02"],
+        ["parent_of","cha_somon","cha_family_01_n03"],
+        ["parent_of","cha_nigina","cha_family_01_n03"]
+      ]
+    },
+    {
+      "id": "cha_family_02",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"existing_home","home_id":"cha_home_02"},
+      "members": [
+        {"id":"cha_yusuf","name":"Юсуф","age_years":36,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early","legacy_profile":{"id":"cha_yusuf","name":"Юсуф","site":"chashmasor","home":"cha_home_02","family":"cha_family_02","relative":"cha_sitora","relative_name":"Ситора","model":4,"voice":"kamol","social":0.67,"courage":0.68,"job":"garden","job_name":"боғбон"}},
+        {"id":"cha_sitora","name":"Ситора","age_years":33,"life_stage":"adult","day_role":"gardening","routine":"garden","legacy_profile":{"id":"cha_sitora","name":"Ситора","site":"chashmasor","home":"cha_home_02","family":"cha_family_02","relative":"cha_yusuf","relative_name":"Юсуф","model":3,"voice":"manizha","social":0.79,"courage":0.54,"job":"household","job_name":"нигоҳбони боғчаи хона"}},
+        {"id":"cha_family_02_n01","name":"Маърифат","age_years":65,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"cha_family_02_n02","name":"Фарзона","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","cha_yusuf","cha_sitora"],
+        ["parent_of","cha_family_02_n01","cha_yusuf"],
+        ["parent_of","cha_yusuf","cha_family_02_n02"],
+        ["parent_of","cha_sitora","cha_family_02_n02"]
+      ]
+    },
+    {
+      "id": "cha_family_03",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"existing_home","home_id":"cha_home_03"},
+      "members": [
+        {"id":"cha_jamshed","name":"Ҷамшед","age_years":38,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early","legacy_profile":{"id":"cha_jamshed","name":"Ҷамшед","site":"chashmasor","home":"cha_home_03","family":"cha_family_03","relative":"cha_firuza","relative_name":"Фирӯза","model":6,"voice":"firuz","social":0.46,"courage":0.72,"job":"garden","job_name":"боғбон"}},
+        {"id":"cha_firuza","name":"Фирӯза","age_years":35,"life_stage":"adult","day_role":"gardening","routine":"garden","legacy_profile":{"id":"cha_firuza","name":"Фирӯза","site":"chashmasor","home":"cha_home_03","family":"cha_family_03","relative":"cha_jamshed","relative_name":"Ҷамшед","model":5,"voice":"nilufar","social":0.76,"courage":0.56,"job":"household","job_name":"нигоҳбони боғчаи хона"}},
+        {"id":"cha_family_03_n01","name":"Шаҳриёр","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"cha_family_03_n02","name":"Дилноза","age_years":6,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","cha_jamshed","cha_firuza"],
+        ["parent_of","cha_jamshed","cha_family_03_n01"],
+        ["parent_of","cha_firuza","cha_family_03_n01"],
+        ["parent_of","cha_jamshed","cha_family_03_n02"],
+        ["parent_of","cha_firuza","cha_family_03_n02"]
+      ]
+    },
+    {
+      "id": "household_p010",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p010"},
+      "members": [
+        {"id":"p010_n01","name":"Зариф","age_years":39,"life_stage":"adult","day_role":"health_service","routine":"paid_day"},
+        {"id":"p010_n02","name":"Меҳрангез","age_years":37,"life_stage":"adult","day_role":"woodwork","routine":"paid_day"},
+        {"id":"p010_n03","name":"Қамар","age_years":68,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p010_n04","name":"Сафина","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p010_n05","name":"Амирҷон","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p010_n01","p010_n02"],
+        ["parent_of","p010_n03","p010_n01"],
+        ["parent_of","p010_n01","p010_n04"],
+        ["parent_of","p010_n02","p010_n04"],
+        ["parent_of","p010_n01","p010_n05"],
+        ["parent_of","p010_n02","p010_n05"]
+      ]
+    },
+    {
+      "id": "household_p011",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p011"},
+      "members": [
+        {"id":"p011_n01","name":"Саломат","age_years":69,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p011_n02","name":"Ҳумоюн","age_years":16,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p011_n03","name":"Суман","age_years":11,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["grandparent_of","p011_n01","p011_n02"],
+        ["guardian_of","p011_n01","p011_n02"],
+        ["grandparent_of","p011_n01","p011_n03"],
+        ["guardian_of","p011_n01","p011_n03"]
+      ]
+    },
+    {
+      "id": "household_p012",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p012"},
+      "members": [
+        {"id":"p012_n01","name":"Нозанин","age_years":30,"life_stage":"adult","day_role":"teaching","routine":"paid_day"},
+        {"id":"p012_n02","name":"Шодмон","age_years":32,"life_stage":"adult","day_role":"food_processing","routine":"paid_early"},
+        {"id":"p012_n03","name":"Зайнаб","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p012_n04","name":"Бобоҷон","age_years":6,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p012_n01","p012_n02"],
+        ["parent_of","p012_n01","p012_n03"],
+        ["parent_of","p012_n02","p012_n03"],
+        ["parent_of","p012_n01","p012_n04"],
+        ["parent_of","p012_n02","p012_n04"]
+      ]
+    },
+    {
+      "id": "household_p013",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p013"},
+      "members": [
+        {"id":"p013_n01","name":"Гулрухсор","age_years":35,"life_stage":"adult","day_role":"tailoring","routine":"paid_day"},
+        {"id":"p013_n02","name":"Зафар","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p013_n03","name":"Фаришта","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["parent_of","p013_n01","p013_n02"],
+        ["parent_of","p013_n01","p013_n03"]
+      ]
+    },
+    {
+      "id": "household_p014",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p014"},
+      "members": [
+        {"id":"p014_n01","name":"Исмоил","age_years":51,"life_stage":"adult","day_role":"water_service","routine":"paid_early"},
+        {"id":"p014_n02","name":"Шаҳло","age_years":30,"life_stage":"adult","day_role":"shop_work","routine":"paid_day"},
+        {"id":"p014_n03","name":"Комрон","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["sibling","p014_n01","p014_n02"],
+        ["parent_of","p014_n02","p014_n03"],
+        ["guardian_of","p014_n01","p014_n03"]
+      ]
+    },
+    {
+      "id": "household_p015",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p015"},
+      "members": [
+        {"id":"p015_n01","name":"Файзулло","age_years":74,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p015_n02","name":"Давлатбӣ","age_years":45,"life_stage":"adult","day_role":"health_service","routine":"paid_day"},
+        {"id":"p015_n03","name":"Каромат","age_years":41,"life_stage":"adult","day_role":"transport","routine":"paid_early"}
+      ],
+      "family_edges": [
+        ["parent_of","p015_n01","p015_n02"],
+        ["parent_of","p015_n01","p015_n03"]
+      ]
+    },
+    {
+      "id": "household_p016",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p016"},
+      "members": [
+        {"id":"p016_n01","name":"Ҷовид","age_years":46,"life_stage":"adult","day_role":"minibus_service","routine":"paid_early"},
+        {"id":"p016_n02","name":"Шаҳноз","age_years":41,"life_stage":"adult","day_role":"clinic_admin","routine":"paid_day"},
+        {"id":"p016_n03","name":"Мирзо","age_years":16,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p016_n04","name":"Шабнам","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p016_n05","name":"Ҳанифа","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p016_n01","p016_n02"],
+        ["parent_of","p016_n01","p016_n03"],
+        ["parent_of","p016_n02","p016_n03"],
+        ["parent_of","p016_n01","p016_n04"],
+        ["parent_of","p016_n02","p016_n04"],
+        ["parent_of","p016_n01","p016_n05"],
+        ["parent_of","p016_n02","p016_n05"]
+      ]
+    },
+    {
+      "id": "household_p017",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p017"},
+      "members": [
+        {"id":"p017_n01","name":"Моҳира","age_years":36,"life_stage":"adult","day_role":"phone_repair","routine":"paid_day"},
+        {"id":"p017_n02","name":"Эҳсон","age_years":38,"life_stage":"adult","day_role":"teaching","routine":"paid_day"},
+        {"id":"p017_n03","name":"Соҳиб","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p017_n04","name":"Малика","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p017_n01","p017_n02"],
+        ["parent_of","p017_n01","p017_n03"],
+        ["parent_of","p017_n02","p017_n03"],
+        ["parent_of","p017_n01","p017_n04"],
+        ["parent_of","p017_n02","p017_n04"]
+      ]
+    },
+    {
+      "id": "household_p018",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p018"},
+      "members": [
+        {"id":"p018_n01","name":"Наргис","age_years":35,"life_stage":"adult","day_role":"food_processing","routine":"paid_early"},
+        {"id":"p018_n02","name":"Содиқ","age_years":38,"life_stage":"adult","day_role":"transport","routine":"paid_early"},
+        {"id":"p018_n03","name":"Гулчеҳра","age_years":60,"life_stage":"adult","day_role":"gardening","routine":"garden"},
+        {"id":"p018_n04","name":"Масрур","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p018_n05","name":"Мавҷуда","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p018_n06","name":"Меҳроб","age_years":6,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p018_n01","p018_n02"],
+        ["parent_of","p018_n03","p018_n01"],
+        ["parent_of","p018_n01","p018_n04"],
+        ["parent_of","p018_n02","p018_n04"],
+        ["parent_of","p018_n01","p018_n05"],
+        ["parent_of","p018_n02","p018_n05"],
+        ["parent_of","p018_n01","p018_n06"],
+        ["parent_of","p018_n02","p018_n06"]
+      ]
+    },
+    {
+      "id": "household_p019",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p019"},
+      "members": [
+        {"id":"p019_n01","name":"Мансур","age_years":42,"life_stage":"adult","day_role":"baker","routine":"paid_early"},
+        {"id":"p019_n02","name":"Парвина","age_years":15,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p019_n03","name":"Зарифҷон","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["parent_of","p019_n01","p019_n02"],
+        ["parent_of","p019_n01","p019_n03"]
+      ]
+    },
+    {
+      "id": "household_p020",
+      "site_id": "sarband",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p020"},
+      "members": [
+        {"id":"p020_n01","name":"Шукрона","age_years":38,"life_stage":"adult","day_role":"gardening","routine":"garden"},
+        {"id":"p020_n02","name":"Муҳаммадалӣ","age_years":33,"life_stage":"adult","day_role":"woodwork","routine":"paid_day"},
+        {"id":"p020_n03","name":"Ясмина","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["sibling","p020_n01","p020_n02"],
+        ["parent_of","p020_n02","p020_n03"],
+        ["guardian_of","p020_n01","p020_n03"]
+      ]
+    },
+    {
+      "id": "household_p021",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p021"},
+      "members": [
+        {"id":"p021_n01","name":"Умеда","age_years":31,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},
+        {"id":"p021_n02","name":"Акрам","age_years":33,"life_stage":"adult","day_role":"gardening","routine":"garden"},
+        {"id":"p021_n03","name":"Ҳамза","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p021_n04","name":"Моҳинур","age_years":6,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p021_n01","p021_n02"],
+        ["parent_of","p021_n01","p021_n03"],
+        ["parent_of","p021_n02","p021_n03"],
+        ["parent_of","p021_n01","p021_n04"],
+        ["parent_of","p021_n02","p021_n04"]
+      ]
+    },
+    {
+      "id": "household_p022",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p022"},
+      "members": [
+        {"id":"p022_n01","name":"Мавзунаи","age_years":45,"life_stage":"adult","day_role":"food_processing","routine":"paid_early"},
+        {"id":"p022_n02","name":"Абдулазиз","age_years":47,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},
+        {"id":"p022_n03","name":"Ҳалим","age_years":73,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p022_n04","name":"Анвар","age_years":17,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p022_n05","name":"Гесу","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p022_n06","name":"Нозима","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p022_n01","p022_n02"],
+        ["parent_of","p022_n03","p022_n01"],
+        ["parent_of","p022_n01","p022_n04"],
+        ["parent_of","p022_n02","p022_n04"],
+        ["parent_of","p022_n01","p022_n05"],
+        ["parent_of","p022_n02","p022_n05"],
+        ["parent_of","p022_n01","p022_n06"],
+        ["parent_of","p022_n02","p022_n06"]
+      ]
+    },
+    {
+      "id": "household_p023",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p023"},
+      "members": [
+        {"id":"p023_n01","name":"Заррина","age_years":67,"life_stage":"elder","day_role":"gardening","routine":"garden"},
+        {"id":"p023_n02","name":"Мақсуд","age_years":14,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p023_n03","name":"Маъсума","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["grandparent_of","p023_n01","p023_n02"],
+        ["guardian_of","p023_n01","p023_n02"],
+        ["grandparent_of","p023_n01","p023_n03"],
+        ["guardian_of","p023_n01","p023_n03"]
+      ]
+    },
+    {
+      "id": "household_p024",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p024"},
+      "members": [
+        {"id":"p024_n01","name":"Мавзуна","age_years":36,"life_stage":"adult","day_role":"cold_storage","routine":"paid_early"},
+        {"id":"p024_n02","name":"Равшан","age_years":39,"life_stage":"adult","day_role":"shop_work","routine":"paid_day"},
+        {"id":"p024_n03","name":"Далерҷон","age_years":14,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p024_n04","name":"Насиба","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p024_n01","p024_n02"],
+        ["parent_of","p024_n01","p024_n03"],
+        ["parent_of","p024_n02","p024_n03"],
+        ["parent_of","p024_n01","p024_n04"],
+        ["parent_of","p024_n02","p024_n04"]
+      ]
+    },
+    {
+      "id": "household_p025",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p025"},
+      "members": [
+        {"id":"p025_n01","name":"Мақсуда","age_years":44,"life_stage":"adult","day_role":"baker","routine":"paid_early"},
+        {"id":"p025_n02","name":"Нуралӣ","age_years":16,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p025_n03","name":"Гулбону","age_years":11,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p025_n04","name":"Шодӣ","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["parent_of","p025_n01","p025_n02"],
+        ["parent_of","p025_n01","p025_n03"],
+        ["parent_of","p025_n01","p025_n04"]
+      ]
+    },
+    {
+      "id": "household_p026",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p026"},
+      "members": [
+        {"id":"p026_n01","name":"Раҳима","age_years":35,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},
+        {"id":"p026_n02","name":"Сино","age_years":37,"life_stage":"adult","day_role":"clinic_admin","routine":"paid_day"},
+        {"id":"p026_n03","name":"Аслиддин","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p026_n04","name":"Омина","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p026_n01","p026_n02"],
+        ["parent_of","p026_n01","p026_n03"],
+        ["parent_of","p026_n02","p026_n03"],
+        ["parent_of","p026_n01","p026_n04"],
+        ["parent_of","p026_n02","p026_n04"]
+      ]
+    },
+    {
+      "id": "household_p027",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p027"},
+      "members": [
+        {"id":"p027_n01","name":"Гулшан","age_years":39,"life_stage":"adult","day_role":"teaching","routine":"paid_day"},
+        {"id":"p027_n02","name":"Тоҳир","age_years":35,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},
+        {"id":"p027_n03","name":"Иброҳимҷон","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p027_n04","name":"Замира","age_years":6,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["sibling","p027_n01","p027_n02"],
+        ["parent_of","p027_n02","p027_n03"],
+        ["guardian_of","p027_n01","p027_n03"],
+        ["parent_of","p027_n02","p027_n04"],
+        ["guardian_of","p027_n01","p027_n04"]
+      ]
+    },
+    {
+      "id": "household_p028",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p028"},
+      "members": [
+        {"id":"p028_n01","name":"Моҳпайкар","age_years":31,"life_stage":"adult","day_role":"food_processing","routine":"paid_early"},
+        {"id":"p028_n02","name":"Насрулло","age_years":33,"life_stage":"adult","day_role":"mechanic","routine":"paid_day"},
+        {"id":"p028_n03","name":"Файзалӣ","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p028_n01","p028_n02"],
+        ["parent_of","p028_n01","p028_n03"],
+        ["parent_of","p028_n02","p028_n03"]
+      ]
+    },
+    {
+      "id": "household_p029",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p029"},
+      "members": [
+        {"id":"p029_n01","name":"Ҳусния","age_years":70,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p029_n02","name":"Рӯзибой","age_years":42,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},
+        {"id":"p029_n03","name":"Соро","age_years":36,"life_stage":"adult","day_role":"health_service","routine":"paid_day"}
+      ],
+      "family_edges": [
+        ["parent_of","p029_n01","p029_n02"],
+        ["parent_of","p029_n01","p029_n03"]
+      ]
+    },
+    {
+      "id": "household_p030",
+      "site_id": "bogiston",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p030"},
+      "members": [
+        {"id":"p030_n01","name":"Суҳроб","age_years":36,"life_stage":"adult","day_role":"gardening","routine":"garden"},
+        {"id":"p030_n02","name":"Шоира","age_years":33,"life_stage":"adult","day_role":"teaching","routine":"paid_day"},
+        {"id":"p030_n03","name":"Садаф","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p030_n04","name":"Зиёдулло","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p030_n01","p030_n02"],
+        ["parent_of","p030_n01","p030_n03"],
+        ["parent_of","p030_n02","p030_n03"],
+        ["parent_of","p030_n01","p030_n04"],
+        ["parent_of","p030_n02","p030_n04"]
+      ]
+    },
+    {
+      "id": "household_p031",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p031"},
+      "members": [
+        {"id":"p031_n01","name":"Зебинисо","age_years":38,"life_stage":"adult","day_role":"transport","routine":"paid_early"},
+        {"id":"p031_n02","name":"Ҷамол","age_years":41,"life_stage":"adult","day_role":"water_service","routine":"paid_early"},
+        {"id":"p031_n03","name":"Ҳусайн","age_years":74,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p031_n04","name":"Шариф","age_years":14,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p031_n05","name":"Муборак","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p031_n01","p031_n02"],
+        ["parent_of","p031_n03","p031_n01"],
+        ["parent_of","p031_n01","p031_n04"],
+        ["parent_of","p031_n02","p031_n04"],
+        ["parent_of","p031_n01","p031_n05"],
+        ["parent_of","p031_n02","p031_n05"]
+      ]
+    },
+    {
+      "id": "household_p032",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p032"},
+      "members": [
+        {"id":"p032_n01","name":"Шамсия","age_years":37,"life_stage":"adult","day_role":"mechanic","routine":"paid_day"},
+        {"id":"p032_n02","name":"Фаррух","age_years":39,"life_stage":"adult","day_role":"tea_service","routine":"paid_day"},
+        {"id":"p032_n03","name":"Алӣ","age_years":14,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p032_n04","name":"Анзурат","age_years":11,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p032_n05","name":"Ҷаҳоноро","age_years":6,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p032_n01","p032_n02"],
+        ["parent_of","p032_n01","p032_n03"],
+        ["parent_of","p032_n02","p032_n03"],
+        ["parent_of","p032_n01","p032_n04"],
+        ["parent_of","p032_n02","p032_n04"],
+        ["parent_of","p032_n01","p032_n05"],
+        ["parent_of","p032_n02","p032_n05"]
+      ]
+    },
+    {
+      "id": "household_p033",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p033"},
+      "members": [
+        {"id":"p033_n01","name":"Робия","age_years":68,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p033_n02","name":"Анис","age_years":15,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p033_n03","name":"Майсара","age_years":9,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["grandparent_of","p033_n01","p033_n02"],
+        ["guardian_of","p033_n01","p033_n02"],
+        ["grandparent_of","p033_n01","p033_n03"],
+        ["guardian_of","p033_n01","p033_n03"]
+      ]
+    },
+    {
+      "id": "household_p034",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p034"},
+      "members": [
+        {"id":"p034_n01","name":"Сафар","age_years":38,"life_stage":"adult","day_role":"shop_work","routine":"paid_day"},
+        {"id":"p034_n02","name":"Хуршеда","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p034_n03","name":"Салим","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["parent_of","p034_n01","p034_n02"],
+        ["parent_of","p034_n01","p034_n03"]
+      ]
+    },
+    {
+      "id": "household_p035",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p035"},
+      "members": [
+        {"id":"p035_n01","name":"Гулистон","age_years":36,"life_stage":"adult","day_role":"gardening","routine":"garden"},
+        {"id":"p035_n02","name":"Сайёра","age_years":33,"life_stage":"adult","day_role":"tailoring","routine":"paid_day"},
+        {"id":"p035_n03","name":"Марям","age_years":10,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p035_n04","name":"Ромиш","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["sibling","p035_n01","p035_n02"],
+        ["parent_of","p035_n02","p035_n03"],
+        ["guardian_of","p035_n01","p035_n03"],
+        ["parent_of","p035_n02","p035_n04"],
+        ["guardian_of","p035_n01","p035_n04"]
+      ]
+    },
+    {
+      "id": "household_p036",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p036"},
+      "members": [
+        {"id":"p036_n01","name":"Диёра","age_years":34,"life_stage":"adult","day_role":"phone_repair","routine":"paid_day"},
+        {"id":"p036_n02","name":"Қурбон","age_years":37,"life_stage":"adult","day_role":"water_service","routine":"paid_early"},
+        {"id":"p036_n03","name":"Бону","age_years":11,"life_stage":"child","day_role":"study","routine":"school_am"},
+        {"id":"p036_n04","name":"Фаросат","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p036_n01","p036_n02"],
+        ["parent_of","p036_n01","p036_n03"],
+        ["parent_of","p036_n02","p036_n03"],
+        ["parent_of","p036_n01","p036_n04"],
+        ["parent_of","p036_n02","p036_n04"]
+      ]
+    },
+    {
+      "id": "household_p037",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p037"},
+      "members": [
+        {"id":"p037_n01","name":"Пӯлод","age_years":69,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p037_n02","name":"Иноят","age_years":44,"life_stage":"adult","day_role":"transport","routine":"paid_early"},
+        {"id":"p037_n03","name":"Ҳанифа","age_years":38,"life_stage":"adult","day_role":"clinic_admin","routine":"paid_day"}
+      ],
+      "family_edges": [
+        ["parent_of","p037_n01","p037_n02"],
+        ["parent_of","p037_n01","p037_n03"]
+      ]
+    },
+    {
+      "id": "household_p038",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p038"},
+      "members": [
+        {"id":"p038_n01","name":"Хотира","age_years":40,"life_stage":"adult","day_role":"tailoring","routine":"paid_day"},
+        {"id":"p038_n02","name":"Ҳошим","age_years":43,"life_stage":"adult","day_role":"mechanic","routine":"paid_day"},
+        {"id":"p038_n03","name":"Мирсаид","age_years":15,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p038_n04","name":"Иффат","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p038_n05","name":"Мафтуна","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p038_n01","p038_n02"],
+        ["parent_of","p038_n01","p038_n03"],
+        ["parent_of","p038_n02","p038_n03"],
+        ["parent_of","p038_n01","p038_n04"],
+        ["parent_of","p038_n02","p038_n04"],
+        ["parent_of","p038_n01","p038_n05"],
+        ["parent_of","p038_n02","p038_n05"]
+      ]
+    },
+    {
+      "id": "household_p039",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p039"},
+      "members": [
+        {"id":"p039_n01","name":"Сайҳун","age_years":43,"life_stage":"adult","day_role":"woodwork","routine":"paid_day"},
+        {"id":"p039_n02","name":"Карима","age_years":41,"life_stage":"adult","day_role":"health_service","routine":"paid_day"},
+        {"id":"p039_n03","name":"Олим","age_years":71,"life_stage":"elder","day_role":"retired","routine":"retired"},
+        {"id":"p039_n04","name":"Меҳвар","age_years":12,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
+        {"id":"p039_n05","name":"Шабистони","age_years":7,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p039_n01","p039_n02"],
+        ["parent_of","p039_n03","p039_n01"],
+        ["parent_of","p039_n01","p039_n04"],
+        ["parent_of","p039_n02","p039_n04"],
+        ["parent_of","p039_n01","p039_n05"],
+        ["parent_of","p039_n02","p039_n05"]
+      ]
+    },
+    {
+      "id": "household_p040",
+      "site_id": "chashmasor",
+      "home_binding": {"state":"awaiting_placement","plot_key":"p040"},
+      "members": [
+        {"id":"p040_n01","name":"Нигор","age_years":35,"life_stage":"adult","day_role":"food_processing","routine":"paid_early"},
+        {"id":"p040_n02","name":"Сайф","age_years":38,"life_stage":"adult","day_role":"minibus_service","routine":"paid_early"},
+        {"id":"p040_n03","name":"Шералӣ","age_years":13,"life_stage":"adolescent","day_role":"study","routine":"school_pm"},
+        {"id":"p040_n04","name":"Фотима","age_years":8,"life_stage":"child","day_role":"study","routine":"school_am"}
+      ],
+      "family_edges": [
+        ["partner","p040_n01","p040_n02"],
+        ["parent_of","p040_n01","p040_n03"],
+        ["parent_of","p040_n02","p040_n03"],
+        ["parent_of","p040_n01","p040_n04"],
+        ["parent_of","p040_n02","p040_n04"]
+      ]
+    }
+  ]
+}
