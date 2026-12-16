@@ -1,0 +1,98 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "native": {
+    "camera_projections": 13696,
+    "engine": "4.6.3-stable (official)",
+    "species": {
+      "chicken": {
+        "active_surfaces": 12,
+        "body_height_m": 0.435,
+        "lowest_supports": 1,
+        "max_bone_join_error_m": 1e-07,
+        "peak_lift_m": [
+          0.04288,
+          0.04288
+        ],
+        "tested_pose_samples": 191,
+        "tip_y_ranges_m": {
+          "idle": [
+            0.41379,
+            0.47423
+          ],
+          "peck": [
+            0.01964,
+            0.30748
+          ],
+          "walk": [
+            0.40867,
+            0.474
+          ]
+        },
+        "triangles": [
+          1292,
+          618
+        ],
+        "unique_meshes_over_lods": 18
+      },
+      "horse": {
+        "active_surfaces": 16,
+        "body_height_m": 1.43683,
+        "lowest_supports": 2,
+        "max_bone_join_error_m": 2e-07,
+        "peak_lift_m": [
+          0.09061,
+          0.09095,
+          0.09092,
+          0.09054
+        ],
+        "tested_pose_samples": 379,
+        "tip_y_ranges_m": {
+          "feed": [
+            0.34609,
+            0.42574
+          ],
+          "idle": [
+            1.41347,
+            1.60191
+          ],
+          "walk": [
+            1.41222,
+            1.5938
+          ]
+        },
+        "triangles": [
+          1396,
+          614
+        ],
+        "unique_meshes_over_lods": 16
+      }
+    },
+    "svg_facets": 2555
+  },
+  "native_repetitions": 2,
+  "negative_controls": [
+    "inactive geometry is visible",
+    "walk lift absent",
+    "invalid planted support count",
+    "action geometry penetrated ground",
+    "solved bone chain disconnected",
+    "root transform changed",
+    "projected camera crop"
+  ],
+  "runner_sha256": "abc228b76beba412888e19cd6eca374ccabf818b03fab0d702b17d9f015b00c3",
+  "schema": "orom.j3.lr123.yard-receipt/1",
+  "scope": "Godot 4.6.3 Linux desktop headless, CPU diagram only; no stock gameplay, GPU, APK or A35.",
+  "source_sha256": {
+    "contract.json": "61638d31b0e154241e72c7e7bf9edb0b017385d144cb765af2f0673860415611",
+    "lofts.gd": "f372f68a7f54bf1e2529604dce0dfc0842a049586ef2c53094cb52b06533e91c",
+    "plate.gd": "13aaa7ca7eb723cb788e1e10a88527d038cb24b2934d7854d4a47f611979c014",
+    "preview.gd": "9ffb0f03f35164c1f89de88f5e04b1769eba551fb69e37d5cf9b82741969b428",
+    "preview.tscn": "f8f3d67db51e0fd0ce87475882f496cfaa77a3d2e008b46ae29ebf16d2cd578b",
+    "probe.gd": "84a0d10c1edfd5df33e55ab163550815195bb7c4026d5e2d07344d471b086a3b",
+    "project.godot": "28109e2acdcffa9056e695ca43c8b7039292815223b6651dd593adbd178b517f",
+    "yard_visual.gd": "d4c163e69a05c7b4eb3b1df7a7c2965ec8cf6e6b1104979bf0036b64b854ccbd"
+  },
+  "svg_sha256": "ab0865d95d546450d01d608fb8612c5603940dcc58d8c4d32dd76856ba2b4363"
+}

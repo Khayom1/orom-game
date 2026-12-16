@@ -1,0 +1,13 @@
+; Original isolated yard animal preview. Not an OROM stock or player project.
+config_version=5
+[application]
+config/name="OROM Yard | Horse & Chicken"
+run/main_scene="res://preview.tscn"
+[display]
+window/size/viewport_width=1024
+window/size/viewport_height=600
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+[threading]
+worker_pool/max_threads=2
