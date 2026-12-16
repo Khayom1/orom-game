@@ -1,0 +1,7 @@
+16379f5c272ef1c56233eaab46263b22a36d6c9164b36ac81a5184ad70f4aa40  tools/jarvis4/lr121-c-vehicle-dashboard/project.godot
+dfaf7661c601a905f853c93c703330a14e9a77f93de4a4cdb4947acfc03adb7b  tools/jarvis4/lr121-c-vehicle-dashboard/vehicle_dashboard.tscn
+b13ec1ca8b118e94414dacfd869837053923546f61ca72a0e1797fbff9a03845  tools/jarvis4/lr121-c-vehicle-dashboard/vehicle_dashboard.gd
+e59a8940cea6eafb22b403bb5c5f68ae05c4a7e7dfacae90a0cdf1d1888be116  tools/jarvis4/lr121-c-vehicle-dashboard/dashboard_model.gd
+0882a17d6d71c9506b54f55978c1d0c82d6de533426009b976a8cb4aac913f5a  tests/jarvis4/lr121-c-vehicle-dashboard/test_dashboard.gd
+1cf17a3fad027921b30d63d62fb46af396ad09e486e60bd162132194e9efa5e3  tests/jarvis4/lr121-c-vehicle-dashboard/run_headless.py
+f55fd9dafc3d96e2c0c5071b1ba4badcd4d66175fcd56e32055ca67690bbd094  docs/evidence/jarvis4/lr121-c-vehicle-dashboard/README.md
