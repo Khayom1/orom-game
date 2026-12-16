@@ -34,6 +34,7 @@ var gait:Array[RefCounted]=[]
 var foley:Node3D
 var measure:Dictionary={}
 var fault:=""
+var obstruction_probe:Dictionary={}
 var permit:=true
 var floor_count:=0
 var _poses:=[0,0]
@@ -120,6 +121,7 @@ func prepare(game:Node3D,parcel:Dictionary)->bool:
 		q.collision_mask=1|4|8|16
 		if not world.get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():
 			fault="stock physical object inside footprint "+str(rect)
+			obstruction_probe=_inspect_obstruction(span,center)
 			return false
 		for x in range(8):
 			for z in range(9):
@@ -136,6 +138,54 @@ func prepare(game:Node3D,parcel:Dictionary)->bool:
 	var built:bool=stall.configure_fixture(parcel,world.player,allowed)
 	if not built:fault="validated parcel could not build the reviewed shell"
 	return built
+
+func _inspect_obstruction(span:Rect2,center:Vector2)->Dictionary:
+	# Same frame, same x/z span and collision mask. The first admission query
+	# already failed and will still refuse. These four queries are only a label.
+	var bands:Dictionary={}
+	for band:Dictionary in [
+		{"name":"full_attempt","low":34.13,"high":36.73},
+		{"name":"extra_lower_band","low":34.13,"high":34.275},
+		{"name":"old_vertical_band","low":34.275,"high":36.425},
+		{"name":"extra_upper_band","low":36.425,"high":36.73}]:
+		var box:=BoxShape3D.new()
+		box.size=Vector3(span.size.x,float(band.high)-float(band.low),span.size.y)
+		var q:=PhysicsShapeQueryParameters3D.new()
+		q.shape=box
+		q.transform=Transform3D(Basis.IDENTITY,Vector3(center.x,(float(band.low)+float(band.high))*.5,center.y))
+		q.collision_mask=1|4|8|16
+		var entries:Array[Dictionary]=[]
+		for hit:Dictionary in world.get_world_3d().direct_space_state.intersect_shape(q,8):
+			entries.append(_describe_blocker(hit))
+		bands[band.name]={"y":[band.low,band.high],"hits":entries,"truncated_at_8":entries.size()==8}
+	return {"definition":"same attempted horizontal margins; old height band only, not a repeated historical control",
+		"span":span,"mask":1|4|8|16,"bands":bands}
+
+static func _describe_blocker(hit:Dictionary)->Dictionary:
+	var body:=hit.get("collider") as CollisionObject3D
+	var index:int=hit.get("shape",-1)
+	if not is_instance_valid(body):
+		return {"class":"unresolved","shape_index":index}
+	var parent:=body.get_parent()
+	var result:Dictionary={"name":str(body.name),"parent":str(parent.name) if parent!=null else "",
+		"class":body.get_class(),"layer":body.collision_layer,"shape_index":index}
+	var owner_id:=body.shape_find_owner(index)
+	for i in body.shape_owner_get_shape_count(owner_id):
+		if body.shape_owner_get_shape_index(owner_id,i)!=index:continue
+		var shape:=body.shape_owner_get_shape(owner_id,i)
+		var tx:=body.global_transform*body.shape_owner_get_transform(owner_id)
+		result["shape_class"]=shape.get_class()
+		result["shape_origin"]=tx.origin
+		var size:=Vector3.ZERO
+		if shape is BoxShape3D:size=shape.size
+		elif shape is CapsuleShape3D:size=Vector3(shape.radius*2.0,shape.height,shape.radius*2.0)
+		elif shape is CylinderShape3D:size=Vector3(shape.radius*2.0,shape.height,shape.radius*2.0)
+		elif shape is SphereShape3D:size=Vector3.ONE*shape.radius*2.0
+		if size!=Vector3.ZERO:
+			var world_box:=tx*AABB(-size*.5,size)
+			result["transformed_primitive_aabb"]={"min":world_box.position,"max":world_box.end}
+		return result
+	return result
 
 func foley_sources()->Dictionary:
 	var checked:Dictionary={}

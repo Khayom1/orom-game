@@ -200,7 +200,7 @@ func run()->void:
 	elif original_bovine_count!=0:pair.fault="a private preview group was already present"
 	var actual:bool=dimension_controls and not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel)
 	if not record("offline exact plan, real home and caregiver plus full original support inventory before preview",
-		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count}):
+		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count,"stock_obstruction":pair.obstruction_probe}):
 		await done();return
 	game.interaction.performed.connect(func(kind:StringName,target:Node3D):
 		if target in pair.stall.stations and kind in Building.ACTIONS:completed_transfers+=1)
