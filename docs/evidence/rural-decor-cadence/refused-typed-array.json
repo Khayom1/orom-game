@@ -1,0 +1,58 @@
+{
+  "cases": [],
+  "checks": [
+    {
+      "detail": "",
+      "passed": true,
+      "test": "All observed source files are hash-bound"
+    },
+    {
+      "detail": "",
+      "passed": false,
+      "test": "Both canonical regions were observed"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "Decor nodes and native buffers retired"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "No observed source changes during the fixture"
+    }
+  ],
+  "display": "headless",
+  "elapsed_wall_ms": 673,
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "passed": false,
+  "requested_hz": 0,
+  "schema": "orom-rural-decor-cadence-v1",
+  "scope": "Native actual RuralWorld process scheduling with no terrain worker/renderer; wall cadence deliberately capped only after the coast control; no device or GPU FPS.",
+  "source_after": {
+    "game/nature.gd": "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c",
+    "game/rural_layout.gd": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+    "game/rural_world.gd": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86",
+    "game/settlement.gd": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d",
+    "qa/rural_decor_cadence_test.gd": "2ca9256168f6df9f468ac54fd9437d8d5f0081dfb9746352a7990ed8ee09802e",
+    "qa/rural_decor_test.gd": "efa92962ff39f21b8ad456ad502246cfcca3c7d17711d1091b3cacaf3906684f"
+  },
+  "source_before": {
+    "game/nature.gd": "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c",
+    "game/rural_layout.gd": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+    "game/rural_world.gd": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86",
+    "game/settlement.gd": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d",
+    "qa/rural_decor_cadence_test.gd": "2ca9256168f6df9f468ac54fd9437d8d5f0081dfb9746352a7990ed8ee09802e",
+    "qa/rural_decor_test.gd": "efa92962ff39f21b8ad456ad502246cfcca3c7d17711d1091b3cacaf3906684f"
+  }
+}

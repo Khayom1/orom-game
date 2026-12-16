@@ -113,7 +113,8 @@ func safe_pending()->bool:
 func observe_case(label:String,at:Vector3,cap:int)->bool:
 	Engine.max_fps=cap
 	player.global_position=at
-	world.set_observers([at])
+	var observers:Array[Vector3]=[at]
+	world.set_observers(observers)
 	var begin:=Time.get_ticks_msec()
 	var previous:=begin
 	var stable_since:=-1
