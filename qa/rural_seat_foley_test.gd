@@ -121,9 +121,17 @@ func _run() -> void:
 	capture.buffer_length=0.6
 	AudioServer.add_bus_effect(effects,capture)
 	var camera: Camera3D=game.player.camera
-	camera.top_level=true
-	camera.global_transform=Transform3D(Basis.IDENTITY,seat+Vector3(-2.0,0.73,2.0))
-	camera.make_current()
+	var speaker_point:=seat+Vector3.UP*0.48
+	var distant_ear: Vector3=sound._ear_position()
+	# The stock SpringArm moves its direct camera child on every physics tick.
+	# Leave the rig untouched and move the actual listener, not its child.
+	game.player.position=seat+Vector3(-2.0,0.02,-4.7)
+	await frames(3)
+	var near_ear: Vector3=sound._ear_position()
+	if not check("native camera follows the real player from outside to inside cue radius",root.get_camera_3d()==camera and distant_ear.distance_to(speaker_point)>8.0 and near_ear.distance_to(speaker_point)<6.0,{"far_ear_m":distant_ear.distance_to(speaker_point),"near_ear_m":near_ear.distance_to(speaker_point)}):
+		await finish()
+		return
+	capture.clear_buffer()
 	life.set_process(true)
 	if not check("gardener sits after actual native walk and reservation",await _pose(gardener,true,1050) and gardener.goal_id==SEAT and gardener.daily_activity=="family_time" and gardener.position.distance_to(origin)>1.0,[gardener.goal_id,gardener.daily_activity,gardener.position,origin,gardener.reservation_id]):
 		await finish()
