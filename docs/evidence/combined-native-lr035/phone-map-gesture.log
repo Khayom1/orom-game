@@ -1,0 +1,29 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+game/phone.gd 6d4aeaf59037da189dcd799d6e72357ef535b6eff023668e8014e00fa5a22488
+game/phone_ui.gd 538b694c0d7515182417594f11a751b89cfd371190be11dd38aaa40530233574
+game/phone_map.gd 57788845fd310eb699cfc077409b251dfafda97bbd811129bbd6a28889077e5a
+qa/phone_map_gesture_test.gd 19d80e683f547841962e842c08578db2253d19b00347735fad07b1a3b9cb53a7
+PASS phone projects the real map center
+PASS one deliberate tap selects the beach once and updates the route label
+PASS canceled release preserves the route
+PASS lifting outside the handset never taps the last valid point
+PASS an unsampled swipe is not a tap
+PASS two stationary contacts do not choose a destination, primary first: true
+PASS two stationary contacts do not choose a destination, primary first: false
+PASS a second contact during pan never resets tap eligibility
+PASS pinch changes scale by the measured distance ratio
+PASS pinch keeps the fixed finger on its world position
+PASS remaining finger pans immediately after pinch
+PASS a single pixel of finger jitter still counts as a tap, not a pan
+PASS a slow touch pan accumulates small steps and never selects
+PASS a slow mouse pan cannot pick a marker
+PASS a real mouse click still chooses once
+PASS focus loss drops old contact before the next one-finger pan
+PASS focus resume accepts the next tap exactly once
+PASS pause loss drops old contact before the next one-finger pan
+PASS pause resume accepts the next tap exactly once
+PASS screen loss drops old contact before the next one-finger pan
+PASS screen resume accepts the next tap exactly once
+PASS all input traveled through the handset controller
+OROM_MAP_GESTURES 22/22 input=74/74

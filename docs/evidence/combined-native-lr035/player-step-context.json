@@ -1,0 +1,145 @@
+{
+	"checks": [
+		{
+			"detail": 1.20902824401855,
+			"passed": true,
+			"test": "actual run then jump inside the walk/run cadence gap"
+		},
+		{
+			"detail": [],
+			"passed": true,
+			"test": "releasing the stick in flight emits no unsupported step"
+		},
+		{
+			"detail": {
+				"frames": 36864,
+				"peak": 0.0,
+				"saved": true
+			},
+			"passed": true,
+			"test": "Effects PCM stays silent in air"
+		},
+		{
+			"detail": [
+				{
+					"at": "(10.96403, 1.000848, 7.0)",
+					"clip": "res://assets/audio/foley/sand_2.ogg",
+					"floor": true,
+					"kind": "ground",
+					"playing": true,
+					"speed": 0.800056457519531,
+					"strength": 0.750000178813934
+				}
+			],
+			"passed": true,
+			"test": "one real contact remains after landing"
+		},
+		{
+			"detail": {
+				"frames": 24576,
+				"peak": 0.0523205772042274,
+				"saved": true
+			},
+			"passed": true,
+			"test": "landing still reaches Effects without clipping"
+		},
+		{
+			"detail": {
+				"carry": 1.1299991607666,
+				"events": []
+			},
+			"passed": true,
+			"test": "motion reset cannot turn a partial run into a stationary step"
+		},
+		{
+			"detail": [
+				{
+					"at": "(9.364998, 1.000336, 7.0)",
+					"clip": "res://assets/audio/foley/sand_0.ogg",
+					"floor": true,
+					"kind": "ground",
+					"playing": true,
+					"speed": 4.69997406005859,
+					"strength": 0.8
+				}
+			],
+			"passed": true,
+			"test": "genuine sprint cadence is retained"
+		},
+		{
+			"detail": [
+				{
+					"at": "(420.4518, 84.12034, 1472.5)",
+					"clip": "res://assets/audio/step_water.ogg",
+					"floor": true,
+					"kind": "water",
+					"playing": true,
+					"speed": 1.4501953125,
+					"strength": 0.42
+				}
+			],
+			"passed": true,
+			"test": "full stick in shallow water uses actual wade cadence and level"
+		},
+		{
+			"detail": {
+				"after_wet": false,
+				"at": "(421.6662, 84.11975, 1472.5)",
+				"before_wet": true,
+				"clip": "res://assets/audio/step_1.ogg",
+				"displacement": 0.9517822265625,
+				"floor": true,
+				"kind": "ground",
+				"playing": true,
+				"speed": 1.4501953125,
+				"strength": 0.42
+			},
+			"passed": true,
+			"test": "first bank contact after leaving the creek plays dry foley"
+		},
+		{
+			"detail": {
+				"after_wet": true,
+				"at": "(421.6462, 84.12034, 1472.5)",
+				"before_wet": false,
+				"clip": "res://assets/audio/step_water.ogg",
+				"displacement": 0.957794189453125,
+				"floor": true,
+				"kind": "water",
+				"playing": true,
+				"speed": 2.3492431640625,
+				"strength": 0.42
+			},
+			"passed": true,
+			"test": "first submerged contact activates water on the same tick"
+		},
+		{
+			"detail": "",
+			"passed": true,
+			"test": "no dropped voices or PCM capture overflow"
+		},
+		{
+			"detail": "",
+			"passed": true,
+			"test": "native playbacks retired"
+		},
+		{
+			"detail": "",
+			"passed": true,
+			"test": "fixture and runtime sources unchanged"
+		}
+	],
+	"driver": "Dummy",
+	"engine": "4.6.3-stable (official)",
+	"passed": true,
+	"scope": "Headless native physics and Effects PCM; no listening or device claim",
+	"source": {
+		"game/audio_manager.gd": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7",
+		"game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+		"game/player.gd": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed",
+		"game/rural_layout.gd": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+		"game/swim_motion.gd": "2e97d7d8e91b133dd2174824e66fb15fe1c39fb8f0adb25635023e3d4758e3d3",
+		"game/touch_controls.gd": "bd4499a113f81150f84a869315e8012e440dde29c556b42b5a288e245283f689",
+		"qa/player_step_context_test.gd": "3122cc402133da362087a58823ec320801227fba57961e461f8b6889997e893c"
+	}
+}

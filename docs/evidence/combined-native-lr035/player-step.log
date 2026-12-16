@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS actual run then jump inside the walk/run cadence gap 1.20902824401855
+PASS releasing the stick in flight emits no unsupported step []
+PASS Effects PCM stays silent in air { "frames": 36864, "peak": 0.0, "saved": true }
+PASS one real contact remains after landing [{ "at": (10.96403, 1.000848, 7.0), "kind": &"ground", "strength": 0.75000017881393, "floor": true, "speed": 0.80005645751953, "clip": "res://assets/audio/foley/sand_2.ogg", "playing": true }]
+PASS landing still reaches Effects without clipping { "frames": 24576, "peak": 0.05232057720423, "saved": true }
+PASS motion reset cannot turn a partial run into a stationary step { "carry": 1.1299991607666, "events": [] }
+PASS genuine sprint cadence is retained [{ "at": (9.364998, 1.000336, 7.0), "kind": &"ground", "strength": 0.8, "floor": true, "speed": 4.69997406005859, "clip": "res://assets/audio/foley/sand_0.ogg", "playing": true }]
+PASS full stick in shallow water uses actual wade cadence and level [{ "at": (420.4518, 84.12034, 1472.5), "kind": &"water", "strength": 0.42, "floor": true, "speed": 1.4501953125, "clip": "res://assets/audio/step_water.ogg", "playing": true }]
+PASS first bank contact after leaving the creek plays dry foley { "at": (421.6662, 84.11975, 1472.5), "kind": &"ground", "strength": 0.42, "floor": true, "speed": 1.4501953125, "clip": "res://assets/audio/step_1.ogg", "playing": true, &"before_wet": true, &"after_wet": false, &"displacement": 0.9517822265625 }
+PASS first submerged contact activates water on the same tick { "at": (421.6462, 84.12034, 1472.5), "kind": &"water", "strength": 0.42, "floor": true, "speed": 2.3492431640625, "clip": "res://assets/audio/step_water.ogg", "playing": true, &"before_wet": false, &"after_wet": true, &"displacement": 0.95779418945312 }
+PASS no dropped voices or PCM capture overflow 
+PASS native playbacks retired 
+PASS fixture and runtime sources unchanged 
+OROM_PLAYER_STEP_CONTEXT_OK
