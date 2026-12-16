@@ -1,0 +1,137 @@
+{
+  "actual_device_acceptance": false,
+  "approved_stock_runtime": false,
+  "consumer_boundaries": {
+    "condition_input": "integer 8-second pinned trace sample, fresh sample ID, no actual tire load or damage",
+    "cross_lane_identity_join": "HOLD: current disjoint identities, no retag and no shared save/writer transfer",
+    "envelope_identity": "fixture: prefix; expected fixture/payload/record digest plus version; returns detached candidate only",
+    "future_authorized_identity_binding": [
+      "A specifically authorized custodian must register the original vehicle ID, owner/world and actual writer epoch to one stable storage/service ID. No caller-controlled prefix rewrite or alias is accepted.",
+      "A reviewed current runtime dispatcher and producer must originate every per-wheel/contact, mutation and input observation, and prove the move/repair authority separately from fixture readiness.",
+      "The consumer must pin the exact authorized identity, current epoch, sample generation, condition revision/digest and workshop vehicle/shop generations before any real write.",
+      "A separate stock owner and UI handoff must review scope, authenticity and no-duplicate intake before any staged component is connected."
+    ],
+    "native_candidate": "readiness diagnostics only; contains no condition sample, service order, storage digest or permission",
+    "telemetry_input": "one exact original pinned fixture trace with lr122:bridge-01 identity; use writable state only when separately authorized",
+    "workshop_identity": "lr122:fixture- prefix; separate workshop and vehicle generations and unique custody token; disposable only"
+  },
+  "dependencies": {
+    "cas": {
+      "commit": "659ffd894a7335091f322a675ef22678da822ebd",
+      "materials": {
+        "cas": {
+          "blob": "89d04efa93fb2c98e989a436b49065e597876b58",
+          "path": "prototypes/jarvis3/j3-122-workshop-cas/workshop_cas.py",
+          "sha256": "cce430acc7dd967f2ff27fac69f028c5ad938d7de3507a2a3b99908a8ebd7c2b"
+        },
+        "cas_receipt": {
+          "blob": "334f3b994e90adb5d3d4cccff9defce002f9239f",
+          "path": "docs/evidence/jarvis3/j3-122-workshop-cas/demo-receipt.json",
+          "sha256": "b401e4479ed4af9816ff02818875653ffe22aacc4fb6536b18b2de286f04c7ce"
+        }
+      },
+      "tree": "5f39ed99c67d648b5bc998dfbed8be4f200116a4"
+    },
+    "condition": {
+      "commit": "d1b37f195c881225d904aa9166df660dc6d450f8",
+      "materials": {
+        "condition": {
+          "blob": "df3f29b0b07bd6a084b621e4492b46a54d2b66fe",
+          "path": "prototypes/jarvis3/j3-119-vehicle-condition/vehicle_condition.py",
+          "sha256": "d719f5c9ee4d157c95a79b63a20bf4a035caba2938f8f27846391e66069303d1"
+        }
+      },
+      "tree": "51521288b4208d92c6c4124bcd86d3702448d257"
+    },
+    "envelope": {
+      "commit": "9b7cbdb37500b83706dfb9fe602129b0cd6859d7",
+      "materials": {
+        "envelope": {
+          "blob": "3e61e09d8133f3a848ff84f45e1b6e6ef5942b0a",
+          "path": "prototypes/jarvis3/j3-122-condition-envelope/condition_envelope.py",
+          "sha256": "f029e4e7b2f6f5629ccc08f43b9a3c459f49f3f2953e2b10f552bf866a3eab90"
+        }
+      },
+      "tree": "bfca1c6e2549e6d7990e0a2a142d7e06303396bd"
+    },
+    "physics": {
+      "commit": "07144e70a89254677a387ec56243a34cfd677509",
+      "materials": {
+        "body": {
+          "blob": "0e20d16e268ffe08e40481a993547efd7d2700b4",
+          "path": "prototypes/jarvis3/j3-119-vehicle-physics/vehicle_body.gd",
+          "sha256": "5cb85aa858d955cc3c7f14362c8dd7bd3f6a8cb2b356ed81830611b296b80f59"
+        },
+        "project": {
+          "blob": "9d3b05949c5a74c82a1e1ec89c9d8896b8ab20d6",
+          "path": "prototypes/jarvis3/j3-119-vehicle-physics/project.godot",
+          "sha256": "22f2f45018cf3c87b4087e0adb352f85c0674f8313c0880ce58350e59a084c4b"
+        },
+        "spec": {
+          "blob": "87f13b0dcde6810ac980c6c96bb552b9fb15a074",
+          "path": "prototypes/jarvis3/j3-119-vehicle-physics/vehicle_spec.gd",
+          "sha256": "43a5f783e82462e2b213d1373f928d0d5e9467828232390a70c70e80f693fce3"
+        }
+      },
+      "tree": "516dcdd1d50e7c440b0b50a110e3d161696fa02d"
+    },
+    "pose": {
+      "commit": "d13eaafb671920893ee65092c72bc2df6c3fbac8",
+      "materials": {
+        "pose_receipt": {
+          "blob": "2492457c8f73a75dd8eda6dbe44a85aa74ce948c",
+          "path": "docs/evidence/jarvis3/j3-119-fleet-pose-fixture/receipt.json",
+          "sha256": "b4d967b444e0c1ec8997969066e1c44e21cf4f28b9a6207155691648f047288f"
+        }
+      },
+      "tree": "719f8ce1e888773862dfa504ebbb2f0806ebba29"
+    },
+    "telemetry": {
+      "commit": "9553ee3ba4f9774a74732cc613b13d665ed49f58",
+      "materials": {
+        "telemetry": {
+          "blob": "6d46879f21b4783f8fdb6fd660966ecba2e20d74",
+          "path": "prototypes/jarvis3/j3-122-telemetry-bridge/telemetry.py",
+          "sha256": "d45a723f85456c02324518fe9791b95a1aa2fa50da5e2b47c3ed4932d07874e3"
+        },
+        "trace": {
+          "blob": "498ec1acdf5b47638dd5a2f9113e6d5b97d196d1",
+          "path": "docs/evidence/jarvis3/j3-122-telemetry-bridge/trace.json",
+          "sha256": "98476564362f647d997631dcd96770dc37c37bb1f5f52554d6173adefb097eaa"
+        }
+      },
+      "tree": "039e6c6399d5c8743ba7ef670a948c0c714590fd"
+    },
+    "workshop": {
+      "commit": "f66511f0df7e6617e4b2ff59b06ca69c30667ddb",
+      "materials": {
+        "workshop": {
+          "blob": "3d81e7dfa9820a9e40db8af49974457dcc41f4c5",
+          "path": "prototypes/jarvis3/j3-119-vehicle-workshop/workshop.py",
+          "sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f"
+        }
+      },
+      "tree": "75df952f2645c0e2aec1c85a01be1fc80a233886"
+    }
+  },
+  "held": [
+    "real J2 phase/native/seat authority",
+    "unqueued and hidden server flags outside witnessed toy window",
+    "unregistered or hostile writer mutations",
+    "actual tire force/pressure/coefficient, weather, collision damage or desired telemetry cadence",
+    "real workshop ownership/parts/economy/user consent",
+    "stock, production, APK and mobile performance"
+  ],
+  "readiness": {
+    "clock": "real target-engine physics frame plus local monotonic writer epoch",
+    "commit": "close_step after before/after-provider taint checks and a final exact fresh writer re-ray; preview cannot grant readiness",
+    "gate_origin": "registered isolated toy; same-process object identity only",
+    "latest_only": true,
+    "once_per_frame": true,
+    "quarantine_clean_frames": 3,
+    "support": "four fresh direct toy floor RID queries with same space and exact current generation; positive modeled normal loads"
+  },
+  "schema": "orom.j3.lr123.vehicle-readiness.contracts.v1",
+  "scope": "detached synthetic only",
+  "shared_or_durable_save_writes": false
+}
