@@ -1,0 +1,167 @@
+{
+  "cases": {
+    "off": {
+      "clay_hits": 53,
+      "drop_capacity_skips": 0,
+      "impact_query_skips": 0,
+      "max_emit_tick": 1,
+      "max_query_tick": 3,
+      "off_retired_drops": 16,
+      "off_retired_pulses": 10,
+      "out_or_expired": 0,
+      "peak_drops": 18,
+      "peak_pulses": 12,
+      "puddle_hits": 82,
+      "pulse_capacity_skips": 0,
+      "pulse_cell_skips": 6,
+      "pulses_emitted": 58,
+      "pulses_expired": 48,
+      "ray_queries": 145,
+      "ring_guard_skips": 18,
+      "spawned": 151
+    },
+    "rain": {
+      "clay_hits": 60,
+      "drop_capacity_skips": 0,
+      "impact_query_skips": 0,
+      "max_emit_tick": 1,
+      "max_query_tick": 3,
+      "off_retired_drops": 0,
+      "off_retired_pulses": 0,
+      "out_or_expired": 0,
+      "peak_drops": 18,
+      "peak_pulses": 12,
+      "puddle_hits": 102,
+      "pulse_capacity_skips": 1,
+      "pulse_cell_skips": 12,
+      "pulses_emitted": 67,
+      "pulses_expired": 67,
+      "ray_queries": 173,
+      "ring_guard_skips": 22,
+      "spawned": 162
+    },
+    "storm": {
+      "clay_hits": 67,
+      "drop_capacity_skips": 0,
+      "impact_query_skips": 0,
+      "max_emit_tick": 1,
+      "max_query_tick": 3,
+      "off_retired_drops": 0,
+      "off_retired_pulses": 0,
+      "out_or_expired": 0,
+      "peak_drops": 18,
+      "peak_pulses": 12,
+      "puddle_hits": 95,
+      "pulse_capacity_skips": 1,
+      "pulse_cell_skips": 12,
+      "pulses_emitted": 65,
+      "pulses_expired": 65,
+      "ray_queries": 174,
+      "ring_guard_skips": 17,
+      "spawned": 162
+    },
+    "wind": {
+      "clay_hits": 0,
+      "drop_capacity_skips": 0,
+      "impact_query_skips": 0,
+      "max_emit_tick": 0,
+      "max_query_tick": 0,
+      "off_retired_drops": 0,
+      "off_retired_pulses": 0,
+      "out_or_expired": 0,
+      "peak_drops": 0,
+      "peak_pulses": 0,
+      "puddle_hits": 0,
+      "pulse_capacity_skips": 0,
+      "pulse_cell_skips": 0,
+      "pulses_emitted": 0,
+      "pulses_expired": 0,
+      "ray_queries": 0,
+      "ring_guard_skips": 0,
+      "spawned": 0
+    }
+  },
+  "cpu_preview_sha256": "671f9590c182e53062e1bc305f01fa10019cb61131648097c43fdcfec60ddd3b",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "evidence_kind": "Godot headless native nodes, resources and physics raycasts; not a GPU framebuffer",
+  "fresh_processes": 2,
+  "input_pins": {
+    "assets/jarvis3/j3-004-water-surface-details/foam_1.png": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "d1451cc78ec785f9edd79ff73fad55d3b78b2b84bf8cbf4c5703f50b22bc7795"
+    },
+    "assets/jarvis3/j3-004-water-surface-details/preview.gdshader": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "1e631afc250aa40100698b98cd87c5a5be163345335b595f77df2fbecc5cf5d8"
+    },
+    "assets/jarvis3/j3-004-water-surface-details/preview_1.tres": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "871aff6420ef15de089942bf685b61feabfeaeb4393d222436d5e76bd5effca5"
+    },
+    "assets/jarvis3/j3-004-water-surface-details/ripple_1.png": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "ca53ff28373f3b90dabad06ed114801616de05fdf061ba467e82a861730f083c"
+    },
+    "assets/jarvis3/j3-010-native-vegetation/sage_scrub_far.gltf": {
+      "commit": "c5ed58ebd8a3decc7a4949d0f76bb4a07e9ae454",
+      "sha256": "ea68f809c22c8be0939cc344f694bca5dc30337015c0e498315873ab219d3688"
+    },
+    "prototypes/jarvis3/j3-122-vegetation-wind-preview/phase.gd": {
+      "commit": "03966c6010b0c90b83cb1a0d2aeab90b71ecaa4f",
+      "sha256": "51d761a8721ff08eb7481d922cc7bc3842c19bd6916578ecd8b071a0645b1e55"
+    },
+    "prototypes/jarvis3/j3-122-vegetation-wind-preview/sway.gdshader": {
+      "commit": "03966c6010b0c90b83cb1a0d2aeab90b71ecaa4f",
+      "sha256": "f35c110b3fd2c9abda32509a65fb62666088cf213478c857b346b5a43d3047b5"
+    }
+  },
+  "native_check_count": 8412,
+  "overload_controls": {
+    "off_cleared_pulses": 12,
+    "overload": {
+      "clay_hits": 0,
+      "drop_capacity_skips": 16,
+      "impact_query_skips": 20,
+      "max_emit_tick": 0,
+      "max_query_tick": 4,
+      "off_retired_drops": 0,
+      "off_retired_pulses": 0,
+      "out_or_expired": 0,
+      "peak_drops": 24,
+      "peak_pulses": 12,
+      "puddle_hits": 4,
+      "pulse_capacity_skips": 9,
+      "pulse_cell_skips": 4,
+      "pulses_emitted": 12,
+      "pulses_expired": 0,
+      "ray_queries": 4,
+      "ring_guard_skips": 9,
+      "spawned": 24
+    },
+    "ring_admission_counts": [
+      11,
+      9,
+      9
+    ],
+    "second_resume_tick_spawned": 1
+  },
+  "schema": "orom.j3.rain-wind.receipt.v1",
+  "source_sha256": {
+    "effect.gdshader": "2499f9c00eca5e4ddd7a0c4ae6fcf3a5d413c51d3f2819386dff88596a735e29",
+    "prepare.py": "af17a82ce442310061db455c9b1ccda0763869d487a452bfb199c0d76ce4381f",
+    "presentation.gd": "bef8861311b03686ceb3db56b0354096659cb3f17073b9c66812cf86e30fd8cf",
+    "preview.py": "ce3189dabe15a3e20130b9d3ec769641c615be083f1b000cf2637f54705d0b5c",
+    "probe.gd": "78dd62c3d176e1f697ef4108f869e76c24a61c0e974f9267cf453d9b09c23182",
+    "project.godot": "4b2f860f7f0156cfe9bf7c1357afd872e5d2a9e0cd7ee623fa8d64f90fd50ebb",
+    "puddle.gdshader": "631f4d34212a222b097a4c676eef57bf26b246e154cd55e0ce408d33df57aa53",
+    "run.py": "5249003af2fae68fe8b8fc7e05bebd2199bb4015feae9a24fc559fc778a4ea26",
+    "study.gd": "6421871a999a343c7cbb2091ab8bdb5c18e2f2bb94e2aba152cfd773db53b83b",
+    "test_replay.py": "b5edb6241667888c99fa88f061b36e0ec17dbcc2c4b6f97f93a95073d688098c",
+    "weather.gd": "3208addaad208504582e0adb441f0d5f955f0272288542029a13b74b62ca2a72",
+    "weather_study.tscn": "fef8851475b87c8bc7e70d9078e02e19fb08027572c2e04e47d3c816a847513c",
+    "yard.gd": "3ddd4bfa213b1a09389744ab0649f689cbd462fe1c7d6b020d162574ff0a95ab"
+  },
+  "trace_bytes": 114077,
+  "trace_sha256": "c4ceee55bfa0cfb13872db7b328351798b6a2d80f8480f84345e9c93d5cf0f15"
+}
