@@ -387,6 +387,7 @@ func _build_home(index: int) -> void:
 	_bench(furniture,body,Vector3(2.45,0,-5.70),0,accent,2.5)
 	seats.append(_seat(node,str(data.id)+"_porch_a",Vector3(1.82,.02,-6.43),0,false))
 	seats.append(_seat(node,str(data.id)+"_porch_b",Vector3(3.08,.02,-6.43),0,false))
+	_add_courtyard(node,structure,furniture,body,str(data.id))
 	Model.sign_text(node,Vector3(-3.6,2.56,-5.33),str(data.name),.22,DARK)
 	structure.finish(node,"Пойдевор девор айвон ва бом",182.0)
 	furniture.finish(node,"Мебел ва ҷиҳози хона",28.0)
@@ -397,6 +398,78 @@ func _build_home(index: int) -> void:
 	homes.append({"id":str(data.id),"name":str(data.name),"household":str(data.household),"entry":entry,"yard":yard,"indoor_bounds":_bounds(node,AABB(Vector3(-5.88,-.15,-5.08),Vector3(11.76,3,10.16))),"seats":seats,"beds":beds})
 	walk_points.append(yard)
 	walk_points.append(node.to_global(Vector3(-6.9,.02,-8.8)))
+
+func _add_courtyard(node:Node3D, structure:RefCounted, furniture:RefCounted, body:StaticBody3D,
+		home_id:String) -> void:
+	# Two public-facing, usable house wings. Their straight left-hand entry
+	# is separate from the original doorway at x=-3.6. No new site/path anchors.
+	# These are player context seats; the NPC roster may use them only after
+	# RuralAnchors owns the corresponding validated route and save markers.
+	var covered := site_id=="bogiston" and home_id=="bog_home_02"
+	if not covered and not (site_id=="chashmasor" and home_id=="cha_home_02"):return
+	var stone := Color("a79980") if covered else Color("968974")
+	var timber := Color("745440")
+	var pigment := Color("397069") if covered else Color("a05f45")
+	var floor_kind := "deck" if covered else "stone"
+	var slab_y := .018
+	_solid(structure,body,Vector3(2.25,slab_y-.12,-8.96),Vector3(6.0,.24,3.38),stone,floor_kind)
+	_floor_bounds.append(_bounds(node,AABB(Vector3(-.75,-.12,-10.65),Vector3(6.0,.30,3.38))))
+	# Ground and steps remain flush. Thin, original inlay lies above the slab
+	# but intentionally adds no micro-collision or separate material instance.
+	for i in 13:
+		var x := -0.51+float(i)*.44
+		structure.box(Vector3(x,slab_y+.004,-10.48),Vector3(.22,.008,.18),pigment,"matte",
+			Basis(Vector3.UP,PI/4.0))
+	if covered:
+		# Open, timber-post ayvan. The far sides carry the roof so the entire
+		# middle bay works as a shaded reception space (not a façade).
+		var canopy := Vector3(2.25,2.94,-9.04)
+		var tilt := Basis(Vector3.RIGHT,-.062)
+		var roof_size := Vector3(6.30,.20,3.75)
+		structure.box(canopy,roof_size,Color("9e8268"),"slate",tilt)
+		Model.collider(body,canopy,roof_size,tilt)
+		structure.box(canopy+tilt*Vector3(0,-.11,0),Vector3(6.18,.065,3.64),timber,"cedar",tilt)
+		_roof_bounds.append(_bounds(node,AABB(Vector3(-.9,-.18,-10.89),Vector3(6.3,2.88,3.64))))
+		for z:float in [-10.54,-7.45]:
+			var beam_y := 2.74 if z<-9.0 else 2.93
+			structure.box(Vector3(2.25,beam_y,z),Vector3(6.25,.17,.20),timber,"cedar")
+			for x:float in [-.56,5.06]:
+				_solid(structure,body,Vector3(x,.14,z),Vector3(.43,.27,.43),stone,"stone")
+				var h:=beam_y-.25
+				_solid(structure,body,Vector3(x,.26+h*.5,z),Vector3(.19,h,.19),timber,"cedar")
+				structure.beam(Vector3(x,beam_y-.60,z),Vector3(x+(.49 if x<0 else -.49),beam_y,z),
+					.105,.13,timber,"cedar")
+				for y:float in [.37,2.36]:structure.box(Vector3(x,y,z),Vector3(.23,.09,.23),pigment,"cedar")
+		# Incised patterns read as a continuous cut-wood beam from the approach.
+		for i in 22:
+			var x := -.40+float(i)*.25
+			structure.box(Vector3(x,2.75,-10.647),Vector3(.13,.11,.015),Color("d4af7c"),
+				"matte",Basis(Vector3.BACK,PI/4))
+		# Bench faces the yard entrance without crossing the circulation aisle.
+		_bench(furniture,body,Vector3(2.24,slab_y,-7.81),0,pigment,2.76)
+		for q:int in 2:
+			_seat(node,home_id+"_ayvan_"+str(q+1),Vector3(1.57+q*1.32,slab_y+.02,-8.56),0,false)
+	else:
+		# Open stone/plaster court, with a low windbreak and an inward-looking
+		# seating alcove. The opposing and left sides stay physically open.
+		_solid(structure,body,Vector3(2.25,.40,-10.40),Vector3(5.72,.80,.39),stone,"stone")
+		_solid(structure,body,Vector3(5.00,.40,-9.36),Vector3(.44,.80,2.09),stone,"stone")
+		for i in 9:
+			var x := -.24+float(i)*.62
+			structure.soft_box(Vector3(x,.835,-10.41),Vector3(.63,.13,.52),.036,
+				stone.lightened(float(i%3+1)*.065),"stone")
+		for z:float in [-9.98,-9.36,-8.74]:
+			structure.soft_box(Vector3(5.00,.835,z),Vector3(.54,.13,.65),.036,
+				stone.lightened(.12),"stone")
+		# Accent material refers to ceramic inlay; original geometry, no photo
+		# copied. Floor seating remains accessible, with no object to pick up.
+		for i in 7:
+			var x:=.0+float(i)*.70
+			structure.box(Vector3(x,.66,-10.195),Vector3(.29,.10,.017),pigment,"matte")
+			structure.box(Vector3(x,.66,-10.184),Vector3(.067,.061,.009),LINEN,"matte",Basis(Vector3.BACK,PI/4))
+		_bench(furniture,body,Vector3(4.36,slab_y,-8.83),PI/2.0,pigment,2.46)
+		for q:int in 2:
+			_seat(node,home_id+"_court_"+str(q+1),Vector3(3.63,slab_y+.02,-9.43+q*1.20),PI/2.0,false)
 
 func _guest_room(node: Node3D, furniture: RefCounted, body: StaticBody3D, data: Dictionary, accent: Color, seats: Array[Dictionary]) -> void:
 	# This household hosts tea around two inward-facing benches instead of the
