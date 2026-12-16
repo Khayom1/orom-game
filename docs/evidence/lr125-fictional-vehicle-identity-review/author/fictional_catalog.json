@@ -1,0 +1,79 @@
+{
+  "schema": "orom.lr125.fictional-personal-vehicle-catalog/1",
+  "version": 1,
+  "actors": [
+    {
+      "id": "lr125:actor:fixture_owner_a",
+      "age": 43,
+      "occupation": "gardener",
+      "eligibility": null
+    },
+    {
+      "id": "lr125:actor:fixture_owner_b",
+      "age": 38,
+      "occupation": "mechanic",
+      "eligibility": false
+    },
+    {
+      "id": "lr125:actor:fixture_owner_c",
+      "age": 47,
+      "occupation": "school_clerk",
+      "eligibility": true
+    },
+    {
+      "id": "lr125:actor:fixture_driver_d",
+      "age": 29,
+      "occupation": "teacher",
+      "eligibility": true
+    },
+    {
+      "id": "lr125:actor:fixture_driver_e",
+      "age": 33,
+      "occupation": "transport",
+      "eligibility": null
+    },
+    {
+      "id": "lr125:actor:fixture_minor_f",
+      "age": 15,
+      "occupation": "student",
+      "eligibility": null
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "lr125:vehicle:bogiston_01",
+      "plate": "OROM-FX-BG-0001",
+      "model": "compact_wagon",
+      "paint": "slate_blue",
+      "marks": [
+        "rack_mark",
+        "wheel_cover"
+      ],
+      "owner": "lr125:actor:fixture_owner_a",
+      "driver_claim": "lr125:actor:fixture_driver_d"
+    },
+    {
+      "id": "lr125:vehicle:bogiston_02",
+      "plate": "OROM-FX-BG-0002",
+      "model": "compact_wagon",
+      "paint": "slate_blue",
+      "marks": [
+        "rack_mark",
+        "wheel_cover"
+      ],
+      "owner": "lr125:actor:fixture_owner_b",
+      "driver_claim": null
+    },
+    {
+      "id": "lr125:vehicle:chashmasor_01",
+      "plate": "OROM-FX-CH-0001",
+      "model": "rural_sedan",
+      "paint": "sand_tan",
+      "marks": [
+        "fender_patch"
+      ],
+      "owner": "lr125:actor:fixture_owner_c",
+      "driver_claim": null
+    }
+  ]
+}

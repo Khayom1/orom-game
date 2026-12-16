@@ -1,0 +1,15 @@
+{
+  "externally_crossable_identity_field": "stable_vehicle_reference",
+  "grammar": "lr125:vehicle:<slug>",
+  "namespaces_for_toy_actors": "lr125:actor:<slug>",
+  "no_plate_appearance_eligibility_or_place_lookup_for_lane5": true,
+  "only_detached_non_authoritative": true,
+  "permit_custody_or_key_or_enter_or_start": false,
+  "schema": "orom.lr125.detached-lane4-lane5-vehicle-id/1",
+  "slug_ASCII_case_sensitive": "[a-z][a-z0-9_]{0,31}",
+  "stable_seed_refs": {
+    "lr125:vehicle:bogiston_01": "lr125:actor:fixture_owner_a",
+    "lr125:vehicle:bogiston_02": "lr125:actor:fixture_owner_b",
+    "lr125:vehicle:chashmasor_01": "lr125:actor:fixture_owner_c"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "assertions": 343,
+  "byte_identical_both_modes": true,
+  "bytes_excluding_manifest_and_sums": 63086,
+  "case_families": 49,
+  "evidence_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 4932,
+      "sha256": "ef4eba8fa1061f9fd2bc6f548ec01d5e0b693f4776024ec5c8fbc2f46eb86607"
+    },
+    "fictional_catalog.json": {
+      "bytes": 1789,
+      "sha256": "98632bfae9d98a17652be022840f46fae5aead1c91402185c1237ad495b0e546"
+    },
+    "identity-lane-contract.json": {
+      "bytes": 663,
+      "sha256": "a2d9e85e71cd7ca0d130a5ece0c1b85bdb7c5fb6c322294cd0b92bc3bff04158"
+    },
+    "inspection_fixture.json": {
+      "bytes": 440,
+      "sha256": "9ecf0d17e8956706cb8fe7becb00e13b847b4a41327395b3afeeb42f7f9fadf3"
+    },
+    "public-pin-evidence.json": {
+      "bytes": 1586,
+      "sha256": "cdcd4fea5079c4ce7cc88d235bafed28992ce77e0d6edceca94e9c32c4df63c7"
+    },
+    "source-replay.json": {
+      "bytes": 8571,
+      "sha256": "85421eb8c800d80a72f113f0ffdd3f4214b1a97a5d259669b8cc8da7eca52df2"
+    },
+    "vehicle_identity.py": {
+      "bytes": 16518,
+      "sha256": "f1bd6b1f6d1a54cf1139a37d2aa6ae955a8408953ed9f0240e5396f179c35a99"
+    },
+    "verify_vehicle_identity.py": {
+      "bytes": 28587,
+      "sha256": "3a8c9b501e983d9871de995192edc08886e8e66519a3523af423854afcd11333"
+    }
+  },
+  "independent_review_this_cut": null,
+  "owner_LR125": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "owner_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+  "public_predecessor_lr117": "dbe31d80d93af7daa03a6aa5aa2fe2b167b060de",
+  "real_rights_actions_stock_engine_APK_save_key_scene_spend": false,
+  "recognition_verdicts": 273,
+  "reference_only_positive": 14,
+  "sc001_property_held": true,
+  "schema": "orom.lr125.fictional-vehicle-identity-lane4-freeze/1",
+  "status": "NEW_FICTIONAL_IMMUTABLE_OWNER_REFERENCE_AND_INSPECTION_PASS__ACTUAL_RIGHTS_CUSTODY_STOCK_NATIVE_HELD",
+  "stock_anchor": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "synthetic_fictional_vehicles": 3
+}

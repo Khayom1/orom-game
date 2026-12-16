@@ -1,0 +1,12 @@
+{
+  "actual_authority": false,
+  "identity_manifest": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe",
+  "independent_ambiguous_cases": 24,
+  "key_was_never_projected_or_actuated": true,
+  "matched_only_synthetic_owner_vehicle_id_pairs": 3,
+  "output": {
+    "held": 6,
+    "no_proof_inspect": 16,
+    "with_proof_refs": 2
+  }
+}

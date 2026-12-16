@@ -1,0 +1,165 @@
+{
+  "boundaries": {
+    "J3_physics_or_J4_interaction_or_other_lane_changed": false,
+    "canonical_snapshot_roundtrip_is_not_native_save_or_custody_evidence": true,
+    "identical_old_captures_cannot_prove_actual_freshness": true,
+    "key_custody_consumed_changed_or_transfer": false,
+    "no_roles_or_rights_derived_from_occupation_ownership_perception_eligibility": true,
+    "predeclared_source_mapping_not_an_authenticated_live_host": true,
+    "real_VIN_GPS_plate_identity_or_car_access": false,
+    "stock_native_save_service_CI_APK_or_spend": false
+  },
+  "pins": {
+    "canonical_catalog": "3958272c2e8fe5de4a1984e13dee3c29ee1ffb724a4df41437b3e4267d186ef6",
+    "fictional_catalog": "98632bfae9d98a17652be022840f46fae5aead1c91402185c1237ad495b0e546",
+    "owner": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+    "owner_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+    "predecessor_LR117_public": "dbe31d80d93af7daa03a6aa5aa2fe2b167b060de",
+    "predeclared_inspection_fixture": "9ecf0d17e8956706cb8fe7becb00e13b847b4a41327395b3afeeb42f7f9fadf3",
+    "prior_rule": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+    "public_readbacks": "cdcd4fea5079c4ce7cc88d235bafed28992ce77e0d6edceca94e9c32c4df63c7",
+    "roster": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "sc001_property": "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe",
+    "source": "f1bd6b1f6d1a54cf1139a37d2aa6ae955a8408953ed9f0240e5396f179c35a99",
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "portable": {
+    "assertions": 343,
+    "cases": {
+      "a job, minority or another owned car cannot claim this owner/driver relation": 4,
+      "an incomplete independent mount map cannot omit competing visible object": 1,
+      "another actor's otherwise valid memory never shared implicitly": 1,
+      "canonical catalog order and spelling keep exact stable vehicle ids": 6,
+      "canonical reparsing + fresh cut and witness preserve stable reference": 1,
+      "canonical reparsing cannot silently retain old observed object cut": 1,
+      "canonical roundtrip is a different frozen registry, not a save": 1,
+      "changed inspected bytes fail even if valid shape": 1,
+      "changed location between bookends invalidates previously seen scene": 1,
+      "cloned inspection cannot transpose stable ids to fit swapped plates": 1,
+      "cross-epoch, future, malformed or unbound memory refuses": 7,
+      "different car borrowed clue with expected own look cannot overwrite own record": 1,
+      "dirt or obscurity cannot be replaced by known color, markers or independent map": 3,
+      "earlier exact LR117 rejects minor claimed eligible": 1,
+      "eligible role independent from owning a different car": 1,
+      "exact owner reference on clean bound car": 1,
+      "explicit designated adult claim never equals ownership or access": 1,
+      "explicitly ineligible owner distinction is held despite identity reference": 1,
+      "foreign observer cannot adopt source identity": 1,
+      "foreign, confusable, reserved or partial plates never valid": 16,
+      "guessed reading cannot become authoritative while plate status unverified": 3,
+      "independent same-look/cue/place/age/role/plate truth table": 216,
+      "malformed, repeated or foreign sighting fails before name-based lookup": 8,
+      "malformed/cyclic-size-style input refuses without authority": 4,
+      "matching cut fields are not same capture identity": 1,
+      "old contradictory memory never relabels the registered plate/mode": 4,
+      "old inspected bytes cannot retitle epoch slot": 1,
+      "old or arbitrary inspection cannot spend a new frame's witness": 1,
+      "old or invalid memory not auto-refreshed": 2,
+      "one-to-one namespaced inspection map refuses colliding or foreign bindings": 4,
+      "ordinary copy cannot replace eligibility source before exact hash gate": 1,
+      "ordinary registry copy cannot replace predeclared owner map": 1,
+      "owner registry is readonly": 1,
+      "raw valid plate from other unseen origin does not resolve owner": 1,
+      "record is frozen": 1,
+      "registry/version fingerprints prevent older role claims from riding new snapshot": 1,
+      "reject collision, foreign owner or invalid distinct actor relationship": 15,
+      "reject wrong predecessor policy before execution": 1,
+      "relocated matching plate requires independent inspection": 1,
+      "relocated reference with exact immutable independent map returns no memory update": 1,
+      "required remembered cue absent refuses even at remembered place": 1,
+      "role map is readonly": 1,
+      "same normalized observed plate duplicated not disambiguated by appearance": 1,
+      "same-color same-model swapped plates contradict independent fixture stable identity": 1,
+      "same-color same-model swapped plates without inspection are not exact identity": 1,
+      "strict fictional plate's alternate spelling canonicalizes": 16,
+      "two clear identical cars still require separate inspection": 1,
+      "two complete separately typed bookends are required": 1,
+      "wrong appearance with matching normalized plate refuses": 1
+    },
+    "every_result_rights_and_actuation_flags_false": 8,
+    "families": 49,
+    "lane_crosswalk": {
+      "actor_ids_are_only_synthetic_reference": true,
+      "no_consumed_custody_or_key_input": true,
+      "seed_owner_pairs": {
+        "lr125:vehicle:bogiston_01": "lr125:actor:fixture_owner_a",
+        "lr125:vehicle:bogiston_02": "lr125:actor:fixture_owner_b",
+        "lr125:vehicle:chashmasor_01": "lr125:actor:fixture_owner_c"
+      },
+      "vehicle_id_only": true
+    },
+    "typed_outcome_counts": {
+      "hold_duplicate_visible_plate": 25,
+      "hold_foreign_invalid_or_revised_memory": 10,
+      "hold_foreign_or_invalid_context": 2,
+      "hold_foreign_or_stale_inspection": 2,
+      "hold_inspection_scope_not_complete": 1,
+      "hold_memory_conflicts_with_registry": 4,
+      "hold_no_registered_owner_or_driver_claim": 52,
+      "hold_plate_appearance_conflict": 10,
+      "hold_remembered_plate_not_seen": 1,
+      "hold_swapped_or_detached_plate": 18,
+      "hold_unpaired_changed_or_invalid_sighting": 15,
+      "inspect_plausible_appearance_requires_independent_binding": 22,
+      "inspect_relocated_appearance_requires_independent_binding": 5,
+      "inspect_similar_vehicle_without_readable_plate": 19,
+      "inspect_stale_memory_reference": 73,
+      "reference_match_after_predeclared_inspection": 14
+    }
+  },
+  "schema": "orom.lr125.fictional-vehicle-identity-portable/1",
+  "status": "NEW_FICTIONAL_IMMUTABLE_OWNER_REFERENCE_AND_INSPECTION_PASS__ACTUAL_RIGHTS_CUSTODY_STOCK_NATIVE_HELD",
+  "stock_history_only": {
+    "candidate_linked_homes": 12,
+    "composition_still_hold": true,
+    "historical_38_across_visits_never_concurrent": 21,
+    "historical_38_unspecified_pool": 17,
+    "historical_four_stock_vehicle_ids": [
+      "beach",
+      "bogiston_pickup",
+      "family_01_car",
+      "family_03_car"
+    ],
+    "historical_stock_personal_records_only": {
+      "bogiston_pickup": {
+        "current_right_granted": false,
+        "historical_actor": "bog_aziz",
+        "source_home": "bog_home_03"
+      },
+      "family_01_car": {
+        "current_right_granted": false,
+        "historical_actor": "navruz",
+        "source_home": "home_01"
+      },
+      "family_03_car": {
+        "current_right_granted": false,
+        "historical_actor": "bahrom",
+        "source_home": "home_03"
+      }
+    },
+    "licensed_or_current_real_vehicle_and_rights_inferred": false,
+    "older_roster_adult_eligibility_unknown": 84,
+    "older_roster_eligible_adult_explicit": 0,
+    "older_roster_hypothetical_minor_false": 75,
+    "sc001_previous_property_linked_homes": 11,
+    "stock_beach_shared_unassigned": true,
+    "stock_read_only_files": {
+      "delivery": {
+        "git_blob": "242cc3622c59d7f7ae65f09fd4eb2fc17ad49e4e",
+        "path": "game/rural_delivery.gd",
+        "sha256": "f1ada50e0d319feb1bc8a0d0c35d946c3ae40e799aef01ba3fb7091cde2f61b8"
+      },
+      "product": {
+        "git_blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "path": "game/product_world.gd",
+        "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+      },
+      "village": {
+        "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+        "path": "game/village_layout.gd",
+        "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+      }
+    }
+  }
+}
