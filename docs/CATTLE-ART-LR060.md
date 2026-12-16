@@ -25,7 +25,7 @@ Base e9421b6f6cc0d0ed65f31fcba5396abb15728cd9.
   age-scale contrast; it is not a Tajik growth standard.
 - [University of Kentucky cattle anatomy diagrams](https://afs.mgcafe.uky.edu/extension/4-h-youth/dairy/discovery/parts)
   identify the poll, brisket, dewlap, hock and related landmarks.
-  [The veterinary distal limb diagram](https://www.merckvetmanual.com/multimedia/image/anatomy-of-the-distal-limb-of-a-cow)
+  [The distal limb figure in the Merck Veterinary Manual](https://www.merckvetmanual.com/musculoskeletal-system/lameness-in-cattle/overview-of-lameness-in-cattle)
   informs the separate near claw/toe geometry. No treatment, breeding or
   health mechanic is inferred from these references.
 - [Godot 4.6 Skeleton3D](https://docs.godotengine.org/en/4.6/classes/class_skeleton3d.html)
@@ -91,4 +91,16 @@ projection; the optional SVG output is a schematic shape comparison,
 not a renderer screenshot or playable evidence. No claim of animal
 behavior, household integration, target handset FPS or release readiness.
 
-Checkpoint: source and visual-unit gate written; native execution pending.
+## First native check (retained failure)
+
+Official Godot 4.6.3, exact checkpoint `829d3c547f86f229806db64c269414d8ed3722ff`: **92/94**, exit 1.
+Both calf morphs with horn buds failed the same near/far upper bound gate.
+The first mesh reused the adult sweep's high tip for the young buds;
+removing that at far LOD changed the silhouette height by 9.8 cm for
+ivory_cap and 11.9 cm for honey_patch, beyond the existing 9.4 cm cap.
+The corrected art uses independent short rounded caps with 3.4 cm
+of rise at the edge of the poll. No acceptance thresholds were changed.
+
+Failed output SHA-256 `4832140c78daabc03631e41e8a5faa7b880c0718b97c271e7d5cff81a1fe6fc0`,
+report SHA-256 `afefecb8b9c209ae7be98d5e3a6fabfe344f837a1d1476da89eb03af9154e081`.
+The fresh corrected native run is pending.

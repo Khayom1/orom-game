@@ -238,11 +238,20 @@ func _ears_and_horns() -> void:
 			_rail([ear_start+Vector3(side*reach*.32,lift*.6,-.004),
 				ear_start+Vector3(side*reach*.66,lift*.9,-.004),ear_start+Vector3(side*reach*.88,lift*.87,.017)],
 				[Vector2(.022,.015),Vector2(.023,.012),Vector2(.004,.003)],[id,id,id],6,&"inner_ear")
-		if horns==0 or (horns==4 and not detail): continue
+		if horns==4:
+			# Young horn buds are short, rounded caps rising from the edge
+			# of the poll, not miniatures of the adult sweep geometry.
+			if detail:
+				var bud := head+Vector3(side*width*.76,length*.348+.012,.032)
+				var tip := bud+Vector3(side*.020,.034,-.005)
+				_rail([bud,bud.lerp(tip,.55)+Vector3.UP*.003,tip],
+					[Vector2(.015,.014),Vector2(.012,.011),Vector2(.005,.005)],[4,4,4],8,&"horn")
+			continue
+		if horns==0: continue
 		var reach_horn: float = profile.horn_span
 		var horn_start := head+Vector3(side*width*.72,length*.377,.043)
 		var horn_tip := head+Vector3(side*reach_horn,length*(.56 if horns==1 else (.51 if horns==2 else .86)),.030)
-		var radius := .035 if horns<4 else .015
+		var radius := .035
 		var bridge := horn_start.lerp(horn_tip,.36)+Vector3(0,-.017 if horns<3 else .017,.029)
 		var arc := horn_start.lerp(horn_tip,.72)+Vector3(0,-.029 if horns==2 else .012,.043 if horns!=3 else -.016)
 		_rail([horn_start,bridge,arc,horn_tip],
