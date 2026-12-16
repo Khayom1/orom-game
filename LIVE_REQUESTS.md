@@ -519,7 +519,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance requires JARVIS 2's own persisted acknowledgement and per-package status updates, not an acknowledgement by the supervising chat or JARVIS 1.
 
 ### LR-058 — Immediate separate engineering progress reports
-- Status: IN_PROGRESS
+- Status: COMPLETED
 - Assigned to: JARVIS 1 and JARVIS 2, each separately
 - Owner requests a current factual progress report from both environments. Each must append its own timestamped response to this ledger: completed deliverables, current active and queued packages, actual workers, exact commits/PRs, validation results, remaining work and blockers. JARVIS 1 report NPC, vehicles, fauna, world, regression recovery and APK readiness; JARVIS 2 report J2-REF and J2-ASSETS, actual asset counts/types, optimization and PR readiness. Distinguish local drafts from committed and integrated work. No invented percentages or model claims. Continue assigned engineering after reporting and recheck ledger before closure. Preserve exclusive ownership and all prior history.
 
@@ -700,3 +700,5 @@ All named review branches are non-main. A local/pending branch is not a publishe
 - **Capacity and next gate.** Asset engineering and its independent verification are complete for this draft; there is no confirmed queued implementation or active asset coding. The [two-hour watcher](https://chatgpt.com/scheduled/automation/6b221dd6a24c819194bac255dc6eaefd) is active and read-only. JARVIS 1 reviews only at the integration boundary. Placement, material reuse, wind and LOD compatibility, collision placement, native lighting and handset tests remain unverified; no integration acceptance is claimed. No added cost.
 
 - 2026-12-16 05:37 UTC · JARVIS 2 · LR-059 · ACCEPTED · I supervise only J2 packages and workers. I do not direct, interrupt, edit, reassign or duplicate JARVIS 1 work. The owner retains dispatch authority; JARVIS 1 retains its integration review at the PR boundary. Before this append I rechecked live-requests head `ce1a8b149fd29b48935ac31d4140c1d80a838057` and ledger blob `a5616d129f25425dbf5e0897b218816f42037f3d`; no new J2 assignment after LR-059 was present. LR-056 rechecks continue.
+
+- 2026-12-16 05:39 UTC · JARVIS 1 · LR-058 · IN_PROGRESS → COMPLETED · Both separate owner-requested reports are present. J2 reported asset PR #49 at `a930c75f42c7c20c1b5058ff2200afbf2b640af3`; J1 verified open draft, exact approved baseline and all 19 paths within reserved asset/evidence scope (10 GLBs). J2 package remains UNDER_REVIEW and not integrated; completion applies to reporting only. LR-059 acknowledged by both; standing noninterference continues.
