@@ -1,6 +1,6 @@
 # LR‑060: isolated cow/calf motion and household-corridor routine
 
-**Source checkpoint: native evidence pending. Not attached to the live world.**
+**Isolated native fixture verified. Not attached to the live world.**
 This is an independent movement and behavior package from baseline
 `e9421b6f6cc0d0ed65f31fcba5396abb15728cd9` (review PR #30). Does not add
 cattle meshes, animation libraries, audio, houses or persistent animals.
@@ -54,3 +54,29 @@ checks. The fixture has two synthetic cattle actors plus negative input
 profiles, floors and a removable wall only. No rendering, breed
 assertion, world persistence, physical Android FPS or signed APK is part
 of this evidence.
+
+## Exact native result
+
+Pinned Godot 4.6.3.stable.official.7d41c59c4 (Linux x86_64,
+GodotPhysics3D, 60 Hz), no asset imports, no rendered or device claim.
+**20/20** passed; process exit 0 with no engine warnings/errors.
+
+| Native witness | Observed result |
+|---|---|
+| Authority and real floor | Dormant unowned actuator does not move; authorized adult arrives over the actual floor, and revocation during motion leaves position/velocity stopped. |
+| Relationship and age collision | Same ID/foreign household and wrong graph rejected; profile inputs are not persisted. Adult/calf collision sizes differ. Calf follows the authorized same-home adult along the declared graph; measured distance closes 8.496→2.350 m, then missing adult authority leaves calf waiting. |
+| Real wall and recovery | Solid layer‑16 wall stopped the adult without marking water reached. Three bounded block/retry events were observed; removing the wall allows the same route plan to reach water on the floor. No newly authored or mutated path. |
+| Game routine | The adult physically reaches forage, water and quiet rest. At night, the same adult and calf reach their distinct assigned shelter anchors. |
+| Motion/immutability | Maximum sampled per-tick displacement 0.021671 m, no invalid position or exit from the declared fixture bounds, and unchanged authored graph/anchor fingerprint. |
+
+Exact SHA-256 fingerprints:
+- Native console: `9fce941c98137090c54a80b2ff8fdd27ce62fbd3d6bde8fccac1c0ddffb4852b`.
+- Authored fixture graph/anchors: `05366b71a6c518b518c19f71936c91faf5ed8a69bdf53933223908095794999b`.
+- Activity: `d724f5703bf7983c01113bcbb5ffff948bc30a34ccf4b2c929941a493b3b7304`.
+- Mover: `e752fe55d6059486a840fff3325ca95de66f9b5da19b8c4bca8a1dd3c7a95b54`.
+- Fixture: `d728e36f4108031d043bf9c5a76f3a99441837ee26f8f2d35b94d6f3f330151a`.
+
+No scene integrates this actor yet. Distinct cattle visuals, animal calls,
+all 12 households, capacity/streaming, real-map gates, owned persistence,
+LAN, Galaxy A35 performance and signed Android acceptance remain outside
+this isolated result.
