@@ -50,6 +50,7 @@ var visuals_enabled := true
 var rng := RandomNumberGenerator.new()
 var _decision_timer := 0.0
 var _animation_timer := 0.0
+var _animation_ground_metres := 0.0
 var _previous_stroke_phase := 0.0
 var _blocked_seconds := 0.0
 var _greeting_cooldown := 0.0
@@ -337,7 +338,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = -0.5 if is_on_floor() else velocity.y - 18.0 * delta
 	move_and_slide()
+	var travel := get_position_delta() - get_platform_velocity() * delta if avatar != null else Vector3.ZERO
 	seated = _settle_at_seat()
+	if avatar != null and is_on_floor() and not in_water and not seated:
+		_animation_ground_metres += Vector2(travel.x, travel.z).length()
+	else:
+		_animation_ground_metres = 0.0
 	var moved := Vector2(global_position.x - _last_position.x, global_position.z - _last_position.z).length()
 	_blocked_seconds = _blocked_seconds + delta if direction.length_squared() > 0.1 and moved < 0.0015 else 0.0
 	_last_position = global_position
@@ -365,10 +371,12 @@ func _physics_process(delta: float) -> void:
 			if avatar.has_method("set_swim_motion"):avatar.set_swim_motion(swim_motion.weight,swim_motion.glide)
 			if avatar.has_method("activity"):
 				avatar.activity(state if route.is_empty() else "walk", swimming, ecosystem.rain, ecosystem.wind)
-			avatar.call("update_motion", _animation_timer, velocity, seated,in_water,is_on_floor(),facing,false,0.8 if state == "flee" else 0.0)
+			var gait_speed := _animation_ground_metres / _animation_timer if _animation_timer > 0.0 else 0.0
+			avatar.call("update_motion", _animation_timer, velocity, seated,in_water,is_on_floor(),facing,false,0.8 if state == "flee" else 0.0, gait_speed)
 			sync_swim_collision()
 			emit_water_stroke()
 		_animation_timer = 0.0
+		_animation_ground_metres = 0.0
 		if avatar.has_method("set_gaze_target") and state=="attend" and _attended_observer(player_ref)!=null:
 			avatar.call("set_gaze_target", _attended_observer(player_ref).global_position + Vector3.UP * 1.40)
 		elif avatar.has_method("set_gaze_target") and sees_player and distance_to_player < 5.0:
