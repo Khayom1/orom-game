@@ -1,0 +1,13 @@
+{
+  "bytes": 23753234,
+  "checkpoint_both_resident_writers_held_in_managed_source": true,
+  "derived_file_manifest_sha256": "26f98e96bda734ca8ae62212b99eec498ebada07333c7b1c4393cc4d4788b2e1",
+  "exact_compare_readback": true,
+  "git_tree": "dda628bacba165064d0129dd28c5d85759608018",
+  "native": false,
+  "paths": 829,
+  "physical_receipt_sha256": "9f5a4b0241a175b6e019080f9ddb7769946172008f89ca2b6117b43db8d9a31b",
+  "receiver_mounted": false,
+  "scope": "physical scratch source readback only, no writes or native",
+  "source_only": true
+}
