@@ -1,0 +1,136 @@
+{
+  "artifacts_sha256": {
+    "grocery-door-leaf-v2.glb": "e202b979a750ddb6775c309e1856d7fd90df5e434c1f77d853178eac45db6498",
+    "grocery-far-v2.glb": "09077a691996f99c8a2e94563be5eff96ce14415425e186a1fad307f7ef95487",
+    "grocery-near-v2.glb": "18c6554f8dd4d7ea965b5b828247dff00bd77758e10e6f9a7016de4b7cc560d7",
+    "grocery-proxies-v2.json": "3bb16c9c357a265ed6bb079dbbd9b7c93c53c7d05e795731afd1c64b2a17755b"
+  },
+  "lod": {
+    "far": {
+      "controls_refused": {
+        "merged_leaf_envelope": true,
+        "new_leaf_mixed_stock_shell": true,
+        "original_shell_leaf_pair": true,
+        "premature_route_0": true,
+        "premature_route_86.5": true,
+        "unrecessed_architrave": true
+      },
+      "edited_front": {
+        "edited_jamb_trim_triangles": 68,
+        "unchanged_triangles": 652
+      },
+      "new": {
+        "panel_jamb_signed_mm": 11.999953,
+        "probe_yz_m": [
+          0.554321,
+          2.2371
+        ],
+        "structural_open_width_mm": 1199.999929
+      },
+      "old": {
+        "panel_jamb_signed_mm": -2.999991,
+        "probe_yz_m": [
+          0.554321,
+          2.2371
+        ],
+        "structural_open_width_mm": 1079.999983
+      },
+      "proof_7_999mm": {
+        "compounded_collision_solids_vs_fixed_boxes": {
+          "certified": true,
+          "interval_tests": 12,
+          "subdivisions": 4,
+          "sweep_pairs": 114
+        },
+        "compounded_collision_solids_vs_render_shell": {
+          "certified": true,
+          "interval_tests": 136,
+          "subdivisions": 48,
+          "sweep_pairs": 4320
+        },
+        "rendered_triangles": {
+          "certified": true,
+          "interval_tests": 1448,
+          "subdivisions": 504,
+          "sweep_pairs": 51840
+        }
+      },
+      "proof_lateral_10mm": {
+        "certified": true,
+        "interval_tests": 136,
+        "subdivisions": 48,
+        "sweep_pairs": 948
+      },
+      "stock_route_extra_90_mm": 9.000001,
+      "v2_route_extra_88_90_mm": 30.821601,
+      "v2_route_extra_90_mm": 69.0
+    },
+    "near": {
+      "controls_refused": {
+        "merged_leaf_envelope": true,
+        "new_leaf_mixed_stock_shell": true,
+        "original_shell_leaf_pair": true,
+        "premature_route_0": true,
+        "premature_route_86.5": true,
+        "unrecessed_architrave": true
+      },
+      "edited_front": {
+        "edited_jamb_trim_triangles": 68,
+        "unchanged_triangles": 1408
+      },
+      "new": {
+        "panel_jamb_signed_mm": 11.999953,
+        "probe_yz_m": [
+          0.554321,
+          2.2371
+        ],
+        "structural_open_width_mm": 1199.999929
+      },
+      "old": {
+        "panel_jamb_signed_mm": -2.999991,
+        "probe_yz_m": [
+          0.554321,
+          2.2371
+        ],
+        "structural_open_width_mm": 1079.999983
+      },
+      "proof_7_999mm": {
+        "compounded_collision_solids_vs_fixed_boxes": {
+          "certified": true,
+          "interval_tests": 12,
+          "subdivisions": 4,
+          "sweep_pairs": 114
+        },
+        "compounded_collision_solids_vs_render_shell": {
+          "certified": true,
+          "interval_tests": 136,
+          "subdivisions": 48,
+          "sweep_pairs": 8856
+        },
+        "rendered_triangles": {
+          "certified": true,
+          "interval_tests": 1448,
+          "subdivisions": 504,
+          "sweep_pairs": 106272
+        }
+      },
+      "proof_lateral_10mm": {
+        "certified": true,
+        "interval_tests": 136,
+        "subdivisions": 48,
+        "sweep_pairs": 1664
+      },
+      "stock_route_extra_90_mm": 9.000001,
+      "v2_route_extra_88_90_mm": 30.821601,
+      "v2_route_extra_90_mm": 69.0
+    }
+  },
+  "scope": "Grocery door asset geometry, not a native site or player run.",
+  "stock_commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+  "stock_git_blobs": {
+    "grocery-door-leaf.glb": "56f6f5b2c92ebc2c6cd2180a033650edad10c66d",
+    "grocery-far.glb": "9457a5500c316307cbdf778f56a950e80a9b0c12",
+    "grocery-near.glb": "d5865d0355b38ab69a201f3a61f42dd452b18fb4",
+    "shop-proxies.json": "ff28564e6779c3bfbc2b6b56ad6ce06c771f6688"
+  }
+}
