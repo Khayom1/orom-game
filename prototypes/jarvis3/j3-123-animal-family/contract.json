@@ -1,0 +1,47 @@
+{
+  "schema": "orom.j3.lr123.animal-visual/1",
+  "identity": {
+    "cattle": "rural_cattle_visual_v1",
+    "goat": "rural_goat_visual_v1"
+  },
+  "rig": {
+    "clip_period_us": {
+      "drink": 3600000,
+      "feed": 3000000,
+      "idle": 2400000,
+      "walk": 1200000
+    },
+    "root_units": "meters",
+    "up": "+Y",
+    "forward": "-Z",
+    "ground_in_root": "Y=0",
+    "hoof_slots": ["front_left", "rear_left", "front_right", "rear_right"],
+    "attachment_names": ["Body", "Head", "Head/Nose", "Tail", "front_left", "rear_left", "front_right", "rear_right"],
+    "target_desktop_engine": "4.6.3.stable.official.7d41c59c4"
+  },
+  "meters_withers": {"cattle": 1.1, "goat": 0.726},
+  "lod": {
+    "0": {"cattle_triangles": 1220, "goat_triangles": 1148},
+    "1": {"cattle_triangles": 408, "goat_triangles": 424},
+    "material_type": "opaque untextured StandardMaterial3D with vertex colors",
+    "surfaces_per_active_animal": 7,
+    "texture_pixels": 0,
+    "unique_meshes_per_animal_across_both_lods": 10,
+    "range_policy": "caller_owned; no automatic scene placement or LOD distance written"
+  },
+  "entry_points": {
+    "configure": "configure(species:String, shared_fixture_material:StandardMaterial3D=null) -> bool; instantiate an empty node once",
+    "lod": "set_visual_lod(level:int) -> bool",
+    "pose": "pose(clip:String, signed_time_us:int) -> bool",
+    "blend": "blend_pose(from:String, from_us:int, to:String, to_us:int, weight:float) -> bool"
+  },
+  "reuse_no_source_copies": {
+    "original_bird_sheep_geometry": "2ef22cd0b9fc7843c207ddf705ee0c94f5574318",
+    "existing_bird_sheep_motion": "264c35647a05261055d39e76447516677fc0a1d7"
+  },
+  "ownership": {
+    "visual_only": ["local rig pose", "LOD selection", "abstract mouth marker"],
+    "not_owned": ["stock actors", "AI", "herding", "navigation", "feed or drink interaction", "vehicle collision", "world placement", "save", "device performance"],
+    "integration_owner": "J2 world/behavior; no integration in this package"
+  }
+}
