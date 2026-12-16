@@ -21,10 +21,55 @@ const TITLES := ["DoorFL","DoorFR","DoorRL","DoorRR","Hood","Tailgate"]
 const WHEEL_NAMES := ["WheelFL","WheelFR","WheelRL","WheelRR"]
 const RIM := Vector3(-.49,.77,-.68)
 const SHIFT := Vector3(0,.14,-.20)
+# Retain only these authored, immutable sections from bodies already built
+# on the main thread. No preload, prefab, decoding or custom paint insertion.
+const PAINT_WHITE := Color("e9e7df")
+const PAINT_BEIGE := Color("b8a58c")
+const FIXED_KEYS := ["outer_glass","cabin","steering","wiper_l","wiper_r","front_lights","rear_lights","wheel"]
+const PAINT_KEYS := ["shell","door_fl","door_fr","door_rl","door_rr","hood","tailgate"]
+const DOOR_KEYS := ["door_fl","door_fr","door_rl","door_rr"]
+static var _fixed: Dictionary = {}
+static var _white: Dictionary = {}
+static var _beige: Dictionary = {}
 var paint := Color("e4e7e3")
+var _reuse := false
+
+static func mesh_section_counts() -> Dictionary:
+	return {"fixed":_fixed.size(),"white":_white.size(),"beige":_beige.size()}
+
+func _paint_section() -> Dictionary:
+	if paint==PAINT_WHITE:return _white
+	if paint==PAINT_BEIGE:return _beige
+	return {}
+
+func _cached(label:String,painted:=false) -> ArrayMesh:
+	if not _reuse:return null
+	if painted:return _paint_section().get(label) as ArrayMesh if label in PAINT_KEYS else null
+	return _fixed.get(label) as ArrayMesh if label in FIXED_KEYS else null
+
+func _remember(label:String,mesh:ArrayMesh,painted:=false) -> void:
+	if not _reuse or mesh==null:return
+	if not painted:
+		if label in FIXED_KEYS and not _fixed.has(label):_fixed[label]=mesh
+		return
+	if label not in PAINT_KEYS or (paint!=PAINT_WHITE and paint!=PAINT_BEIGE):return
+	var table:=_paint_section()
+	if not table.has(label):table[label]=mesh
+
+func _mount(parent:Node3D,title:String,mesh:ArrayMesh,distance:float,shadow:=true) -> MeshInstance3D:
+	# Model.finish uses these exact presentation fields. Do not move a
+	# cached node or set any property on an already shared mesh/material.
+	var part:=MeshInstance3D.new()
+	part.name=title
+	part.mesh=mesh
+	part.visibility_range_end=distance
+	if not shadow:part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(part)
+	return part
 
 func build(van: RigidBody3D, body_color: Color) -> Node3D:
 	paint = body_color
+	_reuse=Thread.is_main_thread()
 	var root := Node3D.new()
 	root.name = "RohbaladArt"
 	van.add_child(root)
@@ -54,7 +99,14 @@ func build(van: RigidBody3D, body_color: Color) -> Node3D:
 	return root
 
 func _shell(root: Node3D) -> void:
+	var shell:=_cached("shell",true)
+	var outer_glass:=_cached("outer_glass")
+	if shell!=null and outer_glass!=null:
+		_mount(root,"MinibusShell",shell,105)
+		_mount(root,"WindscreenAndSideGlass",outer_glass,105,false)
+		return
 	var body := Model.new()
+	body.cached_mesh=shell
 	# Undertray, shell and curved roof with shallow pressed rain channels.
 	body.box(Vector3(0,-.115,.10),Vector3(1.72,.19,4.99),RUBBER)
 	body.box(Vector3(0,.052,.85),Vector3(1.83,.085,3.65),CHARCOAL)
@@ -71,6 +123,7 @@ func _shell(root: Node3D) -> void:
 	body.box(Vector3(0,-.032,-2.498),Vector3(.50,.113,.018),SILVER)
 	body.box(Vector3(0,.705,-1.266),Vector3(1.94,.093,.244),RUBBER)
 	var windows := Model.new()
+	windows.cached_mesh=outer_glass
 	# Raked windscreen, matching A-pillars and low swept wipers.
 	windows.panel(Vector3(0,1.14,-1.159), Vector3(.947,0,0),
 		Vector3(0,.399,.156),GLASS,"glass")
@@ -114,10 +167,15 @@ func _shell(root: Node3D) -> void:
 		body.box(Vector3(.043,y,-1.079),Vector3(.078,.013,.011),LAMP)
 	for i in 2:
 		body.box(Vector3(.007+i*.072,1.594+i*.06,-1.079),Vector3(.014,.06,.011),LAMP)
-	body.finish(root,"MinibusShell",105)
-	windows.finish(root,"WindscreenAndSideGlass",105,false)
+	_remember("shell",body.finish(root,"MinibusShell",105).mesh as ArrayMesh,true)
+	_remember("outer_glass",windows.finish(root,"WindscreenAndSideGlass",105,false).mesh as ArrayMesh)
 
 func _side_door(part: Node3D, i: int) -> void:
+	var key:String=DOOR_KEYS[i]
+	var cached:=_cached(key,true)
+	if cached!=null:
+		_mount(part,"MovingDoor",cached,105)
+		return
 	var m := Model.new()
 	var side := -1.0 if i%2==0 else 1.0
 	var width := 1.041 if i<2 else 1.008
@@ -139,16 +197,24 @@ func _side_door(part: Node3D, i: int) -> void:
 		m.beam(Vector3(0,.143,.051),Vector3(.167*side,.224,-.098),.048,.044,RUBBER)
 		m.soft_box(Vector3(side*.191,.277,-.086),Vector3(.164,.211,.085),.037,CHARCOAL)
 		m.box(Vector3(side*.191,.277,-.041),Vector3(.139,.192,.012),SILVER)
-	m.finish(part,"MovingDoor",105)
+	_remember(key,m.finish(part,"MovingDoor",105).mesh as ArrayMesh,true)
 
 func _hood(part: Node3D) -> void:
+	var cached:=_cached("hood",true)
+	if cached!=null:
+		_mount(part,"Bonnet",cached,105)
+		return
 	var m := Model.new()
 	m.soft_box(Vector3(0,-.055,-.537),Vector3(1.825,.082,1.068),.037,paint,"paint",Basis(Vector3.RIGHT,-.082))
 	for side in [-1,1]:
 		m.box(Vector3(.582*side,-.006,-.492),Vector3(.034,.026,.917),paint.darkened(.05),"paint",Basis(Vector3.RIGHT,-.082))
-	m.finish(part,"Bonnet",105)
+	_remember("hood",m.finish(part,"Bonnet",105).mesh as ArrayMesh,true)
 
 func _tailgate(part: Node3D) -> void:
+	var cached:=_cached("tailgate",true)
+	if cached!=null:
+		_mount(part,"LuggageHatch",cached,105)
+		return
 	var m := Model.new()
 	m.box(Vector3(0,-1.202,0),Vector3(1.804,.938,.082),paint,"paint")
 	for side in [-1,1]:
@@ -160,9 +226,15 @@ func _tailgate(part: Node3D) -> void:
 	m.box(Vector3(0,-1.04,.049),Vector3(1.798,.014,.018),TRIM)
 	m.box(Vector3(0,-1.235,.061),Vector3(.379,.045,.055),RUBBER)
 	m.box(Vector3(0,-1.405,.047),Vector3(.501,.121,.017),SILVER)
-	m.finish(part,"LuggageHatch",105)
+	_remember("tailgate",m.finish(part,"LuggageHatch",105).mesh as ArrayMesh,true)
 
 func _lenses(root: Node3D) -> void:
+	var head:=_cached("front_lights")
+	var tail:=_cached("rear_lights")
+	if head!=null and tail!=null:
+		_mount(root,"FrontLights",head,105,false)
+		_mount(root,"RearLights",tail,105,false)
+		return
 	var front := Model.new()
 	var back := Model.new()
 	front.material("reflector").resource_name = "Clear lamp reflector"
@@ -174,10 +246,27 @@ func _lenses(root: Node3D) -> void:
 		back.box(Vector3(.946*side,.566,2.735),Vector3(.092,.537,.031),TAIL,"stop")
 		back.box(Vector3(.946*side,.916,2.735),Vector3(.092,.129,.031),MARKER)
 		back.box(Vector3(.946*side,1.022,2.735),Vector3(.092,.05,.031),LAMP)
-	front.finish(root,"FrontLights",105,false)
-	back.finish(root,"RearLights",105,false)
+	_remember("front_lights",front.finish(root,"FrontLights",105,false).mesh as ArrayMesh)
+	_remember("rear_lights",back.finish(root,"RearLights",105,false).mesh as ArrayMesh)
+
+func _wiper_pivot(root:Node3D,i:int) -> Node3D:
+	var pivot:=Node3D.new()
+	root.add_child(pivot)
+	pivot.position=Vector3(-.428+.811*i,.747,-1.341)
+	pivot.rotation.x=.374
+	return pivot
 
 func _cabin(root: Node3D) -> void:
+	var cabin:=_cached("cabin")
+	var wheel:=_cached("steering")
+	var left:=_cached("wiper_l")
+	var right:=_cached("wiper_r")
+	if cabin!=null and wheel!=null and left!=null and right!=null:
+		_mount(root,"CoachCabin",cabin,38,false)
+		_mount(root,"Steering",wheel,22,false).position=RIM
+		_mount(_wiper_pivot(root,0),"WiperL",left,30,false)
+		_mount(_wiper_pivot(root,1),"WiperR",right,30,false)
+		return
 	var m := Model.new()
 	# Four supported claim anchors at the front and first passenger row.
 	# Two rows of fixed upholstered benches behind them are visual only.
@@ -208,7 +297,7 @@ func _cabin(root: Node3D) -> void:
 		for y in [.66,.68,.7]:
 			m.box(Vector3(x,y,-.665),Vector3(.122,.007,.009),SILVER)
 	m.rod(Vector3(-.49,.65,-.883),RIM,.045,RUBBER)
-	m.finish(root,"CoachCabin",38,false)
+	_remember("cabin",m.finish(root,"CoachCabin",38,false).mesh as ArrayMesh)
 	var steering := Model.new()
 	for i in 24:
 		var a := TAU*i/24
@@ -217,18 +306,19 @@ func _cabin(root: Node3D) -> void:
 	for a in [.04,PI-.04,PI*1.50]:
 		steering.beam(Vector3.ZERO,Vector3(.18*cos(a),.18*sin(a),0),.036,.018,SILVER)
 	steering.soft_box(Vector3.ZERO,Vector3(.178,.112,.063),.028,CHARCOAL)
-	steering.finish(root,"Steering",22,false).position = RIM
+	var steering_mount:=steering.finish(root,"Steering",22,false)
+	steering_mount.position=RIM
+	_remember("steering",steering_mount.mesh as ArrayMesh)
 	for i in 2:
 		var blade := Model.new()
 		blade.beam(Vector3.ZERO,Vector3(-.09,.373,0),.016,.019,RUBBER)
 		blade.box(Vector3(-.09,.387,-.008),Vector3(.026,.542,.016),RUBBER)
-		var pivot := Node3D.new()
-		root.add_child(pivot)
-		pivot.position = Vector3(-.428+.811*i,.747,-1.341)
-		pivot.rotation.x = .374
-		blade.finish(pivot,"WiperL" if i==0 else "WiperR",30,false)
+		var result:=blade.finish(_wiper_pivot(root,i),"WiperL" if i==0 else "WiperR",30,false)
+		_remember("wiper_l" if i==0 else "wiper_r",result.mesh as ArrayMesh)
 
 func _wheel_mesh() -> ArrayMesh:
+	var cached:=_cached("wheel")
+	if cached!=null:return cached
 	var m := Model.new()
 	m.rod(Vector3(-.126,0,0),Vector3(.119,0,0),.44,RUBBER,"matte",28)
 	m.rod(Vector3(.114,0,0),Vector3(.136,0,0),.413,CHARCOAL,"matte",28,.37)
@@ -242,4 +332,5 @@ func _wheel_mesh() -> ArrayMesh:
 	var holder := Node3D.new()
 	var result := m.finish(holder,"SteelRim").mesh as ArrayMesh
 	holder.free()
+	_remember("wheel",result)
 	return result
