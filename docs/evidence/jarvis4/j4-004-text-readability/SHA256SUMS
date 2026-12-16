@@ -1,0 +1,4 @@
+b5b40398ddcce7edc4ca494e11a23718a43da231bd1f17119c23f310893266b1  tools/jarvis4/j4-004-text-readability/readability.py
+992ca3f1da0cf22477e19e052bc2e326b10d89cb54bba719e85049eaf54c7de7  tests/jarvis4/j4-004-text-readability/test_readability.py
+e00c8f9498b6d9d520ecd7cdb39c1654c96a60982c144d94f12fb332d105f70d  docs/evidence/jarvis4/j4-004-text-readability/README.md
+052bead52df63c2ef77cfaf9e2f7c1c913edf80a23b7113b3903d8755b44f9e2  docs/evidence/jarvis4/j4-004-text-readability/baseline.json

@@ -1,0 +1,2260 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "contrast": {
+    "dark": 16.27472875813078,
+    "light": 16.27472875813078,
+    "negative_fixture": 1.9723767263326675
+  },
+  "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "measurements": [
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 22,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        82.44
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 22,
+      "lines": [
+        "Ҳадди кадрҳо"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        133.14
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 22,
+      "lines": [
+        "Нишон додани",
+        "FPS"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        140.62,
+        32.64
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 22,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори сифат"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        135.25,
+        143.0
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 22,
+      "lines": [
+        "Ҳассосияти",
+        "нигоҳ"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        108.77,
+        54.59
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 22,
+      "lines": [
+        "Андозаи",
+        "тугмаҳо"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        79.86,
+        76.88
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 22,
+      "lines": [
+        "Самти амудии",
+        "баръакс"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        136.2,
+        78.06
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 22,
+      "lines": [
+        "Зернависҳои",
+        "тоҷикӣ"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        122.42,
+        66.42
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 22,
+      "lines": [
+        "Садои табиат"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        130.31
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 22,
+      "lines": [
+        "Қадамҳо ва",
+        "таъсирҳо"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        109.91,
+        88.92
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 22,
+      "lines": [
+        "Овози",
+        "персонажҳо"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        57.08,
+        115.86
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 22,
+      "lines": [
+        "Мусиқии ором"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        134.81
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 22,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        178.95,
+        44.78
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 22,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        82.44
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 22,
+      "lines": [
+        "Ҳадди кадрҳо"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        133.14
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 22,
+      "lines": [
+        "Нишон додани FPS"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        178.98
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 22,
+      "lines": [
+        "Мутобиқсозии худкори",
+        "сифат"
+      ],
+      "scale": 100,
+      "total_height": 44,
+      "vertical_overflow": false,
+      "widths": [
+        219.75,
+        58.5
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 22,
+      "lines": [
+        "Ҳассосияти нигоҳ"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        169.08
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 22,
+      "lines": [
+        "Андозаи тугмаҳо"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        162.45
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 22,
+      "lines": [
+        "Самти амудии баръакс"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        219.98
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 22,
+      "lines": [
+        "Зернависҳои тоҷикӣ"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        194.56
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 22,
+      "lines": [
+        "Садои табиат"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        130.31
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 22,
+      "lines": [
+        "Қадамҳо ва таъсирҳо"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        204.55
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 22,
+      "lines": [
+        "Овози персонажҳо"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        178.66
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 22,
+      "lines": [
+        "Мусиқии ором"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        134.81
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 22,
+      "lines": [
+        "Нишондиҳандаҳои иҷро"
+      ],
+      "scale": 100,
+      "total_height": 22,
+      "vertical_overflow": false,
+      "widths": [
+        229.45
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 27,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        100.75
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 27,
+      "lines": [
+        "Ҳадди",
+        "кадрҳо"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        73.3,
+        82.42
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 27,
+      "lines": [
+        "Нишон",
+        "додани FPS"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        78.81,
+        132.95
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 27,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори",
+        "сифат"
+      ],
+      "scale": 125,
+      "total_height": 81,
+      "vertical_overflow": true,
+      "widths": [
+        165.25,
+        96.25,
+        71.5
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 27,
+      "lines": [
+        "Ҳассосияти",
+        "нигоҳ"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        132.94,
+        66.72
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 27,
+      "lines": [
+        "Андозаи",
+        "тугмаҳо"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        97.59,
+        93.94
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 27,
+      "lines": [
+        "Самти",
+        "амудии",
+        "баръакс"
+      ],
+      "scale": 125,
+      "total_height": 81,
+      "vertical_overflow": true,
+      "widths": [
+        72.55,
+        86.91,
+        95.42
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 27,
+      "lines": [
+        "Зернависҳои",
+        "тоҷикӣ"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        149.61,
+        81.14
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 27,
+      "lines": [
+        "Садои",
+        "табиат"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        71.81,
+        80.45
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 27,
+      "lines": [
+        "Қадамҳо ва",
+        "таъсирҳо"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        134.33,
+        108.67
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 27,
+      "lines": [
+        "Овози",
+        "персонажҳо"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        69.73,
+        141.59
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 27,
+      "lines": [
+        "Мусиқии",
+        "ором"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        100.27,
+        57.47
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 27,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": true,
+      "widths": [
+        218.69,
+        54.72
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 27,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        100.75
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 27,
+      "lines": [
+        "Ҳадди кадрҳо"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        162.72
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 27,
+      "lines": [
+        "Нишон додани FPS"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        218.77
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 27,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори сифат"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": false,
+      "widths": [
+        165.25,
+        174.75
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 27,
+      "lines": [
+        "Ҳассосияти нигоҳ"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        206.66
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 27,
+      "lines": [
+        "Андозаи тугмаҳо"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        198.53
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 27,
+      "lines": [
+        "Самти амудии",
+        "баръакс"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": false,
+      "widths": [
+        166.45,
+        95.42
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 27,
+      "lines": [
+        "Зернависҳои тоҷикӣ"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        237.75
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 27,
+      "lines": [
+        "Садои табиат"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        159.27
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 27,
+      "lines": [
+        "Қадамҳо ва",
+        "таъсирҳо"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": false,
+      "widths": [
+        134.33,
+        108.67
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 27,
+      "lines": [
+        "Овози персонажҳо"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        218.33
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 27,
+      "lines": [
+        "Мусиқии ором"
+      ],
+      "scale": 125,
+      "total_height": 27,
+      "vertical_overflow": false,
+      "widths": [
+        164.73
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 27,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 125,
+      "total_height": 54,
+      "vertical_overflow": false,
+      "widths": [
+        218.69,
+        54.72
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 33,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 150,
+      "total_height": 33,
+      "vertical_overflow": false,
+      "widths": [
+        123.64
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 33,
+      "lines": [
+        "Ҳадди",
+        "кадрҳо"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        89.94,
+        101.17
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 33,
+      "lines": [
+        "Нишон",
+        "додани",
+        "FPS"
+      ],
+      "scale": 150,
+      "total_height": 99,
+      "vertical_overflow": true,
+      "widths": [
+        96.72,
+        105.61,
+        48.95
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 33,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори",
+        "сифат"
+      ],
+      "scale": 150,
+      "total_height": 99,
+      "vertical_overflow": true,
+      "widths": [
+        202.86,
+        118.16,
+        87.75
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 33,
+      "lines": [
+        "Ҳассосияти",
+        "нигоҳ"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        163.17,
+        81.89
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 33,
+      "lines": [
+        "Андозаи",
+        "тугмаҳо"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        119.77,
+        115.33
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 33,
+      "lines": [
+        "Самти",
+        "амудии",
+        "баръакс"
+      ],
+      "scale": 150,
+      "total_height": 99,
+      "vertical_overflow": true,
+      "widths": [
+        89.06,
+        106.67,
+        117.12
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 33,
+      "lines": [
+        "Зернависҳои",
+        "тоҷикӣ"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        183.61,
+        99.61
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 33,
+      "lines": [
+        "Садои",
+        "табиат"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        88.14,
+        98.77
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 33,
+      "lines": [
+        "Қадамҳо",
+        "ва",
+        "таъсирҳо"
+      ],
+      "scale": 150,
+      "total_height": 99,
+      "vertical_overflow": true,
+      "widths": [
+        123.81,
+        32.45,
+        133.39
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 33,
+      "lines": [
+        "Овози",
+        "персонажҳо"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        85.58,
+        173.8
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 33,
+      "lines": [
+        "Мусиқии",
+        "ором"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        123.08,
+        70.55
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 33,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": true,
+      "widths": [
+        268.39,
+        67.16
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 33,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 150,
+      "total_height": 33,
+      "vertical_overflow": false,
+      "widths": [
+        123.64
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 33,
+      "lines": [
+        "Ҳадди кадрҳо"
+      ],
+      "scale": 150,
+      "total_height": 33,
+      "vertical_overflow": false,
+      "widths": [
+        199.69
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 33,
+      "lines": [
+        "Нишон додани",
+        "FPS"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        210.91,
+        48.95
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 33,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори сифат"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        202.86,
+        214.48
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 33,
+      "lines": [
+        "Ҳассосияти",
+        "нигоҳ"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        163.17,
+        81.89
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 33,
+      "lines": [
+        "Андозаи",
+        "тугмаҳо"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        119.77,
+        115.33
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 33,
+      "lines": [
+        "Самти амудии",
+        "баръакс"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        204.31,
+        117.12
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 33,
+      "lines": [
+        "Зернависҳои",
+        "тоҷикӣ"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        183.61,
+        99.61
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 33,
+      "lines": [
+        "Садои табиат"
+      ],
+      "scale": 150,
+      "total_height": 33,
+      "vertical_overflow": false,
+      "widths": [
+        195.48
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 33,
+      "lines": [
+        "Қадамҳо ва",
+        "таъсирҳо"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        164.84,
+        133.39
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 33,
+      "lines": [
+        "Овози",
+        "персонажҳо"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        85.58,
+        173.8
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 33,
+      "lines": [
+        "Мусиқии ором"
+      ],
+      "scale": 150,
+      "total_height": 33,
+      "vertical_overflow": false,
+      "widths": [
+        202.2
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": true,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 33,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 150,
+      "total_height": 66,
+      "vertical_overflow": false,
+      "widths": [
+        268.39,
+        67.16
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 43,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 200,
+      "total_height": 43,
+      "vertical_overflow": false,
+      "widths": [
+        164.86
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 43,
+      "lines": [
+        "Ҳадди",
+        "кадрҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        119.89,
+        134.91
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 43,
+      "lines": [
+        "Нишон",
+        "додани",
+        "FPS"
+      ],
+      "scale": 200,
+      "total_height": 129,
+      "vertical_overflow": true,
+      "widths": [
+        128.97,
+        140.8,
+        65.27
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 43,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори",
+        "сифат"
+      ],
+      "scale": 200,
+      "total_height": 129,
+      "vertical_overflow": true,
+      "widths": [
+        270.47,
+        157.55,
+        117.0
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 43,
+      "lines": [
+        "Ҳассосияти",
+        "нигоҳ"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        217.55,
+        109.19
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 43,
+      "lines": [
+        "Андозаи",
+        "тугмаҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        159.67,
+        153.77
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 43,
+      "lines": [
+        "Самти",
+        "амудии",
+        "баръакс"
+      ],
+      "scale": 200,
+      "total_height": 129,
+      "vertical_overflow": true,
+      "widths": [
+        118.72,
+        142.2,
+        156.17
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 43,
+      "lines": [
+        "Зернависҳои",
+        "тоҷикӣ"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        244.83,
+        132.8
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 43,
+      "lines": [
+        "Садои",
+        "табиат"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        117.52,
+        131.66
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 43,
+      "lines": [
+        "Қадамҳо",
+        "ва",
+        "таъсирҳо"
+      ],
+      "scale": 200,
+      "total_height": 129,
+      "vertical_overflow": true,
+      "widths": [
+        165.08,
+        43.28,
+        177.86
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 43,
+      "lines": [
+        "Овози",
+        "персонажҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        114.12,
+        231.75
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 43,
+      "lines": [
+        "Мусиқии",
+        "ором"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        164.09,
+        94.08
+      ]
+    },
+    {
+      "fixture": [
+        150,
+        48
+      ],
+      "horizontal_overflow": true,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 43,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        357.84,
+        89.55
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "quality",
+      "label": "Графика",
+      "line": 57,
+      "line_height": 43,
+      "lines": [
+        "Графика"
+      ],
+      "scale": 200,
+      "total_height": 43,
+      "vertical_overflow": false,
+      "widths": [
+        164.86
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "fps",
+      "label": "Ҳадди кадрҳо",
+      "line": 58,
+      "line_height": 43,
+      "lines": [
+        "Ҳадди",
+        "кадрҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        119.89,
+        134.91
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "show_fps",
+      "label": "Нишон додани FPS",
+      "line": 59,
+      "line_height": 43,
+      "lines": [
+        "Нишон",
+        "додани FPS"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        128.97,
+        217.5
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": true,
+      "key": "adaptive",
+      "label": "Мутобиқсозии худкори сифат",
+      "line": 60,
+      "line_height": 43,
+      "lines": [
+        "Мутобиқсозии",
+        "худкори",
+        "сифат"
+      ],
+      "scale": 200,
+      "total_height": 129,
+      "vertical_overflow": true,
+      "widths": [
+        270.47,
+        157.55,
+        117.0
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "sensitivity",
+      "label": "Ҳассосияти нигоҳ",
+      "line": 61,
+      "line_height": 43,
+      "lines": [
+        "Ҳассосияти",
+        "нигоҳ"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        217.55,
+        109.19
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "touch_scale",
+      "label": "Андозаи тугмаҳо",
+      "line": 62,
+      "line_height": 43,
+      "lines": [
+        "Андозаи",
+        "тугмаҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        159.67,
+        153.77
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "invert_y",
+      "label": "Самти амудии баръакс",
+      "line": 63,
+      "line_height": 43,
+      "lines": [
+        "Самти",
+        "амудии",
+        "баръакс"
+      ],
+      "scale": 200,
+      "total_height": 129,
+      "vertical_overflow": true,
+      "widths": [
+        118.72,
+        142.2,
+        156.17
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": true,
+      "key": "subtitles",
+      "label": "Зернависҳои тоҷикӣ",
+      "line": 64,
+      "line_height": 43,
+      "lines": [
+        "Зернависҳои",
+        "тоҷикӣ"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        244.83,
+        132.8
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "nature_volume",
+      "label": "Садои табиат",
+      "line": 65,
+      "line_height": 43,
+      "lines": [
+        "Садои",
+        "табиат"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        117.52,
+        131.66
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "effects_volume",
+      "label": "Қадамҳо ва таъсирҳо",
+      "line": 66,
+      "line_height": 43,
+      "lines": [
+        "Қадамҳо ва",
+        "таъсирҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        219.8,
+        177.86
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "voice_volume",
+      "label": "Овози персонажҳо",
+      "line": 68,
+      "line_height": 43,
+      "lines": [
+        "Овози",
+        "персонажҳо"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        114.12,
+        231.75
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": false,
+      "key": "music_volume",
+      "label": "Мусиқии ором",
+      "line": 69,
+      "line_height": 43,
+      "lines": [
+        "Мусиқии",
+        "ором"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        164.09,
+        94.08
+      ]
+    },
+    {
+      "fixture": [
+        240,
+        72
+      ],
+      "horizontal_overflow": true,
+      "key": "diagnostics",
+      "label": "Нишондиҳандаҳои иҷро",
+      "line": 70,
+      "line_height": 43,
+      "lines": [
+        "Нишондиҳандаҳои",
+        "иҷро"
+      ],
+      "scale": 200,
+      "total_height": 86,
+      "vertical_overflow": true,
+      "widths": [
+        357.84,
+        89.55
+      ]
+    }
+  ],
+  "missing_glyphs": [],
+  "source": "game/settings_panel.gd",
+  "source_sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+}
