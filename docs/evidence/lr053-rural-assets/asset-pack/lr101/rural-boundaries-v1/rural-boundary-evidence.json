@@ -1,0 +1,273 @@
+{
+  "apk_authorized": false,
+  "body_dimensions_source_reference": {
+    "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "git_blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+    "path": "game/player.gd",
+    "used_only_as_test_model": {
+      "radius_m": 0.29,
+      "standing_height_m": 1.74
+    }
+  },
+  "contract_sha256": "40e8246792445dfecd67836d6067e13e97ea1954b2d40b6e7a43d2b5113aa224",
+  "model_scope": "Static source geometry plus hypothetical upright capsule; no deployed game collision defect or handset test claimed",
+  "native_integration_verified": false,
+  "paid_service_used": false,
+  "scopes": {
+    "gate": {
+      "approx_shape_union_volume_upper_bound_m3": 0.13120971,
+      "continuous_body_side_approach_counterexample": {
+        "fictional_center_sweep_m": [
+          [
+            -0.961,
+            0,
+            -0.25
+          ],
+          [
+            -0.961,
+            0,
+            0.25
+          ]
+        ],
+        "legacy_nominal_hint_clear_gap_mm": 21.0,
+        "lod": {
+          "far": {
+            "actual_triangle_zero_based": 144,
+            "capsule_penetration_at_witness_mm": 10.999981,
+            "matching_fixed_proxy_parts": [
+              "upper_crossbar_and_joinery"
+            ],
+            "point_on_rendered_triangle_m": [
+              -0.681999981,
+              1.052999973,
+              0.057500001
+            ]
+          },
+          "near": {
+            "actual_triangle_zero_based": 783,
+            "capsule_penetration_at_witness_mm": 22.000019,
+            "matching_fixed_proxy_parts": [
+              "upper_crossbar_and_joinery"
+            ],
+            "point_on_rendered_triangle_m": [
+              -0.693000019,
+              0.996999979,
+              0.037999999
+            ]
+          }
+        },
+        "model_radius_m": 0.29,
+        "standing_height_m": 1.74
+      },
+      "continuous_source_point_coverage_method": "convex shape enclosure of all assigned source triangle corners and cut edges; split rails partition entire triangles before convex coverage. One identical fixed compound for both LODs.",
+      "guards": {
+        "approach_or_camera_sweep_possible": "unknown_near_or_defer",
+        "explicit_gate_or_hurdle_dynamic_animation": "unsupported",
+        "near_detail_may_be_visible": "unknown_near_or_defer",
+        "omitted_lod_sensitive_proxy": "upper_crossbar_and_joinery",
+        "quiet_with_validated_near_readmission_lead": "unknown_near_or_defer",
+        "rigid_pose_witness_yaw_deg": [
+          -37,
+          0,
+          90,
+          180
+        ]
+      },
+      "immutable_lod_triangles_verified": {
+        "far": 180,
+        "near": 1100
+      },
+      "legacy_hint_scope": "original optional art hint, not deployed collision",
+      "measured_open_side_control": {
+        "center_x_m": -1.03,
+        "min_clearance_to_all_fixed_parts_mm": 45.999
+      },
+      "near_only_appearance_counterexamples": [
+        {
+          "actual_far_triangle_ids": [],
+          "actual_near_triangle_ids": [
+            795,
+            796
+          ],
+          "implication": "near required while this detail/approach is perceivable; do not alter blockers with LOD",
+          "retained_fixed_proxies": [
+            "upper_crossbar_and_joinery"
+          ],
+          "segment_m": [
+            [
+              -0.689,
+              1.075,
+              -0.25
+            ],
+            [
+              -0.689,
+              1.075,
+              0.25
+            ]
+          ]
+        },
+        {
+          "actual_far_triangle_ids": [],
+          "actual_near_triangle_ids": [
+            499,
+            500
+          ],
+          "implication": "near required while this detail/approach is perceivable; do not alter blockers with LOD",
+          "retained_fixed_proxies": [
+            "lower_crossbar_and_joinery"
+          ],
+          "segment_m": [
+            [
+              -0.689,
+              0.177,
+              -0.25
+            ],
+            [
+              -0.689,
+              0.177,
+              0.25
+            ]
+          ]
+        }
+      ],
+      "nonfilled_openings": {
+        "air_above_outer_arch": {
+          "near_and_far_visual_clear": true,
+          "new_fixed_clear": true,
+          "old_hint_hit": false,
+          "ray_x_y_m": [
+            0.587,
+            1.4
+          ]
+        },
+        "slat_gap": {
+          "near_and_far_visual_clear": true,
+          "new_fixed_clear": true,
+          "old_hint_hit": true,
+          "ray_x_y_m": [
+            0.0735,
+            0.39
+          ]
+        }
+      },
+      "same_encasing_single_aabb_volume_m3": 0.267971575
+    },
+    "hurdle": {
+      "approx_shape_union_volume_upper_bound_m3": 0.255363758,
+      "continuous_body_side_approach_counterexample": {
+        "fictional_center_sweep_m": [
+          [
+            1.34,
+            0,
+            -0.25
+          ],
+          [
+            1.34,
+            0,
+            0.25
+          ]
+        ],
+        "legacy_nominal_hint_clear_gap_mm": 30.0,
+        "lod": {
+          "far": {
+            "actual_triangle_zero_based": 3,
+            "capsule_penetration_at_witness_mm": 54.978323,
+            "matching_fixed_proxy_parts": [
+              "rail_1_right"
+            ],
+            "point_on_rendered_triangle_m": [
+              1.104978323,
+              0.340441346,
+              0.039999999
+            ]
+          },
+          "near": {
+            "actual_triangle_zero_based": 7,
+            "capsule_penetration_at_witness_mm": 54.978323,
+            "matching_fixed_proxy_parts": [
+              "rail_1_right"
+            ],
+            "point_on_rendered_triangle_m": [
+              1.104978323,
+              0.340441346,
+              0.039999999
+            ]
+          }
+        },
+        "model_radius_m": 0.29,
+        "standing_height_m": 1.74
+      },
+      "continuous_source_point_coverage_method": "convex shape enclosure of all assigned source triangle corners and cut edges; split rails partition entire triangles before convex coverage. One identical fixed compound for both LODs.",
+      "guards": {
+        "approach_or_camera_sweep_possible": "unknown_near_or_defer",
+        "explicit_gate_or_hurdle_dynamic_animation": "unsupported",
+        "near_detail_may_be_visible": "unknown_near_or_defer",
+        "omitted_lod_sensitive_proxy": "post_01",
+        "quiet_with_validated_near_readmission_lead": "unknown_near_or_defer",
+        "rigid_pose_witness_yaw_deg": [
+          -37,
+          0,
+          90,
+          180
+        ]
+      },
+      "immutable_lod_triangles_verified": {
+        "far": 260,
+        "near": 2076
+      },
+      "legacy_hint_scope": "original optional art hint, not deployed collision",
+      "measured_open_side_control": {
+        "center_x_m": 1.44,
+        "min_clearance_to_all_fixed_parts_mm": 44.021
+      },
+      "near_only_appearance_counterexamples": [
+        {
+          "actual_far_triangle_ids": [],
+          "actual_near_triangle_ids": [
+            276,
+            279
+          ],
+          "implication": "near required while this detail/approach is perceivable; do not alter blockers with LOD",
+          "retained_fixed_proxies": [
+            "post_01"
+          ],
+          "segment_m": [
+            [
+              -1.16,
+              0.29,
+              0.089
+            ],
+            [
+              -0.91,
+              0.29,
+              0.089
+            ]
+          ]
+        }
+      ],
+      "nonfilled_openings": {
+        "air_above_short_inner_post": {
+          "near_and_far_visual_clear": true,
+          "new_fixed_clear": true,
+          "old_hint_hit": false,
+          "ray_x_y_m": [
+            -0.175,
+            1.08
+          ]
+        },
+        "air_between_lower_upper_rails_at_center": {
+          "near_and_far_visual_clear": true,
+          "new_fixed_clear": true,
+          "old_hint_hit": true,
+          "ray_x_y_m": [
+            0.0,
+            0.52
+          ]
+        }
+      },
+      "same_encasing_single_aabb_volume_m3": 0.505541704
+    }
+  },
+  "source": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "tri_state_cases": 1944
+}

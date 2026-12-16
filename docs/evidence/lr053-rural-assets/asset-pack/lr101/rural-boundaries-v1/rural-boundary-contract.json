@@ -1,0 +1,914 @@
+{
+  "coordinate_frame": "Original unmirrored asset-local metres, up +Y, origin unchanged; shape axes are unit column vectors (diagonal brace is rotated); apply same one rigid transform as the selected mesh.",
+  "immutable_visual_source": {
+    "all_git_blob_ids": {
+      "gate_far.glb": "0658d48f6b2917be0d8ef4265f8e63a660542a3a",
+      "gate_near.glb": "73da3048bbb8dd18e6fa6cbb5483b35b527ae09e",
+      "hurdle_far.glb": "0a1fcb9a417dc2b1938d0e463e6950299bbb3ab1",
+      "hurdle_near.glb": "b0ee61d29640b57f3d69133f5261bef292fc4436",
+      "inventory.json": "7b544652602e5da8b89a36546b82d82aaee5f287"
+    },
+    "commit": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+    "inventory_sha256": "f7387ff71511bccb24fc63fc83e3b25919c1dff20a8c60f92813322d1107b2fc",
+    "repository_path": "assets/rural/reference_pack_lr053/lr061/timber"
+  },
+  "installation": {
+    "art": "Same GLBs, origin, material and shadow casting settings. This package makes no shadow mesh change.",
+    "erase_old_hint_if_adding_variant": true,
+    "native_hold": "No accepted site, walkability, foliage/terrain fit, vehicle physics, native visibility or mobile performance. Check rotated site approach, observer/characters, collision margin, motion/LOD retention, near preload and actual cost in J1. Loose gate is not an operated door; no climbing, hinge dynamics, canal or terrain use. Do not merge proxies to one broad box.",
+    "no_simultaneous_shape_sets": true,
+    "omit_new_compound_in_genuinely_decoration_only_noncontact_instance": "Keep away from all expected actor/camera trajectories; do not silently remove an active barrier.",
+    "rollback": "Defer this asset slice or restore last separately approved world scene; do not install the short nominal hint as interim active collision.",
+    "use_scope": "opt-in stationary decorative boundary with selected actor/camera collision; J1 must explicitly place away from walking/turning space"
+  },
+  "props": {
+    "gate": {
+      "admission_guard_aabb_local_m": [
+        [
+          -1.034001,
+          -0.051,
+          -0.409001
+        ],
+        [
+          1.002001,
+          1.481,
+          0.409001
+        ]
+      ],
+      "admission_guard_scope": "early diagnostic volume, not a collider or adequate loading lead-time in native",
+      "fixed_boxes": [
+        {
+          "center_m": [
+            -0.001499953,
+            0.625999681,
+            0.009
+          ],
+          "half_extents_m": [
+            0.6729295,
+            0.0500005,
+            0.03
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              0.838630579,
+              0.544700607,
+              0.0
+            ],
+            [
+              -0.544700607,
+              0.838630579,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "diagonal_brace"
+        },
+        {
+          "center_m": [
+            0.5430005,
+            0.6929995,
+            0.0240005
+          ],
+          "half_extents_m": [
+            0.1190005,
+            0.0295005,
+            0.0450005
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "latch_and_knob"
+        },
+        {
+          "center_m": [
+            -0.0255,
+            0.1769995,
+            0.0220005
+          ],
+          "half_extents_m": [
+            0.668501,
+            0.0790005,
+            0.0430005
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "lower_crossbar_and_joinery"
+        },
+        {
+          "center_m": [
+            -0.588,
+            0.6375,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695,
+            0.6385,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_01"
+        },
+        {
+          "center_m": [
+            -0.4410005,
+            0.6714065,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695005,
+            0.6724065,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_02"
+        },
+        {
+          "center_m": [
+            -0.2940005,
+            0.6956255,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695005,
+            0.6966255,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_03"
+        },
+        {
+          "center_m": [
+            -0.147,
+            0.7101565,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695,
+            0.7111565,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_04"
+        },
+        {
+          "center_m": [
+            0.0,
+            0.715,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695,
+            0.716,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_05"
+        },
+        {
+          "center_m": [
+            0.147,
+            0.7101565,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695,
+            0.7111565,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_06"
+        },
+        {
+          "center_m": [
+            0.2940005,
+            0.6956255,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695005,
+            0.6966255,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_07"
+        },
+        {
+          "center_m": [
+            0.4410005,
+            0.6714065,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695005,
+            0.6724065,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_08"
+        },
+        {
+          "center_m": [
+            0.588,
+            0.6375,
+            -0.044
+          ],
+          "half_extents_m": [
+            0.0695,
+            0.6385,
+            0.025001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "slat_09"
+        },
+        {
+          "center_m": [
+            -0.0255,
+            1.0749995,
+            0.0220005
+          ],
+          "half_extents_m": [
+            0.668501,
+            0.0790005,
+            0.0430005
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "upper_crossbar_and_joinery"
+        }
+      ],
+      "fixed_shapes_count": 13,
+      "historic_hint_retained_for_offline_evidence": {
+        "center_m": [
+          0,
+          0.62,
+          0
+        ],
+        "kind": "box",
+        "size_m": [
+          1.3,
+          1.24,
+          0.1
+        ]
+      },
+      "label": "Courtyard gate | arched slats and iron",
+      "operate_or_climb": false,
+      "replaces_optional_old_single_shape": true,
+      "source_lods": {
+        "far": {
+          "bytes": 12248,
+          "sha256": "7b8ed1d4af816376772b0d3518541375cc4864097a3121fc247e4a26e0931600",
+          "triangles": 180,
+          "visual_glb_unchanged": true
+        },
+        "near": {
+          "bytes": 54960,
+          "sha256": "89897f1430d12f6b3a3e979246563c977b2c9ae54ed0f5f1cf0b07f4096e72fd",
+          "triangles": 1100,
+          "visual_glb_unchanged": true
+        }
+      }
+    },
+    "hurdle": {
+      "admission_guard_aabb_local_m": [
+        [
+          -1.447907,
+          -0.066416,
+          -0.433001
+        ],
+        [
+          1.445979,
+          1.261261,
+          0.433001
+        ]
+      ],
+      "admission_guard_scope": "early diagnostic volume, not a collider or adequate loading lead-time in native",
+      "fixed_boxes": [
+        {
+          "center_m": [
+            -0.9896455,
+            0.5974225,
+            0.0
+          ],
+          "half_extents_m": [
+            0.0860395,
+            0.6138385,
+            0.093001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_01"
+        },
+        {
+          "center_m": [
+            -0.674661,
+            0.505993,
+            0.0
+          ],
+          "half_extents_m": [
+            0.084644,
+            0.521826,
+            0.078294
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_02"
+        },
+        {
+          "center_m": [
+            -0.426278,
+            0.5374475,
+            0.0
+          ],
+          "half_extents_m": [
+            0.064157,
+            0.5530255,
+            0.078304
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_03"
+        },
+        {
+          "center_m": [
+            -0.1545145,
+            0.479814,
+            0.0
+          ],
+          "half_extents_m": [
+            0.0489865,
+            0.494405,
+            0.078287
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_04"
+        },
+        {
+          "center_m": [
+            0.107789,
+            0.508937,
+            0.0
+          ],
+          "half_extents_m": [
+            0.067695,
+            0.524692,
+            0.0783
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_05"
+        },
+        {
+          "center_m": [
+            0.402242,
+            0.5352495,
+            0.0
+          ],
+          "half_extents_m": [
+            0.073855,
+            0.5515795,
+            0.078312
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_06"
+        },
+        {
+          "center_m": [
+            0.6937245,
+            0.478253,
+            0.0
+          ],
+          "half_extents_m": [
+            0.0632105,
+            0.492987,
+            0.078292
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_07"
+        },
+        {
+          "center_m": [
+            1.001723,
+            0.5654295,
+            0.0
+          ],
+          "half_extents_m": [
+            0.079886,
+            0.5811985,
+            0.093001
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "post_08"
+        },
+        {
+          "center_m": [
+            -0.5533195,
+            0.302076,
+            0.04
+          ],
+          "half_extents_m": [
+            0.5543205,
+            0.053192,
+            0.048898
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "rail_1_left"
+        },
+        {
+          "center_m": [
+            0.552489,
+            0.340885,
+            0.04
+          ],
+          "half_extents_m": [
+            0.55349,
+            0.06908,
+            0.042364
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "rail_1_right"
+        },
+        {
+          "center_m": [
+            -0.553453,
+            0.880452,
+            0.04
+          ],
+          "half_extents_m": [
+            0.554454,
+            0.055152,
+            0.048898
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "rail_2_left"
+        },
+        {
+          "center_m": [
+            0.552396,
+            0.8409445,
+            0.04
+          ],
+          "half_extents_m": [
+            0.553397,
+            0.0678375,
+            0.042361
+          ],
+          "kind": "box",
+          "local_axis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "rail_2_right"
+        }
+      ],
+      "fixed_shapes_count": 12,
+      "historic_hint_retained_for_offline_evidence": {
+        "center_m": [
+          0,
+          0.49,
+          0
+        ],
+        "kind": "box",
+        "size_m": [
+          2.04,
+          0.98,
+          0.13
+        ]
+      },
+      "label": "Orchard hurdle | bound branch rails",
+      "operate_or_climb": false,
+      "replaces_optional_old_single_shape": true,
+      "source_lods": {
+        "far": {
+          "bytes": 11960,
+          "sha256": "fa68ee59a8a903efa4edd158b2f1ba3583dd842e100a5aacc3aebab7ae91d7ab",
+          "triangles": 260,
+          "visual_glb_unchanged": true
+        },
+        "near": {
+          "bytes": 54956,
+          "sha256": "e4c61e802370543d56aa2f3342abb500d64add0812c60a4ea0e4a40b61d1cec1",
+          "triangles": 2076,
+          "visual_glb_unchanged": true
+        }
+      }
+    }
+  },
+  "schema": "orom.lr101.lr065-rural-boundaries/1",
+  "selection": {
+    "modeled_only": true,
+    "native_far_requires_fresh_positive_exclusion_and_validated_readmission_lead": true,
+    "no_hiding_collision_on_visual_swap": true,
+    "no_visual_swap_when_near_only_hardware_perceivable": "Check all relevant eyes, camera sweeps and future approach during loading. If false cannot be proved, stay near. Do not infer slat/rail gaps from a center ray or visual pixel size alone.",
+    "one_compound_through_lod": true,
+    "require_fixed_stock_pair_hashes": true,
+    "source_default": "NEAR unless valid near missing, then defer new or retain last proven near",
+    "trial_gates": [
+      "occupancy_or_touch_possible",
+      "approach_or_camera_sweep_possible",
+      "near_detail_may_be_visible",
+      "state_or_occlusion_uncertain",
+      "quiet_with_validated_near_readmission_lead"
+    ]
+  }
+}

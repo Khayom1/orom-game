@@ -1,0 +1,201 @@
+{
+  "candidate_files_sha256": {
+    "README.md": "068f49fd6eb805cbbbbf9c8307d81ec11f8de6c0f38116b15278ac3a65ad9f15",
+    "rural-boundary-contract.json": "40e8246792445dfecd67836d6067e13e97ea1954b2d40b6e7a43d2b5113aa224",
+    "rural-boundary-evidence.json": "2300af122fb2ee2b9e4f60ebd6a153151cf8d4ece82574c1c2a4b550db5d1a21",
+    "verify_rural_boundaries.py": "cce6356fee243bd24b0e5c1846fa2f3c96571e0f9535d408663ee38fceae78bf"
+  },
+  "convex_difference_epsilon_m": 3e-08,
+  "geometry": {
+    "gate": {
+      "actual_near_far_penetration": {
+        "far": {
+          "independently_selected_corner_triangle": 144,
+          "penetration_mm": 10.999981,
+          "point_m": [
+            -0.6819999814033508,
+            1.0529999732971191,
+            0.057500001043081284
+          ]
+        },
+        "near": {
+          "independently_selected_corner_triangle": 783,
+          "penetration_mm": 22.000019,
+          "point_m": [
+            -0.6930000185966492,
+            0.996999979019165,
+            0.03799999877810478
+          ]
+        }
+      },
+      "clear_wider_side_for_fixed_compound_min_mm": 45.999,
+      "compound_vol_upper_bound_m3": 0.13120971,
+      "encasing_aabb_m3": 0.267971575,
+      "minimum_slats_gap_mm_not_a_walkway": 7.999,
+      "near_only_visible_hardware": [
+        {
+          "far": [],
+          "fixed": [
+            "upper_crossbar_and_joinery"
+          ],
+          "near": [
+            795,
+            796
+          ]
+        },
+        {
+          "far": [],
+          "fixed": [
+            "lower_crossbar_and_joinery"
+          ],
+          "near": [
+            499,
+            500
+          ]
+        }
+      ],
+      "old_single_hint_clear_mm": 21.0,
+      "rays_through_real_nonwalkable_air": {
+        "air_above_outer_arch": {
+          "actual_pair_and_compound_clear": true,
+          "old_hint_hit": false
+        },
+        "slat_gap": {
+          "actual_pair_and_compound_clear": true,
+          "old_hint_hit": true
+        }
+      },
+      "source_union_coverage": {
+        "far": {
+          "covered_only_by_shape_union": 0,
+          "non_surface_degenerate_triangles": 0,
+          "triangles": 180,
+          "uncovered_surface_area_m2": 0.0,
+          "uncovered_triangles": 0
+        },
+        "near": {
+          "covered_only_by_shape_union": 0,
+          "non_surface_degenerate_triangles": 0,
+          "triangles": 1100,
+          "uncovered_surface_area_m2": 0.0,
+          "uncovered_triangles": 0
+        }
+      },
+      "submillimetre_outer_ray_collision_is_conservative_not_zero_air_overfill": {
+        "guard_hits": [
+          "upper_crossbar_and_joinery"
+        ],
+        "line_mesh_misses_both": true,
+        "ray_x_y_m": [
+          -0.6935,
+          1.075
+        ]
+      }
+    },
+    "hurdle": {
+      "actual_near_far_penetration": {
+        "far": {
+          "independently_selected_corner_triangle": 3,
+          "penetration_mm": 54.978323,
+          "point_m": [
+            1.104978322982788,
+            0.34044134616851807,
+            0.03999999910593033
+          ]
+        },
+        "near": {
+          "independently_selected_corner_triangle": 7,
+          "penetration_mm": 54.978323,
+          "point_m": [
+            1.104978322982788,
+            0.34044134616851807,
+            0.03999999910593033
+          ]
+        }
+      },
+      "center_rail_nominal_vertical_gap_mm_not_a_walkway": 470.032,
+      "clear_wider_side_for_fixed_compound_min_mm": 44.021,
+      "compound_vol_upper_bound_m3": 0.255363758,
+      "encasing_aabb_m3": 0.505541704,
+      "near_only_visible_hardware": [
+        {
+          "far": [],
+          "fixed": [
+            "post_01"
+          ],
+          "near": [
+            276,
+            279
+          ]
+        }
+      ],
+      "old_single_hint_clear_mm": 30.0,
+      "rays_through_real_nonwalkable_air": {
+        "air_above_short_inner_post": {
+          "actual_pair_and_compound_clear": true,
+          "old_hint_hit": false
+        },
+        "air_between_lower_upper_rails_at_center": {
+          "actual_pair_and_compound_clear": true,
+          "old_hint_hit": true
+        }
+      },
+      "source_union_coverage": {
+        "far": {
+          "covered_only_by_shape_union": 20,
+          "non_surface_degenerate_triangles": 0,
+          "triangles": 260,
+          "uncovered_surface_area_m2": 0.0,
+          "uncovered_triangles": 0
+        },
+        "near": {
+          "covered_only_by_shape_union": 36,
+          "non_surface_degenerate_triangles": 0,
+          "triangles": 2076,
+          "uncovered_surface_area_m2": 0.0,
+          "uncovered_triangles": 0
+        }
+      },
+      "submillimetre_outer_ray_collision_is_conservative_not_zero_air_overfill": {
+        "guard_hits": [
+          "rail_1_right"
+        ],
+        "line_mesh_misses_both": true,
+        "ray_x_y_m": [
+          1.1055,
+          0.34
+        ]
+      }
+    }
+  },
+  "historical_body_git_blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+  "historical_body_source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "limits": [
+    "diagnostic air rays are not actor paths or clear in all locations",
+    "no moving gate/hurdle, hinge or climb acceptance",
+    "no native approach, collision-free placement, quality, handset, save, or APK"
+  ],
+  "negative_controls": {
+    "cross_prop_proxy_swap_uncovered_hurdle_near": 1873,
+    "diagonal_brace_axis_aligned_mutant_uncovered_near": 43,
+    "near_far_exchange_refused_by_actual_blob_digest": true,
+    "omitted_oriented_gate_brace_uncovered_near": 43,
+    "omitted_right_hurdle_rail_uncovered_near": 61,
+    "oversized_whole_object_aabb_plugs_real_gate_ray": true
+  },
+  "schema": "orom.j2.lr101.independent-rural-boundary-peer/1",
+  "selection": {
+    "separately_approved_trial_candidates": 2,
+    "source_or_native_far_activated_by_proof": false,
+    "static_modeled_states": 1944
+  },
+  "source_commit": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "source_git_blob_ids": {
+    "gate_far.glb": "0658d48f6b2917be0d8ef4265f8e63a660542a3a",
+    "gate_near.glb": "73da3048bbb8dd18e6fa6cbb5483b35b527ae09e",
+    "hurdle_far.glb": "0a1fcb9a417dc2b1938d0e463e6950299bbb3ab1",
+    "hurdle_near.glb": "b0ee61d29640b57f3d69133f5261bef292fc4436",
+    "inventory.json": "7b544652602e5da8b89a36546b82d82aaee5f287"
+  },
+  "verdict": "ACCEPT_SOURCE_ONLY_STATIC_REPLACEMENT"
+}
