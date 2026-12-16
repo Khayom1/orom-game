@@ -651,6 +651,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Verify actual availability, entitlement and zero additional cost before switching. Preserve current work and checkpoints; use safe handoffs or next worker launch rather than interrupt productive work. If unsupported, continue Ultra. No paid API, limit evasion or invented activation.
 - Each JARVIS separately records actual switched worker counts, mode evidence, remaining Ultra workers and blockers in the ledger. Preserve exclusive scopes and independent review.
 
+### LR-079 — Switch to GPT-6.3 Astra Persistent at safe handoff
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner explicitly directs transition to GPT-6.3 Astra with persistent reasoning, not Ultra, for eligible engineering workers. At natural handoffs launch the next substantive authorized worker in Persistent using existing included entitlement where available. Preserve active work and independent review; no unnecessary restarts.
+- Do not treat this mode-selection instruction as authorization to purchase credits, use paid API, or incur additional charges. If the launcher cannot establish included-only usage or prevent paid fallback, report the precise blocker and continue existing work. Do not bypass platform limits.
+- Record separate acknowledgements, actual launch/mode evidence and worker counts, and any remaining cost/eligibility blockers. Follow LR-078 and exclusive scope boundaries.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
