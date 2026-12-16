@@ -377,7 +377,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: report species actually present in playable builds, source commits, meaningful integration/runtime evidence, performance impact and outstanding gaps; implement missing features rather than only audit. Record status under LR-036, obey LR-033, LR-037 and zero additional cost.
 
 ### LR-040 — Diverse vehicle fleet and evidence-based advanced vehicle simulation
-- Status: REOPENED
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / dedicated Vehicle engineering workers
 - Owner direction: OROM must not rely on a single vehicle type. Reconcile existing vehicle implementation and assign dedicated qualified GPT-6.3 Astra Ultra workers under LR-037 to substantive independent vehicle packages. Deliver multiple genuinely distinct playable vehicle classes appropriate to Tajikistan, e.g. sedan, hatchback, SUV/4x4, pickup, van/minibus and truck, with original or properly licensed models and distinct handling parameters. Examples are illustrative, not a fixed fleet count.
 - Use BeamNG.drive as an aspirational benchmark for credible vehicle simulation, not a claim of equivalence or permission to copy proprietary code/assets. Research official online sources before implementation: BeamNG official documentation (https://documentation.beamng.com/), Godot official documentation (https://docs.godotengine.org/), and relevant original technical publications or manufacturer specifications. Verify actual pages, versions, applicability, licensing and claims; record exact URLs, access dates and how each source informs implementation. Do not treat model recollection, invented citations or unsupported self-reports as evidence.
@@ -431,7 +431,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: update current statuses and status definitions consistently, retain historical evidence, and ensure every unfinished request has a concrete continuation or documented blocker. Prioritize LR-039/044 playable fauna and LR-042 regression recovery.
 
 ### LR-046 — Fine-grained agent delegation and urgent playable vehicle correction
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / dedicated vehicle and integration workers
 - Owner direction: delegate even small actionable engineering tasks to dedicated verified GPT-6.3 Astra Ultra agents whenever capacity permits. Break work into clear, independently verifiable scopes, replenish assignments immediately, and coordinate shared files. Do not use delegation as a substitute for implementation or create redundant agents; respect LR-037, platform limits and zero additional cost.
 - Owner reports that meaningful vehicle improvements are not apparent in the playable game. Treat this as an urgent user-reported regression or missing delivery, not proof that no source work exists. Reconcile LR-040 with the exact prior signed APK, current source and current playable build. Identify why vehicle changes are absent or insufficient and fix actual integration, availability, distinct vehicle classes, handling and physics. Assign dedicated agents even to small actionable fixes, including assets, spawning, controls, audio, suspension, tires, collision, export and regression checks as applicable.
@@ -528,3 +528,6 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-043 · NEW → IN_PROGRESS · Active review and replenishment of authorized independent engineering scopes.
 - 2026-12-16 UTC · JARVIS · LR-044 · NEW → IN_PROGRESS · Dedicated verified Astra Ultra worker tracing ordinary-play fauna placement and visibility.
 - 2026-12-16 UTC · JARVIS · LR-045 · NEW → COMPLETED · Reconciled retired current statuses and updated active definitions while preserving all history.
+
+- 2026-12-16 UTC · JARVIS · LR-040 · REOPENED → IN_PROGRESS · Normal-play vehicle discoverability and compatibility assigned separately; no repeat of validated wagon work.
+- 2026-12-16 UTC · JARVIS · LR-046 · NEW → IN_PROGRESS · Dedicated verified Astra Ultra worker checking signed baseline versus candidate and implementing independent normal-play vehicle corrections.
