@@ -107,7 +107,7 @@ func _valid_plan(owner: Dictionary, input: Dictionary, plan: Dictionary) -> bool
 				return false
 			# No hazard overlaps with this actual excursion, including the route.
 			for weather: Dictionary in input.weather:
-				var allow := weather.code=="clear" or (weather.code=="light_rain"
+				var allow: bool = weather.code=="clear" or (weather.code=="light_rain"
 					and group.species in ["cattle","sheep","goat"] and group.companions.is_empty()
 					and facility.rain_safe_footing)
 				if not allow and group.occupancy[1].start<weather.end and group.occupancy[3].end>weather.start:

@@ -357,7 +357,7 @@ static func _turnout(actor: Dictionary, rounds: Array, season: String, weather: 
 	var buffered_day_begin := maxi(dawn+18,int(morning.end))
 	var buffered_day_end := mini(dusk-22,int(evening.start))
 	var gaps := _gaps(duty, bookings)
-	var mild := actor.species in RUMINANTS and not actor.has_dependents and _yes(site.get("rain_safe_footing"))
+	var mild: bool = actor.species in RUMINANTS and not actor.has_dependents and _yes(site.get("rain_safe_footing"))
 	for safe: Vector2i in _safe_periods(weather, mild):
 		var lo := maxi(safe.x, buffered_day_begin)
 		var hi := mini(safe.y, buffered_day_end)
@@ -376,7 +376,7 @@ static func _turnout(actor: Dictionary, rounds: Array, season: String, weather: 
 				var depart := collect+access+outward
 				if depart-arrive<min_yard:
 					continue
-				var at_yard := mid.work_start>=arrive and mid.work_end<=depart
+				var at_yard: bool = mid.work_start>=arrive and mid.work_end<=depart
 				# A midday job is entirely at one location. No invisible jump
 				# from home to pasture: its extra travel must also fit.
 				if not at_yard and not (mid.work_end<=send+access or mid.work_start>=depart+inward):
@@ -407,7 +407,7 @@ static func _expand(b: Dictionary, day: int, caretaker: String, out: Array[Dicti
 	if b.kind=="care":
 		if b.place=="yard":
 			cursor = _move(out,cursor,int(b.site_out), b.group_id,caretaker,"shelter","yard","walk_to_check_yard")
-		var id := token+CARE[b.period]
+		var id: String = token+String(CARE[b.period])
 		var action := "feed_water_check" if b.period!=1 else ("shade_water_check" if b.place=="yard" else "refuge_feed_water_check")
 		var work := int(b.work_end)-int(b.work_start)
 		cursor = _move(out,cursor,work,b.group_id,caretaker,b.place,b.place,action,id)
@@ -415,7 +415,7 @@ static func _expand(b: Dictionary, day: int, caretaker: String, out: Array[Dicti
 		if b.place=="yard":
 			cursor = _move(out,cursor,int(b.site_back),b.group_id,caretaker,"yard","shelter","walk_from_check_yard")
 	else:
-		var with_animals := b.kind=="escort_out"
+		var with_animals: bool = b.kind=="escort_out"
 		var id := token+String(b.kind)
 		cursor = _move(out,cursor,int(b.site_out),b.group_id,caretaker,"shelter","yard",
 			"escort_out" if with_animals else "walk_to_collect",id if with_animals else "")

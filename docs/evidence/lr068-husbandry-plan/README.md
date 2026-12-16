@@ -95,5 +95,10 @@ The fixture evaluates all 12 exact #61 rows using fabricated capability
 and weather inputs, and checks capacity, trip timing, complete water
 coverage, actor schedule exclusivity, shelter fallback and save-shaped
 multi-day replay. Numerical counts are fixtures, not observations.
-Native execution pending at source checkpoint. No playable households,
+The first exact source checkpoint `42be4ce2baaed2020177f73bcd97f07c3b4d841b`
+was rejected before any assertion: a fixture Boolean computed from JSON
+fields needed an explicit GDScript type. The stopped run's log SHA-256 is
+`843b6c8f702fa77376a29dcf195cca45ab605a91ee8090ddad343281e8c45417`.
+The correction declares dynamic-sourced local booleans and a receipt string
+explicitly; no schedule logic or conditions were weakened. Native replay pending. No playable households,
 ownership, world motion, scenes, APK, LAN, or handset performance claimed.
