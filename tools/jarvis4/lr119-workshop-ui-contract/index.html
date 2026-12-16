@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OROM · Устохонаи намунавӣ</title>
+<style>
+  *{box-sizing:border-box}
+  :root{background:#eeeade;color:#152f2a;font:1rem/1.55 system-ui,sans-serif;--paper:#fffdf4;--pine:#174b40;--line:#6f8478;--muted:#41574f}
+  body{margin:0}
+  main{max-width:61rem;margin:auto;padding:max(1rem,env(safe-area-inset-top)) max(.9rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(.9rem,env(safe-area-inset-left));overflow-wrap:anywhere}
+  h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.2}
+  h1{font-size:clamp(1.8rem,5.5vw,3rem);margin:.55rem 0}
+  h2{font-size:clamp(1.35rem,4vw,2rem);scroll-margin:1rem}
+  h3{font-size:1.16rem}h4{font-size:1.04rem}
+  .brand{font-size:.88rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--pine)}
+  .brand span{color:#814830;letter-spacing:.05em}
+  .lede{max-width:42rem;color:var(--muted)}
+  .layout{display:grid;gap:1rem;align-items:start;margin:1.2rem 0}
+  .layout>*{min-inline-size:0}
+  .panel,.controls,details{background:var(--paper);border:1px solid var(--line);border-radius:.9rem}
+  .panel>svg{display:block;width:100%;height:clamp(5rem,19vw,9rem);border-radius:.84rem .84rem 0 0}
+  .body,.controls,details{padding:clamp(.8rem,3vw,1.3rem)}
+  .body>*+*,.controls>*+*,details>*+*{margin-top:.75rem}
+  #panel:not([data-status=available]):not([data-status=ready]) h2{color:#843725}
+  #status,.note{color:var(--muted)}
+  #controls h2{font-size:1.13rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem}
+  .actions>*{flex:1 1 13rem}
+  label{display:block;font-weight:650}
+  select,textarea,button{width:100%;font:inherit;color:inherit;background:#fffdf6;border:1px solid #526f62;border-radius:.5rem;min-width:0;min-height:48px;padding:.55rem .7rem}
+  button{cursor:pointer;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+  button:hover:not([disabled]){text-decoration:underline;text-underline-offset:.2em}
+  button:disabled{opacity:.67;cursor:default}
+  button[data-action=inspect],button[data-action=confirm]{color:#fff;background:var(--pine)}
+  #actions:empty{margin:0}
+  #findings ul{padding-inline-start:1.3rem;margin:.5rem 0}
+  #options article,#review{border:1px solid #93a296;background:#f4f4e8;border-radius:.55rem;padding:.8rem;margin-top:.65rem}
+  #options h4,#review h3{margin-bottom:.45rem}
+  #options button{margin-top:.5rem}
+  #review p+p{margin-top:.3rem}
+  textarea{font-family:ui-monospace,monospace;resize:vertical}
+  summary{min-height:48px;cursor:pointer;font-weight:650;padding:.52rem 0}
+  :focus-visible,#heading:focus{outline:3px solid #003da6;outline-offset:3px}
+  [hidden]{display:none!important}
+  @media(min-width:48rem){.layout{grid-template-columns:minmax(0,1.65fr) minmax(15rem,1fr)}}
+  @media(forced-colors:active){button,select,textarea,.panel{border:1px solid ButtonText}:focus-visible,#heading:focus{outline-color:Highlight}}
+</style>
+<script defer src="./contract.js"></script>
+<script defer src="./preview.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">OROM <span> / LR-119</span></p>
+    <h1>Устохонаи намунавӣ</h1>
+    <p class="lede">Аз вазъи устохона то тасдиқи пешниҳод. Ин санҷиши офлайн аст: ба мошин, сабт ё маблағи воқеӣ даст намерасонад.</p>
+  </header>
+  <div class="layout">
+    <section class="panel" id="panel" aria-labelledby="heading">
+      <svg aria-hidden="true" viewBox="0 0 620 145" preserveAspectRatio="xMidYMid slice">
+        <rect width="620" height="145" fill="#d7e6d4"/>
+        <circle cx="509" cy="41" r="24" fill="#ebbf79"/>
+        <path d="M0 107L68 69L111 90L185 29L261 102L307 78L363 110L438 64L498 108L554 71L620 113V145H0Z" fill="#83a391"/>
+        <path d="M0 129Q167 91 281 118Q414 93 620 123V145H0Z" fill="#4d7669"/>
+        <path d="M326 120V81H431V120Z" fill="#e6c9a3"/><path d="M315 82L375 58L442 82Z" fill="#81553f"/>
+        <path d="M352 119V91H397V119M352 100H397M352 109H397" fill="#37554a" stroke="#c5a685" stroke-width="2"/>
+        <path d="M262 137L335 121H435L476 137Z" fill="#b19671"/>
+      </svg>
+      <div class="body">
+        <h2 id="heading" tabindex="-1" aria-describedby="status">Вазъи устохона</h2>
+        <p id="status" role="status" aria-atomic="true">Намуна омода мешавад.</p>
+        <p id="authority" class="note" hidden></p>
+        <div id="findings" hidden></div>
+        <div id="options" hidden></div>
+        <section id="review" aria-label="Пешниҳоди хизмат" hidden></section>
+        <div id="actions" class="actions"></div>
+        <noscript>Барои намоиш JavaScript лозим аст.</noscript>
+      </div>
+    </section>
+    <section id="controls" class="controls" aria-labelledby="control-heading">
+      <h2 id="control-heading">Идораи санҷиш</h2>
+      <label for="scenario">Ҳолати намуна</label>
+      <select id="scenario" autocomplete="off"></select>
+      <p id="clock">Дақиқаи намуна: 10</p>
+      <button id="advance" type="button">Вақти намуна: +3 дақиқа</button>
+      <p class="note">Ин тугма танҳо барои санҷиши кӯҳна шудани маълумот аст. Он вақти таъмирро намегузаронад.</p>
+    </section>
+  </div>
+  <details>
+    <summary>Санҷиши JSON-и намунавӣ</summary>
+    <p class="note" id="input-note">Танҳо маълумоти сохтаро ворид кунед. Матн ба ҷое фиристода ё нигоҳ дошта намешавад. Тағйирот танҳо баъди пахш кардани тугмаи санҷиш татбиқ мешавад.</p>
+    <label for="proposal">JSON-и пешниҳод</label>
+    <textarea id="proposal" rows="12" maxlength="5000" aria-describedby="input-note" autocomplete="off" spellcheck="false"></textarea>
+    <button id="validate" type="button">Санҷидан ва кушодани намуна</button>
+  </details>
+</main>
+</body>
+</html>
