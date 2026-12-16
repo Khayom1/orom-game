@@ -1,0 +1,111 @@
+{
+  "actual_appointments_attendance_assignments_relief_referral_treatment_or_contact": 0,
+  "checks": {
+    "author_custody_file_exact": 1,
+    "availability_and_every_effect_flag_remain_false": 17272,
+    "civic_neutral_scope_zero_staff_or_admission": 1,
+    "civic_public_v11_current_fixture_never_reuses_old_direction_after_closure": 1,
+    "civic_public_v11_relief_and_closure_are_sample_only": 5,
+    "clinic_exact_combined_fixture_reader_holds_changed_terminal_payload": 1,
+    "clinic_no_receiving_service_no_reception_or_exam_assignment": 1,
+    "clinic_reference_hours_do_not_create_reception_exam_or_referral": 4,
+    "direct_materialization_only": 12,
+    "even_all_matched_fixtures_cannot_fill_missing_current_appointments_enrollment_or_service": 3,
+    "exact_published_current_predecessor_refs_only": 1,
+    "exact_school_clinic_and_public_help_schedules_and_site_ids": 1,
+    "expected_exact_scope_status": 37,
+    "explicit_independent_nonconflicting_primary_absence_only_preserves_symbolic_relief": 384,
+    "historical_roster_authorized_exact_bytes_not_new_assignments": 1,
+    "livelihood_is_independently_reviewed_reference_not_live_authority": 1,
+    "livelihood_labels_and_reference_windows_cannot_supply_staff_receipts": 4,
+    "matches_hosted_blob_size_and_local_sha256": 12,
+    "operation_never_released_by_mixed_availability_matrix": 3888,
+    "owner_and_exact_read_only_by_commit_custody": 1,
+    "published_civic_peer_clears_only_earlier_synthetic_absence_conflict": 1,
+    "replaced_or_malformed_sample_never_recites_old_source_advice": 37,
+    "same_half_open_board_calendar_hours_not_service": 12960,
+    "school_predecessor_board_time_never_staffs_or_enrolls": 4,
+    "school_real_source_portable_terminal_payload_changes_fail_closed": 4,
+    "school_reference_held_for_explicit_closure_unknown_access_or_weather": 4,
+    "school_registry_has_zero_real_staff_or_students_or_substitutes": 1
+  },
+  "live_route_native_device_or_APK_CI_saves": false,
+  "owner": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+  "owner_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+  "policy_sha256": "5137422283530ee9d4b34f4d9cd90fc010e00183b01ff3f18a4f7e7535d91427",
+  "public_custody_sha256": "6a020953af021b09b5a084c863d0815099e1658686e087f65e3bcfb3089b5ab9",
+  "schema": "orom.lr126.civic-day-author-replay/1",
+  "scope_and_grid": {
+    "lr106_chikal_suman_east_candidate": {
+      "actual_open_minutes": 0,
+      "hours": [
+        480,
+        1020
+      ],
+      "missing_authority_fields": [
+        "clinic_reception_assignment",
+        "reception_current_presence",
+        "clinic_examination_assignment",
+        "mapped_examination_room",
+        "current_path_and_crossing_approval",
+        "mapped_receiving_service"
+      ],
+      "model_days": 3,
+      "sample_counts": {
+        "outside_reference_window": 2700,
+        "reference_window_only": 1620
+      }
+    },
+    "lr106_debland_school": {
+      "actual_open_minutes": 0,
+      "hours": [
+        480,
+        930
+      ],
+      "missing_authority_fields": [
+        "school_teacher_assignment",
+        "teacher_current_presence",
+        "student_enrollment",
+        "class_or_break_calendar",
+        "actual_entry_and_room_capacity",
+        "accepted_substitute_assignment"
+      ],
+      "model_days": 3,
+      "sample_counts": {
+        "outside_reference_window": 2970,
+        "reference_window_only": 1350
+      }
+    },
+    "lr106_yoqand_public_help_candidate": {
+      "actual_open_minutes": 0,
+      "hours": [
+        480,
+        1080
+      ],
+      "missing_authority_fields": [
+        "civic_counter_assignment",
+        "current_primary_at_counter",
+        "current_counter_access",
+        "confirmed_nonconflicting_primary_absence",
+        "independently_assigned_relief"
+      ],
+      "model_days": 3,
+      "sample_counts": {
+        "outside_reference_window": 2520,
+        "reference_window_only": 1800
+      }
+    },
+    "playable_day_grid": {
+      "physical_or_authentic_provider": false,
+      "station_minute_states": 12960
+    },
+    "published_refs": {
+      "civic": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+      "clinic": "76250215ba14d6366e1dc4acd991c27d796c0562",
+      "livelihood": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c",
+      "school": "4372390aeeaf60e518c177fb1a784d3e3915adea"
+    }
+  },
+  "status": "MATCH_DETACHED_REFERENCES__MAINTAIN_CLOSED_OR_UNKNOWN",
+  "total_assertions": 34642
+}

@@ -1,0 +1,11 @@
+{
+  "boundary": "fictional references only; no actual appointment, staff, intervention, movement, treatment or persistence",
+  "checks": {
+    "boundary_all_effects_false_even_all_fixture_claims": 3888,
+    "closure_weather_access_independent": 3888,
+    "foreign_proof_blank": 3888,
+    "paired_civic_relief_does_not_assign_staff": 96,
+    "rebuilt_equal_typed_late_cut_blank": 3888
+  },
+  "schema": "orom.lr126.civic-source-j2-review/1"
+}

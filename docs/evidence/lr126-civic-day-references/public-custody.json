@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "bytes": 20022,
+      "commit": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+      "component": "school",
+      "git_blob": "55e8c4f003deadda0a2beeca3405469675a42c7c",
+      "local": "orom-lr118-school-v11-public-j2/author/school_pilot_v11.py",
+      "name": "author/school_pilot_v11.py",
+      "path": "docs/evidence/lr118-debland-staffing-v11-review/author/school_pilot_v11.py",
+      "sha256": "f091f5d22d7bcf6fb26f1aa5818aa809a7c85292c3dfa3ffa39bc98b0399587d"
+    },
+    {
+      "bytes": 1381,
+      "commit": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+      "component": "school",
+      "git_blob": "fa641205ecf9f4962caee4730b5d59ec1e3c05fe",
+      "local": "orom-lr118-school-v11-public-j2/author/handoff.NON_RUNNABLE.json",
+      "name": "author/handoff.NON_RUNNABLE.json",
+      "path": "docs/evidence/lr118-debland-staffing-v11-review/author/handoff.NON_RUNNABLE.json",
+      "sha256": "a9031a4cf9566a70815bde1de95e911976efef2fc0dac53a57b5493f2a419400"
+    },
+    {
+      "bytes": 199,
+      "commit": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+      "component": "school",
+      "git_blob": "044780480dde8019c36b9f47b1cddb1f0d33c6bc",
+      "local": "orom-lr118-school-v11-public-j2/peer/peer-replay.json",
+      "name": "peer/peer-replay.json",
+      "path": "docs/evidence/lr118-debland-staffing-v11-review/peer/peer-replay.json",
+      "sha256": "91b46ea49f1e0002688ce2f3de465b0d143c0e134df56c858852ac11ba02a5e1"
+    },
+    {
+      "bytes": 24040,
+      "commit": "76250215ba14d6366e1dc4acd991c27d796c0562",
+      "component": "clinic",
+      "git_blob": "e77a3d66bdab953395ff7999d632d88f1af6a184",
+      "local": "orom-lr118-clinic-v12-public/author/clinic_pilot.py",
+      "name": "author/clinic_pilot.py",
+      "path": "docs/evidence/lr118-suman-civic-geometry-v12/author/clinic_pilot.py",
+      "sha256": "9d4ee9b5825e9d0024998d62cf6f6b5166338379d22b5f5068639baf9b232161"
+    },
+    {
+      "bytes": 968,
+      "commit": "76250215ba14d6366e1dc4acd991c27d796c0562",
+      "component": "clinic",
+      "git_blob": "c7a4427cb82efd018ff518a06f5eb3c455e38d50",
+      "local": "orom-lr118-clinic-v12-public/author/handoff.NON_RUNNABLE.json",
+      "name": "author/handoff.NON_RUNNABLE.json",
+      "path": "docs/evidence/lr118-suman-civic-geometry-v12/author/handoff.NON_RUNNABLE.json",
+      "sha256": "7787d3af9df9f46d1029ef9d2bd3f23b519c9d908079f035b40b3a09f852b07f"
+    },
+    {
+      "bytes": 216,
+      "commit": "76250215ba14d6366e1dc4acd991c27d796c0562",
+      "component": "clinic",
+      "git_blob": "fd3ce64602099b9ad6cd0ff282de853d02d01c3a",
+      "local": "orom-lr118-clinic-v12-public/peer/peer-replay.json",
+      "name": "peer/peer-replay.json",
+      "path": "docs/evidence/lr118-suman-civic-geometry-v12/peer/peer-replay.json",
+      "sha256": "c6b9fe1735b998e926235d876da80d1d918f224ce66e9f575b4e14f011c8fd8a"
+    },
+    {
+      "bytes": 11507,
+      "commit": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+      "component": "civic",
+      "git_blob": "19a920c51332baae14a8b55126f7181202270b1e",
+      "local": "orom-lr118-public-help-desk-v1.1/help_desk_v11.py",
+      "name": "author/help_desk_v11.py",
+      "path": "docs/evidence/lr118-public-help-v11-source-review/author/help_desk_v11.py",
+      "sha256": "d262525a1cea4695a4457fb5a8c82c63553b58d153efe65206f12decb3fa151c"
+    },
+    {
+      "bytes": 1576,
+      "commit": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+      "component": "civic",
+      "git_blob": "31623eff57850da8c7482c984c38015919568cfc",
+      "local": "orom-lr118-public-help-desk-v1.1/handoff.NON_RUNNABLE.json",
+      "name": "author/handoff.NON_RUNNABLE.json",
+      "path": "docs/evidence/lr118-public-help-v11-source-review/author/handoff.NON_RUNNABLE.json",
+      "sha256": "599c9374248817b24e4c151d55966e24aa2be2ea0d0be2d14b72accb1de51491"
+    },
+    {
+      "bytes": 207,
+      "commit": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+      "component": "civic",
+      "git_blob": "06a02861d28386087d548d7acd66c3f8b3ebf592",
+      "local": "orom-lr118-public-help-v11-root-peer/peer-replay.json",
+      "name": "peer/peer-replay.json",
+      "path": "docs/evidence/lr118-public-help-v11-source-review/peer/peer-replay.json",
+      "sha256": "6a2d292da17ab451ecfa172991304b710aec220732af41ae2a75960e44bbeb9b"
+    },
+    {
+      "bytes": 11267,
+      "commit": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c",
+      "component": "livelihood",
+      "git_blob": "21c7b2c21b4ca669597e6decd41fab134b87ec52",
+      "local": "orom-lr126-livelihood-evidence/livelihood_evidence.py",
+      "name": "livelihood_evidence.py",
+      "path": "docs/evidence/lr126-livelihood-references/livelihood_evidence.py",
+      "sha256": "8994f69edcbf2ed9f547481e58cb1462820157e07e21f81ae9dd5907a5075012"
+    },
+    {
+      "bytes": 44589,
+      "commit": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c",
+      "component": "livelihood",
+      "git_blob": "30582710d624abcad31ac8c320ffd5527fff5556",
+      "local": "orom-lr126-livelihood-evidence/exact-livelihood-catalog.json",
+      "name": "exact-livelihood-catalog.json",
+      "path": "docs/evidence/lr126-livelihood-references/exact-livelihood-catalog.json",
+      "sha256": "a21ec8ae5962169c0a816fd05450eaedfe75b0b56649c503f7d0fc808890e19b"
+    },
+    {
+      "bytes": 8274,
+      "commit": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c",
+      "component": "livelihood",
+      "git_blob": "0e3ed950b2a258966b7ddb9430f468f39a1cd3c4",
+      "local": "orom-lr126-livelihood-evidence-continue-peer/independent-replay.json",
+      "name": "independent-replay.json",
+      "path": "docs/evidence/lr126-livelihood-references/independent-replay.json",
+      "sha256": "b610ca98c6ae39ce2734a4fc91947dd12e1b40a8122c87318aa2305518cbbece"
+    }
+  ],
+  "method": "read-only GitHub exact commit file Blob IDs and decoded lengths independently matched to local Git object preimages and SHA256",
+  "owner": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+  "owner_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+  "schema": "orom.lr126.civic-day-public-custody/1"
+}
