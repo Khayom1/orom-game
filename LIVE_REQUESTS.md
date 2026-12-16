@@ -407,6 +407,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Establish regression gates and rollback-ready integration: identical comparative scenarios, measured playable bounds/area, visual and audio evidence, physics witnesses, performance and stability metrics, exact source-to-APK provenance. Do not promote a regressive build as the new accepted baseline. Keep prior signed APK available; never expose signing secrets. If the baseline or physical-device evidence is unavailable, report it explicitly rather than inventing results.
 - Acceptance: acknowledge the owner's regression report promptly under LR-036, identify the exact baseline, report and repair concrete regressions, demonstrate larger playable world and preserved/improved quality, produce a traceable signed candidate through the authorized existing signing process when gates pass. No extra spending, model substitution or unauthorized changes. Follow LR-033 final recheck.
 
+### LR-043 — Continue substantive engineering until verified completion
+- Status: NEW
+- Assigned to: JARVIS and all authorized engineering workers
+- Owner direction: Do not voluntarily stop while authorized OROM work remains unfinished. Prioritize LR-042 regression recovery, then continue all outstanding requirements through actual implementation, integration and evidence-based acceptance. A report, passing CI, partial milestone or completed individual package is not a reason to stop. Replenish independent worker assignments as packages finish and use available verified GPT-6.3 Astra Ultra capacity under LR-037.
+- Resolve technical obstacles autonomously where authorized, preserve existing work and signed baseline, avoid meaningless checks and destructive shortcuts. Maintain accurate LR-036 statuses and perform LR-033 fresh inbox rechecks before closure.
+- Respect explicit owner stop instructions, platform/session limits, strict model verification, safety, permissions and zero additional cost. If genuinely blocked or forcibly interrupted, checkpoint exact commits, artifacts, unfinished tasks and blocker; report honestly and leave a resumable handoff. Never claim continuous background execution or bypass limits.
+- Acceptance: continue until all applicable acceptance criteria are actually verified or a genuine blocker prevents further authorized progress; report evidence and remaining gaps without falsely declaring completion.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
