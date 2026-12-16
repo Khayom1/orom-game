@@ -1,0 +1,181 @@
+{
+  "bakes": {
+    "candidate": 48,
+    "changed_byte_deltas": {
+      "assets/rural/baked/sarband_05.res": 12485
+    },
+    "identical": 47,
+    "signed": 48
+  },
+  "candidate_source_only": {
+    "abi": "arm64-v8a",
+    "commit": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+    "export_presets_sha256": "9af503d9eaa63043238175da1371d3fa1a467c847c693dcd6dd1af7ac11f4ed1",
+    "package": "com.orom.stillwaters",
+    "pass_wagon_script_present": true,
+    "radii_and_far_planes_m": {
+      "CELL_SIZE": 64.0,
+      "DECOR_LOAD": 150.0,
+      "DECOR_UNLOAD": 212.0,
+      "MIDDLE_RADIUS": 192.0,
+      "PHYSICS_RADIUS": 80.0,
+      "SITE_LOAD": 280.0,
+      "SITE_UNLOAD": 340.0,
+      "VIEW_RADIUS": 384.0,
+      "camera_far": 640.0,
+      "car_camera_far": 640.0
+    },
+    "vehicle_glb_bytes": {
+      "rural_vehicle/rural_pickup.glb": 947300,
+      "vehicles/sarband_4x4.glb": 2206064
+    },
+    "version": "0.5.0",
+    "version_code": 16
+  },
+  "signed_reference": {
+    "android_import_bytes": {
+      "rural_fauna/goat.glb": 213962,
+      "rural_vehicle/rural_pickup.glb": 955484,
+      "vehicles/sarband_4x4.glb": 1330900,
+      "wildlife/sparrow.glb": 42597,
+      "wildlife/sparrow_sparrow.png": 1398180
+    },
+    "apk_bytes": 169936436,
+    "apk_crc_members": 868,
+    "archive_badging_sdk_min_target": [
+      24,
+      36
+    ],
+    "archive_sha256": "2427cf210f631a6aaf849857d2b82194cc6ca8be101bd0771206aad5dc36576e",
+    "artifact_id": 16883639785,
+    "embedded": {
+      "build_kind": "development",
+      "engine": "4.6.3",
+      "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "target": "native Android ARM64; x86_64 export is QA only",
+      "version": "0.5.0"
+    },
+    "pass_wagon_compiled": false,
+    "run_id": 49544759209,
+    "signature": {
+      "apk_sha256": "6500525412914af9fd29e523c77872142275a533bb189ab1bf9e364b8596239f",
+      "error_count": 0,
+      "expected_previous_development_certificate": "f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162",
+      "signers": [
+        {
+          "public_key_algorithm": "RSA",
+          "sha256": "f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162"
+        }
+      ],
+      "v1": false,
+      "v2": true,
+      "v3": true,
+      "verified": true,
+      "verifier": "Independent local com.android.apksig 8.6.1",
+      "verifier_jar_sha256": "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89",
+      "warning_count": 0
+    }
+  },
+  "source16": {
+    "abi": "arm64-v8a",
+    "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "export_presets_sha256": "6f623a41052a5e3cbc81071c3805cff7c0e21786625f68ab0f8e10b1f9d67621",
+    "package": "com.orom.stillwaters",
+    "pass_wagon_script_present": false,
+    "radii_and_far_planes_m": {
+      "CELL_SIZE": 64.0,
+      "DECOR_LOAD": 150.0,
+      "DECOR_UNLOAD": 212.0,
+      "MIDDLE_RADIUS": 192.0,
+      "PHYSICS_RADIUS": 80.0,
+      "SITE_LOAD": 280.0,
+      "SITE_UNLOAD": 340.0,
+      "VIEW_RADIUS": 384.0,
+      "camera_far": 640.0,
+      "car_camera_far": 640.0
+    },
+    "vehicle_glb_bytes": {
+      "rural_vehicle/rural_pickup.glb": 917304,
+      "vehicles/sarband_4x4.glb": 2173160
+    },
+    "version": "0.5.0",
+    "version_code": 16
+  },
+  "world": {
+    "candidate": {
+      "bounds_xz_min_max_m": [
+        -768.0,
+        -24.0,
+        768.0,
+        2024.0
+      ],
+      "diagonal_m": 2560.0,
+      "envelope_m2": 3145728.0,
+      "roads_xz_xyz_m": {
+        "meadow": [
+          404.784,
+          405.277
+        ],
+        "orchard": [
+          418.005,
+          418.099
+        ],
+        "ridge_footpath": [
+          43.924,
+          43.958
+        ],
+        "spring": [
+          299.003,
+          299.514
+        ],
+        "upper_watershed": [
+          774.759,
+          778.232
+        ],
+        "valley": [
+          1664.209,
+          1666.944
+        ]
+      },
+      "totals_xz_xyz_m": [
+        3604.683,
+        3612.024
+      ]
+    },
+    "connected_road_vertex_beyond_reference": false,
+    "larger_envelope": false,
+    "playable_area_verified": false,
+    "reference": {
+      "bounds_xz_min_max_m": [
+        -768.0,
+        -24.0,
+        768.0,
+        2024.0
+      ],
+      "diagonal_m": 2560.0,
+      "envelope_m2": 3145728.0,
+      "roads_xz_xyz_m": {
+        "meadow": [
+          404.784,
+          405.277
+        ],
+        "orchard": [
+          418.005,
+          418.099
+        ],
+        "spring": [
+          299.003,
+          299.514
+        ],
+        "valley": [
+          1664.209,
+          1666.944
+        ]
+      },
+      "totals_xz_xyz_m": [
+        2786.001,
+        2789.835
+      ]
+    }
+  }
+}

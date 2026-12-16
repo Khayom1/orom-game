@@ -1,6 +1,7 @@
 extends Node
 ## Binds the vehicle, physical handset and LAN world to the existing lakeshore.
 ## All normal input still passes through the original movement/interaction system.
+const VehicleDirectory = preload("res://game/vehicle_directory.gd")
 const Vehicle = preload("res://game/vehicle.gd")
 const RuralPickup = preload("res://game/rural_pickup.gd")
 const Lan = preload("res://game/lan_session.gd")
@@ -274,7 +275,8 @@ func _board_requested(actor: Node3D, index: int, source: RigidBody3D=null) -> vo
 	if source==null: source=vehicle
 	if source not in fleet: return
 	if source.has_method("can_guest_board") and not source.can_guest_board(actor):
-		game._show_subtitle("Аввал аз соҳиби мошин иҷозат пурсед.","",3.0)
+		var lender := str(VehicleDirectory.OWNER_NAMES.get(source.get_meta("owner_id",""),"соҳиби мошин"))
+		game._show_subtitle("Аз %s иҷозат пурсед. Харита › Мошинҳо"%lender,"",4.0)
 		return
 	vehicle=source
 	if phone!=null: phone.put_away()
