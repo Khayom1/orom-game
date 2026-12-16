@@ -97,7 +97,7 @@ func plan_signature() -> String:
 
 
 func run() -> void:
-	plan_nodes.assign(NODES)
+	plan_nodes = PackedVector3Array(NODES)
 	plan_edges.assign(EDGES)
 	var before := plan_signature()
 	world = Node3D.new()
