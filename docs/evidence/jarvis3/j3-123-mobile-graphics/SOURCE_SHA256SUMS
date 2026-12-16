@@ -1,0 +1,17 @@
+da931560f36dac50426822311e859328ad57886e58855a28cd2141bceeaab79a  ./docs/evidence/jarvis3/j3-123-mobile-graphics/README.md
+d3d3e05cb07ed367f972a92048b2b753047d6b33e3d0b1cbc64cb9d14744d53f  ./docs/evidence/jarvis3/j3-123-mobile-graphics/full-lod.png
+9f02c18f3950dd5b840e0f40e4bff3ca282cdee6ab98c54176058860c538fa52  ./docs/evidence/jarvis3/j3-123-mobile-graphics/mixed-lod-fog.png
+f2e972532dfcbdf6f15f03ffbceddbfcba3e66159cde0e9637a515666c71456f  ./docs/evidence/jarvis3/j3-123-mobile-graphics/mixed-lod.png
+eccc7cee1868dcf53ed415fcb403443050e907728c2d937692f4393664faac53  ./docs/evidence/jarvis3/j3-123-mobile-graphics/receipt.json
+9b138ccd2e3db22bbd77ab463d8efca4a6577d2258a38e091759b49fb2faef8b  ./prototypes/jarvis3/j3-123-mobile-graphics/native/chunk_builder.gd
+3f28c5276f2cabc5f4087a67030219bfa5f0cfc8bcb05d81e342410bf0feaf24  ./prototypes/jarvis3/j3-123-mobile-graphics/native/preview.tscn
+20fb051d76b3901c20d46ad5bece407c30bbba28fbffc49a88c0dc53e9f87abc  ./prototypes/jarvis3/j3-123-mobile-graphics/native/project.godot
+5e3f12257e1621b8823cb7210e3495e18565763ff68386786cdf501580446a5f  ./prototypes/jarvis3/j3-123-mobile-graphics/native/stage.gd
+b54c33afa563e0d7177c4b082bae08d0fb8e83feae1ff8adfea2753db863a1f4  ./prototypes/jarvis3/j3-123-mobile-graphics/native_prepare.py
+bc691e4cc2c2478e0d21f6ba903d4ae6d69e5496cfb69b08bc2a882ff65c7d14  ./prototypes/jarvis3/j3-123-mobile-graphics/pins.json
+62dd1a093d11bcd310c7c477df2b82aa43ed04ff83deee0f487bb2c56d7b0f2f  ./prototypes/jarvis3/j3-123-mobile-graphics/render_ab.py
+2b836bbc1b655f00f6d40795e6d9737023d84c959d0ea04f29a99494f49afe96  ./prototypes/jarvis3/j3-123-mobile-graphics/sources.py
+466007cb6dd5638e4ae0a5b5bdc03b6bff0a1a29844ec0ff8af044ce71d58b2a  ./prototypes/jarvis3/j3-123-mobile-graphics/village.py
+955806db108ac4527b992d0a12d7c72ce591e5406b1478133009d7be6f3d2b45  ./tests/jarvis3/j3-123-mobile-graphics/native_probe.gd
+5f033eb2b98ead2f850497c7f1a0dea041dda1b32d12b4cec3011a50a1705313  ./tests/jarvis3/j3-123-mobile-graphics/run_native.py
+56948caac36eb6af80b192fd91e3559d5a1e3370b0418cc869bb594caa124666  ./tests/jarvis3/j3-123-mobile-graphics/test_mobile.py

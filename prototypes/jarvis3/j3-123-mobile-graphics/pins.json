@@ -1,0 +1,149 @@
+{
+  "j3-008-tajik-house-exterior": {
+    "commit": "96363f5bb3a42b1a391ff7ba8963b80f9cf0a1c9",
+    "files": {
+      "courtyard_facade.gltf": {
+        "blob": "7ec48fbd51b2c60342c52c75f02949c746d5570e",
+        "bytes": 60538,
+        "sha256": "6d0c46268ad7b1dd6e5375968922deba291a2e4a76b51a1265ad84082dc77a36"
+      },
+      "manifest.json": {
+        "blob": "40a33daec1661f87489236ee553641c429122922",
+        "bytes": 2172,
+        "sha256": "f3a0ad317265af2032cf755704d323af1775ed1f67653954e36870672dea8d19"
+      }
+    },
+    "prefix": "assets/jarvis3/j3-008-tajik-house-exterior",
+    "tree": "7df24c44b069acd1702f003ba0cca97d6eaa40da"
+  },
+  "j3-010-native-vegetation": {
+    "commit": "c5ed58ebd8a3decc7a4949d0f76bb4a07e9ae454",
+    "files": {
+      "alpine_cushion_far.gltf": {
+        "blob": "327f8a42a22eb55b2e4227e171230014b4e4e1e9",
+        "bytes": 8755,
+        "sha256": "846428e9fe5acc7a5e22c1d17bf845ee1aa391ea121e49acb63f8f2aff37119a"
+      },
+      "alpine_cushion_near.gltf": {
+        "blob": "e6a296ff40f236f3d85350fbae0580962086edde",
+        "bytes": 16758,
+        "sha256": "76d51cfe2faba4aeff888127022aadb5649ade3378b7e19e0b1f2da211a5ed72"
+      },
+      "manifest.json": {
+        "blob": "9385e1a4baaec0a9f437fb6075ca9f640e446466",
+        "bytes": 3167,
+        "sha256": "074e864b4fc868bda3684aaf1b194c0eecca92a6e4a40c61b1659d187b337a79"
+      },
+      "mountain_juniper_far.gltf": {
+        "blob": "9054f1dfdc19585a0654bcb5f6ecbe2cf2d0aaa5",
+        "bytes": 10677,
+        "sha256": "6e2645dcc413b5f22b1b5d19ddac1ec28ba48a1c95f7ac373db0e24761dc57c2"
+      },
+      "mountain_juniper_near.gltf": {
+        "blob": "05099b781789a255f0cd21b5161a74612b4c25f2",
+        "bytes": 29882,
+        "sha256": "e20c66796e43cb9d925dc6d0deba5ffd68e5a65bda7e10408caf85a8b8dce797"
+      },
+      "sage_scrub_far.gltf": {
+        "blob": "4037b56ca486fcbed699b1499837664f4951d26b",
+        "bytes": 11294,
+        "sha256": "ea68f809c22c8be0939cc344f694bca5dc30337015c0e498315873ab219d3688"
+      },
+      "sage_scrub_near.gltf": {
+        "blob": "3c86c10a28d4aced6c80ab14562fae65f2711be6",
+        "bytes": 21216,
+        "sha256": "9219a41315de5959ac7421ec71ab73dc5950baea7ff82af319cbba10f870b98f"
+      }
+    },
+    "prefix": "assets/jarvis3/j3-010-native-vegetation",
+    "tree": "f7787893536a30cf2ccd4dc4190afc5ba901892a"
+  },
+  "j3-011-mountain-erosion": {
+    "commit": "d1853e2b58ac9f336a852b2a7d45ee6627e4f6d6",
+    "files": {
+      "manifest.json": {
+        "blob": "78acf79be3d554216246bc8c447aea17226ea336",
+        "bytes": 3120,
+        "sha256": "52f45eb604193d641e99b5cfd437ac89d02204ca2d6574321ba4e27ed7a05f6f"
+      },
+      "ridgeline_far.gltf": {
+        "blob": "622a866453445b13a0c9a60617683020e0f63b58",
+        "bytes": 5522,
+        "sha256": "0441301555f3a138c9d8bce572092cab5ca7cecb80d55293d5bb855f409ac6c9"
+      },
+      "ridgeline_near.gltf": {
+        "blob": "ceb137f3155554fa7d332d92198da5d6f506d8a0",
+        "bytes": 15450,
+        "sha256": "17e0856dfd266a2315bbda251da9379e7b3e12293c51f551da868b8a5448f838"
+      }
+    },
+    "prefix": "assets/jarvis3/j3-011-mountain-erosion",
+    "tree": "235bdbec21f782b576b389c2664e620745b95b50"
+  },
+  "j3-013-lighting-references": {
+    "commit": "edc77a06b09a18aa0ff455280c60f039b66c87e8",
+    "files": {
+      "ambient_fallback.tscn": {
+        "blob": "647041fd9ba3fe917141dffad146d4307c4b4e05",
+        "bytes": 901,
+        "sha256": "199512b09e5913a445c770abe06e34da00aa5e09c4dafc5d48fb6cddec48bcd4"
+      },
+      "day.tscn": {
+        "blob": "6642405a7f1fb7f38fb5ebcc1fd265c96b2fac41",
+        "bytes": 901,
+        "sha256": "36155d1eacd49721a646976bd7c745576e7d308631a216a41348f3195bb605bf"
+      },
+      "fog.tscn": {
+        "blob": "9b2f4bb02729f68739524386cc75721ebb125d6f",
+        "bytes": 898,
+        "sha256": "070927342788219b2897269c707cc17ebad1a42fbc44a02f6bb64efb53f91ec5"
+      },
+      "manifest.json": {
+        "blob": "2a52dd033e7b32a8af127abb033f06dc4f3f77b1",
+        "bytes": 1255,
+        "sha256": "c8b9ceab47b3acfb865763c0b1691cbc1094efb123f9dfc79a15a9ff597abe84"
+      },
+      "reference_stage.gltf": {
+        "blob": "991d621a037579918f300ec1f95139240b6544fe",
+        "bytes": 17655,
+        "sha256": "a5231f1079c841ff3a8f24a0bc2553d5f47b47ed81d544b7c96f875b2f6b9436"
+      }
+    },
+    "prefix": "assets/jarvis3/j3-013-lighting-references",
+    "tree": "92a8d4f39f58bdef50f0233dbfc08b74994982fb"
+  },
+  "j3-122-egl-helpers": {
+    "commit": "03966c6010b0c90b83cb1a0d2aeab90b71ecaa4f",
+    "files": {
+      "egl_reference.py": {
+        "blob": "d988b3a9ef4d39830b5184e00407dfe993dd47a8",
+        "bytes": 13877,
+        "sha256": "9b9edf353bd323d201dd394a6dab039a3db5ccd1c113dc7c516b9faf6d28d106"
+      },
+      "reference.py": {
+        "blob": "61535cabe57087d3488935305faa3c3f4131515d",
+        "bytes": 3221,
+        "sha256": "b58542f2b1d3ec8de25c47f45782af7402de08d802c9c3b397e6c667f45b4870"
+      }
+    },
+    "prefix": "tests/jarvis3/j3-122-vegetation-wind-preview",
+    "tree": "e401ff555c1730cf92fa09cd0faeb0dee3d481f2"
+  },
+  "j3-122-vegetation-wind-preview": {
+    "commit": "03966c6010b0c90b83cb1a0d2aeab90b71ecaa4f",
+    "files": {
+      "phase.gd": {
+        "blob": "45d2c0a4cb2903bab0e1f6376696fb1e4756c328",
+        "bytes": 1314,
+        "sha256": "51d761a8721ff08eb7481d922cc7bc3842c19bd6916578ecd8b071a0645b1e55"
+      },
+      "sway.gdshader": {
+        "blob": "643da493e2af0cde2cc1eb5391d340638b56ea22",
+        "bytes": 978,
+        "sha256": "f35c110b3fd2c9abda32509a65fb62666088cf213478c857b346b5a43d3047b5"
+      }
+    },
+    "prefix": "prototypes/jarvis3/j3-122-vegetation-wind-preview",
+    "tree": "e401ff555c1730cf92fa09cd0faeb0dee3d481f2"
+  }
+}

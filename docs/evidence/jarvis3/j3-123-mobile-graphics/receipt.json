@@ -1,0 +1,520 @@
+{
+  "app_code_only": true,
+  "edition": "J3-LR-123-A2-1",
+  "exact_repeat": {
+    "all_three_software_pngs_byte_match": true,
+    "non_timing_report_match": true
+  },
+  "godot_native_reference": {
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "exact_project_main_scene_loaded": true,
+    "native_headless": {
+      "checks": 8308,
+      "driver": "headless",
+      "engine": "4.6.3-stable (official)",
+      "failures": 0,
+      "method": "gl_compatibility",
+      "observed": {
+        "full_chunk_nodes_with_floor": 79,
+        "headless_gpu_transform_readback_not_claimed": 796,
+        "mixed_chunk_nodes_with_floor": 83,
+        "native_fog_density": 0.0750000029802322,
+        "solo_mesh_nodes_with_floor": 399
+      },
+      "scope": "isolated Godot assets, MultiMesh transforms/bounds/controls; not rendering or timing"
+    },
+    "no_renderer_transform_readback_or_native_fps_claimed": true,
+    "python_unit_tests": {
+      "normal": 16,
+      "optimized": 16
+    },
+    "staged": {
+      "full": 79,
+      "mixed": 83,
+      "models": 9
+    }
+  },
+  "mesa_software_invariants": {
+    "batch_parity": [
+      {
+        "same_bytes": true,
+        "sha256": "e0ce219ae928770f308c254d2065571f1e3f0ab193dc7883c0f298a5ccfd74a5",
+        "tick": 0
+      },
+      {
+        "same_bytes": true,
+        "sha256": "df1ba64152fff4df53d49efdb91d19d20d7876fe7a9abd2bf0d8bf98f49c3058",
+        "tick": 60
+      },
+      {
+        "same_bytes": true,
+        "sha256": "ae964f17c72bce800621fc5bacc2d86d158e364a667c6e6505fc40810f77c513",
+        "tick": 120
+      },
+      {
+        "same_bytes": true,
+        "sha256": "86fb7531e70d3b48a29c7f23a4e49a7418469a7536069dd68eb930c1545ae18b",
+        "tick": 180
+      }
+    ],
+    "budgets": {
+      "full": {
+        "instances": 399,
+        "model_instance_counts": {
+          "alpine_cushion_near": 102,
+          "courtyard_facade": 30,
+          "ground": 1,
+          "mountain_juniper_near": 92,
+          "ridgeline_near": 69,
+          "sage_scrub_near": 105
+        },
+        "submissions_chunked": 79,
+        "submissions_solo": 399,
+        "submitted_triangles": 57158
+      },
+      "mixed": {
+        "instances": 399,
+        "model_instance_counts": {
+          "alpine_cushion_far": 102,
+          "courtyard_facade": 30,
+          "ground": 1,
+          "mountain_juniper_far": 78,
+          "mountain_juniper_near": 14,
+          "ridgeline_far": 53,
+          "ridgeline_near": 16,
+          "sage_scrub_far": 103,
+          "sage_scrub_near": 2
+        },
+        "submissions_chunked": 83,
+        "submissions_solo": 399,
+        "submitted_triangles": 33026
+      }
+    },
+    "fog_difference": {
+      "changed_fraction": 0.599160998,
+      "max_channel_delta": 103,
+      "pixels_changed": 211384,
+      "rgb_mae_normalized": 0.02429547
+    },
+    "image_pixel_hashes": {
+      "batch": "df1ba64152fff4df53d49efdb91d19d20d7876fe7a9abd2bf0d8bf98f49c3058",
+      "fog": "67a74282217e3047f784a2542fe909f9a94fdd0c0fcbceff2ade115ac9d1d657",
+      "full": "1537370989c973f722ae0e16c4b1ff8e5a90d41ddea9e56fd2fd4a305d1365ce"
+    },
+    "lighting": {
+      "directional": 1,
+      "fog_visual_reference": "finite fixed cost smoothstep and one color mix; not Godot fog equivalence",
+      "shadow_maps": 0,
+      "shadow_passes": 0
+    },
+    "lod_visibility": {
+      "changed_fraction": 0.038370181,
+      "geometry_only_mask": {
+        "coverage_ratio": 0.97470662,
+        "full_pixels": 61439,
+        "iou": 0.972876285,
+        "mixed_pixels": 59885,
+        "overlap_pixels": 59828,
+        "union_pixels": 61496
+      },
+      "max_channel_delta": 99,
+      "pixels_changed": 13537,
+      "rgb_mae_normalized": 0.001845383
+    },
+    "parity_negative_omitted_house": {
+      "changed_fraction": 0.002304422,
+      "max_channel_delta": 130,
+      "pixels_changed": 813,
+      "rgb_mae_normalized": 0.000311966
+    },
+    "renderer": {
+      "api": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+      "egl": "1.5",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "vendor": "Mesa"
+    },
+    "reproducibility": {
+      "phase_ticks_for_parity": [
+        0,
+        60,
+        120,
+        180
+      ],
+      "requested_llvmpipe_threads": "2"
+    },
+    "resolution": [
+      784,
+      450
+    ],
+    "retained_scope": "actual software desktop submissions, draw and wall clock; not GPU/device/A35 or stock village",
+    "seed": 1230220,
+    "texture_memory": {
+      "D24_minimum_logical_depth_bytes": 1058400,
+      "allocator_overhead_driver_compression_system_memory_excluded": true,
+      "geometry_vbo_bytes_all_loaded_lods": 128160,
+      "instance_buffer_bytes_per_plan": 6384,
+      "material_texture_bytes": 0,
+      "material_textures": 0,
+      "pbuffer_channel_bits": {
+        "alpha": 8,
+        "blue": 8,
+        "depth": 24,
+        "green": 8,
+        "red": 8,
+        "stencil": 0
+      },
+      "rgba8_pbuffer_logical_bytes": 1411200
+    },
+    "timing_samples_per_variant": 60,
+    "warm_frames_per_variant": 3
+  },
+  "mesa_software_timings_two_runs": [
+    {
+      "batch": {
+        "A": {
+          "calls": 399,
+          "finish": {
+            "max_ms": 56.0553,
+            "median_ms": 10.6341,
+            "min_ms": 7.4943,
+            "n": 60,
+            "p90_ms": 17.2391
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": true
+          },
+          "submit": {
+            "max_ms": 46.5775,
+            "median_ms": 4.436,
+            "min_ms": 3.0364,
+            "n": 60,
+            "p90_ms": 9.2177
+          }
+        },
+        "B": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 18.3362,
+            "median_ms": 8.8665,
+            "min_ms": 6.6698,
+            "n": 60,
+            "p90_ms": 13.6058
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 10.521,
+            "median_ms": 3.3256,
+            "min_ms": 2.5646,
+            "n": 60,
+            "p90_ms": 6.3314
+          }
+        },
+        "paired_finish_delta_B_minus_A": {
+          "max_ms": 5.9399,
+          "median_ms": -1.1665,
+          "min_ms": -49.2025,
+          "n": 60,
+          "p90_ms": 3.6596
+        }
+      },
+      "fog": {
+        "A": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 19.3443,
+            "median_ms": 7.7834,
+            "min_ms": 6.2344,
+            "n": 60,
+            "p90_ms": 11.335
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 9.5915,
+            "median_ms": 3.2188,
+            "min_ms": 2.3808,
+            "n": 60,
+            "p90_ms": 4.7492
+          }
+        },
+        "B": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 13.849,
+            "median_ms": 7.2967,
+            "min_ms": 6.194,
+            "n": 60,
+            "p90_ms": 10.5027
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": true,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 5.8866,
+            "median_ms": 3.0561,
+            "min_ms": 2.3163,
+            "n": 60,
+            "p90_ms": 4.3686
+          }
+        },
+        "paired_finish_delta_B_minus_A": {
+          "max_ms": 3.0767,
+          "median_ms": -0.1985,
+          "min_ms": -10.4716,
+          "n": 60,
+          "p90_ms": 1.7185
+        }
+      },
+      "lod": {
+        "A": {
+          "calls": 79,
+          "finish": {
+            "max_ms": 150.639,
+            "median_ms": 12.5452,
+            "min_ms": 9.6089,
+            "n": 60,
+            "p90_ms": 17.7271
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "full",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 133.9076,
+            "median_ms": 6.6295,
+            "min_ms": 5.0478,
+            "n": 60,
+            "p90_ms": 10.1779
+          }
+        },
+        "B": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 99.1173,
+            "median_ms": 8.5048,
+            "min_ms": 6.651,
+            "n": 60,
+            "p90_ms": 13.079
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 93.2184,
+            "median_ms": 3.3911,
+            "min_ms": 2.5337,
+            "n": 60,
+            "p90_ms": 5.5934
+          }
+        },
+        "paired_finish_delta_B_minus_A": {
+          "max_ms": 88.3085,
+          "median_ms": -4.2407,
+          "min_ms": -129.0547,
+          "n": 60,
+          "p90_ms": 0.6925
+        }
+      }
+    },
+    {
+      "batch": {
+        "A": {
+          "calls": 399,
+          "finish": {
+            "max_ms": 16.8258,
+            "median_ms": 8.2748,
+            "min_ms": 6.743,
+            "n": 60,
+            "p90_ms": 10.7467
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": true
+          },
+          "submit": {
+            "max_ms": 9.3124,
+            "median_ms": 3.8383,
+            "min_ms": 3.0969,
+            "n": 60,
+            "p90_ms": 5.0813
+          }
+        },
+        "B": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 11.1343,
+            "median_ms": 7.2766,
+            "min_ms": 6.0432,
+            "n": 60,
+            "p90_ms": 9.9705
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 5.9195,
+            "median_ms": 3.0531,
+            "min_ms": 2.3902,
+            "n": 60,
+            "p90_ms": 4.7799
+          }
+        },
+        "paired_finish_delta_B_minus_A": {
+          "max_ms": 3.3391,
+          "median_ms": -0.7966,
+          "min_ms": -9.0751,
+          "n": 60,
+          "p90_ms": 1.4292
+        }
+      },
+      "fog": {
+        "A": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 16.0828,
+            "median_ms": 7.8155,
+            "min_ms": 6.3454,
+            "n": 60,
+            "p90_ms": 11.2079
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 11.9947,
+            "median_ms": 3.1019,
+            "min_ms": 2.3881,
+            "n": 60,
+            "p90_ms": 4.5662
+          }
+        },
+        "B": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 35.3887,
+            "median_ms": 8.418,
+            "min_ms": 6.3483,
+            "n": 60,
+            "p90_ms": 13.3515
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": true,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 10.2764,
+            "median_ms": 3.4563,
+            "min_ms": 2.5007,
+            "n": 60,
+            "p90_ms": 6.4918
+          }
+        },
+        "paired_finish_delta_B_minus_A": {
+          "max_ms": 28.7311,
+          "median_ms": 0.3641,
+          "min_ms": -5.9631,
+          "n": 60,
+          "p90_ms": 4.627
+        }
+      },
+      "lod": {
+        "A": {
+          "calls": 79,
+          "finish": {
+            "max_ms": 51.3546,
+            "median_ms": 11.697,
+            "min_ms": 9.4357,
+            "n": 60,
+            "p90_ms": 14.0273
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "full",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 39.1333,
+            "median_ms": 6.1182,
+            "min_ms": 4.9128,
+            "n": 60,
+            "p90_ms": 8.4465
+          }
+        },
+        "B": {
+          "calls": 83,
+          "finish": {
+            "max_ms": 16.4425,
+            "median_ms": 7.9709,
+            "min_ms": 6.151,
+            "n": 60,
+            "p90_ms": 10.8662
+          },
+          "paired_order": "balanced seeded AB/BA",
+          "scenario": {
+            "depth_fog": false,
+            "lod": "mixed",
+            "one_draw_per_instance": false
+          },
+          "submit": {
+            "max_ms": 7.7925,
+            "median_ms": 3.1456,
+            "min_ms": 2.5276,
+            "n": 60,
+            "p90_ms": 5.1693
+          }
+        },
+        "paired_finish_delta_B_minus_A": {
+          "max_ms": 3.4367,
+          "median_ms": -3.5881,
+          "min_ms": -39.2021,
+          "n": 60,
+          "p90_ms": -2.1575
+        }
+      }
+    }
+  ],
+  "png_sha256": {
+    "full-lod.png": "d3d3e05cb07ed367f972a92048b2b753047d6b33e3d0b1cbc64cb9d14744d53f",
+    "mixed-lod-fog.png": "9f02c18f3950dd5b840e0f40e4bff3ca282cdee6ab98c54176058860c538fa52",
+    "mixed-lod.png": "f2e972532dfcbdf6f15f03ffbceddbfcba3e66159cde0e9637a515666c71456f"
+  },
+  "primary_scope": "source-validated standalone MultiMesh readiness and actual Mesa llvmpipe measurements",
+  "remaining_holds": [
+    "physical Galaxy A35, thermals, FPS and Android GPU driver not observed",
+    "Godot GPU backend, MultiMesh GPU buffer readback, stock village/world/profile not observed",
+    "no timing conclusion for fog; median direction flipped",
+    "full/mixed LOD objective thresholds checked for this fixed camera only; no moving LOD-switch or overdraw claim"
+  ],
+  "stock_modified": false
+}

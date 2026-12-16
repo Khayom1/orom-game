@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="OROM • isolated village batch reference"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/main_scene="res://preview.tscn"
+
+[display]
+window/size/viewport_width=1024
+window/size/viewport_height=576
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="mobile"
