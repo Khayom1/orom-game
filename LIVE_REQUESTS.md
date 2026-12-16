@@ -782,6 +782,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assigned to: JARVIS 1 and JARVIS 2 independently.
 - Owner asks how many agents are currently idle and without work. Report timestamped actual active, idle/unassigned, finished, blocked and available worker slots separately, coordinator excluded from worker count; include current assignments and verified model modes, and distinguish capacity from observed handles. Do not interrupt or duplicate existing work, launch new workers solely for this report, or invent availability. Continue authorized work and publish response in ledger.
 
+### LR-097 — Immediately refill J2 vacant engineering seats
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively.
+- Owner directs all currently vacant worker places to concrete productive work to accelerate LR-092 completion. Recheck actual roster and completed handoffs; refill every available seat up to six native GPT-6.3 Astra Persistent workers plus coordinator, no reserve this cycle. Do not restart completed work or duplicate active assignments.
+- Prioritize remaining J2-owned integration blockers, asset corrections and exact handoff readiness. Allocate distinct scopes based on current evidence: unresolved house/entrance/overhead and school route defects; mobile asset performance and visual regression repairs; exact catalog/variant compatibility and integration contract defects; original/licensed offline audio asset provenance and coverage preparation only if explicitly nonoverlapping with J1 audio lead LR-095 (otherwise select another outstanding J2 asset task). No J1 runtime, placement or audio-engine edits. Coordinate handoff via ledger; preserve accepted assets and frozen catalog.
+- Each worker implements concrete fixes, tests, independently reviews at safe handoffs, retests and publishes exact evidence. Refill seats as work finishes while genuine authorized backlog remains. Report actual admissions, named scopes, active/available counts and blockers; no invented busywork or unsupported completion. No extra cost, quota bypass, APK, APK-triggering PR/CI or protected merge under LR-085.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
