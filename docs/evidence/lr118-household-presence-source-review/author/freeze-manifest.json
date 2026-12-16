@@ -1,0 +1,44 @@
+{
+  "assertion_count": 16094,
+  "both_isolated_modes_byte_identical": true,
+  "current_law_or_work_school_or_bed_permission": null,
+  "file_bytes_total": 52357,
+  "files": {
+    "README.md": {
+      "bytes": 3547,
+      "sha256": "f83af0a13343dbb50387b0df8a127448babded59247cb051dd7f351d330716d0"
+    },
+    "presence_arbitration.py": {
+      "bytes": 14889,
+      "sha256": "16f934a21b67468d5a83904e6ca9194e133620db75679b8b29f987fdd057d0df"
+    },
+    "public-readback.json": {
+      "bytes": 2904,
+      "sha256": "74473a4535308b633bd083a5669edcc414adfed049d0cd2a78e824d1bebeeb36"
+    },
+    "replay_presence.py": {
+      "bytes": 26503,
+      "sha256": "5ae291858c18caf363930c6fd712831773e6628c7d0e77eb263c5ac5a36e0efc"
+    },
+    "source-replay.json": {
+      "bytes": 4514,
+      "sha256": "ed0cb059e62107b0c1f22ef57dce80201fb7b41938a384c087e016e8e69336a5"
+    }
+  },
+  "godot_device_CI_APK_private_profiles_or_remote_state_changes": false,
+  "owner_revision": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "roster_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "schema": "orom.lr118.household-presence-arbitration-freeze/1",
+  "status": "DETACHED_PORTABLE_SOURCE_ONLY__NO_NATIVE_AUTHORITY",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_p023_J3_J4_changes": false,
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "unchanged_policy_source_replay": "bf8598ed7a0d1af026569971ebf9cfc2ce4deb7c50a0620400080dca5030f4ab",
+  "unchanged_public_household_policy": "e6355c9b7af4655e157673998813c2cb4e576f87",
+  "upstream_peer_evidence": "b3c9bfbdd9ed82582608c40d604a27fed4df798084ac5049a5e356ad0da08fc9",
+  "worker_configuration": {
+    "attestation": "configured by coordinator only",
+    "effort": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}
