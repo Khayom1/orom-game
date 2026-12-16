@@ -2,6 +2,7 @@ extends "res://game/village_vehicle.gd"
 ## Four-seat family cars. Same ownership/door/seat wire contract; no authority
 ## over placement or saves. Set kind before adding this body to the scene tree.
 const Body = preload("res://game/rural_compact_body.gd")
+const FrontDrive = preload("res://game/compact_traction_split.gd")
 const PALETTE := [Color("eeeae1"),Color("aaaeb0"),Color("71787e"),Color("273c56"),Color("252a30"),Color("c6b698")]
 const REST := .446
 const DROOP := .108
@@ -17,6 +18,13 @@ var _span := .966
 var _axles: Array[Vector3] = []
 var _pivots: Array[Vector3] = []
 var _cast := PhysicsRayQueryParameters3D.new()
+# Allocated once per compact; the original per-wheel path remains in use
+# outside the narrow drive window, including parked/streamed entries.
+var _contact_ahead := PackedVector3Array([Vector3.ZERO,Vector3.ZERO])
+var _contact_side := PackedVector3Array([Vector3.ZERO,Vector3.ZERO])
+var _contact_offset := PackedVector3Array([Vector3.ZERO,Vector3.ZERO])
+var _contact_tire := PackedVector3Array([Vector3.ZERO,Vector3.ZERO])
+var _compact_bias := 0.0
 
 func configure_owned(data: Dictionary, height_function: Callable, climate_model: RefCounted = null) -> void:
 	super.configure_owned(data,height_function,climate_model)
@@ -172,7 +180,9 @@ func surface_grip(surface: StringName) -> float:
 	return super.surface_grip(surface)*((.948 if _small else .91) if loose else (.988 if _small else 1.025))
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	if not network_authority: return
+	if not network_authority:
+		_compact_bias = 0.0
+		return
 	var dt := state.step
 	var basis_world := state.transform.basis.orthonormalized()
 	var up := basis_world.y
@@ -189,6 +199,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	force *= (1.0-.13*smoothstep(4.,6.,absf(speed_mps)))*clampf(1.0-pow(speed_mps/limit,2),0,1)
 	var lock := lerpf(.558 if _small else .502,.237,smoothstep(2.,15.,absf(speed_mps)))
 	steering_angle = move_toward(steering_angle,-steering_input*lock,dt*(1.84 if _small else 1.57))
+	var yaw := state.angular_velocity.dot(up)
+	var sample_front := FrontDrive.forward_window(force,speed_mps,steering_angle,yaw,brake,wetness)
+	var ground_front := 0
 	for i in 4:
 		var arm := basis_world*_axles[i]
 		_cast.from = state.transform.origin+arm
@@ -217,19 +230,54 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var external := state.total_gravity*mass*.25+up*normal_load
 		var shear := _contact_shear_force(i,patch,velocity,normal,forward,brake,dt)
 		var resistance := 115.0 if surface==&"sand" else (65.0 if surface==&"gravel" else 46.0)
-		var longitudinal := (force*.5 if i<2 else 0.0)-clampf(speed*645.0,-resistance,resistance)
-		var demand := speed*mass*.25/maxf(.001,dt)+(external+shear).dot(forward)+longitudinal
-		var brake_limit := (2730.0 if _small else 3390.0)*brake*(1.18 if i<2 else .82)
-		longitudinal -= clampf(demand,-brake_limit,brake_limit)
+		var rolling := clampf(speed*645.0,-resistance,resistance)
 		var lateral := -velocity.dot(right)*mass*(1.84 if _small else 1.69)-(external+shear).dot(right)
 		# A loaded outside tyre gains less than proportional cornering force.
 		var traction := surface_grip(surface)*lerpf(1.03,.90,smoothstep(mass*2.1,mass*5.9,normal_load))
-		var tyre := Vector2(lateral,longitudinal).limit_length(normal_load*maxf(0.0,up.dot(normal))*traction)
-		state.apply_force(right*tyre.x+forward*tyre.y,offset)
+		var normal_scale := maxf(0.0,up.dot(normal))
+		var tire_limit := normal_load*normal_scale*traction
 		wheel_spins[i] -= speed*dt/_radius
+		if sample_front and i<2:
+			# No brakes in this window. Read the current two patches first;
+			# never carry a previous surface/load snapshot into allocation.
+			_contact_ahead[i] = forward
+			_contact_side[i] = right
+			_contact_offset[i] = offset
+			_contact_tire[i] = Vector3(lateral,rolling,tire_limit)
+			ground_front |= 1 << i
+			if normal_scale >= 0.92 and tire_limit > 200.0:
+				ground_front |= 1 << (i+2)
+			continue
+		var longitudinal := (force*.5 if i<2 else 0.0)-rolling
+		var demand := speed*mass*.25/maxf(.001,dt)+(external+shear).dot(forward)+longitudinal
+		var brake_limit := (2730.0 if _small else 3390.0)*brake*(1.18 if i<2 else .82)
+		longitudinal -= clampf(demand,-brake_limit,brake_limit)
+		var tyre := Vector2(lateral,longitudinal).limit_length(tire_limit)
+		state.apply_force(right*tyre.x+forward*tyre.y,offset)
+	_compact_bias = 0.0 if not sample_front else _send_compact_front_demand(state,ground_front,force,yaw,dt)
 	state.apply_central_force(-state.linear_velocity*state.linear_velocity.length()*(.49 if _small else .44))
 	for l in [0,2]:
 		if wheel_contacts[l] and wheel_contacts[l+1]:
 			var bar: float = (compression[l]-compression[l+1])*(3950.0 if _small else 4850.0)
 			state.apply_force(up*bar,basis_world*_axles[l])
 			state.apply_force(-up*bar,basis_world*_axles[l+1])
+
+## Both force vectors still pass through the original per-patch circle.
+func _send_compact_front_demand(state: PhysicsDirectBodyState3D, mask: int, force: float, yaw: float, dt: float) -> float:
+	var bias := 0.0
+	if mask == 15 and FrontDrive.loose_pair(contact_surfaces[0],contact_surfaces[1]):
+		var left := _contact_tire[0]
+		var right := _contact_tire[1]
+		var available := Vector2(FrontDrive.headroom(left.x,left.y,left.z),FrontDrive.headroom(right.x,right.y,right.z))
+		bias = _compact_target_bias(force,available,yaw,dt)
+	for i in 2:
+		if (mask & (1 << i)) == 0:
+			continue
+		var tire := _contact_tire[i]
+		var requested := force*0.5+(bias if i == 0 else -bias)
+		var grip := Vector2(tire.x,requested-tire.y).limit_length(tire.z)
+		state.apply_force(_contact_side[i]*grip.x+_contact_ahead[i]*grip.y,_contact_offset[i])
+	return bias
+
+func _compact_target_bias(force: float, available: Vector2, yaw: float, dt: float) -> float:
+	return FrontDrive.bounded_bias(force,available,_compact_bias,speed_mps,steering_angle,yaw,dt)
