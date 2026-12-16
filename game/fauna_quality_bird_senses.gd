@@ -338,8 +338,8 @@ func call_variant(clock: float, context: Dictionary) -> int:
 	# Do not derive it from Soundscape.enabled or Nature mute: existing inspection
 	# gates observe bird_called even when physical playback is disabled.
 	var allowed: bool = (is_finite(hour) and is_finite(wind) and is_finite(rain) and is_finite(fear)
-		and bool(context.get("audio_allowed", true)) and bool(context.get("contact", false))
-	allowed = allowed and (not bool(context.get("quiet", false)) and not bool(context.get("storm", false))
+		and bool(context.get("audio_allowed", true)) and bool(context.get("contact", false)))
+	allowed = allowed and (not bool(context.get("quiet", false)) and not bool(context.get("storm", false)))
 	allowed = allowed and (hour >= 5.5 and hour < 19.6 and wind <= 0.73 and rain <= 0.018 and fear < 0.25)
 	allowed = allowed and state in ["forage", "rest", "drink"]
 	if not allowed:

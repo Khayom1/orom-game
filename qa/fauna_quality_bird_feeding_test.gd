@@ -286,7 +286,7 @@ func ray(from: Vector3, to: Vector3) -> Dictionary:
 
 func audit_geometry(track: Dictionary, row: Dictionary, contact: Dictionary) -> Dictionary:
 	var toe_rows: Array[Dictionary] = []
-	var feet_match := bool(contact.get("calibrated", false)) and contact.get("mode", "") == "skin"
+	var feet_match: bool = bool(contact.get("calibrated", false)) and contact.get("mode", "") == "skin"
 	var dry_feet := true
 	for foot: Dictionary in contact.get("feet", []):
 		for point: Vector3 in foot.get("toe_points", []):
