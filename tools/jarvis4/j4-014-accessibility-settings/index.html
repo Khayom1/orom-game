@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>OROM · Дастрасӣ</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="mark" aria-hidden="true">OROM <span> / </span> 014</span>
+      <h1>Танзимоти дастрасӣ</h1>
+      <p>Андоза ва ранги матнро санҷед. Ин намуна танзимоти бозиро иваз намекунад.</p>
+    </header>
+    <noscript>Барои дидани тағйирот JavaScript-ро фаъол кунед.</noscript>
+    <div class="grid">
+      <section aria-labelledby="controls-title" class="controls">
+        <h2 id="controls-title">Хониш ва идоракунӣ</h2>
+        <label for="scale">Андозаи матн</label>
+        <select id="scale">
+          <option value="100">100%</option><option value="125">125%</option>
+          <option value="150">150%</option><option value="200">200%</option>
+        </select>
+        <label for="palette">Ранги матн ва замина</label>
+        <select id="palette">
+          <option value="paper">Заминаи равшан</option>
+          <option value="night">Заминаи торик</option>
+          <option value="strong">Контрасти баланд</option>
+        </select>
+        <div class="checks">
+          <label><input type="checkbox" id="spacious">Фосилаи бештари сатрҳо</label>
+          <label><input type="checkbox" id="captions" checked>Зернависҳои тоҷикӣ</label>
+          <label><input type="checkbox" id="largeTargets">Тугмаҳои калон</label>
+        </div>
+        <div class="actions">
+          <button id="apply" class="primary" type="button">Татбиқ кардан</button>
+          <button id="undo" type="button">Бекор кардани тағйирот</button>
+          <button id="defaults" type="button">Танзимоти аввалия</button>
+        </div>
+        <p id="status" role="status" aria-atomic="true">Тағйирот танҳо дар ҳамин саҳифа мемонад.</p>
+      </section>
+      <section aria-labelledby="preview-title" class="display">
+        <h2 id="preview-title">Пешнамоиш</h2>
+        <div class="width-control">
+          <label for="width">Паҳнои намуна</label>
+          <select id="width" aria-describedby="size">
+            <option value="0">Ба андозаи экран</option>
+            <option value="320">320 px</option><option value="360">360 px</option>
+            <option value="800">800 px</option><option value="1080">1080 px</option>
+          </select>
+        </div>
+        <p class="meta" id="size"></p>
+        <div id="viewport">
+          <article id="preview" aria-labelledby="sample-title">
+            <svg aria-hidden="true" class="ridge" viewBox="0 0 440 64" fill="none" stroke="currentColor" stroke-linejoin="round">
+              <path d="M0 57L45 35L76 46L122 13L170 45L245 7L320 48L366 26L440 59M0 60Q110 40 220 53T440 61" stroke-width="2"/>
+              <path d="M107 24L121 34L129 24L143 27M215 22L233 31L246 21L259 29L272 22"/>
+              <circle cx="317" cy="15" r="10"/>
+            </svg>
+            <h3 id="sample-title">Сайри кӯтоҳ</h3>
+            <p>Роҳ ба сӯи соҳил аз назди боғ мегузарад.</p>
+            <p class="caption" id="caption">[Чаҳ-чаҳи парандагон ва садои об]</p>
+            <button type="button" id="tryAction">Бозгашт ба соҳил</button>
+            <p id="actionStatus" role="status" aria-atomic="true"></p>
+          </article>
+        </div>
+        <dl class="readout">
+          <div><dt>Контрасти матн</dt><dd id="textRatio"></dd></div>
+          <div><dt>Контрасти тугма</dt><dd id="actionRatio"></dd></div>
+          <div><dt>Баландии ҳадди ақалли тугма</dt><dd id="height"></dd></div>
+        </dl>
+        <p class="meta">Дар экрани хурд паҳнои пешнамоиш ба ҷойи дастрас мутобиқ мешавад. Тағйирот баъди нав кардани саҳифа нест мешавад.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
