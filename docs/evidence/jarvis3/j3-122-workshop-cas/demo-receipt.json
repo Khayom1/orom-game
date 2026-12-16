@@ -1,0 +1,95 @@
+{
+  "idempotent_token_replay": true,
+  "latest": {
+    "fixture_commits": 1,
+    "fixture_custodies": 1,
+    "vehicle": {
+      "components": {
+        "battery": 9850,
+        "body": 8500,
+        "brakes": 8500,
+        "cooling": 8500,
+        "engine": 8500,
+        "steering": 8500,
+        "suspension": 8500,
+        "tires": 8500,
+        "transmission": 8500
+      },
+      "fuel_ml": 33001,
+      "odometer_m": 10013,
+      "schema_version": 1,
+      "unrelated": {
+        "fixture": "opaque fields survive"
+      },
+      "vehicle_id": "lr122:fixture-alpha"
+    },
+    "vehicle_generation": 2,
+    "workshop": {
+      "open": true,
+      "revision": 31,
+      "schema_version": 1,
+      "staffed": true,
+      "stock": {
+        "battery": 0,
+        "oil": 3
+      },
+      "unrelated": {
+        "operator": "fixture, not mechanic authority"
+      },
+      "workshop_id": "LR122-Fixture-Bay"
+    },
+    "workshop_generation": 2
+  },
+  "order": {
+    "evidence_sha256": "c0cbbe336229dcca68c33058506e72ee580a6bfecb7b0b28dde5f05f477c476e",
+    "order_id": "090a43d4e09f39d0193a1590ee506d818f95aa4465e880e18a98272039dce3bb",
+    "ready_minute": 1033,
+    "upstream_order_id": "6f7c4d110215528e57245d2a4418aea30f4afec20d452f9ae48d7c97eba1f59c"
+  },
+  "receipt": {
+    "evidence_sha256": "c0cbbe336229dcca68c33058506e72ee580a6bfecb7b0b28dde5f05f477c476e",
+    "order_id": "090a43d4e09f39d0193a1590ee506d818f95aa4465e880e18a98272039dce3bb",
+    "part_stock_after": {
+      "battery": 0
+    },
+    "previous_vehicle_generation": 1,
+    "previous_workshop_generation": 1,
+    "schema": "orom.j3.lr122.disposable-workshop-cas.v1",
+    "source_receipt": {
+      "changes": [
+        {
+          "after": 9850,
+          "before": 1600,
+          "component": "battery",
+          "kind": "repair",
+          "minutes": 31,
+          "parts": {
+            "battery": 1
+          },
+          "service_id": "replace_battery"
+        }
+      ],
+      "completed_minute": 1033,
+      "fee_minor_units": null,
+      "parts_used": {
+        "battery": 1
+      },
+      "previous_workshop_revision": 30,
+      "quote_id": "ebb79eb77b2fb066bf1d7f28adcc3de0fac6e098b97694ca85aad92a6e1e0cbe",
+      "vehicle_condition_after_sha256": "e38810c07dba49c44a0d83f3664e55c350b78e3023db821e8658c3eb08bab7dc",
+      "vehicle_condition_before_sha256": "72fb392b48c9b7ef1e61e1651ee8a0c612491e70d8c2cdb3db054082263bec07",
+      "vehicle_id": "lr122:fixture-alpha",
+      "work_order_id": "6f7c4d110215528e57245d2a4418aea30f4afec20d452f9ae48d7c97eba1f59c",
+      "workshop_id": "LR122-Fixture-Bay",
+      "workshop_revision": 31
+    },
+    "token": "receipt-demo",
+    "vehicle_generation": 2,
+    "workshop_generation": 2
+  },
+  "rollback_probe": "after_stock",
+  "schema": "orom.j3.lr122.disposable-workshop-cas.v1",
+  "scope": "disposable synthetic SQLite only; no real saves, game economy or network",
+  "upstream": "f66511f0df7e6617e4b2ff59b06ca69c30667ddb",
+  "upstream_sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f"
+}
