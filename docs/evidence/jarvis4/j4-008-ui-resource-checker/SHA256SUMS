@@ -1,0 +1,4 @@
+7a023630a455a72934d7522822f8ca635d8093abdaab5cf0787c8735112e08ae  tools/jarvis4/j4-008-ui-resource-checker/check.py
+4ed2a1778e59b17db89daa4e343119e7c7c17da7aa47c93340f25e3de354ad60  tests/jarvis4/j4-008-ui-resource-checker/test_check.py
+c8f98cad9397489f178f75fbe90c3c159eb6145b4990b120c929a63e61efd98c  docs/evidence/jarvis4/j4-008-ui-resource-checker/README.md
+31fb471f9f59af8e09f267bae60adeefd62272c13f3654fa83938495a55cedbb  docs/evidence/jarvis4/j4-008-ui-resource-checker/baseline.json

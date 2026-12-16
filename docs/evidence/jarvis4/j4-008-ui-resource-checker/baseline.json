@@ -1,0 +1,36 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "results": [
+    {
+      "path": "game/main.tscn",
+      "reference_uses": 1,
+      "findings": []
+    },
+    {
+      "path": "game/settings_panel.gd",
+      "reference_uses": 1,
+      "findings": []
+    },
+    {
+      "path": "game/phone_ui.gd",
+      "reference_uses": 4,
+      "findings": []
+    },
+    {
+      "path": "game/phone_map.gd",
+      "reference_uses": 3,
+      "findings": []
+    },
+    {
+      "path": "game/touch_controls.gd",
+      "reference_uses": 0,
+      "findings": []
+    }
+  ],
+  "not_verified": [
+    "dynamic resource strings",
+    "runtime nodes, inherited/instanced node paths",
+    "runtime-generated directories",
+    "Godot engine loading"
+  ]
+}
