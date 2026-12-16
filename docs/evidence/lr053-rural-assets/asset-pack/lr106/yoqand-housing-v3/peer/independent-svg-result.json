@@ -1,0 +1,294 @@
+{
+  "actual_exact_asset_meshes": {
+    "du_hujra/far": {
+      "byte_count": 57420,
+      "mesh_labels": [
+        "compound"
+      ],
+      "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf",
+      "triangles": 672
+    },
+    "du_hujra/near": {
+      "byte_count": 174408,
+      "mesh_labels": [
+        "compound",
+        "courtyard_open_gate",
+        "door_асосӣ0",
+        "door_канорӣ0"
+      ],
+      "sha256": "72a7e0d6d862045495999b098aa57685f48c375eed1e983ece67733a0685ce06",
+      "triangles": 2040
+    },
+    "du_hujra/ramp": {
+      "byte_count": 3616,
+      "mesh_labels": [
+        "optional_threshold_addon"
+      ],
+      "sha256": "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239",
+      "triangles": 32
+    },
+    "havlii_bogh/far": {
+      "byte_count": 50864,
+      "mesh_labels": [
+        "compound"
+      ],
+      "sha256": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0",
+      "triangles": 594
+    },
+    "havlii_bogh/near": {
+      "byte_count": 172244,
+      "mesh_labels": [
+        "compound",
+        "courtyard_open_gate",
+        "door_асосӣ0",
+        "door_асосӣ1"
+      ],
+      "sha256": "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b",
+      "triangles": 2014
+    },
+    "havlii_bogh/ramp": {
+      "byte_count": 3620,
+      "mesh_labels": [
+        "optional_threshold_addon"
+      ],
+      "sha256": "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697",
+      "triangles": 32
+    }
+  },
+  "asset_licenses": {
+    "houses": {
+      "digest": "4d8f8c9e6f2c01893ed1531128663a562a27a05c07d9a9953d0deeb42f559a5f",
+      "identifier": "CC0-1.0"
+    },
+    "houses-threshold-v1": {
+      "digest": "456e111b672ac40bb4cd733e9e57c1299eb9dd9fd0439ba5352452fa95ffb3b5",
+      "identifier": "CC0-1.0"
+    }
+  },
+  "author_allowlist_sha256": {
+    "README.md": "a16d5aa03ceb7e9e31e0e8286d00033e454a365d554e1530864df34480392115",
+    "geometry/yoqand_geometry_v1.json": "85c9a2afe4d7cb5ce10d54b71745ac6cb43caa33764514765a2f7ec6d18a9904",
+    "geometry/yoqand_housing_v1.json": "2ca377588384307de2cc49108476bafa5c9c4e7296955a4f76bbfd535c9655ed",
+    "handoff/contract.json": "8e234376171874254de3a1201410832195851ed1c20537414972a0072192abe6",
+    "handoff/evidence.json": "8d66adc6f48b8ad72eee5cb32fde800f7544b05e8f2f3b671164c686f255f87e",
+    "preview.py": "3b1bcb2a788b7098005c08e9b750bf4faded748f5979e767f83388dcd6784684",
+    "review/yoqand-preview.svg": "9d84078e313f0318958c941a05711674c70891896c637c88708d9d5ed1b3dc9e",
+    "verify_preview.py": "fc0b07838a928ec19dfae91235b3a4c9c0355dd4d52792d9565454df7a89cad3"
+  },
+  "checks": [
+    "only exact direct eight regular package files; no mounts or engine paths",
+    "old v2 geometry and household layout byte unchanged",
+    "exact contract admits neither active/project path nor native import or runtime",
+    "asset selection havlii_bogh/near",
+    "asset selection havlii_bogh/far",
+    "asset selection havlii_bogh/ramp",
+    "asset selection du_hujra/near",
+    "asset selection du_hujra/far",
+    "asset selection du_hujra/ramp",
+    "exact declared CC0 art license houses",
+    "exact declared CC0 art license houses-threshold-v1",
+    "no declared real house, runtime import, licence certification or project write",
+    "independent RGB geometry agrees sar_home_p011/near",
+    "independent RGB geometry agrees sar_home_p011/far",
+    "independent RGB geometry agrees sar_home_p013/near",
+    "independent RGB geometry agrees sar_home_p013/far"
+  ],
+  "degree_of_separation": "no new swept Player/NPC, door movement, map, physical save or performance evidence",
+  "diagrams": {
+    "sar_home_p011": {
+      "bed_routes": [
+        {
+          "id": "sar_home_p011_bed_01",
+          "source_points": 5,
+          "world_approach_xz_m": [
+            -27.72,
+            155.76
+          ],
+          "world_shoulder_xz_m": [
+            -13.55,
+            153.95
+          ]
+        },
+        {
+          "id": "sar_home_p011_bed_02",
+          "source_points": 5,
+          "world_approach_xz_m": [
+            -27.4,
+            152.45
+          ],
+          "world_shoulder_xz_m": [
+            -13.55,
+            153.95
+          ]
+        },
+        {
+          "id": "sar_home_p011_bed_03",
+          "source_points": 5,
+          "world_approach_xz_m": [
+            -27.78,
+            151.57
+          ],
+          "world_shoulder_xz_m": [
+            -13.55,
+            153.95
+          ]
+        }
+      ],
+      "center_m": [
+        -25,
+        6.574,
+        154
+      ],
+      "gate_witness_world_m": [
+        -18.7,
+        6.55,
+        153.95
+      ],
+      "roadward_world_delta_x": 1,
+      "yaw_deg": 90
+    },
+    "sar_home_p013": {
+      "bed_routes": [
+        {
+          "id": "sar_home_p013_bed_01",
+          "source_points": 5,
+          "world_approach_xz_m": [
+            27.93,
+            156.62
+          ],
+          "world_shoulder_xz_m": [
+            13.55,
+            154.52
+          ]
+        },
+        {
+          "id": "sar_home_p013_bed_02",
+          "source_points": 5,
+          "world_approach_xz_m": [
+            28.1,
+            154.35
+          ],
+          "world_shoulder_xz_m": [
+            13.55,
+            154.52
+          ]
+        },
+        {
+          "id": "sar_home_p013_bed_03",
+          "source_points": 6,
+          "world_approach_xz_m": [
+            26.52,
+            150.46
+          ],
+          "world_shoulder_xz_m": [
+            13.55,
+            154.52
+          ]
+        }
+      ],
+      "center_m": [
+        25,
+        6.574,
+        154
+      ],
+      "gate_witness_world_m": [
+        18.0,
+        6.55,
+        154.52
+      ],
+      "roadward_world_delta_x": -1,
+      "yaw_deg": -90
+    }
+  },
+  "engine": false,
+  "interpretation_limitations": {
+    "lower_plans_facing_road_local_plus_z_up_equal_scale_not_a_global_map": true,
+    "no_runtime_geometry_or_gameplay_video": true,
+    "signed_gate_is_authored_walk_witness_0p10m_outside_lot_front_not_exact_post_or_closed_leaf_center": true,
+    "upper_near_far_orthographic_scale_shared_only_within_each_house_not_between_distinct_houses": true,
+    "upper_paving_and_blank_plaque_are_offline_proxy_annotations_no_native_sign_or_material_lighting_claim": true
+  },
+  "native_placement": false,
+  "native_placements_demonstrated": 0,
+  "negative_cases": [
+    "onview",
+    "code_element",
+    "external_css",
+    "foreign_prefix",
+    "external_image",
+    "embedded_active_svg",
+    "extension_font",
+    "xml_external_or_browser_instruction",
+    "doctype_entity",
+    "altered_aspect",
+    "shifted_image_frame",
+    "wrong_gate_position",
+    "shortcut_instead_of_authored_bed_route",
+    "wrong_world_heading",
+    "swapped_near_far_sar_home_p011",
+    "swapped_near_far_sar_home_p013"
+  ],
+  "panels": {
+    "sar_home_p011": {
+      "images": [
+        {
+          "RGB_sha256": "55ddfc2e27c8f4247641d6c33cc375a5be715900f2db3e8907ca3b0956307c35",
+          "differing_pixels": 0,
+          "independent_rgb_sha256": "55ddfc2e27c8f4247641d6c33cc375a5be715900f2db3e8907ca3b0956307c35",
+          "max_abs_channel_delta": 0,
+          "n_visible_coverage": 65312,
+          "projected_nondegenerate_triangles": 2056,
+          "submitted_triangles": 2056
+        },
+        {
+          "RGB_sha256": "f3c550235bada4bb096d805fb7e5e8659d006a576758b32bb8caa95c5014dd62",
+          "differing_pixels": 0,
+          "independent_rgb_sha256": "f3c550235bada4bb096d805fb7e5e8659d006a576758b32bb8caa95c5014dd62",
+          "max_abs_channel_delta": 0,
+          "n_visible_coverage": 65312,
+          "projected_nondegenerate_triangles": 636,
+          "submitted_triangles": 636
+        }
+      ],
+      "shared_near_far_pixel_bounds": [
+        78.334491,
+        9.5,
+        479.665509,
+        300.5
+      ],
+      "shared_near_far_px_per_m": 24.67360651
+    },
+    "sar_home_p013": {
+      "images": [
+        {
+          "RGB_sha256": "09e15b067d21ac2bc0477647ab33e369334a4cd8dee3c889f541d0766aac3b1d",
+          "differing_pixels": 0,
+          "independent_rgb_sha256": "09e15b067d21ac2bc0477647ab33e369334a4cd8dee3c889f541d0766aac3b1d",
+          "max_abs_channel_delta": 0,
+          "n_visible_coverage": 72958,
+          "projected_nondegenerate_triangles": 2082,
+          "submitted_triangles": 2082
+        },
+        {
+          "RGB_sha256": "ad40015e69ada98e3d0f00a43c87898576ba1c9f4128bc26e524226890390f68",
+          "differing_pixels": 0,
+          "independent_rgb_sha256": "ad40015e69ada98e3d0f00a43c87898576ba1c9f4128bc26e524226890390f68",
+          "max_abs_channel_delta": 0,
+          "n_visible_coverage": 72958,
+          "projected_nondegenerate_triangles": 714,
+          "submitted_triangles": 714
+        }
+      ],
+      "shared_near_far_pixel_bounds": [
+        57.47448,
+        9.5,
+        500.52552,
+        300.5
+      ],
+      "shared_near_far_px_per_m": 23.8058696
+    }
+  },
+  "positive_checks": 16,
+  "project_written": false,
+  "verdict": "ACCEPT_EXACT_STATIC_SOURCE_DIAGRAM_ONLY_NATIVE_HOLD"
+}

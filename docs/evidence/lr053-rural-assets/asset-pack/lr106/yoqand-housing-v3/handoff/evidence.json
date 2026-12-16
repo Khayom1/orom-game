@@ -1,0 +1,285 @@
+{
+  "actual_render_context": "offline z-buffered mesh/proxy diagram, not Godot replay",
+  "authorizing_ledger_commit": "7b36ad06126304417e9453978838509971eb0a41",
+  "base_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "base_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "boundary": {
+    "actual_project_root_never_read_by_renderer": true,
+    "any_collision_layer_or_mask_written": false,
+    "engine_mount_gate_not_reimplemented_or_called": true,
+    "engine_placement_collider_objects": 0,
+    "gdscript_scene_project_or_glb_exports": 0,
+    "has_engine_process_visibility_lease_or_native_map_interface": false,
+    "native_world_homes_added": 0,
+    "no_godot_or_cached_resource_import": true,
+    "offline_static_nodes_only": true,
+    "save_profiles_read_or_modified": false
+  },
+  "engine_started": false,
+  "figure_sha256": "9d84078e313f0318958c941a05711674c70891896c637c88708d9d5ed1b3dc9e",
+  "import_cache_accessed": false,
+  "native_called": false,
+  "negative_cases": [
+    "glb/actual_SoftBody3D_import_hint",
+    "glb/mesh_subclass_name_not_static_palette",
+    "glb/script_binding",
+    "glb/static_body_physics",
+    "glb/collision_shape_child",
+    "glb/node_game_signal",
+    "glb/skinned_mesh",
+    "glb/animation",
+    "glb/extensions",
+    "glb/uri_buffer",
+    "glb/texture_or_external_resource",
+    "glb/extra_scene",
+    "glb/nonidentity_mounted_transform",
+    "glb/hidden_node_override",
+    "glb/shader_attribute",
+    "glb/truncated_vertex_range",
+    "glb/nontriangle_primitive",
+    "glb/nonliteral_node_pointer",
+    "glb/nonopaque_geometry",
+    "glb/nonfinite_float",
+    "glb/nonopaque_alpha_byte",
+    "glb/truncated_bin",
+    "glb/duplicate_object_key",
+    "allowlist/refuse_game/main.gd",
+    "allowlist/refuse_game/site.tscn",
+    "allowlist/refuse_project.godot",
+    "allowlist/refuse_game/maps.cfg",
+    "allowlist/refuse_game/lr106_housing/old_preview.pck",
+    "allowlist/refuse_old_v2/yoqand_preview.gd",
+    "allowlist/refuse_templates/any.glb",
+    "svg/script",
+    "svg/child_order_changed_callback",
+    "svg/visibility_changed_callback",
+    "svg/foreign_widget",
+    "svg/namespace_link",
+    "svg/external_raster",
+    "svg/svg_as_raster",
+    "svg/external_paint",
+    "svg/doctype",
+    "svg/asset_pointer",
+    "interface/--prepare-detached-preview",
+    "interface/--mount-new",
+    "interface/--map-pin",
+    "interface/--resume-after-child-signal",
+    "interface/--approve-after-visibility-signal",
+    "interface/--restore-hidden-ancestor",
+    "interface/--poll-paused-lease",
+    "interface/--activate-collision",
+    "interface/--continue",
+    "interface/--lan-guest",
+    "interface/--profile",
+    "interface/--stage-assets"
+  ],
+  "negative_checks": 52,
+  "plots": {
+    "sar_home_p011": {
+      "bed_ids": [
+        "sar_home_p011_bed_01",
+        "sar_home_p011_bed_02",
+        "sar_home_p011_bed_03"
+      ],
+      "center_world_m": [
+        -25,
+        6.574,
+        154
+      ],
+      "far": {
+        "all_submitted_triangles": 636,
+        "covered_pixels": 65312,
+        "dimensions": [
+          558,
+          310
+        ],
+        "pixel_sha256": "f3c550235bada4bb096d805fb7e5e8659d006a576758b32bb8caa95c5014dd62",
+        "projected_nondegenerate_triangles": 636
+      },
+      "footprint_with_approach_world_xz_m": [
+        [
+          -31.2,
+          148.2
+        ],
+        [
+          -13.55,
+          159.8
+        ]
+      ],
+      "gate_world_m": [
+        -18.7,
+        6.55,
+        153.95
+      ],
+      "near": {
+        "all_submitted_triangles": 2056,
+        "covered_pixels": 65312,
+        "dimensions": [
+          558,
+          310
+        ],
+        "pixel_sha256": "55ddfc2e27c8f4247641d6c33cc375a5be715900f2db3e8907ca3b0956307c35",
+        "projected_nondegenerate_triangles": 2056
+      },
+      "no_read_actual_saves_analytical_old_pose_in_wall_m": [
+        -25.0,
+        6.5,
+        159.69
+      ],
+      "paired_threshold_triangles": 32,
+      "prior_authored_future_native_pin_only": true,
+      "shared_paving_triangles": 8,
+      "walk_routes_drawn": 3
+    },
+    "sar_home_p013": {
+      "bed_ids": [
+        "sar_home_p013_bed_01",
+        "sar_home_p013_bed_02",
+        "sar_home_p013_bed_03"
+      ],
+      "center_world_m": [
+        25,
+        6.574,
+        154
+      ],
+      "far": {
+        "all_submitted_triangles": 714,
+        "covered_pixels": 72958,
+        "dimensions": [
+          558,
+          310
+        ],
+        "pixel_sha256": "ad40015e69ada98e3d0f00a43c87898576ba1c9f4128bc26e524226890390f68",
+        "projected_nondegenerate_triangles": 714
+      },
+      "footprint_with_approach_world_xz_m": [
+        [
+          13.55,
+          147.25
+        ],
+        [
+          31.9,
+          160.75
+        ]
+      ],
+      "gate_world_m": [
+        18.0,
+        6.55,
+        154.52
+      ],
+      "near": {
+        "all_submitted_triangles": 2082,
+        "covered_pixels": 72958,
+        "dimensions": [
+          558,
+          310
+        ],
+        "pixel_sha256": "09e15b067d21ac2bc0477647ab33e369334a4cd8dee3c889f541d0766aac3b1d",
+        "projected_nondegenerate_triangles": 2082
+      },
+      "no_read_actual_saves_analytical_old_pose_in_wall_m": [
+        25.0,
+        6.5,
+        147.36
+      ],
+      "paired_threshold_triangles": 32,
+      "prior_authored_future_native_pin_only": true,
+      "shared_paving_triangles": 8,
+      "walk_routes_drawn": 3
+    }
+  },
+  "prior_review": {
+    "actual_official_source_observations": {
+      "engine_actual_SoftBody3D_inherits_MeshInstance3D_with_nonzero_collision": true,
+      "engine_synchronously_emits_detached_child_order_change": true,
+      "engine_synchronously_emits_effective_visibility_change": true,
+      "superseded_v2_accepts_after_visible_callback_without_recheck": true,
+      "superseded_v2_local_visibility_could_admit_hidden_ancestor_map": true,
+      "superseded_v2_process_inheritance_can_starve_held_lease": true,
+      "superseded_v2_staged_after_same_stack_child_callback": true
+    },
+    "carried_not_reclaimed_independent_source_swept_intervals": 5304,
+    "inert_historical_model_interleavings": 256,
+    "prior_geometry_sha256": "4a17b0f2a75af5982d4bd7056869d86f713c1c010b6756bf35ff91aefc32c8bf",
+    "v2_same_stack_seam_sha256": "8ac485ce414f7aa01c738725340abf9be838318b33356a18603e165f713edc28"
+  },
+  "project_or_data_written": false,
+  "raster_pixel_proof_png_idat_validated": true,
+  "schema": "orom.lr106.yoqand-offline-proxy-render/1",
+  "source_assets_identity": {
+    "du_hujra_far.glb": {
+      "bytes": 57420,
+      "nodes": [
+        "compound"
+      ],
+      "render_convention": "opaque vertex RGB + authored normals, offline Lambert annotation (not Godot)",
+      "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf",
+      "triangles": 672
+    },
+    "du_hujra_near.glb": {
+      "bytes": 174408,
+      "nodes": [
+        "compound",
+        "courtyard_open_gate",
+        "door_асосӣ0",
+        "door_канорӣ0"
+      ],
+      "render_convention": "opaque vertex RGB + authored normals, offline Lambert annotation (not Godot)",
+      "sha256": "72a7e0d6d862045495999b098aa57685f48c375eed1e983ece67733a0685ce06",
+      "triangles": 2040
+    },
+    "du_hujra_ramp.glb": {
+      "bytes": 3616,
+      "nodes": [
+        "optional_threshold_addon"
+      ],
+      "render_convention": "opaque vertex RGB + authored normals, offline Lambert annotation (not Godot)",
+      "sha256": "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239",
+      "triangles": 32
+    },
+    "havlii_bogh_far.glb": {
+      "bytes": 50864,
+      "nodes": [
+        "compound"
+      ],
+      "render_convention": "opaque vertex RGB + authored normals, offline Lambert annotation (not Godot)",
+      "sha256": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0",
+      "triangles": 594
+    },
+    "havlii_bogh_near.glb": {
+      "bytes": 172244,
+      "nodes": [
+        "compound",
+        "courtyard_open_gate",
+        "door_асосӣ0",
+        "door_асосӣ1"
+      ],
+      "render_convention": "opaque vertex RGB + authored normals, offline Lambert annotation (not Godot)",
+      "sha256": "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b",
+      "triangles": 2014
+    },
+    "havlii_bogh_ramp.glb": {
+      "bytes": 3620,
+      "nodes": [
+        "optional_threshold_addon"
+      ],
+      "render_convention": "opaque vertex RGB + authored normals, offline Lambert annotation (not Godot)",
+      "sha256": "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697",
+      "triangles": 32
+    }
+  },
+  "stock_exact_reference_git_blobs": {
+    "game/main.gd": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+    "game/main.tscn": "4676d2643b5b667f8dfc82d6882ecb3563c3f86c",
+    "game/phone_map.gd": "6c72f44c6e3fd3cc9e1b801cfb49e4099ebc913d",
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "game/settlement.gd": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+    "game/world_save.gd": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338"
+  },
+  "unchanged_geometry_sha256": {
+    "geometry/yoqand_geometry_v1.json": "85c9a2afe4d7cb5ce10d54b71745ac6cb43caa33764514765a2f7ec6d18a9904",
+    "geometry/yoqand_housing_v1.json": "2ca377588384307de2cc49108476bafa5c9c4e7296955a4f76bbfd535c9655ed"
+  },
+  "verdict": "OFFLINE_DIAGRAM_ONLY__RUNTIME_PREVIEW_REMOVED__NATIVE_ACTIVATION_AND_EXISTING_SAVE_COMPATIBILITY_HOLD"
+}

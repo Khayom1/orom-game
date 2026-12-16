@@ -1,0 +1,18 @@
+# Independent Ёҳғанд static SVG review (LR-106)
+
+**Accept these exact eight files as offline schematic evidence only; native integration and existing save compatibility remain HOLD.** The authored SVG, source and receipt SHA-256s are `9d84078e313f0318958c941a05711674c70891896c637c88708d9d5ed1b3dc9e`, `3b1bcb2a788b7098005c08e9b750bf4faded748f5979e767f83388dcd6784684` and `8d66adc6f48b8ad72eee5cb32fde800f7544b05e8f2f3b671164c686f255f87e`. All eight digest pins are in the independent result. The two housing/geometry inputs are byte-identical to prior placement data; exact prior independent bound geometry receipt was checked.
+
+Without importing the author renderer, I independently unpacked the six exact GLBs (two stock far, two accepted opt-in corrected near, two accepted matching ramp meshes). Transformed both near/far tiers through each house's same orthographic fit, added its eight pinned paving triangles and two declared blank-plaque annotation triangles, then rasterized using another barycentric basis. All **four 558 × 310 RGB frames matched byte-for-byte**, including coverage (65,312 pixels in each west frame, 72,958 in each east frame) and the expected total triangles (2,056/636 west; 2,082/714 east). In-scope art has exact frozen **CC0-1.0** licence declarations; no original GLB, engine, texture, external font or scanned building work is included, and this does not approve reuse of third-party project/reference assets.
+
+The lower panels each use a common equal scale of 17.4 px/m and face the road, not world north. The locations are not reversed: source centres west (−25, 6.574, 154), east (+25, 6.574, 154), yaw +90°/−90°; drawn gate walk witnesses west (−18.70, 6.55, 153.95), east (+18.00, 6.55, 154.52). These are the authored approach-side gate witnesses 0.10 m outward of the local lot-front plane, not exact 3-D door-leaf/post centres. All 31 plotted path vertices and six distinct bed endpoints correspond to immutable plan data; both signed shoulder coordinates are X ±13.55. The raster views deliberately fit separately per house (24.67360651 vs 23.80586960 px/m) but never vary scale/aspect/fit between LOD slots of the same house. Don't use upper illustrations as cross-house rulers; keep this orientation/zoom context with a standalone plate. The actual SVG explicitly calls itself offline/not game footage and says homes, collisions and map pins are not active. A proxy plaque, schematic road shoulder bar and generic offline Lambert shading do not claim native sign, road lane geometry, material appearance or actual walking. Shared route strokes are displayed on the same coordinates, not claimed to be independent corridors.
+
+The XML and PNG checks refuse extra elements/namespaces/event handlers, links, extension fonts, styles, external/generated image references, processing directives, and active data SVG. The frozen image contains only four literal RGB PNGs (no metadata/animation) plus literal SVG marks/text. 16 independent positive controls and 16 deliberate rejections include altered aspect, switched LODs, position/yaw/gate drift and a plausible route shortcut; the mutation tests only use memory. No game seat, engine process, user profile, save, J3, APK, network or publishing action was used. No new device or human gameplay observation is inferred.
+
+Replay (read-only, Python 3.12 standard library):
+
+```sh
+python3 -IB review_svg.py | cmp - independent-svg-result.json
+python3 -IOB review_svg.py | cmp - independent-svg-result.json
+```
+
+Also replayed the exact author receipt with `verify_preview.py` both ways and its `--emit-svg` output; all matched.

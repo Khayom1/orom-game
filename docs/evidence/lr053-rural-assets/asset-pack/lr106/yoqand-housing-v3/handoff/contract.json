@@ -1,0 +1,58 @@
+{
+  "schema": "orom.lr106.yoqand-housing-v3-offline-evidence-contract/1",
+  "authorizing_ledger_commit": "7b36ad06126304417e9453978838509971eb0a41",
+  "owner_ledger_blob": "df95e6f63700ec8456396ad9ee928681b8d1f4e0",
+  "world_reference": {
+    "git_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "git_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+    "placement_reference_only": true,
+    "historical_internal_site_id": "sarband",
+    "display_name": "Ёҳғанд"
+  },
+  "roster_reference_only": {
+    "git_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "git_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "sha256": "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298"
+  },
+  "exact_geometry_sha256": {
+    "geometry/yoqand_geometry_v1.json": "85c9a2afe4d7cb5ce10d54b71745ac6cb43caa33764514765a2f7ec6d18a9904",
+    "geometry/yoqand_housing_v1.json": "2ca377588384307de2cc49108476bafa5c9c4e7296955a4f76bbfd535c9655ed"
+  },
+  "exact_prior_placement_independent_sha256": "4a17b0f2a75af5982d4bd7056869d86f713c1c010b6756bf35ff91aefc32c8bf",
+  "exact_held_v2_preview_sha256": "8ea34327fe16e72e0b517dbf138a5704bf0600bdcf91abf050e18f9b7f598159",
+  "exact_held_v2_seam_peer_sha256": "8ac485ce414f7aa01c738725340abf9be838318b33356a18603e165f713edc28",
+  "stage_1_2_3_replacement_or_dependency": false,
+  "render_importable_by_stage": false,
+  "engine_paths_admitted": [],
+  "active_project_paths_delta": [],
+  "filesystem_or_runtime_publication_authorized": false,
+  "exact_publication_evidence_only_paths": [
+    "README.md",
+    "geometry/yoqand_geometry_v1.json",
+    "geometry/yoqand_housing_v1.json",
+    "handoff/contract.json",
+    "handoff/evidence.json",
+    "preview.py",
+    "review/yoqand-preview.svg",
+    "verify_preview.py"
+  ],
+  "scope": {
+    "code_mountable": false,
+    "native_scene_loading": false,
+    "native_process_or_lease_poll": false,
+    "native_world_map_provider": false,
+    "physics_object_allocated": false,
+    "all_no_new_existing_lan_user_saves": true,
+    "existing_geometry_unchanged": true
+  },
+  "native_integration": "HOLD",
+  "activation_preconditions": [
+    "Owner-approved isolated scratch New native seat with exact reviewed stage identity and real importer",
+    "Strict exact visual classes and qualified resources before attachment, or custom reviewed offline-built mesh buffers; no script or inherited physics",
+    "Same-stack signal cancellation/generation checks across every tree/visibility effect and between state and return",
+    "Effective mounted identity and ancestry visibility; process/expiry cannot starve while paused; no map or camera leak",
+    "Two-way player/NPC/door/bed/phone map native acceptance; Continue/LAN exclusions and safe original/successor save poses",
+    "Separate owner-approved collision and deployment gate. No automatic activation from evidence."
+  ],
+  "rights": "Existing known authorized frozen original template/threshold reads only. No GLB, engine source, game runtime or original project source copied in this four-panel diagram package; offline derivatives only."
+}

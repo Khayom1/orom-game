@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "historical_site": "sarband",
+  "display_site_tg": "Ёҳғанд",
+  "level_m": 6.5,
+  "protected_existing": [
+    "home_01",
+    "home_02",
+    "home_03",
+    "village",
+    "teahouse",
+    "family_01_car",
+    "family_03_car"
+  ],
+  "state": "additive-source-only-no-native-mount",
+  "plots": [
+    {
+      "home_id": "sar_home_p011",
+      "plot_key": "p011",
+      "household_id": "household_p011",
+      "name_tg": "Хонаи Саломат",
+      "template": "havlii_bogh",
+      "center_m": [
+        -25,
+        6.574,
+        154
+      ],
+      "yaw_degrees": 90,
+      "gate_x": 0.05,
+      "lot_front_z": 6.2,
+      "shoulder_z": 11.45,
+      "sign_local": [
+        1.65,
+        1.19,
+        6.256
+      ],
+      "members": [
+        "p011_n01",
+        "p011_n02",
+        "p011_n03"
+      ],
+      "beds": [
+        {
+          "bed_id": "sar_home_p011_bed_01",
+          "resident_id": "p011_n01",
+          "room": "асосӣ:1",
+          "center_xz": [
+            -0.8,
+            -2.72
+          ],
+          "width": 0.86,
+          "length": 1.92,
+          "top": 0.49,
+          "approach": [
+            -1.76,
+            0.02,
+            -2.72
+          ],
+          "yaw_degrees": 90,
+          "path": [
+            [
+              0.05,
+              11.45
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              -2.125,
+              1.24
+            ],
+            [
+              -2.125,
+              -2.72
+            ],
+            [
+              -1.76,
+              -2.72
+            ]
+          ]
+        },
+        {
+          "bed_id": "sar_home_p011_bed_02",
+          "resident_id": "p011_n02",
+          "room": "асосӣ:2",
+          "center_xz": [
+            0.62,
+            -2.58
+          ],
+          "width": 0.84,
+          "length": 1.92,
+          "top": 0.37,
+          "approach": [
+            1.55,
+            0.02,
+            -2.4
+          ],
+          "yaw_degrees": -90,
+          "path": [
+            [
+              0.05,
+              11.45
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.4
+            ],
+            [
+              1.55,
+              -2.4
+            ]
+          ]
+        },
+        {
+          "bed_id": "sar_home_p011_bed_03",
+          "resident_id": "p011_n03",
+          "room": "асосӣ:2",
+          "center_xz": [
+            3.4,
+            -3.25
+          ],
+          "width": 0.84,
+          "length": 1.92,
+          "top": 0.36,
+          "approach": [
+            2.43,
+            0.02,
+            -2.78
+          ],
+          "yaw_degrees": 90,
+          "path": [
+            [
+              0.05,
+              11.45
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.78
+            ],
+            [
+              2.43,
+              -2.78
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "home_id": "sar_home_p013",
+      "plot_key": "p013",
+      "household_id": "household_p013",
+      "name_tg": "Хонаи Гулрухсор",
+      "template": "du_hujra",
+      "center_m": [
+        25,
+        6.574,
+        154
+      ],
+      "yaw_degrees": -90,
+      "gate_x": 0.52,
+      "lot_front_z": 6.9,
+      "shoulder_z": 11.45,
+      "sign_local": [
+        2.2,
+        1.19,
+        6.956
+      ],
+      "members": [
+        "p013_n01",
+        "p013_n02",
+        "p013_n03"
+      ],
+      "beds": [
+        {
+          "bed_id": "sar_home_p013_bed_01",
+          "resident_id": "p013_n01",
+          "room": "асосӣ:1",
+          "center_xz": [
+            3.62,
+            -3.72
+          ],
+          "width": 0.88,
+          "length": 1.92,
+          "top": 0.44,
+          "approach": [
+            2.62,
+            0.02,
+            -2.93
+          ],
+          "yaw_degrees": 90,
+          "path": [
+            [
+              0.52,
+              11.45
+            ],
+            [
+              0.52,
+              1.46
+            ],
+            [
+              1.66,
+              1.46
+            ],
+            [
+              1.66,
+              -2.93
+            ],
+            [
+              2.62,
+              -2.93
+            ]
+          ]
+        },
+        {
+          "bed_id": "sar_home_p013_bed_02",
+          "resident_id": "p013_n02",
+          "room": "асосӣ:1",
+          "center_xz": [
+            -0.62,
+            -3.05
+          ],
+          "width": 0.86,
+          "length": 1.86,
+          "top": 0.38,
+          "approach": [
+            0.35,
+            0.02,
+            -3.1
+          ],
+          "yaw_degrees": -90,
+          "path": [
+            [
+              0.52,
+              11.45
+            ],
+            [
+              0.52,
+              1.46
+            ],
+            [
+              1.66,
+              1.46
+            ],
+            [
+              1.66,
+              -3.1
+            ],
+            [
+              0.35,
+              -3.1
+            ]
+          ]
+        },
+        {
+          "bed_id": "sar_home_p013_bed_03",
+          "resident_id": "p013_n03",
+          "room": "канорӣ:1",
+          "center_xz": [
+            -4,
+            -2.48
+          ],
+          "width": 0.86,
+          "length": 1.84,
+          "top": 0.36,
+          "approach": [
+            -3.54,
+            0.02,
+            -1.52
+          ],
+          "yaw_degrees": 180,
+          "path": [
+            [
+              0.52,
+              11.45
+            ],
+            [
+              0.52,
+              0.5
+            ],
+            [
+              -2.165,
+              0.5
+            ],
+            [
+              -2.165,
+              -1.05
+            ],
+            [
+              -3.54,
+              -1.05
+            ],
+            [
+              -3.54,
+              -1.52
+            ]
+          ],
+          "axis_yaw_degrees": 90
+        }
+      ]
+    }
+  ]
+}
