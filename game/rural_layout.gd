@@ -1,6 +1,6 @@
 extends RefCounted
 ## Shared metre coordinates for terrain, streaming, paths, phone and authority.
-## Three settlements occupy one continuous 1.536 x 2.048 km playable district.
+## Three settlements and the upper watershed share one continuous 1.536 x 2.048 km district.
 ## The lakeshore source remains authoritative inside the original graded site.
 const Shore = preload("res://game/shore.gd")
 const BOUNDS := Rect2(-768.0,-24.0,1536.0,2048.0)
@@ -29,7 +29,7 @@ const VILLAGES := [
 	 "community":Vector2(309,1554),"service":"workshop","service_name":"Устохона ва чойхонаи Чашмасор"}
 ]
 # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
-const ROADS := [
+const BASE_ROADS := [
 	{"id":"valley","name":"Роҳи водӣ","width":3.3,"points":[
 		Vector3(0,6.5,194),Vector3(0,7.2,216),Vector3(0,8.2,260),Vector3(-45,11,345),
 		Vector3(-125,18,465),Vector3(-210,26,600),Vector3(-250,33,720),Vector3(-250,34,752),
@@ -42,12 +42,32 @@ const ROADS := [
 	{"id":"meadow","name":"Роҳи чарогоҳ","width":2.5,"points":[
 		Vector3(190,75,1300),Vector3(320,76,1325),Vector3(405,81,1400),Vector3(370,88,1495),Vector3(324,92,1530)]}
 ]
+# The lane leaves the original spring at its existing endpoint, climbing the
+# shoulder before following the contour west. The overlook is a foot spur.
+const RIDGE_ENTRY_Z := 1792.0
+const RIDGE_BOUNDS := Rect2(-188.0,RIDGE_ENTRY_Z,750.0,232.0)
+const RIDGE_ROADS := [
+	{"id":"upper_watershed","name":"Роҳи пуштаи боло","width":3.0,"points":[
+		Vector3(500,109,1770),Vector3(500,111,1792),Vector3(493,113,1812),Vector3(488,119.5,1857),
+		Vector3(460,126.7,1899),Vector3(421,133.5,1925),Vector3(373,134,1942),
+		Vector3(329,129,1958),Vector3(280,123,1970),Vector3(223,117,1983),
+		Vector3(159,112,1982),Vector3(94,105,1972),Vector3(33,102,1960),
+		Vector3(-22,103,1938),Vector3(-82,107,1910),Vector3(-136,111,1874)]},
+	{"id":"ridge_footpath","name":"Пайроҳаи дидбонгоҳ","width":1.45,"points":[
+		Vector3(159,112,1982),Vector3(155,112,1973),Vector3(143,112,1958),Vector3(132,113,1948)]}
+]
+const ROADS := BASE_ROADS + RIDGE_ROADS
+const RIDGE_STOPS := [
+	{"id":"ridge_shelter","name":"Айвони чашма","position":Vector3(370,134,1953),"kind":"ridge_shelter"},
+	{"id":"ridge_lookout","name":"Дидбонгоҳи қаторкӯҳ","position":Vector3(122,113,1945),"kind":"ridge_lookout"},
+	{"id":"ridge_trailhead","name":"Гузаргоҳи боло","position":Vector3(-134,111,1864),"kind":"ridge_trailhead"}
+]
 const STREAM := [Vector3(510,108.6,1790),Vector3(485,101.6,1680),Vector3(425,90,1530),
 	Vector3(415,79,1415),Vector3(385,74.6,1325),Vector3(260,65,1205),Vector3(135,50,1095),
 	Vector3(-150,38,1000),Vector3(-95,27,900),Vector3(-140,23,735),Vector3(-155,18,600),
 	Vector3(-110,13,460),Vector3(-45,6.5,320),Vector3(65,1.0,270),
 	Vector3(190,.95,270),Vector3(230,.8,205),Vector3(250,.6,140),Vector3(250,.25,40),Vector3(240,0,5),Vector3(234,0,-24)]
-const LANDMARKS := [
+const BASE_LANDMARKS := [
 	{"id":"orchard","name":"Боғи зардолу","position":Vector3(-405,29,720),"kind":"orchard"},
 	{"id":"farm","name":"Хоҷагии Боғистон","position":Vector3(-350,29,690),"kind":"farm"},
 	{"id":"meadow","name":"Чарогоҳи боло","position":Vector3(380,79,1380),"kind":"pasture"},
@@ -57,6 +77,7 @@ const LANDMARKS := [
 	{"id":"bridge_shore","name":"Пули соҳил","position":BRIDGES[2].center,"kind":"bridge"},
 	{"id":"rest_valley","name":"Сояи бед","position":Vector3(-36,11,360),"kind":"rest"}
 ]
+const LANDMARKS := BASE_LANDMARKS + RIDGE_STOPS
 
 static func contains_position(at: Vector3, margin := 0.0) -> bool:
 	return at.is_finite() and BOUNDS.grow(margin).has_point(Vector2(at.x,at.z)) and at.y>-20.0 and at.y<500.0
@@ -74,7 +95,8 @@ static func _segment(p: Vector2, a: Vector3, b: Vector3) -> Vector2:
 const _CELL := 128.0
 const _COLS := ceili(BOUNDS.size.x / _CELL)
 const _ROWS := ceili(BOUNDS.size.y / _CELL)
-static var _road_cells := _index_segments(ROADS)
+static var _road_cells := _index_segments(BASE_ROADS)
+static var _ridge_cells := _index_segments(RIDGE_ROADS)
 static var _stream_cells := _index_segments([{"points": STREAM, "width": 0.0}])
 
 static func _index_segments(routes: Array) -> Array:
@@ -118,7 +140,7 @@ static func _nearby(cells: Array, p: Vector2) -> Array:
 	var row := floori((p.y - BOUNDS.position.y) / _CELL)
 	return cells[row * _COLS + column]
 
-static func road_sample(x: float, z: float) -> Vector3:
+static func _base_road_sample(x: float, z: float) -> Vector3:
 	var p := Vector2(x,z)
 	var sample := Vector3(100000.0,0.0,ROAD_HALF_WIDTH)
 	for segment in _nearby(_road_cells, p):
@@ -130,6 +152,24 @@ static func road_sample(x: float, z: float) -> Vector3:
 		var loop:=absf(Vector2(x-c.x,maxf(absf(z-c.y)-26.0,0.0)).length()-12.0)
 		if loop<sample.x: sample=Vector3(loop,float(site.level),3.0)
 	return sample
+
+static func _ridge_road_sample(p: Vector2) -> Vector3:
+	var sample := Vector3(100000.0,0.0,ROAD_HALF_WIDTH)
+	for segment in _nearby(_ridge_cells,p):
+		var hit := _segment(p,segment[0],segment[1])
+		if hit.x<sample.x:
+			sample=Vector3(hit.x,lerpf(segment[0].y,segment[1].y,hit.y),segment[2])
+	return sample
+
+static func road_sample(x: float, z: float) -> Vector3:
+	var old := _base_road_sample(x,z)
+	if z<=RIDGE_ENTRY_Z:return old
+	var p := Vector2(x,z)
+	if not RIDGE_BOUNDS.has_point(p):return old
+	var ridge := _ridge_road_sample(p)
+	# Only the visible/physical paths belong to the extension. Outside the
+	# narrow trails, old road-distance/collision decisions remain authoritative.
+	return ridge if ridge.x<minf(old.x,8.0) else old
 
 static func road_distance(x: float, z: float) -> float:
 	return road_sample(x,z).x
@@ -164,7 +204,7 @@ static func _landform(x: float,z: float,stream:Vector2) -> float:
 	ground=lerpf(ground,29.0+sin(z*.027)*.45,orchard)
 	var bank_width:=clampf(absf(ground-stream.y)*2.4+9.0,15.0,85.0)
 	ground=lerpf(ground,stream.y-.30,1.0-smoothstep(1.7,bank_width,stream.x))
-	var road:=road_sample(x,z)
+	var road:=_base_road_sample(x,z)
 	var shoulder_width:=clampf(absf(ground-road.y)*2.8+11.0,15.0,95.0)
 	ground=lerpf(ground,road.y,1.0-smoothstep(road.z,road.z+shoulder_width,road.x))
 	# Keep an open stream bed below a separate physical bridge deck.
@@ -191,7 +231,25 @@ static func height(x: float,z: float) -> float:
 	# Incise after road/legacy blending; retain every original coast vertex.
 	var incision:=(1.0-smoothstep(1.8,4.5,channel.x))*smoothstep(0.0,3.0,distance)
 	value=lerpf(value,minf(value,channel.y-.42),incision)
-	return value
+	if z<=RIDGE_ENTRY_Z:return value
+	var p:=Vector2(x,z)
+	if not RIDGE_BOUNDS.has_point(p) or channel.x<=5.0:return value
+	return _ridge_grade(p,value,channel.x)
+
+static func _ridge_grade(p:Vector2,ground:float,water_distance:float) -> float:
+	var road:=_ridge_road_sample(p)
+	var shoulder:=lerpf(0.05,34.0,smoothstep(RIDGE_ENTRY_Z,1815.0,p.y))
+	var slope_blend:=(1.0-smoothstep(road.z,road.z+shoulder,road.x))*smoothstep(RIDGE_ENTRY_Z,1810.0,p.y)
+	var height_value:=lerpf(ground,road.y,slope_blend)
+	# Flat stop pads share the same collision terrain without flattening lanes.
+	var off_lane:=smoothstep(road.z,road.z+2.0,road.x)
+	for stop in RIDGE_STOPS:
+		var center:Vector3=stop.position
+		var distance:=p.distance_to(Vector2(center.x,center.z))
+		if distance<22.0:
+			height_value=lerpf(height_value,center.y,off_lane*(1.0-smoothstep(6.0,22.0,distance)))
+	# Leave the natural spring channel and its immediate bank unchanged.
+	return lerpf(ground,height_value,smoothstep(5.0,10.0,water_distance))
 
 static func bridge_coordinates(x:float,z:float,definition:Dictionary=BRIDGES[0]) -> Vector2:
 	var center:Vector3=definition.center

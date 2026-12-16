@@ -259,6 +259,10 @@ class DecorSamples:
 		if road.x<road.z+3.5 or Rural.stream_sample(at.x,at.z).x<2.7: return false
 		for definition in Rural.VILLAGES:
 			if (Vector2(at.x,at.z)-definition.center).abs().x<50 and absf(at.z-definition.center.y)<53: return false
+		if at.z>Rural.RIDGE_ENTRY_Z:
+			for stop in Rural.RIDGE_STOPS:
+				var center:Vector3=stop.position
+				if Vector2(at.x,at.z).distance_squared_to(Vector2(center.x,center.z))<7.0*7.0:return false
 		return not check_slope or Rural.normal(at.x,at.z).y>.84
 
 	func advance() -> void:
@@ -568,6 +572,8 @@ func _build_landmark(place: Dictionary) -> void:
 			var at:=Vector3(cos(angle)*1.6,.28,sin(angle)*1.6)
 			art.soft_box(at,Vector3(.65,.55,.48),.12,Color("8a8d7e"),"matte",Basis(Vector3.UP,-angle))
 		Model.sign_text(node,Vector3(0,1.2,3.0),"ЧАШМАИ САФО",.34,Color("d8caa9"))
+	elif str(place.kind).begins_with("ridge_"):
+		_build_ridge_stop(art,node,body,str(place.kind))
 	else:
 		# Rest points and bridge overlooks offer physical seating, never mission gates.
 		for x in [-1.3,1.3]:
@@ -579,6 +585,56 @@ func _build_landmark(place: Dictionary) -> void:
 			var seat:=Node3D.new();seat.position=Vector3(x,.02,-.72);seat.set_meta("facing",0.0);seat.add_to_group("orom_seat");node.add_child(seat)
 	Model.sign_text(node,Vector3(0,2.4,1.0),str(place.name),.3,Color("e0cf9c"))
 	if not art.batches.is_empty(): art.finish(node,"RuralLandmark",190)
+
+func _build_ridge_stop(art:Model,node:Node3D,body:StaticBody3D,kind:String) -> void:
+	var stone:=Color("917f69")
+	var cedar:=Color("705740")
+	if kind=="ridge_shelter":
+		# Open, four-post spring shelter. Nothing blocks the graded entry.
+		for x in [-3.2,3.2]:
+			for z in [-2.1,2.1]:
+				var plinth:=Vector3(x,.2,z)
+				art.box(plinth,Vector3(.6,.4,.6),stone)
+				Model.collider(body,plinth,Vector3(.6,.4,.6))
+				var post:=Vector3(x,1.7,z)
+				art.box(post,Vector3(.20,2.6,.20),cedar,"cedar")
+				Model.collider(body,post,Vector3(.20,2.6,.20))
+		art.quad(Vector3(-3.7,2.85,-2.7),Vector3(-3.7,3.67,0),Vector3(3.7,3.67,0),Vector3(3.7,2.85,-2.7),Color("907759"),"slate")
+		art.quad(Vector3(3.7,2.85,2.7),Vector3(3.7,3.67,0),Vector3(-3.7,3.67,0),Vector3(-3.7,2.85,2.7),Color("907759"),"slate")
+		# Under-roof boards remain legible when the player sits beneath the
+		# one-sided slate surface. Two beams visually carry the overhang.
+		art.quad(Vector3(3.65,2.81,-2.65),Vector3(3.65,3.63,0),Vector3(-3.65,3.63,0),Vector3(-3.65,2.81,-2.65),cedar,"cedar")
+		art.quad(Vector3(-3.65,2.81,2.65),Vector3(-3.65,3.63,0),Vector3(3.65,3.63,0),Vector3(3.65,2.81,2.65),cedar,"cedar")
+		for z in [-2.1,2.1]:
+			art.box(Vector3(0,2.91,z),Vector3(6.7,.18,.20),cedar,"cedar")
+		_ridge_bench(art,node,body,Vector3(0,0,1.1),true)
+	elif kind=="ridge_lookout":
+		# Low dry-stone parapet on the valley side. Entry is from the north.
+		for i in 7:
+			for course in 2:
+				var rock:=Vector3((i-3)*.72+(.12 if course==1 else 0),.21+course*.28,-3.75)
+				var tint:=stone.lerp(Color("c4b699"),float((i+3*course)%5)*.09)
+				art.soft_box(rock,Vector3(.75,.32,.52),.07,tint,"matte",Basis.IDENTITY)
+		Model.collider(body,Vector3(0,.34,-3.75),Vector3(5.3,.68,.55))
+		_ridge_bench(art,node,body,Vector3(0,0,1.1),false)
+	else:
+		# Trailhead marker and a single rest slab off the turn-around.
+		for i in 3:
+			var at:=Vector3(-2.1,.45+i*.44,.3)
+			art.soft_box(at,Vector3(.85-i*.12,.47,.64-i*.08),.09,stone,"matte",Basis.IDENTITY)
+		Model.collider(body,Vector3(-2.1,.83,.3),Vector3(.84,1.65,.65))
+		_ridge_bench(art,node,body,Vector3(.8,0,1.05),false)
+
+func _ridge_bench(art:Model,node:Node3D,body:StaticBody3D,at:Vector3,wood:bool) -> void:
+	var finish:=Color("a7865f") if wood else Color("a59a86")
+	for x in [-1.02,1.02]:
+		art.box(at+Vector3(x,.2,0),Vector3(.36,.4,.63),Color("746551"))
+	art.soft_box(at+Vector3(0,.46,0),Vector3(2.55,.12,.74),.04,finish,"cedar" if wood else "matte",Basis.IDENTITY)
+	Model.collider(body,at+Vector3(0,.25,0),Vector3(2.55,.49,.74))
+	for x in [-.55,.55]:
+		var seat:=Node3D.new()
+		seat.position=at+Vector3(x,.02,-.73)
+		seat.set_meta("facing",0.0);seat.add_to_group("orom_seat");node.add_child(seat)
 
 func diagnostics() -> Dictionary:
 	var stages:Dictionary={}
