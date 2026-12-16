@@ -28,6 +28,8 @@ func _check(condition: bool, name: String) -> void:
 func _run() -> void:
 	await _structural_cases()
 	await _lifecycle_cases()
+	await _active_root_cases()
+	await _provisional_focus_cases()
 	if _failures:
 		print("LR121_BR_FAIL checks=%d failures=%d" % [_checks, _failures])
 	else:
@@ -209,4 +211,96 @@ func _lifecycle_cases() -> void:
 	_check(a.close_mock(with_launcher), "freed weak launcher safely skipped")
 	_check(b.close_mock(lease_b), "other host can close its own lease")
 	host.queue_free()
+	await process_frame
+
+
+func _active_root_cases() -> void:
+	var holder := Control.new()
+	root.add_child(holder)
+	var registry := Probe.instantiate() as Registry
+	holder.add_child(registry)
+	await process_frame
+	var latest := {"view": null}
+	registry.register_mock(&"camera", func():
+		var spec := _mock("Камераи намунавӣ")
+		latest.view = spec.view
+		return spec
+	)
+	var first := registry.mount_mock(&"camera")
+	var formerly_hidden: Control = latest.view
+	formerly_hidden.hide()
+	_check(registry.current_lease() == null and not registry.owns_callback(first, formerly_hidden),
+		"direct active root hide revokes synchronously")
+	formerly_hidden.show()
+	_check(registry.current_lease() == null and not registry.owns_callback(first, formerly_hidden),
+		"active root show cannot revive a revoked lease")
+	var second := registry.mount_mock(&"camera")
+	var formerly_detached: Control = latest.view
+	registry.remove_child(formerly_detached)
+	_check(registry.current_lease() == null and not registry.owns_callback(second, formerly_detached),
+		"direct removal of active view revokes synchronously")
+	registry.add_child(formerly_detached)
+	formerly_detached.show()
+	_check(registry.current_lease() == null and not registry.owns_callback(second, formerly_detached),
+		"direct readd of active view cannot revive lease")
+	var fresh := registry.mount_mock(&"camera")
+	_check(fresh.generation() == 3 and registry.owns_callback(fresh, latest.view),
+		"fresh route after both losses has a new lease")
+	formerly_hidden.hide()
+	_check(registry.owns_callback(fresh, latest.view), "retired root signals are identity scoped")
+	holder.queue_free()
+	await process_frame
+
+
+func _provisional_focus_cases() -> void:
+	var holder := Control.new()
+	root.add_child(holder)
+	var launcher := _launcher(holder)
+	var registry := Probe.instantiate() as Registry
+	holder.add_child(registry)
+	await process_frame
+	var baseline := {"spec": null}
+	var candidate := {"spec": null, "reentered": false, "saw_provisional_lease": false}
+	registry.register_mock(&"camera", func():
+		var spec := _mock("Камераи намунавӣ")
+		baseline.spec = spec
+		return spec
+	)
+	registry.register_mock(&"gallery", func():
+		var spec := _mock("Галереяи намунавӣ")
+		candidate.spec = spec
+		spec.focus.focus_entered.connect(func() -> void:
+			candidate.saw_provisional_lease = registry.current_lease() != null
+			candidate.reentered = registry.mount_mock(&"camera") != null
+			spec.view.hide()
+		)
+		return spec
+	)
+	registry.register_mock(&"music", func():
+		var spec := _mock("Мусиқии намунавӣ")
+		spec.focus.focus_entered.connect(func() -> void:
+			spec.view.hide()
+			spec.view.show()
+		)
+		return spec
+	)
+	var prior := registry.mount_mock(&"camera", launcher)
+	var prior_view: Control = baseline.spec.view
+	var prior_focus: Control = baseline.spec.focus
+	var rejected := registry.mount_mock(&"gallery")
+	_check(rejected == null and not candidate.saw_provisional_lease and not candidate.reentered,
+		"focus-time self-hide rejects without handing out a provisional lease or permitting reentry")
+	_check(registry.current_lease() == prior and registry.owns_callback(prior, prior_view)
+		and not prior_view.is_queued_for_deletion(), "focus-time failure preserves prior route")
+	_check(root.gui_get_focus_owner() == prior_focus, "focus-time failure restores prior native focus")
+	_check(candidate.spec.view.is_queued_for_deletion(), "failed provisional view reclaimed")
+	candidate.spec.view.show()
+	_check(registry.current_lease() == prior, "showing rejected provisional view grants no authority")
+	_check(registry.mount_mock(&"music") == null and registry.current_lease() == prior,
+		"hide-then-show during a single focus callback is still rejected")
+	_check(root.gui_get_focus_owner() == prior_focus and not prior_view.is_queued_for_deletion(),
+		"transient hide rollback preserves old focus and installed route")
+	var next := registry.mount_mock(&"camera")
+	_check(next.generation() == 2, "failed candidates consumed no generation")
+	holder.queue_free()
 	await process_frame

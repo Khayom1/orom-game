@@ -35,6 +35,8 @@ var _generation := 0
 var _active_route: StringName = &""
 var _active_lease: Lease
 var _active_view: Control
+var _active_visibility: Callable
+var _active_exiting: Callable
 var _return_focus: WeakRef
 var _transitioning := false
 var _initialized := false
@@ -108,6 +110,33 @@ func _retire(view: Control) -> void:
 		view.hide()
 
 
+func _observe_active(view: Control, lease: Lease) -> void:
+	_active_visibility = _active_hidden.bind(view, lease)
+	_active_exiting = _active_left_tree.bind(view, lease)
+	view.visibility_changed.connect(_active_visibility)
+	view.tree_exiting.connect(_active_exiting)
+
+
+func _remove_active_observers(view: Control) -> void:
+	if is_instance_valid(view):
+		if view.visibility_changed.is_connected(_active_visibility):
+			view.visibility_changed.disconnect(_active_visibility)
+		if view.tree_exiting.is_connected(_active_exiting):
+			view.tree_exiting.disconnect(_active_exiting)
+	_active_visibility = Callable()
+	_active_exiting = Callable()
+
+
+func _active_hidden(view: Control, lease: Lease) -> void:
+	if view == _active_view and lease == _active_lease and not view.is_visible_in_tree():
+		_revoke()
+
+
+func _active_left_tree(view: Control, lease: Lease) -> void:
+	if view == _active_view and lease == _active_lease:
+		_revoke()
+
+
 func _revoke() -> WeakRef:
 	var destination := _return_focus
 	var old := _active_view
@@ -115,6 +144,7 @@ func _revoke() -> WeakRef:
 	_active_view = null
 	_active_route = &""
 	_return_focus = null
+	_remove_active_observers(old)
 	_retire(old)
 	return destination
 
@@ -160,24 +190,43 @@ func mount_mock(route_key: StringName, launcher: Control = null) -> Lease:
 	if not _live() or (is_instance_valid(focus) and focus != view and not view.is_ancestor_of(focus)):
 		_failed_candidate(view)
 		return _abort_mount(prior)
+	# Keep the prior route installed while add/ready/focus signals settle. A
+	# temporary hide followed by show is still a failed provisional lifetime.
+	var lifecycle := {"dropped": false}
+	var pending_visibility := func() -> void:
+		if not view.is_visible_in_tree():
+			lifecycle.dropped = true
+	var pending_exiting := func() -> void:
+		lifecycle.dropped = true
+	view.visibility_changed.connect(pending_visibility)
+	view.tree_exiting.connect(pending_exiting)
 	add_child(view)
-	if not _live() or not _view_live(view):
+	if not lifecycle.dropped and _live() and _view_live(view):
+		view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		if _focusable(focus) and (focus == view or view.is_ancestor_of(focus)):
+			focus.grab_focus()
+	var settled: bool = not lifecycle.dropped and _live() and _view_live(view)
+	if is_instance_valid(view):
+		if view.visibility_changed.is_connected(pending_visibility):
+			view.visibility_changed.disconnect(pending_visibility)
+		if view.tree_exiting.is_connected(pending_exiting):
+			view.tree_exiting.disconnect(pending_exiting)
+	if not settled:
 		_failed_candidate(view)
 		return _abort_mount(prior)
-	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	# No external callback holds this lease before the candidate settles.
 	var previous := _active_view
 	if _outside_mount(launcher):
 		_return_focus = weakref(launcher)
+	_remove_active_observers(previous)
 	_generation += 1
 	_active_route = route_key
 	var mounted := Lease.new(route_key, _generation)
 	_active_lease = mounted
 	_active_view = view
+	_observe_active(view, mounted)
 	_retire(previous)
-	if (_live() and _matches(mounted) and _view_live(view) and _focusable(focus)
-			and (focus == view or view.is_ancestor_of(focus))):
-		focus.grab_focus()
 	_transitioning = false
 	return mounted if current_lease() == mounted else null
 
