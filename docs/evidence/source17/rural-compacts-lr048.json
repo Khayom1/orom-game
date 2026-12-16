@@ -1,0 +1,421 @@
+{
+  "request": "LR-048: two original compact classes; NOT a fleet registration, signed APK or release.",
+  "date_utc": "2026-12-16",
+  "base_commit": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+  "base_tree": "33e2263ced32985c9b7975277c0be6fd22a8a8fc",
+  "sha256": {
+    "game/rural_compact.gd": "8cc1ca6cc8bec885e0a5db6d50e62922575779bca0409f920214bd590c866ddd",
+    "game/rural_compact_body.gd": "e8a4bf3d2e63409fac26bb9f63832e6b48cdee7537a677b468c3d87073c8ec2d",
+    "qa/rural_compact_test.gd": "ae7e9ea9757b34a38adf45916bd8a88f39304361cb9e488efe97c86dfb5296ca"
+  },
+  "godot_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "run": "godot --headless --audio-driver Dummy --single-threaded-scene --fixed-fps 60 --path . --script res://qa/rural_compact_test.gd",
+  "fixture": "Linux x86_64. Flat closed pad at y=10, 2 cars, 2 CharacterBody3D actors. Normal guest rejection, explicit local permission, board request via the real driver door, full throttle 144 ticks over one 28 mm ridge, wet turn 67 ticks, full brake 180 ticks, moving exit refusal, exit and replica restore. Not a live LAN or full-scene test.",
+  "design": "The original fictional bodies, inertia, tyre force limits, colour swatches, springs, dampers, brakes, pitch and speed curves are design assumptions, not manufacturer calibration. Existing licensed OROM instrument and sound assets retained; no imported artwork, audio, meshes or code.",
+  "references_accessed_2026_12_16": [
+    [
+      "https://somon.tj/adv/17649233_opel-astra-g-2000/",
+      "Panjakent, Tajikistan; local listing body hatchback, silver. First-party offer, not registration data."
+    ],
+    [
+      "https://somon.tj/adv/17692578_opel-corsa-2006/",
+      "Muminobod district listing confirms smaller petrol hatchback in regional offer."
+    ],
+    [
+      "https://somon.tj/adv/17797411_toyota-camry-2008/",
+      "Vakhsh, Tajikistan; white sedan local offer."
+    ],
+    [
+      "https://somon.tj/adv/17679808_daewoo-nexia-1996/",
+      "Vakhsh; second plain white sedan listing. Neither statistics nor identification of users."
+    ],
+    [
+      "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/250327-Yaris-Tech-Specs.pdf#page=3",
+      "Toyota UK March 2025 technical sheet: reference 3940 mm length, 2560 mm wheelbase."
+    ],
+    [
+      "https://www.hyundai.com/content/dam/hyundai/bh/en/data/marketing/brochure/product/accent/HCi_ACCENT_2018_8P_brochure.pdf#page=4",
+      "Hyundai Bahrain Accent 2018 technical table: 4440 mm length, 2600 mm wheelbase. Envelope comparison only."
+    ],
+    [
+      "https://documentation.beamng.com/modding/vehicle/sections/wheels/",
+      "Wheel docs distinguish friction at different normal loads. OROM uses a bounded tire-force approximation, not a pressure wheel or deformable model."
+    ],
+    [
+      "https://docs.godotengine.org/en/4.6/classes/class_rigidbody3d.html",
+      "State-integrated contact forces rather than writing speed or pose."
+    ],
+    [
+      "https://docs.godotengine.org/en/4.6/classes/class_physicsdirectbodystate3d.html",
+      "Direct physics state and space query API."
+    ],
+    [
+      "https://docs.godotengine.org/en/4.6/classes/class_arraymesh.html",
+      "Procedural batches with vertex positions, colours and normals."
+    ]
+  ],
+  "result": {
+    "checks": [
+      {
+        "observed": [
+          "(1.811197, 1.3705, 4.023)",
+          "(1.811455, 1.344473, 4.483)"
+        ],
+        "passed": true,
+        "test": "Different silhouettes, masses and footprints"
+      },
+      {
+        "observed": [
+          23,
+          5782
+        ],
+        "passed": true,
+        "test": "hatchback normalized geometry, bounded batches and triangles"
+      },
+      {
+        "observed": [
+          "(-7.0, 10.50024, 160.9977)",
+          [
+            0.109998736858368,
+            0.109998736858368,
+            0.0995149354934692,
+            0.0995149354934692
+          ]
+        ],
+        "passed": true,
+        "test": "hatchback 4 tyre contacts and settled"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback gauge/steering and camera below roof"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback all articulated panels open"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback latch and hood closed"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback guest blocked without loan"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback driver door boards with existing grant"
+      },
+      {
+        "observed": [
+          22,
+          5962
+        ],
+        "passed": true,
+        "test": "sedan normalized geometry, bounded batches and triangles"
+      },
+      {
+        "observed": [
+          "(7.0, 10.51583, 160.9996)",
+          [
+            0.102835856437683,
+            0.102835856437683,
+            0.101497851371765,
+            0.101497851371765
+          ]
+        ],
+        "passed": true,
+        "test": "sedan 4 tyre contacts and settled"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan gauge/steering and camera below roof"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan all articulated panels open"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan latch and hood closed"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan guest blocked without loan"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan driver door boards with existing grant"
+      },
+      {
+        "observed": [
+          0.796074390411377,
+          0.705297708511353
+        ],
+        "passed": true,
+        "test": "Repurposed gauges and lamps have class-specific engine pitch"
+      },
+      {
+        "observed": [
+          0.137350831508636,
+          0.138249121665955
+        ],
+        "passed": true,
+        "test": "Both FWD cars traverse the same 28 mm ridge"
+      },
+      {
+        "observed": [
+          5.01821804046631,
+          5.70920753479004
+        ],
+        "passed": true,
+        "test": "Different acceleration on matched pedals"
+      },
+      {
+        "observed": [
+          -0.382999360561371,
+          -0.373863309621811,
+          -0.244762483785325,
+          -0.214594348821369
+        ],
+        "passed": true,
+        "test": "Wet turn on both distinct racks"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback moving exit denied"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan moving exit denied"
+      },
+      {
+        "observed": 0.00281564146280289,
+        "passed": true,
+        "test": "hatchback brake, safe exit and release"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback remote replay and shared geometry"
+      },
+      {
+        "observed": 0.00375471147708595,
+        "passed": true,
+        "test": "sedan brake, safe exit and release"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan remote replay and shared geometry"
+      },
+      {
+        "observed": 0.000300071202218533,
+        "passed": true,
+        "test": "hatchback unoccupied car conserves physics when distant"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "hatchback near observer wakes again"
+      },
+      {
+        "observed": 0.000569752126466483,
+        "passed": true,
+        "test": "sedan unoccupied car conserves physics when distant"
+      },
+      {
+        "observed": "",
+        "passed": true,
+        "test": "sedan near observer wakes again"
+      }
+    ],
+    "columns": [
+      "kind",
+      "tick",
+      "speed_mps",
+      "world_z_m",
+      "spring_compression_m",
+      "contact_count"
+    ],
+    "engine": "4.6.3-stable (official)",
+    "failures": 0,
+    "trace": [
+      [
+        "hatchback",
+        24,
+        0.965210199356079,
+        160.801086425781,
+        [
+          0.0990482907295227,
+          0.0990597944259644,
+          0.111435804843903,
+          0.11144712972641
+        ],
+        4
+      ],
+      [
+        "sedan",
+        24,
+        1.11631572246552,
+        160.772811889648,
+        [
+          0.090635500907898,
+          0.0906269178390503,
+          0.114291273117065,
+          0.114282690048218
+        ],
+        4
+      ],
+      [
+        "hatchback",
+        48,
+        1.90048635005951,
+        160.218307495117,
+        [
+          0.0996847491264343,
+          0.0997152667045593,
+          0.110102746963501,
+          0.110133264541626
+        ],
+        4
+      ],
+      [
+        "sedan",
+        48,
+        2.2012312412262,
+        160.098129272461,
+        [
+          0.090903781414032,
+          0.0908761248588562,
+          0.112203799247742,
+          0.112176142692566
+        ],
+        4
+      ],
+      [
+        "hatchback",
+        72,
+        2.77762985229492,
+        159.273391723633,
+        [
+          0.0993205647468567,
+          0.0993711094856262,
+          0.109647069454193,
+          0.109697614192963
+        ],
+        4
+      ],
+      [
+        "sedan",
+        72,
+        3.21865487098694,
+        159.003356933594,
+        [
+          0.0901715979576111,
+          0.0901248679161072,
+          0.111331425666809,
+          0.11128475522995
+        ],
+        4
+      ],
+      [
+        "hatchback",
+        96,
+        3.58886170387268,
+        157.990737915039,
+        [
+          0.089214120388031,
+          0.0892827849388123,
+          0.107421253204346,
+          0.107489917755127
+        ],
+        4
+      ],
+      [
+        "sedan",
+        96,
+        4.14763593673706,
+        157.520385742188,
+        [
+          0.0872666463851929,
+          0.0872408971786499,
+          0.108820460796356,
+          0.108794711589813
+        ],
+        4
+      ],
+      [
+        "hatchback",
+        120,
+        4.34586715698242,
+        156.395629882812,
+        [
+          0.100634370326996,
+          0.100719247341156,
+          0.109358642578125,
+          0.109443519592285
+        ],
+        4
+      ],
+      [
+        "sedan",
+        120,
+        4.99885654449463,
+        155.679244995117,
+        [
+          0.090413652420044,
+          0.0903411731719971,
+          0.1027848944664,
+          0.10271336889267
+        ],
+        4
+      ],
+      [
+        "hatchback",
+        144,
+        5.01821804046631,
+        154.513336181641,
+        [
+          0.100359175682068,
+          0.100459371089935,
+          0.10861418056488,
+          0.108714375972748
+        ],
+        4
+      ],
+      [
+        "sedan",
+        144,
+        5.70920753479004,
+        153.527069091797,
+        [
+          0.0909635052680969,
+          0.0908709988594055,
+          0.108912073135376,
+          0.108818613052368
+        ],
+        4
+      ]
+    ]
+  },
+  "review": {
+    "normal_path": "Boarded with explicit test-only permission via driver panel signal and existing board validation. No public/normal-world registrations in this package. This test is not evidence of 21 placements or of manual phone control.",
+    "issues": [
+      "Early fixed-timestep teardown left pending native latch audio. Verbose trace isolated latch.ogg; waiting 18 mixer windows of 15 ms at test teardown produced a clean 29/29 exit.",
+      "Optional X11 capture could not acquire a display. No render or Galaxy A35 acceptance claim."
+    ],
+    "integration": "Use game/rural_compact.gd and configure_owned with kind 'sedan' or 'hatchback', owner, id, home, at, yaw; optional Color. Spawn origin at sampled height + 0.59 m, front local -Z, 4 seats, 6 hinged assemblies, cargo false. The shared registry, streaming and persistence are separate scopes."
+  }
+}
