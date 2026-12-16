@@ -1,0 +1,197 @@
+{
+  "method": "CPU only; ordinary ZIP comparators and two-entry filtered ZIP include central directory, local headers and manifest; raw DEFLATE numbers exclude framing.",
+  "variants": {
+    "entry-index-v2": {
+      "approved_and_restored_identical": {
+        "bin_bytes": 478436,
+        "files": 9,
+        "glb_bytes": 494172,
+        "primitives": 17,
+        "triangles": 6752,
+        "vertex_rows": 16007
+      },
+      "archive_bytes": 23691,
+      "archive_level": 6,
+      "archive_sha256": "ecfe9f1b4a98a709fe4400b4786d3e7b7c12e47060a8f5c51f9664c335b3c572",
+      "candidate_archive_verified": {
+        "bytes": 23691,
+        "sha256": "ecfe9f1b4a98a709fe4400b4786d3e7b7c12e47060a8f5c51f9664c335b3c572"
+      },
+      "entry_near_only_independent_raw_deflate_bytes": {
+        "1": {
+          "approved": 63745,
+          "before": 49003
+        },
+        "3": {
+          "approved": 60373,
+          "before": 40023
+        },
+        "6": {
+          "approved": 54837,
+          "before": 33598
+        },
+        "9": {
+          "approved": 53843,
+          "before": 32279
+        }
+      },
+      "negative_controls": [
+        "wrong kit",
+        "truncation",
+        "manifest changed",
+        "unsolicited ZIP member",
+        "incorrect storage member name",
+        "empty payload",
+        "partial payload with valid ZIP",
+        "trailing storage byte",
+        "foreign transport version",
+        "wrong GLB header inside valid ZIP",
+        "mutated asset inside valid ZIP",
+        "misordered kit",
+        "partial kit",
+        "wrong exact source bytes",
+        "invalid POSITION predictor",
+        "invalid NORMAL predictor",
+        "invalid indices predictor"
+      ],
+      "source_stats_before_indexing": {
+        "bin_bytes": 567168,
+        "files": 9,
+        "glb_bytes": 581324,
+        "primitives": 17,
+        "triangles": 6752,
+        "vertex_rows": 20256
+      },
+      "zip_and_raw_deflate_bytes_by_level": {
+        "1": {
+          "approved_filtered_zip": 27985,
+          "approved_glbs_independent_raw_deflate": 82964,
+          "approved_zip_per_member": 85739,
+          "approved_zip_solid": 83454,
+          "original_filtered_zip_solid_comparator_only": 25402,
+          "original_glbs_independent_raw_deflate": 68222,
+          "original_zip_per_member": 70552,
+          "original_zip_solid": 67261
+        },
+        "3": {
+          "approved_filtered_zip": 25774,
+          "approved_glbs_independent_raw_deflate": 76992,
+          "approved_zip_per_member": 79759,
+          "approved_zip_solid": 77108,
+          "original_filtered_zip_solid_comparator_only": 23265,
+          "original_glbs_independent_raw_deflate": 56642,
+          "original_zip_per_member": 58971,
+          "original_zip_solid": 55605
+        },
+        "6": {
+          "approved_filtered_zip": 23691,
+          "approved_glbs_independent_raw_deflate": 68988,
+          "approved_zip_per_member": 71741,
+          "approved_zip_solid": 68888,
+          "original_filtered_zip_solid_comparator_only": 21536,
+          "original_glbs_independent_raw_deflate": 47749,
+          "original_zip_per_member": 50075,
+          "original_zip_solid": 46594
+        },
+        "9": {
+          "approved_filtered_zip": 23488,
+          "approved_glbs_independent_raw_deflate": 67533,
+          "approved_zip_per_member": 70284,
+          "approved_zip_solid": 67356,
+          "original_filtered_zip_solid_comparator_only": 21316,
+          "original_glbs_independent_raw_deflate": 45969,
+          "original_zip_per_member": 48293,
+          "original_zip_solid": 44796
+        }
+      }
+    },
+    "stock-index-v1": {
+      "approved_and_restored_identical": {
+        "bin_bytes": 445264,
+        "files": 6,
+        "glb_bytes": 458796,
+        "primitives": 14,
+        "triangles": 6768,
+        "vertex_rows": 14452
+      },
+      "archive_bytes": 22776,
+      "archive_level": 6,
+      "archive_sha256": "9c41baa0e0446d14f821420182b5482a340d834a1610209b917fc8ca1ba93acf",
+      "candidate_archive_verified": {
+        "bytes": 22776,
+        "sha256": "9c41baa0e0446d14f821420182b5482a340d834a1610209b917fc8ca1ba93acf"
+      },
+      "entry_near_only_independent_raw_deflate_bytes": null,
+      "negative_controls": [
+        "wrong kit",
+        "truncation",
+        "manifest changed",
+        "unsolicited ZIP member",
+        "incorrect storage member name",
+        "empty payload",
+        "partial payload with valid ZIP",
+        "trailing storage byte",
+        "foreign transport version",
+        "wrong GLB header inside valid ZIP",
+        "mutated asset inside valid ZIP",
+        "misordered kit",
+        "partial kit",
+        "wrong exact source bytes",
+        "invalid POSITION predictor",
+        "invalid NORMAL predictor",
+        "invalid indices predictor"
+      ],
+      "source_stats_before_indexing": {
+        "bin_bytes": 568512,
+        "files": 6,
+        "glb_bytes": 579624,
+        "primitives": 14,
+        "triangles": 6768,
+        "vertex_rows": 20304
+      },
+      "zip_and_raw_deflate_bytes_by_level": {
+        "1": {
+          "approved_filtered_zip": 28460,
+          "approved_glbs_independent_raw_deflate": 86876,
+          "approved_zip_per_member": 88892,
+          "approved_zip_solid": 87299,
+          "original_filtered_zip_solid_comparator_only": 24468,
+          "original_glbs_independent_raw_deflate": 66198,
+          "original_zip_per_member": 67640,
+          "original_zip_solid": 66397
+        },
+        "3": {
+          "approved_filtered_zip": 25627,
+          "approved_glbs_independent_raw_deflate": 81933,
+          "approved_zip_per_member": 83951,
+          "approved_zip_solid": 81443,
+          "original_filtered_zip_solid_comparator_only": 22228,
+          "original_glbs_independent_raw_deflate": 54418,
+          "original_zip_per_member": 55859,
+          "original_zip_solid": 54540
+        },
+        "6": {
+          "approved_filtered_zip": 22776,
+          "approved_glbs_independent_raw_deflate": 74250,
+          "approved_zip_per_member": 76256,
+          "approved_zip_solid": 72902,
+          "original_filtered_zip_solid_comparator_only": 19994,
+          "original_glbs_independent_raw_deflate": 45597,
+          "original_zip_per_member": 47038,
+          "original_zip_solid": 45518
+        },
+        "9": {
+          "approved_filtered_zip": 22613,
+          "approved_glbs_independent_raw_deflate": 72881,
+          "approved_zip_per_member": 74887,
+          "approved_zip_solid": 71461,
+          "original_filtered_zip_solid_comparator_only": 19774,
+          "original_glbs_independent_raw_deflate": 43830,
+          "original_zip_per_member": 45271,
+          "original_zip_solid": 43728
+        }
+      }
+    }
+  },
+  "zlib_version": "1.4"
+}

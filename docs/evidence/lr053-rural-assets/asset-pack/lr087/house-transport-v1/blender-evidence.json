@@ -1,0 +1,289 @@
+{
+  "blender": "4.3.2",
+  "imports": 30,
+  "scope": "Independent desktop import only; not a game, Android or device verification.",
+  "variant_sets": {
+    "entry-index-v2": {
+      "houses-entry-index-v2/du_hujra_entry_near_indexed.glb": [
+        {
+          "array_sha256": "19a5f4f8d119584c3574b4ec3a832e5fc89c982c8ec190e272b13cad3f5f3d65",
+          "corners": 5940,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 1980,
+          "vertices": 4293
+        },
+        {
+          "array_sha256": "07540628b674e32733c49bdfe305765c82b4177b5ad168a4c5222948a0709b29",
+          "corners": 36,
+          "material": "OROM matte shared vertex palette",
+          "name": "courtyard_open_gate",
+          "triangles": 12,
+          "vertices": 26
+        },
+        {
+          "array_sha256": "7e830147f22b48eeb2256d03ec303967da2f9c8c13ec0351afa3a8134e010bb0",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ0",
+          "triangles": 24,
+          "vertices": 52
+        },
+        {
+          "array_sha256": "a90a65c775cf8e4db6788ae25d031903ec20d60377b09f66cae1ae0ffdc3a395",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_канорӣ0",
+          "triangles": 24,
+          "vertices": 56
+        }
+      ],
+      "houses-entry-index-v2/gil_i_safed_entry_near_indexed.glb": [
+        {
+          "array_sha256": "a14b397acb6d2decd854da8fcd10aa759e5becbb0e0b81b557b520726b67224d",
+          "corners": 2850,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 950,
+          "vertices": 2037
+        },
+        {
+          "array_sha256": "e14113fa6028b31c589de256e82851fa17e360fd394684711aac232d3e6bd1e0",
+          "corners": 36,
+          "material": "OROM matte shared vertex palette",
+          "name": "courtyard_open_gate",
+          "triangles": 12,
+          "vertices": 26
+        },
+        {
+          "array_sha256": "2b3581eab8823c2f191084176f21cbad5a292ee9512dd312fac7c89b0f29da38",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ0",
+          "triangles": 24,
+          "vertices": 52
+        }
+      ],
+      "houses-entry-index-v2/havlii_bogh_entry_near_indexed.glb": [
+        {
+          "array_sha256": "3f241b7146332392130ff1d43f57bc8a494e37df6b4f4037226070b37957b692",
+          "corners": 5862,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 1954,
+          "vertices": 4199
+        },
+        {
+          "array_sha256": "1e0a298a396f06ba73646c5dc688bf1e3f4a24fddacfaacad74250cbfb1586b0",
+          "corners": 36,
+          "material": "OROM matte shared vertex palette",
+          "name": "courtyard_open_gate",
+          "triangles": 12,
+          "vertices": 26
+        },
+        {
+          "array_sha256": "bc20b87d317e7abcf5bbee85119de00b2ea59b097cfefd9089adb1735f53b3f3",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ0",
+          "triangles": 24,
+          "vertices": 52
+        },
+        {
+          "array_sha256": "5975ba9a3b9c94b1c065445531fbef28379756dcf30371a6d8870f0bdea8e1e6",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ1",
+          "triangles": 24,
+          "vertices": 52
+        }
+      ],
+      "houses-threshold-v1/ramps/du_hujra_threshold.glb": [
+        {
+          "array_sha256": "5d126ead15bd10a5179acc09b74ffd8bdcdcb61b8096613cb98a7f03b2d77344",
+          "corners": 96,
+          "material": "original-plinth-stone-palette",
+          "name": "optional_threshold_addon",
+          "triangles": 32,
+          "vertices": 96
+        }
+      ],
+      "houses-threshold-v1/ramps/gil_i_safed_threshold.glb": [
+        {
+          "array_sha256": "9010a644b81fd39c6a139f38922f6dd7a260e498ab710d16cd4566077cb76ae1",
+          "corners": 48,
+          "material": "original-plinth-stone-palette",
+          "name": "optional_threshold_addon",
+          "triangles": 16,
+          "vertices": 48
+        }
+      ],
+      "houses-threshold-v1/ramps/havlii_bogh_threshold.glb": [
+        {
+          "array_sha256": "6f0bd5af42a6e4617c58b40ed5a94aa487f5df70426faa39faca74b774443ca2",
+          "corners": 96,
+          "material": "original-plinth-stone-palette",
+          "name": "optional_threshold_addon",
+          "triangles": 32,
+          "vertices": 96
+        }
+      ],
+      "houses/du_hujra_far.glb": [
+        {
+          "array_sha256": "0331c4dcb7de25b63bda807e5a71aeb5f7db34476ff791514414bd078af0f552",
+          "corners": 2016,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 672,
+          "vertices": 2016
+        }
+      ],
+      "houses/gil_i_safed_far.glb": [
+        {
+          "array_sha256": "920ff1b6f47e520f2b3f0e024d0c83dc938e8676fb4da3b1453cf77579cb0a3f",
+          "corners": 1098,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 366,
+          "vertices": 1098
+        }
+      ],
+      "houses/havlii_bogh_far.glb": [
+        {
+          "array_sha256": "07e9f43f41a41efa91b843fe82005e540aa3a62218dfdd692dfc13f4bf1a33aa",
+          "corners": 1782,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 594,
+          "vertices": 1782
+        }
+      ]
+    },
+    "stock-index-v1": {
+      "houses-index-v1/du_hujra_far_indexed.glb": [
+        {
+          "array_sha256": "df31ae673c9385250908315c4e1bd597a207309c12315abd2eadf1c49e8009af",
+          "corners": 2016,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 672,
+          "vertices": 1403
+        }
+      ],
+      "houses-index-v1/du_hujra_near_indexed.glb": [
+        {
+          "array_sha256": "f9b6f11055190759561ab45097e175eceb7a5c1943339acc2990587852e6b661",
+          "corners": 6048,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 2016,
+          "vertices": 4373
+        },
+        {
+          "array_sha256": "07540628b674e32733c49bdfe305765c82b4177b5ad168a4c5222948a0709b29",
+          "corners": 36,
+          "material": "OROM matte shared vertex palette",
+          "name": "courtyard_open_gate",
+          "triangles": 12,
+          "vertices": 26
+        },
+        {
+          "array_sha256": "7e830147f22b48eeb2256d03ec303967da2f9c8c13ec0351afa3a8134e010bb0",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ0",
+          "triangles": 24,
+          "vertices": 52
+        },
+        {
+          "array_sha256": "a90a65c775cf8e4db6788ae25d031903ec20d60377b09f66cae1ae0ffdc3a395",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_канорӣ0",
+          "triangles": 24,
+          "vertices": 56
+        }
+      ],
+      "houses-index-v1/gil_i_safed_far_indexed.glb": [
+        {
+          "array_sha256": "e65945e23c6af61e3603378b68df4b94c9eefdd875966c848fa8193c8e8623f9",
+          "corners": 1098,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 366,
+          "vertices": 749
+        }
+      ],
+      "houses-index-v1/gil_i_safed_near_indexed.glb": [
+        {
+          "array_sha256": "11027f7410fcee55a3d203a033750790c3a30e3be30476169666944e733cd911",
+          "corners": 2922,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 974,
+          "vertices": 2089
+        },
+        {
+          "array_sha256": "e14113fa6028b31c589de256e82851fa17e360fd394684711aac232d3e6bd1e0",
+          "corners": 36,
+          "material": "OROM matte shared vertex palette",
+          "name": "courtyard_open_gate",
+          "triangles": 12,
+          "vertices": 26
+        },
+        {
+          "array_sha256": "2b3581eab8823c2f191084176f21cbad5a292ee9512dd312fac7c89b0f29da38",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ0",
+          "triangles": 24,
+          "vertices": 52
+        }
+      ],
+      "houses-index-v1/havlii_bogh_far_indexed.glb": [
+        {
+          "array_sha256": "c57bcf0a592c1fc522dc997b5429715be0a9d9552e352313293b93ebd27f30b2",
+          "corners": 1782,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 594,
+          "vertices": 1219
+        }
+      ],
+      "houses-index-v1/havlii_bogh_near_indexed.glb": [
+        {
+          "array_sha256": "637d913618aedc173120ae11f1c737ba5c20344b9e243950fea7a70271a06295",
+          "corners": 5970,
+          "material": "OROM matte shared vertex palette",
+          "name": "compound",
+          "triangles": 1990,
+          "vertices": 4277
+        },
+        {
+          "array_sha256": "1e0a298a396f06ba73646c5dc688bf1e3f4a24fddacfaacad74250cbfb1586b0",
+          "corners": 36,
+          "material": "OROM matte shared vertex palette",
+          "name": "courtyard_open_gate",
+          "triangles": 12,
+          "vertices": 26
+        },
+        {
+          "array_sha256": "bc20b87d317e7abcf5bbee85119de00b2ea59b097cfefd9089adb1735f53b3f3",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ0",
+          "triangles": 24,
+          "vertices": 52
+        },
+        {
+          "array_sha256": "5975ba9a3b9c94b1c065445531fbef28379756dcf30371a6d8870f0bdea8e1e6",
+          "corners": 72,
+          "material": "OROM matte shared vertex palette",
+          "name": "door_асосӣ1",
+          "triangles": 24,
+          "vertices": 52
+        }
+      ]
+    }
+  }
+}

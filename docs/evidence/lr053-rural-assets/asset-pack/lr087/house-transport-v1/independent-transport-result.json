@@ -1,0 +1,139 @@
+{
+  "scope": "Exact off-device GLB transport only. Not a game asset format, APK, native memory, runtime or phone result.",
+  "source_objects_direct_git_pins": 21,
+  "verified_variants": {
+    "entry-index-v2": {
+      "archive_bytes": 23691,
+      "archive_sha256": "ecfe9f1b4a98a709fe4400b4786d3e7b7c12e47060a8f5c51f9664c335b3c572",
+      "decoded_stats": {
+        "bin_bytes": 478436,
+        "files": 9,
+        "glb_bytes": 494172,
+        "primitives": 17,
+        "triangles": 6752,
+        "vertex_rows": 16007
+      },
+      "independent_negative_controls": [
+        "variant mismatch",
+        "incomplete framing",
+        "unapproved member destination",
+        "wrong exact GLB digest",
+        "unexpected member name",
+        "nested ordinary member not part of variant",
+        "valid ZIP wrong buffer bytes",
+        "valid ZIP trailing storage"
+      ],
+      "levels": {
+        "1": {
+          "approved_filtered_zip": 27985,
+          "approved_glbs_independent_raw_deflate": 82964,
+          "approved_zip_per_member": 85739,
+          "approved_zip_solid": 83454,
+          "original_filtered_zip_solid_comparator_only": 25402,
+          "original_glbs_independent_raw_deflate": 68222,
+          "original_zip_per_member": 70552,
+          "original_zip_solid": 67261
+        },
+        "3": {
+          "approved_filtered_zip": 25774,
+          "approved_glbs_independent_raw_deflate": 76992,
+          "approved_zip_per_member": 79759,
+          "approved_zip_solid": 77108,
+          "original_filtered_zip_solid_comparator_only": 23265,
+          "original_glbs_independent_raw_deflate": 56642,
+          "original_zip_per_member": 58971,
+          "original_zip_solid": 55605
+        },
+        "6": {
+          "approved_filtered_zip": 23691,
+          "approved_glbs_independent_raw_deflate": 68988,
+          "approved_zip_per_member": 71741,
+          "approved_zip_solid": 68888,
+          "original_filtered_zip_solid_comparator_only": 21536,
+          "original_glbs_independent_raw_deflate": 47749,
+          "original_zip_per_member": 50075,
+          "original_zip_solid": 46594
+        },
+        "9": {
+          "approved_filtered_zip": 23488,
+          "approved_glbs_independent_raw_deflate": 67533,
+          "approved_zip_per_member": 70284,
+          "approved_zip_solid": 67356,
+          "original_filtered_zip_solid_comparator_only": 21316,
+          "original_glbs_independent_raw_deflate": 45969,
+          "original_zip_per_member": 48293,
+          "original_zip_solid": 44796
+        }
+      },
+      "no_claim_to_beat_filtered_different_original_source_bytes": 21536,
+      "selected_level6_savings_vs_minimum_ordinary_zip_percent": 49.1544
+    },
+    "stock-index-v1": {
+      "archive_bytes": 22776,
+      "archive_sha256": "9c41baa0e0446d14f821420182b5482a340d834a1610209b917fc8ca1ba93acf",
+      "decoded_stats": {
+        "bin_bytes": 445264,
+        "files": 6,
+        "glb_bytes": 458796,
+        "primitives": 14,
+        "triangles": 6768,
+        "vertex_rows": 14452
+      },
+      "independent_negative_controls": [
+        "variant mismatch",
+        "incomplete framing",
+        "unapproved member destination",
+        "wrong exact GLB digest",
+        "unexpected member name",
+        "nested ordinary member not part of variant",
+        "valid ZIP wrong buffer bytes",
+        "valid ZIP trailing storage"
+      ],
+      "levels": {
+        "1": {
+          "approved_filtered_zip": 28460,
+          "approved_glbs_independent_raw_deflate": 86876,
+          "approved_zip_per_member": 88892,
+          "approved_zip_solid": 87299,
+          "original_filtered_zip_solid_comparator_only": 24468,
+          "original_glbs_independent_raw_deflate": 66198,
+          "original_zip_per_member": 67640,
+          "original_zip_solid": 66397
+        },
+        "3": {
+          "approved_filtered_zip": 25627,
+          "approved_glbs_independent_raw_deflate": 81933,
+          "approved_zip_per_member": 83951,
+          "approved_zip_solid": 81443,
+          "original_filtered_zip_solid_comparator_only": 22228,
+          "original_glbs_independent_raw_deflate": 54418,
+          "original_zip_per_member": 55859,
+          "original_zip_solid": 54540
+        },
+        "6": {
+          "approved_filtered_zip": 22776,
+          "approved_glbs_independent_raw_deflate": 74250,
+          "approved_zip_per_member": 76256,
+          "approved_zip_solid": 72902,
+          "original_filtered_zip_solid_comparator_only": 19994,
+          "original_glbs_independent_raw_deflate": 45597,
+          "original_zip_per_member": 47038,
+          "original_zip_solid": 45518
+        },
+        "9": {
+          "approved_filtered_zip": 22613,
+          "approved_glbs_independent_raw_deflate": 72881,
+          "approved_zip_per_member": 74887,
+          "approved_zip_solid": 71461,
+          "original_filtered_zip_solid_comparator_only": 19774,
+          "original_glbs_independent_raw_deflate": 43830,
+          "original_zip_per_member": 45271,
+          "original_zip_solid": 43728
+        }
+      },
+      "no_claim_to_beat_filtered_different_original_source_bytes": 19994,
+      "selected_level6_savings_vs_minimum_ordinary_zip_percent": 49.9627
+    }
+  },
+  "zlib": "1.4"
+}

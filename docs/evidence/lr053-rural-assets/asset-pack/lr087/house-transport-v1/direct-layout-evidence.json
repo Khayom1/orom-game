@@ -1,0 +1,349 @@
+{
+  "criterion": "World-space geometry and all expanded corner attributes must be exact; choose smallest size at level 6 at no raw-byte increase, then raw size and stable tie breakers. A reorder has unknown native fetch-locality impact. Do not promote.",
+  "layouts": 21,
+  "orders": 31,
+  "results": {
+    "entry-index-v2": {
+      "files": {
+        "houses-entry-index-v2/du_hujra_entry_near_indexed.glb": {
+          "best_level6": {
+            "group_channels": true,
+            "layout": "P|I|C|N",
+            "order": "pos201"
+          },
+          "raw_candidate": 139812,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 27313,
+              "existing_indexed": 25969,
+              "original_unindexed": 19717
+            },
+            "3": {
+              "best_level6_candidate": 24363,
+              "existing_indexed": 24470,
+              "original_unindexed": 16148
+            },
+            "6": {
+              "best_level6_candidate": 20844,
+              "existing_indexed": 22238,
+              "original_unindexed": 13515
+            },
+            "9": {
+              "best_level6_candidate": 20533,
+              "existing_indexed": 21826,
+              "original_unindexed": 12989
+            }
+          },
+          "raw_old": 139820,
+          "tested": 1302
+        },
+        "houses-entry-index-v2/gil_i_safed_entry_near_indexed.glb": {
+          "best_level6": {
+            "group_channels": true,
+            "layout": "P|CN|I",
+            "order": "pos210"
+          },
+          "raw_candidate": 67808,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 13705,
+              "existing_indexed": 13154,
+              "original_unindexed": 9934
+            },
+            "3": {
+              "best_level6_candidate": 12674,
+              "existing_indexed": 12325,
+              "original_unindexed": 8466
+            },
+            "6": {
+              "best_level6_candidate": 10456,
+              "existing_indexed": 11219,
+              "original_unindexed": 7146
+            },
+            "9": {
+              "best_level6_candidate": 10405,
+              "existing_indexed": 10994,
+              "original_unindexed": 6896
+            }
+          },
+          "raw_old": 67912,
+          "tested": 1302
+        },
+        "houses-entry-index-v2/havlii_bogh_entry_near_indexed.glb": {
+          "best_level6": {
+            "group_channels": true,
+            "layout": "C|P|N|I",
+            "order": "pos201"
+          },
+          "raw_candidate": 136936,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 25186,
+              "existing_indexed": 24622,
+              "original_unindexed": 19352
+            },
+            "3": {
+              "best_level6_candidate": 22888,
+              "existing_indexed": 23578,
+              "original_unindexed": 15409
+            },
+            "6": {
+              "best_level6_candidate": 19611,
+              "existing_indexed": 21380,
+              "original_unindexed": 12937
+            },
+            "9": {
+              "best_level6_candidate": 19329,
+              "existing_indexed": 21023,
+              "original_unindexed": 12394
+            }
+          },
+          "raw_old": 136940,
+          "tested": 1302
+        }
+      },
+      "totals": {
+        "1": {
+          "best_level6_candidate": 66204,
+          "existing_indexed": 63745,
+          "original_unindexed": 49003
+        },
+        "3": {
+          "best_level6_candidate": 59925,
+          "existing_indexed": 60373,
+          "original_unindexed": 40023
+        },
+        "6": {
+          "best_level6_candidate": 50911,
+          "existing_indexed": 54837,
+          "original_unindexed": 33598
+        },
+        "9": {
+          "best_level6_candidate": 50267,
+          "existing_indexed": 53843,
+          "original_unindexed": 32279
+        }
+      }
+    },
+    "stock-index-v1": {
+      "files": {
+        "houses-index-v1/du_hujra_far_indexed.glb": {
+          "best_level6": {
+            "group_channels": false,
+            "layout": "P|CN|I",
+            "order": "pos210"
+          },
+          "raw_candidate": 44440,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 9352,
+              "existing_indexed": 9099,
+              "original_unindexed": 6743
+            },
+            "3": {
+              "best_level6_candidate": 8583,
+              "existing_indexed": 8444,
+              "original_unindexed": 5722
+            },
+            "6": {
+              "best_level6_candidate": 7091,
+              "existing_indexed": 7628,
+              "original_unindexed": 4819
+            },
+            "9": {
+              "best_level6_candidate": 7075,
+              "existing_indexed": 7459,
+              "original_unindexed": 4636
+            }
+          },
+          "raw_old": 44472,
+          "tested": 651
+        },
+        "houses-index-v1/du_hujra_near_indexed.glb": {
+          "best_level6": {
+            "group_channels": true,
+            "layout": "P|I|C|N",
+            "order": "pos201"
+          },
+          "raw_candidate": 142268,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 27804,
+              "existing_indexed": 26331,
+              "original_unindexed": 19943
+            },
+            "3": {
+              "best_level6_candidate": 24832,
+              "existing_indexed": 24846,
+              "original_unindexed": 16261
+            },
+            "6": {
+              "best_level6_candidate": 21165,
+              "existing_indexed": 22540,
+              "original_unindexed": 13572
+            },
+            "9": {
+              "best_level6_candidate": 20856,
+              "existing_indexed": 22144,
+              "original_unindexed": 13056
+            }
+          },
+          "raw_old": 142276,
+          "tested": 1302
+        },
+        "houses-index-v1/gil_i_safed_far_indexed.glb": {
+          "best_level6": {
+            "group_channels": false,
+            "layout": "P|CN|I",
+            "order": "pos210"
+          },
+          "raw_candidate": 24284,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 5249,
+              "existing_indexed": 5232,
+              "original_unindexed": 3969
+            },
+            "3": {
+              "best_level6_candidate": 4821,
+              "existing_indexed": 4823,
+              "original_unindexed": 3424
+            },
+            "6": {
+              "best_level6_candidate": 4020,
+              "existing_indexed": 4382,
+              "original_unindexed": 2899
+            },
+            "9": {
+              "best_level6_candidate": 4016,
+              "existing_indexed": 4290,
+              "original_unindexed": 2802
+            }
+          },
+          "raw_old": 24316,
+          "tested": 651
+        },
+        "houses-index-v1/gil_i_safed_near_indexed.glb": {
+          "best_level6": {
+            "group_channels": true,
+            "layout": "P|CN|I",
+            "order": "pos210"
+          },
+          "raw_candidate": 69408,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 13946,
+              "existing_indexed": 13463,
+              "original_unindexed": 10029
+            },
+            "3": {
+              "best_level6_candidate": 12942,
+              "existing_indexed": 12593,
+              "original_unindexed": 8499
+            },
+            "6": {
+              "best_level6_candidate": 10658,
+              "existing_indexed": 11453,
+              "original_unindexed": 7167
+            },
+            "9": {
+              "best_level6_candidate": 10604,
+              "existing_indexed": 11230,
+              "original_unindexed": 6911
+            }
+          },
+          "raw_old": 69512,
+          "tested": 1302
+        },
+        "houses-index-v1/havlii_bogh_far_indexed.glb": {
+          "best_level6": {
+            "group_channels": false,
+            "layout": "P|CN|I",
+            "order": "pos210"
+          },
+          "raw_candidate": 38844,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 7826,
+              "existing_indexed": 7850,
+              "original_unindexed": 6000
+            },
+            "3": {
+              "best_level6_candidate": 7305,
+              "existing_indexed": 7313,
+              "original_unindexed": 5049
+            },
+            "6": {
+              "best_level6_candidate": 5925,
+              "existing_indexed": 6577,
+              "original_unindexed": 4194
+            },
+            "9": {
+              "best_level6_candidate": 5903,
+              "existing_indexed": 6448,
+              "original_unindexed": 4019
+            }
+          },
+          "raw_old": 38880,
+          "tested": 651
+        },
+        "houses-index-v1/havlii_bogh_near_indexed.glb": {
+          "best_level6": {
+            "group_channels": true,
+            "layout": "I|C|N|P",
+            "order": "pos201"
+          },
+          "raw_candidate": 139332,
+          "raw_deflate_bytes": {
+            "1": {
+              "best_level6_candidate": 25423,
+              "existing_indexed": 24901,
+              "original_unindexed": 19514
+            },
+            "3": {
+              "best_level6_candidate": 23097,
+              "existing_indexed": 23914,
+              "original_unindexed": 15463
+            },
+            "6": {
+              "best_level6_candidate": 19874,
+              "existing_indexed": 21670,
+              "original_unindexed": 12946
+            },
+            "9": {
+              "best_level6_candidate": 19603,
+              "existing_indexed": 21310,
+              "original_unindexed": 12406
+            }
+          },
+          "raw_old": 139340,
+          "tested": 1302
+        }
+      },
+      "totals": {
+        "1": {
+          "best_level6_candidate": 89600,
+          "existing_indexed": 86876,
+          "original_unindexed": 66198
+        },
+        "3": {
+          "best_level6_candidate": 81580,
+          "existing_indexed": 81933,
+          "original_unindexed": 54418
+        },
+        "6": {
+          "best_level6_candidate": 68733,
+          "existing_indexed": 74250,
+          "original_unindexed": 45597
+        },
+        "9": {
+          "best_level6_candidate": 68057,
+          "existing_indexed": 72881,
+          "original_unindexed": 43830
+        }
+      }
+    }
+  },
+  "scope": "Direct binary-layout experiment, no emitted asset variants, raw per-GLB DEFLATE only.",
+  "zlib": "1.4"
+}
