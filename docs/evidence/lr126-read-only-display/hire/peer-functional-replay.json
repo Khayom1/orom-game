@@ -1,0 +1,56 @@
+{
+  "actual_output_effects": false,
+  "author_manifest_sha256": "39c669e8f33644f3eedb3ade5c0ea287b169f6295d1faeaf606cd690daa37940",
+  "author_receipt_sha256": "f4b7231e2dbf4e682748e727a03f96c82293d32d0f23ab25c86f373f8672c51d",
+  "checks": {
+    "all_seven_result_effect_flags_are_false": 14,
+    "author_exact_scope_and_counts": 1,
+    "exact_detached_output_and_only_correct_display_field": 14,
+    "exact_direct_fixture_or_source": 19,
+    "exact_independent_expected_and_author_exact_quote_reference": 2,
+    "existing_toy_balances_and_zero_entry_setup_unchanged": 1,
+    "missing_source_fixture_input_issues_no_display": 3,
+    "original_receipt_records_exact_full_fixture_outputs_only": 1,
+    "predeclared_party_counts_not_live_occupancy": 1,
+    "result_contains_only_display_fields_and_effect_flags": 14,
+    "sealed_hash_and_optional_size_match": 19,
+    "two_predeclared_detached_displays": 1
+  },
+  "examples": {
+    "minibus": [
+      "minibus",
+      "fictional_flat_per_person",
+      9,
+      563,
+      583
+    ],
+    "open_state_unrecognized": null,
+    "recognized_before_due": [
+      "transport",
+      8,
+      "owed_later",
+      540
+    ],
+    "recognized_due_now": [
+      "transport",
+      8,
+      "owed_now",
+      540
+    ],
+    "taxi": [
+      "taxi",
+      "fictional_per_trip_not_per_person",
+      8,
+      540,
+      563
+    ]
+  },
+  "independent_assertions": 90,
+  "native_ui_or_device_observation": false,
+  "original_author_checks": 56,
+  "original_predecessor_checks": 156,
+  "schema": "orom.lr126.hire-economy-v1.1-functional-independent-review/1",
+  "source_sha256": "5e9564c71e9b8409af0601ae83edf84a96148992fff5830cd1105b884b133a69",
+  "status": "ACCEPT_PORTABLE_DISPLAY_AND_SEPARATE_TOY_READ_ONLY__NO_CURRENT_SERVICE_OR_RUNTIME",
+  "transactions_bookings_authorizations_or_world_updates": 0
+}
