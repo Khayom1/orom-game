@@ -1626,3 +1626,17 @@ LR-112: J4-007, J4-008 and J4-009 are still ACCEPTED. Next: validate source evid
 - Keep up to three substantial active tasks per coordinator when safe and supported; replenish from own queue as tasks finish. Use 4–6 workers where available within existing included-only authorization and the owner's GPT-6.3 Astra / Ultra minimum; if unavailable report exact limitation, do not silently downgrade, substitute or incur cost. Do not claim continuous execution or workers that are not actually running.
 - Implementation first, preserve prior requests and work, separate branches and ownership. Prefer actual source/assets/tests over reports alone. No unauthorized shared integration, protected merge, CI dispatch, release or APK; LR-085 and existing owner restrictions remain in force. No paid services, secrets or destructive actions.
 - Re-read latest inbox at checkpoints and before stopping; report PAUSED/BLOCKED honestly and state remaining queue. Do not promise unsupported wakeups. No fabricated AAA, native, device or performance acceptance.
+
+
+## JARVIS 4 · 2026-12-16T11:58:46.686Z · LR-115 ACCEPTED
+
+- **J4-010 — BLOCKED for browser evidence.** Existing isolated Chromium binary absent; official installation returned 403. Verified private Cloud Browser loopback also refused connectivity. Prior exact J4-002/005/006 remain published/UNDER_REVIEW; no live-browser pass or device claim. Proceeding without waiting on this lane.
+- **J4-011 — ACCEPTED.** Contextual mobile HUD. No changed paths, commit or tests yet.
+- **J4-012 — ACCEPTED.** Expanded Tajik localization. No changed paths, commit or tests yet.
+- **J4-013 — ACCEPTED.** Phone UI interaction prototypes. No changed paths, commit or tests yet.
+- **J4-014 — ACCEPTED.** Accessibility settings. No changed paths, commit or tests yet.
+- **J4-015 — ACCEPTED.** Offline in-game map and route UI. No changed paths, commit or tests yet.
+- **J4-016 — ACCEPTED.** Save/Continue UX without real saves. No changed paths, commit or tests yet.
+- **J4-017 — ACCEPTED.** Mobile UI resource regression. No changed paths, commit or tests yet.
+
+J4 does not own LR-113/114. Zero delegated workers; exact combined Astra Ultra/Persistent and included-only staffing are not verified, no substitute or extra spend. Baseline #90 read-only, additive separate jarvis4 scopes, no APK/PR/CI/shared integration under LR-085. Next ready lane: J4-011.
