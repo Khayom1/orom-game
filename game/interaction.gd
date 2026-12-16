@@ -102,12 +102,15 @@ func refresh_context() -> void:
 			if not node is Node3D or not node.is_visible_in_tree(): continue
 			if group=="orom_stone" and (node.held or node.linear_velocity.length()>0.5): continue
 			if group=="orom_stone" and item_available.is_valid() and not item_available.call(node,player): continue
-			if group=="orom_seat" and not _seat_available(node): continue
 			if group=="orom_human" and node.get("state")==&"flee": continue
 			if group in ["orom_human","orom_bird"] and actor_available.is_valid() and not bool(actor_available.call(node,player)): continue
 			var reach:=0.85 if group=="orom_stone" else (4.5 if group=="orom_bird" else (2.45 if group=="orom_human" else 1.95))
 			var score:=_visible_reachable(node,reach)
 			if score>best:
+				# Far, occluded and lower-scoring seats cannot win. Only a real
+				# contender needs to walk the streamed resident claims. Execution
+				# still validates fresh occupancy, including remote reservations.
+				if group=="orom_seat" and not _seat_available(node): continue
 				best=score
 				target=node
 	if target!=null:
