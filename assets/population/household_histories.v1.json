@@ -1,0 +1,3711 @@
+{
+  "schema_version": 1,
+  "scope": "fictional_histories_not_runtime",
+  "roster_source_sha256": "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298",
+  "locale": "tg-TJ",
+  "regional_context": {
+    "mvd_courtyard": "https://www.mvd.tj/1096-ergashboybacha-ethnographic-house-museum.html",
+    "fao_nurseries": "https://www.fao.org/in-action/fao-turkey-partnership/projects/project-detail/en/c/1364840/",
+    "fao_tajik_families": "https://www.fao.org/family-farming/detail/en/c/1128092/",
+    "unesco_chakan": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397",
+    "unesco_palav": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
+    "unicef_climate": "https://www.unicef.org/tajikistan/reports/climate-change-education-tajikistan"
+  },
+  "households": [
+    {
+      "household_id": "family_01",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "home_01"
+      },
+      "title_tg": "Ду рӯйхати зардолу",
+      "topic": "orchard",
+      "context_sources": [
+        "fao_nurseries"
+      ],
+      "kin_reference": [
+        "partner",
+        "navruz",
+        "mehrona"
+      ],
+      "events": [
+        {
+          "id": "family_01_memory",
+          "season": "spring",
+          "years_ago": 4,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "teahouse"
+          },
+          "member_ids": [
+            "navruz",
+            "mehrona"
+          ],
+          "text_tg": "Наврӯз аз рӯйи ранги мева намунаҳоро ҷудо мекард, вале Меҳрона мушоҳидаҳоро бо сана ва боғ ҷудо навишт. Дар чойхонаи Сарбанд ҳар ду диданд, ки ду рӯйхат ба ҳам намеоянд."
+        },
+        {
+          "id": "family_01_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "family_01_n01",
+            "family_01_n02"
+          ],
+          "text_tg": "Нозия дар рӯйхати хона аломати рангро ба нишонаи хурд табдил дод. Икром илтимос кард, ки зери расми мева ҳам номи тоҷикӣ нависанд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "navruz",
+          "age_years": 37,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Наврӯз аввал меваи осебдидаро мебинад, баъд мепурсад, ки чаро ранги он фарқ дорад."
+        },
+        {
+          "resident_id": "mehrona",
+          "age_years": 34,
+          "day_role": "shop_work",
+          "life_stage": "adult",
+          "perspective_tg": "Меҳрона санаи дуруст ва номи равшанро аз хатти зебо болотар мегузорад."
+        },
+        {
+          "resident_id": "family_01_n01",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Нозия барои ёфтани саҳифаҳо расми хурди зардолу мекашад."
+        },
+        {
+          "resident_id": "family_01_n02",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Икром бо хондани номҳо байни зардолуи пухта ва нопухта фарқ ёд мегирад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "family_01_seed_a",
+          "resident_id": "navruz",
+          "memory_id": "family_01_memory",
+          "intent": "observe_growth"
+        },
+        {
+          "id": "family_01_seed_b",
+          "resident_id": "family_01_n02",
+          "memory_id": "family_01_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "family_02",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "home_02"
+      },
+      "title_tg": "Ҷойи ороми таъмир",
+      "topic": "woodwork",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "partner",
+        "farhod",
+        "shirin"
+      ],
+      "events": [
+        {
+          "id": "family_02_memory",
+          "season": "summer",
+          "years_ago": 3,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "farhod",
+            "shirin"
+          ],
+          "text_tg": "Вақте садои чӯбтарошӣ дар як рӯзи серкор зиёд шуд, Ширин ба Фарҳод фаҳмонд, ки истироҳати кӯтоҳ низ тартиб мехоҳад. Онҳо вақти корро аз соати суҳбати хона ҷудо карданд."
+        },
+        {
+          "id": "family_02_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "family_02_n01",
+            "family_02_n02"
+          ],
+          "text_tg": "Баҳринисо ба Зуҳра нишон дод, ки аз рӯйи садои суст ё баланд ашёи чӯбиро фарқ кунанд. Зуҳра пурсид, ки барои омӯзиш кай осуда аст."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "farhod",
+          "age_years": 41,
+          "day_role": "woodwork",
+          "life_stage": "adult",
+          "perspective_tg": "Фарҳод донаи чӯбро аз рӯйи ламс мешиносад ва пеш аз буридан хомӯш меистад."
+        },
+        {
+          "resident_id": "shirin",
+          "age_years": 39,
+          "day_role": "health_service",
+          "life_stage": "adult",
+          "perspective_tg": "Ширин дар рӯзи серкор барои шунидани як саволи дуруст вақт ҷудо мекунад."
+        },
+        {
+          "resident_id": "family_02_n01",
+          "age_years": 67,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Баҳринисо садои одии хона ва эҳтиёҷи осудагии ҳар нафарро мушоҳида мекунад."
+        },
+        {
+          "resident_id": "family_02_n02",
+          "age_years": 14,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Зуҳра дар ҷои ором сохтани шарҳи кӯтоҳро машқ кардан мехоҳад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "family_02_seed_a",
+          "resident_id": "farhod",
+          "memory_id": "family_02_memory",
+          "intent": "remember_material"
+        },
+        {
+          "id": "family_02_seed_b",
+          "resident_id": "family_02_n02",
+          "memory_id": "family_02_followup",
+          "intent": "explain_access"
+        }
+      ]
+    },
+    {
+      "household_id": "family_03",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "home_03"
+      },
+      "title_tg": "Сабаби як хато",
+      "topic": "repair",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "bahrom",
+        "gulnora"
+      ],
+      "events": [
+        {
+          "id": "family_03_memory",
+          "season": "autumn",
+          "years_ago": 5,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "bahrom",
+            "gulnora"
+          ],
+          "text_tg": "Баҳром ҳангоми шарҳи як айби механикӣ ба се ҷавоби гуногун дучор шуд. Гулнора пешниҳод кард, ки аввал нишонаҳоро бидуни тахмин нависанд; ин тавр хато аз тахмин ҷудо шуд."
+        },
+        {
+          "id": "family_03_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "family_03_n01",
+            "family_03_n02"
+          ],
+          "text_tg": "Фирдавс барои муқоисаи ду андоза ба Назокат ҷадвал нишон дод. Назокат саволеро навишт, ки ҷавобаш дар ҷадвал набуд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "bahrom",
+          "age_years": 43,
+          "day_role": "mechanic",
+          "life_stage": "adult",
+          "perspective_tg": "Баҳром пеш аз даст задан ба ҷузъ садо ва ларзиши онро алоҳида месанҷад."
+        },
+        {
+          "resident_id": "gulnora",
+          "age_years": 39,
+          "day_role": "teaching",
+          "life_stage": "adult",
+          "perspective_tg": "Гулнора аз кори хуб танҳо ҷавобро не, балки роҳи расидан ба онро мепурсад."
+        },
+        {
+          "resident_id": "family_03_n01",
+          "age_years": 16,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Фирдавс ҷадвалро дӯст медорад, вале вақте далел намерасад сатри холӣ мегузорад."
+        },
+        {
+          "resident_id": "family_03_n02",
+          "age_years": 11,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Назокат зуд пай мебарад, ки саволи хурд аз як ҷавоби пурсурур муфидтар аст."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "family_03_seed_a",
+          "resident_id": "bahrom",
+          "memory_id": "family_03_memory",
+          "intent": "compare_clues"
+        },
+        {
+          "id": "family_03_seed_b",
+          "resident_id": "family_03_n02",
+          "memory_id": "family_03_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "bog_family_01",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "bog_home_01"
+      },
+      "title_tg": "Номҳои як навъ хамир",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "partner",
+        "bog_rustam",
+        "bog_mavluda"
+      ],
+      "events": [
+        {
+          "id": "bog_family_01_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bakery"
+          },
+          "member_ids": [
+            "bog_rustam",
+            "bog_mavluda"
+          ],
+          "text_tg": "Рустам тарзи фарқ кардани хамирро аз рӯйи нармӣ шарҳ медод. Мавлуда гуфт, ки харидор бо номи норавшан интихоби дуруст намекунад; онҳо вожаҳои сода интихоб карданд."
+        },
+        {
+          "id": "bog_family_01_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "bog_family_01_n01",
+            "bog_family_01_n02"
+          ],
+          "text_tg": "Маҳина ба Меҳрзод шарҳ дод, ки гармӣ ва бӯй як чиз нестанд. Ҳар ду талош карданд, ки ҷудогона онро тасвир кунанд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "bog_rustam",
+          "age_years": 38,
+          "day_role": "baker",
+          "life_stage": "adult",
+          "perspective_tg": "Рустам нармии хамирро беҳтар аз соати деворӣ дарк мекунад."
+        },
+        {
+          "resident_id": "bog_mavluda",
+          "age_years": 36,
+          "day_role": "shop_work",
+          "life_stage": "adult",
+          "perspective_tg": "Мавлуда саволи муштариро то охир гӯш карда, сипас бо калимаи дақиқ ҷавоб медиҳад."
+        },
+        {
+          "resident_id": "bog_family_01_n01",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Маҳина бӯйро бо калимаи сода ва мушоҳидаи худаш тавсиф карданро мехоҳад."
+        },
+        {
+          "resident_id": "bog_family_01_n02",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Меҳрзод аввал шакли нонро мекашад, баъд номҳои онро мехонад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "bog_family_01_seed_a",
+          "resident_id": "bog_rustam",
+          "memory_id": "bog_family_01_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "bog_family_01_seed_b",
+          "resident_id": "bog_family_01_n02",
+          "memory_id": "bog_family_01_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "bog_family_02",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "bog_home_02"
+      },
+      "title_tg": "Нишонаи аввалини сармо",
+      "topic": "weather",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "bog_said",
+        "bog_zebo"
+      ],
+      "events": [
+        {
+          "id": "bog_family_02_memory",
+          "season": "spring",
+          "years_ago": 4,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "orchard"
+          },
+          "member_ids": [
+            "bog_said",
+            "bog_zebo"
+          ],
+          "text_tg": "Саид бовар мекард, ки тағйири ранги барг пеш аз ҳама аз об аст. Зебо сармои шаб ва шамолро ҳам қайд кард; онҳо фаҳмиданд, ки як аломат барои хулоса басанда нест."
+        },
+        {
+          "id": "bog_family_02_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "bog_family_02_n01",
+            "bog_family_02_n02",
+            "bog_family_02_n03"
+          ],
+          "text_tg": "Даврон дар айвон ба Муниса ва Фаридун ду аломати баҳорро гуфт. Муниса санҷидани муқоисаро хост, Фаридун сояи навдаро кашид."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "bog_said",
+          "age_years": 44,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Саид пеш аз хулоса аз дарахтон чанд намунаи баргро муқоиса мекунад."
+        },
+        {
+          "resident_id": "bog_zebo",
+          "age_years": 40,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Зебо ҳаворо бо соя, шамол ва ҳолати хок якҷоя мушоҳида мекунад."
+        },
+        {
+          "resident_id": "bog_family_02_n01",
+          "age_years": 72,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Даврон аз тақвими бобоён ҳикоя мекунад, вале обу ҳаворо пешгӯии қатъӣ намехонад."
+        },
+        {
+          "resident_id": "bog_family_02_n02",
+          "age_years": 15,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Муниса ду мушоҳидаи ба ҳам зидро дар як саҳифа нигоҳ медорад."
+        },
+        {
+          "resident_id": "bog_family_02_n03",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Фаридун шакли сояро дар тӯли рӯз ба хотир гирифта, ба дигарон нишон медиҳад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "bog_family_02_seed_a",
+          "resident_id": "bog_said",
+          "memory_id": "bog_family_02_memory",
+          "intent": "compare_environment"
+        },
+        {
+          "id": "bog_family_02_seed_b",
+          "resident_id": "bog_family_02_n03",
+          "memory_id": "bog_family_02_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "bog_family_03",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "bog_home_03"
+      },
+      "title_tg": "Сабзидани донаи дермонда",
+      "topic": "learning",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "bog_aziz",
+        "bog_madina"
+      ],
+      "events": [
+        {
+          "id": "bog_family_03_memory",
+          "season": "summer",
+          "years_ago": 2,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "farm"
+          },
+          "member_ids": [
+            "bog_aziz",
+            "bog_madina"
+          ],
+          "text_tg": "Азиз як навдаи дерсабзро аз ҳисоб бароварданӣ буд. Мадина пурсид, ки обу офтоби он чӣ қадар будааст; пас аз чанд рӯз онро дигар хел фаҳмиданд."
+        },
+        {
+          "id": "bog_family_03_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "bog_aziz",
+            "bog_madina",
+            "bog_family_03_n01"
+          ],
+          "text_tg": "Баҳора ду навъи баргро бо қалами сабз ҷудо кард. Азиз ва Мадина ба ҷои доварӣ пурсиданд, ки худи ӯ кадом фарқро дидааст."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "bog_aziz",
+          "age_years": 33,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Азиз аз сабзиши дер ҳамеша мепурсад, ки пеш аз он чӣ тағйир ёфт."
+        },
+        {
+          "resident_id": "bog_madina",
+          "age_years": 30,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Мадина мехоҳад кӯдак пеш аз шарҳи калонсол мушоҳидаи худро бигӯяд."
+        },
+        {
+          "resident_id": "bog_family_03_n01",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Баҳора шакли ғунҷаро пеш аз кушодани барг дар ёд нигоҳ медорад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "bog_family_03_seed_a",
+          "resident_id": "bog_aziz",
+          "memory_id": "bog_family_03_memory",
+          "intent": "ask_question"
+        },
+        {
+          "id": "bog_family_03_seed_b",
+          "resident_id": "bog_family_03_n01",
+          "memory_id": "bog_family_03_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "cha_family_01",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "cha_home_01"
+      },
+      "title_tg": "Як овоз, ду сабаб",
+      "topic": "repair",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "cha_somon",
+        "cha_nigina"
+      ],
+      "events": [
+        {
+          "id": "cha_family_01_memory",
+          "season": "autumn",
+          "years_ago": 4,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "workshop"
+          },
+          "member_ids": [
+            "cha_somon",
+            "cha_nigina"
+          ],
+          "text_tg": "Сомон ду сабаби як тақ-тақро дар коргоҳ ҷудо кард, аммо Нигина аз рӯйи вақти аввалин садо саволи дигар дод. Корро аз нав накарда, онҳо сабаби хурдтарро санҷиданд."
+        },
+        {
+          "id": "cha_family_01_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "cha_family_01_n01",
+            "cha_family_01_n02",
+            "cha_family_01_n03"
+          ],
+          "text_tg": "Сабрина озмоиши кӯтоҳро навишт, Беҳрӯз саволҳоро бо навбат хонд ва Абдулло аз дур садоҳоро саршуморӣ кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "cha_somon",
+          "age_years": 46,
+          "day_role": "mechanic",
+          "life_stage": "adult",
+          "perspective_tg": "Сомон бештар ба фарқи овози оҳиста ва зуд диққат медиҳад."
+        },
+        {
+          "resident_id": "cha_nigina",
+          "age_years": 42,
+          "day_role": "tea_service",
+          "life_stage": "adult",
+          "perspective_tg": "Нигина метавонад аз саволи одии мизоҷ сабаби нодидагирифтаро пайдо кунад."
+        },
+        {
+          "resident_id": "cha_family_01_n01",
+          "age_years": 17,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Сабрина санҷиши кӯтоҳро танҳо вақте менависад, ки каси дигар онро такрор карда тавонад."
+        },
+        {
+          "resident_id": "cha_family_01_n02",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Беҳрӯз байни шитоб ва анҷом додани озмоиши барои ҳама равшан фарқ мегузорад."
+        },
+        {
+          "resident_id": "cha_family_01_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Абдулло ба ҷойи даст задан ба асбоб аз дур садоҳоро мешуморад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "cha_family_01_seed_a",
+          "resident_id": "cha_somon",
+          "memory_id": "cha_family_01_memory",
+          "intent": "compare_clues"
+        },
+        {
+          "id": "cha_family_01_seed_b",
+          "resident_id": "cha_family_01_n03",
+          "memory_id": "cha_family_01_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "cha_family_02",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "cha_home_02"
+      },
+      "title_tg": "Нишонаи чашма дар рӯймол",
+      "topic": "craft",
+      "context_sources": [
+        "unesco_chakan"
+      ],
+      "kin_reference": [
+        "partner",
+        "cha_yusuf",
+        "cha_sitora"
+      ],
+      "events": [
+        {
+          "id": "cha_family_02_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "cha_yusuf",
+            "cha_sitora",
+            "cha_family_02_n01"
+          ],
+          "text_tg": "Маърифат роҳи чашмаро ба Юсуф бо ду нишонаи куҳна ёд дода буд. Ситора пешниҳод кард, ки хотираро ҳамчун нақши сода тасвир кунанд, на ҳамчун харитаи роҳ."
+        },
+        {
+          "id": "cha_family_02_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "cha_family_02_n01",
+            "cha_family_02_n02"
+          ],
+          "text_tg": "Фарзона пурсид, ки чаро нақш як бор кунҷдор ва як бор гирд аст. Маърифат ёдрас кард, ки нақш маҳз хотира аст, на харита."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "cha_yusuf",
+          "age_years": 36,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Юсуф ҳангоми тавсифи маҳал аввал нишонаи калон ва баъд тағйири фаслро мегӯяд."
+        },
+        {
+          "resident_id": "cha_sitora",
+          "age_years": 33,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Ситора нақшро ба каси дигар намебандад ва аз ду ранги ҳамсоя истифода мекунад."
+        },
+        {
+          "resident_id": "cha_family_02_n01",
+          "age_years": 65,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Маърифат хуб дар ёд дорад, ки ҳангоми роҳнамоӣ кадом нишона вобаста ба фасл иваз мешавад."
+        },
+        {
+          "resident_id": "cha_family_02_n02",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Фарзона дӯст медорад маънои шакли нақшро пеш аз нусхабардорӣ фаҳмад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "cha_family_02_seed_a",
+          "resident_id": "cha_yusuf",
+          "memory_id": "cha_family_02_memory",
+          "intent": "remember_pattern"
+        },
+        {
+          "id": "cha_family_02_seed_b",
+          "resident_id": "cha_family_02_n02",
+          "memory_id": "cha_family_02_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "cha_family_03",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "cha_home_03"
+      },
+      "title_tg": "Нақши борони кӯтоҳ",
+      "topic": "water",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "cha_jamshed",
+        "cha_firuza"
+      ],
+      "events": [
+        {
+          "id": "cha_family_03_memory",
+          "season": "spring",
+          "years_ago": 3,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "cha_jamshed",
+            "cha_firuza"
+          ],
+          "text_tg": "Ҷамшед ва Фирӯза як бор аз замини нам гумон карданд, ки шаб борони дароз гузаштааст. Нишонаҳои боронро аз болои санг то ҷои салқин муқоиса карда, хатарҳои хулосаи шитобкоронаро фаҳмиданд."
+        },
+        {
+          "id": "cha_family_03_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "cha_family_03_n01",
+            "cha_family_03_n02"
+          ],
+          "text_tg": "Шаҳриёр рӯйхати нишонаҳоро аз ёд хонд; Дилноза як қатраи боқимондаро нишон дод. Қатра ба онҳо саволи нави хуб дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "cha_jamshed",
+          "age_years": 38,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Ҷамшед пеш аз кор дар боғ ба ҷои намнок ва пушти санг менигарад."
+        },
+        {
+          "resident_id": "cha_firuza",
+          "age_years": 35,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Фирӯза дар тавзеҳ фарқи борон ва сояро бо мисоли одӣ мефаҳмонад."
+        },
+        {
+          "resident_id": "cha_family_03_n01",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Шаҳриёр ба рӯйхат нишонаеро илова мекунад, ки худаш онро санҷидааст."
+        },
+        {
+          "resident_id": "cha_family_03_n02",
+          "age_years": 6,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Дилноза нишонаҳои хурдеро мебинад, ки ба чашми калонсол намерасанд."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "cha_family_03_seed_a",
+          "resident_id": "cha_jamshed",
+          "memory_id": "cha_family_03_memory",
+          "intent": "remember_water_context"
+        },
+        {
+          "id": "cha_family_03_seed_b",
+          "resident_id": "cha_family_03_n02",
+          "memory_id": "cha_family_03_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p010",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p010"
+      },
+      "title_tg": "Шарҳи дастаи ҳамвор",
+      "topic": "woodwork",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "partner",
+        "p010_n01",
+        "p010_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p010_memory",
+          "season": "summer",
+          "years_ago": 3,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p010_n01",
+            "p010_n02"
+          ],
+          "text_tg": "Меҳрангез барои кор кунҷи дастаи чӯбиро ҳамвор кард. Зариф гуфт, ки нигоҳ доштани чизҳои майда барои ҳар даст яксон осон нест; онҳо ба ҷои нусхаи аввал ду шаклро муқоиса карданд."
+        },
+        {
+          "id": "household_p010_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p010_n03",
+            "p010_n04",
+            "p010_n05"
+          ],
+          "text_tg": "Қамар дар хотираш фарқ кардани чӯбро аз ранги он ёд овард. Сафина нақш кашид, Амирҷон бо ҳар ду даст онро озмуд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p010_n01",
+          "age_years": 39,
+          "day_role": "health_service",
+          "life_stage": "adult",
+          "perspective_tg": "Зариф дар шарҳи нав аввал мепурсад, ки чӣ нороҳат аст, на ин ки кӣ хато кардааст."
+        },
+        {
+          "resident_id": "p010_n02",
+          "age_years": 37,
+          "day_role": "woodwork",
+          "life_stage": "adult",
+          "perspective_tg": "Меҳрангез кунҷҳои ҳамвору гузариши нармро аз ороиши серкор муҳимтар мешуморад."
+        },
+        {
+          "resident_id": "p010_n03",
+          "age_years": 68,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Қамар чӯбро бо рӯяш мешиносад, вале аз тахмини наврас низ мепурсад."
+        },
+        {
+          "resident_id": "p010_n04",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Сафина барои ҳар ду дасти гуногун андозаи тасвирро яксон мегузорад."
+        },
+        {
+          "resident_id": "p010_n05",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Амирҷон мехоҳад намунаеро бинад, ки бе фишори зиёд дошта шавад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p010_seed_a",
+          "resident_id": "p010_n01",
+          "memory_id": "household_p010_memory",
+          "intent": "remember_material"
+        },
+        {
+          "id": "household_p010_seed_b",
+          "resident_id": "p010_n05",
+          "memory_id": "household_p010_followup",
+          "intent": "explain_access"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p011",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p011"
+      },
+      "title_tg": "Се қисмати роҳнамо",
+      "topic": "notes",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "grandparent_of",
+        "p011_n01",
+        "p011_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p011_memory",
+          "season": "autumn",
+          "years_ago": 4,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "teahouse"
+          },
+          "member_ids": [
+            "p011_n01",
+            "p011_n02"
+          ],
+          "text_tg": "Саломат роҳи Сарбандро ба Ҳумоюн якбора шарҳ дод. Ҳумоюн танҳо нишонаи аввалро ба ёд овард; онҳо роҳнаморо ба се қисмати кӯтоҳ тақсим карданд."
+        },
+        {
+          "id": "household_p011_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p011_n01",
+            "p011_n03"
+          ],
+          "text_tg": "Суман барои қисмати охир нишонаи осонтар пешниҳод кард. Саломат хабар дод, ки пас аз тағйири соя боз санҷиданро дӯст медорад."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p011_n01",
+          "age_years": 69,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Саломат роҳнаморо бо нишонаҳои намоён ба ҷойи масофаи ношинос шарҳ медиҳад."
+        },
+        {
+          "resident_id": "p011_n02",
+          "age_years": 16,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Ҳумоюн роҳнамоиро ба қадамҳои кӯтоҳ ҷудо мекунад, то чизе аз ёдаш наравад."
+        },
+        {
+          "resident_id": "p011_n03",
+          "age_years": 11,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Суман мехоҳад дар роҳнамо чизе бошад, ки худаш аз дур шиносад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p011_seed_a",
+          "resident_id": "p011_n01",
+          "memory_id": "household_p011_memory",
+          "intent": "clarify_message"
+        },
+        {
+          "id": "household_p011_seed_b",
+          "resident_id": "p011_n03",
+          "memory_id": "household_p011_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p012",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p012"
+      },
+      "title_tg": "Ранги меваи хушк",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "partner",
+        "p012_n01",
+        "p012_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p012_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p012_n01",
+            "p012_n02"
+          ],
+          "text_tg": "Шодмон ду намунаи меваи хушкро бо ранги онҳо ҷудо мекард. Нозанин пешниҳод кард, ки тағйирро ҳамчун мушоҳидаи такроршаванда нависанд, на ҳамчун тахмини як рӯз."
+        },
+        {
+          "id": "household_p012_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p012_n03",
+            "p012_n04"
+          ],
+          "text_tg": "Зайнаб расми пешу пасро кашид, Бобоҷон нишон дод, ки ҷойи нур дигар буд. Онҳо намунаро боз як бор дар соя муқоиса карданд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p012_n01",
+          "age_years": 30,
+          "day_role": "teaching",
+          "life_stage": "adult",
+          "perspective_tg": "Нозанин бозсанҷии мушоҳидаи кӯдакро аз ҷавоби сода муҳимтар мебинад."
+        },
+        {
+          "resident_id": "p012_n02",
+          "age_years": 32,
+          "day_role": "food_processing",
+          "life_stage": "adult",
+          "perspective_tg": "Шодмон меваҳои ҳамрангро ҳам аз рӯйи бӯй ҷудо-ҷудо месанҷад."
+        },
+        {
+          "resident_id": "p012_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Зайнаб расми тағйиротро пеш аз интихоби калимаҳои дақиқ мекашад."
+        },
+        {
+          "resident_id": "p012_n04",
+          "age_years": 6,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Бобоҷон ба ҳамон чиз дар ҷойи равшан ва ҷойи соя нигоҳ кардан мехоҳад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p012_seed_a",
+          "resident_id": "p012_n01",
+          "memory_id": "household_p012_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "household_p012_seed_b",
+          "resident_id": "p012_n04",
+          "memory_id": "household_p012_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p013",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p013"
+      },
+      "title_tg": "Хатти пораҳои матоъ",
+      "topic": "craft",
+      "context_sources": [
+        "unesco_chakan"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p013_n01",
+        "p013_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p013_memory",
+          "season": "spring",
+          "years_ago": 4,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p013_n01",
+            "p013_n02"
+          ],
+          "text_tg": "Гулрухсор порчаҳои боқимондаро аз рӯйи андоза ҷудо мекард. Зафар фаҳмид, ки агар самти рахҳо дигар шавад, ду порчаи ҳамандоза ба як шакл монанд намешаванд."
+        },
+        {
+          "id": "household_p013_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p013_n02",
+            "p013_n03"
+          ],
+          "text_tg": "Фаришта дар як расм ду пораро иваз кард. Зафар аз ӯ пурсид, ки кадом кунҷро аввал дидааст."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p013_n01",
+          "age_years": 35,
+          "day_role": "tailoring",
+          "life_stage": "adult",
+          "perspective_tg": "Гулрухсор хати матоъро ҳангоми сарфакорӣ нигоҳ медорад, на танҳо шакли зоҳириро."
+        },
+        {
+          "resident_id": "p013_n02",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Зафар пеш аз андоза гирифтани чорчӯба самти хатҳоро қайд мекунад."
+        },
+        {
+          "resident_id": "p013_n03",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Фаришта нақшҳоро бо гардондани расм мебинад ва тафовутро мефаҳмонад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p013_seed_a",
+          "resident_id": "p013_n01",
+          "memory_id": "household_p013_memory",
+          "intent": "remember_pattern"
+        },
+        {
+          "id": "household_p013_seed_b",
+          "resident_id": "p013_n03",
+          "memory_id": "household_p013_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p014",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p014"
+      },
+      "title_tg": "Тафовути садои об",
+      "topic": "water",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "sibling",
+        "p014_n01",
+        "p014_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p014_memory",
+          "season": "summer",
+          "years_ago": 3,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p014_n01",
+            "p014_n02",
+            "p014_n03"
+          ],
+          "text_tg": "Исмоил аз шунидани садои об дар ҳавои ором мутааҷҷиб шуд. Шаҳло гуфт, ки дар рӯзи шамол садои ҳамон ҷо дигар аст; ба Комрон фаҳмонданд, ки аломатро бо шароити он бояд навишт."
+        },
+        {
+          "id": "household_p014_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p014_n03"
+          ],
+          "text_tg": "Комрон ду вақти мушоҳидаро ҷудо кард. Азбаски дар яке шамол сахт буд, хулосаи пешинаро ихтиёран бознигарӣ кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p014_n01",
+          "age_years": 51,
+          "day_role": "water_service",
+          "life_stage": "adult",
+          "perspective_tg": "Исмоил аввал шароити мушоҳидаи обро менависад, баъд ба он маънӣ медиҳад."
+        },
+        {
+          "resident_id": "p014_n02",
+          "age_years": 30,
+          "day_role": "shop_work",
+          "life_stage": "adult",
+          "perspective_tg": "Шаҳло аз мардум барои тасдиқи як аломат саволи сода ва кӯтоҳ мепурсад."
+        },
+        {
+          "resident_id": "p014_n03",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Комрон мехоҳад садо ва вақти мушоҳидаро бо ду сутуни гуногун дарҷ кунад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p014_seed_a",
+          "resident_id": "p014_n01",
+          "memory_id": "household_p014_memory",
+          "intent": "remember_water_context"
+        },
+        {
+          "id": "household_p014_seed_b",
+          "resident_id": "p014_n03",
+          "memory_id": "household_p014_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p015",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p015"
+      },
+      "title_tg": "Вохӯрии кӯтоҳ дар ҳавои сард",
+      "topic": "neighbors",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p015_n01",
+        "p015_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p015_memory",
+          "season": "winter",
+          "years_ago": 5,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "teahouse"
+          },
+          "member_ids": [
+            "p015_n01",
+            "p015_n02",
+            "p015_n03"
+          ],
+          "text_tg": "Файзулло аз он нороҳат буд, ки дар як рӯзи сарди Сарбанд хабарҳо дер мерасиданд. Давлатбӣ ва Каромат бо ӯ қарор карданд, ки як баёнро равшан нависанд ва сухани нопурраро такрор накунанд."
+        },
+        {
+          "id": "household_p015_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p015_n02",
+            "p015_n03"
+          ],
+          "text_tg": "Баъдтар Давлатбӣ ду хабари тақрибан якхеларо муқоиса кард. Каромат дарҳол ҷои вохӯрии пештар гуфташударо аз ҷумлаи нав ҷудо кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p015_n01",
+          "age_years": 74,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Файзулло қадри вақтшиносӣ медонад, аммо хабареро, ки нашунидааст, ба каси дигар нисбат намедиҳад."
+        },
+        {
+          "resident_id": "p015_n02",
+          "age_years": 45,
+          "day_role": "health_service",
+          "life_stage": "adult",
+          "perspective_tg": "Давлатбӣ вақте матне норавшан аст онро бо истилоҳи сода барои хонандаи дигар менависад."
+        },
+        {
+          "resident_id": "p015_n03",
+          "age_years": 41,
+          "day_role": "transport",
+          "life_stage": "adult",
+          "perspective_tg": "Каромат пеш аз ҳаракат фарқи ҷойи гуфташуда ва макони воқеан вохӯриро мепурсад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p015_seed_a",
+          "resident_id": "p015_n01",
+          "memory_id": "household_p015_memory",
+          "intent": "listen_to_memory"
+        },
+        {
+          "id": "household_p015_seed_b",
+          "resident_id": "p015_n03",
+          "memory_id": "household_p015_followup",
+          "intent": "clarify_message"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p016",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p016"
+      },
+      "title_tg": "Аломате барои хабарҳои дер",
+      "topic": "notes",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "p016_n01",
+        "p016_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p016_memory",
+          "season": "winter",
+          "years_ago": 4,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p016_n01",
+            "p016_n02"
+          ],
+          "text_tg": "Ҷовид ва Шаҳноз пас аз хабари ба қафо монда ду тарзи навиштани вақти вохӯриро муқоиса карданд. Ба ҷои гузоштани танҳо соат онҳо ҷойро ҳам навиштанд."
+        },
+        {
+          "id": "household_p016_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p016_n03",
+            "p016_n04",
+            "p016_n05"
+          ],
+          "text_tg": "Мирзо ва Шабнам ин усулро бо як санҷиши хондан озмуданд. Ҳанифа аз аломати хурди саргаҳ ба ҷойи рақамҳо истифода кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p016_n01",
+          "age_years": 46,
+          "day_role": "minibus_service",
+          "life_stage": "adult",
+          "perspective_tg": "Ҷовид суроға ва вақти роҳро ҳамеша ҳамчун ду маълумоти ҷудо нигоҳ медорад."
+        },
+        {
+          "resident_id": "p016_n02",
+          "age_years": 41,
+          "day_role": "clinic_admin",
+          "life_stage": "adult",
+          "perspective_tg": "Шаҳноз ҷумлаи нофаҳморо пеш аз ба дигар кас расондан бозхонӣ мекунад."
+        },
+        {
+          "resident_id": "p016_n03",
+          "age_years": 16,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Мирзо дар санҷиши нав аз дигар кас мехоҳад, ки бе роҳнамоӣ нишониро бихонад."
+        },
+        {
+          "resident_id": "p016_n04",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Шабнам нуқтаи фарқкунандаи ду нишонии монандро зуд мебинад."
+        },
+        {
+          "resident_id": "p016_n05",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Ҳанифа аломати ҳамшаклро дар саҳифа зудтар аз рақам пайдо мекунад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p016_seed_a",
+          "resident_id": "p016_n01",
+          "memory_id": "household_p016_memory",
+          "intent": "clarify_message"
+        },
+        {
+          "id": "household_p016_seed_b",
+          "resident_id": "p016_n05",
+          "memory_id": "household_p016_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p017",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p017"
+      },
+      "title_tg": "Ду шарҳи як садо",
+      "topic": "learning",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "p017_n01",
+        "p017_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p017_memory",
+          "season": "spring",
+          "years_ago": 3,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p017_n01",
+            "p017_n02"
+          ],
+          "text_tg": "Моҳира як садоро тавре шарҳ дод, ки ба кори таъмир мувофиқ буд. Эҳсон онро барои хонандаи нав бо вожаҳои дигар гуфт; ҳар ду фаҳмиданд, ки як мисол барои ҳама кор намекунад."
+        },
+        {
+          "id": "household_p017_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p017_n03",
+            "p017_n04"
+          ],
+          "text_tg": "Соҳиб намунаи кӯтоҳро интихоб кард, Малика аз мисоли тамоман дигар истифода бурд. Волидон ҳар ду роҳро қабул карданд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p017_n01",
+          "age_years": 36,
+          "day_role": "phone_repair",
+          "life_stage": "adult",
+          "perspective_tg": "Моҳира дар шарҳи таъмир аз муқоиса бо ашёи шинос истифода мебарад."
+        },
+        {
+          "resident_id": "p017_n02",
+          "age_years": 38,
+          "day_role": "teaching",
+          "life_stage": "adult",
+          "perspective_tg": "Эҳсон мефаҳмад, ки хонанда метавонад ба ҳамон натиҷа бо роҳи тамоман дигар бирасад."
+        },
+        {
+          "resident_id": "p017_n03",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Соҳиб шарҳи кӯтоҳро хуб дар ёд мегирад, агар қоидааш рӯшан бошад."
+        },
+        {
+          "resident_id": "p017_n04",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Малика барои қоидаи кӯҳна мисоли нав фикр карда, фаҳмиши худро месанҷад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p017_seed_a",
+          "resident_id": "p017_n01",
+          "memory_id": "household_p017_memory",
+          "intent": "ask_question"
+        },
+        {
+          "id": "household_p017_seed_b",
+          "resident_id": "p017_n04",
+          "memory_id": "household_p017_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p018",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p018"
+      },
+      "title_tg": "Гуфтугӯи назди дастархон",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "partner",
+        "p018_n01",
+        "p018_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p018_memory",
+          "season": "summer",
+          "years_ago": 2,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "teahouse"
+          },
+          "member_ids": [
+            "p018_n01",
+            "p018_n02"
+          ],
+          "text_tg": "Наргис тафовути таъми меваи нав ва хушкро тавсиф кард, Содиқ бошад аз фарқи ҳаво дар роҳ гуфт. Аз ҳар гуфтугӯ нишонаи ҷудо гирифтанд, на як сабаби ягона."
+        },
+        {
+          "id": "household_p018_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p018_n03",
+            "p018_n04",
+            "p018_n05",
+            "p018_n06"
+          ],
+          "text_tg": "Гулчеҳра ба Масрур, Мавҷуда ва Меҳроб як намунаи дигар нишон дод. Ҳар кас мустақилона дигаргунӣ нависад ё бигӯяд, шарт гузоштанд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p018_n01",
+          "age_years": 35,
+          "day_role": "food_processing",
+          "life_stage": "adult",
+          "perspective_tg": "Наргис тавсифи таъмро аз таоми дӯстдоштаи ҳар кас ҷудо мекунад."
+        },
+        {
+          "resident_id": "p018_n02",
+          "age_years": 38,
+          "day_role": "transport",
+          "life_stage": "adult",
+          "perspective_tg": "Содиқ шароити роҳро бо мавқеи соя ва вақти сафар тавсиф мекунад."
+        },
+        {
+          "resident_id": "p018_n03",
+          "age_years": 60,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Гулчеҳра ба хурдсолон фурсат медиҳад, ки фарқи ду таъмро бидуни кӯмак бифаҳманд."
+        },
+        {
+          "resident_id": "p018_n04",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Масрур барои муқоиса дар ду сатри алоҳида менависад."
+        },
+        {
+          "resident_id": "p018_n05",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Мавҷуда рангро пеш аз шунидани фикри дигар кас мушоҳида мекунад."
+        },
+        {
+          "resident_id": "p018_n06",
+          "age_years": 6,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Меҳроб барои ду таъм ду номи хандаовару фарқкунанда интихоб мекунад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p018_seed_a",
+          "resident_id": "p018_n01",
+          "memory_id": "household_p018_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "household_p018_seed_b",
+          "resident_id": "p018_n06",
+          "memory_id": "household_p018_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p019",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p019"
+      },
+      "title_tg": "Лаҳзаи омода шудани нон",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p019_n01",
+        "p019_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p019_memory",
+          "season": "autumn",
+          "years_ago": 4,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "teahouse"
+          },
+          "member_ids": [
+            "p019_n01",
+            "p019_n02"
+          ],
+          "text_tg": "Мансур ва Парвина дар боби нишон додани вақти омодагӣ гуногун фикр карданд: ӯ ба тағйири ранг, Парвина ба як нишонаи дигар таваҷҷуҳ дошт. Онҳо дар ниҳоят ҳар дуро санҷиданд."
+        },
+        {
+          "id": "household_p019_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p019_n01",
+            "p019_n03"
+          ],
+          "text_tg": "Зарифҷон дар дафтари дарсӣ навишт, ки аломати дуюмро баъд аз якум чӣ тавр шунид. Мансур ба ҷоиз донистани ҳар ду таъкид кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p019_n01",
+          "age_years": 42,
+          "day_role": "baker",
+          "life_stage": "adult",
+          "perspective_tg": "Мансур дар бораи пухтупаз замони тахминиро пешакӣ ва замони мушоҳидаро баъд ҷудо мегӯяд."
+        },
+        {
+          "resident_id": "p019_n02",
+          "age_years": 15,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Парвина тавсифро аз рӯйхати қоидаҳо фарқ мекунад ва мисоли худро меорад."
+        },
+        {
+          "resident_id": "p019_n03",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Зарифҷон мехоҳад бӯй ва садои ҳангоми пухтупазро дар тасвир яксон нагузорад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p019_seed_a",
+          "resident_id": "p019_n01",
+          "memory_id": "household_p019_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "household_p019_seed_b",
+          "resident_id": "p019_n03",
+          "memory_id": "household_p019_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p020",
+      "site_id": "sarband",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p020"
+      },
+      "title_tg": "Ранги ҳезуми намнок",
+      "topic": "woodwork",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "sibling",
+        "p020_n01",
+        "p020_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p020_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p020_n01",
+            "p020_n02"
+          ],
+          "text_tg": "Шукрона ва Муҳаммадалӣ фаҳмиданд, ки сатҳи чӯб дар соя намуди дигар мегирад. Онҳо пеш аз муқоиса ҳар ду намунаро дар як равшанӣ диданд."
+        },
+        {
+          "id": "household_p020_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "sarband",
+            "anchor": "village"
+          },
+          "member_ids": [
+            "p020_n02",
+            "p020_n03"
+          ],
+          "text_tg": "Ясмина фаҳмид, ки доғи равшан аз нур аст, на аз ранги чӯб. Муҳаммадалӣ аз ӯ пурсид, ки агар нуқта кӯчад чӣ мешавад."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p020_n01",
+          "age_years": 38,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Шукрона тағйири рӯйи чӯбро беҳтар дар нури мулоим ҷудо мекунад."
+        },
+        {
+          "resident_id": "p020_n02",
+          "age_years": 33,
+          "day_role": "woodwork",
+          "life_stage": "adult",
+          "perspective_tg": "Муҳаммадалӣ мебинад, ки ранги чӯби нам ҳамеша нишонаи навъи дигари ҳезум нест."
+        },
+        {
+          "resident_id": "p020_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Ясмина ҷойи нурро дар расм қайд мекунад, то муқоиса осон бошад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p020_seed_a",
+          "resident_id": "p020_n01",
+          "memory_id": "household_p020_memory",
+          "intent": "remember_material"
+        },
+        {
+          "id": "household_p020_seed_b",
+          "resident_id": "p020_n03",
+          "memory_id": "household_p020_followup",
+          "intent": "explain_access"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p021",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "bog_infill_01"
+      },
+      "title_tg": "Ранги нахустини зардолу",
+      "topic": "orchard",
+      "context_sources": [
+        "fao_nurseries"
+      ],
+      "kin_reference": [
+        "partner",
+        "p021_n01",
+        "p021_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p021_memory",
+          "season": "spring",
+          "years_ago": 2,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "orchard"
+          },
+          "member_ids": [
+            "p021_n01",
+            "p021_n02"
+          ],
+          "text_tg": "Умеда ранги ду меваи аз ҷойҳои гуногун дидашударо муқоиса кард. Акрам гуфт, ки яктояш дар соя будааст; онҳо пеш аз баҳс ба ҷои якхела нигоҳ карданд."
+        },
+        {
+          "id": "household_p021_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p021_n03",
+            "p021_n04"
+          ],
+          "text_tg": "Ҳамза барои ёфтани фарқ чашмашро каме пӯшид. Моҳинур танҳо нисфи рангро дар расми худ иваз кард, то мушоҳидаи ӯ мушаххас бошад."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p021_n01",
+          "age_years": 31,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Умеда мехоҳад меваҳои соя ва офтобро пеш аз муқоиса як ҷо бинад."
+        },
+        {
+          "resident_id": "p021_n02",
+          "age_years": 33,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Акрам аз фарқи соя ва оби хок зуд саволи нав месозад."
+        },
+        {
+          "resident_id": "p021_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Ҳамза ранги меваҳоро аз дур муқоиса карда, сипас ба барг менигарад."
+        },
+        {
+          "resident_id": "p021_n04",
+          "age_years": 6,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Моҳинур дар расм як қисми ранги меваҳоро иваз мекунад, на тамоми тасвир."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p021_seed_a",
+          "resident_id": "p021_n01",
+          "memory_id": "household_p021_memory",
+          "intent": "observe_growth"
+        },
+        {
+          "id": "household_p021_seed_b",
+          "resident_id": "p021_n04",
+          "memory_id": "household_p021_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p022",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "bog_infill_02"
+      },
+      "title_tg": "Намунаи хушкмева барои сафар",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "partner",
+        "p022_n01",
+        "p022_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p022_memory",
+          "season": "summer",
+          "years_ago": 5,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "farm"
+          },
+          "member_ids": [
+            "p022_n01",
+            "p022_n02",
+            "p022_n03"
+          ],
+          "text_tg": "Мавзунаи намунаи хушкмеваро интихоб мекард, Абдулазиз нахуст таъми онро тавсиф кард. Ҳалим хотиррасон кард, ки бӯи зарф низ метавонад ба таассурот таъсир расонад; онҳо саволҳоро ҷудо карданд."
+        },
+        {
+          "id": "household_p022_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p022_n04",
+            "p022_n05",
+            "p022_n06"
+          ],
+          "text_tg": "Анвар барои муқоиса се тавсифи кӯтоҳ навишт. Гесу бо ҳарфҳои равшан ном гузошт ва Нозима тартибро аз рӯйи расм ёд гирифт."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p022_n01",
+          "age_years": 45,
+          "day_role": "food_processing",
+          "life_stage": "adult",
+          "perspective_tg": "Мавзунаи одат дорад намӣ ва бӯи хушкмеваро якбора не, бо навбат санҷад."
+        },
+        {
+          "resident_id": "p022_n02",
+          "age_years": 47,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Абдулазиз аз рӯйи бӯй сабаби тағйирро пурсида, ҷавоби пешакӣ намедиҳад."
+        },
+        {
+          "resident_id": "p022_n03",
+          "age_years": 73,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Ҳалим аз сафарҳои пешин ду хитои бастабандиро бо ҳазл ба ёд меорад."
+        },
+        {
+          "resident_id": "p022_n04",
+          "age_years": 17,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Анвар барои таҷрибаҳои хона тавсифи кӯтоҳ ва сана ҷудо менависад."
+        },
+        {
+          "resident_id": "p022_n05",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Гесу барои хондани дертар хатти равшан ва ҷудокунандаро дӯст медорад."
+        },
+        {
+          "resident_id": "p022_n06",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Нозима рӯйхатро аввал ҳамчун пайдарҳамии расмҳо дар ёд мегирад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p022_seed_a",
+          "resident_id": "p022_n01",
+          "memory_id": "household_p022_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "household_p022_seed_b",
+          "resident_id": "p022_n06",
+          "memory_id": "household_p022_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p023",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "existing_home",
+        "home_id": "bog_infill_03"
+      },
+      "title_tg": "Назди айвон, бе шитоб",
+      "topic": "neighbors",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "grandparent_of",
+        "p023_n01",
+        "p023_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p023_memory",
+          "season": "autumn",
+          "years_ago": 3,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p023_n01",
+            "p023_n02",
+            "p023_n03"
+          ],
+          "text_tg": "Заррина барои ба Мақсуд нишон додани тухмӣ аз як ҳикояи кӯҳна оғоз кард. Маъсума саволро дар бораи ранги худи дона пурсида, риштаи гуфтугӯро дигар кард."
+        },
+        {
+          "id": "household_p023_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p023_n01",
+            "p023_n02",
+            "p023_n03"
+          ],
+          "text_tg": "Мақсуд нишонаи хуберо барои фарқ кардани ду тухмӣ гузошт. Заррина аз Маъсума хоҳиш кард, ки ҷояшро баъди як рӯз аз ёд бигӯяд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p023_n01",
+          "age_years": 67,
+          "day_role": "gardening",
+          "life_stage": "elder",
+          "perspective_tg": "Заррина ба ҳар ду набера фурсат медиҳад, ки пас аз шунидани хотира саволи худро бигиранд."
+        },
+        {
+          "resident_id": "p023_n02",
+          "age_years": 14,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Мақсуд барои таърифи дона аломати шаклро аз аломати ранг ҷудо мекунад."
+        },
+        {
+          "resident_id": "p023_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Маъсума ҷойи гузоштани як чизро бо шакли он пайванд дода ба ёд меорад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p023_seed_a",
+          "resident_id": "p023_n01",
+          "memory_id": "household_p023_memory",
+          "intent": "listen_to_memory"
+        },
+        {
+          "id": "household_p023_seed_b",
+          "resident_id": "p023_n03",
+          "memory_id": "household_p023_followup",
+          "intent": "clarify_message"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p024",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p024"
+      },
+      "title_tg": "Дархости нопурраи як шинос",
+      "topic": "notes",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "p024_n01",
+        "p024_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p024_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bakery"
+          },
+          "member_ids": [
+            "p024_n01",
+            "p024_n02"
+          ],
+          "text_tg": "Мавзуна ва Равшан фаҳмиданд, ки як номи кӯтоҳ барои ду навъи маҳсулот истифода шудааст. Ба ҷои тахмин талош карданд дархостро бо номи пурра, на бо рақам, равшан кунанд."
+        },
+        {
+          "id": "household_p024_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p024_n03",
+            "p024_n04"
+          ],
+          "text_tg": "Далерҷон аз рӯйи рӯйхат калимаи такрориро ёфт. Насиба дархостро аз нав хонд ва фаҳмонд, ки ба кадом фарқ аҳамият дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p024_n01",
+          "age_years": 36,
+          "day_role": "cold_storage",
+          "life_stage": "adult",
+          "perspective_tg": "Мавзуна аввал муайян мекунад, ки кадом ном дар қайд иштибоҳ оварда метавонад."
+        },
+        {
+          "resident_id": "p024_n02",
+          "age_years": 39,
+          "day_role": "shop_work",
+          "life_stage": "adult",
+          "perspective_tg": "Равшан ҳангоми муомила мепурсад, ки кадом навъ дар назар аст, на кадомаш осонтар ёфт мешавад."
+        },
+        {
+          "resident_id": "p024_n03",
+          "age_years": 14,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Далерҷон дар матн монандии ду номи қариб якхеларо зуд мебинад."
+        },
+        {
+          "resident_id": "p024_n04",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Насиба аз рӯйи калимаҳо фарқи ду дархости кӯтоҳро фаҳмондан мехоҳад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p024_seed_a",
+          "resident_id": "p024_n01",
+          "memory_id": "household_p024_memory",
+          "intent": "clarify_message"
+        },
+        {
+          "id": "household_p024_seed_b",
+          "resident_id": "p024_n04",
+          "memory_id": "household_p024_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p025",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p025"
+      },
+      "title_tg": "Як таъми нав барои нон",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p025_n01",
+        "p025_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p025_memory",
+          "season": "spring",
+          "years_ago": 4,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bakery"
+          },
+          "member_ids": [
+            "p025_n01",
+            "p025_n02"
+          ],
+          "text_tg": "Мақсуда ба Нуралӣ гуфт, ки дар тасвири нон танҳо таъм муҳим нест; нармӣ ва вақти пухт низ таъсир доранд. Нуралӣ ин тавзеҳро барои як навишти кӯтоҳи дарсӣ истифода бурд."
+        },
+        {
+          "id": "household_p025_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p025_n01",
+            "p025_n03",
+            "p025_n04"
+          ],
+          "text_tg": "Гулбону таъмро бо расм нишон дод; Шодӣ гуфт, ки он расм бӯйро намефаҳмонад. Мақсуда ду шарҳро дар паҳлуи ҳам қабул кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p025_n01",
+          "age_years": 44,
+          "day_role": "baker",
+          "life_stage": "adult",
+          "perspective_tg": "Мақсуда хислати хамирро аз рӯйи ламс ва вақти кор алоҳида мушоҳида мекунад."
+        },
+        {
+          "resident_id": "p025_n02",
+          "age_years": 16,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Нуралӣ тавсифи таомро бо вожаҳои тақриз омехта кардан намехоҳад."
+        },
+        {
+          "resident_id": "p025_n03",
+          "age_years": 11,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Гулбону барои таъми нав шакли одӣ ва ранги аз худ интихоб мекунад."
+        },
+        {
+          "resident_id": "p025_n04",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Шодӣ барои нақли бӯй аз мисоли гуле истифода мекунад, ки ба ёдаш мерасад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p025_seed_a",
+          "resident_id": "p025_n01",
+          "memory_id": "household_p025_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "household_p025_seed_b",
+          "resident_id": "p025_n04",
+          "memory_id": "household_p025_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p026",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p026"
+      },
+      "title_tg": "Саҳифаи боғ ва саҳифаи кор",
+      "topic": "learning",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "p026_n01",
+        "p026_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p026_memory",
+          "season": "summer",
+          "years_ago": 3,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "orchard"
+          },
+          "member_ids": [
+            "p026_n01",
+            "p026_n02"
+          ],
+          "text_tg": "Раҳима мушоҳидаи дарахтро бо сана навишт. Сино пешниҳод кард, ки қайди дигарро дар саҳифаи озод гузоранд, то маълумоти ҷудогона ба ҳам наомезад."
+        },
+        {
+          "id": "household_p026_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p026_n03",
+            "p026_n04"
+          ],
+          "text_tg": "Аслиддин дар байни ду саҳифа аломати кӯтоҳ гузошт. Омина ба ӯ фаҳмонд, ки аломатро бе хондани ном ҳам метавон шинохт."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p026_n01",
+          "age_years": 35,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Раҳима ба таърихи навда ва ҷойи мушоҳида аҳамияти баробар медиҳад."
+        },
+        {
+          "resident_id": "p026_n02",
+          "age_years": 37,
+          "day_role": "clinic_admin",
+          "life_stage": "adult",
+          "perspective_tg": "Сино рӯйхати корро аз ҳикояи шахсӣ ҷудо нигоҳ медорад ва аз такрор мепурсад."
+        },
+        {
+          "resident_id": "p026_n03",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Аслиддин зуд ёфтани саҳифаро бе ҳамроҳ кардани матн омӯхтааст."
+        },
+        {
+          "resident_id": "p026_n04",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Омина бо ранги алоҳида саҳифаҳои ба ҳам монандро мешиносад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p026_seed_a",
+          "resident_id": "p026_n01",
+          "memory_id": "household_p026_memory",
+          "intent": "ask_question"
+        },
+        {
+          "id": "household_p026_seed_b",
+          "resident_id": "p026_n04",
+          "memory_id": "household_p026_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p027",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p027"
+      },
+      "title_tg": "Саволҳои як рӯзи бодӣ",
+      "topic": "weather",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "sibling",
+        "p027_n01",
+        "p027_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p027_memory",
+          "season": "autumn",
+          "years_ago": 2,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "farm"
+          },
+          "member_ids": [
+            "p027_n01",
+            "p027_n02"
+          ],
+          "text_tg": "Гулшан ва Тоҳир як рӯзи шамолӣ аз дур ба шохи дарахт нигоҳ карданд. Тоҳир самти бодро гуфт, Гулшан аз онҳо хост, ки вақти мушоҳидаро ҳам қайд кунанд."
+        },
+        {
+          "id": "household_p027_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p027_n03",
+            "p027_n04"
+          ],
+          "text_tg": "Иброҳимҷон самти ду бор мушоҳидашударо кашид. Замира назди як тирча нишонаи офтоб гузошт, то вақти дигарро фарқ кунад."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p027_n01",
+          "age_years": 39,
+          "day_role": "teaching",
+          "life_stage": "adult",
+          "perspective_tg": "Гулшан ба шогирд имкон медиҳад, ки аз ҷавоби тайёр пештар мушоҳида кунад."
+        },
+        {
+          "resident_id": "p027_n02",
+          "age_years": 35,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Тоҳир ҳаракати шохро нишона медонад, аммо аз як дарахт барои ҳама хулоса намебарорад."
+        },
+        {
+          "resident_id": "p027_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Иброҳимҷон тирчаҳои шарҳиро аз рӯйи самти воқеан дидааш мегузорад."
+        },
+        {
+          "resident_id": "p027_n04",
+          "age_years": 6,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Замира офтобро бо ранги махсус нишон медиҳад, то расмро рӯзи дигар фаҳмад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p027_seed_a",
+          "resident_id": "p027_n01",
+          "memory_id": "household_p027_memory",
+          "intent": "compare_environment"
+        },
+        {
+          "id": "household_p027_seed_b",
+          "resident_id": "p027_n04",
+          "memory_id": "household_p027_followup",
+          "intent": "share_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p028",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p028"
+      },
+      "title_tg": "Ду зарф, ду ченак",
+      "topic": "repair",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "p028_n01",
+        "p028_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p028_memory",
+          "season": "winter",
+          "years_ago": 2,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bakery"
+          },
+          "member_ids": [
+            "p028_n01",
+            "p028_n02"
+          ],
+          "text_tg": "Моҳпайкар андозаҳои ду зарфро барои як таҷрибаи синфӣ шарҳ дод. Насрулло дид, ки як андоза аз лаб ва дигаре аз дарун гирифта шудааст; онҳо вожаҳои ченкуниро дақиқ карданд."
+        },
+        {
+          "id": "household_p028_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p028_n03"
+          ],
+          "text_tg": "Файзалӣ аз рӯйи нақша фарқи ду андозаро ёфт. Баъд пешниҳоди худашро бо дасти холӣ ва бе асбоб нишон дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p028_n01",
+          "age_years": 31,
+          "day_role": "food_processing",
+          "life_stage": "adult",
+          "perspective_tg": "Моҳпайкар пеш аз ҳисоб аз каси дигар мепурсад, ки чен аз куҷо сар мешавад."
+        },
+        {
+          "resident_id": "p028_n02",
+          "age_years": 33,
+          "day_role": "mechanic",
+          "life_stage": "adult",
+          "perspective_tg": "Насрулло нуқтаи саршавии ҳилқаро дар нақша бо аломати содда нишон медиҳад."
+        },
+        {
+          "resident_id": "p028_n03",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Файзалӣ бо ишораи ангушт роҳи ченро нишон медиҳад ва номи қисмҳоро баъд мехонад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p028_seed_a",
+          "resident_id": "p028_n01",
+          "memory_id": "household_p028_memory",
+          "intent": "compare_clues"
+        },
+        {
+          "id": "household_p028_seed_b",
+          "resident_id": "p028_n03",
+          "memory_id": "household_p028_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p029",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p029"
+      },
+      "title_tg": "Хотираи дарози як фасл",
+      "topic": "neighbors",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p029_n01",
+        "p029_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p029_memory",
+          "season": "spring",
+          "years_ago": 5,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "orchard"
+          },
+          "member_ids": [
+            "p029_n01",
+            "p029_n02",
+            "p029_n03"
+          ],
+          "text_tg": "Ҳусния барои Рӯзибой аз фасле гуфт, ки растаниҳо дертар сабзида буданд. Рӯзибой ба гуфтаи ӯ санаи тахминӣ гузошт; Соро гуфт, ки беҳтар аст номуайяниро ошкор гузоранд."
+        },
+        {
+          "id": "household_p029_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p029_n01",
+            "p029_n02",
+            "p029_n03"
+          ],
+          "text_tg": "Минбаъд дар суҳбати хона Ҳусния ду санаи эҳтимолиро омехта накард. Соро ва Рӯзибой маҷбур накарданд, ки хотираро ба як рӯз маҳдуд намояд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p029_n01",
+          "age_years": 70,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Ҳусния барои нақл аз фасл ва рӯйдодҳои паҳлуӣ бештар аз рақамҳо истифода мебарад."
+        },
+        {
+          "resident_id": "p029_n02",
+          "age_years": 42,
+          "day_role": "orchard_work",
+          "life_stage": "adult",
+          "perspective_tg": "Рӯзибой санаи тахминиро ба ҷойи санаи дақиқ вонамуд намекунад."
+        },
+        {
+          "resident_id": "p029_n03",
+          "age_years": 36,
+          "day_role": "health_service",
+          "life_stage": "adult",
+          "perspective_tg": "Соро ҳангоми шунидани хотира пеш аз хулоса як дақиқа хомӯш меистад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p029_seed_a",
+          "resident_id": "p029_n01",
+          "memory_id": "household_p029_memory",
+          "intent": "listen_to_memory"
+        },
+        {
+          "id": "household_p029_seed_b",
+          "resident_id": "p029_n03",
+          "memory_id": "household_p029_followup",
+          "intent": "clarify_message"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p030",
+      "site_id": "bogiston",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p030"
+      },
+      "title_tg": "Нишонаи хуб дар барг",
+      "topic": "learning",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "partner",
+        "p030_n01",
+        "p030_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p030_memory",
+          "season": "summer",
+          "years_ago": 3,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "farm"
+          },
+          "member_ids": [
+            "p030_n01",
+            "p030_n02"
+          ],
+          "text_tg": "Суҳроб ва Шоира вақти нишон додани ду барг фаҳмиданд, ки номҳои дар паҳлӯи онҳо навишта ба ҳам монанданд. Барои падидаи гуногун ду расми боандоза интихоб карданд."
+        },
+        {
+          "id": "household_p030_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "bogiston",
+            "anchor": "bogiston"
+          },
+          "member_ids": [
+            "p030_n03",
+            "p030_n04"
+          ],
+          "text_tg": "Садаф як аломати канор ва Зиёдулло як аломати миёнаро ёфтанд. Ҳар ду маҷбур набуданд як нишона интихоб кунанд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p030_n01",
+          "age_years": 36,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Суҳроб барои шарҳи барг фарқи канор ва хатҳои дохилиро ҷудо мекунад."
+        },
+        {
+          "resident_id": "p030_n02",
+          "age_years": 33,
+          "day_role": "teaching",
+          "life_stage": "adult",
+          "perspective_tg": "Шоира ба ҷавобҳои гуногуне, ки ҳар ду далел доранд, ҷой медиҳад."
+        },
+        {
+          "resident_id": "p030_n03",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Садаф нишонаи асосиро дар канори барг ҷустуҷӯ мекунад."
+        },
+        {
+          "resident_id": "p030_n04",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Зиёдулло аз хатти марказ сар карда, ба тарафи канор менигарад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p030_seed_a",
+          "resident_id": "p030_n01",
+          "memory_id": "household_p030_memory",
+          "intent": "ask_question"
+        },
+        {
+          "id": "household_p030_seed_b",
+          "resident_id": "p030_n04",
+          "memory_id": "household_p030_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p031",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p031"
+      },
+      "title_tg": "Куҷо садои чашма дигар шуд",
+      "topic": "water",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "p031_n01",
+        "p031_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p031_memory",
+          "season": "autumn",
+          "years_ago": 4,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p031_n01",
+            "p031_n02",
+            "p031_n03"
+          ],
+          "text_tg": "Зебинисо вақти гузаштан аз як ҷои водӣ садои тағйирёфтаро дар хотир дошт. Ҷамол гуфт, ки овози об аз девора ва ҷои шунаванда низ вобаста аст; Ҳусайн онҳоро ба ёди ҷои мушоҳида баргардонд."
+        },
+        {
+          "id": "household_p031_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p031_n04",
+            "p031_n05"
+          ],
+          "text_tg": "Шариф дар тавзеҳ ҷои гӯш карданро қайд кард, Муборак соли гузашта дар ҳамон ҳикоя расми худро кашид."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p031_n01",
+          "age_years": 38,
+          "day_role": "transport",
+          "life_stage": "adult",
+          "perspective_tg": "Зебинисо суръати боқимондаи роҳро бо садои об тахмин намекунад."
+        },
+        {
+          "resident_id": "p031_n02",
+          "age_years": 41,
+          "day_role": "water_service",
+          "life_stage": "adult",
+          "perspective_tg": "Ҷамол мехоҳад садо ҳамеша бо ҷои мушоҳида якҷо гуфта шавад."
+        },
+        {
+          "resident_id": "p031_n03",
+          "age_years": 74,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Ҳусайн бештар ҷойеро, ки шунаванда истодааст, дар хотир нигоҳ медорад."
+        },
+        {
+          "resident_id": "p031_n04",
+          "age_years": 14,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Шариф дар нақша ҷойи шунавандаро аз ҷойи воқеаи шарҳшуда ҷудо мекунад."
+        },
+        {
+          "resident_id": "p031_n05",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Муборак як овози хотирмонро бо ранги интихобкардаи худ тасвир мекунад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p031_seed_a",
+          "resident_id": "p031_n01",
+          "memory_id": "household_p031_memory",
+          "intent": "remember_water_context"
+        },
+        {
+          "id": "household_p031_seed_b",
+          "resident_id": "p031_n05",
+          "memory_id": "household_p031_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p032",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p032"
+      },
+      "title_tg": "Пеш аз кушодан савол додан",
+      "topic": "repair",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "p032_n01",
+        "p032_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p032_memory",
+          "season": "winter",
+          "years_ago": 4,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "workshop"
+          },
+          "member_ids": [
+            "p032_n01",
+            "p032_n02"
+          ],
+          "text_tg": "Шамсия айберо бо пурсидани вақти пайдоишаш ҷудо кард. Фаррух гуфт, ки касе дар суҳбати дертар онро дигар хел ёд карда буд; онҳо ду нақлро яксон ҳисоб накарданд."
+        },
+        {
+          "id": "household_p032_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p032_n03",
+            "p032_n04",
+            "p032_n05"
+          ],
+          "text_tg": "Алӣ дар рӯйхати кӯтоҳ саволи худро илова кард. Анзурат аломати такрориро ёфт, Ҷаҳоноро танҳо саҳифаи дурустро нишон дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p032_n01",
+          "age_years": 37,
+          "day_role": "mechanic",
+          "life_stage": "adult",
+          "perspective_tg": "Шамсия пеш аз санҷиши қисм вақт ва аломатро аз ҳам ҷудо мекунад."
+        },
+        {
+          "resident_id": "p032_n02",
+          "age_years": 39,
+          "day_role": "tea_service",
+          "life_stage": "adult",
+          "perspective_tg": "Фаррух тафовути суҳбати аввал ва нақли дертарро ба ёд нигоҳ медорад."
+        },
+        {
+          "resident_id": "p032_n03",
+          "age_years": 14,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Алӣ ба ҷойи тахмини нав як саволи ба санҷиш мувофиқ меандешад."
+        },
+        {
+          "resident_id": "p032_n04",
+          "age_years": 11,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Анзурат аломатҳои такроршударо ба сутуни ҷудо мекӯчонад."
+        },
+        {
+          "resident_id": "p032_n05",
+          "age_years": 6,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Ҷаҳоноро мехоҳад саҳифаи дурустро аз рӯйи нишонаи боло ёбад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p032_seed_a",
+          "resident_id": "p032_n01",
+          "memory_id": "household_p032_memory",
+          "intent": "compare_clues"
+        },
+        {
+          "id": "household_p032_seed_b",
+          "resident_id": "p032_n05",
+          "memory_id": "household_p032_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p033",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p033"
+      },
+      "title_tg": "Ҷумлае, ки нафаҳмида монд",
+      "topic": "notes",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "grandparent_of",
+        "p033_n01",
+        "p033_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p033_memory",
+          "season": "spring",
+          "years_ago": 3,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p033_n01",
+            "p033_n02"
+          ],
+          "text_tg": "Робия ба Анис қиссаеро нақл кард, ки як ҷумлааш аз хотир рехта буд. Анис ба ҷои пур кардани ҷойи холӣ ду эҳтимолро ҷудо навишт."
+        },
+        {
+          "id": "household_p033_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p033_n01",
+            "p033_n03"
+          ],
+          "text_tg": "Майсара хоҳиш кард, ки ҷойи холиро бо аломати рӯшан нишон диҳанд. Робия гуфт, ки аз худ калима насозанд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p033_n01",
+          "age_years": 68,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Робия ҳангоми нақл хомӯширо ба маънои фаромӯшӣ мегузорад, на далели воқеаи дигар."
+        },
+        {
+          "resident_id": "p033_n02",
+          "age_years": 15,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Анис дар дафтар сухани дақиқ ва тахмини худро бо аломатҳои гуногун ҷудо мекунад."
+        },
+        {
+          "resident_id": "p033_n03",
+          "age_years": 9,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Майсара мехоҳад хонанда дарҳол бинад, ки кадом ҷумла нопурра мондааст."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p033_seed_a",
+          "resident_id": "p033_n01",
+          "memory_id": "household_p033_memory",
+          "intent": "clarify_message"
+        },
+        {
+          "id": "household_p033_seed_b",
+          "resident_id": "p033_n03",
+          "memory_id": "household_p033_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p034",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p034"
+      },
+      "title_tg": "Як савол барои ду нафар",
+      "topic": "notes",
+      "context_sources": [
+        "unicef_climate"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p034_n01",
+        "p034_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p034_memory",
+          "season": "summer",
+          "years_ago": 3,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p034_n01",
+            "p034_n02"
+          ],
+          "text_tg": "Сафар аз рӯйи дафтар дид, ки ду дархостро бо як номи якхела навиштааст. Хуршеда дар бораи фарқи онҳо пурсид; пеш аз ҷавоб ҳар дуро алоҳида хонданд."
+        },
+        {
+          "id": "household_p034_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p034_n02",
+            "p034_n03"
+          ],
+          "text_tg": "Салим барои хонандаи нав дар оғози ҳар дархост нишонаи гуногун гузошт. Хуршеда санҷид, ки бе хониши дароз ҳам онҳоро метавон фарқ кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p034_n01",
+          "age_years": 38,
+          "day_role": "shop_work",
+          "life_stage": "adult",
+          "perspective_tg": "Сафар фикри харидорро бозпас мехонад, вақте ки ду дархост ба ҳам наздиканд."
+        },
+        {
+          "resident_id": "p034_n02",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Хуршеда ба ҷойи дуруст шумурдани ҷавоб саволеро эҳтиром мекунад, ки ихтилофро нишон медиҳад."
+        },
+        {
+          "resident_id": "p034_n03",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Салим кӯшиш мекунад, ки нишонаеро созад, ки аз дур бо калимаи дигар омехта нашавад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p034_seed_a",
+          "resident_id": "p034_n01",
+          "memory_id": "household_p034_memory",
+          "intent": "clarify_message"
+        },
+        {
+          "id": "household_p034_seed_b",
+          "resident_id": "p034_n03",
+          "memory_id": "household_p034_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p035",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p035"
+      },
+      "title_tg": "Нишонаи хурд дар рӯйи матоъ",
+      "topic": "craft",
+      "context_sources": [
+        "unesco_chakan"
+      ],
+      "kin_reference": [
+        "sibling",
+        "p035_n01",
+        "p035_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p035_memory",
+          "season": "autumn",
+          "years_ago": 2,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p035_n01",
+            "p035_n02"
+          ],
+          "text_tg": "Гулистон ва Сайёра аз шаклҳои хурди барг барои як намуна баҳс карданд. Онҳо нишонаеро интихоб карданд, ки ҳар ду хурдсол ҳам дарҳол бидуни тавзеҳ онро фарқ кунанд."
+        },
+        {
+          "id": "household_p035_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p035_n02",
+            "p035_n03",
+            "p035_n04"
+          ],
+          "text_tg": "Марям ранги дигар пешниҳод кард ва Ромиш расмро чаппа гардонд. Сайёра фарқи шаклро аз тағйири ранг ҷудогона нишон дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p035_n01",
+          "age_years": 36,
+          "day_role": "gardening",
+          "life_stage": "adult",
+          "perspective_tg": "Гулистон нақши баргро аз рӯйи хатҳои дохилӣ ба дигарон фаҳмонданро дӯст медорад."
+        },
+        {
+          "resident_id": "p035_n02",
+          "age_years": 33,
+          "day_role": "tailoring",
+          "life_stage": "adult",
+          "perspective_tg": "Сайёра дар тарҳ аввал шакли ҷудошавандаро интихоб мекунад, баъд рангро месанҷад."
+        },
+        {
+          "resident_id": "p035_n03",
+          "age_years": 10,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Марям агар ду нақш бо ҳам омехта шаванд, ранги нуқтаи хурдро иваз мекунад."
+        },
+        {
+          "resident_id": "p035_n04",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Ромиш аз рӯйи чаппа гардондани расм мебинад, ки он ҳанӯз шинохтанӣ аст."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p035_seed_a",
+          "resident_id": "p035_n01",
+          "memory_id": "household_p035_memory",
+          "intent": "remember_pattern"
+        },
+        {
+          "id": "household_p035_seed_b",
+          "resident_id": "p035_n04",
+          "memory_id": "household_p035_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p036",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p036"
+      },
+      "title_tg": "Ҷои хабар дар вақти борон",
+      "topic": "water",
+      "context_sources": [
+        "fao_tajik_families"
+      ],
+      "kin_reference": [
+        "partner",
+        "p036_n01",
+        "p036_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p036_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p036_n01",
+            "p036_n02"
+          ],
+          "text_tg": "Диёра хабареро хонда натавонист, зеро навишташ пора-пора шуда буд. Қурбон аз онҳо хост ҷои мушоҳидаи обро дар ҳар порча такрор кунанд, то хабар бо иваз шудани тартиб гум нашавад."
+        },
+        {
+          "id": "household_p036_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p036_n03",
+            "p036_n04"
+          ],
+          "text_tg": "Бону ду порчаро ба тартиб гузошт; Фаросат якеашро аз нишонаи аввал шинохт. Ҳар ду гуфтанд, ки вақти гуфтан ҳам лозим будааст."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p036_n01",
+          "age_years": 34,
+          "day_role": "phone_repair",
+          "life_stage": "adult",
+          "perspective_tg": "Диёра дар хабари кӯтоҳ калимаҳои барои хонандаи дигар муҳимро нигоҳ медорад."
+        },
+        {
+          "resident_id": "p036_n02",
+          "age_years": 37,
+          "day_role": "water_service",
+          "life_stage": "adult",
+          "perspective_tg": "Қурбон ба ғайр аз вақти мушоҳида ҳамеша дақиқ мепурсад, ки он дар куҷо буд."
+        },
+        {
+          "resident_id": "p036_n03",
+          "age_years": 11,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Бону аз байни ду нишонаи монанд калимаи боэътимодтаринро интихоб мекунад."
+        },
+        {
+          "resident_id": "p036_n04",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Фаросат дар паёми нав аввал нишона ва баъд калимаи ба ёдаш мондаро мебинад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p036_seed_a",
+          "resident_id": "p036_n01",
+          "memory_id": "household_p036_memory",
+          "intent": "remember_water_context"
+        },
+        {
+          "id": "household_p036_seed_b",
+          "resident_id": "p036_n04",
+          "memory_id": "household_p036_followup",
+          "intent": "compare_clues"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p037",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p037"
+      },
+      "title_tg": "Хотираи се ҷойи вохӯрӣ",
+      "topic": "neighbors",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "parent_of",
+        "p037_n01",
+        "p037_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p037_memory",
+          "season": "spring",
+          "years_ago": 5,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "workshop"
+          },
+          "member_ids": [
+            "p037_n01",
+            "p037_n02",
+            "p037_n03"
+          ],
+          "text_tg": "Пӯлод се ҷои вохӯриро аз гузашта ба ёд овард, аммо Иноят гуфт, ки замони ҳар кадом яксон набуд. Ҳанифа тақсим кардани хотираро аз рӯйи ҷой ва фасл пешниҳод кард."
+        },
+        {
+          "id": "household_p037_followup",
+          "season": "summer",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p037_n01",
+            "p037_n02"
+          ],
+          "text_tg": "Иноят нишонаи нобоварро ҳамчун савол нигоҳ дошт. Пӯлод гуфт, ки агар далел набошад, хотираро ба каси дигар набояд нисбат дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p037_n01",
+          "age_years": 69,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Пӯлод дар нақли дароз баъзе ҷойҳоро дақиқ ва баъзеро ошкоро тахминӣ мегӯяд."
+        },
+        {
+          "resident_id": "p037_n02",
+          "age_years": 44,
+          "day_role": "transport",
+          "life_stage": "adult",
+          "perspective_tg": "Иноят нишонаи роҳро аз сабаби баргузории вохӯрӣ фарқ мекунад."
+        },
+        {
+          "resident_id": "p037_n03",
+          "age_years": 38,
+          "day_role": "clinic_admin",
+          "life_stage": "adult",
+          "perspective_tg": "Ҳанифа барои лавозими фаромӯшшуда сатри холӣ мегузорад, на як маълумоти тахминӣ."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p037_seed_a",
+          "resident_id": "p037_n01",
+          "memory_id": "household_p037_memory",
+          "intent": "listen_to_memory"
+        },
+        {
+          "id": "household_p037_seed_b",
+          "resident_id": "p037_n02",
+          "memory_id": "household_p037_followup",
+          "intent": "clarify_message"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p038",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p038"
+      },
+      "title_tg": "Мувофиқ кардани гуногунии андоза",
+      "topic": "craft",
+      "context_sources": [
+        "unesco_chakan"
+      ],
+      "kin_reference": [
+        "partner",
+        "p038_n01",
+        "p038_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p038_memory",
+          "season": "summer",
+          "years_ago": 4,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "workshop"
+          },
+          "member_ids": [
+            "p038_n01",
+            "p038_n02"
+          ],
+          "text_tg": "Хотира ва Ҳошим аз рӯйи ду тарзи гуногуни чен як нақшро муқоиса карданд. Ҷойи мувофиқро дар ҳамон қоғаз ёфтанд, аммо хатти андозагириро барои дафъаи дигар ҷудо гузоштанд."
+        },
+        {
+          "id": "household_p038_followup",
+          "season": "autumn",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p038_n03",
+            "p038_n04",
+            "p038_n05"
+          ],
+          "text_tg": "Мирсаид андозаи асосиро навишт, Иффат рӯйи тарҳро зебо кард ва Мафтуна аз байни хатҳо ҷойи холиро нишон дод."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p038_n01",
+          "age_years": 40,
+          "day_role": "tailoring",
+          "life_stage": "adult",
+          "perspective_tg": "Хотира мехоҳад нақши зебо ҳатто баъд аз иваз шудани андоза хонданӣ бимонад."
+        },
+        {
+          "resident_id": "p038_n02",
+          "age_years": 43,
+          "day_role": "mechanic",
+          "life_stage": "adult",
+          "perspective_tg": "Ҳошим гоҳе аз нав чен мекунад, зеро аввал ба аломати нодуруст нигаристааст."
+        },
+        {
+          "resident_id": "p038_n03",
+          "age_years": 15,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Мирсаид ҳангоми муқоисаи нақшҳо ҳамон нуқтаи оғози ченро нигоҳ медорад."
+        },
+        {
+          "resident_id": "p038_n04",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Иффат ба мувофиқии нақш ва ҷойи холӣ пеш аз интихоби ранг диққат медиҳад."
+        },
+        {
+          "resident_id": "p038_n05",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Мафтуна аз миёни чанд хат ҷойеро меёбад, ки расм осонтар дида шавад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p038_seed_a",
+          "resident_id": "p038_n01",
+          "memory_id": "household_p038_memory",
+          "intent": "remember_pattern"
+        },
+        {
+          "id": "household_p038_seed_b",
+          "resident_id": "p038_n05",
+          "memory_id": "household_p038_followup",
+          "intent": "explain_observation"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p039",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p039"
+      },
+      "title_tg": "Роҳи бе зина",
+      "topic": "woodwork",
+      "context_sources": [
+        "mvd_courtyard"
+      ],
+      "kin_reference": [
+        "partner",
+        "p039_n01",
+        "p039_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p039_memory",
+          "season": "autumn",
+          "years_ago": 4,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "workshop"
+          },
+          "member_ids": [
+            "p039_n01",
+            "p039_n02",
+            "p039_n03"
+          ],
+          "text_tg": "Сайҳун ва Карима ҳангоми суҳбат ба хулоса омаданд, ки як лабаи баланд ба ҳама нағз нест. Олим аз зиёд кардани зина ба онҳо ҳушдор дод; онҳо барои тавсифи дастрасӣ аз мисоли сода истифода карданд."
+        },
+        {
+          "id": "household_p039_followup",
+          "season": "winter",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p039_n03",
+            "p039_n04",
+            "p039_n05"
+          ],
+          "text_tg": "Меҳвар нақшаи бе зина ва Шабистони расми ҷои оромро оварданд. Олим таъкид кард, ки тасвир танҳо фикр аст, на ҷойе, ки аллакай сохтаанд."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p039_n01",
+          "age_years": 43,
+          "day_role": "woodwork",
+          "life_stage": "adult",
+          "perspective_tg": "Сайҳун ба ҷои тела додани тарҳи куҳна андозаи бароҳатро мепурсад."
+        },
+        {
+          "resident_id": "p039_n02",
+          "age_years": 41,
+          "day_role": "health_service",
+          "life_stage": "adult",
+          "perspective_tg": "Карима суҳбати дарозро бо саволи одии «кадом ҳаракат вазнин аст?» равшан мекунад."
+        },
+        {
+          "resident_id": "p039_n03",
+          "age_years": 71,
+          "day_role": "retired",
+          "life_stage": "elder",
+          "perspective_tg": "Олим ҷойи осудаеро дӯст медорад, ки барои расидан ҳаракати зиёдатӣ намехоҳад."
+        },
+        {
+          "resident_id": "p039_n04",
+          "age_years": 12,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Меҳвар дар нақша роҳи гузаштанро аз ороиши атроф равшан ҷудо мекунад."
+        },
+        {
+          "resident_id": "p039_n05",
+          "age_years": 7,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Шабистони сояи мулоимро мекашад, вале номи ҷои воқеӣ ба тасвир намегузорад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p039_seed_a",
+          "resident_id": "p039_n01",
+          "memory_id": "household_p039_memory",
+          "intent": "remember_material"
+        },
+        {
+          "id": "household_p039_seed_b",
+          "resident_id": "p039_n04",
+          "memory_id": "household_p039_followup",
+          "intent": "explain_access"
+        }
+      ]
+    },
+    {
+      "household_id": "household_p040",
+      "site_id": "chashmasor",
+      "home_context": {
+        "state": "awaiting_placement",
+        "plot_key": "p040"
+      },
+      "title_tg": "Таъм дар миёнаи роҳ",
+      "topic": "food",
+      "context_sources": [
+        "unesco_palav"
+      ],
+      "kin_reference": [
+        "partner",
+        "p040_n01",
+        "p040_n02"
+      ],
+      "events": [
+        {
+          "id": "household_p040_memory",
+          "season": "winter",
+          "years_ago": 3,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p040_n01",
+            "p040_n02"
+          ],
+          "text_tg": "Нигор аз як тавсифи саросема фарқи таъми мева ва бӯи ҳаворо фаҳмида натавонист. Сайф гуфт, ки шароити сафари дароз низ ҳисро тағйир медиҳад; ҳар ду тавсифро ҷудо карданд."
+        },
+        {
+          "id": "household_p040_followup",
+          "season": "spring",
+          "years_ago": 1,
+          "location": {
+            "site_id": "chashmasor",
+            "anchor": "chashmasor"
+          },
+          "member_ids": [
+            "p040_n03",
+            "p040_n04"
+          ],
+          "text_tg": "Шералӣ хоҳиш кард, ки аввал чизи дидашуда ва баъд ҳис кардашударо бигӯянд. Фотима якеашро бо ранг ва дигареро бо шакл ишора кард."
+        }
+      ],
+      "resident_threads": [
+        {
+          "resident_id": "p040_n01",
+          "age_years": 35,
+          "day_role": "food_processing",
+          "life_stage": "adult",
+          "perspective_tg": "Нигор дар тавсифи таъм аввал шароити муқоисаро сабт мекунад."
+        },
+        {
+          "resident_id": "p040_n02",
+          "age_years": 38,
+          "day_role": "minibus_service",
+          "life_stage": "adult",
+          "perspective_tg": "Сайф вақти сафар ва вақти шунидани хабарро аз ҳам ҷудо нигоҳ медорад."
+        },
+        {
+          "resident_id": "p040_n03",
+          "age_years": 13,
+          "day_role": "study",
+          "life_stage": "adolescent",
+          "perspective_tg": "Шералӣ мехоҳад хонанда байни чизе ки дидааст ва ҳиссе ки дошт фарқ кунад."
+        },
+        {
+          "resident_id": "p040_n04",
+          "age_years": 8,
+          "day_role": "study",
+          "life_stage": "child",
+          "perspective_tg": "Фотима барои ҳиссиёти ба ҳам монанд нишонаи гуногун мекашад."
+        }
+      ],
+      "planning_hooks": [
+        {
+          "id": "household_p040_seed_a",
+          "resident_id": "p040_n01",
+          "memory_id": "household_p040_memory",
+          "intent": "remember_food_culture"
+        },
+        {
+          "id": "household_p040_seed_b",
+          "resident_id": "p040_n04",
+          "memory_id": "household_p040_followup",
+          "intent": "share_observation"
+        }
+      ]
+    }
+  ]
+}
