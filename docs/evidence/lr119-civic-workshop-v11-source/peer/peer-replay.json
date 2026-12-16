@@ -1,0 +1,10 @@
+{
+  "authority_and_immutability_checks": 38,
+  "count": {
+    "late_position_or_role_rejections": 10,
+    "nominal_only_symbolic": 1,
+    "support_cross_product": 27
+  },
+  "frozen_author": "1db6a3e6bb148c60961f4754c7ef42a80befe38681b7bddff08c81ee16f02753",
+  "native": false
+}

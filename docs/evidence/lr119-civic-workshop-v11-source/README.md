@@ -1,0 +1,5 @@
+# LR-119 J2 civic workshop v1.1
+
+Civic availability evidence only. Not mounted, no workshop booking, price, repair, inventory, or vehicle effects. The fictional site uses the exact source anchors and original mechanic Сомон and tea host Нигина. Work hours, synthetic role and a generic open flag do not prove a mechanic is available now. Conservative source geometry catches modeled overlap, degenerate counter sightline and unsupported origin. Alternate labels only agree as data, not as trusted live capture.
+
+Author exact 117 named/340 evaluations replayed in both modes. Independent 38 cases: 27 ground support geometry combinations, 10 late staff state changes and 1 nominal symbolic result. All kept authority and handoff false and inputs unchanged. See [the verifier](peer/review_civic_bounds.py); use explicit validated paths to this packet's author folder, both exact predecessor fixtures, public #90 Git objects and the pinned standalone parser. No engine invocation. Integration still held until independent current live-source, support, and geometry attestation.

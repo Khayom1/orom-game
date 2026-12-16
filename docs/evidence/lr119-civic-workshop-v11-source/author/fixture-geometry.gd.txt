@@ -1,0 +1,100 @@
+static func _bound_fixture(value: Variant, wanted: Array, binding: Dictionary) -> bool:
+	return _keys(value,wanted) and _binding(value["binding"]) and _same(value["binding"],binding)
+
+static func _access_shape(value: Variant, binding: Dictionary) -> bool:
+	if not _keys(value,ACCESS_KEYS) or not value["standing"] is bool or not value["on_floor"] is bool:
+		return false
+	if not _label(value["ground"],EVIDENCE) or not _label(value["public_foot_path"],EVIDENCE) \
+			or not _label(value["counter_los"],EVIDENCE):
+		return false
+	if value["observer_position"]==null:
+		return value["observer_body"]==null and not value["standing"] and not value["on_floor"] \
+			and value["ground"]=="unknown" and value["public_foot_path"]=="unknown" and value["counter_los"]=="unknown" \
+			and value["support"]==null and value["volume"]==null and value["los"]==null
+	if not _pos(value["observer_position"]) or not _token(value["observer_body"]):
+		return false
+	if (value["ground"]=="clear")!=(value["support"]!=null) \
+			or (value["public_foot_path"]=="clear")!=(value["volume"]!=null) \
+			or (value["counter_los"]!="unknown")!=(value["los"]!=null):
+		return false
+	if value["support"]!=null:
+		var support: Variant = value["support"]
+		if not _bound_fixture(support,SUPPORT_KEYS,binding) or not _text(support["surface"],REFERENCE_SURFACE) \
+				or not _strict_int(support["layer"],1,1) or not _pos(support["at"]) or not _vector(support["normal"]):
+			return false
+	if value["volume"]!=null:
+		var volume: Variant = value["volume"]
+		if not _bound_fixture(volume,VOLUME_KEYS,binding) or not _text(volume["shape"],REFERENCE_VOLUME) \
+				or not _pos(volume["minimum"]) or not _pos(volume["maximum"]):
+			return false
+	if value["los"]!=null:
+		var ray: Variant = value["los"]
+		if not _bound_fixture(ray,LOS_KEYS,binding) or not _pos(ray["start"]) or not _pos(ray["finish"]) \
+				or not _strict_int(ray["mask"],COUNTER_MASK,COUNTER_MASK) or not _real(ray["offset"],LINE_Y,LINE_Y):
+			return false
+	return true
+
+static func _vector(value: Variant) -> bool:
+	return value is Vector3 and value.is_finite()
+
+static func _horizontal_distance_squared(a: Vector3, b: Vector3) -> float:
+	var dx := a.x-b.x
+	var dz := a.z-b.z
+	return dx*dx+dz*dz
+
+static func _in_slab(p: Vector3, margin: float) -> bool:
+	return p.x-margin>=SLAB_X_MIN and p.x+margin<=SLAB_X_MAX \
+		and p.z-margin>=SLAB_Z_MIN and p.z+margin<=SLAB_Z_MAX
+
+static func _standing_band(p: Vector3) -> bool:
+	return p.y>=SLAB_TOP-FLOOR_BAND and p.y<=SLAB_TOP+FLOOR_BAND+MAX_SOLE_GAP
+
+static func _observer_grounded(at: Vector3, support: Dictionary) -> bool:
+	var foot: Vector3 = support["at"]
+	var normal: Vector3 = support["normal"]
+	var gap := at.y-foot.y
+	var normal_squared := normal.x*normal.x+normal.y*normal.y+normal.z*normal.z
+	return _in_slab(at,PLAYER_RADIUS+BODY_PAD) and _in_slab(foot,0.0) \
+		and absf(foot.y-SLAB_TOP)<=FLOOR_BAND and gap>=0.0 and gap<=MAX_SOLE_GAP \
+		and _horizontal_distance_squared(at,foot)<=SOLE_XZ_LIMIT*SOLE_XZ_LIMIT \
+		and normal.y>=.99 and normal_squared>=.98 and normal_squared<=1.02
+
+static func _observer_volume(at: Vector3, support: Dictionary, volume: Dictionary) -> bool:
+	var lo: Vector3 = volume["minimum"]
+	var hi: Vector3 = volume["maximum"]
+	var foot: Vector3 = support["at"]
+	var r := PLAYER_RADIUS+BODY_PAD
+	# Closed enclosing feet-to-head box. Containment in a supplied symbolic
+	# volume does not prove that the corresponding native space is empty.
+	return _in_slab(lo,0.0) and _in_slab(hi,0.0) and lo.y==foot.y \
+		and lo.y<=at.y and hi.y>=at.y+PLAYER_HEIGHT+BODY_PAD and hi.y<=CEILING_REFERENCE \
+		and lo.x<=at.x-r and hi.x>=at.x+r and lo.z<=at.z-r and hi.z>=at.z+r
+
+static func _line_status(at: Vector3, ray: Dictionary) -> String:
+	var from := Vector3(at.x,at.y+LINE_Y,at.z)
+	var to := Vector3(COUNTER_AT.x,COUNTER_AT.y+LINE_Y,COUNTER_AT.z)
+	# Reject a vertical or near-zero segment too, not merely identical floats.
+	if _horizontal_distance_squared(at,COUNTER_AT)<MIN_LINE_XZ*MIN_LINE_XZ:
+		return "degenerate_counter_line"
+	if ray["start"]!=from or ray["finish"]!=to:
+		return "counter_line_endpoints_mismatch"
+	return "symbolic_counter_line"
+
+static func _duplicate_fixture_body(observer: Variant, worker: Dictionary, tea: Dictionary) -> bool:
+	return (worker["fixture_body"]!=null and worker["fixture_body"]==tea["fixture_body"]) \
+		or (observer!=null and (observer==worker["fixture_body"] or observer==tea["fixture_body"]))
+
+static func _overlap(a: Vector3, b: Vector3, ra: float, rb: float) -> bool:
+	# A conservative single-level XZ rule; raising one claimed body cannot
+	# buy clearance from another. Actual shapes and other actors are unproved.
+	var r := ra+rb+2.0*BODY_PAD
+	return _horizontal_distance_squared(a,b)<=r*r
+
+static func _overlapping_bodies(observer: Variant, worker: Dictionary, tea: Dictionary) -> bool:
+	if worker["active_body"] and tea["active_body"] \
+			and _overlap(worker["position"],tea["position"],RESIDENT_RADIUS,RESIDENT_RADIUS):
+		return true
+	if observer==null:
+		return false
+	return (worker["active_body"] and _overlap(observer,worker["position"],PLAYER_RADIUS,RESIDENT_RADIUS)) \
+		or (tea["active_body"] and _overlap(observer,tea["position"],PLAYER_RADIUS,RESIDENT_RADIUS))
