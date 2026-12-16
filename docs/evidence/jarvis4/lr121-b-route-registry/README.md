@@ -1,0 +1,54 @@
+# LR-121 B · Native mock route registry
+
+This isolated readiness fixture contains an empty route mount, not another
+phone shell. The allowlist follows the exact native phone shell
+`c2d0dc3aa2ea2af69f03277b25e4decfc1ebf4bd`. Published map
+`6fa896de8797a754b3e8c8eb75e74f5d0a6c947d`, capture
+`08357c1cf4db2c839254a4bbea3fb62b4984e011`, communications
+`6efd72e2cc635c963bdad69cef3404a2a0c09b2c`, and widgets
+`f6ff3d266596b935e569790158914656725baa54` informed the local boundaries.
+No code, scene or service from those packages is loaded here.
+
+## Contract
+
+1. Host code can register one trusted, local zero-argument mock factory for
+   each allowlisted app. It returns a typed `MockScreen` with a new unparented
+   `Control` and optionally a focus target within that view. Registered keys
+   do not activate any app; omitted or invalid factories do not swap a view.
+2. A committed mount returns the exact `Lease` object for its route and
+   monotonic generation. A callback must present that object and a live,
+   visible sender in the active screen subtree. A matching string,
+   generation number, or forged/copied object cannot grant ownership.
+   This is local lifecycle discipline, not authentication or sandboxing of
+   trusted GDScript callables.
+3. A successful replacement revokes the prior lease, hides the old view
+   and queues it for deletion. Same-route replacement is also a new
+   generation. A rejected factory or failed mount keeps the active route
+   and restores the previously focused Control when it is still valid.
+   Factory and focus-entered signals cannot reenter an in-progress switch.
+4. Explicit close may return focus to a weak, external launcher in the same
+   viewport, only while it remains valid and focusable. Hide (including
+   ancestor hide) and detachment revoke active ownership without forcing
+   focus. Showing/reattaching alone never revives a previous lease.
+
+The fixture creates simple native mock labels and buttons only in its tests.
+It does not implement stock routing, phone apps, real permissions, network,
+device services, game data or persistence.
+
+## Verification
+
+```sh
+python3 tests/jarvis4/lr121-b-route-registry/run_headless.py --engine godot --expect-version 4.8.stable.official.6b1d9928d
+sha256sum -c docs/evidence/jarvis4/lr121-b-route-registry/SHA256SUMS
+```
+
+The launcher imports and boots a disposable copy with isolated XDG paths and
+runs the native GDScript fixture. Preinstalled **Godot
+4.8.stable.official.6b1d9928d** passed **37 assertions** covering failed and
+same-key replacement, stale/cross-host ownership, native signal/focus,
+reentrant focus rollback, and hide/detach/reattach. A disposable mutation
+removing exact lease identity was rejected.
+
+**Not verified:** Godot 4.6.3, actual rendered controls, touch, target
+hardware, assistive technology, or any real OROM integration. No downloads
+or runs of another binary were used for this fixture.
