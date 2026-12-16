@@ -1,0 +1,670 @@
+{
+  "units": "metres",
+  "up": "+Y",
+  "origin": "ground / footprint centre",
+  "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr072/seasons.py",
+  "assets": {
+    "apricot_blossom": {
+      "label": "Apricot | Rosettes on bare wood",
+      "variant_of": "lr061/orchard/training_apricot",
+      "phase": "blossom",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.26,
+          2.15,
+          0.26
+        ],
+        "center_m": [
+          0.0,
+          1.075,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apricot_blossom_near.glb",
+          "sha256": "6739dfbef4eb19a94a47dd07dee6cd82e29ffe65adb610cd947c6efc7a7e1dc9",
+          "bytes": 100236,
+          "vertices": 2704,
+          "triangles": 3892,
+          "triangle_cap": 4000,
+          "material_slots": 1,
+          "min_m": [
+            -1.27622,
+            0.0,
+            -1.49835
+          ],
+          "max_m": [
+            1.2069,
+            4.39765,
+            0.95647
+          ]
+        },
+        "far": {
+          "file": "apricot_blossom_far.glb",
+          "sha256": "c603b536570bc267fe29f603ae30c3bd89f3b2774598916013dd1e3a8e77e297",
+          "bytes": 38428,
+          "vertices": 1006,
+          "triangles": 1516,
+          "triangle_cap": 1550,
+          "material_slots": 1,
+          "min_m": [
+            -1.26369,
+            0.0,
+            -1.49617
+          ],
+          "max_m": [
+            1.19904,
+            4.39081,
+            0.95821
+          ]
+        }
+      }
+    },
+    "apricot_fruit": {
+      "label": "Apricot | Warm summer harvest",
+      "variant_of": "lr061/orchard/training_apricot",
+      "phase": "fruit",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.26,
+          2.15,
+          0.26
+        ],
+        "center_m": [
+          0.0,
+          1.075,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apricot_fruit_near.glb",
+          "sha256": "518b3108e5670d1a187b0d8f3efda3f7f629367a926d5ca2447010cf3ed0e0cd",
+          "bytes": 99748,
+          "vertices": 2620,
+          "triangles": 4204,
+          "triangle_cap": 4300,
+          "material_slots": 1,
+          "min_m": [
+            -1.31452,
+            0.0,
+            -1.54009
+          ],
+          "max_m": [
+            1.28233,
+            4.5001,
+            1.04418
+          ]
+        },
+        "far": {
+          "file": "apricot_fruit_far.glb",
+          "sha256": "ccb4eadfd10a88b5458258c569df5a22bd5e2a61f7674e83ea26e8e685c71af3",
+          "bytes": 39284,
+          "vertices": 1042,
+          "triangles": 1492,
+          "triangle_cap": 1550,
+          "material_slots": 1,
+          "min_m": [
+            -1.31699,
+            0.0,
+            -1.5557
+          ],
+          "max_m": [
+            1.30048,
+            4.51808,
+            1.01579
+          ]
+        }
+      }
+    },
+    "apricot_autumn": {
+      "label": "Apricot | Open copper crown",
+      "variant_of": "lr061/orchard/training_apricot",
+      "phase": "autumn",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.26,
+          2.15,
+          0.26
+        ],
+        "center_m": [
+          0.0,
+          1.075,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apricot_autumn_near.glb",
+          "sha256": "f1b8463d1d921f00e55b2cc22a92e3f52b93b386f3456ca59c277d3d3a286fcd",
+          "bytes": 67320,
+          "vertices": 1766,
+          "triangles": 2784,
+          "triangle_cap": 2900,
+          "material_slots": 1,
+          "min_m": [
+            -1.29204,
+            0.0,
+            -1.38527
+          ],
+          "max_m": [
+            1.23123,
+            4.44878,
+            0.96187
+          ]
+        },
+        "far": {
+          "file": "apricot_autumn_far.glb",
+          "sha256": "b8716508c9afafa08253fa7f6aabd3fdc73a4ad7642af5a4f9a513ed690837c6",
+          "bytes": 26040,
+          "vertices": 676,
+          "triangles": 992,
+          "triangle_cap": 1050,
+          "material_slots": 1,
+          "min_m": [
+            -1.29413,
+            0.0,
+            -1.38527
+          ],
+          "max_m": [
+            1.24427,
+            4.46161,
+            0.94033
+          ]
+        }
+      }
+    },
+    "apricot_dormant": {
+      "label": "Apricot | High winter forks",
+      "variant_of": "lr061/orchard/training_apricot",
+      "phase": "dormant",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.26,
+          2.15,
+          0.26
+        ],
+        "center_m": [
+          0.0,
+          1.075,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apricot_dormant_near.glb",
+          "sha256": "6a4987c646defad38b1b44bd1140e280b81f41393d7594f60e931f1fd210c83f",
+          "bytes": 57896,
+          "vertices": 1516,
+          "triangles": 2380,
+          "triangle_cap": 2500,
+          "material_slots": 1,
+          "min_m": [
+            -1.25028,
+            0.0,
+            -1.45305
+          ],
+          "max_m": [
+            1.18331,
+            4.47194,
+            0.91363
+          ]
+        },
+        "far": {
+          "file": "apricot_dormant_far.glb",
+          "sha256": "103c6ea9b1576f3635305bcaf4a6f75166b1f430f2af84212ede8deb7bf42a26",
+          "bytes": 23448,
+          "vertices": 610,
+          "triangles": 868,
+          "triangle_cap": 900,
+          "material_slots": 1,
+          "min_m": [
+            -1.2462,
+            0.0,
+            -1.44972
+          ],
+          "max_m": [
+            1.17907,
+            4.46203,
+            0.91065
+          ]
+        }
+      }
+    },
+    "apple_autumn": {
+      "label": "Apple | After picking",
+      "variant_of": "lr061/orchard/orchard_apple",
+      "phase": "autumn",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.46,
+          0.79,
+          0.46
+        ],
+        "center_m": [
+          0.0,
+          0.395,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apple_autumn_near.glb",
+          "sha256": "691ae18265504bc064bfbe5c3adb4ff100b4f059bcfa6f0648554f4f576ab929",
+          "bytes": 62940,
+          "vertices": 1634,
+          "triangles": 2668,
+          "triangle_cap": 2750,
+          "material_slots": 1,
+          "min_m": [
+            -1.97329,
+            -0.00893,
+            -2.15897
+          ],
+          "max_m": [
+            2.42171,
+            3.74537,
+            2.53348
+          ]
+        },
+        "far": {
+          "file": "apple_autumn_far.glb",
+          "sha256": "4b1fcb09e7feda4fb8de91dcd7c74b6da923c32b5e183f67df7eb153ccbe53a2",
+          "bytes": 25764,
+          "vertices": 670,
+          "triangles": 972,
+          "triangle_cap": 1000,
+          "material_slots": 1,
+          "min_m": [
+            -1.97265,
+            -0.00685,
+            -2.18142
+          ],
+          "max_m": [
+            2.45074,
+            3.73421,
+            2.56149
+          ]
+        }
+      }
+    },
+    "apple_dormant": {
+      "label": "Apple | Bare leader and spurs",
+      "variant_of": "lr061/orchard/orchard_apple",
+      "phase": "dormant",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.46,
+          0.79,
+          0.46
+        ],
+        "center_m": [
+          0.0,
+          0.395,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apple_dormant_near.glb",
+          "sha256": "8d47c380c3b85630c62e750899ceac3fb1f7e455851ff1cf8783ee0d24b723c0",
+          "bytes": 53516,
+          "vertices": 1384,
+          "triangles": 2264,
+          "triangle_cap": 2400,
+          "material_slots": 1,
+          "min_m": [
+            -2.10484,
+            -0.00893,
+            -2.14025
+          ],
+          "max_m": [
+            2.26455,
+            3.70197,
+            2.43574
+          ]
+        },
+        "far": {
+          "file": "apple_dormant_far.glb",
+          "sha256": "c8bbad0ec8567849b4d6cdb3dfd6264dc5eb2583f51ae7e430c8e04c9dc1520e",
+          "bytes": 23172,
+          "vertices": 604,
+          "triangles": 848,
+          "triangle_cap": 900,
+          "material_slots": 1,
+          "min_m": [
+            -2.09926,
+            -0.00685,
+            -2.13534
+          ],
+          "max_m": [
+            2.2586,
+            3.68645,
+            2.42866
+          ]
+        }
+      }
+    },
+    "pomegranate_juvenile": {
+      "label": "Pomegranate | Three young shoots",
+      "variant_of": "lr061/orchard/split_pomegranate",
+      "phase": "juvenile",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.12,
+          0.29,
+          0.12
+        ],
+        "center_m": [
+          0.0,
+          0.145,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "pomegranate_juvenile_near.glb",
+          "sha256": "f064af667fee29a2068a37d4d34673dec36f47390cc9e6bdc7d77865597d844d",
+          "bytes": 36072,
+          "vertices": 924,
+          "triangles": 1500,
+          "triangle_cap": 1600,
+          "material_slots": 1,
+          "min_m": [
+            -0.42536,
+            -0.00624,
+            -0.36579
+          ],
+          "max_m": [
+            0.38903,
+            1.12257,
+            0.38297
+          ]
+        },
+        "far": {
+          "file": "pomegranate_juvenile_far.glb",
+          "sha256": "3367fc06aee5881a518995e6c4d8ede5c44e9cfdb8c01dba48b0140e7dd9618f",
+          "bytes": 14724,
+          "vertices": 369,
+          "triangles": 534,
+          "triangle_cap": 570,
+          "material_slots": 1,
+          "min_m": [
+            -0.43417,
+            -0.00635,
+            -0.37426
+          ],
+          "max_m": [
+            0.3722,
+            1.1318,
+            0.37623
+          ]
+        }
+      }
+    },
+    "pomegranate_flowering": {
+      "label": "Pomegranate | Scarlet trumpets",
+      "variant_of": "lr061/orchard/split_pomegranate",
+      "phase": "flowering",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.62,
+          0.81,
+          0.62
+        ],
+        "center_m": [
+          0.0,
+          0.405,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "pomegranate_flowering_near.glb",
+          "sha256": "58ed5e1b4c1ebb572a6604d2e36bf2ed2f6dab38ed91c69165c1543027963210",
+          "bytes": 139464,
+          "vertices": 3696,
+          "triangles": 5796,
+          "triangle_cap": 5900,
+          "material_slots": 1,
+          "min_m": [
+            -1.44788,
+            -0.03128,
+            -1.39141
+          ],
+          "max_m": [
+            1.41417,
+            2.77585,
+            1.53961
+          ]
+        },
+        "far": {
+          "file": "pomegranate_flowering_far.glb",
+          "sha256": "bedc293e11c76862fc1585a7da3b2a049e216512a375860cfab21e9b1df98664",
+          "bytes": 44876,
+          "vertices": 1197,
+          "triangles": 1694,
+          "triangle_cap": 1750,
+          "material_slots": 1,
+          "min_m": [
+            -1.42081,
+            -0.03008,
+            -1.36464
+          ],
+          "max_m": [
+            1.39269,
+            2.79963,
+            1.51696
+          ]
+        }
+      }
+    },
+    "pomegranate_dormant": {
+      "label": "Pomegranate | Seven bare stems",
+      "variant_of": "lr061/orchard/split_pomegranate",
+      "phase": "dormant",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.62,
+          0.81,
+          0.62
+        ],
+        "center_m": [
+          0.0,
+          0.405,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "pomegranate_dormant_near.glb",
+          "sha256": "516891748fd9edd8c90d539336f33014cb4bb82803d54b60112fb56bb0194e72",
+          "bytes": 61508,
+          "vertices": 1596,
+          "triangles": 2604,
+          "triangle_cap": 2700,
+          "material_slots": 1,
+          "min_m": [
+            -1.25495,
+            -0.03128,
+            -1.18905
+          ],
+          "max_m": [
+            1.25417,
+            2.72448,
+            1.34725
+          ]
+        },
+        "far": {
+          "file": "pomegranate_dormant_far.glb",
+          "sha256": "61e33b836205376a6fd827d337e7fc499d9391117fa64e577e08b4c2822374d7",
+          "bytes": 26388,
+          "vertices": 693,
+          "triangles": 966,
+          "triangle_cap": 1000,
+          "material_slots": 1,
+          "min_m": [
+            -1.25174,
+            -0.03008,
+            -1.18454
+          ],
+          "max_m": [
+            1.2508,
+            2.71107,
+            1.34148
+          ]
+        }
+      }
+    },
+    "maize_juvenile": {
+      "label": "Maize | Five blades",
+      "variant_of": "lr061/riverside/maize",
+      "phase": "juvenile",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "maize_juvenile_near.glb",
+          "sha256": "7ccdde2cd8ccca2844a82ebe2bceba4011fdfd8cea9501ee59d2981b950f6ed0",
+          "bytes": 16116,
+          "vertices": 377,
+          "triangles": 730,
+          "triangle_cap": 800,
+          "material_slots": 1,
+          "min_m": [
+            -0.23523,
+            -0.00557,
+            -0.06808
+          ],
+          "max_m": [
+            0.26791,
+            0.52164,
+            0.12591
+          ]
+        },
+        "far": {
+          "file": "maize_juvenile_far.glb",
+          "sha256": "d24973ada32457de6e4815fc812706236eee1f0b845c096b9f3029990f905a26",
+          "bytes": 5512,
+          "vertices": 112,
+          "triangles": 200,
+          "triangle_cap": 220,
+          "material_slots": 1,
+          "min_m": [
+            -0.23522,
+            -0.00552,
+            -0.06822
+          ],
+          "max_m": [
+            0.26791,
+            0.52164,
+            0.12591
+          ]
+        }
+      }
+    },
+    "maize_stress": {
+      "label": "Maize | Rolled leaves",
+      "variant_of": "lr061/riverside/maize",
+      "phase": "stress",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "maize_stress_near.glb",
+          "sha256": "01dcff2655a53bc260a05c1291985fd1c6af876ff6a995e933145d5d19d510ff",
+          "bytes": 35052,
+          "vertices": 857,
+          "triangles": 1646,
+          "triangle_cap": 1700,
+          "material_slots": 1,
+          "min_m": [
+            -0.4095,
+            -0.00629,
+            -0.28298
+          ],
+          "max_m": [
+            0.42839,
+            1.7701,
+            0.2161
+          ]
+        },
+        "far": {
+          "file": "maize_stress_far.glb",
+          "sha256": "b9385c833e31e18c1f1ace696aa7ec4fc90e901ac70ce7e7400e5cc81d8ea7f5",
+          "bytes": 11244,
+          "vertices": 262,
+          "triangles": 456,
+          "triangle_cap": 480,
+          "material_slots": 1,
+          "min_m": [
+            -0.40943,
+            -0.00618,
+            -0.28293
+          ],
+          "max_m": [
+            0.42839,
+            1.7701,
+            0.21617
+          ]
+        }
+      }
+    },
+    "maize_stubble": {
+      "label": "Maize | Cut stem and sheaths",
+      "variant_of": "lr061/riverside/maize",
+      "phase": "stubble",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "maize_stubble_near.glb",
+          "sha256": "7590db91508030761965e37053a4eabd27a7f5556fac0f061de9681d212a4430",
+          "bytes": 14020,
+          "vertices": 339,
+          "triangles": 558,
+          "triangle_cap": 600,
+          "material_slots": 1,
+          "min_m": [
+            -0.11812,
+            -0.00629,
+            -0.13179
+          ],
+          "max_m": [
+            0.06941,
+            0.22255,
+            0.08244
+          ]
+        },
+        "far": {
+          "file": "maize_stubble_far.glb",
+          "sha256": "46e21321fe3177fdaba34c30f08063ddab17073a6568c34497ea876c89e36072",
+          "bytes": 5376,
+          "vertices": 114,
+          "triangles": 168,
+          "triangle_cap": 180,
+          "material_slots": 1,
+          "min_m": [
+            -0.11816,
+            -0.00618,
+            -0.13166
+          ],
+          "max_m": [
+            0.06934,
+            0.22239,
+            0.08232
+          ]
+        }
+      }
+    }
+  }
+}
