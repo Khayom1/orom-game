@@ -1,6 +1,7 @@
 extends "res://game/vehicle.gd"
-## Household-owned, explicitly lent SUV. Ownership is not autonomous driving.
-## PackedScene meshes/textures remain shared; only paint/light materials vary.
+## Household-owned 4x4s share their articulated donor rig and lending rules.
+const PassWagon = preload("res://game/pass_wagon.gd")
+var _pass_wagon := false
 var vehicle_id := ""
 var car_id := ""
 var owner_id := ""
@@ -33,6 +34,10 @@ func _ready() -> void:
 	super._ready()
 	name = vehicle_id
 	add_to_group("orom_owned_vehicle")
+	# Stable local identity: no new network or save slot, no caller-supplied
+	# masses, no conversion of either stock Sarband or the Dehqon pickup.
+	_pass_wagon = vehicle_id=="family_03_car" and home_id=="home_03" and owner_id=="bahrom"
+	if _pass_wagon: PassWagon.new().install(self)
 	_repaint(self)
 	for visual in find_children("*","MeshInstance3D",true,false):
 		_shadow_nodes.append(visual)
@@ -121,3 +126,38 @@ func _physics_process(delta: float) -> void:
 		delta = _far_tick
 		_far_tick = 0.0
 	super._physics_process(delta)
+
+func surface_grip(surface: StringName) -> float:
+	var grip := super.surface_grip(surface)
+	if not _pass_wagon: return grip
+	# Block tyres: better loose aggregate bite at a small paved-road cost.
+	if surface==&"gravel" or surface==&"sand": return grip*1.055
+	if surface==&"water" or surface==&"wood": return grip
+	return grip*0.97
+
+func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	if not _pass_wagon or not network_authority:
+		super._integrate_forces(state)
+		return
+	# A short low range for hill starts, progressively trading tractive
+	# effort for stability. Preserve the driver's raw command (including
+	# full opposite-pedal braking) and leave the contact solver in charge.
+	var speed := state.linear_velocity.dot(-state.transform.basis.z)
+	var pedal := throttle
+	var steer := steering_input
+	if speed*pedal>=0.0:
+		var road_range := smoothstep(2.0,7.0,absf(speed))
+		var torque_ratio := lerpf(1.0,0.84,road_range)
+		if pedal>0.0: torque_ratio *= 1.0-smoothstep(15.0,18.0,speed)
+		throttle *= torque_ratio
+	steering_input *= lerpf(0.97,0.83,smoothstep(3.0,14.0,absf(speed)))
+	super._integrate_forces(state)
+	steering_input = steer
+	throttle = pedal
+
+func _update_audio(delta: float) -> void:
+	super._update_audio(delta)
+	if _pass_wagon and audio_enabled and engine_running and engine_sound!=null and not _vehicle_audio_blocked() and not _audio_shutting_down:
+		# The shared engine loop is recalibrated at the current RPM. Do not
+		# multiply the old pitch: paused and remote frames must not compound it.
+		engine_sound.pitch_scale = clampf(engine_rpm/1230.0,0.62,3.2)
