@@ -1,0 +1,93 @@
+{
+  "entry_additions": {
+    "game/lr103_desktop/desktop_entry.gd": {
+      "bytes": 23245,
+      "git_blob": "d107da13c690de256e210fcfe8d9319d3559a41e",
+      "sha256": "8e9aa2aa70adb96cf1afc995e1c52198aab76871166b6c18c709f062810b4612"
+    },
+    "game/lr103_desktop/desktop_entry.tscn": {
+      "bytes": 324,
+      "git_blob": "6bd275839de7a03e6302697ccc1faba7d253c03e",
+      "sha256": "679e3dfaf499d5179952e12e69047b2520fd6efdc6539871bed749dcdfd26488"
+    },
+    "game/lr103_desktop/desktop_lease.gd": {
+      "bytes": 13353,
+      "git_blob": "dbf6605c829b3e318e7a1c3d2221b3865ab9dfc8",
+      "sha256": "9ac58000f51a76b8ba8529c7b37ac6d1e834d46a5ca0e70bf24e4de63c2907b2"
+    },
+    "game/lr103_desktop/desktop_solo_broker.gd": {
+      "bytes": 6402,
+      "git_blob": "cc4c68f9dbeed31d8b58083182088e7885a8f92c",
+      "sha256": "18f0f0b0d29bbd676c70f666e341596d43dbedea15cda4687f2754d13d46a295"
+    }
+  },
+  "owner": {
+    "commit": "3698a430fc7f8ff08ac03f7023f3a3198e061742",
+    "ledger_blob": "8ad504eacf91c118596aeb02634b8144a95a4d46",
+    "request": "LR-103"
+  },
+  "parent_tree": "dda628bacba165064d0129dd28c5d85759608018",
+  "receiver": {
+    "files": {
+      "README.md": {
+        "bytes": 6000,
+        "git_blob": "76fe9865d7ea7cb4f8f95cb72794f8f6e301ac26",
+        "sha256": "b67e40b63008a3ce838b57d212cad9d2115cf0dbb0fb45fd7c97ba0968546824"
+      },
+      "game/lr103_solo/solo_receiver.gd": {
+        "bytes": 22941,
+        "git_blob": "55eea46d0a04ba1b5649be4b37cffec8b6b40ec0",
+        "sha256": "c647c1e239116b63c1727530a7b3317d2ac1276de6df5a6f15b5e24e51464f75"
+      },
+      "game/lr103_solo/solo_receiver_policy.gd": {
+        "bytes": 2670,
+        "git_blob": "11dae75d0bc8fed5f567bf5b59f99f7c1f62ac83",
+        "sha256": "b5a035bf9c5f49faaf3925de3ff7b302c6b2d7308d842683b9a7154e606486a8"
+      },
+      "handoff/COMPOSITION.md": {
+        "bytes": 9442,
+        "git_blob": "c2e7e0731fda90c821800623f8eeaae86d4e0934",
+        "sha256": "c95d99c2e942b8c34a772383f1863ca89b94e05c47f00f3789ff91a0b68bf2b1"
+      },
+      "handoff/contract.json": {
+        "bytes": 4122,
+        "git_blob": "608686ab0973e77f649ecef5cf53e540bfc8ed49",
+        "sha256": "e9dca1435461098388f9b1599ea778f377c86fdb9ac8f3e72612a0ceaaa00fc8"
+      },
+      "handoff/evidence.json": {
+        "bytes": 13914,
+        "git_blob": "8f85f604a7b6dc5d994fb74da67ce8d8346e6f61",
+        "sha256": "f9f4febfc2af5a100912de4b9ad53615d6bac0782f3bd26a8a4caf26dd541848"
+      },
+      "owner_reservation_fixture.py": {
+        "bytes": 9385,
+        "git_blob": "c9a4c86b5594f63385be6ee4b4e23044c6479888",
+        "sha256": "2fd3b080c2bd11ceaeccaadd47c63637e8b76c9dd32b99f691b8bd1575314048"
+      },
+      "receiver_workflow_fixture.py": {
+        "bytes": 10982,
+        "git_blob": "72e76e442e003b7b6202f7ddd8a4b0367a4ea9e5",
+        "sha256": "39a79fbcdf242246d803d09c27b35831c5748d96bbd815a27c015b8b83f4b5af"
+      },
+      "verify_solo_receiver.py": {
+        "bytes": 43974,
+        "git_blob": "5cf648e647c739f4610598631706cc009d98a394",
+        "sha256": "05d4cb432ed7fa01c1a0b4fc28445ad36b8464513ac4d770a8bb69a2eb754fdf"
+      }
+    },
+    "native_accepted": false,
+    "project_additions": [
+      "game/lr103_solo/solo_receiver.gd",
+      "game/lr103_solo/solo_receiver_policy.gd"
+    ],
+    "project_tree_on_parent": "95f163d6c68bf97b0e996ccec8276dd2d822ee1e",
+    "source_only_accepted": true,
+    "source_reference": {
+      "kind": "independently_accepted_frozen_source_receipt",
+      "known_core_sha256": "c647c1e239116b63c1727530a7b3317d2ac1276de6df5a6f15b5e24e51464f75",
+      "peer_sha256": "7a034153ab00af75437f5508b45794d728c09f25f99a3b7d1c77e0d86522c4a7"
+    },
+    "version": "solo-receiver-v2.1"
+  },
+  "schema": "orom.lr103.desktop-author-inputs/1"
+}
