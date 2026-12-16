@@ -1,0 +1,390 @@
+{
+  "accepted_source_role_slots": 0,
+  "directed_cases": 129,
+  "directed_labels": [
+    "Five original v1 files copied nowhere and stay exact bytes",
+    "Archived v1 author evidence and source-shape checks reproduce unchanged",
+    "Independent exact v1 stale-output reproduction is reproducible, not secondhand",
+    "Old authored hold, role counts and all 1,440 minute receipts preserved",
+    "Two separately phase-tagged valid complete captures permit same bounded fixture reference",
+    "Local children remain evidence labels, p033 remains unplaced and remote worker cannot substitute",
+    "Exact frozen peer stale-answer fixed for closure",
+    "Reverse ordering cannot reuse an older detached school packet closure",
+    "Exact frozen peer stale-answer fixed for outside_time",
+    "Reverse ordering cannot reuse an older detached school packet outside_time",
+    "Exact frozen peer stale-answer fixed for rain",
+    "Reverse ordering cannot reuse an older detached school packet rain",
+    "Exact frozen peer stale-answer fixed for path",
+    "Reverse ordering cannot reuse an older detached school packet path",
+    "Exact frozen peer stale-answer fixed for identity",
+    "Reverse ordering cannot reuse an older detached school packet identity",
+    "Complete same-stamp field or order difference shields terminal case 0 ('schema',)",
+    "Complete same-stamp field or order difference shields terminal case 1 ('stock',)",
+    "Complete same-stamp field or order difference shields terminal case 2 ('roster',)",
+    "Complete same-stamp field or order difference shields terminal case 3 ('shape_probe',)",
+    "Complete same-stamp field or order difference shields terminal case 4 ('minute',)",
+    "Complete same-stamp field or order difference shields terminal case 5 ('closure',)",
+    "Complete same-stamp field or order difference shields terminal case 6 ('weather',)",
+    "Complete same-stamp field or order difference shields terminal case 7 ('weather', 'wind')",
+    "Complete same-stamp field or order difference shields terminal case 8 ('weather', 'fog')",
+    "Complete same-stamp field or order difference shields terminal case 9 ('weather', 'rain')",
+    "Complete same-stamp field or order difference shields terminal case 10 ('access', 'scope')",
+    "Complete same-stamp field or order difference shields terminal case 11 ('access', 'cover_ready')",
+    "Complete same-stamp field or order difference shields terminal case 12 ('access', 'cover_radius_m')",
+    "Complete same-stamp field or order difference shields terminal case 13 ('access', 'cover_center', 0)",
+    "Complete same-stamp field or order difference shields terminal case 14 ('access', 'actor_distance_m')",
+    "Complete same-stamp field or order difference shields terminal case 15 ('access', 'primary_offset_m')",
+    "Complete same-stamp field or order difference shields terminal case 16 ('access', 'path_boundary')",
+    "Complete same-stamp field or order difference shields terminal case 17 ('access', 'cells')",
+    "Complete same-stamp field or order difference shields terminal case 18 ('access', 'cells')",
+    "Complete same-stamp field or order difference shields terminal case 19 ('access', 'cells', 0, 'key', 0)",
+    "Complete same-stamp field or order difference shields terminal case 20 ('access', 'cells', 0, 'frame')",
+    "Complete same-stamp field or order difference shields terminal case 21 ('access', 'cells', 0, 'ready_frame')",
+    "Complete same-stamp field or order difference shields terminal case 22 ('access', 'cells', 0, 'grid_m')",
+    "Complete same-stamp field or order difference shields terminal case 23 ('access', 'cells', 0, 'lod')",
+    "Complete same-stamp field or order difference shields terminal case 24 ('access', 'cells', 0, 'physics')",
+    "Complete same-stamp field or order difference shields terminal case 25 ('access', 'cells', 0, 'visual')",
+    "Complete same-stamp field or order difference shields terminal case 26 ('access', 'cells', 0, 'body_rid')",
+    "Complete same-stamp field or order difference shields terminal case 27 ('access', 'cells', 0, 'shape_rid')",
+    "Complete same-stamp field or order difference shields terminal case 28 ('reports',)",
+    "Complete same-stamp field or order difference shields terminal case 29 ('reports',)",
+    "Complete same-stamp field or order difference shields terminal case 30 ('reports', 0, 'age')",
+    "Complete same-stamp field or order difference shields terminal case 31 ('reports', 0, 'role')",
+    "Complete same-stamp field or order difference shields terminal case 32 ('reports', 0, 'block')",
+    "Complete same-stamp field or order difference shields terminal case 33 ('reports', 0, 'id')",
+    "Complete same-stamp field or order difference shields terminal case 34 ('reports', 0, 'school_id')",
+    "Complete same-stamp field or order difference shields terminal case 35 ('reports', 0, 'presence')",
+    "Complete same-stamp field or order difference shields terminal case 36 ('substitute_candidate',)",
+    "Complete same-stamp field or order difference shields terminal case 37 ('substitute_candidate',)",
+    "Complete same-stamp field or order difference shields terminal case 38 ('stamp', 'owner')",
+    "Complete same-stamp field or order difference shields terminal case 39 ('stamp', 'site')",
+    "Complete same-stamp field or order difference shields terminal case 40 ('stamp', 'village')",
+    "Complete same-stamp field or order difference shields terminal case 41 ('stamp', 'footprint')",
+    "Complete same-stamp field or order difference shields terminal case 42 ('stamp', 'profile')",
+    "Complete same-stamp field or order difference shields terminal case 43 ('stamp', 'epoch')",
+    "Complete same-stamp field or order difference shields terminal case 44 ('stamp', 'frame')",
+    "Complete same-stamp field or order difference shields terminal case 45 ('stamp', 'day')",
+    "Equal stamp value without exact object identity fails terminal binding",
+    "Unbound or out-of-phase observations refused 0",
+    "Unbound or out-of-phase observations refused 1",
+    "Unbound or out-of-phase observations refused 2",
+    "Unbound or out-of-phase observations refused 3",
+    "Unbound or out-of-phase observations refused 4",
+    "Unbound or out-of-phase observations refused 5",
+    "Unbound or out-of-phase observations refused 6",
+    "Unbound or out-of-phase observations refused 7",
+    "Unbound or out-of-phase observations refused 8",
+    "Unbound or out-of-phase observations refused 9",
+    "Unbound or out-of-phase observations refused 10",
+    "Unbound or out-of-phase observations refused 11",
+    "Unbound or out-of-phase observations refused 12",
+    "Unbound or out-of-phase observations refused 13",
+    "Unbound or out-of-phase observations refused 14",
+    "Unbound or out-of-phase observations refused 15",
+    "Callback-shaped terminal untouched",
+    "Original split sampler interface explicitly absent; zero calls",
+    "Stamp physical immutable tuple cannot be altered through object setattr",
+    "Phase record structural immutability preserves byte input",
+    "Terminal and initial do not accept non-owned or oversized payload type 83",
+    "Terminal and initial do not accept non-owned or oversized payload type 84",
+    "Terminal and initial do not accept non-owned or oversized payload type 85",
+    "Terminal and initial do not accept non-owned or oversized payload type 86",
+    "Terminal and initial do not accept non-owned or oversized payload type 87",
+    "Terminal and initial do not accept non-owned or oversized payload type 88",
+    "Terminal and initial do not accept non-owned or oversized payload type 89",
+    "Terminal and initial do not accept non-owned or oversized payload type 90",
+    "Terminal and initial do not accept non-owned or oversized payload type 91",
+    "Stamp subclass is refused without invoking hostile equality",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 0",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 1",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 2",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 3",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 4",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 5",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 6",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 7",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 8",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 9",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 10",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 11",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 12",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 13",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 14",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 15",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 16",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 17",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 18",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 19",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 20",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 21",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 22",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 23",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 24",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 25",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 26",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 27",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 28",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 29",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 30",
+    "Malformed, duplicate, wrong-namespace or noncanonical bytes refused 31",
+    "Canonical-looking normalized alternate raw bytes cannot bypass full terminal equality",
+    "Two separately acquired identical immutable byte sequences are allowed",
+    "Unmodified immutable a627ebdb roster requirement retained",
+    "Exact reference mode: original board and age-derived windows all 1,440 minutes"
+  ],
+  "exact_replayed_priors": {
+    "peer_code": "f901a119a70bd967620124f84c7897b24854fad30b9cb8d71d9aa85ebf583218",
+    "peer_replay": "ddd925c076d89f235b88ce6f5da21ec876974b29392ee7fe9e3896d6e859d193",
+    "separate_help_source_manifest": "4bed3be13e8b3fb6bc94f85b11c207f60ebc88b77c419a4bb48cb4ba6e6040a8",
+    "v1_code": "32f6e47edd18eec37ba9f06f251fa09f9c239f0e559bdf114b75246ff30d065b",
+    "v1_manifest": "f26f9904d20fbc36b12b08a4a811964baa5a5015256d33b3d5c54ec6c84c1826",
+    "v1_replay": "b998bb1588c78330c814010c838bfdb396565d0f8672babd2ce78c1a3bb1d1aa"
+  },
+  "five_exact_prior_stale_cases": [
+    {
+      "changed_payload_consistent_pair": "fixture_closure_reported",
+      "prior_case": "closure",
+      "v1": "reference_window_but_no_assigned_staff_or_enrollees",
+      "v1_1_terminal_hold": "fixture_payload_changed_at_terminal"
+    },
+    {
+      "changed_payload_consistent_pair": "outside_authored_board_window",
+      "prior_case": "outside_time",
+      "v1": "reference_window_but_no_assigned_staff_or_enrollees",
+      "v1_1_terminal_hold": "fixture_payload_changed_at_terminal"
+    },
+    {
+      "changed_payload_consistent_pair": "hold_unknown_weather_or_shelter",
+      "prior_case": "rain",
+      "v1": "reference_window_but_no_assigned_staff_or_enrollees",
+      "v1_1_terminal_hold": "fixture_payload_changed_at_terminal"
+    },
+    {
+      "changed_payload_consistent_pair": "hold_unverified_school_access",
+      "prior_case": "path",
+      "v1": "reference_window_but_no_assigned_staff_or_enrollees",
+      "v1_1_terminal_hold": "fixture_payload_changed_at_terminal"
+    },
+    {
+      "changed_payload_consistent_pair": "invalid_or_conflicting_fixture",
+      "prior_case": "identity",
+      "v1": "reference_window_but_no_assigned_staff_or_enrollees",
+      "v1_1_terminal_hold": "fixture_payload_changed_at_terminal"
+    }
+  ],
+  "grid": {
+    "all_1440_clocks_checked": {
+      "am": 300,
+      "open": 450,
+      "overlap": 60,
+      "pm": 210
+    },
+    "old_result_status_counts": {
+      "closure_state_unknown": 720,
+      "fixture_closure_reported": 720,
+      "hold_unknown_weather_or_shelter": 576,
+      "hold_unverified_school_access": 120,
+      "invalid_or_conflicting_fixture": 1800,
+      "outside_authored_board_window": 1440,
+      "reference_window_but_no_assigned_staff_or_enrollees": 24
+    },
+    "old_v1_semantics_parity_cross_product": 5400
+  },
+  "independent_peer_review_this_cut": null,
+  "native_geometry_proof_is_not_admission": true,
+  "native_ran": false,
+  "no_real_attendance_teacher_or_game_write": true,
+  "one_hypothetical_delimited_reference": {
+    "actual_substitute_pool": [],
+    "attendance_confirmed": 0,
+    "current_school_mounted": false,
+    "current_school_open": false,
+    "enrolments": [],
+    "fictional_detached_only": true,
+    "lessons_or_grades_recorded": 0,
+    "may_announce_school_live": false,
+    "may_assign_or_enroll": false,
+    "may_attend_or_move": false,
+    "may_save_or_mount": false,
+    "may_substitute": false,
+    "may_write_school_record": false,
+    "presence_is_fixture_not_attendance": true,
+    "real_identities_processed": false,
+    "reports": [
+      {
+        "age": 9,
+        "cohort_template": "school_am",
+        "counts_as_attendance": false,
+        "id": "cha_family_01_n03",
+        "life_stage": "child",
+        "reconciled_current_school_assignment": null,
+        "reference_window_overlap": [
+          480,
+          780
+        ],
+        "reported_presence_unverified": "reported_arrival",
+        "role": "student",
+        "source_generic_work_or_study_window": [
+          465,
+          780
+        ],
+        "source_home_evidence": "original_stock_household_not_child_body_or_bed",
+        "source_home_ref": "cha_home_01",
+        "state": "reported_arrival_not_attendance_or_enrollment",
+        "stock_child_body_or_own_bed": null
+      },
+      {
+        "age": 17,
+        "cohort_template": "school_pm",
+        "counts_as_attendance": false,
+        "id": "cha_family_01_n01",
+        "life_stage": "adolescent",
+        "reconciled_current_school_assignment": null,
+        "reference_window_overlap": [
+          720,
+          930
+        ],
+        "reported_presence_unverified": "reported_arrival",
+        "role": "student",
+        "source_generic_work_or_study_window": [
+          720,
+          1080
+        ],
+        "source_home_evidence": "original_stock_household_not_child_body_or_bed",
+        "source_home_ref": "cha_home_01",
+        "state": "reported_arrival_not_attendance_or_enrollment",
+        "stock_child_body_or_own_bed": null
+      },
+      {
+        "age": 15,
+        "cohort_template": "school_pm",
+        "counts_as_attendance": false,
+        "id": "p033_n02",
+        "life_stage": "adolescent",
+        "reconciled_current_school_assignment": null,
+        "reference_window_overlap": [
+          720,
+          930
+        ],
+        "reported_presence_unverified": "reported_arrival",
+        "role": "student",
+        "source_generic_work_or_study_window": [
+          720,
+          1080
+        ],
+        "source_home_evidence": "placement_unresolved_no_household_route",
+        "source_home_ref": "p033",
+        "state": "reported_arrival_not_attendance_or_enrollment",
+        "stock_child_body_or_own_bed": null
+      },
+      {
+        "age": 39,
+        "counts_as_present_staff": false,
+        "generic_work_template_window": [
+          540,
+          1050
+        ],
+        "id": "gulnora",
+        "inside_generic_work_template_window": true,
+        "life_stage": "adult",
+        "occupation": "teaching",
+        "reconciled_school_post_or_shift": null,
+        "reported_presence_unverified": "reported_arrival",
+        "role": "teacher",
+        "roster_village": "sarband",
+        "source_home_ref": "home_03",
+        "state": "nonlocal_occupation_not_a_staff_or_substitute_link",
+        "substitute_approved": false
+      }
+    ],
+    "roster_counts": {
+      "adolescents_12_17_labels": 11,
+      "awaiting_home_placement_labels": 20,
+      "children_6_11_labels": 15,
+      "global_historic_teaching_labels": 5,
+      "local_study_labels": 26,
+      "same_village_teaching_labels": 0,
+      "school_am_labels": 19,
+      "school_pm_labels": 7,
+      "study_labels_in_original_homes": 6
+    },
+    "schema": "orom.lr118.debland-school-source-advice/1.1",
+    "school_id": "lr106_debland_school",
+    "scope": {
+      "access": "dry_access_fields_consistent_but_not_native",
+      "closure": "no_fixture_closure_reported",
+      "no_child_transport": true,
+      "partial_33_terrain_shape_probes_do_not_create_attendance": true,
+      "weather": "within_stock_thresholds"
+    },
+    "source_location": {
+      "board_xyz": [
+        247.53,
+        93.635,
+        1530.0
+      ],
+      "door_xyz": [
+        253.55,
+        92.025,
+        1530.0
+      ],
+      "name_tg": "Мактаби Дебланд",
+      "proposed_root_xyz": [
+        251.0,
+        92.025,
+        1530.0
+      ],
+      "required_current_terrain_cells": [
+        [
+          15,
+          24
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "stock_gravel_link": [
+        268.0,
+        92.0,
+        1530.0
+      ],
+      "travel_path_authorized": false,
+      "village_id": "chashmasor"
+    },
+    "staff_assignments": [],
+    "status": "reference_window_but_no_assigned_staff_or_enrollees",
+    "substitute": {
+      "automatically_assigned": false,
+      "candidate": "gulnora",
+      "linked_local_staff": false,
+      "roster_village": "sarband",
+      "state": "historical_nonlocal_teaching_label_not_a_proposed_transfer"
+    },
+    "teacher_confirmed": 0,
+    "time": {
+      "AM_study_reference_clipped_to_board": [
+        480,
+        780
+      ],
+      "PM_study_reference_clipped_to_board": [
+        720,
+        930
+      ],
+      "calendar_or_actual_classes_known": false,
+      "draft_board_window": [
+        480,
+        930
+      ],
+      "fixed_breaks": null,
+      "game_day": 11,
+      "minute": 730,
+      "overlap_without_room_or_staff_resolution": true,
+      "within_authored_board_window": true
+    }
+  },
+  "owner_cut": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "schema": "orom.lr118.debland-school-immutable-capture-source-replay/1.1",
+  "site_id": "lr106_debland_school",
+  "source_detached_commit": "6d1e63b2bcab3c3ec841af2a341c4b5839821be7"
+}

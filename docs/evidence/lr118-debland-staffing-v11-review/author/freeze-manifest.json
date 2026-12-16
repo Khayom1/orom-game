@@ -1,0 +1,33 @@
+{
+  "actual_scene_and_school_held": true,
+  "exact_handoff_owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "exact_v1_author_manifest": "f26f9904d20fbc36b12b08a4a811964baa5a5015256d33b3d5c54ec6c84c1826",
+  "native_engine_started": false,
+  "old_independent_peer_receipt_sha256": "ddd925c076d89f235b88ce6f5da21ec876974b29392ee7fe9e3896d6e859d193",
+  "only_author_replayed_pending_independent_this_cut": true,
+  "schema": "orom.lr118.debland-immutable-capture-v11-offline-source-freeze/1",
+  "source_files": {
+    "README.md": {
+      "bytes": 4251,
+      "sha256": "6eca8d245e67f8339c4ce532dc91bf314060bf5fe7835ce3597e976b10106654"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1381,
+      "sha256": "a9031a4cf9566a70815bde1de95e911976efef2fc0dac53a57b5493f2a419400"
+    },
+    "school_pilot_v11.py": {
+      "bytes": 20022,
+      "sha256": "f091f5d22d7bcf6fb26f1aa5818aa809a7c85292c3dfa3ffa39bc98b0399587d"
+    },
+    "source-replay.json": {
+      "bytes": 19110,
+      "sha256": "f191f1153f75844f677dc2eb65313d767808a2c642898a784dd8607f21ea30d9"
+    },
+    "verify_school_v11.py": {
+      "bytes": 18588,
+      "sha256": "1ee9aeb56b490edeb2c81f0a0140a0c490df546867efb184b088c46d7b504875"
+    }
+  },
+  "stock_files_changed": false,
+  "total_bytes_excluding_manifest": 63352
+}

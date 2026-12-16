@@ -1,0 +1,25 @@
+{
+  "schema": "orom.lr118.debland-immutable-capture-source-handoff/1.1",
+  "scope": "J2 B only; detached fictional school source repair, no scene or authority",
+  "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "live_owner_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "j2_ack": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "detached_school_source_pointer": "6d1e63b2bcab3c3ec841af2a341c4b5839821be7",
+  "accepted_passive_shape_pointer": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b",
+  "source_manifest_v1_unmodified": "f26f9904d20fbc36b12b08a4a811964baa5a5015256d33b3d5c54ec6c84c1826",
+  "independent_v1_reproduction_sha256": "ddd925c076d89f235b88ce6f5da21ec876974b29392ee7fe9e3896d6e859d193",
+  "whole_immutable_two_phase_fixture_payload_identity_and_stamp_required": true,
+  "fixture_suppliers_or_callbacks_supported": false,
+  "real_attendance_or_staff_assignment": 0,
+  "actual_substitution_or_household_bed_adoption": false,
+  "native_mount_continue_lan_and_actual_school": "HOLD",
+  "no_world_engine_media_github_apk_pr_ci_or_save": true,
+  "independent_review_this_cut": null,
+  "worker": {
+    "model": "GPT-6.3 Astra",
+    "mode": "Persistent",
+    "attestation": "parent-selected worker; no independent backend or billing proof"
+  }
+}
