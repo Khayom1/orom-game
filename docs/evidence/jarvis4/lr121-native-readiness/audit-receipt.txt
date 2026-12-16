@@ -1,0 +1,11 @@
+LR-121 pinned standalone A/B/C native evidence audit.
+Local Python 3.12.16: 12 tests pass, normal and optimized modes.
+Four exact origin-tracking subjects and pinned receipt bytes verified locally.
+
+Observed exit 0: VERIFIED_LOCAL_RECEIPTS / BLOCKED.
+Observed --require-ready exit 2 with the same blocker report.
+Default JSON stdout SHA-256: b8babfae17da6514458f646ad53bcc30b872b47dffb3676c9e35860c34148e42
+
+Exact 4.6.3 headless: A/C NOT_RUN; B REPORTED_ONLY (author inbox report, not an independent replay).
+Rendered native, physical Galaxy A35 and stock cross-bundle integration all NOT_RUN.
+No engine was run by the validator. No Git fetch, APK, CI or remote write.

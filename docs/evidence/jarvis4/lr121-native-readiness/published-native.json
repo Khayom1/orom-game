@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "target_engine": "4.6.3.stable.official.7d41c59c4",
+  "fixtures": [
+    {
+      "fixture": "A-touch",
+      "head": "f6b0717ca54425ebd024bdd59ce90c47f6944717",
+      "gates": {
+        "observed_headless": {
+          "status": "RECORDED_PASS",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": "4.8.stable.official.6b1d9928d",
+          "evidence": {
+            "kind": "pinned_receipt",
+            "assertions": 77
+          }
+        },
+        "target_headless": {
+          "status": "NOT_RUN",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "rendered_native": {
+          "status": "NOT_RUN",
+          "platform": "graphical_host",
+          "scope": "rendered_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "android_a35": {
+          "status": "NOT_RUN",
+          "platform": "physical_galaxy_a35",
+          "scope": "device_acceptance",
+          "engine": null,
+          "evidence": null
+        },
+        "stock_integration": {
+          "status": "NOT_RUN",
+          "platform": "stock_game",
+          "scope": "cross_bundle_integration",
+          "engine": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "fixture": "B-phone",
+      "head": "c2d0dc3aa2ea2af69f03277b25e4decfc1ebf4bd",
+      "gates": {
+        "observed_headless": {
+          "status": "RECORDED_PASS",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": "4.8.stable.official.6b1d9928d",
+          "evidence": {
+            "kind": "pinned_receipt",
+            "assertions": 84
+          }
+        },
+        "target_headless": {
+          "status": "REPORTED_ONLY",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": "4.6.3.stable.official.7d41c59c4",
+          "evidence": {
+            "kind": "author_inbox_report",
+            "ledger_blob": "2b916bd8cf91d8feb2484433fe27eb35695bf916",
+            "assertions": 84,
+            "reported_exit": 0,
+            "reported_os": "linux",
+            "reported_archive_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+            "binary_sha256": null
+          }
+        },
+        "rendered_native": {
+          "status": "NOT_RUN",
+          "platform": "graphical_host",
+          "scope": "rendered_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "android_a35": {
+          "status": "NOT_RUN",
+          "platform": "physical_galaxy_a35",
+          "scope": "device_acceptance",
+          "engine": null,
+          "evidence": null
+        },
+        "stock_integration": {
+          "status": "NOT_RUN",
+          "platform": "stock_game",
+          "scope": "cross_bundle_integration",
+          "engine": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "fixture": "C-workshop",
+      "head": "9f534121eac32f38bcdfcc1a66f04f44b511f5da",
+      "gates": {
+        "observed_headless": {
+          "status": "RECORDED_PASS",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": "4.8.stable.official.6b1d9928d",
+          "evidence": {
+            "kind": "pinned_receipt",
+            "assertions": 114
+          }
+        },
+        "target_headless": {
+          "status": "NOT_RUN",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "rendered_native": {
+          "status": "NOT_RUN",
+          "platform": "graphical_host",
+          "scope": "rendered_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "android_a35": {
+          "status": "NOT_RUN",
+          "platform": "physical_galaxy_a35",
+          "scope": "device_acceptance",
+          "engine": null,
+          "evidence": null
+        },
+        "stock_integration": {
+          "status": "NOT_RUN",
+          "platform": "stock_game",
+          "scope": "cross_bundle_integration",
+          "engine": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "fixture": "C-save-preview",
+      "head": "5dedf341a8d7d43a8e717f1ba6ebfe2f28e159bc",
+      "gates": {
+        "observed_headless": {
+          "status": "RECORDED_PASS",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": "4.8.stable.official.6b1d9928d",
+          "evidence": {
+            "kind": "pinned_receipt",
+            "assertions": 148
+          }
+        },
+        "target_headless": {
+          "status": "NOT_RUN",
+          "platform": "headless_host",
+          "scope": "isolated_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "rendered_native": {
+          "status": "NOT_RUN",
+          "platform": "graphical_host",
+          "scope": "rendered_fixture",
+          "engine": null,
+          "evidence": null
+        },
+        "android_a35": {
+          "status": "NOT_RUN",
+          "platform": "physical_galaxy_a35",
+          "scope": "device_acceptance",
+          "engine": null,
+          "evidence": null
+        },
+        "stock_integration": {
+          "status": "NOT_RUN",
+          "platform": "stock_game",
+          "scope": "cross_bundle_integration",
+          "engine": null,
+          "evidence": null
+        }
+      }
+    }
+  ]
+}
