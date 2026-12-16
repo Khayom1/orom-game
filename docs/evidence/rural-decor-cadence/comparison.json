@@ -1,0 +1,74 @@
+{
+  "uncapped": {
+    "scope": "Matched native decor scheduling, not assembled GPU rendering, Android installation or Galaxy A35 FPS",
+    "changed_production_files": [
+      "game/rural_world.gd"
+    ],
+    "requested_hz": 0,
+    "canonical_village_cells": 16,
+    "before_village_ready": true,
+    "after_village_ready": true,
+    "before_ms": 5544,
+    "after_ms": 5576,
+    "before_callback_p50_ms": 0,
+    "after_callback_p50_ms": 0
+  },
+  "pressure": {
+    "scope": "Matched native decor scheduling, not assembled GPU rendering, Android installation or Galaxy A35 FPS",
+    "changed_production_files": [
+      "game/rural_world.gd"
+    ],
+    "requested_hz": 5,
+    "canonical_village_cells": 16,
+    "before_village_ready": true,
+    "after_village_ready": true,
+    "before_ms": 41593,
+    "after_ms": 9790,
+    "before_callback_p50_ms": 200,
+    "after_callback_p50_ms": 200
+  },
+  "raw": [
+    {
+      "file": "before-uncapped.json",
+      "sha256": "0fe6d40a08024eb634648ed095eb1c965e52e7d95e77bccbd9f0b7b2ca8c3b01",
+      "exit_code": 0,
+      "checks": 13,
+      "worker": {}
+    },
+    {
+      "file": "before-5hz.json",
+      "sha256": "198917e4a88d0882c67ed4f86da1d64f4a8cb20140c5e95f328d56ee4a2aacb6",
+      "exit_code": 0,
+      "checks": 13,
+      "worker": {}
+    },
+    {
+      "file": "after-uncapped.json",
+      "sha256": "9c55516505cb16a0a827155a62f3580b01a2a53eb6a9e2be2a3e072650447ef4",
+      "exit_code": 0,
+      "checks": 13,
+      "worker": {
+        "decor_worker_active": false,
+        "decor_worker_discarded": 0,
+        "decor_worker_fallbacks": 0,
+        "decor_worker_peak_ms": 28.669,
+        "decor_worker_ran_on_main": false,
+        "decor_workers_started": 18
+      }
+    },
+    {
+      "file": "after-5hz.json",
+      "sha256": "97285059bf9c20eeaaf0cca0538005719b0d7c50a24102396ec915effd64f90a",
+      "exit_code": 0,
+      "checks": 13,
+      "worker": {
+        "decor_worker_active": false,
+        "decor_worker_discarded": 0,
+        "decor_worker_fallbacks": 0,
+        "decor_worker_peak_ms": 56.446,
+        "decor_worker_ran_on_main": false,
+        "decor_workers_started": 18
+      }
+    }
+  ]
+}

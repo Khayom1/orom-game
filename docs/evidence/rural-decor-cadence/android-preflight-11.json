@@ -1,0 +1,16 @@
+{
+  "scope": "Android upgrade metadata and development signature only; install, preserve/restore user data and Galaxy A35 are not verified.",
+  "baseline_code": 16,
+  "baseline_source": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "baseline_apk_sha256": "6500525412914af9fd29e523c77872142275a533bb189ab1bf9e364b8596239f",
+  "source_commit": "e36e9fc7004dbedf0a9ae48f85ee0e9da1a5d362",
+  "passed": false,
+  "binary_checked": false,
+  "selected_preset": {
+    "code": 16,
+    "version": "0.5.0",
+    "package": "com.orom.stillwaters",
+    "abi": "arm64-v8a"
+  },
+  "failure": "Candidate versionCode 16 is not above installed code16"
+}
