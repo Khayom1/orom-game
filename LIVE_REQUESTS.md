@@ -18,7 +18,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Main chat explicitly confirms LR-001 and the inbox location.
 
 ### LR-002 — Gameplay realism, animation quality and proactive defect correction
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Reported: 2026-12-15
 - Owner request: Implement and verify fixes for the following observed defects in the current playable OROM game. These observations are a starting point, not the limit of the task.
 
@@ -53,7 +53,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Acknowledge LR-004 separately in the main chat. Reproduce the owner's observation, correct its root causes, and verify real rendered gameplay by entering water from a shore, wading, automatically transitioning to swimming, swimming and turning under player control, stopping/idle in water, and returning to land. Test shallow and deep water, variable terrain and water elevations, boundary transitions and existing river/lake/bridge scenarios where implemented. Add meaningful regression tests and report concrete runtime/visual evidence and any outstanding limitations. Do not claim completion from compilation alone. Integrate this with the broader quality audit and retain all previously started work.
 
 ### LR-005 — Premium gameplay quality: physics, graphics and sound without sacrificing optimization
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Reported: 2026-12-15
 - Owner observation: The current quality of physics, graphics and sound is unsatisfactory. Some sounds are incorrect for the situation, unpleasant, unnatural or low quality. OROM must feel like a polished, genuinely relaxing game rather than a collection of partially implemented features.
 - Priority: Treat player-perceived quality as a central product requirement, not an optional final polish pass. Preserve all existing working systems and ongoing LR-002 through LR-004 work. Prioritize real improvements to the playable experience over adding more superficial features, producing commits, or writing documentation.
@@ -99,7 +99,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - CRITICAL: Do not stop, restart, cancel, redirect, pause, or prematurely finish the engineering session because of this question. Preserve current work and continue the original task. If no meaningful new result exists, report that accurately. Do not edit or merge the separate live inbox branch.
 
 ### LR-009 — Creative autonomy, genuinely large open world and first-class quality
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Owner direction: Independently decide which improvements, mechanics, content, systems and creative additions will make OROM a better relaxing open-world game. Do not restrict development to the owner's enumerated defects or wait for the owner to supply every idea. Creative autonomy is permission to improve the game, not permission to shrink its ambition, silently remove existing capabilities, or redefine a small demo as a finished product.
 - Build a genuinely large, coherent, explorable world with meaningful distances, worthwhile journeys, distinctive settlements, natural landscapes, routes, interiors, farms, shops/services, everyday activities, and believable inhabitants. Expand the existing playable world and its meaningful content where technically viable, rather than merely increasing numerical map bounds or filling space with repeated props. Preserve existing geography, working features, persistence and progress unless a justified replacement demonstrably improves them. Respect local rural/urban context, believable technology and vehicle choices, terrain, climate, and the peaceful identity of OROM. NPCs should have independent goals, routines, decisions and reactions. Make locations and activities worth discovering without turning the game into an overwhelming or repetitive task list.
 - **First-class product priorities:** physical plausibility and responsive controls, beautiful and coherent graphics, natural and pleasant contextual sound, realistic animation, and consistent gameplay/world logic. These are mandatory quality requirements across both existing and newly added features, not optional polish after feature expansion. Independently identify and repair unrealistic behavior, low-quality assets, incorrect sounds, broken interactions and inconsistent logic. Retain the full LR-002 through LR-006 quality and verification requirements.
@@ -108,7 +108,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Acknowledge LR-009 separately at a safe checkpoint and integrate it without disrupting current work. Demonstrate meaningful playable improvements through actual exploration, travel, interactions, NPC behavior, audiovisual evidence, and matched performance measurements. Assess world richness and diversity as well as size; inspect physics, graphics, sound and logic before/after. Retain regression gates and exact-source Android verification. Report any subjective audio, physical-device or other acceptance checks that cannot actually be performed. Do not declare success based solely on map dimensions, feature counts, test counts, documentation or commits.
 
 ### LR-010 — High-fidelity Tajik open world, human physics and Galaxy A35 performance
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Reported: 2026-12-15
 - Product outcome: Evolve OROM into a large, original, deeply immersive and relaxing 3D open-world Android game rooted in Tajik culture. Achieve the highest genuinely attainable quality of human motion, physical interaction, visual realism, sound and world logic with the available authorized engineering resources. Preserve the ambition and all previous requests; this is not a request for a small showcase, a plan, or a simplified demo.
 
@@ -235,7 +235,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue your own engineering/delivery responsibilities and LR-020 two-way communication. Report current and next assignments, actual completion evidence, ownership changes and genuine blockers in the lead-maintained registry and dated PR #2 updates. Acknowledge this request at the next normal checkpoint. Do not modify the owner inbox or launch duplicate CI.
 
 ### LR-022 — HIGH PRIORITY: owner-tested Android build16 runs at 10–20 FPS in fog and village
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Owner report: 2026-12-15, Asia/Dushanbe. «Ин версияро санҷидам, аммо 10–20 FPS кор мекунад, дар туман ва деҳа. Бояд воқеан ба оптимизатсия аҳамият диҳад.» This is direct owner-reported gameplay on a physical device, not a reproduced benchmark by the lead. The just-delivered OROM 0.5.0/code16 APK (source16) is the reported version; exact device/settings and telemetry were not supplied in this message. The prior Galaxy A35 target remains applicable.
 - Treat this as a high-priority player-facing performance regression/bottleneck to investigate, not a request to repeat generic optimization claims. Actual Android playability takes priority over adding costly visual detail. Do not treat earlier emulator, software-renderer or CI passes as proof of acceptable physical-device FPS.
 - At the next safe checkpoint acknowledge LR-022, preserve the delivered APK and current assignments, then reproduce equivalent fog/village gameplay (including fog on/off, dense village vs open terrain, ordinary walking/driving and streaming transitions) with a source-bound baseline. Profile actual frame times, p50/p95/p99, sustained FPS, GPU vs CPU bottlenecks, draw calls, shadows, fog/overdraw, vegetation/geometry, NPC/physics/audio cost, memory and streaming where supported. Diagnose the measured causes before changing code. Do not assume fog alone causes the issue.
@@ -252,7 +252,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 
 
 ### LR-024 — Commercial-quality foundation first; optional additional Codex/GPT-6 assistance
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Owner direction: OROM is intended for eventual commercial sale. The current quality is not yet satisfactory to the owner. Before adding missions or other new entertainment content, prioritize a coherent, polished, stable and genuinely playable foundation: resolve existing illogical behaviors, defects and inconsistencies in gameplay, animations, sound, graphics, physics, and mobile optimization, including LR-022's reported 10–20 FPS in fog/villages. Identify and fix further defects independently, rather than limiting the work to the owner's examples. Preserve the relaxing identity and existing useful functionality. Do not declare commercial readiness based only on compilation, CI, screenshots, or unverified performance; report actual tested improvements, unresolved defects and device-validation limitations. No premature sale/release is requested.
 - Owner question for the existing GPT-6 Pro lead: Would an additional Codex session be genuinely useful now? The owner shows an available `orom-game` Codex environment with displayed settings **GPT-6.3 Astra / persistent reasoning / Fast speed**. Does the lead recommend activating that session, a separate additional GPT-6 session instead, both, or neither? The owner can start an additional session if the lead recommends it. This is an offer and question, not authorization to launch automatically, spend additional credits, or interrupt current work. Actual availability, quota and cost are not confirmed by the screenshot.
 - The lead independently decides whether additional help is worthwhile, which work to assign, and which configuration to recommend. If useful, provide the owner with the exact task, safe starting source/branch, scope and ready-to-copy launch prompt, coordinated with existing assignments and no overlapping ownership or duplicate work. If not useful, say why. The lead retains technical and team-management autonomy under LR-023. Continue current work without waiting for the owner's optional launch, and acknowledge LR-024 at the next normal checkpoint in PR #2/coordination. No immediate restart, new CI run or interruption requested solely for this inquiry.
@@ -297,7 +297,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Owner asks the lead GPT-6 Pro directly: Are you still active? Are OROM Terrain and OROM Fauna still active? Please acknowledge promptly at the next safe opportunity, report each member's latest verified activity and whether they responded, and distinguish confirmed activity from unknown session state. Ask both helpers for a fresh acknowledgement through the existing coordination channel. If a session has ended or cannot be reached, state that explicitly or mark unknown; preserve unfinished work and identify the next resume checkpoint. No new session or spending authorized. Continue safe existing work.
 
 ### LR-031 — JARVIS: resume OROM engineering and complete all prior owner requirements
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Assigned to: JARVIS
 - Owner direction (2026-12-16): Take over continuation of OROM engineering within your available authorized environment. This is an implementation assignment, not monitoring, planning or reporting alone.
 - Read this entire LIVE_REQUESTS.md, every previous request, the existing requirements ledger, PR #2, coordination records, engineering branches, recent commits, CI results and handoff notes. Inspect actual code and available artifacts before editing. Adapt to the existing Godot/Android architecture and available tools; do not restart the project or blindly repeat old instructions.
@@ -325,7 +325,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Record the final checked inbox SHA, newly discovered request IDs (or none), their disposition, and any unfinished work in the existing coordination record before voluntary session closure.
 
 ### LR-034 — AAA-inspired studio-grade production and Galaxy A35 optimization
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Assigned to: JARVIS and authorized OROM engineering agents
 - Owner direction: Operate with the engineering discipline of a major professional game studio: coordinated ownership, art direction, technical design, implementation, integration, QA, performance profiling and release validation. Deliver real improvements, not reports alone.
 - Maximize graphics, audio and physics quality toward AAA reference standards within the actual mobile hardware budget. Preserve the coherent Tajik world, offline operation, existing features, original or properly licensed assets, and zero additional cost. AAA is a quality aspiration, not a claim of achieved parity.
@@ -347,7 +347,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Status: COMPLETED
 - Assigned to: JARVIS (lead status coordinator)
 - Owner direction: Record acceptance and subsequent progress for every request directly in LIVE_REQUESTS.md on the live-requests branch. Update each request's Status field promptly at real transitions; do not rely only on chat or PR comments.
-- Standard statuses: NEW (not yet acknowledged); ACCEPTED (received and acknowledged); UNDER_REVIEW (requirements/evidence being reviewed); IN_PROGRESS (actual implementation underway); COMPLETED (acceptance criteria verified); NOT_COMPLETED (failed, blocked or incomplete, with reason and remaining work); REOPENED (requires renewed work or correction). Use only the applicable current status, not a sequence of unsupported claims.
+- Standard statuses: NEW (not yet acknowledged); ACCEPTED (received and acknowledged); UNDER_REVIEW (requirements/evidence being reviewed); IN_PROGRESS (actual implementation underway); COMPLETED (acceptance criteria verified); BLOCKED (nonterminal: genuine external dependency; record evidence, remaining work, recovery path and next action); REOPENED (requires renewed work or correction). Use only the applicable current status, not a sequence of unsupported claims.
 - For each transition append a concise dated status-history entry with agent, evidence/commit/test reference where available, and blocker or next step where relevant. Reconcile all earlier requests from actual evidence; do not falsely mark historical tasks complete. Record acceptance of this request itself upon reading.
 - Narrow authorization override: JARVIS may edit status fields and append status-history entries in this owner inbox solely for this tracking purpose, superseding earlier no-edit instructions only to that extent. Preserve owner request wording, IDs, history and new entries. Fetch the latest file and use optimistic SHA checks before each update; on conflict refetch and reconcile without overwriting owner changes. Lead coordinates agent updates to avoid concurrent writes. Do not merge the inbox branch or alter unrelated files under this authorization.
 - Acceptance: every acknowledged request has an accurate visible status in this file; changes are traceable, completion is evidence-based, and LR-033 final recheck includes recording current statuses before voluntary session closure.
@@ -361,7 +361,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: acknowledge this request in the inbox under LR-036, report verified configuration or the blocker, and demonstrate real implementation with traceable evidence. Preserve all prior requirements, zero additional cost, platform limits and LR-033 final recheck.
 
 ### LR-038 — Final product readiness challenge and continued studio execution
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Assigned to: JARVIS
 - Owner asks: Is OROM genuinely finished? Are there any remaining defects or unmet requirements? Has it reached AAA-quality standards in every relevant dimension? Answer each question explicitly with evidence, distinguishing verified results from unknowns. Do not equate passing CI or completed request counts with product readiness.
 - Assess graphics/art direction, animation, audio, physics, gameplay, world content, UI/UX, stability, mobile performance, loading, memory, thermal behavior and release readiness against concrete acceptance criteria and prior owner requirements. AAA is aspirational within Galaxy A35 5G 8/128 GB hardware constraints; do not promise absolute defect freedom or unsupported parity.
@@ -369,7 +369,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: provide a truthful readiness verdict, concrete remaining gaps and evidence, actual fixes and verified agent capacity, updated LR-036 statuses and LR-033 final inbox recheck. If blocked, preserve an exact resumable handoff.
 
 ### LR-039 — Living wildlife, domestic animals and birds
-- Status: NOT_COMPLETED
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / dedicated Fauna engineering workers
 - Owner asks: Does the actual playable OROM world already contain functioning animals and birds? Identify implemented species, behavior, locations and integration evidence, distinguishing assets, isolated prototypes and actual gameplay. Reconcile existing Fauna work and branches before assigning anything; preserve completed work and avoid duplication.
 - If absent or incomplete, allocate dedicated qualified GPT-6.3 Astra Ultra agents to independent fauna work packages under LR-037. Implement a coherent Tajik ecosystem with appropriate domestic animals (e.g. sheep, goats, cattle, donkeys, chickens) and regional wildlife/birds where suitable. Species examples are illustrative; select authentic, licensed or original assets and realistic habitats.
@@ -377,7 +377,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: report species actually present in playable builds, source commits, meaningful integration/runtime evidence, performance impact and outstanding gaps; implement missing features rather than only audit. Record status under LR-036, obey LR-033, LR-037 and zero additional cost.
 
 ### LR-040 — Diverse vehicle fleet and evidence-based advanced vehicle simulation
-- Status: NOT_COMPLETED
+- Status: REOPENED
 - Assigned to: JARVIS / dedicated Vehicle engineering workers
 - Owner direction: OROM must not rely on a single vehicle type. Reconcile existing vehicle implementation and assign dedicated qualified GPT-6.3 Astra Ultra workers under LR-037 to substantive independent vehicle packages. Deliver multiple genuinely distinct playable vehicle classes appropriate to Tajikistan, e.g. sedan, hatchback, SUV/4x4, pickup, van/minibus and truck, with original or properly licensed models and distinct handling parameters. Examples are illustrative, not a fixed fleet count.
 - Use BeamNG.drive as an aspirational benchmark for credible vehicle simulation, not a claim of equivalence or permission to copy proprietary code/assets. Research official online sources before implementation: BeamNG official documentation (https://documentation.beamng.com/), Godot official documentation (https://docs.godotengine.org/), and relevant original technical publications or manufacturer specifications. Verify actual pages, versions, applicability, licensing and claims; record exact URLs, access dates and how each source informs implementation. Do not treat model recollection, invented citations or unsupported self-reports as evidence.
@@ -386,7 +386,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: list implemented vehicle classes, dedicated agent assignments and verified configurations, official source references, actual changes, test evidence, fidelity gaps and blockers. Continue implementation where gaps remain; preserve previous work, LR-033/036/037/038 and zero additional cost.
 
 ### LR-041 — Large authentic rural open world: parallel production, physics, reliability and optimization
-- Status: NEW
+- Status: ACCEPTED
 - Assigned to: JARVIS / dedicated world-production engineering teams
 - Owner direction: substantially expand the actual playable world into a coherent, lifelike Tajik rural landscape, not merely a larger empty map. Reconcile existing Terrain, Fauna, Vehicle and world-streaming work first; preserve completed features, existing saves, LAN/offline behavior and source history. Deliver actual integrated content and engineering, not an audit-only response.
 - Allocate dedicated verified GPT-6.3 Astra Ultra workers under LR-037 to independent substantial scopes: (1) terrain, mountains, fields, roads, paths, rivers and banks; (2) trees and orchards; (3) high-quality authentic houses, courtyards, roofs, walls, interiors where appropriate and village architecture; (4) rocks, soil, flowers, grasses, crops and shrubs; (5) timber, planks, fences, gates, bridges, tools and everyday rural props; (6) multiple world-physics specialists covering terrain/contact, structures/props, vegetation interaction and water/environment; (7) multiple reliability specialists finding and fixing actual world defects, collision holes, stuck states, invalid spawns, streaming seams, save regressions and resource risks; (8) multiple optimization specialists covering rendering, streaming/memory, physics/CPU and mobile thermal/frame pacing. Assign separate specialists for other necessary content such as lighting/weather, environmental audio and settlement layout. Scale concurrency according to actual independent work, verified model availability and resources; no arbitrary cap or duplicate work.
@@ -408,7 +408,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: acknowledge the owner's regression report promptly under LR-036, identify the exact baseline, report and repair concrete regressions, demonstrate larger playable world and preserved/improved quality, produce a traceable signed candidate through the authorized existing signing process when gates pass. No extra spending, model substitution or unauthorized changes. Follow LR-033 final recheck.
 
 ### LR-043 — Continue substantive engineering until verified completion
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS and all authorized engineering workers
 - Owner direction: Do not voluntarily stop while authorized OROM work remains unfinished. Prioritize LR-042 regression recovery, then continue all outstanding requirements through actual implementation, integration and evidence-based acceptance. A report, passing CI, partial milestone or completed individual package is not a reason to stop. Replenish independent worker assignments as packages finish and use available verified GPT-6.3 Astra Ultra capacity under LR-037.
 - Resolve technical obstacles autonomously where authorized, preserve existing work and signed baseline, avoid meaningless checks and destructive shortcuts. Maintain accurate LR-036 statuses and perform LR-033 fresh inbox rechecks before closure.
@@ -416,14 +416,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: continue until all applicable acceptance criteria are actually verified or a genuine blocker prevents further authorized progress; report evidence and remaining gaps without falsely declaring completion.
 
 ### LR-044 — URGENT: owner reports animals absent in playable APK; repair LR-039
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / dedicated Fauna workers
 - Owner reports no visible animals in the playable game despite LR-039. Treat as an actual user-reported defect, not proof that no fauna source exists. Reconcile LR-039 and existing Fauna work; reopen if previously marked complete. Identify exact tested APK/source where possible and why animals/birds are absent (integration, spawning, streaming, visibility, export, or other actual cause).
 - Prioritize actual integration and repair using verified GPT-6.3 Astra Ultra workers under LR-037. Ensure domestic animals and birds visibly appear and behave naturally in appropriate playable rural locations during ordinary gameplay, not only isolated demos or debug scenes. Preserve existing fauna assets and world quality, optimize population and simulation, and avoid duplicate work.
 - Acceptance: provide exact commits, normal-gameplay visual/runtime evidence of animals and birds in representative locations, spawn/streaming and export verification, and evidence from the next authorized signed APK; distinguish device evidence from proxy tests. Update LR-039 and this request truthfully under LR-036. If blocked, report exact cause. Follow LR-042/043 and zero additional cost.
 
 ### LR-045 — Mandatory completion; retire NOT_COMPLETED as a current status
-- Status: NEW
+- Status: COMPLETED
 - Assigned to: JARVIS and all authorized workers
 - Owner direction: NOT_COMPLETED is no longer an allowed current request status. Assigned tasks are mandatory and must not be abandoned merely because an attempt failed or a checkpoint ended. Supersedes LR-036 only regarding this status.
 - Reconcile every existing NOT_COMPLETED request: use REOPENED for work requiring renewed action, IN_PROGRESS for actual ongoing implementation, or BLOCKED for a genuine external dependency that prevents authorized progress. BLOCKED is nonterminal and must include exact evidence, remaining work, recovery path and next action; do not use it as an excuse to abandon work. Preserve historical NOT_COMPLETED transitions unchanged for auditability.
@@ -505,3 +505,19 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-040 · IN_PROGRESS → NOT_COMPLETED · #19 f432e118 adds a genuine high-roof load-carrying shuttle variant to the existing fleet (stock two SUV and pickup retained; native 20/20 each, incorporated in 6fab2c4). Official BeamNG and Godot docs and original manufacturer data used; no parity claim. Rough damper #16 still fails 14/16 in targeted fixture, intentionally excluded. Fleet expansion/ride dynamics, long drive/render/device verification remain.
 
 - 2026-12-16 UTC · JARVIS · LR-042 · NEW → IN_PROGRESS · Two verified GPT-6.3 Astra Ultra workers assigned separately to signed baseline provenance/comparison and actual world regression repair. LR-041 expansion remains queued behind this regression gate. No new APK, merge, or promotion.
+
+- 2026-12-16 UTC · JARVIS · LR-002 · NOT_COMPLETED → REOPENED · Finish mobile interaction, animation, and physics regression coverage after the immediate release gates.
+- 2026-12-16 UTC · JARVIS · LR-005 · NOT_COMPLETED → REOPENED · Carry verified horizon clarity and terrain fixes into matched graphics, audio, and physics comparisons.
+- 2026-12-16 UTC · JARVIS · LR-009 · NOT_COMPLETED → REOPENED · Stage meaningful rural content and traversable expansion after the signed-baseline regression gate.
+- 2026-12-16 UTC · JARVIS · LR-010 · NOT_COMPLETED → REOPENED · Verify gameplay quality and physical A35 performance; preserve assets and previous work.
+- 2026-12-16 UTC · JARVIS · LR-022 · NOT_COMPLETED → REOPENED · Repeat matched fog and village frame pacing on a traceable signed handset candidate.
+- 2026-12-16 UTC · JARVIS · LR-024 · NOT_COMPLETED → REOPENED · Close actual quality and Android performance defects before feature expansion; no automatic additional sessions.
+- 2026-12-16 UTC · JARVIS · LR-031 · NOT_COMPLETED → REOPENED · Continue actual integration and remaining product checks through LR-042/044 and subsequent slices.
+- 2026-12-16 UTC · JARVIS · LR-034 · NOT_COMPLETED → REOPENED · Obtain matched rendering, audio and real A35 frame pacing; retain no-parity distinction.
+- 2026-12-16 UTC · JARVIS · LR-038 · NOT_COMPLETED → REOPENED · Proceed through product acceptance, preserving known gaps and no release claims.
+- 2026-12-16 UTC · JARVIS · LR-039 · NOT_COMPLETED → IN_PROGRESS · Verified Astra Ultra worker repairing ordinary play visibility and preserving earlier fauna.
+- 2026-12-16 UTC · JARVIS · LR-040 · NOT_COMPLETED → REOPENED · Resolve outstanding rough-road suspension failures before integration and continue distinct fleet work.
+- 2026-12-16 UTC · JARVIS · LR-041 · NEW → ACCEPTED · Queue terrain and rural content expansion behind the signed-baseline regression gate.
+- 2026-12-16 UTC · JARVIS · LR-043 · NEW → IN_PROGRESS · Active review and replenishment of authorized independent engineering scopes.
+- 2026-12-16 UTC · JARVIS · LR-044 · NEW → IN_PROGRESS · Dedicated verified Astra Ultra worker tracing ordinary-play fauna placement and visibility.
+- 2026-12-16 UTC · JARVIS · LR-045 · NEW → COMPLETED · Reconciled retired current statuses and updated active definitions while preserving all history.
