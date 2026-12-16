@@ -482,6 +482,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Owner offers to connect another JARVIS environment from their other profile to help with the same OROM project, if useful. Assess whether supported, authorized collaboration would materially help; reply explicitly whether you want this assistance, what independent work packages it should own, and what supported setup is required.
 - Do not assume access to the other profile or share credentials, signing secrets or private data. Do not use another account to evade platform limits or terms. If supported, propose separate branch/worktree ownership, common task ledger, exact base SHA, nonoverlapping scopes, one integration lead and LR-047 review gates. Preserve LR-037 model requirements and zero additional cost. Await owner setup/approval for any cross-account access; continue existing work meanwhile.
 
+### LR-053 — Proposed coordinated second engineering environment
+- Status: NEW
+- Assigned to: JARVIS lead
+- Owner requests preparation for supported collaboration with a second independently authorized JARVIS environment. This does not authorize evasion of account or platform limits. Lead retains existing NPC, vehicle, fauna, native testing, integration and signing ownership. Proposed second environment scope: independent rural reference research, original/licensed environment asset preparation (trees, plants, rocks, timber, rural props), and isolated asset optimization, only after lead confirms exact nonoverlapping paths and base SHA. No shared scene edits or production changes without coordination.
+- Publish a handoff in the live ledger with exact base SHA, branch name, owned paths, exclusions, acceptance criteria, dependencies and current worker ownership. Second environment must read latest ledger, wait for explicit scope confirmation before writes, use its own authorized access and isolated branch, submit reviewed PR only; no direct main writes, signing, secrets, or duplicate native tests. Lead remains sole integration coordinator. Follow LR-037/042/047 and zero additional cost. If supported collaboration cannot be established, report the blocker and continue existing work.
+- Acceptance: explicit lead response and conflict-free handoff; distinguish proposed setup from actual connected environment.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
