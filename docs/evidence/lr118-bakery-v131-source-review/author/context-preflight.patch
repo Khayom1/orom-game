@@ -1,0 +1,22 @@
+--- v1.3/bakery_pilot.py
++++ v1.3.1/bakery_pilot.py
+@@ -526,11 +526,17 @@
+             return _bookend_reply(dry_base("nested_sample_refused"))
+         if legacy_split or legacy_named:
+             return _bookend_reply(dry_base("split_provider_not_supported"))
+-        if not valid_context(ctx):
++        try:
++            if not valid_context(ctx):
++                return _bookend_reply(dry_base("owner_site_or_epoch_not_bound"))
++            before=seal(ctx)
++        except AttributeError as error:
++            if (type(ctx) is not Context or type(error) is not AttributeError or error.obj is not ctx
++                    or type(error.name) is not str or error.name not in CONTEXT_FIELDS or hasattr(ctx,error.name)):
++                raise
+             return _bookend_reply(dry_base("owner_site_or_epoch_not_bound"))
+         self._busy=True
+         self._spoiled=False
+-        before=seal(ctx)
+         def bound(observation,phase):
+             return (type(observation) is tuple and len(observation)==3 and observation[0] is ctx
+                     and type(observation[1]) is str and observation[1]==phase and not self._spoiled

@@ -1,0 +1,26 @@
+{
+  "author_manifest": "cfdcd784d8af8c664d42de00645ace9f98d83e34332eba8fd85527a38b534a68",
+  "authored_minute_rows_replayed": 1440,
+  "both_isolated_modes_byte_identical": true,
+  "exact_author_replay": "f294fa190b962d99f54b396f3610e051da24eaf95dc237756b02dabe729ee0ef",
+  "exact_candidate_source": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+  "files": {
+    "README.md": {
+      "bytes": 1625,
+      "sha256": "8a1bb1f7e450b50d6cda405c64b9d82b7c1faeff5f0a7603e6398cf7def13c34"
+    },
+    "independent-result.json": {
+      "bytes": 4306,
+      "sha256": "adb92744b60aeaf3f84a83b5169bd798265516609d4017af24e7adf0886ee9fa"
+    },
+    "verify_preflight_peer.py": {
+      "bytes": 10924,
+      "sha256": "9b79935b9ca06ac6861cf24d33d2decaea8a161f0d3399e51bbf9909d53caad2"
+    }
+  },
+  "independent_assertions": 141,
+  "native_or_actual_service_authority": null,
+  "schema": "orom.lr118.bakery-v131-school-peer-freeze/1",
+  "status": "ACCEPT_EXACT_ONE_HUNK_DETACHED_MISSING_SLOT_HOLD__NATIVE_STILL_HELD",
+  "verified_exact_one_hunk": true
+}

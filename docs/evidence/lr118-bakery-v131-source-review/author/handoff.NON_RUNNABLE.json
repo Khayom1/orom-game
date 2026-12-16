@@ -1,0 +1,22 @@
+{
+  "schema": "orom.lr118.bakery-v1.3.1-preflight-only-source-handoff/1",
+  "scope": "existing J2 B, missing-initialization slot preflight only, detached fictional bakery adapter",
+  "owner_LR118_head": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "owner_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "owner_ack_J2": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "old_author_manifest": "365cd910661d3a9eec10f7fab29dcd39c1566c880a45d8bd49eb05fe663afbbf",
+  "old_independent_manifest": "d713a620f4aa8338978799309c2400ead8aa61c55bf3278d1f62825f587fdbce",
+  "old_independent_receipt": "b7c9aab5ff8e5995f386c9416d9f781aef367d8775d2b216a0bed3876bae1994",
+  "source_preflight_only": true,
+  "valid_policy_two_samples_and_native_hold_unchanged": true,
+  "no_new_capture_or_stock_native_service_rights": true,
+  "no_external_action_or_stock_repo_mutation": true,
+  "independent_review_this_exact_cut": null,
+  "worker": {
+    "model": "GPT-6.3 Astra",
+    "mode": "Persistent",
+    "attestation": "parent-selected worker, no independent backend or billing proof"
+  }
+}

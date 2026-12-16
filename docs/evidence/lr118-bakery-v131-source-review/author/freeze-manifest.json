@@ -1,0 +1,45 @@
+{
+  "actual_producer_or_services_authorized": false,
+  "author_exact_v13_manifest": "365cd910661d3a9eec10f7fab29dcd39c1566c880a45d8bd49eb05fe663afbbf",
+  "author_replay_only_pending_independent_this_cut": true,
+  "directed_checks": 60,
+  "exactly_preserved_staged_game_minutes": 1440,
+  "files": {
+    "README.md": {
+      "bytes": 1553,
+      "sha256": "5d034e843ea62b0a81c3f0d9958e2844b52da4c8251a5cb4dbd062e17ce32d53"
+    },
+    "bakery_pilot.py": {
+      "bytes": 28620,
+      "sha256": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0"
+    },
+    "context-preflight.patch": {
+      "bytes": 1145,
+      "sha256": "bbefa362ac42b040207ce534125ee64d492d3f5cb19480d5dd8e5b372f257b27"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1190,
+      "sha256": "462939268ae2a107b84c8dd790fe2194bc1386f096c790575389083ab730fd2e"
+    },
+    "source-replay.json": {
+      "bytes": 6884,
+      "sha256": "f294fa190b962d99f54b396f3610e051da24eaf95dc237756b02dabe729ee0ef"
+    },
+    "verify_preflight_v131.py": {
+      "bytes": 12699,
+      "sha256": "e83d3438b193abc9e0f7bd8f964919ab19113d6f4871044cd2be343515b10abf"
+    }
+  },
+  "initial_slot_failure_now_structured_blank": true,
+  "line_delta_hunks": 1,
+  "native_scope_held": true,
+  "offset_malformed_preflight_cases": 8,
+  "parent_exact_independent_v13_receipt": "b7c9aab5ff8e5995f386c9416d9f781aef367d8775d2b216a0bed3876bae1994",
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "schema": "orom.lr118.bakery-v1.3.1-preflight-only-source-freeze/1",
+  "stock_or_author_or_independent_prior_mutation": false,
+  "total_bytes_excluding_manifest": 52091
+}

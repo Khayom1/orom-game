@@ -1,0 +1,191 @@
+{
+  "actual_effect_or_authority": false,
+  "author_manifest": "cfdcd784d8af8c664d42de00645ace9f98d83e34332eba8fd85527a38b534a68",
+  "author_replay": "f294fa190b962d99f54b396f3610e051da24eaf95dc237756b02dabe729ee0ef",
+  "candidate_source": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+  "data_and_finiteness_controls": [
+    [
+      "same_data_dict_reorder",
+      "dry_supply_available",
+      [
+        0,
+        1
+      ],
+      true
+    ],
+    [
+      "late_inventory_edit",
+      "payload_changed_before_advice",
+      [
+        0,
+        1
+      ],
+      false
+    ],
+    [
+      "exact_value_context_clone_at_end",
+      "terminal_phase_or_context_changed",
+      [
+        0,
+        1
+      ],
+      false
+    ],
+    [
+      "canonical_signed_zero_not_fuzzy_equal",
+      "payload_changed_before_advice",
+      [
+        0,
+        1
+      ],
+      false
+    ],
+    [
+      "nan_initial_only",
+      "invalid_sample",
+      [
+        0
+      ],
+      false
+    ],
+    [
+      "nan_terminal",
+      "payload_changed_before_advice",
+      [
+        0,
+        1
+      ],
+      false
+    ],
+    [
+      "infinity_terminal",
+      "payload_changed_before_advice",
+      [
+        0,
+        1
+      ],
+      false
+    ]
+  ],
+  "directed_assertions": {
+    "bookend_action_and_data_parity": 7,
+    "bound_both_suppliers_consumer_and_finally_unchanged": 1,
+    "direct_assess_remains_exact_original_error_path": 22,
+    "entirely_uninitialized_exact_context_also_holds": 1,
+    "exact_author_replay_from_current_mode": 1,
+    "exact_predecessor_failed_slot_identity": 11,
+    "exact_preflight_attribute_handler_before_busy": 1,
+    "exactly_one_unified_hunk": 1,
+    "full_manifest_byte_count": 16,
+    "isolated_no_bytecode": 1,
+    "named_regular_exact_preimages": 23,
+    "new_is_exact_blank_before_any_observer": 11,
+    "no_callback_for_either_malformed_adapter": 22,
+    "no_native_side_effect_or_authority": 1,
+    "no_other_policy_or_direct_assess_AST_changed": 1,
+    "old_and_new_prevalidate_wrong_owner_before_remaining_slots": 2,
+    "preflight_seal_unrelated_error_not_swallowed_before_provider": 6,
+    "same_adapter_reusable_after_missing_slot": 11,
+    "topic_nested_and_split_guards_unchanged": 1,
+    "upstream_checks_and_clock_coverage": 1
+  },
+  "missing_context_controls": [
+    [
+      [
+        "owner"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "site"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "venue"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "profile"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "epoch"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "tick"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "tag"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "owner",
+        "venue",
+        "tag"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "tick",
+        "tag"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "profile",
+        "epoch"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ],
+    [
+      [
+        "owner",
+        "site",
+        "venue",
+        "profile",
+        "epoch",
+        "tick",
+        "tag"
+      ],
+      "prior_exact_AttributeError",
+      "owner_site_or_epoch_not_bound"
+    ]
+  ],
+  "native_or_device_or_service_or_save_access": false,
+  "prior_manifest": "365cd910661d3a9eec10f7fab29dcd39c1566c880a45d8bd49eb05fe663afbbf",
+  "schema": "orom.lr118.bakery-v131-independent-preflight-peer/1",
+  "status": "ACCEPT_EXACT_ONE_HUNK_DETACHED_MISSING_SLOT_HOLD__NATIVE_STILL_HELD",
+  "untouched_direct_assess_is_not_an_untrusted_boundary": true,
+  "worker": {
+    "attestation": "coordinator-selected configuration only",
+    "effort": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}
