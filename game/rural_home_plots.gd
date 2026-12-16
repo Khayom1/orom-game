@@ -17,6 +17,7 @@ const PAVING_DEPTH:=-7.26
 const CEIL:=Color("d3c4a2")
 const SHADE:=Color("584739")
 var _stream:Node3D
+var _third:Node3D
 var _cursor:=0
 var _clock:=0.0
 var houses:Dictionary={}
@@ -25,6 +26,9 @@ var rejected:Dictionary={}
 func configure(terrain:Node3D)->void:
 	name="BogistonInfill"
 	_stream=terrain
+	_third=preload("res://game/bogiston_p023_home.gd").new()
+	_third.configure(terrain)
+	add_child(_third)
 
 static func frame(plot:Dictionary)->Transform3D:
 	var yaw:float=-PI/2.0 if plot.center.x< -250.0 else PI/2.0
@@ -60,7 +64,7 @@ func _process(delta:float)->void:
 func under_roof(at:Vector3)->bool:
 	for home:Node3D in houses.values():
 		if (home.get_meta("roof_bounds") as AABB).has_point(home.to_local(at)):return true
-	return false
+	return is_instance_valid(_third) and _third.under_roof(at)
 
 func _box(art:RefCounted,body:StaticBody3D,center:Vector3,size:Vector3,color:Color,material:="matte",
 		orientation:=Basis.IDENTITY)->void:
