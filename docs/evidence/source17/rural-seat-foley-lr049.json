@@ -1,0 +1,219 @@
+{
+  "status": "REOPENED: matched porch candidate 7/11; stock listener proximity hypothesis to verify in corrected matched rerun",
+  "base": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+  "first_porch_candidate": "dddff0a91b53d0d552ee0bd25dbaada244e43420",
+  "first_porch_control": {
+    "sha256_native_log": "ee67c83f865ac0e5a2ec32b85351f0160c59f7381ec885bc9df7f73e906df415",
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "test": "normal Main district loads real floor and near navigation"
+      },
+      {
+        "detail": 8,
+        "passed": true,
+        "test": "stock family planner accepts the staged real porch seat"
+      },
+      {
+        "detail": [
+          "bog_home_02_porch_a",
+          "family_time",
+          "(-227.43, 34.00093, 774.18)",
+          "(-230.7, 34.02, 779.6)",
+          "bog_home_02_porch_a"
+        ],
+        "passed": true,
+        "test": "gardener sits after actual native walk and reservation"
+      },
+      {
+        "detail": 0,
+        "passed": false,
+        "test": "real sit starts one pooled Effects cue at the rural actor"
+      },
+      {
+        "detail": {
+          "frames": 20480,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "6edc40d8297f11ebdc4f99b82b7b2c92ecaf6a2eadeee3e24b3ed4d0a8d657f5"
+        },
+        "passed": false,
+        "test": "native Effects pressure capture is quiet, unclipped and panned"
+      },
+      {
+        "detail": {
+          "frames": 16384,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "07cec535c7f1f10d0274986d52e6b66051e61f5d6d19eaf6b48ce603630c2196"
+        },
+        "passed": true,
+        "test": "remaining seated does not repeat the cue"
+      },
+      {
+        "detail": [
+          "bog_home_02_garden",
+          "garden",
+          170.683333333333,
+          50.7
+        ],
+        "passed": true,
+        "test": "normal garden schedule releases the seat"
+      },
+      {
+        "detail": 0,
+        "passed": false,
+        "test": "real rise starts one different anchored Effects cue"
+      },
+      {
+        "detail": {
+          "frames": 20480,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "6edc40d8297f11ebdc4f99b82b7b2c92ecaf6a2eadeee3e24b3ed4d0a8d657f5"
+        },
+        "passed": false,
+        "test": "native release capture is distinct and lighter than contact"
+      },
+      {
+        "detail": {
+          "frames": 16384,
+          "peak": 0.00415479345247149,
+          "rms_left": 0.000785331028767333,
+          "rms_right": 0.000785331028767333,
+          "saved": true,
+          "sha256": "3dde7d96e7baad18f01c0d86e33ef06879e7b24e11d2fba4d99734b7e7ce9ba7"
+        },
+        "passed": false,
+        "test": "beyond 8 m cue is rejected and native far capture remains silent"
+      },
+      {
+        "detail": [
+          0,
+          12
+        ],
+        "passed": false,
+        "test": "burst uses only two existing slots; normal latch still plays"
+      }
+    ],
+    "passed": 5,
+    "total": 11
+  },
+  "first_porch_candidate_result": {
+    "sha256_native_log": "b9f7cfc45795a58f659b58202511086146176a4ed55da96b731a334381d8c63b",
+    "checks": [
+      {
+        "detail": "",
+        "passed": true,
+        "test": "normal Main district loads real floor and near navigation"
+      },
+      {
+        "detail": 8,
+        "passed": true,
+        "test": "stock family planner accepts the staged real porch seat"
+      },
+      {
+        "detail": [
+          "bog_home_02_porch_a",
+          "family_time",
+          "(-227.43, 34.00093, 774.18)",
+          "(-230.7, 34.02, 779.6)",
+          "bog_home_02_porch_a"
+        ],
+        "passed": true,
+        "test": "gardener sits after actual native walk and reservation"
+      },
+      {
+        "detail": 0,
+        "passed": false,
+        "test": "real sit starts one pooled Effects cue at the rural actor"
+      },
+      {
+        "detail": {
+          "frames": 20480,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "6edc40d8297f11ebdc4f99b82b7b2c92ecaf6a2eadeee3e24b3ed4d0a8d657f5"
+        },
+        "passed": false,
+        "test": "native Effects pressure capture is quiet, unclipped and panned"
+      },
+      {
+        "detail": {
+          "frames": 16384,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "07cec535c7f1f10d0274986d52e6b66051e61f5d6d19eaf6b48ce603630c2196"
+        },
+        "passed": true,
+        "test": "remaining seated does not repeat the cue"
+      },
+      {
+        "detail": [
+          "bog_home_02_garden",
+          "garden",
+          170.683333333333,
+          50.7000000000001
+        ],
+        "passed": true,
+        "test": "normal garden schedule releases the seat"
+      },
+      {
+        "detail": 0,
+        "passed": false,
+        "test": "real rise starts one different anchored Effects cue"
+      },
+      {
+        "detail": {
+          "frames": 16384,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "07cec535c7f1f10d0274986d52e6b66051e61f5d6d19eaf6b48ce603630c2196"
+        },
+        "passed": false,
+        "test": "native release capture is distinct and lighter than contact"
+      },
+      {
+        "detail": {
+          "frames": 16384,
+          "peak": 0.0,
+          "rms_left": 0.0,
+          "rms_right": 0.0,
+          "saved": true,
+          "sha256": "07cec535c7f1f10d0274986d52e6b66051e61f5d6d19eaf6b48ce603630c2196"
+        },
+        "passed": true,
+        "test": "beyond 8 m cue is rejected and native far capture remains silent"
+      },
+      {
+        "detail": [
+          2,
+          12
+        ],
+        "passed": true,
+        "test": "burst uses only two existing slots; normal latch still plays"
+      }
+    ],
+    "passed": 7,
+    "total": 11
+  },
+  "runner": {
+    "engine": "Godot 4.6.3.stable.official.7d41c59c4 Linux x86_64",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "command": "godot --headless --audio-driver Dummy --single-threaded-scene --fixed-fps 60 --path . --script res://qa/rural_seat_foley_test.gd"
+  },
+  "limits": "Not an APK, A35, live network, renderer, or speaker/listening proof; this checkpoint must not be integrated based on the rejected porch audio result."
+}
