@@ -1,0 +1,135 @@
+{
+  "bidirectional_strip_90cm_canopy_clearance_m": 0.4929999256134032,
+  "canonical_actual_hull": {
+    "lower": [
+      2.546781539916992,
+      2.3529999256134033
+    ],
+    "slope": -0.1680672981346488,
+    "thick": [
+      0.06200003623962402,
+      0.06200003623962402
+    ],
+    "volume_m3": 0.2745064369293269,
+    "x": [
+      -3.380000114440918,
+      0.46000000834465027
+    ],
+    "z": [
+      2.3369998931884766,
+      3.490000009536743
+    ]
+  },
+  "contract_sha256": "ea95969483aeb1d4e4e3529d8dfe142b9407bd95b8bf1dc7948e1853efd0c32e",
+  "five_contact_witnesses": [
+    {
+      "contact_tick_linear": 7.0480383399325195,
+      "hit_xyz_m": [
+        -1.63,
+        2.418871316282649,
+        3.0980654011962643
+      ],
+      "old_xz_gap_m": 0.07000000000000012,
+      "tick_interval": [
+        7,
+        8
+      ],
+      "unclipped_min_signed_plane_gap_m": -0.38176348255891185,
+      "xz_m": [
+        -1.63,
+        3.05
+      ]
+    },
+    {
+      "contact_tick_linear": 7.0480383399325195,
+      "hit_xyz_m": [
+        -1.45,
+        2.418871316282649,
+        3.0980654011962643
+      ],
+      "old_xz_gap_m": 0.25000000000000006,
+      "tick_interval": [
+        7,
+        8
+      ],
+      "unclipped_min_signed_plane_gap_m": -0.38176348255891185,
+      "xz_m": [
+        -1.45,
+        3.05
+      ]
+    },
+    {
+      "contact_tick_linear": 7.0480383399325195,
+      "hit_xyz_m": [
+        -1.27,
+        2.418871316282649,
+        3.0980654011962643
+      ],
+      "old_xz_gap_m": 0.43,
+      "tick_interval": [
+        7,
+        8
+      ],
+      "unclipped_min_signed_plane_gap_m": -0.38176348255891185,
+      "xz_m": [
+        -1.27,
+        3.05
+      ]
+    },
+    {
+      "contact_tick_linear": 7.888374830605765,
+      "hit_xyz_m": [
+        -1.45,
+        2.469291505723044,
+        2.7980654011962645
+      ],
+      "old_xz_gap_m": 0.1600000000000002,
+      "tick_interval": [
+        7,
+        8
+      ],
+      "unclipped_min_signed_plane_gap_m": -0.33204065373518976,
+      "xz_m": [
+        -1.45,
+        2.75
+      ]
+    },
+    {
+      "contact_tick_linear": 6.397930397881375,
+      "hit_xyz_m": [
+        -1.45,
+        2.376854491748987,
+        3.3480654011962643
+      ],
+      "old_xz_gap_m": 0.22899999999999993,
+      "tick_interval": [
+        6,
+        7
+      ],
+      "unclipped_min_signed_plane_gap_m": -0.42319917324534667,
+      "xz_m": [
+        -1.45,
+        3.3
+      ]
+    }
+  ],
+  "full_yaw_mesh_and_proxy_vertical_gap_m": 0.09099992561340331,
+  "matched_door_commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+  "matched_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "negative_controls": [
+    "stretched-one-corner",
+    "flattened-to-aabb",
+    "real-far-triangle-missing",
+    "far-face-inward",
+    "shape_count",
+    "local_transform",
+    "switching-instantiates-second-collider"
+  ],
+  "off_canopy_control_gap_m": 0.8699999904632572,
+  "outward_manifold_triangles_per_lod": 12,
+  "scope": "Static peer replay. Native navigation, camera, motion and performance not tested.",
+  "shell_triangles_read": {
+    "far": 720,
+    "near": 1476
+  }
+}

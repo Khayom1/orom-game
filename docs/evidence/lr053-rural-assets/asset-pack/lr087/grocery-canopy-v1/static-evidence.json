@@ -1,0 +1,120 @@
+{
+  "exact_contract_sha256": "ea95969483aeb1d4e4e3529d8dfe142b9407bd95b8bf1dc7948e1853efd0c32e",
+  "guards": {
+    "double_shape": "rejected",
+    "duplicate_point": "rejected",
+    "far_lod_missing_visible_triangle": "rejected",
+    "local_offset": "rejected",
+    "missing_point": "rejected",
+    "one_mm_point_drift": "rejected",
+    "over_broad_flat_aabb": "rejected"
+  },
+  "input": {
+    "matched_grocery_v2_commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+    "original_grocery_commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+    "source_motion": {
+      "gravity_m_s2": 18.0,
+      "jump_speed_m_s": 5.7,
+      "radius_m": 0.29,
+      "standing_height_m": 1.74,
+      "ticks_per_second": 60
+    },
+    "source_motion_blobs": {
+      "game/player.gd": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+      "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338"
+    },
+    "source_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31"
+  },
+  "scope": "static source-space proof only, not a Godot collision or tested player path",
+  "source_canopy": {
+    "far_triangle_ids_zero_based": [
+      624,
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635
+    ],
+    "identical_prism_both_lods": true,
+    "lower_edge_y_m": [
+      2.54678154,
+      2.352999926
+    ],
+    "near_triangle_ids_zero_based": [
+      1308,
+      1309,
+      1310,
+      1311,
+      1312,
+      1313,
+      1314,
+      1315,
+      1316,
+      1317,
+      1318,
+      1319
+    ],
+    "points": 8,
+    "slope_dy_dz": -0.168067298,
+    "source_skin_vertical_thickness_m": [
+      0.062000036,
+      0.062000036
+    ],
+    "watertight_shared_triangles": 12,
+    "z_edges_m": [
+      2.336999893,
+      3.49000001
+    ]
+  },
+  "witness": {
+    "accepted_leaf_sweep_min_vertical_gap_m": 0.090999926,
+    "central_stationary_jump": {
+      "accepted_open_leaf_capsule_x_clearance_m": 0.229,
+      "apex_ticks": [
+        19,
+        20
+      ],
+      "clear_tick_7_normal_gap_m": 0.002842435,
+      "cross_tick_8_normal_gap_m": -0.056327706,
+      "exact_underside_contact_xyz_m": [
+        -1.45,
+        2.418871316,
+        3.098065401
+      ],
+      "linear_motion_first_contact_tick": 7.04803834,
+      "matched_17_non_support_boxes_continuous_jump_gap_m": 0.46,
+      "matched_2_support_boxes_not_overhead": [
+        "approach_landing",
+        "foundation"
+      ],
+      "start_foot_y_m": 0.12,
+      "start_xz_m": [
+        -1.45,
+        3.05
+      ],
+      "stock_undisturbed_capsule_top_apex_m": 2.81,
+      "underside_y_at_start_center_m": 2.426949538
+    },
+    "unobstructed_jump_off_canopy": {
+      "closest_capsule_z_m": 4.36,
+      "finite_canopy_final_z_m": 3.49000001,
+      "start_z_m": 4.65,
+      "stock_airborne_rise_m": 0.95
+    },
+    "walking_both_directions": {
+      "capsule_top_cap_m": 1.86,
+      "landing_to_ramp_foot_y_m": [
+        0,
+        0.12
+      ],
+      "new_canopy_min_vertical_gap_m": 0.492999926,
+      "strip_width_m": 0.9
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "integration": {
+    "doors": "Keep the complete accepted grocery-v2 shell+leaf+hinge pairing and all six moving leaf boxes separate.",
+    "keep_two_lods_shared": true,
+    "native_gate": "J1 must verify bidirectional walking, actual player jump head contact, NPC and vehicle collision policy, camera, LOD toggle, and removal/rollback. Do not modify locomotion or jump physics.",
+    "navigation": "Do not bake this canopy into ground walkability or replace static posts.",
+    "no_lod_switch_instantiation": true,
+    "operation": "append exactly one shape to the unchanged 19 fixed shell shapes",
+    "scope": "common main sloped skin only; shallow corrugation is decorative; no broadened box/plane",
+    "shape_engine_hint": "ConvexPolygonShape3D on the same static shop-local collision installation",
+    "transform": "Use the same rigid world transform as either shell. No extra point rotation, scaling or translation."
+  },
+  "original_grocery_commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+  "required_grocery_door_package": {
+    "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+    "git_blobs": {
+      "grocery-door-leaf-v2.glb": "7c5e1f90fe39ff6f3a8a35ec504771ac4a1c0f3f",
+      "grocery-far-v2.glb": "0654bf422999e5e30f78130934d0817d2159e146",
+      "grocery-near-v2.glb": "1db7f52b465f5b1b642096f93fa0eef6155a8d07",
+      "grocery-proxies-v2.json": "5319bc9a21c6e51fb7f85783938843f1b5a2a0ab"
+    },
+    "relative_dir": "../grocery-door-v2",
+    "sha256": {
+      "grocery-door-leaf-v2.glb": "e202b979a750ddb6775c309e1856d7fd90df5e434c1f77d853178eac45db6498",
+      "grocery-far-v2.glb": "09077a691996f99c8a2e94563be5eff96ce14415425e186a1fad307f7ef95487",
+      "grocery-near-v2.glb": "18c6554f8dd4d7ea965b5b828247dff00bd77758e10e6f9a7016de4b7cc560d7",
+      "grocery-proxies-v2.json": "3bb16c9c357a265ed6bb079dbbd9b7c93c53c7d05e795731afd1c64b2a17755b"
+    }
+  },
+  "schema": "orom.lr092.grocery.canopy/1",
+  "scope": "additive static grocery collision contract",
+  "shape": {
+    "kind": "static_convex_hull",
+    "local_transform": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw_degrees": 0
+    },
+    "name": "grocery-canopy-skin-v1",
+    "point_space": "unmirrored_grocery_local_m",
+    "points_m": [
+      [
+        -3.380000114440918,
+        2.3529999256134033,
+        3.490000009536743
+      ],
+      [
+        -3.380000114440918,
+        2.4149999618530273,
+        3.490000009536743
+      ],
+      [
+        -3.380000114440918,
+        2.546781539916992,
+        2.3369998931884766
+      ],
+      [
+        -3.380000114440918,
+        2.608781576156616,
+        2.3369998931884766
+      ],
+      [
+        0.46000000834465027,
+        2.3529999256134033,
+        3.490000009536743
+      ],
+      [
+        0.46000000834465027,
+        2.4149999618530273,
+        3.490000009536743
+      ],
+      [
+        0.46000000834465027,
+        2.546781539916992,
+        2.3369998931884766
+      ],
+      [
+        0.46000000834465027,
+        2.608781576156616,
+        2.3369998931884766
+      ]
+    ],
+    "shape_count": 1
+  }
+}
