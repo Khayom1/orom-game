@@ -4,7 +4,7 @@ extends SceneTree
 const Main=preload("res://game/main.tscn")
 const Registry=preload("res://game/infill_household_registry.gd")
 const START:=Vector3(-250,34.07,800)
-const LONG_VIEW:=Vector3(-210,26.16,600)
+const LONG_VIEW:=Vector3(0,6.57,194)
 var game:Node3D
 var pilot:Node3D
 var checks:=0
@@ -133,14 +133,17 @@ func run()->void:
 	place_observer(LONG_VIEW)
 	var before_ticks:int=pilot.logical_steps
 	check("a distant view leaves ten logical records and zero physical pilot bodies",
-		await wait_for(func():return pilot.active.is_empty() and pilot.logical_steps>=before_ticks+3,14),pilot.diagnostics())
+		await wait_for(func():return (pilot.active.is_empty() and pilot.logical_steps>=before_ticks+3
+			and game.rural_life.near_sites.is_empty()),14),pilot.diagnostics())
 	var saved:Dictionary={}
 	for id:String in prior:saved[id]=pilot.records[id].position
 	await await_frames(74)
 	var unmoved:=true
 	for id:String in prior:unmoved=unmoved and pilot.records[id].position==saved[id]
+	var legacy_far_ok:=past_legacy_contract()
 	check("unobserved logical records never invent travel or alter old saves",
-		unmoved and pilot.records.size()==10 and pilot.peak_active==4 and past_legacy_contract())
+		unmoved and pilot.records.size()==10 and pilot.peak_active==4 and legacy_far_ok,
+		{"positions_unchanged":unmoved,"legacy_v1_valid":legacy_far_ok,"active_now":pilot.active.size()})
 	place_observer(START)
 	var return_ready:=await wait_for(func():return pilot.active.size()==4,24)
 	var next_ids:Array=[]
