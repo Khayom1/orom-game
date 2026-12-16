@@ -1,0 +1,118 @@
+--- public90/game/npc_obstacle_steering.gd
++++ candidate/npc_obstacle_steering.gd
+@@ -13,6 +13,11 @@
+ const CELLS_PER_TICK:=8
+ const SOFT_WORK_USEC:=1800
+ const MAX_FLOOR_SLIDES:=8
++# A short publish-time recheck only. Oversized paths wait for current passage.
++const MAX_COMMIT_SUPPORT_POINTS:=24
++const MAX_COMMIT_SEGMENTS:=8
++const MAX_COMMIT_ORIGIN_DRIFT:=.055
++const MAX_COMMIT_FLOOR_DRIFT:=.055
+ static var _frame:=-1
+ static var _frame_queries:=0
+ static var _frame_work_usec:=0
+@@ -57,6 +62,12 @@
+ var _actor_ref:WeakRef
+ var _last_tick:=-1
+ var _local_waypoints:=0
++var _job_world:World3D
++var _job_tree:SceneTree
++var _job_owner:Node
++var _job_rid:=RID()
++var _candidate:Array[Vector3]=[]
++var _candidate_local:=0
+ 
+ func reset()->void:
+ 	_cancel()
+@@ -207,6 +218,7 @@
+ func _begin(actor:CharacterBody3D)->void:
+ 	_origin=actor.global_position
+ 	_actor_ref=weakref(actor)
++	_job_world=actor.get_world_3d();_job_tree=actor.get_tree();_job_owner=actor.ecosystem;_job_rid=actor.get_rid()
+ 	_original.assign(actor.route)
+ 	_grid=AStarGrid2D.new();_grid.region=Rect2i(0,0,SIDE,SIDE)
+ 	_grid.cell_size=Vector2.ONE
+@@ -248,9 +260,15 @@
+ 	physics_queries+=1
+ 	return space.intersect_shape(_query,1).is_empty()
+ 
++func _job_current(actor:CharacterBody3D)->bool:
++	return is_instance_valid(actor) and actor.is_inside_tree() and actor.is_physics_processing() and _actor_ref.get_ref()==actor and actor.get_rid()==_job_rid and actor.get_tree()==_job_tree and actor.get_world_3d()==_job_world and actor.ecosystem==_job_owner and retains_goal(actor) and actor.route==_original
++
++func _stale_job()->void:
++	cancellations+=1;_cancel();_retry=.25
++
+ func _advance(actor:CharacterBody3D)->void:
+-	if actor.global_position.distance_to(_origin)>.55:
+-		cancellations+=1;_cancel();_retry=.25;return
++	if not _job_current(actor) or actor.global_position.distance_to(_origin)>.55:
++		_stale_job();return
+ 	if _phase=="sample":
+ 		var done:=0
+ 		while _cursor<CELLS and done<CELLS_PER_TICK:
+@@ -309,9 +327,53 @@
+ 		# Match the existing durable rural route limit. A bounded search must
+ 		# never make a valid household/world checkpoint impossible to save.
+ 		if result.size()>MAX_SAVED_ROUTE:_failed();return
+-		actor.route=result;_local_waypoints=local_count
+-		detours+=1;waiting=false;_blocked_age=0.0;_probe_timer=.12
+-		_cancel()
++		_candidate.assign(result);_candidate_local=local_count;_phase="commit"
++	if _phase=="commit":_commit_current_prefix(actor)
++
++func _commit_support(actor:CharacterBody3D,at:Vector3)->int:
++	if not at.is_finite():return 0
++	var navigation:AStarGrid2D=actor.ecosystem.nav
++	var cell:=Vector2i(roundi(at.x/navigation.cell_size.x),roundi(at.z/navigation.cell_size.y))
++	if not navigation.region.has_point(cell):return 0
++	var water:float=actor.water_surface_at(at.x,at.z)
++	if is_finite(water) and water-at.y>.72:return 0
++	if not _reserve_queries(1):return -1
++	var ray:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.55,at-Vector3.UP*.55,1)
++	ray.exclude=[actor.get_rid()]
++	physics_queries+=1
++	var hit:=actor.get_world_3d().direct_space_state.intersect_ray(ray)
++	if hit.is_empty():return 0
++	var normal:Vector3=hit.normal
++	var point:Vector3=hit.position
++	return 1 if normal.y>=.72 and absf(point.y-at.y)<=MAX_COMMIT_FLOOR_DRIFT else 0
++
++func _commit_current_prefix(actor:CharacterBody3D)->void:
++	if not _job_current(actor) or actor.global_position.distance_to(_origin)>MAX_COMMIT_ORIGIN_DRIFT:
++		_stale_job();return
++	if _path.size()>MAX_COMMIT_SUPPORT_POINTS or _candidate_local<1 or _candidate_local>MAX_COMMIT_SEGMENTS:
++		_failed();return
++	# Do not retain any successful commit-time check across a physics tick or
++	# budget shortfall. The ordinary walker remains braked for every HOLD.
++	var frame:=Engine.get_physics_frames()
++	var origin:Vector3=actor.global_position
++	for index in _path.size():
++		var at:Vector3=origin if index==0 else _path[index]
++		var support:=_commit_support(actor,at)
++		if support<0:return
++		if support==0:_failed();return
++	var start:=origin
++	for index in _candidate_local:
++		if not _reserve_queries(1):return
++		var finish:Vector3=_candidate[index]
++		var swept:=_cast_clear(actor,start,finish)
++		if swept<0:return
++		if swept==0:_failed();return
++		start=finish
++	if not _job_current(actor) or Engine.get_physics_frames()!=frame or actor.global_position!=origin:
++		_stale_job();return
++	actor.route=_candidate.duplicate();_local_waypoints=_candidate_local
++	detours+=1;waiting=false;_blocked_age=0.0;_probe_timer=.12
++	_cancel()
+ 
+ func _failed()->void:
+ 	failed_searches+=1
+@@ -319,6 +381,7 @@
+ 
+ func _cancel()->void:
+ 	_phase="";_grid=null;_heights.clear();_original.clear();_path.clear();_path_cells.clear();_goal_index=-1
++	_job_world=null;_job_tree=null;_job_owner=null;_job_rid=RID();_candidate.clear();_candidate_local=0
+ 
+ func diagnostics()->Dictionary:
+ 	return {"waiting":waiting,"searching":not _phase.is_empty(),"phase":_phase,"sampled_cells":_cursor if not _phase.is_empty() else 0,"searches":searches,"detours":detours,"failed_searches":failed_searches,"cancellations":cancellations,"physics_queries":physics_queries,"max_slice_usec":max_slice_usec,"waiting_seconds":waiting_seconds,"peak_global_queries_per_physics_tick":_peak_frame_queries,"query_limit":MAX_QUERIES_PER_FRAME,"active_job_limit":MAX_ACTIVE,"local_grid_cells":CELLS,"soft_work_usec":SOFT_WORK_USEC}

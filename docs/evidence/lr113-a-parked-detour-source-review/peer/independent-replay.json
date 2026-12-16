@@ -1,0 +1,263 @@
+{
+  "actual_world_actor_vehicle_or_profiles": false,
+  "author": "8f89f43b256bc350eae69e3c5abb65a0ed5f4a0eca0339aed056627848535138",
+  "author_receipt": "46fcdf006d34f3ebdae52003cba131d847a3903cd404f971e32fa37ce366b48c",
+  "author_stock_modified": false,
+  "checks": [
+    "exact eight frozen author files before peer",
+    "exact public commit/tree readback",
+    "exact independently rehashed stock blob game/npc_obstacle_steering.gd",
+    "exact independently rehashed stock blob game/npc.gd",
+    "exact independently rehashed stock blob game/village_residents.gd",
+    "exact independently rehashed stock blob game/rural_life.gd",
+    "exact independently rehashed stock blob game/rural_residents.gd",
+    "exact independently rehashed stock blob game/rural_resident.gd",
+    "exact independently rehashed stock blob game/village_resident.gd",
+    "exact independently rehashed stock blob game/product_world.gd",
+    "exact independently rehashed stock blob game/vehicle.gd",
+    "exact independently rehashed stock blob game/rural_layout.gd",
+    "exact independently rehashed stock blob game/rural_anchors.gd",
+    "exact independently rehashed stock blob docs/NPC_OBSTACLES_LR006.md",
+    "exact independently rehashed stock blob docs/evidence/lr006/receipt.json",
+    "exact independently rehashed stock blob docs/evidence/lr006/parked-car-before.json",
+    "exact independently rehashed stock blob docs/evidence/lr006/household-yield-before.json",
+    "exact independently rehashed stock blob docs/evidence/lr006/before-sources.json",
+    "exact independently rehashed stock blob qa/npc_obstacles_test.gd",
+    "archived before trace and later 31 Linux assertions are not current #90 or Android evidence",
+    "exact archived stock incremental validator publishes an earlier swept candidate directly",
+    "candidate weak actor and exact owner, SceneTree, World3D, RID and route values captured/compared",
+    "bound commit sequence reruns support and sweep, then guards frame and pose before one write",
+    "incomplete query holds and doesn't retain indices between calls",
+    "only current footprint gate changed; cadence and positive original resume still exact stock",
+    "normal local NPC pops before steering and brakes gradually without teleporting",
+    "pinned goal proximity is inherited strictly squared, not exact destination or semantic ID",
+    "rejoin Y is deliberately recomputed before validation and exact old suffix begins after join",
+    "query cap is stock typed global 48; body sweep may consume per-segment slides beyond one",
+    "current clear positive bypass preserves exact suffix, emits no effects",
+    "positive projected bypass actually bypasses same original route blocker",
+    "route-equality gate isolated: .30\u2192.265 m crosses stock .28 pop, .035 stays inside commit .055",
+    "same .035 unchanged-origin job declines a terminal same-goal pop too",
+    "isolated terminal bind actor",
+    "isolated terminal bind owner",
+    "isolated terminal bind world",
+    "isolated terminal bind tree",
+    "isolated terminal bind body",
+    "isolated terminal bind physics_frame",
+    "isolated terminal bind foot",
+    "isolated initial bind actor",
+    "isolated initial bind owner",
+    "isolated initial bind world",
+    "isolated initial bind body",
+    "isolated initial bind tree",
+    "previously clear local edge re-swept after changed blocker: middle_reopened_iteration_then_new_box",
+    "previously clear local edge re-swept after changed blocker: last_leg_low_box",
+    "untouched far suffix is not certified by short positive prefix",
+    "next attempt reruns first sweeps and doesn't count previous no-budget success",
+    "strict wait with unknown and original resume only on supplied positive current clearance",
+    "integer budget versus loose portable entry below_zero",
+    "integer budget versus loose portable entry zero",
+    "integer budget versus loose portable entry exactly_22",
+    "integer budget versus loose portable entry exactly_23",
+    "integer budget versus loose portable entry fraction_above_22",
+    "integer budget versus loose portable entry not_a_number",
+    "integer budget versus loose portable entry unbounded",
+    "integer budget versus loose portable entry truth_value",
+    "unsupported malformed mock budget text",
+    "unsupported malformed mock budget none",
+    "same-frame hard cap can intentionally leave a synthetically complex prefix unpublishable",
+    "detached GDScript stock goal proximity versus stricter exact model 0.0",
+    "detached GDScript stock goal proximity versus stricter exact model 0.009999999999999998",
+    "detached GDScript stock goal proximity versus stricter exact model 0.01",
+    "detached GDScript stock goal proximity versus stricter exact model 0.010000000000000002",
+    "detached GDScript stock goal proximity versus stricter exact model 0.02",
+    "exact source rejoin replaces only sampled Y, while dry model rejects strict XYZ mismatch",
+    "author exact manifest and receipt untouched after peer"
+  ],
+  "finding": "BOUNDED_SOURCE_PREFIX_CUSTODY_CONFIRMED__MODEL_PARITY_LIMITS_AND_NATIVE_GRAFT_HOLD",
+  "historical": {
+    "archived_before_samples": 50,
+    "archived_later_linux_assertions": 31,
+    "current_native_reproduction": false
+  },
+  "named_checks": 68,
+  "native_release_admitted": false,
+  "native_started": false,
+  "schema": "orom.lr113.a.parked-detour-current-prefix-independent/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "witness": {
+    "archival_or_source_actor_native": false,
+    "cold_budget_cases": {
+      "below_zero": [
+        "wait_budget_recheck_next_tick",
+        0
+      ],
+      "exactly_22": [
+        "wait_budget_recheck_next_tick",
+        22
+      ],
+      "exactly_23": [
+        "detour_candidate_with_current_fixture_checks",
+        23
+      ],
+      "fraction_above_22": [
+        "detour_candidate_with_current_fixture_checks",
+        23
+      ],
+      "none": "TypeError",
+      "not_a_number": [
+        "detour_candidate_with_current_fixture_checks",
+        23
+      ],
+      "text": "TypeError",
+      "truth_value": [
+        "wait_budget_recheck_next_tick",
+        1
+      ],
+      "unbounded": [
+        "detour_candidate_with_current_fixture_checks",
+        23
+      ],
+      "zero": [
+        "wait_budget_recheck_next_tick",
+        0
+      ]
+    },
+    "conditional_reservation_examples": {
+      "(17, [1, 1, 1])": {
+        "conditional_reservations": 23,
+        "fits_stock_cap": true
+      },
+      "(24, [2, 2, 2, 2, 2, 2, 2, 2])": {
+        "conditional_reservations": 48,
+        "fits_stock_cap": true
+      },
+      "(24, [3, 3, 3, 3, 3, 3, 3, 3])": {
+        "conditional_reservations": 56,
+        "fits_stock_cap": false
+      },
+      "(24, [8, 8, 8, 8, 8, 8, 8, 8])": {
+        "conditional_reservations": 96,
+        "fits_stock_cap": false
+      }
+    },
+    "exact_unchanged_suffix": [
+      [
+        -246.25,
+        34.0,
+        800.0
+      ],
+      [
+        -244.75,
+        34.0,
+        800.0
+      ],
+      [
+        -230.0,
+        34.02,
+        781.5
+      ]
+    ],
+    "front_resume_uses_original": true,
+    "goal_horizontal_strict_comparison": [
+      [
+        0.0,
+        true,
+        true
+      ],
+      [
+        0.009999999999999998,
+        true,
+        false
+      ],
+      [
+        0.01,
+        false,
+        false
+      ],
+      [
+        0.010000000000000002,
+        false,
+        false
+      ],
+      [
+        0.02,
+        false,
+        false
+      ]
+    ],
+    "nominal": 23,
+    "outside_contract": "Float/NaN/etc budgets are unsupported Python projections only; native count arguments are fixed positive typed integers. Neither route-tail support nor occupancy is certified.",
+    "prior_open_edge_changes": [
+      [
+        "middle_reopened_iteration_then_new_box",
+        [
+          1
+        ],
+        "failed_current_overhead_sweep",
+        20
+      ],
+      [
+        "last_leg_low_box",
+        [
+          2
+        ],
+        "failed_current_full_body",
+        23
+      ]
+    ],
+    "projected_ground_rejoin": [
+      [
+        -247.75,
+        34.02,
+        800.0
+      ],
+      [
+        -247.75,
+        34.0,
+        800.0
+      ]
+    ],
+    "route_pop_drift_m": 0.03499999999999659,
+    "route_pop_initial_queries": 0,
+    "route_pop_terminal_queries": 23,
+    "tail_block_outside_local_prefix": true,
+    "terminal_checks": [
+      [
+        "actor",
+        "stale_job_original_goal_and_route_held",
+        23
+      ],
+      [
+        "owner",
+        "stale_job_original_goal_and_route_held",
+        23
+      ],
+      [
+        "world",
+        "stale_job_original_goal_and_route_held",
+        23
+      ],
+      [
+        "tree",
+        "stale_job_original_goal_and_route_held",
+        23
+      ],
+      [
+        "body",
+        "stale_job_original_goal_and_route_held",
+        23
+      ],
+      [
+        "physics_frame",
+        "stale_job_original_goal_and_route_held",
+        23
+      ],
+      [
+        "foot",
+        "stale_job_original_goal_and_route_held",
+        23
+      ]
+    ]
+  }
+}

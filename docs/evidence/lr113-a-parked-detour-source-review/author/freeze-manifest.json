@@ -1,0 +1,51 @@
+{
+  "actual_game_engine_save_or_vehicle_write": false,
+  "bytes_excluding_manifest": 78073,
+  "directed_model_checks": 122,
+  "native_and_independent_pending": true,
+  "no_old_LR006_reintroduced_or_current_native_repro": true,
+  "portable_matrix_checks": 1728,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "public_stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "schema": "orom.lr113.npc-parked-detour-current-prefix-offline-freeze/1",
+  "source_audit_checks": 31,
+  "source_files": {
+    "README.md": {
+      "bytes": 5148,
+      "sha256": "7435ddb9c819aa3f35d2bfc0f6188d625dab89b51ca19890bfed8751894d4cbf"
+    },
+    "candidate/npc_obstacle_steering.gd": {
+      "bytes": 18004,
+      "sha256": "69f2f051394b375deef6b963b8a8ed84865eddedb7de28edca2b850571cf845f"
+    },
+    "derive_candidate.py": {
+      "bytes": 5028,
+      "sha256": "d22d74765ee38b97d01835fdda0c1e2bca50d5c074028e58d4ad95d73cc5ec6d"
+    },
+    "detour-publication.diff": {
+      "bytes": 5357,
+      "sha256": "097717bac2db87e50aaaa8c18fcfaa04812096a398450f2c81aebeea07f57598"
+    },
+    "dry_commit_model.py": {
+      "bytes": 5924,
+      "sha256": "58b757ea9d4dc653b07d8981f8b3632041ff509ded129471a2dfc6b7b5d1f572"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1369,
+      "sha256": "d5a2864ae25244b0d83b38bc03d2cd958ab11941495343230fdc4b26568189f1"
+    },
+    "source-replay.json": {
+      "bytes": 13152,
+      "sha256": "46fcdf006d34f3ebdae52003cba131d847a3903cd404f971e32fa37ce366b48c"
+    },
+    "verify_detour_source.py": {
+      "bytes": 24091,
+      "sha256": "3faa43677b132742ae7ba679f32af9ac651cf091cdaa20f2f0f017db2612d035"
+    }
+  },
+  "stock_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_or_J3_J4_or_far_scheduler_edited": false
+}

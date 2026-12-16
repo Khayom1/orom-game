@@ -1,0 +1,24 @@
+{
+  "schema": "orom.lr113.lr006-npc-owned-detour-fresh-prefix-source-handoff/1",
+  "scope": "existing J2/LR-113 A near physical pedestrian source only; no gameplay authority",
+  "stock_public_90": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "author_new_candidate_source_sha256": "69f2f051394b375deef6b963b8a8ed84865eddedb7de28edca2b850571cf845f",
+  "stock_steering_source_sha256": "c9001e5a556664b44f81bf35e33c29850afcd350aa771f0bd479fa82b4575d63",
+  "historic_before_trace_sha256": "126c8ea86427817404f973d2594a32938a0c067b77acd15fadde6bcf3f4e7087",
+  "latest_device_reproduction_or_historical_fault_still_current": false,
+  "current_helper_already_contains_old_LR006_fix": true,
+  "source_only_local_commit_dry_geometry": true,
+  "stock_route_height_and_query_limits_unchanged": true,
+  "new_stronger_bounded_same_tick_gate": true,
+  "actual_scope_stock_authority_and_world_save": "HOLD",
+  "J3_vehicle_J4_controls_vehicle_dynamics_far_scheduler_changed": false,
+  "current_Godot_game_engine_device_CI_APK_or_paid_launch": false,
+  "standalone_syntax_parse_is_not_native_Godot_typecheck": true,
+  "independent_review_this_cut": null,
+  "worker": {
+    "model": "GPT-6.3 Astra",
+    "mode": "Persistent",
+    "attestation": "parent-selected worker; no independent inference backend or billing proof"
+  }
+}

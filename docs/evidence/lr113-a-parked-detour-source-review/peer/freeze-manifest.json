@@ -1,0 +1,27 @@
+{
+  "author": "8f89f43b256bc350eae69e3c5abb65a0ed5f4a0eca0339aed056627848535138",
+  "author_receipt": "46fcdf006d34f3ebdae52003cba131d847a3903cd404f971e32fa37ce366b48c",
+  "classification": "BOUNDED_SOURCE_PREFIX_CUSTODY_CONFIRMED__MODEL_PARITY_LIMITS_AND_NATIVE_GRAFT_HOLD",
+  "files": {
+    "README.md": {
+      "bytes": 3705,
+      "sha256": "3e19723955daf874475a7450a2d7a14431e499e04d665cf54df3fd776ebe0de7"
+    },
+    "independent-replay.json": {
+      "bytes": 9162,
+      "sha256": "37c42a4bfe14f3c9de5dcc0f8b88f3311531c1b88efd81fba06a64510ce6f837"
+    },
+    "review_parked_detour.py": {
+      "bytes": 17664,
+      "sha256": "15d2f0c8ee1b6ad2f0ad4d8756434e8e819c382168ff9c680e69bed29342e545"
+    }
+  },
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "named_checks": 68,
+  "native_or_integration_admitted": false,
+  "schema": "orom.lr113.a.parked-detour-current-prefix-peer-seal/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+}
