@@ -30,9 +30,9 @@ class PopulationRosterTests(unittest.TestCase):
         actual = roster.validate(self.real, self.contract)
         self.assertEqual((actual["households"], actual["resident_identities"]), (40, 159))
         self.assertEqual(actual["preserved_legacy_profiles"], 18)
-        self.assertEqual(actual["placement"], {"existing_home_households": 9,
-            "existing_home_members": 37, "awaiting_placement_households": 31,
-            "awaiting_placement_members": 122})
+        self.assertEqual(actual["placement"], {"existing_home_households": 11,
+            "existing_home_members": 47, "awaiting_placement_households": 29,
+            "awaiting_placement_members": 112})
         self.assertFalse(actual["runtime_verified"])
         self.assertFalse(actual["all_homes_linked"])
         self.assertGreater(actual["family_edge_counts"]["grandparent_of"], 0)
@@ -46,7 +46,7 @@ class PopulationRosterTests(unittest.TestCase):
         self.assertEqual(json.loads(a.stdout)["households"], 40)
         strict = subprocess.run(command + ["--require-all-homes"], capture_output=True)
         self.assertEqual(strict.returncode, 1)
-        self.assertIn(b"31 households have no real home", strict.stderr)
+        self.assertIn(b"29 households have no real home", strict.stderr)
         self.assertEqual(strict.stdout, b"")
 
     def test_pending_plot_cannot_masquerade_as_house_or_coordinate(self):
@@ -61,6 +61,15 @@ class PopulationRosterTests(unittest.TestCase):
         v = self.clone()
         v["households"][10]["home_binding"] = v["households"][9]["home_binding"]
         self.refused(v, "Duplicate or false")
+
+    def test_two_infill_bindings_must_resolve_to_their_own_physical_source_table(self):
+        _, homes, _ = self.contract
+        self.assertEqual(homes[("bogiston", "bog_infill_01")], "household_p021")
+        self.assertEqual(homes[("bogiston", "bog_infill_02")], "household_p022")
+        v = self.clone()
+        home = next(h for h in v["households"] if h["id"] == "household_p021")
+        home["home_binding"]["home_id"] = "bog_infill_02"
+        self.refused(v, "Home mismatch")
 
     def test_existing_household_cannot_be_relocated(self):
         v = self.clone()

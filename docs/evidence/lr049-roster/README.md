@@ -4,7 +4,9 @@ This is original fictional game data, validated against the settlement and
 resident source. It is **not** a list of real children or residents, imported
 demographic microdata, or a claim of a completed population system.
 
-## What's present
+## Initial source receipt (PR #28)
+
+The original unplaced-roster results below are historical. For current bindings and exact hashes, see [Bogiston infill](../lr049-bogiston-infill/README.md) and run the checker on your exact checkout.
 
 | Category | Households | Authored identities |
 |---|---:|---:|
@@ -80,13 +82,13 @@ Sources consulted 2026-12-16. Nothing copied from private or public household
 registers; the new names and family combinations are authored fiction.
 Original repository character attribution, asset licensing and saves remain intact.
 
-## Check results
+## Initial check results
 
 ```sh
 python3 -B -m unittest discover -s tests -p test_population_roster.py -v
 python3 -B tools/check_population_roster.py
 python3 -B tools/check_population_roster.py --require-all-homes
-# Expected today: exits 1 because 31 families have no valid real home yet.
+# On original PR #28: exited 1 because 31 families had no valid real home yet.
 ```
 
 17/17 isolated Python cases passed (including duplicate IDs/keys, changed
