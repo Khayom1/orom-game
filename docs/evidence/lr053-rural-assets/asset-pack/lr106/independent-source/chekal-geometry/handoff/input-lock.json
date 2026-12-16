@@ -1,0 +1,54 @@
+{
+  "format": "orom.lr106.chekal-geometry-source/1",
+  "owner_ledger": "7b36ad06126304417e9453978838509971eb0a41",
+  "base_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "base_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "roster_ref": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "roster_git_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "supplemental_rural_home_plots_git_blob": "870bc3b11228538cc36c0acf0bd657d8b723c0ba",
+  "supplemental_p023_git_blob": "39d5387244ea1eea582305d71ae207cd79af45bb",
+  "inventory_git_blob": "391b064ad1aa302c01ba456d859207f4ddb447c4",
+  "threshold_contract_sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411",
+  "threshold_peer_sha256": "3568b6dd0e2bcf32e2cd84d5fad3b27844de433201b584dad1293f96a7fb3bf9",
+  "exact_geometry_helper_sha256": {
+    "placement_geometry.py": "7ec6bc9fb4d9d4712d8704f8f16b9e770ebebf885903562155c9b0f2b51a4919",
+    "placement_pack.py": "d63dcabc2c0e960b360c1348a48ea8edc093e46478ddf35bb69878d4e024d6a9"
+  },
+  "exact_cross_cut": {
+    "travel": [
+      "orom-lr106-travel-spine/game/lr106_travel/travel_spine.gd",
+      "483cc6ddbf1f1e174db4124856f74da68c860734c025ede4f5e5959f4c00ab58"
+    ],
+    "civic_proof": [
+      "orom-lr106-civic-services/civic-sites-v1/civic-source-proof.json",
+      "c576181ed1e1e6e345f98903aec8a98a5675ec3e5d7de680a2c1731e79879062"
+    ],
+    "civic_data": [
+      "orom-lr106-civic-services/civic-sites-v1/game/lr106_civic/sites.json",
+      "cb9876979857d035fa19fb19d85509e69da65ede615aa81d2afd13a90615e060"
+    ],
+    "livestock": [
+      "orom-lr106-livestock/site-review.NON_RUNNABLE.json",
+      "6822cd4cb9dd56053a579ec0726e5c6aae23e6b422c5753eb3447e0f9c7c6905"
+    ]
+  },
+  "exact_base_git_blobs": {
+    "game/rural_layout.gd": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+    "game/village_layout.gd": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+    "game/world_stream.gd": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+    "game/rural_world.gd": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+    "game/settlement.gd": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+    "game/product_world.gd": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+    "game/world_save.gd": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "game/village_residents.gd": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6"
+  },
+  "protected_cross_cut": "Overlapping historic p022/clinic and p023/proposed pen reservations are diagnostic only; no authority to activate, move or replace any of them.",
+  "source_changes_only": [
+    "game/lr106_chekal_housing/chekal_housing_v1.json",
+    "game/lr106_chekal_housing/chekal_geometry_v1.json"
+  ],
+  "native_held": true,
+  "historic_fleet_ref": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+  "supplemental_fleet_catalog_git_blob": "3728f7ad4330c603f0dfefb4497640f259129c40"
+}

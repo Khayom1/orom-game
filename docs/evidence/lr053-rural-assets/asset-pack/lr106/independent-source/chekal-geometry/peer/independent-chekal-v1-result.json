@@ -1,0 +1,258 @@
+{
+  "actual_old_creative_or_user_saves_opened": false,
+  "actual_verified_2m_baseline_vertices": 256,
+  "candidate_sha256_evidence": "7a1f408fb61eff02d8c4832092fd479de9e38d365149b6fed44309c74108449f",
+  "candidate_sha256_geometry": "64aaf96ee3d19c24763d5413909e2a30ff7cd18f4c0da7f4ff61ac47c474afe1",
+  "candidate_sha256_housing": "5515122c065dae610c5e2f8a658842e7ddccce9071f9a92c386590b05f832d5b",
+  "continuous_two_way_intervals": 4120,
+  "distinct_immutable_protected_labels": 21,
+  "exact_frozen_files_count": 8,
+  "geometry_only_accepted": true,
+  "historic_fleet_commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+  "historic_roster_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "historical_source_blobs": {
+    "bogiston_p023_home.gd": "39d5387244ea1eea582305d71ae207cd79af45bb",
+    "fleet_parking_catalog.gd": "3728f7ad4330c603f0dfefb4497640f259129c40",
+    "roster.v1.json": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "rural_home_plots.gd": "870bc3b11228538cc36c0acf0bd657d8b723c0ba"
+  },
+  "native_active_scene": false,
+  "old_p022_clinic_p023_goat_still_separately_held": {
+    "original_p022_vs_clinic_source_m3": 2.398336,
+    "original_p023_vs_goat_source_m2": 17.425
+  },
+  "physical_static_shortcut_controls_blocked": 2,
+  "plots": {
+    "bog_home_p028": {
+      "actual_assigned_sweep": {
+        "bog_home_p028_bed_01": {
+          "forward_plus_reverse_intervals": 692,
+          "minimum_proxy_gap_outside_square_r0p425_m": 0.059,
+          "paired_floor_max_difference_m": 0.0,
+          "static_headroom_above_1p90_m": 0.26,
+          "tilt_deg": 4.763642
+        },
+        "bog_home_p028_bed_02": {
+          "forward_plus_reverse_intervals": 720,
+          "minimum_proxy_gap_outside_square_r0p425_m": 0.059,
+          "paired_floor_max_difference_m": 0.0,
+          "static_headroom_above_1p90_m": 0.26,
+          "tilt_deg": 4.763642
+        },
+        "bog_home_p028_bed_03": {
+          "forward_plus_reverse_intervals": 722,
+          "minimum_proxy_gap_outside_square_r0p425_m": 0.059,
+          "paired_floor_max_difference_m": 0.0,
+          "static_headroom_above_1p90_m": 0.26,
+          "tilt_deg": 4.763642
+        }
+      },
+      "actual_near_far_gate_step_support": {
+        "cover_mm": 4,
+        "far_raised_blocks": 0,
+        "near_raised_blocks": 6,
+        "shared_strip_absent_contact_control": true
+      },
+      "actual_raw_triangles": {
+        "far": 672,
+        "near": 2040,
+        "ramp": 32
+      },
+      "actual_stock_2m_vertices": 152,
+      "additional_gravel_handoff_vertices": 9,
+      "all_four_rotated_public_38_bays": {
+        "pool_bogiston_01": {
+          "beyond_overbounding_plus_1m_guard_m": 0.4,
+          "rotated_actual_boundary_gap_m": 1.4
+        },
+        "pool_bogiston_02": {
+          "beyond_overbounding_plus_1m_guard_m": 1.83848778,
+          "rotated_actual_boundary_gap_m": 2.83848778
+        },
+        "pool_bogiston_03": {
+          "beyond_overbounding_plus_1m_guard_m": 76.06117554,
+          "rotated_actual_boundary_gap_m": 78.18167312
+        },
+        "pool_bogiston_04": {
+          "beyond_overbounding_plus_1m_guard_m": 23.69,
+          "rotated_actual_boundary_gap_m": 24.69
+        }
+      },
+      "bed_records": 3,
+      "closed_gate_refused": true,
+      "future_reconciled_continue_only": {
+        "collision_with_new_fixed_wall": true,
+        "native_or_owner_save_read": false,
+        "original_old_ground_fixture": [
+          -209.24,
+          34.0,
+          760.41
+        ],
+        "restore_lift_m": 0.06
+      },
+      "independent_stock_road_lower_clearance_by_piece_m": {
+        "apron": 15.75303445,
+        "leg1": 3.08109683,
+        "leg2": 1.29872446,
+        "leg3": 0.33484134,
+        "lot": 14.70642212,
+        "plaque": 16.07835077
+      },
+      "known_other_scope_gap_m": 28.58,
+      "measured_gate_world_xyz_m": [
+        -221.5,
+        34.05,
+        759.27
+      ],
+      "member_ids": [
+        "p028_n01",
+        "p028_n02",
+        "p028_n03"
+      ],
+      "minimum_beyond_channel_grade_influence_m": 32.75423685,
+      "old_90_lots_and_pickup_gap_m": 2.09,
+      "room_slope_convex_analysis": [
+        {
+          "entry": "асосӣ_дар_1",
+          "support_plane_deviation_m": 7.63e-08,
+          "volume_mesh_and_hull_m3": 0.1126608
+        },
+        {
+          "entry": "канорӣ_дар_1",
+          "support_plane_deviation_m": 5.72e-08,
+          "volume_mesh_and_hull_m3": 0.1126608
+        }
+      ],
+      "stock_apron_toe_xyz_m": [
+        -222.55,
+        34.0,
+        759.27
+      ],
+      "stock_floor_m": 34.0,
+      "terrain_gravel_extension_m": 1.15883753,
+      "wrong_original_mesh_refused": true,
+      "yard_collision_plane_support": {
+        "contiguous_top_is_hull_surface": true,
+        "max_tilt_deg": 3.60417,
+        "min_up_normal": 0.998022,
+        "triangle_count": 8
+      }
+    },
+    "bog_home_p029": {
+      "actual_assigned_sweep": {
+        "bog_home_p029_bed_01": {
+          "forward_plus_reverse_intervals": 668,
+          "minimum_proxy_gap_outside_square_r0p425_m": 0.055,
+          "paired_floor_max_difference_m": 0.0,
+          "static_headroom_above_1p90_m": 0.26,
+          "tilt_deg": 4.763642
+        },
+        "bog_home_p029_bed_02": {
+          "forward_plus_reverse_intervals": 656,
+          "minimum_proxy_gap_outside_square_r0p425_m": 0.059,
+          "paired_floor_max_difference_m": 0.0,
+          "static_headroom_above_1p90_m": 0.26,
+          "tilt_deg": 4.763642
+        },
+        "bog_home_p029_bed_03": {
+          "forward_plus_reverse_intervals": 662,
+          "minimum_proxy_gap_outside_square_r0p425_m": 0.059,
+          "paired_floor_max_difference_m": 0.0,
+          "static_headroom_above_1p90_m": 0.26,
+          "tilt_deg": 4.763642
+        }
+      },
+      "actual_near_far_gate_step_support": {
+        "cover_mm": 4,
+        "far_raised_blocks": 0,
+        "near_raised_blocks": 6,
+        "shared_strip_absent_contact_control": true
+      },
+      "actual_raw_triangles": {
+        "far": 594,
+        "near": 2014,
+        "ramp": 32
+      },
+      "actual_stock_2m_vertices": 104,
+      "additional_gravel_handoff_vertices": 9,
+      "all_four_rotated_public_38_bays": {
+        "pool_bogiston_01": {
+          "beyond_overbounding_plus_1m_guard_m": 17.8230076,
+          "rotated_actual_boundary_gap_m": 19.03101679
+        },
+        "pool_bogiston_02": {
+          "beyond_overbounding_plus_1m_guard_m": 32.32307251,
+          "rotated_actual_boundary_gap_m": 33.52315777
+        },
+        "pool_bogiston_03": {
+          "beyond_overbounding_plus_1m_guard_m": 71.38925049,
+          "rotated_actual_boundary_gap_m": 72.38977568
+        },
+        "pool_bogiston_04": {
+          "beyond_overbounding_plus_1m_guard_m": 0.58,
+          "rotated_actual_boundary_gap_m": 1.58
+        }
+      },
+      "bed_records": 3,
+      "closed_gate_refused": true,
+      "future_reconciled_continue_only": {
+        "collision_with_new_fixed_wall": true,
+        "native_or_owner_save_read": false,
+        "original_old_ground_fixture": [
+          -284.31,
+          34.0,
+          758.9
+        ],
+        "restore_lift_m": 0.06
+      },
+      "independent_stock_road_lower_clearance_by_piece_m": {
+        "apron": 11.2911323,
+        "leg1": 8.34184224,
+        "leg2": 0.26993078,
+        "lot": 9.86609191,
+        "plaque": 13.15650017
+      },
+      "known_other_scope_gap_m": 30.05,
+      "measured_gate_world_xyz_m": [
+        -273.1,
+        34.05,
+        758.85
+      ],
+      "member_ids": [
+        "p029_n01",
+        "p029_n02",
+        "p029_n03"
+      ],
+      "minimum_beyond_channel_grade_influence_m": 87.77873193,
+      "old_90_lots_and_pickup_gap_m": 2.79,
+      "room_slope_convex_analysis": [
+        {
+          "entry": "асосӣ_дар_1",
+          "support_plane_deviation_m": 3.81e-08,
+          "volume_mesh_and_hull_m3": 0.1126608
+        },
+        {
+          "entry": "асосӣ_дар_2",
+          "support_plane_deviation_m": 3.81e-08,
+          "volume_mesh_and_hull_m3": 0.1126608
+        }
+      ],
+      "stock_apron_toe_xyz_m": [
+        -272.05,
+        34.0,
+        758.85
+      ],
+      "stock_floor_m": 34.0,
+      "terrain_gravel_extension_m": 1.09019925,
+      "wrong_original_mesh_refused": true,
+      "yard_collision_plane_support": {
+        "contiguous_top_is_hull_surface": true,
+        "max_tilt_deg": 3.60417,
+        "min_up_normal": 0.998022,
+        "triangle_count": 8
+      }
+    }
+  },
+  "public_stock_git_blobs": 9,
+  "scope": "independent exact recipe geometry only, not native mount or true family occupancy"
+}

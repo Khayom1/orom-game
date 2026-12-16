@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "historical_site": "bogiston",
+  "display_site_tg": "Чикал",
+  "level_m": 34,
+  "protected_existing": [
+    "bog_home_01",
+    "bog_home_02",
+    "bog_home_03",
+    "bog_bakery_service",
+    "bog_infill_01",
+    "bog_infill_02",
+    "bog_infill_03",
+    "lr106_chikal_suman",
+    "lr106_chikal_west",
+    "lr060_bog_family_03_goat",
+    "stock_bog_owned_utility_parking",
+    "pool_bogiston_01",
+    "pool_bogiston_02",
+    "pool_bogiston_03",
+    "pool_bogiston_04"
+  ],
+  "state": "additive-geometry-only-no-native-mount",
+  "plots": [
+    {
+      "home_id": "bog_home_p029",
+      "plot_key": "p029",
+      "household_id": "household_p029",
+      "name_tg": "Хонаи Ҳусния",
+      "template": "havlii_bogh",
+      "center_m": [
+        -279.4,
+        34.074,
+        758.9
+      ],
+      "yaw_degrees": 90,
+      "gate_x": 0.05,
+      "lot_front_z": 6.2,
+      "shoulder_z": 7.35,
+      "sign_local": [
+        1.65,
+        1.19,
+        6.256
+      ],
+      "members": [
+        "p029_n01",
+        "p029_n02",
+        "p029_n03"
+      ],
+      "beds": [
+        {
+          "bed_id": "bog_home_p029_bed_01",
+          "resident_id": "p029_n01",
+          "room": "асосӣ:1",
+          "center_xz": [
+            -0.8,
+            -2.72
+          ],
+          "width": 0.86,
+          "length": 1.92,
+          "top": 0.49,
+          "approach": [
+            -1.76,
+            0.02,
+            -2.72
+          ],
+          "yaw_degrees": 90,
+          "path": [
+            [
+              0.05,
+              7.35
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              -2.125,
+              1.24
+            ],
+            [
+              -2.125,
+              -2.72
+            ],
+            [
+              -1.76,
+              -2.72
+            ]
+          ]
+        },
+        {
+          "bed_id": "bog_home_p029_bed_02",
+          "resident_id": "p029_n02",
+          "room": "асосӣ:2",
+          "center_xz": [
+            0.62,
+            -2.58
+          ],
+          "width": 0.84,
+          "length": 1.92,
+          "top": 0.37,
+          "approach": [
+            1.55,
+            0.02,
+            -2.4
+          ],
+          "yaw_degrees": -90,
+          "path": [
+            [
+              0.05,
+              7.35
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.4
+            ],
+            [
+              1.55,
+              -2.4
+            ]
+          ]
+        },
+        {
+          "bed_id": "bog_home_p029_bed_03",
+          "resident_id": "p029_n03",
+          "room": "асосӣ:2",
+          "center_xz": [
+            3.4,
+            -3.25
+          ],
+          "width": 0.84,
+          "length": 1.92,
+          "top": 0.36,
+          "approach": [
+            2.43,
+            0.02,
+            -2.78
+          ],
+          "yaw_degrees": 90,
+          "path": [
+            [
+              0.05,
+              7.35
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.78
+            ],
+            [
+              2.43,
+              -2.78
+            ]
+          ]
+        }
+      ],
+      "stock_verge_route_xz": [
+        [
+          -272.05,
+          758.85
+        ],
+        [
+          -272.05,
+          764.3
+        ],
+        [
+          -262.8,
+          764.3
+        ]
+      ]
+    },
+    {
+      "home_id": "bog_home_p028",
+      "plot_key": "p028",
+      "household_id": "household_p028",
+      "name_tg": "Хонаи Моҳпайкар",
+      "template": "du_hujra",
+      "center_m": [
+        -214.5,
+        34.074,
+        758.75
+      ],
+      "yaw_degrees": -90,
+      "gate_x": 0.52,
+      "lot_front_z": 6.9,
+      "shoulder_z": 8.05,
+      "sign_local": [
+        2.2,
+        1.19,
+        6.956
+      ],
+      "members": [
+        "p028_n01",
+        "p028_n02",
+        "p028_n03"
+      ],
+      "beds": [
+        {
+          "bed_id": "bog_home_p028_bed_01",
+          "resident_id": "p028_n01",
+          "room": "асосӣ:1",
+          "center_xz": [
+            3.62,
+            -3.72
+          ],
+          "width": 0.88,
+          "length": 1.92,
+          "top": 0.44,
+          "approach": [
+            2.62,
+            0.02,
+            -2.93
+          ],
+          "yaw_degrees": 90,
+          "path": [
+            [
+              0.52,
+              8.05
+            ],
+            [
+              0.52,
+              1.46
+            ],
+            [
+              1.66,
+              1.46
+            ],
+            [
+              1.66,
+              -2.93
+            ],
+            [
+              2.62,
+              -2.93
+            ]
+          ]
+        },
+        {
+          "bed_id": "bog_home_p028_bed_02",
+          "resident_id": "p028_n02",
+          "room": "асосӣ:1",
+          "center_xz": [
+            -0.62,
+            -3.05
+          ],
+          "width": 0.86,
+          "length": 1.86,
+          "top": 0.38,
+          "approach": [
+            0.35,
+            0.02,
+            -3.1
+          ],
+          "yaw_degrees": -90,
+          "path": [
+            [
+              0.52,
+              8.05
+            ],
+            [
+              0.52,
+              1.46
+            ],
+            [
+              1.66,
+              1.46
+            ],
+            [
+              1.66,
+              -3.1
+            ],
+            [
+              0.35,
+              -3.1
+            ]
+          ]
+        },
+        {
+          "bed_id": "bog_home_p028_bed_03",
+          "resident_id": "p028_n03",
+          "room": "канорӣ:1",
+          "center_xz": [
+            -4,
+            -2.48
+          ],
+          "width": 0.86,
+          "length": 1.84,
+          "top": 0.36,
+          "approach": [
+            -3.54,
+            0.02,
+            -1.52
+          ],
+          "yaw_degrees": 180,
+          "path": [
+            [
+              0.52,
+              8.05
+            ],
+            [
+              0.52,
+              0.5
+            ],
+            [
+              -2.165,
+              0.5
+            ],
+            [
+              -2.165,
+              -1.05
+            ],
+            [
+              -3.54,
+              -1.05
+            ],
+            [
+              -3.54,
+              -1.52
+            ]
+          ],
+          "axis_yaw_degrees": 90
+        }
+      ],
+      "stock_verge_route_xz": [
+        [
+          -222.55,
+          759.27
+        ],
+        [
+          -238.2,
+          759.27
+        ],
+        [
+          -238.2,
+          761.63
+        ],
+        [
+          -239.65,
+          761.63
+        ]
+      ]
+    }
+  ]
+}

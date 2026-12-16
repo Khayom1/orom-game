@@ -1,0 +1,572 @@
+{
+  "chekal_families_otherwise_not_positioned_here": 5,
+  "cross_cut_four_historic_parked_bays_guarded": true,
+  "data_sha256": "5515122c065dae610c5e2f8a658842e7ddccce9071f9a92c386590b05f832d5b",
+  "geometry_sha256": "64aaf96ee3d19c24763d5413909e2a30ff7cd18f4c0da7f4ff61ac47c474afe1",
+  "historical_roster_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "historical_world_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "known_external_conflicts_still_held": {
+    "historical_p022_vs_current_source_clinic": [
+      [
+        -229.73,
+        794.85
+      ],
+      [
+        -217.28,
+        805.15
+      ]
+    ],
+    "historical_p023_pad_vs_provisional_goat_pen": [
+      [
+        -285.5,
+        839.95
+      ],
+      [
+        -277,
+        842
+      ]
+    ]
+  },
+  "minimum_between_candidate_envelopes_m": 22.212866,
+  "native_or_current_scene_mounted": false,
+  "negatives": {
+    "actual_p028_old_draft_over_fleet_hatch": "site overlaps reserved or stock parcel: source_household_lot versus pool_bogiston_02_historical_fleet_1m_turn_guard",
+    "actual_p029_old_draft_over_fleet_truck": "site overlaps reserved or stock parcel: source_household_lot versus pool_bogiston_04_historical_fleet_1m_turn_guard",
+    "attempted_p022_rebinding": "wrong number or house ID",
+    "bog_home_p028_closed_gate": "bog_home_p028_bed_01: path obstructed by gate sealed in negative witness ((-0.13, -0.07, 6.83), (1.17, 2.04, 6.970000000000001)) near (0.52, 7.4053260869565225)",
+    "bog_home_p028_old_near_threshold": "bog_home_p028_bed_01: original triangle 828 collides at (1.66, -0.9020108695652174) feet [0.0, 0.0, 0.0], band 0.134",
+    "bog_home_p029_closed_gate": "bog_home_p029_bed_01: path obstructed by gate sealed in negative witness ((-0.6, -0.07, 6.13), (0.7000000000000001, 2.04, 6.2700000000000005)) near (0.05, 6.7055859374999995)",
+    "bog_home_p029_old_near_threshold": "bog_home_p029_bed_01: original triangle 1080 collides at (-2.125, -0.2151807228915663) feet [0.0, 0.0, 0.0], band 0.134",
+    "cross_family_member_tamper": "three original residents need exclusive beds",
+    "east_shortcut_hits_parked_sedan": "site overlaps reserved or stock parcel: stock_flat_foot_leg_1 versus pool_bogiston_01_historical_fleet_1m_turn_guard",
+    "lowered_plinth": "compound changed exact ground datum",
+    "new_route_crosses_optional_orchard_connecting_lane": "site overlaps reserved or stock parcel: stock_flat_foot_leg_4 versus lr106_chikal_west_optional_road",
+    "north_ungraded_cell": "site outside authored Chikal reserve domain",
+    "overlaps_old_north_stock_home": "site overlaps reserved or stock parcel: source_household_lot versus bog_home_01",
+    "overlaps_provisional_goat_p023": "site overlaps reserved or stock parcel: source_household_lot versus bog_infill_03_PAD",
+    "overlaps_supplemental_p021_on_orchard_band": "site overlaps reserved or stock parcel: source_household_lot versus bog_infill_01",
+    "overlaps_supplemental_p022_clinic": "site overlaps reserved or stock parcel: source_household_lot versus bog_infill_02",
+    "placed_across_main_axial_road": "lot or pedestrian strip in an existing road envelope: -3.348221/-0.274103",
+    "steep_unqualified_terrace": "site outside authored Chikal reserve domain",
+    "tilted_off_axis_tamper": "unexpected off-axis house transform",
+    "west_shortcut_hits_parked_light_truck": "site overlaps reserved or stock parcel: stock_flat_foot_leg_1 versus pool_bogiston_04_historical_fleet_1m_turn_guard"
+  },
+  "ordinary_world_homes_counted": 0,
+  "paired_local_geometry_only": 6,
+  "physical_stock_lane_unmodified": true,
+  "plots": {
+    "bog_home_p028": {
+      "beds": [
+        {
+          "approach_to_mattress_m": 0.56,
+          "bed_id": "bog_home_p028_bed_01",
+          "resident_id": "p028_n01",
+          "room": "асосӣ:1",
+          "world_approach_m": [
+            -211.57,
+            34.094,
+            761.37
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.54,
+          "bed_id": "bog_home_p028_bed_02",
+          "resident_id": "p028_n02",
+          "room": "асосӣ:1",
+          "world_approach_m": [
+            -211.4,
+            34.094,
+            759.1
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.53,
+          "bed_id": "bog_home_p028_bed_03",
+          "resident_id": "p028_n03",
+          "room": "канорӣ:1",
+          "world_approach_m": [
+            -212.98,
+            34.094,
+            755.21
+          ]
+        }
+      ],
+      "footsweeps": {
+        "bog_home_p028_bed_01": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 13.08,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 550
+        },
+        "bog_home_p028_bed_02": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 13.6,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 572
+        },
+        "bog_home_p028_bed_03": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 13.63,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 572
+        }
+      },
+      "future_ordinary_continue_hold": {
+        "fixture_did_not_access_an_actual_save": true,
+        "intersects_new_wall_at_the_same_xz": true,
+        "stock_legal_ground_m": [
+          -209.24,
+          34,
+          760.41
+        ],
+        "stock_restore_vertical_extra_m": 0.06,
+        "this_prohibits_default_continue_authorization": true
+      },
+      "geometry_and_stock_placement": {
+        "actual_lod0_support_count": 152,
+        "bounded_stock_ground_dogleg_intervals_both_ways": 816,
+        "collision_cells": [
+          [
+            8,
+            12
+          ]
+        ],
+        "distance_from_existing_gravel_edge_at_link_m": 1.128838,
+        "distance_from_verge_to_existing_gravel_handoff_m": 1.158838,
+        "flat_grade_far_render_claimed": false,
+        "foot_link_candidate_m": [
+          -239.65,
+          34.0,
+          761.63
+        ],
+        "full_scope_envelope_xz": [
+          [
+            -240.15,
+            752.0
+          ],
+          [
+            -207.59999990463257,
+            765.5
+          ]
+        ],
+        "grade_influence_isolated": true,
+        "gravel_handoff_support_count": 9,
+        "lot_bounds_xz": [
+          [
+            -221.44000005722046,
+            752.0
+          ],
+          [
+            -207.59999990463257,
+            765.5
+          ]
+        ],
+        "map_pin_candidate_m": [
+          -221.5,
+          34.05,
+          759.27
+        ],
+        "min_beyond_stock_channel_blend_margin_m": 32.754237,
+        "nearest_road_at_foot_link": "bogiston_stock_loop",
+        "quantized_level_m": 34.0,
+        "real_road_clear_of_paving_m_conservative": 15.737826,
+        "real_road_clear_of_yard_m_conservative": 14.692398,
+        "reservation_margins_m": {
+          "bog_infill_01": 43.622482,
+          "bog_infill_02": 29.35,
+          "bog_infill_03_PAD": 83.80431,
+          "bog_infill_03_REAR_YARD": 91.808253,
+          "bog_infill_03_YARD_FOOTWAY": 81.310165,
+          "bog_infill_03_YARD_LINK": 81.094407,
+          "lr060_bog_family_03_goat_provisional": 80.774745,
+          "lr106_chikal_suman_provisional_approach": 34.600399,
+          "lr106_chikal_suman_provisional_clinic": 28.58,
+          "lr106_chikal_west_optional_road": 33.225884,
+          "pool_bogiston_01_historical_fleet_1m_turn_guard": 0.4,
+          "pool_bogiston_02_historical_fleet_1m_turn_guard": 1.838488,
+          "pool_bogiston_03_historical_fleet_1m_turn_guard": 76.061176,
+          "pool_bogiston_04_historical_fleet_1m_turn_guard": 23.69,
+          "provisional_goat_caretaker_segment_1": 62.548984,
+          "provisional_goat_caretaker_segment_2": 62.629669,
+          "provisional_goat_caretaker_segment_3": 80.942074
+        },
+        "reserved_cross_cut_gap_m": 0.4,
+        "road_rect_bound_samples": 9876,
+        "separate_actual_scope_rectangles_xz": {
+          "fitted_sign": [
+            [
+              -221.447,
+              760.34
+            ],
+            [
+              -221.392,
+              761.56
+            ]
+          ],
+          "short_gate_apron": [
+            [
+              -222.55,
+              758.6
+            ],
+            [
+              -221.4,
+              759.94
+            ]
+          ],
+          "source_household_lot": [
+            [
+              -221.44000005722046,
+              752.0
+            ],
+            [
+              -207.59999990463257,
+              765.5
+            ]
+          ],
+          "stock_flat_foot_leg_1": [
+            [
+              -238.7,
+              758.77
+            ],
+            [
+              -222.05,
+              759.77
+            ]
+          ],
+          "stock_flat_foot_leg_2": [
+            [
+              -238.7,
+              758.77
+            ],
+            [
+              -237.7,
+              762.13
+            ]
+          ],
+          "stock_flat_foot_leg_3": [
+            [
+              -240.15,
+              761.13
+            ],
+            [
+              -237.7,
+              762.13
+            ]
+          ]
+        },
+        "short_apron_toe_m": [
+          -222.55,
+          34.0,
+          759.27
+        ],
+        "short_existing_gravel_handoff_m": [
+          -240.393635,
+          34.0,
+          762.51877
+        ],
+        "stock_bounds_gap_m": 2.09,
+        "stock_ground_dogleg_clearance_m_by_leg": {
+          "stock_flat_foot_leg_1": 3.067364,
+          "stock_flat_foot_leg_2": 1.286458,
+          "stock_flat_foot_leg_3": 0.323174
+        },
+        "stock_ground_dogleg_length_m": 19.46,
+        "stock_ground_dogleg_walk_knots_xz": [
+          [
+            -222.55,
+            759.27
+          ],
+          [
+            -238.2,
+            759.27
+          ],
+          [
+            -238.2,
+            761.63
+          ],
+          [
+            -239.65,
+            761.63
+          ]
+        ],
+        "walk_spur_bounds_xz": [
+          [
+            -222.55,
+            758.6
+          ],
+          [
+            -221.4,
+            759.94
+          ]
+        ]
+      },
+      "six_steps_near_six_matched_no_steps_far": {
+        "far": 0,
+        "near": 6
+      },
+      "unchanged_source_triangles": {
+        "far": 672,
+        "near": 2040,
+        "ramp": 32
+      }
+    },
+    "bog_home_p029": {
+      "beds": [
+        {
+          "approach_to_mattress_m": 0.53,
+          "bed_id": "bog_home_p029_bed_01",
+          "resident_id": "p029_n01",
+          "room": "асосӣ:1",
+          "world_approach_m": [
+            -282.12,
+            34.094,
+            760.66
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.51,
+          "bed_id": "bog_home_p029_bed_02",
+          "resident_id": "p029_n02",
+          "room": "асосӣ:2",
+          "world_approach_m": [
+            -281.8,
+            34.094,
+            757.35
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.55,
+          "bed_id": "bog_home_p029_bed_03",
+          "resident_id": "p029_n03",
+          "room": "асосӣ:2",
+          "world_approach_m": [
+            -282.18,
+            34.094,
+            756.47
+          ]
+        }
+      ],
+      "footsweeps": {
+        "bog_home_p029_bed_01": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 12.61,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 530
+        },
+        "bog_home_p029_bed_02": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 12.4,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 520
+        },
+        "bog_home_p029_bed_03": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 12.51,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 526
+        }
+      },
+      "future_ordinary_continue_hold": {
+        "fixture_did_not_access_an_actual_save": true,
+        "intersects_new_wall_at_the_same_xz": true,
+        "stock_legal_ground_m": [
+          -284.31,
+          34,
+          758.9
+        ],
+        "stock_restore_vertical_extra_m": 0.06,
+        "this_prohibits_default_continue_authorization": true
+      },
+      "geometry_and_stock_placement": {
+        "actual_lod0_support_count": 104,
+        "bounded_stock_ground_dogleg_intervals_both_ways": 614,
+        "collision_cells": [
+          [
+            7,
+            12
+          ]
+        ],
+        "distance_from_existing_gravel_edge_at_link_m": 1.060199,
+        "distance_from_verge_to_existing_gravel_handoff_m": 1.090199,
+        "flat_grade_far_render_claimed": false,
+        "foot_link_candidate_m": [
+          -262.8,
+          34.0,
+          764.3
+        ],
+        "full_scope_envelope_xz": [
+          [
+            -285.5999998092651,
+            753.0999998092651
+          ],
+          [
+            -262.3,
+            764.8
+          ]
+        ],
+        "grade_influence_isolated": true,
+        "gravel_handoff_support_count": 9,
+        "lot_bounds_xz": [
+          [
+            -285.5999998092651,
+            753.0999998092651
+          ],
+          [
+            -273.1600002288818,
+            764.7000001907348
+          ]
+        ],
+        "map_pin_candidate_m": [
+          -273.1,
+          34.05,
+          758.85
+        ],
+        "min_beyond_stock_channel_blend_margin_m": 87.778732,
+        "nearest_road_at_foot_link": "bogiston_stock_loop",
+        "quantized_level_m": 34.0,
+        "real_road_clear_of_paving_m_conservative": 11.275924,
+        "real_road_clear_of_yard_m_conservative": 9.851905,
+        "reservation_margins_m": {
+          "bog_infill_01": 30.05,
+          "bog_infill_02": 43.390005,
+          "bog_infill_03_PAD": 75.15,
+          "bog_infill_03_REAR_YARD": 74.361616,
+          "bog_infill_03_YARD_FOOTWAY": 73.1,
+          "bog_infill_03_YARD_LINK": 73.1,
+          "lr060_bog_family_03_goat_provisional": 70.24274,
+          "lr106_chikal_suman_provisional_approach": 44.025561,
+          "lr106_chikal_suman_provisional_clinic": 43.796385,
+          "lr106_chikal_west_optional_road": 30.2,
+          "pool_bogiston_01_historical_fleet_1m_turn_guard": 17.823008,
+          "pool_bogiston_02_historical_fleet_1m_turn_guard": 32.323073,
+          "pool_bogiston_03_historical_fleet_1m_turn_guard": 71.38925,
+          "pool_bogiston_04_historical_fleet_1m_turn_guard": 0.58,
+          "provisional_goat_caretaker_segment_1": 54.6,
+          "provisional_goat_caretaker_segment_2": 54.6,
+          "provisional_goat_caretaker_segment_3": 74.2
+        },
+        "reserved_cross_cut_gap_m": 0.58,
+        "road_rect_bound_samples": 7638,
+        "separate_actual_scope_rectangles_xz": {
+          "fitted_sign": [
+            [
+              -273.20799999999997,
+              756.64
+            ],
+            [
+              -273.15299999999996,
+              757.86
+            ]
+          ],
+          "short_gate_apron": [
+            [
+              -273.2,
+              758.18
+            ],
+            [
+              -272.04999999999995,
+              759.52
+            ]
+          ],
+          "source_household_lot": [
+            [
+              -285.5999998092651,
+              753.0999998092651
+            ],
+            [
+              -273.1600002288818,
+              764.7000001907348
+            ]
+          ],
+          "stock_flat_foot_leg_1": [
+            [
+              -272.55,
+              758.35
+            ],
+            [
+              -271.55,
+              764.8
+            ]
+          ],
+          "stock_flat_foot_leg_2": [
+            [
+              -272.55,
+              763.8
+            ],
+            [
+              -262.3,
+              764.8
+            ]
+          ]
+        },
+        "short_apron_toe_m": [
+          -272.05,
+          34.0,
+          758.85
+        ],
+        "short_existing_gravel_handoff_m": [
+          -261.93111,
+          34.0,
+          764.958456
+        ],
+        "stock_bounds_gap_m": 2.79,
+        "stock_ground_dogleg_clearance_m_by_leg": {
+          "stock_flat_foot_leg_1": 8.328085,
+          "stock_flat_foot_leg_2": 0.256965
+        },
+        "stock_ground_dogleg_length_m": 14.7,
+        "stock_ground_dogleg_walk_knots_xz": [
+          [
+            -272.05,
+            758.85
+          ],
+          [
+            -272.05,
+            764.3
+          ],
+          [
+            -262.8,
+            764.3
+          ]
+        ],
+        "walk_spur_bounds_xz": [
+          [
+            -273.2,
+            758.18
+          ],
+          [
+            -272.04999999999995,
+            759.52
+          ]
+        ]
+      },
+      "six_steps_near_six_matched_no_steps_far": {
+        "far": 0,
+        "near": 6
+      },
+      "unchanged_source_triangles": {
+        "far": 594,
+        "near": 2014,
+        "ramp": 32
+      }
+    }
+  },
+  "private_domains_read": false,
+  "proposed_additive_plots": 2,
+  "provided_data_not_roster_mutation": true,
+  "scope": "additive-geometry-only-no-native-mount",
+  "source_roster_members_capacity": 6,
+  "untouched_older_homes_in_both_cuts": 6
+}

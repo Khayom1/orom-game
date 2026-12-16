@@ -1,0 +1,199 @@
+{
+  "accepted_public_name_source": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+  "apk_ci_or_remote_write": false,
+  "author_allowlist_sha256": {
+    "README.md": "2cd938eaf0cb44701dad6900c8b866f0fae8b863229d837af2197c443df64bef",
+    "bundle.lock.json": "bd7f229f26cab6afe27c4ddc5c8a4098b030710f5fc76ff24d9efde9ba2499dc",
+    "combined-dry-overlay.patch": "b9464f8f7b448c32d2262f77e90e4356d0d598b58d373c3cdc9101a09ccb1a51",
+    "compose.py": "b975fdace6a65ded090f16eeb2232f3e8c548376843d26939846cbe886eaf422",
+    "composition-receipt.json": "24a1b0225e3dbf23ce574b6fbbbdf92d98ca54542c8e62538084d81ea6bbfcfb",
+    "composition-tests.json": "87ed13c3a0e73ff1df63c5cde381e06e651d389405e0a09b0f4f004c71bb6df6",
+    "test_composition.py": "bcf4772919a97721a450b13cd0f508db261df784dc0fb66b6cbf36f13e535135"
+  },
+  "baseline_public_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "baseline_public_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "checks": [
+    "accepted_owner_map_matches_accepted_name_peer",
+    "actual_label_constructor_is_a_display_not_collision_entity",
+    "actual_packaging_denies_exact_native_lease_namespace_without_guessing_valid_token",
+    "all_five_stage_patch_targets_are_exact_90_objects",
+    "already_existing_combined_addition_refused",
+    "canonical_dry_uses_distinct_metadata_names",
+    "canonical_parent_three_entries",
+    "context_intersecting_mutation_not_fuzzy",
+    "current_graphical_source_verifier_exact_reviewed_bytes",
+    "default_off_is_an_actually_uncalled_bounded_arm",
+    "default_off_original_predicate_byte_match_open_ground",
+    "default_off_original_predicate_byte_match_road_sample",
+    "default_off_original_predicate_byte_match_surface",
+    "display_never_reused_as_saved_route_id_bogiston",
+    "display_never_reused_as_saved_route_id_chashmasor",
+    "display_never_reused_as_saved_route_id_sarband",
+    "exact_author_frozen_allowlist",
+    "exact_long_term_identity_module_shared_no_reimport",
+    "exact_one_addition_and_five_modified_sources_no_deletions",
+    "graphical_fixture_native_admission_does_not_accept_dry_role",
+    "graphical_fixture_refuses_dry_stage_despite_20_matching_critical_paths",
+    "graphical_fixture_source_check_reference_positive",
+    "immutable_public_commit_raw_root_matches_90",
+    "inverse_both_orders_restore_all_835_bytes_and_git_tree",
+    "inverse_cannot_retire_added_file_with_foreign_tail",
+    "literal_alias_display_bogiston",
+    "literal_alias_display_chashmasor",
+    "literal_alias_display_sarband",
+    "mandatory_visual_five_missing_with_exact_main_quit_path",
+    "no_extra_product_lanes_or_runner_in_dry",
+    "official_naming_cut_contents_object_game/village_identity.gd",
+    "official_naming_cut_contents_object_handoff/labels-only.patch",
+    "official_naming_cut_contents_object_handoff/presentation-transforms.json",
+    "old_phone_action_and_stable_map_targets_exact",
+    "original_and_dry_full_before_after_exact_without_real_edits",
+    "original_coordinate_line_ids_commute_not_just_bytes",
+    "other_independent_peers_are_source_not_native_runtime",
+    "packaged_dry_receipt_matches_private_physical_receipt",
+    "patch_path_alias_rejected",
+    "reverse_of_unapplied_layer_refused",
+    "rural_keys_and_authored_centers_stable",
+    "same_names_layer_replay_refused",
+    "same_travel_layer_replay_refused",
+    "source_tree_dry_modes_and_raw_blobs_836",
+    "source_tree_original_modes_and_raw_blobs_835",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd__landform",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd_bridge_deck",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd_height",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd_normal",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd_points",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd_road_path",
+    "stock_geometry_map_functions_unchanged_game/rural_layout.gd_walk_height",
+    "stock_geometry_map_functions_unchanged_game/shore.gd_build_land",
+    "stock_geometry_map_functions_unchanged_game/shore.gd_height",
+    "stock_geometry_map_functions_unchanged_game/shore.gd_normal",
+    "stock_geometry_map_functions_unchanged_game/shore.gd_track_distance",
+    "survey_graph_not_added_to_existing_router_while_off",
+    "third_combined_delta_compares_to_full_physical_and_reverses_exact",
+    "twenty_exact_installer_critical_bits_remain_byte_equal",
+    "two_independent_compositions_equal_all_836_physical_files",
+    "unchanged_parent_source_only_versus_dry_role",
+    "unsafe_parent_traversal_rejected",
+    "untouched_main_phone_map_and_both_save_providers"
+  ],
+  "dry": {
+    "added": [
+      "game/lr106_travel/travel_spine.gd"
+    ],
+    "bytes": 23827765,
+    "changed_existing": [
+      "game/phone_ui.gd",
+      "game/rural_layout.gd",
+      "game/settlement.gd",
+      "game/shore.gd",
+      "game/village_layout.gd"
+    ],
+    "files": 836,
+    "manifest_sha256": "6fc736c2921fbd1bb997b100213d634a644345e90d717adc64fe51879300bc0e",
+    "receipt_sha256": "24a1b0225e3dbf23ce574b6fbbbdf92d98ca54542c8e62538084d81ea6bbfcfb",
+    "tree": "b1b472070ae2a29816bb6afdd05a7c086d011702"
+  },
+  "independent_line_algebra": {
+    "both_orders_full_equivalence": true,
+    "combined_line_delta_close_checks": 16,
+    "exact_rollback_both_orders": true,
+    "five_old_public_blobs": {
+      "game/phone_ui.gd": "fa3423762ce782b3a55e061c2128dc4af4512600",
+      "game/rural_layout.gd": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "game/settlement.gd": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+      "game/shore.gd": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "game/village_layout.gd": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45"
+    },
+    "names_only_git_tree": "ca9754c03f02e2e6c14a684a04d7fbddee6d1d44",
+    "shared_rural_git_blob": "5e4a7ef3ea9de11344d60372e2258899b36aa929",
+    "travel_only_git_tree": "64edbd4299eaed595759fb026896b401c10092f1"
+  },
+  "native_engine_or_loader_started": false,
+  "owner_ledger_git_blob": "df95e6f63700ec8456396ad9ee928681b8d1f4e0",
+  "owner_request_commit": "7b36ad06126304417e9453978838509971eb0a41",
+  "parent": {
+    "bytes": 23822169,
+    "files": 835,
+    "manifest_sha256": "ac49d4be5af92c5657bf055729b1b4654aa895a056d88ff9098156fb5d1b1b8f",
+    "tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f"
+  },
+  "read_real_profile": false,
+  "schema": "orom.lr106.independent-first-dry-composition-peer/1",
+  "semantics_and_gate": {
+    "exact_runtime_lease_candidate": false,
+    "existing_route_provider_changed": false,
+    "five_missing_images_or_mesh": [
+      "assets/visual/lighting.hdr",
+      "assets/visual/ground_diff.jpg",
+      "assets/visual/ground_normal.jpg",
+      "assets/visual/ground_rough.jpg",
+      "assets/visual/rock/rock.glb"
+    ],
+    "identities": {
+      "bogiston": {
+        "display": "Чикал",
+        "stable_map_id": "bogiston",
+        "stable_marker_xyz_m": [
+          -250,
+          34,
+          800
+        ],
+        "stable_saved_door_key": "rural_world.doors.bogiston"
+      },
+      "chashmasor": {
+        "display": "Дебланд",
+        "stable_map_id": "chashmasor",
+        "stable_marker_xyz_m": [
+          280,
+          92,
+          1530
+        ],
+        "stable_saved_door_key": "rural_world.doors.chashmasor"
+      },
+      "sarband": {
+        "display": "Ёҳғанд",
+        "stable_map_id": "village",
+        "stable_marker_xyz_m": [
+          0,
+          6.5,
+          154
+        ],
+        "stable_saved_door_key": "village_doors"
+      }
+    },
+    "mac_native_android_or_input": false,
+    "new_assets_hydrated": false,
+    "presentation_effects_default_on_in_dry_source": true,
+    "sha256_unchanged_installer_critical_paths": {
+      "game/lr099_startup/startup_flow.gd": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+      "game/lr099_startup/startup_menu.gd": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30",
+      "game/lr099_startup/startup_menu.tscn": "adf06e8903cb1a7f399386bedbf582017d330ac71c37f8547931fd5c7567e311",
+      "game/lr099_startup/startup_policy.gd": "ba6e58f2bff3791432e5b9448869535493576eac1828cca586f047a974ce593a",
+      "game/lr099_startup/startup_settings.gd": "5c874f16f93737e347e363d95d991268aac771c420eeafb787d0e37cec3f2c47",
+      "game/lr102_startup_input_gate.gd": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03",
+      "game/lr103_desktop/desktop_entry.gd": "8e9aa2aa70adb96cf1afc995e1c52198aab76871166b6c18c709f062810b4612",
+      "game/lr103_desktop/desktop_entry.tscn": "679e3dfaf499d5179952e12e69047b2520fd6efdc6539871bed749dcdfd26488",
+      "game/lr103_desktop/desktop_lease.gd": "9ac58000f51a76b8ba8529c7b37ac6d1e834d46a5ca0e70bf24e4de63c2907b2",
+      "game/lr103_desktop/desktop_solo_broker.gd": "18f0f0b0d29bbd676c70f666e341596d43dbedea15cda4687f2754d13d46a295",
+      "game/lr103_legacy/legacy_relationships_bridge.gd": "0781094323a3e40bcc69135033af57577c3143c81509007cb06499f8d00f8601",
+      "game/lr103_solo/solo_receiver.gd": "c647c1e239116b63c1727530a7b3317d2ac1276de6df5a6f15b5e24e51464f75",
+      "game/lr103_solo/solo_receiver_policy.gd": "b5a035bf9c5f49faaf3925de3ff7b302c6b2d7308d842683b9a7154e606486a8",
+      "game/main.gd": "399bf13566bbd64cc9dc328b1fe01783633c033fd8248a897f0034ba467f397f",
+      "game/main.tscn": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21",
+      "game/product_world.gd": "ea8566228126bfa9559824326aea9106705ae89cc72be4e481bd52dfa95b84c6",
+      "game/village_start_adapter.gd": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937",
+      "game/village_start_policy.gd": "97df593cafe5bcff9084f2da3361f51b9109821d97b4cd6592f16d5cb3235f14",
+      "game/world_save.gd": "fd7db59ce3d2b45c205f3bcca39273dfd7d4cabf3ce9c8a74a616dc9b457e7f4",
+      "project.godot": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    },
+    "travel_call_site_in_game": false
+  },
+  "three_installed_name_official_contents_blob_readbacks": {
+    "game/village_identity.gd": "a036ba8cb60570450378e4948ffe9b5afa706be5",
+    "handoff/labels-only.patch": "c5eef9426ee8ccb1e118693470e7f8e420cbed1a",
+    "handoff/presentation-transforms.json": "ffca4455b6efcbb423e5b3aa93069d7e5565d9cc"
+  },
+  "traveler_or_world_join_observed": false,
+  "verdict": "EXACT_DRY_SOURCE_COMPOSITION_ACCEPTED_ONLY_NOT_NATIVE_OR_TRAVEL_ACTIVATED"
+}

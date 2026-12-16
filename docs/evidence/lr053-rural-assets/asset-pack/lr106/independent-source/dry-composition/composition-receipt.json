@@ -1,0 +1,154 @@
+{
+  "changed_only": {
+    "game/lr106_travel/travel_spine.gd": {
+      "bytes": 4772,
+      "git_blob": "f5fee85fb64e17ef17b0a5dcc2383901a6236cfc",
+      "postimage_sha256": "e0bef3d166534d3a65f11a1009449655ff955e4ae012b5ba356f061acdfa1fb0",
+      "preimage_sha256": null
+    },
+    "game/phone_ui.gd": {
+      "bytes": 49584,
+      "git_blob": "80c8bc4b100da184605c618849bceb5dcdcece9e",
+      "postimage_sha256": "57b634eb0ed967b53315d6ca9bbc818d5e90ef2c8d84539c5baa1eb867c83396",
+      "preimage_sha256": "6b2d220df8079bf92b269c8fc213aeaf2dfd2506c458787ec782315c521ef207"
+    },
+    "game/rural_layout.gd": {
+      "bytes": 21619,
+      "git_blob": "5e4a7ef3ea9de11344d60372e2258899b36aa929",
+      "postimage_sha256": "35a55835cf03efc4896e1b8dce610205ba7cf37c7f1fc8fe971c60f3bfed23ef",
+      "preimage_sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    "game/settlement.gd": {
+      "bytes": 30859,
+      "git_blob": "12da39e7ccb828de538cc0faa9fed80b1ff3a5c6",
+      "postimage_sha256": "468c8bf9c43e705aed1c42d9ab6b5b788e72a54910d28a5dcfa6bf2cdf3354b2",
+      "preimage_sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+    },
+    "game/shore.gd": {
+      "bytes": 6455,
+      "git_blob": "f7a6142d57da84f7065a318cd076c2e270051dbf",
+      "postimage_sha256": "40f0415fa213c8621bd553dc103ac570f846357825bf089c62ae00d48e433ee2",
+      "preimage_sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    },
+    "game/village_layout.gd": {
+      "bytes": 1813,
+      "git_blob": "ad04028818397d993421317bc7b72e1ac203e77a",
+      "postimage_sha256": "668a135fd7e4aebb64d7d95ca1c00d5f0791b57e1254996c4be0a071d62c7c68",
+      "preimage_sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    }
+  },
+  "controls": {
+    "duplicated_context_refused": true,
+    "patch_path_alias_refused": true,
+    "reverse_before_apply_refused": true,
+    "second_application_cannot_duplicate_label": true,
+    "second_application_cannot_duplicate_source": true,
+    "unsafe_path_traversal_refused": true,
+    "wrong_first_patch_preimage_position": true,
+    "wrong_travel_shared_base_offside": true
+  },
+  "device_apk_ci_or_remote_write": false,
+  "dry_bytes": 23827765,
+  "dry_file_count": 836,
+  "dry_source_manifest_sha256": "6fc736c2921fbd1bb997b100213d634a644345e90d717adc64fe51879300bc0e",
+  "dry_tree": "b1b472070ae2a29816bb6afdd05a7c086d011702",
+  "godot_run": false,
+  "holds": [
+    "inherited missing mandatory startup visuals",
+    "exact import/lease/carrier/native and repeat device QA absent",
+    "town plots and clinic/other civic placements held",
+    "no LR106 housing, civic, livestock, fleet activation",
+    "read-only managed New/terminal Continue unchanged; production saves/roles/private profiles untouched"
+  ],
+  "hydration_fact_sha256": "cd84333f647a7c1265f0cbecdeed80d0b477b19cb925618c0ad77667b5d8c32e",
+  "naming_cut": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+  "naming_patch_git_blob": "c5eef9426ee8ccb1e118693470e7f8e420cbed1a",
+  "naming_patch_sha256": "4a2393f0927c5e297b86ce9addb2a95358b72a693148f920bc5ffb226c83c94b",
+  "naming_peer_sha256": "3f7de9de5af9d5810a3aaca69821b59c2d28e28f8ba8731205b3008cf7d5bb05",
+  "native_authority": false,
+  "old_roster_or_other_world_merges": false,
+  "owner_name_map": {
+    "bogiston": {
+      "display": "Чикал",
+      "stable_map_id": "bogiston",
+      "stable_marker_xyz_m": [
+        -250,
+        34,
+        800
+      ],
+      "stable_saved_door_key": "rural_world.doors.bogiston"
+    },
+    "chashmasor": {
+      "display": "Дебланд",
+      "stable_map_id": "chashmasor",
+      "stable_marker_xyz_m": [
+        280,
+        92,
+        1530
+      ],
+      "stable_saved_door_key": "rural_world.doors.chashmasor"
+    },
+    "sarband": {
+      "display": "Ёҳғанд",
+      "stable_map_id": "village",
+      "stable_marker_xyz_m": [
+        0,
+        6.5,
+        154
+      ],
+      "stable_saved_door_key": "village_doors"
+    }
+  },
+  "owner_request_cut": "7b36ad06126304417e9453978838509971eb0a41",
+  "real_profile_access": false,
+  "reverse_both_orders_readback_to_exact_parent": true,
+  "runtime_activation": false,
+  "schema": "orom.lr106.first-name-and-travel-dry/1",
+  "source_scope": {
+    "critical_installer_paths_byte_identical_count": 20,
+    "default_project_main_resource": "res://game/main.tscn",
+    "existing_inherited_missing_literal_imports": {},
+    "fresh_lease_deliberately_incompatible": true,
+    "mandatory_inherited_startup_assets_not_staged": [
+      "assets/visual/lighting.hdr",
+      "assets/visual/ground_diff.jpg",
+      "assets/visual/ground_normal.jpg",
+      "assets/visual/ground_rough.jpg",
+      "assets/visual/rock/rock.glb"
+    ],
+    "name_overlay_changes_ungated_default_presentation_source": true,
+    "new_literal_imports": {
+      "game/phone_ui.gd": [
+        "game/village_identity.gd"
+      ],
+      "game/rural_layout.gd": [
+        "game/lr106_travel/travel_spine.gd",
+        "game/village_identity.gd"
+      ],
+      "game/settlement.gd": [
+        "game/village_identity.gd"
+      ],
+      "game/shore.gd": [
+        "game/lr106_travel/travel_spine.gd"
+      ],
+      "game/village_layout.gd": [
+        "game/village_identity.gd"
+      ]
+    },
+    "optional_arms_staged": false,
+    "persisted_identity_keys_map_ids_and_phone_route_unchanged": true,
+    "stock_off_predicates_compared": 3,
+    "travel_forced_off_clean_process": true,
+    "unchanged_height_bridge_graph_and_points_functions": 10
+  },
+  "stage3_parent_manifest_sha256": "ac49d4be5af92c5657bf055729b1b4654aa895a056d88ff9098156fb5d1b1b8f",
+  "stage3_parent_receipt_sha256": "0d2631604174fb91b4d379979493746b51475efc08eec4c57c99885df53d3c42",
+  "stage3_parent_source_tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f",
+  "stage3_peer_sha256": "926f5b28e8179face80740250036c8fc7ade20ef5899fe87f18339f14ab97abc",
+  "status": "exact_dry_source_composition_native_and_activation_held",
+  "stock_90_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "travel_patch_sha256": "928b16a6f1b47051873ca66f08ee7b05084c256c399d6368e90083cfbf67cfb4",
+  "travel_peer_sha256": "16f0485b338a26d6b459dcccb622d3e5bdf276aa886d23acf16746955c1c495c",
+  "travel_then_names_and_names_then_travel_equal": true,
+  "travel_v2_source_sha256": "403ad4256ef91be3d1242eceb72b1dcc1b7224aa76d9ccf77dcad3fa66175bf6"
+}

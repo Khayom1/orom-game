@@ -1,0 +1,35 @@
+{
+  "carrier": {
+    "case": "managed-desktop-new-read-only-v1",
+    "mode": "INERT; no approved engine, load mode, process-exclusive lease, native variant execution or visual derivative"
+  },
+  "close_engine_preimages": {
+    "canvas_item_cpp_git_blob": "ffbe9dc21d37898d1eeff165543e70193fa0bdfe",
+    "godot_tag": "4.6.3-stable",
+    "main_loop_cpp_git_blob": "9e3c82f4aa3f54eaf358fd940f7046e51da4d8c8",
+    "node_cpp_git_blob": "d723df77185ac685c97fb42f63b90b01f874063f",
+    "scene_tree_cpp_git_blob": "78e2181da18e6792ba51b318365fd4ee5f08a27d"
+  },
+  "hydration_source_freeze_sha256": "8a4649272984965119de27d6d7ca639d70b65b40def62379e9b75f8ad87aa6f4",
+  "hydration_source_sha256": "cd84333f647a7c1265f0cbecdeed80d0b477b19cb925618c0ad77667b5d8c32e",
+  "runner": {
+    "bytes": 24995,
+    "engine_run": false,
+    "installed": false,
+    "path": "qa/desktop_new_fixture.gd",
+    "previous_held_sha256": "1e4bc867cedb78402d7e5a6ce6d187e89d70cdd1ad3d05d2e963fd88f46448fd",
+    "revision": "1.2",
+    "sha256": "824f731c5885931a87bf98e157064d61ac9afe3f6ec1ccb871605ce233174d31",
+    "supersedes_held_sha256": "d225bc630cbc72b030edafb6d83d27af8c33d68dc73eecfb86b1c0d79c34bd07"
+  },
+  "schema": "orom.lr103.desktop-new-fixture-inputs/1",
+  "stage": {
+    "author_source_proof": "4c5c23f5612aa47ce53dce27f82440d1d30dca76b82640e74adaf991a9cf3bd3",
+    "managed_source_only": true,
+    "manifest_sha256": "ac49d4be5af92c5657bf055729b1b4654aa895a056d88ff9098156fb5d1b1b8f",
+    "native": false,
+    "receipt_sha256": "0d2631604174fb91b4d379979493746b51475efc08eec4c57c99885df53d3c42",
+    "tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f"
+  },
+  "stage_peer_sha256": "926f5b28e8179face80740250036c8fc7ade20ef5899fe87f18339f14ab97abc"
+}

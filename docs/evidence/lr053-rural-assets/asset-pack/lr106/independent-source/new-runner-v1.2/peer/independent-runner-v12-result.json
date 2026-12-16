@@ -1,0 +1,83 @@
+{
+  "acceptance_count_matrix_v11_row_v12_col": [
+    [
+      2046,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "all_stage_files_physically_rescanned": false,
+  "apk_pr_or_ci_touched": false,
+  "author_file_hashes": {
+    "README.md": "d64ef5b0b1605922eee7de97ba02c0d32c12dcfbd186cefa1b6001370a085825",
+    "fixture.lock.json": "5aebf06b9fe2eca0f978564d991e516452e5624d2dca28177371b5f3738da109",
+    "qa/desktop_new_fixture.gd": "824f731c5885931a87bf98e157064d61ac9afe3f6ec1ccb871605ce233174d31",
+    "source-receipt.json": "da3c782de842998c9b73483a621db83ed0c6460f068a38127724836ba239aabd",
+    "test_fixture.py": "9e68697af7c375141b9aba5a9443942bc600abc69117f98f2ed72beabc0c0916",
+    "verify_fixture.py": "9fa3520660e5987b55244caf0c63821501a4f6e07d5aefbde2b7d9aefa128e1f"
+  },
+  "checks": {
+    "actual_deletion_bit_set_before_enqueuing_and_read_directly": true,
+    "actual_detached_node_can_use_active_tree_queue": true,
+    "actual_entry_detaches_queues_same_view_then_show_writes_before_owned_quit": true,
+    "actual_file_and_version_locked": true,
+    "already_freed_root_never_used_by_final_observation": true,
+    "both_admission_and_shape_commands_fail_closed": true,
+    "descendants_are_detached_and_writer_held_not_individually_queued": true,
+    "exact_entry_stock_both_hash_systems": true,
+    "exact_metadata_links_current_no_runtime": true,
+    "exact_prior_unqueued_issue_no_native": true,
+    "exact_v12_allowlist": true,
+    "notice_visible_signal_and_actual_nondeferred_oneshot_order": true,
+    "offline_reader_identical_except_new_source_lock": true,
+    "old_detached_unqueued_false_positive_removed_only": true,
+    "only_runtime_source_line_added": true,
+    "real_entry_owner_and_foreground_fail_closed": true,
+    "required_media_not_in_pinned_stage_or_hydration": true,
+    "same_weak_view_and_one_shot_notice_source_order": true,
+    "separate_carrier_and_transcript_do_not_grant_native": true,
+    "source_close_brakes_then_retires_deferred": true,
+    "standalone_syntax_not_engine_or_runtime": true
+  },
+  "current_unqueued_refuse_queued_eligible_source_only": true,
+  "engine_started": false,
+  "exact_entry_source_text_reverified": true,
+  "exact_prior_peer_receipt": "11857691d3bb2149e0994a3c2683b044f25da7f93c88541cc5b7316d4f30aff9",
+  "media_opened_downloaded_or_generated": false,
+  "metadata_stage_receipts_only": true,
+  "native_runner_typed_in_godot": false,
+  "official_tag_commit": "35e80b3a8822a9df9be390814b62f44c0a9c69e8",
+  "old_false_positive_unqueued_reproduced": true,
+  "physical_or_native_acceptance": false,
+  "predicate_grid_cases": 2048,
+  "profile_or_ui_session_accessed": false,
+  "runtimes_compared_per_case": 2,
+  "schema": "orom.lr103.graphical-new-fixture-v12-independent-source/1",
+  "stage_tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f",
+  "tagged_primary_source_hashes": {
+    "core/object/object.cpp": {
+      "git_blob": "af26407a73cac03fe42a40fcbfcf8b8bacab2192",
+      "sha256": "26ed56deaaf5d8f85729387437b80de99c3feb506b61ab934cf8f2a0eabbc719"
+    },
+    "core/os/main_loop.cpp": {
+      "git_blob": "9e3c82f4aa3f54eaf358fd940f7046e51da4d8c8",
+      "sha256": "3fa26b46d1f34149a9f75c49f1a2d0cc28046f2afa7f90f5a5b239d5a9e29c57"
+    },
+    "scene/main/canvas_item.cpp": {
+      "git_blob": "ffbe9dc21d37898d1eeff165543e70193fa0bdfe",
+      "sha256": "fb2c657e7e336fcb23ae0ab84d735fe9f84af51dca9ba4f83a631a3c39774415"
+    },
+    "scene/main/node.cpp": {
+      "git_blob": "d723df77185ac685c97fb42f63b90b01f874063f",
+      "sha256": "8dab5a0fa28d1194c890585e2a361388a3a9cfff1a59822f74868a4e2b0c7ce0"
+    },
+    "scene/main/scene_tree.cpp": {
+      "git_blob": "78e2181da18e6792ba51b318365fd4ee5f08a27d",
+      "sha256": "ff390847c015422bfdb1f4401bc393ddedb1d04f327cc320e298ba700bbd8394"
+    }
+  },
+  "verdict": "ACCEPT_EXACT_NARROW_SOURCE_DELTA_ONLY_NATIVE_HOLD"
+}

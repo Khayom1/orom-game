@@ -1,0 +1,278 @@
+diff --git a/game/lr106_travel/travel_spine.gd b/game/lr106_travel/travel_spine.gd
+--- /dev/null
++++ b/game/lr106_travel/travel_spine.gd
+@@ -0,0 +1,104 @@
++extends RefCounted
++## LR-106 optional surface/go-between data. Original ground/collision remains authoritative.
++## No dependency on Main, homes, save data, world instances, or UI.
++const CUT := "7b36ad06126304417e9453978838509971eb0a41"
++const PROFILE := "lr106-travel-spine-source-v1"
++const NORTH_START := 194.0
++const NORTH_END := 216.0
++const NORTH_HALF_WIDTH := 3.3
++const NORTH_SHOULDER_HALF_WIDTH := 4.5
++const BOG_JOIN := Vector3(-250.0, 34.0, 800.0)
++const CHA_JOIN := Vector3(280.0, 92.0, 1536.0)
++const BOG_SPUR := [Vector3(-294.0,34.0,800.0), Vector3(-250.0,34.0,800.0)]
++const CHA_SPUR := [Vector3(324.0,92.0,1530.0), Vector3(320.0,92.0,1533.0), Vector3(314.0,92.0,1535.4),
++	Vector3(306.0,92.0,1536.0), Vector3(280.0,92.0,1536.0)]
++const BOG_HALF_WIDTH := 2.6
++const CHA_HALF_WIDTH := 2.5
++const SOFT_EDGE_M := 1.2
++const BOG_BOUNDS := Rect2(-299.0,795.0,54.0,10.0)
++const CHA_BOUNDS := Rect2(275.0,1525.0,54.0,16.0)
++const ALIASES := {"sarband":"Ёҳғанд", "bogiston":"Чикал", "chashmasor":"Дебланд"}
++static var _armed := false
++
++static func arm_before_scene(tree: SceneTree, profile: String, owner_cut: String, approved: bool = false) -> bool:
++	# Structural local source gate only. An external reviewed launcher still owns real authority.
++	# Main-thread setup before any world/worker exists; workers only read the frozen value.
++	if not approved or _armed or not Thread.is_main_thread() or not is_instance_valid(tree) \
++			or tree != Engine.get_main_loop() or is_instance_valid(tree.current_scene) \
++			or not is_instance_valid(tree.root) or tree.root.get_child_count(true) != 0 \
++			or profile != PROFILE or owner_cut != CUT:
++		return false
++	_armed = true
++	return true
++
++static func is_armed() -> bool:
++	return _armed
++
++static func north_contains(x: float, z: float, half_width: float) -> bool:
++	return is_finite(x) and is_finite(z) and half_width > 0.0 \
++		and z >= NORTH_START and z <= NORTH_END and absf(x) < half_width
++
++static func _sample(points: Array, half_width: float, at: Vector2) -> Vector3:
++	var best := Vector3(INF, 0.0, half_width)
++	for i: int in range(points.size() - 1):
++		var a: Vector3 = points[i]
++		var b: Vector3 = points[i + 1]
++		var start := Vector2(a.x, a.z)
++		var span := Vector2(b.x - a.x, b.z - a.z)
++		var t: float = clampf((at - start).dot(span) / span.length_squared(), 0.0, 1.0)
++		var dist: float = at.distance_to(start + span * t)
++		if dist < best.x:
++			best = Vector3(dist, lerpf(a.y, b.y, t), half_width)
++	return best
++
++static func corridor_surface(previous: Vector3, at: Vector2) -> Vector3:
++	# Query is pure and bounded. Terrain heights still use the existing stock sampler.
++	var added: Vector3
++	if BOG_BOUNDS.has_point(at):
++		added = _sample(BOG_SPUR, BOG_HALF_WIDTH, at)
++	elif CHA_BOUNDS.has_point(at):
++		added = _sample(CHA_SPUR, CHA_HALF_WIDTH, at)
++	else:
++		return previous
++	# Compare signed verge distances, not bare distance across unequal widths.
++	# Thus existing gravel stays gravel where the two roads overlap.
++	if added.x >= added.z + SOFT_EDGE_M or previous.x - previous.z <= added.x - added.z:
++		return previous
++	return added
++
++static func surveyed_graph(stock_roads: Array) -> Array:
++	# Read-only route work: keep the original route arrays, point order and positions.
++	# Insert exactly two collinear T junctions into copies; no diagonal between hills.
++	# This is not a traversability, tyre, save, or habitation proof.
++	var roads: Array = stock_roads.duplicate(true)
++	var valley_seen: bool = false
++	var orchard_seen: bool = false
++	var meadow_seen: bool = false
++	for road: Dictionary in roads:
++		var points: Array = road["points"]
++		if road["id"] == "valley":
++			if valley_seen or points.size() < 2 or points[0] != Vector3(0.0,6.5,194.0):
++				return []
++			var b: int = points.find(Vector3(-250.0,34.0,752.0))
++			var c: int = points.find(Vector3(280.0,92.0,1482.0))
++			if b < 0 or c <= b or b + 1 >= points.size() or c + 1 >= points.size():
++				return []
++			if points[b+1] != Vector3(-250.0,34.0,848.0) or points[c+1] != Vector3(280.0,92.0,1578.0):
++				return []
++			points.insert(c+1, CHA_JOIN)
++			points.insert(b+1, BOG_JOIN)
++			valley_seen = true
++		elif road["id"] == "orchard":
++			if orchard_seen or points.is_empty() or points.back() != BOG_SPUR[0]:
++				return []
++			orchard_seen = true
++		elif road["id"] == "meadow":
++			if meadow_seen or points.is_empty() or points.back() != CHA_SPUR[0]:
++				return []
++			meadow_seen = true
++	if not valley_seen or not orchard_seen or not meadow_seen:
++		return []
++	roads.append({"id":"lr106_chikal_west", "name":"Пайванди ғарбии Чикал", "width":BOG_HALF_WIDTH, "points":BOG_SPUR.duplicate()})
++	roads.append({"id":"lr106_debland_east", "name":"Пайванди шарқии Дебланд", "width":CHA_HALF_WIDTH, "points":CHA_SPUR.duplicate()})
++	return roads
++
+diff --git a/game/phone_ui.gd b/game/phone_ui.gd
+--- a/game/phone_ui.gd
++++ b/game/phone_ui.gd
+@@ -2,6 +2,7 @@
+ ## Original OROM phone shell. Separate, functioning apps share one 2D viewport
+ ## on the physical handset. All labels and saved content belong to the game.
+ const MapView = preload("res://game/phone_map.gd")
++const VillageIdentity = preload("res://game/village_identity.gd")
+ const VehicleDirectory = preload("res://game/vehicle_directory.gd")
+ const APPS := {
+ 	"phone":{"name":"Зангҳо","color":"16b85c"}, "messages":{"name":"Паёмҳо","color":"278ad4"},
+@@ -488,12 +489,12 @@
+ 		# Host consumption is synchronous too; only a guest waits for its RPC.
+ 		if not phone.products._client():open_app("companion"),Color.WHITE,20)
+ 	eat.disabled=int(lives.inventory.bread)<=0
+-	_label(content,"Деҳаҳо",Rect2(28,355,420,48),28)
++	_label(content,"Хизматрасонии деҳаҳо",Rect2(28,355,420,48),28)
+ 	var row:=0
+ 	for id in ["bogiston","chashmasor"]:
+ 		var status: Dictionary=lives.service_status(id)
+ 		_panel(content,Rect2(24,416+row*142,432,126),Color.WHITE,22)
+-		_label(content,"Боғистон" if id=="bogiston" else "Чашмасор",Rect2(43,427+row*142,390,37),24)
++		_label(content,VillageIdentity.display_name(id),Rect2(43,427+row*142,390,37),24)
+ 		_paragraph(content,("Хизмат кушода аст" if bool(status.get("open",false)) else "Ҳоло хизмат баста аст")+" · "+str(status.get("hours","")),Rect2(43,469+row*142,300,55),17)
+ 		_button(content,"◎",Rect2(374,456+row*142,57,57),func():open_app("maps");_map.destination=id;_map.follow=false;_map.center=lives.sites[id].center;_map.set_zoom(2.5);_update_map(),Color("e8f0f3"),25)
+ 		row+=1
+diff --git a/game/rural_layout.gd b/game/rural_layout.gd
+--- a/game/rural_layout.gd
++++ b/game/rural_layout.gd
+@@ -3,6 +3,7 @@
+ ## Three settlements, the upper watershed and its seasonal pasture share one continuous district.
+ ## The lakeshore source remains authoritative inside the original graded site.
+ const Shore = preload("res://game/shore.gd")
++const VillageIdentity = preload("res://game/village_identity.gd")
+ const PREVIOUS_DISTRICT := Rect2(-768.0,-24.0,1536.0,2048.0)
+ const BOUNDS := Rect2(-768.0,-24.0,1536.0,2176.0)
+ const LEGACY_BOUNDS := Rect2(-120.0,-24.0,240.0,240.0)
+@@ -10,24 +11,25 @@
+ const BRIDGE_CENTER := Vector3(-147.7,41.9826086956522,999.791304347826)
+ const BRIDGE_AXIS := Vector2(0.6919053632356148,0.7219882051154242)
+ const STREAM_HALF_WIDTH:=1.65
++const TravelSpine = preload("res://game/lr106_travel/travel_spine.gd")
+ const BRIDGES := [
+ 	{"id":"valley","center":BRIDGE_CENTER,"direction":Vector3(115,10,120),"length":38.0,"label":"ПУЛИ ВОДӢ"},
+ 	{"id":"lower","center":Vector3(-83.2352941176471,14.3455882352941,402.352941176471),"direction":Vector3(-80,7,120),"length":68.0,"label":"ПУЛИ ҶӮЙБОР"},
+ 	{"id":"shore","center":Vector3(-27.5704225352113,9.91549295774648,312.077464788732),"direction":Vector3(-45,2.8,85),"length":38.0,"label":"ПУЛИ СОҲИЛ"}
+ ]
+ const VILLAGES := [
+-	{"id":"bogiston","name":"Боғистон","center":Vector2(-250,800),"level":34.0,"region":Rect2i(-306,744,113,122),
++	{"id":"bogiston","name":VillageIdentity.BOGISTON,"center":Vector2(-250,800),"level":34.0,"region":Rect2i(-306,744,113,122),
+ 	 "homes":[
+ 		{"id":"bog_home_01","name":"Хонаи Рустам ва Мавлуда","center":Vector2(-279,776),"household":"bog_family_01"},
+ 		{"id":"bog_home_02","name":"Хонаи Саид ва Зебо","center":Vector2(-221,776),"household":"bog_family_02"},
+ 		{"id":"bog_home_03","name":"Хонаи Азиз ва Мадина","center":Vector2(-279,824),"household":"bog_family_03"}],
+-	 "community":Vector2(-221,824),"service":"bakery","service_name":"Нонвойхона ва дӯкони Боғистон"},
+-	{"id":"chashmasor","name":"Чашмасор","center":Vector2(280,1530),"level":92.0,"region":Rect2i(224,1474,113,122),
++	 "community":Vector2(-221,824),"service":"bakery","service_name":VillageIdentity.BOGISTON_SERVICE},
++	{"id":"chashmasor","name":VillageIdentity.CHASHMASOR,"center":Vector2(280,1530),"level":92.0,"region":Rect2i(224,1474,113,122),
+ 	 "homes":[
+ 		{"id":"cha_home_01","name":"Хонаи Сомон ва Нигина","center":Vector2(251,1506),"household":"cha_family_01"},
+ 		{"id":"cha_home_02","name":"Хонаи Юсуф ва Ситора","center":Vector2(309,1506),"household":"cha_family_02"},
+ 		{"id":"cha_home_03","name":"Хонаи Ҷамшед ва Фирӯза","center":Vector2(251,1554),"household":"cha_family_03"}],
+-	 "community":Vector2(309,1554),"service":"workshop","service_name":"Устохона ва чойхонаи Чашмасор"}
++	 "community":Vector2(309,1554),"service":"workshop","service_name":VillageIdentity.CHASHMASOR_SERVICE}
+ ]
+ # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
+ const BASE_ROADS := [
+@@ -83,7 +85,7 @@
+ 	Vector3(190,.95,270),Vector3(230,.8,205),Vector3(250,.6,140),Vector3(250,.25,40),Vector3(240,0,5),Vector3(234,0,-24)]
+ const BASE_LANDMARKS := [
+ 	{"id":"orchard","name":"Боғи зардолу","position":Vector3(-405,29,720),"kind":"orchard"},
+-	{"id":"farm","name":"Хоҷагии Боғистон","position":Vector3(-350,29,690),"kind":"farm"},
++	{"id":"farm","name":VillageIdentity.BOGISTON_FARM,"position":Vector3(-350,29,690),"kind":"farm"},
+ 	{"id":"meadow","name":"Чарогоҳи боло","position":Vector3(380,79,1380),"kind":"pasture"},
+ 	{"id":"spring","name":"Чашмаи Сафо","position":Vector3(505,109,1770),"kind":"spring"},
+ 	{"id":"bridge","name":"Пули сангини водӣ","position":BRIDGE_CENTER,"kind":"bridge"},
+@@ -205,6 +207,7 @@
+ 		# Published standing routes win on their gravel. The narrow walking
+ 		# spur must not move or reclassify established vehicle centres.
+ 		if old.x>=old.z and path.x<minf(old.x,4.5):return path
++	if TravelSpine.is_armed(): return TravelSpine.corridor_surface(old,p)
+ 	return old
+ 
+ static func road_distance(x: float, z: float) -> float:
+@@ -376,6 +379,9 @@
+ 		for home in site.homes: result.append({"id":home.id,"name":home.name,"position":Vector3(home.center.x,site.level,home.center.y)})
+ 	for place in LANDMARKS: result.append(place.duplicate(true))
+ 	return result
++
++static func lr106_surveyed_graph() -> Array:
++	return TravelSpine.surveyed_graph(ROADS) if TravelSpine.is_armed() else []
+ 
+ static func road_path(from: Vector3,to: Vector3) -> Array[Vector3]:
+ 	# Dijkstra over the actual published road graph, with nearest-segment insertion.
+diff --git a/game/settlement.gd b/game/settlement.gd
+--- a/game/settlement.gd
++++ b/game/settlement.gd
+@@ -2,6 +2,7 @@
+ ## Original inhabitable inland neighbourhood. Layout and all activity anchors use
+ ## metres in the existing world; no beach/cottage placement is modified here.
+ const Layout = preload("res://game/village_layout.gd")
++const VillageIdentity = preload("res://game/village_identity.gd")
+ const Model = preload("res://game/model.gd")
+ const Door = preload("res://game/settlement_door.gd")
+ const OwnedCar = preload("res://game/village_vehicle.gd")
+@@ -24,7 +25,7 @@
+ var community_center := Layout.COMMUNITY
+ var parking_definitions: Array = Layout.PARKING
+ var site_id := "sarband"
+-var site_name := "Деҳаи Сарбанд"
++var site_name := VillageIdentity.SARBAND
+ var service_kind := "tea"
+ var service_name := "ЧОЙХОНАИ ДЕҲА"
+ var service_counter := Vector3.ZERO
+@@ -503,7 +504,7 @@
+ 	var shell := _art();var furniture := _art();var glass := _art()
+ 	var accent := Color("47726c")
+ 	_shell(node,shell,glass,body,accent)
+-	Model.sign_text(node,Vector3(0,2.55,-5.34),service_name,.27,DARK)
++	Model.sign_text(node,Vector3(0,2.57,-5.34),VillageIdentity.service_sign(site_id,service_name),.19,DARK)
+ 	# Several accessible tables share a central1.6m aisle and the same entrance.
+ 	for table in 3:
+ 		var z := -3.1+table*3.0
+diff --git a/game/shore.gd b/game/shore.gd
+--- a/game/shore.gd
++++ b/game/shore.gd
+@@ -5,6 +5,7 @@
+ const MIN_Z := -24.0
+ const MAX_Z := 216.0
+ const Village = preload("res://game/village_layout.gd")
++const TravelSpine = preload("res://game/lr106_travel/travel_spine.gd")
+ const CABIN_X := [-15.0, -5.0, 5.0]
+ const CABIN_Z := 21.0
+ const CABIN_LEVEL := 1.62
+@@ -22,6 +23,7 @@
+ 	return x > -21 and x < 11 and z > 14.5 and z < 27
+ 
+ static func open_ground(x: float, z: float) -> bool:
++	if TravelSpine.is_armed() and TravelSpine.north_contains(x,z,TravelSpine.NORTH_SHOULDER_HALF_WIDTH): return true
+ 	return (track_distance(x, z) < 3.5 or Village.road_distance(x,z) < 3.6 or in_camp(x,z)
+ 		or (x > 3.5 and x < 13 and z > 7.1 and z < 14.0)
+ 		or (absf(x) < 4.3 and z < 11.0)
+@@ -57,6 +59,7 @@
+ 
+ static func surface(at: Vector3) -> StringName:
+ 	if at.y < -0.035: return &"water"
++	if TravelSpine.is_armed() and TravelSpine.north_contains(at.x,at.z,TravelSpine.NORTH_HALF_WIDTH): return &"gravel"
+ 	if minf(track_distance(at.x,at.z),Village.road_distance(at.x,at.z)) < 2.9: return &"gravel"
+ 	if at.z < waterline(at.x) + 7.6: return &"sand"
+ 	if in_camp(at.x, at.z) and at.z >= 16.0 and at.z < 25.0: return &"wood"
+diff --git a/game/village_layout.gd b/game/village_layout.gd
+--- a/game/village_layout.gd
++++ b/game/village_layout.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const VillageIdentity = preload("res://game/village_identity.gd")
+ ## One world-space layout for grading, buildings, paths, households and the map.
+ ## All values are metres; no existing beach/cabin anchor moves.
+ const LEVEL := 6.5
+@@ -25,8 +26,8 @@
+ 
+ static func points() -> Array[Dictionary]:
+     var result: Array[Dictionary] = [
+-        {"id":"village", "name":"Деҳаи Сарбанд", "position":Vector3(0,LEVEL,154)},
+-        {"id":"teahouse", "name":"Чойхонаи деҳа", "position":Vector3(COMMUNITY.x,LEVEL,COMMUNITY.y)}
++        {"id":"village", "name":VillageIdentity.SARBAND, "position":Vector3(0,LEVEL,154)},
++        {"id":"teahouse", "name":VillageIdentity.SARBAND_SERVICE, "position":Vector3(COMMUNITY.x,LEVEL,COMMUNITY.y)}
+     ]
+     for home in HOMES:
+         result.append({"id":home.id, "name":home.name, "position":Vector3(home.center.x,LEVEL,home.center.y)})

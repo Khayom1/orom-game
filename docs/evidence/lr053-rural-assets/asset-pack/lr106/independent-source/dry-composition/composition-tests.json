@@ -1,0 +1,21 @@
+{
+  "combined_overlay_sha256": "b9464f8f7b448c32d2262f77e90e4356d0d598b58d373c3cdc9101a09ccb1a51",
+  "composition_receipt_sha256": "24a1b0225e3dbf23ce574b6fbbbdf92d98ca54542c8e62538084d81ea6bbfcfb",
+  "core_sha256": "b975fdace6a65ded090f16eeb2232f3e8c548376843d26939846cbe886eaf422",
+  "native_metadata_names_deliberately_absent": true,
+  "no_engine_ci_apk_or_release": true,
+  "original_parent_tree_still": "0c9a617ddb9370a54f001a933ec18acb758b7b3f",
+  "physical_repeat_create_refused_without_mutation": true,
+  "project_manifest_sha256": "6fc736c2921fbd1bb997b100213d634a644345e90d717adc64fe51879300bc0e",
+  "result_tree": "b1b472070ae2a29816bb6afdd05a7c086d011702",
+  "scope": "source-only in-memory and disposable exact-context proofs; never starts a game or reads user storage",
+  "second_implementation_controls": {
+    "arbitrary_output_namespace_refused": true,
+    "combined_readonly_delta_applies_to_exact_input_on_synthetic_copy": true,
+    "gnu_zero_fuzz_exact_forward_and_reverse_order_0": true,
+    "gnu_zero_fuzz_exact_forward_and_reverse_order_1": true,
+    "hardlinks_symlinks_and_path_alias_refused": true,
+    "modal_extras_and_digest_refused": true
+  },
+  "source_plan_control_count": 8
+}

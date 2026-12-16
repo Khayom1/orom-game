@@ -1,0 +1,35 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 5146,
+      "sha256": "2cd938eaf0cb44701dad6900c8b866f0fae8b863229d837af2197c443df64bef"
+    },
+    "combined-dry-overlay.patch": {
+      "bytes": 15230,
+      "sha256": "b9464f8f7b448c32d2262f77e90e4356d0d598b58d373c3cdc9101a09ccb1a51"
+    },
+    "compose.py": {
+      "bytes": 29240,
+      "sha256": "b975fdace6a65ded090f16eeb2232f3e8c548376843d26939846cbe886eaf422"
+    },
+    "composition-receipt.json": {
+      "bytes": 6391,
+      "sha256": "24a1b0225e3dbf23ce574b6fbbbdf92d98ca54542c8e62538084d81ea6bbfcfb"
+    },
+    "composition-tests.json": {
+      "bytes": 1209,
+      "sha256": "87ed13c3a0e73ff1df63c5cde381e06e651d389405e0a09b0f4f004c71bb6df6"
+    },
+    "test_composition.py": {
+      "bytes": 6883,
+      "sha256": "bcf4772919a97721a450b13cd0f508db261df784dc0fb66b6cbf36f13e535135"
+    }
+  },
+  "game_or_git_commit": false,
+  "native": false,
+  "private_dry_manifest": "6fc736c2921fbd1bb997b100213d634a644345e90d717adc64fe51879300bc0e",
+  "private_dry_project_included": false,
+  "private_dry_receipt": "24a1b0225e3dbf23ce574b6fbbbdf92d98ca54542c8e62538084d81ea6bbfcfb",
+  "schema": "orom.lr106.first-composition-allowlist/1",
+  "scope": "local dry source engineering evidence only"
+}
