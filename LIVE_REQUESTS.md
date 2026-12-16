@@ -777,6 +777,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Species-appropriate calls, footsteps, movement, vehicle engine RPM/load/gears/tires/surface/brakes, doors, water, wind, rain, indoor/outdoor acoustics, spatial attenuation, occlusion, mixing, voice prioritization, streaming/pooling and mobile CPU/RAM budgets. Preserve existing accepted assets and optimize for Galaxy A35. Use licensed/original audio and provenance.
 - Acceptance: exact coverage matrix for all authored NPC identities/species/vehicle classes and applicable world events, contextual scenario tests including weather changes and multi-turn conversations, actual audible samples and listening review, negative tests for inappropriate/repeated speech, clipping and missing assets, native gameplay integration and performance/regression evidence. Separate physical handset tests from proxy evidence. 100% means defined criteria passed; unresolved quality or voice availability is a blocker, not fake completion. Include in LR-092 consolidated candidate; LR-085 no APK/export/sign/upload or APK-triggering CI without specific approval; no extra spend.
 
+### LR-096 — Immediate actual worker availability report
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner asks how many agents are currently idle and without work. Report timestamped actual active, idle/unassigned, finished, blocked and available worker slots separately, coordinator excluded from worker count; include current assignments and verified model modes, and distinguish capacity from observed handles. Do not interrupt or duplicate existing work, launch new workers solely for this report, or invent availability. Continue authorized work and publish response in ledger.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
