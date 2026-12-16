@@ -1,0 +1,172 @@
+{
+  "analytic_free_apex_m": 2.8825,
+  "lod": {
+    "far": {
+      "draw_primitives": 11,
+      "jump_witnesses": [
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            -0.5,
+            3.92
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.0,
+            3.92
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.5,
+            3.92
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.0,
+            3.6
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.0,
+            4.08
+          ]
+        }
+      ],
+      "matched_support_quads": 3,
+      "porch_box_triangles": 36,
+      "triangles": 580,
+      "visual_mouth_blocks": true
+    },
+    "near": {
+      "draw_primitives": 17,
+      "jump_witnesses": [
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            -0.5,
+            3.92
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.0,
+            3.92
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.5,
+            3.92
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.0,
+            3.6
+          ]
+        },
+        {
+          "mesh_underside_m": 2.53,
+          "stock_hit_to_analytic_apex": false,
+          "v2_contact_top_m": 2.5299,
+          "xz_m": [
+            0.0,
+            4.08
+          ]
+        }
+      ],
+      "matched_support_quads": 3,
+      "porch_box_triangles": 36,
+      "triangles": 2352,
+      "visual_mouth_blocks": false,
+      "walk_horizontal_clearance_m": [
+        0.57,
+        0.024,
+        0.417015,
+        0.66,
+        0.07,
+        0.07,
+        0.66,
+        0.417015,
+        0.024,
+        0.57
+      ]
+    }
+  },
+  "lod_cases": 1701,
+  "modeled_free_flight_hz": {
+    "120": {
+      "first_swept_contact_tick": 14,
+      "free_apex_m": 2.90625
+    },
+    "30": {
+      "first_swept_contact_tick": 4,
+      "free_apex_m": 2.98
+    },
+    "60": {
+      "first_swept_contact_tick": 7,
+      "free_apex_m": 2.93
+    }
+  },
+  "negative_controls_rejected": [
+    "far-as-walkable-mesh",
+    "overly-low-ceiling",
+    "missing-timber-face",
+    "deleted-porch timber overhead",
+    "deleted-porch roof overhead",
+    "deleted-porch front fascia",
+    "missing-occupancy-rule",
+    "elevated-timber-proxy"
+  ],
+  "placement_bytes": 6070,
+  "placement_sha256": "c1bde30abb1b11f94bb00a1e5f547928e432aec83f54c5c95842a66798762ea0",
+  "player_reference_git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+  "proxy_route_horizontal_clearance_m": [
+    1.328166,
+    0.024,
+    0.39641,
+    0.66,
+    0.07,
+    0.07,
+    0.66,
+    0.39641,
+    0.024,
+    1.328166
+  ],
+  "scope": "offline source geometry only; native runtime, placement, device NOT RUN",
+  "source_commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+  "stock_bytes": {
+    "placement.json": 4067,
+    "public-office-far.glb": 36556,
+    "public-office-near.glb": 132608
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "anchors": {
+    "approach": [
+      0,
+      0,
+      7.92
+    ],
+    "landing": [
+      0,
+      0.24,
+      3.92
+    ],
+    "threshold": [
+      0,
+      0.24,
+      3.17
+    ],
+    "visitor_turn": [
+      0,
+      0.24,
+      1.64
+    ]
+  },
+  "axes": "x width, y up, z front; metres; building centered at x0,z0; y0 at the front access route",
+  "boxes": [
+    {
+      "max": [
+        4.36,
+        0.24,
+        3.18
+      ],
+      "min": [
+        -4.36,
+        -0.04,
+        -3.12
+      ],
+      "name": "visitor floor and foundation"
+    },
+    {
+      "max": [
+        2.1,
+        0.24,
+        4.68
+      ],
+      "min": [
+        -2.1,
+        0,
+        3.12
+      ],
+      "name": "front landing"
+    },
+    {
+      "max": [
+        -0.703,
+        3.03,
+        3.182
+      ],
+      "min": [
+        -4.32,
+        0.24,
+        2.89
+      ],
+      "name": "facade west of entry"
+    },
+    {
+      "max": [
+        4.32,
+        3.03,
+        3.182
+      ],
+      "min": [
+        0.703,
+        0.24,
+        2.89
+      ],
+      "name": "facade east of entry"
+    },
+    {
+      "max": [
+        0.84,
+        3.03,
+        3.182
+      ],
+      "min": [
+        -0.84,
+        2.23,
+        2.89
+      ],
+      "name": "entry header"
+    },
+    {
+      "max": [
+        -0.684,
+        2.18,
+        3.04
+      ],
+      "min": [
+        -0.81,
+        0.28,
+        2.56
+      ],
+      "name": "open decorative leaf and grip"
+    },
+    {
+      "max": [
+        -1.605,
+        2.54,
+        4.474
+      ],
+      "min": [
+        -1.875,
+        0.24,
+        4.24
+      ],
+      "name": "west porch post"
+    },
+    {
+      "max": [
+        1.875,
+        2.54,
+        4.474
+      ],
+      "min": [
+        1.605,
+        0.24,
+        4.24
+      ],
+      "name": "east porch post"
+    },
+    {
+      "max": [
+        -3.81,
+        3.03,
+        3.09
+      ],
+      "min": [
+        -4.32,
+        0.22,
+        -3.04
+      ],
+      "name": "public room west wall"
+    },
+    {
+      "max": [
+        4.32,
+        3.03,
+        3.09
+      ],
+      "min": [
+        3.81,
+        0.22,
+        -3.04
+      ],
+      "name": "public room east wall"
+    },
+    {
+      "max": [
+        4.1,
+        2.83,
+        -0.49
+      ],
+      "min": [
+        -4.1,
+        0.24,
+        -0.69
+      ],
+      "name": "public room blank backdrop"
+    },
+    {
+      "max": [
+        4.32,
+        3.03,
+        -2.84
+      ],
+      "min": [
+        -4.32,
+        0.22,
+        -3.09
+      ],
+      "name": "exterior rear shell"
+    },
+    {
+      "max": [
+        -1.64,
+        0.865,
+        1.66
+      ],
+      "min": [
+        -3.175,
+        0.245,
+        1.155
+      ],
+      "name": "bench"
+    },
+    {
+      "max": [
+        1.62,
+        0.986,
+        0.69
+      ],
+      "min": [
+        0.83,
+        0.244,
+        0.01
+      ],
+      "name": "low reception counter"
+    },
+    {
+      "max": [
+        3.71,
+        1.257,
+        0.69
+      ],
+      "min": [
+        1.54,
+        0.244,
+        0.01
+      ],
+      "name": "reception counter"
+    },
+    {
+      "max": [
+        1.9101,
+        2.6601,
+        4.4901
+      ],
+      "min": [
+        -1.9101,
+        2.5299,
+        3.1089
+      ],
+      "name": "porch timber overhead"
+    },
+    {
+      "max": [
+        2.0001,
+        2.7431,
+        4.5601
+      ],
+      "min": [
+        -2.0001,
+        2.6589,
+        3.1299
+      ],
+      "name": "porch roof overhead"
+    },
+    {
+      "max": [
+        2.0201,
+        2.6601,
+        4.5601
+      ],
+      "min": [
+        -2.0201,
+        2.5399,
+        4.4399
+      ],
+      "name": "porch front fascia"
+    }
+  ],
+  "collision_source": "LR-092: replace original placement; boxes 0-14 preserved, 15-17 fixed overhead solids",
+  "entry": {
+    "clear_height_m": 1.99,
+    "clear_turn_diameter_m": 1.5,
+    "finished_floor_m": 0.24,
+    "front_axis": "+Z",
+    "grade_percent": 7.4074,
+    "landing_depth_m": 1.56,
+    "minimum_clear_width_m": 1.387,
+    "public_ramp_width_m": 1.72,
+    "rise_m": 0.24,
+    "run_m": 3.24,
+    "turn_center_xz_m": [
+      0,
+      1.64
+    ],
+    "use_case": "fictional static visitor entry; not an accessibility certification"
+  },
+  "expected_lod": "Mandatory near on exposure/occupancy; see visual_lod_policy.",
+  "provenance": {
+    "added_box_outward_guard_m": 0.0001,
+    "original_dir": "../public-office",
+    "scope": "original fictional visitor asset only, no runtime or placement",
+    "sha256": {
+      "placement.json": "ec260ec7d0433d90d7f27ae53566e13a96fdd55a8661a9a9896770527a16e67e",
+      "public-office-far.glb": "3924a2be0236b91203bf725acdd946f75e9f5abc3b3926c730acc551c52a5eb4",
+      "public-office-near.glb": "dd31cec27246f784521ac53958a111390a291bcc421f2e80921ec538cb1d3872"
+    },
+    "stock_commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+    "units": "metres"
+  },
+  "ramp_top_vertices_xyz": [
+    [
+      -0.86,
+      0,
+      7.92
+    ],
+    [
+      0.86,
+      0,
+      7.92
+    ],
+    [
+      0.86,
+      0.24,
+      4.68
+    ],
+    [
+      -0.86,
+      0.24,
+      4.68
+    ]
+  ],
+  "roof_peak_m": 4.046,
+  "shell_depth_m": 6.18,
+  "shell_width_m": 8.64,
+  "visual_lod_policy": {
+    "activation": "all_views_and_actors_before_render_or_movement",
+    "allow_far_if_distance_at_least_m": 32,
+    "band": "retain last valid visual LOD; default near",
+    "collision": "one persistent 18-box plus ramp set; no mesh collision and no LOD toggles",
+    "distance_reference": "minimum horizontal view distance to threshold; provisional",
+    "fallback": "if near required but unavailable, defer placement; never substitute closed far face",
+    "near_if_any_true_or_unknown": [
+      "entrance_or_lobby_visible_or_about_to_be_visible_in_any_view",
+      "entrance_or_lobby_occupied_by_any_actor_or_camera",
+      "actor_or_camera_approaching_or_crossing_the_portal_or_porch",
+      "streaming_or_visibility_uncertain"
+    ],
+    "near_if_distance_at_most_m": 22,
+    "override": "force near before exposure; cancel any far blend; do not show far mouth"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "all_ray_keys_per_lod": 9,
+  "both_lod_overhead_names": [
+    "porch timber overhead",
+    "porch roof overhead",
+    "porch front fascia"
+  ],
+  "contract_sha256": "c1bde30abb1b11f94bb00a1e5f547928e432aec83f54c5c95842a66798762ea0",
+  "input_git_blobs": {
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "placement.json": "7ab606155a7838a7625869bdf1753c9f9e601bc3",
+    "public-office-far.glb": "e10d0a4cdcc64975e52b5f4a3c0ced704628a1ce",
+    "public-office-near.glb": "7b648e2c95e1bc9eb7010b74c3b8eabe06b02f77"
+  },
+  "jump_scan_m": [
+    [
+      -0.5,
+      3.92,
+      2.5299
+    ],
+    [
+      0.0,
+      3.92,
+      2.5299
+    ],
+    [
+      0.5,
+      3.92,
+      2.5299
+    ],
+    [
+      0.0,
+      3.6,
+      2.5299
+    ],
+    [
+      0.0,
+      4.08,
+      2.5299
+    ]
+  ],
+  "lateral_policy_cases_including_defer": 7128,
+  "modeled_jump_hit_ticks": {
+    "30": 4,
+    "60": 7,
+    "120": 14
+  },
+  "near_far_draw_triangles": {
+    "far": [
+      11,
+      580
+    ],
+    "near": [
+      17,
+      2352
+    ]
+  },
+  "negative_controls": {
+    "changed_ramp_toe": "rejected",
+    "deleted_box_15": "rejected",
+    "deleted_box_16": "rejected",
+    "deleted_box_17": "rejected",
+    "early_far_rule": "rejected",
+    "expanded_low_collider": "rejected",
+    "missing_timber_face": "rejected",
+    "missing_visibility_observer": "rejected",
+    "raised_min_bound": "rejected",
+    "toggle_collision_with_visual_lod": "rejected",
+    "unsafe_far_fallback": "rejected"
+  },
+  "old_free_top_analytic_m": 2.8825000000000003,
+  "rays_blocked_near_far": [
+    0,
+    9
+  ],
+  "scope": "asset space only, no engine or site acceptance",
+  "walk_margins_m": {
+    "fixed_proxies": [
+      1.328165937102867,
+      0.02400000000000002,
+      0.3964100488045281,
+      0.6599999999999999,
+      0.07000000000000012
+    ],
+    "near_visible": [
+      0.5700000143051147,
+      0.02400001525878903,
+      0.4170149472831268,
+      0.6600000023841857,
+      0.07000000238418586
+    ]
+  }
+}
