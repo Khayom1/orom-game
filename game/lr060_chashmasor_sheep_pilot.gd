@@ -7,12 +7,12 @@ const INVENTORY:="res://assets/livestock/lr060_inventory.v1.json"
 const GROUP:="lr060_cha_family_02_sheep"
 const DAM:="lr060_cha_family_02_sheep_01"
 const LAMB:="lr060_cha_family_02_sheep_03"
-const DAM_HOME:=Vector2(-1.18,-2.53)
+const DAM_HOME:=Vector2(-1.48,-2.34)
 const LAMB_HOME:=Vector2(-2.31,-3.26)
-const DAM_FEED:=Vector2(-.81,1.11)
+const DAM_FEED:=Vector2(-.74,1.10)
 const LAMB_FEED:=Vector2(-.82,1.40)
 const LAMB_WAIT:=Vector2(-.83,-.54)
-const DAM_WAIT:=Vector2(.68,-1.61)
+const DAM_WAIT:=Vector2(.64,-1.55)
 # Centres are kept further in than the protected stock and exit envelopes;
 # the whole art envelope is probed at each prospective yaw and movement.
 const RUN:=Rect2(-2.65,-3.55,3.76,5.01)
@@ -309,7 +309,7 @@ func _physics_process(delta:float)->void:
 				if _wait<.72:return
 				numbers.visits+=1;yard_visit_positions[DAM]=dam.global_position
 				stage=State.DAM_EXIT
-				dam.assign(PackedVector2Array([Vector2(.63,.94),DAM_WAIT]))
+				dam.assign(PackedVector2Array([Vector2(.48,.96),DAM_WAIT]))
 		State.DAM_EXIT:
 			if dam.arrived():
 				_dam_out=true
@@ -324,7 +324,7 @@ func _physics_process(delta:float)->void:
 			if lamb.arrived():
 				stage=State.RETURN
 				lamb.assign(PackedVector2Array([Vector2(-2.29,-2.17),LAMB_HOME]))
-				dam.assign(PackedVector2Array([Vector2(.11,-2.19),DAM_HOME]))
+				dam.assign(PackedVector2Array([Vector2(.11,-2.12),DAM_HOME]))
 		State.RETURN:
 			if dam.arrived() and lamb.arrived():stage=State.DONE
 
