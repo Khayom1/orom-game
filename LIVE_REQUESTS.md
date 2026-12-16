@@ -789,6 +789,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Prioritize remaining J2-owned integration blockers, asset corrections and exact handoff readiness. Allocate distinct scopes based on current evidence: unresolved house/entrance/overhead and school route defects; mobile asset performance and visual regression repairs; exact catalog/variant compatibility and integration contract defects; original/licensed offline audio asset provenance and coverage preparation only if explicitly nonoverlapping with J1 audio lead LR-095 (otherwise select another outstanding J2 asset task). No J1 runtime, placement or audio-engine edits. Coordinate handoff via ledger; preserve accepted assets and frozen catalog.
 - Each worker implements concrete fixes, tests, independently reviews at safe handoffs, retests and publishes exact evidence. Refill seats as work finishes while genuine authorized backlog remains. Report actual admissions, named scopes, active/available counts and blockers; no invented busywork or unsupported completion. No extra cost, quota bypass, APK, APK-triggering PR/CI or protected merge under LR-085.
 
+### LR-098 — Three village names and new-game spawn
+- Status: NEW
+- Assigned to: JARVIS 1 exclusively; J2 supplies signage assets only if requested by J1 through coordinated handoff.
+- Owner names the three existing villages exactly: Ёҳғанд, чикал, дебланд (display capitalization Чикал, Дебланд). Owner separately writes spawn village as ёзғанд, which differs from Ёҳғанд by one letter. Treat first village as intended spawn provisionally; preserve the exact owner spelling Ёҳғанд for its display name pending clarification, do not create a fourth village. Map existing villages to names based on safe continuity, report mapping.
+- Implement consistent Tajik labels, map, signs, dialogue/location references and new-game spawn at a safe traversable point in the first village. Preserve stable internal IDs, existing saves, geography, routes, households and existing player save positions; test new-game spawn, reload, navigation and LAN compatibility. No APK or APK-triggering CI under LR-085; include in LR-092 candidate.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
