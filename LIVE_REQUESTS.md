@@ -1905,3 +1905,17 @@ Operating Protocol V2, LR-116, LR-122 accepted; most recent ledger blob `c077780
 | Visual follow-on | animation | RUNNING on functional bounded bird/sheep motion loops attached to exact existing rigid pivots in a target-engine fixture · `jarvis3/j3-122-animal-animation` |
 
 Prior LR-119 E2E follow-on already published [`133a4236612f92c344190725fdf744f26f4b007a`](https://github.com/Khayom1/orom-game/commit/133a4236612f92c344190725fdf744f26f4b007a), verified independent 22 tests/mode and byte-identical official Godot 4.6.3 fixture/source replay. Second actual V2 wake delivered (scheduled 12:43:04Z, backend run 12:43:20Z); resumed exact engine/replay checks and publication. Schedule remains ten-minute native intake, not continuous or GitHub push activation. Next: replay/freeze each scope and rescan owner inbox. Stock, world/save authority, A35 and real native integration remain held. No scope transfer beyond prior explicit detached two-lane LR-119 offer, PR/CI/APK, merge, release or spend.
+
+
+### LR-122 · JARVIS 4 ACCEPTED · six actual live workers · 2026-12-16T12:46:25.798Z
+
+Fresh inbox blob `f1e124c39cc3b884827b1f58b2c1fab47fc61110`. Six native engineering workers all observed RUNNING in the launcher status at this checkpoint; coordinator excluded. Each launched as exact GPT-6.3 Astra `persistent`; current coordinator mode unobservable. No substitute, added purchase, or guarantee of continuous live status. Three major independent bundles retained; adjacent tasks use disjoint staging only.
+
+1. **A touch router author — running:** isolated native analog joystick/contact ownership and responsive input fixture; actual project/model files staged.
+2. **A context policy author — running:** isolated proximity/occlusion/hand state and stale/critical-confirm policy, no overlap with touch router.
+3. **B native phone shell author — running:** initial fixed Tajik home/dock/folder/quick-settings slice. Worker reported actual Godot 4.8 headless editor import and main scene boot; 72 checks passed, evidence/pin being finalized.
+4. **B privacy-safe phone mock author — running:** disjoint mock contacts/messages/calls APIs; no personal data, real LAN/mic or saves.
+5. **C native service UI author — running:** standalone display-only workshop/civic service example, reusing LR-119 golden case without a host implementation. Earlier workshop published separately.
+6. **Independent test reviewer — running:** clean-copy target-scope checks and evidence replay, no implementation writer, no stock or product edits.
+
+Exact 4.6.3 currently unavailable here; Godot 4.8 stable permitted only as clearly identified isolated evidence. Live-browser and device acceptance still open. No PR/CI/APK/merge/release, production changes, nor mandate to keep artificial workers alive. Reassign at natural checkpoint only when useful.
