@@ -737,6 +737,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Preserve existing work at safe handoffs, no duplicate work or unnecessary restart. If seven worker slots are not supported, report actual capacity and the staffing shortfall; do not bypass limits or silently claim seven. Keep urgent reserve free of routine assignments, release it after urgent work and preserve exclusive J1/J2 scopes. No paid API, purchases, explicit additional charges or APK actions under LR-085.
 - Both coordinators separately acknowledge and report actual active Persistent counts, supervision assignment, available reserve capacity and any platform blockers.
 
+### LR-091 — Owner correction: seven total places per JARVIS
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Supersedes LR-090 staffing interpretation. Owner means exactly one JARVIS coordinator itself, five engineering workers and one vacant urgent reserve slot: seven total places including coordinator. No separate dedicated supervisor worker. Coordinator personally handles intake, supervision and quality coordination; independent peer review may be rotated among the five workers without duplicating work or abandoning quality gates.
+- All five worker slots use GPT-6.3 Astra Persistent at safe handoffs under LR-089. Coordinator uses Persistent if supported and verifiable. Keep the sixth worker slot vacant for urgent work, no idle job. Preserve current work and convert existing QA assignment at natural handoff. Report actual roster and acknowledgment separately. No extra charges, paid API, quota bypass or APK under LR-085.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
