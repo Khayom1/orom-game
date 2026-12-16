@@ -1,0 +1,176 @@
+{
+  "egl_reference": {
+    "captures": {
+      "frame_0_equals_240": true,
+      "pixel_sha256": {
+        "0": "59a56c6b4ed3c913863f144827dd7b81628b03358d845046b4fe0f0d46a9a398",
+        "180": "33bdeb77d404847bc2a5cb0913f940748f8b8f9ec32a5baf9fab7d6e78c1852c",
+        "240": "59a56c6b4ed3c913863f144827dd7b81628b03358d845046b4fe0f0d46a9a398",
+        "60": "ff09152d49c699575c27d31a76a0b4071477277237fa44d426e08f18f84688d2"
+      },
+      "pixels_changed_60_to_180": 10636,
+      "size": [
+        784,
+        450
+      ]
+    },
+    "egl": "1.5",
+    "evidence": "surfaceless EGL GLES3 translation using unchanged shader stage bodies; not Godot renderer/hardware/device performance",
+    "gles": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "vendor": "Mesa",
+    "vertex_metrics": [
+      {
+        "asset": "mountain_juniper_near",
+        "root_checks": 126,
+        "vertex_samples": 3780,
+        "worst_normal_component_error": 1.314e-07,
+        "worst_position_component_error_m": 5.75e-08
+      },
+      {
+        "asset": "mountain_juniper_far",
+        "root_checks": 126,
+        "vertex_samples": 1260,
+        "worst_normal_component_error": 1.282e-07,
+        "worst_position_component_error_m": 4.97e-08
+      },
+      {
+        "asset": "sage_scrub_near",
+        "root_checks": 441,
+        "vertex_samples": 2646,
+        "worst_normal_component_error": 1.202e-07,
+        "worst_position_component_error_m": 1.6e-08
+      },
+      {
+        "asset": "sage_scrub_far",
+        "root_checks": 224,
+        "vertex_samples": 1344,
+        "worst_normal_component_error": 1.16e-07,
+        "worst_position_component_error_m": 1.53e-08
+      },
+      {
+        "asset": "alpine_cushion_near",
+        "root_checks": 343,
+        "vertex_samples": 2058,
+        "worst_normal_component_error": 1.197e-07,
+        "worst_position_component_error_m": 1.29e-08
+      },
+      {
+        "asset": "alpine_cushion_far",
+        "root_checks": 168,
+        "vertex_samples": 1008,
+        "worst_normal_component_error": 1.115e-07,
+        "worst_position_component_error_m": 1e-08
+      }
+    ]
+  },
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "evidence_png_sha256": {
+    "egl-phase-060.png": "a2588a857ec3aa0f1abed15d3de3aadf5d81b48c685ad0bbfcd5cc71b52ef3d9",
+    "egl-phase-180.png": "bb8025127fba538e6cd283b9f1735f98e3335a4a85791168a9ec2de1d8cd5ca6"
+  },
+  "explicit_holds": [
+    "Godot graphical pipeline not opened",
+    "no physical A35/hardware GPU/profiling",
+    "no LOD distances, runtime simulation, mounted world or stock modifications"
+  ],
+  "isolated_runtime_entry_point": "project.godot -> preview.tscn",
+  "native_headless": {
+    "display": "headless",
+    "driver": "opengl3",
+    "engine": "4.6.3-stable (official)",
+    "failures": 0,
+    "method": "gl_compatibility",
+    "renderer_device": "",
+    "rows": [
+      {
+        "asset": "mountain_juniper_near",
+        "imported_vertices": 540,
+        "max_tested_displacement_m": 0.15,
+        "minimum_tested_normal_dot": 0.997614,
+        "roots": 18,
+        "tips": 7,
+        "triangles": 180
+      },
+      {
+        "asset": "mountain_juniper_far",
+        "imported_vertices": 180,
+        "max_tested_displacement_m": 0.15,
+        "minimum_tested_normal_dot": 0.996915,
+        "roots": 18,
+        "tips": 4,
+        "triangles": 60
+      },
+      {
+        "asset": "sage_scrub_near",
+        "imported_vertices": 378,
+        "max_tested_displacement_m": 0.045,
+        "minimum_tested_normal_dot": 0.98499,
+        "roots": 63,
+        "tips": 21,
+        "triangles": 126
+      },
+      {
+        "asset": "sage_scrub_far",
+        "imported_vertices": 192,
+        "max_tested_displacement_m": 0.045,
+        "minimum_tested_normal_dot": 0.983094,
+        "roots": 32,
+        "tips": 8,
+        "triangles": 64
+      },
+      {
+        "asset": "alpine_cushion_near",
+        "imported_vertices": 294,
+        "max_tested_displacement_m": 0.012,
+        "minimum_tested_normal_dot": 0.998633,
+        "roots": 49,
+        "tips": 14,
+        "triangles": 98
+      },
+      {
+        "asset": "alpine_cushion_far",
+        "imported_vertices": 144,
+        "max_tested_displacement_m": 0.012,
+        "minimum_tested_normal_dot": 0.997794,
+        "roots": 24,
+        "tips": 8,
+        "triangles": 48
+      }
+    ],
+    "scope": "exact glTF importer, scene/input, loaded shader resource, CPU reference; no rasterization",
+    "tests_run": 117290,
+    "ticks": [
+      0,
+      1,
+      13,
+      30,
+      60,
+      90,
+      119,
+      120,
+      173,
+      210,
+      239,
+      240,
+      241
+    ]
+  },
+  "native_negative_controls": {
+    "alpha_write": "opaque wind input contract",
+    "no_cull_margin": "cull guard no smaller than true maximum",
+    "root_leak": "root position/normal untouched",
+    "wrong_phase": "uniform phase mismatch"
+  },
+  "python_unit_tests": {
+    "normal": 16,
+    "optimized": 16
+  },
+  "staged": {
+    "bytes": 98582,
+    "meshes": 6,
+    "producer_commit": "c5ed58ebd8a3decc7a4949d0f76bb4a07e9ae454",
+    "producer_path": "assets/jarvis3/j3-010-native-vegetation",
+    "producer_tree": "f7787893536a30cf2ccd4dc4190afc5ba901892a"
+  }
+}

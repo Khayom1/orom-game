@@ -1,0 +1,20 @@
+config_version=5
+
+[application]
+config/name="OROM · wind references (isolated)"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+run/main_scene="res://preview.tscn"
+
+[display]
+window/size/viewport_width=1024
+window/size/viewport_height=600
+window/size/window_width_override=1024
+window/size/window_height_override=600
+window/stretch/mode="canvas_items"
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
