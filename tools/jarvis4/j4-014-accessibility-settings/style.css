@@ -59,7 +59,8 @@ input[type=checkbox] { flex: none; width: 1.28rem; height: 1.28rem; margin: .2re
   border: 1px solid var(--action); min-height: var(--target); padding: .45em .6em;
 }
 #tryAction:focus-visible { outline-color: var(--fg); }
-#actionStatus:empty { display: none; }
+/* Keep the empty live region mounted without making another grid row. */
+#actionStatus:empty { position: absolute; inline-size: 1px; block-size: 1px; }
 .readout { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
 .readout > div { padding-block: .55rem; border-block-start: 1px solid var(--line); }
 dt { font-size: .94rem; color: var(--muted); }

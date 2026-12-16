@@ -66,6 +66,7 @@ test('width caps and invalid dimensions across phone, landscape, desktop',()=>{
 });
 test('real entry module wires HTML controls and updates preview / action states',()=>{
   const {get,resize}=events();
+  assert.equal(get('actionStatus').textContent,'');
   const set=(id,value)=>{ const x=get(id); if(typeof value==='boolean') x.checked=value;else x.value=String(value); x.fire('change'); };
   const vars=get('preview').style.props;
   for(const s of SCALES){set('scale',s);assert.equal(vars.get('--size'),String(s/100));}
@@ -85,6 +86,7 @@ test('real entry module wires HTML controls and updates preview / action states'
   get('undo').fire('click');assert.equal(get('scale').value,'200');
   assert.equal(get('caption').hidden,true);assert.equal(get('largeTargets').checked,true);
   get('tryAction').fire('click');assert.match(get('actionStatus').textContent,/Тугма кор кард/);
+  set('scale',125);assert.equal(get('actionStatus').textContent,'');
 });
 test('entry markup declares language, labeled form semantics and responsive behavior',()=>{
   assert.match(html,/<html lang="tg">/);
@@ -93,6 +95,10 @@ test('entry markup declares language, labeled form semantics and responsive beha
   assert.ok(html.includes('aria-labelledby="sample-title"'));
   assert.match(html,/<script type="module" src="\.\/app\.mjs">/);
   assert.equal((html.match(/role="status"/g)||[]).length,2);
+  assert.match(html,/<p id="actionStatus" role="status" aria-atomic="true"><\/p>/);
+  const emptyStatus = css.match(/#actionStatus:empty\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(emptyStatus,/position\s*:\s*absolute/);
+  assert.doesNotMatch(emptyStatus,/display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)|content-visibility\s*:\s*hidden/);
   assert.match(css,/minmax\(0,\s*1fr\)/);
   assert.ok(css.includes('overflow-wrap: anywhere'));
   assert.ok(css.includes(':focus-visible'));
