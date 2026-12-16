@@ -30,9 +30,9 @@ class PopulationRosterTests(unittest.TestCase):
         actual = roster.validate(self.real, self.contract)
         self.assertEqual((actual["households"], actual["resident_identities"]), (40, 159))
         self.assertEqual(actual["preserved_legacy_profiles"], 18)
-        self.assertEqual(actual["placement"], {"existing_home_households": 11,
-            "existing_home_members": 47, "awaiting_placement_households": 29,
-            "awaiting_placement_members": 112})
+        self.assertEqual(actual["placement"], {"existing_home_households": 12,
+            "existing_home_members": 50, "awaiting_placement_households": 28,
+            "awaiting_placement_members": 109})
         self.assertFalse(actual["runtime_verified"])
         self.assertFalse(actual["all_homes_linked"])
         self.assertGreater(actual["family_edge_counts"]["grandparent_of"], 0)
@@ -46,7 +46,7 @@ class PopulationRosterTests(unittest.TestCase):
         self.assertEqual(json.loads(a.stdout)["households"], 40)
         strict = subprocess.run(command + ["--require-all-homes"], capture_output=True)
         self.assertEqual(strict.returncode, 1)
-        self.assertIn(b"29 households have no real home", strict.stderr)
+        self.assertIn(b"28 households have no real home", strict.stderr)
         self.assertEqual(strict.stdout, b"")
 
     def test_pending_plot_cannot_masquerade_as_house_or_coordinate(self):
@@ -70,6 +70,30 @@ class PopulationRosterTests(unittest.TestCase):
         home = next(h for h in v["households"] if h["id"] == "household_p021")
         home["home_binding"]["home_id"] = "bog_infill_02"
         self.refused(v, "Home mismatch")
+
+    def test_p023_binds_only_its_verified_bogiston_home_and_cannot_hide_the_link(self):
+        _, homes, _ = self.contract
+        self.assertEqual(homes[("bogiston", "bog_infill_03")], "household_p023")
+        home = next(h for h in self.real["households"] if h["id"] == "household_p023")
+        self.assertEqual(home["home_binding"], {"state": "existing_home", "home_id": "bog_infill_03"})
+        self.assertEqual([p["id"] for p in home["members"]], ["p023_n01", "p023_n02", "p023_n03"])
+        for alternative, reason in (
+            ({"state": "existing_home", "home_id": "bog_infill_02"}, "Home mismatch"),
+            ({"state": "existing_home", "home_id": "p023"}, "Home mismatch"),
+            ({"state": "awaiting_placement", "plot_key": "p023"}, "Verified source home link missing"),
+        ):
+            with self.subTest(alternative=alternative):
+                v = self.clone()
+                target = next(h for h in v["households"] if h["id"] == "household_p023")
+                target["home_binding"] = alternative
+                self.refused(v, reason)
+
+    def test_p023_cannot_link_if_its_authoritative_physical_table_is_missing(self):
+        sites, homes, old = copy.deepcopy(self.contract)
+        sites["bogiston"].remove("bog_infill_03")
+        del homes["bogiston", "bog_infill_03"]
+        with self.assertRaisesRegex(roster.InvalidRoster, "Home mismatch"):
+            roster.validate(self.real, (sites, homes, old))
 
     def test_existing_household_cannot_be_relocated(self):
         v = self.clone()

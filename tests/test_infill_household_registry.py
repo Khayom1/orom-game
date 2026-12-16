@@ -41,7 +41,10 @@ class InfillRegistry(unittest.TestCase):
         actual = contract.validate(self.roster, contract.source_contract(ROOT))
         self.assertEqual(len(ids), 10)
         self.assertEqual(actual["preserved_legacy_profiles"], 18)
-        self.assertEqual(actual["placement"]["awaiting_placement_households"], 29)
+        self.assertEqual(actual["placement"]["awaiting_placement_households"], 28)
+        self.assertEqual(actual["placement"]["existing_home_households"], 12)
+        self.assertFalse(any(pid.startswith("p023_") for pid in ids))
+        self.assertNotIn("bog_infill_03", {row["home_id"] for row in self.projection})
 
     def test_unbound_families_never_pass(self):
         roster = copy.deepcopy(self.roster)
