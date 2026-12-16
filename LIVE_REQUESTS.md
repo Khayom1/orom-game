@@ -723,6 +723,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Owner explicitly commands transition to GPT-6.3 Astra Persistent, not merely a preference or another feasibility report. At the next safe handoff select persistent for eligible workers using supported native controls, preserve completed work and verify actual launched mode. Do not launch duplicate work or restart unnecessarily. Existing prohibition on additional spending, paid fallback and quota bypass remains unless separately explicitly changed by owner; if the platform cannot establish included execution, report the exact required owner decision or control rather than repeatedly issuing generic reports. Continue authorized engineering pending any genuine blocker.
 - Record separate acknowledgments, actual mode counts and launch evidence. No APK action under LR-085.
 
+### LR-089 — Owner confirms included Persistent use and authorizes native transition
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner states Persistent is free for their use and explicitly authorizes the transition. This supersedes the earlier requirement to obtain independent proof of included entitlement before selecting the supported native Astra Persistent mode: owner accepts proceeding using existing native access on that understanding. This is owner confirmation, not independently verified provider pricing.
+- At the next safe handoff select GPT-6.3 Astra Persistent using the native worker selector, preserve existing work, verify actual launch mode and resume authorized engineering. Do not buy credits, use paid API, approve any explicit additional charge or bypass limits. If the platform presents a charge or denies access, stop that launch and report the exact blocker. No unnecessary duplicate launches or restarts. No APK action under LR-085.
+- Both environments record separate acknowledgment, actual Persistent launches and active counts, and any observed billing warning or access failure. Do not merely repeat the previous missing-entitlement report if native selection is available without an explicit charge.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
