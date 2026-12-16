@@ -101,6 +101,10 @@ func representative_stance(clip: String, phase: float, side: int, model: int) ->
 	# Use only the central part, away even from the fitter's fade boundaries.
 	if clip == "idle" or clip == "idle_breathe" or clip == "idle_look_around":
 		return true
+	if clip == "stroll":
+		if model % 2 == 1:
+			return phase > .51 and phase < .675 if side == 0 else phase > .14 and phase < .25
+		return phase > .14 and phase < .21 if side == 0 else phase > .54 and phase < .665
 	if clip != "walk":
 		return false
 	if model % 2 == 1:
@@ -135,7 +139,7 @@ func crossing(case: Array) -> void:
 		var actor := new_actor(i,lane,state,wet,replica)
 		var rig: Skeleton3D = actor.avatar.skeleton
 		toe_ids.append(Vector2i(rig.find_bone("Bip01 L Foot"),rig.find_bone("Bip01 R Foot")))
-		per_rig.append({"model":i+1,"samples":0,"mean_deg":0.0,"mean_clearance_m":0.0,"lowest_m":1.0,"upper_m":-1.0,"ground_ticks":0,"swim_ticks":0,"wade_ticks":0,"valid":true})
+		per_rig.append({"model":i+1,"samples":0,"mean_deg":0.0,"mean_clearance_m":0.0,"lowest_m":1.0,"upper_m":-1.0,"ground_ticks":0,"swim_ticks":0,"wade_ticks":0,"valid":true,"clips":{}})
 	for tick in TICKS:
 		await physics_frame
 		lane.player.position = Vector3(0,lane.humans[2].position.y + 1,lane.humans[2].position.z)
@@ -155,10 +159,11 @@ func crossing(case: Array) -> void:
 			row.ground_ticks += int(actor.is_on_floor())
 			row.swim_ticks += int(actor.swimming)
 			row.wade_ticks += int(actor.in_water and not actor.swimming)
+			row.clips[av.active_clip] = int(row.clips.get(av.active_clip,0)) + 1
 			for side in range(2):
 				var bone := toe_ids[i][side]
 				var foot := rig.global_transform * rig.get_bone_global_pose(bone)
-				if not grade_fit or (av.active_clip == "walk" and phase > .795 and phase < .96):
+				if not grade_fit or (av.active_clip in ["walk", "stroll"] and phase > .795 and phase < .96):
 					hash_vector(protected, foot.origin)
 					hash_vector(protected, foot.basis.x)
 					hash_vector(protected, foot.basis.y)
