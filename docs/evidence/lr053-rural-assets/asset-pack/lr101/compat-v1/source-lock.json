@@ -1,0 +1,353 @@
+{
+  "ledgers": {
+    "ab4adf8eda62fb51d43d907b801464003f9a930b": {
+      "bytes": 338408,
+      "git_blob": "73f227195feea7d8b62cf5fa74680dfc9d0ac131",
+      "mode": "100644",
+      "parent": "7ef0c726fe32399768d7efbc227d4b9edb787ae1",
+      "path": "LIVE_REQUESTS.md",
+      "sha256": "d4c2a8e02e3ceac01c0e72f1e1fd0c71660d438f93e3e5538747d2d7fb089117",
+      "tree": "95691273a47519675208c4b8485414f7b6da3b7f"
+    },
+    "b402a920d00f62de5029602d6838eff4b93b6097": {
+      "bytes": 340512,
+      "git_blob": "13f4dd57712e7fd28e11da806563f6e13299632c",
+      "mode": "100644",
+      "parent": "72d8ac686b32ff278bf6c658a974e9aae439b04e",
+      "path": "LIVE_REQUESTS.md",
+      "sha256": "666ad07887ca2d49d06b162799e5ea0f4ed2a192e8d95d9c2191ca443799a7ab",
+      "tree": "b2a597ad0f78327c43410ea74e2a5b613cfba3ad"
+    }
+  },
+  "package_bytes": 575822,
+  "package_files": 46,
+  "packages": {
+    "civic_visual": {
+      "commit": "9cf0e32eb8248aca0c8b9787cc40c34b514e4511",
+      "directory": "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/README.md": {
+          "bytes": 5528,
+          "git_blob": "876427d8fc9eac68edb0620fefe767f388cfb980",
+          "mode": "100644",
+          "sha256": "336cbd339439fc67009b6469654cba38107f4847d3087bc515c567e5e59af2e8"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/blender-receipt.json": {
+          "bytes": 2486,
+          "git_blob": "c7b11e918bf267efd0b74063915d824db529801d",
+          "mode": "100644",
+          "sha256": "08dff33289e498ce4932558222b8b6fcaae9d5b0939928e0114816d1ab9a5e79"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/blender_import_check.py": {
+          "bytes": 2425,
+          "git_blob": "29fa4f70ea5fc99d1c284dccaa624bb87c6e677a",
+          "mode": "100644",
+          "sha256": "813972365fba3d13aaf22d62a28c50bd483acf8843c0d263ec4b52f36aef52ed"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/civic_visual.py": {
+          "bytes": 30314,
+          "git_blob": "b44b57e90a9e2ab2ba375ec2e855baaf80f54f18",
+          "mode": "100644",
+          "sha256": "812a4ee92b8168c7b21b87fb32a97c6ce3a0c4fbb7cf88d9a924ee3693710cd6"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/contact-sheet.png": {
+          "bytes": 40461,
+          "git_blob": "4e506abda77509ffb8a5cf55e89713c3698ea6a9",
+          "mode": "100644",
+          "sha256": "7966780d5a297eee45d1ca813c117e072d5c77e43f119b60f84da6de794dd33d"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/controls.json": {
+          "bytes": 2446,
+          "git_blob": "02f1ab2d9f0885aa74b654d51226e87e992ce8b9",
+          "mode": "100644",
+          "sha256": "523253a082c3f2e1987bbfaf0bfc6190250b18e1a3e9fed5b4dde48d96360609"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/peer-visual.json": {
+          "bytes": 6393,
+          "git_blob": "f6baf7347cc34aff0897d3064c4a6e367493ff3b",
+          "mode": "100644",
+          "sha256": "f3363902a328c0396c6ade89592fc2da8356f48f3e0c93defd4467465d772c6c"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/peer_visual.py": {
+          "bytes": 8768,
+          "git_blob": "a02274d49f8e172c72e080c3696b249e1ffe9d72",
+          "mode": "100644",
+          "sha256": "4eef24a637ac70a21c825a2911f9e4c347b487c9011c2dd64308f95fba1baed6"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1/reference.json": {
+          "bytes": 31482,
+          "git_blob": "f4ef2fe812c2962ce1a3b32708fd47750d0c7576",
+          "mode": "100644",
+          "sha256": "e9f033fc54ea6d4640465f3fbcb024316c5d7ccea1908d1839cf8f5cdab2bd40"
+        }
+      },
+      "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "tree": "1921492795c4a3043db65d792a959bfdd73cf383"
+    },
+    "clinic_porch": {
+      "commit": "04ad5381a6babcd1660f4a0ce921ead7d085ff93",
+      "directory": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2/README.md": {
+          "bytes": 4461,
+          "git_blob": "e974e59149c88dbb92e3518d32bb503abc83f93d",
+          "mode": "100644",
+          "sha256": "873bf7fddd5b7ab73b084c95848217dc710858cfeb5577842792c1b47065f776"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2/clinic-proxies-v2.json": {
+          "bytes": 6434,
+          "git_blob": "07e767af4e3d5867b106c7825fcfcba348852d5a",
+          "mode": "100644",
+          "sha256": "29f45094321b2904c72d845056cba45edc63330e1f3d996c7cd2c7b870984fa3"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2/clinic-route-evidence.json": {
+          "bytes": 4809,
+          "git_blob": "a0f35b9fd8c2a1b02f9e22d3a20778a7e5a083b5",
+          "mode": "100644",
+          "sha256": "fb338572ac2d6d1a5b4d9c804a8cf9cac49405c2f234f5f9d1343f029bbb6a70"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2/independent-clinic-result.json": {
+          "bytes": 2775,
+          "git_blob": "dfb9d9a7fe022ef024c7f9f2753ce85649145c02",
+          "mode": "100644",
+          "sha256": "62da2224aa8a83187cef28dfcfec7fcf44a3eeb91de938088377d81895de243f"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2/independent_clinic.py": {
+          "bytes": 15526,
+          "git_blob": "f496fd27f58d4664a406df9e0ea3c699aef4950b",
+          "mode": "100644",
+          "sha256": "3fad814969234d8dee574ddf2bcd6aee56ca628ae9d166e915ab073ee78d355a"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2/verify_clinic.py": {
+          "bytes": 17930,
+          "git_blob": "13efe69ff0bf7574d08f653a88203bbab3c16de1",
+          "mode": "100644",
+          "sha256": "6da6e049750d535e2cea1ed0eb06971e47270d4438eb3fd381504e27e20881b4"
+        }
+      },
+      "parent": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "tree": "67f36442bdb0f76f4b7b6f4cb87914c088ab236c"
+    },
+    "house_transport": {
+      "commit": "b5a09666331acedc5c156273c289c3320ab1b239",
+      "directory": "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/README.md": {
+          "bytes": 6381,
+          "git_blob": "eec1ab3a68879f7743db1a838d892b7a5ce6d438",
+          "mode": "100644",
+          "sha256": "56008d3ddddd8613f675538ae70dfa0d66e118a7ee685ca264fde043057ef765"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/blender-evidence.json": {
+          "bytes": 10094,
+          "git_blob": "8612a48f2b05af26416af1335053b0548743b1ad",
+          "mode": "100644",
+          "sha256": "203b354e5f4bce79dfd62503e642d190d68f594e9d4d8c2ac133177a4a49dcba"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/blender_readback.py": {
+          "bytes": 3546,
+          "git_blob": "0ee3ff0d3ba6dc065fde8af18a7583ae4e3fee9b",
+          "mode": "100644",
+          "sha256": "ed98275a9c8e4301bde5bacffbf763ce45947296cf4a486481c0069b64ecbad1"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/direct-layout-evidence.json": {
+          "bytes": 10643,
+          "git_blob": "5fba3bbd48d0e83e75edaebec7cac9e039eb8f3c",
+          "mode": "100644",
+          "sha256": "3431f98eb11a8f3ee9f90b5292e2b126f8400faf6bb102d8691ac1efa91f2c5c"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/entry-index-v2.zip": {
+          "bytes": 23691,
+          "git_blob": "074e690071e740146d654e0b330e3629273f4067",
+          "mode": "100644",
+          "sha256": "ecfe9f1b4a98a709fe4400b4786d3e7b7c12e47060a8f5c51f9664c335b3c572"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/evidence.json": {
+          "bytes": 6795,
+          "git_blob": "c1ca27a506aed2983f6f7e6a17f463003049e74f",
+          "mode": "100644",
+          "sha256": "9eb414eb7d295c45880fc61deed8a0bad92a23cbb5bdfebbbe6cd3082f066a66"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/independent-transport-result.json": {
+          "bytes": 5250,
+          "git_blob": "a40f5d32c92ccb82e4d048ad66e62f2a7ac625bb",
+          "mode": "100644",
+          "sha256": "906977f6d633fe3d15d0301ef965237cebb841de9bd1a27601c9cab39c3bcfb7"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/independent_transport.py": {
+          "bytes": 17071,
+          "git_blob": "d6b157f72869bdf4ea6f7142cc758c51d385d66b",
+          "mode": "100644",
+          "sha256": "8cbe553a26a101587b39899186bd82b60ac5775cd4367c3a8f8e26df99d4d59b"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/layout_probe.py": {
+          "bytes": 6171,
+          "git_blob": "c73f159130e13e85cf1a195a58047196ed308f3d",
+          "mode": "100644",
+          "sha256": "24a75b8a36db2fa99be77d22cbf39a97caf968b79042f2f892fe229232966039"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/stock-index-v1.zip": {
+          "bytes": 22776,
+          "git_blob": "12cc003ac82f6c084e86b7a7945bc3d57401f75b",
+          "mode": "100644",
+          "sha256": "9c41baa0e0446d14f821420182b5482a340d834a1610209b917fc8ca1ba93acf"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1/transport.py": {
+          "bytes": 24820,
+          "git_blob": "cfbcacd0533cf8c4adef209d8284a5300c2d5340",
+          "mode": "100644",
+          "sha256": "4248ce432d22e5900fdbac621708585c1b164248409240e9ee88104d8cc6777e"
+        }
+      },
+      "parent": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "tree": "df21a3e5d3b96712df0dbd438a65dafd77f39313"
+    },
+    "materializer": {
+      "commit": "b07e2056efbec859b2d14ca28d576ab3c528f9bf",
+      "directory": "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/README.md": {
+          "bytes": 7249,
+          "git_blob": "90814960c641e33a21970e2955304f1e866b1467",
+          "mode": "100644",
+          "sha256": "949ee66886bcfc2d98c450a995e0976aa20a49b93330f0d90ddc00032a0709e2"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/independent-materializer-result.json": {
+          "bytes": 5191,
+          "git_blob": "ac567a1fbc7743b0ded75e77239a1b2484522077",
+          "mode": "100644",
+          "sha256": "31150c9192342312935c3320d9f807ef6f017c84f9445fa88341f8361d8b97bb"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/independent_materializer.py": {
+          "bytes": 20353,
+          "git_blob": "12ce22d4cb2159bb0067b4e174754c300c6db299",
+          "mode": "100644",
+          "sha256": "3ca57665146e3477abd504ed62050b3f4a96f68b2afdebcc28296aae8f4f980c"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/materialize.py": {
+          "bytes": 31478,
+          "git_blob": "a50768c91031651628ceabd102e3ce78565aaa7d",
+          "mode": "100644",
+          "sha256": "fcdb2a868ba293cd492f019eeb9f0efe6557cd21391d8945d20473a28aa128ac"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/replay.json": {
+          "bytes": 2264,
+          "git_blob": "fc1cecca1847780b2a76fb4b3fa8665fed213707",
+          "mode": "100644",
+          "sha256": "aedfee3a7bb3b00c997ce7f2dc33ece3b8f03f213345e2a896fbfe835ff4bc88"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/test_materialize.py": {
+          "bytes": 18554,
+          "git_blob": "dcef414a702fc9128cfa6f8b7d5c1ec258e24038",
+          "mode": "100644",
+          "sha256": "b6d3f009165b41fa88c7cb059f2705f58f34e9aad8d2a380560faffabc746bf8"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1/upstream.lock.json": {
+          "bytes": 6429,
+          "git_blob": "8e4637e54954467207a8c201b27b6b6575d1391e",
+          "mode": "100644",
+          "sha256": "86396584763089fe33ed856d147114f501879981ffaf6ba3bf0a6db6b4c31341"
+        }
+      },
+      "parent": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "tree": "d4af79f59fbff535bc856eb6411ed6f0b54ff7d0"
+    },
+    "school_lod": {
+      "commit": "2cc0f4639cb2e38fb409dfc33747c1585887bdb1",
+      "directory": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1/README.md": {
+          "bytes": 4298,
+          "git_blob": "8e729a5db14290122b360bec60cc3563bb65fcc0",
+          "mode": "100644",
+          "sha256": "88e7726a33ef36fa63a8da18b7f97de76e4f8b85ba20f64413a9a8bf13d83669"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1/independent-evidence.json": {
+          "bytes": 7374,
+          "git_blob": "218acc3b458183e29bb73aeea1c96097b8bf76b5",
+          "mode": "100644",
+          "sha256": "666e13ce3acf5e390a95c587c6451ec80730e92b645cc885e444b8601e1967f3"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1/independent_school_lod_review.py": {
+          "bytes": 14686,
+          "git_blob": "71b7341b9b5b230e11c892efee2d3d0dab6fe62c",
+          "mode": "100644",
+          "sha256": "3422f19f06fe7e216ff2c8d858fc17e985df9f36e0885cc263f9162593918615"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1/school-lod-contract.json": {
+          "bytes": 6388,
+          "git_blob": "8cfc021b333600a13dbb99395b0e8f60e4bbe9c4",
+          "mode": "100644",
+          "sha256": "9a297e3e03759938e197b2d839d4b686fe0b034fb346b88cea3f9f5e6bf80271"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1/school-lod-evidence.json": {
+          "bytes": 11152,
+          "git_blob": "f200d9c19284ca83beb3d1b494a9af203727bd11",
+          "mode": "100644",
+          "sha256": "e5f4489418f6e28b8ffce8f99d0847aa24163e1772373d9173364bacba9a87ae"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1/verify_school_lod.py": {
+          "bytes": 25549,
+          "git_blob": "f8e38ae3801921f138684e54ae468d47cbe07b90",
+          "mode": "100644",
+          "sha256": "380d440bd76a8c8b93c9431d09a4984fc68a307a6eaed75c049f061674965d29"
+        }
+      },
+      "parent": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+      "tree": "8b024c9b2cd55208bf06b9ff8be2e24e38c0ef89"
+    },
+    "shop_edges": {
+      "commit": "73964ecaa1b61e0b455eb97cdecd1f9ba12c5100",
+      "directory": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/README.md": {
+          "bytes": 6737,
+          "git_blob": "60a1c44abf51a0b7d75fe935bad11b930f820c36",
+          "mode": "100644",
+          "sha256": "6d59d4e9a7f27c85328715c6eca612f52b8755687e6acd43a85990f2261a9716"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/check_shop_edges.py": {
+          "bytes": 28874,
+          "git_blob": "694bc427107ba2cf56b83ad266a3886ecdefdc05",
+          "mode": "100644",
+          "sha256": "c098927626a6979d4d0d4fad35456148031aecd1c09c72d776e23f1e93bef389"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/independent-shop-edges-result.json": {
+          "bytes": 3946,
+          "git_blob": "3f907fb374c85850c9c17e6defef1ac43e3ca42a",
+          "mode": "100644",
+          "sha256": "e96d6b0af40d29f25eee58e2a5ddc79c4ad811d6e31f4742d72e6db06ae791e3"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/independent_shop_edges.py": {
+          "bytes": 19847,
+          "git_blob": "889ae04a56ac1f115cab5172e5b334df49c0213e",
+          "mode": "100644",
+          "sha256": "f1a9e6b6932f21fc1a46d818711337171ab490b7bc400725fae4f846c7a2ea04"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/shop-edge-contract.json": {
+          "bytes": 23950,
+          "git_blob": "20854e6c50f08d175e7a68d709acf4761d0277d5",
+          "mode": "100644",
+          "sha256": "2f17718b885acdd77312cf7e094af8bad91d1f49903e083023db7850b84e437a"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/test_shop_edges.py": {
+          "bytes": 6560,
+          "git_blob": "e47d508d858c4b3bc972b9d81f7fdaaa341ef3e5",
+          "mode": "100644",
+          "sha256": "7efcaa7dd7056f457692637b65d896a61e7e561b7af31a276181c4c15ce2f0ea"
+        },
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1/verified-tree.json": {
+          "bytes": 5467,
+          "git_blob": "cd8425e38510f7a1f1a8f4014a5c3a1eb314ed8b",
+          "mode": "100644",
+          "sha256": "bd25dd5e2048e45a3f7a23b6198e5a707ef0fa1a47bb9cd5409f21bc22d636e1"
+        }
+      },
+      "parent": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "tree": "f17b8ef30128209fa86bd1b57dd452f71a451a94"
+    }
+  },
+  "packages_inventory_sha256": "af6ca6cc48bf9c814611fd72c0f82c876f32487011d770ad06a6d5f0263e56a0",
+  "repository": "Khayom1/orom-game",
+  "schema": "orom.j2.lr101.source-lock/1"
+}

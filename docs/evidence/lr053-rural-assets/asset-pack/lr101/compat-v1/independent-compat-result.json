@@ -1,0 +1,97 @@
+{
+  "all_positive_fixtures_are_synthetic_not_a_current_receipt": true,
+  "apk_ci_pr": false,
+  "baseline_source_facts": {
+    "case_variant_ancestor_then_unrelated_sibling": {
+      "reason": "HOLD: candidate directory alias: school_lod at docs/evidence/lr053-rural-assets/asset-pack/lr087"
+    },
+    "j2_bytes": 575822,
+    "j2_lane_additions": {
+      "civic_visual": 9,
+      "clinic_porch": 6,
+      "house_transport": 11,
+      "materializer": 7,
+      "school_lod": 6,
+      "shop_edges": 7
+    },
+    "modeled_motion": {
+      "apex_ticks_after_takeoff": [
+        19,
+        20
+      ],
+      "authored_main": "res://game/main.tscn",
+      "continuous_capsule_apex_above_launch_y_um": 2642500,
+      "device_render_profile": "mobile",
+      "dry_capsule_apex_above_launch_y_um": 2690000,
+      "dry_delta_apex_um": 950000,
+      "first_return_tick_at_or_below_launch_y": 39,
+      "gravity_mm_s2": 18000,
+      "height_mm": 1740,
+      "jump_mm_s": 5700,
+      "layer": 2,
+      "mask": 21,
+      "physics_backend": "GodotPhysics3D",
+      "physics_hz": 60,
+      "prepare_ms": 50,
+      "radius_mm": 290,
+      "scope": "static_dry_unobstructed_no_native_player_test",
+      "upright_center_mm": 870
+    },
+    "public_inventory_exact": 812,
+    "separate_shop_historical_blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+    "tracked_plain_file_parent": {
+      "reason": "HOLD: candidate directory shadow: school_lod at docs/evidence/lr053-rural-assets/asset-pack/lr087"
+    },
+    "tracked_symlink_one_level_higher": {
+      "reason": "HOLD: candidate directory shadow: school_lod at docs/evidence/lr053-rural-assets/asset-pack"
+    },
+    "tracked_symlink_parent": {
+      "reason": "HOLD: candidate directory shadow: school_lod at docs/evidence/lr053-rural-assets/asset-pack/lr087"
+    }
+  },
+  "external_git_writes": false,
+  "godot_executed": false,
+  "native": false,
+  "negative_controls": {
+    "asymmetric_partial_package": "HOLD: partial/alias/unexpected J2 package paths: clinic_porch",
+    "case_alias_same_package_bytes": "HOLD: candidate directory alias: clinic_porch at docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2",
+    "case_variant_ancestor_then_unrelated_sibling": "HOLD: candidate directory alias: school_lod at docs/evidence/lr053-rural-assets/asset-pack/lr087",
+    "different_current_commit_same_tree": "HOLD: receipt candidate is not the externally selected current commit/tree",
+    "duplicate_receipt_key_is_not_canonical": "HOLD: duplicate JSON field: schema",
+    "external_pin_mismatch": "HOLD: receipt digest differs from external trusted pin",
+    "historical_public_reused_as_current": "HOLD: historical J1 comparator/receipt cannot become current",
+    "historical_tree_with_new_commit": "HOLD: historical J1 comparator/receipt cannot become current",
+    "no_current_j1": "HOLD: no local exact J1 Git database supplied",
+    "non_first_parent_public_90_refused": "HOLD: not a descendant of exact #90 on first-parent chain",
+    "overscoped_native_certificate": "HOLD: receipt fields differ from exact candidate/engine/slots or assert unsupported compatibility",
+    "partial_public_objects_hold_no_lazy_fetch": "HOLD: missing or unreadable exact Git object",
+    "positive_motion_fragment_unchanged_but_hash_drifts": "HOLD: incompatible changed engine/player input: player_motion",
+    "private_label_reused_as_current_no_fetch": "HOLD: historical J1 comparator/receipt cannot become current",
+    "same_elf_format_changed_bytes": "HOLD: receipt fields differ from exact candidate/engine/slots or assert unsupported compatibility",
+    "stale_current_challenge": "HOLD: stale receipt, wrong current challenge",
+    "tracked_plain_file_parent": "HOLD: candidate directory shadow: school_lod at docs/evidence/lr053-rural-assets/asset-pack/lr087",
+    "tracked_symlink_one_level_higher": "HOLD: candidate directory shadow: school_lod at docs/evidence/lr053-rural-assets/asset-pack",
+    "tracked_symlink_parent": "HOLD: candidate directory shadow: school_lod at docs/evidence/lr053-rural-assets/asset-pack/lr087",
+    "wrong_4_6_3_build_has_valid_receipt_digest": "HOLD: receipt fields differ from exact candidate/engine/slots or assert unsupported compatibility",
+    "wrong_engine_version_4_5_1_has_valid_receipt_digest": "HOLD: receipt fields differ from exact candidate/engine/slots or assert unsupported compatibility"
+  },
+  "negative_count": 21,
+  "positive_count": 4,
+  "private_tree_not_accessed_or_reconstructed": true,
+  "reviewed_files_sha256": {
+    "README.md": "95420e6fb6d3d622b04f9a8ee76d98ada673763a54d1035cd0c5cc99c249abca",
+    "check_compat.py": "8b59140b19b80f3122453ea76cd9ba1cd93de44c64a5d22ed7a9f8f6c6788f7e",
+    "compat-replay.json": "86cc592846893166876d61bb68c66271a2d0ed71807c5275670026c0d1fe42d2",
+    "source-lock.json": "fee9d2ec4b40f18ac2de21c7264d7597c7b3d0dc00b5f1feedd3eebadd9f7260",
+    "test_compat.py": "4bbcb8ed2b6d023c733d5f5e65f8d5fcc8906b88ce2a17f20b65550507e3823c"
+  },
+  "source_scope_only": true,
+  "synthetic_positives": {
+    "canonical_ancestor_with_an_unrelated_sibling": "NATIVE_HOLD",
+    "changed_lod_source_with_exact_receipt": "CONTEXT_REVIEW_REQUIRED / NATIVE_HOLD",
+    "complete_exact_optional_package": "SOURCE_PRESENT / NATIVE_HOLD",
+    "independently_constructed_receipt_and_nonengine_sentinel": "DRAFT_ONLY / NATIVE_HOLD"
+  },
+  "trust_authority": "Independent delegated challenge plus externally sourced checksum; no signature validation or key verification",
+  "verdict": "PASS_INDEPENDENT_EXACT_SOURCE_ONLY"
+}
