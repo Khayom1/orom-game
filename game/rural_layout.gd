@@ -67,15 +67,64 @@ static func _segment(p: Vector2, a: Vector3, b: Vector3) -> Vector2:
 	var t := clampf((p-start).dot(span)/maxf(span.length_squared(),0.001),0.0,1.0)
 	return Vector2(p.distance_to(start+span*t),t)
 
+# A segment's nearest distance can change by at most the distance travelled.
+# In a square of radius r, a segment more than 2r behind the winner at the
+# centre cannot win anywhere in the square. Add 25 cm for float roundoff at
+# district scale. This only prunes work: no interpolated heights or distances.
+const _CELL := 128.0
+const _COLS := ceili(BOUNDS.size.x / _CELL)
+const _ROWS := ceili(BOUNDS.size.y / _CELL)
+static var _road_cells := _index_segments(ROADS)
+static var _stream_cells := _index_segments([{"points": STREAM, "width": 0.0}])
+
+static func _index_segments(routes: Array) -> Array:
+	# Construct once during script loading. Foreground and mesh workers
+	# subsequently share these immutable lists without lazy writes or locks.
+	var all := []
+	for route in routes:
+		var points: Array = route.points
+		for i in range(points.size() - 1):
+			var segment := [points[i], points[i + 1], float(route.width)]
+			segment.make_read_only()
+			all.append(segment)
+	all.make_read_only()
+	var cells := []
+	var slack := _CELL * sqrt(2.0) + 0.25
+	var distances := PackedFloat32Array()
+	distances.resize(all.size())
+	for row in _ROWS:
+		for column in _COLS:
+			var center := BOUNDS.position + Vector2(column + 0.5, row + 0.5) * _CELL
+			var nearest := INF
+			for i in all.size():
+				distances[i] = _segment(center, all[i][0], all[i][1]).x
+				nearest = minf(nearest, distances[i])
+			var candidates := []
+			# Keep authored order, including shared endpoints with unequal widths.
+			for i in all.size():
+				if distances[i] <= nearest + slack:
+					candidates.append(all[i])
+			candidates.make_read_only()
+			cells.append(candidates)
+	cells.append(all) # Exact fallback for skirts, normals and off-map probes.
+	cells.make_read_only()
+	return cells
+
+static func _nearby(cells: Array, p: Vector2) -> Array:
+	if not BOUNDS.has_point(p):
+		return cells.back()
+	# Scalar subtraction avoids rounding a just-inside point onto the far edge.
+	var column := floori((p.x - BOUNDS.position.x) / _CELL)
+	var row := floori((p.y - BOUNDS.position.y) / _CELL)
+	return cells[row * _COLS + column]
+
 static func road_sample(x: float, z: float) -> Vector3:
 	var p := Vector2(x,z)
 	var sample := Vector3(100000.0,0.0,ROAD_HALF_WIDTH)
-	for road in ROADS:
-		var pts: Array = road.points
-		for i in range(pts.size()-1):
-			var hit := _segment(p,pts[i],pts[i+1])
-			if hit.x<sample.x:
-				sample=Vector3(hit.x,lerpf(pts[i].y,pts[i+1].y,hit.y),float(road.width))
+	for segment in _nearby(_road_cells, p):
+		var hit := _segment(p, segment[0], segment[1])
+		if hit.x < sample.x:
+			sample = Vector3(hit.x, lerpf(segment[0].y, segment[1].y, hit.y), segment[2])
 	for site in VILLAGES:
 		var c: Vector2=site.center
 		var loop:=absf(Vector2(x-c.x,maxf(absf(z-c.y)-26.0,0.0)).length()-12.0)
@@ -88,9 +137,10 @@ static func road_distance(x: float, z: float) -> float:
 static func stream_sample(x: float, z: float) -> Vector2:
 	var p:=Vector2(x,z)
 	var sample:=Vector2(100000.0,0.0)
-	for i in range(STREAM.size()-1):
-		var hit:=_segment(p,STREAM[i],STREAM[i+1])
-		if hit.x<sample.x: sample=Vector2(hit.x,lerpf(STREAM[i].y,STREAM[i+1].y,hit.y))
+	for segment in _nearby(_stream_cells, p):
+		var hit := _segment(p, segment[0], segment[1])
+		if hit.x < sample.x:
+			sample = Vector2(hit.x, lerpf(segment[0].y, segment[1].y, hit.y))
 	return sample
 
 static func water_height(x:float,z:float) -> float:

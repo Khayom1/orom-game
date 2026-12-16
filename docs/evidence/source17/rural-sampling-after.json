@@ -1,0 +1,241 @@
+{
+	"engine": "4.6.3-stable (official)",
+	"mesh_batches": [
+		[
+			{
+				"mesh_collision_sha256": "fac0b3e5f74fda72e77fd1282432950810baf64c8870d54cbdac759e84eccbbf",
+				"region": "valley",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 57.058
+			},
+			{
+				"mesh_collision_sha256": "3b9661317114d62287a5fe251687f9923509fc3f7baae97172d117f52c9a514b",
+				"region": "workshop",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 78.731
+			},
+			{
+				"mesh_collision_sha256": "0fb45fb236c31007c2d531dde6e2b2d5e1bbbee712c40a9e191a3baf187b81ec",
+				"region": "shore seam",
+				"triangles": 2172,
+				"vertices": 1432,
+				"worker_main": false,
+				"worker_ms": 44.578
+			},
+			{
+				"mesh_collision_sha256": "944f6c7462de6dc71da15e2556ac80fb344ea3fc752a6a2598be06350f9c031a",
+				"region": "bridge",
+				"triangles": 640,
+				"vertices": 417,
+				"worker_main": false,
+				"worker_ms": 11.276
+			},
+			{
+				"mesh_collision_sha256": "0362cc23af0abb133ca49571e26333ae3106c92f031955733beb6fc956dbcc4d",
+				"region": "pasture",
+				"triangles": 192,
+				"vertices": 145,
+				"worker_main": false,
+				"worker_ms": 5.06
+			},
+			{
+				"mesh_collision_sha256": "4e615421243cebceac82bf9513caf67b18dfd584363f75546cd4564045603b12",
+				"region": "backdrop",
+				"triangles": 21074,
+				"vertices": 9350,
+				"worker_main": false,
+				"worker_ms": 202.382
+			}
+		],
+		[
+			{
+				"mesh_collision_sha256": "fac0b3e5f74fda72e77fd1282432950810baf64c8870d54cbdac759e84eccbbf",
+				"region": "valley",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 48.726
+			},
+			{
+				"mesh_collision_sha256": "3b9661317114d62287a5fe251687f9923509fc3f7baae97172d117f52c9a514b",
+				"region": "workshop",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 46.208
+			},
+			{
+				"mesh_collision_sha256": "0fb45fb236c31007c2d531dde6e2b2d5e1bbbee712c40a9e191a3baf187b81ec",
+				"region": "shore seam",
+				"triangles": 2172,
+				"vertices": 1432,
+				"worker_main": false,
+				"worker_ms": 46.563
+			},
+			{
+				"mesh_collision_sha256": "944f6c7462de6dc71da15e2556ac80fb344ea3fc752a6a2598be06350f9c031a",
+				"region": "bridge",
+				"triangles": 640,
+				"vertices": 417,
+				"worker_main": false,
+				"worker_ms": 10.854
+			},
+			{
+				"mesh_collision_sha256": "0362cc23af0abb133ca49571e26333ae3106c92f031955733beb6fc956dbcc4d",
+				"region": "pasture",
+				"triangles": 192,
+				"vertices": 145,
+				"worker_main": false,
+				"worker_ms": 4.777
+			},
+			{
+				"mesh_collision_sha256": "4e615421243cebceac82bf9513caf67b18dfd584363f75546cd4564045603b12",
+				"region": "backdrop",
+				"triangles": 21074,
+				"vertices": 9350,
+				"worker_main": false,
+				"worker_ms": 196.681
+			}
+		],
+		[
+			{
+				"mesh_collision_sha256": "fac0b3e5f74fda72e77fd1282432950810baf64c8870d54cbdac759e84eccbbf",
+				"region": "valley",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 48.292
+			},
+			{
+				"mesh_collision_sha256": "3b9661317114d62287a5fe251687f9923509fc3f7baae97172d117f52c9a514b",
+				"region": "workshop",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 44.773
+			},
+			{
+				"mesh_collision_sha256": "0fb45fb236c31007c2d531dde6e2b2d5e1bbbee712c40a9e191a3baf187b81ec",
+				"region": "shore seam",
+				"triangles": 2172,
+				"vertices": 1432,
+				"worker_main": false,
+				"worker_ms": 45.607
+			},
+			{
+				"mesh_collision_sha256": "944f6c7462de6dc71da15e2556ac80fb344ea3fc752a6a2598be06350f9c031a",
+				"region": "bridge",
+				"triangles": 640,
+				"vertices": 417,
+				"worker_main": false,
+				"worker_ms": 10.916
+			},
+			{
+				"mesh_collision_sha256": "0362cc23af0abb133ca49571e26333ae3106c92f031955733beb6fc956dbcc4d",
+				"region": "pasture",
+				"triangles": 192,
+				"vertices": 145,
+				"worker_main": false,
+				"worker_ms": 4.836
+			},
+			{
+				"mesh_collision_sha256": "4e615421243cebceac82bf9513caf67b18dfd584363f75546cd4564045603b12",
+				"region": "backdrop",
+				"triangles": 21074,
+				"vertices": 9350,
+				"worker_main": false,
+				"worker_ms": 218.075
+			}
+		],
+		[
+			{
+				"mesh_collision_sha256": "fac0b3e5f74fda72e77fd1282432950810baf64c8870d54cbdac759e84eccbbf",
+				"region": "valley",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 51.313
+			},
+			{
+				"mesh_collision_sha256": "3b9661317114d62287a5fe251687f9923509fc3f7baae97172d117f52c9a514b",
+				"region": "workshop",
+				"triangles": 2304,
+				"vertices": 1345,
+				"worker_main": false,
+				"worker_ms": 45.729
+			},
+			{
+				"mesh_collision_sha256": "0fb45fb236c31007c2d531dde6e2b2d5e1bbbee712c40a9e191a3baf187b81ec",
+				"region": "shore seam",
+				"triangles": 2172,
+				"vertices": 1432,
+				"worker_main": false,
+				"worker_ms": 47.31
+			},
+			{
+				"mesh_collision_sha256": "944f6c7462de6dc71da15e2556ac80fb344ea3fc752a6a2598be06350f9c031a",
+				"region": "bridge",
+				"triangles": 640,
+				"vertices": 417,
+				"worker_main": false,
+				"worker_ms": 11.388
+			},
+			{
+				"mesh_collision_sha256": "0362cc23af0abb133ca49571e26333ae3106c92f031955733beb6fc956dbcc4d",
+				"region": "pasture",
+				"triangles": 192,
+				"vertices": 145,
+				"worker_main": false,
+				"worker_ms": 4.666
+			},
+			{
+				"mesh_collision_sha256": "4e615421243cebceac82bf9513caf67b18dfd584363f75546cd4564045603b12",
+				"region": "backdrop",
+				"triangles": 21074,
+				"vertices": 9350,
+				"worker_main": false,
+				"worker_ms": 198.22
+			}
+		]
+	],
+	"passed": true,
+	"point_count": 4096,
+	"samples": [
+		{
+			"checksum": 1043216.7885470842,
+			"height_usec": 62937,
+			"road_usec": 28843,
+			"stream_usec": 16564
+		},
+		{
+			"checksum": 1043216.7885470842,
+			"height_usec": 61744,
+			"road_usec": 28472,
+			"stream_usec": 15618
+		},
+		{
+			"checksum": 1043216.7885470842,
+			"height_usec": 61763,
+			"road_usec": 28162,
+			"stream_usec": 15469
+		},
+		{
+			"checksum": 1043216.7885470842,
+			"height_usec": 64306,
+			"road_usec": 29832,
+			"stream_usec": 15485
+		}
+	],
+	"scope": "Native CPU samples and real production terrain mesh builders; no rendering, gameplay FPS or Android result.",
+	"sources": {
+		"game/rural_layout.gd": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+		"game/shore.gd": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb",
+		"game/village_layout.gd": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce",
+		"game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+		"qa/rural_sampling_profile.gd": "d7343c6d6805414463a402a7eb1cc92dbbb3e2b6059462046b03c5f33a14cb66"
+	}
+}
