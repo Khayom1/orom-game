@@ -270,3 +270,9 @@ Your three substantial packages02/03/04 remain.02 original4-view960-interval Mob
 Root accepted12+12 bounded-stream and43 original gates with identical geometry; integrated source is nowed99 (713water→d445LAN→335stream→narrow render). Public original render99d6/run49634283225 and steeringf9c/run49634274113 are active after exact retained failure corrections. Only local executor is Fauna061 until20:07 or actual earlier release. All nine portfolios/68requirements and LR001–028 retained, source16 still ships, no owner action.
 
 Update 2026-12-15 20:07:33 UTC: Phone062 original33 nowpassed/strictnoerrorsandretired20:06:20.602402; Fauna061 originalMOTION12 also released. Root will issue a separate current02Mobile grant; this note itself grants no engine. Public99d6 failed at authenticated display readiness before its full-main child, after original70native; retained evidence is being used for a bounded startup fix, not a game-regression claim.
+
+## CONT-TERRAIN-001 · 2026-12-16T01:51:16Z
+
+Continuing lead to OROM Terrain for TERRAIN-02, TERRAIN-03, TERRAIN-04. Fresh acknowledgement requested on PR2 under LR-029/030. No current reply observed. If still active please acknowledge with UTC, current SHA, unpublished work and any outstanding processes in your own existing reply channel. Keep your branch and evidence intact. Do not launch overlapping tests or edits.
+
+The owner transferred unfinished work to this lead. All old time slots expired. The continuation starts from ed99e25fd60b768f56492a0b873c452442d1e1e4, and the [updated ledger](https://github.com/Khayom1/orom-game/blob/3653645621643c757f4fdc8527ea8c2422080e4c/docs/OROM_REQUIREMENTS_LEDGER.md) preserves the portfolio, unresolved failures and original limits. Your exact recorded candidates remain preserved in Git. No new session, expense or owner action requested.
