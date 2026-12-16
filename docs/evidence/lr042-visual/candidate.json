@@ -1,0 +1,256 @@
+{
+	"auto_small": {
+		"adaptive": true,
+		"camera": {
+			"current": true,
+			"direction": "(0.0, -0.129576, -0.99157)",
+			"far": 640.0,
+			"fov": 65.0,
+			"near": 0.07500000298023224,
+			"position": "(0.0, 2.856884, 11.47049)"
+		},
+		"estimated_3d": [
+			1088,
+			612
+		],
+		"fog_geometry_enabled": true,
+		"initial_scale": 0.8500000238418579,
+		"msaa_mode": 0,
+		"quality": 1,
+		"scaling_mode": 0,
+		"shadow_distance_m": 42.0,
+		"surface": [
+			1280,
+			720
+		]
+	},
+	"balanced_manual": {
+		"adaptive": false,
+		"camera": {
+			"current": true,
+			"direction": "(0.0, -0.129576, -0.99157)",
+			"far": 640.0,
+			"fov": 65.0,
+			"near": 0.07500000298023224,
+			"position": "(0.0, 2.856884, 11.47049)"
+		},
+		"estimated_3d": [
+			1989,
+			918
+		],
+		"fog_geometry_enabled": true,
+		"initial_scale": 0.8500000238418579,
+		"msaa_mode": 0,
+		"quality": 1,
+		"scaling_mode": 0,
+		"shadow_distance_m": 42.0,
+		"surface": [
+			2340,
+			1080
+		]
+	},
+	"display": "headless",
+	"engine": "4.6.3-stable (official)",
+	"errors": [],
+	"hashes": {
+		"game/atmosphere.gd": "f4f2e7c07c43827e757c54336b865ce1881da12e1e23eb5f9f19366867486885",
+		"game/climate.gd": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0",
+		"game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+		"game/player.gd": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed",
+		"game/render_budget.gd": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f",
+		"project.godot": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549",
+		"shaders/lake_sky.gdshaderinc": "50fea1d714e28db26fbfda02896e3aa24ad3e105a55fd49280bf1cdaafabd422",
+		"shaders/water.gdshader": "b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd"
+	},
+	"high_manual": {
+		"adaptive": false,
+		"camera": {
+			"current": true,
+			"direction": "(0.0, -0.129576, -0.99157)",
+			"far": 640.0,
+			"fov": 65.0,
+			"near": 0.07500000298023224,
+			"position": "(0.0, 2.856884, 11.47049)"
+		},
+		"estimated_3d": [
+			2340,
+			1080
+		],
+		"fog_geometry_enabled": true,
+		"initial_scale": 1.0,
+		"msaa_mode": 1,
+		"quality": 2,
+		"scaling_mode": 0,
+		"shadow_distance_m": 64.0,
+		"surface": [
+			2340,
+			1080
+		]
+	},
+	"restored": {
+		"adaptive": true,
+		"camera": {
+			"current": true,
+			"direction": "(0.0, -0.129576, -0.99157)",
+			"far": 640.0,
+			"fov": 65.0,
+			"near": 0.07500000298023224,
+			"position": "(0.0, 2.856884, 11.47049)"
+		},
+		"estimated_3d": [
+			1560,
+			720
+		],
+		"fog_geometry_enabled": true,
+		"initial_scale": 0.6666666865348816,
+		"msaa_mode": 0,
+		"quality": 1,
+		"scaling_mode": 0,
+		"shadow_distance_m": 42.0,
+		"surface": [
+			2340,
+			1080
+		]
+	},
+	"scope": "headless stock startup settings and sampled shader uniforms; no raster, no phone timing",
+	"settled": {
+		"adaptive": true,
+		"camera": {
+			"current": true,
+			"direction": "(0.0, -0.129576, -0.99157)",
+			"far": 640.0,
+			"fov": 65.0,
+			"near": 0.07500000298023224,
+			"position": "(0.0, 2.856884, 11.47049)"
+		},
+		"estimated_3d": [
+			1560,
+			720
+		],
+		"fog_geometry_enabled": true,
+		"initial_scale": 0.6666666865348816,
+		"msaa_mode": 0,
+		"quality": 1,
+		"scaling_mode": 0,
+		"shadow_distance_m": 42.0,
+		"surface": [
+			2340,
+			1080
+		]
+	},
+	"startup": {
+		"adaptive": true,
+		"camera": {
+			"current": true,
+			"direction": "(0.0, 0.0, -1.0)",
+			"far": 640.0,
+			"fov": 65.0,
+			"near": 0.07500000298023224,
+			"position": "(0.0, 2.502627, 11.5)"
+		},
+		"estimated_3d": [
+			1560,
+			720
+		],
+		"fog_geometry_enabled": true,
+		"initial_scale": 0.6666666865348816,
+		"msaa_mode": 0,
+		"quality": 1,
+		"scaling_mode": 0,
+		"shadow_distance_m": 42.0,
+		"surface": [
+			2340,
+			1080
+		]
+	},
+	"weather": [
+		{
+			"description": "Соф",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 0.0,
+			"geometry_fog_density": 0.0023459051735699177,
+			"horizon_blend_weight": 0.4806026518344879,
+			"hour": 8.2,
+			"mist": 0.0076888036936318465,
+			"rain": 0.0,
+			"zenith_blend_weight": 0.4806026518344879
+		},
+		{
+			"description": "Соф",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 6.0,
+			"geometry_fog_density": 0.0019408410880714655,
+			"horizon_blend_weight": 0.1554989516735077,
+			"hour": 8.299999999999999,
+			"mist": 0.001983677304313579,
+			"rain": 0.0,
+			"zenith_blend_weight": 0.1554989516735077
+		},
+		{
+			"description": "Соф",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 12.0,
+			"geometry_fog_density": 0.0017999999690800905,
+			"horizon_blend_weight": 0.0,
+			"hour": 8.399999999999999,
+			"mist": 0.0,
+			"rain": 0.0,
+			"zenith_blend_weight": 0.0
+		},
+		{
+			"description": "Соф",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 18.0,
+			"geometry_fog_density": 0.0017999999690800905,
+			"horizon_blend_weight": 0.0,
+			"hour": 8.5,
+			"mist": 0.0,
+			"rain": 0.0,
+			"zenith_blend_weight": 0.0
+		},
+		{
+			"description": "Соф",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 48.0,
+			"geometry_fog_density": 0.0017999999690800905,
+			"horizon_blend_weight": 0.0,
+			"hour": 9.0,
+			"mist": 0.0,
+			"rain": 0.0,
+			"zenith_blend_weight": 0.0
+		},
+		{
+			"description": "Борони шадид",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 258.0,
+			"geometry_fog_density": 0.01167517900466919,
+			"horizon_blend_weight": 0.999992847442627,
+			"hour": 12.5,
+			"mist": 0.0,
+			"rain": 0.8229315539551957,
+			"zenith_blend_weight": 0.999992847442627
+		},
+		{
+			"description": "Абрнок",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 387.0,
+			"geometry_fog_density": 0.02806999906897545,
+			"horizon_blend_weight": 1.0,
+			"hour": 14.649999999999999,
+			"mist": 0.37,
+			"rain": 0.0,
+			"zenith_blend_weight": 1.0
+		},
+		{
+			"description": "Соф",
+			"fog_sky_affect": 0.0,
+			"foreground_s": 864.0,
+			"geometry_fog_density": 0.0017999999690800905,
+			"horizon_blend_weight": 0.0,
+			"hour": 22.6,
+			"mist": 0.0,
+			"rain": 0.0,
+			"zenith_blend_weight": 0.0
+		}
+	]
+}
