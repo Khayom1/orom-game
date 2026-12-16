@@ -276,6 +276,9 @@ func perceive(clock: float, courage: float, local_player: Node3D,
 			candidates.append(candidate)
 	var seen_vehicles: Dictionary = {}
 	for index: int in range(mini(MAX_VEHICLES, vehicles.size())):
+		# Streamed cars can leave a bird's cached observer list before refresh.
+		if not is_instance_valid(vehicles[index]):
+			continue
 		var vehicle: RigidBody3D = vehicles[index] as RigidBody3D
 		if not is_instance_valid(vehicle):
 			continue
