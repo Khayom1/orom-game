@@ -1,0 +1,96 @@
+{
+  "allow_egress": false,
+  "allow_engine_download": false,
+  "allow_existing_user_data": false,
+  "allow_external_targets": false,
+  "allow_main_scene": false,
+  "allow_wifi_or_broadcast": false,
+  "argv_script": "qa/lr103_lan_native_fixture.gd",
+  "authority": "existing LR103 checkpoint-native exclusive launcher only",
+  "case_order": [
+    "two_unanimous_held",
+    "three_stale_revision_rejoin",
+    "four_fifth_refused",
+    "partial_ack_then_disconnect",
+    "partial_ack_route_aba_timeout"
+  ],
+  "engine_processes": 1,
+  "fixture": "lan-single-process-full-v1",
+  "fresh_user_root_marker": ".orom-checkpoint-native-exclusive-fixture",
+  "inner_budget_ms": 65000,
+  "interfaces": [
+    "lo"
+  ],
+  "max_transcript_bytes": 49152,
+  "outer_timeout_seconds": 85,
+  "project_overrides": {
+    "application/run/main_scene": "",
+    "debug/file_logging/enable_file_logging": false,
+    "debug/file_logging/enable_file_logging.pc": false
+  },
+  "readiness": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "return_codes": {
+    "0": "complete engine fixture report, still requires corroborating matched launcher receipt",
+    "1": "fixture failure",
+    "2": "launcher/source guard refusal"
+  },
+  "runtime_environment": {
+    "OROM_CHECKPOINT_NATIVE_FIXTURE_HOME": "launcher-private exact Godot app user data directory",
+    "OROM_CHECKPOINT_NATIVE_FIXTURE_NONCE": "launcher-owned marker; never log",
+    "OROM_LR103_NATIVE_FIXTURE": "lan-single-process-full-v1"
+  },
+  "scenario_max_loopback_contexts": 5,
+  "schema": "orom.lr103.shared-native-launcher-case/1",
+  "source": {
+    "accepted_lan_commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+    "accepted_lan_prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/",
+    "base_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "base_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+    "sealed_files": {
+      "game/lan_session.gd": {
+        "bytes": 47267,
+        "git_blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+      },
+      "game/lr099/lan_beacon.gd": {
+        "bytes": 5647,
+        "git_blob": "ce7ecb965967d4a7d5b9c5f9c5337caceb30b463",
+        "sha256": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32"
+      },
+      "game/lr099/lan_group_session.gd": {
+        "bytes": 22642,
+        "git_blob": "4d484ee88ebb160256625dde44cc3e9b4db800da",
+        "sha256": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27"
+      },
+      "game/lr099/lan_lobby_policy.gd": {
+        "bytes": 7562,
+        "git_blob": "61016a867ceecfedef190f944a4a1f78c403a4be",
+        "sha256": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa"
+      },
+      "game/rural_layout.gd": {
+        "bytes": 21327,
+        "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+        "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+      },
+      "game/shore.gd": {
+        "bytes": 6154,
+        "git_blob": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+        "sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+      },
+      "game/village_layout.gd": {
+        "bytes": 1747,
+        "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+        "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+      },
+      "qa/lr103_lan_native_fixture.gd": {
+        "bytes": 19013,
+        "git_blob": "5844138fe4d130e10b02327c83c4184ea1b3c14c",
+        "sha256": "4e1386e661244404d7d279daafa7820f9ffa13b2ce1ac32bc104048640cc92c9"
+      }
+    }
+  },
+  "stdout_result_prefix": "OROM_LR103_LAN_NATIVE_RESULT_V1",
+  "user_arguments": [
+    "full-v1"
+  ]
+}

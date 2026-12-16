@@ -1,0 +1,47 @@
+{
+  "candidate_source_sha256": "4e1386e661244404d7d279daafa7820f9ffa13b2ce1ac32bc104048640cc92c9",
+  "exact_dependency_blobs_verified": 7,
+  "gameplay_integrated": false,
+  "godot_executed": false,
+  "launcher_case_contract_sha256": "b424068e03bd2777af5fb72fb9c7a92b86bf73070a7db81a7b41f21ea8c3baf8",
+  "native_fixture_files_staged": [
+    "DELEGATED-LAUNCHER-CONTRACT.json",
+    "SOURCE-ONLY-INPUTS.json",
+    "game/lan_session.gd",
+    "game/lr099/lan_beacon.gd",
+    "game/lr099/lan_group_session.gd",
+    "game/lr099/lan_lobby_policy.gd",
+    "game/rural_layout.gd",
+    "game/shore.gd",
+    "game/village_layout.gd",
+    "qa/lr103_lan_native_fixture.gd"
+  ],
+  "native_isolation_verified": false,
+  "native_launch_requested": false,
+  "native_lease_or_engine_authorized": false,
+  "native_scenario_assertions_implemented": [
+    "two_unanimous_held",
+    "three_stale_revision_rejoin",
+    "four_fifth_refused",
+    "partial_ack_then_disconnect",
+    "partial_ack_route_aba_timeout"
+  ],
+  "native_scenarios_observed": 0,
+  "network_sockets_opened_in_portable_run": 0,
+  "physical_devices_observed": 0,
+  "portable_tests_passed": {
+    "-IB": 8,
+    "-OB": 8
+  },
+  "production_or_remote_modified": false,
+  "source_base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "standalone_syntax_files_parsed": 8,
+  "strengthened_native_assertions_implemented": [
+    "exit_0_requires_each_case_true",
+    "prove_no_second_ack_before_next_host_poll",
+    "leave_retires_exact_second_transport",
+    "aba_keeps_token_and_transport_but_advances_route_revision_twice"
+  ],
+  "supersedes_frozen_unaccepted_harness_source": "d07d1638588b40394e64a6d7c0a8d340da5b123ec0b064e43432e5220367b50d",
+  "supplied_commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9"
+}

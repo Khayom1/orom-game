@@ -1,0 +1,109 @@
+{
+  "public_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "public_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "lan_public_head": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+  "lan_tree": "829f5415b416c34a9a2f9b8ed1e8e868cadfe4c8",
+  "lan_parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+  "trees_not_truncated": true,
+  "files": [
+    {
+      "path": "game/lan_session.gd",
+      "sha": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+      "size": 47267,
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "game/rural_layout.gd",
+      "sha": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "size": 21327,
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "game/shore.gd",
+      "sha": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "size": 6154,
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "game/village_layout.gd",
+      "sha": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "size": 1747,
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "game/lr099/lan_beacon.gd",
+      "sha": "ce7ecb965967d4a7d5b9c5f9c5337caceb30b463",
+      "size": 5647,
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "game/lr099/lan_group_session.gd",
+      "sha": "4d484ee88ebb160256625dde44cc3e9b4db800da",
+      "size": 22642,
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "game/lr099/lan_lobby_policy.gd",
+      "sha": "61016a867ceecfedef190f944a4a1f78c403a4be",
+      "size": 7562,
+      "type": "blob",
+      "mode": "100644"
+    }
+  ],
+  "primary_api": [
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/doc/classes/SceneTree.xml#L240",
+      "decoded_sha256": "3cbaf113d58917cea87360180df409f5ca398ce84bc58f07cfb5983416a0fd73",
+      "scope": "custom API per disjoint subroot before child registration; manual poll opt-out"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/modules/multiplayer/doc_classes/SceneMultiplayer.xml#L82",
+      "decoded_sha256": "318e376a7d37f138475a5087826244427424fd81a33105e9fb050f81f8d375e3",
+      "scope": "multiplayer relative RPC root across separate branches"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/modules/enet/doc_classes/ENetMultiplayerPeer.xml#L24",
+      "decoded_sha256": "cb806bf592aebb8d6cee949477aaecf14acec3df2362de31e4de8df4140d9a7e",
+      "scope": "4.6.3 API signature and server guest capacity"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/doc/classes/PacketPeerUDP.xml#L38",
+      "decoded_sha256": "97cb26d9b323c03c73b44a254b2517c49ecb6cffbebd2f544180e8537d84ea27",
+      "scope": "127.0.0.1 bind and actual ephemeral port accessor"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/scene/main/scene_tree.cpp#L1815",
+      "decoded_sha256": "ff390847c015422bfdb1f4401bc393ddedb1d04f327cc320e298ba700bbd8394",
+      "scope": "installs object configuration per path, removes via null for nonempty path"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/modules/multiplayer/scene_multiplayer.cpp#L65",
+      "decoded_sha256": "f90a9600d720bd5bba7264ba23849cb8b3e07097063208e6bc839d6bf652f619",
+      "scope": "manual polling and guard after synchronous callback-caused disconnection"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/modules/enet/enet_multiplayer_peer.cpp#L60",
+      "decoded_sha256": "dbfd3bea7c6fcd130c5e1317770a8610457be2db6849d52142eb735c4ee43b09",
+      "scope": "server bind address applied; client uses ephemeral and namespace is boundary"
+    },
+    {
+      "version": "4.6.3-stable",
+      "canonical_url": "https://github.com/godotengine/godot/blob/4.6.3-stable/core/io/packet_peer_udp.cpp#L176",
+      "decoded_sha256": "b666bca6e93d078086db2798893c301a61c81ee19df4ccab96b0b4d654ac5ba7",
+      "scope": "port 0 accepted; get_local_port reads bound socket state"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "actual_source_emission_context_truth_table": 128,
+  "actual_source_policy_synthetic_cohort_rows": {
+    "2": {
+      "exact_unanimity_and_rejoin": true,
+      "stale_or_invalid_intent_and_vote_rows": 32
+    },
+    "3": {
+      "exact_unanimity_and_rejoin": true,
+      "stale_or_invalid_intent_and_vote_rows": 44
+    },
+    "4": {
+      "exact_unanimity_and_rejoin": true,
+      "stale_or_invalid_intent_and_vote_rows": 56
+    }
+  },
+  "fixture_compatible_full_source_tree_staged": false,
+  "independent_public_api_sources": 8,
+  "native_Godot_ran": false,
+  "native_lease_attested": false,
+  "network_sockets_opened": false,
+  "not_actual_wire_observation": true,
+  "public_dependency_count": 7,
+  "required_v1_1": {
+    "exact_exit0_contract": "Check all five case.ok values as well as size and failure list before returning 0. Shape counterexample: prior four pass, fifth false, no diagnostic strings; existing exit predicate returns 0, despite incomplete transcript. Not claimed reachable in the exact successful current controlled flow.",
+    "full_manifest_and_admission": "Use a fixture-specific reviewed source tree matching exact public #90 stock and accepted LAN v2; never use the altered village-rename files. Match launcher profile/argv/script and enforce <=49152 bytes at final LAN banner classification (generic launcher stdio cap is larger). Exact source freeze, independently attested lease/official binary, engine run and scoped receipt all remain separate.",
+    "immediate_ACK_causality": "After selected peer's actual prepare observer but before next host poll: require exactly one prepare, no ACK marker, same live transport + route token restored + monotonically advanced route_revision by 2 for ABA, or no ENet for leave. Keep real expected host timeout vs party-lost, no held signal/playable authority in both."
+  },
+  "reviewed_files_sha256": {
+    "README.md": "1ad96636fd396c66aa24113e74e9d165b6d5a599cb2d54c1304811b48b6cba1b",
+    "launcher-case.json": "83f1274a94c8122141bf8ce4fbdc4b54204734e863669920222dccb7211936b8",
+    "prepare_fixture.py": "18259a5db1b3e6c19f7a68513d13fbd26424a4cacd88fc33c23bd9f252c5a2dd",
+    "qa/lr103_lan_native_fixture.gd": "d07d1638588b40394e64a6d7c0a8d340da5b123ec0b064e43432e5220367b50d",
+    "qa/test_portable_harness.py": "0ee1f9d3adae2ebce111795591cc51595410798a0d4f317b892b7a4da994ca1d",
+    "source-receipt.json": "a4b95cb05eba1dec00ec3010edf7ba265084965779b27719d4ae3c13dfbd5d3c"
+  },
+  "sealed_dependency_edges": [
+    [
+      "game/lan_session.gd",
+      "game/rural_layout.gd"
+    ],
+    [
+      "game/lr099/lan_beacon.gd",
+      "game/lr099/lan_lobby_policy.gd"
+    ],
+    [
+      "game/lr099/lan_group_session.gd",
+      "game/lan_session.gd"
+    ],
+    [
+      "game/lr099/lan_group_session.gd",
+      "game/lr099/lan_beacon.gd"
+    ],
+    [
+      "game/lr099/lan_group_session.gd",
+      "game/lr099/lan_lobby_policy.gd"
+    ],
+    [
+      "game/rural_layout.gd",
+      "game/shore.gd"
+    ],
+    [
+      "game/shore.gd",
+      "game/village_layout.gd"
+    ]
+  ],
+  "verdict": "HOLD_V1_SOURCE_ONLY_PENDING_SMALL_SUCCESSOR_AND_EXACT_FIXTURE_STAGE"
+}

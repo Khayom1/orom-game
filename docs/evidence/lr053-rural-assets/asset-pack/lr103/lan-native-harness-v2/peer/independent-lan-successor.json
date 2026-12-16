@@ -1,0 +1,24 @@
+{
+  "ack_proof_before_owner_poll": true,
+  "exact_exit_scalar_cases": 254,
+  "full_fixture_native_source_manifest_ready": false,
+  "native_Godot_ran": false,
+  "native_lease_attested": false,
+  "network_sockets_opened": false,
+  "pending": [
+    "complete separately reviewed fixture-manifest tree exact against preimages",
+    "independent live seat/lease and official executable provenance",
+    "actual scoped loopback tests and report <=49152 bytes",
+    "separate real Wi-Fi/gameplay/phone evidence"
+  ],
+  "prior_review_sha256": "e2639acbd22679dcad07229504400cf86507dc718338c919e2b78c673be26517",
+  "reviewed_files_sha256": {
+    "README.md": "3a70fdfcf3d751bd6b977adbdbfaacb7bfd5f89ebb93d7b1b7ebfe9b87dda31d",
+    "launcher-case.json": "b424068e03bd2777af5fb72fb9c7a92b86bf73070a7db81a7b41f21ea8c3baf8",
+    "prepare_fixture.py": "18259a5db1b3e6c19f7a68513d13fbd26424a4cacd88fc33c23bd9f252c5a2dd",
+    "qa/lr103_lan_native_fixture.gd": "4e1386e661244404d7d279daafa7820f9ffa13b2ce1ac32bc104048640cc92c9",
+    "qa/test_portable_harness.py": "588e1bbd21939f56d0404a0096233a120251e247f776aecbe050eca4d8d2df63",
+    "source-receipt.json": "280522dd66e51dc854dd70a58988ef785f5ef8c86eff7d7b30d7d2ed32d3ab96"
+  },
+  "verdict": "ACCEPT_EXACT_V2_SOURCE_HARNESS_NATIVE_HELD"
+}
