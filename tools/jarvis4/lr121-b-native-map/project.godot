@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="OROM · Offline Phone Map"
+run/main_scene="res://map_panel.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=390
+window/size/viewport_height=780
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.051, 0.102, 0.153, 1)

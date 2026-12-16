@@ -1,0 +1,8 @@
+6dfa3a808596e37cbef56f4e1badf906b077a37263f149587b07196bce0cc53b  docs/evidence/jarvis4/lr121-b-native-map/README.md
+54211a2d4c0ac87c4ff7fbeeac50f5ffd3ab22bc6d766649118c643b7be08f14  tests/jarvis4/lr121-b-native-map/run_headless.py
+db537be231119bb07592132ea9fd9aeb144f8539df2ce35bae6b2c7cef7a609a  tests/jarvis4/lr121-b-native-map/test_map.gd
+22e99ae1928db1819293017c5dec1ebac58db5da4b192ab721c322afd7c7a887  tools/jarvis4/lr121-b-native-map/map_model.gd
+748acec54c877485af677a2555716cddb4113db2b2ceedceda11bd3e68170164  tools/jarvis4/lr121-b-native-map/map_panel.gd
+b3771b217e532efc125934a7da5eec78f20cb05a184c90e0c0b5e8819d6d7d76  tools/jarvis4/lr121-b-native-map/map_panel.tscn
+ee005c2c8cbc555e85dfec49368bd00bd0833ecf667a53afa4fe34303fa6b3b1  tools/jarvis4/lr121-b-native-map/map_sketch.gd
+8506ec2be029b4a7ee7fab8c1052ad6e29d2370d2ebc131ec2930c6e23ca6493  tools/jarvis4/lr121-b-native-map/project.godot
