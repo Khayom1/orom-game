@@ -5,8 +5,8 @@
   "source": "tools/build_rural_pickup.py",
   "helpers": "tools/rural_meshlib.py",
   "file": "rural_pickup.glb",
-  "sha256": "33d2705ee75eec9259cbf9d9693c279f32ad262b973c1fcd41ee08b68526c085",
-  "bytes": 938004,
+  "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f",
+  "bytes": 947300,
   "originality": "New original crew-cab pickup geometry with open ribbed cargo bed, short cab roof and downward tailgate; not an SUV recolor or exact manufacturer model.",
   "metres": {
     "length": 5.8,
@@ -140,5 +140,6 @@
     "WheelRR",
     "CargoCrate"
   ],
-  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json."
+  "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json.",
+  "steering_rim_refinement": "Only fixed-frame rim indices/normals appended. Exact positions, pivots, materials and non-rim geometry retained; reversible proof assets/vehicles/instruments/rim_patch.json. No Blender re-export."
 }

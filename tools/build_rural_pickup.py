@@ -26,6 +26,26 @@ for args in [
  ('Wood crate',(.40,.28,.14),0,.88),('Screen glass',(.014,.025,.024),.05,.22)]:A.material(*args)
 box,rod,tube,panel=A.box,A.rod,A.tube,A.panel
 
+def steering_ring(name,center,radius,tube_radius,group,material,segments,sides):
+ # Dedicated planar ring: keep the original point set, dimensions and material
+ # while removing the generic path frame's half-turn switch. All other Author
+ # tubes retain the unchanged rural_meshlib implementation.
+ center=Vector(center);vertices=[];normals=[]
+ for i in range(segments):
+  angle=i*math.tau/segments;radial=Vector((math.cos(angle),math.sin(angle),0))
+  circle=center+radial*radius
+  for j in range(sides):
+   phase=j*math.tau/sides
+   normal=(Vector((0,0,-math.cos(phase)))-radial*math.sin(phase)).normalized()
+   vertices.append(circle+normal*tube_radius);normals.append(normal)
+ faces=[]
+ for i in range(segments):
+  k=(i+1)%segments
+  for j in range(sides):faces.append((i*sides+j,i*sides+(j+1)%sides,k*sides+(j+1)%sides,k*sides+j))
+ result=A.mesh(name,vertices,faces,group,material,smooth=True)
+ result.data.normals_split_custom_set_from_vertices([Vector((normal.x,-normal.z,normal.y)) for normal in normals])
+ return result
+
 # Separate ladder rails, crossmembers and visible under-bed leaf springs.
 for side in [-1,1]:
  box('ladder rail',(side*.61,-.19,.32),(.13,.17,5.10),'Chassis','Work graphite',.018)
@@ -195,7 +215,7 @@ box('instrument panel',(-.49,.61,-.48),(.40,.13,.014),'Cabin','Screen glass',.01
 # z=-.4705..-.4675; the obsolete forward discs/ticks must not be rebuilt.
 rod('steering column',(-.49,.42,-.66),(-.49,.63,-.48),.042,'Cabin','Work graphite',10)
 c=Vector(PIVOTS['Steering'])
-tube('rubber steering rim',[c+Vector((.19*math.cos(i*math.tau/40),.19*math.sin(i*math.tau/40),0)) for i in range(40)],.021,'Steering','Work graphite',8,True)
+steering_ring('rubber steering rim',c,.19,.021,'Steering','Work graphite',40,8)
 box('steering centre',c,(.17,.10,.05),'Steering','Work graphite',.027)
 for angle in [.10*math.pi,.90*math.pi,1.5*math.pi]:rod('wheel spoke',c+Vector((math.cos(angle)*.055,math.sin(angle)*.055,0)),c+Vector((math.cos(angle)*.17,math.sin(angle)*.17,0)),.015,'Steering','Galvanised steel',8)
 for x in [-.58,-.43]:box('pedal',(x,-.06,-.71),(.09,.025,.15),'Cabin','Rubber',.009,((1,0,0),.28))

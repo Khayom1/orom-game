@@ -93,6 +93,18 @@ def patch(original,path):
 
 def validate(record,candidate=None):
  if candidate is None:candidate=(ROOT/record['path']).read_bytes()
+ # A later steering-only successor must first reconstruct this exact prior
+ # asset. The original dial-removal proof and its verifier below stay intact.
+ if sha(candidate)!=record['candidate_sha256']:
+  import importlib.util
+  spec=importlib.util.spec_from_file_location('orom_verified_rim_successor',ROOT/'tools/steering_quality_rim_patch.py')
+  rim=importlib.util.module_from_spec(spec);spec.loader.exec_module(rim)
+  successor=json.loads((ROOT/'assets/vehicles/instruments/rim_patch.json').read_text())
+  if successor!=rim.proof_for(successor['models']) or [row['path'] for row in successor['models']]!=list(rim.MODELS):raise ValueError('Invalid steering successor proof inventory')
+  rows=[row for row in successor['models'] if row['path']==record['path']]
+  if len(rows)!=1:raise ValueError('Missing exact steering successor')
+  candidate=rim.restore_prior(rows[0],candidate)
+  if sha(candidate)!=record['candidate_sha256']:raise ValueError('Steering successor does not restore the exact instrument phase')
  _,blob,_=unpack(candidate)
  original=pack(base64.b64decode(record['original_json_base64'],validate=True),blob[:record['original_binary_prefix_bytes']])
  expected,proof=patch(original,record['path'])

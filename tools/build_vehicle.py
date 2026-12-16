@@ -94,6 +94,26 @@ def tube(name,points,r,group,mat,sides=8,closed=False):
   for j in range(sides):fs.append((i*sides+j,i*sides+(j+1)%sides,k*sides+(j+1)%sides,k*sides+j))
  return mesh(name,vs,fs,group,mat,0.,True)
 
+def steering_ring(name,center,radius,tube_radius,group,mat,segments,sides):
+ # This ring alone lies in semantic XY. A fixed -Z cross-section axis avoids
+ # the generic path frame's +/-Z flip; every original ring point is retained
+ # up to a half-turn index permutation. Other tubes and body seams are unchanged.
+ center=Vector(center);vertices=[];normals=[]
+ for i in range(segments):
+  angle=i*math.tau/segments;radial=Vector((math.cos(angle),math.sin(angle),0))
+  circle=center+radial*radius
+  for j in range(sides):
+   phase=j*math.tau/sides
+   normal=(Vector((0,0,-math.cos(phase)))-radial*math.sin(phase)).normalized()
+   vertices.append(circle+normal*tube_radius);normals.append(normal)
+ faces=[]
+ for i in range(segments):
+  k=(i+1)%segments
+  for j in range(sides):faces.append((i*sides+j,i*sides+(j+1)%sides,k*sides+(j+1)%sides,k*sides+j))
+ result=mesh(name,vertices,faces,group,mat,0.,True)
+ result.data.normals_split_custom_set_from_vertices([p(normal) for normal in normals])
+ return result
+
 def panel(name,points,group,mat,thick=.035,bevel=.008):
  # Usually an X-side panel. Extrude into the cabin; window plane intentionally separate.
  vs=list(map(Vector,points));normal=(vs[1]-vs[0]).cross(vs[2]-vs[0]).normalized();n=len(vs)
@@ -290,8 +310,7 @@ block('instrument screen',(-.49,.61,-.48),(.40,.13,.014),'Cabin','Screen glass',
 rod('steering column',(-.49,.42,-.66),(-.49,.63,-.48),.045,'Cabin','Graphite trim')
 # Steering group origin lies at the centre of the rim and rotates on local Z.
 center=Vector(PIVOTS['Steering']);r=.19
-points=[center+Vector((r*math.cos(i*2*math.pi/48),r*math.sin(i*2*math.pi/48),0)) for i in range(48)]
-tube('leather steering rim',points,.022,'Steering','Dark leather',10,True)
+steering_ring('leather steering rim',center,r,.022,'Steering','Dark leather',48,10)
 block('wheel airbag',center,(.18,.11,.055),'Steering','Graphite trim',.035)
 for a in [math.pi*.08,math.pi*.92,math.pi*1.5]:
  rod('steering spoke',center+Vector((math.cos(a)*.065,math.sin(a)*.065,0)),center+Vector((math.cos(a)*.178,math.sin(a)*.178,0)),.016,'Steering','Brushed alloy',8)

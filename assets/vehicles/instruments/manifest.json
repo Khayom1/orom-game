@@ -21,9 +21,9 @@
   "scope": "Speed and engineRPM from existing simulation only. No invented fuel, odometer, temperature or working mirror.",
   "sources": {
     "tools/cabin_quality_assets.py": "616f59ba806ae2c9abff0370dc305a1fe95b4f51691936cac602835b592ef169",
-    "tools/cabin_quality_model_patch.py": "386e148c3d91e79d1fd475adb0142d9d822c9388cd77b21b3ffe549548b5e2ae",
-    "tools/build_vehicle.py": "555fa5bebe25a6d4cbe16824e70e0f7792586c577f398b88d6a7d7caf135e524",
-    "tools/build_rural_pickup.py": "6f040a729b40e552ac679f03f4e17efc4725e2837f74f572278be1436f2480d4",
+    "tools/cabin_quality_model_patch.py": "a04317d15f3de282737d49f9a547b82436c46b3ad461eddecd525afddce01edc",
+    "tools/build_vehicle.py": "aff0ad717573e3cceb08fb1d72c0d5557f373636ab3a732bb1e7a0d5ad9a834c",
+    "tools/build_rural_pickup.py": "2f208d3004e345aad891a643e141ed790c4256c26e866fe1f2ac6d3a33fdf0e9",
     "game/vehicle_instruments.gd": "8f27340c1c19b75b86cbabe156ab7fae52978eee15004131f8d37475fb7e4f0d"
   }
 }
