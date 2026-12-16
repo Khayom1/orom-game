@@ -1,0 +1,153 @@
+{
+  "actual_world_save_restore_verified": false,
+  "candidate_files_sha256": {
+    "README.md": "f0b086d6c05e5050f1cf04daa4a99a5a2edec6cb7e87062b79d8f1a7ad7e8110",
+    "fixtures/legacy-synthetic.cfg": "c88b8c90029ad022d6a32d2ce6895fbc26ef27e687bd81c7c989f53f22d10845",
+    "game/legacy_relationships_bridge.gd": "0781094323a3e40bcc69135033af57577c3143c81509007cb06499f8d00f8601",
+    "handoff/INTEGRATION.md": "23e90a245ac0e27c821380348ae4f52ec47000e291e1134027fa11e938205113",
+    "handoff/evidence.json": "f212daf2b2c9e563d488e366bd4726d4a7833fe34895ad9a7e1330767f0d211d",
+    "handoff/source-lock.json": "db330afcdb58e373a4627897dd13772cb4f7bec47444ae6fb56ff0ebb25b3b32",
+    "legacy_config.py": "74547ee4c10c724ce425e6334e5477058bd50d0a23fa8539f28aff2489b711ab",
+    "legacy_relationships.py": "3b164ecc84441f8a7c8a9b30f2db89ce6b22689416eb2c720d03551bfafa0afa",
+    "verify_legacy_relationships.py": "a1dbb927cd9cb5c967f4261af28a66c66ad8a5c5391602961edf213f0dab742d"
+  },
+  "configured_native_owner_receipt_or_lease_available": false,
+  "engine_source_reference_only": [
+    "https://github.com/godotengine/godot/blob/35e80b3a8822a9df9be390814b62f44c0a9c69e8/core/io/config_file.cpp",
+    "https://github.com/godotengine/godot/blob/35e80b3a8822a9df9be390814b62f44c0a9c69e8/core/variant/variant_parser.cpp"
+  ],
+  "fixture": {
+    "actual_write_performed": false,
+    "native_scope_cryptographically_authenticated_by_fixture": false,
+    "negative_controls": {
+      "absent_explicit_backup_no_primary_fallback": "bounded_read_failed",
+      "absent_explicit_primary_no_backup_fallback": "bounded_read_failed",
+      "ambiguous_assignment_name": "resident_key_alias",
+      "bad_negative_underflow": "relationship_float_underflow",
+      "bounded_empty_sections_129": "legacy_section_count_bound",
+      "checkpoint_stale_observation_basename_OROM-world-v2.save.bak": "unsupported_or_replaced_file_identity",
+      "checkpoint_stale_observation_canonical_regular_stable_1": "unsupported_or_replaced_file_identity",
+      "checkpoint_stale_observation_content_92": "verified_input_changed",
+      "checkpoint_stale_observation_lease_id_eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea": "unsupported_or_replaced_file_identity",
+      "checkpoint_stale_observation_link_count_2": "unsupported_or_replaced_file_identity",
+      "checkpoint_stale_observation_link_count_True": "unsupported_or_replaced_file_identity",
+      "checkpoint_stale_observation_root_id_eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea": "unsupported_or_replaced_file_identity",
+      "different_active_request_ticket": "stale_or_mismatched_continue",
+      "different_bound_slot": "cross_slot_or_checkpoint_supplement",
+      "duplicate_dialogue_field": "duplicate_or_unbounded_legacy_dict_key",
+      "duplicate_json_identity": "duplicate_supplement_key",
+      "folded_future_section_alias": "duplicate_or_aliased_section",
+      "followup_occupied_destination_no_overwrite": "stale_or_occupied_publish_plan",
+      "invalid_float_rounded": "resident_value_bits_changed",
+      "invalid_outer_receipt_checkpoint_name": "invalid_checkpoint_binding",
+      "invalid_outer_receipt_checkpoint_sha256": "invalid_checkpoint_binding",
+      "invalid_outer_receipt_exclusive_lease_validated": "unverified_native_scope",
+      "invalid_outer_receipt_private_root_validated": "unverified_native_scope",
+      "invalid_outer_receipt_source_commit": "unverified_native_scope",
+      "missing_numbered_never_reads_default": "bounded_read_failed",
+      "mutated_checkpoint_never_replaces_source": "verified_input_changed",
+      "native_receipt_boolean_epoch_not_literal_integer": "stale_or_mismatched_continue",
+      "no_implicit_legacy_on_continue_with_no_admitted_supplement": "scoped_continue_requires_exact_admitted_artifact",
+      "nonprimitive_config_constructor": "unsupported_variant_or_truncated_value",
+      "occupied_destination_no_overwrite": "stale_or_occupied_publish_plan",
+      "opaque_actor_alias": "opaque_attempted_live_actor",
+      "opaque_key_control_not_allowed_by_original_document": "invalid_opaque_legacy_identity",
+      "opaque_key_over_original_limit": "invalid_opaque_legacy_identity",
+      "opaque_multiple_assignments": "opaque_legacy_multi_assignment",
+      "out_of_range_rounds_to_one": "relationship_outside_stock_range",
+      "permission_revoked_at_read_0": "reader_authority_lost",
+      "permission_revoked_at_read_1": "reader_authority_lost",
+      "permission_revoked_at_read_2": "reader_authority_lost",
+      "precommit_nonliteral_or_revoked_live_authority_1": "reader_authority_lost",
+      "precommit_nonliteral_or_revoked_live_authority_False": "reader_authority_lost",
+      "prior_context_cannot_cross_epoch": "stale_or_cross_slot_followup",
+      "prior_context_cannot_cross_profile_scope": "stale_or_cross_slot_followup",
+      "prior_context_cannot_cross_ticket": "stale_or_cross_slot_followup",
+      "scope_digest_turn_changed": "cross_slot_or_checkpoint_supplement",
+      "unbound_legacy_pair_for_01_OROM-world-v2-slot-01.save": "legacy_pair_unproven_or_cross_slot",
+      "unbound_legacy_pair_for_default_OROM-world-v2.save.bak": "legacy_pair_unproven_or_cross_slot",
+      "unterminated_cfg": "truncated_or_nul_legacy",
+      "untrusted_extra": "unrecognized_supplement_schema"
+    },
+    "negative_controls_count": 48,
+    "non_offline_or_non_continue_mode_refusals_zero_reads": 117,
+    "old_real_save_objects_read": false,
+    "positives": {
+      "create_only_rechecks_exact_double_observations": "EXACT_CREATE_ONLY_PLAN_CALLER_ATOMIC_COMMIT_REQUIRED",
+      "exact_1024_character_opaque_key_record_roundtrip": true,
+      "exact_128_section_boundary_preserves_rows_and_opaque_records": true,
+      "explicit_primary_reads_only_selected_checkpoint_and_digest_bound_supplement": [
+        "OROM-world-v2.save",
+        "OROM-world-v2.save.relationships-v1-4153e74465c3023a304049555f40b796bb1885720855f3c60630b0ef85c3d059.json"
+      ],
+      "explicit_same_byte_backup_not_a_fallback": [
+        "OROM-world-v2.save.bak",
+        "OROM-world-v2.save.relationships-v1-4153e74465c3023a304049555f40b796bb1885720855f3c60630b0ef85c3d059.json"
+      ],
+      "explicit_slot08_never_checks_default_or_legacy": [
+        "OROM-world-v2-slot-08.save",
+        "OROM-world-v2-slot-08.save.relationships-v1-4153e74465c3023a304049555f40b796bb1885720855f3c60630b0ef85c3d059.json"
+      ],
+      "legacy_exact_decimal_and_signed_zero_and_subnormal": [
+        [
+          "farzona",
+          "-0.000e+4",
+          "8000000000000000"
+        ],
+        [
+          "daler",
+          "4.9406564584124654e-324",
+          "0000000000000001"
+        ],
+        [
+          "manizha",
+          "0.000e-4",
+          "0000000000000000"
+        ],
+        [
+          "kamol",
+          "9.999999999999998e-1",
+          "3feffffffffffffe"
+        ],
+        [
+          "nilufar",
+          "-1.0",
+          "bff0000000000000"
+        ],
+        [
+          "firuz",
+          "-1.2345678901234567E-9",
+          "be1535afdf5ae86d"
+        ]
+      ],
+      "same_scope_successor_keeps_opaque_and_original_unchanged": true,
+      "unknown_assignment_byte_sha256": {
+        "dialogue/unknown_note": "6b283738282fa38ce1a28f88f3ca230056770077c72f3e559d07fb0418cc90c6",
+        "future/\u041a\u0430\u043b\u0438\u0434": "21d447e6e7961b60c8917c984770419f1beca7215514af9d745ed2a0fb919a6f",
+        "relationships/new_household": "4123c6149e1d61336fd19c1b8bad9db8db02db8bca3325426aeea09898217890"
+      },
+      "unknown_byte_total": 184
+    },
+    "private_live_roots_scanned": false,
+    "synthetic_fixture_hash": "86f779743dca8949f43e714b1594c8eeaf6def0d426c7f07baec0788f9bafc86"
+  },
+  "godot_executed": false,
+  "schema": "orom.lr102.independent-legacy-relationships/1",
+  "source": {
+    "first_parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+    "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "native_bridge_declares_no_storage_api": true,
+    "native_bridge_snapshot_order_verified_statically": true,
+    "read_stock_blob_ids": {
+      "game/dialogue.gd": "da6eda51185401c3a3f58f456108900048f5a51c",
+      "game/living_world.gd": "f1c8d8c3286ec67547f752052eb885f13cd38689",
+      "game/npc.gd": "53698e8d3f7d32e7327e7a5d6c4c493073e70c31",
+      "game/village_residents.gd": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6",
+      "game/world_save.gd": "18066e9479863defd7d6a8700a25ba9ec8f45153"
+    },
+    "relationships_absent_from_stock_world_checkpoint": true,
+    "stock_dialogue_and_households_remain_separate": true,
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "verdict": "ACCEPT_ISOLATED_FIXTURE_ONLY"
+}
