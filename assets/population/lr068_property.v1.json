@@ -1,0 +1,1270 @@
+{
+  "evidence_pins": {
+    "fleet_catalog": {
+      "blob": "3728f7ad4330c603f0dfefb4497640f259129c40",
+      "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "path": "game/fleet_parking_catalog.gd"
+    },
+    "fleet_main": {
+      "blob": "6f01d87889870b2ee6d06f4719cce1cf174a3441",
+      "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "path": "game/product_world.gd"
+    },
+    "fleet_sarband": {
+      "blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "path": "game/village_layout.gd"
+    },
+    "infill": {
+      "blob": "8902a874be85569ffc32d815e174ae772faeefea",
+      "commit": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "path": "game/rural_home_plots.gd"
+    },
+    "infill_registry": {
+      "blob": "87a0f81b5c71141624ae12d2e060359bf74281d5",
+      "commit": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "path": "game/infill_household_registry.gd"
+    },
+    "livestock": {
+      "blob": "392302a76c852f7898ad32c9024c558e229bc2d2",
+      "commit": "2618c9a357dc02066c126d130999efbb51bd38a7",
+      "path": "assets/livestock/lr060_inventory.v1.json"
+    },
+    "roster": {
+      "blob": "9dfcf67d2bb1923ff98533747bcb6a2ab31204c3",
+      "commit": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "path": "assets/population/roster.v1.json"
+    },
+    "rural": {
+      "blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "commit": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "path": "game/rural_layout.gd"
+    },
+    "sarband": {
+      "blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "commit": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "path": "game/village_layout.gd"
+    }
+  },
+  "households": [
+    {
+      "home": {
+        "id": "home_01",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "family_01",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_family_01_sheep",
+            "planned_counts_by_age": {
+              "adult": 2,
+              "lamb": 1
+            },
+            "planned_shelter_id": "lr060_family_01_sheep_shelter",
+            "species_id": "sheep"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [
+          {
+            "home_id": "home_01",
+            "id": "family_01_car",
+            "owner_resident_id": "navruz"
+          }
+        ],
+        "state": "source_bound_side_review"
+      }
+    },
+    {
+      "home": {
+        "id": "home_02",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "family_02",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_family_02_chicken",
+            "planned_counts_by_age": {
+              "adult": 3,
+              "chick": 2
+            },
+            "planned_shelter_id": "lr060_family_02_chicken_shelter",
+            "species_id": "chicken"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "home_03",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "family_03",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_family_03_goat",
+            "planned_counts_by_age": {
+              "adult": 2,
+              "kid": 1
+            },
+            "planned_shelter_id": "lr060_family_03_goat_shelter",
+            "species_id": "goat"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [
+          {
+            "home_id": "home_03",
+            "id": "family_03_car",
+            "owner_resident_id": "bahrom"
+          }
+        ],
+        "state": "source_bound_side_review"
+      }
+    },
+    {
+      "home": {
+        "id": "bog_home_01",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "bog_family_01",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_bog_family_01_cattle",
+            "planned_counts_by_age": {
+              "adult": 1,
+              "calf": 1
+            },
+            "planned_shelter_id": "lr060_bog_family_01_cattle_shelter",
+            "species_id": "cattle"
+          },
+          {
+            "plan_group_id": "lr060_bog_family_01_dog",
+            "planned_counts_by_age": {
+              "adult": 1
+            },
+            "planned_shelter_id": "lr060_bog_family_01_dog_shelter",
+            "species_id": "dog"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "bog_home_02",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "bog_family_02",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_bog_family_02_chicken",
+            "planned_counts_by_age": {
+              "adult": 3,
+              "chick": 2
+            },
+            "planned_shelter_id": "lr060_bog_family_02_chicken_shelter",
+            "species_id": "chicken"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "bog_home_03",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "bog_family_03",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_bog_family_03_goat",
+            "planned_counts_by_age": {
+              "adult": 2,
+              "kid": 1
+            },
+            "planned_shelter_id": "lr060_bog_family_03_goat_shelter",
+            "species_id": "goat"
+          },
+          {
+            "plan_group_id": "lr060_bog_family_03_chicken",
+            "planned_counts_by_age": {
+              "adult": 3,
+              "chick": 2
+            },
+            "planned_shelter_id": "lr060_bog_family_03_chicken_shelter",
+            "species_id": "chicken"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [
+          {
+            "home_id": "bog_home_03",
+            "id": "bogiston_pickup",
+            "owner_resident_id": "bog_aziz"
+          }
+        ],
+        "state": "source_bound_side_review"
+      }
+    },
+    {
+      "home": {
+        "id": "cha_home_01",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "cha_family_01",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_cha_family_01_cattle",
+            "planned_counts_by_age": {
+              "adult": 1,
+              "calf": 1
+            },
+            "planned_shelter_id": "lr060_cha_family_01_cattle_shelter",
+            "species_id": "cattle"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "cha_home_02",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "cha_family_02",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_cha_family_02_sheep",
+            "planned_counts_by_age": {
+              "adult": 2,
+              "lamb": 1
+            },
+            "planned_shelter_id": "lr060_cha_family_02_sheep_shelter",
+            "species_id": "sheep"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "cha_home_03",
+        "state": "source_bound_legacy"
+      },
+      "household_id": "cha_family_03",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_cha_family_03_cattle",
+            "planned_counts_by_age": {
+              "adult": 1,
+              "calf": 1
+            },
+            "planned_shelter_id": "lr060_cha_family_03_cattle_shelter",
+            "species_id": "cattle"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p010",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p010",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p011",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p011",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p012",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p012",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p013",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p013",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p014",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p014",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p015",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p015",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p016",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p016",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p017",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p017",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p018",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p018",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p019",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p019",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p020",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p020",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "sarband",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "bog_infill_01",
+        "state": "source_bound_bogiston_review_pilot"
+      },
+      "household_id": "household_p021",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_household_p021_cattle",
+            "planned_counts_by_age": {
+              "adult": 1,
+              "calf": 1
+            },
+            "planned_shelter_id": "lr060_household_p021_cattle_shelter",
+            "species_id": "cattle"
+          },
+          {
+            "plan_group_id": "lr060_household_p021_cat",
+            "planned_counts_by_age": {
+              "adult": 1
+            },
+            "planned_shelter_id": "lr060_household_p021_cat_shelter",
+            "species_id": "cat"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "id": "bog_infill_02",
+        "state": "source_bound_bogiston_review_pilot"
+      },
+      "household_id": "household_p022",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_household_p022_chicken",
+            "planned_counts_by_age": {
+              "adult": 3,
+              "chick": 2
+            },
+            "planned_shelter_id": "lr060_household_p022_chicken_shelter",
+            "species_id": "chicken"
+          },
+          {
+            "plan_group_id": "lr060_household_p022_domestic_duck",
+            "planned_counts_by_age": {
+              "adult": 3
+            },
+            "planned_shelter_id": "lr060_household_p022_domestic_duck_shelter",
+            "species_id": "domestic_duck"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p023",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p023",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [
+          {
+            "plan_group_id": "lr060_household_p023_sheep",
+            "planned_counts_by_age": {
+              "adult": 2,
+              "lamb": 1
+            },
+            "planned_shelter_id": "lr060_household_p023_sheep_shelter",
+            "species_id": "sheep"
+          }
+        ],
+        "state": "proposed_side_review_only",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p024",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p024",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p025",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p025",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p026",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p026",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p027",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p027",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p028",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p028",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p029",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p029",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p030",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p030",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "bogiston",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p031",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p031",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p032",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p032",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p033",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p033",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p034",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p034",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p035",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p035",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p036",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p036",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p037",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p037",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p038",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p038",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p039",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p039",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    },
+    {
+      "home": {
+        "planned_plot_key": "p040",
+        "state": "awaiting_placement"
+      },
+      "household_id": "household_p040",
+      "land": {
+        "parcel_ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "livestock": {
+        "planned_groups": [],
+        "state": "no_candidate_in_pinned_plan",
+        "verified_ownership_ids": []
+      },
+      "other_resources": {
+        "ids": [],
+        "state": "unmapped_no_rights_claim"
+      },
+      "site_id": "chashmasor",
+      "vehicles": {
+        "claims": [],
+        "state": "no_private_vehicle_evidence"
+      }
+    }
+  ],
+  "promotion": {
+    "blockers": [
+      "unplaced_households",
+      "no_verified_land_rights",
+      "no_live_lr060_livestock_ownership",
+      "separate_review_vehicle_candidate",
+      "no_integrated_property_save_replay"
+    ],
+    "ready": false
+  },
+  "schema": 1,
+  "scope": "review_index_only_not_runtime",
+  "stats": {
+    "awaiting_home": 29,
+    "beach_shared": 1,
+    "candidate_livestock_households": 12,
+    "community_pool": 17,
+    "households": 40,
+    "known_private_rides": 3,
+    "planned_livestock_animals": 48,
+    "source_bound_homes": 11,
+    "verified_land_parcels": 0,
+    "verified_lr060_owned_animals": 0
+  },
+  "unassigned_shared_vehicle_ids": {
+    "beach": [
+      "beach"
+    ],
+    "community_pool": [
+      "pool_bogiston_01",
+      "pool_bogiston_02",
+      "pool_bogiston_03",
+      "pool_bogiston_04",
+      "pool_chashma_01",
+      "pool_chashma_02",
+      "pool_chashma_03",
+      "pool_lower_01",
+      "pool_lower_02",
+      "pool_meadow_01",
+      "pool_meadow_02",
+      "pool_orchard_01",
+      "pool_orchard_02",
+      "pool_orchard_03",
+      "pool_sarband_01",
+      "pool_sarband_02",
+      "pool_spring_01"
+    ]
+  }
+}
