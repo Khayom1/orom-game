@@ -1,0 +1,89 @@
+{
+  "active_runtime": false,
+  "base_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "base_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "exact_public_preimages": {
+    "game/audio_manager.gd": {
+      "bytes": 13208,
+      "git_blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+      "sha256": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7"
+    },
+    "game/lan_session.gd": {
+      "bytes": 47267,
+      "git_blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+      "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+    },
+    "game/main.gd": {
+      "bytes": 46651,
+      "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    "game/main.tscn": {
+      "bytes": 163,
+      "git_blob": "4676d2643b5b667f8dfc82d6882ecb3563c3f86c",
+      "sha256": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21"
+    },
+    "game/performance_meter.gd": {
+      "bytes": 7300,
+      "git_blob": "3e259dbf1452a7013868d472551e21d0488d1060",
+      "sha256": "5bf465c6965493c45d90d0b5f17110d8607a242c9a3ddf82acd5542c3c97334f"
+    },
+    "game/settings_panel.gd": {
+      "bytes": 9563,
+      "git_blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+      "sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+    },
+    "game/world_save.gd": {
+      "bytes": 19026,
+      "git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+      "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    },
+    "project.godot": {
+      "bytes": 826,
+      "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    }
+  },
+  "lan_v2_source_context": {
+    "bridge_implemented": false,
+    "commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+    "member": "game/lr099/lan_group_session.gd",
+    "sha256": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27"
+  },
+  "overlay_adds": {
+    "game/lr099_startup/startup_flow.gd": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+    "game/lr099_startup/startup_menu.gd": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30",
+    "game/lr099_startup/startup_menu.tscn": "adf06e8903cb1a7f399386bedbf582017d330ac71c37f8547931fd5c7567e311",
+    "game/lr099_startup/startup_policy.gd": "ba6e58f2bff3791432e5b9448869535493576eac1828cca586f047a974ce593a",
+    "game/lr099_startup/startup_settings.gd": "5c874f16f93737e347e363d95d991268aac771c420eeafb787d0e37cec3f2c47",
+    "qa/lr099_startup_menu_test.gd": "2912e99901f22d4736ad257a4c8aa8f8ca4736b17d9adbe1f6524ba044528e0e",
+    "tests/test_lr099_startup_contract.py": "7f7f105cdd498a5bd939a73d433235eff9150176b2487dc13fac02964a1db04e"
+  },
+  "owner_lr099": "25ab7803952aa714705eaa39f0710a350fd90fda",
+  "protected_no_edits_paths": [
+    "project.godot",
+    "game/main.gd",
+    "game/main.tscn",
+    "game/world_save.gd",
+    "game/lan_session.gd",
+    "game/settings_panel.gd",
+    "game/audio_manager.gd",
+    "game/performance_meter.gd"
+  ],
+  "public_draft_pr": 90,
+  "runtime_preconditions": [
+    "existing Main ownership confirmed and public source merged only by owner-reviewed integration",
+    "receiver verifies explicit new distinct empty slot or real compatible Continue before ticket acceptance",
+    "before attach/setup hold player, controls, checkpoint autosave and both independent resident sidecars under the village candidate gate; selected WorldCheckpoint alone owns persistence; only after place_once arm regular New input/saving",
+    "room/generation/epoch/revision/route belong to reviewed LAN v2; pending and acknowledged held are display only with exact gameplay_permitted=false; refuse legacy started and leave all LAN gameplay integration held",
+    "LAN start bridge stamps the exact local start_ticket captured at dispatch on host failure/pending/held; typed exact v2 reason and cohort transitions only, guest no local host ticket",
+    "Ready bridge validates original generation/room/epoch/local-peer at dispatch; any authenticated membership epoch increase retires prior Ready, and only a later same-cohort revision can acknowledge it",
+    "LAN discovery bridge passes only terminal results using the exact route and separate scan ticket captured at dispatch; discovered join must retain v2 opaque room key",
+    "settings integration applies the validated 14-key legacy projection to the final exact runtime; tg-TJ locally retained"
+  ],
+  "safe_handoff_cut_lr102": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+  "schema": "orom.lr099.startup-handoff/1",
+  "sole_native_lease": "unknown",
+  "supersedes_unpublished_menu_handoff_sha256": "e52b0ff6e957391d03061cda9d934bc65f03ba5228ca08f7e4d4802bc004bcec",
+  "tested_native": false
+}

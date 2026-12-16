@@ -1,0 +1,13 @@
+{
+  "Godot_engine_started": false,
+  "checks": {
+    "lan": 1743,
+    "settings": 258,
+    "source": 94,
+    "workflow": 674
+  },
+  "native_UI_or_LAN": false,
+  "scope": "isolated source candidate on exact #90",
+  "settings_behavior": "reference filesystem model; native QA not run",
+  "source_parser_files": 5
+}

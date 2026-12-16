@@ -1,0 +1,54 @@
+{
+  "apk_or_release_allowed": false,
+  "base_exact": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidate_bytes": 114562,
+  "candidate_files": 10,
+  "combined_lan_source": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27",
+  "flow_directly_translated": true,
+  "lan": {
+    "blocked_after_real_veto_reasons": [],
+    "held_never_has_world_authority": true,
+    "invalid_display_only_phase_accepted": [],
+    "keyed_selection_retains_exact_hint": true,
+    "old_route_scan_and_protocol_are_rejected": true,
+    "ready_rebase_revision_mutation_checks": 8,
+    "real_host_and_guest_pending_then_held": 2,
+    "stuck_ready_after_membership_epoch_changed": false
+  },
+  "native_execution": false,
+  "physics_menu_integration": false,
+  "preimages": 8,
+  "rating": "PASS",
+  "save_presence_authority_combinations": 8,
+  "settings_layout": {
+    "legacy_settings_keys": 14,
+    "legacy_slider_ranges": 6,
+    "min_touch_layout_units": 54,
+    "native_screen_fit_or_touch_verified": false,
+    "nominal_inner_width_before_fonts_and_scrollbars": {
+      "320": 264,
+      "360": 304,
+      "412": 356,
+      "720": 664,
+      "1280": 676
+    },
+    "room_button_text_clip": true,
+    "verified_settings_source_scope": "same-directory inactive generation only"
+  },
+  "source_controls_by_mode": {
+    "-IB": 2769,
+    "-OB": 2769
+  },
+  "source_file_hashes": {
+    "README.md": "9a491d506f05287dfe8c1e675eeae409a68b4084e7072408fd8622daa364317c",
+    "game/lr099_startup/startup_flow.gd": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+    "game/lr099_startup/startup_menu.gd": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30",
+    "game/lr099_startup/startup_menu.tscn": "adf06e8903cb1a7f399386bedbf582017d330ac71c37f8547931fd5c7567e311",
+    "game/lr099_startup/startup_policy.gd": "ba6e58f2bff3791432e5b9448869535493576eac1828cca586f047a974ce593a",
+    "game/lr099_startup/startup_settings.gd": "5c874f16f93737e347e363d95d991268aac771c420eeafb787d0e37cec3f2c47",
+    "integration/lr099_startup_handoff.json": "2b9a5529b719903b16a1ce1fa3b03fa077f8893a0078310c2f3520f8828dfde1",
+    "qa/lr099_startup_menu_test.gd": "2912e99901f22d4736ad257a4c8aa8f8ca4736b17d9adbe1f6524ba044528e0e",
+    "source-receipt.json": "8385f3fa24db6e1b45e2bcea82618c7ef2013bdd554605204fb9e5c5c2349e92",
+    "tests/test_lr099_startup_contract.py": "7f7f105cdd498a5bd939a73d433235eff9150176b2487dc13fac02964a1db04e"
+  }
+}
