@@ -1,0 +1,51 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "ambient_fallback.tscn": {
+      "bytes": 901,
+      "sha256": "199512b09e5913a445c770abe06e34da00aa5e09c4dafc5d48fb6cddec48bcd4"
+    },
+    "day.tscn": {
+      "bytes": 901,
+      "sha256": "36155d1eacd49721a646976bd7c745576e7d308631a216a41348f3195bb605bf"
+    },
+    "fog.tscn": {
+      "bytes": 898,
+      "sha256": "070927342788219b2897269c707cc17ebad1a42fbc44a02f6bb64efb53f91ec5"
+    },
+    "night.tscn": {
+      "bytes": 904,
+      "sha256": "7cb5d11b6ed89b5917ea155758383ab63221ec2460a5903e5f075cf32ccae82b"
+    },
+    "reference_stage.gltf": {
+      "bounds": [
+        [
+          -10.0,
+          0.0,
+          -8.5
+        ],
+        [
+          10.0,
+          2.77,
+          8.5
+        ]
+      ],
+      "bytes": 17655,
+      "canonical": "j3_013_lighting_references__reference_stage",
+      "materials": 1,
+      "sha256": "a5231f1079c841ff3a8f24a0bc2553d5f47b47ed81d544b7c96f875b2f6b9436",
+      "triangles": 104,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-013-lighting-references"
+}

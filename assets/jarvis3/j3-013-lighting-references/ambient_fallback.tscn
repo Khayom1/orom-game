@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://reference_stage.gltf" id="1"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.48, 0.56, 0.59, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.71, 0.74, 0.73, 1)
+ambient_light_energy = 0.85
+fog_enabled = false
+fog_light_color = Color(0.48, 0.56, 0.59, 1)
+fog_density = 0.075
+
+[node name="VisualReference" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-40, -28, 0)
+light_energy = 0.0
+shadow_enabled = false
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(6, 4, 9)
+rotation_degrees = Vector3(-20, 31, 0)
+current = true
+
+[node name="Stage" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
