@@ -19,8 +19,8 @@
   "files": [
     {
       "file": "game/rural_layout.gd",
-      "bytes": 12601,
-      "sha256": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513"
+      "bytes": 14673,
+      "sha256": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5"
     },
     {
       "file": "game/rural_world.gd",
