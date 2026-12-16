@@ -1,0 +1,163 @@
+{
+  "APK_CI_PR": false,
+  "approved_non_target_context_rebind": {
+    "combined_sha256": "fd7db59ce3d2b45c205f3bcca39273dfd7d4cabf3ce9c8a74a616dc9b457e7f4",
+    "guard_commit": "e9fbe20fbaaa6140c5ec10ceffb35f7961be6ac5",
+    "original_git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "original_sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb",
+    "path": "game/world_save.gd",
+    "type": "approved non-target dependency context rebind only",
+    "witnesses": [
+      "func prepare_managed_start",
+      "func managed_startup_status",
+      "func holds_managed_solo_input",
+      "func start_managed_continue",
+      "_boot_phase = Boot.HELD",
+      "_boot_phase = Boot.RESTORED"
+    ],
+    "write_overlap": false,
+    "writer_admitted": false
+  },
+  "arbiter_input": {
+    "commit": "275b2df76fc5875f0e5bba9d1c5024011918ff3a",
+    "parent": "4db460cd287cfe67b38729b1cad332aeb6ee0940",
+    "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/",
+    "tree": "c8657100c5b8d50ea29009e4c577dea869d28de2"
+  },
+  "author_source_tests": {
+    "Godot_engine_started": false,
+    "candidate_tree": "dda628bacba165064d0129dd28c5d85759608018",
+    "checks": {
+      "identity": 35,
+      "refusal": 10,
+      "transaction": 11
+    },
+    "managed_writer_admitted": false,
+    "runtime_integration": false,
+    "total": 56
+  },
+  "candidate_tree": "dda628bacba165064d0129dd28c5d85759608018",
+  "canonical_plan_sha256": "783ffeaa554a522f23a665645dd3f76f20c84502b947a722d9438967a480f007",
+  "changes_since_foundation": {
+    "game/lr102_startup_input_gate.gd": {
+      "op": "ADD",
+      "sha256": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03"
+    },
+    "game/main.gd": {
+      "after": "399bf13566bbd64cc9dc328b1fe01783633c033fd8248a897f0034ba467f397f",
+      "before": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28",
+      "hunks": 13,
+      "op": "EXACT_PATCH"
+    },
+    "game/product_world.gd": {
+      "after": "ea8566228126bfa9559824326aea9106705ae89cc72be4e481bd52dfa95b84c6",
+      "before": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511",
+      "hunks": 10,
+      "op": "EXACT_PATCH"
+    }
+  },
+  "checkpoint_writer_held": true,
+  "default_main_changed": false,
+  "exact_context_matches": [
+    "game/lan_session.gd",
+    "game/living_world.gd",
+    "game/main.gd",
+    "game/phone.gd",
+    "game/player.gd",
+    "game/product_world.gd",
+    "game/touch_controls.gd",
+    "game/village_residents.gd"
+  ],
+  "foundation_exact_manifest_sha256": "609df9036056dfd000a596d49edb268b2ed08cdc22b7510976ddd7eabdc852d6",
+  "foundation_tree": "3e6c0f04835de982ab9ac30e17a6382577307de9",
+  "full_staged_tree_readback": true,
+  "holds": {
+    "apk_ci_device_release": {
+      "reason": "No build, CI, PR, APK, A35 or deployment; owner gates unchanged.",
+      "status": "HOLD"
+    },
+    "caption_native": {
+      "reason": "Bridge and corpus optional and inert. Host/site/LOS/presenter playback not verified.",
+      "status": "HOLD"
+    },
+    "catalog_asset_physical": {
+      "reason": "Catalog/intake and actual resource/site collision/LOD and forecourt proofs do not imply integration into this tree.",
+      "status": "HOLD"
+    },
+    "combined_receiver": {
+      "reason": "no startup dispatcher admitted or attached; actual managed placement/restore must be proven",
+      "status": "HOLD"
+    },
+    "lan_gameplay_voice": {
+      "reason": "Lobby source optional and disconnected. No real hosting, gameplay, voice or mixed versions.",
+      "status": "HOLD"
+    },
+    "main_productworld_input_arbiter": {
+      "reason": "exact reviewed source applied; activation/receiver/native tests held",
+      "status": "HOLD"
+    },
+    "read_only_managed_input": {
+      "reason": "do not become a save writer after input admission; separate durable writer and resident migration review required",
+      "status": "HOLD"
+    },
+    "shared_lease_native": {
+      "reason": "No verified separate native lease or native execution here; historical public source reconstructed, private state not recovered.",
+      "status": "HOLD"
+    },
+    "stable_installation_previous_saves": {
+      "reason": "No migration, live slot read or write, resident writer admission, or legacy sidecar conversion. Future managed input initially holds checkpoint and both resident writers; do not call admit_managed_solo.",
+      "status": "HOLD"
+    },
+    "startup_adapter_bridge": {
+      "reason": "New/Continue and LAN bridge handshake, authoritative slot/reservation checks, terminal callbacks and real lifecycle not wired.",
+      "status": "HOLD"
+    }
+  },
+  "living_world_sidecar_writer_held": true,
+  "managed_writer_admitted": false,
+  "managed_writer_held": true,
+  "native": false,
+  "native_engine_opened": false,
+  "physical_project_receipt_sha256": "9f5a4b0241a175b6e019080f9ddb7769946172008f89ca2b6117b43db8d9a31b",
+  "project_bytes": 23753234,
+  "project_files": 829,
+  "project_manifest_sha256": "26f98e96bda734ca8ae62212b99eec498ebada07333c7b1c4393cc4d4788b2e1",
+  "python_normal_and_optimized_same": true,
+  "runtime_integration": false,
+  "schema": "orom.lr103.input-arbiter-assembly/1",
+  "source_only": true,
+  "standalone_syntax_receipt": {
+    "Godot_engine_started": false,
+    "checked_files": [
+      "game/lr099/lan_beacon.gd",
+      "game/lr099/lan_group_session.gd",
+      "game/lr099/lan_lobby_policy.gd",
+      "game/lr099_startup/startup_flow.gd",
+      "game/lr099_startup/startup_menu.gd",
+      "game/lr099_startup/startup_policy.gd",
+      "game/lr099_startup/startup_settings.gd",
+      "game/lr102_startup_input_gate.gd",
+      "game/lr103_dialogue/dialogue_context_native.gd",
+      "game/lr103_dialogue/dialogue_host_bridge.gd",
+      "game/lr103_legacy/legacy_relationships_bridge.gd",
+      "game/main.gd",
+      "game/managed_checkpoint_policy.gd",
+      "game/product_world.gd",
+      "game/village_identity.gd",
+      "game/village_start_adapter.gd",
+      "game/village_start_policy.gd",
+      "game/world_save.gd"
+    ],
+    "checker": "standalone gdtoolkit 4.5.0 syntax only",
+    "count": 18,
+    "native_semantics": false,
+    "pass": true
+  },
+  "startup_receiver_included": false,
+  "stock_default_scene": "res://game/main.tscn",
+  "stock_legacy_path_intact_by_source_review": true,
+  "village_resident_sidecar_writer_held": true,
+  "writer_hold_scope": "future managed branch only; no real writer/lease/stock legacy execution observed",
+  "writer_interlock": "admit_managed_solo would change the exact held/restored checkpoint status and may enable disk IO; cannot follow or precede input admission; never call it here",
+  "writer_scan_scope": "Preserved exact optional definition; rejected direct invocation/quoted references in checked game GDScript. No runtime reachability claim."
+}

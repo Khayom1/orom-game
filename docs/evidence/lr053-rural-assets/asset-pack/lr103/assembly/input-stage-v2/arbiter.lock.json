@@ -1,0 +1,73 @@
+{
+  "arbiter": {
+    "commit": "275b2df76fc5875f0e5bba9d1c5024011918ff3a",
+    "files": {
+      "README.md": {
+        "bytes": 9200,
+        "git_blob": "20303bb06ba1126958e18b5b396ea21eee2badb9",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/README.md",
+        "sha256": "b9154c827d24bb4161f407d63069e41a519559900bb1cefbd661782582a35125"
+      },
+      "build_exact_patch.py": {
+        "bytes": 19566,
+        "git_blob": "18086f1fc64eb430dc9b47e15775193c57ff03e3",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/build_exact_patch.py",
+        "sha256": "c6ab8d196a9f79669a0e43629f02fefe5df1501a1d1dec4f961d9400b154ed34"
+      },
+      "game/lr102_startup_input_gate.gd": {
+        "bytes": 3169,
+        "git_blob": "84d59ded391837ff6dac978a20f4e0303b9d95ea",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/game/lr102_startup_input_gate.gd",
+        "sha256": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03"
+      },
+      "handoff/source-receipt.json": {
+        "bytes": 458,
+        "git_blob": "88d065f1f0cbc3ffd7a379a6f957ba897c608df4",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/handoff/source-receipt.json",
+        "sha256": "5e267f8cd0bd717473284eef4e324a0304d64546f9c7e36e80a1a74ff6f61526"
+      },
+      "handoff/startup-input-held.patch": {
+        "bytes": 21321,
+        "git_blob": "e35ab663af3dba451f057ca489dc0f9f8a1cc179",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/handoff/startup-input-held.patch",
+        "sha256": "6ec2f9855318461fd76a61e4b5da0c3c6cec6eb871b10e2a57f76acb4d8493d4"
+      },
+      "preimages.json": {
+        "bytes": 1869,
+        "git_blob": "1e32184bf5f6013ed6439f5f79b7324dd17261f9",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/preimages.json",
+        "sha256": "0c41219d6f58525515fc7c0aa928ef414998eedb148b0f1adbc0c46146ef2281"
+      },
+      "qa/lr102_input_gate_native_test.gd": {
+        "bytes": 3246,
+        "git_blob": "8447c9a444ec8a00f01a432d15174e43eb26bd38",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/qa/lr102_input_gate_native_test.gd",
+        "sha256": "77c99bc53a0ba40bcc0c2dd86e5b8fe555112791d4bd43af3c7ea9ea9c724432"
+      },
+      "qa/prepare_native_replay.py": {
+        "bytes": 1892,
+        "git_blob": "6b81f4db056061dcaafc37b35209146b1ee182ab",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/qa/prepare_native_replay.py",
+        "sha256": "fa5aad56f12ea1e26d3b40ed5c77fcf8649059e0fbee870dfa3de6b15c54894d"
+      },
+      "qa/test_input_arbiter.py": {
+        "bytes": 22624,
+        "git_blob": "2878393000239ff304e89dad79aabe5e55cb90f7",
+        "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/qa/test_input_arbiter.py",
+        "sha256": "5d42a6d1e50e53a23e4015e0d25aaa340a1e68c556b462cad933bd2b2f31ebd7"
+      }
+    },
+    "parent": "4db460cd287cfe67b38729b1cad332aeb6ee0940",
+    "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/input-arbiter-v2/",
+    "tree": "c8657100c5b8d50ea29009e4c577dea869d28de2"
+  },
+  "authority": {
+    "blob": "8ad504eacf91c118596aeb02634b8144a95a4d46",
+    "commit": "3698a430fc7f8ff08ac03f7023f3a3198e061742",
+    "lr": "LR-103",
+    "path": "LIVE_REQUESTS.md"
+  },
+  "foundation_manifest_sha256": "609df9036056dfd000a596d49edb268b2ed08cdc22b7510976ddd7eabdc852d6",
+  "foundation_tree": "3e6c0f04835de982ab9ac30e17a6382577307de9",
+  "schema": "orom.lr103.arbiter-inputs/1"
+}
