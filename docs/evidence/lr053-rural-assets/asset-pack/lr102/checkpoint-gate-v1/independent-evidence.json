@@ -1,0 +1,346 @@
+{
+  "actual_prepare_cases": [
+    {
+      "input": [
+        "continue",
+        "user://OROM-world-v2-slot-01.save",
+        "legacy",
+        false,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        true,
+        "armed",
+        false,
+        "user://OROM-world-v2-slot-01.save"
+      ]
+    },
+    {
+      "input": [
+        "new",
+        "user://OROM-world-v2-slot-01.save",
+        "legacy",
+        false,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        true,
+        "armed",
+        false,
+        "user://OROM-world-v2-slot-01.save"
+      ]
+    },
+    {
+      "input": [
+        "lan_guest",
+        "",
+        "legacy",
+        false,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        true,
+        "armed",
+        false,
+        ""
+      ]
+    },
+    {
+      "input": [
+        "new",
+        "../unbound",
+        "legacy",
+        false,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        false,
+        "rejected",
+        false,
+        "stock"
+      ]
+    },
+    {
+      "input": [
+        "continue",
+        "user://OROM-world-v2-slot-01.save",
+        "legacy",
+        false,
+        true,
+        false,
+        false
+      ],
+      "result": [
+        false,
+        "rejected",
+        false,
+        "stock"
+      ]
+    },
+    {
+      "input": [
+        "continue",
+        "user://OROM-world-v2-slot-01.save",
+        "legacy",
+        false,
+        false,
+        true,
+        false
+      ],
+      "result": [
+        false,
+        "rejected",
+        false,
+        "stock"
+      ]
+    },
+    {
+      "input": [
+        "continue",
+        "user://OROM-world-v2-slot-01.save",
+        "legacy",
+        false,
+        false,
+        false,
+        true
+      ],
+      "result": [
+        false,
+        "rejected",
+        false,
+        "stock"
+      ]
+    },
+    {
+      "input": [
+        "continue",
+        "user://OROM-world-v2-slot-01.save",
+        "legacy",
+        true,
+        true,
+        true,
+        true
+      ],
+      "result": [
+        false,
+        "legacy",
+        true,
+        "stock"
+      ]
+    },
+    {
+      "input": [
+        "continue",
+        "user://OROM-world-v2-slot-01.save",
+        "armed",
+        false,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        false,
+        "armed",
+        true,
+        "stock"
+      ]
+    }
+  ],
+  "actual_scalar_flow_with_native_effect_shims": {
+    "corrupt": {
+      "modeled_calls": {
+        "load": 1,
+        "lock": 2,
+        "signal": 1
+      },
+      "phase": "blocked",
+      "writer_enabled": false
+    },
+    "guest": {
+      "modeled_calls": {
+        "lock": 1,
+        "signal": 1
+      },
+      "phase": "held",
+      "writer_enabled": false
+    },
+    "guest_during_apply": {
+      "modeled_calls": {
+        "load": 1,
+        "lock": 2,
+        "signal": 1
+      },
+      "phase": "blocked",
+      "writer_enabled": false
+    },
+    "host": {
+      "modeled_calls": {
+        "lock": 1,
+        "signal": 1
+      },
+      "phase": "held",
+      "writer_enabled": false
+    },
+    "missing": {
+      "modeled_calls": {
+        "load": 1,
+        "lock": 2,
+        "signal": 1
+      },
+      "phase": "blocked",
+      "writer_enabled": false
+    },
+    "quarantine": {
+      "modeled_calls": {
+        "capture": 1,
+        "load": 1,
+        "lock": 1,
+        "memory_restore": 1,
+        "signal": 1
+      },
+      "phase": "admitted",
+      "writer_enabled": false
+    },
+    "rejected_late": {
+      "modeled_calls": {},
+      "phase": "rejected",
+      "writer_enabled": false
+    },
+    "revoked": {
+      "modeled_calls": {
+        "load": 1,
+        "lock": 2,
+        "signal": 1
+      },
+      "phase": "blocked",
+      "writer_enabled": false
+    },
+    "stock_opt_out": {
+      "modeled_calls": {
+        "load": 1,
+        "signal": 1
+      },
+      "phase": "legacy",
+      "writer_enabled": true
+    },
+    "valid": {
+      "modeled_calls": {
+        "capture": 1,
+        "load": 1,
+        "lock": 1,
+        "memory_restore": 1,
+        "save": 1,
+        "signal": 1
+      },
+      "phase": "admitted",
+      "writer_enabled": true
+    }
+  },
+  "candidate": {
+    "generated_world_save_sha256": "fd7db59ce3d2b45c205f3bcca39273dfd7d4cabf3ce9c8a74a616dc9b457e7f4",
+    "patch_sha256": "ed1fa7c4d7521af1e5f2fabdaa4e2f7441b72754c1b464d3e435e2e7eb5996c7",
+    "policy_sha256": "397604be60f932127857438b126615152b1c501250418d5c0ee8d538f08bb19e"
+  },
+  "exact_related_stock_blobs": {
+    "game/lan_session.gd": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+    "game/main.gd": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "game/product_world.gd": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+    "game/touch_controls.gd": "5c6ca5d191e9beb952beb38660edcbf90ff2a78e",
+    "game/world_save.gd": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "qa/ridge_save_test.gd": "655ae19c7a764bcb28033e7b12092dfa03e50296",
+    "qa/world_save_session_test.gd": "ccbdefef283f7db3cedd07fc2a79f3bd79434f72",
+    "qa/world_save_test.gd": "de3940d4d14543ff39c28009b36bd951dd1136fc"
+  },
+  "historical_source": {
+    "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "stock_sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "native": "HOLD all native compile/mount/test, roles, genuine checkpoint I/O and integration",
+  "negative_controls": {
+    "admitted_to_write_as_guest": "policy decision mismatch may_save_disk ('admitted', 'hosting', True)",
+    "bad_pending_authority": "missing/reordered checkpoint guard: Boot.memory_role",
+    "early_attach_leaks_legacy": "opt-in preparation leaked authority: (False, 'legacy', True, 'stock') vs (False, 'rejected', False, 'stock')",
+    "post_abort_input_enabled": "missing/reordered checkpoint guard: _block_managed_start(reason)",
+    "rewind_legacy_decode_object": "stock v2 payload/restore/capture functions modified",
+    "same_path_different_stock": "bad preimage/context",
+    "ungated_checkpoint_read": "missing/reordered checkpoint guard: Boot.may_read_disk",
+    "wrong_patch_file": "unexpected path or publication surface"
+  },
+  "policy_cases": {
+    "canonical": 19,
+    "intent_path_valid": 114,
+    "may_admit": 21120,
+    "may_queue_or_apply": 4224,
+    "may_read_disk": 2112,
+    "may_resume_player": 2112,
+    "may_save_disk": 2112,
+    "may_start_continue": 12672,
+    "memory_role": 8,
+    "role_revokes_startup": 2112
+  },
+  "residual_owner_gates": [
+    "current J1 code and writer/engine lease unknown",
+    "externally authorized same-ticket selected metadata and living/household sidecars locked",
+    "Main and ProductWorld need their own input arbiter",
+    "native ground remains validated by ordinary restore loop only",
+    "no direct static IO outside owned checkpoint route admitted",
+    "legacy host/guest recovery actual INTEGRATION hold"
+  ],
+  "source": {
+    "dependent_guards": [
+      "setup",
+      "_setup_managed",
+      "start_managed_continue",
+      "_load_checkpoint",
+      "restore_state",
+      "_process",
+      "_finish_restore",
+      "_block_managed_start",
+      "_abort_restore",
+      "admit_managed_solo",
+      "_session_changed",
+      "save_now",
+      "_notification"
+    ],
+    "projected_unchanged_legacy_bodies": [
+      "_abort_restore",
+      "_finish_restore",
+      "_load_checkpoint",
+      "_notification",
+      "_process",
+      "_session_changed",
+      "restore_state",
+      "save_now",
+      "setup"
+    ],
+    "unchanged_stock_functions": [
+      "_buffer_at",
+      "_clear_of",
+      "_migrate_pose",
+      "_migrate_ridge",
+      "_queue_ridge_stops",
+      "_ridge_change",
+      "_stop_footprints",
+      "_unsupported",
+      "_valid",
+      "_vertex_change",
+      "capture_state",
+      "diagnostics",
+      "read_file",
+      "write_file"
+    ]
+  },
+  "status": "PASS_INDEPENDENT_ISOLATED_CHECKPOINT_GATE_NATIVE_HOLD",
+  "total_policy_cases": 46605
+}

@@ -1,0 +1,244 @@
+--- a/game/world_save.gd
++++ b/game/world_save.gd
+@@ -2,6 +2,7 @@
+ ## Atomic offline world checkpoints. Network guest state never replaces a
+ ## player's own world. Reading Variant bytes never permits Object construction.
+ const Rural=preload("res://game/rural_layout.gd")
++const Boot=preload("res://game/managed_checkpoint_policy.gd")
+ const PLAYER_RADIUS:=.33 # leave 4 cm around the standing capsule
+ const CAR_RADIUS:=2.65 # conservative half diagonal of the longest body
+ const MAGIC:="OROMWORLD2"
+@@ -24,8 +25,122 @@
+ var _preserve_primary:=false
+ var _loading_backup:=false
+ var _restore_deadline:=0
++var _boot_phase := Boot.LEGACY
++var _boot_intent := ""
++var _boot_path := ""
++
++# Invoke while detached, before Main's add_child/setup. Invalid input is a
++# consumed attempt: subsequent setup cannot silently take the legacy path.
++func prepare_managed_start(intent: String, selected_path: String) -> bool:
++	if _boot_phase != Boot.LEGACY or game != null:
++		return false
++	_boot_phase = Boot.REJECTED
++	enabled = false
++	if get_parent() != null or is_inside_tree() or is_node_ready():
++		return false
++	if not Boot.intent_path_valid(intent, selected_path):
++		return false
++	_boot_intent = intent
++	_boot_path = selected_path
++	path = selected_path
++	_boot_phase = Boot.ARMED
++	return true
++
++func _managed_bound() -> bool:
++	return is_instance_valid(game) and game.is_inside_tree() and game.get("world_save") == self and is_instance_valid(game.player) and is_instance_valid(game.controls)
++
++func _managed_role() -> String:
++	if not _managed_bound() or not is_instance_valid(game.products) or not is_instance_valid(game.products.lan):
++		return ""
++	return str(game.products.lan.state)
++
++func _managed_path_matches() -> bool:
++	return _managed_bound() and path == _boot_path and Boot.canonical(_boot_path)
++
++func _managed_start_locked() -> bool:
++	return _managed_bound() and enabled == false and game.player.get("enabled") == false and game.controls.get("enabled") == false
++
++func _lock_managed_start_movement() -> void:
++	if _managed_bound():
++		game.player.enabled = false
++		game.controls.enabled = false
++		game.controls.reset_input()
++
++func _setup_managed(owner_game: Node3D) -> void:
++	if _boot_phase != Boot.ARMED:
++		return
++	enabled = false
++	_boot_phase = Boot.REJECTED
++	if not is_instance_valid(owner_game) or get_parent() != owner_game:
++		return
++	game = owner_game
++	if not _managed_bound() or not is_instance_valid(game.products) or not is_instance_valid(game.products.lan):
++		return
++	_lock_managed_start_movement()
++	if game.inspection or game.smoke_test or game.android_test:
++		return
++	game.products.lan.status_changed.connect(_session_changed)
++	_boot_phase = Boot.HELD
++	var role := _managed_role()
++	_remote = role in ["connecting", "connected"]
++	if Boot.role_revokes_startup(_boot_phase, _boot_intent, role):
++		_block_managed_start("startup_role_not_offline")
++
++func _discard_revoked_restore(reason: String) -> void:
++	last_error = reason
++	_loading_backup = false
++	_restore_blocked = true
++	_pending = {}
++	_pending_stops.clear()
++
++func _block_managed_start(reason: String) -> void:
++	_boot_phase = Boot.BLOCKED
++	enabled = false
++	_discard_revoked_restore(reason)
++	_lock_managed_start_movement()
++
++# The menu/lobby owner supplies a fresh selected-slot metadata result while
++# holding exclusive slot authority. Existence never substantiates a valid save:
++# untouched stock header, checksum, schema and terrain restoration must succeed.
++func start_managed_continue(verified_path: String, slot_status: String) -> bool:
++	if not Boot.may_start_continue(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches() and verified_path == _boot_path, slot_status):
++		return false
++	_boot_phase = Boot.DECODING
++	_load_checkpoint()
++	if _boot_phase != Boot.DECODING:
++		return false
++	if _pending.is_empty():
++		_block_managed_start(_disk_error if not _disk_error.is_empty() else "startup_no_valid_checkpoint")
++		return false
++	_boot_phase = Boot.APPLYING
++	return true
++
++# Called only by the managed startup owner. For New the village adapter must
++# have returned its real full-ray-and-capsule "place_once" for this same ticket.
++# For Continue restoration must already have completed in this actual receiver.
++# The caller, not WorldCheckpoint, opens movement after a successful return.
++func admit_managed_solo(verified_path: String, witness: String) -> bool:
++	if not Boot.may_admit(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches() and verified_path == _boot_path, not _pending.is_empty(), witness):
++		return false
++	_boot_phase = Boot.ADMITTED
++	_elapsed = 0.0
++	# A recoverable backup with occupied quarantine remains read-only, just
++	# like the original checkpoint writer. Restored-world admission is separate.
++	enabled = _disk_error.is_empty() and not _restore_blocked
++	return true
++
++func managed_startup_status() -> String:
++	return _boot_phase
++
++# Merge-time composition must put this before every ProductWorld/Main input
++# writer. Dedicated LAN input ownership belongs to the lobby, not this gate.
++func holds_managed_solo_input() -> bool:
++	return _boot_phase != Boot.LEGACY and _boot_phase != Boot.ADMITTED and _boot_intent != "lan_guest" and _boot_intent != "lan_host"
+ 
+ func setup(owner_game: Node3D) -> void:
++	if _boot_phase != Boot.LEGACY:
++		_setup_managed(owner_game)
++		return
+ 	game=owner_game
+ 	enabled=not game.inspection and not game.smoke_test and not game.android_test
+ 	game.products.lan.status_changed.connect(_session_changed)
+@@ -48,6 +163,8 @@
+ 	return header.length()==MAGIC.length() and header.begins_with("OROMWORLD") and header!=MAGIC
+ 
+ func _load_checkpoint() -> void:
++	if _boot_phase != Boot.LEGACY and not Boot.may_read_disk(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches()):
++		return
+ 	var primary:=FileAccess.file_exists(path)
+ 	var backup:=FileAccess.file_exists(path+".bak")
+ 	if not primary and not backup:
+@@ -245,11 +362,21 @@
+ 	_restore_blocked=true
+ 	_pending={}
+ 	_pending_stops.clear()
+-	game.player.enabled=true
++	if _boot_phase != Boot.LEGACY and _boot_phase != Boot.ADMITTED:
++		_block_managed_start(reason)
++	elif _boot_phase == Boot.LEGACY or Boot.may_resume_player(_boot_phase, _managed_role()):
++		game.player.enabled=true
+ 
+ func restore_state(value: Dictionary) -> bool:
++	if _boot_phase != Boot.LEGACY and not Boot.may_queue_or_apply(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches(), true):
++		return false
+ 	if not _valid(value):last_error="invalid_world_state";return false
+ 	game.products.prepare_world_restore()
++	if _boot_phase == Boot.DECODING:
++		# prepare_world_restore can synchronously emit phone-focus signals.
++		_lock_managed_start_movement()
++	if _boot_phase != Boot.LEGACY and not Boot.may_queue_or_apply(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches(), true):
++		return false
+ 	_pending=value.duplicate(true)
+ 	_queue_ridge_stops(_pending)
+ 	_restore_deadline=Time.get_ticks_msec()+30000
+@@ -261,6 +388,8 @@
+ 	return true
+ 
+ func _finish_restore() -> void:
++	if _boot_phase != Boot.LEGACY and (_pending.is_empty() or not Boot.may_queue_or_apply(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches(), false)):
++		return
+ 	var value:=_pending
+ 	if not _migrate_ridge(value):
+ 		_abort_restore("ridge_restore_obstructed")
+@@ -272,7 +401,9 @@
+ 	game.player.global_position=value.player.position+Vector3.UP*.06
+ 	game.player.last_safe_position=game.player.global_position
+ 	game.player.yaw=float(value.player.yaw);game.player.first_person=bool(value.player.get("first_person",false))
+-	game.player.reset_motion();game.player.enabled=true
++	game.player.reset_motion()
++	if _boot_phase == Boot.LEGACY or Boot.may_resume_player(_boot_phase, _managed_role()):
++		game.player.enabled=true
+ 	for i in value.cars.size():
+ 		var car: RigidBody3D=game.products.fleet[i]
+ 		car.global_transform=value.cars[i].transform;car.linear_velocity=Vector3.ZERO;car.angular_velocity=Vector3.ZERO
+@@ -298,8 +429,27 @@
+ 	if _loading_backup and _disk_error.is_empty():
+ 		game.call_deferred("_show_subtitle","Бозӣ аз нусхаи эҳтиётӣ барқарор шуд.","",6.0)
+ 	_loading_backup=false
++	if _boot_phase == Boot.APPLYING:
++		_lock_managed_start_movement()
++		if Boot.may_queue_or_apply(_boot_phase, _boot_intent, _managed_role(), _managed_start_locked(), _managed_path_matches(), false):
++			_boot_phase = Boot.RESTORED
++		else:
++			_block_managed_start("startup_binding_changed")
+ 
+ func _process(delta: float) -> void:
++	if _boot_phase != Boot.LEGACY:
++		if Boot.role_revokes_startup(_boot_phase, _boot_intent, _managed_role()):
++			_block_managed_start("startup_authority_changed")
++			return
++		if _boot_phase == Boot.APPLYING:
++			if not _managed_start_locked() or not _managed_path_matches() or _pending.is_empty():
++				_block_managed_start("startup_binding_changed")
++				return
++		elif _boot_phase != Boot.ADMITTED:
++			return
++		elif not _pending.is_empty() and (not Boot.memory_role(_managed_role()) or not _managed_path_matches()):
++			_discard_revoked_restore("restore_authority_changed")
++			return
+ 	if not _pending.is_empty():
+ 		var locations:Array[Vector3]=[_pending.player.position]
+ 		var driver_ready:=true
+@@ -326,6 +476,8 @@
+ 		_elapsed=0;save_now()
+ 
+ func save_now() -> Error:
++	if _boot_phase != Boot.LEGACY and not Boot.may_save_disk(_boot_phase, _managed_role(), _managed_path_matches()):
++		return ERR_UNAVAILABLE
+ 	if not _disk_error.is_empty():last_error=_disk_error;return ERR_UNAVAILABLE
+ 	if not enabled or _remote or _restore_blocked or not _pending.is_empty():return ERR_UNAVAILABLE
+ 	var value:=capture_state()
+@@ -367,11 +519,21 @@
+ 
+ func _session_changed(state:String,_detail:String) -> void:
+ 	var remote:=state in ["connecting","connected"]
++	if _boot_phase != Boot.LEGACY:
++		if _boot_phase != Boot.ADMITTED:
++			_remote = remote
++			if Boot.role_revokes_startup(_boot_phase, _boot_intent, state):
++				_block_managed_start("startup_authority_changed")
++			return
++		if remote and not _pending.is_empty():
++			_discard_revoked_restore("restore_authority_changed")
+ 	if remote and not _remote:_offline={} if _restore_blocked or not _pending.is_empty() else capture_state()
+ 	elif _remote and not remote and not _offline.is_empty():restore_state(_offline);_offline={}
+ 	_remote=remote
+ 
+ func _notification(what:int) -> void:
++	if _boot_phase != Boot.LEGACY and not Boot.may_save_disk(_boot_phase, _managed_role(), _managed_path_matches()):
++		return
+ 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST] and enabled:save_now()
+ 
+ func diagnostics() -> Dictionary:

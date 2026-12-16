@@ -1,0 +1,50 @@
+{
+  "apk_ci_pr": false,
+  "derivative_sha256": "fd7db59ce3d2b45c205f3bcca39273dfd7d4cabf3ce9c8a74a616dc9b457e7f4",
+  "executed_scalar_flows": {
+    "already_initialized_legacy_is_not_retrofitted": true,
+    "attached_before_setup_opt_in_still_consumes_legacy_retry": true,
+    "continue_decoded_valid_quarantine_corrupt_missing": 4,
+    "dedicated_lan_role_intent_pairs": 8,
+    "inspection_cannot_enable_managed_io": true,
+    "invalid_preparation_consumes_legacy_retry": true,
+    "managed_timeout_abort_preserves_writer_and_motion_hold": true,
+    "mid_restore_lan_revocation": true,
+    "new_and_post_admission_guest_then_error_slot_drift": true
+  },
+  "native_executed": false,
+  "no_fixture_phase_override": true,
+  "no_live_files_or_sessions": true,
+  "original_sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb",
+  "patch_sha256": "ed1fa7c4d7521af1e5f2fabdaa4e2f7441b72754c1b464d3e435e2e7eb5996c7",
+  "policy_branches": {
+    "canonical": 26,
+    "intent_path_valid": 156,
+    "may_admit": 16800,
+    "may_queue_or_apply": 3360,
+    "may_read_disk": 1680,
+    "may_resume_player": 70,
+    "may_save_disk": 140,
+    "may_start_continue": 6720,
+    "memory_role": 7,
+    "role_revokes_startup": 420
+  },
+  "policy_count": 29379,
+  "public_base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "public_exact_context_blob_count": 9,
+  "requires_product_input_arbiter_and_slot_reservation": true,
+  "state": "PASS_EXACT_OFFLINE_SOURCE_NATIVE_HELD",
+  "unmodified_exact_stock_functions": [
+    "_unsupported",
+    "capture_state",
+    "_valid",
+    "_vertex_change",
+    "_ridge_change",
+    "_queue_ridge_stops",
+    "_stop_footprints",
+    "_buffer_at",
+    "_migrate_ridge",
+    "write_file",
+    "read_file"
+  ]
+}

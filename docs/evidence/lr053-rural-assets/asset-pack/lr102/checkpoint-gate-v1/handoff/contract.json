@@ -1,0 +1,56 @@
+{
+  "schema": "orom.lr102.checkpoint-held/1",
+  "authority": "LR-102 conditional isolated source work",
+  "phase": "isolated_source_native_hold",
+  "default_behavior": "unchanged legacy where managed startup is not explicitly opted in",
+  "exact_comparator": {
+    "repo": "Khayom1/orom-game",
+    "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+    "world_save_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "world_save_sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb",
+    "not_current_j1": true
+  },
+  "owned_paths": [
+    "game/world_save.gd exact patch only",
+    "game/managed_checkpoint_policy.gd",
+    "qa/checkpoint_gate_native.gd unrun"
+  ],
+  "managed_api": {
+    "prepare": "prepare_managed_start(intent, canonical_path) before attach",
+    "setup": "setup(game) binds and holds, no payload",
+    "hold": "holds_managed_solo_input() is observed by separate arbiter from before scene attach",
+    "continue": "start_managed_continue(path, 'checkpoint') on current exclusive slot; success means queued only",
+    "ready": "managed_startup_status() == 'restored' only after actual completed native Continue",
+    "admit": "admit_managed_solo(path, 'checkpoint_restored' | 'place_once') only exact held, offline binding",
+    "movement": "only composed owner releases after explicit gate; checkpoint never unlocks startup movement"
+  },
+  "native_fixture": {
+    "executed": false,
+    "path": "qa/checkpoint_gate_native.gd",
+    "cases": [
+      "valid",
+      "quarantine",
+      "missing",
+      "timeout",
+      "guest"
+    ],
+    "probe_only": [
+      "exact owned disposable profile with basename orom-checkpoint-native-fixture-*",
+      "actual OS user-data path equals OROM_CHECKPOINT_NATIVE_FIXTURE_HOME",
+      "home contains only .orom-checkpoint-native-exclusive-fixture with exact >=32-character OROM_CHECKPOINT_NATIVE_FIXTURE_NONCE",
+      "one mode per new profile",
+      "stock menu-free fixture keeps settings visible; real composition separately required"
+    ],
+    "observations_pending": [
+      "actual checkpoint Variant and legacy ridge restoration",
+      "composed New/Continue and arbiter ordering",
+      "real LAN ownership and preserved saves",
+      "physical Galaxy A35",
+      "APK/release"
+    ]
+  },
+  "scene_or_live_write": false,
+  "native": false,
+  "ci_pr_apk": false
+}
