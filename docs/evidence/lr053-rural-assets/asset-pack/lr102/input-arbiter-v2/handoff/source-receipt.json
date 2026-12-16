@@ -1,0 +1,18 @@
+{
+  "device_verified": false,
+  "engine_executed": false,
+  "exact_input_blobs": 9,
+  "extracted_callback_controls": 39,
+  "gate_release_combinations": 30720,
+  "gate_setup_combinations": 480,
+  "integration_verified": false,
+  "patch_paths": [
+    "game/main.gd",
+    "game/product_world.gd"
+  ],
+  "source_only": true,
+  "standalone_parsed": 4,
+  "static_contract_controls": 23,
+  "stock_early_enable_paths_reproduced": 3,
+  "world_save_modified": false
+}

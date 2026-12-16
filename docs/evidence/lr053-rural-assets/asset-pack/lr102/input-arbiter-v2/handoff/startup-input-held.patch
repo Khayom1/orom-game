@@ -1,0 +1,486 @@
+--- a/game/main.gd
++++ b/game/main.gd
+@@ -1,6 +1,7 @@
+ extends Node3D
+ 
+ const ProductWorld = preload("res://game/product_world.gd")
++const InputGate = preload("res://game/lr102_startup_input_gate.gd")
+ const Lodges = preload("res://game/lodges.gd")
+ const Shore = preload("res://game/shore.gd")
+ const Rural = preload("res://game/rural_layout.gd")
+@@ -88,9 +89,149 @@
+ var frame_sampling_active := true
+ var _application_paused := false
+ var _application_focused := true
++var _startup_input = InputGate.new()
++var _startup_capability: RefCounted
++var _startup_checkpoint: Node
++var _startup_resident_guard := Callable()
++var _startup_player_physics := false
++var _startup_touch_input := false
++var _startup_touch_process := false
+ var settings := {"quality":1,"fps":0,"show_fps":false,"adaptive":true,"sensitivity":1.0,"touch_scale":1.0,"left_handed":false,"invert_y":false,"subtitles":true,"nature_volume":0.8,"effects_volume":0.75,"voice_volume":0.8,"music_volume":0.20,"diagnostics":false}
+ 
++## Held startup is an exact local capability, armed on a fully detached Main.
++## It does not admit checkpoint writes and never opens a world for menu LAN.
++func prepare_startup_input(intent: String, ticket: int, canonical_path: String, slot_proof: String,
++		owner_capability: RefCounted, detached_checkpoint: Node = null,
++		resident_guard: Callable = Callable()) -> bool:
++	if is_inside_tree() or get_parent()!=null or is_node_ready() or initialized:
++		return false
++	var owner_id: int = owner_capability.get_instance_id() if is_instance_valid(owner_capability) else 0
++	if not _startup_input.arm(intent, ticket, canonical_path, slot_proof, owner_id):
++		return false
++	if _startup_input.phase == InputGate.LOBBY_ONLY:
++		if detached_checkpoint != null:
++			_startup_input.invalidate()
++			return false
++		_startup_capability = owner_capability
++		return true
++	if not _startup_detached_checkpoint_ok(detached_checkpoint) or not resident_guard.is_valid():
++		_startup_input.invalidate()
++		return false
++	_startup_capability = owner_capability
++	_startup_checkpoint = detached_checkpoint
++	_startup_resident_guard = resident_guard
++	return true
++
++func startup_input_is_managed() -> bool:
++	return _startup_input.managed()
++
++func startup_input_status() -> String:
++	return _startup_input.phase
++
++func _startup_detached_checkpoint_ok(node: Node) -> bool:
++	return is_instance_valid(node) and not node.is_inside_tree() and node.get_parent()==null \
++		and not node.is_node_ready() and node.get_script()==WorldSave and node.has_method("managed_startup_status") \
++		and node.has_method("holds_managed_solo_input") and node.has_method("setup") \
++		and node.managed_startup_status()=="armed" and node.get("path")==_startup_input.slot and node.get("enabled")==false
++
++func _startup_checkpoint_bound() -> bool:
++	return is_instance_valid(_startup_checkpoint) and world_save==_startup_checkpoint and world_save.get_parent()==self \
++		and world_save.is_inside_tree() and world_save.get_script()==WorldSave and world_save.get("path")==_startup_input.slot
++
++func _startup_read_only() -> bool:
++	return _startup_checkpoint_bound() and world_save.get("enabled")==false and world_save.holds_managed_solo_input() \
++		and is_instance_valid(life) and life.get("save_enabled")==false \
++		and is_instance_valid(village) and village.get("save_enabled")==false
++
++func _startup_lan_role() -> String:
++	if not is_instance_valid(products) or products.get_parent()!=self or not is_instance_valid(products.lan) \
++		or not products.startup_auxiliary_services_deferred():
++		return ""
++	if products.lan.state != "offline" or products.lan.get("_enet")!=null or products.lan.is_connected_session():
++		return "not_offline"
++	return "offline"
++
++func _startup_hold_nodes(force_reset: bool = false) -> void:
++	var reset: bool = force_reset
++	if is_instance_valid(player):
++		reset = reset or player.enabled or player.is_physics_processing()
++		player.enabled = false
++		player.set_physics_process(false)
++	if is_instance_valid(controls):
++		reset = reset or controls.enabled or controls.is_processing_input() or controls.is_processing()
++		controls.enabled = false
++		controls.set_process_input(false)
++		controls.set_process(false) # Stock deferred touch/hold presses also stop.
++	if reset:
++		if is_instance_valid(player): player.reset_motion()
++		if is_instance_valid(controls): controls.reset_input()
++
++func startup_hold_input_if_needed() -> bool:
++	if not startup_input_is_managed():
++		return false
++	if _startup_input.phase == InputGate.ADMITTED:
++		var checkpoint_state: String = world_save.managed_startup_status() if _startup_checkpoint_bound() else ""
++		if _startup_input.continued_binding(_startup_lan_role(), checkpoint_state, _startup_checkpoint_bound(), _startup_read_only()):
++			return false
++		_startup_input.invalidate() # No implicit reopen after session/receiver changes.
++	_startup_hold_nodes()
++	return true
++
++func _startup_resident_before_attach(node: Node, kind: String) -> bool:
++	if _startup_input.phase != InputGate.HELD or not is_instance_valid(node) or not _startup_resident_guard.is_valid():
++		return false
++	var accepted: Variant = _startup_resident_guard.call(node, kind)
++	return accepted is bool and accepted and _startup_input.phase == InputGate.HELD and node.get_parent()==null \
++		and not node.is_inside_tree() and not node.is_node_ready() and node.get("save_enabled")==false
++
++func _startup_attach_owned_checkpoint() -> bool:
++	if _startup_input.phase != InputGate.HELD or not _startup_detached_checkpoint_ok(_startup_checkpoint):
++		return false
++	world_save = _startup_checkpoint
++	world_save.name = "WorldCheckpoint"
++	add_child(world_save)
++	if _startup_input.phase != InputGate.HELD or not _startup_checkpoint_bound() \
++		or world_save.managed_startup_status()!="armed" or world_save.get("enabled")!=false:
++		return false
++	world_save.setup(self)
++	return _startup_input.phase == InputGate.HELD and _startup_read_only() and world_save.managed_startup_status()=="held"
++
++func admit_startup_input(owner_capability: RefCounted, ticket: int, canonical_path: String, slot_proof: String,
++		expected_checkpoint: Node, verified_outcome: String) -> bool:
++	# Local owner invokes this once on actual matching placement or restored checkpoint.
++	# This function never calls admit_managed_solo or upgrades read-only storage.
++	if _startup_input.phase != InputGate.HELD or not initialized or not is_inside_tree() \
++		or owner_capability == null or owner_capability != _startup_capability \
++		or expected_checkpoint != _startup_checkpoint or not _startup_checkpoint_bound() or not _startup_read_only() \
++		or not is_instance_valid(player) or not is_instance_valid(controls) or not is_instance_valid(products) \
++		or _application_paused or not _application_focused or products._paused:
++		return false
++	_startup_hold_nodes(true)
++	var locked: bool = not player.enabled and not controls.enabled and not player.is_physics_processing() \
++		and not controls.is_processing_input() and not controls.is_processing()
++	if not _startup_input.admit(ticket, canonical_path, slot_proof, owner_capability.get_instance_id(),
++			_startup_lan_role(), world_save.managed_startup_status(), verified_outcome, _startup_checkpoint_bound(),
++			locked, _startup_read_only()):
++		return false
++	products._update_input()
++	if startup_hold_input_if_needed():
++		return false
++	player.set_physics_process(_startup_player_physics)
++	controls.set_process_input(_startup_touch_input)
++	controls.set_process(_startup_touch_process)
++	return true
++
++func cancel_startup_input(owner_capability: RefCounted, ticket: int) -> bool:
++	if owner_capability == null or owner_capability != _startup_capability \
++		or not _startup_input.cancel(ticket, owner_capability.get_instance_id()):
++		return false
++	_startup_hold_nodes(true)
++	if is_instance_valid(products): products.startup_park_phone_input()
++	return true
++
+ func _ready() -> void:
++	if startup_input_is_managed() and (_startup_input.phase != InputGate.HELD or not _startup_detached_checkpoint_ok(_startup_checkpoint)):
++		return # Invalid or LAN-only opt-in never instantiates a Main world.
+ 	visual_test = "--visual-test" in OS.get_cmdline_user_args()
+ 	smoke_test = "--smoke-test" in OS.get_cmdline_user_args() or visual_test
+ 	android_test = OS.is_debug_build() and "--android-test" in OS.get_cmdline_user_args()
+@@ -143,7 +284,14 @@
+ 		add_child(nature)
+ 		nature.setup(_shore_height,player)
+ 	life=LivingWorld.new()
+-	life.save_enabled=not smoke_test and not android_test and not inspection
++	if startup_input_is_managed():
++		if not _startup_resident_before_attach(life,"living_world"):
++			_startup_input.invalidate()
++			life.free()
++			life = null
++			return
++	else:
++		life.save_enabled=not smoke_test and not android_test and not inspection
+ 	add_child(life)
+ 	life.lodges = lodges
+ 	life.setup(player,_shore_height)
+@@ -151,7 +299,14 @@
+ 		human.stepped.connect(_guest_step)
+ 	village=VillageResidents.new()
+ 	village.name="VillageHouseholds"
+-	village.save_enabled=not smoke_test and not android_test and not inspection
++	if startup_input_is_managed():
++		if not _startup_resident_before_attach(village,"village_residents"):
++			_startup_input.invalidate()
++			village.free()
++			village = null
++			return
++	else:
++		village.save_enabled=not smoke_test and not android_test and not inspection
+ 	add_child(village)
+ 	village.setup(player,_shore_height,settlement,climate)
+ 	village.subtitle_requested.connect(_show_subtitle)
+@@ -197,8 +352,16 @@
+ 	add_child(products)
+ 	products.setup(self)
+ 	# Visual detail follows this client's live cameras, separately from LAN residency.
+-	rural_world.set_render_camera_sources(get_viewport(),products.phone.camera_viewport)
+-	world_save=WorldSave.new();world_save.name="WorldCheckpoint";add_child(world_save);world_save.setup(self)
++	if startup_input_is_managed():
++		rural_world.set_render_camera_sources(get_viewport())
++	else:
++		rural_world.set_render_camera_sources(get_viewport(),products.phone.camera_viewport)
++	if startup_input_is_managed():
++		if not _startup_attach_owned_checkpoint():
++			_startup_input.invalidate()
++			return
++	else:
++		world_save=WorldSave.new();world_save.name="WorldCheckpoint";add_child(world_save);world_save.setup(self)
+ 	_setup_performance_tools()
+ 	initialized=true
+ 	if android_test: print("OROM_ANDROID_READY: authored scene initialized")
+@@ -252,7 +415,11 @@
+ 	player.terrain_height=_walk_height
+ 	player.water_bed_height=Rural.height
+ 	player.water_height=Rural.water_height
++	if startup_input_is_managed(): player.enabled = false
+ 	add_child(player)
++	if startup_input_is_managed():
++		_startup_player_physics = player.is_physics_processing()
++		_startup_hold_nodes()
+ 	var avatar:=CharacterVisual.new()
+ 	avatar.model_index=0
+ 	player.add_child(avatar)
+@@ -399,7 +566,12 @@
+ 	var layer:=CanvasLayer.new()
+ 	add_child(layer)
+ 	controls=Controls.new()
++	if startup_input_is_managed(): controls.enabled = false
+ 	layer.add_child(controls)
++	if startup_input_is_managed():
++		_startup_touch_input = controls.is_processing_input()
++		_startup_touch_process = controls.is_processing()
++		_startup_hold_nodes()
+ 	controls.action_requested.connect(_handle_action)
+ 	player.controls=controls
+ 	subtitle=Label.new()
+@@ -463,6 +635,7 @@
+ 	diagnostic_label.position=performance_meter.label.position+Vector2(0,44 if bool(settings.show_fps) else 0)
+ 
+ func _handle_action(action:StringName) -> void:
++	if startup_hold_input_if_needed(): return
+ 	if products!=null and products.handle_action(action): return
+ 	match action:
+ 		&"jump": player.request_jump()
+@@ -475,10 +648,15 @@
+ 			if interaction!=null: interaction.execute(action)
+ 
+ func _toggle_settings() -> void:
++	if startup_hold_input_if_needed(): return
+ 	settings_panel.visible=not settings_panel.visible
+ 	if settings_panel.visible:
+ 		controls.hud_visible=true
+ 		controls.queue_redraw()
++	if startup_input_is_managed():
++		controls.reset_input()
++		if is_instance_valid(products): products._update_input()
++		return
+ 	controls.enabled=not settings_panel.visible
+ 	controls.reset_input()
+ 	player.enabled=not settings_panel.visible
+@@ -490,6 +668,7 @@
+ 	subtitle.visible=bool(settings.subtitles)
+ 
+ func _interaction_performed(kind:StringName,target:Node3D) -> void:
++	if startup_hold_input_if_needed(): return
+ 	if kind in [&"talk",&"observe"] and target!=null:
+ 		if rural_life!=null and rural_life.owns(target):
+ 			if products!=null and products._client():products.request_rural_talk(target,kind)
+@@ -502,6 +681,7 @@
+ 		_add_ripple(Vector2(interaction.last_water_point.x,interaction.last_water_point.z),0.38)
+ 
+ func _rural_service_requested(site_id:String,actor:Node3D) -> void:
++	if startup_hold_input_if_needed(): return
+ 	if rural_life==null:return
+ 	var kind:="bread" if site_id=="bogiston" else "tea"
+ 	if products!=null and products._client():
+@@ -847,7 +1027,7 @@
+ 			settings[key]=config.get_value("settings",key,settings[key])
+ 
+ func _save_settings() -> void:
+-	if smoke_test or android_test or inspection: return
++	if startup_input_is_managed() or smoke_test or android_test or inspection: return
+ 	var config:=ConfigFile.new()
+ 	for key in settings: config.set_value("settings",key,settings[key])
+ 	config.save("user://orom.cfg")
+@@ -869,6 +1049,7 @@
+ 		return
+ 	if not initialized:return
+ 	if what in [NOTIFICATION_WM_GO_BACK_REQUEST,NOTIFICATION_WM_CLOSE_REQUEST]:
++		if startup_hold_input_if_needed(): return
+ 		if products!=null and products.phone!=null and products.phone.focus_mode: products.phone.back()
+ 		else: _toggle_settings()
+ 
+--- a/game/product_world.gd
++++ b/game/product_world.gd
+@@ -8,6 +8,26 @@
+ const Visual = preload("res://game/character_visual.gd")
+ const ResidentActivity = preload("res://game/resident_activity.gd")
+ const SharedObjects = preload("res://game/shared_objects.gd")
++class ManagedOfflineStatus extends Node:
++	# Main/Checkpoint/SharedObjects need an observer, not a transport or a profile.
++	signal status_changed(state: String, detail: String)
++	signal peer_left(peer_id: int)
++	var state: String:
++		get: return "offline"
++	var microphone_enabled: bool:
++		get: return false
++	var _enet: Variant:
++		get: return null
++	var peers: Dictionary:
++		get: return {}
++	var player_states: Dictionary:
++		get: return {}
++	var seat_owners: Dictionary:
++		get: return {}
++	func is_connected_session() -> bool: return false
++	func is_host() -> bool: return false
++	func local_peer_id() -> int: return 0
++
+ var game
+ var vehicle: RigidBody3D
+ var fleet: Array[RigidBody3D]=[]
+@@ -40,6 +60,8 @@
+ var _ready_complete := false
+ var _awaiting_exit := false
+ var _phone_focus_pending := false
++var _startup_phone_parked := false
++var _startup_phone_input := false
+ var _pending_hand_kind: StringName = &""
+ var _pending_hand_target: WeakRef
+ var _pending_hand_water := Vector3.ZERO
+@@ -47,6 +69,43 @@
+ var _rpc_times := {}
+ var resident_activities: Array[Node3D]=[]
+ var objects: Node
++
++func startup_park_phone_input() -> void:
++	_phone_focus_pending = false
++	_clear_pending_hand()
++	if not is_instance_valid(phone):
++		return
++	if not _startup_phone_parked:
++		_startup_phone_input = phone.is_processing_input()
++		_startup_phone_parked = true
++	phone.set_process_input(false)
++
++func startup_restore_phone_input() -> bool:
++	# No delayed/direct helper call may bypass the owning Main's authenticated state.
++	if not is_instance_valid(game) or not game.has_method("startup_input_status") \
++		or not game.has_method("startup_hold_input_if_needed"):
++		return false
++	if game.startup_input_status()!="admitted" or game.startup_hold_input_if_needed():
++		if _startup_phone_parked and is_instance_valid(phone): phone.set_process_input(false)
++		return false
++	if not _startup_phone_parked or not is_instance_valid(phone):
++		return false
++	phone.set_process_input(_startup_phone_input)
++	_startup_phone_parked = false
++	return true
++
++func _startup_managed_view() -> bool:
++	return is_instance_valid(game) and game.has_method("startup_input_is_managed") and game.startup_input_is_managed()
++
++func startup_auxiliary_services_deferred() -> bool:
++	return _startup_managed_view() and is_instance_valid(lan) and lan is ManagedOfflineStatus \
++		and lan.get_parent()==self and phone==null
++
++func _startup_blocks_input() -> bool:
++	if is_instance_valid(game) and game.has_method("startup_hold_input_if_needed") and game.startup_hold_input_if_needed():
++		startup_park_phone_input()
++		return true
++	return false
+ 
+ func setup(owner_game: Node3D) -> void:
+ 	game = owner_game
+@@ -88,6 +147,33 @@
+ 	car_camera.far = 640.0
+ 	car_camera.fov = 69.0
+ 	game.add_child(car_camera)
++	if _startup_managed_view():
++		lan = ManagedOfflineStatus.new()
++		lan.name = "ManagedOfflineStatus"
++		add_child(lan)
++	else:
++		_setup_legacy_handheld_and_lan()
++	game.controls.context_pressed.connect(game.interaction.capture_context_target)
++	game.life.voice_requested.disconnect(game.soundscape.voice)
++	game.life.voice_requested.connect(_play_voice)
++	if game.get("village")!=null:
++		if game.village.voice_requested.is_connected(game.soundscape.voice): game.village.voice_requested.disconnect(game.soundscape.voice)
++		game.village.voice_requested.connect(_play_voice)
++	if game.get("rural_life")!=null:
++		if game.rural_life.voice_requested.is_connected(game.soundscape.voice):game.rural_life.voice_requested.disconnect(game.soundscape.voice)
++		game.rural_life.voice_requested.connect(_play_voice)
++	for resident in game.life.humans:
++		var activity:=ResidentActivity.new()
++		resident.add_child(activity)
++		activity.setup(resident,game.player)
++		resident_activities.append(activity)
++	objects=SharedObjects.new()
++	objects.name="SharedObjects"
++	add_child(objects)
++	objects.setup(game,self)
++	_ready_complete = true
++
++func _setup_legacy_handheld_and_lan() -> void:
+ 	lan = Lan.new()
+ 	lan.name = "LAN"
+ 	if game.inspection or game.smoke_test or game.android_test:
+@@ -116,27 +202,9 @@
+ 		game.player.avatar.held_pose_update=_prepare_held_pose
+ 		phone.state_changed.connect(_phone_state)
+ 		phone.connect("notification_requested",func(text: String): game._show_subtitle(text,"",3.3))
+-	game.controls.context_pressed.connect(game.interaction.capture_context_target)
+-	game.life.voice_requested.disconnect(game.soundscape.voice)
+-	game.life.voice_requested.connect(_play_voice)
+-	if game.get("village")!=null:
+-		if game.village.voice_requested.is_connected(game.soundscape.voice): game.village.voice_requested.disconnect(game.soundscape.voice)
+-		game.village.voice_requested.connect(_play_voice)
+-	if game.get("rural_life")!=null:
+-		if game.rural_life.voice_requested.is_connected(game.soundscape.voice):game.rural_life.voice_requested.disconnect(game.soundscape.voice)
+-		game.rural_life.voice_requested.connect(_play_voice)
+-	for resident in game.life.humans:
+-		var activity:=ResidentActivity.new()
+-		resident.add_child(activity)
+-		activity.setup(resident,game.player)
+-		resident_activities.append(activity)
+-	objects=SharedObjects.new()
+-	objects.name="SharedObjects"
+-	add_child(objects)
+-	objects.setup(game,self)
+-	_ready_complete = true
+ 
+ func handle_action(action: StringName) -> bool:
++	if _startup_blocks_input(): return true
+ 	if not _ready_complete: return false
+ 	if action in [&"phone",&"settings"]:_clear_pending_hand()
+ 	if action in [&"pickup",&"water"] and phone!=null and (phone.is_open or phone.grip_weight>.001):
+@@ -228,10 +296,12 @@
+ 	else: game.player.toggle_camera()
+ 
+ func _process(_delta: float) -> void:
++	if _startup_blocks_input(): return
+ 	if _ready_complete and _client(): _reconcile_rural_driver()
+ 	if _phone_focus_pending:_try_phone_focus()
+ 
+ func _try_phone_focus() -> void:
++	if _startup_blocks_input(): return
+ 	if not _ready_complete or phone==null or not phone.is_open or _paused or transition or game.settings_panel.visible:
+ 		_phone_focus_pending=false
+ 		return
+@@ -241,6 +311,7 @@
+ 	phone.set_focus(true)
+ 
+ func _phone_state(_open: bool, focused: bool) -> void:
++	if _startup_blocks_input(): return
+ 	if not _open or focused:_phone_focus_pending=false
+ 	var focus_changed:bool=game.controls.phone_focus!=focused
+ 	game.controls.phone_focus=focused
+@@ -259,7 +330,7 @@
+ 	_update_input()
+ 
+ func _update_input() -> void:
+-	if game==null: return
++	if game==null or _startup_blocks_input(): return
+ 	var focus: bool = phone!=null and phone.focus_mode
+ 	var available: bool = not game.settings_panel.visible and not _paused and not transition
+ 	game.player.enabled = available and seat<0 and not focus
+@@ -323,7 +394,7 @@
+ 	_update_input()
+ 
+ func _physics_process(delta: float) -> void:
+-	if not _ready_complete: return
++	if not _ready_complete or _startup_blocks_input(): return
+ 	_update_input()
+ 	_update_remote_control_watchdog()
+ 	if _paused: return
+@@ -718,6 +789,8 @@
+ 	if state!=previous: game._show_subtitle(message,"",3.0)
+ 
+ func _can_start_session() -> String:
++	if is_instance_valid(game) and game.has_method("startup_input_is_managed") and game.startup_input_is_managed():
++		return "Ҳуҷраи гурӯҳиро аз менюи оғоз кушоед."
+ 	if game.get("rural_life")!=null and game.rural_life.has_method("prepare_world_restore") and not game.rural_life.prepare_world_restore():
+ 		return "То таваққуф ва фаромадани соҳиби мошин каме мунтазир шавед."
+ 	if seat>=0 or transition:
