@@ -1,7 +1,25 @@
-import argparse,collections,hashlib,json,re,subprocess,unicodedata
+import argparse,hashlib,json,re,subprocess,unicodedata
 from pathlib import Path
 BASE="b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
-FILES=("game/main.gd","game/phone.gd","game/phone_map.gd","game/phone_store.gd","game/interaction.gd","game/touch_controls.gd","game/lan_session.gd","game/performance_meter.gd","game/device_benchmark.gd","game/world_save.gd")
+FILES = (
+    "game/main.gd",
+    "game/phone.gd",
+    "game/phone_map.gd",
+    "game/phone_store.gd",
+    "game/interaction.gd",
+    "game/touch_controls.gd",
+    "game/lan_session.gd",
+    "game/performance_meter.gd",
+    "game/device_benchmark.gd",
+    "game/world_save.gd",
+    "game/vehicle_directory.gd",
+    "game/product_world.gd",
+    "game/shared_objects.gd",
+    "game/climate.gd",
+    "game/bird.gd",
+    "game/npc.gd",
+    "game/rural_life.gd",
+)
 LETTERS="ҒӢҚӮҲҶғӣқӯҳҷ"
 GLOSSARY={"connection":("пайвастшавӣ","пайваст шуд","пайваст қатъ шуд","пайвасти lan"),"solo":("бозии танҳо","танҳо бозӣ"),"offline":("офлайн","берун аз шабака"),"settings":("танзимот","танзимҳо")}
 TOKENS=re.compile(r'"""[\s\S]*?"""|"(?:\\[^\n]|[^"\\\n])*"|\'(?:\\[^\n]|[^\'\\\n])*\'|#[^\n]*')
@@ -41,7 +59,7 @@ def report(repo,font):
         from fontTools.ttLib import TTFont
         with TTFont(font) as f:supported={chr(x) for x in (f.getBestCmap() or {})}
         missing=sorted((observed|set(LETTERS))-supported);font_sha=hashlib.sha256(Path(font).read_bytes()).hexdigest()
-    return {"baseline":BASE,"sources":sources,"candidates":rows,"terminology":terminology(rows),"observed_tajik_special":sorted(observed&set(LETTERS)),"missing_glyphs_in_selected_font":missing,"selected_font_sha256":font_sha,"coverage_limit":"Static Cyrillic candidate strings only; no English-only, dynamic label, runtime font or translation-completeness guarantee."}
+    return {"baseline":BASE,"sources":sources,"candidates":rows,"terminology":terminology(rows),"observed_tajik_special":sorted(observed&set(LETTERS)),"missing_glyphs_in_selected_font":missing,"selected_font_sha256":font_sha,"coverage_limit":"Static quoted Cyrillic candidates in 17 pinned sources only; no escaped-only, English-only, dynamic label, runtime font or translation-completeness guarantee."}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--repo",default=".");p.add_argument("--font");a=p.parse_args()
     r=report(a.repo,a.font);print(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True))

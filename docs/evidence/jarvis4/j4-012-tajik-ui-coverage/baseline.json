@@ -864,9 +864,465 @@
       "nfc": true,
       "path": "game/world_save.gd",
       "text": "Бозӣ аз нусхаи эҳтиётӣ барқарор шуд."
+    },
+    {
+      "line": 4,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Наврӯз"
+    },
+    {
+      "line": 4,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Баҳром"
+    },
+    {
+      "line": 4,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Азиз"
+    },
+    {
+      "line": 14,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "«Гузар» · боми баланд"
+    },
+    {
+      "line": 15,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "«Деҳқон» · пикап"
+    },
+    {
+      "line": 16,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "«Сарбанд» · 4×4"
+    },
+    {
+      "line": 74,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "‹  Ба харита"
+    },
+    {
+      "line": 75,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Мошинҳо"
+    },
+    {
+      "line": 76,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Барои мошини шахсӣ иҷозатро\nаз соҳиби он рӯ ба рӯ пурсед."
+    },
+    {
+      "line": 97,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Мошин · %.0f м"
+    },
+    {
+      "line": 98,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Соҳил · бе иҷозати пешакӣ"
+    },
+    {
+      "line": 102,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "%s · %.0f м"
+    },
+    {
+      "line": 104,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Иҷозат доред"
+    },
+    {
+      "line": 104,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Иҷозат лозим аст"
+    },
+    {
+      "line": 108,
+      "nfc": true,
+      "path": "game/vehicle_directory.gd",
+      "text": "Ҳоло дар истифода"
+    },
+    {
+      "line": 78,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Мошини соҳил"
+    },
+    {
+      "line": 81,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Мошини Наврӯз"
+    },
+    {
+      "line": 81,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Мошини Баҳром"
+    },
+    {
+      "line": 81,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Пикапи Азиз"
+    },
+    {
+      "line": 81,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Мошин"
+    },
+    {
+      "line": 156,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Аввал сангро гузоред."
+    },
+    {
+      "line": 195,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Аввал мошинро боздоред ва ҷойи баромадро холӣ кунед."
+    },
+    {
+      "line": 278,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "соҳиби мошин"
+    },
+    {
+      "line": 279,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Аз %s иҷозат пурсед. Харита › Мошинҳо"
+    },
+    {
+      "line": 297,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Курсӣ дастрас нест."
+    },
+    {
+      "line": 722,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "То таваққуф ва фаромадани соҳиби мошин каме мунтазир шавед."
+    },
+    {
+      "line": 724,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Барои оғоз ё пайвастани LAN аввал аз мошин фароед."
+    },
+    {
+      "line": 726,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Аввал ашёи дар дастбударо гузоред."
+    },
+    {
+      "line": 933,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Захира дастрас нест."
+    },
+    {
+      "line": 934,
+      "nfc": true,
+      "path": "game/product_world.gd",
+      "text": "Дархост фиристода шуд."
+    },
+    {
+      "line": 96,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Тасдиқи мизбонро интизор шавед."
+    },
+    {
+      "line": 134,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Аввал санги дар дастбударо гузоред."
+    },
+    {
+      "line": 143,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Санг дастрас нест."
+    },
+    {
+      "line": 144,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Пайваст қатъ шуд."
+    },
+    {
+      "line": 145,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Ин сангро каси дигар гирифтааст."
+    },
+    {
+      "line": 147,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Ҳолати бозигар нав нашудааст."
+    },
+    {
+      "line": 148,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Аввал дар назди санг истед."
+    },
+    {
+      "line": 151,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Ба санг наздиктар шавед."
+    },
+    {
+      "line": 152,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Аввал санг бояд ором шавад."
+    },
+    {
+      "line": 155,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Барои гирифтан ба замин бароед."
+    },
+    {
+      "line": 156,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Миёни шумо ва санг монеа ҳаст."
+    },
+    {
+      "line": 285,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Пайваст қатъ шуд."
+    },
+    {
+      "line": 472,
+      "nfc": true,
+      "path": "game/shared_objects.gd",
+      "text": "Мизбон ҷавоб надод."
+    },
+    {
+      "line": 55,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Соф"
+    },
+    {
+      "line": 56,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Борон"
+    },
+    {
+      "line": 56,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Борони шадид"
+    },
+    {
+      "line": 57,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Туман"
+    },
+    {
+      "line": 58,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Шамоли сахт"
+    },
+    {
+      "line": 59,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Абрнок"
+    },
+    {
+      "line": 60,
+      "nfc": true,
+      "path": "game/climate.gd",
+      "text": "Қисман абрнок"
+    },
+    {
+      "line": 99,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк"
+    },
+    {
+      "line": 100,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Мушоҳида"
+    },
+    {
+      "line": 1016,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк парвоз мекунад. Беҳтар аст, ором истем."
+    },
+    {
+      "line": 1017,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк назди об ташнагиашро мешиканад."
+    },
+    {
+      "line": 1018,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк миёни алафу сангҳо дон меҷӯяд."
+    },
+    {
+      "line": 1019,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк садоеро шунид. Каме ба ӯ фурсат диҳед."
+    },
+    {
+      "line": 1020,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк дар паноҳи боми айвон нишастааст."
+    },
+    {
+      "line": 1021,
+      "nfc": true,
+      "path": "game/bird.gd",
+      "text": "Гунҷишк истироҳат мекунад. Аз дур мушоҳида кардан мумкин аст."
+    },
+    {
+      "line": 66,
+      "nfc": true,
+      "path": "game/npc.gd",
+      "text": "Суҳбат"
+    },
+    {
+      "line": 464,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ин хизматро мизбони ҷаҳон идора мекунад."
+    },
+    {
+      "line": 465,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ҷои хизмат ёфт нашуд."
+    },
+    {
+      "line": 466,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ба пештахта наздик шавед."
+    },
+    {
+      "line": 468,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ба пештахта наздиктар биёед."
+    },
+    {
+      "line": 470,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Аз даромадгоҳ ба пештахта биёед."
+    },
+    {
+      "line": 474,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Соати хизмат: "
+    },
+    {
+      "line": 474,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Корманд ҳоло назди пештахта нест. Каме дертар биёед."
+    },
+    {
+      "line": 475,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Чой ё нонатонро оромона ҳаловат баред; баъд боз биёед."
+    },
+    {
+      "line": 477,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ҳоло чор порча нон ҳамроҳ доред. Аввал аз ҳамон истифода кунед."
+    },
+    {
+      "line": 478,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Нони тайёр тамом шуд. Нонпаз дастаи навбатиро омода мекунад."
+    },
+    {
+      "line": 481,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Марҳамат, як порча нон. Он дар телефони шумо, бахши «Ҳамроҳ», нигоҳ дошта шуд."
+    },
+    {
+      "line": 483,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Захираи чой барои имрӯз тамом шуд. Боз дертар биёед."
+    },
+    {
+      "line": 486,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Марҳамат, чой. Барои нишастан дар чойхона ҷой ҳаст."
+    },
+    {
+      "line": 487,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ин амал дар ин ҷо пешниҳод намешавад."
+    },
+    {
+      "line": 502,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ин захира ба ҷаҳони якнафараи шумо тааллуқ дорад."
+    },
+    {
+      "line": 503,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Ҳоло нон ҳамроҳ надоред."
+    },
+    {
+      "line": 505,
+      "nfc": true,
+      "path": "game/rural_life.gd",
+      "text": "Як порча нон хӯрдед. Лаҳзае истироҳат кунед."
     }
   ],
-  "coverage_limit": "Static Cyrillic candidate strings only; no English-only, dynamic label, runtime font or translation-completeness guarantee.",
+  "coverage_limit": "Static quoted Cyrillic candidates in 17 pinned sources only; no escaped-only, English-only, dynamic label, runtime font or translation-completeness guarantee.",
   "missing_glyphs_in_selected_font": [],
   "observed_tajik_special": [
     "ғ",
@@ -930,6 +1386,41 @@
       "candidate_count": 4,
       "path": "game/world_save.gd",
       "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    },
+    {
+      "candidate_count": 15,
+      "path": "game/vehicle_directory.gd",
+      "sha256": "e3a500f0bfb43ec49c428fad11c5efb6008d81d16eea1b4a49153d21b9bec30d"
+    },
+    {
+      "candidate_count": 15,
+      "path": "game/product_world.gd",
+      "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    },
+    {
+      "candidate_count": 13,
+      "path": "game/shared_objects.gd",
+      "sha256": "c9d8ccf0ba76a29d6888efb15c0575f039c7268e2c5937c681be1a16f73511ac"
+    },
+    {
+      "candidate_count": 7,
+      "path": "game/climate.gd",
+      "sha256": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0"
+    },
+    {
+      "candidate_count": 8,
+      "path": "game/bird.gd",
+      "sha256": "58bbe3b91641733d2d184c86e7d9c7e9a3d5bb5c010918e47da45130d957a0de"
+    },
+    {
+      "candidate_count": 1,
+      "path": "game/npc.gd",
+      "sha256": "2c8c98cd7a658ebb1f5d93ef0feca0614b622bafd3d072c8ab24940906dad726"
+    },
+    {
+      "candidate_count": 17,
+      "path": "game/rural_life.gd",
+      "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
     }
   ],
   "terminology": {
@@ -945,6 +1436,14 @@
           {
             "line": 295,
             "path": "game/lan_session.gd"
+          },
+          {
+            "line": 144,
+            "path": "game/shared_objects.gd"
+          },
+          {
+            "line": 285,
+            "path": "game/shared_objects.gd"
           }
         ],
         "пайвасти lan": [
