@@ -22,6 +22,7 @@ func _run() -> void:
 	_clearance()
 	_cast_oracle()
 	_pose()
+	_malformed_probes()
 	check(change_scene_to_file("res://camera_lab.tscn") == OK, "project scene loads")
 	for attempt in range(8):
 		if current_scene != null:
@@ -150,6 +151,29 @@ func _pose() -> void:
 	var phone := state.solve(ANCHOR, 0.0, 0.0, open.trace)
 	check(phone["visible"] and phone["effective"] == State.Mode.PHONE and phone["fov"] < first["fov"] and phone["position"].y < first["position"].y, "phone uses a separate isolated narrower camera pose")
 	check(not state.solve(ANCHOR, 0.0, 0.0, ceiling.trace)["visible"], "phone cannot bypass head clearance")
+
+
+func _malformed_probes() -> void:
+	var state := State.new()
+	var cases: Array = [
+		null, {}, {"hit": false, "occupied": false, "distance": 1.0},
+		{"ok": null, "hit": false, "occupied": false, "distance": 1.0},
+		{"ok": 1, "hit": false, "occupied": false, "distance": 1.0},
+		{"ok": "true", "hit": false, "occupied": false, "distance": 1.0},
+		{"ok": [], "hit": false, "occupied": false, "distance": 1.0},
+		{"ok": false},
+		{"ok": true, "hit": 1, "occupied": false, "distance": 1.0},
+		{"ok": true, "hit": false, "occupied": "false", "distance": 1.0},
+	]
+	for payload in cases:
+		var bad_eye := func(_origin, _finish, _radius): return payload
+		var bad_arm := func(origin: Vector3, finish: Vector3, _radius):
+			if absf(finish.z - origin.z) > 1.0:
+				return payload
+			return {"ok": true, "hit": false, "occupied": false, "distance": origin.distance_to(finish)}
+		for lane in [["eye", bad_eye], ["arm", bad_arm]]:
+			var result := state.solve(ANCHOR, 0.0, 0.0, lane[1])
+			check(result.get("visible") is bool and not result["visible"] and result.get("reason") == lane[0] + "_probe_error" and not result.has("position"), "typed malformed %s probe fails closed: %s" % [lane[0], var_to_str(payload)])
 
 
 func _native_entry(lab) -> void:

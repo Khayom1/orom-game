@@ -109,7 +109,11 @@ func solve(anchor: Vector3, yaw: float, pitch: float, probe: Callable) -> Dictio
 func _cast(origin: Vector3, offset: Vector3, probe: Callable) -> Dictionary:
 	var length := offset.length()
 	var raw: Variant = probe.call(origin, origin + offset, RADIUS)
-	if not raw is Dictionary or raw.get("ok") != true or not raw.get("hit") is bool or not raw.get("occupied") is bool:
+	if not raw is Dictionary:
+		return {"ok": false, "reason": "probe_error"}
+	var ok: Variant = raw.get("ok")
+	# Comparing a non-boolean Variant to true can raise inside GDScript.
+	if not ok is bool or not ok or not raw.get("hit") is bool or not raw.get("occupied") is bool:
 		return {"ok": false, "reason": "probe_error"}
 	if raw["occupied"]:
 		return {"ok": false, "reason": "occupied"}

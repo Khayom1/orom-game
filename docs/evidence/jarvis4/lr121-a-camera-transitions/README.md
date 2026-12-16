@@ -56,11 +56,15 @@ Godot 4.6 API references: [Camera3D](https://docs.godotengine.org/en/4.6/classes
 ## Observed and held
 
 The installed **Godot 4.8.stable.official.6b1d9928d** passed the actual project
-boot and **47** GDScript checks. They exercise local transition receipts,
+boot and **67** GDScript checks. They exercise local transition receipts,
 geometry/refusal controls, a comparison against Godot's AABB segment query
 using up to 640 deterministic segments, and the loaded native scene's button
 signals, transforms, FOV, camera deactivation and fallback/recovery. The
 button events are synthetic native-engine inputs; no physical device was used.
+Twenty corrective controls check ten malformed probe receipts at both the eye
+and the third-person boom. They reproduced runtime comparison errors with
+non-boolean status before the fix. With explicit type checks, both paths return
+their blocked status and no stale pose instead.
 
 Exact Godot **4.6.3** execution, GPU/rendered behavior, real collision layers,
 physical phone/A35 behavior, live integration and performance remain
