@@ -316,6 +316,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assign substantial non-overlapping implementation scopes, coordinate branches and shared resources, review and integrate changes safely, and verify results. Preserve all previous requirements and completed work. Respect existing authorization, zero additional cost, actual platform limits and explicit stop controls. No unauthorized paid resources or bypassing limits. This request authorizes supported parallel delegation within the existing environment, not launching separate paid sessions.
 - Acceptance: Report actual agent count, assigned scopes, verified model/reasoning configuration where exposed, evidence of work, and any capacity or configuration blockers. Never claim agents are active or configured without evidence.
 
+### LR-033 — Mandatory final live-inbox recheck before every session ends
+- Status: NEW
+- Assigned to: JARVIS and all OROM engineering agents
+- Owner direction (2026-12-16): Before voluntarily ending, yielding or closing any engineering session, return to the latest live-requests branch and fetch LIVE_REQUESTS.md directly from GitHub. This final check is mandatory in every session, even if the inbox was checked earlier or all known tasks appear complete.
+- Compare the fresh version with the last processed version. If new or updated requests exist, read and acknowledge them, reconcile against completed and ongoing work, and execute authorized actionable tasks within remaining capacity. Repeat the final check before stopping again. Never duplicate completed work.
+- Reserve sufficient capacity for the final check and a safe handoff. If a hard platform limit, explicit stop, or connectivity failure prevents checking or completing new work, respect that limit and record the exact blocker and pending requests where possible. Do not restart sessions automatically, bypass limits or incur additional costs.
+- Acceptance: Record the final checked inbox SHA, newly discovered request IDs (or none), their disposition, and any unfinished work in the existing coordination record before voluntary session closure.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
