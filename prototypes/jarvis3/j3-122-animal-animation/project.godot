@@ -1,0 +1,19 @@
+; Standalone test project. Materialize the pinned glTF inputs with replay.py.
+config_version=5
+
+[application]
+config/name="OROM • Feather & Fleece"
+run/main_scene="res://preview.tscn"
+
+[display]
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.037, 0.077, 0.108, 1)
+
+[threading]
+worker_pool/max_threads=2
