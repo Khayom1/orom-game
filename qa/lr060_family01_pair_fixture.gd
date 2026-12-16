@@ -202,9 +202,9 @@ func run()->void:
 	if not ready:pair.fault="stock site, terrain and two decor cells missed the original readiness deadline"
 	elif not dimension_controls:pair.fault="fixture dimension controls did not preserve exact numeric semantics"
 	elif original_bovine_count!=0:pair.fault="a private preview group was already present"
-	var actual:bool=dimension_controls and not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel,diagnostic_only)
+	var actual:bool=dimension_controls and not parcel.is_empty() and original_bovine_count==0 and await pair.prepare(game,parcel,diagnostic_only)
 	record("offline exact plan, real home and caregiver plus full original support inventory before preview",
-		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count,"stock_obstruction":pair.obstruction_probe})
+		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count,"stock_obstruction":pair.obstruction_probe,"entry_support_relative":pair.support_relative})
 	if diagnostic_only:
 		record("diagnostic-only marker leaves stock Main without pair stage, shell, actor, or Foley",
 			pair.stage==null and pair.stall==null and pair.animals.is_empty() and pair.foley==null and get_nodes_in_group(Pair.GROUP).is_empty())

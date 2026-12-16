@@ -36,6 +36,7 @@ var foley:Node3D
 var measure:Dictionary={}
 var fault:=""
 var obstruction_probe:Dictionary={}
+var support_relative:Dictionary={}
 var permit:=true
 var floor_count:=0
 var _poses:=[0,0]
@@ -117,6 +118,9 @@ func prepare(game:Node3D,parcel:Dictionary,diagnostic_only:=false)->bool:
 	# before installing anything. These are real native cast results.
 	for rect:Rect2 in [YARD,ROOM,ENTRY]:
 		var span:=rect.grow(.14)
+		if rect==ENTRY and not diagnostic_only:
+			if not await _certify_entry(span):return false
+			continue
 		var center:=span.get_center()
 		var q:=PhysicsShapeQueryParameters3D.new()
 		var shape:=BoxShape3D.new()
@@ -193,6 +197,210 @@ static func _describe_blocker(hit:Dictionary)->Dictionary:
 			result["transformed_primitive_aabb"]={"min":world_box.position,"max":world_box.end}
 		return result
 	return result
+
+func _clearance_query(span:Rect2,low:float,high:float,excluded:Array[RID]=[])->Array[Dictionary]:
+	var center:=span.get_center()
+	var box:=BoxShape3D.new()
+	box.size=Vector3(span.size.x,high-low,span.size.y)
+	var q:=PhysicsShapeQueryParameters3D.new()
+	q.shape=box
+	q.transform=Transform3D(Basis.IDENTITY,Vector3(center.x,(low+high)*.5,center.y))
+	q.collision_mask=1|4|8|16
+	q.exclude=excluded
+	return world.get_world_3d().direct_space_state.intersect_shape(q,1)
+
+func _entry_height_model(span:Rect2)->Dictionary:
+	var stream:Node3D=world.world_stream
+	var key:Vector2i=stream.cell_for(Vector3(span.position.x,34,span.position.y))
+	for corner:Vector2 in [span.position,Vector2(span.end.x,span.position.y),Vector2(span.position.x,span.end.y),span.end]:
+		var p:=Vector3(corner.x,34,corner.y)
+		if not stream.is_ground_ready(p) or stream.cell_for(p)!=key:return {}
+	var cell:Dictionary=stream._cells.get(key,{})
+	if not cell.get("physics",false) or not cell.get("heightmap",false):return {}
+	var body:=cell.get("body") as StaticBody3D
+	if not is_instance_valid(body) or body.get_parent()!=cell.get("node") or cell.node.get_parent()!=stream or body.collision_layer!=1:return {}
+	var found:=body.find_children("*","CollisionShape3D",false,false)
+	if found.size()!=1:return {}
+	var collision:=found[0] as CollisionShape3D
+	var shape:=collision.shape as HeightMapShape3D
+	if not is_instance_valid(shape) or collision.disabled:return {}
+	var tx:=collision.global_transform
+	var step:=tx.basis.x.length()
+	if not is_finite(step) or step!=2.0 or not tx.basis.is_equal_approx(Basis.from_scale(Vector3.ONE*step)) or not tx.origin.is_finite():return {}
+	var weight:=Vector2(float(shape.map_width-1),float(shape.map_depth-1))*step
+	var tile:=Rect2(Vector2(tx.origin.x,tx.origin.z)-weight*.5,weight)
+	var stored:Rect2=stream._cell_rect(key)
+	if not tile.is_equal_approx(stored) or not tile.encloses(span) or shape.map_width>65 or shape.map_depth>65:return {}
+	var values:=shape.map_data
+	if values.size()!=shape.map_width*shape.map_depth:return {}
+	var model:Dictionary={"body":body,"tile":tile,"step":step,"width":shape.map_width,"depth":shape.map_depth,
+		"p0_y":tx.origin.y,"values":values,"span":span,"patches":[],"minimum":INF,"maximum":-INF,"lowest_normal_y":1.0}
+	var start:Vector2i=Vector2i(((span.position-tile.position)/step).floor())
+	var end:Vector2i=Vector2i(((span.end-tile.position)/step).ceil())
+	for iz in range(start.y,end.y):
+		for ix in range(start.x,end.x):
+			var data:=_quad_heights(model,ix,iz)
+			if data.size()!=4:return {}
+			var zero:=tile.position+Vector2(ix,iz)*step
+			var covered:=span.intersection(Rect2(zero,Vector2.ONE*step))
+			if not covered.has_area():continue
+			var uv0:Vector2=(covered.position-zero)/step
+			var uv1:Vector2=(covered.end-zero)/step
+			var candidates:Array[Vector2]=[uv0,Vector2(uv1.x,uv0.y),Vector2(uv0.x,uv1.y),uv1]
+			for u in [uv0.x,uv1.x]:
+				var v:float=1.0-u
+				if v>=uv0.y and v<=uv1.y:candidates.append(Vector2(u,v))
+			for v in [uv0.y,uv1.y]:
+				var u:float=1.0-v
+				if u>=uv0.x and u<=uv1.x:candidates.append(Vector2(u,v))
+			var low:=INF
+			var high:=-INF
+			for uv in candidates:
+				var y:=_surface_on_quad(data,uv)
+				low=minf(low,y);high=maxf(high,y)
+			var norm:=1.0
+			if uv0.x+uv0.y<=1.0:
+				var d:=Vector2(data[1]-data[0],data[2]-data[0])/step
+				norm=minf(norm,1.0/sqrt(1.0+d.length_squared()))
+			if uv1.x+uv1.y>=1.0:
+				var d:=Vector2(data[3]-data[2],data[3]-data[1])/step
+				norm=minf(norm,1.0/sqrt(1.0+d.length_squared()))
+			if not is_finite(low) or not is_finite(high) or low<33.76 or high>34.24 or norm<.90:return {}
+			model.patches.append({"span":covered,"low":low,"high":high})
+			model.minimum=minf(model.minimum,low)
+			model.maximum=maxf(model.maximum,high)
+			model.lowest_normal_y=minf(model.lowest_normal_y,norm)
+	if model.patches.is_empty() or model.patches.size()>64:return {}
+	return model
+
+static func _quad_heights(model:Dictionary,ix:int,iz:int)->PackedFloat64Array:
+	var w:int=model.width
+	var d:int=model.depth
+	if ix<0 or iz<0 or ix>=w-1 or iz>=d-1:return PackedFloat64Array()
+	var at:=iz*w+ix
+	var heights:=PackedFloat64Array()
+	for index in [at,at+1,at+w,at+w+1]:
+		var y:float=model.p0_y+model.values[index]*model.step
+		if not is_finite(y):return PackedFloat64Array()
+		heights.append(y)
+	return heights
+
+static func _surface_on_quad(y:PackedFloat64Array,uv:Vector2)->float:
+	if uv.x+uv.y<=1.0:return y[0]+(y[1]-y[0])*uv.x+(y[2]-y[0])*uv.y
+	return y[3]+(y[2]-y[3])*(1.0-uv.x)+(y[1]-y[3])*(1.0-uv.y)
+
+static func _surface_at(model:Dictionary,xy:Vector2)->float:
+	var grid:Vector2=(xy-model.tile.position)/model.step
+	var ix:=floori(grid.x)
+	var iz:=floori(grid.y)
+	var y:=_quad_heights(model,ix,iz)
+	return INF if y.size()!=4 else _surface_on_quad(y,grid-Vector2(ix,iz))
+
+func _entry_rays(model:Dictionary)->Dictionary:
+	var span:Rect2=model.span
+	var max_delta:=0.0
+	var rays:=0
+	for ix in range(8):
+		for iz in range(9):
+			var xy:=span.position+span.size*Vector2(float(ix)/7.0,float(iz)/8.0)
+			var p:=Vector3(xy.x,34,xy.y)
+			var hit:=ray(p+Vector3.UP*1.6,p-Vector3.UP,1|16)
+			if not world.world_stream.is_ground_ready(p) or is_finite(world.player.water_surface_at(xy.x,xy.y)) or hit.is_empty():
+				return {"ok":false,"reason":"missing/wet/unloaded support","at":xy}
+			if hit.collider!=model.body or int(hit.shape)!=0:
+				return {"ok":false,"reason":"occluded or unknown native support","at":xy,"collider_instance":hit.collider_id}
+			var predicted:=_surface_at(model,xy)
+			var error:=absf(float(hit.position.y)-predicted)
+			if not is_finite(predicted) or error>.015 or absf(float(hit.position.y)-34)>.24 or float(hit.normal.y)<.90:
+				return {"ok":false,"reason":"height/slope differs from qualified native floor","at":xy,"ray_y":hit.position.y,"grid_y":predicted}
+			rays+=1
+			max_delta=maxf(max_delta,error)
+	return {"ok":true,"rays":rays,"worst_native_grid_delta_m":max_delta}
+
+func _entry_obstacles(model:Dictionary)->Dictionary:
+	var support:StaticBody3D=model.body
+	for patch:Dictionary in model.patches:
+		var bottom:float=patch.high+.02
+		# The lifted query keeps the full required 2.60m and whole clipped x/z.
+		# It still queries the authorized terrain and all other masked bodies.
+		var high:=_clearance_query(patch.span,bottom,bottom+2.60)
+		if not high.is_empty():return {"ok":false,"type":"full_2.60m_overhead","hit":_describe_blocker(high[0])}
+		# Fill the gap below that conservative top-of-floor estimate. Only
+		# here, exclude this one already verified continuous floor body, never
+		# the terrain layer, other heightmaps, other tiles or any prop.
+		var low:=_clearance_query(patch.span,float(patch.low)-.02,bottom,[support.get_rid()])
+		if not low.is_empty():return {"ok":false,"type":"near_floor_foreign_obstacle","hit":_describe_blocker(low[0])}
+	return {"ok":true}
+
+func _entry_control_body(label:String,at:Vector3,size:Vector3)->StaticBody3D:
+	var prop:=StaticBody3D.new()
+	prop.name=label;prop.collision_layer=1;prop.collision_mask=0
+	prop.position=world.to_local(at)
+	var collider:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=size;collider.shape=box;prop.add_child(collider);world.add_child(prop)
+	return prop
+
+func _entry_control_tick(n:int)->void:
+	for i in range(n):await world.get_tree().physics_frame
+
+func _entry_negative_controls(model:Dictionary)->bool:
+	var patch:Dictionary=model.patches[0]
+	var widest:=0.0
+	for candidate:Dictionary in model.patches:
+		var rect:Rect2=candidate.span
+		var width:=minf(rect.size.x,rect.size.y)
+		if width>widest:
+			patch=candidate;widest=width
+	if widest<.10:return false
+	var box:Rect2=patch.span
+	var c:=box.get_center()
+	var props:Array[Vector3]=[Vector3(c.x,_surface_at(model,c)+.008,c.y),Vector3(c.x,float(patch.high)+2.57,c.y)]
+	var sizes:Array[Vector3]=[Vector3(.08,.008,.08),Vector3(.12,.16,.12)]
+	var labels:Array[String]=["PrivateEntryLowProp","PrivateEntryOverheadProp"]
+	var types:Array[String]=["near_floor_foreign_obstacle","full_2.60m_overhead"]
+	for i in range(2):
+		var dummy:=_entry_control_body(labels[i],props[i],sizes[i])
+		await _entry_control_tick(2)
+		var finding:=_entry_obstacles(model)
+		dummy.queue_free()
+		await _entry_control_tick(3)
+		if finding.get("ok",true) or finding.get("type")!=types[i] or finding.get("hit",{}).get("name")!=labels[i]:
+			support_relative["negative_control_failure"]=finding
+			return false
+		support_relative[labels[i]]=finding
+	var span:Rect2=model.span
+	var xy:=span.position+span.size*Vector2(3.0/7.0,4.0/8.0)
+	var mask:=_entry_control_body("PrivateEntryOccludedFloor",Vector3(xy.x,_surface_at(model,xy)+.24,xy.y),Vector3(.10,.05,.10))
+	var blocker_id:=mask.get_instance_id()
+	await _entry_control_tick(2)
+	var hidden:=_entry_rays(model)
+	mask.queue_free()
+	await _entry_control_tick(3)
+	support_relative["PrivateEntryOccludedFloor"]=hidden
+	return not hidden.get("ok",true) and hidden.get("reason")=="occluded or unknown native support" and hidden.get("collider_instance")==blocker_id
+
+func _certify_entry(span:Rect2)->bool:
+	var model:=_entry_height_model(span)
+	if model.is_empty():return _prepare_refusal("unknown or invalid authoritative entry heightfield")
+	support_relative={"span":span,"headroom_m":2.60,"patches":model.patches.size(),"floor_min_y":model.minimum,
+		"floor_max_y":model.maximum,"lowest_normal_y":model.lowest_normal_y}
+	var rays:=_entry_rays(model)
+	if not rays.get("ok",false):
+		support_relative["native_ground"]=rays
+		return _prepare_refusal("entry native rays refuse qualified support")
+	var obstruction:=_entry_obstacles(model)
+	if not obstruction.get("ok",false):
+		support_relative["actual_obstruction"]=obstruction
+		return _prepare_refusal("entry full support-relative body clearance")
+	if not await _entry_negative_controls(model):return _prepare_refusal("entry guard negative control failed")
+	var after:=_entry_rays(model)
+	if not after.get("ok",false) or not _entry_obstacles(model).get("ok",false):
+		return _prepare_refusal("entry did not return to its clear native state")
+	floor_count+=int(rays.rays)
+	support_relative["native_ground"]=rays
+	support_relative["post_negative_ground"]=after
+	return true
 
 func foley_sources()->Dictionary:
 	var checked:Dictionary={}
