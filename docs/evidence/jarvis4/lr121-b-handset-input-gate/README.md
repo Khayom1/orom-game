@@ -33,14 +33,29 @@ Wrong, foreign, duplicate and stale permits cannot clear or complete a
 new active press. `invalidate()` must be invoked on app/overlay change
 or replacement of the target even when the rectangle is unchanged;
 closed/hidden/disabled/detached routes deny activation. Changes in actual
-geometry invalidate the permit.
+geometry invalidate the permit, as does the target's native `tree_exiting`
+signal, even when the same target is added back between two samples. The
+gate also rejects queued-for-deletion and freed targets.
+
+**Host policy:** all changes to target availability or action mode must
+use `set_target_enabled(bool)` and
+`set_target_action_mode(BaseButton.ActionMode)` (or invalidate the route
+immediately before any such change). These typed setters invalidate on
+change, including a disable/re-enable or press/release round trip with
+no input between them. A raw native property write that immediately
+reverts is not observable here: Godot does not provide a dependable
+dedicated transition signal for these two properties. Do not mutate them
+out of band. A raw change still present at a sample fails closed if the
+target is disabled or not release-mode.
 
 Only a permitted commit generates the balanced native mouse pair.
 This intentionally does not provide continuous pressed feedback or hold
 semantics for synthetic input. A future owner must supply causal tokens
-from the original down, never look up a newly reused index when delivering
-an old release, enforce target identity and raw-input ownership, and
-report all focus/closure/replacement edges. Focus-in cannot replay an
+from the original down, enforce target identity and raw-input ownership,
+and report all focus/closure/replacement edges. The permit protects against
+a different or obsolete permit, not a caller supplying a newly looked-up
+**current** permit for a stale raw release with the same contact index:
+that release has no independently verifiable origin. Focus-in cannot replay an
 old permit. Simultaneous real pointer/UI streams and arbitrary widgets
 are not supported by this one-target demonstration.
 
@@ -57,12 +72,18 @@ and start `godot --path <copy>` with a display. Try the four Tajik-labeled
 test controls. Only the valid sequence advances the counter.
 
 On **Godot 4.8.stable.official.6b1d9928d**, the real standalone project
-booted and returned **HANDSET_GATE_PASS 37**. The isolated native
+booted and returned **HANDSET_GATE_PASS 44**. The isolated native
 BaseButton witness reproduces an ordinary mouse-up without the original
 touch cancellation as one click. In the new fixture, cancel, outside,
 outside-and-return, reopened route, view/target hiding, layout change,
 disabled or detached targets generate neither a native down nor an action.
-Valid cold-start and post-reattach clicks each fire once. This is native
+Valid cold-start and post-reattach clicks each fire once. An independent
+review reproduced three transient target-state leaks against the parent
+`ead2b292173730d20d39768e245a6d28d1597933`. The updated native suite checks
+the two round trips through the typed gateway and the actual native
+same-target detach/re-add, with no pointer sample during any transition.
+Old leases stay retired and a fresh lease still produces exactly one click.
+This is native
 headless synthetic evidence: not a stock bug reproduction, exact Godot
 4.6.3, touch A35, visual-render or assistive-technology proof. No APK,
 remote action, dependency download, paid resources or shared integration.

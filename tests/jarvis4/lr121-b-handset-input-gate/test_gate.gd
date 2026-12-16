@@ -117,24 +117,61 @@ func native() -> void:
 	target.position += Vector2(1, 0)
 	check(not lab.finish(p, 7, at) and lab.clicks == start, "layout invalidates old tap")
 	p = lab.begin(7, at)
-	target.disabled = true
+	lab.set_target_enabled(false)
 	check(not lab.finish(p, 7, at) and lab.clicks == start, "when disabled can never commit")
-	target.disabled = false
-	target.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	lab.set_target_enabled(true)
+	lab.set_target_action_mode(BaseButton.ACTION_MODE_BUTTON_PRESS)
 	check(lab.begin(7, at) == null, "non-release native target not supported")
-	target.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	lab.set_target_action_mode(BaseButton.ACTION_MODE_BUTTON_RELEASE)
 	check(witness.down == observed and not target.button_pressed, "no virtual pointer held after any aborted sequence")
 	p = lab.begin(7, at)
 	check(lab.finish(p, 7, at) and not lab.finish(p, 7, at), "commit exactly once")
 	check(lab.clicks == start + 1 and witness.down == observed + 1 and witness.up == witness.down and not target.button_pressed,
 		"valid committed native down/up pair")
+	await _target_lifecycle_regressions(lab, at)
+	var after_target_lifecycle: int = lab.clicks
 	p = lab.begin(7, at)
 	root.remove_child(lab)
-	check(not lab.finish(p, 7, at) and lab.clicks == start + 1, "detached caller cannot click")
+	check(not lab.finish(p, 7, at) and lab.clicks == after_target_lifecycle, "detached caller cannot click")
 	root.add_child(lab)
 	await process_frame
 	var returned: Gate.Permit = lab.begin(7, at)
 	check(returned != p and not lab.finish(p, 7, at) and lab.finish(returned, 7, at)
-		and lab.clicks == start + 2, "reattached viewport allows a fresh exact click")
+		and lab.clicks == after_target_lifecycle + 1, "reattached viewport allows a fresh exact click")
+	p = lab.begin(7, at)
+	target.queue_free()
+	check(p != null and not lab.finish(p, 7, at) and lab.clicks == after_target_lifecycle + 1,
+		"target queued for deletion cannot click even before frame ends")
+	await process_frame
+	check(lab.begin(7, at) == null, "freed target fails closed")
 	lab.queue_free()
+	await process_frame
+
+
+func _target_lifecycle_regressions(lab, at: Vector2) -> void:
+	var target: Button = lab.target
+	var unchanged: int = lab.clicks
+	var p: Gate.Permit = lab.begin(11, at)
+	lab.set_target_enabled(false)
+	lab.set_target_enabled(true)
+	check(p != null and not lab.finish(p, 11, at) and lab.clicks == unchanged,
+		"disable/re-enable between samples retires old permit")
+	unchanged = lab.clicks
+	p = lab.begin(11, at)
+	lab.set_target_action_mode(BaseButton.ACTION_MODE_BUTTON_PRESS)
+	lab.set_target_action_mode(BaseButton.ACTION_MODE_BUTTON_RELEASE)
+	check(p != null and not lab.finish(p, 11, at) and lab.clicks == unchanged,
+		"action-mode change and reset between samples retire old permit")
+	unchanged = lab.clicks
+	p = lab.begin(11, at)
+	lab.surface.remove_child(target)
+	lab.surface.add_child(target)
+	check(p != null and not lab.finish(p, 11, at) and lab.clicks == unchanged,
+		"same target detach/re-add between samples retires old permit")
+	var fresh: Gate.Permit = lab.begin(11, at)
+	lab.set_target_enabled(true)
+	lab.set_target_action_mode(BaseButton.ACTION_MODE_BUTTON_RELEASE)
+	check(fresh != p and not lab.finish(p, 11, at) and lab.finish(fresh, 11, at),
+		"same-index stale never consumes fresh; no-op policy setters leave fresh valid")
+	check(lab.clicks == unchanged + 1, "only new permit dispatches after target lifecycle transitions")
 	await process_frame

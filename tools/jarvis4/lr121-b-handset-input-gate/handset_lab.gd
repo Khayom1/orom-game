@@ -33,6 +33,8 @@ func _ready() -> void:
 	target.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	target.focus_mode = Control.FOCUS_NONE
 	target.pressed.connect(_on_click)
+	target.tree_exiting.connect(gate.invalidate)
+	target.tree_entered.connect(_refresh)
 	surface.add_child(target)
 	surface.notify_mouse_entered()
 	var view := TextureRect.new()
@@ -64,13 +66,33 @@ func set_route_available(value: bool) -> void:
 	_route_available = value
 	_refresh()
 
+## The host must change these two native policies through these gateways. Neither
+## native property supplies a reliable change signal while a tap is only preflighted.
+func set_target_enabled(enabled: bool) -> void:
+	var disabled := not enabled
+	if is_instance_valid(target) and target.disabled != disabled:
+		gate.invalidate()
+		target.disabled = disabled
+	_refresh()
+
+func set_target_action_mode(mode: BaseButton.ActionMode) -> void:
+	if is_instance_valid(target) and target.action_mode != mode:
+		gate.invalidate()
+		target.action_mode = mode
+	_refresh()
+
 func replace_route() -> void:
 	# Used by an explicit page/target switch even when the hit rect is unchanged.
 	gate.invalidate()
 	_refresh()
 
 func _refresh() -> void:
+	if not is_instance_valid(target) or not is_instance_valid(surface):
+		gate.configure(false, Rect2(), Rect2())
+		return
 	var active := _route_available and is_inside_tree() and is_visible_in_tree()
+	active = active and target.is_inside_tree() and target.get_parent() == surface
+	active = active and not (is_queued_for_deletion() or surface.is_queued_for_deletion() or target.is_queued_for_deletion())
 	active = active and target.is_visible_in_tree() and not target.disabled
 	active = active and target.action_mode == BaseButton.ACTION_MODE_BUTTON_RELEASE
 	gate.configure(active, Rect2(Vector2.ZERO, Vector2(surface.size)), target.get_global_rect())

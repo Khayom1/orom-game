@@ -1,7 +1,7 @@
-9319dd6cba5b70e4d4e9367782ac5ac0b8179bb65d5203f07721d809f5ee0e9e  docs/evidence/jarvis4/lr121-b-handset-input-gate/README.md
+25bbfe82c729d807b185372dc841b8c7cee50377180de064b94ea5e4581104c0  docs/evidence/jarvis4/lr121-b-handset-input-gate/README.md
 fce8566226ae4d452f01ca7285a888360fd2126dc887613f77102e3bb7a1c76b  tests/jarvis4/lr121-b-handset-input-gate/run_headless.py
-e9a1c3a7b8f3ed46c6c06bc101c7f046646d62d787120733ed68fd10578ddaa8  tests/jarvis4/lr121-b-handset-input-gate/test_gate.gd
+822b5e6583f1aa6796c7ae9f76307b64ade4292d2b7787e155ceb0e27c227c49  tests/jarvis4/lr121-b-handset-input-gate/test_gate.gd
 09736b1bf56d60669a52701f41800c96e6532cde1d293b46cd6f97cd57caa467  tools/jarvis4/lr121-b-handset-input-gate/click_gate.gd
-854dbbeb50cdfad21741ab4bd5cf243eb45e449926214aec09d249cebe493181  tools/jarvis4/lr121-b-handset-input-gate/handset_lab.gd
+cc2300bed7ac83f85919c31a740b449121e96a96bfbeafafb1c8aaaa0ded7d89  tools/jarvis4/lr121-b-handset-input-gate/handset_lab.gd
 e817361ebd6c350b382ca0852b21050d500ab9e7ff951f4a5da118c8e6cb817f  tools/jarvis4/lr121-b-handset-input-gate/handset_lab.tscn
 e66719f3ee15baec7577909ef09e69c4740ea652a0e77af11a9f4db28e300f78  tools/jarvis4/lr121-b-handset-input-gate/project.godot
