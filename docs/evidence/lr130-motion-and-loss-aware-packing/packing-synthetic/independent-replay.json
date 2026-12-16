@@ -1,0 +1,87 @@
+{
+  "arena_bytes": [
+    1295376,
+    317948
+  ],
+  "assertions": 2341,
+  "asset_pins": {
+    "packed": "408e2d6dd940cfc7c292796d29cbad02b6fdc1880e99bd194c6a5075edc81f59",
+    "source": "ecf2c7894b3c4e1aeecc87e28f4a76db88828fbd4919b60803dcbf02c9d70873"
+  },
+  "author_manifest_sha256": "31e7988793c8c93a41a0b1c2ccf2130ad56bf113f7a5f38dab5237c5968b6d1a",
+  "controls": {
+    "all_stored_view_ids_logically_referenced": 2,
+    "all_stored_views_in_exact_bin": 282,
+    "author_cpu_projection_and_no_handler_device_scope": 1,
+    "clip_time_output_interpolation_and_target_same": 12,
+    "direct_sealed_local_input_only": 15,
+    "distance_intent_is_exact_original_not_runtime_LOD": 12,
+    "every_logical_image_original_encoded_content_exact": 24,
+    "every_scene_node_hierarchy_material_metadata_and_logical_accessor_equivalent": 1,
+    "exact_existing_measured_pairs_count": 4,
+    "exact_glb_v2_chunk_header": 2,
+    "exact_hash_and_length_match": 15,
+    "explicit_vertex_positions_normals_uv_skin_joints_and_weight_bytes_unchanged": 24,
+    "generic_local_DEFLATE_comparison_not_apk": 1,
+    "only_byte_identical_views_shared_and_every_original_one_resolved": 1,
+    "only_known_reference_points_to_exact_stored_bytes": 480,
+    "only_original_embedded_PNG_no_transcoding": 48,
+    "pinned_version_and_scope": 1,
+    "point_in_time_desktop_not_device_or_gpu_quality": 1,
+    "primitive_topology_and_material_refs_unchanged": 24,
+    "proper_glb_json_and_embedded_bin_length": 2,
+    "raw_measured_point_time_summary_exact": 14,
+    "recorded_desktop_Binary_and_assets_exact": 1,
+    "remapped_byte_view_exact_target_and_payload": 240,
+    "rss_two_snapshot_lower_bound_not_peak": 16,
+    "single_embedded_arena_and_exact_declaration": 2,
+    "skin_root_joints_and_bind_matrices_identical": 12,
+    "typed_accessor_bound_and_count_in_exact_fixture": 888,
+    "typed_accessor_fiber_content_exact_byte_equal": 216
+  },
+  "desktop": {
+    "cpu_projection_samples": 24,
+    "device_FPS_apk_collision_codec_and_GPU_unmeasured": true,
+    "existing_blender_import_8_rounds_median_ms": {
+      "packed": 236.0700265,
+      "source": 252.2498665
+    },
+    "existing_python_read_parse_24_rounds_median_ms": {
+      "packed": 1.344194,
+      "source": 2.0238375
+    },
+    "recomputed_plain_deflate_9_not_apk": {
+      "packed": 67662,
+      "source": 269772
+    }
+  },
+  "desktop_measurement_sha256": "dda13f70af001e540fd06185ec8244a9384c539024eafa634f044a1dc7b14659",
+  "desktop_semantic_sha256": "5859634d7e214d7a7002de3f4b5be3a749c85526c2bb850a0ad34e2e29e4cea1",
+  "exact_glb_bytes": [
+    1353076,
+    363744
+  ],
+  "logical_equivalence": {
+    "all_typed_accessors": 216,
+    "animations": 12,
+    "image_count": 24,
+    "materials": 24,
+    "maximum_original_views_shared_by_one_packed_view": 24,
+    "meshes": 12,
+    "packed_png_storage": 1678,
+    "packed_view_rows": 42,
+    "primitives_by_distance": {
+      "4": 8,
+      "14": 8,
+      "35": 8
+    },
+    "skins": 12,
+    "source_png_storage": 20136,
+    "source_view_rows": 240
+  },
+  "no_game_native_device_third_party_or_production_assets": true,
+  "saved_glb_bytes": 989332,
+  "saved_glb_percent": 73.117253,
+  "schema": "orom.lr130.lossless-packing-independent-exact-review/1",
+  "status": "ACCEPT_EXACT_SYNTHETIC_DEDUPLICATION_AND_BOUNDED_DESKTOP_RECORD"
+}

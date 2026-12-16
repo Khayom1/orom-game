@@ -1,0 +1,15 @@
+{
+  "base_had_embedded_animations": false,
+  "base_mesh_vertices_read_to_measure_deformation": false,
+  "channels_at_base_joint_indices": 79,
+  "exact_glTF_declared_skeleton_node": "Hips",
+  "exact_inverse_bind_bytes": 1344,
+  "exact_node_signatures": 32,
+  "exact_skin_joint_order": 21,
+  "fleet_GLB_sha256": "9fa71560e5b3c37593b2dcf2b9e6443b97cf40f174ce32b683177d4e2e146230",
+  "inverse_bind_sha256": "66c26d6b8c44c2328e86b883c9e180ba31a2099684669cae833931d2d1365d84",
+  "motion_GLB_sha256": "20d9ab9c74fbaf6274627b932214121d4018ab472d1b03f47fa5f791ded1671e",
+  "native_or_base_animation_or_merge_executed": false,
+  "rig_contract_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.detach_motion_fleet_rest_match/1"
+}

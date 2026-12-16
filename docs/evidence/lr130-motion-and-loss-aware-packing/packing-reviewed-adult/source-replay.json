@@ -1,0 +1,96 @@
+{
+  "animation_or_texture_compression_or_quality_claim_past_static_inputs": false,
+  "authored_source": {
+    "binary_bytes": 375852,
+    "glb_bytes": 402512,
+    "json_chunk_bytes": 26632,
+    "views": 116,
+    "zlib_deflate_9_not_APK_bytes": 127576
+  },
+  "collision_contract_is_unchanged_data_only": true,
+  "earlier_synthetic_packer_manifest": "31e7988793c8c93a41a0b1c2ccf2130ad56bf113f7a5f38dab5237c5968b6d1a",
+  "every_logical_accessor_preimage_byte_identical": true,
+  "exact_accessor_primitive_palette_and_rig_semantics": true,
+  "exact_duplicate_views": [
+    [
+      [
+        17,
+        37
+      ],
+      256,
+      34962
+    ],
+    [
+      [
+        18,
+        38
+      ],
+      1024,
+      34962
+    ],
+    [
+      [
+        19,
+        39
+      ],
+      720,
+      34963
+    ]
+  ],
+  "in_memory_candidate": {
+    "binary_bytes": 373852,
+    "durable_asset_written": false,
+    "glb_bytes": 400312,
+    "json_chunk_bytes": 26432,
+    "unpublished_sha256": "fc69c2e2ddbdb3585bdb427195883af60687e300548306a77ff0cf949970e483",
+    "views": 113,
+    "zlib_deflate_9_not_APK_bytes": 127517
+  },
+  "model": {
+    "all_joint_index_and_weight_sha256": "a68edac5c352cd17b1f0e80145a0a7ad89831f98db7b9759aaab3556dd4d96cb",
+    "animations": 0,
+    "assembly_nodes": 32,
+    "bytes_by_logical_attribute": {
+      "JOINTS_0": 27824,
+      "NORMAL": 83472,
+      "POSITION": 83472,
+      "WEIGHTS_0": 111296
+    },
+    "embedded_or_external_textures": 0,
+    "inverse_bind_bytes": 1344,
+    "inverse_bind_sha256": "66c26d6b8c44c2328e86b883c9e180ba31a2099684669cae833931d2d1365d84",
+    "joints": 21,
+    "material_palette_sha256": "07f6b7678e74e809ce7dc0cae31cbf98fa6dc6c9228c94a6b82949458c0b9fb0",
+    "materials": 23,
+    "mesh_count": 1,
+    "skin": 1,
+    "skinned_primitives": 23,
+    "triangles": 11407,
+    "vertices": 6956
+  },
+  "negative_controls": {
+    "different_target_descriptor": "held",
+    "out_of_bounds_view": "held",
+    "tampered_bone_rest": "held",
+    "tampered_index": "held",
+    "tampered_inverse_bind": "held",
+    "tampered_material": "held",
+    "tampered_position": "held",
+    "tampered_weight": "held",
+    "unknown_relocation": "held",
+    "unsupported_animation": "held",
+    "unsupported_texture": "held"
+  },
+  "normalized_logical_sha256": "6078420680d1fdf40fe2377e25487c674f694906af9537539e24f3176707c931",
+  "raw_glb_savings_bytes": 2200,
+  "raw_glb_savings_percent": 0.546568,
+  "recommended_change": "retain_author_master; optional 0.5-percent packaging only, no texture/timing claim",
+  "rig_contract_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.fleet-final-single-adult-exact-dedup-readonly/1",
+  "scope": "sealed adult neutral A, possible in-memory alternate only",
+  "source_glb_sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "source_manifest": "03b521b3f30e2ce3652e86a031e991bcda47748855c05d54195bea20980dfb46",
+  "source_portable_receipt": "123fa8f103187b8c6e03b537d891d4a87b581fece4611a4d8552ccaa0e667858",
+  "stock_device_physics_godot_apk_ci_published_or_merged": false,
+  "weighing_source_capsule_as_runtime": false
+}

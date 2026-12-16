@@ -1,0 +1,450 @@
+{
+  "assets_sha256": {
+    "packed": "408e2d6dd940cfc7c292796d29cbad02b6fdc1880e99bd194c6a5075edc81f59",
+    "source": "ecf2c7894b3c4e1aeecc87e28f4a76db88828fbd4919b60803dcbf02c9d70873"
+  },
+  "blender": {
+    "packed": {
+      "load_import_ns": {
+        "max": 275400426,
+        "median": 236070026.5,
+        "min": 224036791,
+        "n": 8,
+        "p95_nearest_rank": 275400426
+      },
+      "rss_after_bytes": {
+        "max": 253882368,
+        "median": 230905856.0,
+        "min": 223281152,
+        "n": 8,
+        "p95_nearest_rank": 253882368
+      },
+      "rss_before_bytes": {
+        "max": 237572096,
+        "median": 218288128.0,
+        "min": 206200832,
+        "n": 8,
+        "p95_nearest_rank": 237572096
+      },
+      "rss_delta_bytes": {
+        "max": 17403904,
+        "median": 14581760.0,
+        "min": 7688192,
+        "n": 8,
+        "p95_nearest_rank": 17403904
+      },
+      "rss_snapshot_peak_lower_bound_bytes": {
+        "max": 253882368,
+        "median": 230905856.0,
+        "min": 223281152,
+        "n": 8,
+        "p95_nearest_rank": 253882368
+      }
+    },
+    "source": {
+      "load_import_ns": {
+        "max": 319412174,
+        "median": 252249866.5,
+        "min": 232115385,
+        "n": 8,
+        "p95_nearest_rank": 319412174
+      },
+      "rss_after_bytes": {
+        "max": 238592000,
+        "median": 228229120.0,
+        "min": 224636928,
+        "n": 8,
+        "p95_nearest_rank": 238592000
+      },
+      "rss_before_bytes": {
+        "max": 220565504,
+        "median": 213958656.0,
+        "min": 203395072,
+        "n": 8,
+        "p95_nearest_rank": 220565504
+      },
+      "rss_delta_bytes": {
+        "max": 21454848,
+        "median": 15769600.0,
+        "min": 14077952,
+        "n": 8,
+        "p95_nearest_rank": 21454848
+      },
+      "rss_snapshot_peak_lower_bound_bytes": {
+        "max": 238592000,
+        "median": 228229120.0,
+        "min": 224636928,
+        "n": 8,
+        "p95_nearest_rank": 238592000
+      }
+    }
+  },
+  "blender_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "blender_raw": {
+    "packed": [
+      {
+        "load_import_ns": 257664271,
+        "rss_after_bytes": 253882368,
+        "rss_before_bytes": 237572096,
+        "rss_delta_bytes": 16310272,
+        "rss_snapshot_peak_lower_bound_bytes": 253882368
+      },
+      {
+        "load_import_ns": 224036791,
+        "rss_after_bytes": 242737152,
+        "rss_before_bytes": 232919040,
+        "rss_delta_bytes": 9818112,
+        "rss_snapshot_peak_lower_bound_bytes": 242737152
+      },
+      {
+        "load_import_ns": 242351830,
+        "rss_after_bytes": 233574400,
+        "rss_before_bytes": 225886208,
+        "rss_delta_bytes": 7688192,
+        "rss_snapshot_peak_lower_bound_bytes": 233574400
+      },
+      {
+        "load_import_ns": 275400426,
+        "rss_after_bytes": 223580160,
+        "rss_before_bytes": 208248832,
+        "rss_delta_bytes": 15331328,
+        "rss_snapshot_peak_lower_bound_bytes": 223580160
+      },
+      {
+        "load_import_ns": 229607755,
+        "rss_after_bytes": 231616512,
+        "rss_before_bytes": 217722880,
+        "rss_delta_bytes": 13893632,
+        "rss_snapshot_peak_lower_bound_bytes": 231616512
+      },
+      {
+        "load_import_ns": 226605777,
+        "rss_after_bytes": 223604736,
+        "rss_before_bytes": 206200832,
+        "rss_delta_bytes": 17403904,
+        "rss_snapshot_peak_lower_bound_bytes": 223604736
+      },
+      {
+        "load_import_ns": 268474816,
+        "rss_after_bytes": 230195200,
+        "rss_before_bytes": 218853376,
+        "rss_delta_bytes": 11341824,
+        "rss_snapshot_peak_lower_bound_bytes": 230195200
+      },
+      {
+        "load_import_ns": 229788223,
+        "rss_after_bytes": 223281152,
+        "rss_before_bytes": 208011264,
+        "rss_delta_bytes": 15269888,
+        "rss_snapshot_peak_lower_bound_bytes": 223281152
+      }
+    ],
+    "source": [
+      {
+        "load_import_ns": 258623602,
+        "rss_after_bytes": 224849920,
+        "rss_before_bytes": 203395072,
+        "rss_delta_bytes": 21454848,
+        "rss_snapshot_peak_lower_bound_bytes": 224849920
+      },
+      {
+        "load_import_ns": 282105632,
+        "rss_after_bytes": 231608320,
+        "rss_before_bytes": 217530368,
+        "rss_delta_bytes": 14077952,
+        "rss_snapshot_peak_lower_bound_bytes": 231608320
+      },
+      {
+        "load_import_ns": 232115385,
+        "rss_after_bytes": 233107456,
+        "rss_before_bytes": 218845184,
+        "rss_delta_bytes": 14262272,
+        "rss_snapshot_peak_lower_bound_bytes": 233107456
+      },
+      {
+        "load_import_ns": 243041943,
+        "rss_after_bytes": 224751616,
+        "rss_before_bytes": 208162816,
+        "rss_delta_bytes": 16588800,
+        "rss_snapshot_peak_lower_bound_bytes": 224751616
+      },
+      {
+        "load_import_ns": 245876131,
+        "rss_after_bytes": 224636928,
+        "rss_before_bytes": 208011264,
+        "rss_delta_bytes": 16625664,
+        "rss_snapshot_peak_lower_bound_bytes": 224636928
+      },
+      {
+        "load_import_ns": 235783897,
+        "rss_after_bytes": 224825344,
+        "rss_before_bytes": 210386944,
+        "rss_delta_bytes": 14438400,
+        "rss_snapshot_peak_lower_bound_bytes": 224825344
+      },
+      {
+        "load_import_ns": 267249029,
+        "rss_after_bytes": 233996288,
+        "rss_before_bytes": 219045888,
+        "rss_delta_bytes": 14950400,
+        "rss_snapshot_peak_lower_bound_bytes": 233996288
+      },
+      {
+        "load_import_ns": 319412174,
+        "rss_after_bytes": 238592000,
+        "rss_before_bytes": 220565504,
+        "rss_delta_bytes": 18026496,
+        "rss_snapshot_peak_lower_bound_bytes": 238592000
+      }
+    ]
+  },
+  "blender_version": "4.3.2",
+  "file_and_deflate_bytes": {
+    "packed": {
+      "glb": 363744,
+      "zlib_deflate_9_non_apk": 67662
+    },
+    "source": {
+      "glb": 1353076,
+      "zlib_deflate_9_non_apk": 269772
+    }
+  },
+  "format_stays_embedded_png": true,
+  "no_stock_or_A35_runtime_observation": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": {
+    "packed": {
+      "python_traced_incremental_peak_bytes": {
+        "max": 903784,
+        "median": 903784.0,
+        "min": 903572,
+        "n": 24,
+        "p95_nearest_rank": 903784
+      },
+      "read_and_structural_parse_ns": {
+        "max": 1580127,
+        "median": 1344194.0,
+        "min": 1213598,
+        "n": 24,
+        "p95_nearest_rank": 1503683
+      }
+    },
+    "source": {
+      "python_traced_incremental_peak_bytes": {
+        "max": 2944384,
+        "median": 2944384.0,
+        "min": 2944224,
+        "n": 24,
+        "p95_nearest_rank": 2944384
+      },
+      "read_and_structural_parse_ns": {
+        "max": 3457832,
+        "median": 2023837.5,
+        "min": 1819445,
+        "n": 24,
+        "p95_nearest_rank": 2272394
+      }
+    }
+  },
+  "python_raw": {
+    "packed": [
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1503683
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1227159
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903572,
+        "read_and_structural_parse_ns": 1322061
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1364775
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903682,
+        "read_and_structural_parse_ns": 1405155
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903682,
+        "read_and_structural_parse_ns": 1249281
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903682,
+        "read_and_structural_parse_ns": 1369271
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1277143
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1412276
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1300789
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1391164
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1291064
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1405676
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1298645
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1294028
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1277674
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1323613
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1213598
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903682,
+        "read_and_structural_parse_ns": 1479136
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1580127
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1372936
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1387919
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1406267
+      },
+      {
+        "python_traced_incremental_peak_bytes": 903784,
+        "read_and_structural_parse_ns": 1239177
+      }
+    ],
+    "source": [
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 3457832
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2169170
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1933667
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1951845
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2177422
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944337,
+        "read_and_structural_parse_ns": 1961429
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2142831
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1991274
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944230,
+        "read_and_structural_parse_ns": 2272394
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1910512
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1919866
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944224,
+        "read_and_structural_parse_ns": 2147647
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2012706
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2026767
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944282,
+        "read_and_structural_parse_ns": 2174157
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1819445
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2028468
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1945345
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2123101
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944230,
+        "read_and_structural_parse_ns": 1943262
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944230,
+        "read_and_structural_parse_ns": 2065935
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 1969791
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944384,
+        "read_and_structural_parse_ns": 2052535
+      },
+      {
+        "python_traced_incremental_peak_bytes": 2944337,
+        "read_and_structural_parse_ns": 2020908
+      }
+    ]
+  },
+  "python_version": "3.12.16",
+  "schema": "orom.lr130.desktop-asset-load-run.metered/1",
+  "warm_same_container_files_no_cache_eviction": true
+}

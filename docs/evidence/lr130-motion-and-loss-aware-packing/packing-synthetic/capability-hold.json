@@ -1,0 +1,20 @@
+{
+  "schema": "orom.lr130.character-lossless-packing.capability-hold/1",
+  "approved_owner_request": "fa0ea686c45de4ea5f77693e38ef92ba97e20064",
+  "original_synthetic_fixture_only": true,
+  "png_rgba8_glb_import_measured": true,
+  "blender_4_3_2_actual_cpu_import": true,
+  "blender_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "ktx2_basis_astc_etc_transcode_encoder_found_by_path_probe": false,
+  "ktx2_transcode_verified": false,
+  "astc_verified": false,
+  "etc2_verified": false,
+  "gpu_render_or_texture_residency_measured": false,
+  "actual_godot_project_imported_or_mounted": false,
+  "actual_stock_collision_or_locomotion_measured": false,
+  "a35_android_fps_load_or_gpu_peak_measured": false,
+  "apk_build_size_or_ci_run": false,
+  "published_stock_j4_or_remote_write": false,
+  "paid_resource_used": false,
+  "future_fleet_requires_exact_seal_and_separate_read_only_compatibility_review": true
+}

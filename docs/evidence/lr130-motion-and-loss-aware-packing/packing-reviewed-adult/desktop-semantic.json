@@ -1,0 +1,30 @@
+{
+  "blender_exact_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "blender_version": "4.3.2",
+  "candidate_glb_sha256": "fc69c2e2ddbdb3585bdb427195883af60687e300548306a77ff0cf949970e483",
+  "desktop_only_unpublished": true,
+  "exact_imported_neutral_and_manual_pose_data_equal": true,
+  "schema": "orom.lr130.fleet-v1.1-packing-desktop-witness/1",
+  "source_glb_sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "transport": "sealed Linux anonymous memfd pair, no candidate GLB materialized on disk",
+  "witness": {
+    "actual_imported_triangles": 11407,
+    "actual_imported_vertices": 6956,
+    "actual_physics_or_gameplay_observed": false,
+    "anchor_slot_references": 8,
+    "authored_animation_clips": 0,
+    "decoded_images": 0,
+    "departments": {
+      "asset_rest_geometry": "fc9c4f63813916f385b9935fb18a034830339ffb8b8d119d506f097a793e6852",
+      "bone_rest": "65dd57712d899539e3460b0bf030149a40ca2cc0fd4383be3888cc2f0fefd9c3",
+      "imported_weights": "1ac3fd1a72242b8c15f77255a07f1812b3b2d90a498e483278ba82d8a41fea7e",
+      "named_anchors": "7deb1ce94a7428862bcf86efb8c7eda2ce7fce34ea4d8d396443a10a404375b5",
+      "neutral_mesh": "13917f90b03989da72737ef4f54205334ba18c37af82d78516a4a9f6033ab660",
+      "principled_palette": "56c9a6be6d18da7cf346aa72635b67e2dde375aa773620338b52f3e9fb400674",
+      "single_manual_elbow_skin_control": "06c40e2d9e71a1d1e99fa022986a7ebe090b191b24b969e530ab3cfbbcd3335b"
+    },
+    "manual_pose_is_not_a_shipped_clip": true,
+    "materials": 23,
+    "rig_joints": 21
+  }
+}

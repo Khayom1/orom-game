@@ -1,0 +1,143 @@
+{
+  "blender_exact_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "blender_version": "4.3.2",
+  "candidate_glb_sha256": "fc69c2e2ddbdb3585bdb427195883af60687e300548306a77ff0cf949970e483",
+  "cold_disk_read_or_gpu_or_device_or_game_load_claim": false,
+  "desktop_only_unpublished": true,
+  "desktop_summary": {
+    "candidate": {
+      "operator_ns": {
+        "max": 182151388,
+        "median": 144525648.0,
+        "min": 134064453,
+        "p95_nearest_rank": 182151388
+      },
+      "process_rss_after_bytes": {
+        "max": 253640704,
+        "median": 230146048.0,
+        "min": 224141312,
+        "p95_nearest_rank": 253640704
+      },
+      "process_rss_before_bytes": {
+        "max": 240263168,
+        "median": 214437888.0,
+        "min": 208494592,
+        "p95_nearest_rank": 240263168
+      },
+      "process_rss_delta_bytes": {
+        "max": 15761408,
+        "median": 15659008.0,
+        "min": 13377536,
+        "p95_nearest_rank": 15761408
+      }
+    },
+    "source": {
+      "operator_ns": {
+        "max": 178027709,
+        "median": 161968857.5,
+        "min": 148702415,
+        "p95_nearest_rank": 178027709
+      },
+      "process_rss_after_bytes": {
+        "max": 241098752,
+        "median": 234373120.0,
+        "min": 216584192,
+        "p95_nearest_rank": 241098752
+      },
+      "process_rss_before_bytes": {
+        "max": 226263040,
+        "median": 217090048.0,
+        "min": 203685888,
+        "p95_nearest_rank": 226263040
+      },
+      "process_rss_delta_bytes": {
+        "max": 19972096,
+        "median": 15259648.0,
+        "min": 12898304,
+        "p95_nearest_rank": 19972096
+      }
+    }
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "samples": {
+    "candidate": [
+      {
+        "operator_ns": 137595709,
+        "process_rss_after_bytes": 253640704,
+        "process_rss_before_bytes": 240263168,
+        "process_rss_delta_bytes": 13377536
+      },
+      {
+        "operator_ns": 134064453,
+        "process_rss_after_bytes": 230014976,
+        "process_rss_before_bytes": 214253568,
+        "process_rss_delta_bytes": 15761408
+      },
+      {
+        "operator_ns": 151455587,
+        "process_rss_after_bytes": 230199296,
+        "process_rss_before_bytes": 214454272,
+        "process_rss_delta_bytes": 15745024
+      },
+      {
+        "operator_ns": 137313563,
+        "process_rss_after_bytes": 230092800,
+        "process_rss_before_bytes": 214421504,
+        "process_rss_delta_bytes": 15671296
+      },
+      {
+        "operator_ns": 158252556,
+        "process_rss_after_bytes": 224141312,
+        "process_rss_before_bytes": 208494592,
+        "process_rss_delta_bytes": 15646720
+      },
+      {
+        "operator_ns": 182151388,
+        "process_rss_after_bytes": 250753024,
+        "process_rss_before_bytes": 236785664,
+        "process_rss_delta_bytes": 13967360
+      }
+    ],
+    "source": [
+      {
+        "operator_ns": 178027709,
+        "process_rss_after_bytes": 229998592,
+        "process_rss_before_bytes": 214315008,
+        "process_rss_delta_bytes": 15683584
+      },
+      {
+        "operator_ns": 167240184,
+        "process_rss_after_bytes": 216584192,
+        "process_rss_before_bytes": 203685888,
+        "process_rss_delta_bytes": 12898304
+      },
+      {
+        "operator_ns": 156697531,
+        "process_rss_after_bytes": 238747648,
+        "process_rss_before_bytes": 224628736,
+        "process_rss_delta_bytes": 14118912
+      },
+      {
+        "operator_ns": 151942177,
+        "process_rss_after_bytes": 229994496,
+        "process_rss_before_bytes": 213975040,
+        "process_rss_delta_bytes": 16019456
+      },
+      {
+        "operator_ns": 148702415,
+        "process_rss_after_bytes": 241098752,
+        "process_rss_before_bytes": 226263040,
+        "process_rss_delta_bytes": 14835712
+      },
+      {
+        "operator_ns": 171773091,
+        "process_rss_after_bytes": 239837184,
+        "process_rss_before_bytes": 219865088,
+        "process_rss_delta_bytes": 19972096
+      }
+    ]
+  },
+  "schema": "orom.lr130.fleet-v1.1-packing-observations/1",
+  "source_glb_sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "transport": "sealed Linux anonymous memfd pair, no candidate GLB materialized on disk"
+}

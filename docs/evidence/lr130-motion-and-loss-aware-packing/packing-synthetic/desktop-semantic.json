@@ -1,0 +1,138 @@
+{
+  "blender_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "desktop_imported_source_and_packed_same": true,
+  "distance_cpu_projection_is_not_device_shaders_or_quality_acceptance": true,
+  "exact_own_assets_sha256": {
+    "packed": "408e2d6dd940cfc7c292796d29cbad02b6fdc1880e99bd194c6a5075edc81f59",
+    "source": "ecf2c7894b3c4e1aeecc87e28f4a76db88828fbd4919b60803dcbf02c9d70873"
+  },
+  "schema": "orom.lr130.original-character-desktop-semantic-check/1",
+  "witness": {
+    "actions": "7779ae8700fb7689b10aa8ad63eb82ccaecb2271f054c4ba8892d0dbbc2c2e7c",
+    "armatures": 12,
+    "cpu_not_gpu_render": true,
+    "cpu_silhouettes": {
+      "blue_04m_visual@0": [
+        3782,
+        "c6b802fe45d29f9d97b8b44be3255e1549c9956e22676ef3ef817acc5594fdd0"
+      ],
+      "blue_04m_visual@7": [
+        3722,
+        "96381a520cac547e7fc698a6941841126f03a1236c1a89419ef8b8d148c5a4c8"
+      ],
+      "blue_14m_visual@0": [
+        302,
+        "9de3049ae669809636d03184996b9ac0055bbb69d901f74c51f4c0184a9932f2"
+      ],
+      "blue_14m_visual@7": [
+        295,
+        "dcf45fc00d0946db2029db61809f79ec61987508103bdb069af3577dc807f63f"
+      ],
+      "blue_35m_visual@0": [
+        58,
+        "78b4601a172605ac06c1fe9f73de9bf17e6a2fbe1171c21c98efa1cdb49d05dc"
+      ],
+      "blue_35m_visual@7": [
+        55,
+        "d8525db0b319b0d891db59247999042c1921201aa76e93293a34e7655447546d"
+      ],
+      "olive_04m_visual@0": [
+        3782,
+        "c6b802fe45d29f9d97b8b44be3255e1549c9956e22676ef3ef817acc5594fdd0"
+      ],
+      "olive_04m_visual@7": [
+        3722,
+        "96381a520cac547e7fc698a6941841126f03a1236c1a89419ef8b8d148c5a4c8"
+      ],
+      "olive_14m_visual@0": [
+        302,
+        "9de3049ae669809636d03184996b9ac0055bbb69d901f74c51f4c0184a9932f2"
+      ],
+      "olive_14m_visual@7": [
+        295,
+        "dcf45fc00d0946db2029db61809f79ec61987508103bdb069af3577dc807f63f"
+      ],
+      "olive_35m_visual@0": [
+        58,
+        "78b4601a172605ac06c1fe9f73de9bf17e6a2fbe1171c21c98efa1cdb49d05dc"
+      ],
+      "olive_35m_visual@7": [
+        55,
+        "d8525db0b319b0d891db59247999042c1921201aa76e93293a34e7655447546d"
+      ],
+      "rust_04m_visual@0": [
+        3782,
+        "c6b802fe45d29f9d97b8b44be3255e1549c9956e22676ef3ef817acc5594fdd0"
+      ],
+      "rust_04m_visual@7": [
+        3722,
+        "96381a520cac547e7fc698a6941841126f03a1236c1a89419ef8b8d148c5a4c8"
+      ],
+      "rust_14m_visual@0": [
+        302,
+        "9de3049ae669809636d03184996b9ac0055bbb69d901f74c51f4c0184a9932f2"
+      ],
+      "rust_14m_visual@7": [
+        295,
+        "dcf45fc00d0946db2029db61809f79ec61987508103bdb069af3577dc807f63f"
+      ],
+      "rust_35m_visual@0": [
+        58,
+        "78b4601a172605ac06c1fe9f73de9bf17e6a2fbe1171c21c98efa1cdb49d05dc"
+      ],
+      "rust_35m_visual@7": [
+        55,
+        "d8525db0b319b0d891db59247999042c1921201aa76e93293a34e7655447546d"
+      ],
+      "slate_04m_visual@0": [
+        3782,
+        "c6b802fe45d29f9d97b8b44be3255e1549c9956e22676ef3ef817acc5594fdd0"
+      ],
+      "slate_04m_visual@7": [
+        3722,
+        "96381a520cac547e7fc698a6941841126f03a1236c1a89419ef8b8d148c5a4c8"
+      ],
+      "slate_14m_visual@0": [
+        302,
+        "9de3049ae669809636d03184996b9ac0055bbb69d901f74c51f4c0184a9932f2"
+      ],
+      "slate_14m_visual@7": [
+        295,
+        "dcf45fc00d0946db2029db61809f79ec61987508103bdb069af3577dc807f63f"
+      ],
+      "slate_35m_visual@0": [
+        58,
+        "78b4601a172605ac06c1fe9f73de9bf17e6a2fbe1171c21c98efa1cdb49d05dc"
+      ],
+      "slate_35m_visual@7": [
+        55,
+        "d8525db0b319b0d891db59247999042c1921201aa76e93293a34e7655447546d"
+      ]
+    },
+    "decoded_rgba": "61c625491ccc3da50ed9bc19001df88b22d1c8eb53702d2968b2659cffe56232",
+    "decoded_rgba_images": 24,
+    "evaluated_frames": [
+      0,
+      7,
+      15,
+      22,
+      30
+    ],
+    "exact_imported_action_selected_per_fixture_rig": true,
+    "materials": 24,
+    "meshes": "9cad96bfefde6eb7e91b63a4451396e5dac14752970621463d39d397a0d691bb",
+    "normals_uv_and_topology": "e29350015755adedf71cbe20beab5f19a2f0ff6e311870ca9efbb97200648b3e",
+    "palette_shader_inputs": "3cdb205e0da6434f295798f6e10bdf91edd46c3ca6c74c10c8cd5157bd2a6d66",
+    "physical_runtime_observed": false,
+    "rig_and_deformed_vertices": "203a2b767bd4612587703ba34734b6a955438c1ab81a6001adba766ba32b54bf",
+    "rig_pose_control_varies_by_frame": true,
+    "skeleton_binds": "786cedef168c453405663297146db995044a490d8f6fbed4b42670e10dc155b3",
+    "tested_distance_metres": [
+      4,
+      14,
+      35
+    ],
+    "visual_objects": 12,
+    "weights": "b3545d4b93ab9338284bd49f80a7d21235f28876604e7edf43ea6d02b25ecdea"
+  }
+}

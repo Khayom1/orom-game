@@ -1,0 +1,431 @@
+{
+  "GLB_sha256": "20d9ab9c74fbaf6274627b932214121d4018ab472d1b03f47fa5f791ded1671e",
+  "actual_FPS_or_asset_appearance_validation": false,
+  "actual_integration_or_native_or_stock_or_device_or_public_write": false,
+  "actual_mesh_or_clothes_animated_test": false,
+  "analytic_subframe_counts": {
+    "leg_segment_length_samples": 12324,
+    "matching_path_planted_sole_samples": 4886,
+    "subframe_FK_poses": 3081,
+    "swing_sole_samples": 1276
+  },
+  "capsule_bottom_above_sole_m": 0.021,
+  "capsule_bottom_m": 0.03,
+  "capsule_top_m": 1.69,
+  "channels_count": 79,
+  "check_vector": [
+    [
+      "format",
+      "single local bounded BIN"
+    ],
+    [
+      "rig",
+      "exact 21 named joints plus eight slots"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Hips"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Spine"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Chest"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Neck"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Head"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Shoulder.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest UpperArm.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Forearm.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Hand.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Shoulder.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest UpperArm.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Forearm.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Hand.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Thigh.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Shin.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Foot.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Toe.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Thigh.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Shin.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Foot.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Toe.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Hair"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Headwear"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Hand.L"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Hand.R"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Torso"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Chest"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Back"
+    ],
+    [
+      "rig",
+      "unchanged parent/rest Anchor_Waist"
+    ],
+    [
+      "rig",
+      "exact skin order, declared Hips skeleton hint and assembly"
+    ],
+    [
+      "rig",
+      "matching inverse bind Hips"
+    ],
+    [
+      "rig",
+      "matching inverse bind Spine"
+    ],
+    [
+      "rig",
+      "matching inverse bind Chest"
+    ],
+    [
+      "rig",
+      "matching inverse bind Neck"
+    ],
+    [
+      "rig",
+      "matching inverse bind Head"
+    ],
+    [
+      "rig",
+      "matching inverse bind Shoulder.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind UpperArm.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Forearm.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Hand.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Shoulder.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind UpperArm.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind Forearm.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind Hand.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind Thigh.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Shin.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Foot.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Toe.L"
+    ],
+    [
+      "rig",
+      "matching inverse bind Thigh.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind Shin.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind Foot.R"
+    ],
+    [
+      "rig",
+      "matching inverse bind Toe.R"
+    ],
+    [
+      "format",
+      "original non-collider skinned preview lines"
+    ],
+    [
+      "format",
+      "idle full track decode"
+    ],
+    [
+      "format",
+      "start_left full track decode"
+    ],
+    [
+      "format",
+      "start_right full track decode"
+    ],
+    [
+      "format",
+      "walk full track decode"
+    ],
+    [
+      "format",
+      "stop_left full track decode"
+    ],
+    [
+      "format",
+      "stop_right full track decode"
+    ],
+    [
+      "format",
+      "look_left_hold full track decode"
+    ],
+    [
+      "format",
+      "look_right_hold full track decode"
+    ],
+    [
+      "format",
+      "eight correct original clip names"
+    ],
+    [
+      "gait",
+      "first idle pose is exact visually authored rest"
+    ],
+    [
+      "gait",
+      "idle0.0 to idle2.4 C0"
+    ],
+    [
+      "gait",
+      "walk0.0 to walk1.0 C0"
+    ],
+    [
+      "gait",
+      "idle0.0 to start_left0.0 C0"
+    ],
+    [
+      "gait",
+      "start_left0.38 to walk0.0 C0"
+    ],
+    [
+      "gait",
+      "walk0.0 to stop_left0.0 C0"
+    ],
+    [
+      "gait",
+      "stop_left0.62 to idle0.0 C0"
+    ],
+    [
+      "gait",
+      "idle0.0 to look_left_hold0.0 C0"
+    ],
+    [
+      "gait",
+      "look_left_hold1.05 to idle0.0 C0"
+    ],
+    [
+      "gait",
+      "idle0.0 to start_right0.0 C0"
+    ],
+    [
+      "gait",
+      "start_right0.38 to walk0.5 C0"
+    ],
+    [
+      "gait",
+      "walk0.5 to stop_right0.0 C0"
+    ],
+    [
+      "gait",
+      "stop_right0.62 to idle0.0 C0"
+    ],
+    [
+      "gait",
+      "idle0.0 to look_right_hold0.0 C0"
+    ],
+    [
+      "gait",
+      "look_right_hold1.05 to idle0.0 C0"
+    ],
+    [
+      "gait",
+      "finite nominal floor under expected analytic support"
+    ],
+    [
+      "gait",
+      "expected external progress submillimeter planted drift"
+    ],
+    [
+      "gait",
+      "rigid lengths and horizontal sole represented by FK"
+    ],
+    [
+      "gait",
+      "look holds meaningful without any committed new heading"
+    ],
+    [
+      "gait",
+      "mismatched speed or stationary origin demonstrably does not prevent sliding"
+    ],
+    [
+      "gait",
+      "no stock scheduler, root track or automove in data"
+    ],
+    [
+      "capsule",
+      "exact isolate analytical same Fleet capsule"
+    ],
+    [
+      "capsule",
+      "computed center-segment and total height"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 0.86, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0.22, 0.86, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0.2201, 0.86, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 0.030000000000000027, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 0.029900000000000027, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 1.69, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 1.6901, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 1.301, 0)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0.569, 1.191, 0.005)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (-0.569, 1.191, 0.005)"
+    ],
+    [
+      "capsule",
+      "analytic point probe (0, 0.009, 0)"
+    ],
+    [
+      "capsule",
+      "21 mm sole-to-proxy floor calibration remains held"
+    ]
+  ],
+  "checks_by_group": {
+    "capsule": 14,
+    "format": 11,
+    "gait": 21,
+    "rig": 52
+  },
+  "checks_count": 98,
+  "decoded_clips": 8,
+  "incorrect_10pct_slow_external_root_counterexample_drift_m": 0.057041414,
+  "incorrect_stationary_external_root_counterexample_drift_m": 0.570401414,
+  "max_bone_segment_length_error_m": 0.0,
+  "max_flat_sole_height_m": 0.094000012,
+  "max_matching_external_progress_planted_drift_m": 0.000118717,
+  "max_sole_global_quaternion_difference": 7.6648e-05,
+  "min_flat_sole_height_m": 0.008884694,
+  "nominal_mesh_sole_m": 0.009,
+  "only_matches_flat_test_path": true,
+  "rig_contract_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.original-shared-locomotion-analytic-check/1",
+  "status": "ORIGINAL_GLTF_CURVES_AT_EXACT_FLEET_REST_TREE__NATIVE_MOUNT_AND_FLOOR_CALIBRATION_HELD",
+  "value_keyframes": 5105
+}

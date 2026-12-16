@@ -1,0 +1,67 @@
+{
+  "blender_import_fps_gpu_android_native_or_stock_claims": false,
+  "compression_or_quantization": false,
+  "detached_original_only": true,
+  "exact_referenced_bytes_and_scene_metadata": true,
+  "fixture_schema": "orom.lr130.synthetic-character-lossless-fixture/1",
+  "packed": {
+    "arena_bytes": 317948,
+    "sha256": "408e2d6dd940cfc7c292796d29cbad02b6fdc1880e99bd194c6a5075edc81f59",
+    "stored_png_bytes": 1678,
+    "total_bytes": 363744,
+    "views": 42
+  },
+  "semantic_sha256": "5aae026cbc71597e2647dc075a422aa78145cee9089c99093b92ece054a525f4",
+  "source": {
+    "arena_bytes": 1295376,
+    "sha256": "ecf2c7894b3c4e1aeecc87e28f4a76db88828fbd4919b60803dcbf02c9d70873",
+    "stored_png_bytes": 20136,
+    "total_bytes": 1353076,
+    "views": 240
+  },
+  "stable_logical_counts": {
+    "accessors": 216,
+    "animations": 12,
+    "images": 24,
+    "materials": 24,
+    "meshes": 12,
+    "skins": 12
+  },
+  "test_controls": {
+    "anim_byte": "held",
+    "asset_version": "held",
+    "bone_pose": "held",
+    "distance_contract": "held",
+    "embedded_image_byte": "held",
+    "external_uri": "held",
+    "geometry_byte": "held",
+    "hidden_view_reference": "held",
+    "invalid_view": "held",
+    "joint_byte": "held",
+    "material_palette": "held",
+    "normal_byte": "held",
+    "primitive_topology": "held",
+    "rig_bind_byte": "held",
+    "unsupported_codec": "held",
+    "weight_byte": "held",
+    "wrong_stored_length": "held"
+  },
+  "texture_encoding": {
+    "embedded": "PNG RGBA8",
+    "transcoded_to_ktx2_astc_etc2": false
+  },
+  "vertices_and_triangles_per_lod": {
+    "4": [
+      3132,
+      5544
+    ],
+    "14": [
+      1224,
+      2016
+    ],
+    "35": [
+      405,
+      576
+    ]
+  }
+}

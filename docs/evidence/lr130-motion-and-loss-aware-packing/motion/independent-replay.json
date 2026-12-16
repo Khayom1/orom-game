@@ -1,0 +1,150 @@
+{
+  "attachment_slots": 8,
+  "channels": 79,
+  "checks": {
+    "animation_choices": 17,
+    "attachment_follow_not_action": 11584,
+    "capsule_data_only": 2,
+    "channel_scope_no_root_or_attachment": 80,
+    "exact_attachment_slots": 8,
+    "exact_rig": 88,
+    "fixed_pose_roots": 1448,
+    "fixed_rotation": 74,
+    "fixed_source": 14,
+    "fixed_timed_channel": 79,
+    "flat_path_narrow_scope": 4,
+    "no_unclaimed_C1": 2,
+    "pelvis_not_character_motion": 5,
+    "same_phase_C0_join": 14,
+    "skeleton_preview_not_body": 1,
+    "stationary_look": 363,
+    "transition_anchor_flat_only": 4,
+    "wrong_phase_not_continuous": 6
+  },
+  "checks_total": 13793,
+  "clips": [
+    "idle",
+    "start_left",
+    "start_right",
+    "walk",
+    "stop_left",
+    "stop_right",
+    "look_left_hold",
+    "look_right_hold"
+  ],
+  "effects": {
+    "base_mesh_animated": false,
+    "capsule_registered": false,
+    "fps_or_device_verified": false,
+    "native_called": false,
+    "new_asset_generated": false,
+    "public_write": false,
+    "retarget_validated": false,
+    "scene_or_engine_used": false,
+    "stock_or_save_modified": false
+  },
+  "exact_inverse_bind_bytes": 1344,
+  "limits": [
+    "single authored flat path 0.92 m/s forward +Z; no terrain or navigation",
+    "gated C0 joins only; no arbitrary blend or C1 guarantee",
+    "unmounted skeleton preview lines only; no base mesh, cloth, shoe deformation or retarget confirmation",
+    "Fleet static v1/v1.1 art visual quality separately held",
+    "capsule data only with 21 mm nominal sole gap; no native collision/sole fit tested"
+  ],
+  "max_C0_position_difference_m": 2.8e-08,
+  "max_C0_rotation_quaternion_difference": 6e-09,
+  "outside_phase_stop_and_start_gap_m": {
+    "left:0.25": [
+      0.230001248,
+      0.230001248
+    ],
+    "left:0.5": [
+      0.460000012,
+      0.460000012
+    ],
+    "left:0.75": [
+      0.488718201,
+      0.488718201
+    ],
+    "right:0.0": [
+      0.460000012,
+      0.460000012
+    ],
+    "right:0.25": [
+      0.488718221,
+      0.488718221
+    ],
+    "right:0.75": [
+      0.230001255,
+      0.230001255
+    ]
+  },
+  "proxy_m": {
+    "bottom": 0.03,
+    "bottom_above_sole": 0.021,
+    "height": 1.66,
+    "nominal_sole": 0.009,
+    "radius": 0.22,
+    "top": 1.69
+  },
+  "rig_nodes": 32,
+  "sampled_C1_limit": {
+    "left": {
+      "incoming_arm_angular_speed_rad_s": 0.118128527,
+      "outgoing_arm_angular_speed_rad_s": 1.57595853
+    },
+    "right": {
+      "incoming_arm_angular_speed_rad_s": 0.118128527,
+      "outgoing_arm_angular_speed_rad_s": 1.575960108
+    }
+  },
+  "sampled_stance_drift_m": {
+    "L": {
+      "matching": 0.000118742,
+      "slow_by_10_percent": 0.057041363,
+      "stationary_no_progress": 0.570401363,
+      "straight_12_degrees_off_axis": 0.119246031
+    },
+    "R": {
+      "matching": 0.000118745,
+      "slow_by_10_percent": 0.057041378,
+      "stationary_no_progress": 0.570401378,
+      "straight_12_degrees_off_axis": 0.119246397
+    }
+  },
+  "sampled_transition_anchor_drift": {
+    "start_left": {
+      "anchor": "R",
+      "matching_m": 6.2963e-05,
+      "no_external_progress_m": 0.174799998
+    },
+    "start_right": {
+      "anchor": "L",
+      "matching_m": 6.2963e-05,
+      "no_external_progress_m": 0.174799998
+    },
+    "stop_left": {
+      "anchor": "L",
+      "matching_m": 0.000116681,
+      "no_external_progress_m": 0.285200015
+    },
+    "stop_right": {
+      "anchor": "R",
+      "matching_m": 0.000116681,
+      "no_external_progress_m": 0.285200015
+    }
+  },
+  "schema": "orom.lr130.detached-locomotion.independent-functional-check/1",
+  "seam_count": 14,
+  "skin_joints": 21,
+  "source_sha256": {
+    "analytic_receipt": "24531bfeb60ed70275fdfc499216c6633dbbd25a8f7efc460673cc418eb7bb75",
+    "fleet_static_v1_GLB": "9fa71560e5b3c37593b2dcf2b9e6443b97cf40f174ce32b683177d4e2e146230",
+    "fleet_static_v1_manifest": "ec8dc51ae069232280cbcca6042a12e925f5fadcedc2c9e90771fe480fb460c2",
+    "fleet_v1_rig_contract": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+    "motion_GLB": "20d9ab9c74fbaf6274627b932214121d4018ab472d1b03f47fa5f791ded1671e",
+    "motion_manifest": "ac9eaabf81b570f44a651f5962fc70aa19d7f0b600f37d0e2ed449c31d39a54f",
+    "rig_matches_receipt": "ad6d9f768d904fc122365aa46c24e1d4aa75921e13fec37877238b850e2d6b51"
+  },
+  "status": "ACCEPT_EXACT_V1_RIG_AND_FIXED_ANALYTIC_CLIPS_ONLY__VISUAL_AND_NATIVE_HELD"
+}
