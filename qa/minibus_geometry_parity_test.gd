@@ -44,6 +44,18 @@ func _nodes(node:Node3D)->Array:
 func _run()->void:
 	_expect(Data.decode(var_to_bytes({"kind":"unlisted","arrays":[]})).is_empty(),"unlisted materials rejected")
 	_expect(Data.decode(var_to_bytes({"kind":"paint","arrays":[]})).is_empty(),"malformed arrays rejected")
+	var tri:Array=[]
+	tri.resize(Mesh.ARRAY_MAX)
+	tri[Mesh.ARRAY_VERTEX]=PackedVector3Array([Vector3.ZERO,Vector3.RIGHT,Vector3.FORWARD])
+	tri[Mesh.ARRAY_NORMAL]=PackedVector3Array([Vector3.UP,Vector3.UP,Vector3.UP])
+	tri[Mesh.ARRAY_COLOR]=PackedColorArray([Color.WHITE,Color.WHITE,Color.WHITE])
+	tri[Mesh.ARRAY_TEX_UV]=PackedVector2Array([Vector2.ZERO,Vector2.RIGHT,Vector2.UP])
+	tri[Mesh.ARRAY_INDEX]=PackedInt32Array([0,1,2])
+	tri[Mesh.ARRAY_TANGENT]=PackedFloat32Array([1,0,0,-1,1,0,0,-1,1,0,0,-1])
+	_expect(Data.decode(var_to_bytes({"kind":"paint","arrays":tri})).get("arrays",[])==tri,
+		"official four-component tangent data preserved bit-for-bit")
+	tri[Mesh.ARRAY_TANGENT]=PackedFloat32Array([1,0,0,-1])
+	_expect(Data.decode(var_to_bytes({"kind":"paint","arrays":tri})).is_empty(),"truncated tangent array rejected")
 	_expect(Data.packet_index(Resource.new()).is_empty(),"absent header rejected")
 	var depot:=Warmup.new()
 	_expect(depot.finished().is_empty(),"never expose partially prepared art")

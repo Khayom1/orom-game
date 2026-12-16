@@ -7,6 +7,21 @@ descendant of the [rejected PackedScene experiment #47](https://github.com/Khayo
 It does not assert an engine fix, a reduction in cold spikes, or an Android
 result. Do not bundle any geometry until the native and export gates pass.
 
+## Initial native result (rejected)
+
+On exact source `efbb812935b143190a734a787ac921464d8d296f` with official
+4.6.3.stable.7d41c59c4, the isolated generator compiled and deliberately
+stopped at the first shell surface: `Unsupported or oversized author surface in shell`.
+No binary or runtime benchmark was produced. The exact engine source
+[adds tangents whenever normals exist](https://github.com/godotengine/godot/blob/4.6.3-stable/servers/rendering/rendering_server.cpp#L1114-L1118);
+its readback returns four Float32 values per vertex. The initial typed allowlist
+did not recognize those tangents. The original error did not identify which guard
+failed first, so another missing field or size limit is not ruled out. This revision
+retains the confirmed tangent data explicitly and
+rejects missing, truncated and nonfinite values without changing any budget,
+material, physical behavior or parity gate. Remaining budget fit and
+round-trip parity are unverified. A source fix is not an accepted bake.
+
 ## Design
 
 Only the two existing white minibus bays may use the optional single recipe.
@@ -23,7 +38,7 @@ resource. Runtime checks its expected fixed installation path, maximum 256 KiB
 compressed size, strict 15-part index, 4 surfaces per part, 384 KiB per
 encoded surface, 2.25 MiB aggregate encoded data, 8,192 vertices and 24,576
 indices per surface. Variant decoding disallows objects, checks expected mesh
-array slots and index bounds and validates finite mesh positions and normals.
+array slots and index bounds and validates finite mesh positions, normals and tangent components.
 It is a repository-generated asset only, not a format for untrusted uploads.
 
 Visitors inside a fixed 126 m radius of either saved white minibus position

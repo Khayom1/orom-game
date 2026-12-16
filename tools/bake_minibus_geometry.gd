@@ -14,6 +14,7 @@ func _run()->void:
 	author.build(host,Data.PAINT,true)
 	var source:Dictionary=author.captured_meshes
 	var parts:Dictionary={}
+	var sizes:Array[Dictionary]=[]
 	if source.size()!=Data.PARTS.size():
 		host.free();_fail("Unexpected number of authored art batches");return
 	for name:String in Data.PARTS:
@@ -24,9 +25,14 @@ func _run()->void:
 		for i in mesh.get_surface_count():
 			if mesh.surface_get_primitive_type(i)!=Mesh.PRIMITIVE_TRIANGLES:
 				host.free();_fail("Nontriangle mesh in "+name);return
-			var chunk:=var_to_bytes({"kind":mesh.surface_get_name(i),"arrays":mesh.surface_get_arrays(i)})
+			var arrays:Array=mesh.surface_get_arrays(i)
+			var chunk:=var_to_bytes({"kind":mesh.surface_get_name(i),"arrays":arrays})
+			var entry:={"part":name,"material":mesh.surface_get_name(i),"bytes":chunk.size(),
+				"vertices":mesh.surface_get_array_len(i),"indices":mesh.surface_get_array_index_len(i),
+				"tangents":arrays[Mesh.ARRAY_TANGENT].size() if arrays[Mesh.ARRAY_TANGENT] is PackedFloat32Array else -1}
 			if Data.decode(chunk).is_empty():
-				host.free();_fail("Unsupported or oversized author surface in "+name);return
+				host.free();_fail("Invalid original data "+JSON.stringify(entry));return
+			sizes.append(entry)
 			chunks.append(chunk)
 		parts[name]=chunks
 	host.free()
@@ -47,7 +53,7 @@ func _run()->void:
 		"sha256":FileAccess.get_sha256(out),"engine":Engine.get_version_info().string,
 		"generator":FileAccess.get_sha256("res://tools/bake_minibus_geometry.gd"),
 		"art_source":FileAccess.get_sha256("res://game/minibus_art.gd"),
-		"model_source":FileAccess.get_sha256("res://game/model.gd")}))
+		"model_source":FileAccess.get_sha256("res://game/model.gd"),"surfaces":sizes}))
 	quit(0)
 
 func _fail(reason:String)->void:

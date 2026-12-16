@@ -27,21 +27,25 @@ static func decode(bytes:PackedByteArray)->Dictionary:
 	if arrays.size()!=Mesh.ARRAY_MAX:return {}
 	if not arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array or \
 			not arrays[Mesh.ARRAY_NORMAL] is PackedVector3Array or \
+			not arrays[Mesh.ARRAY_TANGENT] is PackedFloat32Array or \
 			not arrays[Mesh.ARRAY_COLOR] is PackedColorArray or \
 			not arrays[Mesh.ARRAY_TEX_UV] is PackedVector2Array or \
 			not arrays[Mesh.ARRAY_INDEX] is PackedInt32Array:return {}
 	var n:int=arrays[Mesh.ARRAY_VERTEX].size()
 	var indices:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
 	if n<3 or n>MAX_VERTS or arrays[Mesh.ARRAY_NORMAL].size()!=n \
-			or arrays[Mesh.ARRAY_COLOR].size()!=n or arrays[Mesh.ARRAY_TEX_UV].size()!=n \
+			or arrays[Mesh.ARRAY_TANGENT].size()!=4*n or arrays[Mesh.ARRAY_COLOR].size()!=n \
+			or arrays[Mesh.ARRAY_TEX_UV].size()!=n \
 			or indices.size()<3 or indices.size()>MAX_INDICES or indices.size()%3!=0:return {}
 	for i in Mesh.ARRAY_MAX:
-		if i not in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_NORMAL,Mesh.ARRAY_COLOR,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_INDEX] \
+		if i not in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_NORMAL,Mesh.ARRAY_TANGENT,Mesh.ARRAY_COLOR,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_INDEX] \
 				and arrays[i]!=null:return {}
 	for point:Vector3 in arrays[Mesh.ARRAY_VERTEX]:
 		if not point.is_finite() or point.length_squared()>64.0:return {}
 	for normal:Vector3 in arrays[Mesh.ARRAY_NORMAL]:
 		if not normal.is_finite():return {}
+	for tangent:float in arrays[Mesh.ARRAY_TANGENT]:
+		if not is_finite(tangent):return {}
 	for v:int in indices:
 		if v<0 or v>=n:return {}
 	return value
