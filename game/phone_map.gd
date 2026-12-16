@@ -4,6 +4,7 @@ signal selected(id: String)
 const Shore = preload("res://game/shore.gd")
 const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
+const _TAP_RADIUS := 2.0 # Logical handset pixels, independent of the Android display.
 const _TILE_METRES := 96
 const _FIRST_COLUMN := floori(Rural.BOUNDS.position.x / _TILE_METRES)
 const _FIRST_ROW := floori(Rural.BOUNDS.position.y / _TILE_METRES)
@@ -17,9 +18,9 @@ var follow := true
 var points: Array[Dictionary] = []
 var destination := ""
 var _drag := false
-var _moved := false
+var _mouse_tap := false
+var _touch_tap := false
 var _touches := {}
-var _pinch := 0.0
 var _last := Vector2.ZERO
 var _font: Font
 var _tile_colors := PackedColorArray()
@@ -56,47 +57,84 @@ func update_world(at: Vector3, yaw: float, places: Array[Dictionary]) -> void:
 	if follow: center = Vector2(at.x,at.z)
 	queue_redraw()
 
+func cancel_gesture() -> void:
+	# Phone focus can be lost without a corresponding release in this viewport.
+	_drag = false
+	_mouse_tap = false
+	_touch_tap = false
+	_touches.clear()
+
 func _input_map(event: InputEvent) -> void:
 	if event is InputEventMagnifyGesture:
+		_touch_tap = false
+		_mouse_tap = false
 		follow = false
 		set_zoom(zoom*event.factor,event.position)
 	elif event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP: set_zoom(zoom*1.2,event.position)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: set_zoom(zoom/1.2,event.position)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				_touch_tap = false
+				_mouse_tap = _touches.is_empty()
+				_last = event.position
+			elif _drag and _mouse_tap and not event.canceled and _valid_tap(_last, event.position):
+				_select(event.position)
 			_drag = event.pressed
-			if _drag: _last = event.position; _moved = false
-			elif not _moved: _select(event.position)
 	elif event is InputEventMouseMotion and _drag:
-		var delta: Vector2 = event.position-_last
-		_moved = _moved or delta.length()>2.0
-		follow = false
-		center -= delta/zoom
-		_last = event.position
-		queue_redraw()
+		var delta: Vector2 = event.position - _last
+		if not _mouse_tap or delta.length() > _TAP_RADIUS:
+			_mouse_tap = false
+			follow = false
+			center -= delta / zoom
+			_last = event.position
+			queue_redraw()
 	elif event is InputEventScreenTouch:
 		if event.pressed:
+			# A second finger disqualifies the entire sequence, in either lift order.
+			_mouse_tap = false
+			_touch_tap = _touches.is_empty() and not _drag
 			_touches[event.index] = event.position
-			_last = event.position; _moved = false
-		else:
+		elif _touches.has(event.index):
+			var start: Vector2 = _touches[event.index]
 			_touches.erase(event.index)
-			if not _moved: _select(event.position)
-		_pinch = _touch_distance()
-	elif event is InputEventScreenDrag:
-		_touches[event.index] = event.position
-		follow = false; _moved = true
-		if _touches.size() == 2:
-			var distance := _touch_distance()
-			if _pinch > 1.0: set_zoom(zoom*distance/_pinch,event.position)
-			_pinch = distance
-		else: center -= event.relative/zoom
-		queue_redraw()
+			if _touch_tap and not event.canceled and _valid_tap(start, event.position):
+				_select(event.position)
+			_touch_tap = false
+	elif event is InputEventScreenDrag and _touches.has(event.index):
+		_drag_touch(event)
 	accept_event()
 
-func _touch_distance() -> float:
-	if _touches.size()!=2: return 0.0
-	var values := _touches.values()
-	return (values[0] as Vector2).distance_to(values[1])
+func _valid_tap(start: Vector2, at: Vector2) -> bool:
+	return start.distance_to(at) <= _TAP_RADIUS and Rect2(Vector2.ZERO, size).has_point(at)
+
+func _drag_touch(event: InputEventScreenDrag) -> void:
+	var previous: Vector2 = _touches[event.index]
+	var delta := event.position - previous
+	# Leave the press origin intact until accumulated motion clears tap slop.
+	if _touch_tap and delta.length() <= _TAP_RADIUS:
+		return
+	_touch_tap = false
+	_touches[event.index] = event.position
+	if _touches.size() > 2:
+		return
+	follow = false
+	if _touches.size() == 1:
+		center -= delta / zoom
+	else:
+		# Move the old midpoint to the new midpoint, then scale there. Anchoring
+		# on the moving finger instead slides the map under the stationary one.
+		for index in _touches:
+			if index == event.index:
+				continue
+			var other: Vector2 = _touches[index]
+			var before := previous.distance_to(other)
+			var after := event.position.distance_to(other)
+			center -= delta * 0.5 / zoom
+			if before > 1.0 and after > 1.0:
+				set_zoom(zoom * after / before, (event.position + other) * 0.5)
+				return
+	queue_redraw()
 
 func _select(at: Vector2) -> void:
 	var closest:=25.0
