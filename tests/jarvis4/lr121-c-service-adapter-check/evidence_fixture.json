@@ -1,0 +1,47 @@
+{
+  "scope": "redacted subset of fictional, source-only evidence; not adopted or live",
+  "source_commit": "c328129d8aadfc373ac56bed4e9bca615881ae2a",
+  "civic_replay_blob": "19122b37e1405a25b22e6e995812695c8a72bf9f",
+  "tea_only_generic": {
+    "site_id": "chashmasor",
+    "kind": "workshop",
+    "open": true,
+    "reason": "ready",
+    "scheduled": true,
+    "staff_present": true
+  },
+  "tea_only_j2": {
+    "access_state": "counter_access_in_fixture",
+    "appointment_authorized": false,
+    "closing_exclusive": true,
+    "live_availability_verified": false,
+    "mechanic_state": "on_break",
+    "payment_authorized": false,
+    "price_or_quote_available": false,
+    "reason": "tea_host_only_not_mechanic",
+    "repair_authorized": false,
+    "scheduled": true,
+    "schema": "orom.lr119.workshop-availability-source-only/1",
+    "scope": "source_only_synthetic",
+    "service_id": "chashmasor_workshop_inquiry",
+    "site_id": "chashmasor",
+    "status": "held"
+  },
+  "nominal_j2": {
+    "access_state": "counter_access_in_fixture",
+    "appointment_authorized": false,
+    "closing_exclusive": true,
+    "live_availability_verified": false,
+    "mechanic_state": "at_assigned_work_anchor",
+    "payment_authorized": false,
+    "price_or_quote_available": false,
+    "reason": "current_synthetic_workshop_inquiry_candidate",
+    "repair_authorized": false,
+    "scheduled": true,
+    "schema": "orom.lr119.workshop-availability-source-only/1",
+    "scope": "source_only_synthetic",
+    "service_id": "chashmasor_workshop_inquiry",
+    "site_id": "chashmasor",
+    "status": "synthetic_inquiry_candidate_only"
+  }
+}

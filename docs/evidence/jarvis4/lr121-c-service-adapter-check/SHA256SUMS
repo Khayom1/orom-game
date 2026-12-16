@@ -1,0 +1,6 @@
+5290540d92aca0adbf2b9aded8773dfdc9751164971a49c47e13e0391fbc7c40  tools/jarvis4/lr121-c-service-adapter-check/project.godot
+57eabc629ba5066e40661a076aa2d413ef23fa798ba726f17e089ba1835ced76  tools/jarvis4/lr121-c-service-adapter-check/availability_probe.gd
+8c348a1074b74fa92441fd2dfdbfc2c79796640c01c65067097bb936552fe387  tests/jarvis4/lr121-c-service-adapter-check/evidence_fixture.json
+b6c053b43bf37ab4e81d64b7165520702d6b960919e48e9b210399a3fec667e8  tests/jarvis4/lr121-c-service-adapter-check/test_probe.gd
+947c6e3d62881c404aead6f357242a8453506cae6f3f4308db08c4fa8933a41a  docs/evidence/jarvis4/lr121-c-service-adapter-check/README.md
+7a4bf289113591ccd82c9a24d3b1822dd80310aaa5b4b2c696c2ce5a831451d8  docs/evidence/jarvis4/lr121-c-service-adapter-check/native-headless-receipt.txt

@@ -1,0 +1,12 @@
+config_version=5
+
+[application]
+config/name="OROM-LR121-CY-Probe"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+
+[debug]
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false
