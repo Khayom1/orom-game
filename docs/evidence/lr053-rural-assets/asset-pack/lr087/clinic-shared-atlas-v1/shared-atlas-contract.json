@@ -1,0 +1,60 @@
+{
+  "activation_hold": "Require actual intake to prove one texture object for both tier resources, with same sRGB, dimensions, alpha, mip chain, filtering and visual result, using the native uploader. Verify real memory and queues/deferred loads at chosen settings. If it duplicates, regenerates differently, cannot find the canonical PNG or fails any visual/visibility/collision gate, do not activate.",
+  "candidate_exact": {
+    "suman-enamel.png": {
+      "bytes": 996,
+      "sha256": "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8"
+    },
+    "suman_far.bin": {
+      "bytes": 82960,
+      "sha256": "da17c7b56616b2fb6fe9804ab86f542ed5fd01b038a32012a3b7c2a8b46b1799"
+    },
+    "suman_far.gltf": {
+      "bytes": 1975,
+      "sha256": "c5d203210ce4378677c590adebf1f5a4331f78530aeaf8fb70d6a74ad575d84d"
+    },
+    "suman_near.bin": {
+      "bytes": 366048,
+      "sha256": "0aa05129e09cc948c1604c13476d356574b57bfd41756fd00612dd8f9a986139"
+    },
+    "suman_near.gltf": {
+      "bytes": 1994,
+      "sha256": "3bbb674f8d2b894cc4402e4bf52d464da302adc243c7700e5e27b0f0496e2b6d"
+    }
+  },
+  "fixed_collision_reference": {
+    "commit": "04ad5381a6babcd1660f4a0ce921ead7d085ff93",
+    "file": "clinic-porch-v2/clinic-proxies-v2.json",
+    "fixed_boxes_in_separate_contract": 21,
+    "git_blob": "07e767af4e3d5867b106c7825fcfcba348852d5a",
+    "sha256": "29f45094321b2904c72d845056cba45edc63330e1f3d996c7cd2c7b870984fa3"
+  },
+  "mip_reference_sha256": "a9005cc8d1b48fb5d7909fb1d37fcd7b202b37b81ae44dcbe9e7ae505aaa3595",
+  "owner_request_commit": "b402a920d00f62de5029602d6838eff4b93b6097",
+  "sampler": {
+    "magFilter": 9728,
+    "minFilter": 9987,
+    "wrapS": 33071,
+    "wrapT": 33071
+  },
+  "schema": "orom.lr101.clinic-shared-atlas-v1",
+  "selected_graphs": {
+    "far": "suman_far.gltf",
+    "near": "suman_near.gltf"
+  },
+  "selection": "Only one visible LOD; retain near before visibility, approach, occupancy or uncertainty. Never mix visual pairs. Visual rollback restores both exact embedded GLB visuals only; retain the separately approved 21-box porch, route and occupancy contracts. Do not re-enable the obsolete broad porch collider. Defer the site if native intake is incompatible.",
+  "shared_texture_path": "suman-enamel.png",
+  "source_commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+  "source_exact": {
+    "suman_far.glb": {
+      "bytes": 86000,
+      "git_blob": "7cb6652730ded69db92c6fb92db1df0293fbf9af",
+      "sha256": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58"
+    },
+    "suman_near.glb": {
+      "bytes": 369108,
+      "git_blob": "d94e91827ba48ada3b057d30407c560b3ddd0db8",
+      "sha256": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732"
+    }
+  }
+}

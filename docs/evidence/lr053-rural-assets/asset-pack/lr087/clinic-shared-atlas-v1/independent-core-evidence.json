@@ -1,0 +1,48 @@
+{
+  "each_RGBA8_chain_payload_bytes": 349532,
+  "fixed_collision_porch_git_blob": "07e767af4e3d5867b106c7825fcfcba348852d5a",
+  "independent_RGBA8_levels": 10,
+  "meshes_and_uv_bindings": {
+    "far": {
+      "body_payload": 82960,
+      "corners": 4008,
+      "material_binding": "opaque baseColorTexture via TEXCOORD_0 and shared sRGB PNG",
+      "triangles": 1336,
+      "uv_rows": 4,
+      "uv_sha256": "1862523f51c6a0a9eb40eff875fda51f038890dc59b266f365cae4115e072472"
+    },
+    "near": {
+      "body_payload": 366048,
+      "corners": 17640,
+      "material_binding": "opaque baseColorTexture via TEXCOORD_0 and shared sRGB PNG",
+      "triangles": 5880,
+      "uv_rows": 8,
+      "uv_sha256": "43931130ab277167a53d209f746aaad5d3cc5136ce6ec8e4c237922c435d383a"
+    }
+  },
+  "native_shared_allocation_verified": false,
+  "one_resident_saved_bytes": 0,
+  "path_refusal_controls": [
+    "near:noncanonical_atlas_name",
+    "near:wrong_asset_tier",
+    "near:subfolder_atlas",
+    "near:prefixed_atlas",
+    "far:noncanonical_atlas_name",
+    "far:wrong_asset_tier",
+    "far:subfolder_atlas",
+    "far:prefixed_atlas"
+  ],
+  "readme_sha256": "115fbb0b3104348ed22edd4a0cc22694806786317c6739d1535e10b8cbb5d90e",
+  "retired_leaf_or_collision_state_change": false,
+  "root_contract_sha256": "f2354ccbfcccd60f3d2048daec80e642ba30c6af9c3a72d1a94cad47911b1761",
+  "scope": "exact source/controlled memory witness; no native revision or release approval",
+  "source_assets_reconstructed_byte_exact_without_orig_header": true,
+  "stock_semantic_and_reencoded_file_hashes": {
+    "far": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58",
+    "near": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732"
+  },
+  "two_resident_to_one_reference_bytes": [
+    699064,
+    349532
+  ]
+}

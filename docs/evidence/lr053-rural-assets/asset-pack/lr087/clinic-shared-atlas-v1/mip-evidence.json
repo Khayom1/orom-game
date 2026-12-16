@@ -1,0 +1,116 @@
+{
+  "asset_files_only_bytes": {
+    "after_two_gltf_two_bin_one_png": 453973,
+    "before_two_glbs": 455108
+  },
+  "base_png_bytes": 996,
+  "base_png_sha256": "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8",
+  "base_rgb_sha256": "9e1d279c60455efdd68a7b2641d1d64c4d60e747d37ae9c47b36266b6a7d35dd",
+  "both_resident_reference_payload_bytes": {
+    "original_two_separate_textures": 699064,
+    "saved": 349532,
+    "shared_one_texture": 349532
+  },
+  "decoded_texels_and_mips_identical": true,
+  "mip_algorithm": "Exact pinned RGB8 source, opaque alpha; reference 2×2 integer box with edge clamp. The producer is not the game's color-management or hardware mip pipeline.",
+  "mip_levels": [
+    {
+      "height": 128,
+      "level": 0,
+      "rgba8_bytes": 262144,
+      "sha256": "b8423eaf5a3892155132a59d67105129d09ab0ff67bd56b8028f513adefd1219",
+      "width": 512
+    },
+    {
+      "height": 64,
+      "level": 1,
+      "rgba8_bytes": 65536,
+      "sha256": "947e33f9c8e14e9d861bd9c2430214bdf7171baaf36f1295cbf71212ee7134ba",
+      "width": 256
+    },
+    {
+      "height": 32,
+      "level": 2,
+      "rgba8_bytes": 16384,
+      "sha256": "ed6b4064c2cd357eda0e0acb045cbfbb52cd817056eee003d98d6f07cfe57b74",
+      "width": 128
+    },
+    {
+      "height": 16,
+      "level": 3,
+      "rgba8_bytes": 4096,
+      "sha256": "721d5c68b8fb99b0967d1f230a9fdc2aa15033fa779541a25951aa69314e048e",
+      "width": 64
+    },
+    {
+      "height": 8,
+      "level": 4,
+      "rgba8_bytes": 1024,
+      "sha256": "577290cab27ef77635eda5460f39f05e9796661ee14293b99992076264dd9be1",
+      "width": 32
+    },
+    {
+      "height": 4,
+      "level": 5,
+      "rgba8_bytes": 256,
+      "sha256": "652a2d376e34b53f8dba9bcff9f3d30e7cf4e7b4db6dfbcbcc4b0b5673705d00",
+      "width": 16
+    },
+    {
+      "height": 2,
+      "level": 6,
+      "rgba8_bytes": 64,
+      "sha256": "0d0b1da3bfa85c1b17e805804eff6579ab253b9e9fbf4879e77912f225c63307",
+      "width": 8
+    },
+    {
+      "height": 1,
+      "level": 7,
+      "rgba8_bytes": 16,
+      "sha256": "0a05c3f282af2df61a729a14200cb26d657a8c77abaf34f3b9dcf30fb2f6e48f",
+      "width": 4
+    },
+    {
+      "height": 1,
+      "level": 8,
+      "rgba8_bytes": 8,
+      "sha256": "26343ee680039bc61e3d36e76187f2285d70d30bb7cf9371d3f51e01613dddad",
+      "width": 2
+    },
+    {
+      "height": 1,
+      "level": 9,
+      "rgba8_bytes": 4,
+      "sha256": "2b0bb1f3a9e0190dff9adcd60cc9abc7874ac4258c6acd73290878d6e757e98c",
+      "width": 1
+    }
+  ],
+  "one_resident_reference_payload_bytes": {
+    "original": 349532,
+    "saved": 0,
+    "shared": 349532
+  },
+  "per_tier_geometry_byte_exact": {
+    "far": {
+      "corners": 4008,
+      "geometry_bytes": 82960,
+      "primitives": 2,
+      "triangles": 1336,
+      "uv_rows": 4,
+      "uv_sha256": "1862523f51c6a0a9eb40eff875fda51f038890dc59b266f365cae4115e072472",
+      "vertex_rows": 2676
+    },
+    "near": {
+      "corners": 17640,
+      "geometry_bytes": 366048,
+      "primitives": 2,
+      "triangles": 5880,
+      "uv_rows": 8,
+      "uv_sha256": "43931130ab277167a53d209f746aaad5d3cc5136ce6ec8e4c237922c435d383a",
+      "vertex_rows": 11812
+    }
+  },
+  "schema": "orom.lr101.clinic-mip-reference-v1",
+  "scope": "Exact CPU-side payload measurement; no allocation overhead, GPU driver compression, cache guarantee, native import, framerate or A35 result.",
+  "target": "RGBA8"
+}

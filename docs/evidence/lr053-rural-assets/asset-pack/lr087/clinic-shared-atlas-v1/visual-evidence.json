@@ -1,0 +1,59 @@
+{
+  "civic_reference_sha256": "e9f033fc54ea6d4640465f3fbcb024316c5d7ccea1908d1839cf8f5cdab2bd40",
+  "civic_script_sha256": "812a4ee92b8168c7b21b87fb32a97c6ce3a0c4fbb7cf88d9a924ee3693710cd6",
+  "scope": "Existing canonical CPU viewpoints using GLBs losslessly re-embedded from the external candidate. Not native sampling, physics, game rendering or Android evidence.",
+  "views": {
+    "far": {
+      "angle": {
+        "albedo_sha256": "ea5f54091e569598505ee1ea28376bda6aab811baa4f951a005f902163ec0ea3",
+        "embedded_enamel_pixels": 137,
+        "lit_raster_sha256": "ea08a8d6438a8f4b380a47aca7a3c26b6b21f74790bab239cd99869e1528e12c",
+        "mask_sha256": "33987360d25b99078a54e84fc2bf36c339ff3240da16167295062678d35538d5"
+      },
+      "entry": {
+        "albedo_sha256": "f96dc762840ca2d6bc4cb6d03f104a951f6d41f2068d9e5c04ac88f3f1dedcfa",
+        "embedded_enamel_pixels": 1710,
+        "lit_raster_sha256": "7dafc1ee0e0552863ad1106f97a23a191106d4f360777a1cabd12127109b964c",
+        "mask_sha256": "a072fdd5f6e239d7ba9c4c4a91150454325f9d5ad9556970ab9ecc8e48b307ab"
+      },
+      "front": {
+        "albedo_sha256": "1a66de1b382feb88c416e7fe97865c220dbbe71fa0d0f4c28ebe4415b7246beb",
+        "embedded_enamel_pixels": 276,
+        "lit_raster_sha256": "f56fe0d41941a91e9da12ea9283cbb98e879a41ad978c2b6bf519847b68e56f2",
+        "mask_sha256": "33724d4f57892973270ec595e8f6a18a0a9a9472f17e3509e03a66cc9027a354"
+      },
+      "rear": {
+        "albedo_sha256": "8f3c98514c4643ed6c5673d986d194ab57186ac18bcc4720d4ebe32dc8070c79",
+        "embedded_enamel_pixels": 0,
+        "lit_raster_sha256": "d16ecb7f78b00e12ec376a9c38f1a58f43682b08182ea48c4a176ef48250ffc5",
+        "mask_sha256": "ae042024d739425539df0961ddca96acc831f14f6b855b3449e647f2e15a3bdc"
+      }
+    },
+    "near": {
+      "angle": {
+        "albedo_sha256": "f2374a4be6e366c4c50006150c3da6b8d9281f26401a31ba603ef32b6d88832c",
+        "embedded_enamel_pixels": 137,
+        "lit_raster_sha256": "401482a7157739a71fe332cf4fab124af764552a020f78b28fd202dcc6f28973",
+        "mask_sha256": "986f59d8d726b81813fd8156aaa38b81b6af7e3141ef7ff7c86fc8b400bc48cb"
+      },
+      "entry": {
+        "albedo_sha256": "736c21f13a819be525417bacba105bfc4cb9f1ab40f207460662e36a76b71e3e",
+        "embedded_enamel_pixels": 2718,
+        "lit_raster_sha256": "ea90226574e242d089affb39c7bd3c2fc9dbea84c46f9357a55d8b8efd887ef3",
+        "mask_sha256": "a072fdd5f6e239d7ba9c4c4a91150454325f9d5ad9556970ab9ecc8e48b307ab"
+      },
+      "front": {
+        "albedo_sha256": "b47737f05f40c609011987183f33d3e866bd3abf71eb5752b5cc9a32dc0d0de2",
+        "embedded_enamel_pixels": 298,
+        "lit_raster_sha256": "42784670c7f5deb48f340ab0b09f1fc429a126af3fefb30060c0b0bcc3478ab5",
+        "mask_sha256": "4bc78ed97d2e0512af5d26ac7aeaadbe8b6ab7d1be75a4d26dd07ae9ee4f6b4c"
+      },
+      "rear": {
+        "albedo_sha256": "c118060fb227bc3f96896bb1e1c2488abe55de44644875a8e0852c0cac67a155",
+        "embedded_enamel_pixels": 0,
+        "lit_raster_sha256": "a7a94cad93c07c50f04b2fdcfb4aaa6ce6224a07c6572bd9723790ed4192e27f",
+        "mask_sha256": "306c66c0a9d5a036b7c1d0bbd0b084acc9fcbce7d4ddaf26db6b65916e3725a5"
+      }
+    }
+  }
+}

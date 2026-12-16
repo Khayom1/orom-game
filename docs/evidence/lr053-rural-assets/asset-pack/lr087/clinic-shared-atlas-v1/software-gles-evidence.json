@@ -1,0 +1,207 @@
+{
+  "candidate_shared": {
+    "allocated_full_mip_payload_bytes": 349532,
+    "distinct_texture_objects": 1,
+    "gles": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "per_texture_mips": [
+      [
+        {
+          "bytes": 262144,
+          "height": 128,
+          "sha256": "b8423eaf5a3892155132a59d67105129d09ab0ff67bd56b8028f513adefd1219",
+          "width": 512
+        },
+        {
+          "bytes": 65536,
+          "height": 64,
+          "sha256": "947e33f9c8e14e9d861bd9c2430214bdf7171baaf36f1295cbf71212ee7134ba",
+          "width": 256
+        },
+        {
+          "bytes": 16384,
+          "height": 32,
+          "sha256": "ed6b4064c2cd357eda0e0acb045cbfbb52cd817056eee003d98d6f07cfe57b74",
+          "width": 128
+        },
+        {
+          "bytes": 4096,
+          "height": 16,
+          "sha256": "721d5c68b8fb99b0967d1f230a9fdc2aa15033fa779541a25951aa69314e048e",
+          "width": 64
+        },
+        {
+          "bytes": 1024,
+          "height": 8,
+          "sha256": "577290cab27ef77635eda5460f39f05e9796661ee14293b99992076264dd9be1",
+          "width": 32
+        },
+        {
+          "bytes": 256,
+          "height": 4,
+          "sha256": "652a2d376e34b53f8dba9bcff9f3d30e7cf4e7b4db6dfbcbcc4b0b5673705d00",
+          "width": 16
+        },
+        {
+          "bytes": 64,
+          "height": 2,
+          "sha256": "0d0b1da3bfa85c1b17e805804eff6579ab253b9e9fbf4879e77912f225c63307",
+          "width": 8
+        },
+        {
+          "bytes": 16,
+          "height": 1,
+          "sha256": "0a05c3f282af2df61a729a14200cb26d657a8c77abaf34f3b9dcf30fb2f6e48f",
+          "width": 4
+        },
+        {
+          "bytes": 8,
+          "height": 1,
+          "sha256": "26343ee680039bc61e3d36e76187f2285d70d30bb7cf9371d3f51e01613dddad",
+          "width": 2
+        },
+        {
+          "bytes": 4,
+          "height": 1,
+          "sha256": "2b0bb1f3a9e0190dff9adcd60cc9abc7874ac4258c6acd73290878d6e757e98c",
+          "width": 1
+        }
+      ]
+    ],
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "tier_slots_share_texture": true
+  },
+  "scope": "Software Mesa instrument only. Texture object count under controlled allocation, not Godot importer, runtime residency, physical GPU, native memory profiler, frame time, APK, or mobile device evidence.",
+  "source_separate": {
+    "allocated_full_mip_payload_bytes": 699064,
+    "distinct_texture_objects": 2,
+    "gles": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "per_texture_mips": [
+      [
+        {
+          "bytes": 262144,
+          "height": 128,
+          "sha256": "b8423eaf5a3892155132a59d67105129d09ab0ff67bd56b8028f513adefd1219",
+          "width": 512
+        },
+        {
+          "bytes": 65536,
+          "height": 64,
+          "sha256": "947e33f9c8e14e9d861bd9c2430214bdf7171baaf36f1295cbf71212ee7134ba",
+          "width": 256
+        },
+        {
+          "bytes": 16384,
+          "height": 32,
+          "sha256": "ed6b4064c2cd357eda0e0acb045cbfbb52cd817056eee003d98d6f07cfe57b74",
+          "width": 128
+        },
+        {
+          "bytes": 4096,
+          "height": 16,
+          "sha256": "721d5c68b8fb99b0967d1f230a9fdc2aa15033fa779541a25951aa69314e048e",
+          "width": 64
+        },
+        {
+          "bytes": 1024,
+          "height": 8,
+          "sha256": "577290cab27ef77635eda5460f39f05e9796661ee14293b99992076264dd9be1",
+          "width": 32
+        },
+        {
+          "bytes": 256,
+          "height": 4,
+          "sha256": "652a2d376e34b53f8dba9bcff9f3d30e7cf4e7b4db6dfbcbcc4b0b5673705d00",
+          "width": 16
+        },
+        {
+          "bytes": 64,
+          "height": 2,
+          "sha256": "0d0b1da3bfa85c1b17e805804eff6579ab253b9e9fbf4879e77912f225c63307",
+          "width": 8
+        },
+        {
+          "bytes": 16,
+          "height": 1,
+          "sha256": "0a05c3f282af2df61a729a14200cb26d657a8c77abaf34f3b9dcf30fb2f6e48f",
+          "width": 4
+        },
+        {
+          "bytes": 8,
+          "height": 1,
+          "sha256": "26343ee680039bc61e3d36e76187f2285d70d30bb7cf9371d3f51e01613dddad",
+          "width": 2
+        },
+        {
+          "bytes": 4,
+          "height": 1,
+          "sha256": "2b0bb1f3a9e0190dff9adcd60cc9abc7874ac4258c6acd73290878d6e757e98c",
+          "width": 1
+        }
+      ],
+      [
+        {
+          "bytes": 262144,
+          "height": 128,
+          "sha256": "b8423eaf5a3892155132a59d67105129d09ab0ff67bd56b8028f513adefd1219",
+          "width": 512
+        },
+        {
+          "bytes": 65536,
+          "height": 64,
+          "sha256": "947e33f9c8e14e9d861bd9c2430214bdf7171baaf36f1295cbf71212ee7134ba",
+          "width": 256
+        },
+        {
+          "bytes": 16384,
+          "height": 32,
+          "sha256": "ed6b4064c2cd357eda0e0acb045cbfbb52cd817056eee003d98d6f07cfe57b74",
+          "width": 128
+        },
+        {
+          "bytes": 4096,
+          "height": 16,
+          "sha256": "721d5c68b8fb99b0967d1f230a9fdc2aa15033fa779541a25951aa69314e048e",
+          "width": 64
+        },
+        {
+          "bytes": 1024,
+          "height": 8,
+          "sha256": "577290cab27ef77635eda5460f39f05e9796661ee14293b99992076264dd9be1",
+          "width": 32
+        },
+        {
+          "bytes": 256,
+          "height": 4,
+          "sha256": "652a2d376e34b53f8dba9bcff9f3d30e7cf4e7b4db6dfbcbcc4b0b5673705d00",
+          "width": 16
+        },
+        {
+          "bytes": 64,
+          "height": 2,
+          "sha256": "0d0b1da3bfa85c1b17e805804eff6579ab253b9e9fbf4879e77912f225c63307",
+          "width": 8
+        },
+        {
+          "bytes": 16,
+          "height": 1,
+          "sha256": "0a05c3f282af2df61a729a14200cb26d657a8c77abaf34f3b9dcf30fb2f6e48f",
+          "width": 4
+        },
+        {
+          "bytes": 8,
+          "height": 1,
+          "sha256": "26343ee680039bc61e3d36e76187f2285d70d30bb7cf9371d3f51e01613dddad",
+          "width": 2
+        },
+        {
+          "bytes": 4,
+          "height": 1,
+          "sha256": "2b0bb1f3a9e0190dff9adcd60cc9abc7874ac4258c6acd73290878d6e757e98c",
+          "width": 1
+        }
+      ]
+    ],
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "tier_slots_share_texture": false
+  }
+}

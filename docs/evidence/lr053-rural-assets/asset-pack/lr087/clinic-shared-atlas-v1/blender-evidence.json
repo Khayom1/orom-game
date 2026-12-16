@@ -1,0 +1,642 @@
+{
+  "cases": {
+    "far-near:pack_images=false": {
+      "candidate_distinct_images": 1,
+      "parity": {
+        "far": {
+          "geometry_attributes_sha256": "9f40425ed4101ab4db7f064a75a97531eea25adbcce13435624a5f9c91e00530",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 1336,
+          "vertices": 2676
+        },
+        "near": {
+          "geometry_attributes_sha256": "946e35d7a026d0a539cc449526695f48bf9fd9d4b2339e0951ba3c6de0e402d5",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 5880,
+          "vertices": 11812
+        }
+      },
+      "source_distinct_images": 2
+    },
+    "far-near:pack_images=true": {
+      "candidate_distinct_images": 1,
+      "parity": {
+        "far": {
+          "geometry_attributes_sha256": "9f40425ed4101ab4db7f064a75a97531eea25adbcce13435624a5f9c91e00530",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 1336,
+          "vertices": 2676
+        },
+        "near": {
+          "geometry_attributes_sha256": "946e35d7a026d0a539cc449526695f48bf9fd9d4b2339e0951ba3c6de0e402d5",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 5880,
+          "vertices": 11812
+        }
+      },
+      "source_distinct_images": 2
+    },
+    "near-far:pack_images=false": {
+      "candidate_distinct_images": 1,
+      "parity": {
+        "far": {
+          "geometry_attributes_sha256": "9f40425ed4101ab4db7f064a75a97531eea25adbcce13435624a5f9c91e00530",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 1336,
+          "vertices": 2676
+        },
+        "near": {
+          "geometry_attributes_sha256": "946e35d7a026d0a539cc449526695f48bf9fd9d4b2339e0951ba3c6de0e402d5",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 5880,
+          "vertices": 11812
+        }
+      },
+      "source_distinct_images": 2
+    },
+    "near-far:pack_images=true": {
+      "candidate_distinct_images": 1,
+      "parity": {
+        "far": {
+          "geometry_attributes_sha256": "9f40425ed4101ab4db7f064a75a97531eea25adbcce13435624a5f9c91e00530",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 1336,
+          "vertices": 2676
+        },
+        "near": {
+          "geometry_attributes_sha256": "946e35d7a026d0a539cc449526695f48bf9fd9d4b2339e0951ba3c6de0e402d5",
+          "image_metadata": [
+            512,
+            128,
+            "sRGB",
+            "CHANNEL_PACKED",
+            "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1"
+          ],
+          "materials": [
+            {
+              "image_nodes": [],
+              "name": "Chalk, timber and standing seam",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.8399999737739563
+              }
+            },
+            {
+              "image_nodes": [
+                [
+                  "Linear",
+                  "EXTEND",
+                  "FLAT"
+                ]
+              ],
+              "name": "Hand-lettered enamel",
+              "pbr_constants": {
+                "Alpha": 1.0,
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6299999952316284
+              }
+            }
+          ],
+          "pose": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "triangles": 5880,
+          "vertices": 11812
+        }
+      },
+      "source_distinct_images": 2
+    }
+  },
+  "different_png_path_control": {
+    "geometry_and_pixels_unchanged": true,
+    "image_objects": 2
+  },
+  "scope": "Desktop Blender import comparison, not engine or Android memory.",
+  "version": "4.3.2"
+}

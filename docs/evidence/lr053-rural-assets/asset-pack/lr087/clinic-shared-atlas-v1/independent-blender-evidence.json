@@ -1,0 +1,286 @@
+{
+  "cases": [
+    {
+      "application_image_handles": {
+        "embedded": 2,
+        "shared": 1
+      },
+      "identical_import_channels_by_tier": {
+        "far": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 4008
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                1334
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "uv_corner_sha256": "67f9d7b3800cb013973259af00b2523c858b2bdafeed11ea7d45491b3894a81f"
+          },
+          "polygons": 1336,
+          "triangles": 1336
+        },
+        "near": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 17640
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                5876
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "uv_corner_sha256": "a1fc70bf7110e2c67063c39b27d681b47220203580a7223ebaa56d4fda975cdb"
+          },
+          "polygons": 5880,
+          "triangles": 5880
+        }
+      },
+      "import_order": "near_first",
+      "pack_images": false
+    },
+    {
+      "application_image_handles": {
+        "embedded": 2,
+        "shared": 1
+      },
+      "identical_import_channels_by_tier": {
+        "far": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 4008
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                1334
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "uv_corner_sha256": "67f9d7b3800cb013973259af00b2523c858b2bdafeed11ea7d45491b3894a81f"
+          },
+          "polygons": 1336,
+          "triangles": 1336
+        },
+        "near": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 17640
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                5876
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "uv_corner_sha256": "a1fc70bf7110e2c67063c39b27d681b47220203580a7223ebaa56d4fda975cdb"
+          },
+          "polygons": 5880,
+          "triangles": 5880
+        }
+      },
+      "import_order": "far_first",
+      "pack_images": false
+    },
+    {
+      "application_image_handles": {
+        "embedded": 2,
+        "shared": 1
+      },
+      "identical_import_channels_by_tier": {
+        "far": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 4008
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                1334
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "uv_corner_sha256": "67f9d7b3800cb013973259af00b2523c858b2bdafeed11ea7d45491b3894a81f"
+          },
+          "polygons": 1336,
+          "triangles": 1336
+        },
+        "near": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 17640
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                5876
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "uv_corner_sha256": "a1fc70bf7110e2c67063c39b27d681b47220203580a7223ebaa56d4fda975cdb"
+          },
+          "polygons": 5880,
+          "triangles": 5880
+        }
+      },
+      "import_order": "near_first",
+      "pack_images": true
+    },
+    {
+      "application_image_handles": {
+        "embedded": 2,
+        "shared": 1
+      },
+      "identical_import_channels_by_tier": {
+        "far": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 4008
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                1334
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "uv_corner_sha256": "67f9d7b3800cb013973259af00b2523c858b2bdafeed11ea7d45491b3894a81f"
+          },
+          "polygons": 1336,
+          "triangles": 1336
+        },
+        "near": {
+          "image": {
+            "colorspace": "sRGB",
+            "rgba_float_hash": "ce23bda761987e69e053d426e3cc8f918bea8ba722ea7c5c169b5acf23e895c1",
+            "sampler_readback": [
+              "Linear",
+              "EXTEND"
+            ],
+            "size": [
+              512,
+              128
+            ],
+            "uv_count": 17640
+          },
+          "matches_geometry_channels_from_import": {
+            "material_polygon_counts": [
+              [
+                0,
+                5876
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "uv_corner_sha256": "a1fc70bf7110e2c67063c39b27d681b47220203580a7223ebaa56d4fda975cdb"
+          },
+          "polygons": 5880,
+          "triangles": 5880
+        }
+      },
+      "import_order": "far_first",
+      "pack_images": true
+    }
+  ],
+  "renderer": "Blender 4.3.2",
+  "scope": "same color input, UV, primitive and image-handle import parity. No native/A35/cache performance claim."
+}
