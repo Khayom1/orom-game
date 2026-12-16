@@ -363,7 +363,7 @@
     {
       "id": "household_p021",
       "site_id": "bogiston",
-      "home_binding": {"state":"awaiting_placement","plot_key":"p021"},
+      "home_binding": {"state":"existing_home","home_id":"bog_infill_01"},
       "members": [
         {"id":"p021_n01","name":"Умеда","age_years":31,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},
         {"id":"p021_n02","name":"Акрам","age_years":33,"life_stage":"adult","day_role":"gardening","routine":"garden"},
@@ -381,7 +381,7 @@
     {
       "id": "household_p022",
       "site_id": "bogiston",
-      "home_binding": {"state":"awaiting_placement","plot_key":"p022"},
+      "home_binding": {"state":"existing_home","home_id":"bog_infill_02"},
       "members": [
         {"id":"p022_n01","name":"Мавзунаи","age_years":45,"life_stage":"adult","day_role":"food_processing","routine":"paid_early"},
         {"id":"p022_n02","name":"Абдулазиз","age_years":47,"life_stage":"adult","day_role":"orchard_work","routine":"paid_early"},

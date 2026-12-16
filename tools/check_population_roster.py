@@ -79,6 +79,16 @@ def source_contract(root):
                  f"Duplicate/invalid source home {sid}/{hid}")
             sites[sid].add(hid)
             homes[sid, hid] = family
+    # Authoritative streamed infill definitions, not the NPC home graph.
+    # Add only verified, represented geometry to the shared source contract.
+    infill = root / "game/rural_home_plots.gd"
+    if infill.is_file():
+        for row in list_literal(root, str(infill.relative_to(root)), "PLOTS"):
+            sid, hid, family = row["site"], row["id"], row["household"]
+            need(sid in sites and stable(hid) and stable(family) and (sid, hid) not in homes,
+                 f"Duplicate or missing infill anchor {sid}/{hid}")
+            homes[sid, hid] = family
+            sites[sid].add(hid)
     profiles = {}
     for path, code, inherited_site in (
         ("game/village_residents.gd", "PROFILES", "sarband"),
