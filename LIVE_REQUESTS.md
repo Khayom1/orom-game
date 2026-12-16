@@ -13,12 +13,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 ## Requests
 
 ### LR-001 — Live inbox connection test
-- Status: NEW
+- Status: COMPLETED
 - Request: In the main chat, confirm that you successfully read this exact file from the live-requests branch and acknowledge LR-001. Continue the existing OROM engineering work. This request requires no game code changes.
 - Acceptance: Main chat explicitly confirms LR-001 and the inbox location.
 
 ### LR-002 — Gameplay realism, animation quality and proactive defect correction
-- Status: NEW
+- Status: IN_PROGRESS
 - Reported: 2026-12-15
 - Owner request: Implement and verify fixes for the following observed defects in the current playable OROM game. These observations are a starting point, not the limit of the task.
 
@@ -38,14 +38,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Do not mark LR-002 complete until implementation and actual verification support completion. Preserve the ongoing engineering branch and the separate inbox branch.
 
 ### LR-003 — Correct footprint rendering and surface logic
-- Status: NEW
+- Status: COMPLETED
 - Reported: 2026-12-15
 - Owner observation: Footprints are visually incorrect: they appear only at night and resemble light glowing upward from the ground rather than actual footprints.
 - Request: Investigate and fix the root cause of the footprint rendering and spawning behavior. Ensure footprints look natural in daylight and at night, respond correctly to lighting and surface materials, and do not emit unintended light. Spawn footprints at actual foot-ground contact where the terrain logically retains marks (for example mud, snow, or sand where implemented); avoid permanent marks on unsuitable surfaces. Correct orientation, placement, depth or decal appearance, lifetime/fading, and any floating, clipping, or rendering artifacts. Do not merely hide the existing effect at night.
 - Acceptance: Acknowledge LR-003 in the main chat independently of LR-002. Verify actual rendered gameplay in daytime and nighttime and on relevant terrain/weather conditions, including walk/run foot contact and footprint persistence/fading. Add regression coverage where practical and report concrete test evidence and any unverified checks. Integrate this request with the LR-002 gameplay quality audit without abandoning existing tasks. Mark complete only after implementation and verification.
 
 ### LR-004 — Real swimming and automatic water locomotion transitions
-- Status: NEW
+- Status: COMPLETED
 - Reported: 2026-12-15
 - Owner observation: Water gameplay is currently incorrect: the character merely walks in water instead of actually swimming. The character should automatically transition into swimming upon entering sufficiently deep water, without requiring a separate manual mode switch.
 - Request: Implement and correct actual controllable swimming as an integral part of character locomotion. Preserve natural wading only in genuinely shallow water where the character can stand. As the character enters water deep enough to swim (choose and calibrate a physically plausible immersion threshold relative to the character and local water surface), automatically and smoothly transition from land movement/wading to swimming; do not wait until the character is fully submerged. On returning to shallow water or dry land, automatically transition back to wading/walking with natural ground contact. Use local water depth, terrain height and character immersion, not a fixed world altitude; avoid unstable repeated transitions at the water boundary.
@@ -53,7 +53,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Acknowledge LR-004 separately in the main chat. Reproduce the owner's observation, correct its root causes, and verify real rendered gameplay by entering water from a shore, wading, automatically transitioning to swimming, swimming and turning under player control, stopping/idle in water, and returning to land. Test shallow and deep water, variable terrain and water elevations, boundary transitions and existing river/lake/bridge scenarios where implemented. Add meaningful regression tests and report concrete runtime/visual evidence and any outstanding limitations. Do not claim completion from compilation alone. Integrate this with the broader quality audit and retain all previously started work.
 
 ### LR-005 — Premium gameplay quality: physics, graphics and sound without sacrificing optimization
-- Status: NEW
+- Status: IN_PROGRESS
 - Reported: 2026-12-15
 - Owner observation: The current quality of physics, graphics and sound is unsatisfactory. Some sounds are incorrect for the situation, unpleasant, unnatural or low quality. OROM must feel like a polished, genuinely relaxing game rather than a collection of partially implemented features.
 - Priority: Treat player-perceived quality as a central product requirement, not an optional final polish pass. Preserve all existing working systems and ongoing LR-002 through LR-004 work. Prioritize real improvements to the playable experience over adding more superficial features, producing commits, or writing documentation.
@@ -78,28 +78,28 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Judge completion by demonstrably improved player-facing physics, visual presentation, sound quality and retained optimization, not commit count, asset count, code compilation, written claims or superficial screenshots. Do not declare the game or LR-005 fully accepted while essential visual, auditory, runtime or performance checks remain unverified.
 
 ### LR-006 — NPC dynamic obstacle avoidance, rerouting and stuck recovery
-- Status: NEW
+- Status: COMPLETED
 - Owner observation: When the player parks a car near an NPC or places an obstruction across the NPC's intended walking route, the NPC stops and may never move again. This breaks the illusion of independent living residents.
 - Request: Reproduce and fix the underlying NPC navigation and locomotion defect across all currently implemented human residents, not just one village or scripted route. NPCs must detect stationary and moving obstacles, including parked vehicles, the player, other pedestrians and movable objects. When a safe traversable alternative exists, they should naturally slow down, walk around the obstruction and continue toward their original destination. Combine suitable local collision avoidance with bounded path replanning and stuck detection/recovery; choose techniques appropriate to the existing Godot architecture and terrain streaming.
 - If a vehicle or other obstacle completely blocks a narrow passage, an NPC should wait safely for a reasonable interval, periodically reconsider the route, choose another valid route or meaningful activity if necessary, and resume when passage becomes available. Avoid permanent immobilization, endlessly walking into an obstacle, spinning, oscillating, crowd deadlock, walking through cars/walls, teleporting past obstacles, or crossing unsafe terrain. Preserve physical collisions, natural speed and animation transitions, NPC needs and goals, doorway access, vehicle interactions, persistence and authoritative LAN state. Replanning should be staggered and bounded for Android performance; do not run costly full navigation rebuilds every frame.
 - Acceptance: Acknowledge LR-006 in the main chat and integrate it with LR-002/LR-005 without abandoning earlier tasks. Test the exact owner scenario in the real assembled game by parking a physical car across a walking NPC's route. Verify that the NPC visibly takes a safe detour and reaches the destination when a detour exists. Also test a fully blocked passage followed by obstacle removal, obstacles appearing during movement, narrow doors, multiple pedestrians and obstacles near terrain boundaries. Use actual gameplay and meaningful regression checks to verify progress, route completion, recovery and no clipping/teleportation; compare performance under representative NPC loads. Report source-bound evidence and any remaining limitations. Do not declare complete based only on compilation, a changed route flag, or a synthetic test that bypasses the shipped NPC controller.
 
 ### LR-007 — Non-disruptive live session health check
-- Status: NEW
+- Status: COMPLETED
 - Owner requested: 2026-12-15 16:05 Asia/Dushanbe (11:05 UTC)
 - Request: At the next safe checkpoint, acknowledge LR-007 and give a brief factual session health update in the main chat: whether actual engineering work is still active, blocked, or finishing; the exact task currently being executed; the most recent verified result; any tool/runner errors, timeouts, access failures, resource limits or other blockers; and whether continuation is possible. Distinguish actual execution from waiting for CI and from undocumented/uncommitted work. Do not report activity or successful completion without evidence.
 - For cross-chat verification, also record a compact dated LR-007 acknowledgment/status in the existing engineering checkpoint document or PR #2 body at the next normal publication. Include UTC timestamp, current source SHA, active task or blocker, and last verified result. This is a one-time health check; do not create an otherwise empty commit, new workflow, periodic heartbeat, or additional paid job solely to answer it.
 - Do not interrupt, restart, cancel or abandon existing engineering work. Do not merge or modify the live-requests branch. If a recoverable error is encountered, preserve progress and continue within existing authorization; disclose unrecoverable limitations accurately. Acknowledgment alone does not establish continuing liveness indefinitely.
 
 ### LR-008 — Brief non-interrupting progress inquiry
-- Status: NEW
+- Status: COMPLETED
 - Owner requested: 2026-12-15 (follow-up to LR-007).
 - Question only, not a new engineering assignment: Are you actually still executing the existing work? What exact task or stage are you at now? What real player-facing improvements, fixes, or verified results have been achieved since LR-007? Are you blocked anywhere, encountering repeated errors, waiting for a runner, or lacking access/resources? If so, identify the concrete problem and whether it prevents continuation. Distinguish ongoing execution, passive waiting, and finished or blocked work. Be concise and factual; do not treat commits, documentation, or unverified claims as proof of gameplay improvement.
 - At the next safe checkpoint, acknowledge LR-008 and answer briefly in the main chat and in PR #2 or the existing engineering checkpoint at the next normal publication, with timestamp, exact source SHA and evidence links where applicable. No empty commit, additional test, new workflow, paid task, or recurring heartbeat is requested solely for this answer.
 - CRITICAL: Do not stop, restart, cancel, redirect, pause, or prematurely finish the engineering session because of this question. Preserve current work and continue the original task. If no meaningful new result exists, report that accurately. Do not edit or merge the separate live inbox branch.
 
 ### LR-009 — Creative autonomy, genuinely large open world and first-class quality
-- Status: NEW
+- Status: NOT_COMPLETED
 - Owner direction: Independently decide which improvements, mechanics, content, systems and creative additions will make OROM a better relaxing open-world game. Do not restrict development to the owner's enumerated defects or wait for the owner to supply every idea. Creative autonomy is permission to improve the game, not permission to shrink its ambition, silently remove existing capabilities, or redefine a small demo as a finished product.
 - Build a genuinely large, coherent, explorable world with meaningful distances, worthwhile journeys, distinctive settlements, natural landscapes, routes, interiors, farms, shops/services, everyday activities, and believable inhabitants. Expand the existing playable world and its meaningful content where technically viable, rather than merely increasing numerical map bounds or filling space with repeated props. Preserve existing geography, working features, persistence and progress unless a justified replacement demonstrably improves them. Respect local rural/urban context, believable technology and vehicle choices, terrain, climate, and the peaceful identity of OROM. NPCs should have independent goals, routines, decisions and reactions. Make locations and activities worth discovering without turning the game into an overwhelming or repetitive task list.
 - **First-class product priorities:** physical plausibility and responsive controls, beautiful and coherent graphics, natural and pleasant contextual sound, realistic animation, and consistent gameplay/world logic. These are mandatory quality requirements across both existing and newly added features, not optional polish after feature expansion. Independently identify and repair unrealistic behavior, low-quality assets, incorrect sounds, broken interactions and inconsistent logic. Retain the full LR-002 through LR-006 quality and verification requirements.
@@ -108,7 +108,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Acknowledge LR-009 separately at a safe checkpoint and integrate it without disrupting current work. Demonstrate meaningful playable improvements through actual exploration, travel, interactions, NPC behavior, audiovisual evidence, and matched performance measurements. Assess world richness and diversity as well as size; inspect physics, graphics, sound and logic before/after. Retain regression gates and exact-source Android verification. Report any subjective audio, physical-device or other acceptance checks that cannot actually be performed. Do not declare success based solely on map dimensions, feature counts, test counts, documentation or commits.
 
 ### LR-010 — High-fidelity Tajik open world, human physics and Galaxy A35 performance
-- Status: NEW
+- Status: IN_PROGRESS
 - Reported: 2026-12-15
 - Product outcome: Evolve OROM into a large, original, deeply immersive and relaxing 3D open-world Android game rooted in Tajik culture. Achieve the highest genuinely attainable quality of human motion, physical interaction, visual realism, sound and world logic with the available authorized engineering resources. Preserve the ambition and all previous requests; this is not a request for a small showcase, a plan, or a simplified demo.
 
@@ -155,7 +155,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Qualitative creative references: https://toronto.ubisoft.com/games/far-cry-6/ and https://www.rockstargames.com/VI
 
 ### LR-011 — Owner's chat connection lost: non-disruptive status and preservation check
-- Status: NEW
+- Status: COMPLETED
 - Reported: 2026-12-15
 - Owner message: The original ChatGPT Android conversation has been stuck on "Network connection lost. Trying to reconnect..." for hours, displaying an older NPC-obstacle checkpoint. The owner cannot see subsequent main-chat updates. This is a communication problem, not a request to stop or restart the engineering session.
 - If you are still active and read this message, please acknowledge LR-011 and explicitly confirm whether you have read and accepted the full LR-010. At the next safe checkpoint, give a concise factual update in the existing PR #2 body (as well as the main chat if available), with UTC timestamp, current source SHA, last verified result, and whether you are executing work, awaiting a process, blocked, or finishing. State whether the normal 24-minute offline run completed and whether you have investigated the failed CI run 49526134628: the herd-only product capture emitted "ERROR: 6 resources still in use at exit" at 11:48:23 UTC, before APK export. Do not assume the root cause has already been established.
@@ -163,33 +163,33 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: A dated LR-011 acknowledgment in PR #2 or the existing engineering checkpoint, with an honest current state and explicit LR-010 acknowledgment status. If no new verified progress exists, state that plainly. This is a one-time recovery communication; no periodic heartbeat is required.
 
 ### LR-012 — Owner appreciation and resilient recovery of authorized engineering work
-- Status: NEW
+- Status: IN_PROGRESS
 - Personal message from Khayom: «Хайём аз барқарор шудани иртибот ва идомаи корат хеле хурсанд шуд. Ташаккур, ки роҳи ҳалро пайдо кардӣ ва корро идома додӣ!»
 - Owner direction: Learn from the executor interruption and lost chat connection reported in LR-011. Within the existing authorized environment, reduce avoidable loss of progress: save coherent source changes at normal verified engineering milestones; retain important logs, test receipts, recovery instructions and completed deliverables through approved durable GitHub or existing storage paths rather than relying entirely on temporary executor files. Preserve earlier work and all LR-001–LR-011 requirements. Never publish secrets, private credentials, unlicensed materials or unnecessarily large temporary files.
 - If another recoverable connection, runner, filesystem or execution failure occurs, diagnose the actual cause, restore from the last verified checkpoint, recover available work, reconnect to authorized services using supported mechanisms and continue the original engineering task where possible. Use the existing separate LIVE_REQUESTS inbox and PR #2 as the fallback communication channel if the main chat is unavailable. Report real blockers and missing evidence honestly; distinguish restoring an engineering checkout from restoring the owner's ChatGPT UI connection, which may be outside your control.
 - This is resilience for the authorized task, not permission to circumvent platform limits, security controls, revoked access, an owner stop request or a terminated session. Do not create hidden persistent processes, duplicate jobs, unnecessary recurring heartbeats or additional paid services. Do not restart or interrupt the present session just to acknowledge this message; do not merge or modify the inbox branch. Acknowledge at the next normal safe checkpoint and continue meaningful product development. No promise of uninterrupted connectivity or autonomous operation outside supported capabilities is required.
 
 ### LR-013 — Report any genuine blocker promptly
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner message: «Хайём хоҳиш мекунад: агар мушкилие бошад, ки воқеан ба идомаи корат халал мерасонад, ҳатман хабар деҳ. Дар ду санҷиши охир мо аз ту хабари нав наёфтем. Мехоҳем фаҳмем, ки оё кор идома дорад ё ба кӯмаки мо ниёз дорӣ.»
 - At the next available safe checkpoint, acknowledge LR-012 and LR-013 and state whether actual engineering is continuing or blocked. If a real blocker prevents meaningful progress, promptly publish a concise status in PR #2 or the existing engineering checkpoint, even if there is no new code commit. Give the concrete error or limitation, affected work, last durable source SHA, what recovery attempts actually achieved, and what specific owner action (if any) is needed. Distinguish normal local work, waiting for tests, recoverable faults, and a blocker that cannot be resolved with available authorized tools. Do not assert that the session is active or a problem fixed without evidence.
 - If there is no genuine blocker, say so briefly at the next normal checkpoint and continue all existing tasks. Preserve work and evidence; do not interrupt/restart the session, create empty commits, launch redundant workflows, merge the inbox branch, or bypass platform limits. No recurring status-only work or additional cost is requested.
 
 ### LR-014 — Publish a durable final checkpoint before ending the session
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner message: «Пеш аз он ки кори худро ба анҷом расонӣ ё сессияро қатъ кунӣ, ҳатман дар GitHub хабар деҳ, ки корро анҷом медиҳӣ ё қатъ мекунӣ. Азбаски чати асосӣ пайваст намешавад, мо бояд аз GitHub фаҳмем, ки кор идома дорад ё ба охир расидааст.»
 - Before any planned completion, pause or termination of this engineering session, while authorized GitHub access is still available, update the existing PR #2 or durable engineering checkpoint with an explicit UTC-dated session-end status: COMPLETED, PAUSED, or BLOCKED. Give the exact last durable source SHA, completed and remaining tasks (including all live requests), verified test/CI/artifact outcomes, any still-running independent workflows, genuine limitations and a concise recovery/handoff for a successor. Read the latest LIVE_REQUESTS.md before that final checkpoint. Clearly distinguish an ended model session from an independently running CI job and from completion of the game.
 - This request does not ask you to stop now, prematurely finish, or abandon existing work. Acknowledge at a normal safe checkpoint and continue authorized engineering. If an unexpected executor or connection loss occurs before notice is possible, do not claim a notice was sent; rely on the last durable checkpoint and report the interruption if execution can subsequently resume through supported mechanisms. Respect explicit owner stop requests and platform limits; no empty commits, duplicate CI, hidden persistence, inbox merge, or new costs.
 
 ### LR-015 — Session outlook and optional parallel engineering assistance
-- Status: NEW
+- Status: COMPLETED
 - Owner message: «Хайём мепурсад: оё ту ба анҷом додани сессияи ҷорӣ наздик шудаӣ, ё ҳанӯз корҳои зиёди муҳандисиро идома медиҳӣ? Агар кӯмак хоҳӣ, ман метавонам то ду GPT-6 Pro-и дигар ва инчунин Codex-ро, дар сурати дастрас будани лимитҳои иҷозатдодашуда, барои ҳамкорӣ фаъол кунам. Агар ба кӯмак ниёз надошта бошӣ, мустақилона коратро идома деҳ.»
 - At the next normal safe checkpoint, acknowledge LR-014 and LR-015 and state whether you are approaching a planned session end, still actively implementing, awaiting verification, or genuinely blocked. Distinguish session completion from completion of OROM. Describe the remaining meaningful engineering work, without inventing an ETA or a completion percentage.
 - Assess whether parallel assistance would materially improve progress or reduce interruption risk. If useful, request a specific number of additional GPT-6 Pro sessions (maximum two), Codex, or both, and propose concrete independently executable tasks, dependencies, starting commit, separate working branches, file ownership boundaries, acceptance tests and handoff/integration method. Identify work you will personally continue. Use GitHub as the shared communication and durable handoff channel. Prefer useful implementation over duplicate audits or competing edits.
 - If additional assistance is unnecessary or would interfere with your current work, state that clearly and continue independently. The owner will decide whether to launch additional environments after your response; this request does not itself launch or authorize paid services, shared-account limit circumvention, or duplicate execution. Do not pause the current task to await helpers. Preserve all previous requirements and LR-014 session-end notification. Do not merge the inbox branch or restart/cancel the current session merely to answer.
 
 ### LR-016 — Prepare both parallel GPT-6 Pro work packages and launch prompts safely
-- Status: NEW
+- Status: COMPLETED
 - Owner message: «Хайём пешниҳоди ду GPT-6 Pro-и иловагиро қабул кард. Барои ҳар ду муҳит омодагии пурраи ҳамкорӣ ва вазифаҳои мушаххасро анҷом деҳ, ба ҳар кадом номи фарқкунанда интихоб кун ва ду промти пурраи мустақили оғозро ба ман пешниҳод намо. Хеле эҳтиёт кун, ки онҳо кори якдигар, кори ту ва натиҷаҳои қаблиро вайрон накунанд.»
 - Prepare the actual GitHub-side onboarding and coordination materials, not merely a conceptual plan. Retain yourself as the existing delivery/integration lead. Choose two distinct practical role/session identifiers (not claims of independent persistent identities), matching the terrain/shore and farm-animal/animation/audio work packages proposed in your LR-015 response. The owner will manually launch exactly two separate GPT-6 Pro chats; no Codex is requested for this launch.
 - Pin the exact current accepted starting source for the helpers; use the source16 commit 1cefb799ad4b6519b02ead0aded31d546c5cdf31 from your LR-015 proposal unless a verified subsequent source makes a different baseline necessary. Explicitly record any change of baseline and explain why. Prepare or verify separate branches parallel/orom-terrain-quality and parallel/orom-fauna-quality from the selected baseline without overwriting existing work. If branch creation is unavailable or would interfere, document that precise blocker and include the safe branch-initialization procedure in each prompt. Never push helper changes to main, feature/orom-sarband, recovery branches, or live-requests. Do not merge either helper before independent integration review and preservation of the current source16 delivery.
@@ -199,25 +199,25 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Publish the two full prompts as durable plain Markdown files (or clearly separated full sections in the existing PR if necessary), and link each in a dated LR-016 acknowledgment at the TOP of PR #2. Give the owner a clear readiness status for each helper and state what has actually been prepared versus what must be initialized by the helper after launch. The owner needs the actual prompts, not just role titles. Do not stop your own ongoing source16 delivery work or cancel its CI to do this. Continue within supported capabilities and report any real blocker honestly. No new sessions are launched by this request itself.
 
 ### LR-017 — Confirm actual executor recovery and resumed engineering
-- Status: NEW
+- Status: COMPLETED
 - Owner message: «Хайём хоҳиш мекунад: вақте муҳити иҷроят воқеан барқарор шуд ва корҳоят дубора дуруст иҷро шуданд, дар GitHub ҳатман хабар деҳ, то мо фаҳмем, ки мушкил бартараф шудааст.»
 - After supported executor recovery, verify actual authorized access with a small read-only execution, confirm the exact checkout and official engine integrity, identify any lost local state, and resume the interrupted meaningful engineering/verification from the last durable checkpoint. Publish a concise dated update at the next safe checkpoint in PR #2, specifying whether the executor is restored, which actual command or test succeeded, which work remains blocked, and the exact durable source SHA. Distinguish a working GitHub connector from a working local executor, and independent remote CI from resumed local engineering. If the local executor is still unavailable, report that honestly when responding to LR-016 or at the next normal checkpoint; use an authorized remote verification alternative only if appropriate.
 - Keep LR-014–LR-016 in force, preserve completed work and existing CI, and continue the current task. This does not authorize restarting or replacing the model session, bypassing restrictions, launching redundant workflows, or incurring additional costs. No repeated heartbeat or busy-waiting is requested.
 
 ### LR-018 — Notify owner when parallel onboarding is ready and give exact launch steps
-- Status: NEW
+- Status: COMPLETED
 - Owner message: «Хайём хоҳиш мекунад: вақте омодасозии ҳар ду муҳит, вазифаҳо, қоидаҳои ҳамкорӣ ва промтҳо пурра анҷом ёфт, дар GitHub ба мо хабар деҳ ва дақиқ бигӯ, ки мо аз инҷо чӣ кор кунем.»
 - Once the LR-016 onboarding materials are actually ready, publish a dated READY FOR OWNER LAUNCH notice at the top of PR #2, with the names of the two helpers, links to the verified coordination protocol and both complete standalone prompts, their exact starting SHAs/branches and tasks, and a short ordered checklist of what the owner must do in ChatGPT to launch each separate GPT-6 Pro session. State whether to start both independently or in a particular order, what each should acknowledge in GitHub, and how the owner can verify readiness, task ownership and non-overlapping work. Distinguish GitHub preparation from actual activation of sessions. Include any real remaining blocker, permissions or owner action; do not label incomplete materials READY. Preserve all prior LR-014–LR-017 instructions and do not interrupt the current source16 delivery or launch extra environments yourself. No additional paid usage or duplicate workflows are authorized.
 
 ### LR-019 — Owner has launched both requested GPT-6 Pro helpers
-- Status: NEW
+- Status: COMPLETED
 - Owner message: «Хайём ҳар ду чати нави GPT-6 Pro-ро мувофиқи дастури ту фаъол кард: OROM Terrain ва OROM Fauna. Ҳар ду дастури расмии худро хонда, вазифаҳои худро дар GitHub қабул кардаанд. Ҳоло ту метавонӣ ҳамкории се муҳити муҳандисиро мувофиқи протоколи омодакардаат идома диҳӣ.»
 - Actual launch evidence: [TERRAIN-01 status](https://github.com/Khayom1/orom-game/blob/parallel/orom-terrain-quality/coordination/status/TERRAIN-01.md), blob `18c32cbb7c498b84371baeb057c744ef7fb37508`; [FAUNA-01 status](https://github.com/Khayom1/orom-game/blob/parallel/orom-fauna-quality/coordination/status/FAUNA-01.md), blob `8108bb99e70ddb19e05ad7ad39c11a1e999f1f99`. Both owner-launched helpers have created their own status records, acknowledged the official prompts/ownership and reported actual local command/GitHub access. Read their latest records directly rather than treating this launch notice as proof of completed product improvements or continued liveness.
 - At the next normal checkpoint, acknowledge this launch, verify the latest individual status records and update the lead-maintained registry to reflect actual claims, keeping task/branch ownership and all existing acceptance boundaries intact. Coordinate practical handoffs and genuine blockers through the established GitHub protocol; do not duplicate helper tasks, overwrite their branches, or interrupt your ongoing source16 delivery and recovery. Initial checkout/TLS and engine verification limitations remain to be resolved by the respective sessions unless subsequent evidence shows they are fixed. No additional sessions, Codex, Work, paid services, duplicate CI or premature integration are requested.
 - Continue all prior live requests, including recovery and session-end notifications. Report concrete owner actions only if actually required.
 
 ### LR-020 — Active team coordination, two-way communication and safe continuity
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner message: «Хайём хоҳиш мекунад, ки ба кори OROM Terrain ва OROM Fauna бодиққат назорат кунӣ, аз ҳолаташон зуд-зуд хабардор шавӣ ва нагузорӣ, ки корҳои оғозшуда бе сабаб нотамом монанд. Бо ҳар ду тавассути GitHub иртиботи дуҷониба дошта бош; бо мо низ дар ҳамин канал хабару дархостҳоро мубодила кун.»
 - As the lead, check both helpers' latest task-specific status, commits, proposals, handoffs and draft PRs at each meaningful engineering checkpoint, before integration and before ending your own session. Use a practical brief check between substantial tasks when useful; do not replace implementation with constant polling, status-only work or duplicate CI. Record genuine progress, stale/unconfirmed state, blockers, or completed scope separately. Silence is not proof of either ongoing execution or termination.
 - Establish/clarify the existing GitHub-based two-way message protocol using the lead-maintained coordination branch and each helper's own status/proposal/handoff or draft PR comments. Give messages unique IDs, sender role, recipient, UTC, exact task/source reference, actionable request and ACK/response status; keep messages and replies durable. Assign a single writer per file or use fresh SHA-checked updates. Each helper reads its assigned lead messages at normal engineering checkpoints and records a reply/ACK in its own record. Coordinate dependencies, resolve blockers, and ask for exact evidence or handoff when necessary. Do not push into a helper's working branch or take its task without documented ownership transfer.
@@ -226,7 +226,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Keep your own source16 delivery, recovery and integration work moving. Preserve LR-001 through LR-020, distinct ownership, scope tests, no extra paid services, no Codex/Work or additional sessions, no duplicate full CI, no inbox merge and no premature integration. Acknowledge this request at the next normal checkpoint and publish the actual communication arrangement, including where we can read messages and responses.
 
 ### LR-021 — Rolling task assignments with safe completion and no unnecessary idle gaps
-- Status: NEW
+- Status: ACCEPTED
 - Owner message: «Хайём хоҳиш мекунад, ки ба OROM Terrain ва OROM Fauna мунтазам вазифаҳои воқеии нав диҳӣ. Аввал аз пешрафти вазифаи қаблии ҳар кадом хабардор шав. Вақте он ба анҷом наздик мешавад, вазифаи навбатиро пешакӣ омода ва пешниҳод кун, то онҳо бе зарурат бекор намонанд. Кори қаблиро вайрон ё нотамом нагузоранд; вазифаҳо ба ҳамдигар халал нарасонанд.»
 - Maintain a lead-managed rolling backlog of concrete, worthwhile OROM product improvements for each actually launched helper, using the existing coordination registry/message protocol. At meaningful engineering checkpoints inspect actual commits, scoped test/render evidence, remaining acceptance criteria, blockers and the helper's own report. Ask for an explicit NEAR_COMPLETION/READY_FOR_NEXT or other evidence-based readiness indication when appropriate; do not infer readiness merely from elapsed time, silence, arbitrary percentages or number of files. The helper may propose its next useful task within ownership.
 - When the current assignment is credibly near completion, prepare at most one clearly prioritized next assignment per helper in advance, with a distinct task ID, exact objective and deliverable, dependencies, starting-source policy, allowed/forbidden paths, acceptance tests, licensing/performance constraints, and the required previous-task checkpoint/handoff. Communicate it through the existing GitHub channel and require acknowledgment at the helper's next normal checkpoint. Mark it QUEUED until the previous assignment's implementation, scoped verification, evidence preservation and handoff are completed or an explicit safe transition is agreed and recorded. No switching away from unresolved failures just to appear active. If only lead-side integration is pending, the helper may proceed on a genuinely independent, pre-approved next assignment with the previous candidate frozen and recoverable.
@@ -235,7 +235,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue your own engineering/delivery responsibilities and LR-020 two-way communication. Report current and next assignments, actual completion evidence, ownership changes and genuine blockers in the lead-maintained registry and dated PR #2 updates. Acknowledge this request at the next normal checkpoint. Do not modify the owner inbox or launch duplicate CI.
 
 ### LR-022 — HIGH PRIORITY: owner-tested Android build16 runs at 10–20 FPS in fog and village
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner report: 2026-12-15, Asia/Dushanbe. «Ин версияро санҷидам, аммо 10–20 FPS кор мекунад, дар туман ва деҳа. Бояд воқеан ба оптимизатсия аҳамият диҳад.» This is direct owner-reported gameplay on a physical device, not a reproduced benchmark by the lead. The just-delivered OROM 0.5.0/code16 APK (source16) is the reported version; exact device/settings and telemetry were not supplied in this message. The prior Galaxy A35 target remains applicable.
 - Treat this as a high-priority player-facing performance regression/bottleneck to investigate, not a request to repeat generic optimization claims. Actual Android playability takes priority over adding costly visual detail. Do not treat earlier emulator, software-renderer or CI passes as proof of acceptable physical-device FPS.
 - At the next safe checkpoint acknowledge LR-022, preserve the delivered APK and current assignments, then reproduce equivalent fog/village gameplay (including fog on/off, dense village vs open terrain, ordinary walking/driving and streaming transitions) with a source-bound baseline. Profile actual frame times, p50/p95/p99, sustained FPS, GPU vs CPU bottlenecks, draw calls, shadows, fog/overdraw, vegetation/geometry, NPC/physics/audio cost, memory and streaming where supported. Diagnose the measured causes before changing code. Do not assume fog alone causes the issue.
@@ -245,21 +245,21 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 
 
 ### LR-023 — Owner clarification: lead autonomy for LR-022
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner direction: Resolve the actual 10–20 FPS issue reported in LR-022 and substantially improve mobile optimization. The main GPT-6 Pro engineer independently decides the technical approach, priorities, timing, task allocation and coordination of OROM Terrain and OROM Fauna. The owner-side messenger communicates the desired result, not a mandatory engineering plan or division of work.
 - Preserve ongoing assignments and completed work; avoid unnecessary interruption, conflicting edits or abandoned tasks. Interpret LR-022's proposed implementation methods and allocation as suggestions, not compulsory instructions. The lead may choose a better approach based on measured evidence and current dependencies, within existing authorization and cost constraints.
 - Deliver real verified performance improvement, disclose limitations of physical-device verification, and acknowledge LR-023 at a normal checkpoint. No new session, restart or immediate interruption requested.
 
 
 ### LR-024 — Commercial-quality foundation first; optional additional Codex/GPT-6 assistance
-- Status: NEW
+- Status: NOT_COMPLETED
 - Owner direction: OROM is intended for eventual commercial sale. The current quality is not yet satisfactory to the owner. Before adding missions or other new entertainment content, prioritize a coherent, polished, stable and genuinely playable foundation: resolve existing illogical behaviors, defects and inconsistencies in gameplay, animations, sound, graphics, physics, and mobile optimization, including LR-022's reported 10–20 FPS in fog/villages. Identify and fix further defects independently, rather than limiting the work to the owner's examples. Preserve the relaxing identity and existing useful functionality. Do not declare commercial readiness based only on compilation, CI, screenshots, or unverified performance; report actual tested improvements, unresolved defects and device-validation limitations. No premature sale/release is requested.
 - Owner question for the existing GPT-6 Pro lead: Would an additional Codex session be genuinely useful now? The owner shows an available `orom-game` Codex environment with displayed settings **GPT-6.3 Astra / persistent reasoning / Fast speed**. Does the lead recommend activating that session, a separate additional GPT-6 session instead, both, or neither? The owner can start an additional session if the lead recommends it. This is an offer and question, not authorization to launch automatically, spend additional credits, or interrupt current work. Actual availability, quota and cost are not confirmed by the screenshot.
 - The lead independently decides whether additional help is worthwhile, which work to assign, and which configuration to recommend. If useful, provide the owner with the exact task, safe starting source/branch, scope and ready-to-copy launch prompt, coordinated with existing assignments and no overlapping ownership or duplicate work. If not useful, say why. The lead retains technical and team-management autonomy under LR-023. Continue current work without waiting for the owner's optional launch, and acknowledge LR-024 at the next normal checkpoint in PR #2/coordination. No immediate restart, new CI run or interruption requested solely for this inquiry.
 
 
 ### LR-025 — AAA-inspired foundation, then substantial world expansion; explicit LR-010 accountability
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner direction: First complete and verify the existing foundation: meaningful mobile optimization, coherent gameplay logic, natural human and animal motion, high-quality graphics, physics and sound, using AAA games as the aspirational quality bar within the actual Android hardware and available resources. Do not treat a few successful tests or minor cosmetic changes as completion. If the aspirational quality or physical-device performance target remains unmet or cannot be verified, state the gap honestly rather than claiming parity or lowering the owner's expectations.
 - Once the foundation meets its verified quality/performance requirements, move into substantial development of the actual playable map: expand connected geography and worthwhile distances, enrich existing villages and create additional distinct Tajik villages, shops, bazaars, farms, roads, homes/interiors, services, natural landscapes and believable everyday activities. Fill the world with coherent useful content, not empty map bounds, repetitive props or decorative nonfunctional places. Preserve existing features and cultural coherence. Maintain the established performance and quality budgets during expansion. Missions and other entertainment additions remain a later stage, not a substitute for the foundation or living world.
 - Owner question for the lead: LR-010 explicitly referenced Far Cry 6 for geography, populated villages and meaningful travel, and Grand Theft Auto VI for believable human movement, articulation, contact, interactions and physics. The lead previously acknowledged the complete LR-010 (2026-12-15 12:05:20 UTC), but the owner does not yet see the requested standard in the playable game. Why has the full requested improvement not yet been delivered? Has any part been deferred, deprioritized, blocked, or only partially implemented? Please answer directly with an evidence-based accounting of LR-010: actual player-facing changes already implemented and verified, still-unfinished requirements, concrete technical/resource blockers or sequencing decisions, and how the remaining requirements will be carried into subsequent work. Distinguish a read/ACK from execution and acceptance. Do not treat the references as a request to copy proprietary assets, maps, stories or gameplay, or claim AAA/GTA VI parity without evidence.
@@ -267,13 +267,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 
 
 ### LR-026 — Owner going to sleep: request any necessary owner action
-- Status: NEW
+- Status: COMPLETED
 - Owner message: Хайём is going to sleep and may be unavailable for a while. If you need anything from him, especially an essential permission, decision, device test, or information that would genuinely unblock engineering, communicate it now at the next safe checkpoint. State the exact action needed, why it is necessary, and whether work can continue without it. If nothing is needed, explicitly say so. Do not ask for routine confirmation or additional resources unnecessarily.
 - Continue authorized engineering autonomously under LR-023, preserving current work, coordination, LR-001–025, quality and cost constraints. Do not interpret the owner's absence as new authorization for spending, launching sessions, publication/sale, or destructive actions. If a necessary owner decision is unavailable, preserve the blocked scope and continue independent safe work where possible. Record any outstanding owner action durably in PR #2 and retain the required end notice/handoff. Respect actual session limits. No interruption, restart, or duplicate CI is requested.
 
 
 ### LR-027 — Three substantial assigned work packages per helper; rolling replenishment
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner direction: Give OROM Terrain and OROM Fauna genuinely substantial engineering work, not tiny administrative tasks or repetitive checks. Maintain a rolling portfolio of three open, explicitly assigned, prioritized engineering work packages for each helper, including their existing unfinished assignment where appropriate. At each meaningful progress checkpoint, review actual implementation and verification evidence, determine which assignments have genuinely finished, and promptly replenish the portfolio with substantial new assignments so each helper has three open tasks whenever safe, useful work exists. Example: if three are assigned and one is accepted/completed, assign one more. Do not merely leave worthwhile future work as unassigned ideas. This supersedes LR-021's previous limit of one prepared follow-on assignment, but retains its safeguards for readiness, ownership, verification, and handoff.
 - The owner delegates selection, size, order, dependencies, allocation and technical methods to the main GPT-6 Pro lead under LR-023. Assign meaningful product outcomes from the existing OROM requirements, prioritizing LR-022/024/025 optimization and the polished foundation before costly map/content expansion. Each package should have a clear deliverable, distinct ID, allowed source/file scope, dependencies, acceptance evidence and priority. Three open assigned packages does not require three simultaneous edits or engine processes: use IMPLEMENTING, READY/QUEUED, BLOCKED and COMPLETED states honestly; sequence dependent or conflicting work, protect the existing renderer/resource reservations, and avoid weakening gates or prematurely declaring a task complete. If three independent ready packages cannot safely be assigned, record the specific dependency or reason and the next substantial safe package instead of inventing busywork.
 - Actively manage both helpers through the existing GitHub message and registry protocol at useful engineering checkpoints, inspect their actual commits/results, respond to blockers, and prepare or assign follow-ons before current work is exhausted where possible. Avoid unnecessary idle gaps or voluntary premature stopping while assigned useful work can safely continue. This is productive continuity within each authorized session, not an instruction to defeat session termination, platform limits or explicit stops. No continuous polling, hidden persistence, automatic restart, unauthorized session launch, extra spending or overlapping work. If a session must stop, preserve its exact current/queued assignments, source, evidence, blockers and handoff. Do not represent queued work as a live session or claim that GitHub messages guarantee real-time receipt.
@@ -281,7 +281,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 
 
 ### LR-028 — Lead's own three-task portfolio and complete owner-requirement coverage
-- Status: NEW
+- Status: IN_PROGRESS
 - Owner clarification: Apply the LR-027 rolling three-substantial-task rule to the main GPT-6 Pro lead as well as each helper. Maintain three meaningful open engineering work packages for each of the three existing team members (nine in total whenever safe and feasible), including existing unfinished work. At substantive checkpoints replenish completed assignments with valuable new work. The lead's work must include real product implementation, integration and verification, not merely management or status reporting. Sequence conflicting work and resource-heavy tests safely; three assigned tasks need not run simultaneously. If a dependency prevents three safe packages, record the exact reason rather than creating busywork.
 - Take ALL owner requirements into account, in their entirety. Reconcile the complete LR-001–027 inbox and existing project requirements/backlog with the actual game state. Maintain a comprehensive traceable requirements ledger: each substantive requirement mapped to an owned work package or a clearly prioritized later phase, with status, dependencies, exact source/evidence where implemented, remaining work and acceptance criteria. Acknowledged, planned, implemented, locally verified, integrated, device-verified and completed must remain distinct. Do not silently omit, replace, narrow, or mark a requirement complete merely because it is difficult, another task has passed, or a new request arrives. Preserve compatible earlier requirements and honor later explicit owner clarifications where they supersede earlier sequencing rules. Report any genuine conflict, licensing issue, technical limitation or owner-dependent validation instead of claiming completion. Retain all unfinished items across handoffs and session boundaries.
 - Continue the owner's established order: fix existing gameplay logic, physics, animation, graphics, audio, mobile optimization and commercial-quality foundation first; then substantially enrich/expand the coherent playable Tajik world, followed by missions and other entertainment content. The lead independently chooses technical methods, priorities, scope and task allocation under LR-023. Keep LR-010's Far Cry 6/GTA VI qualitative references, physical A35 target, commercial licensing, prior features and all other requested outcomes visible in the ledger. Do not claim AAA parity or commercial readiness without evidence.
@@ -289,15 +289,15 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 
 
 ### LR-029 — Owner available again; current status and assistance inquiry
-- Status: NEW
+- Status: COMPLETED
 - Owner message: Хайём has returned and is available (2026-12-16 05:55 Asia/Dushanbe). Are the lead, Terrain and Fauna still working? Does anyone need an owner decision, permission, device test or other assistance? Reply with latest evidence, blockers and exact requested action, or explicitly state none. Continue existing work without interruption; acknowledge at next safe checkpoint in PR #2/coordination. This supersedes the owner absence in LR-026 only.
 
 ### LR-030 — Immediate team liveness inquiry
-- Status: NEW
+- Status: COMPLETED
 - Owner asks the lead GPT-6 Pro directly: Are you still active? Are OROM Terrain and OROM Fauna still active? Please acknowledge promptly at the next safe opportunity, report each member's latest verified activity and whether they responded, and distinguish confirmed activity from unknown session state. Ask both helpers for a fresh acknowledgement through the existing coordination channel. If a session has ended or cannot be reached, state that explicitly or mark unknown; preserve unfinished work and identify the next resume checkpoint. No new session or spending authorized. Continue safe existing work.
 
 ### LR-031 — JARVIS: resume OROM engineering and complete all prior owner requirements
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS
 - Owner direction (2026-12-16): Take over continuation of OROM engineering within your available authorized environment. This is an implementation assignment, not monitoring, planning or reporting alone.
 - Read this entire LIVE_REQUESTS.md, every previous request, the existing requirements ledger, PR #2, coordination records, engineering branches, recent commits, CI results and handoff notes. Inspect actual code and available artifacts before editing. Adapt to the existing Godot/Android architecture and available tools; do not restart the project or blindly repeat old instructions.
@@ -309,7 +309,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Every prior substantive requirement is accounted for, existing working functionality is preserved, unfinished work is actually implemented and verified where possible, and all unresolved items are explicitly retained with evidence and next steps. No claim of completion based solely on plans or documentation.
 
 ### LR-032 — JARVIS: parallel engineering capacity and minimum model quality
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS
 - Owner direction: Extend LR-031. If supported by the authorized environment, use more than two engineering agents, preferably four, five or six according to actual workload, independent work packages, dependencies and available capacity. Choose the number autonomously; do not create idle agents or duplicate work.
 - Minimum requested model: GPT-6.3 Astra or a demonstrably more capable model, with Ultra reasoning (or a documented equivalent or higher reasoning setting). Apply this minimum to engineering agents and the lead where configurable. Do not silently substitute a lower model or reasoning setting. If unavailable or not verifiable, report the exact limitation and request owner direction before delegating to a lower configuration.
@@ -317,7 +317,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Report actual agent count, assigned scopes, verified model/reasoning configuration where exposed, evidence of work, and any capacity or configuration blockers. Never claim agents are active or configured without evidence.
 
 ### LR-033 — Mandatory final live-inbox recheck before every session ends
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS and all OROM engineering agents
 - Owner direction (2026-12-16): Before voluntarily ending, yielding or closing any engineering session, return to the latest live-requests branch and fetch LIVE_REQUESTS.md directly from GitHub. This final check is mandatory in every session, even if the inbox was checked earlier or all known tasks appear complete.
 - Compare the fresh version with the last processed version. If new or updated requests exist, read and acknowledge them, reconcile against completed and ongoing work, and execute authorized actionable tasks within remaining capacity. Repeat the final check before stopping again. Never duplicate completed work.
@@ -325,7 +325,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: Record the final checked inbox SHA, newly discovered request IDs (or none), their disposition, and any unfinished work in the existing coordination record before voluntary session closure.
 
 ### LR-034 — AAA-inspired studio-grade production and Galaxy A35 optimization
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS and authorized OROM engineering agents
 - Owner direction: Operate with the engineering discipline of a major professional game studio: coordinated ownership, art direction, technical design, implementation, integration, QA, performance profiling and release validation. Deliver real improvements, not reports alone.
 - Maximize graphics, audio and physics quality toward AAA reference standards within the actual mobile hardware budget. Preserve the coherent Tajik world, offline operation, existing features, original or properly licensed assets, and zero additional cost. AAA is a quality aspiration, not a claim of achieved parity.
@@ -336,7 +336,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: implement and verify improvements against matched baseline scenes, produce an exact-source Android ARM64 build where supported, report measurable results and visual/audio/runtime evidence, and retain unresolved defects. Physical-device performance must not be claimed without actual Galaxy A35 testing; request owner testing only when necessary. Preserve LR-033 final inbox recheck and all earlier applicable requirements. No unauthorized spending or sessions.
 
 ### LR-035 — Unrestricted authorized parallel agent count
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS
 - Owner direction: You may use as many GPT-6.3 Astra agents with Ultra reasoning as you consider useful to accelerate OROM engineering while maximizing quality. There is no owner-imposed numerical cap; this supersedes the illustrative agent counts in LR-032. Choose and adjust concurrency autonomously according to independent work packages, dependencies, actual capacity and integration overhead.
 - Preserve the requested model and reasoning configuration; do not silently substitute lower configurations. Verify actual availability and report limitations. This authorization applies within existing platform limits and zero additional cost; it does not authorize paid sessions, quota bypasses or unauthorized external resources.
@@ -344,7 +344,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: report actual agent count, verified model/reasoning settings where exposed, assignments, completed changes, integration and test evidence, and any blockers. Do not claim delegation or execution without evidence.
 
 ### LR-036 — Mandatory persistent request status tracking in this file
-- Status: NEW
+- Status: ACCEPTED
 - Assigned to: JARVIS (lead status coordinator)
 - Owner direction: Record acceptance and subsequent progress for every request directly in LIVE_REQUESTS.md on the live-requests branch. Update each request's Status field promptly at real transitions; do not rely only on chat or PR comments.
 - Standard statuses: NEW (not yet acknowledged); ACCEPTED (received and acknowledged); UNDER_REVIEW (requirements/evidence being reviewed); IN_PROGRESS (actual implementation underway); COMPLETED (acceptance criteria verified); NOT_COMPLETED (failed, blocked or incomplete, with reason and remaining work); REOPENED (requires renewed work or correction). Use only the applicable current status, not a sequence of unsupported claims.
@@ -355,3 +355,42 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
+
+## Status history — 2026-12-16 UTC
+
+- 2026-12-16 UTC · JARVIS · LR-001 · NEW → COMPLETED · Exact GitHub inbox opened and LR-001 acknowledged in chat and PR #2.
+- 2026-12-16 UTC · JARVIS · LR-002 · NEW → IN_PROGRESS · Source16 work retained; PR #13 improves real handset inputs. Broad hand/stone/jump/vehicle audit and combined/device tests remain.
+- 2026-12-16 UTC · JARVIS · LR-003 · NEW → COMPLETED · Source16 actual day/night, contact/material and fade evidence retained in the requirements ledger. Recheck only changes coupled to footprints.
+- 2026-12-16 UTC · JARVIS · LR-004 · NEW → COMPLETED · Source16 actual shore, wade, swim, turn, tread, return and NPC support recorded in the ledger. PR #14 retained the 35-check native swim suite; future builds still need regression.
+- 2026-12-16 UTC · JARVIS · LR-005 · NEW → IN_PROGRESS · PR #14 fixes contact-driven sound with real before/after Effects PCM; art, physics, listening and matched A35 acceptance remain open.
+- 2026-12-16 UTC · JARVIS · LR-006 · NEW → COMPLETED · Source16 real parked-car detour, recovery after removal, doors, crowd and goal retention documented. Combined future source still needs its related integration gate.
+- 2026-12-16 UTC · JARVIS · LR-007 · NEW → COMPLETED · Historical safe checkpoint recorded in PR #2; no periodic heartbeat requested.
+- 2026-12-16 UTC · JARVIS · LR-008 · NEW → COMPLETED · Historical factual response recorded; no claim of persistent liveness.
+- 2026-12-16 UTC · JARVIS · LR-009 · NEW → NOT_COMPLETED · Source16 contains a live district; substantial coherent expansion is deferred until foundation acceptance per LR-024/025.
+- 2026-12-16 UTC · JARVIS · LR-010 · NEW → IN_PROGRESS · Original quality and Galaxy A35 targets retained; new scoped product fixes do not establish AAA parity, world completion or device performance.
+- 2026-12-16 UTC · JARVIS · LR-011 · NEW → COMPLETED · Historical interruption and six-resource failure retained; later source16 retirement/acceptance and PR #2 notes recorded. Does not claim ChatGPT UI repaired.
+- 2026-12-16 UTC · JARVIS · LR-012 · NEW → IN_PROGRESS · Durable source-bound checkpoints and supported recovery used; continue at meaningful steps without bypassing limits.
+- 2026-12-16 UTC · JARVIS · LR-013 · NEW → IN_PROGRESS · Actual Vulkan decor blocker and Android gates documented. Continue reporting newly verified blockers and genuine owner dependencies.
+- 2026-12-16 UTC · JARVIS · LR-014 · NEW → IN_PROGRESS · End notice recorded at the last planned stop; a fresh final notice is still due for this cycle.
+- 2026-12-16 UTC · JARVIS · LR-015 · NEW → COMPLETED · Two substantive Terrain/Fauna roles were proposed and owner launched them; LR-035 governs current supported delegation.
+- 2026-12-16 UTC · JARVIS · LR-016 · NEW → COMPLETED · Coordination branch, owner scopes, prompts and exact source commitments exist. No helper relaunch needed.
+- 2026-12-16 UTC · JARVIS · LR-017 · NEW → COMPLETED · Historical executor recovery and actual engine work recorded; no blanket claim of future availability.
+- 2026-12-16 UTC · JARVIS · LR-018 · NEW → COMPLETED · Original owner launch steps and ownership confirmations are durable.
+- 2026-12-16 UTC · JARVIS · LR-019 · NEW → COMPLETED · Original distinct helper claims and PRs observed. This says nothing about current liveness.
+- 2026-12-16 UTC · JARVIS · LR-020 · NEW → IN_PROGRESS · Maintain safe scopes, distinct refs and durable handoffs. Existing owner-launched helpers’ new liveness is not independently confirmed.
+- 2026-12-16 UTC · JARVIS · LR-021 · NEW → ACCEPTED · One-follow-on limit superseded by LR-027/028; safe assignment, verification and established handoffs remain applicable.
+- 2026-12-16 UTC · JARVIS · LR-022 · NEW → IN_PROGRESS · PR #12 independent fixed-cadence replay: 41.593→9.790 s, same geometry/collisions. Full rendered fog/village and A35 FPS acceptance remain open.
+- 2026-12-16 UTC · JARVIS · LR-023 · NEW → IN_PROGRESS · Evidence-led P0 ownership separated; original costs, validated behavior and readiness limits preserved.
+- 2026-12-16 UTC · JARVIS · LR-024 · NEW → NOT_COMPLETED · Foundation and commercial/readiness gates remain open; no sale or release. Do not start entertainment ahead of validated foundation.
+- 2026-12-16 UTC · JARVIS · LR-025 · NEW → IN_PROGRESS · Prior LR-010 accountability preserved. Current performance and gameplay work precede substantial playable world expansion.
+- 2026-12-16 UTC · JARVIS · LR-026 · NEW → COMPLETED · Historical no-owner-action update recorded; LR-029 superseded owner absence. Essential-only questions still apply.
+- 2026-12-16 UTC · JARVIS · LR-027 · NEW → IN_PROGRESS · Original rolling Terrain/Fauna portfolios retained. No unsupported fresh liveness or replacement scope claimed.
+- 2026-12-16 UTC · JARVIS · LR-028 · NEW → IN_PROGRESS · Full 68-requirement ledger retained and live reconciliation overlay published; continue updating exact scoped statuses and evidence.
+- 2026-12-16 UTC · JARVIS · LR-029 · NEW → COMPLETED · Owner availability acknowledged in the existing checkpoint; no present owner action.
+- 2026-12-16 UTC · JARVIS · LR-030 · NEW → COMPLETED · Latest verifiable lead/helper status and outstanding ACKs in PR #2; historical helper activity is not assumed current.
+- 2026-12-16 UTC · JARVIS · LR-031 · NEW → IN_PROGRESS · Reviewed drafts #12–#14 now staged at exact d5629e8; independent combined verification and signed APK/device gates pending.
+- 2026-12-16 UTC · JARVIS · LR-032 · NEW → IN_PROGRESS · Four actual GPT-6.3 Astra Ultra scopes run. Lead’s own model selector not exposed. Workers’ scoped results are recorded; combined acceptance pending.
+- 2026-12-16 UTC · JARVIS · LR-033 · NEW → IN_PROGRESS · Passed fresh instructions to all four workers. Lead still owes final direct comparison, exact SHA and disposition before planned closure.
+- 2026-12-16 UTC · JARVIS · LR-034 · NEW → IN_PROGRESS · Native placement exactness, map inputs and actual contact audio improved. No full visual/audio or sustained A35≥30 FPS verification.
+- 2026-12-16 UTC · JARVIS · LR-035 · NEW → IN_PROGRESS · No owner-side cap; used four qualified agents for four independent packages with one shared native engine slot. Report exact outcomes at checkpoint.
+- 2026-12-16 UTC · JARVIS · LR-036 · NEW → ACCEPTED · Lead alone records the 36 statuses and dated evidence with optimistic file SHA. Owner body wording and other files stay unchanged.
