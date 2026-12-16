@@ -470,6 +470,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Apply immediately to LR-049 NPC households, LR-048 vehicles, LR-044 fauna and other open requests. For NPCs split roster, household links, models, clothing, rigging, animation, routines, navigation, physics, audio, world integration and optimization into separate scopes as appropriate. Lead coordinates dependencies, reviews and integration under LR-047. Do not duplicate work or manufacture trivial tasks merely to inflate agent counts.
 - Report actual worker assignments, scopes, active versus queued counts and capacity constraints; never claim queued workers are active. If only one slot is available, queue independent packages and use slots as they become available; do not bypass limits, substitute models or incur extra cost. Continue substantive implementation and evidence-based acceptance under LR-037/043/045.
 
+### LR-051 — Remove arbitrary six-worker ceiling; maximize verified parallel capacity
+- Status: NEW
+- Assigned to: JARVIS / lead coordination
+- Owner clarifies LR-050: six workers shared across many requests is insufficient. Six is not an owner-imposed limit. Determine whether six is an actual platform concurrency ceiling or merely a chosen allocation. Use all additional authorized verified GPT-6.3 Astra Ultra worker slots actually available at zero additional cost; increase parallelism across independent small implementation packages, not just across owner requests.
+- Report actual active count, queued count, per-request allocations, observed platform limit or exact capacity error if any, and whether additional slots were successfully obtained. Do not invent capacity or bypass limits. If a genuine six-slot ceiling exists, keep slots productively occupied, replenish immediately, prioritize critical dependencies and explain the constraint explicitly. Preserve LR-037/047 safeguards and continue substantive implementation.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
