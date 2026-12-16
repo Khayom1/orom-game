@@ -1,0 +1,278 @@
+{
+  "units": "metres",
+  "up": "+Y",
+  "origin": "ground / footprint centre",
+  "base": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/build.py",
+  "assets": {
+    "apricot": {
+      "label": "Apricot | low open vase",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.26,
+          2.0,
+          0.26
+        ],
+        "center_m": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "apricot_near.glb",
+          "sha256": "d0f676a0942e9788040a605ae57a6170097ce4b88b520ca3f86c7ba8dac3e44b",
+          "bytes": 307652,
+          "vertices": 9738,
+          "triangles": 5636,
+          "triangle_cap": 7300,
+          "material_slots": 1,
+          "min_m": [
+            -2.90257,
+            -0.02561,
+            -2.63677
+          ],
+          "max_m": [
+            2.81927,
+            4.46675,
+            2.57808
+          ]
+        },
+        "far": {
+          "file": "apricot_far.glb",
+          "sha256": "19924e18f2468fde4ec8e0edf03f5c72cea550ed1542225a709c2211012d103b",
+          "bytes": 19132,
+          "vertices": 474,
+          "triangles": 784,
+          "triangle_cap": 1300,
+          "material_slots": 1,
+          "min_m": [
+            -2.72392,
+            -0.02507,
+            -2.50858
+          ],
+          "max_m": [
+            2.67873,
+            4.45917,
+            2.57531
+          ]
+        }
+      }
+    },
+    "blossom": {
+      "label": "River shrub | pink sprays",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "blossom_near.glb",
+          "sha256": "6d0ea25ee18563996cfcea47dafb1ae9d519db8a435ddb555b8421f53cc6541f",
+          "bytes": 110380,
+          "vertices": 3377,
+          "triangles": 2442,
+          "triangle_cap": 3000,
+          "material_slots": 1,
+          "min_m": [
+            -0.75782,
+            -0.00185,
+            -0.65004
+          ],
+          "max_m": [
+            0.69895,
+            1.53222,
+            0.60419
+          ]
+        },
+        "far": {
+          "file": "blossom_far.glb",
+          "sha256": "f2e7377b44bb1aff9f57359829d78cbacd0cbd14a7dcd082c2e4eac7f820c4ec",
+          "bytes": 18676,
+          "vertices": 517,
+          "triangles": 506,
+          "triangle_cap": 550,
+          "material_slots": 1,
+          "min_m": [
+            -0.75782,
+            0.00198,
+            -0.65004
+          ],
+          "max_m": [
+            0.68208,
+            1.46415,
+            0.54904
+          ]
+        }
+      }
+    },
+    "wall": {
+      "label": "Fieldstone | dry terrace",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          2.32,
+          0.69,
+          0.43
+        ],
+        "center_m": [
+          0.0,
+          0.345,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "wall_near.glb",
+          "sha256": "be41adc7b2eede415902c599832b852a5ec04e215fb2186510ac3949a0f69237",
+          "bytes": 119952,
+          "vertices": 3960,
+          "triangles": 1320,
+          "triangle_cap": 1800,
+          "material_slots": 1,
+          "min_m": [
+            -1.21186,
+            0.0,
+            -0.28461
+          ],
+          "max_m": [
+            1.21358,
+            0.81333,
+            0.28915
+          ]
+        },
+        "far": {
+          "file": "wall_far.glb",
+          "sha256": "11e133c655c0f85261cee9e3893a6e983310b269d58a49d605f326c9e712d8bf",
+          "bytes": 24896,
+          "vertices": 792,
+          "triangles": 264,
+          "triangle_cap": 500,
+          "material_slots": 1,
+          "min_m": [
+            -1.2033,
+            0.0,
+            -0.27236
+          ],
+          "max_m": [
+            1.1969,
+            0.81189,
+            0.28134
+          ]
+        }
+      }
+    },
+    "prunings": {
+      "label": "Prunings | tied bundle",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          1.16,
+          0.28,
+          0.41
+        ],
+        "center_m": [
+          0.0,
+          0.14,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "prunings_near.glb",
+          "sha256": "0820aa6920219aa9a0987d496c1fd38a5043b7b625a988bd095f6ad608f60b4e",
+          "bytes": 36240,
+          "vertices": 1044,
+          "triangles": 972,
+          "triangle_cap": 1650,
+          "material_slots": 1,
+          "min_m": [
+            -0.74745,
+            -0.00432,
+            -0.25815
+          ],
+          "max_m": [
+            0.74347,
+            0.33021,
+            0.25908
+          ]
+        },
+        "far": {
+          "file": "prunings_far.glb",
+          "sha256": "1e580e6158e3357df5ae70189469e674142c62e9908be5b41a341fbc208d58b1",
+          "bytes": 14316,
+          "vertices": 408,
+          "triangles": 288,
+          "triangle_cap": 450,
+          "material_slots": 1,
+          "min_m": [
+            -0.74715,
+            -0.00438,
+            -0.25542
+          ],
+          "max_m": [
+            0.74272,
+            0.282,
+            0.25638
+          ]
+        }
+      }
+    },
+    "crate": {
+      "label": "Harvest | ventilated crate",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.64,
+          0.31,
+          0.42
+        ],
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "crate_near.glb",
+          "sha256": "e6ccbdb3a75d69be8ce7b5c19274553802577df93f4693c3fe55f0b7f650a826",
+          "bytes": 36532,
+          "vertices": 1098,
+          "triangles": 784,
+          "triangle_cap": 1000,
+          "material_slots": 1,
+          "min_m": [
+            -0.32,
+            0.0,
+            -0.213
+          ],
+          "max_m": [
+            0.32,
+            0.329,
+            0.213
+          ]
+        },
+        "far": {
+          "file": "crate_far.glb",
+          "sha256": "e0d8845e2fec451d5706d53c5636360ea076b4020623b3ec3144a360eb05886d",
+          "bytes": 7792,
+          "vertices": 216,
+          "triangles": 108,
+          "triangle_cap": 225,
+          "material_slots": 1,
+          "min_m": [
+            -0.32,
+            0.0,
+            -0.21
+          ],
+          "max_m": [
+            0.32,
+            0.329,
+            0.21
+          ]
+        }
+      }
+    }
+  }
+}
