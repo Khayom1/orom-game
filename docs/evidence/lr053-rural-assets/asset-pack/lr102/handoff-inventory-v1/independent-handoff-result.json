@@ -1,0 +1,92 @@
+{
+  "candidate_files_sha256": {
+    "README.md": "61c206c3f1dcc8effaf62b1da5c82a5171144d30d33fde98bd6e609e1fa7be83",
+    "check_handoff.py": "004984ecd18944f343f82c8b5159c92396cfa4f7373dcbb522b4764303b4973e",
+    "handoff.json": "51009885e9e618b7e23f48914f417008a2b51ecdcb6b7511cf0889de366e2986",
+    "receipt.json": "414b3d8625de2b0364e976444de3d4e0bd4755e5961edfcbb0763423ac833c96",
+    "test_handoff.py": "5988ce388618e95b2ccdc783ddf8c3bdec7676d26ec87a5fc1a09fe29e2c42a2"
+  },
+  "excluded_from_publication": [
+    ".owner-cut.md",
+    "work/"
+  ],
+  "independent": {
+    "apk_authorized": false,
+    "audited_commit_tree_first_parent_triples": 27,
+    "cross_runtime_file_byte_identities": 40,
+    "current_godot_lease": "unknown",
+    "current_owner_writers": "unknown",
+    "cut": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+    "historical_archive_not_downloaded_or_tested": true,
+    "owner_raw_ledger_sha256": "172c9b989d6e0811a31a2b4821108ebe3161141e77b328fa7084cbc22b571675",
+    "private_core_bytes_read": false,
+    "recorded_counts_are_not_live": true,
+    "recorded_public_branch_pr_counts": {
+      "branches": 185,
+      "drafts": 97
+    },
+    "three_preimage_overlaps": {
+      "game/rural_world.gd": {
+        "30": "74e00778c8ce274c09c80dc110e043a59691ee15",
+        "42": "94bb63e389805f0e9358adb323a3d730c875d25b",
+        "90": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba"
+      },
+      "game/world_save.gd": {
+        "30": "c15a178c5cb369807bd72a447543cfb771f8e4f0",
+        "38": "6a7626b2a80ddd790883dff3739ae67e1372d226",
+        "90": "18066e9479863defd7d6a8700a25ba9ec8f45153"
+      }
+    },
+    "tracked_owner_changed_paths": [
+      "LIVE_REQUESTS.md"
+    ]
+  },
+  "negative_refusal_or_staleness_controls": {
+    "claim_existing_scope_held": 2,
+    "different_exact_tree": 1,
+    "duplicate_json_authority_flag": 1,
+    "engine_runtime_held": 2,
+    "exact_refs_and_ledger_still_no_transfer": 2,
+    "fake_release_authority_field": 1,
+    "foreign_lane": 1,
+    "integer_flag_not_boolean": 1,
+    "integrate_held": 2,
+    "legitimate_new_main_hash_is_stale": 3,
+    "malformed_root_branch_collection": 1,
+    "missing_audited_PR_is_stale": 3,
+    "omitted_live_branch_is_stale": 3,
+    "open_pr_held": 2,
+    "other_request_isolated_prefix": 1,
+    "real_draft_flag_false_means_stale": 3,
+    "real_runtime_path_cannot_be_proposed_as_evidence": 1,
+    "reject_path:'../escape.json'": 1,
+    "reject_path:'.GIT/objects'": 1,
+    "reject_path:'.git/config'": 1,
+    "reject_path:'a /b.txt'": 1,
+    "reject_path:'a./b.txt'": 1,
+    "reject_path:'a\\tb.txt'": 1,
+    "reject_path:'a\\x1bb.txt'": 1,
+    "reject_path:'a\\x7f.txt'": 1,
+    "reject_path:'nested/.godot/import'": 1,
+    "release_held": 2,
+    "repeated_requested_path": 1,
+    "run_native_held": 2,
+    "short_head": 1,
+    "stale_new_owner_data": 3,
+    "start_apk_held": 2,
+    "start_ci_held": 2,
+    "string_flag_not_boolean": 1,
+    "unknown_action": 1,
+    "unrelated_ledger_cannot_be_used_as_original": 1,
+    "wrong_equally_plausible_pr_base": 1
+  },
+  "positive_read_only_controls": {
+    "complete_preloaded_public_snapshot": 0,
+    "plain_dated_snapshot": 0,
+    "read_only_source_even_over_held_footprints": 0,
+    "scoped_isolated_evidence_proposal_not_write_approval": 0
+  },
+  "runtime_pr_ci_apk_or_lease_acquired": false,
+  "schema": "orom.lr102.independent-handoff-inventory-peer/1",
+  "verdict": "ACCEPT_DATED_READ_ONLY_INVENTORY"
+}

@@ -1,0 +1,37 @@
+{
+  "apk_authorized": false,
+  "can_claim_exclusive": false,
+  "current_godot_lease": "unknown",
+  "current_j1_writers": "unknown",
+  "cut": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+  "data_sha256": "51009885e9e618b7e23f48914f417008a2b51ecdcb6b7511cf0889de366e2986",
+  "labeled_exact_heads": 27,
+  "last_recorded_godot_lane": "#96 sheep",
+  "local_readback": null,
+  "overlap_witnesses": [
+    [
+      "game/world_save.gd",
+      30,
+      90,
+      38
+    ],
+    [
+      "game/rural_world.gd",
+      30,
+      90,
+      42
+    ]
+  ],
+  "private_core_public_accessible": false,
+  "release_ready": false,
+  "requests": [
+    "LR-092",
+    "LR-094",
+    "LR-095",
+    "LR-098",
+    "LR-099"
+  ],
+  "scope": "historical exact public source intake, not current worker or native acceptance",
+  "visible_branches": 185,
+  "visible_open_prs": 97
+}

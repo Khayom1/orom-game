@@ -1,0 +1,1896 @@
+{
+  "schema": "orom.lr102.safe-handoff-inventory/1",
+  "repository": "Khayom1/orom-game",
+  "capture_utc": "2026-12-16T09:14:40Z–09:17:18Z",
+  "cut": {
+    "commit": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+    "tree": "f4a78dd2d7b6736cd810e532b028c90f7ea59b84",
+    "parent": "4e08e24e674eb8bfde69f2753be0da63ae8abcda",
+    "date": "2026-12-16T09:13:42Z",
+    "author_id": 142344499,
+    "filename": "LIVE_REQUESTS.md",
+    "header_line": 817,
+    "sha256": "172c9b989d6e0811a31a2b4821108ebe3161141e77b328fa7084cbc22b571675",
+    "git_blob": "41c53a9d724cb32490072e435cedb631511f5f6e",
+    "bytes": 344715
+  },
+  "ownership": {
+    "snapshot": {
+      "line": 1267,
+      "at": "2026-12-16T08:30:19Z",
+      "historical_active": 6,
+      "historical_idle": 0,
+      "historical_unoccupied": 0,
+      "mode": "GPT-6.3 Astra Persistent"
+    },
+    "lease": {
+      "line": 1192,
+      "at": "2026-12-16T07:25Z",
+      "last_recorded": "#96 sheep",
+      "current": "unknown"
+    },
+    "private_core": {
+      "line": 1265,
+      "tree": "2e6aa94fff9b4564c575fc302b00125c340fbe25",
+      "public_lookup": "404 (inaccessible here, not disproved)",
+      "base_pr": 90,
+      "additions": 3,
+      "reported": "812 exact base #90 files, 48 bakes, hens 22/22, Highland 13/13 and 495 supported ticks, checkpoint 25/25 and private LAN restore 14/14. No combined release or device."
+    },
+    "current_writers": "unknown",
+    "current_ownership": "coordination and safe intake only",
+    "can_claim_exclusive": false,
+    "native_lease_authorized": false,
+    "apk_authorized": false,
+    "ci_authorized": false,
+    "protected_merge_authorized": false,
+    "approval_line": 698,
+    "visible_environment": "tool listed only accessible own cloud computer, not a J1 process receipt"
+  },
+  "requests": [
+    {
+      "id": "LR-092",
+      "owner_line": 746,
+      "intake_line": 1217,
+      "public_prs": [
+        23,
+        28,
+        30,
+        38,
+        41,
+        42,
+        56,
+        71,
+        83,
+        85,
+        87,
+        89,
+        90,
+        91,
+        95,
+        96,
+        97
+      ],
+      "availability": "Private exact tree receipt at line 1265. Core/fleet/home/sheep/school lanes observed at intake; no writer release.",
+      "remaining": [
+        "one complete candidate",
+        "40 functioning households/residents",
+        "livestock and fauna",
+        "full vehicle dynamics and save/traffic integration",
+        "exact J2 source and placement",
+        "combined ordinary routes, controls, art/audio, saves/offline/LAN, A35"
+      ],
+      "protected_paths": [
+        "game/main.gd",
+        "game/world_save.gd",
+        "game/rural_world.gd",
+        "game/product_world.gd",
+        "game/world_stream.gd",
+        "assets/rural/",
+        "assets/population/",
+        "assets/livestock/"
+      ],
+      "current_writer": "unknown"
+    },
+    {
+      "id": "LR-094",
+      "owner_line": 762,
+      "intake_line": 1236,
+      "public_prs": [
+        2,
+        22,
+        38,
+        46,
+        95
+      ],
+      "availability": "Sixth A35 engineering lane was observed. Private executable performance gate; no accessible same-candidate or physical handset measurement.",
+      "remaining": [
+        "same source16 baseline/settings/device variant",
+        "sustained 30 FPS/33.3 ms target, 60 only if measured",
+        "startup/streaming/vehicle/fog/dense scenes, memory/tails/load/thermal",
+        "no world/content reduction or false handset evidence"
+      ],
+      "protected_paths": [
+        "game/performance_meter.gd",
+        "game/main.gd",
+        "game/product_world.gd",
+        "game/world_stream.gd",
+        "game/settings_panel.gd",
+        "project.godot",
+        "qa/"
+      ],
+      "current_writer": "unknown"
+    },
+    {
+      "id": "LR-095",
+      "owner_line": 770,
+      "intake_line": 1260,
+      "public_prs": [
+        2,
+        62,
+        83
+      ],
+      "availability": "Existing Persistent audio lead privately dispatched. No exact new public dialogue implementation or writer release found.",
+      "remaining": [
+        "all speaking identities and world events",
+        "natural Tajik contextual offline voices, no unlicensed cloning",
+        "cooldown/memory, relevance and save compatibility",
+        "rights, actual listening/quality, combined native and mobile proof"
+      ],
+      "protected_paths": [
+        "game/audio_manager.gd",
+        "game/living_world.gd",
+        "game/main.gd",
+        "game/world_save.gd",
+        "assets/audio/",
+        "assets/voice/",
+        "qa/"
+      ],
+      "current_writer": "unknown"
+    },
+    {
+      "id": "LR-098",
+      "owner_line": 792,
+      "intake_line": 1278,
+      "public_prs": [
+        41,
+        71,
+        90,
+        97
+      ],
+      "availability": "Existing core worker received private scope. No public new-game spawn/label implementation located. No writer release.",
+      "remaining": [
+        "exact provisional Sarband→Ёҳғанд, Bogiston→Чикал, Chashmasor→Дебланд, no fourth village",
+        "owner provisional spawn wording ёзғанд vs Ёҳғанд not silently collapsed",
+        "safe spawn only for new game, stable IDs and old positions",
+        "map/phone/signs/dialogue coherence, reload and LAN"
+      ],
+      "protected_paths": [
+        "game/main.gd",
+        "game/main.tscn",
+        "game/world_save.gd",
+        "game/phone_map.gd",
+        "game/rural_layout.gd",
+        "game/rural_world.gd",
+        "game/lan_session.gd",
+        "project.godot",
+        "assets/population/"
+      ],
+      "current_writer": "unknown"
+    },
+    {
+      "id": "LR-099",
+      "owner_line": 798,
+      "intake_line": 1283,
+      "public_prs": [
+        2,
+        35,
+        38,
+        46,
+        85,
+        90
+      ],
+      "availability": "Existing native engineer accepted private modular menu and ENet work. Private old LAN save/restore 14/14 not shipping multiplayer. Current release unknown.",
+      "remaining": [
+        "actual Tajik startup solo/2–4 multiplayer/settings, touch and old saves",
+        "offline host/discovery/manual local IP, 2/3/4 distinct clients and fifth refused",
+        "disconnect/rejoin/host failure and authoritative state",
+        "physical Android network/input/device results separate"
+      ],
+      "protected_paths": [
+        "game/main.gd",
+        "game/main.tscn",
+        "game/lan_session.gd",
+        "game/world_save.gd",
+        "game/settings_panel.gd",
+        "game/product_world.gd",
+        "project.godot",
+        "qa/"
+      ],
+      "current_writer": "unknown"
+    }
+  ],
+  "signed_context": {
+    "historical_push": {
+      "id": 49544759209,
+      "sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "event": "push",
+      "conclusion": "success",
+      "archive": {
+        "id": 16883639785,
+        "name": "orom-android-arm64",
+        "bytes": 136091714,
+        "digest": "sha256:2427cf210f631a6aaf849857d2b82194cc6ca8be101bd0771206aad5dc36576e",
+        "expiry_at_observation": "2026-12-22T13:39:22Z",
+        "expired_at_observation": false
+      }
+    },
+    "matching_pr_skip": {
+      "id": 49544771248,
+      "sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "event": "pull_request",
+      "conclusion": "skipped"
+    },
+    "cattle_failed_existing": {
+      "id": 49739808527,
+      "sha": "8df4e6eea3aacb6dcd254ba2cc8d8852d297c3c3",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "steps": [
+        "Prepare licensed offline assets",
+        "Prepare assets on a cold runner without touching cache ownership"
+      ],
+      "arm64_archive": null
+    }
+  },
+  "public": {
+    "branch_count": 185,
+    "open_pr_count": 97,
+    "branches": {
+      "art/lr041-rural-courtyards": "bf4ff078e7b08297379b8ae4e3c238a429f2fb25",
+      "codex/poly-haven-ground-metadata": "1ce403ab22fa1ed6354b964e9d5aeb3c2fb66f91",
+      "continuation/orom-birds": "fe80c4a809811c6d53f3b10929e4263e5b066794",
+      "coordination/orom-05-parallel": "825b7e5067e941de0572aa24120f8ffc61ad28ff",
+      "engineering/j2-lr084-offline-intake": "106187ba1e7b38b7985bfb794d035c1733bf4bee",
+      "engineering/j2-lr087-clinic": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "engineering/j2-lr087-general-hinge-v2": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "engineering/j2-lr087-shops": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "engineering/j2-lr092-catalog-v1": "bb500a5ffd037e75d6883c19f6e38558999f7bb0",
+      "engineering/j2-lr092-catalog-v2": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "engineering/j2-lr092-general-canopy-v1": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "engineering/j2-lr092-grocery-canopy-v1": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "engineering/j2-lr092-grocery-door-v2": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "engineering/j2-lr092-traceability-v1": "dca4d46fd1d3e062e49e8cf9e71d21d0d14037eb",
+      "engineering/j2-lr092-visitor-overhead-v2": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+      "engineering/j2-lr093-houses-entry-index-v2": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "engineering/j2-lr093-houses-entry-mat-v3": "d67bc39369146c246ac293c4ca9152c96cf86fb7",
+      "engineering/j2-lr093-houses-index-v1": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+      "engineering/j2-lr093-houses-threshold-v1": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+      "engineering/j2-lr093-school-route-v1": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+      "engineering/j2-lr094-traceability-delta": "b885fd63f981983bfd38f8ed506a853832bd7137",
+      "engineering/j2-lr097-asset-consumer-v1": "b07e2056efbec859b2d14ca28d576ab3c528f9bf",
+      "engineering/j2-lr097-civic-visual-v1": "9cf0e32eb8248aca0c8b9787cc40c34b514e4511",
+      "engineering/j2-lr097-clinic-porch-v2": "04ad5381a6babcd1660f4a0ce921ead7d085ff93",
+      "engineering/j2-lr097-house-transport": "b5a09666331acedc5c156273c289c3320ab1b239",
+      "engineering/j2-lr097-school-lod-v1": "2cc0f4639cb2e38fb409dfc33747c1585887bdb1",
+      "engineering/j2-lr097-shop-edges-v1": "73964ecaa1b61e0b455eb97cdecd1f9ba12c5100",
+      "engineering/j2-lr101-clinic-shared-atlas-v1": "6aedb90733e3d04985ff4840e9475549c80fe5f4",
+      "engineering/lr040-pass-wagon": "f432e118fa9e0d32e1a535ec6b56dac5f12a23df",
+      "engineering/lr040-sarband-jounce": "67e1ea220f108e99bf5da4ca0b3216ce1689a844",
+      "engineering/lr049-bogiston-infill": "91f4a89b9bd76b03222dabbb6bf5aa4037acbc25",
+      "engineering/lr049-bogiston-p023-home": "2633f814ec88127775fd2a856e8a5fa15f54464a",
+      "engineering/lr049-household-appearance": "97af218fc2efa9a3c702e2a41cf8bd8c6a38f832",
+      "engineering/lr049-household-routine": "a10ef0159316da2e3911b9cc7fb6b183dbe65664",
+      "engineering/lr049-infill-activation": "3b06f6e62ea3d6806144e35dd3b4ead65f0f54fc",
+      "engineering/lr049-npc-gait-cadence": "bc4d4c0d493da16959023bafc352112264408500",
+      "engineering/lr049-p023-home-binding": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+      "engineering/lr049-planted-shoe-slope": "3a725fe3c20bcc556224d59c007104fdfa87f1de",
+      "engineering/lr049-roster-v1": "38ed79213529572cede8b255a297e1399112dfea",
+      "engineering/lr060-chashmasor-sheep-pilot": "a551db3eb6003ba62608ff9f38a98661f195cb73",
+      "engineering/lr060-chashmasor-sheep-yard": "0193be9f3a7395287d64d48fa9cf8b75155dcd79",
+      "engineering/lr060-isolated-cattle-movement": "93911dafa3e3c16e148f23e9af0f083b300e5aa1",
+      "engineering/lr060-sheep-lamb-art": "ae8581bbf07c20c18f6a54c587b744b28b272768",
+      "engineering/lr068-care-calendar-bridge": "0974dec96822391189416cb65939f9869081c1c2",
+      "engineering/lr068-household-calendar-core": "b8c485680021145271f8e07317c285067589b71b",
+      "engineering/lr068-household-history": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "engineering/lr070-compact-traction": "e3a0eac3f84255cd75d2143ce74414b3ecd5cc9c",
+      "engineering/orom-039-sparrow-integration": "6135787fc1fdd938a2bfc77b6e0b7ffa8efd895c",
+      "engineering/orom-android-resource-pack-gate": "4d16771108fd4fcca521665a72df926c4236ce03",
+      "engineering/orom-decor-worker": "9919c42e9e00462978df1d9ea9c4cf7f54552128",
+      "engineering/orom-lr034-bank-readiness": "d7a103ea2e1cf530f3cbb8a680022c2e55a08d15",
+      "engineering/orom-lr041-highland-walk": "8c67dc93b762bdb7d17ecfa9a838f4b9427c9149",
+      "engineering/orom-lr042-passes": "10f6bbcbea465be4383da8cf70651940a00d3f6c",
+      "engineering/orom-lr042-ridge-save": "ce8de1ef0eaab1981015b3bdc38c8857710cf8fb",
+      "engineering/orom-lr042-safe-recovery": "fb04a9fab28b9aad7a5891c64c9d43b2fe3323c8",
+      "engineering/orom-lr046-vehicle-finder": "bf95adfa4b8b09725a00119e9beb5a44e1a64993",
+      "engineering/orom-lr047-integration-gate": "c4300f8448e92af85e61001ed5ae48f7ab59d455",
+      "engineering/orom-lr048-art-depot": "32e2763d596acc21dafdf470e0247939606ce9ff",
+      "engineering/orom-lr048-compacts": "eafc276291f114621ba5e8ee8b537d994f291b0a",
+      "engineering/orom-lr048-fleet-checkpoint": "3eb3697fa74cdc956dfe2bc9ccdbc55a7255c26f",
+      "engineering/orom-lr048-fleet-parking": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "engineering/orom-lr048-minibus-staged-geometry": "021b4aabe9f4590978cda3d8c8f7411faf78d58d",
+      "engineering/orom-lr049-resident-navigation": "1fb0ecabf7074f3c92beb7449f13d6848606cc8e",
+      "engineering/orom-lr049-seat-context": "eb23dc0a6b62c03cb0990442825d70bfff8d5e5b",
+      "engineering/orom-lr049-seat-foley": "5e0a2ec861ba6f754b49c01255aa97cce39f3169",
+      "engineering/orom-lr053-rural-assets": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+      "engineering/orom-lr059-orchard-asset-boundary-review": "470d65a245cd0d3c5904f1b98589cd7f75612630",
+      "engineering/orom-lr060-bovine-foley": "90e0652ac8cab66c0416d6175b420b35f85789ac",
+      "engineering/orom-lr060-family01-pair": "8df4e6eea3aacb6dcd254ba2cc8d8852d297c3c3",
+      "engineering/orom-lr060-family01-stall": "1891264e10febcc5815cfde2780d5c47798441e0",
+      "engineering/orom-lr060-livestock-ownership-inventory": "2618c9a357dc02066c126d130999efbb51bd38a7",
+      "engineering/orom-lr060-shelter-pilot": "b7ee146a7aa7a3542946aeb2fb129adb9d00ba52",
+      "engineering/orom-lr061-rural-diversity": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "engineering/orom-lr066-asset-materials": "d5ce6ed51695520bb45f8ad606fe148c49d3d47a",
+      "engineering/orom-lr068-property-evidence": "dd439782605724289818c4e7c0f1c77fc6721494",
+      "engineering/orom-lr070-first-cold-profile": "75d2ac8ae3f37992322f17591178f4665e72668f",
+      "engineering/orom-lr070-minibus-script-layout": "c315ef735a95e5aa5024b4e037f4d51671e4257f",
+      "engineering/orom-lr070-minibus-section-reuse": "1e6d1c6224411d09bd0af1e078ab17ba6ad41067",
+      "engineering/orom-lr071-panj-studies": "3326a10c2b3ff097ca40914fe65e2530f0be4c43",
+      "engineering/orom-lr072-seasonal-orchard": "0a66d68c8b4996fe18590a38d97293a530b661fa",
+      "engineering/orom-lr073-courtyard-and-irrigation": "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+      "engineering/orom-lr074-ground-studies": "84f0351d5660b36647df14403fac173de78c8b2e",
+      "engineering/orom-lr075-offline-gallery": "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+      "engineering/orom-lr080-ground-plant-lod": "ce42720aed09e53db3c81b929a30424c8c3056a6",
+      "engineering/orom-lr080-longer-terrain-patterns": "2608206b2ce15857054458ac9a09b447a4b9ce61",
+      "engineering/orom-lr080-placement-evidence": "883ace1c91bafc8b5d920898a30ae1f3b03ba8a1",
+      "engineering/orom-lr084-j2-quality-gates": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+      "engineering/orom-lr087-fictional-public-office": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "engineering/orom-lr087-houses": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "engineering/orom-lr087-j2-school": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "engineering/orom-phone-map-gestures": "4a319864fe392ef57e8fd476367b25ce962de634",
+      "engineering/orom-phone-map-redraw": "e36e9fc7004dbedf0a9ae48f85ee0e9da1a5d362",
+      "engineering/orom-player-step-context": "c9ef6676aefdc986ac01da338030eafa1111ee9e",
+      "engineering/orom-rough-contact-damping": "343c689cbc0634976dd6ee91c612a6dca2f840ac",
+      "engineering/orom-rural-sampling": "f4f1f767e415cde1a6f79e48e3cd667a95d38383",
+      "engineering/orom-sarband-guest-room": "9afbd2abc599b48a600cfbe3ddc96f56c5949dc9",
+      "engineering/orom-upper-watershed": "633919423181b09fba5a42120b45fe53aabdd276",
+      "feature/orom-sarband": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "fix/lr049-bogiston-pilot-clearance": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "integration/orom-17-quality": "1a4f06f39e851dfb640b876a29a2769231714b5b",
+      "integration/orom-17-reviewed": "a49c07b5942269c959be94a8288ea4a8a02f62c7",
+      "integration/orom-17-weather": "3e4bb53cf2a23beceea7b5f0f0bb834888ab9e9a",
+      "integration/orom-continuation": "c5e3b449689bf75137abf4770383a9775b15e519",
+      "integration/orom-highland-checkpoint-review": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+      "integration/orom-highland-hens-review": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "integration/orom-jarvis-lr035-review": "d5629e836913caed12db935b06205746406b8134",
+      "integration/orom-jarvis-lr040-review": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+      "integration/orom-lr042-lr047-review": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+      "integration/orom-lr049-npc-review": "a95396c39ce2e77a213e4ae7eb19917eaebd4d33",
+      "jarvis/orom-decor-cadence-android-upgrade-qa-20261216": "3ed3dd6f620833169aeb1af90e117ca2b1d9f449",
+      "jarvis/orom-lr031-ledger-20261216": "f3acb45994faecb2ac4516ac46ead104a628fc7b",
+      "jarvis/orom-native-world-route-qa-20261216": "e3c0fd90b6fcaedca7461a438d534e1ff3abbad5",
+      "jarvis/orom-render-readiness-diagnostics-20261216": "167c70527032f05a67f2ba44410a71ac8ea4c4cd",
+      "jarvis/orom-render-readiness-evidence-20261216": "b2055f1244b645fa33a1140df3ba24a2a065dee7",
+      "jarvis/orom-village-readiness-workflow-review-20261216": "0b6d546d350f79f8edf4bc79aa4f9370d9d02b6e",
+      "live-requests": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+      "main": "9112981448bb57a595bee282c7f010e89c00b9f7",
+      "parallel/orom-fauna-birds": "586871d3e327b9f29c8e273057edd8eabebe8800",
+      "parallel/orom-fauna-herd": "b66858d47848827e4014137f6de7eb7aea751239",
+      "parallel/orom-fauna-quality": "1ad8cc555cf1c7b226aa51678bb8af42cd612149",
+      "parallel/orom-fauna-surface-refine": "dbc1feb7c573d58fb036edc76c5adcbb94e0a2da",
+      "parallel/orom-terrain-banks": "2653af23ab81d90a36624dc390f40d8f81cebccc",
+      "parallel/orom-terrain-quality": "d3bf3bcb4d3e16728cd85087c41b1dae89dc6108",
+      "parallel/orom-terrain-vegetation": "6261c381649aeb1ae6f9683bb562d6bc02bfcd5d",
+      "qa/lr042-source16": "1af31a727600603e1284efaac9128fed8d22b1a1",
+      "qa/lr042-visual-startup": "d457f49fed1d68aadda745f63657e29c12e6facd",
+      "quality/night-sky-source16": "97e6a8d45e1b158a74c1a3f31739caa68dc847d5",
+      "quality/orom-audio-focus": "b9ce5fe219a32cf2c8f475f8057a1e9dc476f4cc",
+      "quality/orom-cabin-instruments": "3c5f41047821e8f987fc807dc44787ba121fa24c",
+      "quality/orom-cabin-pose-observer": "ac2accb890054f917201826e835c9da22f3e8081",
+      "quality/orom-capsule-transform": "b351629552a24459efcce7f8f8c5fee30aa2dad7",
+      "quality/orom-delivery-contract17": "498fc1c1459b4fa8742b68d84934c2a0d9b5cad9",
+      "quality/orom-hand-thenar": "20a82c34b007ce83f314f041ee0a6ce48643ec01",
+      "quality/orom-lan-host-focus-ci": "6d6a3fd12bf10c72c76131c6c735618e86a75fb7",
+      "quality/orom-lan-host-focus-completion": "4d4cb95c62daeec68b472d3e51abc61dc0b7f137",
+      "quality/orom-lan-host-focus-ready": "4d6f0a3e7e93816fa471d87a69b9fe69c0d2edd0",
+      "quality/orom-lan-host-foreground": "1344cb5244e61829450987b931d4b7dcb820b099",
+      "quality/orom-lan-integration17": "d4450e663f918212c0d3e236dc25df19f57a35e6",
+      "quality/orom-lr022-integrated": "041be84de5516609d09aca188982f83ed1ddb8b9",
+      "quality/orom-mobile-profile": "d3400ba607ddd5f5fa9570f68fb691ef0fb9c3aa",
+      "quality/orom-night-deband": "386c46a0e30206f2ebe1177ce2bfef1ba27e0d5b",
+      "quality/orom-phone-lifecycle": "608dd4d62110143b40744f45a216d377686e210d",
+      "quality/orom-phone-memory": "3fb2ab83f4a075fcf7b6422555cafe6bada6c5a0",
+      "quality/orom-render-budget": "1623660a19dc18c3d4eec63dd885897c747f25a2",
+      "quality/orom-render-budget-verification": "99d6fe8ce1f810ac197a745611410b9c339e11ea",
+      "quality/orom-render-display-ready17": "a5e0f32a0eb00b1bceb69df84348c9b1e31fe880",
+      "quality/orom-render-integration17": "ed99e25fd60b768f56492a0b873c452442d1e1e4",
+      "quality/orom-steering-grip": "0eaa863ffe32060ca7be086efd648ed705b40bf6",
+      "quality/orom-steering-grip-observer": "92e65f50c2dd23e210076b4cf5212e50c81363fc",
+      "quality/orom-steering-provenance": "630b799db7b5f894a378be0904af00b847ecbcd5",
+      "quality/orom-steering-rim": "c7afca55f6b1a489fd0a6f0bc7bdbd29efa8d8e8",
+      "quality/orom-steering-visual-verification": "f9c9586acc6eb07028faebaf67b134d4a431aae0",
+      "quality/orom-stream-integration17": "335f408cf4ca7188378632559943237359718292",
+      "quality/orom-stream-stage-budget": "ecb3a8d438dae6a98a5faa086573f52f3b5a7345",
+      "quality/orom-vehicle-audio-lifecycle": "5255771d37ac6a94cc0ef6d6d2c4d0bfb5d985e1",
+      "quality/orom-water-air": "98d8b14ebdfd5630449a2c7694403df04233e926",
+      "quality/orom-water-air-cap": "810c8fa6b2a9a72ad661558d4972119338e4c563",
+      "quality/orom-water-air-provenance": "74b46a96b18c8a04752fbf99ba648d23f6633cfe",
+      "quality/orom-water-air-verification": "df5a690e39b66bb8ee2a9348ca9bf1b97f73456f",
+      "quality/orom-water-clear-guard": "f812ade55037ab8a8ceb66327cff3b39b5a0e374",
+      "quality/orom-water-clear-guard-verification": "c9f64f229917d04eb492de1acb6b4c83efe54ed8",
+      "quality/orom-water-integration17": "71301459399e499ef887ca537e010050e6338928",
+      "quality/orom-weather-fog": "20b78279246de268527fec28eaf77f97b619b640",
+      "recovery/orom-16-delivery": "61d5a666580bff7fb225c49e739e82a5dbc445f3",
+      "recovery/orom-16-profile": "f51127f16af7223b5760db3cd2ec8f812420ee20",
+      "recovery/orom-16-render-phone": "529e922568c8ba131bc86a900ba99f38cc713bb1",
+      "review/lr039-sarband-courtyard-hens": "5f7a54d01ff3e8f07e083f2ccee835fbaa1d84bb",
+      "review/lr044-playable-fauna": "37465aae411e7881ca2097d83fcdef7cb8f7c69d",
+      "review/lr048-light-truck": "5ce7694cdb916ccb17ed50106fada118d40abcfe",
+      "review/lr048-passenger-minibus": "0e6b29994b6282f8194fc3f72d4512ea5ca07420",
+      "review/lr049-chashmasor-court-home": "c1a12391d88541429c9a2fba16769ee3da37ff83",
+      "review/lr060-cattle-animation": "f3ee7f7195e99c68411e6c830617f1191e6189ea",
+      "review/lr060-cattle-art": "d27ed6fd2a3a04d0ec6a956fba1a23c071a12b6f",
+      "review/lr060-cattle-main-fixture": "592063efcd465ebcbab0ccad57a19163baee9790",
+      "review/lr068-calendar-main-pilot": "9ce00e2e2a0b52e0a784a5ac0d6d494d6b58b9f0",
+      "review/lr068-household-checkpoint-codec": "3b324a2fd571c975b531c5fc1dddcd2fd01f49c3",
+      "review/lr068-husbandry-planner": "afd63ca7b2c247c771fda5cedc1ae099cad111d5",
+      "review/lr070-sarband-axle-support": "bfe58c5e34caaffed8daf23761d2014ee93f35ad",
+      "review/lr070-tyre-reach-observer": "f3f77555e8166844899ba5ae66568ffd0e3b4a24",
+      "review/lr070-vehicle-condition-prototype": "30d1bfb4fc932fb019015a2e76166b5acdea04aa",
+      "review/orom-native-runner": "b77b9e99c8d0e9299701f833f6df31e58aa5b5a6",
+      "verification/orom-render-budget-run": "a5e0f32a0eb00b1bceb69df84348c9b1e31fe880",
+      "verification/orom-steering-visual-run": "f9c9586acc6eb07028faebaf67b134d4a431aae0",
+      "verification/orom-village-readiness-opt-in": "0b6d546d350f79f8edf4bc79aa4f9370d9d02b6e",
+      "verification/orom-water-air-run": "c9f64f229917d04eb492de1acb6b4c83efe54ed8"
+    },
+    "open_pr_index": {
+      "1": [
+        "codex/poly-haven-ground-metadata",
+        "1ce403ab22fa1ed6354b964e9d5aeb3c2fb66f91",
+        true
+      ],
+      "2": [
+        "feature/orom-sarband",
+        "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        true
+      ],
+      "3": [
+        "parallel/orom-terrain-quality",
+        "d3bf3bcb4d3e16728cd85087c41b1dae89dc6108",
+        true
+      ],
+      "4": [
+        "parallel/orom-fauna-quality",
+        "1ad8cc555cf1c7b226aa51678bb8af42cd612149",
+        true
+      ],
+      "5": [
+        "quality/orom-hand-thenar",
+        "20a82c34b007ce83f314f041ee0a6ce48643ec01",
+        true
+      ],
+      "6": [
+        "parallel/orom-terrain-banks",
+        "2653af23ab81d90a36624dc390f40d8f81cebccc",
+        true
+      ],
+      "7": [
+        "parallel/orom-terrain-vegetation",
+        "6261c381649aeb1ae6f9683bb562d6bc02bfcd5d",
+        true
+      ],
+      "8": [
+        "parallel/orom-fauna-birds",
+        "586871d3e327b9f29c8e273057edd8eabebe8800",
+        true
+      ],
+      "9": [
+        "parallel/orom-fauna-herd",
+        "b66858d47848827e4014137f6de7eb7aea751239",
+        true
+      ],
+      "10": [
+        "engineering/orom-rural-sampling",
+        "f4f1f767e415cde1a6f79e48e3cd667a95d38383",
+        true
+      ],
+      "11": [
+        "engineering/orom-phone-map-redraw",
+        "e36e9fc7004dbedf0a9ae48f85ee0e9da1a5d362",
+        true
+      ],
+      "12": [
+        "engineering/orom-decor-worker",
+        "9919c42e9e00462978df1d9ea9c4cf7f54552128",
+        true
+      ],
+      "13": [
+        "engineering/orom-phone-map-gestures",
+        "4a319864fe392ef57e8fd476367b25ce962de634",
+        true
+      ],
+      "14": [
+        "engineering/orom-player-step-context",
+        "c9ef6676aefdc986ac01da338030eafa1111ee9e",
+        true
+      ],
+      "15": [
+        "engineering/orom-sarband-guest-room",
+        "9afbd2abc599b48a600cfbe3ddc96f56c5949dc9",
+        true
+      ],
+      "16": [
+        "engineering/orom-rough-contact-damping",
+        "343c689cbc0634976dd6ee91c612a6dca2f840ac",
+        true
+      ],
+      "17": [
+        "engineering/orom-039-sparrow-integration",
+        "6135787fc1fdd938a2bfc77b6e0b7ffa8efd895c",
+        true
+      ],
+      "18": [
+        "engineering/orom-upper-watershed",
+        "633919423181b09fba5a42120b45fe53aabdd276",
+        true
+      ],
+      "19": [
+        "engineering/lr040-pass-wagon",
+        "f432e118fa9e0d32e1a535ec6b56dac5f12a23df",
+        true
+      ],
+      "20": [
+        "engineering/orom-lr042-passes",
+        "10f6bbcbea465be4383da8cf70651940a00d3f6c",
+        true
+      ],
+      "21": [
+        "qa/lr042-source16",
+        "1af31a727600603e1284efaac9128fed8d22b1a1",
+        true
+      ],
+      "22": [
+        "qa/lr042-visual-startup",
+        "d457f49fed1d68aadda745f63657e29c12e6facd",
+        true
+      ],
+      "23": [
+        "engineering/orom-lr047-integration-gate",
+        "c4300f8448e92af85e61001ed5ae48f7ab59d455",
+        true
+      ],
+      "24": [
+        "review/lr044-playable-fauna",
+        "37465aae411e7881ca2097d83fcdef7cb8f7c69d",
+        true
+      ],
+      "25": [
+        "engineering/orom-lr042-ridge-save",
+        "ce8de1ef0eaab1981015b3bdc38c8857710cf8fb",
+        true
+      ],
+      "26": [
+        "engineering/orom-lr046-vehicle-finder",
+        "bf95adfa4b8b09725a00119e9beb5a44e1a64993",
+        true
+      ],
+      "27": [
+        "art/lr041-rural-courtyards",
+        "bf4ff078e7b08297379b8ae4e3c238a429f2fb25",
+        true
+      ],
+      "28": [
+        "engineering/lr049-roster-v1",
+        "38ed79213529572cede8b255a297e1399112dfea",
+        true
+      ],
+      "29": [
+        "engineering/orom-lr042-safe-recovery",
+        "fb04a9fab28b9aad7a5891c64c9d43b2fe3323c8",
+        true
+      ],
+      "30": [
+        "integration/orom-lr042-lr047-review",
+        "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        true
+      ],
+      "31": [
+        "engineering/orom-lr041-highland-walk",
+        "8c67dc93b762bdb7d17ecfa9a838f4b9427c9149",
+        true
+      ],
+      "32": [
+        "review/lr048-passenger-minibus",
+        "0e6b29994b6282f8194fc3f72d4512ea5ca07420",
+        true
+      ],
+      "33": [
+        "engineering/orom-lr048-compacts",
+        "eafc276291f114621ba5e8ee8b537d994f291b0a",
+        true
+      ],
+      "34": [
+        "engineering/lr049-household-routine",
+        "a10ef0159316da2e3911b9cc7fb6b183dbe65664",
+        true
+      ],
+      "35": [
+        "engineering/orom-lr048-fleet-checkpoint",
+        "3eb3697fa74cdc956dfe2bc9ccdbc55a7255c26f",
+        true
+      ],
+      "36": [
+        "review/lr048-light-truck",
+        "5ce7694cdb916ccb17ed50106fada118d40abcfe",
+        true
+      ],
+      "37": [
+        "engineering/orom-lr049-resident-navigation",
+        "1fb0ecabf7074f3c92beb7449f13d6848606cc8e",
+        true
+      ],
+      "38": [
+        "engineering/orom-lr048-fleet-parking",
+        "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        true
+      ],
+      "39": [
+        "engineering/lr049-household-appearance",
+        "97af218fc2efa9a3c702e2a41cf8bd8c6a38f832",
+        true
+      ],
+      "40": [
+        "engineering/lr049-bogiston-infill",
+        "91f4a89b9bd76b03222dabbb6bf5aa4037acbc25",
+        true
+      ],
+      "41": [
+        "integration/orom-highland-checkpoint-review",
+        "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+        true
+      ],
+      "42": [
+        "engineering/lr049-infill-activation",
+        "3b06f6e62ea3d6806144e35dd3b4ead65f0f54fc",
+        true
+      ],
+      "43": [
+        "engineering/lr049-npc-gait-cadence",
+        "bc4d4c0d493da16959023bafc352112264408500",
+        true
+      ],
+      "44": [
+        "engineering/orom-lr049-seat-context",
+        "eb23dc0a6b62c03cb0990442825d70bfff8d5e5b",
+        true
+      ],
+      "45": [
+        "engineering/orom-lr049-seat-foley",
+        "5e0a2ec861ba6f754b49c01255aa97cce39f3169",
+        true
+      ],
+      "46": [
+        "review/orom-native-runner",
+        "b77b9e99c8d0e9299701f833f6df31e58aa5b5a6",
+        true
+      ],
+      "47": [
+        "engineering/orom-lr048-art-depot",
+        "32e2763d596acc21dafdf470e0247939606ce9ff",
+        true
+      ],
+      "48": [
+        "engineering/lr040-sarband-jounce",
+        "67e1ea220f108e99bf5da4ca0b3216ce1689a844",
+        true
+      ],
+      "49": [
+        "engineering/orom-lr053-rural-assets",
+        "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+        true
+      ],
+      "50": [
+        "review/lr039-sarband-courtyard-hens",
+        "5f7a54d01ff3e8f07e083f2ccee835fbaa1d84bb",
+        true
+      ],
+      "51": [
+        "engineering/orom-lr048-minibus-staged-geometry",
+        "021b4aabe9f4590978cda3d8c8f7411faf78d58d",
+        true
+      ],
+      "52": [
+        "integration/orom-lr049-npc-review",
+        "a95396c39ce2e77a213e4ae7eb19917eaebd4d33",
+        true
+      ],
+      "53": [
+        "engineering/orom-lr034-bank-readiness",
+        "d7a103ea2e1cf530f3cbb8a680022c2e55a08d15",
+        true
+      ],
+      "54": [
+        "engineering/orom-android-resource-pack-gate",
+        "4d16771108fd4fcca521665a72df926c4236ce03",
+        true
+      ],
+      "55": [
+        "engineering/lr049-planted-shoe-slope",
+        "3a725fe3c20bcc556224d59c007104fdfa87f1de",
+        true
+      ],
+      "56": [
+        "fix/lr049-bogiston-pilot-clearance",
+        "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+        true
+      ],
+      "57": [
+        "engineering/orom-lr059-orchard-asset-boundary-review",
+        "470d65a245cd0d3c5904f1b98589cd7f75612630",
+        true
+      ],
+      "58": [
+        "review/lr060-cattle-art",
+        "d27ed6fd2a3a04d0ec6a956fba1a23c071a12b6f",
+        true
+      ],
+      "59": [
+        "engineering/orom-lr060-shelter-pilot",
+        "b7ee146a7aa7a3542946aeb2fb129adb9d00ba52",
+        true
+      ],
+      "60": [
+        "engineering/lr060-isolated-cattle-movement",
+        "93911dafa3e3c16e148f23e9af0f083b300e5aa1",
+        true
+      ],
+      "61": [
+        "engineering/orom-lr060-livestock-ownership-inventory",
+        "2618c9a357dc02066c126d130999efbb51bd38a7",
+        true
+      ],
+      "62": [
+        "engineering/orom-lr060-bovine-foley",
+        "90e0652ac8cab66c0416d6175b420b35f85789ac",
+        true
+      ],
+      "63": [
+        "engineering/lr049-bogiston-p023-home",
+        "2633f814ec88127775fd2a856e8a5fa15f54464a",
+        true
+      ],
+      "64": [
+        "engineering/orom-lr061-rural-diversity",
+        "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        true
+      ],
+      "65": [
+        "engineering/lr060-sheep-lamb-art",
+        "ae8581bbf07c20c18f6a54c587b744b28b272768",
+        true
+      ],
+      "66": [
+        "review/lr060-cattle-animation",
+        "f3ee7f7195e99c68411e6c830617f1191e6189ea",
+        true
+      ],
+      "67": [
+        "engineering/orom-lr060-family01-stall",
+        "1891264e10febcc5815cfde2780d5c47798441e0",
+        true
+      ],
+      "68": [
+        "review/lr060-cattle-main-fixture",
+        "592063efcd465ebcbab0ccad57a19163baee9790",
+        true
+      ],
+      "69": [
+        "engineering/orom-lr066-asset-materials",
+        "d5ce6ed51695520bb45f8ad606fe148c49d3d47a",
+        true
+      ],
+      "70": [
+        "engineering/orom-lr068-property-evidence",
+        "dd439782605724289818c4e7c0f1c77fc6721494",
+        true
+      ],
+      "71": [
+        "engineering/lr049-p023-home-binding",
+        "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        true
+      ],
+      "72": [
+        "engineering/lr070-compact-traction",
+        "e3a0eac3f84255cd75d2143ce74414b3ecd5cc9c",
+        true
+      ],
+      "73": [
+        "engineering/orom-lr070-minibus-section-reuse",
+        "1e6d1c6224411d09bd0af1e078ab17ba6ad41067",
+        true
+      ],
+      "74": [
+        "review/lr070-tyre-reach-observer",
+        "f3f77555e8166844899ba5ae66568ffd0e3b4a24",
+        true
+      ],
+      "75": [
+        "review/lr068-husbandry-planner",
+        "afd63ca7b2c247c771fda5cedc1ae099cad111d5",
+        true
+      ],
+      "76": [
+        "engineering/orom-lr074-ground-studies",
+        "84f0351d5660b36647df14403fac173de78c8b2e",
+        true
+      ],
+      "77": [
+        "engineering/lr068-household-calendar-core",
+        "b8c485680021145271f8e07317c285067589b71b",
+        true
+      ],
+      "78": [
+        "review/lr070-sarband-axle-support",
+        "bfe58c5e34caaffed8daf23761d2014ee93f35ad",
+        true
+      ],
+      "79": [
+        "engineering/orom-lr071-panj-studies",
+        "3326a10c2b3ff097ca40914fe65e2530f0be4c43",
+        true
+      ],
+      "80": [
+        "engineering/orom-lr072-seasonal-orchard",
+        "0a66d68c8b4996fe18590a38d97293a530b661fa",
+        true
+      ],
+      "81": [
+        "engineering/lr068-household-history",
+        "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+        true
+      ],
+      "82": [
+        "engineering/orom-lr073-courtyard-and-irrigation",
+        "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+        true
+      ],
+      "83": [
+        "engineering/orom-lr060-family01-pair",
+        "8df4e6eea3aacb6dcd254ba2cc8d8852d297c3c3",
+        true
+      ],
+      "84": [
+        "engineering/orom-lr070-first-cold-profile",
+        "75d2ac8ae3f37992322f17591178f4665e72668f",
+        true
+      ],
+      "85": [
+        "review/lr068-household-checkpoint-codec",
+        "3b324a2fd571c975b531c5fc1dddcd2fd01f49c3",
+        true
+      ],
+      "86": [
+        "engineering/lr068-care-calendar-bridge",
+        "0974dec96822391189416cb65939f9869081c1c2",
+        true
+      ],
+      "87": [
+        "engineering/lr060-chashmasor-sheep-yard",
+        "0193be9f3a7395287d64d48fa9cf8b75155dcd79",
+        true
+      ],
+      "88": [
+        "engineering/orom-lr075-offline-gallery",
+        "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+        true
+      ],
+      "89": [
+        "review/lr068-calendar-main-pilot",
+        "9ce00e2e2a0b52e0a784a5ac0d6d494d6b58b9f0",
+        true
+      ],
+      "90": [
+        "integration/orom-highland-hens-review",
+        "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        true
+      ],
+      "91": [
+        "review/lr070-vehicle-condition-prototype",
+        "30d1bfb4fc932fb019015a2e76166b5acdea04aa",
+        true
+      ],
+      "92": [
+        "engineering/orom-lr080-longer-terrain-patterns",
+        "2608206b2ce15857054458ac9a09b447a4b9ce61",
+        true
+      ],
+      "93": [
+        "engineering/orom-lr080-ground-plant-lod",
+        "ce42720aed09e53db3c81b929a30424c8c3056a6",
+        true
+      ],
+      "94": [
+        "engineering/orom-lr080-placement-evidence",
+        "883ace1c91bafc8b5d920898a30ae1f3b03ba8a1",
+        true
+      ],
+      "95": [
+        "engineering/orom-lr070-minibus-script-layout",
+        "c315ef735a95e5aa5024b4e037f4d51671e4257f",
+        true
+      ],
+      "96": [
+        "engineering/lr060-chashmasor-sheep-pilot",
+        "a551db3eb6003ba62608ff9f38a98661f195cb73",
+        true
+      ],
+      "97": [
+        "review/lr049-chashmasor-court-home",
+        "c1a12391d88541429c9a2fba16769ee3da37ff83",
+        true
+      ]
+    },
+    "inspected": [
+      {
+        "number": 2,
+        "title": "OROM 0.5: living rural world, vehicles, 3D phone, LAN and verified Android delivery",
+        "ref": "feature/orom-sarband",
+        "head": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        "tree": "f8faa0893de3858cf0817f9612856d8917aff082",
+        "first_parent": "5ca979591d8760753b10b6f8de190d0eee429306",
+        "base_ref": "main",
+        "base_head_at_read": "9112981448bb57a595bee282c7f010e89c00b9f7",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-15T12:54:29Z",
+        "changed_paths_in_pr": 536,
+        "critical_pr_diff_paths": [
+          "game/audio_manager.gd",
+          "game/lan_session.gd",
+          "game/main.gd",
+          "game/performance_meter.gd",
+          "game/product_world.gd",
+          "game/rural_world.gd",
+          "game/settings_panel.gd",
+          "game/world_save.gd",
+          "game/world_stream.gd"
+        ],
+        "evidence_paths": [
+          "docs/RURAL_FAUNA.md"
+        ],
+        "level": "published Android artifact metadata",
+        "scope": "Historical source16 only. Push 49544759209 success both jobs; matching-head PR run 49544771248 skipped. No physical device or newer candidate evidence.",
+        "actions": {
+          "count": 2,
+          "check_count": 4,
+          "runs": [
+            {
+              "id": 49544771248,
+              "sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+              "event": "pull_request",
+              "conclusion": "skipped"
+            },
+            {
+              "id": 49544759209,
+              "sha": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+              "event": "push",
+              "conclusion": "success"
+            }
+          ]
+        }
+      },
+      {
+        "number": 21,
+        "title": "[LR-042] Preserve signed source16 evidence and gate world growth separately",
+        "ref": "qa/lr042-source16",
+        "head": "1af31a727600603e1284efaac9128fed8d22b1a1",
+        "tree": "93cb1acc61096feffbc203c8e7904231075836ab",
+        "first_parent": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "base_ref": "integration/orom-jarvis-lr040-review",
+        "base_head_at_read": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T04:34:45Z",
+        "changed_paths_in_pr": 4,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr042-reference/README.md"
+        ],
+        "level": "offline source/artifact evidence",
+        "scope": "8/8 static fixtures, signed historical artifact independently checked in the PR; strict expansion refused for old snapshot. Local checker here has not run or downloaded it.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 22,
+        "title": "LR-042: Pin matched startup camera, fog and automatic resolution evidence",
+        "ref": "qa/lr042-visual-startup",
+        "head": "d457f49fed1d68aadda745f63657e29c12e6facd",
+        "tree": "ceda7fdaf72d7dc39840d93fd8f285f145414d09",
+        "first_parent": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "base_ref": "integration/orom-jarvis-lr040-review",
+        "base_head_at_read": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T04:38:18Z",
+        "changed_paths_in_pr": 4,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr042-visual/README.md"
+        ],
+        "level": "paired desktop display evidence",
+        "scope": "Matched source16 and review startup observer evidence, not polish of LR-099 menu or Galaxy A35.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 23,
+        "title": "LR-047: gate OROM promotion on exact reviewed trees and combined evidence",
+        "ref": "engineering/orom-lr047-integration-gate",
+        "head": "c4300f8448e92af85e61001ed5ae48f7ab59d455",
+        "tree": "b6aed6dfeb0c1f630e23ec7bf148e8f46e5c6e0b",
+        "first_parent": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "base_ref": "integration/orom-jarvis-lr040-review",
+        "base_head_at_read": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T04:41:27Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr047-preflight/README.md"
+        ],
+        "level": "policy fixture",
+        "scope": "17/17 pinned LR-047 preflight reported by PR #90. Exact byte-only TREE_ONLY_NOT_PROMOTABLE is not native integration.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 28,
+        "title": "[LR-049] Author and validate the 40-household rural roster",
+        "ref": "engineering/lr049-roster-v1",
+        "head": "38ed79213529572cede8b255a297e1399112dfea",
+        "tree": "ecdf72df36511c50c056c4474bae7a382ad59816",
+        "first_parent": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "base_ref": "integration/orom-jarvis-lr040-review",
+        "base_head_at_read": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T04:48:53Z",
+        "changed_paths_in_pr": 4,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr049-roster/README.md"
+        ],
+        "level": "data only",
+        "scope": "40 household records and 159 stable identities are authorship, not 40 live/placed homes.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 30,
+        "title": "LR-042 / 044 / 046: combine watershed traversal, save migration, wildlife and vehicles under LR-047",
+        "ref": "integration/orom-lr042-lr047-review",
+        "head": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "tree": "f0e317910c82972a7c2c1599293429e0090aa631",
+        "first_parent": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "base_ref": "integration/orom-jarvis-lr040-review",
+        "base_head_at_read": "6fab2c41fd92c2dfb62b8e462f5e6ff7fa7d2f21",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T04:48:18Z",
+        "changed_paths_in_pr": 28,
+        "critical_pr_diff_paths": [
+          "game/product_world.gd",
+          "game/world_save.gd"
+        ],
+        "evidence_paths": [
+          "docs/PLAYABLE-FAUNA-LR044.md",
+          "docs/evidence/lr042-reference/README.md",
+          "docs/evidence/lr042-visual/README.md",
+          "docs/evidence/lr047-preflight/README.md"
+        ],
+        "level": "public combined review, older",
+        "scope": "Original review checkpoint. Validate exact later core and game replay; keep source16 proof separate.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 35,
+        "title": "Preserve streamed vehicle state by revision and ID without changing legacy LAN slots",
+        "ref": "engineering/orom-lr048-fleet-checkpoint",
+        "head": "3eb3697fa74cdc956dfe2bc9ccdbc55a7255c26f",
+        "tree": "cf7b56ec4b7900962a6271626484f8883d9553d9",
+        "first_parent": "fb04a9fab28b9aad7a5891c64c9d43b2fe3323c8",
+        "base_ref": "engineering/orom-lr042-safe-recovery",
+        "base_head_at_read": "fb04a9fab28b9aad7a5891c64c9d43b2fe3323c8",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:00:20Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [
+          "game/world_save.gd"
+        ],
+        "evidence_paths": [],
+        "level": "source plus scoped persistence work",
+        "scope": "Separate fleet state across old saves with stable IDs/LAN slots. Overlaps WorldSave integration surfaces.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 38,
+        "title": "LR‑048: 21 real parked vehicles across seven classes, with bounded offline residency",
+        "ref": "engineering/orom-lr048-fleet-parking",
+        "head": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "tree": "3526d7b054fc7a373b76285d54b793f4a68f9497",
+        "first_parent": "633b0f32b486edbe8e600f1f01458de0736b4494",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:07:11Z",
+        "changed_paths_in_pr": 23,
+        "critical_pr_diff_paths": [
+          "game/product_world.gd",
+          "game/world_save.gd"
+        ],
+        "evidence_paths": [
+          "docs/evidence/lr048-parking/README.md"
+        ],
+        "level": "scoped Linux headless reported; integration HOLD",
+        "scope": "21 vehicles/seven classes witnessed across visits, 17 bays, at most four extra loaded. 103.337 ms / 204.480 ms observed peaks block performance; not phone/FPS results.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 41,
+        "title": "[J1-COMBINED] Extend the playable highland and protect older checkpoints on #30",
+        "ref": "integration/orom-highland-checkpoint-review",
+        "head": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+        "tree": "898c48f47d89bcec13a7e6067e4d969ba4719f2e",
+        "first_parent": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:05:28Z",
+        "changed_paths_in_pr": 14,
+        "critical_pr_diff_paths": [
+          "game/rural_world.gd",
+          "game/world_save.gd",
+          "game/world_stream.gd"
+        ],
+        "evidence_paths": [
+          "docs/evidence/lr041-highland/README.md"
+        ],
+        "level": "scoped public headless review",
+        "scope": "Highland + checkpoint source, 48 matched bakes. Same control used by #90; do not relabel as current full native/device.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 42,
+        "title": "[LR-049] Verify bounded offline NPC presence in two real Bogiston homes",
+        "ref": "engineering/lr049-infill-activation",
+        "head": "3b06f6e62ea3d6806144e35dd3b4ead65f0f54fc",
+        "tree": "acbf59dfa47f7ca184c71438a47be4c337f6c23b",
+        "first_parent": "23167c72e59dbe100bc51524d4613e9655bf067f",
+        "base_ref": "engineering/lr049-bogiston-infill",
+        "base_head_at_read": "91f4a89b9bd76b03222dabbb6bf5aa4037acbc25",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:32:46Z",
+        "changed_paths_in_pr": 11,
+        "critical_pr_diff_paths": [
+          "game/rural_world.gd"
+        ],
+        "evidence_paths": [
+          "docs/evidence/lr049-appearance/README.md",
+          "docs/evidence/lr049-infill-activation/README.md"
+        ],
+        "level": "isolated offline native scope",
+        "scope": "Four physical residents from ten known spawns across two new homes; independent 13/13 report. Not whole world or full LAN.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 46,
+        "title": "LR-047: Exact-source isolated Godot runner and shared local lease [skip ci]",
+        "ref": "review/orom-native-runner",
+        "head": "b77b9e99c8d0e9299701f833f6df31e58aa5b5a6",
+        "tree": "c049ff90d0b6886c766fc48e330663bfabab3835",
+        "first_parent": "4cd21ad0b1490421798ddab1fdaf8bf0f233b960",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:30:19Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/OROM-NATIVE-RUNNER.md"
+        ],
+        "level": "local native test tooling",
+        "scope": "12/12 isolated lease and import fixtures; Godot 4.6.3 exact #30 scoped smoke. Not evidence that current cross-environment lease is released.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 50,
+        "title": "LR-039 / LR-044: Sarband courtyard hens with bounded local simulation [skip ci]",
+        "ref": "review/lr039-sarband-courtyard-hens",
+        "head": "5f7a54d01ff3e8f07e083f2ccee835fbaa1d84bb",
+        "tree": "789cffe600020cd32b016d54335d955f13375598",
+        "first_parent": "4b4084f5c010d5659d65338373be7b270d49d93c",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:48:56Z",
+        "changed_paths_in_pr": 5,
+        "critical_pr_diff_paths": [
+          "game/main.gd"
+        ],
+        "evidence_paths": [
+          "docs/COURTYARD-HENS-LR039.md"
+        ],
+        "level": "public hens ingredient",
+        "scope": "Read only. Exact five source changes picked by #90 on same Main preimage; no separate integrated world claim.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 52,
+        "title": "[J1-COMBINED] NPC review on #41 (confirmed housing blocker)",
+        "ref": "integration/orom-lr049-npc-review",
+        "head": "a95396c39ce2e77a213e4ae7eb19917eaebd4d33",
+        "tree": "d6bb94f13cd773e10bcc24622c31b884208e3f29",
+        "first_parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+        "base_ref": "integration/orom-highland-checkpoint-review",
+        "base_head_at_read": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:39:37Z",
+        "changed_paths_in_pr": 37,
+        "critical_pr_diff_paths": [
+          "game/rural_world.gd"
+        ],
+        "evidence_paths": [
+          "docs/evidence/lr041-courtyards/README.md",
+          "docs/evidence/lr049-appearance/README.md",
+          "docs/evidence/lr049-bogiston-infill/README.md",
+          "docs/evidence/lr049-gait/README.md",
+          "docs/evidence/lr049-household-routine/README.md",
+          "docs/evidence/lr049-infill-activation/README.md"
+        ],
+        "level": "unplaced/cross-ownership HOLD",
+        "scope": "Prior J1 review of native NPC scenario; verified housing integration blockers, not completed population.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 56,
+        "title": "[LR-049] Keep both inhabited Bogiston homes playable (native 20/20 + 13/13)",
+        "ref": "fix/lr049-bogiston-pilot-clearance",
+        "head": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+        "tree": "a6814a9a9a97986f667a1e5ace9e860bf01d6924",
+        "first_parent": "a95396c39ce2e77a213e4ae7eb19917eaebd4d33",
+        "base_ref": "integration/orom-lr049-npc-review",
+        "base_head_at_read": "a95396c39ce2e77a213e4ae7eb19917eaebd4d33",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T05:51:25Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr049-bogiston-pilot-clearance/README.md"
+        ],
+        "level": "public scoped home QA",
+        "scope": "20/20 and 13/13 scoped checks reported; limited two inhabited Bogiston homes.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 62,
+        "title": "Add and verify standalone cattle/calf contact Foley",
+        "ref": "engineering/orom-lr060-bovine-foley",
+        "head": "90e0652ac8cab66c0416d6175b420b35f85789ac",
+        "tree": "1de3295ab5f395789127ba895fd7a661550b779e",
+        "first_parent": "debed973cb9e7ccc2035f31001b3e0348b4ae8e3",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:10:11Z",
+        "changed_paths_in_pr": 20,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr060-bovine-foley/README.md",
+          "docs/evidence/lr060-bovine-foley/native-pcm.json"
+        ],
+        "level": "historical Foley source/isolated checks",
+        "scope": "Bovine contact audio provenance only, no proof of human Tajik voices or listening/device acceptance.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 65,
+        "title": "LR-060: original sheep and lamb art with distinct proportions [skip ci]",
+        "ref": "engineering/lr060-sheep-lamb-art",
+        "head": "ae8581bbf07c20c18f6a54c587b744b28b272768",
+        "tree": "65b2ffdcd7878ff512b3eb46f75d4c1c4eb3d605",
+        "first_parent": "975d17c1e064754503fe880c0a1ed438fecf8a4c",
+        "base_ref": "engineering/lr049-bogiston-infill",
+        "base_head_at_read": "91f4a89b9bd76b03222dabbb6bf5aa4037acbc25",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:20:29Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr060-sheep-lamb-art/README.md"
+        ],
+        "level": "sheep and lamb art source",
+        "scope": "Asset variant dependency for #96. A rendered model is not an animal routine or native movement.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 68,
+        "title": "LR-060: adult/calf Bogiston Main QA passes isolated native 12/12",
+        "ref": "review/lr060-cattle-main-fixture",
+        "head": "592063efcd465ebcbab0ccad57a19163baee9790",
+        "tree": "786b8ce647ea8d72816f4901179973c1cf650e65",
+        "first_parent": "5bdce4876baf91b02f2bd94b5f0289edc1c29f89",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:23:51Z",
+        "changed_paths_in_pr": 8,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr060-cattle-main/README.md"
+        ],
+        "level": "scoped livestock native fixture",
+        "scope": "Bogiston adult/calf isolated 12/12; later #83 compounded motion gate separate.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 71,
+        "title": "[LR-049] Link p023 to the native-verified Bogiston home without activation",
+        "ref": "engineering/lr049-p023-home-binding",
+        "head": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        "tree": "6b83104f4b2f82e8b639b24587f36a71676258be",
+        "first_parent": "2633f814ec88127775fd2a856e8a5fa15f54464a",
+        "base_ref": "engineering/lr049-bogiston-p023-home",
+        "base_head_at_read": "2633f814ec88127775fd2a856e8a5fa15f54464a",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:17:14Z",
+        "changed_paths_in_pr": 5,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr049-p023-binding/README.md"
+        ],
+        "level": "source-linked p023, no activation",
+        "scope": "Exact source roster binds p023 but no new physical resident activation proven.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 83,
+        "title": "LR-060: private Main fixture for the Bogiston family 01 cow/calf pair",
+        "ref": "engineering/orom-lr060-family01-pair",
+        "head": "8df4e6eea3aacb6dcd254ba2cc8d8852d297c3c3",
+        "tree": "b7ec85e9980aaa1c76422ad6307192ff153da4bd",
+        "first_parent": "0949d567dddd879dfa353a2d423894206e72445b",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T07:00:30Z",
+        "changed_paths_in_pr": 28,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr060-family01-pair/README.md"
+        ],
+        "level": "latest public CI failure; older local motion gate HOLD",
+        "scope": "Latest head only guards diagnostic membership; native motion not independently replayed on it. Parent 0949d567… reached 9/10 before 11.7 mm calf overlap; latest run 49739808527 failed before gameplay at licensed asset prep, no ARM64 artifact.",
+        "actions": {
+          "count": 1,
+          "check_count": 2,
+          "runs": [
+            {
+              "id": 49739808527,
+              "sha": "8df4e6eea3aacb6dcd254ba2cc8d8852d297c3c3",
+              "event": "pull_request",
+              "conclusion": "failure"
+            }
+          ]
+        }
+      },
+      {
+        "number": 85,
+        "title": "LR-068: pure household checkpoint cold replay verified (25/25 and 23/23)",
+        "ref": "review/lr068-household-checkpoint-codec",
+        "head": "3b324a2fd571c975b531c5fc1dddcd2fd01f49c3",
+        "tree": "cdd2ff428d36ab7cdc2503ec196db6f0bce51e3c",
+        "first_parent": "9b06d3858cb87d3304e8ad5bd82ac9674cd0c540",
+        "base_ref": "engineering/lr049-p023-home-binding",
+        "base_head_at_read": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:50:37Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr068-household-checkpoint/README.md"
+        ],
+        "level": "native cold checkpoint codec only",
+        "scope": "25/25 write and 23/23 cold reader at recorded tested parent 9b06d385…, synthetic QA packet. Latest head evidence-only; not production saves or LAN schema.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 87,
+        "title": "[LR-060] Add an empty Chashmasor sheep shelter with guarded ordinary Main fixture",
+        "ref": "engineering/lr060-chashmasor-sheep-yard",
+        "head": "0193be9f3a7395287d64d48fa9cf8b75155dcd79",
+        "tree": "e2dac3568137b4da16e74f8c5a4410de9f1242fd",
+        "first_parent": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        "base_ref": "engineering/lr049-p023-home-binding",
+        "base_head_at_read": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:38:01Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr060-chashmasor-sheep-yard/README.md"
+        ],
+        "level": "empty pen fixture",
+        "scope": "Separate authored guarded sheep shelter; requires #96 exact animal motion/route proof before default hookup.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 89,
+        "title": "LR-068: one real Bogiston calendar departure and native rain-return pilot [skip ci]",
+        "ref": "review/lr068-calendar-main-pilot",
+        "head": "9ce00e2e2a0b52e0a784a5ac0d6d494d6b58b9f0",
+        "tree": "c8df1f100b2488588b505a959bec61d217cb1dc2",
+        "first_parent": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+        "base_ref": "fix/lr049-bogiston-pilot-clearance",
+        "base_head_at_read": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:43:26Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr068-calendar-main/README.md"
+        ],
+        "level": "static only/native pending",
+        "scope": "Timed calendar proof planned from #56+#77; no passed native rain return at this head.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 90,
+        "title": "LR-080 playable review: exact highland/save checkpoint plus courtyard hens",
+        "ref": "integration/orom-highland-hens-review",
+        "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+        "first_parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+        "base_ref": "integration/orom-highland-checkpoint-review",
+        "base_head_at_read": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:43:56Z",
+        "changed_paths_in_pr": 5,
+        "critical_pr_diff_paths": [
+          "game/main.gd"
+        ],
+        "evidence_paths": [
+          "docs/COURTYARD-HENS-LR039.md"
+        ],
+        "level": "scoped public Linux headless reported",
+        "scope": "Public head: matched original Main + hens 22/22 under official 4.6.3 and same 48 warm source-bakes. No whole-world, all native saves/LAN, phone or APK claim. Private subsequent extended tree not this head.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 91,
+        "title": "LR-070: isolated cosmetic scuff response to measured game contacts",
+        "ref": "review/lr070-vehicle-condition-prototype",
+        "head": "30d1bfb4fc932fb019015a2e76166b5acdea04aa",
+        "tree": "b373f5eeb53cda10ce019850fac02b4417c5a54e",
+        "first_parent": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "base_ref": "integration/orom-lr042-lr047-review",
+        "base_head_at_read": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:45:43Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr070-vehicle-condition/README.md"
+        ],
+        "level": "cosmetic source only, native pending",
+        "scope": "Public source reducer; separate private QA 31/31 reported at ledger line, not exact public head device/runtime proof.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 95,
+        "title": "LR-070 phase 1: reversible cold minibus script-layout probe [skip ci]",
+        "ref": "engineering/orom-lr070-minibus-script-layout",
+        "head": "c315ef735a95e5aa5024b4e037f4d51671e4257f",
+        "tree": "88ebdb03b0cd856069e14a5b7d368d5e7de529c3",
+        "first_parent": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "base_ref": "engineering/orom-lr048-fleet-parking",
+        "base_head_at_read": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:48:47Z",
+        "changed_paths_in_pr": 4,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr070-minibus-script-layout/README.md"
+        ],
+        "level": "offline probe only",
+        "scope": "5/5 source-only gates. Packed token parity and matched actual Main timing not run.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 96,
+        "title": "[LR-060] Prototype a linked Chashmasor dam and lamb in native QA",
+        "ref": "engineering/lr060-chashmasor-sheep-pilot",
+        "head": "a551db3eb6003ba62608ff9f38a98661f195cb73",
+        "tree": "221d764b0504b22132498376818509c77739fced",
+        "first_parent": "c9a9d386aa138d0984a7588d5f6404f6affe94d7",
+        "base_ref": "engineering/lr060-chashmasor-sheep-yard",
+        "base_head_at_read": "0193be9f3a7395287d64d48fa9cf8b75155dcd79",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T07:01:37Z",
+        "changed_paths_in_pr": 5,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr060-chashmasor-sheep-pilot/README.md"
+        ],
+        "level": "parser and Main pending at current head",
+        "scope": "Prior c9a9d386… cold import +48 bakes, then parser refusal before gameplay. Type-only correction latest. Most recent public explicit sole Godot lease was #96; current lease status unknown.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      },
+      {
+        "number": 97,
+        "title": "LR049/LR068: one original Chashmasor courtyard home for isolated inspection",
+        "ref": "review/lr049-chashmasor-court-home",
+        "head": "c1a12391d88541429c9a2fba16769ee3da37ff83",
+        "tree": "2ab1a575f3e2e3c3e1195814948dbcef9cb4fa98",
+        "first_parent": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        "base_ref": "engineering/lr049-p023-home-binding",
+        "base_head_at_read": "7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444",
+        "draft": true,
+        "state": "open",
+        "head_commit_time": "2026-12-16T06:54:35Z",
+        "changed_paths_in_pr": 3,
+        "critical_pr_diff_paths": [],
+        "evidence_paths": [
+          "docs/evidence/lr049-chashmasor-court-home/README.md"
+        ],
+        "level": "measured source QA; no native run",
+        "scope": "6,143 projected samples, 0.55 m minimum planar gap, surveyed 92 m view. p033 still unplaced; no gameplay/home readiness.",
+        "actions": {
+          "count": 0,
+          "check_count": 0,
+          "runs": []
+        }
+      }
+    ],
+    "older_context_branches": [
+      [
+        "quality/orom-audio-focus",
+        "b9ce5fe219a32cf2c8f475f8057a1e9dc476f4cc",
+        "2026-12-15T14:40:42Z",
+        "f3aec33af3cc2780f409126ba91a1ec7c00d8a94",
+        "Keep audio paused until app resumes and regains focus [skip ci]\n\nRemember independent application/focus blockers and existing per-"
+      ],
+      [
+        "quality/orom-mobile-profile",
+        "d3400ba607ddd5f5fa9570f68fb691ef0fb9c3aa",
+        "2026-12-15T16:18:23Z",
+        "16100f09f8fa836fff2385d9704e0413d8064358",
+        "[skip ci] Clarify native profiling budget and outer cleanup margin"
+      ],
+      [
+        "quality/orom-lan-host-focus-completion",
+        "4d4cb95c62daeec68b472d3e51abc61dc0b7f137",
+        "2026-12-15T19:16:39Z",
+        "611b2f420b3e4fb2ea67d2b939be93727ce92453",
+        "Confirm host receipt of final LAN probe acknowledgement before disconnect [skip ci]"
+      ],
+      [
+        "quality/orom-lan-integration17",
+        "d4450e663f918212c0d3e236dc25df19f57a35e6",
+        "2026-12-15T19:50:09Z",
+        "bc8b92306f0d8ed4583af3a75fa9b3d6785b35cc",
+        "Integrate verified LAN host-focus controls and original source-bound regression [skip ci]"
+      ],
+      [
+        "jarvis/orom-native-world-route-qa-20261216",
+        "e3c0fd90b6fcaedca7461a438d534e1ff3abbad5",
+        "2026-12-16T03:52:56Z",
+        "aaa375fe944ea358edb7081f28b3c114096cd2a9",
+        "Add actual native world-route pacing and memory regression witness\n\nMeasure original ordinary Bogiston walk and load/stream resour"
+      ],
+      [
+        "qa/lr042-visual-startup",
+        "d457f49fed1d68aadda745f63657e29c12e6facd",
+        "2026-12-16T04:38:18Z",
+        "ceda7fdaf72d7dc39840d93fd8f285f145414d09",
+        "Capture OROM LR-042 source16 and review startup optics under matched settings [skip ci]\n\nBoth exact Main observers passed with off"
+      ]
+    ]
+  },
+  "cross_runtime_git_blobs": {
+    "30": {
+      "game/audio_manager.gd": {
+        "blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+        "bytes": 13208
+      },
+      "game/lan_session.gd": {
+        "blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "bytes": 47267
+      },
+      "game/main.gd": {
+        "blob": "51984f76e3cce2c00e8dcbf298504acce21bccbd",
+        "bytes": 46319
+      },
+      "game/phone_ui.gd": {
+        "blob": "fa3423762ce782b3a55e061c2128dc4af4512600",
+        "bytes": 49519
+      },
+      "game/product_world.gd": {
+        "blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "bytes": 45137
+      },
+      "game/rural_world.gd": {
+        "blob": "74e00778c8ce274c09c80dc110e043a59691ee15",
+        "bytes": 30151
+      },
+      "game/settings_panel.gd": {
+        "blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+        "bytes": 9563
+      },
+      "game/world_save.gd": {
+        "blob": "c15a178c5cb369807bd72a447543cfb771f8e4f0",
+        "bytes": 16106
+      }
+    },
+    "38": {
+      "game/audio_manager.gd": {
+        "blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+        "bytes": 13208
+      },
+      "game/lan_session.gd": {
+        "blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "bytes": 47267
+      },
+      "game/main.gd": {
+        "blob": "51984f76e3cce2c00e8dcbf298504acce21bccbd",
+        "bytes": 46319
+      },
+      "game/phone_ui.gd": {
+        "blob": "fa3423762ce782b3a55e061c2128dc4af4512600",
+        "bytes": 49519
+      },
+      "game/product_world.gd": {
+        "blob": "6f01d87889870b2ee6d06f4719cce1cf174a3441",
+        "bytes": 46359
+      },
+      "game/rural_world.gd": {
+        "blob": "74e00778c8ce274c09c80dc110e043a59691ee15",
+        "bytes": 30151
+      },
+      "game/settings_panel.gd": {
+        "blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+        "bytes": 9563
+      },
+      "game/world_save.gd": {
+        "blob": "6a7626b2a80ddd790883dff3739ae67e1372d226",
+        "bytes": 21024
+      }
+    },
+    "41": {
+      "game/audio_manager.gd": {
+        "blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+        "bytes": 13208
+      },
+      "game/lan_session.gd": {
+        "blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "bytes": 47267
+      },
+      "game/main.gd": {
+        "blob": "51984f76e3cce2c00e8dcbf298504acce21bccbd",
+        "bytes": 46319
+      },
+      "game/phone_ui.gd": {
+        "blob": "fa3423762ce782b3a55e061c2128dc4af4512600",
+        "bytes": 49519
+      },
+      "game/product_world.gd": {
+        "blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "bytes": 45137
+      },
+      "game/rural_world.gd": {
+        "blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+        "bytes": 30771
+      },
+      "game/settings_panel.gd": {
+        "blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+        "bytes": 9563
+      },
+      "game/world_save.gd": {
+        "blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+        "bytes": 19026
+      }
+    },
+    "42": {
+      "game/audio_manager.gd": {
+        "blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+        "bytes": 13208
+      },
+      "game/lan_session.gd": {
+        "blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "bytes": 47267
+      },
+      "game/main.gd": {
+        "blob": "51984f76e3cce2c00e8dcbf298504acce21bccbd",
+        "bytes": 46319
+      },
+      "game/phone_ui.gd": {
+        "blob": "57d307d3ca9f3171ee98fa0cd4aee1ae2c71b621",
+        "bytes": 49036
+      },
+      "game/product_world.gd": {
+        "blob": "d610f6a3b966d0104f4250c58fdc834f09c14822",
+        "bytes": 44950
+      },
+      "game/rural_world.gd": {
+        "blob": "94bb63e389805f0e9358adb323a3d730c875d25b",
+        "bytes": 30576
+      },
+      "game/settings_panel.gd": {
+        "blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+        "bytes": 9563
+      },
+      "game/world_save.gd": {
+        "blob": "9f59fa62dd8df3f986e10e6f9903b6cff165e0d9",
+        "bytes": 10538
+      }
+    },
+    "90": {
+      "game/audio_manager.gd": {
+        "blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+        "bytes": 13208
+      },
+      "game/lan_session.gd": {
+        "blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "bytes": 47267
+      },
+      "game/main.gd": {
+        "blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+        "bytes": 46651
+      },
+      "game/phone_ui.gd": {
+        "blob": "fa3423762ce782b3a55e061c2128dc4af4512600",
+        "bytes": 49519
+      },
+      "game/product_world.gd": {
+        "blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "bytes": 45137
+      },
+      "game/rural_world.gd": {
+        "blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+        "bytes": 30771
+      },
+      "game/settings_panel.gd": {
+        "blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+        "bytes": 9563
+      },
+      "game/world_save.gd": {
+        "blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+        "bytes": 19026
+      }
+    }
+  },
+  "conflicts": [
+    [
+      "game/world_save.gd",
+      30,
+      90,
+      38
+    ],
+    [
+      "game/rural_world.gd",
+      30,
+      90,
+      42
+    ]
+  ],
+  "readiness": "HOLD",
+  "required_handoff": [
+    "current concrete ownership/writer receipt naming exact scope and paths",
+    "private exact Git-equivalent tree or explicit unavailable work, manifest and reversible handoff",
+    "sole native lease status tied to project/environment and actual current writer",
+    "combined compatibility, ordinary native evidence, independent peer, LR-085 approval before APK"
+  ]
+}
