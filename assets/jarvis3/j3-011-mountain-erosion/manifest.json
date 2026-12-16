@@ -1,0 +1,150 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "eroded_spur_far.gltf": {
+      "bounds": [
+        [
+          -1.0101,
+          0.0,
+          -1.2513
+        ],
+        [
+          1.0241,
+          2.5,
+          1.253
+        ]
+      ],
+      "bytes": 5525,
+      "canonical": "j3_011_mountain_erosion__eroded_spur_far",
+      "materials": 1,
+      "sha256": "adaaab594a1fbf80a0997dc4afafa6300354190ab81457fef704fd88b642b064",
+      "triangles": 28,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "eroded_spur_near.gltf": {
+      "bounds": [
+        [
+          -1.2551,
+          0.0,
+          -1.219
+        ],
+        [
+          1.1726,
+          2.5,
+          1.2512
+        ]
+      ],
+      "bytes": 15454,
+      "canonical": "j3_011_mountain_erosion__eroded_spur_near",
+      "materials": 1,
+      "sha256": "843bc81ea9fa862e1f8733d9f9589e920ce8028638b6fcd2f2bf888f4145df2c",
+      "triangles": 90,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "ridgeline_far.gltf": {
+      "bounds": [
+        [
+          -2.5962,
+          0.0,
+          -1.1629
+        ],
+        [
+          3.0943,
+          3.5,
+          1.3472
+        ]
+      ],
+      "bytes": 5522,
+      "canonical": "j3_011_mountain_erosion__ridgeline_far",
+      "materials": 1,
+      "sha256": "0441301555f3a138c9d8bce572092cab5ca7cecb80d55293d5bb855f409ac6c9",
+      "triangles": 28,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "ridgeline_near.gltf": {
+      "bounds": [
+        [
+          -2.898,
+          0.0,
+          -1.6699
+        ],
+        [
+          3.0943,
+          3.5,
+          1.5122
+        ]
+      ],
+      "bytes": 15450,
+      "canonical": "j3_011_mountain_erosion__ridgeline_near",
+      "materials": 1,
+      "sha256": "17e0856dfd266a2315bbda251da9379e7b3e12293c51f551da868b8a5448f838",
+      "triangles": 90,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "talus_outcrop_far.gltf": {
+      "bounds": [
+        [
+          -1.7069,
+          0.0,
+          -0.9268
+        ],
+        [
+          1.3762,
+          1.0,
+          1.1625
+        ]
+      ],
+      "bytes": 5530,
+      "canonical": "j3_011_mountain_erosion__talus_outcrop_far",
+      "materials": 1,
+      "sha256": "ca1b79212e77c76e0e5147d9a3cfbcb5c669cab03c7c4758b80c9b2bd7b2e057",
+      "triangles": 28,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "talus_outcrop_near.gltf": {
+      "bounds": [
+        [
+          -1.7887,
+          0.0,
+          -1.1621
+        ],
+        [
+          1.5984,
+          1.0,
+          1.1692
+        ]
+      ],
+      "bytes": 15456,
+      "canonical": "j3_011_mountain_erosion__talus_outcrop_near",
+      "materials": 1,
+      "sha256": "8355eefc26fe44025b9f453cda5d24fe23c2019699f6e3d4bd5e7b4347de4fe9",
+      "triangles": 90,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-011-mountain-erosion"
+}
