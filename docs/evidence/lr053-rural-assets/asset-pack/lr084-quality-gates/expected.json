@@ -1,0 +1,23 @@
+{
+  "apk_authorized": false,
+  "asset_bytes": 9637830,
+  "bytes": 17102715,
+  "game_integration": "NOT_TESTED",
+  "handoff": {
+    "low_apricot_at_4m_any_yaw": "HOLD",
+    "placement_source_hashes": 24
+  },
+  "locked_files": 358,
+  "modeled_surface_mip_bytes": {
+    "all_ten": 2447232,
+    "eight_base": 1398528,
+    "eight_with_2_swaps": 2097600
+  },
+  "result": "STATIC_BUNDLE_MATCH",
+  "triangles": {
+    "far": 37584,
+    "far_with_3_swaps": 37992,
+    "near": 160838,
+    "pairs": 87
+  }
+}

@@ -1,0 +1,1872 @@
+{
+  "schema": "orom.j2.review-lock.v1",
+  "packages": [
+    {
+      "pr": 49,
+      "base": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+      "head": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+      "files": {
+        "assets/rural/reference_pack_lr053/PROVENANCE.md": [
+          "100644",
+          "d620368a915810bd362feb1b4b09aa9640677490",
+          1117
+        ],
+        "assets/rural/reference_pack_lr053/apricot_far.glb": [
+          "100644",
+          "efdd9a6c94d0ae8fe93f0fda61e4905f6aa8d276",
+          19132
+        ],
+        "assets/rural/reference_pack_lr053/apricot_near.glb": [
+          "100644",
+          "e76d1caeb9ceb6036e5cec729ccaad9e1d21640d",
+          307652
+        ],
+        "assets/rural/reference_pack_lr053/blossom_far.glb": [
+          "100644",
+          "663b2cfd92a227f8df6d31dc4144e3c7ef288707",
+          18676
+        ],
+        "assets/rural/reference_pack_lr053/blossom_near.glb": [
+          "100644",
+          "f260be54ebc16c47ef08d50379e5608f32c6c88f",
+          110380
+        ],
+        "assets/rural/reference_pack_lr053/crate_far.glb": [
+          "100644",
+          "2c70e23550030cddb20f6b96dc1e23d3935ec2fa",
+          7792
+        ],
+        "assets/rural/reference_pack_lr053/crate_near.glb": [
+          "100644",
+          "c6b76cd40bc0fb99d22885ac0d8853ff24b002fc",
+          36532
+        ],
+        "assets/rural/reference_pack_lr053/inventory.json": [
+          "100644",
+          "2f5a24d3feb61aa6c96fcbde521260ad7c6d0b22",
+          6413
+        ],
+        "assets/rural/reference_pack_lr053/prunings_far.glb": [
+          "100644",
+          "d992a4e256d460e57ef8a372a5e8f37c194fb245",
+          14316
+        ],
+        "assets/rural/reference_pack_lr053/prunings_near.glb": [
+          "100644",
+          "fef7f329ff22e85872cbf6a6bc56f1b660ccc855",
+          36240
+        ],
+        "assets/rural/reference_pack_lr053/wall_far.glb": [
+          "100644",
+          "774bc4d677520d5ae78f1b6b7b2ac621fcbc40ca",
+          24896
+        ],
+        "assets/rural/reference_pack_lr053/wall_near.glb": [
+          "100644",
+          "54068f2d12a16fbcb1f521d05069fcb5ac10291d",
+          119952
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/README.md": [
+          "100644",
+          "669a30e4333c46e48714274275d8532a69c2220b",
+          4918
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/build.py": [
+          "100644",
+          "19eb45cb71e98f9b6a1a587b17374517857c0f76",
+          18431
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/check.py": [
+          "100644",
+          "433a09cbaa0dc03568207ea2e6a44a41cc19ffd5",
+          6647
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/plate.png": [
+          "100644",
+          "546ff1642118739ca69c74638614752b53202c50",
+          153289
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/plate.py": [
+          "100644",
+          "eaa9331d3a355969b1a4ff71dda4c37bac0ad645",
+          5195
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/validate.cjs": [
+          "100644",
+          "fad44b26ec21c674a8501f6c6295bb7497587f31",
+          1011
+        ],
+        "docs/evidence/lr053-rural-assets/references/README.md": [
+          "100644",
+          "3e10f77a4c6cdc8ec80eb882a3716b62b60e3aa8",
+          3058
+        ]
+      }
+    },
+    {
+      "pr": 64,
+      "base": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+      "head": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr061/orchard/autumn_poplar_far.glb": [
+          "100644",
+          "182434814a43ea6dfa53431a13c65a0069acfceb",
+          15948
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/autumn_poplar_near.glb": [
+          "100644",
+          "9411e39a69f7fe45ddd4fe17f2f12eac6910ff6f",
+          43576
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/bank_willow_far.glb": [
+          "100644",
+          "4992ef4e539c6a306240d0af9e9e4a2ca93b85cd",
+          18392
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/bank_willow_near.glb": [
+          "100644",
+          "b4d7acc14d506740df4941b79fab93766660b2d6",
+          50864
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/courtyard_mulberry_far.glb": [
+          "100644",
+          "724a551f1b40218b7bd434134bb271067b3f24b6",
+          22344
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/courtyard_mulberry_near.glb": [
+          "100644",
+          "d7ef088e56ab5a2e74ba65f74729b5b0779f43f8",
+          162644
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/inventory.json": [
+          "100644",
+          "01364012464e88e65bd08ec312926a7959b6c15b",
+          13217
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/lane_poplar_far.glb": [
+          "100644",
+          "219f9e7f1bb4dcd993206949e11dec6dfff8413c",
+          15944
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/lane_poplar_near.glb": [
+          "100644",
+          "d1dc705e3f4cf38ccb95c3f247f065bbc48c8f28",
+          43572
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/leader_pear_far.glb": [
+          "100644",
+          "1410b68533c1d2dc963f940de3eb51521865751b",
+          13996
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/leader_pear_near.glb": [
+          "100644",
+          "41ce19fc9d6cb8b82cba66941ba94078327e6bf5",
+          52112
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/old_walnut_far.glb": [
+          "100644",
+          "7617814e54cf3ff80a1c815da0c22645ee592bff",
+          19772
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/old_walnut_near.glb": [
+          "100644",
+          "483612f3e06788a3c01499fd46b6accc653032ca",
+          51748
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/orchard_apple_far.glb": [
+          "100644",
+          "a3fd3cdae23bf373233d1ede970302d1f3c87d58",
+          14048
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/orchard_apple_near.glb": [
+          "100644",
+          "56a22b40ffd97be06cdead83d57b0601e8215f3c",
+          61120
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/split_pomegranate_far.glb": [
+          "100644",
+          "4bfb2598a7f89fb7b4ebeb51ecae6369c616e974",
+          15732
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/split_pomegranate_near.glb": [
+          "100644",
+          "cb30c319b650d24f6302a25902f0c0dbf48e07a5",
+          63856
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/spring_apple_far.glb": [
+          "100644",
+          "83db4d4d1ca8d4db45979e0a548d9cdc967d3a9a",
+          14052
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/spring_apple_near.glb": [
+          "100644",
+          "e66d852f2498b3470138b16f5124e70d9d2f50d4",
+          76156
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/training_apricot_far.glb": [
+          "100644",
+          "adc9479806d0e0eca6887a746728008b8031dbc6",
+          13024
+        ],
+        "assets/rural/reference_pack_lr053/lr061/orchard/training_apricot_near.glb": [
+          "100644",
+          "6fb5b99a119e95a080f3bf1f8406f28dfd0f1f8c",
+          97596
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/basket_far.glb": [
+          "100644",
+          "030142497152db6f3111308a8ee2f995846952aa",
+          7848
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/basket_near.glb": [
+          "100644",
+          "78d1a6e2dcc296180663cd1d15ffde4043ac5a27",
+          47092
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/drying_far.glb": [
+          "100644",
+          "5216d4c3ac603f8f3e5258481484d02c1f695306",
+          29788
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/drying_near.glb": [
+          "100644",
+          "8cab22a0f5e67506c572ec8364cf0d8e1c365acf",
+          80412
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/grain_far.glb": [
+          "100644",
+          "b11383bf7df2b08f4c72f77034cab4132c6419af",
+          5672
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/grain_near.glb": [
+          "100644",
+          "b7032d49885b6c43bc22797b26f2eb07868547ea",
+          36472
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/inventory.json": [
+          "100644",
+          "436e6472e8126b832902559b47c5cf1a3344a65c",
+          7837
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/pail_far.glb": [
+          "100644",
+          "ad59db9b8bffd1943930d89cdee9646869329933",
+          8772
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/pail_near.glb": [
+          "100644",
+          "86c1a43dee29ec0e3dc81f6d96685c928f8fb303",
+          37876
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/pottery_far.glb": [
+          "100644",
+          "88ecb99d5e416b602af27d491620fee477f949a2",
+          9460
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/pottery_near.glb": [
+          "100644",
+          "0fef595c0c3a0dec532076d491d63c8aac3dcf3e",
+          47908
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/stool_far.glb": [
+          "100644",
+          "794c86469c5afc1aa573a7982c2e55db5eddf853",
+          8236
+        ],
+        "assets/rural/reference_pack_lr053/lr061/props/stool_near.glb": [
+          "100644",
+          "209df2a0825c8da25b7b3b7aa1205ab1c4044dd8",
+          55688
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/PROVENANCE.md": [
+          "100644",
+          "b11674dc3db350d705fd0d0936bf849b81afcf86",
+          766
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/boxthorn_far.glb": [
+          "100644",
+          "55faf6c0ba26f0b52b75748c60929df2d9e7dbcd",
+          15828
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/boxthorn_near.glb": [
+          "100644",
+          "e4ca537818bf866040e51908935ab58bbda6d171",
+          60768
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/cotton_far.glb": [
+          "100644",
+          "4fbbc650ecf1fa3dc9a04e820406d2eac4233128",
+          9592
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/cotton_near.glb": [
+          "100644",
+          "0183f2e4fb0352a48b16e27aab20209a06d311ec",
+          26504
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/fritillary_far.glb": [
+          "100644",
+          "38554219967cf2496ea64b55200a4cdfcd4f9835",
+          10172
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/fritillary_near.glb": [
+          "100644",
+          "e435edd886d8dc0cce2e07fa2944ffc241fe7f18",
+          26540
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/gagea_far.glb": [
+          "100644",
+          "fd35b38b6909397e3042d0990f39e747245cabea",
+          6052
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/gagea_near.glb": [
+          "100644",
+          "7e3fe3aad438482f88ede2093e40a8f976b76855",
+          15988
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/honeysuckle_far.glb": [
+          "100644",
+          "7dbf08f5418d03408f43370d21a68210b9d44383",
+          14948
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/honeysuckle_near.glb": [
+          "100644",
+          "ab6a66906f55811bb99740b756a744bad4daf9f5",
+          48564
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/inventory.json": [
+          "100644",
+          "7f878381c82dd23c2536aae8a47771e1700921e5",
+          19094
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/maize_far.glb": [
+          "100644",
+          "ab1ef611f37c7477f9edcee5525d8ee9ca87eeb3",
+          6688
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/maize_near.glb": [
+          "100644",
+          "a93563009979390e9dac8208ac11a1273920be95",
+          17776
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/poppy_far.glb": [
+          "100644",
+          "695d7b6b5d136dab311dac670f7c3f3f6494e9d6",
+          6004
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/poppy_near.glb": [
+          "100644",
+          "8822f9e212d54207c67b855879a77c36d9f8f2b4",
+          15128
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/ravenna_far.glb": [
+          "100644",
+          "13fdb17e30b257125c2d15d24e20476988fe898f",
+          10408
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/ravenna_near.glb": [
+          "100644",
+          "c83973a2d9d215bc1340ccad58c63cc7862da4b0",
+          39088
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/reedbed_far.glb": [
+          "100644",
+          "9ad49b9cc130c738f2e324cfebb0b70c96dde0c8",
+          12828
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/reedbed_near.glb": [
+          "100644",
+          "80e417d75fbb0fa33a9d846fe4ebc1f23187b4d5",
+          41800
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/scrub_patch_far.glb": [
+          "100644",
+          "65b3e4a4905afe49f35f7bf5cedcfdb3d991aae4",
+          31148
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/scrub_patch_near.glb": [
+          "100644",
+          "f522d2451fe40020c64a32f7403e816243980235",
+          116044
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/sedge_far.glb": [
+          "100644",
+          "77c2673d5f34325232183510ac0cda9e594a9376",
+          6784
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/sedge_near.glb": [
+          "100644",
+          "0cdfd9aa4300362eb51865fd0b0f900ed073243e",
+          18320
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/sedge_patch_far.glb": [
+          "100644",
+          "318a1035734e5e0e2ba7beaaa313ac456acaea07",
+          18140
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/sedge_patch_near.glb": [
+          "100644",
+          "773fb7c3492cfa8cdd872f7d6cbcee5c1d0e2a76",
+          52736
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/spring_patch_far.glb": [
+          "100644",
+          "32938b452550db80ec78d7306301924e97b7e03e",
+          15836
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/spring_patch_near.glb": [
+          "100644",
+          "be8dbb30573529d5fe97460892779fbeaa15c6cd",
+          44824
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/tamarisk_far.glb": [
+          "100644",
+          "34c47dd068dc326da8fcc908a6301348f4e3b90f",
+          16480
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/tamarisk_near.glb": [
+          "100644",
+          "5fa3fb39e39b5ce702e48d20e4c6d73a2479c0d5",
+          56448
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/wheat_far.glb": [
+          "100644",
+          "7a954de53c977d10e9e6c037d2b73b0c008788c0",
+          8260
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/wheat_near.glb": [
+          "100644",
+          "d20a0bf64b0ec57de76831ee61f7df412e5dd07c",
+          25980
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/wheat_row_far.glb": [
+          "100644",
+          "5dd39320b5f8f27785d738fd7984e1856c160a86",
+          22484
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/wheat_row_near.glb": [
+          "100644",
+          "e77c99aa4c2d0e035b2cdb1886f2af386a1e1c55",
+          75628
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/willow_far.glb": [
+          "100644",
+          "58f5b144e6afcae439c1c41989aeacf1a1391a62",
+          32468
+        ],
+        "assets/rural/reference_pack_lr053/lr061/riverside/willow_near.glb": [
+          "100644",
+          "1c36f34cdeeb12eb39b964c721a597ab81dc74f7",
+          114192
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/border_far.glb": [
+          "100644",
+          "fac33603fbe42868405420b9142eb9fad95f277e",
+          10932
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/border_near.glb": [
+          "100644",
+          "19860ba629fbb7028af1771aab39114acc2dd729",
+          40524
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/boulder_far.glb": [
+          "100644",
+          "ec92506f1607e7a5838d6efeafcf979ead23f422",
+          2780
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/boulder_near.glb": [
+          "100644",
+          "4784c1085561870a1bf94a2831018a771cfff4f0",
+          10796
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/cairn_far.glb": [
+          "100644",
+          "e5458ae2a97be094f220813921ade8393872e266",
+          5608
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/cairn_near.glb": [
+          "100644",
+          "c006a90aa10933c06b6995980e388ba31faaeef4",
+          15416
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/cleft_far.glb": [
+          "100644",
+          "fdfe393afdd7a1a5c28065184713722579950ce2",
+          4892
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/cleft_near.glb": [
+          "100644",
+          "098e6afd4e64dcdae3ef5e475c1dac6e7323996f",
+          17288
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/ford_far.glb": [
+          "100644",
+          "e53da1c665289e8c6f66a4c8dd1d86c7663f933f",
+          6740
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/ford_near.glb": [
+          "100644",
+          "4f3c4bcd650102ae91d6165fbd7e2eca2acd7e12",
+          20364
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/gravel_far.glb": [
+          "100644",
+          "3109183e5368907745854b60db1b4b60ece64948",
+          8444
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/gravel_near.glb": [
+          "100644",
+          "d7968414dc978d14a97c6aac426fb55d04506993",
+          22532
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/inventory.json": [
+          "100644",
+          "637ec378fee96b2fea7b67049ad7f095e9494d31",
+          44498
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/shoal_far.glb": [
+          "100644",
+          "c420533aac3d4a48042b3ca5073f72f5e6b3e07c",
+          6704
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/shoal_near.glb": [
+          "100644",
+          "b9d0e2d86af3dea9c035c2fe1346526a9178fdd0",
+          24964
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/verge_far.glb": [
+          "100644",
+          "80847267a9d68ee960bd37bce05fbcdf67202aa8",
+          9528
+        ],
+        "assets/rural/reference_pack_lr053/lr061/stone/verge_near.glb": [
+          "100644",
+          "b8003d731042798abdcfef3af8794a58410abb36",
+          39792
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/billets_far.glb": [
+          "100644",
+          "c2d229a9240650fd5bdbff6128e3944dd3f02809",
+          28568
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/billets_near.glb": [
+          "100644",
+          "48f332b0083f9de0563f6b0f2ea7baecf0c2eed8",
+          56932
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/gate_far.glb": [
+          "100644",
+          "0658d48f6b2917be0d8ef4265f8e63a660542a3a",
+          12248
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/gate_near.glb": [
+          "100644",
+          "73da3048bbb8dd18e6fa6cbb5483b35b527ae09e",
+          54960
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/hurdle_far.glb": [
+          "100644",
+          "0a1fcb9a417dc2b1938d0e463e6950299bbb3ab1",
+          11960
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/hurdle_near.glb": [
+          "100644",
+          "b0ee61d29640b57f3d69133f5261bef292fc4436",
+          54956
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/inventory.json": [
+          "100644",
+          "7b544652602e5da8b89a36546b82d82aaee5f287",
+          7901
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/ladder_far.glb": [
+          "100644",
+          "09f18912e194ecc2041c4f4db0e0590f1a080e32",
+          10012
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/ladder_near.glb": [
+          "100644",
+          "d6114b4dcf9ac4879978dd09dc7253dcc7521d76",
+          43188
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/planks_far.glb": [
+          "100644",
+          "a0c157d8edc20e21098c6d9b48d89bfa332d953c",
+          22692
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/planks_near.glb": [
+          "100644",
+          "bd31a295c5ec98d6dec42536eb0a4ae8a8a2debd",
+          70884
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/trestle_far.glb": [
+          "100644",
+          "84e902d537c4a85b7eaab90fd2b87129a745028f",
+          9060
+        ],
+        "assets/rural/reference_pack_lr053/lr061/timber/trestle_near.glb": [
+          "100644",
+          "9cb60ff340aa0c8341c7778b86ed10b61010d5ee",
+          35304
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/orchard/README.md": [
+          "100644",
+          "1e0c1b058d39b319e1d542eb97224198ac9a66e2",
+          6346
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/orchard/inspect_orchard.py": [
+          "100644",
+          "bbfbf705a1c59a68f6893288ff30df5e714feaf0",
+          8479
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/orchard/orchard.py": [
+          "100644",
+          "66c9da59302f615dede7aeb0d7ba9153b0e91173",
+          18594
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/orchard/plate.png": [
+          "100644",
+          "5fd5607829cf95379c7da62c643e3ba4c7aaa900",
+          362684
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/props/README.md": [
+          "100644",
+          "95e110d2e3b31863d755a38bfaa9905a9842625f",
+          5881
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/props/make_props.py": [
+          "100644",
+          "5f6dea898170dc59067cbf2f3c127117ee60b5c1",
+          15478
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/props/plate.png": [
+          "100644",
+          "22c4fc5eb7b3f1e848d64a4286007554ee1a67f6",
+          161491
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/props/verify_props.py": [
+          "100644",
+          "a477fe16e3f19e1caf2ff03b130a49aa7dcc3934",
+          8664
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/README.md": [
+          "100644",
+          "42b2f723d3ed271f150a47e2034a78f1c3ab9592",
+          8435
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/compare.py": [
+          "100644",
+          "7764c353b1f30bc639e566afbf69abd2ad6fe759",
+          4345
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/field.png": [
+          "100644",
+          "1afb6714a1a6a6aec4bc7cf51eb5fc95beb01216",
+          190145
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/flora.png": [
+          "100644",
+          "a28d9cc94dd20138ba09867f22ce2f6cc3c3e6bc",
+          177109
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/groups.png": [
+          "100644",
+          "e20368b1485fa064ae5d8d1930e8eafa33ae29a2",
+          212963
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/grow.py": [
+          "100644",
+          "00ad482fb2ab0c0a8b6228215651ae560548dd01",
+          21917
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/verify.py": [
+          "100644",
+          "ed152d8341427ea4a2be0d72622c2039423864da",
+          4284
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/README.md": [
+          "100644",
+          "4daf736c904273aac95a1afd163830c7bcbda1f1",
+          7367
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/make_stone.py": [
+          "100644",
+          "2fd0389c44dbe1f6f1de09eef0bc9f92c3a3c4b5",
+          12625
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/plate.png": [
+          "100644",
+          "484c08676b3d24f09175aa2c93385c6d48176348",
+          200683
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/stone_plate.py": [
+          "100644",
+          "d3a83114dae70bcdf705a1a706e2843856069260",
+          3784
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/validate_stone.cjs": [
+          "100644",
+          "caacf2f4c59c7f6be9ea829bd6e74a9d03f83ce5",
+          1025
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/verify_stone.py": [
+          "100644",
+          "77d539f516287dd01ffc5191e72acbbcbfae6c00",
+          8054
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/timber/README.md": [
+          "100644",
+          "af261080cce3208272b32b0b221d181f5b0dd09d",
+          5037
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/timber/plate.png": [
+          "100644",
+          "3466ec49af4b8236813790d2321116bc7fe95140",
+          171838
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/timber/timber.py": [
+          "100644",
+          "f3f0b3e6f30f94fc758780dc405f06e171780a03",
+          12232
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/timber/verify.py": [
+          "100644",
+          "dd281ef2074fc4eefa85a49c5875efc96fe421b3",
+          5901
+        ]
+      }
+    },
+    {
+      "pr": 69,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "d5ce6ed51695520bb45f8ad606fe148c49d3d47a",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr061/materials/atlas.png": [
+          "100644",
+          "4c869b7b399cad726f889f81cd9eecbb1c5a40cd",
+          22603
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/inventory.json": [
+          "100644",
+          "10bdb343b9f1ac83ae6c41d35755e20a69eba01a",
+          4978
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/props_far.glb": [
+          "100644",
+          "12bac497d44a69ae2b88f32ce0985cb992a0bdea",
+          27900
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/props_near.glb": [
+          "100644",
+          "32a6053650813b60115310cd2fff06b388b723ff",
+          43564
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/stone_far.glb": [
+          "100644",
+          "4c53d06aa2e85486c589de194c867e5f561b9619",
+          25696
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/stone_near.glb": [
+          "100644",
+          "9ed9d1460c275c054c03e5e57d4730e3b8e2b644",
+          32124
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/timber_far.glb": [
+          "100644",
+          "f4824ebdedabbfa7e725b212e8e0ff3dcd7d240d",
+          24856
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/timber_near.glb": [
+          "100644",
+          "6e5d5e512d0485772742686592241fdbc7ad59c8",
+          29988
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/vegetation_far.glb": [
+          "100644",
+          "6725dd6814d6617184ab41b364800fe8f05d1bc3",
+          29124
+        ],
+        "assets/rural/reference_pack_lr053/lr061/materials/vegetation_near.glb": [
+          "100644",
+          "65701efffe0ea1e7a3126157e9896f2035148d36",
+          42732
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/lod-budget/README.md": [
+          "100644",
+          "8479fb30b6cf6932298fc0d7372a0886b8379cc1",
+          5351
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/lod-budget/changes.png": [
+          "100644",
+          "0e1df1bf7365cdfbf213514414bab6525f6cf89d",
+          178675
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/lod-budget/costs.csv": [
+          "100644",
+          "dc5804d3e2313d45c5965d341e189163d848a4eb",
+          20070
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/lod-budget/evaluate.py": [
+          "100644",
+          "250d0f82d9affe5a6d16f8bb0b2495fdc92906d2",
+          13446
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/lod-budget/report.md": [
+          "100644",
+          "097ce316f5a70348b0aa34fabc798c31958d1752",
+          4311
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/lod-budget/views.csv": [
+          "100644",
+          "e7fd97dd07da4e7bbc4cc30940d6bfde90e3deef",
+          39456
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/materials/README.md": [
+          "100644",
+          "e26637784f80b95bfd8b05a08b3cad8c41627135",
+          6450
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/materials/atlas_plate.py": [
+          "100644",
+          "152fb1a06c9ab199660127cca6a1c738d3bcc992",
+          5604
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/materials/make_atlas.py": [
+          "100644",
+          "9d8e1616dc357df4adea339f256d1b49abcdeac1",
+          13168
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/materials/plate.png": [
+          "100644",
+          "d2e58ffc2850edc20a0e76512d298aeca781795f",
+          222541
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/materials/verify_atlas.py": [
+          "100644",
+          "3b3df3f73fbd929521622f7c3fa30305ff8b7ff9",
+          10478
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/review/README.md": [
+          "100644",
+          "2e80cd257daf07273c9601f21a7b68bd2a2947ff",
+          5531
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/review/checks.json": [
+          "100644",
+          "de25568618304efb554494ce0b98fd72969457d5",
+          24287
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/review/inspect_pairs.py": [
+          "100644",
+          "d095a136ba3f8149eb4c4108ddcf84f6a48984c0",
+          15178
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr061/review/validate.cjs": [
+          "100644",
+          "e0d2cfe94aa8b44034e011b97e5760fd5c7de92e",
+          1111
+        ]
+      }
+    },
+    {
+      "pr": 76,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "84f0351d5660b36647df14403fac173de78c8b2e",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr074/bar_gravel_albedo.png": [
+          "100644",
+          "d4b7bf4cc0884ba037657f8c9a2a47f160b30c3b",
+          113956
+        ],
+        "assets/rural/reference_pack_lr053/lr074/bar_gravel_normal.png": [
+          "100644",
+          "6a84661ddf3c65975bc4edafd49c7088143730a7",
+          118730
+        ],
+        "assets/rural/reference_pack_lr053/lr074/bar_gravel_roughness.png": [
+          "100644",
+          "238a57f661231b89f6cbf7fe60646f985a88e571",
+          38916
+        ],
+        "assets/rural/reference_pack_lr053/lr074/canal_mud_albedo.png": [
+          "100644",
+          "6db053e17896f435a249d0cd3b0deb6e5c2f3019",
+          91023
+        ],
+        "assets/rural/reference_pack_lr053/lr074/canal_mud_normal.png": [
+          "100644",
+          "2cf29ca979eb8ee62c341c1a95cc22d06a4f70a0",
+          59479
+        ],
+        "assets/rural/reference_pack_lr053/lr074/canal_mud_roughness.png": [
+          "100644",
+          "8d9d5456d9eae5e94961205724866a2149063317",
+          35059
+        ],
+        "assets/rural/reference_pack_lr053/lr074/cart_path_albedo.png": [
+          "100644",
+          "c02cf188a1f5315f5fb7b6922b4359fcd1157e1b",
+          100732
+        ],
+        "assets/rural/reference_pack_lr053/lr074/cart_path_normal.png": [
+          "100644",
+          "00c02b775d41090561cf4623c50a26e9cfc6afcb",
+          92065
+        ],
+        "assets/rural/reference_pack_lr053/lr074/cart_path_roughness.png": [
+          "100644",
+          "b841d1db6b1b5001bfbd9a1cef9cd04481490863",
+          35035
+        ],
+        "assets/rural/reference_pack_lr053/lr074/cracked_clay_albedo.png": [
+          "100644",
+          "0cbe6e888847ac4cb62e1a4e364a6ae5e41eea01",
+          114810
+        ],
+        "assets/rural/reference_pack_lr053/lr074/cracked_clay_normal.png": [
+          "100644",
+          "e40f3ad38339f69cc1d544516d0f26e3ce569a44",
+          103210
+        ],
+        "assets/rural/reference_pack_lr053/lr074/cracked_clay_roughness.png": [
+          "100644",
+          "d312c194e9e9680ee542191a51c8157f6bfbbf88",
+          34531
+        ],
+        "assets/rural/reference_pack_lr053/lr074/inventory.json": [
+          "100644",
+          "5763c4c2b3ba1729456b70339ac7b1c218351c48",
+          7017
+        ],
+        "assets/rural/reference_pack_lr053/lr074/orchard_loam_albedo.png": [
+          "100644",
+          "0672188cd1b7c8b2fe04470a8d4d6b1ecdf858d2",
+          107767
+        ],
+        "assets/rural/reference_pack_lr053/lr074/orchard_loam_normal.png": [
+          "100644",
+          "0fca93462758ffc824431ed60494c916e42bdea0",
+          119948
+        ],
+        "assets/rural/reference_pack_lr053/lr074/orchard_loam_roughness.png": [
+          "100644",
+          "da786f8e2a8f558156fe2593f7a3154e55b08969",
+          37745
+        ],
+        "assets/rural/reference_pack_lr053/lr074/ripple_sand_albedo.png": [
+          "100644",
+          "807f449a945049bee32b475ed02a962afafd4174",
+          91780
+        ],
+        "assets/rural/reference_pack_lr053/lr074/ripple_sand_normal.png": [
+          "100644",
+          "4beefee7057d0ac8a689e7877ff3378bc4cc0417",
+          77528
+        ],
+        "assets/rural/reference_pack_lr053/lr074/ripple_sand_roughness.png": [
+          "100644",
+          "d2c5e6aea0e80252d9aa27850a8eab3f960af2aa",
+          33445
+        ],
+        "assets/rural/reference_pack_lr053/lr074/split_stone_albedo.png": [
+          "100644",
+          "bb00b959e286ff6093b98cc668e590a6b6b2c44c",
+          103291
+        ],
+        "assets/rural/reference_pack_lr053/lr074/split_stone_normal.png": [
+          "100644",
+          "ba5be5c20752da9bad0910551765b8335edb33af",
+          99188
+        ],
+        "assets/rural/reference_pack_lr053/lr074/split_stone_roughness.png": [
+          "100644",
+          "771bbb2cd6d5ff338dcc94415738dc5d3219e3f3",
+          35951
+        ],
+        "assets/rural/reference_pack_lr053/lr074/straw_verge_albedo.png": [
+          "100644",
+          "29b177486b2c75d349808118409974129b8b70fd",
+          151720
+        ],
+        "assets/rural/reference_pack_lr053/lr074/straw_verge_normal.png": [
+          "100644",
+          "58a98e976fe17b8b127c944dfd66095ceddac5be",
+          114525
+        ],
+        "assets/rural/reference_pack_lr053/lr074/straw_verge_roughness.png": [
+          "100644",
+          "c7da42d920ce016f0622ea376af85f56fa94f503",
+          34332
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr074/README.md": [
+          "100644",
+          "9e4a314a1d0a4b1be3a222ce1efef868b048a052",
+          6807
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr074/plate.jpg": [
+          "100644",
+          "81a822549ca9782ebc4524a211be28c90bae6d16",
+          380715
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr074/proof.py": [
+          "100644",
+          "c11972f95c14f79f9dd876598909e843043eb1fb",
+          3214
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr074/surfaces.py": [
+          "100644",
+          "c27f692550fd9fe8fb7fffa5996e44a07981d6e4",
+          9337
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr074/verify.py": [
+          "100644",
+          "1d9a7f4274875afc69c965cecf25fd413e87304a",
+          5189
+        ]
+      }
+    },
+    {
+      "pr": 79,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "3326a10c2b3ff097ca40914fe65e2530f0be4c43",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr071/jar_redslip_far.glb": [
+          "100644",
+          "e80ad66430ac8b30a575cc2d853e8f75e9112eae",
+          15548
+        ],
+        "assets/rural/reference_pack_lr053/lr071/jar_redslip_near.glb": [
+          "100644",
+          "e5cea345de49ce6c39e375d1b64d4261c4ea3b79",
+          51532
+        ],
+        "assets/rural/reference_pack_lr053/lr071/maize_archleaf_far.glb": [
+          "100644",
+          "f3272a9f42b7f795392a51bf91e483b54c3cf8c1",
+          11780
+        ],
+        "assets/rural/reference_pack_lr053/lr071/maize_archleaf_near.glb": [
+          "100644",
+          "ee60da47080f055f037777e07e35b336bba18da3",
+          47420
+        ],
+        "assets/rural/reference_pack_lr053/lr071/panj_study_atlas.png": [
+          "100644",
+          "9deb45df3cab94ee8b55b93df6a6265914a4c1eb",
+          7160
+        ],
+        "assets/rural/reference_pack_lr053/lr071/verge_alluvium_far.glb": [
+          "100644",
+          "6dc06a1a887a6b2aa5b78107fa9d5df27ed5da07",
+          18684
+        ],
+        "assets/rural/reference_pack_lr053/lr071/verge_alluvium_near.glb": [
+          "100644",
+          "46aa252ff0e95f7cc4f88b6387dbfdfd463d846c",
+          55916
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/README.md": [
+          "100644",
+          "db4cede4b58c14c776979ec9a661f1fa520fc30f",
+          7382
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/build_visual.py": [
+          "100644",
+          "4b80588437c833810fe2f7c7e26081e4830bc7f4",
+          14838
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/compare_visual.py": [
+          "100644",
+          "2df7759c695c0c080b94dbdcabaca882758d0537",
+          10574
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/inventory.json": [
+          "100644",
+          "69533e5a8192b76dcb217a1c86a8cba24fc86f9a",
+          9325
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/jar_redslip_six_views.png": [
+          "100644",
+          "853b8074de9d1c081310d5fb0161710ac5c4c1d5",
+          240256
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/maize_archleaf_six_views.png": [
+          "100644",
+          "c2386f15a70d7065f6a945a85d9451dc042f8c88",
+          105931
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/verge_alluvium_six_views.png": [
+          "100644",
+          "3a4fc080d874e32e56d4c167bfbff2059d333062",
+          219549
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr071/verify_import.gd": [
+          "100644",
+          "6925744e2596cb9a2584eed5e1c012c9f3e6ac13",
+          1786
+        ]
+      }
+    },
+    {
+      "pr": 80,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "0a66d68c8b4996fe18590a38d97293a530b661fa",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr072/apple_autumn_far.glb": [
+          "100644",
+          "2d5f8c15c5ba6bc9b94ce8a76d8352749dd58096",
+          25764
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apple_autumn_near.glb": [
+          "100644",
+          "b86db579f274f305f101cf7cf5775d315034e533",
+          62940
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apple_dormant_far.glb": [
+          "100644",
+          "5aed7eff3103019f4faef7cc9c8dc70475fb8670",
+          23172
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apple_dormant_near.glb": [
+          "100644",
+          "b07348f8a75c4abb03a48e5ecb8a4804165e728d",
+          53516
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_autumn_far.glb": [
+          "100644",
+          "579032e933ef1f25de5231aa374888d94331ba15",
+          26040
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_autumn_near.glb": [
+          "100644",
+          "931ef3a41fdef75f53e7c253412687177093ec0c",
+          67320
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_blossom_far.glb": [
+          "100644",
+          "7b352aec55fc58ec6b79196aa4c5af08af5e978e",
+          38428
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_blossom_near.glb": [
+          "100644",
+          "77577cffb7ba7b8fe7150448a919563cd11d63f2",
+          100236
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_dormant_far.glb": [
+          "100644",
+          "663a449b482c37d450f864997a03e319da281f37",
+          23448
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_dormant_near.glb": [
+          "100644",
+          "2a54afc899e40a2a9c1fb365af59d466a02ef75e",
+          57896
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_fruit_far.glb": [
+          "100644",
+          "c8b1eebe73f1e6ec78749364673624981e1c6239",
+          39284
+        ],
+        "assets/rural/reference_pack_lr053/lr072/apricot_fruit_near.glb": [
+          "100644",
+          "2f39e55735ec884085148a40a5c58c770dd3e3d6",
+          99748
+        ],
+        "assets/rural/reference_pack_lr053/lr072/inventory.json": [
+          "100644",
+          "656433394cf533b88e2ab9a125f8acf5f08376f4",
+          16315
+        ],
+        "assets/rural/reference_pack_lr053/lr072/maize_juvenile_far.glb": [
+          "100644",
+          "a24c23f16e5e731c28ed24373cb2f37b64258a2c",
+          5512
+        ],
+        "assets/rural/reference_pack_lr053/lr072/maize_juvenile_near.glb": [
+          "100644",
+          "ccab8776731f5fc72f7cb4298019b928fe4253df",
+          16116
+        ],
+        "assets/rural/reference_pack_lr053/lr072/maize_stress_far.glb": [
+          "100644",
+          "117398962960e9d1c46b88694b374435ee2101da",
+          11244
+        ],
+        "assets/rural/reference_pack_lr053/lr072/maize_stress_near.glb": [
+          "100644",
+          "56518c5bd813127fcd7fe936f24eadbec8dc9daa",
+          35052
+        ],
+        "assets/rural/reference_pack_lr053/lr072/maize_stubble_far.glb": [
+          "100644",
+          "41a12d3b62f3914094fb0428b5561ed55367e00b",
+          5376
+        ],
+        "assets/rural/reference_pack_lr053/lr072/maize_stubble_near.glb": [
+          "100644",
+          "c510ce605befee035e0955ff48d7fc72c4433997",
+          14020
+        ],
+        "assets/rural/reference_pack_lr053/lr072/pomegranate_dormant_far.glb": [
+          "100644",
+          "dbc6246932d5758c1ff359527b5181d2cf5432ef",
+          26388
+        ],
+        "assets/rural/reference_pack_lr053/lr072/pomegranate_dormant_near.glb": [
+          "100644",
+          "ca3f98202d7411f12af1a9907677309f0cbe0977",
+          61508
+        ],
+        "assets/rural/reference_pack_lr053/lr072/pomegranate_flowering_far.glb": [
+          "100644",
+          "68e1758c5648b9e1b7acee610debde7c22df48fc",
+          44876
+        ],
+        "assets/rural/reference_pack_lr053/lr072/pomegranate_flowering_near.glb": [
+          "100644",
+          "80d3dde03965b005ab4f914910a7564cb362028f",
+          139464
+        ],
+        "assets/rural/reference_pack_lr053/lr072/pomegranate_juvenile_far.glb": [
+          "100644",
+          "8d71b8630301c6da6159875791fa54220a788386",
+          14724
+        ],
+        "assets/rural/reference_pack_lr053/lr072/pomegranate_juvenile_near.glb": [
+          "100644",
+          "eba481e5bfbd281441b5233beaee9623313afdb8",
+          36072
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr072/README.md": [
+          "100644",
+          "b06ae1e0201b40c580e99e82c745d93a2ce8c9a1",
+          7186
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr072/field.png": [
+          "100644",
+          "91d71ab0832d8c2394ccee5ccd8d371e5139a12c",
+          177857
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr072/orchard.png": [
+          "100644",
+          "cb4d22e6b9c76192950010284712b08f0e8ffc55",
+          171689
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr072/seasons.py": [
+          "100644",
+          "23dd5f3a0d17c362ea4c73df9b49644a860b2390",
+          14835
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr072/verify.py": [
+          "100644",
+          "babda260b6dfc82d981335401b8049a7873eaf4c",
+          10559
+        ]
+      }
+    },
+    {
+      "pr": 82,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr073/courtyard/doira_far.glb": [
+          "100644",
+          "6a59f3270be8a09f414834c8e344c1179c9b5405",
+          9712
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/doira_near.glb": [
+          "100644",
+          "763f79c2d43f3174e3418d937567d4a1c90a6512",
+          74496
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/inventory.json": [
+          "100644",
+          "9bac614b7976b9a1a8278a1ee3bc2da0d5301ccb",
+          9246
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/kurpacha_far.glb": [
+          "100644",
+          "bb41b973de256bcaef2433d79e575211383da986",
+          6064
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/kurpacha_near.glb": [
+          "100644",
+          "48b1c1222f8dc46e3c6e764cd826ecba7a53bb1f",
+          48824
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/low_table_far.glb": [
+          "100644",
+          "2567ac7cf8fb2fd613f307d9ae594f673d05d678",
+          16276
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/low_table_near.glb": [
+          "100644",
+          "d295e6f046d4cb8bdfe61ccd9608feb2ddd8f471",
+          100320
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/non_far.glb": [
+          "100644",
+          "c513a52fa6357a41fe1aaf7545dd538e4792a919",
+          9720
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/non_near.glb": [
+          "100644",
+          "e16e08d6e4e30d5b8772c2b8458d4d2cb0b9c4a3",
+          73352
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/piyola_far.glb": [
+          "100644",
+          "a11cd0c353a687034dff98ebdde4c40bcf0e8103",
+          14684
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/piyola_near.glb": [
+          "100644",
+          "41d57773895f1a425644e72dae35a0e4cf38c006",
+          61160
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/sanduq_far.glb": [
+          "100644",
+          "0c1e09db63d3d90c66c6ed5b1971fe286fae2a68",
+          15476
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/sanduq_near.glb": [
+          "100644",
+          "fac4ec2fe40f3b0c3480c526b693e50f6fdc2d6d",
+          66288
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/teapot_far.glb": [
+          "100644",
+          "3e09b486c049361172edbf96b75d70bc61a39c7e",
+          10316
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/teapot_near.glb": [
+          "100644",
+          "c4cdb0fce5a51fdae88f57d3cae5b2bf129a236c",
+          64292
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/toqi_far.glb": [
+          "100644",
+          "b1f0905b18fc1c56f02f55d59197d176581e3e98",
+          11464
+        ],
+        "assets/rural/reference_pack_lr053/lr073/courtyard/toqi_near.glb": [
+          "100644",
+          "c9101b14bcae75db9b00363711209e9bd33da039",
+          65236
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/coil_far.glb": [
+          "100644",
+          "91546db199f63843d76b8c1918285f361eaf56ad",
+          11864
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/coil_near.glb": [
+          "100644",
+          "be8f80ed3ad1fe775d523c2560a99ea37ebd6da4",
+          44200
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/inventory.json": [
+          "100644",
+          "6cf151982cfdd328fe7011ea1d766e473ad0b8ce",
+          8980
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/nursery_far.glb": [
+          "100644",
+          "28551cb018108e737262436ff176a11bedb5a3b0",
+          21564
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/nursery_near.glb": [
+          "100644",
+          "a838c60de8a274ff3897dc96c3ec4264d7f7ba54",
+          51544
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/rake_far.glb": [
+          "100644",
+          "b73ab21a081ac769e47e619f214b066dc9e98da5",
+          11192
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/rake_near.glb": [
+          "100644",
+          "9f599a33f2abd67e0b1cb4970dac797cf3f40299",
+          34036
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/sieve_far.glb": [
+          "100644",
+          "a426c436701a52944eebf759e7bd492484dba715",
+          22304
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/sieve_near.glb": [
+          "100644",
+          "53157c23f3722af1bf396c500f9d2863bd43114d",
+          51916
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/standpipe_far.glb": [
+          "100644",
+          "e9297400c833dcc2227a67c9e6fb66e08875c8a3",
+          12204
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/standpipe_near.glb": [
+          "100644",
+          "ac5ecc6c848e600a97f354f23696509aa3f0e2ee",
+          41652
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/trellis_far.glb": [
+          "100644",
+          "ae44baa1aa5efa0dd11961392e0964db7586a55d",
+          8928
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/trellis_near.glb": [
+          "100644",
+          "03ce0dff45424169d4389527782c589ecb7635a9",
+          46300
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/turnout_far.glb": [
+          "100644",
+          "e009d6c6b8bc18240722ca4903058e55f1684663",
+          8808
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/turnout_near.glb": [
+          "100644",
+          "ab1d005daf699b0decad45337ed851cbc38e92a7",
+          30392
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/watering_far.glb": [
+          "100644",
+          "58deaa68b2fe8f8c40d94bc617d35784d8318a10",
+          11220
+        ],
+        "assets/rural/reference_pack_lr053/lr073/utility/watering_near.glb": [
+          "100644",
+          "a387403452ada5ba5f0852248c74633718a75e0b",
+          52652
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/courtyard/README.md": [
+          "100644",
+          "046ad56ff9e6412f33d7d2c14b7785c637611f90",
+          7051
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/courtyard/make_courtyard.py": [
+          "100644",
+          "9a1002f70b7ca9ca1d5aaa4dbe0921b048e98f91",
+          17776
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/courtyard/plate.png": [
+          "100644",
+          "7ea94b3e7c8f4be2474dfc421d469d2802a779cf",
+          240881
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/courtyard/verify_courtyard.py": [
+          "100644",
+          "dc8c42222c451316534a77c07360df8f2c38583d",
+          7795
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/utility/README.md": [
+          "100644",
+          "5a4ef65928b0b2e1cff76ce16ca1787b808b62d6",
+          5636
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/utility/contact.py": [
+          "100644",
+          "8b1a190b7cc3d4f448ae4eb855bb51f0a2e279bf",
+          2923
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/utility/make_utility.py": [
+          "100644",
+          "852e0491e622914c1a85ec813c5d6b079e54b61b",
+          14273
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/utility/plate.png": [
+          "100644",
+          "8730668ff6278cbf5526cf14777cc82f9097150a",
+          196927
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr073/utility/verify_utility.py": [
+          "100644",
+          "ac8ed4c4341d898c46093b10f5a7689149a9a351",
+          8096
+        ]
+      }
+    },
+    {
+      "pr": 88,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/README.md": [
+          "100644",
+          "6e4dbb6f16e9f19d4e50666e8cdd5305ed20f9d9",
+          9326
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/build.py": [
+          "100644",
+          "db941f5f5e73305cf2e27ed0e1a68338dc5f9185",
+          5848
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/check_gallery.py": [
+          "100644",
+          "0e988704090c8935cfb764d9a9cae82fbc0d562b",
+          6300
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/gallery.js": [
+          "100644",
+          "b31b6cef37c04c5c978257200cef6064021c21cf",
+          6471
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/index.html": [
+          "100644",
+          "11fa6934b30eeabdbc0980470567166770c604b5",
+          7756
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/inventory.py": [
+          "100644",
+          "6585cd420599495dd43b4c4e1a5c56773f95fd08",
+          8750
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/bank-channel-0-far.webp": [
+          "100644",
+          "7ec88c450b0ddf4b8ac10954df182360f0d2ff54",
+          52478
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/bank-channel-0-near.webp": [
+          "100644",
+          "e14c0e6cce446052e0738f481692961e2c181009",
+          55098
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/bank-channel-1-far.webp": [
+          "100644",
+          "c1da9e624c6b1f14749786ba51c7abc63b0a12f9",
+          45474
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/bank-channel-1-near.webp": [
+          "100644",
+          "42912464eeae079a63940681b79c96da4f760806",
+          45880
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/data.js": [
+          "100644",
+          "bd5fc989e556b118f10d98b089ea20a21fd01c91",
+          92563
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_autumn-0-far.webp": [
+          "100644",
+          "46989a09e2059a18a084a9b7e85942449c56e543",
+          48322
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_autumn-0-near.webp": [
+          "100644",
+          "60ef4ce7b51698c3a0ffd6ee65181b799d85f850",
+          52030
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_autumn-1-far.webp": [
+          "100644",
+          "2cc12fc6bf8cd25d9c9e29226b6f3046a19c6f93",
+          57988
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_autumn-1-near.webp": [
+          "100644",
+          "ea9b9e914134957e1b08d4bb1eb0905b87559fdc",
+          62104
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_blossom-0-far.webp": [
+          "100644",
+          "710c3a82c3562ae17e6ac195e6033bd743700ede",
+          47308
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_blossom-0-near.webp": [
+          "100644",
+          "6f91576077ab69969c2bf8b06264c6c12b1e4f93",
+          51938
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_blossom-1-far.webp": [
+          "100644",
+          "6a1047e6037b600d7ce25d1f05638a813d5f55d8",
+          56986
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_blossom-1-near.webp": [
+          "100644",
+          "cc678c091584fad16a147ce1dff0f584c2bf10d1",
+          61580
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_dormant-0-far.webp": [
+          "100644",
+          "a35aa50762db7a24d8c47191d4e1e2136dcfe243",
+          46812
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_dormant-0-near.webp": [
+          "100644",
+          "17268b674a29478920237403973763031c484311",
+          50736
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_dormant-1-far.webp": [
+          "100644",
+          "c2e7368dece979c297ac8f2a368089fa19f8c5ca",
+          57054
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_dormant-1-near.webp": [
+          "100644",
+          "b9a79315480f66e328a88942241bcf70fdf7e666",
+          61096
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_fruit-0-far.webp": [
+          "100644",
+          "61cd2997dfa8ebf7ce161ab75e49af03cdb0f31f",
+          48150
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_fruit-0-near.webp": [
+          "100644",
+          "e68f0a458ff8c13294710f108820fde44d183852",
+          51782
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_fruit-1-far.webp": [
+          "100644",
+          "ff997ddc66ac01793a9d0dc65545790522678e57",
+          57342
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-apricot_fruit-1-near.webp": [
+          "100644",
+          "0cec4b24ab725f0d2bb325e9ffa880c9b6433c0d",
+          61708
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-training_apricot-0-far.webp": [
+          "100644",
+          "e3336296deb9e04993e27ad68fc2e5950944433c",
+          46666
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-training_apricot-0-near.webp": [
+          "100644",
+          "401c244b7806a06eb3558959687b0ebff3eb193f",
+          51690
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-training_apricot-1-far.webp": [
+          "100644",
+          "370104f066755a6234da8f20c230757ab8aba63e",
+          56410
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/orchard-training_apricot-1-near.webp": [
+          "100644",
+          "faf53e7d59aa2f61e9dff7fda38920aafd64750e",
+          62072
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/pairs.webp": [
+          "100644",
+          "b25c4b48829b269ac9b533575f73e4f676eead27",
+          660694
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/tiles.webp": [
+          "100644",
+          "2af92378367281082bf3c3b7e88ee83f743b2810",
+          128526
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-dry-0-far.webp": [
+          "100644",
+          "a511078beb95889dbe281c46f68f6d70c3f6940d",
+          29638
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-dry-0-near.webp": [
+          "100644",
+          "e37eed4a18cb4d490ae1561675a131036e885de2",
+          33736
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-dry-1-far.webp": [
+          "100644",
+          "1bc49481a380414107ecaf64c5538a8b76cabb28",
+          44654
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-dry-1-near.webp": [
+          "100644",
+          "253362e2473f751fbfe6a8ba63cb34609a686f91",
+          48646
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-wet-0-far.webp": [
+          "100644",
+          "ee1a6132b160202b613744420e3490a0f21d5209",
+          28982
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-wet-0-near.webp": [
+          "100644",
+          "f626a68b76d7b16b17eef1af4cf3f68cb19c9993",
+          33262
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-wet-1-far.webp": [
+          "100644",
+          "a6c6db246477e00fb8030b0b1ddf60fbb5267490",
+          43204
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/yard-wet-1-near.webp": [
+          "100644",
+          "f8a5a3d7e9ea68bfaa7d57dd96c512883b1581a3",
+          47416
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/render.py": [
+          "100644",
+          "d5ca9ca7491055ce8969dd14d45c9a016034fb5f",
+          9938
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/sources.json": [
+          "100644",
+          "0f6188e80681aa54ff2a1df80fc469f08634cf57",
+          503
+        ]
+      }
+    },
+    {
+      "pr": 92,
+      "base": "84f0351d5660b36647df14403fac173de78c8b2e",
+      "head": "2608206b2ce15857054458ac9a09b447a4b9ce61",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr080/materials/cart_long_albedo.png": [
+          "100644",
+          "411a7093cd2f2f8283e5158608b34302f79aa633",
+          206446
+        ],
+        "assets/rural/reference_pack_lr053/lr080/materials/cart_long_normal.png": [
+          "100644",
+          "d1e3d222e8afceecbbc2cfa6ef1a792fb87426cd",
+          186739
+        ],
+        "assets/rural/reference_pack_lr053/lr080/materials/cart_long_roughness.png": [
+          "100644",
+          "79f7d49259677e8a5e38b77865bab164dfdae9be",
+          72714
+        ],
+        "assets/rural/reference_pack_lr053/lr080/materials/inventory.json": [
+          "100644",
+          "25ac9013d7db8beb3548e0662d438f506fd6c485",
+          2133
+        ],
+        "assets/rural/reference_pack_lr053/lr080/materials/silt_long_albedo.png": [
+          "100644",
+          "f87b17fce80620d7560aeb31c1f538ce84c272ce",
+          346297
+        ],
+        "assets/rural/reference_pack_lr053/lr080/materials/silt_long_normal.png": [
+          "100644",
+          "6f347e679f2dd25638cf8079a836013c834ce83e",
+          249509
+        ],
+        "assets/rural/reference_pack_lr053/lr080/materials/silt_long_roughness.png": [
+          "100644",
+          "bb2fa7d1dafe4cfc4e2ee58c4c4baf5d20ef8cf1",
+          174807
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/README.md": [
+          "100644",
+          "13836c90416470fbb59bf5450e25404c34504a60",
+          6942
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/audit.py": [
+          "100644",
+          "7b24e74f4d4e90c5bf4e5a190439fdf1df14e602",
+          6676
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/cart_long.jpg": [
+          "100644",
+          "b627317065f96e15e6fab6562a31a486c704e94c",
+          142697
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/make.py": [
+          "100644",
+          "5e09d7c5dcf85d9830c1aa2de6dfb6f808526982",
+          6273
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/plate.py": [
+          "100644",
+          "3e80eecf1a68b0ea1dc9cf8aa1eb751cb66d12fd",
+          5261
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/scores.json": [
+          "100644",
+          "2e160c3f6b4dab80f974ae545b5f73b82ecb12c3",
+          2137
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/silt_long.jpg": [
+          "100644",
+          "196bdfb9d03d980be20e75c5c551fc5186cec1ee",
+          251443
+        ]
+      }
+    },
+    {
+      "pr": 93,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "ce42720aed09e53db3c81b929a30424c8c3056a6",
+      "files": {
+        "assets/rural/reference_pack_lr053/lr080/ground-lod/gagea_repaired_far.glb": [
+          "100644",
+          "f692933b9368bef675c2c57c1b332ef8183ed5c1",
+          7672
+        ],
+        "assets/rural/reference_pack_lr053/lr080/ground-lod/honeysuckle_repaired_far.glb": [
+          "100644",
+          "eaabcc151855871d9f88e6d314a26a023d0a9503",
+          18324
+        ],
+        "assets/rural/reference_pack_lr053/lr080/ground-lod/inventory.json": [
+          "100644",
+          "266259c53dd9ef8f695749234c2b7076852fb48b",
+          2957
+        ],
+        "assets/rural/reference_pack_lr053/lr080/ground-lod/spring_patch_repaired_far.glb": [
+          "100644",
+          "8170235eb6a8384a170ae739a1c70bce9cee4049",
+          19056
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/README.md": [
+          "100644",
+          "bbe3831da1e7a64ecf285ba94da2243b9e5d2fcf",
+          5203
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/build_lod.py": [
+          "100644",
+          "5e8bc7987153f700da5400a4d4ece8d50a24879a",
+          4994
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/comparison.png": [
+          "100644",
+          "34df84c806c932d86b2aca7be249ee3c4a5d6a64",
+          98677
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/scores.csv": [
+          "100644",
+          "6a26ca2ae6b9e609cdbb773882ed386fe1293594",
+          21861
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/verify_lod.py": [
+          "100644",
+          "2eb4b015d707b93dbf05c348fd29008a01dfdc7f",
+          10510
+        ]
+      }
+    },
+    {
+      "pr": 94,
+      "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "head": "883ace1c91bafc8b5d920898a30ae1f3b03ba8a1",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/placement/README.md": [
+          "100644",
+          "752821b32ce4dfe5061eff23937aa54373187fbb",
+          5912
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/placement/check_clearance.py": [
+          "100644",
+          "f80eb1076e9d3a48c77d0469eb8856e5da8ac8dc",
+          12907
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/placement/placement_inputs.json": [
+          "100644",
+          "4e8ca5efc6ab19e83e9f7e7c278fe02115c09fcb",
+          7894
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/placement/placement_report.json": [
+          "100644",
+          "55e459be7f94b11f7ff59f3a16c514b7a4ce31a6",
+          44010
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr080/placement/test_clearance.py": [
+          "100644",
+          "ae1774c8979d5679753c2dd47dfe690bd9e3feb2",
+          4617
+        ]
+      }
+    }
+  ]
+}
