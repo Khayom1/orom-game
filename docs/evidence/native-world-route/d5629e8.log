@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS empty declared disposable user directory <null>
+PASS critical product files and fixture are hash-bound <null>
+PASS ordinary product scene initialized <null>
+PASS ordinary coast spawn has native area <null>
+PASS Bogiston startup has actual loaded site and native ground <null>
+PASS input-driven walk reaches two waypoints and crosses a terrain cell boundary { "target_xz": [-250.0, 802.0], "start_xz": [-250.0, 760.0], "end_xz": [-250.0, 801.710327148438], "distance_metres": 41.7103271484375, "max_step_metres": 0.03920515626669, "ticks": 1069, "floor_ticks": 1069, "floor_ratio": 1.0, "contact_hits": 35, "contact_checks": 35, "waypoints": [{ "waypoint": 1, "motion_ms": 9366, "x": -250.0, "z": 779.727783203125 }, { "waypoint": 2, "motion_ms": 18671, "x": -250.0, "z": 801.710327148438 }], "cells_seen": ["(-4, 11)", "(-4, 12)"], "stayed_dry": true }
+PASS native floor contacts without position snaps or unintended swimming <null>
+PASS actual monotonic frame-loop sample remained bounded <null>
+PASS soundscape playback retires <null>
+PASS declared placement/route sources unchanged <null>
+OROM_NATIVE_WORLD_ROUTE_OK
