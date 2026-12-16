@@ -1,0 +1,11 @@
+{
+  "actual_vehicle_control": false,
+  "author_manifest": "bccefa2f073e5ce0452d4e50d7f304b5ed3fbb781942e56bb32f5441d3b5dfbf",
+  "independent": {
+    "atomic_or_mismatch_holds": 22,
+    "equal_no_replacement": 2,
+    "stale_fixture_save_held": 2,
+    "valid_detached_steps": 12
+  },
+  "live_cas_or_Orom_save": false
+}

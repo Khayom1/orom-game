@@ -1,0 +1,42 @@
+{
+  "classification": "DETACHED_FICTIONAL_KEY_CUSTODY__INDEPENDENT_NATIVE_AND_INTEGRATION_HOLD",
+  "files": {
+    "README.md": {
+      "bytes": 4363,
+      "sha256": "206baef19210630fc882d94117d526e9c92ca36f3adb3f1f150d7c5fbe82f71d"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 876,
+      "sha256": "8ae8869517af83a2db5569de8519b2fda4aa24df1ddc771f2c4e674d5ab8e08a"
+    },
+    "key_custody.py": {
+      "bytes": 20104,
+      "sha256": "bc0c97affb270dde44e9a782ac3ed693c34c341991a016d4ee992abdb0f8e483"
+    },
+    "replay.py": {
+      "bytes": 20615,
+      "sha256": "397f33af565994357ad5336f28ed824856ee80cfc67cd8518020fadccb652071"
+    },
+    "source-replay.json": {
+      "bytes": 1599,
+      "sha256": "70aa4e67d39385279aab8e6e7f76aecdceb1f71776fa4e7a5eb9df95bb27ab2b"
+    }
+  },
+  "graph_edges": 100,
+  "independent_pending": true,
+  "mode_receipts": [
+    "-IB",
+    "-IOB"
+  ],
+  "named_assertions": 1175,
+  "native_or_integration_admitted": false,
+  "owner_commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "owner_ledger_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+  "reachable_semantic_states": 10,
+  "routine_cycles": 7,
+  "schema": "orom.lr125.fictional-key-custody-author-freeze/1",
+  "snapshot_versions": [
+    1,
+    2
+  ]
+}

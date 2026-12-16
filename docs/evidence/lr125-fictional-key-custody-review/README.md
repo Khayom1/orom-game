@@ -1,0 +1,5 @@
+# LR-125 · fictional key and owner custody source
+
+This is an offline toy policy, not a key device, vehicle controller or OROM integration. A single exact simulated registration pairs one key to one vehicle, with owner-only custody. The key stays on the owner (pocket by default) or is temporarily shown in the hand. Different cars with the same look, another key of the same owner, stale state, a wrong actor or competing requests cannot change the candidate batch. Presentation is a hint, not a J4 or J3 action. The fixture's start field is an inert Boolean, not a mechanical operation.
+
+1,175 author tests and the independent 38 checks matched in both Python modes. The independent same-owner/two-car context tested 22 wrong/ambiguous atomic holds, 12 valid detached steps and old/equal synthetic snapshot cases without changing any actual save. A separate authorized live CAS host would have to be designed, proven and approved before any integration; this cannot prevent two independent caller projections choosing alternative detached successor states. No real vehicle keys, profiles, controller instructions, APK, CI or release.

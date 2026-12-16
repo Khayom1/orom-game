@@ -1,0 +1,21 @@
+{
+  "schema": "orom.lr125.fictional-key-custody-handoff/1",
+  "owner_commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "owner_ledger_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+  "only_detached_fictional_projection": true,
+  "program_installed": false,
+  "actual_vehicle_mechanics": false,
+  "actual_key_or_profile_used": false,
+  "actual_scene_or_save_loaded": false,
+  "application_authorized": false,
+  "approved_transfers": false,
+  "live_stock_changed": false,
+  "J3_or_J4_mounted": false,
+  "J4_presentation_cues_only": true,
+  "routes_or_services_changed": false,
+  "engine_started": false,
+  "device_apk_ci_release": false,
+  "paid_compute_or_service_used": false,
+  "independent_review_pending": true,
+  "unresolved_future_boundary": "independent source review, actual authoritative host transaction and witnessed integration; no release authorization"
+}

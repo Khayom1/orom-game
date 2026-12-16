@@ -1,0 +1,74 @@
+{
+  "checks_by_family": {
+    "cue": 7,
+    "fixture": 3,
+    "graph": 286,
+    "invalid_world": 18,
+    "invariants": 448,
+    "matching_matrix": 48,
+    "multi_key": 1,
+    "race": 15,
+    "refusal": 37,
+    "routine_cycles": 7,
+    "save": 44,
+    "save_negative": 32,
+    "transition": 7,
+    "transitions": 222
+  },
+  "classification": "DETACHED_FICTIONAL_KEY_CUSTODY__INDEPENDENT_NATIVE_AND_INTEGRATION_HOLD",
+  "compatibility_versions": [
+    1,
+    2
+  ],
+  "effects": {
+    "actual_profile_or_files_accessed": false,
+    "actual_vehicle_control": false,
+    "j4_ui_or_animation_executed": false,
+    "live_authority_granted": false,
+    "native_engine_changes": false,
+    "ownership_or_key_transfer_executed": false,
+    "real_credentials_processed": false
+  },
+  "entry_or_start_real_world": false,
+  "fixture_vehicle_id_grammar": "lr125:vehicle:<opaque lower-case slug>",
+  "graph_candidate_edges": 25,
+  "graph_edges": 100,
+  "graph_semantic_states": 10,
+  "independent_review_pending": true,
+  "named_checks": 1175,
+  "owner_commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "owner_ledger_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+  "pure_snapshot_only": true,
+  "routine_cycle_revision_trace": [
+    [
+      1,
+      10
+    ],
+    [
+      2,
+      20
+    ],
+    [
+      3,
+      30
+    ],
+    [
+      4,
+      40
+    ],
+    [
+      5,
+      50
+    ],
+    [
+      6,
+      60
+    ],
+    [
+      7,
+      70
+    ]
+  ],
+  "schema": "orom.lr125.fictional-key-custody-offline-replay/1",
+  "traces_sha256": "09faf75a9ef45d9181f8d7a74056ab23c137795c4adc9295c0e491032b81115f"
+}
