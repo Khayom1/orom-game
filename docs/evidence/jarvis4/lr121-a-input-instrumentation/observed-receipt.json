@@ -1,0 +1,63 @@
+{
+  "block_usec": [
+    3965,
+    2706,
+    2738,
+    2762,
+    3383,
+    3705,
+    3590,
+    3229,
+    3035,
+    3090,
+    2852,
+    2981
+  ],
+  "controls": {
+    "claimed_roles": 1008,
+    "context_taps": 144,
+    "drags": 6912,
+    "duplicate_down": 288,
+    "jump_taps": 139,
+    "late_up": 288,
+    "look_samples": 2304,
+    "rounds": 288,
+    "run_samples": 864,
+    "touch_down": 1440,
+    "touch_end": 1440,
+    "unknown_drag": 2304,
+    "walk_or_run_samples": 1728
+  },
+  "driver_sha256": "a4b2dcbf11270f77c2faa033fe63829976802ee4bcb9c1f8d3d6faa9f90be66b",
+  "engine": {
+    "sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+    "version": "4.8.stable.official.6b1d9928d"
+  },
+  "fixture": {
+    "files": {
+      "native_touch_input.gd": "012d5b5803eec73c8aae2dec0437a6fc555f7093daadcecac05eae217f66147b",
+      "project.godot": "574cf88cf94f7cb2eda7112912bf9bf32424c0e8eb0dfbe45955adc238c64cf2",
+      "touch_lab.gd": "e67a831f86ed15e3a15231940cbe260f16b7d070f5290cccc4d65447698317ce",
+      "touch_lab.tscn": "33216cc1145b0d66a0f4ac8f0c92146b775ee9676b6dfd9c19f82cc7f7ee347e",
+      "touch_router.gd": "19db74d9aee0ccf43eb726c21d4a6793e3152e9e16763c6e1cc945c762c7b120"
+    },
+    "sha256": "82c3ff71087bf5de08a4dd1287dc6343e18a26bbf80dcb83f68ae33d0df1fda5"
+  },
+  "host_class": "Linux/x86_64",
+  "schema": "orom.lr121.native-touch-headless.v1",
+  "scope": "synthetic native input dispatch and intent drain; elapsed microseconds only",
+  "summary_usec": {
+    "max": 3965,
+    "min": 2706,
+    "p50": 3035,
+    "p95": 3965,
+    "sum": 38036
+  },
+  "workload": {
+    "blocks": 12,
+    "drag_steps_per_round": 8,
+    "rounds_per_block": 24,
+    "seed": 1214103,
+    "warmup_blocks": 3
+  }
+}
