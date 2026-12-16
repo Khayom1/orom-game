@@ -65,7 +65,11 @@ func _plot_lane(home:Node3D,lane:int)->Array[Vector3]:
 	var across:float=-signf(axis)*1.92
 	var local:Array[Vector3]
 	if lane==0:
-		local=[Vector3(0,.066,-2.40),Vector3(-signf(axis)*.58,.066,-.64),Vector3(0,.066,.11)]
+		# Keep the resident off the central player route between the sleeping
+		# alcove and living bench. The mirrored wall-side strip has room for
+		# a full capsule without entering the open doorway or cabinet.
+		var hall_side:=signf(axis)*3.25
+		local=[Vector3(hall_side,.066,-3.14),Vector3(hall_side,.066,-2.53),Vector3(hall_side,.066,-2.13)]
 	else:
 		local=[Vector3(across,.066,-6.67),Vector3(across-signf(axis)*.73,.066,-6.40),
 			Vector3(across-signf(axis)*.73,.066,-5.74),Vector3(across,.066,-5.69)]
