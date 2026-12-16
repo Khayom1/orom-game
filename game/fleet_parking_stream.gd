@@ -2,6 +2,7 @@ extends Node3D
 ## A pooled service vehicle is a normal live body only around a local visitor.
 ## Catalog records are independent of the original four network slots.
 const Catalog=preload("res://game/fleet_parking_catalog.gd")
+const Warmup=preload("res://game/minibus_geometry_warmup.gd")
 const MAX_ACTIVE:=4
 const ARRIVE_M:=68.0
 const LEAVE_M:=92.0
@@ -25,6 +26,9 @@ var _query_uses:=0
 var _awake_peak:=0
 var _build_peak_usec:=0
 var _rejected:Dictionary={}
+var _minibus:=Warmup.new()
+var _minibus_near:=false
+var _last_minibus_build:Dictionary={}
 
 func setup(host_game:Node3D)->void:
 	game=host_game
@@ -123,14 +127,24 @@ func _admission(bay:Dictionary,pose:Transform3D,stream:Node)->String:
 	_query_uses+=1
 	return "blocked_clearance" if not direct.intersect_shape(query,1).is_empty() else ""
 
+func _is_white_minibus(bay:Dictionary)->bool:
+	return bay.kind=="minibus" and bay.paint=="white"
+
+func _process(_delta:float)->void:
+	if not _minibus_near or not _offline():return
+	_minibus.step(Engine.get_process_frames())
+	if _minibus.mode in ["ready","original"]:set_process(false)
+
 func _attach(bay:Dictionary,pose:Transform3D,save:Node)->bool:
 	var began:=Time.get_ticks_usec()
 	var spec:Dictionary=Catalog.TYPES[bay.kind]
 	var kind:String=bay.kind
+	var target:=_is_white_minibus(bay)
 	if not _models.has(kind):
 		var cls:=load(spec.model) as Script
 		if cls==null:return false
 		_models[kind]=cls
+	var class_ready:=Time.get_ticks_usec() if target else 0
 	var car:RigidBody3D=_models[kind].new()
 	if not is_instance_valid(car) or not car.has_method("configure_owned"):
 		if is_instance_valid(car):car.free()
@@ -138,10 +152,15 @@ func _attach(bay:Dictionary,pose:Transform3D,save:Node)->bool:
 	car.configure_owned({"id":bay.id,"owner":Catalog.OWNER,"home":"parking_"+bay.site,
 		"kind":bay.kind,"at":bay.at,"yaw":bay.yaw,"color":Catalog.STYLES[bay.paint]},game._shore_height,game.climate)
 	car.set_meta("map_name",Catalog.title(bay))
+	var available:Dictionary=_minibus.finished() if target else {}
+	if not available.is_empty():car.set_meta(Warmup.META,available)
 	car.audio_enabled=not game.inspection and not game.smoke_test and not game.android_test
 	car.freeze=true
 	car.transform=pose
+	var before_ready:=Time.get_ticks_usec() if target else 0
 	add_child(car)
+	if not available.is_empty():car.remove_meta(Warmup.META)
+	var after_ready:=Time.get_ticks_usec() if target else 0
 	if car.get_meta("vehicle_kind","suv")!=kind or not save.attach_vehicle(car):
 		car.queue_free()
 		return false
@@ -156,7 +175,11 @@ func _attach(bay:Dictionary,pose:Transform3D,save:Node)->bool:
 	_settling[bay.id]=0.0
 	_peak=maxi(_peak,_live.size())
 	_attaches+=1;_rejected.erase(bay.id);_retry.erase(bay.id)
-	_build_peak_usec=maxi(_build_peak_usec,Time.get_ticks_usec()-began)
+	var ended:=Time.get_ticks_usec()
+	_build_peak_usec=maxi(_build_peak_usec,ended-began)
+	if target:_last_minibus_build={"id":bay.id,"script_usec":class_ready-began,
+		"configure_usec":before_ready-class_ready,"ready_usec":after_ready-before_ready,
+		"save_usec":ended-after_ready,"warm_used":car.get_meta("orom_rohbalad_white_used",false)}
 	attached.emit(car)
 	return true
 
@@ -198,6 +221,7 @@ func _physics_process(delta:float)->void:
 	var offer:Dictionary={}
 	var near:=ARRIVE_M
 	var target:=Transform3D.IDENTITY
+	_minibus_near=false
 	for id:String in _bays:
 		if _live.has(id) or int(_retry.get(id,0))>now:continue
 		var row:Dictionary=save.saved_vehicle(id)
@@ -205,6 +229,7 @@ func _physics_process(delta:float)->void:
 		if row.is_empty():continue
 		var candidate:=_next_pose(_bays[id],row)
 		var distance:=_xr(candidate.origin).distance_to(_xr(loc))
+		if distance<Warmup.LOOKAHEAD and _is_white_minibus(_bays[id]):_minibus_near=true
 		if distance<near:
 			offer=_bays[id];near=distance;target=candidate
 	if offer.is_empty():return
@@ -236,4 +261,5 @@ func map_points()->Array[Dictionary]:
 func diagnostics()->Dictionary:
 	return {"available_bays":_bays.size(),"resident":_live.keys(),"resident_peak":_peak,"attaches":_attaches,
 		"detaches":_detaches,"awake_peak":_awake_peak,"native_space_queries":_query_uses,"construction_peak_usec":_build_peak_usec,
-		"rejected":_rejected.duplicate(),"offline_only":true}
+		"rejected":_rejected.duplicate(),"offline_only":true,
+		"warm_white_minibus":_minibus.diagnostic(),"white_minibus_last_attach":_last_minibus_build.duplicate()}

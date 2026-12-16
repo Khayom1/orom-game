@@ -2,6 +2,8 @@ extends RefCounted
 ## «Роҳбалад» short-wheelbase passenger van. Original geometry, SI units,
 ## front -Z. No imported model or logo. Fixed trim is batched by assembly.
 const Model = preload("res://game/model.gd")
+const Data=preload("res://game/minibus_geometry_data.gd")
+const GEOMETRY_META:="orom_rohbalad_white_geometry"
 const RUBBER := Color("242a30")
 const CHARCOAL := Color("343c47")
 const SILVER := Color("b8c6c8")
@@ -22,9 +24,24 @@ const WHEEL_NAMES := ["WheelFL","WheelFR","WheelRL","WheelRR"]
 const RIM := Vector3(-.49,.77,-.68)
 const SHIFT := Vector3(0,.14,-.20)
 var paint := Color("e4e7e3")
+var _ready_meshes:Dictionary={}
+var captured_meshes:Dictionary={}
+var _capture:=false
 
-func build(van: RigidBody3D, body_color: Color) -> Node3D:
-	paint = body_color
+func build(van:RigidBody3D,body_color:Color,capture:=false)->Node3D:
+	paint=body_color
+	_capture=capture
+	captured_meshes.clear()
+	_ready_meshes={}
+	if not capture and body_color==Data.PAINT:
+		var payload:Variant=van.get_meta(GEOMETRY_META,null)
+		if payload is Dictionary and payload.size()==Data.PARTS.size():
+			var complete:=true
+			for label:String in Data.PARTS:
+				if not payload.get(label) is ArrayMesh:complete=false;break
+			if complete:
+				_ready_meshes=payload
+				van.set_meta("orom_rohbalad_white_used",true)
 	var root := Node3D.new()
 	root.name = "RohbaladArt"
 	van.add_child(root)
@@ -53,8 +70,18 @@ func build(van: RigidBody3D, body_color: Color) -> Node3D:
 		van.wheels.append(wheel)
 	return root
 
+func _builder(part:String)->RefCounted:
+	var result:=Model.new()
+	if _ready_meshes.has(part):result.cached_mesh=_ready_meshes[part]
+	return result
+
+func _finish(builder:RefCounted,parent:Node3D,title:String,part:String,distance:float,shadow:=true)->MeshInstance3D:
+	var result:MeshInstance3D=builder.finish(parent,title,distance,shadow)
+	if _capture:captured_meshes[part]=result.mesh
+	return result
+
 func _shell(root: Node3D) -> void:
-	var body := Model.new()
+	var body := _builder("shell")
 	# Undertray, shell and curved roof with shallow pressed rain channels.
 	body.box(Vector3(0,-.115,.10),Vector3(1.72,.19,4.99),RUBBER)
 	body.box(Vector3(0,.052,.85),Vector3(1.83,.085,3.65),CHARCOAL)
@@ -70,7 +97,7 @@ func _shell(root: Node3D) -> void:
 		body.box(Vector3(0,.245+i*.064,-2.44),Vector3(1.061,.018,.023),SILVER)
 	body.box(Vector3(0,-.032,-2.498),Vector3(.50,.113,.018),SILVER)
 	body.box(Vector3(0,.705,-1.266),Vector3(1.94,.093,.244),RUBBER)
-	var windows := Model.new()
+	var windows := _builder("glass")
 	# Raked windscreen, matching A-pillars and low swept wipers.
 	windows.panel(Vector3(0,1.14,-1.159), Vector3(.947,0,0),
 		Vector3(0,.399,.156),GLASS,"glass")
@@ -114,11 +141,12 @@ func _shell(root: Node3D) -> void:
 		body.box(Vector3(.043,y,-1.079),Vector3(.078,.013,.011),LAMP)
 	for i in 2:
 		body.box(Vector3(.007+i*.072,1.594+i*.06,-1.079),Vector3(.014,.06,.011),LAMP)
-	body.finish(root,"MinibusShell",105)
-	windows.finish(root,"WindscreenAndSideGlass",105,false)
+	_finish(body,root,"MinibusShell","shell",105)
+	_finish(windows,root,"WindscreenAndSideGlass","glass",105,false)
 
 func _side_door(part: Node3D, i: int) -> void:
-	var m := Model.new()
+	var label:String=Data.DOORS[i]
+	var m:=_builder(label)
 	var side := -1.0 if i%2==0 else 1.0
 	var width := 1.041 if i<2 else 1.008
 	var z := width*.5
@@ -139,17 +167,17 @@ func _side_door(part: Node3D, i: int) -> void:
 		m.beam(Vector3(0,.143,.051),Vector3(.167*side,.224,-.098),.048,.044,RUBBER)
 		m.soft_box(Vector3(side*.191,.277,-.086),Vector3(.164,.211,.085),.037,CHARCOAL)
 		m.box(Vector3(side*.191,.277,-.041),Vector3(.139,.192,.012),SILVER)
-	m.finish(part,"MovingDoor",105)
+	_finish(m,part,"MovingDoor",label,105)
 
 func _hood(part: Node3D) -> void:
-	var m := Model.new()
+	var m := _builder("hood")
 	m.soft_box(Vector3(0,-.055,-.537),Vector3(1.825,.082,1.068),.037,paint,"paint",Basis(Vector3.RIGHT,-.082))
 	for side in [-1,1]:
 		m.box(Vector3(.582*side,-.006,-.492),Vector3(.034,.026,.917),paint.darkened(.05),"paint",Basis(Vector3.RIGHT,-.082))
-	m.finish(part,"Bonnet",105)
+	_finish(m,part,"Bonnet","hood",105)
 
 func _tailgate(part: Node3D) -> void:
-	var m := Model.new()
+	var m := _builder("tailgate")
 	m.box(Vector3(0,-1.202,0),Vector3(1.804,.938,.082),paint,"paint")
 	for side in [-1,1]:
 		m.box(Vector3(.861*side,-.402,0),Vector3(.077,.796,.089),paint,"paint")
@@ -160,11 +188,11 @@ func _tailgate(part: Node3D) -> void:
 	m.box(Vector3(0,-1.04,.049),Vector3(1.798,.014,.018),TRIM)
 	m.box(Vector3(0,-1.235,.061),Vector3(.379,.045,.055),RUBBER)
 	m.box(Vector3(0,-1.405,.047),Vector3(.501,.121,.017),SILVER)
-	m.finish(part,"LuggageHatch",105)
+	_finish(m,part,"LuggageHatch","tailgate",105)
 
 func _lenses(root: Node3D) -> void:
-	var front := Model.new()
-	var back := Model.new()
+	var front := _builder("front_lamps")
+	var back := _builder("rear_lamps")
 	front.material("reflector").resource_name = "Clear lamp reflector"
 	back.material("stop").resource_name = "Red lamp"
 	for side in [-1,1]:
@@ -174,11 +202,11 @@ func _lenses(root: Node3D) -> void:
 		back.box(Vector3(.946*side,.566,2.735),Vector3(.092,.537,.031),TAIL,"stop")
 		back.box(Vector3(.946*side,.916,2.735),Vector3(.092,.129,.031),MARKER)
 		back.box(Vector3(.946*side,1.022,2.735),Vector3(.092,.05,.031),LAMP)
-	front.finish(root,"FrontLights",105,false)
-	back.finish(root,"RearLights",105,false)
+	_finish(front,root,"FrontLights","front_lamps",105,false)
+	_finish(back,root,"RearLights","rear_lamps",105,false)
 
 func _cabin(root: Node3D) -> void:
-	var m := Model.new()
+	var m := _builder("cabin")
 	# Four supported claim anchors at the front and first passenger row.
 	# Two rows of fixed upholstered benches behind them are visual only.
 	for i in 4:
@@ -208,8 +236,8 @@ func _cabin(root: Node3D) -> void:
 		for y in [.66,.68,.7]:
 			m.box(Vector3(x,y,-.665),Vector3(.122,.007,.009),SILVER)
 	m.rod(Vector3(-.49,.65,-.883),RIM,.045,RUBBER)
-	m.finish(root,"CoachCabin",38,false)
-	var steering := Model.new()
+	_finish(m,root,"CoachCabin","cabin",38,false)
+	var steering := _builder("steering")
 	for i in 24:
 		var a := TAU*i/24
 		var b := TAU*(i+1)/24
@@ -217,19 +245,21 @@ func _cabin(root: Node3D) -> void:
 	for a in [.04,PI-.04,PI*1.50]:
 		steering.beam(Vector3.ZERO,Vector3(.18*cos(a),.18*sin(a),0),.036,.018,SILVER)
 	steering.soft_box(Vector3.ZERO,Vector3(.178,.112,.063),.028,CHARCOAL)
-	steering.finish(root,"Steering",22,false).position = RIM
+	_finish(steering,root,"Steering","steering",22,false).position = RIM
 	for i in 2:
-		var blade := Model.new()
+		var label:="wiper_l" if i==0 else "wiper_r"
+		var blade := _builder(label)
 		blade.beam(Vector3.ZERO,Vector3(-.09,.373,0),.016,.019,RUBBER)
 		blade.box(Vector3(-.09,.387,-.008),Vector3(.026,.542,.016),RUBBER)
 		var pivot := Node3D.new()
 		root.add_child(pivot)
 		pivot.position = Vector3(-.428+.811*i,.747,-1.341)
 		pivot.rotation.x = .374
-		blade.finish(pivot,"WiperL" if i==0 else "WiperR",30,false)
+		_finish(blade,pivot,"WiperL" if i==0 else "WiperR",label,30,false)
 
 func _wheel_mesh() -> ArrayMesh:
-	var m := Model.new()
+	if _ready_meshes.has("wheel"):return _ready_meshes.wheel
+	var m := _builder("wheel")
 	m.rod(Vector3(-.126,0,0),Vector3(.119,0,0),.44,RUBBER,"matte",28)
 	m.rod(Vector3(.114,0,0),Vector3(.136,0,0),.413,CHARCOAL,"matte",28,.37)
 	m.rod(Vector3(.135,0,0),Vector3(.142,0,0),.271,SILVER,"matte",24)
@@ -240,6 +270,6 @@ func _wheel_mesh() -> ArrayMesh:
 		m.rod(Vector3(.161,.085*cos(a),.085*sin(a)),Vector3(.183,.085*cos(a),.085*sin(a)),.012,CHARCOAL,"matte",6)
 	m.rod(Vector3(.155,0,0),Vector3(.184,0,0),.071,SILVER,"matte",16)
 	var holder := Node3D.new()
-	var result := m.finish(holder,"SteelRim").mesh as ArrayMesh
+	var result:=_finish(m,holder,"SteelRim","wheel",0).mesh as ArrayMesh
 	holder.free()
 	return result
