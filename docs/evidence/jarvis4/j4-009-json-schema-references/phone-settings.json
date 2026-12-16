@@ -1,0 +1,14 @@
+{
+  "brightness": 0.85,
+  "dark": false,
+  "display_name": "Меҳмон",
+  "installed": [
+    "calculator",
+    "notes",
+    "flashlight"
+  ],
+  "note": "",
+  "reminder_minutes": 0,
+  "vibrate": true,
+  "volume": 0.55
+}

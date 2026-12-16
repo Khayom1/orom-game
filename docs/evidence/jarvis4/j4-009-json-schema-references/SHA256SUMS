@@ -1,0 +1,4 @@
+a8853e97fcc0c9fa5bc4aba4bbdcaa5692d214d7c367aa84da0e95a512d99d44  tools/jarvis4/j4-009-json-schema-references/ui_json.py
+0c617fb417e1032371ccaa9a52abe41a7a637f8c01604b1b660a4c250fedbe5e  tests/jarvis4/j4-009-json-schema-references/test_ui_json.py
+97ef09abaf78cc3dae52915cdeac23fbb4c4028a65df3d478bae7ab60e3f37b2  docs/evidence/jarvis4/j4-009-json-schema-references/README.md
+f54c9dcef3120f3eda16cd864e44e0c1f99bb622b53220a5ac73fdbc90bbf9a8  docs/evidence/jarvis4/j4-009-json-schema-references/phone-settings.json
