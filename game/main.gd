@@ -163,6 +163,13 @@ func _ready() -> void:
 	add_child(rural_world);rural_world.setup(player,climate,world_stream)
 	rural_world.door_sound.connect(func(p:Vector3,opening:bool):soundscape.event(&"slide" if opening else &"latch",p,.78))
 	player.terrain_ready=rural_world.is_ground_ready
+	# Local ambient hens share neither collision nor save/LAN authority.
+	var hen_plot := settlement.get_node_or_null("home_02") as Node3D
+	if hen_plot != null:
+		var hens := preload("res://game/courtyard_hens.gd").new()
+		hens.name = "CourtyardHens"
+		add_child(hens)
+		hens.setup(hen_plot,player,climate,rural_world.is_ground_ready)
 	rural_banks=RuralBanks.new();rural_banks.name="RiverbankDetail"
 	add_child(rural_banks);rural_banks.setup(player,rural_world.is_ground_ready)
 	rural_life=RuralLife.new();rural_life.name="RuralLives"
