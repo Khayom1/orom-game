@@ -7,6 +7,7 @@ signal action_event(action: String, phase: String)
 const JumpPose = preload("res://game/jump_pose.gd")
 const SwimPose = preload("res://game/swim_pose.gd")
 const NpcGaitPhase = preload("res://game/npc_gait_phase.gd")
+const NpcPlantedSole = preload("res://game/npc_planted_sole.gd")
 var jump_pose := JumpPose.new()
 var swim_pose := SwimPose.new()
 var _physical_swim_pose := Vector2(-1,-1)
@@ -390,7 +391,7 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	swim_pose.apply_legs(skeleton,_bones)
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
-		_ground_feet(delta)
+		_ground_feet(delta, measure_gait and not first_person and action_name.is_empty() and _drive_weight < .01)
 	if _first_person and arms_skeleton != null:
 		for bone in range(_arm_pose_map.size()):
 			if _arm_pose_map[bone] >= 0:
@@ -874,7 +875,7 @@ func diagnostics() -> Dictionary:
 		"bones": skeleton.get_bone_count() if skeleton != null else 0,
 		"clip": active_clip, "action": action_name, "first_person_arms": _first_person and arms != null}
 
-func _ground_feet(delta: float) -> void:
+func _ground_feet(delta: float, fit_planted_npc: bool = false) -> void:
 	# Close actors only; two support rays, never a second body simulation.
 	var view := get_viewport().get_camera_3d()
 	if view != null and view.global_position.distance_squared_to(global_position)>196.0: return
@@ -893,8 +894,25 @@ func _ground_feet(delta: float) -> void:
 		if not hit.is_empty() and world.y-global_position.y < 0.23:
 			wanted = clampf((hit.position as Vector3).y+0.065-world.y,-0.16,0.19)
 		_feet_offset[side] = move_toward(float(_feet_offset[side]),wanted,delta*1.6)
-		if absf(_feet_offset[side])<0.003: continue
-		var destination := skeleton.to_local(world+Vector3.UP*float(_feet_offset[side]))
+		var legacy_offset := float(_feet_offset[side]) if absf(_feet_offset[side]) >= .003 else 0.0
+		var sole_fit := Transform3D(foot.basis, Vector3.ZERO)
+		if fit_planted_npc and not hit.is_empty() and world.y-global_position.y < .23:
+			var plane_normal: Vector3 = hit.normal
+			var support := hit.collider as StaticBody3D
+			if plane_normal.y >= .88 and plane_normal.y <= .998 and support != null and not (support is AnimatableBody3D) and (support.collision_layer & 1) != 0 and support.constant_linear_velocity.is_zero_approx() and support.constant_angular_velocity.is_zero_approx():
+				var plane_position: Vector3 = hit.position
+				var predicted_gap := (world + Vector3.UP * legacy_offset - plane_position).dot(plane_normal)
+				if absf(predicted_gap - .065) < .085:
+					var phase := animator.current_animation_position / maxf(animator.current_animation_length, .001)
+					var stance := NpcPlantedSole.stance_weight(active_clip, phase, 0 if side == "L" else 1, model_index)
+					sole_fit = NpcPlantedSole.fitted_basis(foot.basis, skeleton.global_basis, plane_normal, stance)
+		var offset := legacy_offset + sole_fit.origin.y
+		if is_zero_approx(legacy_offset) and absf(sole_fit.origin.y) < .0001:
+			if not sole_fit.basis.is_equal_approx(foot.basis):
+				foot.basis = sole_fit.basis
+				skeleton.set_bone_global_pose(foot_id, foot)
+			continue
+		var destination := skeleton.to_local(world + Vector3.UP * offset)
 		var hip := skeleton.get_bone_global_pose(upper)
 		var knee := skeleton.get_bone_global_pose(lower)
 		var first := hip.origin.distance_to(knee.origin)
@@ -913,5 +931,5 @@ func _ground_feet(delta: float) -> void:
 		knee.basis=Basis(Quaternion((adjusted.origin-knee.origin).normalized(),(destination-knee.origin).normalized()))*knee.basis
 		skeleton.set_bone_global_pose(lower,knee)
 		adjusted=skeleton.get_bone_global_pose(foot_id)
-		adjusted.basis=foot.basis
+		adjusted.basis = sole_fit.basis
 		skeleton.set_bone_global_pose(foot_id,adjusted)
