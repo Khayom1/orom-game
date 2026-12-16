@@ -1,0 +1,204 @@
+{
+  "assertions": 26413,
+  "canonical_graph_fingerprint": "a7b6a0413a93f7208392a57b32f1fe41143cf2c8490173da97fc6a923940f6be",
+  "canonical_summary": {
+    "authored_edge_rows": 185,
+    "authored_roles": {
+      "grandparent_of": 6,
+      "guardian_of": 12,
+      "parent_of": 137,
+      "partner": 26,
+      "sibling": 4
+    },
+    "directed_projected_identifications": 134,
+    "explicit_directed_roles": {
+      "child": 137,
+      "grandchild": 6,
+      "grandparent": 6,
+      "guardian": 12,
+      "parent": 137,
+      "partner": 52,
+      "sibling": 8,
+      "ward": 12
+    },
+    "ordered_explicit_pairs": 358,
+    "path_derived_indications_not_source_edges": {
+      "child_of_recorded_sibling": 6,
+      "grandchild_via_recorded_parents": 16,
+      "grandparent_via_recorded_parents": 16,
+      "sibling_of_recorded_parent": 6,
+      "sibling_via_recorded_shared_parent": 90
+    },
+    "public_stock_homes": 9,
+    "public_stock_residents": 18,
+    "real_identities": 0,
+    "roster_households": 40,
+    "roster_people": 159
+  },
+  "counts": {
+    "141_roster_only_never_receive_assignment": 141,
+    "all_18_only_own_exact_stock_home_and_private_bed_reference": 18,
+    "all_canonical_source_or_roster_digests": 14,
+    "all_original_explicit_roles_both_directions_and_actor_pair_wire": 358,
+    "all_scoped_home_results_non_actionable": 159,
+    "all_shared_parent_edges_projected_with_reciprocity": 45,
+    "aunt_uncle_neutral_collateral_term_and_inverse_not_extra_fact": 6,
+    "bad_or_nonlocal_scope_has_no_private_home_or_pair": 4,
+    "bilateral_fixture_evidence_does_not_allow_nonlocal_outreach": 1,
+    "both_portable_isolated_modes_no_bytecode": 1,
+    "both_versioned_readonly_draft_reference_schemas_all_stock_actors": 36,
+    "concrete_readonly_public_preimage": 31,
+    "cross_household_and_nonlocal_lookups_indistinguishable_from_unknown": 24620,
+    "entire_prior_presence_and_both_its_upstream_replays_unchanged": 1,
+    "exact_LR125_owner_cut_metadata": 1,
+    "exact_previous_evidence_only_publications": 1,
+    "exact_public_Git_blob_sha_and_size": 13,
+    "exact_public_stock_commit_and_tree": 1,
+    "guardianship_has_no_parental_lineage_or_home_inference": 1,
+    "independent_authored_projections_have_exact_counts": 1,
+    "invalid_bilateral_current_fiction_consent_cannot_disclose": 5,
+    "invalid_reciprocal_aged_source_edges_and_lineage_cycles": 18,
+    "native_header_known_but_not_a_fixture_parser": 1,
+    "new_fiction_cannot_emit_old_roster_or_existing_policy_authority": 1,
+    "new_fiction_cross_household_cousins_only_from_explicit_separate_consent": 1,
+    "no_native_save_path_or_unbounded_or_mutable_wire": 108,
+    "no_third_person_or_derived_edge_or_stale_fingerprint_as_source_fact": 72,
+    "noncanonical_duplicate_nonfinite_or_unshaped_draft": 144,
+    "only_published_dependency_module_sources_loaded": 1,
+    "p023_and_nonstock_person_never_materialize_from_draft": 4,
+    "p023_exact_grandparent_guardian_retained_not_new_inferred_parent_or_bed": 1,
+    "p023_roster_facts_unchanged_no_physical_admission": 3,
+    "partners_never_promoted_to_marriage_license_title_or_kin_inference": 1,
+    "permuting_either_synthetic_input_order_never_changes_stable_graph": 1,
+    "presence_work_absence_no_household_action_even_with_exact_partner": 1,
+    "prior_independent_receipts_no_native_or_physical_authority": 1,
+    "public_history_kin_is_redundant_not_a_new_kin_canon": 1,
+    "reject_wrong_version_stale_identity_private_cross_home_and_permission_injection": 396,
+    "scope_named_stock_source_matches_git_bytes": 11,
+    "scoped_third_person_alias_stale_scope_or_unused_consent_non_disclosure": 6,
+    "source_partner_label_only": 1,
+    "synthetic_alias_duplicate_age_stage_geography_or_missing_slots": 7,
+    "two_parent_chain_is_distinct_from_written_grandparent": 16,
+    "unknown_target_no_identity_echo": 159
+  },
+  "detached_wire_versions_not_native_imports": {
+    "1": {
+      "effects": {
+        "is_actual_presence": false,
+        "may_activate": false,
+        "may_claim_home": false,
+        "may_enroll": false,
+        "may_enter_private_space": false,
+        "may_restore_native_save": false,
+        "may_rewrite_record": false,
+        "may_start_meeting": false,
+        "may_travel": false,
+        "may_use_bed": false,
+        "may_visit": false
+      },
+      "schema": "orom.lr125.kinship.detached-draft-compatibility/1",
+      "status": "compatible_detached_references_only",
+      "wire_version": 1,
+      "wrote_or_imported_nothing": true
+    },
+    "2": {
+      "effects": {
+        "is_actual_presence": false,
+        "may_activate": false,
+        "may_claim_home": false,
+        "may_enroll": false,
+        "may_enter_private_space": false,
+        "may_restore_native_save": false,
+        "may_rewrite_record": false,
+        "may_start_meeting": false,
+        "may_travel": false,
+        "may_use_bed": false,
+        "may_visit": false
+      },
+      "schema": "orom.lr125.kinship.detached-draft-compatibility/1",
+      "status": "compatible_detached_references_only",
+      "wire_version": 2,
+      "wrote_or_imported_nothing": true
+    }
+  },
+  "live_permissions_or_devices_verified": false,
+  "new_fiction_fixture_not_canonical": {
+    "actor_namespace_prefix": "sim125_",
+    "fiction_only_consented_cousin_projection": {
+      "actor": "sim125_left_cousin",
+      "effects": {
+        "is_actual_presence": false,
+        "may_activate": false,
+        "may_claim_home": false,
+        "may_enroll": false,
+        "may_enter_private_space": false,
+        "may_restore_native_save": false,
+        "may_rewrite_record": false,
+        "may_start_meeting": false,
+        "may_travel": false,
+        "may_use_bed": false,
+        "may_visit": false
+      },
+      "explicit_roles_of_actor": [],
+      "explicit_roles_of_other": [],
+      "graph_fingerprint": "3aef7772467ab89f7b446744ca77d7056d1e58325ce949caef86b99a3495108d",
+      "linked_source_policies": [],
+      "other": "sim125_right_cousin",
+      "projected_lineage_roles": [
+        "cousin_via_sibling_parents"
+      ],
+      "projected_lineage_roles_of_actor": [
+        "cousin_via_sibling_parents"
+      ],
+      "provenance": "new_fiction_sandbox_only",
+      "schema": "orom.lr125.kinship.pair/1",
+      "source_roster_ref": null,
+      "status": "authored_or_projected_fictional_relation_only"
+    },
+    "private_default_status": "not_disclosed",
+    "scenario_graph_fingerprint": "3aef7772467ab89f7b446744ca77d7056d1e58325ce949caef86b99a3495108d",
+    "scenario_namespace": "new_fiction_sandbox_only"
+  },
+  "runtime_stock_or_house_or_actual_saves_or_remote_state_changed": false,
+  "schema": "orom.lr125.household-graph-portable-source-evidence/1",
+  "source": {
+    "history_public_independent_join": {
+      "bytes": 134342,
+      "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "git_blob": "8180343d7080115d1a08304e38d8c18eb8fca267",
+      "households": 40,
+      "kin_reference_already_canonical": 40,
+      "scope": "fictional_histories_not_runtime",
+      "sha256": "ae1630b9ce5eac3689b035768ca48771f3a92a51a8de8b2ca230a51ed200f336"
+    },
+    "owner_public_readback": {
+      "bytes": 657918,
+      "commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+      "git_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+      "lane1": "- 1. Complete household and kinship graph for all grounded residents: stable identities, parents/children, siblings, spouses, grandparents, extended relatives, reciprocal relationships, age consistency, home/bed ownership, privacy, save compatibility. Do not fabricate existing roster facts; explicitly distinguish new fictional design from existing records.",
+      "scopeTitle": "## LR-125 — JARVIS 2: complete prior work, then six-worker rural social life and personal vehicle identity",
+      "sha256": "5a542968ad0c00bc13f9ee8d123f241d12deee07ed86025ea3dbb4c81b1080b7"
+    },
+    "previous_household_commit": "e6355c9b7af4655e157673998813c2cb4e576f87",
+    "previous_household_files_rechecked": 8,
+    "previous_household_peer_assertions": 2484,
+    "previous_presence_commit": "a98288ddf09af33bc90f9863b4724e63cbc0ffea",
+    "previous_presence_files_rechecked": 5,
+    "previous_presence_peer_receipt": {
+      "author_manifest": "798d823bd80d9d573ff1d434129ad9a2dae524b45bdbcbeba145f3bce2cedca1",
+      "compatible_absences": 72,
+      "duplicate_or_stale_occupancy_order_cases_held": 288,
+      "duty_cases": 144,
+      "native": false,
+      "stale_absences_held": 72
+    },
+    "stock_named_supporting_file_count": 11,
+    "stock_save_source_only_sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+  },
+  "status": "CANONICAL_FICTIONAL_GRAPH_COMPLETE_FOR_EXACT_ROSTER__NATIVE_AND_FURTHER_FICTION_AUTHORITY_HELD",
+  "worker": {
+    "configuration_only": true,
+    "effort": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}

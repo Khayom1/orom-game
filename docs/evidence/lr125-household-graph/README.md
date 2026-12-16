@@ -1,0 +1,7 @@
+# OROM LR-125: fictional household and kinship evidence
+
+This is an offline source fixture, not game integration. The source and its independent reviewer were replayed against exact, pinned public inputs using Python's standard and optimized modes; each reproduced its frozen JSON receipt byte for byte (26,413 author and 54,557 independent assertions).
+
+There are 159 fictional roster entries in 40 households, 185 explicitly authored relationship edges, and 134 separately labelled directed derivations. Only 18 residents in nine homes have a stock-source assignment reference. The fixture never grants entry, title, occupancy or native save authority; p023 remains unplaced. It does not infer marriage, parentage or property from co-residence. Nonlocal and third-party queries return the same blank reply whenever the fixture's trusted scope does not cover them. Scope and graph construction are fixture inputs, not a host authorization mechanism.
+
+This selection preserves the exact source, public provenance, two test programs and two receipts. They use the independently matched stock reference b4b69a392ca76e466fcdce5cdce02d6bed38a5a1 and require the pinned public predecessor archives and detached source laid out as expected by the test programs. See both programs' --help and the provenance table; the selection is not a self-contained reproduction of those archives. No stock files are changed. No game runtime, device build, file import or release was run.

@@ -1,0 +1,120 @@
+{
+  "owner": {
+    "commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+    "git_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+    "sha256": "5a542968ad0c00bc13f9ee8d123f241d12deee07ed86025ea3dbb4c81b1080b7",
+    "bytes": 657918,
+    "scopeTitle": "## LR-125 — JARVIS 2: complete prior work, then six-worker rural social life and personal vehicle identity",
+    "lane1": "- 1. Complete household and kinship graph for all grounded residents: stable identities, parents/children, siblings, spouses, grandparents, extended relatives, reciprocal relationships, age consistency, home/bed ownership, privacy, save compatibility. Do not fabricate existing roster facts; explicitly distinguish new fictional design from existing records."
+  },
+  "household": {
+    "commit": "e6355c9b7af4655e157673998813c2cb4e576f87",
+    "url": "https://github.com/Khayom1/orom-game/commit/e6355c9b7af4655e157673998813c2cb4e576f87",
+    "all_paths_in_evidence_prefix": true,
+    "rows": [
+      {
+        "file": "README.md",
+        "blob": "7d4e567ddaf12cbfea13259e7203e4c9d9e561ab",
+        "sha256": "b231c2ec18b07b49d1637bee98901871ae5ebd3b1c93a8d0931b005f1e4bebdb",
+        "bytes": 1469
+      },
+      {
+        "file": "SHA256SUMS",
+        "blob": "da81c6a1e6e3611b1573c8ff61166ec1073f511e",
+        "sha256": "3a6dbdedf5bd8b053ad6bda1f74557d95e27b78f297ccbbffb6d8290ff8e9263",
+        "bytes": 602
+      },
+      {
+        "file": "household_scope.py",
+        "blob": "fb3af0c4fd86f16f479c9afe345fbf0bc0fedc73",
+        "sha256": "78cea7cc534678b03c7ddef97732031598f2610600211582ce4eda914889e721",
+        "bytes": 20485
+      },
+      {
+        "file": "independent-replay.json",
+        "blob": "c524e2cc23fc8021fc682ac0373e693d196dc99b",
+        "sha256": "b3c9bfbdd9ed82582608c40d604a27fed4df798084ac5049a5e356ad0da08fc9",
+        "bytes": 477
+      },
+      {
+        "file": "independent_household.py",
+        "blob": "a63628f9df2d76aa4e1822993eddc72725917ee4",
+        "sha256": "2249a53b57fbbbe820b1d36ed4eccf0266d2f0912356c41e6f03c6ca31f028ab",
+        "bytes": 3286
+      },
+      {
+        "file": "pinned_source.py",
+        "blob": "5bbc3eacf190fa685144ba621c11e87cd1dd1d81",
+        "sha256": "d6f1f0d3449c24d05a22beef1dfc4d6c55df7b79a4a01fbbe9ff8e2cefa35ade",
+        "bytes": 14040
+      },
+      {
+        "file": "source-replay.json",
+        "blob": "92a0d0fa7f2c82967956fddeb72883d47f2d730a",
+        "sha256": "bf8598ed7a0d1af026569971ebf9cfc2ce4deb7c50a0620400080dca5030f4ab",
+        "bytes": 17899
+      },
+      {
+        "file": "verify_household_scope.py",
+        "blob": "86cb8220f3b003ad242ac8ae89502e3d1cb7cde5",
+        "sha256": "2191075669d753f1775a89bdf32ee96eba2b4efffe25b03ea29ce4801ab40374",
+        "bytes": 32253
+      }
+    ]
+  },
+  "presence": {
+    "commit": "a98288ddf09af33bc90f9863b4724e63cbc0ffea",
+    "url": "https://github.com/Khayom1/orom-game/commit/a98288ddf09af33bc90f9863b4724e63cbc0ffea",
+    "paths": [
+      "docs/evidence/lr118-household-presence-source-review/README.md",
+      "docs/evidence/lr118-household-presence-source-review/author/freeze-manifest.json",
+      "docs/evidence/lr118-household-presence-source-review/author/presence_arbitration.py",
+      "docs/evidence/lr118-household-presence-source-review/author/public-readback.json",
+      "docs/evidence/lr118-household-presence-source-review/author/replay_presence.py",
+      "docs/evidence/lr118-household-presence-source-review/author/source-replay.json",
+      "docs/evidence/lr118-household-presence-source-review/peer/replay-IB.json",
+      "docs/evidence/lr118-household-presence-source-review/peer/review_duty.py"
+    ],
+    "rows": [
+      {
+        "path": "docs/evidence/lr118-household-presence-source-review/author/freeze-manifest.json",
+        "git_blob": "4f17db1ead40ccebfd20f4eca5a6c473170d13d8",
+        "sha256": "798d823bd80d9d573ff1d434129ad9a2dae524b45bdbcbeba145f3bce2cedca1",
+        "bytes": 1791
+      },
+      {
+        "path": "docs/evidence/lr118-household-presence-source-review/author/presence_arbitration.py",
+        "git_blob": "d6d089528175cc767f63b1ff1c7a0fbe44e6940a",
+        "sha256": "16f934a21b67468d5a83904e6ca9194e133620db75679b8b29f987fdd057d0df",
+        "bytes": 14889
+      },
+      {
+        "path": "docs/evidence/lr118-household-presence-source-review/author/source-replay.json",
+        "git_blob": "c76a7d9dc37687eec33defa40c1b0011d063ee62",
+        "sha256": "ed0cb059e62107b0c1f22ef57dce80201fb7b41938a384c087e016e8e69336a5",
+        "bytes": 4514
+      },
+      {
+        "path": "docs/evidence/lr118-household-presence-source-review/peer/replay-IB.json",
+        "git_blob": "adf9fa45c0bd88dcc2658f9f8e5d0d299b33948a",
+        "sha256": "07e8530419c95b0ccff446886677f076465e5df04164f1634b2949a4fc94f30a",
+        "bytes": 246
+      },
+      {
+        "path": "docs/evidence/lr118-household-presence-source-review/peer/review_duty.py",
+        "git_blob": "1f10aaac69ad66ed277a710c0683d382da9f900e",
+        "sha256": "7ce6258cc0d41ae91608528da89feb572f7c6285607373826ba72a9c2e2c38fc",
+        "bytes": 2557
+      }
+    ]
+  },
+  "history": {
+    "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "sha256": "ae1630b9ce5eac3689b035768ca48771f3a92a51a8de8b2ca230a51ed200f336",
+    "git_blob": "8180343d7080115d1a08304e38d8c18eb8fca267",
+    "bytes": 134342,
+    "scope": "fictional_histories_not_runtime",
+    "households": 40,
+    "kin_reference_already_canonical": 40
+  }
+}

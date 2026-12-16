@@ -1,0 +1,293 @@
+{
+  "bounded_independent_new_fiction": {
+    "age_outcomes": {
+      "grandparent_of_admitted": 52,
+      "grandparent_of_refused": 204,
+      "guardian_of_admitted": 60,
+      "guardian_of_refused": 196,
+      "parent_of_admitted": 79,
+      "parent_of_refused": 177,
+      "partner_admitted": 100,
+      "partner_refused": 156,
+      "sibling_admitted": 256
+    },
+    "age_threshold_tests": 1280,
+    "incompatible_generation_depths_refused": true,
+    "no_real_person_or_location": true,
+    "same_depth_routed_ancestor_from_separate_fiction": [
+      {
+        "actor": "sim125_peer_ancestor",
+        "effects": {
+          "is_actual_presence": false,
+          "may_activate": false,
+          "may_claim_home": false,
+          "may_enroll": false,
+          "may_enter_private_space": false,
+          "may_restore_native_save": false,
+          "may_rewrite_record": false,
+          "may_start_meeting": false,
+          "may_travel": false,
+          "may_use_bed": false,
+          "may_visit": false
+        },
+        "explicit_roles_of_actor": [],
+        "explicit_roles_of_other": [],
+        "graph_fingerprint": "6a964b4e35c6f13d1d30b147c39f896a2c91df366a93c4f0d1de48c1a11a7189",
+        "linked_source_policies": [],
+        "other": "sim125_peer_desc",
+        "projected_lineage_roles": [
+          "descendant_via_recorded_parents"
+        ],
+        "projected_lineage_roles_of_actor": [
+          "ancestor_via_recorded_parents"
+        ],
+        "provenance": "new_fiction_sandbox_only",
+        "schema": "orom.lr125.kinship.pair/1",
+        "source_roster_ref": null,
+        "status": "authored_or_projected_fictional_relation_only"
+      },
+      {
+        "actor": "sim125_peer_desc",
+        "effects": {
+          "is_actual_presence": false,
+          "may_activate": false,
+          "may_claim_home": false,
+          "may_enroll": false,
+          "may_enter_private_space": false,
+          "may_restore_native_save": false,
+          "may_rewrite_record": false,
+          "may_start_meeting": false,
+          "may_travel": false,
+          "may_use_bed": false,
+          "may_visit": false
+        },
+        "explicit_roles_of_actor": [],
+        "explicit_roles_of_other": [],
+        "graph_fingerprint": "6a964b4e35c6f13d1d30b147c39f896a2c91df366a93c4f0d1de48c1a11a7189",
+        "linked_source_policies": [],
+        "other": "sim125_peer_ancestor",
+        "projected_lineage_roles": [
+          "ancestor_via_recorded_parents"
+        ],
+        "projected_lineage_roles_of_actor": [
+          "descendant_via_recorded_parents"
+        ],
+        "provenance": "new_fiction_sandbox_only",
+        "schema": "orom.lr125.kinship.pair/1",
+        "source_roster_ref": null,
+        "status": "authored_or_projected_fictional_relation_only"
+      }
+    ],
+    "shared_guardian_not_lineage": true
+  },
+  "canonical_source_rebuild": {
+    "authored_edge_count": 185,
+    "authored_edge_kind": {
+      "grandparent_of": 6,
+      "guardian_of": 12,
+      "parent_of": 137,
+      "partner": 26,
+      "sibling": 4
+    },
+    "canonical_pair_queries": 25281,
+    "derived_directed_notes_count": 134,
+    "derived_role_counts": {
+      "child_of_recorded_sibling": 6,
+      "grandchild_via_recorded_parents": 16,
+      "grandparent_via_recorded_parents": 16,
+      "sibling_of_recorded_parent": 6,
+      "sibling_via_recorded_shared_parent": 90
+    },
+    "explicit_directed_records": [
+      358,
+      370
+    ],
+    "households": 40,
+    "lateral_with_separate_guardianship": 6,
+    "matching_own_or_partner_kin_observations": 480,
+    "never_infers_existing_cousins_or_legal_rights": true,
+    "p023_original_facts_held_without_footing": {
+      "p023_n01": {
+        "catalog_household_known": true,
+        "stock_home_reference": false
+      },
+      "p023_n02": {
+        "catalog_household_known": true,
+        "stock_home_reference": false
+      },
+      "p023_n03": {
+        "catalog_household_known": true,
+        "stock_home_reference": false
+      }
+    },
+    "people": 159,
+    "private_blank_by_context": {
+      "cross_household": 7772,
+      "cross_site": 16848,
+      "local_unrelated": 22,
+      "self": 159
+    },
+    "recomputed_parent_paths": 153,
+    "stock_homes": 9,
+    "stock_profiles": 18
+  },
+  "counts": {
+    "all_directed_canonical_positive_results_are_bounded_first_person": 480,
+    "all_unmounted_people_lack_home_rights": 141,
+    "archived_replay_selects_legacy_blob_key_inside_subscript_and_checks_all_three": 1,
+    "authored_edges_never_derived_or_extra": 1,
+    "basis_identities_are_readonly_mappings": 4,
+    "both_boundary_families_replay_exact_author_for_current_mode": 1,
+    "byte_uniform_pair_privacy_blank": 24801,
+    "canonical_fingerprint_exact_same_preimage": 1,
+    "collateral_projection_not_restarting_guardianship": 6,
+    "derived_label_counts_never_mutate_authored_graph": 1,
+    "different_valid_age_parent_path_lengths_fail_closed": 1,
+    "effect_flags_all_false": 25281,
+    "exact_stock_or_fictional_roster_preimage": 14,
+    "frozen_author_preimage": 5,
+    "game_text_only_raw_index_parity": 11,
+    "home_reference_owner_only_and_never_rights": 159,
+    "households_not_presence": 1,
+    "identical_old_scope_value_fails_current_object_bound_query": 2,
+    "independent_age_boundary_thresholds_exact": 1280,
+    "independent_minimal_rule_witness_sets_not_biological_inference": 1,
+    "inert_versions_accept_own_exact_references_only": 72,
+    "invalid_encoding_numeric_duplicate_or_deep_draft_never_accepted": 72,
+    "legitimate_graph_fingerprint_immutable": 1,
+    "malformed_version_alias_scope_and_target_hold": 216,
+    "mandatory_all_three_public_checks_for_both_metadata_shapes": 13,
+    "matched_roster_households_exactly": 1,
+    "native_format_only_as_known_text_constant": 1,
+    "native_or_unbounded_shape_rejected_before_decoder": 108,
+    "new_fiction_defaults_cross_household_to_blank": 547,
+    "new_fiction_no_bed_writers_or_exact_graph_claim": 547,
+    "no_p023_save_based_birth_or_placement_activation": 1,
+    "only_verified_legacy_bed_and_room_assignment": 18,
+    "p023_real_source_kin_not_home_fixture": 3,
+    "published_pure_scope_predicate_rejects_untyped_values": 1,
+    "reciprocal_role_orientation_even_across_two_new_homes": 547,
+    "reported_scope_is_not_world_or_presence_authority": 1,
+    "same_identity_wrong_site_private_slot_blank": 159,
+    "same_length_roster_pin_drift_refused_before_graph_model": 1,
+    "shared_guardian_never_yields_parent_sibling_or_cousin_projection": 1,
+    "source_object_authenticity_reliant_on_trusted_in_process_graph_factory": 1,
+    "source_parent_path_support_is_stable_under_permutation": 3,
+    "stock_git_owner_and_tree": 1,
+    "two_equal_length_parent_paths_choose_one_stable_witness": 2,
+    "typed_disclosure_scope_bound_reciprocal_privacy": 12,
+    "unbound_site_rejects_even_real_canonical_fixture_bytes": 18,
+    "valid_detached_references_are_not_runtime_scope_replay_authority": 18
+  },
+  "defensive_notes": {
+    "archive_checker_dual_metadata_schema_verified": "The legacy blob versus git_blob conditional is inside the row subscript, not a bypass: both metadata shapes check length, SHA-256 and Git object ID. Independent loop rereads all 13 pinned public inputs.",
+    "graph_seal_limit": "Constructor/type/marker qualify a caller-supplied detached object; graph input and scope must remain trusted exact in-process producer observations or be validated independently at a future adapter. Private Python conventions and all-false outputs are not object authenticity.",
+    "only_defensive_source_checks_no_forged_permissions_or_native_treatment": true,
+    "probed_native_privacy_or_modification": false
+  },
+  "exact_independent_prior_public_readbacks": {
+    "household/README.md": "7d4e567ddaf12cbfea13259e7203e4c9d9e561ab",
+    "household/SHA256SUMS": "da81c6a1e6e3611b1573c8ff61166ec1073f511e",
+    "household/household_scope.py": "fb3af0c4fd86f16f479c9afe345fbf0bc0fedc73",
+    "household/independent-replay.json": "c524e2cc23fc8021fc682ac0373e693d196dc99b",
+    "household/independent_household.py": "a63628f9df2d76aa4e1822993eddc72725917ee4",
+    "household/pinned_source.py": "5bbc3eacf190fa685144ba621c11e87cd1dd1d81",
+    "household/source-replay.json": "92a0d0fa7f2c82967956fddeb72883d47f2d730a",
+    "household/verify_household_scope.py": "86cb8220f3b003ad242ac8ae89502e3d1cb7cde5",
+    "presence/author/freeze-manifest.json": "4f17db1ead40ccebfd20f4eca5a6c473170d13d8",
+    "presence/author/presence_arbitration.py": "d6d089528175cc767f63b1ff1c7a0fbe44e6940a",
+    "presence/author/source-replay.json": "c76a7d9dc37687eec33defa40c1b0011d063ee62",
+    "presence/peer/replay-IB.json": "adf9fa45c0bd88dcc2658f9f8e5d0d299b33948a",
+    "presence/peer/review_duty.py": "1f10aaac69ad66ed277a710c0683d382da9f900e"
+  },
+  "household": "e6355c9b7af4655e157673998813c2cb4e576f87",
+  "native_world_save_device_APK_stock_or_cost_changed": false,
+  "owner": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "owner_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+  "pins": {
+    "author_graph": "0c850ee3a12806491e2ca889c91acf65ee21815700a9086da2d9368f7e186fd2",
+    "author_manifest": "c46fc23ba86bc4f76c48d50d93c81a47cf2d270f26ae20cf7dcc4db082505b0a",
+    "author_named_assertions": 26413,
+    "author_replay": "ed0aa9b4f3bf41b32b7fd0fe66faf852cc4799279866f7332559dcaeb65a8b1c",
+    "author_replay_script": "4e29679d76994f2f4d81f411f207beafba4bc5dfb45919554195671c29db6a48",
+    "baseline_lane6_untouched": "6db48ba570fcfdffc08b58c836dd4c2c4fb2fa55382e311afd6d7db35a0b02b0",
+    "native_save_script_hash_static_only": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+  },
+  "presence": "a98288ddf09af33bc90f9863b4724e63cbc0ffea",
+  "result": "ACCEPT_EXACT_GROUNDED_AND_MARKED_FICTION_PORTABLE_CONTRACT__HOLD_GENERAL_CALLER_TRUST_CUSTODY_AND_ANY_SAVE_NATIVE",
+  "roster": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "schema": "orom.lr125.household-graph-exact-source-independent-peer/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "total_independent_assertions": 54557,
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "typed_inert_draft_matrix": {
+    "case_counts": {
+      "bad_scope_owner_key": 18,
+      "bool_occupancy_field": 18,
+      "cross_scene_structure": 18,
+      "current_viewer_not_serialized": 18,
+      "duplicate_but_sorted_edge_refs": 18,
+      "empty": 18,
+      "ephemeral_clock_not_detached_revision": 18,
+      "explicit_empty_edge_list_no_authority": 18,
+      "explicit_two_selected_current_participants": 18,
+      "floating_version": 18,
+      "incident_edge_wrong_other_omitted": 18,
+      "memoryview": 18,
+      "mutable_bytearray": 18,
+      "native_magic_not_a_save_sample": 18,
+      "not_bounded": 18,
+      "not_bytes": 18,
+      "private_v1": 18,
+      "private_v2": 18,
+      "v1_cannot_adopt_edges": 18,
+      "v1_cannot_adopt_fingerprint": 18,
+      "v2_missing_explicit_edges": 18,
+      "v2_missing_graph_fingerprint": 18
+    },
+    "exact_stock_viewers": 18,
+    "native_or_actual_saves_opened": 0,
+    "no_file_io_or_state_change_from_inspector": true,
+    "wire_reference_compatibility_never_proves_a_runtime_lease": true,
+    "wire_version_positive_shapes": [
+      {
+        "effects": {
+          "is_actual_presence": false,
+          "may_activate": false,
+          "may_claim_home": false,
+          "may_enroll": false,
+          "may_enter_private_space": false,
+          "may_restore_native_save": false,
+          "may_rewrite_record": false,
+          "may_start_meeting": false,
+          "may_travel": false,
+          "may_use_bed": false,
+          "may_visit": false
+        },
+        "schema": "orom.lr125.kinship.detached-draft-compatibility/1",
+        "status": "compatible_detached_references_only",
+        "wire_version": 1,
+        "wrote_or_imported_nothing": true
+      },
+      {
+        "effects": {
+          "is_actual_presence": false,
+          "may_activate": false,
+          "may_claim_home": false,
+          "may_enroll": false,
+          "may_enter_private_space": false,
+          "may_restore_native_save": false,
+          "may_rewrite_record": false,
+          "may_start_meeting": false,
+          "may_travel": false,
+          "may_use_bed": false,
+          "may_visit": false
+        },
+        "schema": "orom.lr125.kinship.detached-draft-compatibility/1",
+        "status": "compatible_detached_references_only",
+        "wire_version": 2,
+        "wrote_or_imported_nothing": true
+      }
+    ]
+  }
+}
