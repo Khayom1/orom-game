@@ -1,0 +1,500 @@
+{
+  "physical": {
+    "actual_replay_named_projection_controls": 14,
+    "checked_public_paths": [
+      "game/main.gd",
+      "game/rural_layout.gd",
+      "game/rural_world.gd",
+      "game/world_stream.gd"
+    ],
+    "counts": {
+      "32": {
+        "full_candidate_work": {
+          "array_instances": 1574,
+          "dictionary_duplicates": 1552,
+          "dictionary_instances": 3166,
+          "legacy_parts_calls": 1529,
+          "radius_distance_calculations": 2325,
+          "sort_predicate_entries": 8965
+        },
+        "full_stock_work": {
+          "array_instances": 1833,
+          "dictionary_duplicates": 1552,
+          "dictionary_instances": 3166,
+          "legacy_parts_calls": 1788,
+          "radius_distance_calculations": 2325,
+          "sort_predicate_entries": 8965
+        }
+      },
+      "64": {
+        "full_candidate_work": {
+          "array_instances": 1574,
+          "dictionary_duplicates": 1552,
+          "dictionary_instances": 3166,
+          "legacy_parts_calls": 1529,
+          "radius_distance_calculations": 2325,
+          "sort_predicate_entries": 8965
+        },
+        "full_stock_work": {
+          "array_instances": 1833,
+          "dictionary_duplicates": 1552,
+          "dictionary_instances": 3166,
+          "legacy_parts_calls": 1788,
+          "radius_distance_calculations": 2325,
+          "sort_predicate_entries": 8965
+        }
+      }
+    },
+    "equal_published_portable_section": true,
+    "no_private_prior_packet_or_parser_admission_replayed": true,
+    "precision_modes": [
+      32,
+      64
+    ],
+    "reconciles": 30
+  },
+  "ripple": {
+    "author_modeled_rows": 23040,
+    "candidate_inactive_source_ops": [
+      0,
+      0,
+      0
+    ],
+    "exact_stock_sources": 102,
+    "identical_published_ripple_and_weather_sections": true,
+    "independent_modeled_rows": 44928,
+    "local_a35_audit_frames_reported": 0,
+    "omitted_local_archive_and_parser_admission_not_replayed": true,
+    "shader": {
+      "actual_affected_terms": [
+        "ALBEDO addend",
+        "NORMAL_MAP first and second input and normalization"
+      ],
+      "no_stock_alpha_assignment_or_affected_roughness_specular_metallic": true,
+      "only_guard_changed": true,
+      "possible_equivalence_requires_finite_domain": true,
+      "stock_ring_sha256": "a6476006d5eac15bf83c5df6e70a16ac9e6b8fb2c3660b6a7d279e4bccf6ebb7",
+      "uniform_callsites": 6
+    },
+    "stock_default_impulses": [
+      [
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ]
+    ],
+    "stock_inactive_source_ops": [
+      6,
+      6,
+      12
+    ],
+    "weather_read_only": {
+      "camera_target_and_origin_time_wetness_and_scale_not_all_matched_between_coast_and_village": true,
+      "different_coast_day_8_50_at_64_38": {
+        "allocated_rain_capacity": 2500,
+        "cloud": 0.020757964423,
+        "daylight": 1.0,
+        "fog": 0.0,
+        "fog_density": 0.0018,
+        "rain": 0.0,
+        "rain_visibility_policy": false,
+        "scheduled_rain_quads": 0,
+        "shadow_after_frozen_settings_setter": true,
+        "shadow_by_atmosphere": true,
+        "shadow_distance": 42,
+        "sun_energy": 1.100005928668,
+        "wet": 0.0
+      },
+      "fixture_name_not_climate_description_threshold": true,
+      "historical_probe_strategy": "same-view per-case ABBA tested scale, not matched scene fog-cost attribution",
+      "nominal_pixel_budgets_not_measured": {
+        "automatic_3d_estimate": [
+          1560,
+          720
+        ],
+        "fixed_fixture_output_reference_only": [
+          2340,
+          1080
+        ],
+        "manual_3d_estimate": [
+          1989,
+          918
+        ],
+        "separate_nominal_phone_camera": [
+          360,
+          640
+        ],
+        "separate_nominal_phone_screen": [
+          480,
+          1000
+        ]
+      },
+      "ordinary_scene_fog_true": true,
+      "phone_ordinary_selection_boolean_controls": 32,
+      "pinned_source_clauses": 21,
+      "rain_controls": [
+        36,
+        [
+          [
+            0,
+            false,
+            0.0,
+            0
+          ],
+          [
+            0,
+            false,
+            0.011999999999999999,
+            0
+          ],
+          [
+            0,
+            false,
+            0.012,
+            0
+          ],
+          [
+            0,
+            false,
+            0.012000000000000002,
+            98
+          ],
+          [
+            0,
+            false,
+            0.36,
+            540
+          ],
+          [
+            0,
+            false,
+            1.0,
+            900
+          ],
+          [
+            0,
+            true,
+            0.0,
+            0
+          ],
+          [
+            0,
+            true,
+            0.011999999999999999,
+            0
+          ],
+          [
+            0,
+            true,
+            0.012,
+            0
+          ],
+          [
+            0,
+            true,
+            0.012000000000000002,
+            0
+          ],
+          [
+            0,
+            true,
+            0.36,
+            0
+          ],
+          [
+            0,
+            true,
+            1.0,
+            0
+          ],
+          [
+            1,
+            false,
+            0.0,
+            0
+          ],
+          [
+            1,
+            false,
+            0.011999999999999999,
+            0
+          ],
+          [
+            1,
+            false,
+            0.012,
+            0
+          ],
+          [
+            1,
+            false,
+            0.012000000000000002,
+            175
+          ],
+          [
+            1,
+            false,
+            0.36,
+            960
+          ],
+          [
+            1,
+            false,
+            1.0,
+            1600
+          ],
+          [
+            1,
+            true,
+            0.0,
+            0
+          ],
+          [
+            1,
+            true,
+            0.011999999999999999,
+            0
+          ],
+          [
+            1,
+            true,
+            0.012,
+            0
+          ],
+          [
+            1,
+            true,
+            0.012000000000000002,
+            0
+          ],
+          [
+            1,
+            true,
+            0.36,
+            0
+          ],
+          [
+            1,
+            true,
+            1.0,
+            0
+          ],
+          [
+            2,
+            false,
+            0.0,
+            0
+          ],
+          [
+            2,
+            false,
+            0.011999999999999999,
+            0
+          ],
+          [
+            2,
+            false,
+            0.012,
+            0
+          ],
+          [
+            2,
+            false,
+            0.012000000000000002,
+            273
+          ],
+          [
+            2,
+            false,
+            0.36,
+            1500
+          ],
+          [
+            2,
+            false,
+            1.0,
+            2500
+          ],
+          [
+            2,
+            true,
+            0.0,
+            0
+          ],
+          [
+            2,
+            true,
+            0.011999999999999999,
+            0
+          ],
+          [
+            2,
+            true,
+            0.012,
+            0
+          ],
+          [
+            2,
+            true,
+            0.012000000000000002,
+            0
+          ],
+          [
+            2,
+            true,
+            0.36,
+            0
+          ],
+          [
+            2,
+            true,
+            1.0,
+            0
+          ]
+        ]
+      ],
+      "render_latency_gpu_fill_fps_not_measured": true,
+      "same_synthetic_analytic_village_fog_only_zero": {
+        "allocated_rain_capacity": 2500,
+        "cloud": 0.801040603483,
+        "daylight": 1.0,
+        "fog": 0.0,
+        "fog_density": 0.00072,
+        "rain": 0.0,
+        "rain_visibility_policy": false,
+        "scheduled_rain_quads": 0,
+        "shadow_after_frozen_settings_setter": true,
+        "shadow_by_atmosphere": true,
+        "shadow_distance": 42,
+        "sun_energy": 0.348437690725,
+        "wet": 0.844796951809
+      },
+      "shadow_gate_scalar_vs_later_preset_controls": [
+        [
+          0,
+          0.17999999999999997,
+          false,
+          false
+        ],
+        [
+          0,
+          0.18,
+          false,
+          false
+        ],
+        [
+          0,
+          0.18000000000000002,
+          false,
+          false
+        ],
+        [
+          1,
+          0.17999999999999997,
+          false,
+          true
+        ],
+        [
+          1,
+          0.18,
+          false,
+          true
+        ],
+        [
+          1,
+          0.18000000000000002,
+          true,
+          true
+        ],
+        [
+          2,
+          0.17999999999999997,
+          false,
+          true
+        ],
+        [
+          2,
+          0.18,
+          false,
+          true
+        ],
+        [
+          2,
+          0.18000000000000002,
+          true,
+          true
+        ]
+      ],
+      "signal9_cause_unestablished": true,
+      "strict_eye_z_threshold_controls": [
+        [
+          215.99999999999997,
+          0.0018
+        ],
+        [
+          216.0,
+          0.0018
+        ],
+        [
+          216.00000000000003,
+          0.00072
+        ]
+      ],
+      "village_14_65_at_minus250_760": {
+        "allocated_rain_capacity": 2500,
+        "cloud": 0.801040603483,
+        "daylight": 1.0,
+        "fog": 0.37,
+        "fog_density": 0.02699,
+        "rain": 0.0,
+        "rain_visibility_policy": false,
+        "scheduled_rain_quads": 0,
+        "shadow_after_frozen_settings_setter": true,
+        "shadow_by_atmosphere": true,
+        "shadow_distance": 42,
+        "sun_energy": 0.348437690725,
+        "wet": 0.844796951809
+      },
+      "village_omnis": {
+        "authored_when_completed": 16,
+        "distance_eligibility_upper_bound_at_that_observer_only": 0,
+        "indoors": 12,
+        "nearest_from_intended_QA_observer_XZ_m": 26.11421835,
+        "not_draw_counts": true,
+        "shadowed": 0
+      },
+      "volumetric_fog_token_count_within_pinned_runtime": 0
+    }
+  }
+}

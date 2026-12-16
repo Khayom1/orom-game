@@ -1,0 +1,842 @@
+{
+  "backend_scope": "exact fragment bodies adapted into surfaceless desktop GLES float MRT; not Godot compiler, Android GPU, stock stream raster, or performance",
+  "bed_decode_engine_equivalence": false,
+  "bed_source_resolution": [
+    1024,
+    1024
+  ],
+  "case_results": {
+    "age_rounds_to_six_live_power": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "69fb9a39537c609d828911c79c44859e82071d99bee4ca119c8761c4e68e874e",
+      "candidate_normal_bits_sha256": "6888546c685828158be09cfd72300a29d551edc39700cffafec39565bc92db0c",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "69fb9a39537c609d828911c79c44859e82071d99bee4ca119c8761c4e68e874e",
+      "old_normal_bits_sha256": "6888546c685828158be09cfd72300a29d551edc39700cffafec39565bc92db0c",
+      "packed_impulses": [
+        [
+          -140.0,
+          735.0,
+          6.0,
+          0.9200000166893005
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 35999.5,
+      "probe_center_xz": [
+        -140.0,
+        743.7
+      ],
+      "probe_span_xz": [
+        2.2,
+        1.9
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 24906,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 24906
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 16604,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16604
+      }
+    },
+    "all_six_live_upper": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "57eac42cd6182b7ba05ab389d5f23af7c177ee7b569a080247a9879ce4caefcc",
+      "candidate_normal_bits_sha256": "c840373b47f94d39e55150ed61ba7c9ed213157f329be42586faab93af2a0894",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 1233,
+        "different_real_values": 1233,
+        "maximum_abs_difference": 1.4901161193847656e-08,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 2,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 109,
+        "different_real_values": 109,
+        "maximum_abs_difference": 5.960464477539063e-08,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 1,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "49dbc39b29f49a1ca989e2d443dc1b15271c3f6856a2f1f7f60318ca3193af9e",
+      "old_normal_bits_sha256": "7d4fec9988a161c41a9181f87413accc3c55e01109826daaf02a53399c0231bd",
+      "packed_impulses": [
+        [
+          510.0,
+          1790.0,
+          0.12999999523162842,
+          0.2199999988079071
+        ],
+        [
+          510.0849914550781,
+          1789.9300537109375,
+          0.23999999463558197,
+          0.3230000138282776
+        ],
+        [
+          510.1700134277344,
+          1789.8599853515625,
+          0.3499999940395355,
+          0.4259999990463257
+        ],
+        [
+          510.2550048828125,
+          1789.7900390625,
+          0.46000000834465027,
+          0.5289999842643738
+        ],
+        [
+          510.3399963378906,
+          1789.719970703125,
+          0.5699999928474426,
+          0.6320000290870667
+        ],
+        [
+          510.42498779296875,
+          1789.6500244140625,
+          0.6800000071525574,
+          0.7350000143051147
+        ]
+      ],
+      "phase_seconds": 127.625,
+      "probe_center_xz": [
+        510.0,
+        1790.0
+      ],
+      "probe_span_xz": [
+        2.1,
+        1.8
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      }
+    },
+    "cold_default_source": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "cf380c722bbd5422386ea2e82b4cf7ddae5ad3c28d35524c64e2868703585231",
+      "candidate_normal_bits_sha256": "9653aab1c7142490acee4692f102383263c1db25dd72c5c4fe0952be19917869",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "cf380c722bbd5422386ea2e82b4cf7ddae5ad3c28d35524c64e2868703585231",
+      "old_normal_bits_sha256": "9653aab1c7142490acee4692f102383263c1db25dd72c5c4fe0952be19917869",
+      "packed_impulses": [
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 0.0,
+      "probe_center_xz": [
+        -140.0,
+        735.0
+      ],
+      "probe_span_xz": [
+        2.2,
+        1.9
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 33280,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 33280
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 16640,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16640
+      }
+    },
+    "mixed_live_near_bogiston": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "bbde612fde4af34f3e73a91165032a6a28f015efa12a5512ee2401bc9bcf64ae",
+      "candidate_normal_bits_sha256": "d5a0973d59b54c786b3b74e3bc97fb1d9b419b0c73af6c344cd43ae8eb7c13e9",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 1454,
+        "different_real_values": 1454,
+        "maximum_abs_difference": 2.9802322387695312e-08,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 2,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 158,
+        "different_real_values": 158,
+        "maximum_abs_difference": 1.1920928955078125e-07,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 2,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "f04800dfa76bf5e5d5e3598f6fddfc86203b3e02cb35479596bb46654aa4d04c",
+      "old_normal_bits_sha256": "2bd4ccd9973235e8e2de4fbbea5dfd48deadfd2943ac2943a69e622576dad18d",
+      "packed_impulses": [
+        [
+          -140.0,
+          735.0,
+          0.3499999940395355,
+          0.8500000238418579
+        ],
+        [
+          -139.75,
+          734.72998046875,
+          0.14000000059604645,
+          0.46000000834465027
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          -140.0,
+          735.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -140.11000061035156,
+          735.219970703125,
+          0.03999999910593033,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 83.2,
+      "probe_center_xz": [
+        -140.0,
+        735.0
+      ],
+      "probe_span_xz": [
+        2.2,
+        1.9
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 16724,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16724
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 8320,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 8320
+      }
+    },
+    "saturated_boundary_passed_cpu_gate": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "b815aa171b7adce12d3fb907e949174e232db0a78b1dceb4dd32ba21f26e46f5",
+      "candidate_normal_bits_sha256": "e2e6e837b65ce68c7456c0fa152e909d9ada6166a21766503726d409d466b1e9",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "b815aa171b7adce12d3fb907e949174e232db0a78b1dceb4dd32ba21f26e46f5",
+      "old_normal_bits_sha256": "e2e6e837b65ce68c7456c0fa152e909d9ada6166a21766503726d409d466b1e9",
+      "packed_impulses": [
+        [
+          -140.0,
+          735.0,
+          0.20000000298023224,
+          1.0
+        ],
+        [
+          -140.0,
+          735.0,
+          0.4000000059604645,
+          0.0
+        ],
+        [
+          -139.5,
+          735.2999877929688,
+          0.07999999821186066,
+          1.0
+        ],
+        [
+          -140.0,
+          735.0,
+          6.099999904632568,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 321.2,
+      "probe_center_xz": [
+        -140.0,
+        735.0
+      ],
+      "probe_span_xz": [
+        2.2,
+        1.9
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 16844,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16844
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 16640,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16640
+      }
+    },
+    "seam_near_inland_clipped_sample": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "82baf0b6f6c3596ed6bc628cfaa07218f9dd203796a2dcc0579cdb4d4d4a1ee9",
+      "candidate_normal_bits_sha256": "e580ad8d2e188a13a2fcd7b49aa3ec71f505f36eb1f1e602f94a5922b40d722b",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "82baf0b6f6c3596ed6bc628cfaa07218f9dd203796a2dcc0579cdb4d4d4a1ee9",
+      "old_normal_bits_sha256": "e580ad8d2e188a13a2fcd7b49aa3ec71f505f36eb1f1e602f94a5922b40d722b",
+      "packed_impulses": [
+        [
+          240.25,
+          5.260000228881836,
+          0.10999999940395355,
+          1.0
+        ],
+        [
+          240.0,
+          5.400000095367432,
+          0.10999999940395355,
+          0.46000000834465027
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 10.25,
+      "probe_center_xz": [
+        240.0,
+        5.44
+      ],
+      "probe_span_xz": [
+        1.8,
+        0.76
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 16146,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16146
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 16146,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16146
+      }
+    },
+    "signed_zero_and_expired": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "4b3f7c462837421a131cf832e6d9156b945ee70f2775eae30952d876e5338ff4",
+      "candidate_normal_bits_sha256": "3fe37fb5b22c6bcc3e458b6943e0aed6f21005777482358ba68780e0b309ce3b",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "4b3f7c462837421a131cf832e6d9156b945ee70f2775eae30952d876e5338ff4",
+      "old_normal_bits_sha256": "3fe37fb5b22c6bcc3e458b6943e0aed6f21005777482358ba68780e0b309ce3b",
+      "packed_impulses": [
+        [
+          -140.0,
+          735.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -140.0,
+          735.0,
+          6.0,
+          0.0
+        ],
+        [
+          -140.0,
+          735.0,
+          17.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          -140.0,
+          735.0,
+          100.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 83.2,
+      "probe_center_xz": [
+        -140.0,
+        735.0
+      ],
+      "probe_span_xz": [
+        2.2,
+        1.9
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 33340,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 33340
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 16812,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16812
+      }
+    },
+    "subnormal_and_small_finite_input": {
+      "atlas_albedo_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "atlas_normal_conversion": {
+        "converted_rgb8_pixels_differing": 0,
+        "maximum_rgb8_code_difference": 0
+      },
+      "candidate_albedo_bits_sha256": "aef843140f90caf4613a2320a21892a1a656deaa6b1a7427e24761b3850925cd",
+      "candidate_normal_bits_sha256": "6d98a9d16e34d2b92a1e9146e5e02640ac1418b41ee29356271a3ea927347f4d",
+      "material_color": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "material_normals": {
+        "component_count": 66560,
+        "different_bits": 0,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 0
+      },
+      "old_albedo_bits_sha256": "aef843140f90caf4613a2320a21892a1a656deaa6b1a7427e24761b3850925cd",
+      "old_normal_bits_sha256": "6d98a9d16e34d2b92a1e9146e5e02640ac1418b41ee29356271a3ea927347f4d",
+      "packed_impulses": [
+        [
+          510.0,
+          1790.0,
+          0.0,
+          1.401298464324817e-45
+        ],
+        [
+          510.0,
+          1790.0,
+          0.07999999821186066,
+          1.1754943508222875e-38
+        ],
+        [
+          510.0,
+          1790.0,
+          0.11999999731779099,
+          0.0005000000237487257
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ],
+        [
+          510.0,
+          1790.0,
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          100.0,
+          0.0
+        ]
+      ],
+      "phase_seconds": 64.625,
+      "probe_center_xz": [
+        510.0,
+        1790.0
+      ],
+      "probe_span_xz": [
+        2.1,
+        1.8
+      ],
+      "raw_ring_slots_0_to_3": {
+        "component_count": 66560,
+        "different_bits": 16676,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16676
+      },
+      "raw_ring_slots_4_and_5": {
+        "component_count": 66560,
+        "different_bits": 16852,
+        "different_real_values": 0,
+        "maximum_abs_difference": 0.0,
+        "maximum_binary32_ulp_difference_excluding_zero_sign": 0,
+        "opposite_signed_zero_components": 16852
+      }
+    }
+  },
+  "controls": {
+    "forbidden_drop_packed_age_6_alive": {
+      "abs_max": 0.0004002898931503296,
+      "changed_color_and_normal_components": 96972
+    },
+    "forbidden_zero_all_positive_impulses": {
+      "abs_max": 0.11597785353660583,
+      "changed_color_and_normal_components": 99823
+    }
+  },
+  "decoded_exact_bed_rgba8_sha256": "5ae991d91788694e809d0580faf083478377c257f4dd8cbeba1de2c466a14c50",
+  "excluded": [
+    "no material wet or fog control in original stream fragment; upstream weather applied outside this closure",
+    "same literal fragment with reference world_xz and UV, not coverage/interpolation/lighting/shadows",
+    "neither raw exponent overflow beyond finite bounded controls nor Android FMA/denormal is inferred",
+    "debug MRT changes compiler context; no native resource occupancy, draw time, or FPS is inferred"
+  ],
+  "extra_debug_attachments": [
+    "RGBA32F raw 0\u20133",
+    "RGBA32F raw 4\u20135+metallic+sentinel"
+  ],
+  "known_author_math_caveat": "signed-zero intermediate bits can differ; this fixture reports raw ring signed-bit parity separately",
+  "material_linear_attachments": [
+    "RGBA32F Albedo+roughness",
+    "RGBA32F NormalMap+specular"
+  ],
+  "paired_samples_per_variant": 133120,
+  "raw_bed_jpeg_sha256": "6854bc49936d7b2971b579095c21342ad2c8fd1495aa3382b840335202964f53",
+  "reference_channel_atlas_sha256": "5ae5cf6c86b79ce08b1a8e418a861df1137f9d5625abf2eb9b22f5bcd0f0047a",
+  "sample_grid": [
+    160,
+    104
+  ],
+  "software_renderer": {
+    "egl": "1.5",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "vendor": "Mesa",
+    "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1"
+  },
+  "source_receipts": {
+    "exact_readonly_commits": {
+      "a35": {
+        "commit": "5fe5ba6e41e54571879bd5501f7983176c02f233",
+        "files": 3,
+        "tree": "585467d2df4ad2a2b82a6515bdac21febd047a6e"
+      },
+      "base": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "files": 8,
+        "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+      },
+      "custody": {
+        "commit": "b3450cd0fa827afe2a7053d0ef9f43bd21d442e6",
+        "files": 2,
+        "tree": "a43466bacc6ad4e43d0d225370150ccf64acba1a"
+      },
+      "offer": {
+        "commit": "218257810d4cef564776dc250cfce616b321d545",
+        "files": 1,
+        "tree": "d34c6ac35f13c34d4dc4f45046afce46f5ec8e72"
+      },
+      "physical": {
+        "commit": "b749e2d296c18dc8feadd1c910088b4c408288b9",
+        "files": 3,
+        "tree": "a833a878f8cc7b048f0270e1be4e2f15e642b6c1"
+      },
+      "ripple": {
+        "commit": "5e3ed30e2daa1d22a1019f6c2b6ba29652c47d93",
+        "files": 5,
+        "tree": "ff3462e38b624fd0881c4ec00c953d61856a0bb9"
+      },
+      "wind": {
+        "commit": "03966c6010b0c90b83cb1a0d2aeab90b71ecaa4f",
+        "files": 2,
+        "tree": "e401ff555c1730cf92fa09cd0faeb0dee3d481f2"
+      }
+    },
+    "historical_camera_fog_reference_only": 0.02699,
+    "historical_wet_climate_reference_only": 0.844796951809,
+    "independent_ripple_source_rows": 44928,
+    "physical_device_frames": 0,
+    "physical_source_candidate_activated": false,
+    "synthetic_reported_frame_intervals": 10521,
+    "synthetic_timing_source": "synthetic_monotonic_post_draw_intervals_not_presentation",
+    "v11_frozen_24_physical_cases_with_zero_real_witnesses": true,
+    "v11_used_as_read_only_admission_evidence_no_retest_or_correction": true
+  },
+  "verified_guard_result": "raw finite values equal except signed-zero bits; material channels within two binary32 ULP and 2^-22 absolute on tested Mesa renderer"
+}

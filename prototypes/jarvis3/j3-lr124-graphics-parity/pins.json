@@ -1,0 +1,164 @@
+{
+  "a35": {
+    "commit": "5fe5ba6e41e54571879bd5501f7983176c02f233",
+    "files": {
+      "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/fixtures/synthetic-aba.json": {
+        "blob": "bdd7e1ba9d6d60091c71bf994c1ce03821d2f6aa",
+        "bytes": 392459,
+        "sha256": "4b1235a93916cde23c2d553bdfe2ad53bdd44404e54a8348da0d2e9975ceb58d"
+      },
+      "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/freeze-manifest.json": {
+        "blob": "1b1e4baf16109beb4fde42ebdc89e9c86047f0e4",
+        "bytes": 4355,
+        "sha256": "c40417a35695d8b355e2bec3160ab50573e2f85ad811b60170203d00cb1a3523"
+      },
+      "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/peer/independent-a35-v1.2.json": {
+        "blob": "c6c6386672524fdfd8aed484f2da7ee8543316bf",
+        "bytes": 5197,
+        "sha256": "b3c97fbf299da16a8c0ba92c88f232739a0b4950d1897df9967d05678312f619"
+      }
+    },
+    "tree": "585467d2df4ad2a2b82a6515bdac21febd047a6e"
+  },
+  "base": {
+    "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "files": {
+      "assets/surfaces/coast_sand_02.jpg": {
+        "blob": "7c7a662b8302f86f74dff88bafe9f3d9f773c781",
+        "bytes": 923953,
+        "sha256": "6854bc49936d7b2971b579095c21342ad2c8fd1495aa3382b840335202964f53"
+      },
+      "game/atmosphere.gd": {
+        "blob": "b47acb9b5459d5854127c31cc35f3102696e7029",
+        "bytes": 5352,
+        "sha256": "f4f2e7c07c43827e757c54336b865ce1881da12e1e23eb5f9f19366867486885"
+      },
+      "game/ripple.gd": {
+        "blob": "f0058c433ac14f94968e21a3fcaf08ae0fe39787",
+        "bytes": 449,
+        "sha256": "63da89bb8a5f42f3dcd38fc793e85808af1bd7eb0bd4e2ce590a0673a3cbcb29"
+      },
+      "game/rural_layout.gd": {
+        "blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+        "bytes": 21327,
+        "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+      },
+      "game/rural_world.gd": {
+        "blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+        "bytes": 30771,
+        "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+      },
+      "shaders/lake_motion.gdshaderinc": {
+        "blob": "dd9387c2b41b4824c4dbc1afa59d92ff501ec71e",
+        "bytes": 396,
+        "sha256": "33283e92d1e1fda73ba7c94fae90e8635abaf097fc681a9ce0dfa6becbe354f6"
+      },
+      "shaders/rural_stream.gdshader": {
+        "blob": "82a7edfb96b9e9104142d9598ecc0ae0f663185a",
+        "bytes": 1503,
+        "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+      },
+      "shaders/shore.gdshaderinc": {
+        "blob": "4d43782b1349ba403ed1a332f0ae68665310c460",
+        "bytes": 866,
+        "sha256": "ef217fe8cd50c0b5b131d9a73992e7d73e1a802ac3639d78c161c7ac27a47151"
+      }
+    },
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "custody": {
+    "commit": "b3450cd0fa827afe2a7053d0ef9f43bd21d442e6",
+    "files": {
+      "docs/evidence/lr113-d-cost-custody-v11-review/author/freeze-manifest.json": {
+        "blob": "b947b8ad86962308d7cbddfda0589db04762034b",
+        "bytes": 1422,
+        "sha256": "441090d74e4e92894690dbf80e8fb316d96a0603e4ece4c5f99c043f18ade54f"
+      },
+      "docs/evidence/lr113-d-cost-custody-v11-review/peer/independent-result.json": {
+        "blob": "2ea87445753ae6ab66f8d1db993688e5494bd79a",
+        "bytes": 45577,
+        "sha256": "04ed596714ef2765946716623ca35cdb9fc171ad56f153ba4a249b0ebcad469d"
+      }
+    },
+    "tree": "a43466bacc6ad4e43d0d225370150ccf64acba1a"
+  },
+  "offer": {
+    "commit": "218257810d4cef564776dc250cfce616b321d545",
+    "files": {
+      "docs/evidence/lr124-detached-handoff-allowlist/handoff-allowlist.json": {
+        "blob": "90b5e24ff4017e2deac5007f9ccb12d89c6d54f2",
+        "bytes": 20396,
+        "sha256": "a8a714a732374a4e5982a076902a4f4baefecf2f1c5bcd388a7e2d59150663ea"
+      }
+    },
+    "tree": "d34c6ac35f13c34d4dc4f45046afce46f5ec8e72"
+  },
+  "physical": {
+    "commit": "b749e2d296c18dc8feadd1c910088b4c408288b9",
+    "files": {
+      "docs/evidence/lr113-d-physical-queue-source-review/author/freeze-manifest.json": {
+        "blob": "4a3686be8df6f0fc403f3e751e867ef004b8b224",
+        "bytes": 1800,
+        "sha256": "5ccb5082b1d633c640defc792e900bab440ec1c5202b1e34fbe955f0ef8bc222"
+      },
+      "docs/evidence/lr113-d-physical-queue-source-review/author/handoff.NON_RUNNABLE.json": {
+        "blob": "a2cd45fde1ffff52aa4a5a23104b9a77376f67ee",
+        "bytes": 502,
+        "sha256": "15cd0cd3b4d222ce6dd701cc772d144915ba91ea923671efe68df2cd0284349b"
+      },
+      "docs/evidence/lr113-d-physical-queue-source-review/peer/independent-stream-result.json": {
+        "blob": "297ead289db5f29c85e8a6829b6afcc4d831b72c",
+        "bytes": 61881,
+        "sha256": "e9d378e531fd4959378f75432bc28da795ab4e86ce396fc5d6e642ae654b10b2"
+      }
+    },
+    "tree": "a833a878f8cc7b048f0270e1be4e2f15e642b6c1"
+  },
+  "ripple": {
+    "commit": "5e3ed30e2daa1d22a1019f6c2b6ba29652c47d93",
+    "files": {
+      "docs/evidence/lr113-d-stream-ripple-source-review/author/candidate/rural_stream_ring.fragment.txt": {
+        "blob": "f4748477d694fd9853a6ba6d628339c5e7443ac5",
+        "bytes": 295,
+        "sha256": "ee575342e1d0afced103c0312c92a1a91b04dff1bd07666033514b8cd02fa3ee"
+      },
+      "docs/evidence/lr113-d-stream-ripple-source-review/author/handoff.NON_RUNNABLE.json": {
+        "blob": "671a0e5b465efb5a70ddffa889981a424915368e",
+        "bytes": 844,
+        "sha256": "7021f789ade429d94e90075609b8bd40381b6ace7e4af96fc0a16cfd92457c19"
+      },
+      "docs/evidence/lr113-d-stream-ripple-source-review/author/published-a35-provenance.json": {
+        "blob": "7789b8934ef3c7e6dd644e1407a7a106bddb1d24",
+        "bytes": 3047,
+        "sha256": "d0b0cacb532eb9be3e377a560d07273d955bdf03e178233b0455c4a730ffd496"
+      },
+      "docs/evidence/lr113-d-stream-ripple-source-review/author/source-replay.json": {
+        "blob": "a8fcfb0ed8a539a67f2aa97b7661cc753e37c6b3",
+        "bytes": 29834,
+        "sha256": "64b7e782636e2441f6a3c4ea6e1584ab7bff7e1adf1efe0fec0e77d85962f8e8"
+      },
+      "docs/evidence/lr113-d-stream-ripple-source-review/peer/independent-mobile-render.json": {
+        "blob": "b18c87b82467f2d4a98509a325193fca6f0e057d",
+        "bytes": 14911,
+        "sha256": "3143ef0edd2e4e238d8d9d3e9050d9ba4447f2039ac4ff5ee9a82862d842334b"
+      }
+    },
+    "tree": "ff3462e38b624fd0881c4ec00c953d61856a0bb9"
+  },
+  "wind": {
+    "commit": "03966c6010b0c90b83cb1a0d2aeab90b71ecaa4f",
+    "files": {
+      "tests/jarvis3/j3-122-vegetation-wind-preview/egl_reference.py": {
+        "blob": "d988b3a9ef4d39830b5184e00407dfe993dd47a8",
+        "bytes": 13877,
+        "sha256": "9b9edf353bd323d201dd394a6dab039a3db5ccd1c113dc7c516b9faf6d28d106"
+      },
+      "tests/jarvis3/j3-122-vegetation-wind-preview/reference.py": {
+        "blob": "61535cabe57087d3488935305faa3c3f4131515d",
+        "bytes": 3221,
+        "sha256": "b58542f2b1d3ec8de25c47f45782af7402de08d802c9c3b397e6c667f45b4870"
+      }
+    },
+    "tree": "e401ff555c1730cf92fa09cd0faeb0dee3d481f2"
+  }
+}

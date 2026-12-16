@@ -1,0 +1,9 @@
+c750cc7d8c9ebff8f79737a122b272ecd9f133ecb76c35d0c3929da1c3a8f75a  docs/evidence/jarvis3/j3-lr124-graphics-parity/README.md
+5ae5cf6c86b79ce08b1a8e418a861df1137f9d5625abf2eb9b22f5bcd0f0047a  docs/evidence/jarvis3/j3-lr124-graphics-parity/fragment-channel-atlas.png
+30a6733b59e59d96ffc9f52a3ed1a9875be258f5623b5288beafd26704395d6c  docs/evidence/jarvis3/j3-lr124-graphics-parity/receipt.json
+0ba478982ec0ce2761f1d3be1e2847450266dd41835dcb2b3e617338b40efe9c  docs/evidence/jarvis3/j3-lr124-graphics-parity/source-subset-replay.json
+be199e5393faabf787ee74a30e26c94e10c57f1e55efb733c63e2166bbcc27b8  prototypes/jarvis3/j3-lr124-graphics-parity/input_pins.py
+c52e5e7671bed647059de2b03b9b21795e1c841c4237c242072b04f963d8f145  prototypes/jarvis3/j3-lr124-graphics-parity/pins.json
+e52e766f3b62a34278951438caf11fcfdd987f6e6a4ef163da2eca55b8ce62ff  prototypes/jarvis3/j3-lr124-graphics-parity/shader_adapter.py
+282d3683dfd8437f80bc2ecb01a8893157b500ace60e38c5f34d8bf8b8bb2310  prototypes/jarvis3/j3-lr124-graphics-parity/software_parity.py
+602b984b4649a68df5a824c1b701c2e3f3fb7258466bedb4cbd6e65697798e81  tests/jarvis3/j3-lr124-graphics-parity/test_graphics.py
