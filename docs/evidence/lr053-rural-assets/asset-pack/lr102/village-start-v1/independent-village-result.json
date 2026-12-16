@@ -1,0 +1,179 @@
+{
+  "independent_directory_control_count": 206,
+  "independent_scalar_role_intent_slot_combinations": 150,
+  "latest_recorded_owner_cut": "47e14a7f3c5b93c87815af699735b3d5c905df5f",
+  "locked_public_source_files": 38,
+  "native": false,
+  "no_private_j1_assets_or_checkpoints": true,
+  "not_executed": [
+    "godot",
+    "scene/runtime",
+    "owner data",
+    "LAN network",
+    "exports/APK",
+    "CI",
+    "PR"
+  ],
+  "owner_mapping": [
+    {
+      "display_exact": "Ёҳғанд",
+      "rural_wire_index": null,
+      "save_key": "village_doors",
+      "stable_phone_tag": "village",
+      "stable_site": "sarband",
+      "world_marker": [
+        0,
+        6.5,
+        154
+      ]
+    },
+    {
+      "display_exact": "Чикал",
+      "rural_wire_index": 0,
+      "save_key": "rural_world.doors.bogiston",
+      "stable_phone_tag": "bogiston",
+      "stable_site": "bogiston",
+      "world_marker": [
+        -250,
+        34,
+        800
+      ]
+    },
+    {
+      "display_exact": "Дебланд",
+      "rural_wire_index": 1,
+      "save_key": "rural_world.doors.chashmasor",
+      "stable_phone_tag": "chashmasor",
+      "stable_site": "chashmasor",
+      "world_marker": [
+        280,
+        92,
+        1530
+      ]
+    }
+  ],
+  "owner_transfer_commit": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+  "public_historical_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "public_historical_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "reviewed_files_sha256": {
+    "README.md": "9a0ca03516a1a20f7af55d66f303a3e621df5f3333fbe4b1336ca15daaa84f5a",
+    "game/village_identity.gd": "b35f32848abcc903dfba5b33d0c4fd880852e2a6d4c027df93dfa91dc45852b3",
+    "game/village_start_adapter.gd": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937",
+    "game/village_start_policy.gd": "97df593cafe5bcff9084f2da3361f51b9109821d97b4cd6592f16d5cb3235f14",
+    "handoff/INTEGRATION.md": "e64dae0f35a67444dc71af740de5f21e047a196cf23be207b2ff977b8e546c41",
+    "handoff/contract.json": "d54921d46f8c01a62101406804e6c211c86f1a128bc461d55b5d08aa091063ee",
+    "handoff/evidence.json": "c6e592b99fe744973ab1a52e82dbb03ea4b6b5abf58a9b8ef48773f5b8df14a1",
+    "handoff/labels-only.patch": "4a2393f0927c5e297b86ce9addb2a95358b72a693148f920bc5ffb226c83c94b",
+    "handoff/presentation-transforms.json": "77b5368ca0fe12bea32f166c284508c68a1eab942a865019cf238feb4e335b0f",
+    "handoff/stock-source-lock.json": "54f779354d782788746bfa0cbb3616c74862da48bd0dba3548e5f05e483870af",
+    "verify_spawn_geometry.py": "b65aee146210d3fe1ee161f76bab7529486094ec15657c9e4be644b37209339f",
+    "verify_village_candidate.py": "8fd756b6c8e9874b9c147ccf0f22d5885c43849e55a9d5834540c6e49cc6b402"
+  },
+  "scalar_physics_evidence_combinations": 8,
+  "scalar_state_counts": {
+    "checkpoint_owned": 1,
+    "hold_existing_checkpoint": 1,
+    "hold_preserve_checkpoint": 2,
+    "hold_unknown_authority": 50,
+    "hold_unknown_intent": 15,
+    "hold_unknown_storage": 4,
+    "lan_guest_owned": 50,
+    "lan_host_owned": 25,
+    "no_checkpoint": 1,
+    "probe_new_spawn": 1
+  },
+  "source_geometry": {
+    "active_physics_or_dynamic_agents_tested": false,
+    "actual_floor_y_m": 6.5,
+    "negative_controls": {
+      "legacy_water_rocks_exclusion_is_nontrivial": true,
+      "movable_collider_at_spawn_requires_native_block": true,
+      "near_house_plot_control": true,
+      "near_scope_boundary_requires_native_handoff": true
+    },
+    "physical_xz_cell_triangles": [
+      [
+        [
+          -8.800000190734863,
+          6.5,
+          153.60000610351562
+        ],
+        [
+          -8.399999618530273,
+          6.5,
+          153.60000610351562
+        ],
+        [
+          -8.399999618530273,
+          6.5,
+          156.0
+        ]
+      ],
+      [
+        [
+          -8.800000190734863,
+          6.5,
+          153.60000610351562
+        ],
+        [
+          -8.399999618530273,
+          6.5,
+          156.0
+        ],
+        [
+          -8.800000190734863,
+          6.5,
+          156.0
+        ]
+      ]
+    ],
+    "six_metre_plateau_grid_probes": 9,
+    "source_triangle_normal_y": 1.0,
+    "static_controlled_paths": {
+      "center": {
+        "length_m": 8.75,
+        "max_sampled_slope_deg": 0.0,
+        "min_ground_height_m": 6.5,
+        "minimum_static_guard_gap_m": 10.16986,
+        "parked_vehicle_guard_gap_m": 18.039742,
+        "samples_3cm": 293,
+        "stream_guard_gap_m": 130.504693
+      },
+      "north": {
+        "length_m": 56.83554,
+        "max_sampled_slope_deg": 3.18548,
+        "min_ground_height_m": 6.5,
+        "minimum_static_guard_gap_m": 1.65499,
+        "parked_vehicle_guard_gap_m": 3.404991,
+        "samples_3cm": 1952,
+        "stream_guard_gap_m": 84.076002
+      },
+      "south": {
+        "length_m": 51.83554,
+        "max_sampled_slope_deg": 3.28431,
+        "min_ground_height_m": 6.2316799,
+        "minimum_static_guard_gap_m": 1.65499,
+        "parked_vehicle_guard_gap_m": 3.404992,
+        "samples_3cm": 1785,
+        "stream_guard_gap_m": 134.125469
+      }
+    },
+    "world_feet_xyz": [
+      -8.75,
+      6.56,
+      154.0
+    ]
+  },
+  "startup_guard_observations": {
+    "checkpoint_writer_under_offline_authority": true,
+    "directory_list_can_open_failure_as_empty": false,
+    "legacy_duplicate_sidecars_lock_contract": true,
+    "metadata_api_can_hide_a_late_readdir_error": true,
+    "no_reserved_link_refusal": false,
+    "requires_controls_disabled_before_probe": true,
+    "role_and_slot_repeat_before_motion": true,
+    "scoped_native_handoff_required": true,
+    "sidecars_before_attach_and_same_instances_rechecked": true
+  },
+  "state": "PASS_INDEPENDENT_SOURCE_NATIVE_HOLD"
+}

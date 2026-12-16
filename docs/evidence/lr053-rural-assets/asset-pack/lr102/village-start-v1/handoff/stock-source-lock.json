@@ -1,0 +1,197 @@
+{
+  "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "owner_ledger_blob": "cdffdde6e45a33cf4718e61b889cd1f66ba6f4cd",
+  "source": [
+    {
+      "path": "game/courtyard_hens.gd",
+      "size": 8493,
+      "sha": "28a2f4ee6e01865a4e694423d334530275b14450"
+    },
+    {
+      "path": "game/dialogue.gd",
+      "size": 4131,
+      "sha": "da6eda51185401c3a3f58f456108900048f5a51c"
+    },
+    {
+      "path": "game/lan_session.gd",
+      "size": 47267,
+      "sha": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2"
+    },
+    {
+      "path": "game/living_world.gd",
+      "size": 22882,
+      "sha": "f1c8d8c3286ec67547f752052eb885f13cd38689"
+    },
+    {
+      "path": "game/lodges.gd",
+      "size": 12845,
+      "sha": "003709c75623f4449e6385cf8f93202eef5aef4d"
+    },
+    {
+      "path": "game/main.gd",
+      "size": 46651,
+      "sha": "19cb08a8cc8efce90be8ea46e725f059da5745bc"
+    },
+    {
+      "path": "game/main.tscn",
+      "size": 163,
+      "sha": "4676d2643b5b667f8dfc82d6882ecb3563c3f86c"
+    },
+    {
+      "path": "game/model.gd",
+      "size": 8026,
+      "sha": "9f16417b2f5b7bc8f5ccf0753ad824c9bf1b2d83"
+    },
+    {
+      "path": "game/nature.gd",
+      "size": 19255,
+      "sha": "0bcc1f17a4d76d52803318ac39776fe95525ae9d"
+    },
+    {
+      "path": "game/pass_wagon.gd",
+      "size": 6272,
+      "sha": "55971268af2ceeab40c6d116965ea4bb2de60849"
+    },
+    {
+      "path": "game/phone.gd",
+      "size": 32679,
+      "sha": "e451622f03a734b269bcba394a4a963530736108"
+    },
+    {
+      "path": "game/phone_map.gd",
+      "size": 14527,
+      "sha": "6c72f44c6e3fd3cc9e1b801cfb49e4099ebc913d"
+    },
+    {
+      "path": "game/phone_store.gd",
+      "size": 5631,
+      "sha": "da6b323174b3ca1330cb671f6105df8312665658"
+    },
+    {
+      "path": "game/phone_ui.gd",
+      "size": 49519,
+      "sha": "fa3423762ce782b3a55e061c2128dc4af4512600"
+    },
+    {
+      "path": "game/player.gd",
+      "size": 12101,
+      "sha": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd"
+    },
+    {
+      "path": "game/product_world.gd",
+      "size": 45137,
+      "sha": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c"
+    },
+    {
+      "path": "game/rural_anchors.gd",
+      "size": 8093,
+      "sha": "a5edddadcb965966cfd486ade0e2e18bea0a62e7"
+    },
+    {
+      "path": "game/rural_banks.gd",
+      "size": 13675,
+      "sha": "45c3cb4e9fbe2e992b9d211d60f2eb8def0c57f7"
+    },
+    {
+      "path": "game/rural_layout.gd",
+      "size": 21327,
+      "sha": "9365c7a890a4db64a0b497e1300f4cdf64c15c48"
+    },
+    {
+      "path": "game/rural_life.gd",
+      "size": 55467,
+      "sha": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5"
+    },
+    {
+      "path": "game/rural_profiles.gd",
+      "size": 3547,
+      "sha": "8b47994b494d00da86306b1e89550546bb50d8bc"
+    },
+    {
+      "path": "game/rural_world.gd",
+      "size": 30771,
+      "sha": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba"
+    },
+    {
+      "path": "game/settlement.gd",
+      "size": 30759,
+      "sha": "003078c16e148d8c7c7b2734e6f79cf93f2d4276"
+    },
+    {
+      "path": "game/shore.gd",
+      "size": 6154,
+      "sha": "a3f31b3894e33cc4dcda07df1443c02481444b8b"
+    },
+    {
+      "path": "game/swim_motion.gd",
+      "size": 3688,
+      "sha": "f5d725786ecbca768e46b76cee2a30d6eb7a7850"
+    },
+    {
+      "path": "game/touch_controls.gd",
+      "size": 17203,
+      "sha": "5c6ca5d191e9beb952beb38660edcbf90ff2a78e"
+    },
+    {
+      "path": "game/vehicle.gd",
+      "size": 32568,
+      "sha": "96a752486d3a60a50f44a5af59143af98a7de474"
+    },
+    {
+      "path": "game/vehicle_directory.gd",
+      "size": 5802,
+      "sha": "1c14304ba456a217d7741bf8eda3f429839ac7e7"
+    },
+    {
+      "path": "game/village_layout.gd",
+      "size": 1747,
+      "sha": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45"
+    },
+    {
+      "path": "game/village_residents.gd",
+      "size": 33856,
+      "sha": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6"
+    },
+    {
+      "path": "game/village_vehicle.gd",
+      "size": 6235,
+      "sha": "04b638e05607f28bf431afbd49cac95c92ec8ced"
+    },
+    {
+      "path": "game/world_save.gd",
+      "size": 19026,
+      "sha": "18066e9479863defd7d6a8700a25ba9ec8f45153"
+    },
+    {
+      "path": "game/world_stream.gd",
+      "size": 38607,
+      "sha": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c"
+    },
+    {
+      "path": "project.godot",
+      "size": 826,
+      "sha": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338"
+    },
+    {
+      "path": "qa/ridge_save_test.gd",
+      "size": 8818,
+      "sha": "655ae19c7a764bcb28033e7b12092dfa03e50296"
+    },
+    {
+      "path": "qa/village_world_test.gd",
+      "size": 6695,
+      "sha": "8735a5eb9a60573976ff31a6bcc1c9af99e25f37"
+    },
+    {
+      "path": "qa/world_save_session_test.gd",
+      "size": 6000,
+      "sha": "ccbdefef283f7db3cedd07fc2a79f3bd79434f72"
+    },
+    {
+      "path": "qa/world_save_test.gd",
+      "size": 7833,
+      "sha": "de3940d4d14543ff39c28009b36bd951dd1136fc"
+    }
+  ]
+}

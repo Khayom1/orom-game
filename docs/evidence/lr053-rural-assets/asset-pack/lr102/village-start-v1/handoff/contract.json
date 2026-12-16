@@ -1,0 +1,107 @@
+{
+  "format": "orom-lr102-isolated-village-v1",
+  "publication": "isolated-source-candidate-only",
+  "request": {
+    "owner_transfer_commit": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+    "latest_observed_ledger_commit": "47e14a7f3c5b93c87815af699735b3d5c905df5f",
+    "latest_observed_ledger_blob": "104ccfa689f2931fb5e85d869cb9d62e4a570044",
+    "source": "LR-098 under LR-102; isolated while active/private writer and Godot lease remain unknown"
+  },
+  "historical_source": {
+    "repo": "Khayom1/orom-game",
+    "pr": 90,
+    "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+    "not_current": true
+  },
+  "mapping": [
+    {
+      "site": "sarband",
+      "phone_point": "village",
+      "display": "Ёҳғанд",
+      "position": [
+        0,
+        6.5,
+        154
+      ],
+      "rural_lan_index": null,
+      "save_storage": "village_doors"
+    },
+    {
+      "site": "bogiston",
+      "phone_point": "bogiston",
+      "display": "Чикал",
+      "position": [
+        -250,
+        34,
+        800
+      ],
+      "rural_lan_index": 0,
+      "save_storage": "rural_world.doors.bogiston"
+    },
+    {
+      "site": "chashmasor",
+      "phone_point": "chashmasor",
+      "display": "Дебланд",
+      "position": [
+        280,
+        92,
+        1530
+      ],
+      "rural_lan_index": 1,
+      "save_storage": "rural_world.doors.chashmasor"
+    }
+  ],
+  "candidate_new_boot": {
+    "site": "sarband",
+    "support_xyz": [
+      -8.75,
+      6.5,
+      154
+    ],
+    "feet_xyz": [
+      -8.75,
+      6.56,
+      154
+    ],
+    "yaw": 0,
+    "wetness": "dry",
+    "explicit_offline_new_empty_default_or_distinct_slot_only": true,
+    "player_touch_and_checkpoint_must_be_locked": true,
+    "native_feet_y_rule": "Ray height within 6.50±0.02 m, then +0.06 m; feet_xyz is the nominal source-proof pose."
+  },
+  "production_ready": false,
+  "native": false,
+  "external_publish": false,
+  "preimages": {
+    "game/village_layout.gd": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+    "game/rural_layout.gd": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+    "game/settlement.gd": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+    "game/phone_ui.gd": "fa3423762ce782b3a55e061c2128dc4af4512600"
+  },
+  "save_slot_modes": {
+    "default": "Legacy basename only. If any standalone legacy resident sidecar or partial sidecar is present, default New and managed default Continue HOLD to preserve old relationships; otherwise empty allows New and exact selected checkpoint delegates Continue",
+    "create_distinct_new_slot": "Externally reserved, canonical OROM-world-v2-slot-01.save through 08, set before setup; only fully empty checked numbered slot; never borrows default sidecars",
+    "continue_selected": "Stock WorldCheckpoint only for exact selected checkpoint with no unresolved legacy default sidecars; no candidate save payload access or migration"
+  },
+  "storage_guard": {
+    "enumeration": "Require successful DirAccess.list_dir_begin, navigation sentinels, one bounded set of directory observations, then compare exact metadata. Reserved links, aliases, duplicate entries, directories and unsupported special entries refuse. Godot get_next does not reliably distinguish mid-stream EOF from I/O error; private root and external exclusive verified slot ownership still required.",
+    "metadata_only": true,
+    "platform_engine_source_commit": "35e80b3a8822a9df9be390814b62f44c0a9c69e8"
+  },
+  "resident_storage": {
+    "phase": "Preselect mode before constructing Main. Call lock_resident_sidecar_before_attach on both new exact actor nodes before add_child/setup; never re-enable sidecar IO in this candidate. Revalidate bound actor identity and disabled flags before offline inspection and placement.",
+    "standalone_legacy_files": [
+      "user://orom-life.cfg",
+      "user://orom-life.cfg.tmp",
+      "user://OROM-village.json",
+      "user://OROM-village.json.tmp"
+    ],
+    "roles": {
+      "new": "isolated fresh checked slot only",
+      "continue": "stock selected WorldCheckpoint; default with standalone resident data held",
+      "lan": "no solo slot probe, managed LAN profile also locks both sidecars and guest WorldCheckpoint"
+    },
+    "remaining_hold": "LivingWorld per-NPC relationship floats are stored only in its global legacy sidecar, not in the stock v2 atomic checkpoint. Production needs source-reviewed selected-slot ownership/migration and persistence for those values; no silent reset."
+  }
+}

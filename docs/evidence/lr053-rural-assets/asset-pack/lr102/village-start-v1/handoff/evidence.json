@@ -1,0 +1,572 @@
+{
+  "alteration_controls": {
+    "changed_rural_id": "persistent road/home/site/map IDs changed",
+    "changed_spawn_guard": "guard smaller than pinned player envelope",
+    "lan_guest_falls_into_solo": "policy mismatch: role='connected' intent='new' slot='empty' got='hold_unknown_authority' want='lan_guest_owned'",
+    "managed_resident_lock_bypass": "fresh pre-attach resident lock or physical input witness changed",
+    "new_backup_bypass": "existing checkpoint, backup, interrupted write or quarantine misclassified",
+    "new_boot_autosave_not_locked": "missing/reordered source guard: if intent == \"new\" and checkpoint.get(\"enabled\") != false:",
+    "read_error_treated_as_empty": "directory error, reserved link or legacy relationships are not fail closed",
+    "reserved_link_stat_bypass": "directory error, reserved link or legacy relationships are not fail closed",
+    "save_write": "startup adapter acquired save or LAN ownership",
+    "secret_alternate_village": "provisional spelling must not become fourth alias/site",
+    "startup_touch_lock_bypass": "missing/reordered source guard: player.get(\"enabled\") != false or controls.get(\"enabled\") != false",
+    "unguarded_relocation": "missing/reordered source guard: if not Engine.is_in_physics_frame():"
+  },
+  "geometry": {
+    "feet_xyz": [
+      -8.75,
+      6.56,
+      154.0
+    ],
+    "floor_y_m": 6.5,
+    "negative_controls": {
+      "legacy_boundary_crossed": "six-metre legacy physics footprint missing",
+      "new_thin_obstruction": "settlement structure or garden obstructs guarded sweep",
+      "off_road": "guarded route leaves authored road width",
+      "parked_body_on_spawn": "stock parked rig obstructs guarded sweep"
+    },
+    "not_native": "No live NPC, vehicle, rendering, physics startup or handheld result. Runtime probe and matched native replay still required.",
+    "other_villages_map_routes": {
+      "bogiston": {
+        "points_xyz": [
+          [
+            0.0,
+            6.5,
+            194.0
+          ],
+          [
+            0.0,
+            6.5,
+            194.0
+          ],
+          [
+            0.0,
+            7.2,
+            216.0
+          ],
+          [
+            0.0,
+            8.2,
+            260.0
+          ],
+          [
+            -45.0,
+            11.0,
+            345.0
+          ],
+          [
+            -125.0,
+            18.0,
+            465.0
+          ],
+          [
+            -210.0,
+            26.0,
+            600.0
+          ],
+          [
+            -250.0,
+            33.0,
+            720.0
+          ],
+          [
+            -250.0,
+            34.0,
+            752.0
+          ],
+          [
+            -250.0,
+            34.0,
+            800.0
+          ],
+          [
+            -250,
+            34,
+            800
+          ]
+        ],
+        "scope": "source map graph, not a native district travel test",
+        "surveyed_length_m": 673.06329
+      },
+      "chashmasor": {
+        "points_xyz": [
+          [
+            0.0,
+            6.5,
+            194.0
+          ],
+          [
+            0.0,
+            6.5,
+            194.0
+          ],
+          [
+            0.0,
+            7.2,
+            216.0
+          ],
+          [
+            0.0,
+            8.2,
+            260.0
+          ],
+          [
+            -45.0,
+            11.0,
+            345.0
+          ],
+          [
+            -125.0,
+            18.0,
+            465.0
+          ],
+          [
+            -210.0,
+            26.0,
+            600.0
+          ],
+          [
+            -250.0,
+            33.0,
+            720.0
+          ],
+          [
+            -250.0,
+            34.0,
+            752.0
+          ],
+          [
+            -250.0,
+            34.0,
+            848.0
+          ],
+          [
+            -205.0,
+            37.0,
+            940.0
+          ],
+          [
+            -90.0,
+            47.0,
+            1060.0
+          ],
+          [
+            55.0,
+            61.0,
+            1175.0
+          ],
+          [
+            190.0,
+            75.0,
+            1300.0
+          ],
+          [
+            280.0,
+            88.0,
+            1430.0
+          ],
+          [
+            280.0,
+            92.0,
+            1482.0
+          ],
+          [
+            280.0,
+            92.0,
+            1530.0
+          ],
+          [
+            280,
+            92,
+            1530
+          ]
+        ],
+        "scope": "source map graph, not a native district travel test",
+        "surveyed_length_m": 1618.94424
+      }
+    },
+    "parked_rig_radius_m": 3.25,
+    "physical_source": "pinned stock Shore._grid collision triangles, continuous segment/box sweep, source road graph",
+    "routes": {
+      "center_map_marker": {
+        "length_m": 8.75,
+        "max_triangle_slope_deg": 0.0,
+        "min_static_plot_clearance_after_guard_m": 10.44033,
+        "min_stock_parked_vehicle_clearance_after_guard_m": 18.054752,
+        "min_stream_clearance_after_guard_m": 130.519703,
+        "path_xz": [
+          [
+            -8.75,
+            154.0
+          ],
+          [
+            0.0,
+            154.0
+          ]
+        ],
+        "road_margin_after_guard_m": null,
+        "support_triangles": 48,
+        "terrain_range_m": [
+          6.5,
+          6.5
+        ]
+      },
+      "north_existing_district_exit": {
+        "length_m": 56.833985,
+        "max_triangle_slope_deg": 3.185475,
+        "min_static_plot_clearance_after_guard_m": 2.42,
+        "min_stock_parked_vehicle_clearance_after_guard_m": 3.42,
+        "min_stream_clearance_after_guard_m": 84.091012,
+        "path_xz": [
+          [
+            -8.75,
+            154.0
+          ],
+          [
+            -10.0,
+            160.0
+          ],
+          [
+            -10.0,
+            182.0
+          ],
+          [
+            -9.978589,
+            182.654031
+          ],
+          [
+            -9.914449,
+            183.305262
+          ],
+          [
+            -9.807853,
+            183.950903
+          ],
+          [
+            -9.659258,
+            184.58819
+          ],
+          [
+            -9.469301,
+            185.214395
+          ],
+          [
+            -9.238795,
+            185.826834
+          ],
+          [
+            -8.968727,
+            186.422887
+          ],
+          [
+            -8.660254,
+            187.0
+          ],
+          [
+            -8.314696,
+            187.555702
+          ],
+          [
+            -7.933533,
+            188.087614
+          ],
+          [
+            -7.518398,
+            188.593458
+          ],
+          [
+            -7.071068,
+            189.071068
+          ],
+          [
+            -6.593458,
+            189.518398
+          ],
+          [
+            -6.087614,
+            189.933533
+          ],
+          [
+            -5.555702,
+            190.314696
+          ],
+          [
+            -5.0,
+            190.660254
+          ],
+          [
+            -4.422887,
+            190.968727
+          ],
+          [
+            -3.826834,
+            191.238795
+          ],
+          [
+            -3.214395,
+            191.469301
+          ],
+          [
+            -2.58819,
+            191.659258
+          ],
+          [
+            -1.950903,
+            191.807853
+          ],
+          [
+            -1.305262,
+            191.914449
+          ],
+          [
+            -0.654031,
+            191.978589
+          ],
+          [
+            -0.0,
+            192.0
+          ],
+          [
+            0.0,
+            205.0
+          ]
+        ],
+        "road_margin_after_guard_m": 1.200101,
+        "support_triangles": 164,
+        "terrain_range_m": [
+          6.5,
+          6.815052
+        ]
+      },
+      "south_existing_approach": {
+        "length_m": 51.833985,
+        "max_triangle_slope_deg": 3.781303,
+        "min_static_plot_clearance_after_guard_m": 2.42,
+        "min_stock_parked_vehicle_clearance_after_guard_m": 3.42,
+        "min_stream_clearance_after_guard_m": 134.140479,
+        "path_xz": [
+          [
+            -8.75,
+            154.0
+          ],
+          [
+            -10.0,
+            148.0
+          ],
+          [
+            -10.0,
+            126.0
+          ],
+          [
+            -9.978589,
+            125.345969
+          ],
+          [
+            -9.914449,
+            124.694738
+          ],
+          [
+            -9.807853,
+            124.049097
+          ],
+          [
+            -9.659258,
+            123.41181
+          ],
+          [
+            -9.469301,
+            122.785605
+          ],
+          [
+            -9.238795,
+            122.173166
+          ],
+          [
+            -8.968727,
+            121.577113
+          ],
+          [
+            -8.660254,
+            121.0
+          ],
+          [
+            -8.314696,
+            120.444298
+          ],
+          [
+            -7.933533,
+            119.912386
+          ],
+          [
+            -7.518398,
+            119.406542
+          ],
+          [
+            -7.071068,
+            118.928932
+          ],
+          [
+            -6.593458,
+            118.481602
+          ],
+          [
+            -6.087614,
+            118.066467
+          ],
+          [
+            -5.555702,
+            117.685304
+          ],
+          [
+            -5.0,
+            117.339746
+          ],
+          [
+            -4.422887,
+            117.031273
+          ],
+          [
+            -3.826834,
+            116.761205
+          ],
+          [
+            -3.214395,
+            116.530699
+          ],
+          [
+            -2.58819,
+            116.340742
+          ],
+          [
+            -1.950903,
+            116.192147
+          ],
+          [
+            -1.305262,
+            116.085551
+          ],
+          [
+            -0.654031,
+            116.021411
+          ],
+          [
+            -0.0,
+            116.0
+          ],
+          [
+            0.0,
+            108.0
+          ]
+        ],
+        "road_margin_after_guard_m": 1.200101,
+        "support_triangles": 172,
+        "terrain_range_m": [
+          6.132542,
+          6.501078
+        ]
+      }
+    },
+    "static_plot_envelopes": [
+      [
+        -35.25,
+        122.0,
+        -12.75,
+        142.0
+      ],
+      [
+        12.75,
+        122.0,
+        35.25,
+        142.0
+      ],
+      [
+        -35.25,
+        164.0,
+        -12.75,
+        184.0
+      ],
+      [
+        12.75,
+        164.0,
+        35.25,
+        184.0
+      ]
+    ],
+    "stock_capsule_radius_m": 0.29,
+    "sweep_guard_radius_m": 0.33
+  },
+  "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "labels": {
+    "display": [
+      "Ёҳғанд",
+      "Чикал",
+      "Дебланд"
+    ],
+    "distinct_shore_song_car_labels_untouched": true,
+    "old_ids_preserved": true,
+    "same_sign_nodes": true,
+    "service_signs": [
+      "Ёҳғанд\nЧойхона",
+      "Чикал\nНонвойхона ва дӯкон",
+      "Дебланд\nУстохона ва чойхона"
+    ]
+  },
+  "presentation_output_blobs": {
+    "game/phone_ui.gd": "80c8bc4b100da184605c618849bceb5dcdcece9e",
+    "game/rural_layout.gd": "35b9fcaae006c52c4b8703813d767b9abdf053e1",
+    "game/settlement.gd": "12da39e7ccb828de538cc0faa9fed80b1ff3a5c6",
+    "game/village_layout.gd": "ad04028818397d993421317bc7b72e1ac203e77a"
+  },
+  "presentation_patch_sha256": "4a2393f0927c5e297b86ce9addb2a95358b72a693148f920bc5ffb226c83c94b",
+  "saved_content_and_roles": {
+    "checkpoint": {
+      "absolute_position_untouched_by_candidate": true,
+      "bytes_written_by_candidate": 0,
+      "engine_envelope": "OROMWORLD2",
+      "historical_ridge_migration_and_plus_0_06_lift_untouched": true,
+      "legacy_default_with_sidecars": "preserve and defer; historic LivingWorld relationship values are not in atomic v2",
+      "source_revision_existing": 1,
+      "version": 2
+    },
+    "lan": {
+      "distinct_legacy_village_panel_indices": true,
+      "historical_player_limit": 4,
+      "no_transport_test": true,
+      "rural_indices": {
+        "bogiston": 0,
+        "chashmasor": 1
+      },
+      "unchanged_protocol": 10
+    },
+    "protected_exact_blob_count": 19,
+    "sidecars": {
+      "legacy_files_preserved": true,
+      "locked_before_attach": true,
+      "numbered_session_relationship_persistence_requires_integration": true,
+      "standalone_load_or_write_in_managed_session": false
+    }
+  },
+  "startup_logic": {
+    "all_session_authorities_verified_before_storage": true,
+    "method": "Narrow translation of actual GDScript scalar functions. In-memory directory/opaque bytes; no Godot or real save IO.",
+    "modeled_slot_and_opaque_pose_cases": 484,
+    "physical_gate_cases": 8,
+    "policy_cases": 175,
+    "policy_result_counts": {
+      "checkpoint_owned": 1,
+      "hold_existing_checkpoint": 1,
+      "hold_preserve_checkpoint": 2,
+      "hold_unknown_authority": 75,
+      "hold_unknown_intent": 15,
+      "hold_unknown_storage": 4,
+      "lan_guest_owned": 50,
+      "lan_host_owned": 25,
+      "no_checkpoint": 1,
+      "probe_new_spawn": 1
+    }
+  },
+  "status": "PASS_ISOLATED_SOURCE_NATIVE_HOLD",
+  "stock_exact_blob_count": 38,
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

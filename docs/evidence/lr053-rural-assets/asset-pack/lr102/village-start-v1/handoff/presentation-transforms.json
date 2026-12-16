@@ -1,0 +1,70 @@
+{
+  "game/village_layout.gd": [
+    [
+      "extends RefCounted\n",
+      "extends RefCounted\nconst VillageIdentity = preload(\"res://game/village_identity.gd\")\n"
+    ],
+    [
+      "\"name\":\"Деҳаи Сарбанд\"",
+      "\"name\":VillageIdentity.SARBAND"
+    ],
+    [
+      "\"name\":\"Чойхонаи деҳа\"",
+      "\"name\":VillageIdentity.SARBAND_SERVICE"
+    ]
+  ],
+  "game/rural_layout.gd": [
+    [
+      "const Shore = preload(\"res://game/shore.gd\")",
+      "const Shore = preload(\"res://game/shore.gd\")\nconst VillageIdentity = preload(\"res://game/village_identity.gd\")"
+    ],
+    [
+      "\"name\":\"Боғистон\"",
+      "\"name\":VillageIdentity.BOGISTON"
+    ],
+    [
+      "\"name\":\"Чашмасор\"",
+      "\"name\":VillageIdentity.CHASHMASOR"
+    ],
+    [
+      "\"service_name\":\"Нонвойхона ва дӯкони Боғистон\"",
+      "\"service_name\":VillageIdentity.BOGISTON_SERVICE"
+    ],
+    [
+      "\"service_name\":\"Устохона ва чойхонаи Чашмасор\"",
+      "\"service_name\":VillageIdentity.CHASHMASOR_SERVICE"
+    ],
+    [
+      "\"name\":\"Хоҷагии Боғистон\"",
+      "\"name\":VillageIdentity.BOGISTON_FARM"
+    ]
+  ],
+  "game/settlement.gd": [
+    [
+      "const Layout = preload(\"res://game/village_layout.gd\")",
+      "const Layout = preload(\"res://game/village_layout.gd\")\nconst VillageIdentity = preload(\"res://game/village_identity.gd\")"
+    ],
+    [
+      "var site_name := \"Деҳаи Сарбанд\"",
+      "var site_name := VillageIdentity.SARBAND"
+    ],
+    [
+      "Model.sign_text(node,Vector3(0,2.55,-5.34),service_name,.27,DARK)",
+      "Model.sign_text(node,Vector3(0,2.57,-5.34),VillageIdentity.service_sign(site_id,service_name),.19,DARK)"
+    ]
+  ],
+  "game/phone_ui.gd": [
+    [
+      "const MapView = preload(\"res://game/phone_map.gd\")",
+      "const MapView = preload(\"res://game/phone_map.gd\")\nconst VillageIdentity = preload(\"res://game/village_identity.gd\")"
+    ],
+    [
+      "_label(content,\"Деҳаҳо\",Rect2(28,355,420,48),28)",
+      "_label(content,\"Хизматрасонии деҳаҳо\",Rect2(28,355,420,48),28)"
+    ],
+    [
+      "\"Боғистон\" if id==\"bogiston\" else \"Чашмасор\"",
+      "VillageIdentity.display_name(id)"
+    ]
+  ]
+}

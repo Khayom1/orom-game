@@ -1,0 +1,114 @@
+--- a/game/phone_ui.gd
++++ b/game/phone_ui.gd
+@@ -2,6 +2,7 @@
+ ## Original OROM phone shell. Separate, functioning apps share one 2D viewport
+ ## on the physical handset. All labels and saved content belong to the game.
+ const MapView = preload("res://game/phone_map.gd")
++const VillageIdentity = preload("res://game/village_identity.gd")
+ const VehicleDirectory = preload("res://game/vehicle_directory.gd")
+ const APPS := {
+ 	"phone":{"name":"Зангҳо","color":"16b85c"}, "messages":{"name":"Паёмҳо","color":"278ad4"},
+@@ -488,12 +489,12 @@
+ 		# Host consumption is synchronous too; only a guest waits for its RPC.
+ 		if not phone.products._client():open_app("companion"),Color.WHITE,20)
+ 	eat.disabled=int(lives.inventory.bread)<=0
+-	_label(content,"Деҳаҳо",Rect2(28,355,420,48),28)
++	_label(content,"Хизматрасонии деҳаҳо",Rect2(28,355,420,48),28)
+ 	var row:=0
+ 	for id in ["bogiston","chashmasor"]:
+ 		var status: Dictionary=lives.service_status(id)
+ 		_panel(content,Rect2(24,416+row*142,432,126),Color.WHITE,22)
+-		_label(content,"Боғистон" if id=="bogiston" else "Чашмасор",Rect2(43,427+row*142,390,37),24)
++		_label(content,VillageIdentity.display_name(id),Rect2(43,427+row*142,390,37),24)
+ 		_paragraph(content,("Хизмат кушода аст" if bool(status.get("open",false)) else "Ҳоло хизмат баста аст")+" · "+str(status.get("hours","")),Rect2(43,469+row*142,300,55),17)
+ 		_button(content,"◎",Rect2(374,456+row*142,57,57),func():open_app("maps");_map.destination=id;_map.follow=false;_map.center=lives.sites[id].center;_map.set_zoom(2.5);_update_map(),Color("e8f0f3"),25)
+ 		row+=1
+--- a/game/rural_layout.gd
++++ b/game/rural_layout.gd
+@@ -3,6 +3,7 @@
+ ## Three settlements, the upper watershed and its seasonal pasture share one continuous district.
+ ## The lakeshore source remains authoritative inside the original graded site.
+ const Shore = preload("res://game/shore.gd")
++const VillageIdentity = preload("res://game/village_identity.gd")
+ const PREVIOUS_DISTRICT := Rect2(-768.0,-24.0,1536.0,2048.0)
+ const BOUNDS := Rect2(-768.0,-24.0,1536.0,2176.0)
+ const LEGACY_BOUNDS := Rect2(-120.0,-24.0,240.0,240.0)
+@@ -16,18 +17,18 @@
+ 	{"id":"shore","center":Vector3(-27.5704225352113,9.91549295774648,312.077464788732),"direction":Vector3(-45,2.8,85),"length":38.0,"label":"ПУЛИ СОҲИЛ"}
+ ]
+ const VILLAGES := [
+-	{"id":"bogiston","name":"Боғистон","center":Vector2(-250,800),"level":34.0,"region":Rect2i(-306,744,113,122),
++	{"id":"bogiston","name":VillageIdentity.BOGISTON,"center":Vector2(-250,800),"level":34.0,"region":Rect2i(-306,744,113,122),
+ 	 "homes":[
+ 		{"id":"bog_home_01","name":"Хонаи Рустам ва Мавлуда","center":Vector2(-279,776),"household":"bog_family_01"},
+ 		{"id":"bog_home_02","name":"Хонаи Саид ва Зебо","center":Vector2(-221,776),"household":"bog_family_02"},
+ 		{"id":"bog_home_03","name":"Хонаи Азиз ва Мадина","center":Vector2(-279,824),"household":"bog_family_03"}],
+-	 "community":Vector2(-221,824),"service":"bakery","service_name":"Нонвойхона ва дӯкони Боғистон"},
+-	{"id":"chashmasor","name":"Чашмасор","center":Vector2(280,1530),"level":92.0,"region":Rect2i(224,1474,113,122),
++	 "community":Vector2(-221,824),"service":"bakery","service_name":VillageIdentity.BOGISTON_SERVICE},
++	{"id":"chashmasor","name":VillageIdentity.CHASHMASOR,"center":Vector2(280,1530),"level":92.0,"region":Rect2i(224,1474,113,122),
+ 	 "homes":[
+ 		{"id":"cha_home_01","name":"Хонаи Сомон ва Нигина","center":Vector2(251,1506),"household":"cha_family_01"},
+ 		{"id":"cha_home_02","name":"Хонаи Юсуф ва Ситора","center":Vector2(309,1506),"household":"cha_family_02"},
+ 		{"id":"cha_home_03","name":"Хонаи Ҷамшед ва Фирӯза","center":Vector2(251,1554),"household":"cha_family_03"}],
+-	 "community":Vector2(309,1554),"service":"workshop","service_name":"Устохона ва чойхонаи Чашмасор"}
++	 "community":Vector2(309,1554),"service":"workshop","service_name":VillageIdentity.CHASHMASOR_SERVICE}
+ ]
+ # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
+ const BASE_ROADS := [
+@@ -83,7 +84,7 @@
+ 	Vector3(190,.95,270),Vector3(230,.8,205),Vector3(250,.6,140),Vector3(250,.25,40),Vector3(240,0,5),Vector3(234,0,-24)]
+ const BASE_LANDMARKS := [
+ 	{"id":"orchard","name":"Боғи зардолу","position":Vector3(-405,29,720),"kind":"orchard"},
+-	{"id":"farm","name":"Хоҷагии Боғистон","position":Vector3(-350,29,690),"kind":"farm"},
++	{"id":"farm","name":VillageIdentity.BOGISTON_FARM,"position":Vector3(-350,29,690),"kind":"farm"},
+ 	{"id":"meadow","name":"Чарогоҳи боло","position":Vector3(380,79,1380),"kind":"pasture"},
+ 	{"id":"spring","name":"Чашмаи Сафо","position":Vector3(505,109,1770),"kind":"spring"},
+ 	{"id":"bridge","name":"Пули сангини водӣ","position":BRIDGE_CENTER,"kind":"bridge"},
+--- a/game/settlement.gd
++++ b/game/settlement.gd
+@@ -2,6 +2,7 @@
+ ## Original inhabitable inland neighbourhood. Layout and all activity anchors use
+ ## metres in the existing world; no beach/cottage placement is modified here.
+ const Layout = preload("res://game/village_layout.gd")
++const VillageIdentity = preload("res://game/village_identity.gd")
+ const Model = preload("res://game/model.gd")
+ const Door = preload("res://game/settlement_door.gd")
+ const OwnedCar = preload("res://game/village_vehicle.gd")
+@@ -24,7 +25,7 @@
+ var community_center := Layout.COMMUNITY
+ var parking_definitions: Array = Layout.PARKING
+ var site_id := "sarband"
+-var site_name := "Деҳаи Сарбанд"
++var site_name := VillageIdentity.SARBAND
+ var service_kind := "tea"
+ var service_name := "ЧОЙХОНАИ ДЕҲА"
+ var service_counter := Vector3.ZERO
+@@ -503,7 +504,7 @@
+ 	var shell := _art();var furniture := _art();var glass := _art()
+ 	var accent := Color("47726c")
+ 	_shell(node,shell,glass,body,accent)
+-	Model.sign_text(node,Vector3(0,2.55,-5.34),service_name,.27,DARK)
++	Model.sign_text(node,Vector3(0,2.57,-5.34),VillageIdentity.service_sign(site_id,service_name),.19,DARK)
+ 	# Several accessible tables share a central1.6m aisle and the same entrance.
+ 	for table in 3:
+ 		var z := -3.1+table*3.0
+--- a/game/village_layout.gd
++++ b/game/village_layout.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const VillageIdentity = preload("res://game/village_identity.gd")
+ ## One world-space layout for grading, buildings, paths, households and the map.
+ ## All values are metres; no existing beach/cabin anchor moves.
+ const LEVEL := 6.5
+@@ -25,8 +26,8 @@
+ 
+ static func points() -> Array[Dictionary]:
+     var result: Array[Dictionary] = [
+-        {"id":"village", "name":"Деҳаи Сарбанд", "position":Vector3(0,LEVEL,154)},
+-        {"id":"teahouse", "name":"Чойхонаи деҳа", "position":Vector3(COMMUNITY.x,LEVEL,COMMUNITY.y)}
++        {"id":"village", "name":VillageIdentity.SARBAND, "position":Vector3(0,LEVEL,154)},
++        {"id":"teahouse", "name":VillageIdentity.SARBAND_SERVICE, "position":Vector3(COMMUNITY.x,LEVEL,COMMUNITY.y)}
+     ]
+     for home in HOMES:
+         result.append({"id":home.id, "name":home.name, "position":Vector3(home.center.x,LEVEL,home.center.y)})
