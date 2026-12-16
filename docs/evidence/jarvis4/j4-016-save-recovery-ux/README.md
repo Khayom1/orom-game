@@ -14,7 +14,7 @@ From the repository root:
     # Open http://127.0.0.1:8046/ in a local browser.
 
 The fixture selector controls the current scenario. "Қадами навбатӣ" advances synthetic
-loading or saving; it does not measure progress or elapsed time. "Такрори санҷиш" starts
+loading (two steps) or saving (one step); it does not measure elapsed time. "Такрори санҷиш" starts
 the selected demo over; “Аз аввал” returns to the clean fixture, never overwriting data.
 The status line announces changes, action transitions refocus the heading, and native
 buttons and a labelled select support standard keyboard interaction. No timeouts advance
@@ -32,8 +32,9 @@ automatically, so there is time to read each state.
 | writeError | Confirmed Save fails | Prior state retained; Back or explicit retry |
 | guest | Guest view only | No local write or actual network activity |
 
-The second try in the timeout and writeError fixtures succeeds by design. That outcome
-is not a prediction about recovery in the game. Likewise, the prototype adds its own
+Completing an explicit retry in the timeout and writeError fixtures clears the simulated
+fault. Canceling any stage of that retry preserves the fault and the prior checkpoint.
+This is not a prediction about recovery in the game. The prototype adds its own
 confirmation screens; they are not a claim that stock OROM implements those screens.
 
 ## Verification and boundaries
@@ -42,8 +43,9 @@ confirmation screens; they are not a claim that stock OROM implements those scre
     node --test tests/jarvis4/j4-016-save-recovery-ux/test_recovery.cjs
     sha256sum -c docs/evidence/jarvis4/j4-016-save-recovery-ux/SHA256SUMS
 
-Node 24.24.0: eight tests pass, including traversal of 81 distinct reachable fixture
-states, invalid-event rejection, stale repeated clicks, and the real HTML script entry
+Node 24.24.0: nine tests pass, including traversal of 78 distinct reachable fixture
+states, cancellation of pending loading and saving retries, accurate progress totals,
+invalid-event rejection, stale repeated clicks, and the real HTML script entry
 with a small simulated DOM. The entry test is a wiring test, not a browser rendering
 or assistive-technology result. No real saved game, native runtime, LAN, APK, Android
 device, or physical touchscreen was accessed or tested. No CI or release is needed.

@@ -16,6 +16,7 @@ test('Continue progresses through two manual stages; Save needs separate confirm
   assert.deepEqual(actions(start), ['continue']);
   const loading = transition(start, 'continue');
   assert.equal(screen(loading).progress, 1);
+  assert.equal(screen(loading).total, 2);
   assert.equal(screen(transition(loading,'next')).progress, 2);
   const playing = done(loading);
   assert.equal(playing.phase, 'playing');
@@ -23,6 +24,8 @@ test('Continue progresses through two manual stages; Save needs separate confirm
   assert.equal(run(playing,'save','cancel').phase,'playing');
   const saving = run(playing,'save','confirm');
   assert.equal(saving.phase,'saving');
+  assert.equal(screen(saving).progress, 1);
+  assert.equal(screen(saving).total, 1);
   assert.equal(transition(saving,'cancel').saved, false);
   const saved = transition(saving,'next');
   assert.ok(saved.saved);
@@ -76,6 +79,32 @@ test('write failure never reports a save, Back preserves state, retry succeeds',
   assert.equal(transition(failed,'back').phase,'playing');
   assert.equal(run(failed,'retry','next').saved,true);
 });
+test('canceling a pending retry does not cure loading or save failure', () => {
+  const timeout = run(choose('timeout'),'continue','next','next');
+  for (const extra of [[], ['next']]) {
+    const cancel = run(timeout,'retry',...extra,'cancel');
+    assert.equal(cancel.phase,'menu');
+    assert.equal(cancel.retryState,'none');
+    const repeated = run(cancel,'continue','next','next');
+    assert.equal(repeated.phase,'error');
+    const recovered = run(repeated,'retry','next','next');
+    assert.equal(recovered.phase,'playing');
+    assert.equal(recovered.retryState,'completed');
+    assert.equal(run(recovered,'menu','continue','next','next').phase,'playing');
+  }
+  const writeError = run(choose('writeError'),'continue','next','next','save','confirm','next');
+  const cancel = run(writeError,'retry','cancel');
+  assert.equal(cancel.phase,'playing');
+  assert.equal(cancel.retryState,'none');
+  assert.equal(cancel.saved,false);
+  const repeated = run(cancel,'save','confirm','next');
+  assert.equal(repeated.phase,'error');
+  assert.equal(repeated.saved,false);
+  const recovered = run(repeated,'retry','next');
+  assert.equal(recovered.phase,'saved');
+  assert.equal(recovered.retryState,'completed');
+  assert.equal(run(recovered,'back','save','confirm','cancel').saved,true);
+});
 test('all reachable fixture states have labelled actions and reject disallowed events', () => {
   const pending = Object.keys(examples).map(choose);
   const visited = new Set();
@@ -89,6 +118,7 @@ test('all reachable fixture states have labelled actions and reject disallowed e
     assert.ok(page.actions.length && page.heading && page.message);
     assert.ok(page.actions.every(a=>a.label && vocabulary.includes(a.id)));
     assert.equal(new Set(actions(state)).size, page.actions.length);
+    if (state.retryState === 'pending') assert.ok(['loading','saving'].includes(state.phase));
     for(const event of vocabulary){
       const next = transition(state,event);
       if(!actions(state).includes(event)) assert.strictEqual(next,state);
@@ -129,14 +159,23 @@ test('entry HTML wires fixture selection, focus, stale clicks, reset and transie
   assert.equal(elements.fixture.value,'ready');
   select('backup');click('inspect');click('recover');
   assert.equal(focus,'title');assert.equal(elements.meter.hidden,false);
+  assert.equal(elements.meter.max,2);
+  assert.match(elements.step.textContent,/Қадам 1 аз 2/);
   const oldNext=elements.actions.children[0];
   click('next');oldNext.events.click();
   assert.equal(elements.meter.value,2);
+  assert.match(elements.step.textContent,/Қадам 2 аз 2/);
   assert.equal(elements.panel.dataset.phase,'loading');
   click('next');assert.equal(elements.panel.dataset.phase,'playing');
   assert.equal(elements.meter.hidden,true);
   select('writeError');
   for (const key of ['continue','next','next','save','confirm','next'])click(key);
+  assert.equal(elements.panel.dataset.phase,'error');
+  click('retry');
+  assert.equal(elements.meter.max,1);
+  assert.equal(elements.meter.value,1);
+  assert.match(elements.step.textContent,/Қадам 1 аз 1/);
+  for (const key of ['cancel','save','confirm','next'])click(key);
   assert.equal(elements.panel.dataset.phase,'error');
   click('retry');click('next');assert.equal(elements.panel.dataset.phase,'saved');
   elements.restart.events.click();assert.equal(elements.panel.dataset.phase,'menu');

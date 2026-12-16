@@ -33,12 +33,12 @@
     if (typeof id !== 'string' || !Object.hasOwn(examples, id)) throw new RangeError('unknown fixture');
     const [, kind, fault] = examples[id];
     const phase = kind === 'blocked' ? 'error' : kind === 'guest' ? 'playing' : 'menu';
-    return Object.freeze({id, phase, kind, fault, stage: 0, retried: false, saved: false});
+    return Object.freeze({id, phase, kind, fault, stage: 0, retryState: 'none', saved: false});
   }
 
   function screen(s) {
-    const page = (heading, message, actions, progress) => ({
-      heading, message, actions: actions.map(id => ({id, label: dictionary[id]})), progress
+    const page = (heading, message, actions, progress, total) => ({
+      heading, message, actions: actions.map(id => ({id, label: dictionary[id]})), progress, total
     });
     switch (s.phase) {
       case 'menu':
@@ -49,14 +49,14 @@
       case 'confirmRecovery':
         return page('Нусхаи эҳтиётӣ', 'Ин нусха кӯҳнатар аст. Пешрафти охирин шояд дар он набошад. Сабти асосӣ иваз намешавад.', ['recover', 'cancel']);
       case 'loading':
-        return page('Боркунӣ', ['Санҷиши маълумоти намунавӣ', 'Омодасозии ҷойи бехатар'][s.stage], ['next', 'cancel'], s.stage + 1);
+        return page('Боркунӣ', ['Санҷиши маълумоти намунавӣ', 'Омодасозии ҷойи бехатар'][s.stage], ['next', 'cancel'], s.stage + 1, 2);
       case 'playing':
         if (s.kind === 'guest') return page('Ҳолати меҳмон', 'Меҳмон сабти худро аз ин ҷо тағйир дода наметавонад. Пайвастшавии воқеӣ вуҷуд надорад.', ['reset']);
         return page('Омода', s.kind === 'backup' && !s.saved ? 'Нусхаи эҳтиётӣ кушода шуд. Сабти асосӣ нигоҳ дошта шуд.' : 'Намуна бор шуд. Акнун метавонед сабтро санҷед.', ['save', 'menu']);
       case 'confirmSave':
         return page('Пешрафтро сабт мекунед?', 'Ин намоиш танҳо ҳолати муваққатии ҳамин саҳифаро дигар мекунад.', ['confirm', 'cancel']);
       case 'saving':
-        return page('Сабт идома дорад', 'Санҷиши нусхаи нави намунавӣ', ['next', 'cancel'], 1);
+        return page('Сабт идома дорад', 'Санҷиши нусхаи нави намунавӣ', ['next', 'cancel'], 1, 1);
       case 'saved':
         return page('Намуна сабт шуд', 'Бо навсозии саҳифа ҳамаи тағйироти намунавӣ гум мешаванд.', ['menu', 'back']);
       case 'error': {
@@ -70,6 +70,7 @@
   function transition(s, action) {
     if (!screen(s).actions.some(a => a.id === action)) return s;
     const go = (phase, patch = {}) => Object.freeze({...s, phase, stage: 0, ...patch});
+    const completedRetry = s.retryState === 'pending' ? {retryState: 'completed'} : {};
     switch (action) {
       case 'reset': return choose('ready');
       case 'menu': return go('menu');
@@ -81,13 +82,17 @@
       case 'save': return go('confirmSave');
       case 'confirm': return go('saving');
       case 'cancel':
-        return go(['saving', 'confirmSave'].includes(s.phase) ? 'playing' : 'menu');
-      case 'retry': return go(s.fault === 'timeout' ? 'loading' : 'saving', {retried: true});
+        return go(['saving', 'confirmSave'].includes(s.phase) ? 'playing' : 'menu',
+          s.retryState === 'pending' ? {retryState: 'none'} : {});
+      case 'retry': return go(s.fault === 'timeout' ? 'loading' : 'saving', {retryState: 'pending'});
       case 'next':
         if (s.phase === 'loading' && s.stage === 0) return go('loading', {stage: 1});
-        if (s.phase === 'loading') return go(s.fault === 'timeout' && !s.retried ? 'error' : 'playing');
-        if (s.fault === 'writeError' && !s.retried) return go('error');
-        return go('saved', {saved: true});
+        if (s.phase === 'loading') {
+          if (s.fault === 'timeout' && s.retryState === 'none') return go('error');
+          return go('playing', completedRetry);
+        }
+        if (s.fault === 'writeError' && s.retryState === 'none') return go('error');
+        return go('saved', {...completedRetry, saved: true});
       default: return s;
     }
   }
@@ -108,8 +113,9 @@
       el('message').textContent = page.message;
       el('panel').dataset.phase = state.phase;
       el('meter').hidden = !page.progress;
+      el('meter').max = page.total || 1;
       el('meter').value = page.progress || 0;
-      el('step').textContent = page.progress ? 'Қадам ' + page.progress + ' аз 2 · Санҷиши дастӣ' : '';
+      el('step').textContent = page.progress ? 'Қадам ' + page.progress + ' аз ' + page.total + ' · Санҷиши дастӣ' : '';
       el('actions').replaceChildren();
       const rendered = state;
       for (const action of page.actions) {
