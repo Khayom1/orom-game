@@ -1,0 +1,81 @@
+{
+  "actual_authority": false,
+  "author_manifest": "4bed3be13e8b3fb6bc94f85b11c207f60ebc88b77c419a4bb48cb4ba6e6040a8",
+  "residual": [
+    {
+      "clock": 660,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "at_desk",
+      "travel": "local_walk_proved_in_fixture"
+    },
+    {
+      "clock": 660,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "at_desk",
+      "travel": "blocked"
+    },
+    {
+      "clock": 660,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "at_desk",
+      "travel": "unknown"
+    },
+    {
+      "clock": 660,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "unknown",
+      "travel": "local_walk_proved_in_fixture"
+    },
+    {
+      "clock": 660,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "unknown",
+      "travel": "blocked"
+    },
+    {
+      "clock": 660,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "unknown",
+      "travel": "unknown"
+    },
+    {
+      "clock": 815,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "at_desk",
+      "travel": "local_walk_proved_in_fixture"
+    },
+    {
+      "clock": 815,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "at_desk",
+      "travel": "blocked"
+    },
+    {
+      "clock": 815,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "at_desk",
+      "travel": "unknown"
+    },
+    {
+      "clock": 815,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "unknown",
+      "travel": "local_walk_proved_in_fixture"
+    },
+    {
+      "clock": 815,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "unknown",
+      "travel": "blocked"
+    },
+    {
+      "clock": 815,
+      "fixture_result": "local_segment_sample",
+      "primary_presence": "unknown",
+      "travel": "unknown"
+    }
+  ],
+  "same_stamp_late_change_holds": 36,
+  "scoped_duty_cases": 36,
+  "substitute_with_no_explicit_primary_absence": 12
+}

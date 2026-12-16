@@ -1,0 +1,32 @@
+{
+  "exact_handoff_owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "native_engine_started": false,
+  "only_author_replayed_pending_independent": true,
+  "original_station_manifest_sha256": "dcbf7853e49db61c34f2fbf4defd7f1e2b33ce948dc27830a852f134db034eb7",
+  "records_never_written": true,
+  "schema": "orom.lr118.public-help-desk-offline-source-freeze/1",
+  "source_files": {
+    "README.md": {
+      "bytes": 6811,
+      "sha256": "876df8eb4e8eefb8051350b4500a58b53ede35d06471e7460acb098d8eef97b1"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1941,
+      "sha256": "8d947b829146ba24996d8d697f8ec3cf369f3ebdfcd4733dd79c1dffbf51718c"
+    },
+    "help_desk.py": {
+      "bytes": 10289,
+      "sha256": "f101edb82a57108c96286ac26a5ca672cdeb9418fb833931d63dd09342590198"
+    },
+    "source-replay.json": {
+      "bytes": 15877,
+      "sha256": "38fbfec234ff5817f1cfd56f3f62635569dbc3b1167e0753386d9df96dd34d70"
+    },
+    "verify_help_desk.py": {
+      "bytes": 30202,
+      "sha256": "699cdd3839f4eaed92a8cb16020c38ea2db478db823275cc80775b40dfaae74f"
+    }
+  },
+  "stock_files_changed": false,
+  "total_bytes_excluding_manifest": 65120
+}
