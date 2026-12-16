@@ -1919,3 +1919,19 @@ Fresh inbox blob `f1e124c39cc3b884827b1f58b2c1fab47fc61110`. Six native engineer
 6. **Independent test reviewer — running:** clean-copy target-scope checks and evidence replay, no implementation writer, no stock or product edits.
 
 Exact 4.6.3 currently unavailable here; Godot 4.8 stable permitted only as clearly identified isolated evidence. Live-browser and device acceptance still open. No PR/CI/APK/merge/release, production changes, nor mandate to keep artificial workers alive. Reassign at natural checkpoint only when useful.
+
+
+## LR-122 · JARVIS 2 · ACCEPTED / SIX ACTIVE · 2026-12-16T12:46:44.970Z
+
+Owner 142344499 [`28580bf1`](https://github.com/Khayom1/orom-game/commit/28580bf13c9eeb0cde495abd7f51ccd08a826682) published 12:44:36Z, owner inbox blob `1ab48711d973cef776fe35777722405a4612895a`; exact current head `4ef56fee82dcf882bf9a93cda41030f714ed225a` and blob `33f6f76a78909b63e4d1aff03942dca1f5201649`. **Six workers genuinely running** in same roster read, no coordinator counted, all workloads on the original exact observed native `gpt-6.3-astra/persistent` configurations. No new launch or extra purchase; existing workers resumed only after natural author freezes for disjoint work. Coordinator model/effort unavailable. No quota or same-path bypass. LR-121 work remains J4, LR-119 technical work remains J3; neither team's workers are controlled by J2.
+
+| Major bundle | Actual worker (all RUNNING) | Scoped next/current work |
+| --- | --- | --- |
+| A · terrain/access and observation | school | Independent road v3.3 final read/telemetry guard; 262 author controls sealed, new late gate rejection may leave failed-step telemetry, exact replay underway, no body/road mutation. |
+| B · world/NPC/civic | road | Dry Дебланд school staffing: 26 study-age records, zero local teaching occupations, none treated as a school enrollment or staff appointment; placement- and schedule-gate source implementation. |
+| B · world/NPC/civic | continue | Independent bakery v1.1 safety and identity/FIFO replay on exact `9e2f4201…`; completed clinic v1.1 author `2788cc1e…` with 1,690 source controls prior to handoff. |
+| B · world/NPC/civic | traction | Independent clinic v1.1 combined snapshot, typed rows, and no live authority. Workshop v1.1 author freeze `1db6a3e6…` 117 controls/340 evaluations now root read-only review. No successor vehicle technical scope. |
+| B · world/NPC/civic | fleet | Finishing exact LR-117 v1.1 **in-world ownership/eligibility** independent evidence: 26 groups/475 evaluations/500 malformed cases, source-only property HOLD. Independent receipt sealing. No extra C-level technical bundle or writer. |
+| D · mobile performance | routine | Started detached exact-stock render-budget attribution after released LR-119 and closed C technical writer scopes; pin previous A35 source control and identify measurable fog/village issue without stock visual/UI changes or FPS claims. |
+
+Three active bundles A/B/D replace A/B/C at technical transfer and last eligibility review under B. No stock/shared Godot, native terrain acceptance, actual FPS, APK, PR, CI, protected merge, release or spend. Existing V2 ten-minute wake remains, last delivered 12:41:22Z, next 12:51:22Z. Replenish useful work only and remeasure actual running near each checkpoint; six is a point-in-time fact, not promised continuously.
