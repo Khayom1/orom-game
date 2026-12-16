@@ -1,0 +1,18 @@
+; Standalone original human motion study.
+config_version=5
+
+[application]
+config/name="OROM / Ground, Air, Rest"
+run/main_scene="res://studio.tscn"
+
+[display]
+window/size/viewport_width=1120
+window/size/viewport_height=660
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.066, 0.103, 0.152, 1)
+
+[threading]
+worker_pool/max_threads=2

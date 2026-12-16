@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="human_rig.tscn" id="1"]
+[ext_resource type="Script" path="studio.gd" id="2"]
+
+[sub_resource type="Environment" id="World"]
+background_mode = 1
+background_color = Color(0.07, 0.107, 0.151, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.81, 0.89, 0.94, 1)
+ambient_light_energy = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StageMat"]
+albedo_color = Color(0.26, 0.38, 0.40, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="Stage"]
+material = SubResource("StageMat")
+top_radius = 1.31
+bottom_radius = 1.35
+height = 0.13
+radial_segments = 32
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="SeatMat"]
+albedo_color = Color(0.59, 0.403, 0.24, 1)
+roughness = 0.88
+
+[node name="Studio" type="Node3D"]
+script = ExtResource("2")
+seat_mat = SubResource("SeatMat")
+
+[node name="HumanMotion" parent="." instance=ExtResource("1")]
+
+[node name="Seat" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("World")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-44, -142, 0)
+light_color = Color(1, 0.895, 0.75, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 9.0
+
+[node name="Stage" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.065, 0)
+mesh = SubResource("Stage")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(3.1, 1.65, -5.5)
+projection = 1
+size = 2.69
+current = true
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="Overlay"]
+offset_left = 36.0
+offset_top = 35.0
+theme_override_colors/font_color = Color(0.94, 0.78, 0.55, 1)
+theme_override_font_sizes/font_size = 23
+text = "OROM / GROUND, AIR, REST"
+
+[node name="Info" type="Label" parent="Overlay"]
+offset_left = 36.0
+offset_top = 80.0
+theme_override_colors/font_color = Color(0.8, 0.89, 0.89, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="Controls" type="Label" parent="Overlay"]
+offset_left = 36.0
+offset_top = 594.0
+theme_override_colors/font_color = Color(0.73, 0.84, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+text = "SPACE  pause     /     R  restart     •     original rigid motion study"

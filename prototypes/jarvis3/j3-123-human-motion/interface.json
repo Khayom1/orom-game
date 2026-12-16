@@ -1,0 +1,69 @@
+{
+  "component": "orom.j3.human_motion.preview",
+  "version": "1.0.0",
+  "engine_target": "4.6.3.stable.official.7d41c59c4",
+  "entry": "human_rig.tscn",
+  "api": "advance(frame: motion_input.gd) -> motion_readback.gd",
+  "portable_entry": "Copy human_rig.tscn and its five .gd dependencies into the same namespaced subdirectory of the host project. Do not copy project.godot or studio files.",
+  "init": "instance entry and add to tree before calling once per visual tick",
+  "space": {
+    "unit": "metre",
+    "axes": "+X actor right, +Y up, -Z forward",
+    "origin": "floor below neutral pelvis, host owns actor transform",
+    "root_motion": false
+  },
+  "dependency_files": {
+    "human_rig.tscn": ["motion.gd", "rig.gd"],
+    "motion.gd": ["motion_input.gd", "motion_readback.gd", "rig.gd", "hand_motion.gd"],
+    "hand_motion.gd": ["motion_input.gd", "motion_readback.gd", "rig.gd"],
+    "project.godot": ["studio.tscn"],
+    "studio.tscn": ["human_rig.tscn", "studio.gd"],
+    "studio.gd": ["motion_input.gd", "motion_readback.gd"]
+  },
+  "external_assets": [],
+  "commands": {
+    "NONE": 0, "JUMP": 1, "SIT": 2, "STAND": 3, "SWIM": 4,
+    "PHONE": 5, "VEHICLE": 6, "PICKUP": 7, "RELEASE": 8
+  },
+  "stage": {
+    "LOCOMOTION": 0, "TAKEOFF": 1, "AIR": 2, "LAND": 3,
+    "LOWER": 4, "SEATED": 5, "RISE": 6
+  },
+  "outcome": {
+    "NONE": 0, "ACCEPTED": 1, "DUPLICATE": 2, "UNSUPPORTED": 3, "AIRBORNE": 4,
+    "BUSY": 5, "MOVING": 6, "SEAT_INVALID": 7, "WRONG_STAGE": 8, "TARGET_INVALID": 9
+  },
+  "mode": {"STAND": 0, "WALK": 1, "RUN": 2, "JUMP": 3, "SIT": 4},
+  "gesture": {
+    "FREE": 0, "REACH": 1, "LIFT": 2, "HOLD": 3,
+    "PHONE_UP": 4, "PHONE_HELD": 5, "PHONE_DOWN": 6, "RETURN": 7
+  },
+  "input": {
+    "delta_us": {"type": "int", "range": [1, 50000]},
+    "speed_mps": {"type": "finite float", "range": [0, 6]},
+    "grounded": {"type": "bool", "authority": "host"},
+    "command": {"type": "commands enum"},
+    "token": {"type": "int", "ordering": "zero for NONE, otherwise positive strict monotonic per rig lifetime"},
+    "has_seat": {"type": "bool"},
+    "seat_local": {"type": "Vector3", "use": "only on SIT after host validation"},
+    "has_grip_target": {"type": "bool"},
+    "grip_target_local": {"type": "Vector3", "use": "only on PICKUP after host validation"}
+  },
+  "bones_ordered": [
+    "pelvis", "spine", "chest", "neck", "head", "upper_arm_l", "forearm_l", "hand_l",
+    "upper_arm_r", "forearm_r", "hand_r", "thigh_l", "shin_l", "foot_l", "toe_l",
+    "thigh_r", "shin_r", "foot_r", "toe_r"
+  ],
+  "skeleton_path": "Rig/Skeleton3D",
+  "sockets": {
+    "head_look/Anchor": {"bone": "head", "offset_m": [0, 0.107, -0.101]},
+    "grip_l/Anchor": {"bone": "hand_l", "offset_m": [0, -0.105, 0]},
+    "grip_r/Anchor": {"bone": "hand_r", "offset_m": [0, -0.105, 0]},
+    "sole_l/Anchor": {"bone": "foot_l", "offset_m": [0, -0.083, -0.055]},
+    "sole_r/Anchor": {"bone": "foot_r", "offset_m": [0, -0.083, -0.055]},
+    "seat_contact/Anchor": {"bone": "pelvis", "offset_m": [0, -0.115, 0]}
+  },
+  "contacts": {"sole_l": 1, "sole_r": 2, "palm_l_to_thigh": 4, "palm_r_to_thigh": 8, "pelvis_to_seat": 16},
+  "deferred": ["SWIM", "VEHICLE"],
+  "world_ownership": "Host supplies real ground/seat/prop state, and owns navigation, inventory, locomotion velocity, body/camera input, possession and gameplay effects; all returned contacts and grip binding are visual hints."
+}

@@ -1,0 +1,61 @@
+{
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "main_scene_frames": 900,
+  "namespaced_host_checks": 5,
+  "native_runs": 2,
+  "rejected_controls": [
+    "floor or same-frame attachment drift",
+    "air guard",
+    "sit accepted at speed",
+    "pickup grip endpoint",
+    "sole mesh mismatch",
+    "breathing motion",
+    "bounded phase",
+    "phone grip endpoint"
+  ],
+  "scope": "LR-123 C5 · standalone visual rig and typed adapter, desktop headless",
+  "source_sha256": {
+    "hand_motion.gd": "1f1d0f718302f7b43524e561d3b4253fba94c7cbf2411ad1781a056fba6e4af3",
+    "host_consumer.gd": "800ec4f7a6950e33fe593c16305ec0650ba29e4e088427fb2e75af195f3a123f",
+    "human_rig.tscn": "ad2ea69b0093e1eb7b8ebf2c295d416227c0060a1ebc2ea7953143cd3e0c800b",
+    "interface.json": "7c2e194de15927b93e6673b4f774a77ec5bdb7025b57b31025ede535fbb8150e",
+    "motion.gd": "0851e4dd5b4acfc91403c0553b40e94f6ab8675b8e1aa5c0ed95b090894dd962",
+    "motion_input.gd": "aa39bcac598c88b1737496df58af69e5f39164fe9df81790e899fdbfb4371926",
+    "motion_readback.gd": "6c0afe2d6bb49d94cd86a90f3c0b64a7381859eabf684f750afd251ac2e6b44d",
+    "probe.gd": "71d3e0556af918137b49befefffe32157c233625671e0a6a7a7bee12e18ed141",
+    "project.godot": "8e9cfe540af56dfc58512bf42c19c5211fd85a7ccd7ce7088a499bb9a39b2fef",
+    "replay.py": "b21dcd66b536d437fcef045260ea41e7aee9d3681f1c0f805673bc5de97fe20e",
+    "rig.gd": "f32dbd687cd6856527ae28c926565413a796a1bb051f9a79600fa4fc6160c176",
+    "sheet.gd": "02bf3a98b8cd995cd0e7da5b9b74503bd710a80db90442f27f5b213088719705",
+    "studio.gd": "303396c1eb82dfce6a14131342d5e05881ea58587ed6828d17ac35936f940ca6",
+    "studio.tscn": "0807760c115c962ebe01527744a9b8706a3e46022881d4b3382fe80565bb3028",
+    "test_receipt.py": "a6387aa1afb2babaefaf9c70ba46c457ac701a384eddeeeafac73d8ea07f8633"
+  },
+  "stats": {
+    "air_lift_um": 230000,
+    "bones": 19,
+    "breath_range_um": 24364,
+    "frames": 1310,
+    "invalid_frames": 6,
+    "lap_max_error_um": 2604,
+    "max_chain_error_um": 0,
+    "max_socket_error_um": 1,
+    "max_step_um": 53022,
+    "meshes": 32,
+    "min_floor_um": 0,
+    "phone_error_um": 0,
+    "pickup_error_um": 0,
+    "run_flight_samples": 8,
+    "run_lift_um": 174443,
+    "sheet_sha256": "e64dfce5a65d2b16cd12e2bb2343efcc9b4ea07e3e509f9dfb4a66b921873a38",
+    "socket_checks": 6550,
+    "trace_sha256": "9fcd8e9b37db60e03668f983097432d08ce0d1242083183646a41f2bf5dcc8cc",
+    "walk_double_support": 75,
+    "walk_lift_um": 78000
+  },
+  "unsupported": [
+    "SWIM",
+    "VEHICLE"
+  ]
+}
