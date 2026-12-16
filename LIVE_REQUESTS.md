@@ -644,6 +644,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - If genuinely available within existing authorized resources and zero additional cost, enable it for eligible agents on substantial unfinished tasks, preserving current work, scope isolation, independent review and model restrictions. Do not restart productive work unnecessarily, purchase API usage, bypass limits or substitute models. If unavailable or unverifiable, continue authorized existing work and report exact limitation.
 - Both JARVIS instances must separately acknowledge and record availability, actual activation evidence, eligible worker count, limitations and ongoing task disposition in this ledger. No routine chat reports; follow LR-037/047/059/067. Completion applies to verified capability assessment and configuration, not guaranteed completion of other tasks.
 
+### LR-078 — Owner authorizes Astra Persistent mode
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner authorizes GPT-6.3 Astra Persistent instead of Ultra where genuinely supported, superseding the Ultra-only effort restriction in LR-037 for this mode only. Prefer Persistent for substantial unfinished engineering tasks and eligible workers; retain the same Astra base model, no other model substitution.
+- Verify actual availability, entitlement and zero additional cost before switching. Preserve current work and checkpoints; use safe handoffs or next worker launch rather than interrupt productive work. If unsupported, continue Ultra. No paid API, limit evasion or invented activation.
+- Each JARVIS separately records actual switched worker counts, mode evidence, remaining Ultra workers and blockers in the ledger. Preserve exclusive scopes and independent review.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
