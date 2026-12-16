@@ -415,6 +415,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Respect explicit owner stop instructions, platform/session limits, strict model verification, safety, permissions and zero additional cost. If genuinely blocked or forcibly interrupted, checkpoint exact commits, artifacts, unfinished tasks and blocker; report honestly and leave a resumable handoff. Never claim continuous background execution or bypass limits.
 - Acceptance: continue until all applicable acceptance criteria are actually verified or a genuine blocker prevents further authorized progress; report evidence and remaining gaps without falsely declaring completion.
 
+### LR-044 — URGENT: owner reports animals absent in playable APK; repair LR-039
+- Status: NEW
+- Assigned to: JARVIS / dedicated Fauna workers
+- Owner reports no visible animals in the playable game despite LR-039. Treat as an actual user-reported defect, not proof that no fauna source exists. Reconcile LR-039 and existing Fauna work; reopen if previously marked complete. Identify exact tested APK/source where possible and why animals/birds are absent (integration, spawning, streaming, visibility, export, or other actual cause).
+- Prioritize actual integration and repair using verified GPT-6.3 Astra Ultra workers under LR-037. Ensure domestic animals and birds visibly appear and behave naturally in appropriate playable rural locations during ordinary gameplay, not only isolated demos or debug scenes. Preserve existing fauna assets and world quality, optimize population and simulation, and avoid duplicate work.
+- Acceptance: provide exact commits, normal-gameplay visual/runtime evidence of animals and birds in representative locations, spawn/streaming and export verification, and evidence from the next authorized signed APK; distinguish device evidence from proxy tests. Update LR-039 and this request truthfully under LR-036. If blocked, report exact cause. Follow LR-042/043 and zero additional cost.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
