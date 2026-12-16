@@ -1,0 +1,84 @@
+{
+  "clips": [
+    {
+      "bytes": 13274,
+      "duration_seconds": 0.3,
+      "file": "cow_hoof_soil.wav",
+      "frames": 6615,
+      "ground": "soil",
+      "peak_dbfs": -6.559,
+      "phase": "hoof",
+      "rms_dbfs": -22.915,
+      "sha256": "15cc23bba65969c80d87eacd6fff6145f98a4bdd4d77003d1cafb621e676fd5b",
+      "species": "cow"
+    },
+    {
+      "bytes": 11510,
+      "duration_seconds": 0.26,
+      "file": "cow_hoof_firm.wav",
+      "frames": 5733,
+      "ground": "firm",
+      "peak_dbfs": -6.196,
+      "phase": "hoof",
+      "rms_dbfs": -25.708,
+      "sha256": "52288a1551ea029cfa53727a491bc49f14275349e55d18f0d85062f1f2abd319",
+      "species": "cow"
+    },
+    {
+      "bytes": 10628,
+      "duration_seconds": 0.24,
+      "file": "calf_hoof_soil.wav",
+      "frames": 5292,
+      "ground": "soil",
+      "peak_dbfs": -9.898,
+      "phase": "hoof",
+      "rms_dbfs": -25.903,
+      "sha256": "11dfce32cc015d70083c44e5d0e429900a0d5085e00bc364bbc38854b47a530a",
+      "species": "calf"
+    },
+    {
+      "bytes": 9304,
+      "duration_seconds": 0.209977,
+      "file": "calf_hoof_firm.wav",
+      "frames": 4630,
+      "ground": "firm",
+      "peak_dbfs": -9.371,
+      "phase": "hoof",
+      "rms_dbfs": -27.571,
+      "sha256": "ac22d6a06caff143dde35283097b345a90fbefbd20972ddaff7a7e40265b4c72",
+      "species": "calf"
+    },
+    {
+      "bytes": 20772,
+      "duration_seconds": 0.470023,
+      "file": "cow_forage.wav",
+      "frames": 10364,
+      "ground": "none",
+      "peak_dbfs": -12.396,
+      "phase": "forage",
+      "rms_dbfs": -34.215,
+      "sha256": "0d846b61e99f1c9731a0b9e185b51c2b7430e0b1ebc41c1fcca27e7d756644b3",
+      "species": "cow"
+    },
+    {
+      "bytes": 15920,
+      "duration_seconds": 0.36,
+      "file": "calf_forage.wav",
+      "frames": 7938,
+      "ground": "none",
+      "peak_dbfs": -15.392,
+      "phase": "forage",
+      "rms_dbfs": -34.893,
+      "sha256": "fc70252475b00c79dcd6bd2fb53d3cb21d5e089c152fc7ef56fbb62e8d558ee9",
+      "species": "calf"
+    }
+  ],
+  "file_format": "mono PCM16 little-endian WAV",
+  "generator": "tools/bake_lr060_bovine_foley.py",
+  "generator_sha256": "b6cb2154e1e433cdba9279c7056364bceb690d1664370c76541538f6523ff4e7",
+  "provenance": "Original procedural Foley authored for OROM, not cattle recordings",
+  "sample_rate_hz": 22050,
+  "schema": 1,
+  "signal_inputs": "Fixed seeds and authored oscillator/envelope code only",
+  "total_wav_bytes": 81408
+}
