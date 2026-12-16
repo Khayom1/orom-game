@@ -77,25 +77,122 @@ func optical()->Dictionary:
 func counters()->Dictionary:
 	var rid:=root.get_viewport_rid()
 	return {"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"texture_bytes":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED),"video_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"render_cpu_ms":RenderingServer.viewport_get_measured_render_time_cpu(rid),"render_gpu_ms":RenderingServer.viewport_get_measured_render_time_gpu(rid),"scale":root.scaling_3d_scale}
-func settle_scene()->bool:
+static func readiness_blockers(stream:Dictionary,content:Dictionary)->int:
+	var blocked:=0
+	if not stream.backdrop_ready:blocked|=1
+	if stream.worker_active:blocked|=2
+	if stream.finalizing:blocked|=4
+	if stream.queued_cells!=0:blocked|=8
+	if stream.queued_unloads!=0:blocked|=16
+	if content.decor_pending:blocked|=32
+	if not content.sites_building.is_empty():blocked|=64
+	return blocked
+
+class ReadinessTrace:
+	extends RefCounted
+	const FIELDS=["backdrop_not_ready","stream_worker_active","stream_finalizing","queued_cells","queued_unloads","decor_pending","sites_building"]
+	const SNAPSHOT_INTERVAL_MS=250
+	const TAIL_LIMIT=8
+	var observations:=0
+	var blocked_frames:=PackedInt64Array()
+	var transitions:=PackedInt64Array()
+	var last_blocked_ms:=PackedInt64Array()
+	var previous_mask:=-1
+	var readiness_resets:=0
+	var state_resets:=0
+	var longest_observed_stability_ms:=0
+	var sample_due_ms:=0
+	var first_sample:Dictionary={}
+	var recent_samples:Array[Dictionary]=[]
+
+	func _init()->void:
+		blocked_frames.resize(FIELDS.size())
+		transitions.resize(FIELDS.size())
+		last_blocked_ms.resize(FIELDS.size())
+		last_blocked_ms.fill(-1)
+
+	func observe(mask:int,elapsed_ms:int,stable_ms:int,state_changed:bool)->void:
+		if mask!=0:readiness_resets+=1
+		if state_changed:state_resets+=1
+		longest_observed_stability_ms=maxi(longest_observed_stability_ms,stable_ms)
+		for i in FIELDS.size():
+			var bit:=1<<i
+			if (mask&bit)!=0:
+				blocked_frames[i]+=1
+				last_blocked_ms[i]=elapsed_ms
+			if previous_mask>=0 and ((mask^previous_mask)&bit)!=0:transitions[i]+=1
+		previous_mask=mask
+		observations+=1
+
+	func sample(row:Dictionary)->void:
+		sample_due_ms=int(row.wall_ms)+SNAPSHOT_INTERVAL_MS
+		if first_sample.is_empty():
+			first_sample=row
+			return
+		if recent_samples.size()==TAIL_LIMIT:recent_samples.pop_front()
+		recent_samples.append(row)
+
+	func summary(last_sample:Dictionary)->Dictionary:
+		var conditions:Dictionary={}
+		for i in FIELDS.size():
+			conditions[FIELDS[i]]={"blocked_frames":blocked_frames[i],"transitions":transitions[i],"last_blocked_ms":last_blocked_ms[i] if last_blocked_ms[i]>=0 else null}
+		return {"observations":observations,"conditions":conditions,"readiness_resets":readiness_resets,"state_resets":state_resets,"longest_observed_stability_ms":longest_observed_stability_ms,"first_sample":first_sample,"recent_samples":recent_samples,"last_sample":last_sample}
+
+func readiness_snapshot(stream:Dictionary,content:Dictionary,wall_ms:int,stable_ms:int,mask:int)->Dictionary:
+	# Inspect the real job objects, but only copy scalar progress. Never retain a
+	# Node, Mesh, full placement/geometry array or pointer in diagnostics.
+	var decor_job:Dictionary=game.rural_world._decor_job
+	var decor_progress:Dictionary={}
+	if not decor_job.is_empty():
+		var cell:Vector2i=decor_job.key
+		var stage:String="attach" if int(decor_job.batch)>=9 else str(decor_job.stage)
+		decor_progress={"cell":[cell.x,cell.y],"stage":stage,"cursor":int(decor_job.cursor),"batch":int(decor_job.batch)}
+	var pending:Dictionary={}
+	for id in content.sites_building:
+		var site:Node3D=game.rural_world._pending.get(id)
+		if not is_instance_valid(site):continue
+		var cursor:int=site._build_cursor
+		var home_count:int=site.home_definitions.size()
+		var stage:String="homes" if cursor<home_count else ("teahouse" if cursor==home_count else "vehicles_and_walk_points")
+		if site.is_built:stage="waiting_for_promotion"
+		pending[id]={"stage":stage,"cursor":cursor,"homes":home_count,"build_peak_usec":site.build_max_usec}
+	return {"wall_ms":wall_ms,"blocking_mask":mask,"stable_ms":stable_ms,"resident_cells":stream.resident_cells,"queued_cells":stream.queued_cells,"queued_unloads":stream.queued_unloads,"decor_cells":content.decor_cells,"decor_created":content.decor_created,"decor_removed":content.decor_removed,"decor_cancelled":content.decor_cancelled,"decor_work_frames":content.decor_work_frames,"decor_work_ms":content.decor_work_ms,"decor_job":decor_progress,"pending_sites":pending,"sites_loaded":content.sites_loaded,"landmarks":content.landmarks}
+
+func settle_scene(label:String)->bool:
 	RenderingServer.set_render_loop_enabled(false)
 	var begin:=Time.get_ticks_msec()
 	var stable_since:=begin
 	var previous:=""
+	var stream:Dictionary={}
+	var content:Dictionary={}
+	var trace:=ReadinessTrace.new()
+	var observed_ms:=0
+	var stable_ms:=0
+	var mask:=0
 	while Time.get_ticks_msec()-begin<90000:
 		await process_frame
-		var stream:Dictionary=game.world_stream.diagnostics()
-		var content:Dictionary=game.rural_world.diagnostics()
+		stream=game.world_stream.diagnostics()
+		content=game.rural_world.diagnostics()
 		var ready:bool=stream.backdrop_ready and not stream.worker_active and not stream.finalizing and stream.queued_cells==0 and stream.queued_unloads==0 and not content.decor_pending and content.sites_building.is_empty()
 		var state:=str([stream.resident_cells,content.decor_cells,content.sites_loaded,content.landmarks])
-		if not ready or state!=previous:stable_since=Time.get_ticks_msec()
+		var state_changed:bool=state!=previous
+		if not ready or state_changed:stable_since=Time.get_ticks_msec()
 		previous=state
 		if ready and Time.get_ticks_msec()-stable_since>=1500:
 			loadings.append({"wall_ms":Time.get_ticks_msec()-begin,"stream":stream,"content":content})
 			RenderingServer.set_render_loop_enabled(true)
 			return check("real content finishes before each frozen view",true,loadings.back())
+		observed_ms=Time.get_ticks_msec()-begin
+		stable_ms=0 if not ready else observed_ms-(stable_since-begin)
+		mask=readiness_blockers(stream,content)
+		trace.observe(mask,observed_ms,stable_ms,state_changed)
+		if observed_ms>=trace.sample_due_ms:
+			trace.sample(readiness_snapshot(stream,content,observed_ms,stable_ms,mask))
 	RenderingServer.set_render_loop_enabled(true)
-	return check("real content finishes before each frozen view",false,game.world_stream.diagnostics())
+	var last_sample:Dictionary={}
+	if not stream.is_empty() and not content.is_empty():
+		last_sample=readiness_snapshot(stream,content,observed_ms,stable_ms,mask)
+	return check("real content finishes before each frozen view",false,{"scenario":label,"wall_ms":Time.get_ticks_msec()-begin,"stream":stream,"content":content,"readiness_trace":trace.summary(last_sample)})
 func stable_photo(label:String)->bool:
 	var begin:=Time.get_ticks_msec()
 	var previous:=PackedByteArray()
@@ -148,7 +245,7 @@ func scenario(label:String,hour:float,eye:Vector3,target:Vector3)->bool:
 	game.player.global_position=eye-Vector3.UP*1.62
 	lens.global_position=eye;lens.look_at(target);lens.make_current()
 	game._update_rural_observers()
-	if not await settle_scene():return false
+	if not await settle_scene(label):return false
 	game.climate.elapsed_seconds=(hour-Climate.START_HOUR)*60.0
 	game.clock_seconds=hour*60.0;game._update_climate(0.0)
 	game.atmosphere.apply(Climate.sample(hour),eye,0.0,false)
