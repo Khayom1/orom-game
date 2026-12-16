@@ -357,7 +357,9 @@ func _plan_free_time(id: String) -> void:
 	var minor: bool = _members[id]["age_years"]<18
 	var child: bool = _members[id]["life_stage"]=="child"
 	var start := 963 + _pick(29,id+"optional_start")
-	var choices: Array[String] = ["play","reading","family"] if minor else ["errand","visit","rest"]
+	# The conditional creates an untyped Array even though both literals
+	# contain only trusted strings. Assign the selected element as String.
+	var choices: Array = ["play","reading","family"] if minor else ["errand","visit","rest"]
 	var choice: String = choices[_pick(choices.size(),id+"optional_kind:"+_season)]
 	if choice in ["errand","visit"] and not child:
 		var place := _place("market") if choice=="errand" else _place("community")
