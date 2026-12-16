@@ -335,6 +335,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Primary device: Samsung Galaxy A35 5G, 128 GB storage / 8 GB RAM. Prioritize sustained smooth gameplay over expensive visual effects. Target stable 30 FPS (33.3 ms frame budget) in representative demanding scenes, with optional 60 FPS only if measured sustainable. Profile fog, villages, vegetation, vehicles and long sessions; measure frame-time percentiles, CPU/GPU bottlenecks, memory, thermal throttling, loading and APK size. Use adaptive quality, culling, batching, LOD, compression and resource budgets where evidence supports them. Do not assume all 8 GB RAM is available to the game.
 - Acceptance: implement and verify improvements against matched baseline scenes, produce an exact-source Android ARM64 build where supported, report measurable results and visual/audio/runtime evidence, and retain unresolved defects. Physical-device performance must not be claimed without actual Galaxy A35 testing; request owner testing only when necessary. Preserve LR-033 final inbox recheck and all earlier applicable requirements. No unauthorized spending or sessions.
 
+### LR-035 — Unrestricted authorized parallel agent count
+- Status: NEW
+- Assigned to: JARVIS
+- Owner direction: You may use as many GPT-6.3 Astra agents with Ultra reasoning as you consider useful to accelerate OROM engineering while maximizing quality. There is no owner-imposed numerical cap; this supersedes the illustrative agent counts in LR-032. Choose and adjust concurrency autonomously according to independent work packages, dependencies, actual capacity and integration overhead.
+- Preserve the requested model and reasoning configuration; do not silently substitute lower configurations. Verify actual availability and report limitations. This authorization applies within existing platform limits and zero additional cost; it does not authorize paid sessions, quota bypasses or unauthorized external resources.
+- Assign non-overlapping scopes, coordinate shared files and branches, review and integrate results, and run meaningful tests. Avoid idle agents, duplicate work and excessive concurrency that reduces quality. Preserve all prior requirements, including LR-033 and LR-034.
+- Acceptance: report actual agent count, verified model/reasoning settings where exposed, assignments, completed changes, integration and test evidence, and any blockers. Do not claim delegation or execution without evidence.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
