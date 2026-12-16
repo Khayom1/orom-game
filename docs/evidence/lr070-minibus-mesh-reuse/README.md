@@ -97,7 +97,7 @@ for exact receipts; this review is not an APK.
 
 Only the explicitly reported geometry and first paired route are verified.
 
-## Aligned-repeat fixture (native result pending)
+## Aligned-repeat fixture: clean A/B, mixed route result; not accepted
 
 The initial pair above remains unchanged. A follow-up runs the same five
 normal target bay arrivals but waits for the real nearby auxiliary sedan in
@@ -110,3 +110,32 @@ post-arrival physics frames. It never disables a car or inserts an artificial
 vehicle. The measured first class cold, first beige, white at a different
 site, and returning-palette attaches are separate; total time includes the
 auxiliary admissions. Both sides run the same script unchanged.
+
+Exact aligned fixture `f986268abe3e06621c44c93e4842e29753e5c729` ran one fresh reference →
+candidate pair; two processes exited 0 with no native errors or warnings.
+Both admitted **five target minibuses plus three required actual auxiliary
+sedans** and peaked at two resident parked extras. The per-phase IDs match
+exactly; the relative attachment order still differed at Sarband (first
+stock sedan before/after the minibus), a plausible source of timing variance.
+Original nonaligned A/B and 14/14 exact geometry evidence remain intact.
+
+| Aligned phase / metric | #38 reference | Candidate |
+| --- | ---: | ---: |
+| First process-cold minibus | 114.696 ms | 133.406 ms |
+| First beige after white | 25.465 ms | 11.474 ms |
+| Known white finish at new site | 36.001 ms | 1.399 ms |
+| Beige return | 28.344 ms | 1.712 ms |
+| White return | 37.967 ms | 1.955 ms |
+| Overall Main startup + travel | 11.802 s | 12.294 s |
+| Whole process elapsed including teardown | 14.373 s | 14.215 s |
+| Main process frame-wall p95 | 153.511 ms | 156.754 ms |
+| Main process frame-wall peak | 239.318 ms | 239.347 ms |
+| Peak process RSS | 406,120 KiB | 420,224 KiB |
+
+This independently retains the warmed-section attach improvement, while the
+important aligned route p95/total/RSS and first cold are **not proven improved**.
+Do not promote. Reverse-order repeats, then original 21/7 plus actual driving,
+stream unload/save/reload and LAN contract checks are separate gates; none is
+claimed for this new candidate yet. [Raw aligned A/B receipt](aligned-main-first-pair.json)
+includes exact actor timing and all actual incidental work. Headless CPU
+wall intervals are not Android frames or thermal measurements.
