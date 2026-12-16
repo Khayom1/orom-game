@@ -1,0 +1,281 @@
+{
+  "boundaries": {
+    "APK_runs": 0,
+    "conditional_route_is_graph_data_only_not_clearance_or_actuation": true,
+    "dry_idle_seated_fixture_is_not_shelter_release_transition_proof": true,
+    "native_runs": 0,
+    "no_actual_farm_or_pasture_rights": true,
+    "no_live_movement_or_work": true,
+    "no_livestock_or_goat_adoption": true,
+    "no_role_population_inventory_field_or_plot_creation": true,
+    "no_saved_game_or_scene_or_other_lane_read_or_edited": true,
+    "some_ordinary_stock_report_strings_fall_outside_narrow_fixture_vocabulary_remain_HOLD": true,
+    "stock_and_old_priors_unedited": true,
+    "two_equal_old_captures_have_no_current_freshness_authority": true
+  },
+  "evidence": {
+    "actors": {
+      "bog_said": {
+        "family": "bog_family_02",
+        "home": "bog_home_02",
+        "local_cover": "bog_home_02_sofa_a",
+        "local_goal": "bog_home_02_garden",
+        "model": 4,
+        "role": "garden",
+        "site": "bogiston"
+      },
+      "bog_zebo": {
+        "family": "bog_family_02",
+        "home": "bog_home_02",
+        "local_cover": "bog_home_02_sofa_b",
+        "local_goal": "bog_home_02_garden_b",
+        "model": 3,
+        "role": "household",
+        "site": "bogiston"
+      }
+    },
+    "edges": [
+      [
+        "bog_home_02_entry",
+        "bog_home_02_hall"
+      ],
+      [
+        "bog_home_02_entry",
+        "bog_home_02_yard"
+      ],
+      [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      [
+        "bog_home_02_garden_b",
+        "bog_home_02_yard"
+      ],
+      [
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall"
+      ],
+      [
+        "bog_home_02_sofa_a",
+        "bog_home_02_sofa_hall"
+      ],
+      [
+        "bog_home_02_sofa_b",
+        "bog_home_02_sofa_hall"
+      ]
+    ],
+    "existing_lot_source_lengths_metres": {
+      "bog_said": 1.9,
+      "bog_zebo": 2.42074369
+    },
+    "files": {
+      "rural_anchors": {
+        "oid": "a5edddadcb965966cfd486ade0e2e18bea0a62e7",
+        "sha256": "d023c20e887d8d03b3bd4af8313215f4a0ef7c2c0b299d6152921b8ba0541e08"
+      },
+      "rural_layout": {
+        "oid": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+        "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+      },
+      "rural_life": {
+        "oid": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+        "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+      },
+      "rural_profiles": {
+        "oid": "8b47994b494d00da86306b1e89550546bb50d8bc",
+        "sha256": "e70f8d558968cde63727e885c5276b914553271f35dc08fdde4c4b195d47715d"
+      },
+      "village_resident": {
+        "oid": "df9c3d2bebd9e60fc8cb4273642ce2071212b388",
+        "sha256": "7f590b8543f5aba6aa58806689126044f4314bc4193b9790aab827937e65d55b"
+      }
+    },
+    "historical_planned_animals_48_active_farm_0": true,
+    "home_other_roster_ages": [
+      10,
+      15,
+      72
+    ],
+    "land_all_40_unmapped": true,
+    "live_presence_inferred": false,
+    "markers": {
+      "farm": {
+        "kind": "farm",
+        "xyz": [
+          -350,
+          29,
+          690
+        ]
+      },
+      "meadow": {
+        "kind": "pasture",
+        "xyz": [
+          380,
+          79,
+          1380
+        ]
+      },
+      "orchard": {
+        "kind": "orchard",
+        "xyz": [
+          -405,
+          29,
+          720
+        ]
+      }
+    },
+    "window_minutes": [
+      486,
+      708,
+      840,
+      960
+    ]
+  },
+  "pins": {
+    "author_files": {
+      "README.md": {
+        "bytes": 5466,
+        "sha256": "190c9479e57a0fed0c6453f46c1245ba7dfd4074d3d6827daaf5fcb8ab6d4d67"
+      },
+      "garden_routine.py": {
+        "bytes": 9716,
+        "sha256": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279"
+      },
+      "handoff.NON_RUNNABLE.json": {
+        "bytes": 1621,
+        "sha256": "dbe86f9b4dae599404e78e9fd38e7215cbc6c0312e5b311374cf030dcd689741"
+      },
+      "source-replay.json": {
+        "bytes": 15053,
+        "sha256": "7695158fd7846ebfd0025ca2606f234f2dd7594eae99c5ee49def3c689fb833e"
+      },
+      "verify_garden_routine.py": {
+        "bytes": 33153,
+        "sha256": "672b570b50e2547f160056884e7e9a14dd7dbdf85e2cdb5ffd8915f3b48eed66"
+      }
+    },
+    "author_manifest": "d7bcf93270327c0eb4c9514363f6e5158df5dcaab7385c92a26af97cddb3542d",
+    "author_receipt": "7695158fd7846ebfd0025ca2606f234f2dd7594eae99c5ee49def3c689fb833e",
+    "prior_goat_handoff": "271f799df7d3669dbd908fdf8aca4b78f60c6efa12f834e1ccd2a69c06fbc292",
+    "prior_goat_manifest": "e6593dbb357aca9cd6a8f8cc46b5906c104cafcd7dbca980efb5508b25470bba",
+    "prior_goat_receipt": "862b0b31911e84e83c3ba21cf2beae001ebbaa5bc1c75d032b92de51bc72bac4",
+    "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "sc001_property_blob": "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe",
+    "separately_public_connector_checked_owner_ledger": {
+      "ack": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+      "blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "section_utf8_sha1": "a885f58fcd49de51a4e39ad7c68ba7bc93b6698b",
+      "utf8_blob_bytes": 497078
+    },
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "schema": "orom.lr118.farm-routine-independent-offline/1",
+  "status": "SCOPED_SOURCE_REFERENCE_PASS__CURRENT_ACTOR_MOVEMENT_WORK_PROPERTY_LIVESTOCK_NATIVE_HOLD",
+  "tests": {
+    "actual_effects": 0,
+    "all_results_world_hold": true,
+    "classification_counts": {
+      "fixture_capture_changed": 50,
+      "hold_current_actor_pose_or_local_owner": 74,
+      "hold_segment_not_bound_or_blocked": 336,
+      "hold_shelter_not_released_in_fixture": 2,
+      "hold_unknown_weather_or_surface": 326,
+      "hold_unknown_work_pause": 2,
+      "household_garden_interest_below_stock_gate": 684,
+      "invalid_detached_fixture": 29,
+      "landmark_without_mapped_worker_plot_or_route": 48,
+      "leave_garden_to_own_yard_reference": 16,
+      "outside_garden_window_or_paused": 6622,
+      "own_cover_reference_no_chores": 422,
+      "pasture_landmark_without_household_access_or_rights": 24,
+      "resume_own_garden_reference": 18,
+      "separate_historical_livestock_caretaker_proposals_held": 24,
+      "start_own_garden_reference": 1390,
+      "stay_at_own_covered_reference": 200,
+      "unknown_or_outside_task": 72
+    },
+    "distinct_emitted_paths": [
+      [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      [
+        "bog_home_02_garden",
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      [
+        "bog_home_02_garden_b",
+        "bog_home_02_yard"
+      ],
+      [
+        "bog_home_02_garden_b",
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_b"
+      ],
+      [
+        "bog_home_02_sofa_a",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_hall",
+        "bog_home_02_entry",
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      [
+        "bog_home_02_sofa_b",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_hall",
+        "bog_home_02_entry",
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ],
+      [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_b"
+      ],
+      [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      [
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ]
+    ],
+    "exercise_total": 10339,
+    "named_case_families": 13,
+    "novel_case_counts": {
+      "absent_nonmember_or_malformed": 26,
+      "authority_never_promoted_by_task_role_or_weather": 168,
+      "capture_delta_even_if_same_stamp_or_near_float": 26,
+      "closure_unknown_during_weather_and_presence": 8,
+      "combined_physically_unproved_fail_closed": 20,
+      "dry_idle_is_caller_pattern_not_history": 6,
+      "every_one_step_route_deletion_and_substitution": 336,
+      "full_day_signed_interest": 8640,
+      "newer_and_held_identical_earlier_pair": 6,
+      "one_capture_path_mismatch": 20,
+      "ordinary_stock_activities_unsupported_still_hold": 3,
+      "signed_origin_pose_xyz_and_nextafter": 108,
+      "weather_nextafter_and_pause": 972
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "author_manifest": "d7bcf93270327c0eb4c9514363f6e5158df5dcaab7385c92a26af97cddb3542d",
+  "author_receipt": "7695158fd7846ebfd0025ca2606f234f2dd7594eae99c5ee49def3c689fb833e",
+  "byte_identical_both_modes": true,
+  "bytes_excluding_manifest_and_sums": 40407,
+  "case_families": 13,
+  "evidence_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 3801,
+      "sha256": "dc1ad5f33249ba9a0c31e00829b6190be7092ff903417c924250ef0df9b33ae2"
+    },
+    "independent-garden-result.json": {
+      "bytes": 8672,
+      "sha256": "527a3b2e98059a6258a77f19f0294bad2def8214b0c9531d30c7ba1aabf94f13"
+    },
+    "review_garden_routine.py": {
+      "bytes": 27934,
+      "sha256": "f3239523db7588e47aaf783203754a67c4d1c1a20a0daff290997e8fe9a3242b"
+    }
+  },
+  "hold_only_effects": 0,
+  "independent_cases": 10339,
+  "named_home_actors": [
+    "bog_said",
+    "bog_zebo"
+  ],
+  "native_or_actual_game_or_package_changes": false,
+  "owner_ledger_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "owner_ledger_commit": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "root_ack_commit": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "schema": "orom.lr118.farm-routine-independent-peer-freeze/1",
+  "status": "SCOPED_SOURCE_REFERENCE_PASS__CURRENT_ACTOR_MOVEMENT_WORK_PROPERTY_LIVESTOCK_NATIVE_HOLD",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

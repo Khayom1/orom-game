@@ -1,0 +1,31 @@
+{
+  "schema": "orom.lr118.bogiston-household-garden-source-handoff/1",
+  "scope": "existing J2 B, pure fictional home_02 existing garden routine/leave/cover, never active",
+  "owner_LR118": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "owner_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "owner_ack_J2": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "stock_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "roster_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "property_sc001_git_blob_read_only": "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe",
+  "old_dry_goat_archive_read_only_manifest": "e6593dbb357aca9cd6a8f8cc46b5906c104cafcd7dbca980efb5508b25470bba",
+  "site": "bogiston",
+  "scope_home": "bog_home_02",
+  "scope_household": "bog_family_02",
+  "used_stock_adult_profile_ids": ["bog_said","bog_zebo"],
+  "stock_calendar_work_windows_half_open_minutes": [[486,708],[840,960]],
+  "actually_added_workers_jobs_fields_plot_rights_or_routes": 0,
+  "actual_livestock_harvest_crops_or_production": false,
+  "native_mounted_or_current_actor_attested": false,
+  "native_world_default_continue_lan": "HOLD",
+  "J3_LR123_not_consumed_or_edited": true,
+  "stock_save_sc001_goat_workshop_other_services_or_external_tools_changed": false,
+  "no_extra_cost_or_engine_ci_apk": true,
+  "independent_review_this_cut": null,
+  "worker": {
+    "model": "GPT-6.3 Astra",
+    "mode": "Persistent",
+    "attestation": "parent-selected worker, no independent inference backend or billing proof"
+  }
+}

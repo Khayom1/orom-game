@@ -1,0 +1,37 @@
+{
+  "bytes_excluding_manifest": 65009,
+  "clock_cases": 1440,
+  "directed_cases": 182,
+  "files": {
+    "README.md": {
+      "bytes": 5466,
+      "sha256": "190c9479e57a0fed0c6453f46c1245ba7dfd4074d3d6827daaf5fcb8ab6d4d67"
+    },
+    "garden_routine.py": {
+      "bytes": 9716,
+      "sha256": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1621,
+      "sha256": "dbe86f9b4dae599404e78e9fd38e7215cbc6c0312e5b311374cf030dcd689741"
+    },
+    "source-replay.json": {
+      "bytes": 15053,
+      "sha256": "7695158fd7846ebfd0025ca2606f234f2dd7594eae99c5ee49def3c689fb833e"
+    },
+    "verify_garden_routine.py": {
+      "bytes": 33153,
+      "sha256": "672b570b50e2547f160056884e7e9a14dd7dbdf85e2cdb5ffd8915f3b48eed66"
+    }
+  },
+  "matrix_cases": 13824,
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "native_actor_travel_farm_rights_and_livestock": false,
+  "pending_independent_review": true,
+  "schema": "orom.lr118.bogiston-garden-routine-offline-freeze/1",
+  "source_evidence_names": 24,
+  "source_only": true
+}
