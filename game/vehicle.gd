@@ -417,6 +417,12 @@ func _contact_shear_force(index: int,contact: Vector3,velocity_at: Vector3,norma
 	_tyre_shear[index]=shear.limit_length(.04)
 	return _tyre_shear[index]*CONTACT_SHEAR_STIFFNESS
 
+static func _suspension_length_rate(point_velocity: Vector3, up: Vector3, surface_normal: Vector3) -> float:
+	# Differentiate the ray's contact with its local stationary plane.
+	# Negative rate is compression. Floor the denominator at steep contacts
+	# so tiny face-angle changes cannot amplify the damper without bound.
+	return point_velocity.dot(surface_normal) / maxf(up.dot(surface_normal), 0.5)
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if not network_authority: return
 	var dt := state.step
@@ -460,8 +466,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		compression[index] = SPRING_REST-length
 		var offset := contact-state.transform.origin
 		var velocity_at := state.get_velocity_at_local_position(offset)
-		var vertical_velocity := velocity_at.dot(up)
-		var load := clampf(compression[index]*SPRING_RATE-vertical_velocity*SPRING_DAMPER,0.0,26000.0)
+		var length_rate := _suspension_length_rate(velocity_at, up, normal)
+		var load := clampf(compression[index]*SPRING_RATE-length_rate*SPRING_DAMPER,0.0,26000.0)
 		state.apply_force(up*load,anchor_world-state.transform.origin)
 		var wheel_forward := (basis*(Vector3.FORWARD.rotated(Vector3.UP,steering_angle if index<2 else 0.0))).slide(normal).normalized()
 		var wheel_right := wheel_forward.cross(normal).normalized()

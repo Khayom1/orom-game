@@ -167,7 +167,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var offset:=contact-state.transform.origin
 		var patch_velocity:=state.get_velocity_at_local_position(offset)
 		var spring_rate:=50000.0 if i<2 else 60000.0
-		var load:=clampf(compression[i]*spring_rate-patch_velocity.dot(up)*4700,0,28000)
+		var length_rate := _suspension_length_rate(patch_velocity, up, normal)
+		var load:=clampf(compression[i]*spring_rate-length_rate*4700,0,28000)
 		state.apply_force(up*load,anchor-state.transform.origin)
 		var forward: Vector3=(axis*Vector3.FORWARD.rotated(Vector3.UP,steering_angle if i<2 else 0.0)).slide(normal).normalized()
 		var right:=forward.cross(normal).normalized()
