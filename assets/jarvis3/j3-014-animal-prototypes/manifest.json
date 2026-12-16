@@ -1,0 +1,177 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "bird_body.gltf": {
+      "bounds": [
+        [
+          -0.2207,
+          0.38,
+          -0.5406
+        ],
+        [
+          0.1992,
+          0.74,
+          0.4533
+        ]
+      ],
+      "bytes": 8406,
+      "canonical": "j3_014_animal_prototypes__bird_body",
+      "materials": 1,
+      "sha256": "ed65f2acc9033d889d09935836cc0a5cc226a91f45094009701d11abff0bb577",
+      "triangles": 46,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "bird_left_wing.gltf": {
+      "bounds": [
+        [
+          -0.1499,
+          -0.048,
+          -0.245
+        ],
+        [
+          0.9146,
+          0.122,
+          0.31
+        ]
+      ],
+      "bytes": 17715,
+      "canonical": "j3_014_animal_prototypes__bird_left_wing",
+      "materials": 1,
+      "sha256": "ad480f5135cc7698e0cc519c218c9fe8e876324ce3a1ceacdedc90d88ccec5f4",
+      "triangles": 104,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "bird_right_wing.gltf": {
+      "bounds": [
+        [
+          -0.9146,
+          -0.048,
+          -0.245
+        ],
+        [
+          0.1499,
+          0.122,
+          0.31
+        ]
+      ],
+      "bytes": 17717,
+      "canonical": "j3_014_animal_prototypes__bird_right_wing",
+      "materials": 1,
+      "sha256": "7533d8d838f568e2d5195ba94bd7b6fb839f75bb8ccf8cb61e3e29ebd8558358",
+      "triangles": 104,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "bird_tail.gltf": {
+      "bounds": [
+        [
+          -0.1494,
+          0.0,
+          -0.1483
+        ],
+        [
+          0.1324,
+          0.095,
+          0.5967
+        ]
+      ],
+      "bytes": 3598,
+      "canonical": "j3_014_animal_prototypes__bird_tail",
+      "materials": 1,
+      "sha256": "e1592c47871eb8fe2260f736e18118d75dae4058f2470812bfbf58b36dcd82f1",
+      "triangles": 16,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "pivot_rigs.tscn": {
+      "bytes": 1538,
+      "sha256": "28f9bb2e31d208873ad6d7969780f237667df6288737e63367a77f5e99470bc9"
+    },
+    "sheep_body.gltf": {
+      "bounds": [
+        [
+          -0.3966,
+          0.43,
+          -0.7658
+        ],
+        [
+          0.377,
+          1.23,
+          0.6891
+        ]
+      ],
+      "bytes": 8086,
+      "canonical": "j3_014_animal_prototypes__sheep_body",
+      "materials": 1,
+      "sha256": "460c0ce2a5c176124cbb3ad9456fae2d433337c2188a9687420cb93c858dd3c7",
+      "triangles": 44,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "sheep_head.gltf": {
+      "bounds": [
+        [
+          -0.3044,
+          0.0,
+          -0.4081
+        ],
+        [
+          0.2768,
+          0.33,
+          0.1382
+        ]
+      ],
+      "bytes": 7445,
+      "canonical": "j3_014_animal_prototypes__sheep_head",
+      "materials": 1,
+      "sha256": "590798acfba51f64cf153d8d2464d543b1b8146d3fc9991bd5fb291cebabd20c",
+      "triangles": 40,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "sheep_leg.gltf": {
+      "bounds": [
+        [
+          -0.065,
+          -0.68,
+          -0.075
+        ],
+        [
+          0.065,
+          0.0,
+          0.075
+        ]
+      ],
+      "bytes": 4827,
+      "canonical": "j3_014_animal_prototypes__sheep_leg",
+      "materials": 1,
+      "sha256": "beb99a8f506c91450185f12deea80451226f6e9ad5df5c8db887c3e4f5cbf7e2",
+      "triangles": 24,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-014-animal-prototypes"
+}

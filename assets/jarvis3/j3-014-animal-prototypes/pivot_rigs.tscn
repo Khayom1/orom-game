@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://bird_body.gltf" id="1"]
+[ext_resource type="PackedScene" path="res://bird_tail.gltf" id="2"]
+[ext_resource type="PackedScene" path="res://bird_left_wing.gltf" id="3"]
+[ext_resource type="PackedScene" path="res://bird_right_wing.gltf" id="4"]
+[ext_resource type="PackedScene" path="res://sheep_body.gltf" id="5"]
+[ext_resource type="PackedScene" path="res://sheep_head.gltf" id="6"]
+[ext_resource type="PackedScene" path="res://sheep_leg.gltf" id="7"]
+
+[node name="VisualReference" type="Node3D"]
+
+[node name="Bird" parent="." instance=ExtResource("1")]
+position = Vector3(-1.15, 0.51, 0)
+
+[node name="LeftWing" parent="Bird" instance=ExtResource("3")]
+position = Vector3(0.21, 0.55, 0)
+
+[node name="RightWing" parent="Bird" instance=ExtResource("4")]
+position = Vector3(-0.21, 0.55, 0)
+
+[node name="Tail" parent="Bird" instance=ExtResource("2")]
+position = Vector3(0, 0.52, 0.32)
+
+[node name="Sheep" parent="." instance=ExtResource("5")]
+position = Vector3(1.05, 0, 0)
+
+[node name="Head" parent="Sheep" instance=ExtResource("6")]
+position = Vector3(0, 0.68, -0.52)
+
+[node name="Leg0" parent="Sheep" instance=ExtResource("7")]
+position = Vector3(-0.19, 0.68, -0.3)
+
+[node name="Leg1" parent="Sheep" instance=ExtResource("7")]
+position = Vector3(-0.19, 0.68, 0.31)
+
+[node name="Leg2" parent="Sheep" instance=ExtResource("7")]
+position = Vector3(0.19, 0.68, -0.3)
+
+[node name="Leg3" parent="Sheep" instance=ExtResource("7")]
+position = Vector3(0.19, 0.68, 0.31)
