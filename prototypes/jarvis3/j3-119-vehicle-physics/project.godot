@@ -1,0 +1,12 @@
+; Isolated LR-119 prototype. Do not mount in stock game.
+config_version=5
+[application]
+config/name="OROM J3 vehicle dynamics fixture"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+3d/default_gravity=9.81
+[threading]
+worker_pool/max_threads=2
