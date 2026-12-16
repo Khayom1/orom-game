@@ -31,6 +31,7 @@ func _run() -> void:
 		await process_frame
 	if current_scene != null:
 		_native_entry(current_scene)
+		_native_lifecycle(current_scene)
 	else:
 		check(false, "actual project scene becomes current")
 	if not _failures.is_empty():
@@ -217,6 +218,7 @@ func _native_entry(lab) -> void:
 	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	_drag(0, camera, Vector2(20.0, 0.0), emulated)
 	check(router.role_of(emulated_key) == Router.Role.NONE and router.drain()["look_px"] == Vector2.ZERO, "native focus loss flushes and ignores stale drag")
+	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	_touch(8, movement, true)
 	lab.hide()
 	_touch(8, jump, true)
@@ -235,3 +237,69 @@ func _native_entry(lab) -> void:
 	_touch(9, jump, true)
 	_touch(9, jump, false)
 	check(router.drain()["jump"] == 1, "fresh native contact after input gate works")
+
+
+func _blocked_taps(lab, jump: Vector2, context: Vector2, camera: Vector2, reason: String) -> void:
+	_touch(4, jump, true)
+	_touch(5, context, true)
+	_touch(6, camera, true, false, InputEvent.DEVICE_ID_EMULATION)
+	_drag(6, camera, Vector2(20.0, -10.0), InputEvent.DEVICE_ID_EMULATION)
+	var router = lab.router
+	check(router.owner(Router.Role.JUMP) == -1 and router.owner(Router.Role.CONTEXT) == -1 and router.owner(Router.Role.LOOK) == -1, reason + " cannot claim")
+	_touch(4, jump, false)
+	_touch(5, context, false)
+	_touch(6, camera, false, true, InputEvent.DEVICE_ID_EMULATION)
+	var sample: Dictionary = router.drain()
+	check(sample["jump"] == 0 and sample["context"] == 0 and sample["look_px"] == Vector2.ZERO and sample["move"] == Vector2.ZERO and not sample["run"], reason + " cannot emit: %s" % sample)
+
+
+func _native_lifecycle(lab) -> void:
+	var router = lab.router
+	var safe: Rect2 = router.safe_rect()
+	var movement := safe.position + safe.size * Vector2(0.19, 0.78)
+	var camera := safe.position + safe.size * Vector2(0.58, 0.23)
+	var jump: Vector2 = router.button_rect(Router.Role.JUMP).get_center()
+	var context: Vector2 = router.button_rect(Router.Role.CONTEXT).get_center()
+
+	_touch(0, movement, true)
+	_drag(0, movement + Vector2(router.joystick()["radius"], 0.0), Vector2.ZERO)
+	_touch(1, camera, true)
+	_drag(1, camera, Vector2(20.0, 4.0))
+	_touch(2, jump, true)
+	_touch(2, jump, false)
+	_touch(3, context, true)
+	check(router.role_of(0) == Router.Role.MOVE and router.role_of(3) == Router.Role.CONTEXT, "held contacts before platform pause")
+	lab.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	var cleared: Dictionary = router.drain()
+	check(cleared["move"] == Vector2.ZERO and not cleared["run"] and cleared["look_px"] == Vector2.ZERO and cleared["jump"] == 0, "pause clears queued and held state")
+	_touch(0, movement, false)
+	_touch(1, camera, false, true)
+	_touch(3, context, false)
+	_blocked_taps(lab, jump, context, camera, "platform paused before resume")
+
+	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	lab.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	_blocked_taps(lab, jump, context, camera, "resume while application unfocused")
+	lab.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_IN)
+	_blocked_taps(lab, jump, context, camera, "window focus-in is not app focus-in")
+	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	_touch(4, jump, true)
+	_touch(4, jump, false)
+	check(router.drain()["jump"] == 1, "fresh same index after paused and unfocused state clears")
+
+	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	lab.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	_blocked_taps(lab, jump, context, camera, "app focus-in while still paused")
+	lab.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	lab.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	_blocked_taps(lab, jump, context, camera, "resume before window focus")
+	lab.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	_blocked_taps(lab, jump, context, camera, "app focus-in is not window focus-in")
+	lab.set_fixture_input_allowed(false)
+	lab.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_IN)
+	_blocked_taps(lab, jump, context, camera, "focus recovery does not lift modal gate")
+	lab.set_fixture_input_allowed(true)
+	_touch(4, context, true)
+	_touch(4, context, false)
+	check(router.drain()["context"] == 1, "modal, paused, app and window focus gates all cleared")

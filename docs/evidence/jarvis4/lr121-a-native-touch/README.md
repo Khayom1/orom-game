@@ -40,8 +40,11 @@ run, C toggles the mock context gate; Escape cancels current contacts.
 - A qualifying button press plus release in the same pad produces a tap
   count; leaving the pad at release, cancellation, or context revocation does
   not activate it. Reflow or an internal gate clears ownership and awaits the
-  terminal event so a duplicate down cannot rearm it. Platform focus loss
-  resets the stream because release events may be lost. This relies on the
+  terminal event so a duplicate down cannot rearm it. Platform pause, app
+  focus loss and window focus loss each reset the stream because terminal
+  events may be lost. A matching return clears only that gate; input cannot
+  start until all lifecycle, visibility and modal gates are open. Terminal
+  cleanup cannot generate a tap while blocked. The adapter relies on the
   platform's normal per-contact event order after a new press.
 - The adapter configures a rectangular safe region. Desktop uses the viewport;
   the Android/iOS path intersects the platform safe rectangle with the window
@@ -59,17 +62,23 @@ run, C toggles the mock context gate; Escape cancels current contacts.
 API references checked against Godot 4.6 documentation:
 [touch press and cancellation](https://docs.godotengine.org/en/4.6/classes/class_inputeventscreentouch.html),
 [screen-space drag delta](https://docs.godotengine.org/en/4.6/classes/class_inputeventscreendrag.html),
-and [mobile display safe area](https://docs.godotengine.org/en/4.6/classes/class_displayserver.html#class-displayserver-method-get-display-safe-area).
+[mobile display safe area](https://docs.godotengine.org/en/4.6/classes/class_displayserver.html#class-displayserver-method-get-display-safe-area),
+and [app/window lifecycle notifications](https://docs.godotengine.org/en/4.6/classes/class_node.html).
 
 ## Observed and held
 
 - Installed **Godot 4.8.stable.official.6b1d9928d** booted the actual isolated
-  project headlessly. **59** controls passed, including one deterministic
+  project headlessly. **77** checks passed, including one deterministic
   **1,600**-step interleaving sweep. The native dispatcher tests send
   synthetic screen press, drag and cancellation events through Viewport on
   the actual loaded scene, with four simultaneous ownership roles, the same
   numeric index on a separate emulated stream, modal/hidden/focus cancellation,
-  and late release behavior. The arithmetic tests cover portrait/landscape
+  and late release behavior. The added lifecycle regression uses synthetic
+  pause, app focus and window focus notifications in both return orders.
+  The parent adapter at `badb14e72cd83151bda7899e79ce3f5b641d9be7` failed
+  six cases by emitting jump/context during a blocked interval; the updated
+  adapter passed and accepts fresh contacts after recovery. Actual OS
+  notification delivery on a device was not observed. The arithmetic tests cover portrait/landscape
   safe regions, analog thresholds, aim sensitivity/bounds and reflow.
 - Godot 4.6 APIs were used intentionally; the exact **4.6.3** binary, GPU
   rendering, physical touch, A35 orientation/cutouts, sustained performance

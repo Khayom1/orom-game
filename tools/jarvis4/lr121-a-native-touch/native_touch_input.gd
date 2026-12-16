@@ -5,6 +5,10 @@ const Router := preload("res://touch_router.gd")
 const CONTACT_CAP := 65536
 var router = Router.new()
 var _input_allowed := true
+# A returning window, returning app focus, and an app resume are separate events.
+var _app_paused := false
+var _app_unfocused := false
+var _window_unfocused := false
 
 
 ## Emulated and native device streams can use the same OS touch index.
@@ -30,12 +34,30 @@ func _exit_tree() -> void:
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-			router.cancel_all()
-			queue_redraw()
-		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_WINDOW_FOCUS_IN:
-			if is_node_ready():
-				refresh_geometry()
+		NOTIFICATION_APPLICATION_PAUSED:
+			_app_paused = true
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_app_unfocused = true
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			_window_unfocused = true
+		NOTIFICATION_APPLICATION_RESUMED:
+			_app_paused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			_app_unfocused = false
+		NOTIFICATION_WM_WINDOW_FOCUS_IN:
+			_window_unfocused = false
+		_:
+			return
+	if _lifecycle_blocked():
+		# Terminal OS events may be missing after suspension or focus loss.
+		router.cancel_all()
+		queue_redraw()
+	elif is_node_ready():
+		refresh_geometry()
+
+
+func _lifecycle_blocked() -> bool:
+	return _app_paused or _app_unfocused or _window_unfocused
 
 
 func _visibility_changed() -> void:
@@ -64,7 +86,7 @@ func refresh_geometry() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var available := _input_allowed and is_visible_in_tree()
+	var available := _input_allowed and is_visible_in_tree() and not _lifecycle_blocked()
 	var handled := false
 	if event is InputEventScreenTouch:
 		var key := contact_key(event.device, event.index)
@@ -75,7 +97,8 @@ func _input(event: InputEvent) -> void:
 			# A repeated down must not start another role or propagate to another listener.
 			handled = handled or router.knows_contact(key)
 		else:
-			handled = router.finish(key, event.position, event.canceled)
+			# Cleanup is allowed while gated; a terminal cannot produce a positive tap then.
+			handled = router.finish(key, event.position, event.canceled or not available)
 	elif event is InputEventScreenDrag:
 		var key := contact_key(event.device, event.index)
 		handled = available and router.drag(key, event.position, event.screen_relative)
