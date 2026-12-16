@@ -1,0 +1,125 @@
+{
+  "authored_negative_controls": 89,
+  "device_verified": false,
+  "frozen_artifact_sha256": {
+    "README.md": "6d59d4e9a7f27c85328715c6eca612f52b8755687e6acd43a85990f2261a9716",
+    "check_shop_edges.py": "c098927626a6979d4d0d4fad35456148031aecd1c09c72d776e23f1e93bef389",
+    "shop-edge-contract.json": "2f17718b885acdd77312cf7e094af8bad91d1f49903e083023db7850b84e437a",
+    "test_shop_edges.py": "7efcaa7dd7056f457692637b65d896a61e7e561b7af31a276181c4c15ce2f0ea"
+  },
+  "independent_in_memory_refusals": [
+    "general/invalid/duplicate wedge corner",
+    "general/cap blocks leaf",
+    "general/off-pad legacy start",
+    "general/overshoot permitted",
+    "general/incorrect rain footprint",
+    "general/double static set",
+    "grocery/invalid/duplicate wedge corner",
+    "grocery/cap blocks leaf",
+    "grocery/off-pad legacy start",
+    "grocery/overshoot permitted",
+    "grocery/incorrect rain footprint",
+    "grocery/double static set"
+  ],
+  "native_ready": false,
+  "placement_authorized": false,
+  "reviewed_remote_trees": 6,
+  "schema": "orom.lr097.shop-edge-peer/1",
+  "scope": "Exact static proposal only. Actual terrain join, imported floor support/margins, door timing, weather and device pending.",
+  "shops": {
+    "general": {
+      "door_poses": {
+        "closed_route_overlap_m": -0.29,
+        "conservative_radial_wedge_to_leaf_m": 0.77132,
+        "fully_open_reserve_m": 0.07,
+        "intermediate_overlap_m": -0.29,
+        "minimum_cap_to_leaf_m": 0.008,
+        "minimum_wedge_to_full_leaf_z_m": 0.771964
+      },
+      "headroom_above_capsule_from_canopy_aabb_m": 0.623,
+      "modeled_footprint_margin_at_toe_m": 0.04,
+      "moving_count": 6,
+      "shared_fixed_count": 23,
+      "source_support": {
+        "crest": 4.61,
+        "lateral": [
+          0.98,
+          2.4
+        ],
+        "legacy_start_offset_m": 0.09,
+        "seam": 2.99,
+        "toe": 6.21
+      },
+      "tests_by_tier": {
+        "far": {
+          "all_fixed_reserve_m": 0.13,
+          "closed_mesh_support_triangle_count": 48,
+          "mesh_capsule_reserve_m": 0.13,
+          "selected_moving_envelope_reserve_m": 0.049,
+          "vertical_coverage_z_m": [
+            2.8,
+            4.28
+          ]
+        },
+        "near": {
+          "all_fixed_reserve_m": 0.13,
+          "closed_mesh_support_triangle_count": 48,
+          "mesh_capsule_reserve_m": 0.13,
+          "selected_moving_envelope_reserve_m": 0.049,
+          "vertical_coverage_z_m": [
+            2.8,
+            4.28
+          ]
+        }
+      }
+    },
+    "grocery": {
+      "door_poses": {
+        "closed_route_overlap_m": -0.29,
+        "conservative_radial_wedge_to_leaf_m": 0.731343,
+        "fully_open_reserve_m": 0.09,
+        "intermediate_overlap_m": -0.287281,
+        "minimum_cap_to_leaf_m": 0.008,
+        "minimum_wedge_to_full_leaf_z_m": 0.731965
+      },
+      "headroom_above_capsule_from_canopy_aabb_m": 0.493,
+      "modeled_footprint_margin_at_toe_m": 0.04,
+      "moving_count": 6,
+      "shared_fixed_count": 22,
+      "source_support": {
+        "crest": 4.11,
+        "lateral": [
+          -2.16,
+          -0.74
+        ],
+        "legacy_start_offset_m": 0.09,
+        "seam": 2.49,
+        "toe": 5.71
+      },
+      "tests_by_tier": {
+        "far": {
+          "all_fixed_reserve_m": 0.15,
+          "closed_mesh_support_triangle_count": 48,
+          "mesh_capsule_reserve_m": 0.15,
+          "selected_moving_envelope_reserve_m": 0.069,
+          "vertical_coverage_z_m": [
+            2.3,
+            3.49
+          ]
+        },
+        "near": {
+          "all_fixed_reserve_m": 0.15,
+          "closed_mesh_support_triangle_count": 48,
+          "mesh_capsule_reserve_m": 0.15,
+          "selected_moving_envelope_reserve_m": 0.069,
+          "vertical_coverage_z_m": [
+            2.3,
+            3.49
+          ]
+        }
+      }
+    }
+  },
+  "verified_asset_slots": 10,
+  "verified_motion_slots": 1
+}

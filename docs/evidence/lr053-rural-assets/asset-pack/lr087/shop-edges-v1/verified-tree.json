@@ -1,0 +1,132 @@
+{
+  "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7": {
+    "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+    "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+    "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78",
+    "values": [
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/canopy-contract.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "68dd19c09370ca53e487ac81b0b7a4e2ae26267d",
+        "size": 2944,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/68dd19c09370ca53e487ac81b0b7a4e2ae26267d"
+      }
+    ]
+  },
+  "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c": {
+    "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+    "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+    "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4",
+    "values": [
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/general-door-leaf-v2.glb",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15ed842c3f62f7883e4b028fa9eb32d8387f2c48",
+        "size": 5576,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/15ed842c3f62f7883e4b028fa9eb32d8387f2c48"
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/general-proxies-v2.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d255be405bcd3dd12112c69002b5d981c53f0c0c",
+        "size": 8252,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/d255be405bcd3dd12112c69002b5d981c53f0c0c"
+      }
+    ]
+  },
+  "284c82db8791059681ddfcd6a5e246d19b034108": {
+    "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+    "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+    "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b",
+    "values": [
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-far.glb",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c412e837a7d7a6c41886559fcd34a4ed876c3ba8",
+        "size": 45272,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/c412e837a7d7a6c41886559fcd34a4ed876c3ba8"
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/general-near.glb",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "920e4ff341fcf37ad609daafa427556eb8aabb9b",
+        "size": 94376,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/920e4ff341fcf37ad609daafa427556eb8aabb9b"
+      }
+    ]
+  },
+  "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584": {
+    "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+    "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+    "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b",
+    "values": [
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/grocery-canopy-contract.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b87e7e367f21d1083a91ebe39180570c3c4ab3d3",
+        "size": 3147,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/b87e7e367f21d1083a91ebe39180570c3c4ab3d3"
+      }
+    ]
+  },
+  "f21a40f2d8a8445ab4b461e7dab7401870dd663a": {
+    "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+    "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+    "tree": "4598b20d606afe88241e82d855e11c92f81c6d15",
+    "values": [
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-door-leaf-v2.glb",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c5e1f90fe39ff6f3a8a35ec504771ac4a1c0f3f",
+        "size": 5564,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/7c5e1f90fe39ff6f3a8a35ec504771ac4a1c0f3f"
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-far-v2.glb",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0654bf422999e5e30f78130934d0817d2159e146",
+        "size": 40868,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/0654bf422999e5e30f78130934d0817d2159e146"
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-near-v2.glb",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1db7f52b465f5b1b642096f93fa0eef6155a8d07",
+        "size": 87728,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/1db7f52b465f5b1b642096f93fa0eef6155a8d07"
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/grocery-proxies-v2.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5319bc9a21c6e51fb7f85783938843f1b5a2a0ab",
+        "size": 9026,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/5319bc9a21c6e51fb7f85783938843f1b5a2a0ab"
+      }
+    ]
+  },
+  "1cefb799ad4b6519b02ead0aded31d546c5cdf31": {
+    "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "parent": "5ca979591d8760753b10b6f8de190d0eee429306",
+    "tree": "f8faa0893de3858cf0817f9612856d8917aff082",
+    "values": [
+      {
+        "path": "game/player.gd",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+        "size": 11330,
+        "url": "https://api.github.com/repos/Khayom1/orom-game/git/blobs/d8b9732c6b012af0120ff8aba281c6d8dac9e9fb"
+      }
+    ]
+  }
+}

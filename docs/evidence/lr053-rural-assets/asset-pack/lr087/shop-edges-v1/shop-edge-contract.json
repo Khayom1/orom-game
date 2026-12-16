@@ -1,0 +1,980 @@
+{
+  "apk_authorized": false,
+  "historical_capsule_input": {
+    "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "oid": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+    "path": "game/player.gd",
+    "sha256": "0427a4d7502dae264862de28f28ff0f56e3a81c47f3635d7aa4509ccc189303d"
+  },
+  "inputs": {
+    "general": {
+      "canopy": {
+        "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+        "file": "general-canopy-v1/canopy-contract.json",
+        "oid": "68dd19c09370ca53e487ac81b0b7a4e2ae26267d",
+        "sha256": "0450de446d988e15c4f4143f4fe0f33f009fecb1e1d355eeca573e42f4833874",
+        "size": 2944,
+        "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78"
+      },
+      "door": {
+        "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "file": "general-hinge-v2/general-proxies-v2.json",
+        "oid": "d255be405bcd3dd12112c69002b5d981c53f0c0c",
+        "sha256": "af4482a98eee64a32e3438c9f334731b85ce9bee4a524200ca8e574957f1cf3b",
+        "size": 8252,
+        "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4"
+      },
+      "far": {
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "file": "shops/general-far.glb",
+        "oid": "c412e837a7d7a6c41886559fcd34a4ed876c3ba8",
+        "sha256": "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960",
+        "size": 45272,
+        "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b"
+      },
+      "leaf": {
+        "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "file": "general-hinge-v2/general-door-leaf-v2.glb",
+        "oid": "15ed842c3f62f7883e4b028fa9eb32d8387f2c48",
+        "sha256": "45189d77f7d244caea7df2c15980defcffbb1287a6872ea0783750d48af4e926",
+        "size": 5576,
+        "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4"
+      },
+      "near": {
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "file": "shops/general-near.glb",
+        "oid": "920e4ff341fcf37ad609daafa427556eb8aabb9b",
+        "sha256": "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3",
+        "size": 94376,
+        "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b"
+      }
+    },
+    "grocery": {
+      "canopy": {
+        "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+        "file": "grocery-canopy-v1/grocery-canopy-contract.json",
+        "oid": "b87e7e367f21d1083a91ebe39180570c3c4ab3d3",
+        "sha256": "ea95969483aeb1d4e4e3529d8dfe142b9407bd95b8bf1dc7948e1853efd0c32e",
+        "size": 3147,
+        "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b"
+      },
+      "door": {
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "file": "grocery-door-v2/grocery-proxies-v2.json",
+        "oid": "5319bc9a21c6e51fb7f85783938843f1b5a2a0ab",
+        "sha256": "3bb16c9c357a265ed6bb079dbbd9b7c93c53c7d05e795731afd1c64b2a17755b",
+        "size": 9026,
+        "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+      },
+      "far": {
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "file": "grocery-door-v2/grocery-far-v2.glb",
+        "oid": "0654bf422999e5e30f78130934d0817d2159e146",
+        "sha256": "09077a691996f99c8a2e94563be5eff96ce14415425e186a1fad307f7ef95487",
+        "size": 40868,
+        "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+      },
+      "leaf": {
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "file": "grocery-door-v2/grocery-door-leaf-v2.glb",
+        "oid": "7c5e1f90fe39ff6f3a8a35ec504771ac4a1c0f3f",
+        "sha256": "e202b979a750ddb6775c309e1856d7fd90df5e434c1f77d853178eac45db6498",
+        "size": 5564,
+        "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+      },
+      "near": {
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "file": "grocery-door-v2/grocery-near-v2.glb",
+        "oid": "1db7f52b465f5b1b642096f93fa0eef6155a8d07",
+        "sha256": "18c6554f8dd4d7ea965b5b828247dff00bd77758e10e6f9a7016de4b7cc560d7",
+        "size": 87728,
+        "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+      }
+    }
+  },
+  "native_ready": false,
+  "owner_cut": "09a557063245b8ff5a7da2e96b9dae0f88660aaa",
+  "paired_gate": "source-only; defer if support/leaf/LOD pair unknown; no closed-door or mid-swing passage",
+  "physical_A35": "unverified",
+  "schema": "orom.lr097.shop-edge-source/1",
+  "scope": "two existing unscaled shop pairs, static edit proposal only",
+  "shops": {
+    "general": {
+      "modeled_capsule_height_m": 1.74,
+      "modeled_capsule_radius_m": 0.29,
+      "movement_control": {
+        "clear_when_fully_open": {
+          "limiter": "leaf_panel",
+          "reserve_m": 0.07,
+          "subspan": 0
+        },
+        "closed": {
+          "limiter": "leaf_panel",
+          "reserve_m": -0.29,
+          "subspan": 6
+        },
+        "obstructed_at_minus_45_degrees": {
+          "limiter": "leaf_panel",
+          "reserve_m": -0.29,
+          "subspan": 0
+        },
+        "x_z_m": [
+          1.53,
+          3.08
+        ]
+      },
+      "near_far_pass_margins": {
+        "far": {
+          "fixed_without_leaf": {
+            "limiter": "front-right",
+            "reserve_m": 0.13,
+            "subspan": 12
+          },
+          "rendered_geometry": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.049,
+            "subspan": 4
+          },
+          "rendered_shell_only": {
+            "limiter": "shell_triangle_144",
+            "reserve_m": 0.13,
+            "subspan": 12
+          },
+          "shared_collision": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.049,
+            "subspan": 4
+          }
+        },
+        "near": {
+          "fixed_without_leaf": {
+            "limiter": "front-right",
+            "reserve_m": 0.13,
+            "subspan": 12
+          },
+          "rendered_geometry": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.049,
+            "subspan": 4
+          },
+          "rendered_shell_only": {
+            "limiter": "shell_triangle_144",
+            "reserve_m": 0.13,
+            "subspan": 12
+          },
+          "shared_collision": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.049,
+            "subspan": 4
+          }
+        }
+      },
+      "off_axis_path_xz_m": [
+        [
+          1.36,
+          5.88
+        ],
+        [
+          1.35,
+          5.51
+        ],
+        [
+          1.47,
+          4.76
+        ],
+        [
+          1.53,
+          4.46
+        ],
+        [
+          1.53,
+          3.22
+        ],
+        [
+          1.53,
+          2.38
+        ],
+        [
+          1.4,
+          0.68
+        ],
+        [
+          1.52,
+          0.24
+        ],
+        [
+          1.97,
+          0.19
+        ],
+        [
+          1.99,
+          0.62
+        ],
+        [
+          1.85,
+          2.4
+        ],
+        [
+          1.85,
+          3.2
+        ],
+        [
+          1.85,
+          4.48
+        ],
+        [
+          1.91,
+          4.76
+        ],
+        [
+          2.03,
+          5.51
+        ],
+        [
+          2.02,
+          5.88
+        ]
+      ],
+      "paired_proposal": {
+        "all_colliders_use_same_rigid_shell_transform": true,
+        "canopy_config": "68dd19c09370ca53e487ac81b0b7a4e2ae26267d",
+        "door_config": "d255be405bcd3dd12112c69002b5d981c53f0c0c",
+        "leaf_hinge_m": [
+          1.131,
+          0.12,
+          2.72
+        ],
+        "mirroring_allowed": false,
+        "models": {
+          "far": "c412e837a7d7a6c41886559fcd34a4ed876c3ba8",
+          "leaf": "15ed842c3f62f7883e4b028fa9eb32d8387f2c48",
+          "near": "920e4ff341fcf37ad609daafa427556eb8aabb9b"
+        },
+        "moving_shape_count": 6,
+        "native_gate": "No deployment or terrain support result. Validate seams and actual capsule at one exact J1 runtime SHA.",
+        "one_static_set_across_visual_lods": true,
+        "original_approach_endpoint": "outside modeled support; require actual terrain fit or defer",
+        "preserve/keep_once": "Do not retain a second autogenerated ramp/floor equivalent or add a shell collider.",
+        "scaling_allowed": false,
+        "shared_canopy": "general-shop-canopy-skin-v1",
+        "shop": "general",
+        "static_shape_count_after_including_canopy_and_support": 23,
+        "support_additions": [
+          {
+            "maximum_m": [
+              3.72,
+              0.12,
+              2.99
+            ],
+            "minimum_m": [
+              -3.72,
+              0.116,
+              -2.62
+            ],
+            "name": "indoor-floor-cap-v1",
+            "shape": "box"
+          },
+          {
+            "name": "exact-approach-wedge-v1",
+            "points_m": [
+              [
+                0.98,
+                -0.025,
+                6.21
+              ],
+              [
+                0.98,
+                0.0,
+                6.21
+              ],
+              [
+                0.98,
+                0.095,
+                4.61
+              ],
+              [
+                0.98,
+                0.12,
+                4.61
+              ],
+              [
+                2.4,
+                -0.025,
+                6.21
+              ],
+              [
+                2.4,
+                0.0,
+                6.21
+              ],
+              [
+                2.4,
+                0.095,
+                4.61
+              ],
+              [
+                2.4,
+                0.12,
+                4.61
+              ]
+            ],
+            "shape": "convex_hull"
+          }
+        ],
+        "unchanged_base_proxy_count": 20,
+        "unchanged_yaw_stop_degrees": -90.0
+      },
+      "rain_overlay": {
+        "canopy_starts_before_landing_ends_m": 0.33,
+        "continuous_vertical_occlusion_through_z_m": [
+          2.8,
+          4.28
+        ],
+        "fixed_sky_ray_min_y_m": 2.12,
+        "open_sky_center_after_z_m": 4.28,
+        "partial_disk_band_z_m": [
+          3.99,
+          4.57
+        ],
+        "ray_offsets_x_m": [
+          -0.63,
+          -0.33,
+          0,
+          0.33,
+          0.63
+        ],
+        "scope": "fixture rays; actual native rain audio, particle portal and friction remain unverified",
+        "toe_open_sky": true,
+        "wind_or_wet_slip_verified": false
+      },
+      "route_subspans": 19,
+      "sampled_proxy_vs_rendered_support": {
+        "inside_matched_floor": {
+          "fixed_proxy_top_before_m": 0.116,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            1.69,
+            2.55
+          ]
+        },
+        "just_before_ramp_toe": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": 0.00075,
+          "xz_m": [
+            1.36,
+            6.2
+          ]
+        },
+        "just_inside_floor_landing_seam": {
+          "fixed_proxy_top_before_m": 0.116,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            1.69,
+            2.98
+          ]
+        },
+        "just_inside_ramp_crest": {
+          "fixed_proxy_top_before_m": 0.12,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            1.69,
+            4.6
+          ]
+        },
+        "just_outside_floor_landing_seam": {
+          "fixed_proxy_top_before_m": 0.12,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            1.69,
+            3.0
+          ]
+        },
+        "just_outside_ramp_crest": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": 0.11925,
+          "xz_m": [
+            1.69,
+            4.62
+          ]
+        },
+        "old_unsupported_endpoint": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": null,
+          "xz_m": [
+            1.69,
+            6.3
+          ]
+        },
+        "ramp_center_off_axis": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": 0.06,
+          "xz_m": [
+            2.02,
+            5.41
+          ]
+        }
+      },
+      "smallest_required_margin_m": 0.025,
+      "support": {
+        "cap": [
+          [
+            -3.72,
+            0.116,
+            -2.62
+          ],
+          [
+            3.72,
+            0.12,
+            2.99
+          ]
+        ],
+        "cap_to_leaf_min_vertical_m": 0.008,
+        "crest": 4.61,
+        "deficit_m": 0.004,
+        "floor": [
+          [
+            -3.72,
+            0.102,
+            -2.62
+          ],
+          [
+            3.72,
+            0.12,
+            2.99
+          ]
+        ],
+        "foundation": [
+          [
+            -3.935,
+            0.0,
+            -2.835
+          ],
+          [
+            3.935,
+            0.116,
+            2.99
+          ]
+        ],
+        "interior_seam": 2.99,
+        "landing": [
+          [
+            0.86,
+            0.0,
+            2.99
+          ],
+          [
+            2.52,
+            0.12,
+            4.61
+          ]
+        ],
+        "outside_legacy_endpoint_m": 0.09,
+        "ramp_points": [
+          [
+            0.98,
+            -0.025,
+            6.21
+          ],
+          [
+            0.98,
+            0.0,
+            6.21
+          ],
+          [
+            0.98,
+            0.095,
+            4.61
+          ],
+          [
+            0.98,
+            0.12,
+            4.61
+          ],
+          [
+            2.4,
+            -0.025,
+            6.21
+          ],
+          [
+            2.4,
+            0.0,
+            6.21
+          ],
+          [
+            2.4,
+            0.095,
+            4.61
+          ],
+          [
+            2.4,
+            0.12,
+            4.61
+          ]
+        ],
+        "ramp_top": [
+          [
+            0.98,
+            0.12,
+            4.61
+          ],
+          [
+            2.4,
+            0.12,
+            4.61
+          ],
+          [
+            2.4,
+            0,
+            6.21
+          ],
+          [
+            0.98,
+            0,
+            6.21
+          ]
+        ],
+        "toe": 6.21,
+        "wedge_to_sweep_min_separating_z_m": 0.77132
+      }
+    },
+    "grocery": {
+      "modeled_capsule_height_m": 1.74,
+      "modeled_capsule_radius_m": 0.29,
+      "movement_control": {
+        "clear_when_fully_open": {
+          "limiter": "leaf_panel",
+          "reserve_m": 0.09,
+          "subspan": 0
+        },
+        "closed": {
+          "limiter": "leaf_panel",
+          "reserve_m": -0.29,
+          "subspan": 6
+        },
+        "obstructed_at_minus_45_degrees": {
+          "limiter": "leaf_panel",
+          "reserve_m": -0.287281,
+          "subspan": 0
+        },
+        "x_z_m": [
+          -1.61,
+          2.58
+        ]
+      },
+      "near_far_pass_margins": {
+        "far": {
+          "fixed_without_leaf": {
+            "limiter": "front-door-left",
+            "reserve_m": 0.15,
+            "subspan": 6
+          },
+          "rendered_geometry": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.069,
+            "subspan": 4
+          },
+          "rendered_shell_only": {
+            "limiter": "shell_triangle_86",
+            "reserve_m": 0.15,
+            "subspan": 6
+          },
+          "shared_collision": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.069,
+            "subspan": 4
+          }
+        },
+        "near": {
+          "fixed_without_leaf": {
+            "limiter": "front-door-left",
+            "reserve_m": 0.15,
+            "subspan": 6
+          },
+          "rendered_geometry": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.069,
+            "subspan": 4
+          },
+          "rendered_shell_only": {
+            "limiter": "shell_triangle_86",
+            "reserve_m": 0.15,
+            "subspan": 6
+          },
+          "shared_collision": {
+            "limiter": "leaf_inner-pull",
+            "reserve_m": 0.069,
+            "subspan": 4
+          }
+        }
+      },
+      "off_axis_path_xz_m": [
+        [
+          -1.78,
+          5.38
+        ],
+        [
+          -1.79,
+          5.01
+        ],
+        [
+          -1.67,
+          4.26
+        ],
+        [
+          -1.61,
+          3.96
+        ],
+        [
+          -1.61,
+          2.72
+        ],
+        [
+          -1.61,
+          1.88
+        ],
+        [
+          -1.74,
+          0.68
+        ],
+        [
+          -1.62,
+          0.24
+        ],
+        [
+          -1.17,
+          0.19
+        ],
+        [
+          -1.15,
+          0.62
+        ],
+        [
+          -1.29,
+          1.9
+        ],
+        [
+          -1.29,
+          2.7
+        ],
+        [
+          -1.29,
+          3.98
+        ],
+        [
+          -1.23,
+          4.26
+        ],
+        [
+          -1.11,
+          5.01
+        ],
+        [
+          -1.12,
+          5.38
+        ]
+      ],
+      "paired_proposal": {
+        "all_colliders_use_same_rigid_shell_transform": true,
+        "canopy_config": "b87e7e367f21d1083a91ebe39180570c3c4ab3d3",
+        "door_config": "5319bc9a21c6e51fb7f85783938843f1b5a2a0ab",
+        "leaf_hinge_m": [
+          -2.029,
+          0.12,
+          2.22
+        ],
+        "mirroring_allowed": false,
+        "models": {
+          "far": "0654bf422999e5e30f78130934d0817d2159e146",
+          "leaf": "7c5e1f90fe39ff6f3a8a35ec504771ac4a1c0f3f",
+          "near": "1db7f52b465f5b1b642096f93fa0eef6155a8d07"
+        },
+        "moving_shape_count": 6,
+        "native_gate": "No deployment or terrain support result. Validate seams and actual capsule at one exact J1 runtime SHA.",
+        "one_static_set_across_visual_lods": true,
+        "original_approach_endpoint": "outside modeled support; require actual terrain fit or defer",
+        "preserve/keep_once": "Do not retain a second autogenerated ramp/floor equivalent or add a shell collider.",
+        "scaling_allowed": false,
+        "shared_canopy": "grocery-canopy-skin-v1",
+        "shop": "grocery",
+        "static_shape_count_after_including_canopy_and_support": 22,
+        "support_additions": [
+          {
+            "maximum_m": [
+              3.02,
+              0.12,
+              2.49
+            ],
+            "minimum_m": [
+              -3.02,
+              0.116,
+              -2.12
+            ],
+            "name": "indoor-floor-cap-v1",
+            "shape": "box"
+          },
+          {
+            "name": "exact-approach-wedge-v1",
+            "points_m": [
+              [
+                -2.16,
+                -0.025,
+                5.71
+              ],
+              [
+                -2.16,
+                0.0,
+                5.71
+              ],
+              [
+                -2.16,
+                0.095,
+                4.11
+              ],
+              [
+                -2.16,
+                0.12,
+                4.11
+              ],
+              [
+                -0.74,
+                -0.025,
+                5.71
+              ],
+              [
+                -0.74,
+                0.0,
+                5.71
+              ],
+              [
+                -0.74,
+                0.095,
+                4.11
+              ],
+              [
+                -0.74,
+                0.12,
+                4.11
+              ]
+            ],
+            "shape": "convex_hull"
+          }
+        ],
+        "unchanged_base_proxy_count": 19,
+        "unchanged_yaw_stop_degrees": -90.0
+      },
+      "rain_overlay": {
+        "canopy_starts_before_landing_ends_m": 0.62,
+        "continuous_vertical_occlusion_through_z_m": [
+          2.3,
+          3.49
+        ],
+        "fixed_sky_ray_min_y_m": 2.12,
+        "open_sky_center_after_z_m": 3.49,
+        "partial_disk_band_z_m": [
+          3.2,
+          3.78
+        ],
+        "ray_offsets_x_m": [
+          -0.63,
+          -0.33,
+          0,
+          0.33,
+          0.63
+        ],
+        "scope": "fixture rays; actual native rain audio, particle portal and friction remain unverified",
+        "toe_open_sky": true,
+        "wind_or_wet_slip_verified": false
+      },
+      "route_subspans": 19,
+      "sampled_proxy_vs_rendered_support": {
+        "inside_matched_floor": {
+          "fixed_proxy_top_before_m": 0.116,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            -1.45,
+            2.05
+          ]
+        },
+        "just_before_ramp_toe": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": 0.00075,
+          "xz_m": [
+            -1.78,
+            5.7
+          ]
+        },
+        "just_inside_floor_landing_seam": {
+          "fixed_proxy_top_before_m": 0.116,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            -1.45,
+            2.48
+          ]
+        },
+        "just_inside_ramp_crest": {
+          "fixed_proxy_top_before_m": 0.12,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            -1.45,
+            4.1
+          ]
+        },
+        "just_outside_floor_landing_seam": {
+          "fixed_proxy_top_before_m": 0.12,
+          "proposed_source_support_top_m": 0.12,
+          "xz_m": [
+            -1.45,
+            2.5
+          ]
+        },
+        "just_outside_ramp_crest": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": 0.11925,
+          "xz_m": [
+            -1.45,
+            4.12
+          ]
+        },
+        "old_unsupported_endpoint": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": null,
+          "xz_m": [
+            -1.45,
+            5.8
+          ]
+        },
+        "ramp_center_off_axis": {
+          "fixed_proxy_top_before_m": null,
+          "proposed_source_support_top_m": 0.06,
+          "xz_m": [
+            -1.12,
+            4.91
+          ]
+        }
+      },
+      "smallest_required_margin_m": 0.025,
+      "support": {
+        "cap": [
+          [
+            -3.02,
+            0.116,
+            -2.12
+          ],
+          [
+            3.02,
+            0.12,
+            2.49
+          ]
+        ],
+        "cap_to_leaf_min_vertical_m": 0.008,
+        "crest": 4.11,
+        "deficit_m": 0.004,
+        "floor": [
+          [
+            -3.02,
+            0.102,
+            -2.12
+          ],
+          [
+            3.02,
+            0.12,
+            2.49
+          ]
+        ],
+        "foundation": [
+          [
+            -3.235,
+            0.0,
+            -2.335
+          ],
+          [
+            3.235,
+            0.116,
+            2.49
+          ]
+        ],
+        "interior_seam": 2.49,
+        "landing": [
+          [
+            -2.28,
+            0.0,
+            2.49
+          ],
+          [
+            -0.62,
+            0.12,
+            4.11
+          ]
+        ],
+        "outside_legacy_endpoint_m": 0.09,
+        "ramp_points": [
+          [
+            -2.16,
+            -0.025,
+            5.71
+          ],
+          [
+            -2.16,
+            0.0,
+            5.71
+          ],
+          [
+            -2.16,
+            0.095,
+            4.11
+          ],
+          [
+            -2.16,
+            0.12,
+            4.11
+          ],
+          [
+            -0.74,
+            -0.025,
+            5.71
+          ],
+          [
+            -0.74,
+            0.0,
+            5.71
+          ],
+          [
+            -0.74,
+            0.095,
+            4.11
+          ],
+          [
+            -0.74,
+            0.12,
+            4.11
+          ]
+        ],
+        "ramp_top": [
+          [
+            -2.16,
+            0.12,
+            4.11
+          ],
+          [
+            -0.74,
+            0.12,
+            4.11
+          ],
+          [
+            -0.74,
+            0,
+            5.71
+          ],
+          [
+            -2.16,
+            0,
+            5.71
+          ]
+        ],
+        "toe": 5.71,
+        "wedge_to_sweep_min_separating_z_m": 0.731343
+      }
+    }
+  },
+  "siting_authorized": false
+}
