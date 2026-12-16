@@ -18,8 +18,8 @@
     {
       "file": "game/settlement.gd",
       "kind": "generator code",
-      "bytes": 28163,
-      "sha256": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d"
+      "bytes": 30759,
+      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
     },
     {
       "file": "game/settlement_door.gd",
@@ -30,8 +30,14 @@
     {
       "file": "game/village_vehicle.gd",
       "kind": "generator code",
-      "bytes": 4365,
-      "sha256": "f872a6691fc69948a00a0eeabff042f21c76b2b2dfaa13afd67b5eaf7bf75cb4"
+      "bytes": 6235,
+      "sha256": "2be4c4838554f1f0cdf17277d0c67665021daaeb3d6b067b1d03b7e9d6357c02"
+    },
+    {
+      "file": "game/pass_wagon.gd",
+      "kind": "generator code",
+      "bytes": 6272,
+      "sha256": "5c0b84f0665d01290a869d8c0ac4f6539984f8a60303e5f01b36e6c2a20f0c9c"
     },
     {
       "file": "game/village_layout.gd",

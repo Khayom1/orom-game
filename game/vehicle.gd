@@ -7,6 +7,7 @@ signal board_requested(actor: Node3D, seat_index: int)
 signal exit_requested(actor: Node3D, world_position: Vector3)
 signal occupancy_changed(seat_index: int, actor: Node3D)
 signal radio_requested
+signal wildlife_disturbed(at: Vector3, loudness: float, kind: StringName)
 signal panel_sound(kind: StringName, position: Vector3)
 const Door = preload("res://game/vehicle_door.gd")
 const Instruments = preload("res://game/vehicle_instruments.gd")
@@ -625,6 +626,10 @@ func _play_effect(title: String) -> void:
 
 func honk() -> void:
 	_play_effect("horn")
+	# Simulation is authoritative even with local sound disabled. Never derive
+	# wildlife events from replicated presentation or audio buffer updates.
+	if network_authority and is_inside_tree():
+		wildlife_disturbed.emit(global_position, 1.0, &"horn")
 
 func telemetry() -> Dictionary:
 	return {"speed_mps":speed_mps,"speed_kph":absf(speed_mps)*3.6,"rpm":engine_rpm,"gear":gear,"engine":engine_running,"lights":lights_on,"rain":rain,"wetness":wetness,"contacts":wheel_contacts.duplicate(),"compression":compression.duplicate(),"surfaces":contact_surfaces.duplicate(),"seats":occupants.size(),"travelled_m":travelled_metres,"network_authority":network_authority}

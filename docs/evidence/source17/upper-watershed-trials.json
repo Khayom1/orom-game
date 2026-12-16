@@ -1,0 +1,167 @@
+{
+  "failed_grade_fixture": {
+    "checks": [
+      {
+        "detail": null,
+        "passed": true,
+        "test": "new playable development retains the original district size and all three existing villages"
+      },
+      {
+        "detail": {
+          "base_sha256": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+          "grid_probes": 7509
+        },
+        "passed": true,
+        "test": "all probed old elevations, roads, and water are exact outside the intentional extension; existing stream bed preserved"
+      },
+      {
+        "detail": null,
+        "passed": true,
+        "test": "old valley-to-spring navigation is unchanged"
+      },
+      {
+        "detail": {
+          "added_m": 818.6828870773315,
+          "max_grade": 0.17067698673511916
+        },
+        "passed": false,
+        "test": "upper lane and footpath add useful continuous distance at a modest surveyed grade"
+      },
+      {
+        "detail": {
+          "gravel": 802,
+          "max_error_m": 1.52587890625e-05,
+          "samples": 802
+        },
+        "passed": true,
+        "test": "new road and footpath centerlines meet actual dry gravel terrain after the natural spring approach"
+      },
+      {
+        "detail": 0.359793284714784,
+        "passed": true,
+        "test": "original spring approach is still continuous, with no wall at the grading transition"
+      },
+      {
+        "detail": [
+          "(280.0, 92.0, 1578.0)",
+          "(280.0, 92.0, 1578.0)",
+          "(280.0, 92.0, 1578.0)",
+          "(355.0, 97.0, 1640.0)",
+          "(450.0, 105.0, 1690.0)",
+          "(500.0, 109.0, 1770.0)",
+          "(500.0, 111.0, 1792.0)",
+          "(493.0, 113.0, 1812.0)",
+          "(488.0, 119.0, 1857.0)",
+          "(460.0, 127.0, 1899.0)",
+          "(421.0, 135.0, 1925.0)",
+          "(373.0, 134.0, 1942.0)",
+          "(366.8175, 133.2974, 1944.248)",
+          "(370.0, 134.0, 1953.0)"
+        ],
+        "passed": true,
+        "test": "connected shipped navigation reaches ridge_shelter from Chashmasor"
+      },
+      {
+        "detail": null,
+        "passed": true,
+        "test": "level, dry and usable stop pad at ridge_shelter"
+      },
+      {
+        "detail": [
+          "(280.0, 92.0, 1578.0)",
+          "(280.0, 92.0, 1578.0)",
+          "(280.0, 92.0, 1578.0)",
+          "(355.0, 97.0, 1640.0)",
+          "(450.0, 105.0, 1690.0)",
+          "(500.0, 109.0, 1770.0)",
+          "(500.0, 111.0, 1792.0)",
+          "(493.0, 113.0, 1812.0)",
+          "(488.0, 119.0, 1857.0)",
+          "(460.0, 127.0, 1899.0)",
+          "(421.0, 135.0, 1925.0)",
+          "(373.0, 134.0, 1942.0)",
+          "(329.0, 129.0, 1958.0)",
+          "(280.0, 123.0, 1970.0)",
+          "(223.0, 117.0, 1983.0)",
+          "(159.0, 112.0, 1982.0)",
+          "(155.0, 112.0, 1973.0)",
+          "(143.0, 112.0, 1958.0)",
+          "(132.0, 113.0, 1948.0)",
+          "(122.0, 113.0, 1945.0)"
+        ],
+        "passed": true,
+        "test": "connected shipped navigation reaches ridge_lookout from Chashmasor"
+      },
+      {
+        "detail": null,
+        "passed": true,
+        "test": "level, dry and usable stop pad at ridge_lookout"
+      },
+      {
+        "detail": [
+          "(280.0, 92.0, 1578.0)",
+          "(280.0, 92.0, 1578.0)",
+          "(280.0, 92.0, 1578.0)",
+          "(355.0, 97.0, 1640.0)",
+          "(450.0, 105.0, 1690.0)",
+          "(500.0, 109.0, 1770.0)",
+          "(500.0, 111.0, 1792.0)",
+          "(493.0, 113.0, 1812.0)",
+          "(488.0, 119.0, 1857.0)",
+          "(460.0, 127.0, 1899.0)",
+          "(421.0, 135.0, 1925.0)",
+          "(373.0, 134.0, 1942.0)",
+          "(329.0, 129.0, 1958.0)",
+          "(280.0, 123.0, 1970.0)",
+          "(223.0, 117.0, 1983.0)",
+          "(159.0, 112.0, 1982.0)",
+          "(94.0, 105.0, 1972.0)",
+          "(33.0, 102.0, 1960.0)",
+          "(-22.0, 103.0, 1938.0)",
+          "(-82.0, 107.0, 1910.0)",
+          "(-136.0, 111.0, 1874.0)",
+          "(-134.0, 111.0, 1864.0)"
+        ],
+        "passed": true,
+        "test": "connected shipped navigation reaches ridge_trailhead from Chashmasor"
+      },
+      {
+        "detail": null,
+        "passed": true,
+        "test": "level, dry and usable stop pad at ridge_trailhead"
+      },
+      {
+        "detail": null,
+        "passed": true,
+        "test": "source held steady"
+      }
+    ],
+    "engine": "4.6.3-stable (official)",
+    "passed": false,
+    "source": {
+      "game/phone_map.gd": "57788845fd310eb699cfc077409b251dfafda97bbd811129bbd6a28889077e5a",
+      "game/rural_layout.gd": "c011ea547f14dc9b385bbf2337b1e556aec48face761f795a1eb596f89accb50",
+      "game/rural_world.gd": "1bedecf3c478b083ef0d265e47df9b1f29b824983545e9e4eecf9900858ac4f2",
+      "game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+      "qa/upper_watershed_layout_test.gd": "899c3bb12c083f6abc6d5188e47e6adb6155e82352ab6c714989da58c36c680b"
+    }
+  },
+  "walk_parse_log": [
+    "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+    "",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"hit\" variable because the value doesn't have a set type.",
+    "          at: GDScript::reload (res://qa/upper_watershed_walk_test.gd:51)",
+    "ERROR: Failed to load script \"res://qa/upper_watershed_walk_test.gd\" with error \"Parse error\".",
+    "   at: load (modules/gdscript/gdscript.cpp:2907)"
+  ],
+  "walk_phone_owner_log": [
+    "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org",
+    "",
+    "PASS actual Main attaches terrain and new shelter near the upper lane <null>",
+    "PASS shelter has real physical structure and two context-accessible seats <null>",
+    "SCRIPT ERROR: Invalid access to property or key 'phone' on a base object of type 'Node3D (main.gd)'.",
+    "          at: _run (res://qa/upper_watershed_walk_test.gd:87)",
+    "          GDScript backtrace (most recent call first):",
+    "              [0] _run (res://qa/upper_watershed_walk_test.gd:87)"
+  ]
+}

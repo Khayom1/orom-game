@@ -365,13 +365,17 @@ func _build_home(index: int) -> void:
 		_solid(furniture,body,Vector3(x+1.8,1.0,3.8),Vector3(.87,2.0,1.38),WOOD,"cedar")
 		for z in [3.55,4.05]:furniture.box(Vector3(x+1.345,1.05,z),Vector3(.03,.17,.035),Color("bc9e61"),"metal")
 	var seats: Array[Dictionary] = []
-	_bench(furniture,body,Vector3(1.0,0,-.32),0,accent,2.45)
-	seats.append(_seat(node,str(data.id)+"_sofa_a",Vector3(.38,.02,-1.03),0,true))
-	seats.append(_seat(node,str(data.id)+"_sofa_b",Vector3(1.62,.02,-1.03),0,true))
-	_table(furniture,body,Vector3(1.0,0,-2.24),Vector3(1.64,.62,.70))
-	# Runner, stitched geometric textile, shelf, cups and a practical kitchen.
-	furniture.box(Vector3(.9,.018,-2.16),Vector3(3.6,.014,3.1),accent)
-	for i in range(-2,3):furniture.box(Vector3(.9+i*.55,.030,-2.2),Vector3(.34,.008,.34),LINEN,"matte",Basis(Vector3.UP,PI/4))
+	var guest_room := site_id=="sarband" and str(data.id)=="home_02"
+	if guest_room:
+		_guest_room(node,furniture,body,data,accent,seats)
+	else:
+		_bench(furniture,body,Vector3(1.0,0,-.32),0,accent,2.45)
+		seats.append(_seat(node,str(data.id)+"_sofa_a",Vector3(.38,.02,-1.03),0,true))
+		seats.append(_seat(node,str(data.id)+"_sofa_b",Vector3(1.62,.02,-1.03),0,true))
+		_table(furniture,body,Vector3(1.0,0,-2.24),Vector3(1.64,.62,.70))
+		# Runner, stitched geometric textile, shelf, cups and a practical kitchen.
+		furniture.box(Vector3(.9,.018,-2.16),Vector3(3.6,.014,3.1),accent)
+		for i in range(-2,3):furniture.box(Vector3(.9+i*.55,.030,-2.2),Vector3(.34,.008,.34),LINEN,"matte",Basis(Vector3.UP,PI/4))
 	_solid(furniture,body,Vector3(5.30,.45,-2.4),Vector3(1.12,.90,3.80),WOOD,"cedar")
 	furniture.box(Vector3(5.30,.93,-2.4),Vector3(1.20,.09,3.92),Color("c2c3b2"),"stone")
 	furniture.soft_box(Vector3(5.28,.985,-3.45),Vector3(.76,.025,.60),.08,Color("465a59"),"metal")
@@ -379,7 +383,7 @@ func _build_home(index: int) -> void:
 	furniture.rod(Vector3(5.66,1.24,-3.45),Vector3(5.36,1.24,-3.45),.025,Color("b8c3c3"),"metal")
 	furniture.box(Vector3(5.24,1.63,-1.3),Vector3(1.1,.09,1.3),DARK,"cedar")
 	for cup in 4:furniture.rod(Vector3(5.12,.98,-2.0+cup*.24),Vector3(5.12,1.10,-2.0+cup*.24),.055,LINEN,"matte",10,.08)
-	_lamp(node,furniture,Vector3(-.6,2.55,-2.0))
+	if not guest_room:_lamp(node,furniture,Vector3(-.6,2.55,-2.0))
 	_bench(furniture,body,Vector3(2.45,0,-5.70),0,accent,2.5)
 	seats.append(_seat(node,str(data.id)+"_porch_a",Vector3(1.82,.02,-6.43),0,false))
 	seats.append(_seat(node,str(data.id)+"_porch_b",Vector3(3.08,.02,-6.43),0,false))
@@ -393,6 +397,44 @@ func _build_home(index: int) -> void:
 	homes.append({"id":str(data.id),"name":str(data.name),"household":str(data.household),"entry":entry,"yard":yard,"indoor_bounds":_bounds(node,AABB(Vector3(-5.88,-.15,-5.08),Vector3(11.76,3,10.16))),"seats":seats,"beds":beds})
 	walk_points.append(yard)
 	walk_points.append(node.to_global(Vector3(-6.9,.02,-8.8)))
+
+func _guest_room(node: Node3D, furniture: RefCounted, body: StaticBody3D, data: Dictionary, accent: Color, seats: Array[Dictionary]) -> void:
+	# This household hosts tea around two inward-facing benches instead of the
+	# stock sofa. Leave a straight passage between the kitchen and east bedroom.
+	var blue := accent.darkened(.18)
+	var rust := Color("a55a42")
+	var ochre := Color("d8b27d")
+	_bench(furniture,body,Vector3(.10,0,-.48),0.0,blue,2.22)
+	_bench(furniture,body,Vector3(2.61,0,-2.44),PI/2.0,blue,1.78)
+	seats.append(_seat(node,str(data.id)+"_sofa_a",Vector3(.10,.02,-1.16),0.0,true))
+	seats.append(_seat(node,str(data.id)+"_sofa_b",Vector3(1.90,.02,-2.44),PI/2.0,true))
+	_table(furniture,body,Vector3(.42,0,-2.80),Vector3(1.20,.61,.90))
+	# A narrow fitted storage chest under the glazed front wall, outside the
+	# doorway-to-rooms path. Shelving and decorative crockery aren't pickups.
+	_solid(furniture,body,Vector3(-.13,.38,-4.84),Vector3(1.67,.76,.54),WOOD,"cedar")
+	furniture.box(Vector3(-.13,.742,-4.84),Vector3(1.71,.036,.58),DARK,"deck")
+	for x: float in [-.51,.26]:
+		furniture.box(Vector3(x,.40,-4.565),Vector3(.66,.49,.024),blue,"cedar")
+		furniture.rod(Vector3(x-.075,.46,-4.535),Vector3(x+.075,.46,-4.535),.017,ochre,"metal",6)
+	for z in [-2.56,-3.03]:
+		furniture.rod(Vector3(.50,.613,z),Vector3(.50,.664,z),.089,LINEN,"matte",10,.058)
+		furniture.rod(Vector3(.50,.664,z),Vector3(.50,.669,z),.065,accent,"matte",10)
+	var kettle := Vector3(.18,.613,-2.80)
+	furniture.rod(kettle,kettle+Vector3.UP*.19,.12,blue,"matte",14,.08)
+	furniture.rod(kettle+Vector3.UP*.19,kettle+Vector3.UP*.24,.08,ochre,"matte",12,.038)
+	furniture.beam(kettle+Vector3(-.09,.095,0),kettle+Vector3(-.23,.21,0),.048,.05,blue)
+	# Original woven geometry, batched by existing materials: not an imported
+	# rug image. Cool cloth, warm edging and a low lamp mark the reception zone.
+	furniture.box(Vector3(.76,.020,-2.26),Vector3(3.93,.018,3.62),blue)
+	for end in [-1,1]:
+		furniture.box(Vector3(.76,.032,-2.26+end*1.69),Vector3(3.78,.007,.10),ochre)
+		furniture.box(Vector3(.76+end*1.84,.032,-2.26),Vector3(.10,.007,3.36),ochre)
+	for x in [-.58,.08,.74,1.40,2.06]:
+		for z in [-3.40,-2.29,-1.18]:
+			var weave := Basis(Vector3.UP,PI/4.0)
+			furniture.box(Vector3(x,.034,z),Vector3(.34,.007,.34),rust,"matte",weave)
+			furniture.box(Vector3(x,.039,z),Vector3(.14,.007,.14),LINEN,"matte",weave)
+	_lamp(node,furniture,Vector3(.62,2.52,-2.35))
 
 func _fence(art: RefCounted, body: StaticBody3D, a: Vector3, b: Vector3) -> void:
 	var direction := (b-a).normalized()

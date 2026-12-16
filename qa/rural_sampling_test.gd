@@ -14,7 +14,7 @@ func project(p: Vector2, a: Vector3, b: Vector3) -> Vector2:
 
 func reference_road(p: Vector2) -> Vector3:
 	var sample := Vector3(100000.0, 0.0, Rural.ROAD_HALF_WIDTH)
-	for route in Rural.ROADS:
+	for route in Rural.BASE_ROADS:
 		var points: Array = route.points
 		for i in range(points.size() - 1):
 			var hit := project(p, points[i], points[i + 1])
@@ -25,6 +25,15 @@ func reference_road(p: Vector2) -> Vector3:
 		var loop := absf(Vector2(p.x - c.x, maxf(absf(p.y - c.y) - 26.0, 0.0)).length() - 12.0)
 		if loop < sample.x:
 			sample = Vector3(loop, float(village.level), 3.0)
+	if p.y>Rural.RIDGE_ENTRY_Z and Rural.RIDGE_BOUNDS.has_point(p):
+		var reach:=minf(sample.x,8.0)
+		for route in Rural.RIDGE_ROADS:
+			var points: Array=route.points
+			for i in range(points.size()-1):
+				var hit:=project(p,points[i],points[i+1])
+				if hit.x<reach:
+					reach=hit.x
+					sample=Vector3(hit.x,lerpf(points[i].y,points[i+1].y,hit.y),route.width)
 	return sample
 
 func reference_stream(p: Vector2) -> Vector2:
@@ -70,7 +79,7 @@ func check_index(cells: Array, segment_count: int) -> bool:
 func run() -> void:
 	var road_count := 0
 	var points := PackedVector2Array()
-	for route in Rural.ROADS:
+	for route in Rural.BASE_ROADS:
 		road_count += route.points.size() - 1
 		for point in route.points:
 			points.append(Vector2(point.x, point.z))
@@ -102,7 +111,13 @@ func run() -> void:
 	rng.seed = 3319
 	for i in 10000:
 		points.append(Vector2(rng.randf_range(-850, 850), rng.randf_range(-80, 2100)))
+	var ridge_count:=0
+	for route in Rural.RIDGE_ROADS:
+		ridge_count+=route.points.size()-1
+		for point in route.points:
+			points.append(Vector2(point.x,point.z))
 	var valid := check_index(Rural._road_cells, road_count)
+	valid=check_index(Rural._ridge_cells,ridge_count) and valid
 	valid = check_index(Rural._stream_cells, Rural.STREAM.size() - 1) and valid
 	var worker := Thread.new()
 	if worker.start(verify.bind(points)) != OK:

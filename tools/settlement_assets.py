@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "assets/settlement/manifest.json"
 GENERATORS = (
     "game/settlement.gd", "game/settlement_door.gd", "game/village_vehicle.gd",
-    "game/village_layout.gd", "game/model.gd", "game/nature.gd",
+    "game/pass_wagon.gd", "game/village_layout.gd", "game/model.gd", "game/nature.gd",
     "shaders/foliage.gdshader",
 )
 REUSED = (
@@ -58,7 +58,7 @@ def main() -> None:
     if args.check:
         if not MANIFEST.exists() or json.loads(MANIFEST.read_text()) != result:
             raise SystemExit("Village art provenance differs; inspect changed generators/assets and regenerate tools/settlement_assets.py")
-        print("OROM_SETTLEMENT_ASSETS_OK files=14")
+        print(f"OROM_SETTLEMENT_ASSETS_OK files={len(GENERATORS) + len(REUSED)}")
         return
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
