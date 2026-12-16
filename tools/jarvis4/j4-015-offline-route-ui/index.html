@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OROM · Роҳи бозӣ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;background:#f5f4ee;color:#1a332f;overflow-wrap:anywhere}
+main{width:min(68rem,100%);margin:auto;padding:clamp(.8rem,3vw,2rem)}h1,h2,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.25}
+header{margin-bottom:1.2rem}header p{max-width:67ch;margin-top:.55rem}small{font-weight:750;letter-spacing:.08em;color:#276458}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem;align-items:start}
+form,section{padding:clamp(.8rem,2vw,1.4rem);background:#fff;border:1px solid #c0cbc3;border-radius:1rem;min-width:0}
+form{display:grid;gap:.85rem}label{font-weight:700}select,button{border:1px solid #496c67;font:inherit;color:inherit;background:white;border-radius:.6rem;min-height:48px;padding:.5rem .7rem;max-width:100%;min-width:0}
+select{display:block;width:100%;margin-top:.25rem}button{cursor:pointer;font-weight:650}button[type=submit]{background:#125748;color:white}
+:focus-visible{outline:3px solid #a44912;outline-offset:3px}.check{display:flex;align-items:center;min-height:48px;gap:.7rem;font-weight:550;cursor:pointer}
+input{width:22px;height:22px;flex:none;accent-color:#125748}h2{font-size:1.2rem}
+svg{width:100%;height:auto;background:#e5eee4;border-radius:.8rem;display:block;margin:.65rem 0}
+#status{padding:.75rem 1rem;background:#e6f2ec;color:#104b3e;border-left:4px solid #125748;margin:.7rem 0;font-weight:650}
+#status[data-error=true]{background:#fff1e2;color:#732e00;border-color:#a44912}
+ol{padding-left:1.65rem;margin:.4rem 0}li{padding:.22rem}li::marker{font-weight:bold;color:#15574b}
+.note{font-size:.93rem;color:#385651}#key{display:flex;gap:.3rem .9rem;flex-wrap:wrap;font-size:.95rem;margin:.4rem 0}
+@media(max-width:43rem){.grid{grid-template-columns:1fr}}@media(forced-colors:active){#status{border:2px solid}svg{border:1px solid}}
+</style>
+</head>
+<body><main>
+<header><small>OROM · ОФЛАЙН</small><h1>Роҳ дар олами бозӣ</h1>
+<p>Ҷойҳо ва роҳҳо сохтаанд. Ин намуна ба харитаи аслии бозӣ пайваст нест ва барои роҳёбӣ дар ҷаҳони воқеӣ нест.</p></header>
+<div class="grid">
+<form id="plan" aria-labelledby="form-title">
+<h2 id="form-title">Интихоби роҳ</h2>
+<label for="from">Аз куҷо?<select id="from"><option value="">Ҷойро интихоб кунед</option></select></label>
+<button id="swap" type="button">Иваз кардани самт</button>
+<label for="to">Ба куҷо?<select id="to"><option value="">Ҷойро интихоб кунед</option></select></label>
+<label class="check"><input type="checkbox" id="closed">Пул баста аст</label>
+<button type="submit">Ёфтани роҳ</button><button id="reset" type="button">Аз нав</button>
+<p class="note">Барои санҷиш аз Дарвоза ба Мактаб равед. Пулро бандед, то роҳи дигарро бинед. Ба Ҷазира роҳ нест.</p>
+</form>
+<section aria-labelledby="map-title"><h2 id="map-title">Нақшаи намунавӣ</h2>
+<svg id="map" viewBox="0 0 440 280" aria-hidden="true"></svg>
+<p class="note">Рақамҳо ба рӯйхати ҷойҳо мувофиқанд. Хатти ғафс роҳи интихобшуда ва хатти канда роҳи бастаро нишон медиҳад.</p>
+<div id="key"></div>
+<h2>Роҳи интихобшуда</h2>
+<p role="status" aria-atomic="true" id="status">Ҷойи оғоз ва мақсадро интихоб кунед.</p>
+<ol id="steps" aria-label="Тартиби гузаштан аз ҷойҳо"></ol>
+<p class="note">Арзиш воҳиди шартии бозӣ аст, на масофа ё вақти воқеӣ.</p>
+</section>
+</div>
+</main><script type="module" src="./app.mjs"></script></body></html>
