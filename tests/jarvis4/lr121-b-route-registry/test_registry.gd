@@ -30,6 +30,7 @@ func _run() -> void:
 	await _lifecycle_cases()
 	await _active_root_cases()
 	await _provisional_focus_cases()
+	await _active_earlier_listener_cases()
 	if _failures:
 		print("LR121_BR_FAIL checks=%d failures=%d" % [_checks, _failures])
 	else:
@@ -300,7 +301,74 @@ func _provisional_focus_cases() -> void:
 		"hide-then-show during a single focus callback is still rejected")
 	_check(root.gui_get_focus_owner() == prior_focus and not prior_view.is_queued_for_deletion(),
 		"transient hide rollback preserves old focus and installed route")
+	var masked := {"spec": null, "hidden": 0, "reshown": false}
+	registry.register_mock(&"weather", func():
+		var spec := _mock("Обу ҳавои намунавӣ")
+		masked.spec = spec
+		# This earlier listener runs before the provisional registry listener.
+		spec.view.visibility_changed.connect(func() -> void:
+			if spec.view.is_inside_tree() and not spec.view.is_visible_in_tree():
+				masked.hidden += 1
+				spec.view.show()
+				masked.reshown = spec.view.is_visible_in_tree()
+		)
+		spec.focus.focus_entered.connect(func() -> void:
+			spec.view.hide()
+		)
+		return spec
+	)
+	var masked_result := registry.mount_mock(&"weather")
+	_check(masked.hidden > 0 and masked.reshown, "earlier listener observed native hide and synchronously re-showed candidate")
+	_check(masked_result == null and registry.current_lease() == prior and not prior_view.is_queued_for_deletion(),
+		"earlier re-show cannot conceal provisional visibility loss from route settlement")
+	_check(masked.spec.view.is_queued_for_deletion() and root.gui_get_focus_owner() == prior_focus,
+		"masked provisional failure reclaims candidate and restores prior focus")
 	var next := registry.mount_mock(&"camera")
 	_check(next.generation() == 2, "failed candidates consumed no generation")
+	holder.queue_free()
+	await process_frame
+
+
+func _active_earlier_listener_cases() -> void:
+	var holder := Control.new()
+	root.add_child(holder)
+	var registry := Probe.instantiate() as Registry
+	holder.add_child(registry)
+	await process_frame
+	var masked := {"view": null, "armed": false, "reshown": false}
+	registry.register_mock(&"weather", func():
+		var spec := _mock("Обу ҳавои фаъол")
+		masked.view = spec.view
+		spec.view.visibility_changed.connect(func() -> void:
+			if masked.armed and not spec.view.is_visible_in_tree():
+				spec.view.show()
+				masked.reshown = spec.view.is_visible_in_tree()
+		)
+		return spec
+	)
+	registry.register_mock(&"map", func():
+		var spec := _mock("Харитаи солим")
+		masked.view = spec.view
+		return spec
+	)
+	var original := registry.mount_mock(&"weather")
+	var original_view: Control = masked.view
+	masked.armed = true
+	original_view.show()
+	_check(registry.current_lease() == original and not masked.reshown,
+		"ordinary no-op show does not retire a healthy committed route")
+	original_view.hide()
+	masked.armed = false
+	_check(masked.reshown, "earlier native listener re-showed the committed root")
+	_check(registry.current_lease() == null and not registry.owns_callback(original, original_view)
+		and original_view.is_queued_for_deletion(), "committed root re-show cannot preserve exact old lease")
+	var healthy := registry.mount_mock(&"map")
+	var healthy_root: Control = masked.view
+	var successor := registry.mount_mock(&"map")
+	_check(healthy.generation() == 2 and successor.generation() == 3
+		and registry.current_lease() == successor and registry.owns_callback(successor, masked.view),
+		"healthy replacement does not falsely revoke the newly committed route")
+	_check(not registry.owns_callback(healthy, healthy_root) and not registry.close_mock(original),
+		"old lifecycle and stale close cannot revoke a successor")
 	holder.queue_free()
 	await process_frame

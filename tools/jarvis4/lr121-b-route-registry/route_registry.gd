@@ -111,7 +111,7 @@ func _retire(view: Control) -> void:
 
 
 func _observe_active(view: Control, lease: Lease) -> void:
-	_active_visibility = _active_hidden.bind(view, lease)
+	_active_visibility = _active_visibility_changed.bind(view, lease)
 	_active_exiting = _active_left_tree.bind(view, lease)
 	view.visibility_changed.connect(_active_visibility)
 	view.tree_exiting.connect(_active_exiting)
@@ -127,8 +127,10 @@ func _remove_active_observers(view: Control) -> void:
 	_active_exiting = Callable()
 
 
-func _active_hidden(view: Control, lease: Lease) -> void:
-	if view == _active_view and lease == _active_lease and not view.is_visible_in_tree():
+func _active_visibility_changed(view: Control, lease: Lease) -> void:
+	# This observer was bound only after a visible mount settled. The event
+	# revokes that exact lifetime even if an earlier listener re-showed it.
+	if view == _active_view and lease == _active_lease:
 		_revoke()
 
 
@@ -192,9 +194,11 @@ func mount_mock(route_key: StringName, launcher: Control = null) -> Lease:
 		return _abort_mount(prior)
 	# Keep the prior route installed while add/ready/focus signals settle. A
 	# temporary hide followed by show is still a failed provisional lifetime.
-	var lifecycle := {"dropped": false}
+	var lifecycle := {"dropped": false, "confirmed_visible": false}
 	var pending_visibility := func() -> void:
-		if not view.is_visible_in_tree():
+		# Once visibly attached, a signal records a transition even if an
+		# earlier listener already re-showed the candidate before this call.
+		if lifecycle.confirmed_visible or not view.is_visible_in_tree():
 			lifecycle.dropped = true
 	var pending_exiting := func() -> void:
 		lifecycle.dropped = true
@@ -202,6 +206,7 @@ func mount_mock(route_key: StringName, launcher: Control = null) -> Lease:
 	view.tree_exiting.connect(pending_exiting)
 	add_child(view)
 	if not lifecycle.dropped and _live() and _view_live(view):
+		lifecycle.confirmed_visible = true
 		view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		if _focusable(focus) and (focus == view or view.is_ancestor_of(focus)):
 			focus.grab_focus()

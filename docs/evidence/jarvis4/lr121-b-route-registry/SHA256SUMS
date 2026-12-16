@@ -1,6 +1,6 @@
 a282bb03518a52ccbff14e941d769175207483a94313602e786455de40f3801a  tools/jarvis4/lr121-b-route-registry/project.godot
 b6e19237d70fe589384cd25c59a7d4ba9aeca67f10699f0a09738167573bb60d  tools/jarvis4/lr121-b-route-registry/mount_probe.tscn
-8cf9934e58f539d1143af1c2171d30e18101e131cd3721423107a4a2fbcc31ae  tools/jarvis4/lr121-b-route-registry/route_registry.gd
-1aa59a3117be38850b559e9514e9aae38b2a8c78955af07311e21cbd4812ab21  tests/jarvis4/lr121-b-route-registry/test_registry.gd
+43e698fe25810d88ef2e2e8a08e58e3eea54075899dcb0bdd28e96e8d4defabf  tools/jarvis4/lr121-b-route-registry/route_registry.gd
+9995308463c1cc29a2db03710d61ed98cad1045fa4a96ffeb0982a6eafe42178  tests/jarvis4/lr121-b-route-registry/test_registry.gd
 68cec084b40ef1603424a3891ca68f3f899c44656ecf084f7be242190d6664e4  tests/jarvis4/lr121-b-route-registry/run_headless.py
-f8c77edd671058e753e747506dea0f9b4170896d8eb6f943043fbcec613c4ebe  docs/evidence/jarvis4/lr121-b-route-registry/README.md
+0b215ce0e7b03458d78034b8c1042336c2cddd91d53fea3553450866dacc6a67  docs/evidence/jarvis4/lr121-b-route-registry/README.md
