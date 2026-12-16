@@ -1,0 +1,340 @@
+{
+  "frozen_base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "angles_degrees": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300
+  ],
+  "studies": {
+    "maize_archleaf": {
+      "baseline_path": "lr061/riverside/maize",
+      "baseline_blob_sha": {
+        "near": "a93563009979390e9dac8208ac11a1273920be95",
+        "far": "ab1ef611f37c7477f9edcee5525d8ee9ca87eeb3"
+      },
+      "baseline_near": {
+        "triangles": 764,
+        "vertices": 430,
+        "bytes": 17776,
+        "size_m": [
+          1.02302,
+          1.99437,
+          0.64609
+        ],
+        "min_y_m": -0.00637,
+        "embedded_atlas": false,
+        "sha256": "fa1dc3bf51e149c9c965b1b3e371dfd93c7dd004c07159e5c6f989d864b57d21"
+      },
+      "baseline_far": {
+        "triangles": 224,
+        "vertices": 150,
+        "bytes": 6688,
+        "size_m": [
+          1.02302,
+          1.96478,
+          0.64609
+        ],
+        "min_y_m": -0.00578,
+        "embedded_atlas": false,
+        "sha256": "a3a5fbd9a57b79402571bf07f9c0b0128195c8802e089c88f79ebbbd7c3b5e5f"
+      },
+      "candidate_near": {
+        "triangles": 494,
+        "vertices": 1118,
+        "bytes": 47420,
+        "size_m": [
+          1.10392,
+          1.99728,
+          0.65523
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": true,
+        "sha256": "1d7a986a7c789f16b7342d309e9dccb820c12b1f72ab3eb9bf284b8369001bbf"
+      },
+      "candidate_far": {
+        "triangles": 174,
+        "vertices": 344,
+        "bytes": 11780,
+        "size_m": [
+          1.10392,
+          1.99717,
+          0.65523
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": false,
+        "sha256": "78ff37b4ac0b27ecd237703da4e3229b25fc6ee48e90b5f513c83674e6ce946b"
+      },
+      "six_views": [
+        {
+          "azimuth": 0,
+          "same_frame_px_per_meter": 66.934,
+          "baseline_lod_iou": 0.8408,
+          "candidate_lod_iou": 0.8833,
+          "change_near_iou": 0.1863,
+          "change_far_iou": 0.1619
+        },
+        {
+          "azimuth": 60,
+          "same_frame_px_per_meter": 68.876,
+          "baseline_lod_iou": 0.8794,
+          "candidate_lod_iou": 0.9447,
+          "change_near_iou": 0.225,
+          "change_far_iou": 0.2229
+        },
+        {
+          "azimuth": 120,
+          "same_frame_px_per_meter": 67.409,
+          "baseline_lod_iou": 0.8924,
+          "candidate_lod_iou": 0.9283,
+          "change_near_iou": 0.2806,
+          "change_far_iou": 0.2658
+        },
+        {
+          "azimuth": 180,
+          "same_frame_px_per_meter": 70.97,
+          "baseline_lod_iou": 0.8465,
+          "candidate_lod_iou": 0.9438,
+          "change_near_iou": 0.1998,
+          "change_far_iou": 0.1796
+        },
+        {
+          "azimuth": 240,
+          "same_frame_px_per_meter": 63.626,
+          "baseline_lod_iou": 0.8468,
+          "candidate_lod_iou": 0.9254,
+          "change_near_iou": 0.2277,
+          "change_far_iou": 0.2157
+        },
+        {
+          "azimuth": 300,
+          "same_frame_px_per_meter": 69.506,
+          "baseline_lod_iou": 0.8939,
+          "candidate_lod_iou": 0.9297,
+          "change_near_iou": 0.2324,
+          "change_far_iou": 0.2137
+        }
+      ]
+    },
+    "verge_alluvium": {
+      "baseline_path": "lr061/stone/verge",
+      "baseline_blob_sha": {
+        "near": "b8003d731042798abdcfef3af8794a58410abb36",
+        "far": "80847267a9d68ee960bd37bce05fbcdf67202aa8"
+      },
+      "baseline_near": {
+        "triangles": 1008,
+        "vertices": 1164,
+        "bytes": 39792,
+        "size_m": [
+          1.76576,
+          0.53147,
+          0.58636
+        ],
+        "min_y_m": -0.016,
+        "embedded_atlas": false,
+        "sha256": "5fe2e5dacda02ef48070de4e3f58e8cfd88376a3793c23746d9af4e95cc6d8bb"
+      },
+      "baseline_far": {
+        "triangles": 168,
+        "vertices": 264,
+        "bytes": 9528,
+        "size_m": [
+          1.76774,
+          0.512,
+          0.59236
+        ],
+        "min_y_m": -0.016,
+        "embedded_atlas": false,
+        "sha256": "68aba067bf109b174e188d2c7c1391c02a865065bd807b1f861db532f50e16d5"
+      },
+      "candidate_near": {
+        "triangles": 480,
+        "vertices": 1386,
+        "bytes": 55916,
+        "size_m": [
+          1.69218,
+          0.50106,
+          0.65935
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": true,
+        "sha256": "8319b9c5d0b8b57dcf8263f1e5144f846cdc8e52695490887942337083108d16"
+      },
+      "candidate_far": {
+        "triangles": 216,
+        "vertices": 582,
+        "bytes": 18684,
+        "size_m": [
+          1.67047,
+          0.5,
+          0.64646
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": false,
+        "sha256": "c11a322d5468903daef740be434a58eecefea85667f363bc9d361ce40322120f"
+      },
+      "six_views": [
+        {
+          "azimuth": 0,
+          "same_frame_px_per_meter": 128.944,
+          "baseline_lod_iou": 0.9248,
+          "candidate_lod_iou": 0.9259,
+          "change_near_iou": 0.5773,
+          "change_far_iou": 0.5689
+        },
+        {
+          "azimuth": 60,
+          "same_frame_px_per_meter": 135.96,
+          "baseline_lod_iou": 0.945,
+          "candidate_lod_iou": 0.9315,
+          "change_near_iou": 0.7229,
+          "change_far_iou": 0.694
+        },
+        {
+          "azimuth": 120,
+          "same_frame_px_per_meter": 163.848,
+          "baseline_lod_iou": 0.9414,
+          "candidate_lod_iou": 0.9298,
+          "change_near_iou": 0.7117,
+          "change_far_iou": 0.6951
+        },
+        {
+          "azimuth": 180,
+          "same_frame_px_per_meter": 128.944,
+          "baseline_lod_iou": 0.9453,
+          "candidate_lod_iou": 0.9339,
+          "change_near_iou": 0.6225,
+          "change_far_iou": 0.6079
+        },
+        {
+          "azimuth": 240,
+          "same_frame_px_per_meter": 134.165,
+          "baseline_lod_iou": 0.9396,
+          "candidate_lod_iou": 0.9239,
+          "change_near_iou": 0.6254,
+          "change_far_iou": 0.6019
+        },
+        {
+          "azimuth": 300,
+          "same_frame_px_per_meter": 100.294,
+          "baseline_lod_iou": 0.9372,
+          "candidate_lod_iou": 0.9417,
+          "change_near_iou": 0.605,
+          "change_far_iou": 0.6006
+        }
+      ]
+    },
+    "jar_redslip": {
+      "baseline_path": "lr061/props/pottery",
+      "baseline_blob_sha": {
+        "near": "0fef595c0c3a0dec532076d491d63c8aac3dcf3e",
+        "far": "88ecb99d5e416b602af27d491620fee477f949a2"
+      },
+      "baseline_near": {
+        "triangles": 2012,
+        "vertices": 1240,
+        "bytes": 47908,
+        "size_m": [
+          0.408,
+          0.423,
+          0.348
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": false,
+        "sha256": "af5b83308fe628ab0ecf21cbb5da4be30f48c21ae98abbccde501f5c8954d569"
+      },
+      "baseline_far": {
+        "triangles": 292,
+        "vertices": 236,
+        "bytes": 9460,
+        "size_m": [
+          0.402,
+          0.421,
+          0.344
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": false,
+        "sha256": "fa7b73d8a53a9974e7476d3bd03d9e46f8b1a790df750147c0862f0fc4bbeb8a"
+      },
+      "candidate_near": {
+        "triangles": 1216,
+        "vertices": 1111,
+        "bytes": 51532,
+        "size_m": [
+          0.37584,
+          0.421,
+          0.32599
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": true,
+        "sha256": "585845ed7900cdf2d4b78b6f389b312414e79dc179fe4d9bb21941ad2f9ee152"
+      },
+      "candidate_far": {
+        "triangles": 414,
+        "vertices": 427,
+        "bytes": 15548,
+        "size_m": [
+          0.37419,
+          0.421,
+          0.32339
+        ],
+        "min_y_m": 0.0,
+        "embedded_atlas": false,
+        "sha256": "95a170503aa67753c80b32051fa661009bde942ed40eec19abd266e621d9043d"
+      },
+      "six_views": [
+        {
+          "azimuth": 0,
+          "same_frame_px_per_meter": 280.092,
+          "baseline_lod_iou": 0.9437,
+          "candidate_lod_iou": 0.9502,
+          "change_near_iou": 0.8177,
+          "change_far_iou": 0.8129
+        },
+        {
+          "azimuth": 60,
+          "same_frame_px_per_meter": 274.587,
+          "baseline_lod_iou": 0.9608,
+          "candidate_lod_iou": 0.9675,
+          "change_near_iou": 0.8769,
+          "change_far_iou": 0.8782
+        },
+        {
+          "azimuth": 120,
+          "same_frame_px_per_meter": 280.134,
+          "baseline_lod_iou": 0.9679,
+          "candidate_lod_iou": 0.9679,
+          "change_near_iou": 0.8888,
+          "change_far_iou": 0.8832
+        },
+        {
+          "azimuth": 180,
+          "same_frame_px_per_meter": 281.564,
+          "baseline_lod_iou": 0.9436,
+          "candidate_lod_iou": 0.9527,
+          "change_near_iou": 0.825,
+          "change_far_iou": 0.8193
+        },
+        {
+          "azimuth": 240,
+          "same_frame_px_per_meter": 280.134,
+          "baseline_lod_iou": 0.9679,
+          "candidate_lod_iou": 0.9653,
+          "change_near_iou": 0.9084,
+          "change_far_iou": 0.9031
+        },
+        {
+          "azimuth": 300,
+          "same_frame_px_per_meter": 274.587,
+          "baseline_lod_iou": 0.9608,
+          "candidate_lod_iou": 0.9612,
+          "change_near_iou": 0.8986,
+          "change_far_iou": 0.905
+        }
+      ]
+    }
+  }
+}
