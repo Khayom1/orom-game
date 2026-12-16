@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "branch": "jarvis4/j4-003-accessible-icons",
+  "base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "commit": "1813e3a8714b0217a5a81cfb04f9ce8c38d80ae7",
+  "paths": [
+    "assets/jarvis4/j4-003-accessible-icons/back-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/back-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/clinic-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/clinic-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/door-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/door-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/help-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/help-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/home-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/home-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/inventory-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/inventory-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/labels.json",
+    "assets/jarvis4/j4-003-accessible-icons/map-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/map-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/pause-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/pause-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/school-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/school-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/settings-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/settings-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/shop-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/shop-light.svg",
+    "assets/jarvis4/j4-003-accessible-icons/talk-dark.svg",
+    "assets/jarvis4/j4-003-accessible-icons/talk-light.svg",
+    "docs/evidence/jarvis4/j4-003-accessible-icons/README.md",
+    "docs/evidence/jarvis4/j4-003-accessible-icons/SHA256SUMS",
+    "tests/jarvis4/j4-003-accessible-icons/test_icons.py",
+    "tools/jarvis4/j4-003-accessible-icons/generate.py"
+  ],
+  "checks": [
+    {
+      "id": "source-tests",
+      "scope": "source",
+      "status": "passed",
+      "evidence": "4 standalone Python tests including six negative SVG fixtures, deterministic replay and SHA-256 coverage."
+    },
+    {
+      "id": "raster",
+      "scope": "local",
+      "status": "passed",
+      "evidence": "24 SVG files rasterized via librsvg/Cairo at 96×96 with nonblank pixels."
+    },
+    {
+      "id": "a35",
+      "scope": "device",
+      "status": "not_run",
+      "evidence": "No physical device test."
+    }
+  ],
+  "claims": [
+    "source",
+    "local"
+  ]
+}
