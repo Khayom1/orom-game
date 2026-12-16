@@ -1,0 +1,223 @@
+{
+  "atomic_lock": false,
+  "author_python_executed": false,
+  "decision": "ACCEPT_NARROW_JOINT_NAME_SNAPSHOT_ONLY__NATIVE_AND_ATOMIC_SCOPE_HELD",
+  "engine_or_profile_used": false,
+  "exact_parent_manifest_sha256": "ac49d4be5af92c5657bf055729b1b4654aa895a056d88ff9098156fb5d1b1b8f",
+  "frozen_sources": {
+    "author_fixture": "ee1a5bd658d62beb0e64fc1f7dad1b1701323a851214ca2831b43de30c81682c",
+    "author_manifest": "30980fa08475d5065875dead0832bc5e77afefa4950c504177f910c2d7e0e470",
+    "author_replay": "6a1320201b7960c11ede1f2e036d55b1d79fa612537429c18d8cc23b0c807c2e",
+    "author_sums": "e36b9226b98966740edfff490bf6ca6d4970cfb40673bb3b0d8fadf244831c26",
+    "v12_peer_bridge": "533d2ed8f67cdeac243d90f211fc0862a8cde7ce4087acb78b6b98e057ecb826",
+    "v12_peer_evidence": "57350eb8aae269271a7a02efcf14f31dbdf4339d8377288c8fa3f5213aef1f25",
+    "v12_peer_sums": "873f0e2426716c5ca39c9e3aa0c59259ee86d51c867be5b10dee9f8a96040596"
+  },
+  "geometry_or_route_claim": false,
+  "name_controls": {
+    "lost_anchor_held_before_enumeration": true,
+    "malformed_or_unsafe_metadata_held": [
+      "missing",
+      "not_dictionary",
+      "empty",
+      "false",
+      "boolean_alias",
+      "text_alias",
+      "wrong_key",
+      "unlowered",
+      "forbidden_config",
+      "forbidden_sibling",
+      "link",
+      "case_collision",
+      "scan_cap",
+      "unavailable"
+    ],
+    "slot_controls": 80,
+    "slot_sha256": "2f45798205d49f57b98c1c7ae359d0579e60870b97746a2a8563333293702fff",
+    "unrelated_positive_names": 7,
+    "vetoes_retained_from_ephemeral_snapshot": [
+      [
+        "orom.cfg"
+      ],
+      [
+        "OROM-world-v2-slot-04.save.bak"
+      ],
+      [
+        "OROM.Cfg",
+        "OROM-world-v2-slot-04.save"
+      ]
+    ]
+  },
+  "native_authority": false,
+  "order": {
+    "all_native_flags_false": true,
+    "guard_sequence_sha256": "7e737d47c20343f69bdddad9e12922852a86b8102cd985acda12ae034b38c373",
+    "joint_name_snapshots": 68,
+    "passive_broker_calls": 68,
+    "query_count": 33,
+    "scans": 272,
+    "single_owner_context": [
+      "_reservation_bound",
+      "inspect",
+      "alive",
+      "_names",
+      "storage",
+      "alive",
+      "_names",
+      "_names",
+      "_selected_names",
+      "_current_fixture_names",
+      "root_snapshot",
+      "_names",
+      "_reservation_bound",
+      "_both"
+    ]
+  },
+  "owner_object_mutation_in_native_scope_demonstrated": false,
+  "ownership_controls": {
+    "caveat": "Post-read object writes are injected by the independent model, not the source. No observed native path.",
+    "exact_deadline_portable_control": true,
+    "final_snapshot_drifts_held": [
+      "broker_owner",
+      "broker_lease",
+      "receiver_owner",
+      "receiver_broker",
+      "broker_ticket",
+      "receiver_ticket_type",
+      "broker_storage",
+      "receiver_storage",
+      "lease_record_epoch",
+      "lease_record_tree",
+      "lease_record_bool_alias",
+      "lease_extra",
+      "lease_id",
+      "server_space",
+      "body_world",
+      "shape_queued",
+      "frame",
+      "deadline"
+    ],
+    "non_atomic_scope_controls": {
+      "entry_active_ticket": {
+        "mutated_during_last_query": 0,
+        "synthetic_mutation_after_prior_object_read": 33
+      },
+      "entry_broker_reference": {
+        "mutated_during_last_query": 0,
+        "synthetic_mutation_after_prior_object_read": 33
+      },
+      "loaded_broker_source": {
+        "mutated_during_last_query": 0,
+        "synthetic_mutation_after_prior_object_read": 33
+      },
+      "resident_writer_flag": {
+        "mutated_during_last_query": 0,
+        "synthetic_mutation_after_prior_object_read": 33
+      },
+      "world_space_field_only": {
+        "mutated_during_last_query": 0,
+        "synthetic_mutation_after_prior_object_read": 33
+      }
+    }
+  },
+  "real_slot_or_lease_access": false,
+  "same_snapshot_regression": {
+    "denial_trace_sha256": "33c578ae84315becb68ddbba5ce8bc34bac5665f1fe10714a00c3d06f11ed218",
+    "final_inspection": {
+      "OROM-world-v2-slot-04.save": [
+        {
+          "first_seen": 269,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 271
+        },
+        {
+          "first_seen": 270,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 271
+        },
+        {
+          "first_seen": 271,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 271
+        },
+        {
+          "first_seen": 272,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 272
+        }
+      ],
+      "OROM-world-v2-slot-04.save.bak": [
+        {
+          "first_seen": 269,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 271
+        },
+        {
+          "first_seen": 270,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 271
+        },
+        {
+          "first_seen": 271,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 271
+        },
+        {
+          "first_seen": 272,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 272
+        }
+      ],
+      "OROM.cfg": [
+        {
+          "first_seen": 269,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 269
+        },
+        {
+          "first_seen": 270,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 270
+        },
+        {
+          "first_seen": 271,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 272
+        },
+        {
+          "first_seen": 272,
+          "issued": 33,
+          "reason": "lost_end_of_probe_authority",
+          "reported": 0,
+          "scans": 272
+        }
+      ]
+    },
+    "persistent_denials": 816,
+    "prior_failure_exact": true
+  },
+  "schema": "orom.lr116.school-passive-independent-peer/1.3",
+  "verified_parent_source_preimages": 20
+}

@@ -1,0 +1,738 @@
+{
+  "activation": false,
+  "author_test_replay": {
+    "old_evidence_exact": true,
+    "original_projection_negatives": 82,
+    "original_source_negatives": 40,
+    "successor_changes_only_record_hash_in_author_replay": true,
+    "unchanged_regression_decisions": true
+  },
+  "authored_inputs": {
+    "authored_world_volume_records_by_house": {
+      "bog_home_p028": 60,
+      "bog_home_p029": 56,
+      "cha_home_p033": 56,
+      "cha_home_p034": 56,
+      "sar_home_p011": 56,
+      "sar_home_p013": 60
+    },
+    "count": 17,
+    "raw_art_position_vertices_by_asset": {
+      "du_hujra_far": 2016,
+      "du_hujra_near": 6120,
+      "du_hujra_ramp": 96,
+      "havlii_bogh_far": 1782,
+      "havlii_bogh_near": 6042,
+      "havlii_bogh_ramp": 96
+    },
+    "volume_sha256_by_house": {
+      "bog_home_p028": "5522ef825c87690127bfc2cd1e629dff14ef779eb03cda55ad7af076741674ae",
+      "bog_home_p029": "895f1ced495e9e43bbb4b3cfdbbac8a130516080c3677dc5b67fca44e4b45945",
+      "cha_home_p033": "50f66cb3b840059fd7ebf8478a8eddd66ade86a3e14111d453172d36e7dda385",
+      "cha_home_p034": "d4f1e234cd84e1ce28c4c619fc712745a2f5591a97807b5f556d47baa76e6824",
+      "sar_home_p011": "ce6fc0bc63cb45e5b3575d8d1d373ebe84cd5ca9371cdcc05e626c8516582830",
+      "sar_home_p013": "1c3e2c5626001447992a0306694076cd34ab20800ded5cad99f3cdca1ea773ae"
+    }
+  },
+  "fixed_public_baseline_as_identified_by_author": {
+    "checked_stock_sources": 19,
+    "head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "format": "orom.lr116.continue-pose-signed-zero-source-review/3",
+  "game_writes": false,
+  "independent_controls": {
+    "all_native_authority_false": true,
+    "beach_transform_controls": {
+      "shear_0_00001": {
+        "new": "keep_existing_world_hold",
+        "new_reason": "unresolved_old_vehicle_support_or_panel_pose",
+        "old": "source_fit_only_native_hold",
+        "transform_f32le_hex": "0000404177d6cf3f0000484132318d24acc527370000803f000000000000803f00000000000080bf0000000032318d24",
+        "value": 1e-05
+      },
+      "x_12_001": {
+        "new": "keep_existing_world_hold",
+        "new_reason": "unresolved_old_vehicle_support_or_panel_pose",
+        "old": "source_fit_only_native_hold",
+        "transform_f32le_hex": "1904404177d6cf3f0000484132318d24000000000000803f000000000000803f00000000000080bf0000000032318d24",
+        "value": 12.001
+      },
+      "x_12_0025": {
+        "new": "keep_existing_world_hold",
+        "new_reason": "unresolved_old_vehicle_support_or_panel_pose",
+        "old": "keep_existing_world_hold",
+        "transform_f32le_hex": "3d0a404177d6cf3f0000484132318d24000000000000803f000000000000803f00000000000080bf0000000032318d24",
+        "value": 12.0025
+      },
+      "x_one_ulp": {
+        "new": "keep_existing_world_hold",
+        "new_reason": "unresolved_old_vehicle_support_or_panel_pose",
+        "old": "source_fit_only_native_hold",
+        "transform_f32le_hex": "0100404177d6cf3f0000484132318d24000000000000803f000000000000803f00000000000080bf0000000032318d24",
+        "value": 12.000000953674316
+      },
+      "x_same_f32": {
+        "new": "source_fit_only_native_hold",
+        "new_reason": "frozen_six_home_delta_clear_for_synthetic_source_fixture",
+        "old": "source_fit_only_native_hold",
+        "transform_f32le_hex": "0000404177d6cf3f0000484132318d24000000000000803f000000000000803f00000000000080bf0000000032318d24",
+        "value": 12.00000000001
+      },
+      "yaw_plus_0_00009": {
+        "new": "keep_existing_world_hold",
+        "new_reason": "unresolved_old_vehicle_support_or_panel_pose",
+        "old": "source_fit_only_native_hold",
+        "transform_f32le_hex": "0000404177d6cf3f0000484162bebc38000000000000803f000000000000803f00000000000080bf0000000062bebc38",
+        "value": -1.5707063267948966
+      }
+    },
+    "controls": {
+      "cargo_wrong_row_beach": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "cargo_wrong_row_family_01_car": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "cargo_wrong_row_family_03_car": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "no_vehicle_lift_beach": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_support_or_panel_pose"
+      ],
+      "no_vehicle_lift_bogiston_pickup": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_support_or_panel_pose"
+      ],
+      "no_vehicle_lift_family_01_car": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_support_or_panel_pose"
+      ],
+      "no_vehicle_lift_family_03_car": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_support_or_panel_pose"
+      ],
+      "origin_boolean": [
+        "keep_existing_world_hold",
+        "invalid_vector"
+      ],
+      "origin_null": [
+        "keep_existing_world_hold",
+        "invalid_vector"
+      ],
+      "origin_overflow": [
+        "keep_existing_world_hold",
+        "invalid_vector"
+      ],
+      "pickup_absent": [
+        "source_fit_only_native_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "pickup_false": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "pickup_loaded": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "pickup_null": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "pickup_object": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "pickup_text": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "pickup_zero": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_cargo"
+      ],
+      "spoof_abi": [
+        null,
+        "wrong_scene_gravity_radius_or_missing_housing_volume"
+      ],
+      "spoof_cargo": [
+        null,
+        "wrong_scene_gravity_radius_or_missing_housing_volume"
+      ],
+      "spoof_fleet": [
+        null,
+        "wrong_scene_gravity_radius_or_missing_housing_volume"
+      ],
+      "v1_record": [
+        null,
+        "wrong_scene_gravity_radius_or_missing_housing_volume"
+      ],
+      "v1_schema": [
+        null,
+        "unsupported_intent_no_continue"
+      ],
+      "whole_v1": [
+        null,
+        "unsupported_intent_no_continue"
+      ],
+      "yaw_diagnostic_long_axis": [
+        "keep_existing_world_hold",
+        "legacy_vehicle_envelope_meets_proposed_geometry"
+      ],
+      "yaw_diagnostic_short_axis": [
+        "keep_existing_world_hold",
+        "unresolved_old_vehicle_support_or_panel_pose"
+      ]
+    },
+    "direct_input_and_decision_trace_sha256": "0e8493e2e6b7949aa0c7258de307fd34afec0abf0235462802c04d21c1961f76",
+    "direct_projection_calls_by_revision": [
+      212,
+      218
+    ],
+    "dry_source_fit_only": {
+      "chekal_p028_existing_dogleg": {
+        "disposition": "source_fit_only_native_hold",
+        "drop_m": 0.0600014,
+        "feet_m": [
+          -238.2,
+          34.0,
+          760.45
+        ],
+        "gravity_ticks": 5
+      },
+      "chekal_p029_existing_dogleg": {
+        "disposition": "source_fit_only_native_hold",
+        "drop_m": 0.0600014,
+        "feet_m": [
+          -267.425,
+          34.0,
+          764.3
+        ],
+        "gravity_ticks": 5
+      },
+      "debland_p033_existing_dogleg": {
+        "disposition": "source_fit_only_native_hold",
+        "drop_m": 0.0599976,
+        "feet_m": [
+          266.95,
+          92.0,
+          1568.015
+        ],
+        "gravity_ticks": 5
+      },
+      "debland_p034_existing_dogleg": {
+        "disposition": "source_fit_only_native_hold",
+        "drop_m": 0.0599976,
+        "feet_m": [
+          254.585,
+          92.0,
+          1542.9
+        ],
+        "gravity_ticks": 5
+      },
+      "yoqand_stock_center_route": {
+        "disposition": "source_fit_only_native_hold",
+        "drop_m": 0.0599999,
+        "feet_m": [
+          -8.75,
+          6.5,
+          154.0
+        ],
+        "gravity_ticks": 5
+      }
+    },
+    "duplicate_manifest_keys_held_both": true,
+    "later_overlap_after_first_row_drift": {
+      "bogiston_pickup_with_manifest": {
+        "collision_reported_on": "bogiston_pickup",
+        "unchanged_hit_count": 7
+      },
+      "bogiston_pickup_without_manifest": {
+        "collision_reported_on": "bogiston_pickup",
+        "unchanged_hit_count": 7
+      },
+      "family_01_car_with_manifest": {
+        "collision_reported_on": "family_01_car",
+        "unchanged_hit_count": 6
+      },
+      "family_01_car_without_manifest": {
+        "collision_reported_on": "family_01_car",
+        "unchanged_hit_count": 6
+      },
+      "family_03_car_with_manifest": {
+        "collision_reported_on": "family_03_car",
+        "unchanged_hit_count": 6
+      },
+      "family_03_car_without_manifest": {
+        "collision_reported_on": "family_03_car",
+        "unchanged_hit_count": 6
+      }
+    },
+    "six_old_wall_centerlines": {
+      "bog_home_p028": {
+        "binary32_player_y_after_lift": 34.060001373291016,
+        "diagnostic": "legacy_player_capsule_blocked_by_fixed_proposed_geometry",
+        "local_box_hits": [
+          {
+            "axis_overlap_m": 1.16,
+            "key": "fixed/09/wall",
+            "min_xz_inside_m": 0.12499451
+          }
+        ],
+        "source_xyz_m": [
+          -209.24,
+          34,
+          760.41
+        ]
+      },
+      "bog_home_p029": {
+        "binary32_player_y_after_lift": 34.060001373291016,
+        "diagnostic": "legacy_player_capsule_blocked_by_fixed_proposed_geometry",
+        "local_box_hits": [
+          {
+            "axis_overlap_m": 1.16,
+            "key": "fixed/09/wall",
+            "min_xz_inside_m": 0.12499756
+          }
+        ],
+        "source_xyz_m": [
+          -284.31,
+          34,
+          758.9
+        ]
+      },
+      "cha_home_p033": {
+        "binary32_player_y_after_lift": 92.05999755859375,
+        "diagnostic": "legacy_player_capsule_blocked_by_fixed_proposed_geometry",
+        "local_box_hits": [
+          {
+            "axis_overlap_m": 1.16,
+            "key": "fixed/09/wall",
+            "min_xz_inside_m": 0.12499634
+          }
+        ],
+        "source_xyz_m": [
+          250.09,
+          92.0,
+          1570.0
+        ]
+      },
+      "cha_home_p034": {
+        "binary32_player_y_after_lift": 92.05999755859375,
+        "diagnostic": "legacy_player_capsule_blocked_by_fixed_proposed_geometry",
+        "local_box_hits": [
+          {
+            "axis_overlap_m": 1.16,
+            "key": "fixed/09/wall",
+            "min_xz_inside_m": 0.12499329
+          }
+        ],
+        "source_xyz_m": [
+          233.29,
+          92.0,
+          1535.55
+        ]
+      },
+      "sar_home_p011": {
+        "binary32_player_y_after_lift": 6.559999942779541,
+        "diagnostic": "legacy_player_capsule_blocked_by_fixed_proposed_geometry",
+        "local_box_hits": [
+          {
+            "axis_overlap_m": 1.05400006,
+            "key": "fixed/01/yard_wall",
+            "min_xz_inside_m": 0.10999756
+          }
+        ],
+        "source_xyz_m": [
+          -25.0,
+          6.5,
+          159.69
+        ]
+      },
+      "sar_home_p013": {
+        "binary32_player_y_after_lift": 6.559999942779541,
+        "diagnostic": "legacy_player_capsule_blocked_by_fixed_proposed_geometry",
+        "local_box_hits": [
+          {
+            "axis_overlap_m": 1.05400006,
+            "key": "fixed/01/yard_wall",
+            "min_xz_inside_m": 0.10999939
+          }
+        ],
+        "source_xyz_m": [
+          25.0,
+          6.5,
+          147.36
+        ]
+      }
+    },
+    "unlifted_vehicles_checked": 4,
+    "vehicle_words": {
+      "beach": {
+        "adjacent_rejections": 24,
+        "nominal_f32le_hex": "0000404177d6cf3f0000484132318d24000000000000803f000000000000803f00000000000080bf0000000032318d24"
+      },
+      "bogiston_pickup": {
+        "adjacent_rejections": 24,
+        "nominal_f32le_hex": "00006bc352b80a42000052440000803f0000000000000080000000000000803f0000000000000000000000000000803f"
+      },
+      "family_01_car": {
+        "adjacent_rejections": 24,
+        "nominal_f32le_hex": "000088c18fc2e5400000044332318d24000000000000803f000000000000803f00000000000080bf0000000032318d24"
+      },
+      "family_03_car": {
+        "adjacent_rejections": 24,
+        "nominal_f32le_hex": "000088c18fc2e54000002e4332318d24000000000000803f000000000000803f00000000000080bf0000000032318d24"
+      }
+    },
+    "word_sweep": {
+      "one_ulp_old_fit_new_hold": 96,
+      "same_words_both_fit": 48,
+      "signed_zero_old_fit_new_hold": 18
+    }
+  },
+  "independently_checked_stock_blob_and_sha256_preimages": 19,
+  "live_world_or_profile_read": false,
+  "native_approval": false,
+  "original_files_sha256": {
+    "README.md": "3f9dcf03a663eb7ddccc7b7394351c44c6ba3b7cdb6a0319dd50e4d94dbf40ef",
+    "handoff/evidence.json": "25af9de98a4ea03a4426d96b921e5ce894f67a810d1ac1e4b0b12fbe6116dcd5",
+    "handoff/source-version.json": "794eb6a3354420d9705a58838a0f7a88a0c1dbe50c5ceff467c73be03a78adf7",
+    "pose_guard.py": "da74c0b56973cff6f22afe46613f424c262c1d6a5ef4049a46dea7dfbbdad900",
+    "source_pins.py": "5e71ac284c84a50a4dc28c0516d20d381c70b8125ffcfc7849de12efae4b6c64",
+    "verify_pose_guard.py": "64bf5b6326c24943c18c33926a22345a0b222a9da52b0dee7a00e622550903a2"
+  },
+  "runtime_tested": false,
+  "scope": "offline synthetic only; hold original world, slot and pose; no native or writer authority",
+  "signed_zero": {
+    "additional_held_controls": {
+      "duplicate_cargo": "duplicate_json_field",
+      "float_checkpoint_version": "unsupported_checkpoint_version",
+      "malformed_+0": "invalid_json",
+      "malformed_- 0": "invalid_json",
+      "malformed_--0": "invalid_json",
+      "malformed_-.0": "invalid_json",
+      "malformed_-0.": "invalid_json",
+      "malformed_-00": "invalid_json",
+      "malformed_-0e": "invalid_json",
+      "malformed_00": "invalid_json",
+      "minus_zero_checkpoint_version": "unsupported_checkpoint_version",
+      "minus_zero_ridge": "unresolved_ridge_migration_or_version",
+      "missing_zero_abi": "wrong_scene_gravity_radius_or_missing_housing_volume",
+      "nonfinite_-1e9999": "nonfinite_json",
+      "nonfinite_-Infinity": "nonfinite_json",
+      "nonfinite_1e9999": "nonfinite_json",
+      "nonfinite_Infinity": "nonfinite_json",
+      "nonfinite_NaN": "nonfinite_json",
+      "nonnumeric_\"-0\"": "invalid_vector",
+      "nonnumeric_false": "invalid_vector",
+      "nonnumeric_null": "invalid_vector",
+      "nonnumeric_true": "invalid_vector",
+      "old_zero_collapse": "wrong_scene_gravity_radius_or_missing_housing_volume",
+      "v2_declaration": "wrong_scene_gravity_radius_or_missing_housing_volume",
+      "v2_schema": "unsupported_intent_no_continue",
+      "v2_whole": "unsupported_intent_no_continue"
+    },
+    "all_native_approval_false": true,
+    "all_v3_spellings": [
+      "-0",
+      "-0.0",
+      "-0e0",
+      "0",
+      "0.0",
+      "0e0",
+      "-0.000E+42",
+      "0.000E-42",
+      "-1e-50",
+      "1e-50"
+    ],
+    "binary64_midpoint_controls_unchanged": 4,
+    "direct_input_and_decision_trace_sha256": "c1118c8af5db4a30056886a2dbb5739149993c0c9f295808cb9e50706a67e2e4",
+    "peer_hold_sha256": "b34bd88435239de8bb8eaa46c7efc002dead111c9789a517c0ba7ec3732d32ce",
+    "peer_manifest_sha256": "84b0ce82fff3dc242546bb1a5fadee4766f9eb03f39717ca7acf3717ff6de90d",
+    "predecessor_manifest_sha256": "682948543d4851e2bd7448bb25685f29d8299880417cba9760221d71fc1a37ae",
+    "prior_wire_rows_exact": 18,
+    "source_integer_decoder_unchanged": true,
+    "v2_calls": 72,
+    "v2_false_fit_minus_zero": 17,
+    "v2_false_hold_minus_zero": 1,
+    "v3_calls": 211,
+    "v3_zero_word_checks": 180,
+    "v3_zero_word_mismatches": 0,
+    "word_cases": [
+      {
+        "expected_word": 0,
+        "id": "beach",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 4
+      },
+      {
+        "expected_word": 0,
+        "id": "beach",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 6
+      },
+      {
+        "expected_word": 0,
+        "id": "beach",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 8
+      },
+      {
+        "expected_word": 0,
+        "id": "beach",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 10
+      },
+      {
+        "expected_word": 0,
+        "id": "family_01_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 4
+      },
+      {
+        "expected_word": 0,
+        "id": "family_01_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 6
+      },
+      {
+        "expected_word": 0,
+        "id": "family_01_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 8
+      },
+      {
+        "expected_word": 0,
+        "id": "family_01_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 10
+      },
+      {
+        "expected_word": 0,
+        "id": "family_03_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 4
+      },
+      {
+        "expected_word": 0,
+        "id": "family_03_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 6
+      },
+      {
+        "expected_word": 0,
+        "id": "family_03_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 8
+      },
+      {
+        "expected_word": 0,
+        "id": "family_03_car",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 10
+      },
+      {
+        "expected_word": 0,
+        "id": "bogiston_pickup",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 4
+      },
+      {
+        "expected_word": 2147483648,
+        "id": "bogiston_pickup",
+        "v2_minus_zero": "keep_existing_world_hold",
+        "v3_fit_only_tokens": [
+          "-0",
+          "-0.0",
+          "-0e0",
+          "-0.000E+42",
+          "-1e-50"
+        ],
+        "word_index": 5
+      },
+      {
+        "expected_word": 0,
+        "id": "bogiston_pickup",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 6
+      },
+      {
+        "expected_word": 0,
+        "id": "bogiston_pickup",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 8
+      },
+      {
+        "expected_word": 0,
+        "id": "bogiston_pickup",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 9
+      },
+      {
+        "expected_word": 0,
+        "id": "bogiston_pickup",
+        "v2_minus_zero": "source_fit_only_native_hold",
+        "v3_fit_only_tokens": [
+          "0",
+          "0.0",
+          "0e0",
+          "0.000E-42",
+          "1e-50"
+        ],
+        "word_index": 10
+      }
+    ]
+  },
+  "source_anchors_by_line": {
+    "product_world": [
+      962,
+      968
+    ],
+    "rural_pickup": [
+      197,
+      203,
+      236,
+      239,
+      244,
+      271
+    ],
+    "vehicle": [
+      382,
+      383
+    ],
+    "world_save": [
+      79,
+      81,
+      119,
+      223,
+      272,
+      278,
+      280,
+      282
+    ]
+  },
+  "source_preimage_manifest_sha256": "76be10e9726d780cb44fbeac4c2f84340f29bc0e16c49977c497605f73efa3cf",
+  "source_version_file_sha256_including_lf": "d146bcad6c748753bd1365f458282a1fb17e49ce8b54716f135c23b4ab127ced",
+  "successor_files_sha256": {
+    "pose_guard.py": "31353d0c8409f29cc3d5893dbc05aad0f55dc0b4165bb73360b0cdcd9808ace5",
+    "source_pins.py": "5e71ac284c84a50a4dc28c0516d20d381c70b8125ffcfc7849de12efae4b6c64"
+  }
+}
