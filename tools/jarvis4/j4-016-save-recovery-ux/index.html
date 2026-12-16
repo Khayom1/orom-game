@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>OROM · Сабт ва идомаи бозӣ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0ece1;color:#1b3134;font:1.0625rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(100%,48rem);margin:auto;padding:clamp(.8rem,4vw,2.5rem)}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.1rem}
+.brand{letter-spacing:.19em;font-weight:850}
+.tag{background:#d4e5dc;color:#163e39;border-radius:99rem;padding:.25rem .75rem;font-size:.875rem}
+h1,h2,p{margin:0}h1{font-size:clamp(1.6rem,5vw,2rem);line-height:1.2;margin:.8rem 0 .5rem}
+h2{font-size:clamp(1.4rem,4.6vw,2rem);line-height:1.25;scroll-margin:1em}
+#panel{margin:1.2rem 0;border:1px solid #8c9c94;border-radius:1.2rem;background:#fffcf4;overflow:hidden}
+svg{display:block;width:100%;height:clamp(4rem,19vw,8rem)}
+.copy{padding:clamp(.9rem,4vw,1.65rem)}
+#message{margin:.65rem 0 1rem}
+#actions,.toolbar{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+#actions button{flex:1 1 10rem}
+button,select{font:inherit;color:inherit;background:#fffcf4;border:1px solid #456661;padding:.65rem 1rem;border-radius:.7rem;max-width:100%;min-width:0;min-height:48px}
+button{font-weight:650;cursor:pointer;white-space:normal}
+button:hover{background:#e4f1eb}
+#actions button:first-child{background:#164a43;color:#fff}
+#actions button:first-child:hover{background:#0d3933}
+[data-phase=error] h2{color:#922e1b}
+progress{width:100%;accent-color:#164a43}
+#step:not(:empty){font-size:.96em;margin:.5rem 0 1rem}
+label{display:block;font-weight:650;margin-bottom:.4rem}
+.toolbar select{flex:1 1 16rem;width:100%}
+:focus-visible,h2:focus{outline:3px solid #035ab5;outline-offset:4px}
+.note{font-size:.94rem;color:#3f5757;margin-top:.8rem}
+@media(forced-colors:active){#panel{border:2px solid CanvasText}button:focus-visible,select:focus-visible,h2:focus{outline-color:Highlight}}
+</style>
+<script defer src="recovery.js"></script>
+</head>
+<body><main>
+<header><span class="brand">OROM</span><span class="tag">Намунаи офлайн</span></header>
+<h1>Сабт ва идомаи бозӣ</h1>
+<p>Ҳамаи ҳолатҳо сохтаанд. Намоиш сабтҳои воқеиро намехонад ва дигар намекунад.</p>
+<section id="panel" aria-labelledby="title">
+<svg viewBox="0 0 600 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="600" height="130" fill="#ceded5"/>
+  <circle cx="445" cy="46" r="28" fill="#ffdc93"/>
+  <path d="M0 73L100 24L167 74L252 8L366 79L407 56L505 74L600 28V130H0Z" fill="#779c92"/>
+  <path d="M210 41L252 8L295 35L267 29L253 37L239 26Z" fill="#fff9ea"/>
+  <path d="M0 80Q145 55 240 104Q390 90 600 60V130H0Z" fill="#3b6a5d"/>
+  <path d="M312 130Q400 113 337 104Q304 97 388 90Q278 98 316 108Q353 115 232 130Z" fill="#ebba78"/>
+  <path d="M426 105V79H471V105Z" fill="#f6e5bd"/><path d="M420 80L448 61L477 80Z" fill="#8a4835"/>
+  <path d="M442 105V86H453V105M461 86H467V95H461Z" fill="#20443e"/>
+</svg>
+<div class="copy">
+<h2 id="title" tabindex="-1" aria-describedby="message">Намуна</h2>
+<p id="message" role="status" aria-live="polite"></p>
+<progress id="meter" aria-label="Раванди санҷиш" max="2" hidden></progress>
+<p id="step"></p><div id="actions" role="group" aria-label="Амалҳо"></div>
+<noscript>Барои ин намуна JavaScript лозим аст.</noscript>
+</div></section>
+<label for="fixture">Ҳолати санҷишӣ</label>
+<div class="toolbar"><select id="fixture"></select><button id="restart" type="button">Такрори санҷиш</button></div>
+<p class="note">Барои дидани ҳар марҳила «Қадами навбатӣ»-ро пахш кунед. Ҳангоми таъхири боркунӣ ё хатои сабт бо «Аз нав санҷидан» кӯшиши муваффақро мебинед. Бо иваз кардани ҳолат ё навсозии саҳифа намуна аз аввал оғоз мешавад.</p>
+</main></body></html>
