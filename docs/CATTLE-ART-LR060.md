@@ -103,4 +103,28 @@ of rise at the edge of the poll. No acceptance thresholds were changed.
 
 Failed output SHA-256 `4832140c78daabc03631e41e8a5faa7b880c0718b97c271e7d5cff81a1fe6fc0`,
 report SHA-256 `afefecb8b9c209ae7be98d5e3a6fabfe344f837a1d1476da89eb03af9154e081`.
-The fresh corrected native run is pending.
+## Corrected native check
+
+Exact code checkpoint `7ded67cf1f61f365ec88c5a9d1590326f0464747`:
+**94/94 passed**, exit 0, with the same gate and Godot engine. Both calf
+near/far failures now pass. The detached snapshot verified the contents
+of all 808 tracked files and used no separately staged assets.
+
+| Cohort | Near triangles per morph | Far triangles per morph | Distinct paired silhouettes |
+|---|---:|---:|---:|
+| Adults | 2,860–3,020 | 996–1,092 | 206–362 |
+| Calves | 2,652–2,748 | 778 | 154–524 |
+
+Silhouette counts are differing samples across the normalized side and
+front CPU masks, not on-screen pixels. The test checks actual joints and
+binds, per-instance deformation, stable rest hoof references, retained
+running pose and ground height across LOD, and resource reuse.
+
+- Godot executable SHA-256: `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`
+- Log SHA-256: `2eb5e593fef0e913c966e32c337df78809eaf30b097e93ed9ae3efa7bb5462fa`
+- JSON report SHA-256: `e12f6718123f2bc018d0a5f09caabd872a04f2db556b794edeba266396a6f829`
+- Silhouette schematic SHA-256: `9cc1c849a462489aa229231749c08f71ebee27bada7c5ee780da384c974b6d6f`
+
+Main activation, compatible household shelters/assignments, movement,
+acoustics, LOD transitions in the world, and rendered handset proof are
+separate acceptance gates; this receipt does not pass those gates.
