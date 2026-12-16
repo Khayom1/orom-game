@@ -1,0 +1,9 @@
+; Isolated J4 headless fixture; unrelated to the product project.
+config_version=5
+
+[application]
+config/name="OROM J4 Context Policy Fixture"
+config/features=PackedStringArray("4.6")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
