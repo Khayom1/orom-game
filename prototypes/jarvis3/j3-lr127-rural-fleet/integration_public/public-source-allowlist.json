@@ -1,0 +1,242 @@
+{
+  "copy_the_allowlist_itself_separately": true,
+  "historic_rows_or_private_inputs": false,
+  "minimum_producer_sources": [
+    {
+      "bytes": 19248,
+      "path": "lanes/art/tools/build.py",
+      "sha256": "39c9ce199bdb4148a51598bfb8e175ccf22dc151bce8d5b2300d44a48a75188b"
+    },
+    {
+      "bytes": 3529,
+      "path": "lanes/art/tools/profiles.py",
+      "sha256": "a2313e9fa7025361c630ed9537207997821160bcf293d7b406d596e215a6d4a3"
+    },
+    {
+      "bytes": 5114,
+      "path": "lanes/art/tools/mesh.py",
+      "sha256": "256457a919f6c74c856ebdb8bce4796024dc5136cacf4e8f6e14e6d9b684617b"
+    },
+    {
+      "bytes": 47193,
+      "path": "lanes/art/evidence/vehicle-art-manifest.json",
+      "sha256": "bc80059408b869bbfa015ce10c9bd19fac52e02aa950419f054cd356b8a62e4f"
+    },
+    {
+      "bytes": 9925,
+      "path": "lanes/art_revision/build_revision.py",
+      "sha256": "a01ea7719a7b53483755b259c7bbcea3653466fdaa1769d6c0fcf0cb401cc7fc"
+    },
+    {
+      "bytes": 7784,
+      "path": "lanes/art_revision/arch_probe.gd",
+      "sha256": "872e75b9e78b829b9b0c77fbf7ce811f702ce7b79d22813e0bf218683cd82484"
+    },
+    {
+      "bytes": 51082,
+      "path": "lanes/art_revision/vehicle-art-manifest.json",
+      "sha256": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1"
+    },
+    {
+      "bytes": 9133,
+      "path": "lanes/chassis/chassis_catalog.gd",
+      "sha256": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b"
+    },
+    {
+      "bytes": 15598,
+      "path": "lanes/chassis/road_chassis_3d.gd",
+      "sha256": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf"
+    },
+    {
+      "bytes": 6737,
+      "path": "lanes/condition/runtime/condition_math.gd",
+      "sha256": "1ced4934220f567978fb8852525ae4bcc2b2175df946228ef1d1fd5e38bf2380"
+    },
+    {
+      "bytes": 1904,
+      "path": "lanes/condition/runtime/exterior_cue.gd",
+      "sha256": "c6782e4a712a6ae4963d95afefaa221e629a899b30043c9e86d026d195c00d51"
+    },
+    {
+      "bytes": 17211,
+      "path": "lanes/condition/runtime/vehicle_condition.gd",
+      "sha256": "2c5d8a0ad24b3fffb72bdb1f9f1b01ea7b85823f1c42347f43a65bc73ad616e0"
+    },
+    {
+      "bytes": 16004,
+      "path": "lanes/powertrain/powertrain.gd",
+      "sha256": "73ba7e849c821fefc4f89669d4c87a5065564df5fc4de2c570cb00311274f066"
+    },
+    {
+      "bytes": 994,
+      "path": "lanes/powertrain/powertrain_input.gd",
+      "sha256": "37a6238f811e8a010523858e6a432b10af18affd06eea61a549ec92c460d9092"
+    },
+    {
+      "bytes": 1193,
+      "path": "lanes/powertrain/powertrain_output.gd",
+      "sha256": "6bfd2725ff5647b5acceadf0f69ccd6e8340df13bb3e6f9da4a3b905782a49ea"
+    },
+    {
+      "bytes": 20140,
+      "path": "lanes/powertrain/powertrain_specs.json",
+      "sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f"
+    }
+  ],
+  "public_runtime_manifest_sha256": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5",
+  "schema": "orom.lr127.public-source-packet/1",
+  "scope": "new_fictional_detached_yard_only",
+  "source_owned": [
+    {
+      "bytes": 3185,
+      "path": "integration_public/README.md",
+      "sha256": "c7152f7cb1cbb68b081ff0ea6c8e8b1ce9da2eda3babc229290c0bc0a5816f84"
+    },
+    {
+      "bytes": 4775,
+      "path": "integration_public/freeze_public.py",
+      "sha256": "1452ec36731883a69686c2366e376e5cc8bbd01df294a9dc4dd1a7b02fd54da9"
+    },
+    {
+      "bytes": 8248,
+      "path": "integration_public/stage_public.py",
+      "sha256": "c76ac758246de2b04912d2cdf4a3a6a6994887e8ab5603e66cd76646dcc89540"
+    },
+    {
+      "bytes": 8799,
+      "path": "integration_public/public-registry.json",
+      "sha256": "b701e2f2a49eb12e5bb0023a671a288176a81964971a181376c015595d2ee0f7"
+    },
+    {
+      "bytes": 11432,
+      "path": "integration_public/public-runtime-manifest.json",
+      "sha256": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5"
+    },
+    {
+      "bytes": 771,
+      "path": "integration_public/public-keyboard-final.json",
+      "sha256": "0b8d361b64d92e58c4e3e91df564c881a12cfa8f759c1c4269810d7401f4e874"
+    },
+    {
+      "bytes": 89263,
+      "path": "integration_public/public-native-final.json",
+      "sha256": "1c015f5254862428b849ec72597ffeedd9009f5fb7d1cfbf3bfffdf6a26f1b77"
+    },
+    {
+      "bytes": 8469,
+      "path": "integration_public/public-wheels-final.json",
+      "sha256": "1bd8407546c9e60d354cabf05c5ec6f4d6b0a0f7040a17c6224df21d48505a7b"
+    },
+    {
+      "bytes": 1236,
+      "path": "integration_public/public-omission-receipt.json",
+      "sha256": "a569bd6e7cc8333eddde874a80b8cfade159ab248a78a103b5362b8d1484d76a"
+    },
+    {
+      "bytes": 5453,
+      "path": "integration_public/src/driver_demo.gd",
+      "sha256": "ee3401b49a40af5ee13cf285091f4ef5b5c0127998003c02d12d2c952f65f6db"
+    },
+    {
+      "bytes": 190,
+      "path": "integration_public/src/driver_demo.tscn",
+      "sha256": "f063c7cae9c882aa518e541097193ed361bcaf9b3080af8846642fb8c3fa9267"
+    },
+    {
+      "bytes": 6414,
+      "path": "integration_public/src/interaction_probe.gd",
+      "sha256": "5a3b707a08e21dc066021d294c4b92a28d37f07f536ca6b0a853d1ca613d13af"
+    },
+    {
+      "bytes": 377,
+      "path": "integration_public/src/project.godot",
+      "sha256": "b2e0a3689bea86ce4697db8d133bad96ccb1df89d9f20e57b99b1c8babdb5b2a"
+    },
+    {
+      "bytes": 3375,
+      "path": "integration_public/src/seat_gate.gd",
+      "sha256": "10988053ecf8402883098fbdc9260ae9d39f15c1e47242817789a7c6af85121a"
+    },
+    {
+      "bytes": 2371,
+      "path": "integration_public/src/stage_adapter.gd",
+      "sha256": "79a2e18a85463c3a4a59b74ca01f09f738cb9405f1d95952ef801546fba7abdf"
+    },
+    {
+      "bytes": 10772,
+      "path": "integration_public/src/stage_vehicle.gd",
+      "sha256": "270891c4cfca1b7d05c15af4bc95ee062b672e38e8e16c10352e03efb505c4fb"
+    },
+    {
+      "bytes": 4846,
+      "path": "integration_public/src/stage_visual.gd",
+      "sha256": "3b22874b24712a6cd5fd0d199665896d672de9242db12ceec1b899a22384320d"
+    },
+    {
+      "bytes": 1341,
+      "path": "integration_public/src/profiles/trim_profiles.gd",
+      "sha256": "97e19d72b4ccc33bf50477ebb92962bb3819c041a0e75a3a89127d7d17e81032"
+    },
+    {
+      "bytes": 2475,
+      "path": "integration_public/verification/asset_check.py",
+      "sha256": "cf0ec5ddaad75229ef336763ba33f8ae5a3a6b6afe87783926a262b2db76300d"
+    },
+    {
+      "bytes": 6659,
+      "path": "integration_public/verification/asset_verify.py",
+      "sha256": "a952621a6b0af9d5e745021f59fb17da15f8da1c93becfd796b204addbd295f8"
+    },
+    {
+      "bytes": 1778,
+      "path": "integration_public/verification/keyboard_check.py",
+      "sha256": "074f13668a17f9b8e4b0e294b6387445652a4838893305216997140783b84e07"
+    },
+    {
+      "bytes": 18163,
+      "path": "integration_public/verification/verify.py",
+      "sha256": "f5935a2eebfd389382552183247136442f442e1ace140826a2e8deafae003bd2"
+    },
+    {
+      "bytes": 618,
+      "path": "integration_public/verification/evidence/aggregate-reference.json",
+      "sha256": "f5fe3bbd2f5d7219b7ab043c952065bd9856fbbffb956f1d4953980b21932732"
+    },
+    {
+      "bytes": 2872,
+      "path": "integration_public/verification/extra/demo_input_probe.gd",
+      "sha256": "c612e4699451e278a40a873e8b6a14c0f8a6134a67d6622db6ac06bc1fa74877"
+    },
+    {
+      "bytes": 10611,
+      "path": "integration_public/verification/native/exercise.gd",
+      "sha256": "e75f47038e706046f55f16e3ecb0e47f27ba36f7cbed74483ded062cd8374237"
+    },
+    {
+      "bytes": 1489,
+      "path": "integration_public/verification/native/import_assets.gd",
+      "sha256": "82976a373cf3f7c1685f49618adc21332f709c1a9ca0523518dfd958557ab8ff"
+    },
+    {
+      "bytes": 614,
+      "path": "integration_public/verification/native/lan_fixture.gd",
+      "sha256": "019e01d8c2b829af03d45c87491681f7ee818af17f46a6fb733385961d0af3b3"
+    },
+    {
+      "bytes": 9775,
+      "path": "integration_public/verification/native/lan_session.gd",
+      "sha256": "0ae304895cd417acd32f12b632d1ad03c2987542de97d13ec437fd59819c7744"
+    },
+    {
+      "bytes": 352,
+      "path": "integration_public/verification/native/project.godot",
+      "sha256": "d926365c02d25d8cc04358249877f8a822e9551add2f4ddd60110bf04fbc2628"
+    },
+    {
+      "bytes": 2894,
+      "path": "integration_public/verification/tests/test_public_scope.py",
+      "sha256": "1b119f16cfc6b686ad2bd3033f26ae2cc69459967d0b97c202731b0fa5cd027e"
+    }
+  ],
+  "this_allowlist": "integration_public/public-source-allowlist.json"
+}

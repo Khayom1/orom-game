@@ -1,0 +1,343 @@
+{
+  "instances": [
+    {
+      "fictional_plate": "OROM-YARD-001",
+      "instance_id": "lr127_detached_demo01",
+      "model_key": "opel_astra_g",
+      "paint": "gray",
+      "paint_rgb_hex": "#747c7e",
+      "position_xz_m": [
+        -42.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-002",
+      "instance_id": "lr127_detached_demo02",
+      "model_key": "mercedes_s_class_1999",
+      "paint": "dark_blue",
+      "paint_rgb_hex": "#344763",
+      "position_xz_m": [
+        -30.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "s320_w220_065_1999_de_m112_at5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-003",
+      "instance_id": "lr127_detached_demo03",
+      "model_key": "lada_niva_4x4",
+      "paint": "muted_green",
+      "paint_rgb_hex": "#536850",
+      "position_xz_m": [
+        -18.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-004",
+      "instance_id": "lr127_detached_demo04",
+      "model_key": "toyota_prado_120",
+      "paint": "white",
+      "paint_rgb_hex": "#dedbd0",
+      "position_xz_m": [
+        -6.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-005",
+      "instance_id": "lr127_detached_demo05",
+      "model_key": "vaz_2107",
+      "paint": "silver",
+      "paint_rgb_hex": "#adb2b7",
+      "position_xz_m": [
+        6.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-006",
+      "instance_id": "lr127_detached_demo06",
+      "model_key": "vaz_2110",
+      "paint": "dark_red",
+      "paint_rgb_hex": "#78453b",
+      "position_xz_m": [
+        18.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-007",
+      "instance_id": "lr127_detached_demo07",
+      "model_key": "vaz_2106",
+      "paint": "beige",
+      "paint_rgb_hex": "#b7a37e",
+      "position_xz_m": [
+        30.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-008",
+      "instance_id": "lr127_detached_demo08",
+      "model_key": "daewoo_nexia",
+      "paint": "black",
+      "paint_rgb_hex": "#272a2a",
+      "position_xz_m": [
+        42.0,
+        0.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-009",
+      "instance_id": "lr127_detached_demo09",
+      "model_key": "opel_astra_g",
+      "paint": "dark_blue",
+      "paint_rgb_hex": "#344763",
+      "position_xz_m": [
+        -42.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-010",
+      "instance_id": "lr127_detached_demo10",
+      "model_key": "mercedes_s_class_1999",
+      "paint": "muted_green",
+      "paint_rgb_hex": "#536850",
+      "position_xz_m": [
+        -30.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "s320_w220_065_1999_de_m112_at5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-011",
+      "instance_id": "lr127_detached_demo11",
+      "model_key": "lada_niva_4x4",
+      "paint": "white",
+      "paint_rgb_hex": "#dedbd0",
+      "position_xz_m": [
+        -18.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-012",
+      "instance_id": "lr127_detached_demo12",
+      "model_key": "toyota_prado_120",
+      "paint": "silver",
+      "paint_rgb_hex": "#adb2b7",
+      "position_xz_m": [
+        -6.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-013",
+      "instance_id": "lr127_detached_demo13",
+      "model_key": "vaz_2107",
+      "paint": "dark_red",
+      "paint_rgb_hex": "#78453b",
+      "position_xz_m": [
+        6.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-014",
+      "instance_id": "lr127_detached_demo14",
+      "model_key": "vaz_2110",
+      "paint": "beige",
+      "paint_rgb_hex": "#b7a37e",
+      "position_xz_m": [
+        18.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-015",
+      "instance_id": "lr127_detached_demo15",
+      "model_key": "vaz_2106",
+      "paint": "black",
+      "paint_rgb_hex": "#272a2a",
+      "position_xz_m": [
+        30.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-016",
+      "instance_id": "lr127_detached_demo16",
+      "model_key": "daewoo_nexia",
+      "paint": "gray",
+      "paint_rgb_hex": "#747c7e",
+      "position_xz_m": [
+        42.0,
+        25.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-017",
+      "instance_id": "lr127_detached_demo17",
+      "model_key": "opel_astra_g",
+      "paint": "muted_green",
+      "paint_rgb_hex": "#536850",
+      "position_xz_m": [
+        -42.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-018",
+      "instance_id": "lr127_detached_demo18",
+      "model_key": "mercedes_s_class_1999",
+      "paint": "white",
+      "paint_rgb_hex": "#dedbd0",
+      "position_xz_m": [
+        -30.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "s320_w220_065_1999_de_m112_at5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-019",
+      "instance_id": "lr127_detached_demo19",
+      "model_key": "lada_niva_4x4",
+      "paint": "silver",
+      "paint_rgb_hex": "#adb2b7",
+      "position_xz_m": [
+        -18.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-020",
+      "instance_id": "lr127_detached_demo20",
+      "model_key": "toyota_prado_120",
+      "paint": "dark_red",
+      "paint_rgb_hex": "#78453b",
+      "position_xz_m": [
+        -6.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-021",
+      "instance_id": "lr127_detached_demo21",
+      "model_key": "vaz_2107",
+      "paint": "beige",
+      "paint_rgb_hex": "#b7a37e",
+      "position_xz_m": [
+        6.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-022",
+      "instance_id": "lr127_detached_demo22",
+      "model_key": "vaz_2110",
+      "paint": "black",
+      "paint_rgb_hex": "#272a2a",
+      "position_xz_m": [
+        18.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-023",
+      "instance_id": "lr127_detached_demo23",
+      "model_key": "vaz_2106",
+      "paint": "gray",
+      "paint_rgb_hex": "#747c7e",
+      "position_xz_m": [
+        30.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "yaw_rad": 0.0
+    },
+    {
+      "fictional_plate": "OROM-YARD-024",
+      "instance_id": "lr127_detached_demo24",
+      "model_key": "daewoo_nexia",
+      "paint": "dark_blue",
+      "paint_rgb_hex": "#344763",
+      "position_xz_m": [
+        42.0,
+        50.0
+      ],
+      "scope": "synthetic_yard",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+      "yaw_rad": 0.0
+    }
+  ],
+  "schema": "orom.lr127.public-synthetic-yard/1",
+  "scope": "new_fictional_flat_yard",
+  "stock_authority": false
+}

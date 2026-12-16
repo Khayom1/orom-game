@@ -1,0 +1,12 @@
+{
+  "schema":"orom.lr127.historical-aggregate-reference/1",
+  "prior_commit":"f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+  "tree":"3526d7b054fc7a373b76285d54b793f4a68f9497",
+  "historical_aggregate_artifact_sha256":"a4852c20e1da83269772d6b87eb06d5cb9b0a26d18b452397cf6ed71245c03dc",
+  "source_scope":"historical Linux headless full-scene visit/drive traces; not this synthetic yard workload",
+  "peak_synchronous_creation_ms_reported":103.337,
+  "peak_historical_driver_trace_ms_reported":204.480,
+  "previously_reported_trial_count":21,
+  "raw_historical_rows_shipped":false,
+  "matched_measurement_baseline":false
+}

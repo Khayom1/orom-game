@@ -1,0 +1,275 @@
+{
+  "articulation": {
+    "front_right_patch_ticks": 42,
+    "native_hull_hits": 0,
+    "peak_front_right_load_ratio": 1.7594400000000001,
+    "peak_relative_compression_m": 0.07001,
+    "peak_relative_heave_m": 0.025210000000000003,
+    "raised_surface_patch_m": 0.07
+  },
+  "backend": "Jolt Physics",
+  "checks": 349,
+  "claims_scope": "detached native Godot chassis; supplied wheel torques; not an engine, real-road measurement, or device benchmark",
+  "collision": {
+    "control_z_m": -62.19061000000001,
+    "held_body_final_speed_mps": 4e-05,
+    "native_contact_max": 4,
+    "nearest_body_origin_z_m": -22.693910000000002,
+    "negative_contact_max": 0,
+    "peak_entry_speed_mps": 15.00871
+  },
+  "eight_trim_native_run": [
+    {
+      "brake_entry_mps": 14.993710000000002,
+      "brake_front_fraction": 0.8149200000000001,
+      "coast_loss_mps": 0.5544100000000001,
+      "dimensions_width_height_length_m": [
+        1.709,
+        1.425,
+        4.11
+      ],
+      "drive": "fwd",
+      "drive_front_fraction": 0.54517,
+      "dry_brake_m": 11.712230000000002,
+      "dry_stop_s": 1.5250000000000001,
+      "effective_rolling_radius_m": 0.3,
+      "front_rear_track_m": [
+        1.4840000000000002,
+        1.4600000000000002
+      ],
+      "id": "opel_astra_g",
+      "launch_mps": 15.54812,
+      "mass_kg": 1070.0,
+      "static_front_fraction": 0.61004,
+      "trim": "2007 PL Astra G Classic II five-door Z16XEP 1.6 Twinport 5MT",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "wet_brake_m": 18.69733,
+      "wet_stop_s": 2.4416700000000002,
+      "wheelbase_m": 2.606
+    },
+    {
+      "brake_entry_mps": 15.289710000000001,
+      "brake_front_fraction": 0.7342500000000001,
+      "coast_loss_mps": 0.48022000000000004,
+      "dimensions_width_height_length_m": [
+        1.8550000000000002,
+        1.4440000000000002,
+        5.038
+      ],
+      "drive": "rwd",
+      "drive_front_fraction": 0.46896000000000004,
+      "dry_brake_m": 11.869370000000002,
+      "dry_stop_s": 1.5166700000000002,
+      "effective_rolling_radius_m": 0.327,
+      "front_rear_track_m": [
+        1.574,
+        1.574
+      ],
+      "id": "mercedes_s_class_1999",
+      "launch_mps": 15.76993,
+      "mass_kg": 1695.0,
+      "static_front_fraction": 0.53003,
+      "trim": "1999 Europe S320 short wheelbase W220.065 3.2 5AT",
+      "trim_id": "s320_w220_065_1999_de_m112_at5",
+      "wet_brake_m": 18.93082,
+      "wet_stop_s": 2.4250000000000003,
+      "wheelbase_m": 2.965
+    },
+    {
+      "brake_entry_mps": 14.803440000000002,
+      "brake_front_fraction": 0.8616600000000001,
+      "coast_loss_mps": 0.66186,
+      "dimensions_width_height_length_m": [
+        1.6800000000000002,
+        1.6400000000000001,
+        3.74
+      ],
+      "drive": "awd",
+      "drive_front_fraction": 0.45962000000000003,
+      "dry_brake_m": 12.53387,
+      "dry_stop_s": 1.65833,
+      "effective_rolling_radius_m": 0.335,
+      "front_rear_track_m": [
+        1.4400000000000002,
+        1.4200000000000002
+      ],
+      "id": "lada_niva_4x4",
+      "launch_mps": 15.465300000000001,
+      "mass_kg": 1210.0,
+      "static_front_fraction": 0.56011,
+      "trim": "2019 Lada 4x4 21214 three-door 1.7 5MT permanent AWD",
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "wet_brake_m": 19.9706,
+      "wet_stop_s": 2.6416700000000004,
+      "wheelbase_m": 2.2
+    },
+    {
+      "brake_entry_mps": 15.144730000000001,
+      "brake_front_fraction": 0.80664,
+      "coast_loss_mps": 0.54434,
+      "dimensions_width_height_length_m": [
+        1.8750000000000002,
+        1.8950000000000002,
+        4.8500000000000005
+      ],
+      "drive": "awd",
+      "drive_front_fraction": 0.45377000000000006,
+      "dry_brake_m": 12.467030000000001,
+      "dry_stop_s": 1.60833,
+      "effective_rolling_radius_m": 0.377,
+      "front_rear_track_m": [
+        1.5750000000000002,
+        1.5750000000000002
+      ],
+      "id": "toyota_prado_120",
+      "launch_mps": 15.689070000000001,
+      "mass_kg": 2050.0,
+      "static_front_fraction": 0.5399900000000001,
+      "trim": "2006 UK Euro IV Land Cruiser 120 LC5 5dr 4.0 petrol 5AT permanent AWD",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+      "wet_brake_m": 19.490750000000002,
+      "wet_stop_s": 2.5166700000000004,
+      "wheelbase_m": 2.79
+    },
+    {
+      "brake_entry_mps": 14.798680000000001,
+      "brake_front_fraction": 0.7478400000000001,
+      "coast_loss_mps": 0.6369900000000001,
+      "dimensions_width_height_length_m": [
+        1.62,
+        1.435,
+        4.1450000000000005
+      ],
+      "drive": "rwd",
+      "drive_front_fraction": 0.46612000000000003,
+      "dry_brake_m": 12.951220000000001,
+      "dry_stop_s": 1.7083300000000001,
+      "effective_rolling_radius_m": 0.281,
+      "front_rear_track_m": [
+        1.3650000000000002,
+        1.3210000000000002
+      ],
+      "id": "vaz_2107",
+      "launch_mps": 15.43566,
+      "mass_kg": 1060.0,
+      "static_front_fraction": 0.54017,
+      "trim": "2010 RU Lada 2107 21074-30 1.6 injection 5MT",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "wet_brake_m": 20.6411,
+      "wet_stop_s": 2.73333,
+      "wheelbase_m": 2.424
+    },
+    {
+      "brake_entry_mps": 14.932940000000002,
+      "brake_front_fraction": 0.79334,
+      "coast_loss_mps": 0.5588500000000001,
+      "dimensions_width_height_length_m": [
+        1.6800000000000002,
+        1.4200000000000002,
+        4.265000000000001
+      ],
+      "drive": "fwd",
+      "drive_front_fraction": 0.53302,
+      "dry_brake_m": 12.7565,
+      "dry_stop_s": 1.675,
+      "effective_rolling_radius_m": 0.285,
+      "front_rear_track_m": [
+        1.4100000000000001,
+        1.3800000000000001
+      ],
+      "id": "vaz_2110",
+      "launch_mps": 15.491790000000002,
+      "mass_kg": 1035.0,
+      "static_front_fraction": 0.60004,
+      "trim": "2004 RU VAZ-21103 sedan 1.5i 16V 5MT",
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "wet_brake_m": 20.361230000000003,
+      "wet_stop_s": 2.6666700000000003,
+      "wheelbase_m": 2.492
+    },
+    {
+      "brake_entry_mps": 14.770470000000001,
+      "brake_front_fraction": 0.7584500000000001,
+      "coast_loss_mps": 0.6545700000000001,
+      "dimensions_width_height_length_m": [
+        1.6110000000000002,
+        1.4400000000000002,
+        4.166
+      ],
+      "drive": "rwd",
+      "drive_front_fraction": 0.47508000000000006,
+      "dry_brake_m": 13.19888,
+      "dry_stop_s": 1.7500000000000002,
+      "effective_rolling_radius_m": 0.282,
+      "front_rear_track_m": [
+        1.3650000000000002,
+        1.3210000000000002
+      ],
+      "id": "vaz_2106",
+      "launch_mps": 15.425040000000001,
+      "mass_kg": 1045.0,
+      "static_front_fraction": 0.5501900000000001,
+      "trim": "circa-1985 Soviet VAZ-2106 1.57 carbureted 4MT",
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "wet_brake_m": 21.028540000000003,
+      "wet_stop_s": 2.7916700000000003,
+      "wheelbase_m": 2.424
+    },
+    {
+      "brake_entry_mps": 14.91905,
+      "brake_front_fraction": 0.8017700000000001,
+      "coast_loss_mps": 0.5737500000000001,
+      "dimensions_width_height_length_m": [
+        1.6620000000000001,
+        1.393,
+        4.482
+      ],
+      "drive": "fwd",
+      "drive_front_fraction": 0.54412,
+      "dry_brake_m": 12.593280000000002,
+      "dry_stop_s": 1.6500000000000001,
+      "effective_rolling_radius_m": 0.289,
+      "front_rear_track_m": [
+        1.4000000000000001,
+        1.4060000000000001
+      ],
+      "id": "daewoo_nexia",
+      "launch_mps": 15.492790000000001,
+      "mass_kg": 1010.0,
+      "static_front_fraction": 0.6101500000000001,
+      "trim": "1996 Europe Nexia N100/KLETN four-door 1.5 SOHC G15MF 5MT",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+      "wet_brake_m": 20.099760000000003,
+      "wet_stop_s": 2.6416700000000004,
+      "wheelbase_m": 2.52
+    }
+  ],
+  "engine": "4.6.3-stable (official)",
+  "failures": [],
+  "handling": {
+    "entry_mps": 9.324810000000001,
+    "left_heading_rad": -1.07492,
+    "left_shift_m": -5.43787,
+    "right_front_inside_n": 1266.40658,
+    "right_front_outside_n": 5419.393050000001,
+    "right_heading_rad": 1.07492,
+    "right_inner_steer_rad": 0.39007000000000003,
+    "right_outer_steer_rad": 0.32158000000000003,
+    "right_shift_m": 5.43787,
+    "straight_shift_m": 0.0,
+    "wet_shift_m": 3.8483300000000003
+  },
+  "hz": 120,
+  "physics_direct_space_class": "JoltPhysicsDirectSpaceState3D",
+  "surface_grade_air_reverse": {
+    "airborne_driven_omega": 550.0,
+    "gravel_surface_mu": 0.5840000000000001,
+    "neutral_rollback_mps": -2.52313,
+    "parked_creep_m": 0.09599,
+    "parked_speed_mps": -0.05838,
+    "powered_altitude_m": 1.14043,
+    "powered_grade_mps": 2.83978,
+    "reverse_driven_omega": -16.15962,
+    "reverse_mps": -4.35972
+  }
+}

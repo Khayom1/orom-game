@@ -1,0 +1,33 @@
+{
+  "files": {
+    "chassis/chassis_catalog.gd": {
+      "bytes": 9133,
+      "sha256": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b"
+    },
+    "chassis/road_chassis_3d.gd": {
+      "bytes": 15598,
+      "sha256": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf"
+    },
+    "powertrain/powertrain.gd": {
+      "bytes": 16004,
+      "sha256": "73ba7e849c821fefc4f89669d4c87a5065564df5fc4de2c570cb00311274f066"
+    },
+    "powertrain/powertrain_input.gd": {
+      "bytes": 994,
+      "sha256": "37a6238f811e8a010523858e6a432b10af18affd06eea61a549ec92c460d9092"
+    },
+    "powertrain/powertrain_output.gd": {
+      "bytes": 1193,
+      "sha256": "6bfd2725ff5647b5acceadf0f69ccd6e8340df13bb3e6f9da4a3b905782a49ea"
+    },
+    "powertrain/powertrain_specs.json": {
+      "bytes": 20140,
+      "sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f"
+    }
+  },
+  "owner_directive_blob": "74423f35fd3206495471b92bef25c56729616ec0",
+  "owner_directive_commit": "757eb5434166654449dc61034b00a911a39a969e",
+  "schema": "orom.lr127.peer-dynamics-inputs/1",
+  "scope": "two chassis and four powertrain runtime paths only; no production adapter, stock or model assets copied",
+  "sources_are_readonly": true
+}
