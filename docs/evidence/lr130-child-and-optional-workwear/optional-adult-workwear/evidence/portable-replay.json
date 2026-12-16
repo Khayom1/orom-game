@@ -1,0 +1,234 @@
+{
+  "base_glb_sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "checks": {
+    "budgets": 1,
+    "cpu_scope": 4,
+    "cpu_small_pose": 3,
+    "cpu_static_pose": 1,
+    "dense_buffer": 2,
+    "garment": 3,
+    "neutral_neck_fit": 1,
+    "neutral_wrist_boundary": 2,
+    "replacement": 1,
+    "retained_mesh_bytes": 15,
+    "rig": 3,
+    "source_only": 2,
+    "weights_normals": 1164
+  },
+  "checks_total": 1202,
+  "controlled_cpu_pose_skinning": {
+    "left_reach": {
+      "exact_local_gltf_joint_angles_degrees": {
+        "Forearm.L": [
+          [
+            0,
+            -14
+          ]
+        ],
+        "Shoulder.L": [
+          [
+            2,
+            -4
+          ]
+        ],
+        "UpperArm.L": [
+          [
+            0,
+            -9
+          ]
+        ]
+      },
+      "largest_area_ratio": 1.0540812,
+      "max_vertex_shift_m": 0.0728163,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.9182967
+    },
+    "rest": {
+      "exact_local_gltf_joint_angles_degrees": {},
+      "largest_area_ratio": 1.000019,
+      "max_vertex_shift_m": 1e-07,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.9999756
+    },
+    "right_reach": {
+      "exact_local_gltf_joint_angles_degrees": {
+        "Forearm.R": [
+          [
+            0,
+            14
+          ]
+        ],
+        "Shoulder.R": [
+          [
+            2,
+            4
+          ]
+        ],
+        "UpperArm.R": [
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      "largest_area_ratio": 1.0540812,
+      "max_vertex_shift_m": 0.0783891,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.9182967
+    },
+    "small_torso_turn": {
+      "exact_local_gltf_joint_angles_degrees": {
+        "Chest": [
+          [
+            1,
+            6
+          ]
+        ],
+        "Head": [
+          [
+            1,
+            -7
+          ]
+        ],
+        "Spine": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "largest_area_ratio": 1.1012219,
+      "max_vertex_shift_m": 0.0696243,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.8989898
+    }
+  },
+  "dressed_review_sha256": "b2e3790db02a4d76594789f9750f96e60896b988ed6ed882267f5f5029b902a2",
+  "effect_flags": {
+    "actual_actor_assigned": false,
+    "actual_cloth_or_physics_simulated": false,
+    "public_or_runtime_patch": false,
+    "stock_or_device_used": false
+  },
+  "exact_builder_sha256": "5d3e544f5f98eda2d2b030d83706317ae1d626cf2c5115fa300e67e259f63a7b",
+  "garment_bytes": 74580,
+  "garment_standalone_sha256": "2241e049d000f0db0c5965c35619bcb2dcbe666caae9845e1623a1d3977544ab",
+  "limits": [
+    "replaces upper outfit; new garment shell and existing retained skin were compared only in sampled rest sections",
+    "wrist measurements are diagnostic; unmatched rays excluded; any signed negative distances are reported",
+    "controlled modest LBS pose stretching only, no all-pose cloth/body self-collision result",
+    "same exact adult reference only; no hair stacking, elder/youth, actor assignment, runtime or FPS claims"
+  ],
+  "neck_rest": {
+    "maximum_clearance_m": 0.0420273,
+    "minimum_clearance_m": 0.0049904,
+    "paired_radial_samples": 180,
+    "unmatched_excluded": 0
+  },
+  "original_and_candidate_total_draw_primitives": [
+    23,
+    16
+  ],
+  "original_and_candidate_total_glb_bytes": [
+    402512,
+    354032
+  ],
+  "parts": {
+    "left_high_patch_pocket": {
+      "triangle_offset": 1848,
+      "triangles": 32,
+      "vertex_offset": 1024,
+      "vertices": 25
+    },
+    "linen_shirt_and_collar": {
+      "triangle_offset": 0,
+      "triangles": 504,
+      "vertex_offset": 0,
+      "vertices": 280
+    },
+    "right_lower_tool_pocket": {
+      "triangle_offset": 1880,
+      "triangles": 32,
+      "vertex_offset": 1049,
+      "vertices": 25
+    },
+    "shaped_vest_v_opening_and_arm_scoops": {
+      "triangle_offset": 1208,
+      "triangles": 640,
+      "vertex_offset": 664,
+      "vertices": 360
+    },
+    "stitched_front_placket": {
+      "triangle_offset": 1912,
+      "triangles": 48,
+      "vertex_offset": 1074,
+      "vertices": 35
+    },
+    "unbranded_fastener_1": {
+      "triangle_offset": 1960,
+      "triangles": 10,
+      "vertex_offset": 1109,
+      "vertices": 11
+    },
+    "unbranded_fastener_2": {
+      "triangle_offset": 1970,
+      "triangles": 10,
+      "vertex_offset": 1120,
+      "vertices": 11
+    },
+    "unbranded_fastener_3": {
+      "triangle_offset": 1980,
+      "triangles": 10,
+      "vertex_offset": 1131,
+      "vertices": 11
+    },
+    "unbranded_fastener_4": {
+      "triangle_offset": 1990,
+      "triangles": 10,
+      "vertex_offset": 1142,
+      "vertices": 11
+    },
+    "unbranded_fastener_5": {
+      "triangle_offset": 2000,
+      "triangles": 10,
+      "vertex_offset": 1153,
+      "vertices": 11
+    },
+    "woven_shirt_sleeve_L": {
+      "triangle_offset": 504,
+      "triangles": 352,
+      "vertex_offset": 280,
+      "vertices": 192
+    },
+    "woven_shirt_sleeve_R": {
+      "triangle_offset": 856,
+      "triangles": 352,
+      "vertex_offset": 472,
+      "vertices": 192
+    }
+  },
+  "retained_primitives_byte_exact": 15,
+  "rig_contract_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.adult-vest-modular-portable-proof/1",
+  "status": "PASS_DRESSED_VISUAL_REVIEW_FIXTURE_ONLY",
+  "wrist_rest": {
+    "L": {
+      "interpenetration_over_1mm_rays": 0,
+      "max_clearance_m": 0.0496405,
+      "min_clearance_m": 0.0032305,
+      "paired_rays": 44,
+      "unmatched_rays": 64
+    },
+    "R": {
+      "interpenetration_over_1mm_rays": 0,
+      "max_clearance_m": 0.0496405,
+      "min_clearance_m": 0.0032167,
+      "paired_rays": 44,
+      "unmatched_rays": 64
+    }
+  }
+}

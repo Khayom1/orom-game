@@ -1,0 +1,16 @@
+{
+  "schema": "orom.lr130.original-age-body-shape/1",
+  "id": "original_child_neutral_a",
+  "art_category": "grade_school_child",
+  "age_semantics": "one stylized fully clothed grade-school visual design only; no exact age, person, role, anatomy standard or identity inferred",
+  "span_y_map": [[0,0],[0.009,0.009],[0.054,0.040],[0.105,0.075],[0.530,0.339],[0.967,0.640],[0.979,0.655],[1.106,0.744],[1.301,0.881],[1.480,1.023],[1.554,1.081],[1.7945,1.292]],
+  "width_scale_by_y": [[0,0.755],[0.55,0.71],[0.95,0.74],[1.12,0.70],[1.31,0.74],[1.48,0.77],[1.60,0.963],[1.795,0.932]],
+  "depth_scale_by_y": [[0,0.773],[0.55,0.71],[0.95,0.721],[1.12,0.70],[1.31,0.736],[1.48,0.802],[1.60,0.929],[1.795,0.955]],
+  "rest_forward_shift_by_y": [[0,0],[0.149,0.002],[0.53,0.007],[0.967,0.0],[1.106,0.004],[1.301,0.014],[1.48,0.014],[1.554,0.023],[1.795,0.028]],
+  "outer_arm_width_scale": 0.735,
+  "outer_arm_additional_drop_m": 0.014,
+  "capsule": {"data_only": true, "kind": "capsule", "axis": "+Y", "radius_m": 0.155, "total_height_including_caps_m": 1.20, "center_m": [0,0.631,0.010], "coverage": "single child-master central proxy, not hands, native registration, gait or anatomical claim"},
+  "fit": {"head_width_nominal_m": 0.212, "scalp_half_width_nominal_m": 0.101, "torso_half_width_nominal_m": 0.177, "torso_half_depth_nominal_m": 0.099, "note": "different neutral grade-school art envelope; previously fitted pieces or clips not certified"},
+  "collar_silhouette": "soft denim-blue pullover with saffron chest stripe and roomy front patch, dark grey-green canvas trousers and flat everyday trainers",
+  "visual_identity": "original fully clothed gender-neutral fictional grade-school child, relatively large rounded cheek/head silhouette, shorter shoulders and limbs; no resemblance, roster relationship, age-right claims or gameplay"
+}

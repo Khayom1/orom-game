@@ -1,0 +1,57 @@
+{
+  "actual_armatures_imported": 1,
+  "actual_bones_imported": 21,
+  "actual_imported_vertex_count": 6677,
+  "actual_meshes_imported": 1,
+  "actual_named_bone_attachments_imported": 8,
+  "art_category": "grade_school_child",
+  "bounds": "Imported original GLB only, no stock, no Godot/project/native device, no external assets",
+  "input_glb_sha256": "6ced5f960fef2dce388e78a65a75187dc4a821d0a310785451471df900aab190",
+  "outputs": {
+    "front": {
+      "bytes": 777420,
+      "camera_from_blender_Z_up": [
+        0,
+        -6.2,
+        1.22
+      ],
+      "dimensions": [
+        660,
+        840
+      ],
+      "name": "front.png",
+      "sha256": "46bf2208b965f604026431cc35ff998333169f9fca30e88adf52e610b67c0893"
+    },
+    "portrait": {
+      "bytes": 629480,
+      "camera_from_blender_Z_up": [
+        1.6,
+        -4.65,
+        1.264
+      ],
+      "dimensions": [
+        660,
+        660
+      ],
+      "name": "portrait.png",
+      "sha256": "304f40f8feb0ef995f10747538cd9a9c03fb3b4ae5cd67161fdabd589f4d36d1"
+    },
+    "three-quarter": {
+      "bytes": 779605,
+      "camera_from_blender_Z_up": [
+        2.5,
+        -6.2,
+        1.22
+      ],
+      "dimensions": [
+        660,
+        840
+      ],
+      "name": "three-quarter.png",
+      "sha256": "09fb9bacb946481daedb794079bbee83041655fddd16a364feccc13370f869b9"
+    }
+  },
+  "profile": "original_child_neutral_a",
+  "renderer": "Blender 4.3.2 Cycles CPU",
+  "schema": "orom.lr130.isolated-blender-review/1"
+}

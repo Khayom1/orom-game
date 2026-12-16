@@ -1,0 +1,556 @@
+{
+  "asset_bytes": {
+    "dressed": 354032,
+    "original": 402512,
+    "standalone": 74580
+  },
+  "author_CPU_pose_scope_only_not_synchronized_with_Blender_sample": {
+    "left_reach": {
+      "exact_local_gltf_joint_angles_degrees": {
+        "Forearm.L": [
+          [
+            0,
+            -14
+          ]
+        ],
+        "Shoulder.L": [
+          [
+            2,
+            -4
+          ]
+        ],
+        "UpperArm.L": [
+          [
+            0,
+            -9
+          ]
+        ]
+      },
+      "largest_area_ratio": 1.0540812,
+      "max_vertex_shift_m": 0.0728163,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.9182967
+    },
+    "rest": {
+      "exact_local_gltf_joint_angles_degrees": {},
+      "largest_area_ratio": 1.000019,
+      "max_vertex_shift_m": 1e-07,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.9999756
+    },
+    "right_reach": {
+      "exact_local_gltf_joint_angles_degrees": {
+        "Forearm.R": [
+          [
+            0,
+            14
+          ]
+        ],
+        "Shoulder.R": [
+          [
+            2,
+            4
+          ]
+        ],
+        "UpperArm.R": [
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      "largest_area_ratio": 1.0540812,
+      "max_vertex_shift_m": 0.0783891,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.9182967
+    },
+    "small_torso_turn": {
+      "exact_local_gltf_joint_angles_degrees": {
+        "Chest": [
+          [
+            1,
+            6
+          ]
+        ],
+        "Head": [
+          [
+            1,
+            -7
+          ]
+        ],
+        "Spine": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "largest_area_ratio": 1.1012219,
+      "max_vertex_shift_m": 0.0696243,
+      "samples_triangles": 2010,
+      "samples_vertices": 1164,
+      "smallest_area_ratio": 0.8989898
+    }
+  },
+  "author_manifest": "944fa71166f588d5fb4efea4d90c7ff703c0baf5f86e889ec742636c0605e21b",
+  "author_portable_checks": 1202,
+  "base_manifest": "03b521b3f30e2ce3652e86a031e991bcda47748855c05d54195bea20980dfb46",
+  "blender_custody_not_rerendered": {
+    "exact_images": {
+      "vest-front": {
+        "bytes": 370812,
+        "pixels": [
+          540,
+          640
+        ],
+        "sha256": "cd53048eff983c442a09c5ea6337fe9aab4dae6bc13bcacc87d4e3ece824cafa"
+      },
+      "vest-modest-art-pose": {
+        "bytes": 372242,
+        "pixels": [
+          540,
+          640
+        ],
+        "sha256": "9abfac0bc7b47da051dbd4553a07ec1cb83ff4a3bb154134b9081df545c1e27d"
+      },
+      "vest-three-quarter": {
+        "bytes": 372127,
+        "pixels": [
+          540,
+          640
+        ],
+        "sha256": "320c143df96d7d0d3f5f49c21ebf962869ffc977a27998d692c17966437b08fb"
+      }
+    },
+    "one_small_Blender_pose_not_a_clip": {
+      "Forearm.L": [
+        -14,
+        0,
+        0
+      ],
+      "Spine": [
+        0,
+        0,
+        3
+      ],
+      "UpperArm.L": [
+        -9,
+        0,
+        0
+      ],
+      "UpperArm.R": [
+        7,
+        0,
+        0
+      ]
+    },
+    "software": "Blender 4.3.2 Cycles CPU"
+  },
+  "check_count_by_category": {
+    "actual_neutral_skin_readback_finite_and_rest": 2684,
+    "all_named_slot_parents_and_absolute_rest_coordinates_match": 8,
+    "authored_portable_replayed_separately_and_exact_in_outer_mode": 1,
+    "diagram_and_exact_gltf_use_same_slot_names": 1,
+    "dressed_candidate_passes_original_adult_static_dimension_profile": 1,
+    "each_garment_part_uses_only_its_own_measured_vertex_interval": 12,
+    "exact_accessor_byte_interval": 165,
+    "exact_base_lineage_in_workwear_freeze": 1,
+    "exact_replacement_not_old_outfit_under_new_outfit": 1,
+    "exact_sha_and_file_size": 40,
+    "explicit_21_state_for_pose_evaluation": 2,
+    "finite_measured_section_gap": 388,
+    "header_for_exact_viewed_CPU_still": 3,
+    "import_receipt_custody_exact_one_dressed_mesh": 1,
+    "independent_general_gate_is_its_frozen_version": 1,
+    "named_part_intervals_cover_entire_garment": 1,
+    "new_opaque_indexed_garment_exact_counts": 1,
+    "no_clip_scene_mount_or_runtime_in_exact_assets": 2,
+    "only_measured_collars_and_wrist_portions_reported": 1,
+    "opaque_vertex_colored_self_contained_new_layer": 1,
+    "ordinary_tight_no_element_padding": 165,
+    "positive_gap_in_measured_paired_rest_samples_only": 1,
+    "retained_primitive_attr_index_material_bit_identity": 15,
+    "same_neutral_hierarchy_and_visible_scene": 2,
+    "same_new_layer_bit_identity_standalone_and_dressed": 1,
+    "same_skin_reference_order_and_inverse_binds": 2,
+    "sealed_readback": 40,
+    "stable_21_skin_nodes_and_8_non_skin_slots": 1,
+    "unique_named_primitive_no_duplicate_material_draw": 3
+  },
+  "checks_total": 3545,
+  "decision": "ACCEPT_EXACT_DETACHED_ADULT_REPLACEMENT_STATIC_CUSTODY_ONLY__DYNAMIC_AND_NATIVE_HELD",
+  "draw_primitives": {
+    "dressed": 16,
+    "original": 23,
+    "standalone": 1
+  },
+  "dressed_reduction_bytes": 48480,
+  "dressed_reduction_percent": 12.044361,
+  "exact_removed_upper_outfit_only": [
+    "Button_Wood",
+    "Jacket_Cuff",
+    "Jacket_Inset",
+    "Jacket_Seam",
+    "Jacket_Teal",
+    "Shirt_Canvas",
+    "Weave_Ochre",
+    "Weave_Sand"
+  ],
+  "gate_manifest": "c74585e40445b6294429d13b07360516284dddfc7db917926d7b8ad01c4bd221",
+  "new_garment_material": "Original_Woven_Cloth_Vertex_Palette",
+  "not_tested": [
+    "full wall separation at every point",
+    "unsampled cuff rays",
+    "cloth dynamics or all-pose garment/body intersection",
+    "runtime wardrobe system",
+    "youth/elder/second adult/hair combination",
+    "native import, A35 metrics or Android",
+    "save/stock/public changes"
+  ],
+  "retained_exact_draws": {
+    "Eye_Glint": {
+      "joint_weight_sha256": "6c600edbd133321c65968e3aec4a59d540ddb3841b952e1b01cdb676af5c83f3",
+      "position_sha256": "b2e6f35f3949e67f77fcdad3489800897615a6b9977a57e01e7e272ed05d4da9",
+      "triangle_count": 120,
+      "vertex_count": 64
+    },
+    "Eye_Iris": {
+      "joint_weight_sha256": "4d5cd6312eb8e52d09addfe74f5926c2ad93dbd2ead8dee24b6368065e30108e",
+      "position_sha256": "4228466f8d20bdc00cf4750e7b2c33b6a308dfa2160eeebf51ffbf74d2faa95c",
+      "triangle_count": 312,
+      "vertex_count": 160
+    },
+    "Eye_Ivory": {
+      "joint_weight_sha256": "82117e7836d1d3543c0439c331fd399463847c514d3ebfab428915db28399734",
+      "position_sha256": "fb8943b0013b606e011abfc750c4804a4a6997fcb0a0a3565e04afce692587cd",
+      "triangle_count": 448,
+      "vertex_count": 228
+    },
+    "Eye_Pupil": {
+      "joint_weight_sha256": "957321bf5a38ed0e0713b153990cb133f9f4a2af050a89ab9d573678836723ff",
+      "position_sha256": "7f12b577e063d514a4a7845fe46fc57ea316b25002fbc6c19b7eeaa6778a7e70",
+      "triangle_count": 240,
+      "vertex_count": 124
+    },
+    "Face_Brow": {
+      "joint_weight_sha256": "a581acc7932ea03ba2afd872b4e43d5fa4df49171df076dc54bee7d487bf86dd",
+      "position_sha256": "a1cad8afd2faf9ad0612ef9c774eb93c31749d7c3cee4ec4b6811e45d5a7e417",
+      "triangle_count": 208,
+      "vertex_count": 164
+    },
+    "Hair_Base": {
+      "joint_weight_sha256": "72b9ad3c39338429df9b53ffa1188d3085585528ee077838eeba7ed4cd1d0efd",
+      "position_sha256": "89c8e2d2da29c79f6a73190d3cefd127deba5118d42b9ea8b832085e6c6cade3",
+      "triangle_count": 736,
+      "vertex_count": 385
+    },
+    "Nostril": {
+      "joint_weight_sha256": "6c600edbd133321c65968e3aec4a59d540ddb3841b952e1b01cdb676af5c83f3",
+      "position_sha256": "0421da23c9e43efbf35f856f4f7c5024e29be7a365df1edf29c77edd7efc3a60",
+      "triangle_count": 120,
+      "vertex_count": 64
+    },
+    "Shoe_Lace": {
+      "joint_weight_sha256": "6564d2cd093503ef3b3f7c17e93f7acf6367839029d444a00211f53f5cf72bfb",
+      "position_sha256": "e781f45c0a6e13d76a993e5c714d115b424022f39ed4c0e3a4ed74c1859830f7",
+      "triangle_count": 180,
+      "vertex_count": 162
+    },
+    "Shoe_Leather": {
+      "joint_weight_sha256": "5128e0cab1f4d6d27088829bfdbb4645a8c6409d7b222391d5df13d0f1fb4bd3",
+      "position_sha256": "981c15f68739537f7d32d62ceb706e450b7d7fd6efcfcc22b878ebd9816c18f9",
+      "triangle_count": 672,
+      "vertex_count": 436
+    },
+    "Shoe_Sole": {
+      "joint_weight_sha256": "3ee919bd0bb61bf7a12993115f9d4794227417baf9947509cede1652268f6bac",
+      "position_sha256": "98a355f071f505c82fdd20e04cc071a629398c00e2fd067e3b3826a0b83b3578",
+      "triangle_count": 384,
+      "vertex_count": 292
+    },
+    "Skin_Lip": {
+      "joint_weight_sha256": "05e03d6178209445d6f25cfc6d85a1a9b41cd3fccf5a7ad8b0a14a7ef807f97b",
+      "position_sha256": "09a713dea206e3776897649e33f2f62a353d780d6fcf6d03f225323c50e6dc97",
+      "triangle_count": 70,
+      "vertex_count": 51
+    },
+    "Skin_Shaded": {
+      "joint_weight_sha256": "b263c3f1a366364a4c234d9369542db0597d92a2bd0470e4406b2593ba5e91db",
+      "position_sha256": "3b4d4e209ca90d43e8830344420db97726592e7b7e6edb325b1a7d4aea301f9f",
+      "triangle_count": 600,
+      "vertex_count": 330
+    },
+    "Skin_Warm": {
+      "joint_weight_sha256": "e8297e38048771ec4eef0a13ba7d5d754d0d0aa17c436c2d69451be8f1b628b9",
+      "position_sha256": "22d99acf7b509788c0b2b6ffc13ab07d04590620130a949ac8030b64548e8910",
+      "triangle_count": 2680,
+      "vertex_count": 1520
+    },
+    "Trousers_Seam": {
+      "joint_weight_sha256": "1e6811e0a1c025e44872729befe908df41353f24378a20ad9be524e39dcbfd75",
+      "position_sha256": "6dbd2a97f107c5919fed6d72133c1f5843682dc946347d144b6249292742f128",
+      "triangle_count": 288,
+      "vertex_count": 220
+    },
+    "Trousers_Slate": {
+      "joint_weight_sha256": "104c04496492d6c9b41b654d9cebbace7b367ab31a859e57311163a23bb9cb0d",
+      "position_sha256": "fdd7adb71438267d518e36712e8fa6177cfb1ddbd009fbf29ac79a3d74c33b1f",
+      "triangle_count": 1120,
+      "vertex_count": 694
+    }
+  },
+  "rig": {
+    "attachments": [
+      "Anchor_Hair",
+      "Anchor_Headwear",
+      "Anchor_Hand.L",
+      "Anchor_Hand.R",
+      "Anchor_Torso",
+      "Anchor_Chest",
+      "Anchor_Back",
+      "Anchor_Waist"
+    ],
+    "inverse_bind_sha256": "66c26d6b8c44c2328e86b883c9e180ba31a2099684669cae833931d2d1365d84",
+    "joint_count": 21,
+    "static_adult_profile": {
+      "clips": [],
+      "metrics": {
+        "active_nodes": 32,
+        "active_primitives": 16,
+        "active_skins": 1,
+        "declared_bin_bytes": 333680,
+        "embedded_image_headers": 0,
+        "glb_bytes": 354032,
+        "joint_count_in_use": 21,
+        "materials": 16,
+        "rest_aabb_xyz_m": [
+          [
+            -0.6789496,
+            0.6789496
+          ],
+          [
+            0.009,
+            1.7945
+          ],
+          [
+            -0.125746,
+            0.23
+          ]
+        ],
+        "rest_height_m": 1.7855,
+        "skinned_vertices_by_primitive_instance": 6058,
+        "triangles": 10188,
+        "vertices_by_primitive_instance": 6058
+      },
+      "native_or_rendered": false,
+      "proxy": {
+        "axis_floor_top_center_outside_signed_distance_m": [
+          -0.0,
+          -0.0,
+          -0.22,
+          0.22
+        ],
+        "base_y_m": 0.03,
+        "center_m": [
+          0,
+          0.86,
+          0
+        ],
+        "center_xz_offset_m": 0.052127,
+        "proof": "analytic alignment to scoped rest envelope only; not shape installation, body fitting, contact or motion",
+        "radius_m": 0.22,
+        "shape": "capsule_y",
+        "top_y_m": 1.69,
+        "total_height_m": 1.66
+      },
+      "schema": "orom.lr130.static-character-glb-review/1",
+      "sha256": "b2e3790db02a4d76594789f9750f96e60896b988ed6ed882267f5f5029b902a2",
+      "status": "STATIC_PROFILE_PASS"
+    }
+  },
+  "sampled_radial_neutral_sections": {
+    "collar_neck": [
+      {
+        "axis_cut_m": 1.472,
+        "maximum_gap_mm": 40.1378,
+        "minimum_gap_mm": 19.87909,
+        "paired": 48,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 0
+      },
+      {
+        "axis_cut_m": 1.477,
+        "maximum_gap_mm": 31.38453,
+        "minimum_gap_mm": 15.72291,
+        "paired": 48,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 0
+      },
+      {
+        "axis_cut_m": 1.482,
+        "maximum_gap_mm": 22.77123,
+        "minimum_gap_mm": 11.66343,
+        "paired": 48,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 0
+      },
+      {
+        "axis_cut_m": 1.487,
+        "maximum_gap_mm": 14.03712,
+        "minimum_gap_mm": 7.65008,
+        "paired": 48,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 0
+      },
+      {
+        "axis_cut_m": 1.492,
+        "maximum_gap_mm": 13.39294,
+        "minimum_gap_mm": 6.09203,
+        "paired": 48,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 0
+      },
+      {
+        "axis_cut_m": 1.496,
+        "maximum_gap_mm": 12.88235,
+        "minimum_gap_mm": 4.84558,
+        "paired": 48,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 0
+      }
+    ],
+    "cuff_L": [
+      {
+        "axis_cut_m": 0.548,
+        "maximum_gap_mm": 6.49409,
+        "minimum_gap_mm": 4.94147,
+        "paired": 11,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 37
+      },
+      {
+        "axis_cut_m": 0.552,
+        "maximum_gap_mm": 6.551,
+        "minimum_gap_mm": 4.32152,
+        "paired": 15,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 33
+      },
+      {
+        "axis_cut_m": 0.556,
+        "maximum_gap_mm": 6.3366,
+        "minimum_gap_mm": 3.14175,
+        "paired": 13,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 35
+      },
+      {
+        "axis_cut_m": 0.56,
+        "maximum_gap_mm": 6.00757,
+        "minimum_gap_mm": 2.55374,
+        "paired": 11,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 37
+      }
+    ],
+    "cuff_R": [
+      {
+        "axis_cut_m": -0.548,
+        "maximum_gap_mm": 6.48937,
+        "minimum_gap_mm": 4.94115,
+        "paired": 11,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 37
+      },
+      {
+        "axis_cut_m": -0.552,
+        "maximum_gap_mm": 6.53474,
+        "minimum_gap_mm": 4.31033,
+        "paired": 15,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 33
+      },
+      {
+        "axis_cut_m": -0.556,
+        "maximum_gap_mm": 6.33167,
+        "minimum_gap_mm": 3.13013,
+        "paired": 13,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 35
+      },
+      {
+        "axis_cut_m": -0.56,
+        "maximum_gap_mm": 6.00147,
+        "minimum_gap_mm": 2.54753,
+        "paired": 11,
+        "paired_gaps_below_minus_one_mm": 0,
+        "paired_negative_gaps": 0,
+        "unmatched": 37
+      }
+    ]
+  },
+  "sampled_radial_summary": {
+    "collar_neck": {
+      "below_minus_1mm": 0,
+      "minimum_gap_mm": 4.84558,
+      "negative": 0,
+      "paired": 288,
+      "unmatched": 0
+    },
+    "cuff_L": {
+      "below_minus_1mm": 0,
+      "minimum_gap_mm": 2.55374,
+      "negative": 0,
+      "paired": 50,
+      "unmatched": 142
+    },
+    "cuff_R": {
+      "below_minus_1mm": 0,
+      "minimum_gap_mm": 2.54753,
+      "negative": 0,
+      "paired": 50,
+      "unmatched": 142
+    }
+  },
+  "schema": "orom.lr130.adult-workwear-independent-static-fit/1",
+  "sha256": {
+    "base": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+    "dressed": "b2e3790db02a4d76594789f9750f96e60896b988ed6ed882267f5f5029b902a2",
+    "modular": "2241e049d000f0db0c5965c35619bcb2dcbe666caae9845e1623a1d3977544ab"
+  },
+  "standalone_garment": {
+    "neutral_bounds_xyz_m": [
+      [
+        -0.5910632,
+        0.5910632
+      ],
+      [
+        0.983,
+        1.501
+      ],
+      [
+        -0.125746,
+        0.151183
+      ]
+    ],
+    "triangles": 2010,
+    "unique_opaque_colors": 37,
+    "vertices": 1164
+  }
+}

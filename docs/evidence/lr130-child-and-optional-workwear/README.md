@@ -1,0 +1,7 @@
+# OROM LR-130: original child master and optional adult workwear
+
+One separately authored, fully clothed fictional child master was reviewed and imported in isolated Blender. It has its own proportions, original face, pullover and shoes, at a 1.292 m crown height; 388,364 B / 6,677 vertices / 10,962 triangles, 21 named joints and eight art slots. The revised pullover is continuous in the neutral views and crew-neck layers are closed in the sampled data. This does not establish moving-cloth fit or Godot/native placement. This is not a likeness, a real person, a roster assignment, or a claim that all child NPCs are modeled.
+
+The adult olive vest/shirt is an alternative outfit on the exact adult v1.1, **not another body master**. 74,580 B as optional clothing, or 354,032 B as a fully dressed preview instead of 402,512 B, replacing the eight prior upper-outfit primitives. Total file primitives are 16 vs 23; this is not a live draw-call, device memory or FPS benchmark. Rest skin, original retained 15 primitive groups and rig are unchanged. Sampled neck/wrists and authored modest poses are not full overlap or cloth-physics certification.
+
+The exact author and independent receipts for both packages were repeated in two modes. Only the GLBs, path-free source selection, field data and receipts are preserved here; full-resolution local stills and environment-specific test helpers are represented by hashes/metadata rather than exported. All stock, NPC state, saves, Godot, Android/APK, device and gameplay integration remain untouched.

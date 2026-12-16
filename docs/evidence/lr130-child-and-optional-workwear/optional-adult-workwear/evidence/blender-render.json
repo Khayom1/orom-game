@@ -1,0 +1,79 @@
+{
+  "actual_software": "Blender 4.3.2 Cycles CPU",
+  "bones": 21,
+  "dressed_input_sha256": "b2e3790db02a4d76594789f9750f96e60896b988ed6ed882267f5f5029b902a2",
+  "images": {
+    "vest-front": {
+      "bytes": 370812,
+      "camera_location": [
+        0,
+        -6.0,
+        1.44
+      ],
+      "file": "vest-front.png",
+      "sha256": "cd53048eff983c442a09c5ea6337fe9aab4dae6bc13bcacc87d4e3ece824cafa",
+      "target": [
+        0,
+        0,
+        1.28
+      ]
+    },
+    "vest-modest-art-pose": {
+      "bytes": 372242,
+      "camera_location": [
+        0.9,
+        -5.5,
+        1.61
+      ],
+      "file": "vest-modest-art-pose.png",
+      "sha256": "9abfac0bc7b47da051dbd4553a07ec1cb83ff4a3bb154134b9081df545c1e27d",
+      "target": [
+        0,
+        0,
+        1.28
+      ]
+    },
+    "vest-three-quarter": {
+      "bytes": 372127,
+      "camera_location": [
+        2.75,
+        -6.0,
+        1.79
+      ],
+      "file": "vest-three-quarter.png",
+      "sha256": "320c143df96d7d0d3f5f49c21ebf962869ffc977a27998d692c17966437b08fb",
+      "target": [
+        0,
+        0,
+        1.27
+      ]
+    }
+  },
+  "no_cloth_simulation": true,
+  "posed_review_local_blender_euler_degrees": {
+    "Forearm.L": [
+      -14,
+      0,
+      0
+    ],
+    "Spine": [
+      0,
+      0,
+      3
+    ],
+    "UpperArm.L": [
+      -9,
+      0,
+      0
+    ],
+    "UpperArm.R": [
+      7,
+      0,
+      0
+    ]
+  },
+  "real_stock_collision_device_or_runtime": false,
+  "rigs": 1,
+  "schema": "orom.lr130.work-vest.clothed-blender-review/1",
+  "skinned_objects": 1
+}
