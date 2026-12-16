@@ -1,0 +1,301 @@
+{
+  "compounds": {
+    "du_hujra": {
+      "aperture_sat": [
+        {
+          "center_m": [
+            1.66,
+            0.951,
+            -1.32
+          ],
+          "half_m": [
+            0.32,
+            0.949,
+            0.275
+          ],
+          "id": "асосӣ_дар_1",
+          "inward": [
+            0,
+            0,
+            -1
+          ],
+          "touching_triangles": {
+            "bound_near": 0,
+            "original_far": 0,
+            "stock_near": 22
+          }
+        },
+        {
+          "center_m": [
+            -2.695,
+            0.951,
+            -1.05
+          ],
+          "half_m": [
+            0.275,
+            0.949,
+            0.32
+          ],
+          "id": "канорӣ_дар_1",
+          "inward": [
+            -1,
+            0,
+            0
+          ],
+          "touching_triangles": {
+            "bound_near": 0,
+            "original_far": 0,
+            "stock_near": 32
+          }
+        }
+      ],
+      "near": {
+        "cost": {
+          "bin_after": 136196,
+          "bin_before": 171360,
+          "glb_after": 139820,
+          "glb_before": 174408,
+          "lru16_after": 4514,
+          "lru32_after": 4482,
+          "primitives": 4,
+          "triangles": 2040,
+          "v_after": 4427,
+          "v_before": 6120
+        },
+        "file": "du_hujra_entry_near_indexed.glb",
+        "sha256": "1df7f6414f8ee2cf639449986b4e4422216bd41b1df4495464668b25405bea0c"
+      },
+      "original_far": {
+        "immutable_git_blob": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+        "original_source_file": "du_hujra_far.glb",
+        "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf"
+      },
+      "reference_corrected_near": {
+        "file": "near/du_hujra_near.glb",
+        "sha256": "72a7e0d6d862045495999b098aa57685f48c375eed1e983ece67733a0685ce06"
+      },
+      "threshold_ramps": {
+        "cost": {
+          "glb_bytes": 3616,
+          "hulls": 2,
+          "overhead_min_y_minus_ramp_max_y_m": 2.13,
+          "primitive_count": 1,
+          "triangles": 32
+        },
+        "file": "ramps/du_hujra_threshold.glb",
+        "instantiate_once_across_lods": true,
+        "preserve_existing_ground_shapes": true,
+        "sha256": "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239"
+      },
+      "updated_overhead_start_ids": 19,
+      "use_entries_from": "threshold-contract.json#/compound_assets/du_hujra/entries"
+    },
+    "gil_i_safed": {
+      "aperture_sat": [
+        {
+          "center_m": [
+            0.0,
+            0.951,
+            -0.28
+          ],
+          "half_m": [
+            0.32,
+            0.949,
+            0.275
+          ],
+          "id": "асосӣ_дар_1",
+          "inward": [
+            0,
+            0,
+            -1
+          ],
+          "touching_triangles": {
+            "bound_near": 0,
+            "original_far": 0,
+            "stock_near": 22
+          }
+        }
+      ],
+      "near": {
+        "cost": {
+          "bin_after": 65136,
+          "bin_before": 82824,
+          "glb_after": 67912,
+          "glb_before": 85172,
+          "lru16_after": 2162,
+          "lru32_after": 2146,
+          "primitives": 3,
+          "triangles": 986,
+          "v_after": 2115,
+          "v_before": 2958
+        },
+        "file": "gil_i_safed_entry_near_indexed.glb",
+        "sha256": "99023c5461092629891112b388db3819242c56aa2777f6be483364f67f0058eb"
+      },
+      "original_far": {
+        "immutable_git_blob": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+        "original_source_file": "gil_i_safed_far.glb",
+        "sha256": "5db1c1a0f278b0ec978405f19cdf88a9f44b21961f9f2560f6b7b598c99e8c4d"
+      },
+      "reference_corrected_near": {
+        "file": "near/gil_i_safed_near.glb",
+        "sha256": "ca543af612ab50eda1bde8a58fe48d18d24ebf0a94dbd23aed5641c392ef99ed"
+      },
+      "threshold_ramps": {
+        "cost": {
+          "glb_bytes": 2268,
+          "hulls": 1,
+          "overhead_min_y_minus_ramp_max_y_m": 2.13,
+          "primitive_count": 1,
+          "triangles": 16
+        },
+        "file": "ramps/gil_i_safed_threshold.glb",
+        "instantiate_once_across_lods": true,
+        "preserve_existing_ground_shapes": true,
+        "sha256": "0eb3c2f87ff4980301423443d4ab80f52ebb09be2666e2e798278c6a11d18cc9"
+      },
+      "updated_overhead_start_ids": 0,
+      "use_entries_from": "threshold-contract.json#/compound_assets/gil_i_safed/entries"
+    },
+    "havlii_bogh": {
+      "aperture_sat": [
+        {
+          "center_m": [
+            -2.125,
+            0.951,
+            -0.61
+          ],
+          "half_m": [
+            0.32,
+            0.949,
+            0.275
+          ],
+          "id": "асосӣ_дар_1",
+          "inward": [
+            0,
+            0,
+            -1
+          ],
+          "touching_triangles": {
+            "bound_near": 0,
+            "original_far": 0,
+            "stock_near": 22
+          }
+        },
+        {
+          "center_m": [
+            2.125,
+            0.951,
+            -0.61
+          ],
+          "half_m": [
+            0.32,
+            0.949,
+            0.275
+          ],
+          "id": "асосӣ_дар_2",
+          "inward": [
+            0,
+            0,
+            -1
+          ],
+          "touching_triangles": {
+            "bound_near": 0,
+            "original_far": 0,
+            "stock_near": 32
+          }
+        }
+      ],
+      "near": {
+        "cost": {
+          "bin_after": 133296,
+          "bin_before": 169176,
+          "glb_after": 136940,
+          "glb_before": 172244,
+          "lru16_after": 4400,
+          "lru32_after": 4372,
+          "primitives": 4,
+          "triangles": 2014,
+          "v_after": 4329,
+          "v_before": 6042
+        },
+        "file": "havlii_bogh_entry_near_indexed.glb",
+        "sha256": "b222981bb58c17efaf1db590f026d18a98f015fb216766a1f7a2625bbe991129"
+      },
+      "original_far": {
+        "immutable_git_blob": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+        "original_source_file": "havlii_bogh_far.glb",
+        "sha256": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0"
+      },
+      "reference_corrected_near": {
+        "file": "near/havlii_bogh_near.glb",
+        "sha256": "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b"
+      },
+      "threshold_ramps": {
+        "cost": {
+          "glb_bytes": 3620,
+          "hulls": 2,
+          "overhead_min_y_minus_ramp_max_y_m": 2.13,
+          "primitive_count": 1,
+          "triangles": 32
+        },
+        "file": "ramps/havlii_bogh_threshold.glb",
+        "instantiate_once_across_lods": true,
+        "preserve_existing_ground_shapes": true,
+        "sha256": "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697"
+      },
+      "updated_overhead_start_ids": 18,
+      "use_entries_from": "threshold-contract.json#/compound_assets/havlii_bogh/entries"
+    }
+  },
+  "index_tools_commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+  "index_tools_sha256": {
+    "import_check.py": "e5848213132cd05f63837d0c626db534bd8f5272fca17926b7f1d6ad0ca3b129",
+    "index.json": "a0582d8692d9b199a87231cf5155d43683daa08f33a1d4e9d515ed8b27ddf2f7",
+    "optimize.py": "a77ca448a1241f334a1a223fa8cacaff36528a0af878d95659f583ed22cc2680",
+    "overhead.json": "f6885e14cd280e7fc8c99df2b0dec8e85ee72780b5399d70fb62ac8ee9bdab0e",
+    "verify.py": "18508c3728eed113322288575e19c2d540e4fa9082580aa6cd422ede993cdb8c"
+  },
+  "original_commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+  "original_git_blobs": {
+    "LICENSE.txt": "73e8215ec5a01e299daf676520b9acb812bf1798",
+    "du_hujra_far.glb": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+    "du_hujra_near.glb": "0c7d6dd6c234ac338c277105bbeef8b9d7abb427",
+    "gil_i_safed_far.glb": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+    "gil_i_safed_near.glb": "e01acff3c649d5056be8ca9a5caee9872808ce66",
+    "havlii_bogh_far.glb": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+    "havlii_bogh_near.glb": "b4fc1b9f0b8c3985d86bbea2763f3b3ad667b17a",
+    "inventory.json": "391b064ad1aa302c01ba456d859207f4ddb447c4"
+  },
+  "overhead_sha256": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89",
+  "rule": "Select matching indexed near OR exact original far per compound. Keep one threshold mesh with exact hulls + entry directions from the threshold contract, all original proxies, and one set of entry-overhead-v2 boxes. Only near allows occupancy or contact. Neither v1 indexed geometry nor stock near belongs in this combination.",
+  "schema": "orom.lr093.entry-index-v2",
+  "state": "Optional; asset evidence only. Requires native and physical-device verification.",
+  "threshold_commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+  "threshold_sha256": {
+    "LICENSE.txt": "456e111b672ac40bb4cd733e9e57c1299eb9dd9fd0439ba5352452fa95ffb3b5",
+    "threshold-contract.json": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411",
+    "threshold-evidence.json": "70b9073aab057ca81efad4636859fe778fdda633dcafb75db101d7cb55e1f7a7"
+  },
+  "totals_near_plus_specified_extras": {
+    "bin_after": 334628,
+    "bin_before": 423360,
+    "flat_jump_witnesses": 4,
+    "glb_after": 344672,
+    "glb_before": 431824,
+    "hulls": 5,
+    "lru16_after": 11076,
+    "lru32_after": 11000,
+    "original_far_bytes": 139996,
+    "original_far_triangles": 1632,
+    "overhead_boxes": 80,
+    "primitives": 11,
+    "ramps_bytes": 9504,
+    "ramps_triangles": 80,
+    "remapped_starts": 37,
+    "retained_boxes": 114,
+    "triangles": 5040,
+    "v_after": 10871,
+    "v_before": 15120
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "compounds": {
+    "du_hujra": {
+      "byte_saving_embedded": 35164,
+      "byte_saving_glb": 34588,
+      "draw_primitives": 4,
+      "exact_far_bytes": 57420,
+      "exact_ordered_expanded_corners": 6120,
+      "exactly_rebound_boxes": 32,
+      "local_unique_verts": 4427,
+      "ramp_faces": 32,
+      "ramp_hulls": 2,
+      "remapped_starts": 19,
+      "triangles_with_exact_order_and_winding": 2040,
+      "unchanged_named_leaf_or_gate_meshes": 3,
+      "unchanged_old_proxies": 46
+    },
+    "gil_i_safed": {
+      "byte_saving_embedded": 17688,
+      "byte_saving_glb": 17260,
+      "draw_primitives": 3,
+      "exact_far_bytes": 31712,
+      "exact_ordered_expanded_corners": 2958,
+      "exactly_rebound_boxes": 12,
+      "local_unique_verts": 2115,
+      "ramp_faces": 16,
+      "ramp_hulls": 1,
+      "remapped_starts": 0,
+      "triangles_with_exact_order_and_winding": 986,
+      "unchanged_named_leaf_or_gate_meshes": 2,
+      "unchanged_old_proxies": 26
+    },
+    "havlii_bogh": {
+      "byte_saving_embedded": 35880,
+      "byte_saving_glb": 35304,
+      "draw_primitives": 4,
+      "exact_far_bytes": 50864,
+      "exact_ordered_expanded_corners": 6042,
+      "exactly_rebound_boxes": 36,
+      "local_unique_verts": 4329,
+      "ramp_faces": 32,
+      "ramp_hulls": 2,
+      "remapped_starts": 18,
+      "triangles_with_exact_order_and_winding": 2014,
+      "unchanged_named_leaf_or_gate_meshes": 3,
+      "unchanged_old_proxies": 42
+    }
+  },
+  "index_manifest_sha256": "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba",
+  "negative_controls": [
+    "gil_i_safed:stock-near-as-reference",
+    "gil_i_safed:one-triangle selector drift",
+    "gil_i_safed:one ramp omitted",
+    "havlii_bogh:stock-near-as-reference",
+    "havlii_bogh:one-triangle selector drift",
+    "havlii_bogh:one ramp omitted",
+    "havlii_bogh:stale stock selector",
+    "du_hujra:stock-near-as-reference",
+    "du_hujra:one-triangle selector drift",
+    "du_hujra:one ramp omitted",
+    "du_hujra:stale stock selector"
+  ],
+  "overhead_manifest_sha256": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89",
+  "scope": "Bit-exact corrected-near expansion and static pairing only. No native, frame time, memory, Android device or APK claims.",
+  "stock_asset_commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+  "stock_index_tools_commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+  "threshold_commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa"
+}
