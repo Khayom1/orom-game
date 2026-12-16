@@ -14,7 +14,11 @@ care/schedule receipts from the current plus immediately previous game
 day. Stable gameplay IDs are rechecked against the caller's existing
 verified data. A receipt records a household and actor, an immutable
 task ID, day and actual bounded start/end/elapsed minutes. Care additionally
-identifies the approved group and its exact member animal IDs; schedule
+identifies the approved group and its exact member animal IDs. Its
+`<day>:<group>:<phase>` token exactly matches canonical decimal game day,
+that group ID, and a known #75 phase (morning, midday, evening, escort
+out/in). No aliases, padding, fuzzy matches or stale-token relabeling;
+schedule
 receipts cannot carry those claims. Per-actor intervals cannot overlap.
 No name, coordinates, real date/location, balances, roles, home IDs,
 inventory records, or claims about opened shelters are recorded.
@@ -47,7 +51,7 @@ this result does not mean any actor actually provided care in Main.
   receipts and 24 per household/day; groups/actors/depth/IDs are separately
   bounded. Counts are defensive caps, not targets. The one-minute
   simulation endpoints include explicit end-of-day minute 1440.
-- Checksum detects corruption, **not malicious who can recompute it**.
+- Checksum detects corruption, **not forgery by someone who can recompute it**.
   The exact JSON roundtrip rejects duplicate keys, non-canonical encodings
   and permissive parse variants even if checksum is recomputed. Caller
   can supply a privately known minimum checkpoint stamp to reject stale

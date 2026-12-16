@@ -17,6 +17,7 @@ const MAX_RECEIPTS := 640
 const MAX_RECEIPTS_FAMILY_DAY := 24
 const MAX_DURATION := 720
 const DIGEST_BYTES := 32
+const CARE_PHASES := ["morning","midday","evening","escort_out","escort_in"]
 const STATE_KEYS := ["schema","catalog","seed","day","minute","receipts"]
 const RECEIPT_KEYS := ["household_id","kind","task_id","actor_id","group_id","animal_ids",
 	"day","start_min","end_min","elapsed_min"]
@@ -136,6 +137,10 @@ static func checkpoint_stamp(day: int, minute: int) -> int:
 		return -1
 	return day * (DAY_MINUTES + 1) + minute
 
+static func _care_token(token: String, day: int, group_id: String) -> bool:
+	var pieces: PackedStringArray = token.split(":",true)
+	return pieces.size() == 3 and pieces[0] == str(day) and pieces[1] == group_id and pieces[2] in CARE_PHASES
+
 static func _receipt(row: Variant, catalog: Dictionary, current_day: int, current_minute: int) -> Dictionary:
 	if not _fields(row,RECEIPT_KEYS) or not _identifier(row.household_id) or not _identifier(row.actor_id) \
 			or not _identifier(row.task_id,true) or not row.kind is String or row.kind not in ["care","schedule"] \
@@ -154,7 +159,8 @@ static func _receipt(row: Variant, catalog: Dictionary, current_day: int, curren
 		return {}
 	if row.kind == "care":
 		if row.actor_id != family.caretaker or not _identifier(row.group_id) or not family.groups.has(row.group_id) \
-				or animals.values != family.groups[row.group_id]:
+				or animals.values != family.groups[row.group_id] \
+				or not _care_token(row.task_id,int(row.day),row.group_id):
 			return {}
 	else:
 		if not row.group_id is String or row.group_id != "" or not animals.values.is_empty():

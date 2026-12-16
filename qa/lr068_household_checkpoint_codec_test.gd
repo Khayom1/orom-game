@@ -348,6 +348,13 @@ func run() -> void:
 		and refusal(Codec.append_observed(start.state,catalog,modified(a,"animal_ids",[known.animals[0],"alien_animal"]),asserted))
 		and refusal(Codec.append_observed(start.state,catalog,modified(a,"animal_ids",[known.animals[0],known.animals[0]]),asserted))
 		and refusal(Codec.append_observed(start.state,catalog,modified(a,"animal_ids",Array(range(17))),asserted)))
+	var before_bad_tokens := authority_calls
+	check("Care tokens bind the exact observed day/group and supported phase before invoking authority",
+		refusal(Codec.append_observed(start.state,catalog,modified(a,"task_id","209:%s:morning" % known.id),asserted))
+		and refusal(Codec.append_observed(start.state,catalog,modified(a,"task_id","210:lr060_bog_family_01_dog:morning"),asserted))
+		and refusal(Codec.append_observed(start.state,catalog,modified(a,"task_id","0210:%s:morning" % known.id),asserted))
+		and refusal(Codec.append_observed(start.state,catalog,modified(a,"task_id","210:%s:planned" % known.id),asserted))
+		and authority_calls == before_bad_tokens)
 	var old := modified(a,"day",209)
 	var future := modified(a,"day",211)
 	check("Retroactive, future, unfinished, non-integral and impossible elapsed receipts refuse",
