@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Рангҳои Панҷ · OROM field studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c352e;background:#f8f6ef;font:16px/1.5 system-ui,sans-serif}
+header{background:#15362f;color:#fff8e8;border-bottom:5px solid #d47d4b}
+main,.wrap{width:min(1260px,94vw);margin:auto}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:22px 0}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.15;font-family:Georgia,Cambria,serif;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(1.8rem,4vw,2.9rem)}h2{font-size:clamp(1.65rem,3vw,2.25rem)}h3{font-size:1.4rem}
+.eyebrow,.stat small,.meta,summary{font:600 .73rem/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow{color:#f9cda6;margin-bottom:.3rem}.meta{color:#605646}header p{color:#e6e5d3;font-size:.91rem}
+nav,.switch, .row,.bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.row{justify-content:space-between;gap:1rem}
+nav{margin:1.2rem 0 1.5rem;gap:.6rem;border-bottom:1px solid #c6ccc0}
+button,select,input{font:inherit;color:inherit;background:#fdfcf6;border:1px solid #bdc6b8;border-radius:6px;min-height:43px;padding:.5rem .84rem;cursor:pointer}
+select,input{max-width:100%;min-width:0}input{cursor:text}button:hover{background:#e4eadd}button[aria-pressed=true]{background:#215144;color:white;border-color:#215144}
+nav button{font-weight:600;border:none;border-radius:0;background:none;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{background:none;color:#85421f;border-bottom-color:#b95726}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e8813c;outline-offset:2px}
+[hidden]{display:none!important}.row{margin:1rem 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+figure,article,.note{border:1px solid #d3d5c7;border-radius:10px;background:#fffef9;overflow:hidden;min-width:0}
+figure img{display:block;width:100%;height:auto;background:#edebe0}.caption{padding:1rem;display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.stat b,.stat small{display:block}.stat small{font-size:.66rem;letter-spacing:.04em;color:#57665c}.stat b{font-variant-numeric:tabular-nums}
+.tag{font-weight:700;color:#743f22;background:#f2e2cd;border-radius:3px;padding:.25rem .55rem}
+.note{padding:1rem 1.15rem;margin-top:1rem;display:grid;gap:.65rem;grid-template-columns:1fr 1fr}
+.note p{font-size:.93rem}.key{color:#754124;font-weight:700}.quiet{color:#506158;font-size:.9rem}
+.bar{margin:1rem 0;gap:.8rem}.bar label{display:flex;align-items:center;gap:.5rem;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:.92rem;margin:1rem 0}
+article{padding:1rem}.models,.ground{image-rendering:auto;display:block;overflow:hidden;margin:.7rem 0;border-radius:6px;background-color:#edebe0;background-repeat:no-repeat}
+.models{aspect-ratio:432/166;background-image:url(media/pairs.webp);background-size:400% 2100%}
+.ground{aspect-ratio:3;display:flex;align-items:stretch;gap:3px;background:none}.tile{width:33.333%;background-image:url(media/tiles.webp);background-size:800% 300%}
+article .bar{justify-content:space-between;margin:.4rem 0}summary{cursor:pointer;padding:.65rem 0;color:#814825}
+details code{display:block;overflow-wrap:anywhere;font-size:.78rem;line-height:1.7}details p{font-size:.86rem}
+footer{margin:2rem 0;padding:1.2rem 0;border-top:1px solid #c6ccc0;color:#526458;font-size:.85rem}
+@media(max-width:780px){header .wrap{display:block}header p{margin-top:.5rem}nav{gap:0}nav button{padding:.6rem .48rem;font-size:.91rem}
+ .note,.pair{grid-template-columns:1fr}.row{gap:.5rem}button,select{font-size:.93rem;padding:.5rem .64rem}.caption{padding:.8rem}}
+@media(max-width:440px){.bar label{flex-wrap:wrap}.stat small{font-size:.58rem}.caption{font-size:.9rem}.pair{gap:.55rem}}
+</style>
+<script src="media/data.js" defer></script>
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><div><div class="eyebrow">OROM &nbsp; / &nbsp; Visual studies &nbsp; 075</div><h1 lang="tg">Рангҳои Панҷ</h1></div>
+<p>Lower Panj · fictional rural district<br>Offline studio views, not gameplay</p></div></header>
+<main>
+<noscript>Enable local JavaScript for the controls, or open the numbered media files directly. See README.md for the index.</noscript>
+<nav aria-label="Review sections"><button data-tab="studies" aria-pressed="true">Field studies</button><button data-tab="models" aria-pressed="false">83 pairs</button><button data-tab="tiles" aria-pressed="false">8 surfaces</button></nav>
+<section id="studies">
+<div id="sites" class="switch" role="group" aria-label="Study"></div>
+<div class="row"><h2 id="heading"></h2><div id="angle" class="switch" role="group" aria-label="Camera"></div></div>
+<div class="row"><div id="states" class="switch" role="group" aria-label="Variant"></div><span id="frame" class="meta"></span></div>
+<div class="pair" id="compare" aria-live="polite"></div>
+<div class="note"><p id="description"></p><p id="decision"></p></div>
+<details><summary>Placement key &amp; mesh paths</summary><p>Metres in X, Y, Z order. No rotations or scaling. The staff and water strip are diagram marks, not game assets.</p><div id="placements"></div></details>
+</section>
+<section id="models" hidden>
+<h2>Matched silhouettes</h2>
+<p class="quiet">Near at left · far at right. One scale per card. Lowest filled-mask overlap across six angles, not a quality score.</p>
+<div class="bar">
+<label>Find <input id="query" type="search" placeholder="e.g. apricot"></label>
+<label>Group <select id="group"><option value="">All packets</option><option value="64">Base #64</option><option value="71">Visual alternatives</option><option value="72">Seasonal</option><option value="73c">Courtyard</option><option value="73u">Utility</option></select></label>
+<label>Order <select id="order"><option value="name">Name</option><option value="overlap">Lowest overlap</option><option value="triangles">Most near triangles</option></select></label></div>
+<p id="count" aria-live="polite"></p>
+<div id="cards" class="grid"></div>
+</section>
+<section id="tiles" hidden>
+<h2>Ground materials</h2>
+<p class="quiet">Left to right: sRGB color, +Y tangent normal and linear roughness. The three previews show one period. Repeat on U and V.</p>
+<div id="materials" class="grid"></div>
+<div class="note"><p>24 distinct PNG maps: 1,944,766 B. Nine mip levels from 256 to 1, full blocks at the two smallest sizes.</p><p>ETC2 RGB8 + EAC RG11 + EAC R11: estimated 1,398,528 B for all eight sets, versus 349,632 B if only albedo is resident. Do not assume those import settings.</p></div>
+</section>
+<footer>Mesh counts include repeated instances in each field study, but GLB bytes count each distinct file once. The embedded column is part of the GLB size, not an extra charge. No terrain geometry or diagnostic annotations are counted. No Android build or handset frame time was measured.
+<details><summary>Source commits and texture accounting</summary><div id="pins"></div><p>Each of the three LR-071 near meshes embeds the same 7,160-byte atlas: 21,480 B inside the GLBs. The separate source PNG is another 7,160 B on disk, not additional unique texture data. GPU sharing is unverified.</p></details></footer>
+</main>
+</body></html>
