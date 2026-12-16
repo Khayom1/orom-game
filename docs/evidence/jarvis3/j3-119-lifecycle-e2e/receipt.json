@@ -1,0 +1,206 @@
+{
+  "binding": {
+    "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "commit_pins": {
+      "condition": "d1b37f195c881225d904aa9166df660dc6d450f8",
+      "physics": "07144e70a89254677a387ec56243a34cfd677509",
+      "workshop": "f66511f0df7e6617e4b2ff59b06ca69c30667ddb"
+    },
+    "condition_module_sha256": "d719f5c9ee4d157c95a79b63a20bf4a035caba2938f8f27846391e66069303d1",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "engine_version": "4.6.3.stable.official.7d41c59c4",
+    "physics_project_sha256": {
+      "benchmark.gd": "7be1530bd65b0dc556490528153a9c4ac7168a94f1fce9caa769ef868d797400",
+      "project.godot": "22f2f45018cf3c87b4087e0adb352f85c0674f8313c0880ce58350e59a084c4b",
+      "vehicle_body.gd": "5cb85aa858d955cc3c7f14362c8dd7bd3f6a8cb2b356ed81830611b296b80f59",
+      "vehicle_spec.gd": "43a5f783e82462e2b213d1373f928d0d5e9467828232390a70c70e80f693fce3"
+    },
+    "physics_receipt_sha256": "31647c2f6b9cbe0ea502953fc28d05e01c6fee3fb3727a05b7a84ae4f88a6ed5",
+    "workshop_module_sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f"
+  },
+  "camera_or_device_evidence": false,
+  "lifecycle": {
+    "fictional_repair": {
+      "condition_round_trip_sha256": "ed9cda89bb0df9fcadba4ccfd92c84f85e508cf6dd31d22ab6d8a3da61b3062b",
+      "fee_minor_units": null,
+      "fuel_ml_after_repair": 36999,
+      "fuel_ml_after_sample": 36999,
+      "fuel_ml_initial": 37000,
+      "initial_body": 7500,
+      "non_body_components_unchanged_by_service": true,
+      "odometer_m_after_sample_and_service": 16,
+      "parts_used": {
+        "panel_fasteners": 1,
+        "panel_kit": 1
+      },
+      "post_impact_body": 4680,
+      "post_repair_condition_sha256": "bbc7ba5db522d375db26a43f74fca00e0202bffb92f7104dbe36ac7e8363b4bf",
+      "post_service_body": 8500,
+      "same_order_live_replay_rejection": "STALE_CONDITION",
+      "synthetic_labor_minutes": 125,
+      "unrelated_vehicle_fields_unchanged_by_service": true,
+      "workshop_revision_after": 42
+    },
+    "healthy_control": {
+      "initial_body": 10000,
+      "post_impact_body": 7180,
+      "repair_body_available": false
+    },
+    "physics_factors_in_both_starting_states": {
+      "brakes": 1.0,
+      "engine": 1.0,
+      "steering": 1.0,
+      "suspension": 1.0,
+      "tires": 1.0,
+      "transmission": 1.0
+    },
+    "projected_factors_after_collision_and_body_service": {
+      "brakes": 0.9295,
+      "engine": 0.7209,
+      "steering": 0.8003,
+      "suspension": 0.8296,
+      "tires": 0.9472,
+      "transmission": 0.9207
+    },
+    "same_impact_loss_permyriad": {
+      "battery": 1028,
+      "body": 2820,
+      "brakes": 705,
+      "cooling": 2791,
+      "engine": 1615,
+      "steering": 1997,
+      "suspension": 1704,
+      "tires": 528,
+      "transmission": 793
+    },
+    "sample": {
+      "distance_m": 16,
+      "duration_s": 3,
+      "engine_on_s": 3,
+      "impact_delta_v_mm_s": 11500,
+      "impact_zone": "front",
+      "powered_distance_m": 16,
+      "sample_id": 1
+    },
+    "sample_phase": {
+      "excluded_settle_ticks": 150,
+      "late_exit_ticks": 25
+    },
+    "severe_impact": false
+  },
+  "limits": [
+    "GodotPhysics3D 60Hz desktop headless, exact isolated pickup fixture only.",
+    "Peak longitudinal pre-hit speed minus delayed exit speed is not a collision-impulse measurement.",
+    "Distance and powered distance are rounded projected displacement proxies; temperature, load and detailed fuel are unmeasured.",
+    "Synthetic starting body wear, stock, game-minute service window and condition/repair model; not stock integration or real saves."
+  ],
+  "native_capture_repetitions": [
+    {
+      "exit_code": 0,
+      "measurement": {
+        "abs_enabled": true,
+        "abs_reductions": 0,
+        "avg_contact_count": 4.0,
+        "condition_factors": {
+          "brakes": 1.0,
+          "engine": 1.0,
+          "steering": 1.0,
+          "suspension": 1.0,
+          "tires": 1.0,
+          "transmission": 1.0
+        },
+        "cross_slope_deg": 0.0,
+        "engine": "4.6.3-stable (official)",
+        "failure": "",
+        "finish_displacement_m": 15.5843,
+        "finish_lateral_m": -0.0014,
+        "finish_speed_m_s": 0.0009,
+        "fixture": "collision",
+        "friction_cap_violations": 0,
+        "high_slip_samples": 0,
+        "hit_tick": 154,
+        "impact_exit_speed_m_s": 0.0009,
+        "invalid_load": false,
+        "mass_kg": 1475.0,
+        "min_contact_count": 4,
+        "pre_impact_peak_speed_m_s": 11.5005,
+        "schema": 1,
+        "sim_ticks_per_second": 60,
+        "slope_deg": 0.0,
+        "startup_compression_m": [
+          0.1041,
+          0.1041,
+          0.1152,
+          0.1152
+        ],
+        "startup_contacts": 4,
+        "startup_height_m": 0.5954,
+        "startup_loads_n": [
+          3434.4092,
+          3434.4092,
+          3800.4594,
+          3800.4594
+        ],
+        "startup_speed_m_s": 0.0,
+        "surface": "asphalt",
+        "tick_count": 330,
+        "vehicle": "farm_pickup",
+        "wetness": 0.0
+      }
+    },
+    {
+      "exit_code": 0,
+      "measurement": {
+        "abs_enabled": true,
+        "abs_reductions": 0,
+        "avg_contact_count": 4.0,
+        "condition_factors": {
+          "brakes": 1.0,
+          "engine": 1.0,
+          "steering": 1.0,
+          "suspension": 1.0,
+          "tires": 1.0,
+          "transmission": 1.0
+        },
+        "cross_slope_deg": 0.0,
+        "engine": "4.6.3-stable (official)",
+        "failure": "",
+        "finish_displacement_m": 15.5843,
+        "finish_lateral_m": -0.0014,
+        "finish_speed_m_s": 0.0009,
+        "fixture": "collision",
+        "friction_cap_violations": 0,
+        "high_slip_samples": 0,
+        "hit_tick": 154,
+        "impact_exit_speed_m_s": 0.0009,
+        "invalid_load": false,
+        "mass_kg": 1475.0,
+        "min_contact_count": 4,
+        "pre_impact_peak_speed_m_s": 11.5005,
+        "schema": 1,
+        "sim_ticks_per_second": 60,
+        "slope_deg": 0.0,
+        "startup_compression_m": [
+          0.1041,
+          0.1041,
+          0.1152,
+          0.1152
+        ],
+        "startup_contacts": 4,
+        "startup_height_m": 0.5954,
+        "startup_loads_n": [
+          3434.4092,
+          3434.4092,
+          3800.4594,
+          3800.4594
+        ],
+        "startup_speed_m_s": 0.0,
+        "surface": "asphalt",
+        "tick_count": 330,
+        "vehicle": "farm_pickup",
+        "wetness": 0.0
+      }
+    }
+  ],
+  "schema": "orom.j3.lr119.measure-mechanics-lifecycle.v1"
+}
