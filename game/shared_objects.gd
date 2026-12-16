@@ -32,6 +32,7 @@ var _pending_at := 0
 var _pending_release := -1
 var _request_times := {}
 var _bird_clock := 0.0
+var _bird_sample_age: Array[float] = []
 var _last_state := "offline"
 var _paused := false
 var _received_baseline := false
@@ -48,7 +49,8 @@ func setup(world: Node3D, world_product: Node) -> void:
 			child.touched_water.connect(_water_event.bind(index))
 	for bird in game.life.birds:
 		if birds.size()>=MAX_BIRDS:break
-		birds.append(bird);_bird_targets.append({})
+		birds.append(bird);_bird_targets.append({});_bird_sample_age.append(0.0)
+	game.life.bird_observer_provider = bird_authority_observers
 	interaction.item_available=item_available
 	interaction.performed.connect(_performed)
 	lan.peer_left.connect(_peer_left)
@@ -154,6 +156,27 @@ func _actor_state(peer_id: int) -> Dictionary:
 	var state:Dictionary=lan.player_states.get(peer_id,{})
 	if state.is_empty() or Time.get_ticks_msec()-int(state.get("host_tick",0))>STALE_PEER_MS:return {}
 	return state
+
+# The local player is already sampled by Bird. No avatar interpolation,
+# profile data, unapproved RPC row or stale map location enters perception.
+func bird_authority_observers() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if replica or not _host():
+		return result
+	for key in lan.peers:
+		if result.size() >= lan.MAX_PLAYERS - 1:
+			break
+		if typeof(key) != TYPE_INT or key <= 0 or key == _local_id():
+			continue
+		var row := _actor_state(key)
+		if not row.has("host_tick") or int(row.host_tick) > Time.get_ticks_msec():
+			continue
+		if not row.get("position") is Vector3 or not row.position.is_finite():
+			continue
+		if not row.get("velocity") is Vector3 or not row.velocity.is_finite():
+			continue
+		result.append({"peer_id": key, "position": row.position, "velocity": row.velocity})
+	return result
 
 func _peer_exists(peer_id: int) -> bool:
 	return peer_id>0 and (peer_id==_local_id() or lan.peers.has(peer_id))
@@ -348,7 +371,11 @@ func role_changed(is_replica: bool) -> void:
 			else:
 				_clear_local_hand(index);stone.held=false;stone.freeze=true;stone.collision_mask=0
 		_last_state=state
-	for bird in birds:bird.set_process(not replica)
+	_bird_clock = 0.0
+	for index in birds.size():
+		_bird_targets[index] = {}
+		_bird_sample_age[index] = 0.0
+		birds[index].set_simulation_authority(not replica)
 
 func capture_state() -> Dictionary:
 	var stone_rows:Array=[]
@@ -393,15 +420,35 @@ func receive_state(value: Dictionary) -> void:
 					game._add_ripple(splash.at,clampf(float(splash.get("power",0.3)),0,1));metrics.splashes+=1
 				_seen_splash[index]=int(splash.get("serial",0))
 	for row in value.birds:
-		if not row is Dictionary:continue
-		var index:=int(row.get("id",-1))
-		if index<0 or index>=birds.size() or not row.get("position") is Vector3 or not row.position.is_finite() or not row.get("rotation") is Vector3 or not row.rotation.is_finite():continue
-		if str(row.get("state","")) not in ["forage","drink","rest","alert","fly","perch"]:continue
-		_bird_targets[index]=row
-		if not _received_baseline:birds[index].global_position=row.position
-	var clock:=float(value.get("clock",_bird_clock))
-	if is_finite(clock):_bird_clock=clock
+		if not row is Dictionary or not _valid_bird_row(row):
+			continue
+		var index: int = row.id
+		if _bird_targets[index].is_empty():
+			birds[index].global_position = row.position
+		_bird_targets[index] = row.duplicate()
+		_bird_sample_age[index] = 0.0
+	var clock: Variant = value.get("clock")
+	if typeof(clock) in [TYPE_INT, TYPE_FLOAT] and is_finite(clock) and clock >= 0.0:
+		_bird_clock = clock
 	_received_baseline=true;metrics.snapshots+=1
+
+# Accept only fields already sent by capture_state; malformed rows leave
+# the previous valid pose and its local presentation clock untouched.
+func _valid_bird_row(row: Dictionary) -> bool:
+	if typeof(row.get("id")) != TYPE_INT or row.id < 0 or row.id >= birds.size():
+		return false
+	if row.get("state") not in ["forage","drink","rest","alert","fly","perch"]:
+		return false
+	if row.get("landing") not in ["forage","drink","rest","alert","perch"]:
+		return false
+	for field in ["position", "rotation", "flight_start", "flight_end"]:
+		if not row.get(field) is Vector3 or not row[field].is_finite():
+			return false
+	for field in ["heading", "age", "flight_elapsed", "flight_height", "flight_duration"]:
+		if typeof(row.get(field)) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(row[field]):
+			return false
+	return (row.age >= 0.0 and row.flight_elapsed >= 0.0 and row.flight_height >= 0.0
+		and row.flight_duration > 0.0)
 
 func _valid_stone_row(row: Dictionary) -> bool:
 	var index:=int(row.get("id",-1))
@@ -447,14 +494,23 @@ func _tick_birds(delta: float) -> void:
 		if row.is_empty():continue
 		var bird:=birds[index]
 		bird.global_position=bird.global_position.lerp(row.position,1.0-exp(-delta*15.0))
-		bird.rotation=bird.rotation.lerp(row.rotation,1.0-exp(-delta*15.0))
-		bird.heading=float(row.get("heading",bird.rotation.y));bird.state=str(row.state);bird.state_age=float(row.get("age",0))+delta
-		for field in ["flight_start","flight_end"]:
-			if row.get(field) is Vector3 and row[field].is_finite():bird.set(field,row[field])
-		for field in ["flight_elapsed","flight_duration","flight_height"]:
-			var number:=float(row.get(field,1.0))
-			if is_finite(number):bird.set(field,number)
-		bird._landing_state=str(row.get("landing","rest"))
+		var weight := 1.0 - exp(-delta * 15.0)
+		var pose := bird.rotation.lerp(row.rotation, weight)
+		pose.y = lerp_angle(bird.rotation.y, row.rotation.y, weight)
+		bird.rotation = pose
+		_bird_sample_age[index] += delta
+		bird.heading = row.heading
+		bird.state = row.state
+		bird.state_age = row.age + _bird_sample_age[index]
+		bird.flight_start = row.flight_start
+		bird.flight_end = row.flight_end
+		bird.flight_duration = row.flight_duration
+		bird.flight_height = row.flight_height
+		bird.flight_elapsed = row.flight_elapsed
+		if row.state == "fly":
+			# Only the phase advances. A replica cannot choose a landing.
+			bird.flight_elapsed = minf(row.flight_elapsed + _bird_sample_age[index], row.flight_duration)
+		bird._landing_state = row.landing
 		bird._animate(delta,_bird_clock)
 
 func _notification(what: int) -> void:
