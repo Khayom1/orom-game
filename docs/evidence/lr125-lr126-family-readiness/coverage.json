@@ -1,0 +1,562 @@
+{
+  "civic_candidates": [
+    {
+      "label": "Мактаби Дебланд",
+      "real_open_or_staffed_service_evidenced": false,
+      "reference_window": [
+        480,
+        930
+      ],
+      "source_id": "lr106_debland_school"
+    },
+    {
+      "label": "Дармонгоҳи алтернативии Суман",
+      "real_open_or_staffed_service_evidenced": false,
+      "reference_window": [
+        480,
+        1020
+      ],
+      "source_id": "lr106_chikal_suman_east_candidate"
+    },
+    {
+      "label": "Нуқтаи роҳнамоии Ёҳғанд",
+      "real_open_or_staffed_service_evidenced": false,
+      "reference_window": [
+        480,
+        1080
+      ],
+      "source_id": "lr106_yoqand_public_help_candidate"
+    }
+  ],
+  "effects": {
+    "current_presence_or_work_proved": false,
+    "github_or_public_state_write": false,
+    "godot_native_device_apk_or_ci_run": false,
+    "new_house_NPC_job_or_permission": false,
+    "stock_shared_writer_or_save_mutated": false
+  },
+  "future_native_handoff": [
+    {
+      "id": "N1_identity_on_screen",
+      "must_show_when_separately_authorized": "Only when separately authorized, record actual visible NPC model and exact stable ID at each of the nine anchors. Do not treat a name/roster or scene entry as a visible NPC. Record duplicates and missing IDs instead of silently spawning replacements.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N2_same_resident_own_home",
+      "must_show_when_separately_authorized": "Observe the same ID leaving an allowed state and returning to its own exact house in a later cut; audit distinct occupancy/slots and no simultaneous home and work or two rooms. No teleport or wrong-house success.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N3_weather_rest_before_work",
+      "must_show_when_separately_authorized": "On matched current samples compare fair versus worsening weather, sufficient versus inadequate rest and safe versus unsafe conditions. A house meeting needs both people already there and available. Observe no work/meeting when held; stop if source changes.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N4_actual_work_separate_authority",
+      "must_show_when_separately_authorized": "For any separately authorized live work, demonstrate the exact actor, own permitted post, individual shift (not opening hours), current arrival, applicable supply, qualification and work permission. Workshop and tea roles, and role/location versus repairs, remain separate. No claim for the other six homes or civic/transit jobs.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N5_route_and_garden_veto",
+      "must_show_when_separately_authorized": "Record an authorized route and return on an actual loaded scene, including blocked/unsafe reroute or safe hold. An optional own-garden positive never overrides approaching weather, unknown footing or an existing route. Do not create a new farm or orchard.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N6_no_cross_house_or_keys",
+      "must_show_when_separately_authorized": "Verify unrelated or foreign-house actor cannot gain a private room, bed or household role from kinship/presence. In separately scoped vehicle work require an independently authorized exact actor/current key/custody/vehicle, never a similar car, household label or registry pair.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N7_unplaced_and_paper_stay_unknown",
+      "must_show_when_separately_authorized": "Neither p023 nor a roster-only child/elder gains placement, duty, school attendance or a physical bed/body from this test. Verify no derived saves or state writes in a read-only observation run.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    },
+    {
+      "id": "N8_civic_proposals_not_workplaces",
+      "must_show_when_separately_authorized": "Do not treat school, alternate clinic or public-help hours as a staffed service or family job. Any later activation requires its own assignment, access, authority and independent evidence.",
+      "status": "NOT_RUN_REQUIRES_SEPARATE_AUTHORIZED_NATIVE"
+    }
+  ],
+  "grounded_household_rows": [
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "navruz",
+          "label": "Наврӯз"
+        },
+        {
+          "id": "mehrona",
+          "label": "Меҳрона"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 4,
+        "partner": 1
+      },
+      "classification": "no_accepted_specific_livelihood_reference",
+      "household": "family_01",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "rest"
+      ],
+      "livelihood_references": [],
+      "paper_only": {
+        "children_and_adolescents": 2,
+        "elders": 0
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "sarband",
+      "site_label": "Сарбанд",
+      "source_house": "home_01"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "farhod",
+          "label": "Фарҳод"
+        },
+        {
+          "id": "shirin",
+          "label": "Ширин"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 3,
+        "partner": 1
+      },
+      "classification": "no_accepted_specific_livelihood_reference",
+      "household": "family_02",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "paper_elder_help",
+        "rest"
+      ],
+      "livelihood_references": [],
+      "paper_only": {
+        "children_and_adolescents": 1,
+        "elders": 1
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "sarband",
+      "site_label": "Сарбанд",
+      "source_house": "home_02"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "bahrom",
+          "label": "Баҳром"
+        },
+        {
+          "id": "gulnora",
+          "label": "Гулнора"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 4,
+        "partner": 1
+      },
+      "classification": "no_accepted_specific_livelihood_reference",
+      "household": "family_03",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "rest"
+      ],
+      "livelihood_references": [],
+      "paper_only": {
+        "children_and_adolescents": 2,
+        "elders": 0
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "sarband",
+      "site_label": "Сарбанд",
+      "source_house": "home_03"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "bog_rustam",
+          "label": "Рустам"
+        },
+        {
+          "id": "bog_mavluda",
+          "label": "Мавлуда"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 4,
+        "partner": 1
+      },
+      "classification": "existing_work_post_reference_only",
+      "household": "bog_family_01",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "rest"
+      ],
+      "livelihood_references": [
+        {
+          "actor": "Рустам",
+          "actor_id": "bog_rustam",
+          "display_role": "нонпаз",
+          "kind": "existing_work_post_reference_only",
+          "post": "bogiston_staff",
+          "role": "baker",
+          "venue": "bogiston_service"
+        },
+        {
+          "actor": "Мавлуда",
+          "actor_id": "bog_mavluda",
+          "display_role": "фурӯшанда",
+          "kind": "existing_work_post_reference_only",
+          "post": "bogiston_assistant",
+          "role": "shopkeeper",
+          "venue": "bogiston_service"
+        }
+      ],
+      "paper_only": {
+        "children_and_adolescents": 2,
+        "elders": 0
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "bogiston",
+      "site_label": "Боғистон",
+      "source_house": "bog_home_01"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "bog_said",
+          "label": "Саид"
+        },
+        {
+          "id": "bog_zebo",
+          "label": "Зебо"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 5,
+        "partner": 1
+      },
+      "classification": "optional_own_garden_reference_only",
+      "household": "bog_family_02",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "paper_elder_help",
+        "rest"
+      ],
+      "livelihood_references": [
+        {
+          "actor": "Саид",
+          "actor_id": "bog_said",
+          "display_role": "боғчаи ихтиёрии худӣ",
+          "kind": "optional_own_garden_reference_only",
+          "post": "bog_home_02_garden",
+          "role": "garden",
+          "venue": "bog_home_02"
+        },
+        {
+          "actor": "Зебо",
+          "actor_id": "bog_zebo",
+          "display_role": "боғчаи ихтиёрии худӣ",
+          "kind": "optional_own_garden_reference_only",
+          "post": "bog_home_02_garden_b",
+          "role": "household",
+          "venue": "bog_home_02"
+        }
+      ],
+      "paper_only": {
+        "children_and_adolescents": 2,
+        "elders": 1
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "bogiston",
+      "site_label": "Боғистон",
+      "source_house": "bog_home_02"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "bog_aziz",
+          "label": "Азиз"
+        },
+        {
+          "id": "bog_madina",
+          "label": "Мадина"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 2,
+        "partner": 1
+      },
+      "classification": "no_accepted_specific_livelihood_reference",
+      "household": "bog_family_03",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "rest"
+      ],
+      "livelihood_references": [],
+      "paper_only": {
+        "children_and_adolescents": 1,
+        "elders": 0
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "bogiston",
+      "site_label": "Боғистон",
+      "source_house": "bog_home_03"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "cha_somon",
+          "label": "Сомон"
+        },
+        {
+          "id": "cha_nigina",
+          "label": "Нигина"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 6,
+        "partner": 1
+      },
+      "classification": "existing_work_post_reference_only",
+      "household": "cha_family_01",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "rest"
+      ],
+      "livelihood_references": [
+        {
+          "actor": "Сомон",
+          "actor_id": "cha_somon",
+          "display_role": "усто",
+          "kind": "existing_work_post_reference_only",
+          "post": "chashmasor_staff",
+          "role": "mechanic",
+          "venue": "chashmasor_service"
+        },
+        {
+          "actor": "Нигина",
+          "actor_id": "cha_nigina",
+          "display_role": "мизбони чойхона",
+          "kind": "existing_work_post_reference_only",
+          "post": "chashmasor_assistant",
+          "role": "tea_host",
+          "venue": "chashmasor_service"
+        }
+      ],
+      "paper_only": {
+        "children_and_adolescents": 3,
+        "elders": 0
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "chashmasor",
+      "site_label": "Чашмасор",
+      "source_house": "cha_home_01"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "cha_yusuf",
+          "label": "Юсуф"
+        },
+        {
+          "id": "cha_sitora",
+          "label": "Ситора"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 3,
+        "partner": 1
+      },
+      "classification": "no_accepted_specific_livelihood_reference",
+      "household": "cha_family_02",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "paper_elder_help",
+        "rest"
+      ],
+      "livelihood_references": [],
+      "paper_only": {
+        "children_and_adolescents": 1,
+        "elders": 1
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "chashmasor",
+      "site_label": "Чашмасор",
+      "source_house": "cha_home_02"
+    },
+    {
+      "actual_visibility_occupancy_work_or_return_verified": false,
+      "adults": [
+        {
+          "id": "cha_jamshed",
+          "label": "Ҷамшед"
+        },
+        {
+          "id": "cha_firuza",
+          "label": "Фирӯза"
+        }
+      ],
+      "authored_kinship_edges": {
+        "parent_of": 4,
+        "partner": 1
+      },
+      "classification": "no_accepted_specific_livelihood_reference",
+      "household": "cha_family_03",
+      "inert_routine_examples": [
+        "clean",
+        "cook",
+        "meal",
+        "paper_child_check_in",
+        "rest"
+      ],
+      "livelihood_references": [],
+      "paper_only": {
+        "children_and_adolescents": 2,
+        "elders": 0
+      },
+      "simulated_days": 14,
+      "simulated_slices": 98,
+      "site": "chashmasor",
+      "site_label": "Чашмасор",
+      "source_house": "cha_home_03"
+    }
+  ],
+  "p023": {
+    "current_bed_body_work_school_or_route_verified": false,
+    "current_stock_house_neither_assigned_nor_inferred": true,
+    "fictional_roster_members": 3
+  },
+  "provenance": {
+    "fictional_roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "fictional_roster_revision": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "schema": "orom.lr125-126.grounded-family-readiness-list/1",
+  "source_pins": {
+    "civic_manifest": "c5f810e2e44542ec597b84c11aba05ed1d40f08b66fd8bd80358e7e25cd45f90",
+    "civic_peer": "f827081118d75c3c6624f47a28f29c33a4f3ad06ead8dd593d6b25dfafde4566",
+    "civic_replay": "a6c1fd381889dbeba6bb57314011d6fdba32e8920c2a1ec088c5ba707338a088",
+    "garden_peer": "527a3b2e98059a6258a77f19f0294bad2def8214b0c9531d30c7ba1aabf94f13",
+    "graph_manifest": "c46fc23ba86bc4f76c48d50d93c81a47cf2d270f26ae20cf7dcc4db082505b0a",
+    "graph_peer": "74c1d398d13b92af0e67b2a1bbb0d1845f6ae3d402248491b52984964df584f8",
+    "graph_replay": "ed0aa9b4f3bf41b32b7fd0fe66faf852cc4799279866f7332559dcaeb65a8b1c",
+    "livelihood_catalog": "a21ec8ae5962169c0a816fd05450eaedfe75b0b56649c503f7d0fc808890e19b",
+    "livelihood_manifest": "4c44be45ce911ce99f39a49a0b4a9d3ef5259360612f6bcfece513a6d5441499",
+    "livelihood_peer": "b610ca98c6ae39ce2734a4fc91947dd12e1b40a8122c87318aa2305518cbbece",
+    "livelihood_replay": "aa7b22a68d10f188e91c9c8aa13d41645e007b94cd984926781f7344853239b7",
+    "presence": "ed0cb059e62107b0c1f22ef57dce80201fb7b41938a384c087e016e8e69336a5",
+    "presence_peer": "07e8530419c95b0ccff446886677f076465e5df04164f1634b2949a4fc94f30a",
+    "roster": "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298",
+    "routine_boundary": "a5115d2141097c7fd722a51367709c763018b100fdf9db953d0e43c88a215300",
+    "routine_catalog": "3901ef339f179e914e72f6f81d42609e56a20b1852578959a74a9f9595b91d00",
+    "routine_manifest": "866c565c59e7ebeb1370b055bfa221738db4e97012ee5c82504e6301e750b260",
+    "routine_peer": "384383833aa6564a98955228ded2555c72535faaccda873efa6403ab04db70cb",
+    "routine_replay": "41c095e2f7b213622772d57aee366f763dcb3699e5bee5c02c3418b52eed80e4",
+    "vehicle_seam_peer": "b4c7c778a1aef73c3c2eab4eed83f0e69226495c6accf9ff03ae3611d33c8b42"
+  },
+  "status": "SOURCE_COVERAGE_REPRODUCED__ACTUAL_GODOT_INTEGRATION_NOT_RUN",
+  "targeted_detached_negative_controls_all_held": [
+    "40_roster_labels_are_not_40_houses",
+    "paper_dependent_cannot_acquire_body",
+    "paper_dependent_cannot_acquire_bed",
+    "foreign_partner_not_same_home",
+    "routine_cannot_be_reused_for_another_pair",
+    "roster_teacher_label_is_not_staff_assignment",
+    "own_garden_cannot_cross_home",
+    "p023_has_no_stock_footing",
+    "reference_civic_hours_are_not_actual_open_minutes",
+    "vehicle_registry_reference_cannot_be_current_source_issuance"
+  ],
+  "totals": {
+    "age_labels": {
+      "adolescent": 30,
+      "adult": 71,
+      "child": 45,
+      "elder": 13
+    },
+    "authored_kinship_edge_types": {
+      "grandparent_of": 6,
+      "guardian_of": 12,
+      "parent_of": 137,
+      "partner": 26,
+      "sibling": 4
+    },
+    "dependents_in_nine_stock_houses_only_paper": {
+      "paper_child": 16,
+      "paper_elder": 3
+    },
+    "existing_individual_work_post_references": 4,
+    "fictional_roster_adults_and_elders": 84,
+    "fictional_roster_households": 40,
+    "fictional_roster_minors": 75,
+    "fictional_roster_people": 159,
+    "home_source_reference_classes": {
+      "existing_work_post_reference_only": 2,
+      "no_accepted_specific_livelihood_reference": 6,
+      "optional_own_garden_reference_only": 1
+    },
+    "members_not_stock_adult_references": 141,
+    "optional_own_garden_references": 2,
+    "roster_households_outside_nine_stock_references": 31,
+    "routine_example_counts_inert": {
+      "clean": 72,
+      "cook": 72,
+      "meal": 90,
+      "paper_child_check_in": 107,
+      "paper_elder_help": 19,
+      "rest": 504
+    },
+    "simulated_slices_nine_homes": 882,
+    "source_graph_lineage_note_count_not_authored_edges": 134,
+    "stock_adult_references": 18,
+    "stock_house_references": 9,
+    "stock_house_refs_by_site": {
+      "bogiston": 3,
+      "chashmasor": 3,
+      "sarband": 3
+    }
+  }
+}

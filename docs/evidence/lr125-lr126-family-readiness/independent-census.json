@@ -1,0 +1,122 @@
+{
+  "author_coverage_sha256": "dbcbd2ac87f065ce5385271fa762832ab812445a966e077652facad37975c47c",
+  "author_manifest_sha256": "beb72b12d2e4d0b4adc15008eb1371c4026275f4096662bfa94a52258c93d812",
+  "author_tsv_sha256": "a33da6e632b3f9bd8f45be433ccf9513b2cf63ff2f070a16cf70660f845214a0",
+  "census": {
+    "current_observed_work_home_or_body": 0,
+    "expected_four_stock_staff_posts": [
+      "bog_mavluda",
+      "bog_rustam",
+      "cha_nigina",
+      "cha_somon"
+    ],
+    "expected_two_optional_own_garden_references": [
+      "bog_said",
+      "bog_zebo"
+    ],
+    "future_native_matrix_NOT_RUN": [
+      "N1_identity_on_screen",
+      "N2_same_resident_own_home",
+      "N3_weather_rest_before_work",
+      "N4_actual_work_separate_authority",
+      "N5_route_and_garden_veto",
+      "N6_no_cross_house_or_keys",
+      "N7_unplaced_and_paper_stay_unknown",
+      "N8_civic_proposals_not_workplaces"
+    ],
+    "historical_home_strings_not_found_in_stock": {
+      "household_p021": "bog_infill_01",
+      "household_p022": "bog_infill_02",
+      "household_p023": "bog_infill_03"
+    },
+    "in_the_nine_homes_not_stock_profiles": {
+      "elder": 3,
+      "minor": 16
+    },
+    "not_stock_profiles_anywhere": 141,
+    "roster_households_by_village": {
+      "bogiston": 13,
+      "chashmasor": 13,
+      "sarband": 14
+    },
+    "roster_households_not_grounded_in_9": 31,
+    "roster_people_by_village": {
+      "bogiston": 51,
+      "chashmasor": 54,
+      "sarband": 54
+    },
+    "roster_roles_types": 19,
+    "source_house_refs": {
+      "bogiston": [
+        "bog_home_01",
+        "bog_home_02",
+        "bog_home_03"
+      ],
+      "chashmasor": [
+        "cha_home_01",
+        "cha_home_02",
+        "cha_home_03"
+      ],
+      "sarband": [
+        "home_01",
+        "home_02",
+        "home_03"
+      ]
+    },
+    "stock_profile_refs": 18,
+    "total_people": 159,
+    "uncovered_31_household_people": 122,
+    "uncovered_household_binding_labels": {
+      "awaiting_placement": 28,
+      "existing_home": 3
+    },
+    "uncovered_roster_people_by_village": {
+      "bogiston": 39,
+      "chashmasor": 41,
+      "sarband": 42
+    }
+  },
+  "checks": {
+    "9_rows_bounded_to_exact_raw_source_not_worldwide_buildings": 1,
+    "actual_source_staff_predicate_is_distinct_from_hours_and_job_label": 1,
+    "all_original_result_effects_false_as_run_not_native": 1,
+    "author_payload_expected_byte_size": 4,
+    "canonical_people_index_nothing_overwritten": 159,
+    "direct_tsv_and_json_home_matches_raw_gdscript_key": 9,
+    "each_40_roster_house_has_distinct_keys_and_only_3_reviewed_village_names": 40,
+    "exact_author_crosswalk_adult_identity_and_existing_home": 9,
+    "exact_author_scope_and_roster_commit_are_separate_from_blob": 1,
+    "exact_eight_future_categories_distinct": 1,
+    "exact_git_object_preimage_from_raw_byte_census": 8,
+    "exact_pair_of_home_and_stock_profiles_not_paper_presence": 18,
+    "exact_post_identity_venue_and_authored_worker_role_only": 4,
+    "exact_three_stock_houses_per_named_source_section": 3,
+    "future_native_requirements_remain_explicitly_not_run": 8,
+    "global_40_roster_159_people_9_stock_refs_18_adult_profiles": 1,
+    "held_p023_has_historical_string_but_no_stock_footing_or_body": 1,
+    "historical_home_string_not_an_actual_90_home": 3,
+    "home_garden_references_do_not_become_paid_job_or_field_assignment": 2,
+    "independent_named_regional_homes_array": 2,
+    "known_source_array_shape": 4,
+    "only_roster_child_or_elder_in_grounded_home_not_stock_body": 19,
+    "ordinary_regular_read_only_preimage": 19,
+    "roles_reference_exact_existing_service_and_own_pair_of_garden_anchors": 1,
+    "roster_village_exact_denominators": 1,
+    "second_stock_roster_input_same_public_immutable_bytes": 1,
+    "sha256_fixed_exact_file_content": 19,
+    "six_original_sarband_profiles_twelve_rural_profiles": 1,
+    "six_reference_absent_home_rows_do_not_claim_absence_of_stock_roles_everywhere": 1,
+    "source_has_18_distinct_adult_profile_keys": 1,
+    "stable_population_split_outside_31_homes_and_within_nine": 1,
+    "stock_post_count_and_separation_from_all_historical_job_role_strings": 1,
+    "uncovered_house_has_no_stock_actor_roster_promotion": 31,
+    "unique_exact_house_and_household_keys_from_original_layout_count": 1
+  },
+  "independent_focus_not_reaccept_own_family_routine": true,
+  "roster_git_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "schema": "orom.lr125-126.family-coverage-independent-census/1",
+  "status": "ACCEPT_EXACT_STOCK_REFERENCE_CENSUS_AND_READINESS_CHECKLIST__HOLD_NATIVE_OCCUPANCY_ASSIGNMENTS",
+  "stock_sha": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_writes_new_jobs_native_or_device_execution": false,
+  "total": 377
+}

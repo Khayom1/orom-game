@@ -1,0 +1,7 @@
+# LR-125/126 family census and future gameplay checks
+
+This is a census of **fictional OROM source records**, not households in the real world or a count of all buildings in the game. Both author outputs and the independent 377-check census replay exactly in two Python modes. Of 40 fictional households (159 names), nine are linked to stock-source home records: three in each village. Those nine link 18 adult profiles; another 19 members in those homes are roster-only. Of the remaining 31 households, 28 await placement and three only have a historic location label; p023 remains unplaced in source #90.
+
+The table describes four individual work-post references and two voluntary own-home garden references. A roster occupation is not a shift, staffing, earnings, ownership or use permission. The 14-day offline family routines (98 slices per home) are not proof of actual appearance or movement. All eight specified future native checks remain NOT_RUN. In particular, observe the same NPC returning to their own house, verify real attendance only after route/shift and weather/rest gates, and keep personal vehicle/key custody isolated. This packet does not start Codex, merge branches, install assets, run Godot or build APKs/CI; exact current integration and separate authorization remain required.
+
+The selected files retain the author's source/counts and exact independent output. The private executor path recipe used by the independent test is not exported. All identities are fictional data taken from the reviewed OROM source material.
