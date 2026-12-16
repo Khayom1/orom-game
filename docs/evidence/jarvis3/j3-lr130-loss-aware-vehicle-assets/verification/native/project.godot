@@ -1,0 +1,12 @@
+; Detached asset resource mount. It does not run the real game or a render window.
+config_version=5
+
+[application]
+config/name="LR130 Independent Asset Mount"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[threading]
+worker_pool/max_threads=2

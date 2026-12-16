@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 5444,
+      "path": "README.md",
+      "sha256": "a1c0ffa59834f08641de80a4f055e438305bd08bfb05cc9d6649101ea43a17c9"
+    },
+    {
+      "bytes": 23016,
+      "path": "art-pack-receipt.json",
+      "sha256": "fe0f6a2773f4cc7b39d748f2c55680a1d38dff6042388d4dafe396f54256407a"
+    },
+    {
+      "bytes": 50667,
+      "path": "native-author-receipt.json",
+      "sha256": "60ac2070cf0541a79ff536ea9e16f4d866a95c17874f186a99a3ad899f769ac6"
+    },
+    {
+      "bytes": 1040,
+      "path": "native-cache-observations.json",
+      "sha256": "4576519cf7b25e57540679bcf6a9f0ddaa6280742d7a15fa1b486b40369859e5"
+    },
+    {
+      "bytes": 6107,
+      "path": "native_graph.gd",
+      "sha256": "d686af796f3006c14ff228bcadfe1b429b6e5b82ec8ffcd623f58d950271af73"
+    },
+    {
+      "bytes": 7357,
+      "path": "native_replay.py",
+      "sha256": "3df01e6fa172ca00d69c57d3b2c1eb285ae82d28b496fbe6f2e93bd8c52d50ed"
+    },
+    {
+      "bytes": 56493,
+      "path": "packed-art-manifest.json",
+      "sha256": "fd2d09f7f1987a096c462e0eb659f58ba43c62ac9d506652689417455cb51d20"
+    },
+    {
+      "bytes": 13911,
+      "path": "repack.py",
+      "sha256": "3d0e04d600d11a9efaf3291ec2b1543e6105c7ee77f69a0c82599a5c70833459"
+    },
+    {
+      "bytes": 5330,
+      "path": "test_repack.py",
+      "sha256": "a3988db824b197b56b130afbbd5c5d9282fe7ef2effd56108bf618bea87e3a8e"
+    }
+  ],
+  "schema": "orom.lr130.packed-art-freeze/1"
+}

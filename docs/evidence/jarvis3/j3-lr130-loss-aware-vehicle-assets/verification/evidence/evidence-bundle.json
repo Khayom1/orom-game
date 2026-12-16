@@ -1,0 +1,58 @@
+{
+  "packed_manifest_sha256": "fd2d09f7f1987a096c462e0eb659f58ba43c62ac9d506652689417455cb51d20",
+  "receipts": {
+    "author_native": {
+      "rel": "packed_art/native-author-receipt.json",
+      "sha256": "60ac2070cf0541a79ff536ea9e16f4d866a95c17874f186a99a3ad899f769ac6"
+    },
+    "independent": {
+      "rel": "verification/evidence/packed-independent-replay.json",
+      "sha256": "625bef420aff679af2ee35e793c1a35983d26f41793e1ec5138ce3e335719896"
+    },
+    "loading": {
+      "rel": "load_custody/native-loading-receipt.json",
+      "sha256": "ffde70e5825508bb00bfedc6a38bdba801082a722a673dde5027ac154df3f8d1"
+    },
+    "physical": {
+      "rel": "physical_guard/summary.json",
+      "sha256": "c528ebbf3a016ba0db7711cff5e6bb71736acdcc3f9fbc22a6842ec006b484d1"
+    },
+    "physical_stage": {
+      "rel": "verification/evidence/packed-physical-stage-pin.json",
+      "sha256": "edff34623ab283f2569da35d6ff2ed87a76c2da3160afc48406849a1894ea2d2"
+    },
+    "rig_rejects": {
+      "rel": "animation_guard/synthetic_receipt.json",
+      "sha256": "ff2071ae35a698d524908d8223b5a5d70d387c0332c0993da0d98cc60a5572d8"
+    },
+    "stats": {
+      "rel": "verification/evidence/controlled-statistics-interpretation.json",
+      "sha256": "4c653e8b8cbfa842d51e50af0f4aa5af126f65e71d4599ede3954ab3d29b047f"
+    },
+    "texture_desktop_variance": {
+      "rel": "texture_probe/evidence/desktop-bptc-observed.json",
+      "sha256": "e059071685c839342a125289f865f434df3b058e78eba5e630d36d107bf7ad97"
+    },
+    "texture_native": {
+      "rel": "texture_probe/evidence/native.json",
+      "sha256": "c48039d056347a33cf8972317efae7ca2832322984c83011ba6cc663b0c229c1"
+    },
+    "texture_software": {
+      "rel": "texture_probe/evidence/software-graphics.json",
+      "sha256": "bdfc51a983d43cade216ccba69b5c80853dd2889c25c55d2e29f9c66fc4a4cdb"
+    },
+    "textures": {
+      "rel": "texture_probe/evidence/receipt.json",
+      "sha256": "69f693040ac19339a2232847270858a693d50da015ea163f36601263c0a87998"
+    },
+    "transport_pack": {
+      "rel": "packed_art/art-pack-receipt.json",
+      "sha256": "fe0f6a2773f4cc7b39d748f2c55680a1d38dff6042388d4dafe396f54256407a"
+    },
+    "visual_sequence": {
+      "rel": "animation_guard/sequence_receipt.json",
+      "sha256": "94da43adb10f47247d1a2f789a14a785ee57fa09d608eae875c8000064618960"
+    }
+  },
+  "schema": "orom.lr130.combined-evidence-bundle/1"
+}

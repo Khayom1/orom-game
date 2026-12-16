@@ -1,0 +1,299 @@
+{
+  "alpha_bptc_sample_a": {
+    "container_sha256": "c68f877da3a07362659b2d36acfdf6bfa9948eaf9c5186f5320fd0c8411101ff",
+    "mip_fidelity": [
+      {
+        "alpha_128_changed_pixels": 67,
+        "alpha_mae_codepoints": 1.47809,
+        "alpha_max_error_codepoints": 24,
+        "pixels": 16384,
+        "rgb_mae_codepoints": 1.89805,
+        "rgb_mae_visible_codepoints": 1.50649,
+        "rgb_max_error_codepoints": 31,
+        "rgb_psnr_db": 38.20057,
+        "source_alpha_ge_128_pixels": 8443
+      },
+      {
+        "alpha_128_changed_pixels": 32,
+        "alpha_mae_codepoints": 1.67749,
+        "alpha_max_error_codepoints": 32,
+        "pixels": 4096,
+        "rgb_mae_codepoints": 4.82812,
+        "rgb_mae_visible_codepoints": 4.66667,
+        "rgb_max_error_codepoints": 58,
+        "rgb_psnr_db": 28.70115,
+        "source_alpha_ge_128_pixels": 2092
+      },
+      {
+        "alpha_128_changed_pixels": 6,
+        "alpha_mae_codepoints": 1.49023,
+        "alpha_max_error_codepoints": 16,
+        "pixels": 1024,
+        "rgb_mae_codepoints": 4.65853,
+        "rgb_mae_visible_codepoints": 5.12291,
+        "rgb_max_error_codepoints": 60,
+        "rgb_psnr_db": 30.72931,
+        "source_alpha_ge_128_pixels": 518
+      },
+      {
+        "alpha_128_changed_pixels": 2,
+        "alpha_mae_codepoints": 2.53516,
+        "alpha_max_error_codepoints": 24,
+        "pixels": 256,
+        "rgb_mae_codepoints": 6.28125,
+        "rgb_mae_visible_codepoints": 5.98137,
+        "rgb_max_error_codepoints": 55,
+        "rgb_psnr_db": 28.04258,
+        "source_alpha_ge_128_pixels": 161
+      },
+      {
+        "alpha_128_changed_pixels": 7,
+        "alpha_mae_codepoints": 3.34375,
+        "alpha_max_error_codepoints": 19,
+        "pixels": 64,
+        "rgb_mae_codepoints": 10.11979,
+        "rgb_mae_visible_codepoints": 8.64103,
+        "rgb_max_error_codepoints": 73,
+        "rgb_psnr_db": 22.39164,
+        "source_alpha_ge_128_pixels": 39
+      },
+      {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 3.9375,
+        "alpha_max_error_codepoints": 9,
+        "pixels": 16,
+        "rgb_mae_codepoints": 16.33333,
+        "rgb_mae_visible_codepoints": 13.6,
+        "rgb_max_error_codepoints": 56,
+        "rgb_psnr_db": 20.99625,
+        "source_alpha_ge_128_pixels": 10
+      },
+      {
+        "alpha_128_changed_pixels": 2,
+        "alpha_mae_codepoints": 1.5,
+        "alpha_max_error_codepoints": 5,
+        "pixels": 4,
+        "rgb_mae_codepoints": 2.58333,
+        "rgb_mae_visible_codepoints": 2.77778,
+        "rgb_max_error_codepoints": 6,
+        "rgb_psnr_db": 38.46939,
+        "source_alpha_ge_128_pixels": 3
+      },
+      {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 0.0,
+        "alpha_max_error_codepoints": 0,
+        "pixels": 1,
+        "rgb_mae_codepoints": 0.33333,
+        "rgb_mae_visible_codepoints": 0.33333,
+        "rgb_max_error_codepoints": 1,
+        "rgb_psnr_db": 52.90202,
+        "source_alpha_ge_128_pixels": 1
+      }
+    ],
+    "native_payload_sha256": "bcab52fdddf89b027e69d05dc744b53ccc03733e0dedc5d2bece08213a6e7319",
+    "rgba_decode_sha256": "f358791d74f52f2a73aa97e45b8b22687e636be02b339d90235ce8ad5ca86ce8"
+  },
+  "exact_stable_trace_sha256": "c48039d056347a33cf8972317efae7ca2832322984c83011ba6cc663b0c229c1",
+  "method": "two clean pinned Godot headless runs; hashes from actual imported .ctex, decoded RGBA8, and native block payload; selected distinct observations, not an estimate of occurrence rate",
+  "opaque_bptc_decode_differing_codepoint_bytes": 240,
+  "opaque_bptc_decode_differing_pixels": 96,
+  "opaque_bptc_observed_content": [
+    {
+      "container_sha256": "6eac1b4f3a05f206398b37caca99d2003d39140ff27259107c7c9c56116de10f",
+      "mip_fidelity": [
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 16384,
+          "rgb_mae_codepoints": 0.79539,
+          "rgb_mae_visible_codepoints": 0.79539,
+          "rgb_max_error_codepoints": 10,
+          "rgb_psnr_db": 45.62986,
+          "source_alpha_ge_128_pixels": 16384
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 4096,
+          "rgb_mae_codepoints": 2.51538,
+          "rgb_mae_visible_codepoints": 2.51538,
+          "rgb_max_error_codepoints": 49,
+          "rgb_psnr_db": 33.31898,
+          "source_alpha_ge_128_pixels": 4096
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 1024,
+          "rgb_mae_codepoints": 2.49642,
+          "rgb_mae_visible_codepoints": 2.49642,
+          "rgb_max_error_codepoints": 29,
+          "rgb_psnr_db": 35.75923,
+          "source_alpha_ge_128_pixels": 1024
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 256,
+          "rgb_mae_codepoints": 3.55859,
+          "rgb_mae_visible_codepoints": 3.55859,
+          "rgb_max_error_codepoints": 58,
+          "rgb_psnr_db": 31.54858,
+          "source_alpha_ge_128_pixels": 256
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 64,
+          "rgb_mae_codepoints": 4.95312,
+          "rgb_mae_visible_codepoints": 4.95312,
+          "rgb_max_error_codepoints": 50,
+          "rgb_psnr_db": 27.59102,
+          "source_alpha_ge_128_pixels": 64
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 16,
+          "rgb_mae_codepoints": 7.75,
+          "rgb_mae_visible_codepoints": 7.75,
+          "rgb_max_error_codepoints": 47,
+          "rgb_psnr_db": 25.87987,
+          "source_alpha_ge_128_pixels": 16
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 4,
+          "rgb_mae_codepoints": 0.66667,
+          "rgb_mae_visible_codepoints": 0.66667,
+          "rgb_max_error_codepoints": 1,
+          "rgb_psnr_db": 49.89172,
+          "source_alpha_ge_128_pixels": 4
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 1,
+          "rgb_mae_codepoints": 0.33333,
+          "rgb_mae_visible_codepoints": 0.33333,
+          "rgb_max_error_codepoints": 1,
+          "rgb_psnr_db": 52.90202,
+          "source_alpha_ge_128_pixels": 1
+        }
+      ],
+      "native_payload_sha256": "5b044cf8f5ceb6075c28891573acd4012e22de8a02953e50d2f598f42c4ac5c5",
+      "rgba_decode_sha256": "1aae3d5361055862b60f83c9ade109c0c454c3506cfa5259f35ce3c0cdd42f76"
+    },
+    {
+      "container_sha256": "c169537c571689ecbffe4678f54f91cbadc683d4ee59411304b565304075aac4",
+      "mip_fidelity": [
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 16384,
+          "rgb_mae_codepoints": 0.79628,
+          "rgb_mae_visible_codepoints": 0.79628,
+          "rgb_max_error_codepoints": 10,
+          "rgb_psnr_db": 45.61667,
+          "source_alpha_ge_128_pixels": 16384
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 4096,
+          "rgb_mae_codepoints": 2.51538,
+          "rgb_mae_visible_codepoints": 2.51538,
+          "rgb_max_error_codepoints": 49,
+          "rgb_psnr_db": 33.31898,
+          "source_alpha_ge_128_pixels": 4096
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 1024,
+          "rgb_mae_codepoints": 2.49642,
+          "rgb_mae_visible_codepoints": 2.49642,
+          "rgb_max_error_codepoints": 29,
+          "rgb_psnr_db": 35.75923,
+          "source_alpha_ge_128_pixels": 1024
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 256,
+          "rgb_mae_codepoints": 3.55859,
+          "rgb_mae_visible_codepoints": 3.55859,
+          "rgb_max_error_codepoints": 58,
+          "rgb_psnr_db": 31.54858,
+          "source_alpha_ge_128_pixels": 256
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 64,
+          "rgb_mae_codepoints": 4.95312,
+          "rgb_mae_visible_codepoints": 4.95312,
+          "rgb_max_error_codepoints": 50,
+          "rgb_psnr_db": 27.59102,
+          "source_alpha_ge_128_pixels": 64
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 16,
+          "rgb_mae_codepoints": 7.75,
+          "rgb_mae_visible_codepoints": 7.75,
+          "rgb_max_error_codepoints": 47,
+          "rgb_psnr_db": 25.87987,
+          "source_alpha_ge_128_pixels": 16
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 4,
+          "rgb_mae_codepoints": 0.66667,
+          "rgb_mae_visible_codepoints": 0.66667,
+          "rgb_max_error_codepoints": 1,
+          "rgb_psnr_db": 49.89172,
+          "source_alpha_ge_128_pixels": 4
+        },
+        {
+          "alpha_128_changed_pixels": 0,
+          "alpha_mae_codepoints": 0.0,
+          "alpha_max_error_codepoints": 0,
+          "pixels": 1,
+          "rgb_mae_codepoints": 0.33333,
+          "rgb_mae_visible_codepoints": 0.33333,
+          "rgb_max_error_codepoints": 1,
+          "rgb_psnr_db": 52.90202,
+          "source_alpha_ge_128_pixels": 1
+        }
+      ],
+      "native_payload_sha256": "ec8dba5b473b417e468d4c36c572761e0b4d5a14d26c6d2c74a570a2b6f09a31",
+      "rgba_decode_sha256": "0ffcd495b750579292887b6dff974f4a9bce1f6d01fb4fe7f5064defe6a19346"
+    }
+  ],
+  "opaque_bptc_payload_differing_bytes": 112,
+  "opaque_bptc_payloads_differ": true,
+  "pin_godot_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "same_format_size_mips_in_both": true,
+  "schema": "orom.lr130.texture.desktop-bptc-variance/1",
+  "scope": "codec-content byte-exact gate on the Linux BPTC companion is on HOLD; required mobile/portable formats remain exact; no production patch or performance claim"
+}

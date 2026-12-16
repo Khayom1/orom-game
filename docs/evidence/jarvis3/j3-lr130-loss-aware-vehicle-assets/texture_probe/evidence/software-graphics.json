@@ -1,0 +1,127 @@
+{
+  "actual_physical_gpu_measured": false,
+  "gpu_residency_measured": false,
+  "graphics_identity": {
+    "astc_ldr_extension_reported": true,
+    "egl_version": "1.5",
+    "etc2_core_gles3": true,
+    "gl_renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "gl_vendor": "Mesa",
+    "gl_version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "platform": "EGL_PLATFORM_SURFACELESS_MESA"
+  },
+  "native_trace_sha256": "c48039d056347a33cf8972317efae7ca2832322984c83011ba6cc663b0c229c1",
+  "rows": {
+    "alpha_astc": {
+      "driver_vs_godot_cpu": {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 0.0,
+        "alpha_max_error_codepoints": 0,
+        "pixels": 16384,
+        "rgb_mae_codepoints": 0.0,
+        "rgb_mae_visible_codepoints": 0.0,
+        "rgb_max_error_codepoints": 0,
+        "rgb_psnr_db": null,
+        "source_alpha_ge_128_pixels": 8435
+      },
+      "gl_error": "0x0000",
+      "gl_internal_format": "0x93b0",
+      "rgba8_readback_bytes": 65536,
+      "rgba8_readback_sha256": "ae4c6e4248f29a3cda2cb15cc1edcb61a98b94eac5ea08a919ef3d3110a077a6",
+      "status": "GLES_READBACK_OK",
+      "uploaded_attempt_bytes": 16384,
+      "uploaded_attempt_sha256": "5f84f3137ff9c044d1b869ab026e5809f9a0fd634abdac80d2a78d99dd092317"
+    },
+    "alpha_etc2": {
+      "driver_vs_godot_cpu": {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 0.0,
+        "alpha_max_error_codepoints": 0,
+        "pixels": 16384,
+        "rgb_mae_codepoints": 0.0,
+        "rgb_mae_visible_codepoints": 0.0,
+        "rgb_max_error_codepoints": 0,
+        "rgb_psnr_db": null,
+        "source_alpha_ge_128_pixels": 8240
+      },
+      "gl_error": "0x0000",
+      "gl_internal_format": "0x9278",
+      "rgba8_readback_bytes": 65536,
+      "rgba8_readback_sha256": "ab0c60c22e489725f42d7040391e95244f298d43abb2bcba138600d6b3713af1",
+      "status": "GLES_READBACK_OK",
+      "uploaded_attempt_bytes": 16384,
+      "uploaded_attempt_sha256": "0b12ea3a4e05d035069239d89ae8b962072098f9f46bea8ffd48efa34250bdd4"
+    },
+    "opaque_astc": {
+      "driver_vs_godot_cpu": {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 0.0,
+        "alpha_max_error_codepoints": 0,
+        "pixels": 16384,
+        "rgb_mae_codepoints": 0.0,
+        "rgb_mae_visible_codepoints": 0.0,
+        "rgb_max_error_codepoints": 0,
+        "rgb_psnr_db": null,
+        "source_alpha_ge_128_pixels": 16384
+      },
+      "gl_error": "0x0000",
+      "gl_internal_format": "0x93b0",
+      "rgba8_readback_bytes": 65536,
+      "rgba8_readback_sha256": "130001f479a01797c20a4375d1f6c25d7df552c4fc63069835031951a965cbdb",
+      "status": "GLES_READBACK_OK",
+      "uploaded_attempt_bytes": 16384,
+      "uploaded_attempt_sha256": "cea85b41f48ee83c05b3abb868fcaee02f91e44e403650d21c11dd1057153f03"
+    },
+    "opaque_etc2": {
+      "driver_vs_godot_cpu": {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 0.0,
+        "alpha_max_error_codepoints": 0,
+        "pixels": 16384,
+        "rgb_mae_codepoints": 0.0,
+        "rgb_mae_visible_codepoints": 0.0,
+        "rgb_max_error_codepoints": 0,
+        "rgb_psnr_db": null,
+        "source_alpha_ge_128_pixels": 16384
+      },
+      "gl_error": "0x0000",
+      "gl_internal_format": "0x9274",
+      "rgba8_readback_bytes": 65536,
+      "rgba8_readback_sha256": "7c62c67a4d71af22133dde3b6a9a558ec591dcf2b2caf9a9840e360c1c546cd8",
+      "status": "GLES_READBACK_OK",
+      "uploaded_attempt_bytes": 8192,
+      "uploaded_attempt_sha256": "38f6abe65b61e6d02102b74c18193c04da0917b874222a8463c46379d30b5a69"
+    },
+    "reject_truncated_etc2": {
+      "gl_error": "0x0501",
+      "status": "UPLOAD_REJECT",
+      "uploaded_attempt_bytes": 8191,
+      "uploaded_attempt_sha256": "9a194dcd854e4094d56acd625862daf09b5fba849455d93021cc54594db0e926"
+    },
+    "rgba8_reference": {
+      "driver_vs_godot_cpu": {
+        "alpha_128_changed_pixels": 0,
+        "alpha_mae_codepoints": 0.0,
+        "alpha_max_error_codepoints": 0,
+        "pixels": 16384,
+        "rgb_mae_codepoints": 0.0,
+        "rgb_mae_visible_codepoints": 0.0,
+        "rgb_max_error_codepoints": 0,
+        "rgb_psnr_db": null,
+        "source_alpha_ge_128_pixels": 8443
+      },
+      "gl_error": "0x0000",
+      "gl_internal_format": "0x8058",
+      "rgba8_readback_bytes": 65536,
+      "rgba8_readback_sha256": "336488ed02f26c3a3b73e6a4bec7597c540ed05478c4346545dbc89132fa59c4",
+      "status": "GLES_READBACK_OK",
+      "uploaded_attempt_bytes": 65536,
+      "uploaded_attempt_sha256": "336488ed02f26c3a3b73e6a4bec7597c540ed05478c4346545dbc89132fa59c4"
+    }
+  },
+  "same_driver_cold_runs": 2,
+  "schema": "orom.lr130.texture.surfaceless/1",
+  "scope": "GLES3 driver upload/sample/readback, separate from headless Godot importer; no A35/hardware evidence",
+  "status": "SOFTWARE_GRAPHICS_CONTROL_PASS",
+  "wrapper_source_sha256": "991ca45bda9c4b859398b4027586f7028d1a364c14d401923dd835d8607763cd"
+}

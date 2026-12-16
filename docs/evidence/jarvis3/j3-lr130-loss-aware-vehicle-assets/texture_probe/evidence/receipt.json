@@ -1,0 +1,38 @@
+{
+  "accepted_native_rows": 15,
+  "actual_android_a35_device": "UNTESTED",
+  "actual_godot_gpu_renderer": "UNTESTED_headless_dummy",
+  "availability": {
+    "A35_device_validation": "HOLD until user-authorized device session and actual driver telemetry",
+    "standalone_BasisU_ETC1S_UASTC_toolchain": "unavailable/not required for tested KTX2 payloads"
+  },
+  "baseline_art": {
+    "authored_material_slots": 64,
+    "commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+    "embedded_geometry_buffers_not_textures": 40,
+    "external_texture_bytes": 0,
+    "image_entries": 0,
+    "manifest_git_path": "prototypes/jarvis3/j3-lr127-rural-fleet/lanes/art_revision/vehicle-art-manifest.json",
+    "model_count": 8,
+    "production_texture_savings_bytes": 0,
+    "production_texture_settings_changed": false,
+    "reverified_gltf_role_files": 40,
+    "sha256": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1",
+    "texture_entries": 0
+  },
+  "cold_exact_core_accept_rows": 13,
+  "desktop_bptc_structure_only_rows": 2,
+  "godot_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "native_cold_runs": 2,
+  "native_trace_sha256": "c48039d056347a33cf8972317efae7ca2832322984c83011ba6cc663b0c229c1",
+  "owner_request_commit": "fa0ea686c45de4ea5f77693e38ef92ba97e20064",
+  "production_art": "zero textures and no changed assets/settings",
+  "rejected_native_rows": 2,
+  "schema": "orom.lr130.texture.receipt/1",
+  "source_sha256": {
+    "fixtures.py": "fb4bd2546ab932208af32b3468ba2ed6b3194f05b59f8d109429d441cb2f5676",
+    "probe.gd": "6e48ae14fc1670a02b91a782a1a512b8e55b1da2066062708160bc94922c39e6",
+    "project.godot": "b94826899dae3e974be179cb9fdbbe1a6307792a62d1d0b5dcb6804e0adf71b8",
+    "run.py": "10bdb0dd70786750954534a3852a1bdb100e955a51a37ecef3230085ae8f0081"
+  }
+}

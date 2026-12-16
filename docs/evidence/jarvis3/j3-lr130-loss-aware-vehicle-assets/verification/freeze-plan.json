@@ -1,0 +1,157 @@
+{
+  "explicit_hold": "progressive loader in exact assembled playable yard was not tested as a combined path",
+  "include_manifest_separately": true,
+  "manifest": "verification/freeze-plan.json",
+  "no_generated_mesh_collections_or_godot_import_caches_shipped": true,
+  "owned_files": [
+    {
+      "bytes": 2236,
+      "path": "verification/README.md",
+      "sha256": "f3e8e82025169ee9be2f2218888f54986f6f8a4377f9e36988867297040e1055"
+    },
+    {
+      "bytes": 3549,
+      "path": "verification/REPORT.md",
+      "sha256": "9813c09c60101674642dcca1ad3fdc8614298b71a0bbe5f46454e997c0a2dee8"
+    },
+    {
+      "bytes": 10199,
+      "path": "verification/contract.py",
+      "sha256": "bc5393d24b555d9c3e28d0baaf270254a7351770be53167769788c0d3faaddfc"
+    },
+    {
+      "bytes": 12936,
+      "path": "verification/replay.py",
+      "sha256": "e5352980f0a787efef62f942c813c1f7039638abb8a397f1e2a4142762b57584"
+    },
+    {
+      "bytes": 4849,
+      "path": "verification/review_stats.py",
+      "sha256": "e955125cfb441ee5f40d0deeb8e418fad434456cf5d22d9c37794b8834e6fd1b"
+    },
+    {
+      "bytes": 6039,
+      "path": "verification/build_isolated_glb_yard.py",
+      "sha256": "dfd0b1dedfd4d34417ab4538350e2ce585ee36bfe5b54580e9b550ef1e0652bf"
+    },
+    {
+      "bytes": 17286,
+      "path": "verification/final_compatibility.py",
+      "sha256": "1dc02371776fb5790e32ebf15a93608ba701a5cb1376630201bc6b3bd17ffdf0"
+    },
+    {
+      "bytes": 2054,
+      "path": "verification/build_evidence_bundle.py",
+      "sha256": "f165a4b8f1f7d109c4be807927fcce7d64eed94867ae4791edf5995b87ccb49c"
+    },
+    {
+      "bytes": 6204,
+      "path": "verification/native/mount_probe.gd",
+      "sha256": "89c6bbe867d006e972fcbd4b2ba5f54f31db8c38d867bc6eb477c41ce964e722"
+    },
+    {
+      "bytes": 308,
+      "path": "verification/native/project.godot",
+      "sha256": "e9c0aa81f0e306c6216846200f8ee75984069d82f772aee70dd6ac2807277849"
+    },
+    {
+      "bytes": 3182,
+      "path": "verification/tests/test_contract.py",
+      "sha256": "c2016be67ac85fc014d993bcd6bfcaf691c530ba8c9d353ff012e68bfd67ae05"
+    },
+    {
+      "bytes": 3016,
+      "path": "verification/tests/test_combined.py",
+      "sha256": "56fe07381b8cef5610053b1dce5c5e49c82b9078e5ccd87ba8523f55f0e4e2b6"
+    },
+    {
+      "bytes": 2394,
+      "path": "verification/evidence/evidence-bundle.json",
+      "sha256": "c5c0a6eaaef716c6df98c6b900b5779e0f7bf203bbad2af6c93a61a55baaac1d"
+    },
+    {
+      "bytes": 14130,
+      "path": "verification/evidence/combined-compatibility-receipt.json",
+      "sha256": "d8bc24dc216ffd8c9451e035d71ea92822c11bb996afca786ac259b9e959b437"
+    },
+    {
+      "bytes": 75344,
+      "path": "verification/evidence/packed-independent-replay.json",
+      "sha256": "625bef420aff679af2ee35e793c1a35983d26f41793e1ec5138ce3e335719896"
+    },
+    {
+      "bytes": 7517,
+      "path": "verification/evidence/controlled-statistics-interpretation.json",
+      "sha256": "4c653e8b8cbfa842d51e50af0f4aa5af126f65e71d4599ede3954ab3d29b047f"
+    },
+    {
+      "bytes": 7706,
+      "path": "verification/evidence/packed-physical-stage-pin.json",
+      "sha256": "edff34623ab283f2569da35d6ff2ed87a76c2da3160afc48406849a1894ea2d2"
+    },
+    {
+      "bytes": 876,
+      "path": "verification/evidence/normal-tests.txt",
+      "sha256": "bf332c238d702bd3f33c21a273c8baaf49fca808d191007cdd89b1e103b79f92"
+    },
+    {
+      "bytes": 876,
+      "path": "verification/evidence/optimized-tests.txt",
+      "sha256": "c4e3898e4651916fb59c101a2de20608663ba7ff2782cf057b8733e070a5ca93"
+    }
+  ],
+  "peer_reproducibility_inputs": [
+    {
+      "bytes": 50667,
+      "path": "packed_art/native-author-receipt.json",
+      "sha256": "60ac2070cf0541a79ff536ea9e16f4d866a95c17874f186a99a3ad899f769ac6"
+    },
+    {
+      "bytes": 37514,
+      "path": "load_custody/native-loading-receipt.json",
+      "sha256": "ffde70e5825508bb00bfedc6a38bdba801082a722a673dde5027ac154df3f8d1"
+    },
+    {
+      "bytes": 20871,
+      "path": "physical_guard/summary.json",
+      "sha256": "c528ebbf3a016ba0db7711cff5e6bb71736acdcc3f9fbc22a6842ec006b484d1"
+    },
+    {
+      "bytes": 2208,
+      "path": "animation_guard/synthetic_receipt.json",
+      "sha256": "ff2071ae35a698d524908d8223b5a5d70d387c0332c0993da0d98cc60a5572d8"
+    },
+    {
+      "bytes": 10833,
+      "path": "texture_probe/evidence/desktop-bptc-observed.json",
+      "sha256": "e059071685c839342a125289f865f434df3b058e78eba5e630d36d107bf7ad97"
+    },
+    {
+      "bytes": 53893,
+      "path": "texture_probe/evidence/native.json",
+      "sha256": "c48039d056347a33cf8972317efae7ca2832322984c83011ba6cc663b0c229c1"
+    },
+    {
+      "bytes": 4953,
+      "path": "texture_probe/evidence/software-graphics.json",
+      "sha256": "bdfc51a983d43cade216ccba69b5c80853dd2889c25c55d2e29f9c66fc4a4cdb"
+    },
+    {
+      "bytes": 1818,
+      "path": "texture_probe/evidence/receipt.json",
+      "sha256": "69f693040ac19339a2232847270858a693d50da015ea163f36601263c0a87998"
+    },
+    {
+      "bytes": 23016,
+      "path": "packed_art/art-pack-receipt.json",
+      "sha256": "fe0f6a2773f4cc7b39d748f2c55680a1d38dff6042388d4dafe396f54256407a"
+    },
+    {
+      "bytes": 70478,
+      "path": "animation_guard/sequence_receipt.json",
+      "sha256": "94da43adb10f47247d1a2f789a14a785ee57fa09d608eae875c8000064618960"
+    }
+  ],
+  "relative_root": "LR130 packet root",
+  "schema": "orom.lr130.independent-verification-freeze/1"
+}

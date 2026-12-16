@@ -1,0 +1,35 @@
+{
+  "both_cold": true,
+  "evidence_scope": "Cache files serialized on disk vary slightly across Godot editor re-import, not instance load time, GPU allocations, decoded memory or FPS.",
+  "native_semantic_fields_byte_identical_excluding_cache_statistic": true,
+  "same_engine_and_logical_inputs": true,
+  "samples": [
+    {
+      "on_disk": {
+        "glb": {
+          "count": 40,
+          "serialized_scene_file_bytes": 807948
+        },
+        "gltf": {
+          "count": 40,
+          "serialized_scene_file_bytes": 807962
+        }
+      },
+      "receipt_sha256": "60ac2070cf0541a79ff536ea9e16f4d866a95c17874f186a99a3ad899f769ac6"
+    },
+    {
+      "on_disk": {
+        "glb": {
+          "count": 40,
+          "serialized_scene_file_bytes": 807962
+        },
+        "gltf": {
+          "count": 40,
+          "serialized_scene_file_bytes": 807927
+        }
+      },
+      "receipt_sha256": "49358e6684c5f94ed760d307f74f0ba9185fbac31430dddc52deef2d1991df51"
+    }
+  ],
+  "schema": "orom.lr130.serialized-cache-observation/1"
+}

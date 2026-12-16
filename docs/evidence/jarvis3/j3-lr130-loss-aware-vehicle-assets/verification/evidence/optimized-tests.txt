@@ -1,0 +1,12 @@
+test_dishonest_transport_claim (test_combined.Combined.test_dishonest_transport_claim) ... ok
+test_measured_scopes_stay_separate (test_combined.Combined.test_measured_scopes_stay_separate) ... ok
+test_refusing_physical_handoff_forgery_and_incomplete_controls (test_combined.Combined.test_refusing_physical_handoff_forgery_and_incomplete_controls) ... ok
+test_texture_and_animation_claim_guard (test_combined.Combined.test_texture_and_animation_claim_guard) ... ok
+test_binary_structure_and_required_extension (test_contract.Contract.test_binary_structure_and_required_extension) ... ok
+test_independent_buffer_equivalence (test_contract.Contract.test_independent_buffer_equivalence) ... ok
+test_no_dishonest_promotion (test_contract.Contract.test_no_dishonest_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.019s
+
+OK

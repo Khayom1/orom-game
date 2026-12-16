@@ -1,0 +1,43 @@
+{
+  "baseline_godot_project_sha256": "b2e0a3689bea86ce4697db8d133bad96ccb1df89d9f20e57b99b1c8babdb5b2a",
+  "baseline_manifest_sha256": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5",
+  "exact_godot_engine": "4.6.3.stable.official.7d41c59c4",
+  "main_scene": "res://runtime/stage/driver_demo.tscn",
+  "native_backend": "JoltPhysicsDirectSpaceState3D",
+  "owner_directive_commit": "fa0ea686c45de4ea5f77693e38ef92ba97e20064",
+  "physics_project_settings": {
+    "3d/physics_engine": "\"Jolt Physics\"",
+    "common/physics_ticks_per_second": "60"
+  },
+  "protected_runtime": {
+    "data/detached_registry.json": "b701e2f2a49eb12e5bb0023a671a288176a81964971a181376c015595d2ee0f7",
+    "runtime/chassis/chassis_catalog.gd": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "runtime/chassis/road_chassis_3d.gd": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf",
+    "runtime/condition/condition_math.gd": "1ced4934220f567978fb8852525ae4bcc2b2175df946228ef1d1fd5e38bf2380",
+    "runtime/condition/exterior_cue.gd": "c6782e4a712a6ae4963d95afefaa221e629a899b30043c9e86d026d195c00d51",
+    "runtime/condition/trim_profiles.gd": "97e19d72b4ccc33bf50477ebb92962bb3819c041a0e75a3a89127d7d17e81032",
+    "runtime/condition/vehicle_condition.gd": "2c5d8a0ad24b3fffb72bdb1f9f1b01ea7b85823f1c42347f43a65bc73ad616e0",
+    "runtime/powertrain/powertrain.gd": "73ba7e849c821fefc4f89669d4c87a5065564df5fc4de2c570cb00311274f066",
+    "runtime/powertrain/powertrain_input.gd": "37a6238f811e8a010523858e6a432b10af18affd06eea61a549ec92c460d9092",
+    "runtime/powertrain/powertrain_output.gd": "6bfd2725ff5647b5acceadf0f69ccd6e8340df13bb3e6f9da4a3b905782a49ea",
+    "runtime/powertrain/powertrain_specs.json": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+    "runtime/stage/seat_gate.gd": "10988053ecf8402883098fbdc9260ae9d39f15c1e47242817789a7c6af85121a",
+    "runtime/stage/stage_adapter.gd": "79a2e18a85463c3a4a59b74ca01f09f738cb9405f1d95952ef801546fba7abdf",
+    "runtime/stage/stage_vehicle.gd": "270891c4cfca1b7d05c15af4bc95ee062b672e38e8e16c10352e03efb505c4fb"
+  },
+  "published_curb_predecessor_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "published_curb_predecessor_tree": "6e980ce8ddffe1af5834007324ec9c9740115ccf",
+  "schema": "orom.lr130.physical-guard-pins/1",
+  "tolerance": {
+    "angular_or_basis": 0.00015,
+    "dimensionless": 3e-05,
+    "geometry_m": 1.5e-05,
+    "load_or_force_n": 0.035,
+    "position_m": 0.00015,
+    "rpm": 0.05,
+    "seat_m": 1.5e-05,
+    "velocity_mps": 0.00025,
+    "wheel_angular_rad_s": 0.002,
+    "wheel_torque_nm": 0.025
+  }
+}

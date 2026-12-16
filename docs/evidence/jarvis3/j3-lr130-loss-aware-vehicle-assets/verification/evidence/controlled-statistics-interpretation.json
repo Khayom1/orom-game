@@ -1,0 +1,318 @@
+{
+  "interpretation": {
+    "godot_static": "native tracked allocation category for this scene only",
+    "pixel_gpu_and_device": "not measured",
+    "pss_anon_and_rss": "closer CPU-mount sanity indicators, still not VRAM or production RAM",
+    "pss_file": "shares libraries with concurrent native processes; large changes may reflect sharing, not asset reduction",
+    "timing": "three local isolated pairs and overlapping ranges; no attributable loading, FPS or A35 improvement",
+    "zip": "compression transport only; excludes other runtime assets and packaging formats"
+  },
+  "native_receipt_sha256": "625bef420aff679af2ee35e793c1a35983d26f41793e1ec5138ce3e335719896",
+  "native_timing_categories": {
+    "all_imported_cache_artifact_bytes": {
+      "after_median": 811586,
+      "after_min_max": [
+        811580,
+        811592
+      ],
+      "before_median": 811570,
+      "before_min_max": [
+        811566,
+        811585
+      ],
+      "paired_after_minus_before_median": 10
+    },
+    "cold_native_mesh_readback_sum_us": {
+      "after_median": 29167,
+      "after_min_max": [
+        24737,
+        33412
+      ],
+      "before_median": 26091,
+      "before_min_max": [
+        23946,
+        28164
+      ],
+      "paired_after_minus_before_median": 1003
+    },
+    "cold_process_first_resource_load_sum_us": {
+      "after_median": 20198,
+      "after_min_max": [
+        15704,
+        27453
+      ],
+      "before_median": 18090,
+      "before_min_max": [
+        15901,
+        19843
+      ],
+      "paired_after_minus_before_median": 355
+    },
+    "cold_process_node_creation_sum_us": {
+      "after_median": 953,
+      "after_min_max": [
+        734,
+        1654
+      ],
+      "before_median": 912,
+      "before_min_max": [
+        849,
+        1074
+      ],
+      "paired_after_minus_before_median": -115
+    },
+    "cold_project_editor_import_wall_us": {
+      "after_median": 6878689,
+      "after_min_max": [
+        6447289,
+        7725499
+      ],
+      "before_median": 6724744,
+      "before_min_max": [
+        6698665,
+        8646254
+      ],
+      "paired_after_minus_before_median": 180024
+    },
+    "godot_static_mounted_bytes": {
+      "after_median": 24521663,
+      "after_min_max": [
+        24521663,
+        24521663
+      ],
+      "before_median": 24522959,
+      "before_min_max": [
+        24522959,
+        24522959
+      ],
+      "paired_after_minus_before_median": -1296
+    },
+    "godot_static_mounted_minus_empty_bytes": {
+      "after_median": 2707236,
+      "after_min_max": [
+        2707236,
+        2707236
+      ],
+      "before_median": 2708324,
+      "before_min_max": [
+        2708324,
+        2708324
+      ],
+      "paired_after_minus_before_median": -1088
+    },
+    "imported_scene_cache_payload_bytes": {
+      "after_median": 807946,
+      "after_min_max": [
+        807940,
+        807952
+      ],
+      "before_median": 807930,
+      "before_min_max": [
+        807926,
+        807945
+      ],
+      "paired_after_minus_before_median": 10
+    },
+    "os_pss_mounted_kib": {
+      "after_median": 70784.0,
+      "after_min_max": [
+        57994.0,
+        109218.0
+      ],
+      "before_median": 109214,
+      "before_min_max": [
+        90207.5,
+        109222.0
+      ],
+      "paired_after_minus_before_median": -32213.5
+    },
+    "os_pss_mounted_minus_empty_kib": {
+      "after_median": 1885.0,
+      "after_min_max": [
+        1830.0,
+        2134.0
+      ],
+      "before_median": 2138.0,
+      "before_min_max": [
+        2134.0,
+        17213.5
+      ],
+      "paired_after_minus_before_median": -249.0
+    },
+    "warm_cache_lookup_sum_us": {
+      "after_median": 364,
+      "after_min_max": [
+        358,
+        402
+      ],
+      "before_median": 495,
+      "before_min_max": [
+        337,
+        501
+      ],
+      "paired_after_minus_before_median": -99
+    }
+  },
+  "os_linux_memory_categories": {
+    "Private_Clean": {
+      "mounted_median_kib": {
+        "after": 896.0,
+        "before": 76092.0
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          640.0,
+          76092.0
+        ],
+        "before": [
+          38330.0,
+          76092.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": -512.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 0.0,
+        "before": 512.0
+      }
+    },
+    "Private_Dirty": {
+      "mounted_median_kib": {
+        "after": 31132.0,
+        "before": 32448
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          31120.0,
+          32452.0
+        ],
+        "before": [
+          32432.0,
+          32456.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": -4.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 1620.0,
+        "before": 1624.0
+      }
+    },
+    "Pss": {
+      "mounted_median_kib": {
+        "after": 70784.0,
+        "before": 109214
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          57994.0,
+          109218.0
+        ],
+        "before": [
+          90207.5,
+          109222.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": -249.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 1885.0,
+        "before": 2138.0
+      }
+    },
+    "Pss_Anon": {
+      "mounted_median_kib": {
+        "after": 31132.0,
+        "before": 31132
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          31120.0,
+          31136.0
+        ],
+        "before": [
+          31116.0,
+          31140.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": -4.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 1620.0,
+        "before": 1620.0
+      }
+    },
+    "Pss_File": {
+      "mounted_median_kib": {
+        "after": 38994.0,
+        "before": 76766.0
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          26435.0,
+          76766.0
+        ],
+        "before": [
+          57791.5,
+          76766.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": -257.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 257.0,
+        "before": 514.0
+      }
+    },
+    "Pss_Shmem": {
+      "mounted_median_kib": {
+        "after": 658.0,
+        "before": 1316
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          438.0,
+          1316.0
+        ],
+        "before": [
+          1316.0,
+          1316.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": 0.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 0.0,
+        "before": 0.0
+      }
+    },
+    "Rss": {
+      "mounted_median_kib": {
+        "after": 111168.0,
+        "before": 111168
+      },
+      "mounted_min_max_kib": {
+        "after": [
+          111156.0,
+          111172.0
+        ],
+        "before": [
+          111152.0,
+          111176.0
+        ]
+      },
+      "paired_median_difference_of_within_process_delta_kib": -4.0,
+      "within_process_mount_minus_empty_median_kib": {
+        "after": 2136.0,
+        "before": 2136.0
+      }
+    }
+  },
+  "schema": "orom.lr130.independent-resource-statistics-review/1",
+  "transport": {
+    "deterministic_zip_deflate9_40_roles_only": {
+      "after": 464127,
+      "before": 511534,
+      "percent_difference": -9.268
+    },
+    "raw_40_roles": {
+      "after": 2491820,
+      "before": 3301444,
+      "percent_difference": -24.523
+    }
+  }
+}

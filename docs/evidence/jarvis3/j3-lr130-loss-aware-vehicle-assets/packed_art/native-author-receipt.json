@@ -1,0 +1,1537 @@
+{
+  "bit_identical_pack_normal_and_optimized": true,
+  "cache_note": "Measured on disk after cold import, not loaded scene memory, VRAM, FPS/device or latency.",
+  "engine_executable_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "native_full_envelope": {
+    "checks": 90,
+    "display": "headless",
+    "engine": "4.6.3-stable (official)",
+    "failures": [],
+    "models": {
+      "daewoo_nexia": {
+        "bump_travel_mm": [
+          94,
+          105
+        ],
+        "droop_travel_mm": [
+          90,
+          100
+        ],
+        "front_inside_max_yaw_deg": 39.9544969908824,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9848
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1690
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2469
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3788
+          }
+        },
+        "physical_track_m": [
+          1.39999997615814,
+          1.40600001811981
+        ],
+        "physical_wheelbase_m": 2.52
+      },
+      "lada_niva_4x4": {
+        "bump_travel_mm": [
+          123,
+          135
+        ],
+        "droop_travel_mm": [
+          122,
+          132
+        ],
+        "front_inside_max_yaw_deg": 45.0065301326995,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              11415
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1686
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2862
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3802
+          }
+        },
+        "physical_track_m": [
+          1.44000005722046,
+          1.41999995708466
+        ],
+        "physical_wheelbase_m": 2.2
+      },
+      "mercedes_s_class_1999": {
+        "bump_travel_mm": [
+          105,
+          110
+        ],
+        "droop_travel_mm": [
+          100,
+          100
+        ],
+        "front_inside_max_yaw_deg": 40.6973022398259,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              11143
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1722
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2794
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3912
+          }
+        },
+        "physical_track_m": [
+          1.57400000095367,
+          1.57400000095367
+        ],
+        "physical_wheelbase_m": 2.965
+      },
+      "opel_astra_g": {
+        "bump_travel_mm": [
+          88,
+          98
+        ],
+        "droop_travel_mm": [
+          82,
+          90
+        ],
+        "front_inside_max_yaw_deg": 40.5137323581756,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              10223
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1690
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2563
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3840
+          }
+        },
+        "physical_track_m": [
+          1.48399996757507,
+          1.46000003814697
+        ],
+        "physical_wheelbase_m": 2.606
+      },
+      "toyota_prado_120": {
+        "bump_travel_mm": [
+          143,
+          156
+        ],
+        "droop_travel_mm": [
+          135,
+          150
+        ],
+        "front_inside_max_yaw_deg": 39.7984595979833,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              12847
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1750
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -5,
+              3221
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 4046
+          }
+        },
+        "physical_track_m": [
+          1.57500004768372,
+          1.57500004768372
+        ],
+        "physical_wheelbase_m": 2.79
+      },
+      "vaz_2106": {
+        "bump_travel_mm": [
+          105,
+          118
+        ],
+        "droop_travel_mm": [
+          102,
+          113
+        ],
+        "front_inside_max_yaw_deg": 41.7504180259017,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9609
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1762
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2410
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3890
+          }
+        },
+        "physical_track_m": [
+          1.36500000953674,
+          1.32099997997284
+        ],
+        "physical_wheelbase_m": 2.424
+      },
+      "vaz_2107": {
+        "bump_travel_mm": [
+          103,
+          112
+        ],
+        "droop_travel_mm": [
+          100,
+          112
+        ],
+        "front_inside_max_yaw_deg": 42.6716173466972,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9575
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1718
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2401
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3844
+          }
+        },
+        "physical_track_m": [
+          1.36500000953674,
+          1.32099997997284
+        ],
+        "physical_wheelbase_m": 2.424
+      },
+      "vaz_2110": {
+        "bump_travel_mm": [
+          92,
+          105
+        ],
+        "droop_travel_mm": [
+          87,
+          98
+        ],
+        "front_inside_max_yaw_deg": 41.3897855055063,
+        "lods": {
+          "far": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              0,
+              9712
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 6,
+            "tested_wheel_poses": 180,
+            "triangles": 1674
+          },
+          "near": {
+            "crossings": {},
+            "facet_flat_phase_minmax_um": [
+              -4,
+              2435
+            ],
+            "max_planar_socket_error_um": 0,
+            "surfaces": 8,
+            "tested_wheel_poses": 180,
+            "triangles": 3796
+          }
+        },
+        "physical_track_m": [
+          1.4099999666214,
+          1.37999999523163
+        ],
+        "physical_wheelbase_m": 2.492
+      }
+    },
+    "schema": "orom.lr127.swept-opening-native/1"
+  },
+  "native_graph": {
+    "checks": 459,
+    "engine": "4.6.3-stable (official)",
+    "failures": [],
+    "headless": true,
+    "roles": {
+      "daewoo_nexia/body_far": {
+        "end": [
+          0.832528114318848,
+          1.37899994850159,
+          2.38799977302551
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "808721483b8588f5fe93643e47f1664bd25e54299a58992aed01eb902515a0e3",
+            "native_format": 34896613391,
+            "native_index_count": 1344,
+            "native_material_sha256": "510c71550e91d00f211e3bb8c897a4cfc89b0eb4c2dce20dbc0692c635894ef1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1340
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "0d1d440225c889b025cdc09181d9bcebba24d01daef7740645ebf512f8dac622",
+            "native_format": 34896613391,
+            "native_index_count": 558,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 364
+          }
+        ],
+        "native_triangles": 634,
+        "pos": [
+          -0.832528114318848,
+          0.194000005722046,
+          -2.14000010490417
+        ]
+      },
+      "daewoo_nexia/body_near": {
+        "end": [
+          0.913375377655029,
+          1.37867999076843,
+          2.39499974250793
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "2cc85d3aa16ea4bed1b58ecd1feb0a24b827d1b317f461a6872f70147fab6c66",
+            "native_format": 34896613391,
+            "native_index_count": 2520,
+            "native_material_sha256": "510c71550e91d00f211e3bb8c897a4cfc89b0eb4c2dce20dbc0692c635894ef1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2516
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "5f42427abb0553f8ab6ac4660259def5827038592363dc56a37222a0fb687cc5",
+            "native_format": 34896613391,
+            "native_index_count": 1092,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 768
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "77cfc6973998c168e1065654c23873f451fc7c0ae6119fbfc0630d1d8092f60d",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1224,
+        "pos": [
+          -0.913375377655029,
+          0.194000005722046,
+          -2.1470000743866
+        ]
+      },
+      "daewoo_nexia/interior_near": {
+        "end": [
+          0.671447992324829,
+          0.985000014305115,
+          1.638916015625
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "06f285135bc312406912786c5afd2d2a1319d09cca3a23f9c8d3bda47d676f66",
+            "native_format": 34896613391,
+            "native_index_count": 1164,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 714
+          }
+        ],
+        "native_triangles": 388,
+        "pos": [
+          -0.671447992324829,
+          0.24600000679493,
+          -0.848594009876251
+        ]
+      },
+      "daewoo_nexia/wheel_far": {
+        "end": [
+          0.0960775017738342,
+          0.291999995708466,
+          0.291999995708466
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "dead37034305e82a81fd6cad72d69594e94c4fc8602ff09af58ab97f94d34a4e",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.0960775017738342,
+          -0.291999995708466,
+          -0.291999995708466
+        ]
+      },
+      "daewoo_nexia/wheel_near": {
+        "end": [
+          0.0960775017738342,
+          0.291999995708466,
+          0.291999995708466
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "ad559d894de98a30de9e26c60fc413a26a96f51ece3d1f4d7eb5097c7806c907",
+            "native_format": 34896613391,
+            "native_index_count": 1632,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 804
+          }
+        ],
+        "native_triangles": 544,
+        "pos": [
+          -0.0960775017738342,
+          -0.291999995708466,
+          -0.291999995708466
+        ]
+      },
+      "lada_niva_4x4/body_far": {
+        "end": [
+          0.842893302440643,
+          1.62600016593933,
+          1.95799994468689
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "0c10e6f4f64b4a6d389fc1461b8ff207f49a682d569637b8e2f91dac314ac34a",
+            "native_format": 34896613391,
+            "native_index_count": 1272,
+            "native_material_sha256": "17b1b6e1fc8dba23327ab03e2b8a5a7fad2b2518ddfd01db5d294a0756d57a54",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1268
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "ae1e52a55dcaaaf659a45f3ec0c84e469841aa3fe6c50beefde7bb7c3bde998d",
+            "native_format": 34896613391,
+            "native_index_count": 618,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 390
+          }
+        ],
+        "native_triangles": 630,
+        "pos": [
+          -0.842893302440643,
+          0.330000013113022,
+          -1.83899998664856
+        ]
+      },
+      "lada_niva_4x4/body_near": {
+        "end": [
+          0.927522003650665,
+          1.6256799697876,
+          1.96499991416931
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "d557d6293950d9c4ec36c85c86cabc37219d019e27e1c1df074fcf907ab4a994",
+            "native_format": 34896613391,
+            "native_index_count": 2460,
+            "native_material_sha256": "17b1b6e1fc8dba23327ab03e2b8a5a7fad2b2518ddfd01db5d294a0756d57a54",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2456
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "9171f63869a30bc44cf54ae5b5d573e40f700412d98ca723433160f2ce47f83c",
+            "native_format": 34896613391,
+            "native_index_count": 1074,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 718
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "14a3aeda80f9f28f332869d7581fc5610578200f079b7db6d267d859e8439df1",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1198,
+        "pos": [
+          -0.927522003650665,
+          0.330000013113022,
+          -1.83899998664856
+        ]
+      },
+      "lada_niva_4x4/interior_near": {
+        "end": [
+          0.678719997406006,
+          1.15199995040894,
+          1.63580000400543
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "e856667a7b8a3508c8160d086a8b19c55de799c53939ade77e64c79134a125f5",
+            "native_format": 34896613391,
+            "native_index_count": 1284,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 752
+          }
+        ],
+        "native_triangles": 428,
+        "pos": [
+          -0.678719997406006,
+          0.412999987602234,
+          -0.623160004615784
+        ]
+      },
+      "lada_niva_4x4/wheel_far": {
+        "end": [
+          0.0960775017738342,
+          0.34400001168251,
+          0.34400001168251
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "9d0f6770fac237f4080de9a28242f9e318fa25c88cec2f890ba5e9e1240e6f0b",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.0960775017738342,
+          -0.34400001168251,
+          -0.34400001168251
+        ]
+      },
+      "lada_niva_4x4/wheel_near": {
+        "end": [
+          0.0960775017738342,
+          0.34400001168251,
+          0.34400001168251
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "6aa352960b99fce2b72c062797bdaf058ad12d9b70c21de6bf837a52781f58dc",
+            "native_format": 34896613391,
+            "native_index_count": 1632,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 804
+          }
+        ],
+        "native_triangles": 544,
+        "pos": [
+          -0.0960775017738342,
+          -0.34400001168251,
+          -0.34400001168251
+        ]
+      },
+      "mercedes_s_class_1999/body_far": {
+        "end": [
+          0.928122103214264,
+          1.42999994754791,
+          2.73250007629395
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "e1c669d771601de385c0adf818fe5dceda979d8d4a5c00eda084acdd5a0f43f4",
+            "native_format": 34896613391,
+            "native_index_count": 1368,
+            "native_material_sha256": "d166499d373ea95c7deeee38a9d115e3fec32e8564dc370398b14df8a4281059",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1364
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "1f8b50622b6aa6170a0d408e6bd90246df6aefa3265179ad08a1403f8140ccd8",
+            "native_format": 34896613391,
+            "native_index_count": 630,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 666,
+        "pos": [
+          -0.928122103214264,
+          0.224000006914139,
+          -2.35150003433228
+        ]
+      },
+      "mercedes_s_class_1999/body_near": {
+        "end": [
+          1.00231444835663,
+          1.42967998981476,
+          2.73950004577637
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "f700134f6f2207515c3a5c0d549a52be8017aaf138d83fb9994e79b4f5d69bf8",
+            "native_format": 34896613391,
+            "native_index_count": 2700,
+            "native_material_sha256": "d166499d373ea95c7deeee38a9d115e3fec32e8564dc370398b14df8a4281059",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2696
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "a33fcb8a7d5b8210120c90ef6d248a09232ac5e590beb5f4709712de7c9744e4",
+            "native_format": 34896613391,
+            "native_index_count": 1236,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 816
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "65befe59a5987f7b80e6364da3532272e9dafab9992f3006d4b61b1dc9be559c",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1332,
+        "pos": [
+          -1.00231444835663,
+          0.224000006914139,
+          -2.3585000038147
+        ]
+      },
+      "mercedes_s_class_1999/interior_near": {
+        "end": [
+          0.749419987201691,
+          1.01499998569489,
+          1.90845799446106
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "b0babd0027cf6d9b3ed1d6bd4682a2fa10865c1be9d3c986feaa8e27362391e7",
+            "native_format": 34896613391,
+            "native_index_count": 1164,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 714
+          }
+        ],
+        "native_triangles": 388,
+        "pos": [
+          -0.749419987201691,
+          0.275999993085861,
+          -0.852365970611572
+        ]
+      },
+      "mercedes_s_class_1999/wheel_far": {
+        "end": [
+          0.115337498486042,
+          0.326999992132187,
+          0.326999992132187
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "250cf4871c9ccb56fc451847ac20b65f5ddf4ccce440014ba2a81733b4bd3d50",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.115337498486042,
+          -0.326999992132187,
+          -0.326999992132187
+        ]
+      },
+      "mercedes_s_class_1999/wheel_near": {
+        "end": [
+          0.115337498486042,
+          0.326999992132187,
+          0.326999992132187
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "0335d6d5febb1fbb00aeac240ce26100edb974b51cbdd5693a9622efab73ad7c",
+            "native_format": 34896613391,
+            "native_index_count": 1644,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 812
+          }
+        ],
+        "native_triangles": 548,
+        "pos": [
+          -0.115337498486042,
+          -0.326999992132187,
+          -0.326999992132187
+        ]
+      },
+      "opel_astra_g/body_far": {
+        "end": [
+          0.856757283210754,
+          1.41100001335144,
+          1.96800017356873
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "017964039b6a8cfb5b49308a23830fa9f9c6195ccb6071b1a575725a7382c979",
+            "native_format": 34896613391,
+            "native_index_count": 1344,
+            "native_material_sha256": "7ba99dd488398799b58fc71363f901135813af74f8e20629f8bb30881d8d2428",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1340
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "6877d09c3766f99e23509928bbeb86395ce5dd95b8666b54561cee2f294f1fc9",
+            "native_format": 34896613391,
+            "native_index_count": 558,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 364
+          }
+        ],
+        "native_triangles": 634,
+        "pos": [
+          -0.856757283210754,
+          0.206000000238419,
+          -2.18799996376038
+        ]
+      },
+      "opel_astra_g/body_near": {
+        "end": [
+          0.932376027107239,
+          1.41068005561829,
+          1.97499990463257
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "61bbabba07b6cdae16e8abd3ed88994d6375da9d8028d8c4bc0141b0777958a9",
+            "native_format": 34896613391,
+            "native_index_count": 2556,
+            "native_material_sha256": "7ba99dd488398799b58fc71363f901135813af74f8e20629f8bb30881d8d2428",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2552
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "aabb8ff97a5e3d3d81bcd63ccea62bb2614b5fd0c48e5f8036c4a6ac17a64c48",
+            "native_format": 34896613391,
+            "native_index_count": 1086,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 764
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "738b3ba6a064cf6ae1aa528170146bbe0881dc3f414d075ac3076260604c0ce1",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1234,
+        "pos": [
+          -0.932376027107239,
+          0.206000000238419,
+          -2.19600009918213
+        ]
+      },
+      "opel_astra_g/interior_near": {
+        "end": [
+          0.690436005592346,
+          0.996999979019165,
+          1.41481006145477
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "f2a7bdbc0e9c291246df00741d59b90b7f0e72eda6c6c0975614240b7cb53074",
+            "native_format": 34896613391,
+            "native_index_count": 1242,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 736
+          }
+        ],
+        "native_triangles": 414,
+        "pos": [
+          -0.690436005592346,
+          0.257999986410141,
+          -1.02242004871368
+        ]
+      },
+      "opel_astra_g/wheel_far": {
+        "end": [
+          0.100892499089241,
+          0.300999999046326,
+          0.300999999046326
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "ebc6f3a8cdf4b28bfb014c4ecb549480aa3fb6120044a7e4751d69a1cb67960e",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.100892499089241,
+          -0.300999999046326,
+          -0.300999999046326
+        ]
+      },
+      "opel_astra_g/wheel_near": {
+        "end": [
+          0.100892499089241,
+          0.300999999046326,
+          0.300999999046326
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "f4646653e616b81070030b9efab0a7cc385e77b5414ad7f4de7a0267e2eaeee0",
+            "native_format": 34896613391,
+            "native_index_count": 1644,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 812
+          }
+        ],
+        "native_triangles": 548,
+        "pos": [
+          -0.100892499089241,
+          -0.300999999046326,
+          -0.300999999046326
+        ]
+      },
+      "toyota_prado_120/body_far": {
+        "end": [
+          0.940729081630707,
+          1.85599994659424,
+          2.60000014305115
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "9eac404359de45bdafba9b64377cf33d3e5cede61462ba98bc01413b06ab533b",
+            "native_format": 34896613391,
+            "native_index_count": 1320,
+            "native_material_sha256": "07644433facf7ed2f33522fa571f2d9ed2b31abef90935640499b6d79ed279c6",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1293
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "c40e2eeb17832c247d44aa920a0d5ba5d2613587e7518110dbf775266711261d",
+            "native_format": 34896613391,
+            "native_index_count": 762,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 504
+          }
+        ],
+        "native_triangles": 694,
+        "pos": [
+          -0.940729081630707,
+          0.358999997377396,
+          -2.27300000190735
+        ]
+      },
+      "toyota_prado_120/body_near": {
+        "end": [
+          1.01981365680695,
+          1.89499998092651,
+          2.59999966621399
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "61993ca6696c5cac6cd067a035bd085464c26091d97f1be3e630d2d305380770",
+            "native_format": 34896613391,
+            "native_index_count": 2466,
+            "native_material_sha256": "07644433facf7ed2f33522fa571f2d9ed2b31abef90935640499b6d79ed279c6",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2427
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "fece074aa8df7b9ec4b7618cabacffe3293470662aeb845d4d238ca0a9940985",
+            "native_format": 34896613391,
+            "native_index_count": 1644,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1140
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "87949109faef0e6b6458235ee000b3fe39f63b7e36302bc436795a44e41c53bb",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1390,
+        "pos": [
+          -1.01981365680695,
+          0.358999997377396,
+          -2.28099989891052
+        ]
+      },
+      "toyota_prado_120/interior_near": {
+        "end": [
+          0.757499992847443,
+          1.18099999427795,
+          2.15852499008179
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "9d4608ac00dbe93cb296a02156927935dd3658bff6ac026b063518a2b0336e67",
+            "native_format": 34896613391,
+            "native_index_count": 1344,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 777
+          }
+        ],
+        "native_triangles": 448,
+        "pos": [
+          -0.757499992847443,
+          0.44200000166893,
+          -0.939230024814606
+        ]
+      },
+      "toyota_prado_120/wheel_far": {
+        "end": [
+          0.13459749519825,
+          0.386999994516373,
+          0.386999994516373
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "662d3e0d86666472d21909f2eebaff133f2555a360b556f1aae72c7c0cd43680",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.13459749519825,
+          -0.386999994516373,
+          -0.386999994516373
+        ]
+      },
+      "toyota_prado_120/wheel_near": {
+        "end": [
+          0.13459749519825,
+          0.386999994516373,
+          0.386999994516373
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "b2a797640b374d64315f6afa490e44b7dababaef14eb006e67145f93d5932ed2",
+            "native_format": 34896613391,
+            "native_index_count": 1656,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 820
+          }
+        ],
+        "native_triangles": 552,
+        "pos": [
+          -0.13459749519825,
+          -0.386999994516373,
+          -0.386999994516373
+        ]
+      },
+      "vaz_2106/body_far": {
+        "end": [
+          0.804879724979401,
+          1.42599999904633,
+          2.1509997844696
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "7a474a05bdf7e52fc48160aea84e8c9816b4538fbe7b7fc1edf6aad894ec1019",
+            "native_format": 34896613391,
+            "native_index_count": 1476,
+            "native_material_sha256": "f9157857ccb79f41ba426dbcf954d4f9a2f66c21d3155d5d8388bf471898bd13",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1472
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "3e9b50aba702757f4b73bdd20d3eed1f70a6beb81dfdbf6c0610ac73540a04d6",
+            "native_format": 34896613391,
+            "native_index_count": 642,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 392
+          }
+        ],
+        "native_triangles": 706,
+        "pos": [
+          -0.804879724979401,
+          0.203999996185303,
+          -2.0699999332428
+        ]
+      },
+      "vaz_2106/body_near": {
+        "end": [
+          0.885969996452332,
+          1.42568004131317,
+          2.15799975395203
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "f0ead8f077e12c34bb132c156df516433c8cb7308841ab59eaf2b1c2451e4e6a",
+            "native_format": 34896613391,
+            "native_index_count": 2796,
+            "native_material_sha256": "f9157857ccb79f41ba426dbcf954d4f9a2f66c21d3155d5d8388bf471898bd13",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2792
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "c09e0068bde000603bb3c056e28d43c0d8f2052164da33029d94d975773c56fa",
+            "native_format": 34896613391,
+            "native_index_count": 1248,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 820
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "ed8ff3366eb4756061eedbad79a74e69277af09bc757f79c27759229f5c1c407",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1368,
+        "pos": [
+          -0.885969996452332,
+          0.203999996185303,
+          -2.0699999332428
+        ]
+      },
+      "vaz_2106/interior_near": {
+        "end": [
+          0.650843977928162,
+          0.995000004768372,
+          1.20731401443481
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "02d4e34d8bcd5160bd9ebfa11242fa7ac82d36006610b026bb0f30fad5d8a276",
+            "native_format": 34896613391,
+            "native_index_count": 1038,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 644
+          }
+        ],
+        "native_triangles": 346,
+        "pos": [
+          -0.650843977928162,
+          0.256000012159348,
+          -0.725709974765778
+        ]
+      },
+      "vaz_2106/wheel_far": {
+        "end": [
+          0.0912624970078468,
+          0.284999996423721,
+          0.284999996423721
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "aa8d50b376d0aff5801c217af9b9a8e99468af14fdb08f88987b00f3a333e507",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.0912624970078468,
+          -0.284999996423721,
+          -0.284999996423721
+        ]
+      },
+      "vaz_2106/wheel_near": {
+        "end": [
+          0.0912624970078468,
+          0.284999996423721,
+          0.284999996423721
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "374332c965efdcfdb0a2585d998fade0baa65a919f8c87b21412a95ac70f5de1",
+            "native_format": 34896613391,
+            "native_index_count": 1632,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 804
+          }
+        ],
+        "native_triangles": 544,
+        "pos": [
+          -0.0912624970078468,
+          -0.284999996423721,
+          -0.284999996423721
+        ]
+      },
+      "vaz_2107/body_far": {
+        "end": [
+          0.809538781642914,
+          1.432000041008,
+          2.14299988746643
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "0944d9f2b8161703d8895e787ee1780da0c91eba4fc2e6f20d195c8a98a83b8f",
+            "native_format": 34896613391,
+            "native_index_count": 1428,
+            "native_material_sha256": "1ffa3933eee5ad463fafbcde6c9369e365f4306b500200619fa8f03f98fef686",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1424
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "09a166fec42261a7df9bf798fd23bf7ae60d1478670a8c1e35322f22e4cb9198",
+            "native_format": 34896613391,
+            "native_index_count": 558,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 364
+          }
+        ],
+        "native_triangles": 662,
+        "pos": [
+          -0.809538781642914,
+          0.211999997496605,
+          -2.04800009727478
+        ]
+      },
+      "vaz_2107/body_near": {
+        "end": [
+          0.893492102622986,
+          1.43167996406555,
+          2.14999985694885
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "feb5b07b07a84ed59cb57df96ac3f40f10ddd8fedd59f70e4887ecbeea9e8d6a",
+            "native_format": 34896613391,
+            "native_index_count": 2796,
+            "native_material_sha256": "1ffa3933eee5ad463fafbcde6c9369e365f4306b500200619fa8f03f98fef686",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2782
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "a1bb16e52c8b6df038e1e6975feee99a4c6b691ae370ff7e67d3a7e2e8dcc3fa",
+            "native_format": 34896613391,
+            "native_index_count": 1110,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 780
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "5dd921cc5c8c94b57d50141d5bac6da76fc7dd66c4e1ce0a674211c2b0d6b168",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1322,
+        "pos": [
+          -0.893492102622986,
+          0.211999997496605,
+          -2.0550000667572
+        ]
+      },
+      "vaz_2107/interior_near": {
+        "end": [
+          0.65447998046875,
+          1.00300002098083,
+          1.23296999931335
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "bc343c2b08f9c8c47b78a48bacd29a214cd248b53ac5710f1103be2304231706",
+            "native_format": 34896613391,
+            "native_index_count": 1038,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 644
+          }
+        ],
+        "native_triangles": 346,
+        "pos": [
+          -0.65447998046875,
+          0.263999998569489,
+          -0.715179979801178
+        ]
+      },
+      "vaz_2107/wheel_far": {
+        "end": [
+          0.0912624970078468,
+          0.28600001335144,
+          0.28600001335144
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "e4486d92721a31ca31aa5a3eca48a0db3a8e90431fc02f4a7d46090eea31cd23",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.0912624970078468,
+          -0.28600001335144,
+          -0.28600001335144
+        ]
+      },
+      "vaz_2107/wheel_near": {
+        "end": [
+          0.0912624970078468,
+          0.28600001335144,
+          0.28600001335144
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "4dea0f628761d017b600a8018e27bc209975d1da59775e8bd4741c6615c86ff2",
+            "native_format": 34896613391,
+            "native_index_count": 1632,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 804
+          }
+        ],
+        "native_triangles": 544,
+        "pos": [
+          -0.0912624970078468,
+          -0.28600001335144,
+          -0.28600001335144
+        ]
+      },
+      "vaz_2110/body_far": {
+        "end": [
+          0.842893302440643,
+          1.40600001811981,
+          2.21299982070923
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "73fd52664b97c1431ed41f71b8ef52069e31eb2271bf724f1a95dc8bd78b06e9",
+            "native_format": 34896613391,
+            "native_index_count": 1296,
+            "native_material_sha256": "c2dde25068152a2c5701ff27695f7e6f258f7394f6a5a068d92fb54cb98e93cf",
+            "native_primitive_type": 3,
+            "native_vertex_count": 1292
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "4f7c190610af82f4ccb290bed0c8be9bfda99dd4565be4de80424d9eeefd00e7",
+            "native_format": 34896613391,
+            "native_index_count": 558,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 364
+          }
+        ],
+        "native_triangles": 618,
+        "pos": [
+          -0.842893302440643,
+          0.20100000500679,
+          -2.09800004959106
+        ]
+      },
+      "vaz_2110/body_near": {
+        "end": [
+          0.911785483360291,
+          1.40567994117737,
+          2.22000026702881
+        ],
+        "native_surface_results": [
+          {
+            "name": "Paint",
+            "native_array_sha256": "4853c62d542fea0ea8bd3001e1c14f5c56f04c47ed48ba2866d6c1a002c512db",
+            "native_format": 34896613391,
+            "native_index_count": 2436,
+            "native_material_sha256": "c2dde25068152a2c5701ff27695f7e6f258f7394f6a5a068d92fb54cb98e93cf",
+            "native_primitive_type": 3,
+            "native_vertex_count": 2432
+          },
+          {
+            "name": "ExteriorTrim",
+            "native_array_sha256": "3305ca4dee9f804a205959843553977f76a5f84aa41d93ef5911e4db7942865a",
+            "native_format": 34896613391,
+            "native_index_count": 1092,
+            "native_material_sha256": "3d8c14e8e417bee4103deda4ccce626f0ea2cf2333ecf5cf8564dd522ef1c8df",
+            "native_primitive_type": 3,
+            "native_vertex_count": 768
+          },
+          {
+            "name": "Glass",
+            "native_array_sha256": "df3950565de87c3ac33311e2da9c68bf3276ea87a00bb2dd7743c33e73232bd4",
+            "native_format": 34896613391,
+            "native_index_count": 60,
+            "native_material_sha256": "7a454bc382433b2cfef39630b41345f8304ed305acc5c7cedf4fab6c77eebdb1",
+            "native_primitive_type": 3,
+            "native_vertex_count": 56
+          }
+        ],
+        "native_triangles": 1196,
+        "pos": [
+          -0.911785483360291,
+          0.20100000500679,
+          -2.10599994659424
+        ]
+      },
+      "vaz_2110/interior_near": {
+        "end": [
+          0.678719997406006,
+          0.991999983787537,
+          1.47774505615234
+        ],
+        "native_surface_results": [
+          {
+            "name": "Interior",
+            "native_array_sha256": "5c2f995a2dbf5c3a85580f73109ce78c619d7c3cc1d73b359b842538d678a3fd",
+            "native_format": 34896613391,
+            "native_index_count": 1224,
+            "native_material_sha256": "1e98d257b54668f64233c63c13e7aa4b724419737aff3fa321e192611fa61d19",
+            "native_primitive_type": 3,
+            "native_vertex_count": 736
+          }
+        ],
+        "native_triangles": 408,
+        "pos": [
+          -0.678719997406006,
+          0.252999991178513,
+          -0.919184982776642
+        ]
+      },
+      "vaz_2110/wheel_far": {
+        "end": [
+          0.0912624970078468,
+          0.289000004529953,
+          0.289000004529953
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "470de0fe63b01d9183b214420d2fc9d9ebf4037f1282a37559e6f545ced98f9a",
+            "native_format": 34896613391,
+            "native_index_count": 792,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 388
+          }
+        ],
+        "native_triangles": 264,
+        "pos": [
+          -0.0912624970078468,
+          -0.289000004529953,
+          -0.289000004529953
+        ]
+      },
+      "vaz_2110/wheel_near": {
+        "end": [
+          0.0912624970078468,
+          0.289000004529953,
+          0.289000004529953
+        ],
+        "native_surface_results": [
+          {
+            "name": "Wheel",
+            "native_array_sha256": "b9b1bf20ca1e1e1552029e7d8592a602de8782190eafdc3822fea21768652d0a",
+            "native_format": 34896613391,
+            "native_index_count": 1644,
+            "native_material_sha256": "6a69805357b50895d31cad27ad98bd1e7bb9d61b489c5dbcc90346038ef91be4",
+            "native_primitive_type": 3,
+            "native_vertex_count": 812
+          }
+        ],
+        "native_triangles": 548,
+        "pos": [
+          -0.0912624970078468,
+          -0.289000004529953,
+          -0.289000004529953
+        ]
+      }
+    },
+    "schema": "orom.lr130.native-glb-parity/1"
+  },
+  "native_graph_probe_sha256": "d686af796f3006c14ff228bcadfe1b429b6e5b82ec8ffcd623f58d950271af73",
+  "packed_art_lock_sha256": "fd2d09f7f1987a096c462e0eb659f58ba43c62ac9d506652689417455cb51d20",
+  "released_sweep_probe_sha256": "872e75b9e78b829b9b0c77fbf7ce811f702ce7b79d22813e0bf218683cd82484",
+  "schema": "orom.lr130.glb-native-author-receipt/1",
+  "scope": "Public static geometry and exact known near/far rotor transforms only. No textured, rigged, morph, renderer or whole gameplay claim, no runtime changes.",
+  "serialized_godot_import_cache": {
+    "glb": {
+      "count": 40,
+      "serialized_scene_file_bytes": 807948
+    },
+    "gltf": {
+      "count": 40,
+      "serialized_scene_file_bytes": 807962
+    }
+  },
+  "source_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "source_tree": "6e980ce8ddffe1af5834007324ec9c9740115ccf",
+  "tested_wheel_poses": 2880
+}

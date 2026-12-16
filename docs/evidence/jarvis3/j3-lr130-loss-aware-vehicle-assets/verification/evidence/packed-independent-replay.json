@@ -1,0 +1,1937 @@
+{
+  "after_format": "glb",
+  "after_transport_bytes_all_40": 2491820,
+  "all_40_native_readbacks_equal": true,
+  "all_40_semantic_equal": true,
+  "before_format": "gltf",
+  "before_transport_bytes_all_40": 3301444,
+  "claims": {
+    "animation_parity_measured": false,
+    "compatibility_gate": true,
+    "device_a35_measured": false,
+    "fps_measured": false,
+    "full_runtime_ram_improvement": false,
+    "fully_lossless": false,
+    "gpu_memory_measured": false,
+    "physical_parity_measured": false,
+    "pixel_readback": false,
+    "semantic_geometry_lossless": true,
+    "stock_installed": false,
+    "texture_vram_measured": false
+  },
+  "cohort_has_authored_texture_animation_or_collision_payload": false,
+  "decoded_semantic_per_role": {
+    "daewoo_nexia/body_far": {
+      "after_bytes": 73936,
+      "before_bytes": 97940,
+      "semantic_sha256": "cd461ac359de4d28c7066d895d3d3f9982a0315113b62e0432810dca7d86fcb1",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 634
+    },
+    "daewoo_nexia/body_near": {
+      "after_bytes": 143764,
+      "before_bytes": 190764,
+      "semantic_sha256": "6416c2f1bb85a7665cc1691ca4bd52128fabad1b213f1f291d1015da665ac014",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1224
+    },
+    "daewoo_nexia/interior_near": {
+      "after_bytes": 32020,
+      "before_bytes": 42335,
+      "semantic_sha256": "9b9721996da0d0ee34d62d9864995582145f3d84085955fd2c18d3be436a8d97",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 388
+    },
+    "daewoo_nexia/wheel_far": {
+      "after_bytes": 18220,
+      "before_bytes": 23942,
+      "semantic_sha256": "6b0cd9523534fd23c7cb954a1e498e35bff6903f5c880690c156cb7a49810f01",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "daewoo_nexia/wheel_near": {
+      "after_bytes": 36544,
+      "before_bytes": 48371,
+      "semantic_sha256": "8d184bb5fc3ad329aa11d3208f3cab2a94990101ad19d11c1f3f1acc4d63c83e",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 544
+    },
+    "lada_niva_4x4/body_far": {
+      "after_bytes": 72068,
+      "before_bytes": 95454,
+      "semantic_sha256": "302c0c0bc0074a4a6cdd765bd725e234c369059a4b2bb7fde9fb561d787ca3be",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 630
+    },
+    "lada_niva_4x4/body_near": {
+      "after_bytes": 139200,
+      "before_bytes": 184682,
+      "semantic_sha256": "319ecf4e00018b00076b1b873f8f059358d93c1c493a4fbe9c43b49bbd644c2c",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1198
+    },
+    "lada_niva_4x4/interior_near": {
+      "after_bytes": 33780,
+      "before_bytes": 44680,
+      "semantic_sha256": "7d24c1686db7888365eb8adb666fb5b58a57d666bef884cd07b2a3064caacec3",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 428
+    },
+    "lada_niva_4x4/wheel_far": {
+      "after_bytes": 18224,
+      "before_bytes": 23944,
+      "semantic_sha256": "8d08f20d8de784675391640aee5b3080d8d36d39592d648d0522063603ce5a2b",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "lada_niva_4x4/wheel_near": {
+      "after_bytes": 36548,
+      "before_bytes": 48373,
+      "semantic_sha256": "9ab4c19d822b910e36772b430d5e9fd006c298b64e3ed9e9477845c945ad6b20",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 544
+    },
+    "mercedes_s_class_1999/body_far": {
+      "after_bytes": 76068,
+      "before_bytes": 100777,
+      "semantic_sha256": "4e0cfc2202a46ab5998b806678202f5eccf72f551a7520fd089d0f9b41356390",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 666
+    },
+    "mercedes_s_class_1999/body_near": {
+      "after_bytes": 153552,
+      "before_bytes": 203809,
+      "semantic_sha256": "8ef34d06a16f8a1dd2f6bb328d6e3f054cbfb234ec6f59fe44e64ffd1c9eefa1",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1332
+    },
+    "mercedes_s_class_1999/interior_near": {
+      "after_bytes": 32036,
+      "before_bytes": 42351,
+      "semantic_sha256": "b9d37265af99514a430b5a08d4428407032257380d5f4f11c64e288037512820",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 388
+    },
+    "mercedes_s_class_1999/wheel_far": {
+      "after_bytes": 18240,
+      "before_bytes": 23960,
+      "semantic_sha256": "06c87ce24a3716cdff1f19558134b57679cfa937dde686a4f190300ed8831851",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "mercedes_s_class_1999/wheel_near": {
+      "after_bytes": 36908,
+      "before_bytes": 48849,
+      "semantic_sha256": "4ee4b6e910e54700810d7607e0798ad91f8ee365beaad7ec3602ed47bc5bbc53",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 548
+    },
+    "opel_astra_g/body_far": {
+      "after_bytes": 73932,
+      "before_bytes": 97938,
+      "semantic_sha256": "c428d32d15cd0df3b6c5a6c81972f7facdab96355cebce3a6ea3a589e35ad2e8",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 634
+    },
+    "opel_astra_g/body_near": {
+      "after_bytes": 145096,
+      "before_bytes": 192543,
+      "semantic_sha256": "0acc6d0e602a66527f38544ed04442093221339b4598c850c630054fb5aa98da",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1234
+    },
+    "opel_astra_g/interior_near": {
+      "after_bytes": 33056,
+      "before_bytes": 43717,
+      "semantic_sha256": "328db12f0adcdc59e6b88ef6d7dc5f13c0d86eee002173af073d1a1f45946174",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 414
+    },
+    "opel_astra_g/wheel_far": {
+      "after_bytes": 18220,
+      "before_bytes": 23942,
+      "semantic_sha256": "dc57862268e59d2da8d2e3e63e9fa34d0c2deca89e680e2854b9086e97b2a2a9",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "opel_astra_g/wheel_near": {
+      "after_bytes": 36888,
+      "before_bytes": 48831,
+      "semantic_sha256": "cfd0f7e54641b4286375f75b42c01afd23ad233ead62950d50712a5a57c0a83f",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 548
+    },
+    "toyota_prado_120/body_far": {
+      "after_bytes": 78012,
+      "before_bytes": 103377,
+      "semantic_sha256": "a00ed4ad84754d1d4e15088dd1363cfda257c8132f4eb1463599db5087c3c2bf",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 694
+    },
+    "toyota_prado_120/body_near": {
+      "after_bytes": 156076,
+      "before_bytes": 207181,
+      "semantic_sha256": "c46354979940e62b8223f90432b71e06d0065c300963768e8a495ac4ca76d3f7",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1390
+    },
+    "toyota_prado_120/interior_near": {
+      "after_bytes": 34904,
+      "before_bytes": 46178,
+      "semantic_sha256": "3fa16b04200f77a6afaba8cd98803fb84a7fdb3a67fc35f5222afb6a365befca",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 448
+    },
+    "toyota_prado_120/wheel_far": {
+      "after_bytes": 18228,
+      "before_bytes": 23950,
+      "semantic_sha256": "1929cbcb1c914a3b98e2db09e37cca2f29187caa88de910a52873245f18c2bdd",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "toyota_prado_120/wheel_near": {
+      "after_bytes": 37240,
+      "before_bytes": 49299,
+      "semantic_sha256": "d10a90b16a90f6a804485e2d2741273c8346c39bb65c287cec83b99b8d446817",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 552
+    },
+    "vaz_2106/body_far": {
+      "after_bytes": 80760,
+      "before_bytes": 107044,
+      "semantic_sha256": "5d844bc1cd4e572c8b032f9c50a4b1d6cf46c8fe3642da1b9aa2565dd6edc207",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 706
+    },
+    "vaz_2106/body_near": {
+      "after_bytes": 157732,
+      "before_bytes": 209395,
+      "semantic_sha256": "4c010feb86fcb7900651127745b8c844062e186817ecaa41534fef9d36369346",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1368
+    },
+    "vaz_2106/interior_near": {
+      "after_bytes": 28960,
+      "before_bytes": 38258,
+      "semantic_sha256": "9ebba59f51c25b9ec138d3572fb1256d9ee431eec3260fc3d79cb7562f74ca40",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 346
+    },
+    "vaz_2106/wheel_far": {
+      "after_bytes": 18212,
+      "before_bytes": 23934,
+      "semantic_sha256": "9f0982d840affbeaeea92614345a91f9e5bcb1b4a3631594ff16c604adacefbd",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "vaz_2106/wheel_near": {
+      "after_bytes": 36536,
+      "before_bytes": 48363,
+      "semantic_sha256": "9f65bddc2e1731124caf56c07f77a6fc45265158155ce756fbb3112bab0d50c9",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 544
+    },
+    "vaz_2107/body_far": {
+      "after_bytes": 77456,
+      "before_bytes": 102636,
+      "semantic_sha256": "88899a88117bb7f3dd3b938ff4fc0f5cdbaea5c53272b98c146139007dbcfe5f",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 662
+    },
+    "vaz_2107/body_near": {
+      "after_bytes": 155460,
+      "before_bytes": 206362,
+      "semantic_sha256": "fe34192c94958885fc2c4133d3b9ec5272e00dc8fa512f31e70d80c98d6cef1b",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1322
+    },
+    "vaz_2107/interior_near": {
+      "after_bytes": 28956,
+      "before_bytes": 38255,
+      "semantic_sha256": "5c413f40cf70f8b197f7d20d26944173f12d6cb5babe97673a85b7f33fc35013",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 346
+    },
+    "vaz_2107/wheel_far": {
+      "after_bytes": 18212,
+      "before_bytes": 23934,
+      "semantic_sha256": "8fb11a80036a141501601b111b40f1e8e3fcd87cb1ecc8806990435faea10018",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "vaz_2107/wheel_near": {
+      "after_bytes": 36536,
+      "before_bytes": 48363,
+      "semantic_sha256": "8a728e5d7a124a0b0f27570101f6f73ea884877139bb054c7baf6ce0c17c3983",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 544
+    },
+    "vaz_2110/body_far": {
+      "after_bytes": 71912,
+      "before_bytes": 95245,
+      "semantic_sha256": "9397997d2a809a49b0f10252dad584c591f9cbf3d1df278178a33947144c89b3",
+      "surfaces": 2,
+      "topology_material_buffer_exact": true,
+      "triangles": 618
+    },
+    "vaz_2110/body_near": {
+      "after_bytes": 140224,
+      "before_bytes": 186050,
+      "semantic_sha256": "986b96cecc895cc17fba466de577e4f8790e504fc2ce8e83af6b468296f7be42",
+      "surfaces": 3,
+      "topology_material_buffer_exact": true,
+      "triangles": 1196
+    },
+    "vaz_2110/interior_near": {
+      "after_bytes": 33012,
+      "before_bytes": 43661,
+      "semantic_sha256": "4b4234651dcd3ff91641e8fe34b1bff4fd73b4903c8b955d3838739811a77572",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 408
+    },
+    "vaz_2110/wheel_far": {
+      "after_bytes": 18212,
+      "before_bytes": 23934,
+      "semantic_sha256": "3628f6df9a919e81b9a9e59a8cf03a7a4410ced45871258d8bcb5ef9e9bca0d5",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 264
+    },
+    "vaz_2110/wheel_near": {
+      "after_bytes": 36880,
+      "before_bytes": 48823,
+      "semantic_sha256": "d57133a7e7544a1df7dcc3778eb0b2ed52fbc7099d2c380497606539f0ac6209",
+      "surfaces": 1,
+      "topology_material_buffer_exact": true,
+      "triangles": 548
+    }
+  },
+  "environment": "Linux/x86_64 official Godot desktop CPU/headless",
+  "exact_engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "manifest_sha256": {
+    "after": "fd2d09f7f1987a096c462e0eb659f58ba43c62ac9d506652689417455cb51d20",
+    "before": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1"
+  },
+  "native_display_scope": "imported native mesh/surface/material/AABB/transform readback, no display server or rendered pixels",
+  "native_per_role": {
+    "daewoo_nexia/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 634,
+      "native_aabb_sha256": "80cb520937fe67fab7f459884951784f8f02c0a4d3186048c71b4594bb3161dc",
+      "render_mesh_sha256": "18abc74571a0b005f4fd3e4c7f7685861fceb50968e5c175b75557b6a19d0fe7",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "808721483b8588f5fe93643e47f1664bd25e54299a58992aed01eb902515a0e3",
+          "material_name": "Paint",
+          "material_sha256": "6a9595ca399aa347a5452d1920c4c4f612cfbe7b5a0b4b73034784013ec44699",
+          "triangles": 448,
+          "vertices": 1340
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "0d1d440225c889b025cdc09181d9bcebba24d01daef7740645ebf512f8dac622",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 186,
+          "vertices": 364
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "daewoo_nexia/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1224,
+      "native_aabb_sha256": "9cd120b044ce152c37d11698c17226e7e927c6f7922830d5cfd4771c9e108037",
+      "render_mesh_sha256": "e90a2ecd860f1b2c0d334275933e4fae91810e20434ecd2a9763e1221d194984",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "2cc85d3aa16ea4bed1b58ecd1feb0a24b827d1b317f461a6872f70147fab6c66",
+          "material_name": "Paint",
+          "material_sha256": "6a9595ca399aa347a5452d1920c4c4f612cfbe7b5a0b4b73034784013ec44699",
+          "triangles": 840,
+          "vertices": 2516
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "5f42427abb0553f8ab6ac4660259def5827038592363dc56a37222a0fb687cc5",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 364,
+          "vertices": 768
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "77cfc6973998c168e1065654c23873f451fc7c0ae6119fbfc0630d1d8092f60d",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "daewoo_nexia/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 388,
+      "native_aabb_sha256": "a9820ef4035f139042e2b7b189a463719bcc09d468d8b56a54a13e08f57ce588",
+      "render_mesh_sha256": "67a889e595d88cb8599f01ed53472492de38c0a3b99c9ffe9c5ff88a3d9513f6",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "06f285135bc312406912786c5afd2d2a1319d09cca3a23f9c8d3bda47d676f66",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 388,
+          "vertices": 714
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "daewoo_nexia/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "803e5efc942af04fe516921ac5b3a7f472bd46394f48c05751b27e24dbbc511e",
+      "render_mesh_sha256": "ef23ed48497a51dc9e6c691cab525a83d1dc61df0ef55e6683f356b8535436a6",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "dead37034305e82a81fd6cad72d69594e94c4fc8602ff09af58ab97f94d34a4e",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "daewoo_nexia/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 544,
+      "native_aabb_sha256": "803e5efc942af04fe516921ac5b3a7f472bd46394f48c05751b27e24dbbc511e",
+      "render_mesh_sha256": "a79af860f413252a196aad3d0ffa8b18706934bc494462bb7bea32f0d09a85a0",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "ad559d894de98a30de9e26c60fc413a26a96f51ece3d1f4d7eb5097c7806c907",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 544,
+          "vertices": 804
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "lada_niva_4x4/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 630,
+      "native_aabb_sha256": "043b11959b5a2b22914548c190545160f9a70ffbee517afb0f37ada873e8d831",
+      "render_mesh_sha256": "ac05880bd3f90fded5379f7ecb6e39215c0803555c2d2e5a274c98178fa1e914",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "0c10e6f4f64b4a6d389fc1461b8ff207f49a682d569637b8e2f91dac314ac34a",
+          "material_name": "Paint",
+          "material_sha256": "bb81b10dd09b0b5272095357cbea74d1aec3047598dbcce3e3082088d5958ffb",
+          "triangles": 424,
+          "vertices": 1268
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "ae1e52a55dcaaaf659a45f3ec0c84e469841aa3fe6c50beefde7bb7c3bde998d",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 206,
+          "vertices": 390
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "lada_niva_4x4/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1198,
+      "native_aabb_sha256": "301697a953aee1a3535c6cee3ea59d6d8130019c2f513e1b609c0d5a275a536e",
+      "render_mesh_sha256": "e0dee880392f22d1c654266bba92ec4399c6410403fbafd9bd05abc1c22a1c75",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "d557d6293950d9c4ec36c85c86cabc37219d019e27e1c1df074fcf907ab4a994",
+          "material_name": "Paint",
+          "material_sha256": "bb81b10dd09b0b5272095357cbea74d1aec3047598dbcce3e3082088d5958ffb",
+          "triangles": 820,
+          "vertices": 2456
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "9171f63869a30bc44cf54ae5b5d573e40f700412d98ca723433160f2ce47f83c",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 358,
+          "vertices": 718
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "14a3aeda80f9f28f332869d7581fc5610578200f079b7db6d267d859e8439df1",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "lada_niva_4x4/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 428,
+      "native_aabb_sha256": "cb088f93c00d0fc0c2ba1e6d9f01fe803472bf75891db87beb2899a9ec2bb70d",
+      "render_mesh_sha256": "eca7bf5c491680dd5e569fae02284873209d0c349ade9b4a7a08eef71992dade",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "e856667a7b8a3508c8160d086a8b19c55de799c53939ade77e64c79134a125f5",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 428,
+          "vertices": 752
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "lada_niva_4x4/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "fad3d6348ed977a2adce04813f0cad352c4a54639c4347e3e18d0719d1efecbc",
+      "render_mesh_sha256": "30dc736a0f375740d117e32b809782a4c4f09373b8f6b99afb2ceebf8632c518",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "9d0f6770fac237f4080de9a28242f9e318fa25c88cec2f890ba5e9e1240e6f0b",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "lada_niva_4x4/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 544,
+      "native_aabb_sha256": "fad3d6348ed977a2adce04813f0cad352c4a54639c4347e3e18d0719d1efecbc",
+      "render_mesh_sha256": "919ea5a7975d5c0259582984b13962c5677b5a7ba03172856ad993111b0d924f",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "6aa352960b99fce2b72c062797bdaf058ad12d9b70c21de6bf837a52781f58dc",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 544,
+          "vertices": 804
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "mercedes_s_class_1999/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 666,
+      "native_aabb_sha256": "6a32b588c787988121d58754a442e27b704679d20d8c89f14c2dd060c5d51aa2",
+      "render_mesh_sha256": "19019e4b26e550d103e58b9964beb508874cc1258b350d4852d0a0b73d202661",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "e1c669d771601de385c0adf818fe5dceda979d8d4a5c00eda084acdd5a0f43f4",
+          "material_name": "Paint",
+          "material_sha256": "e305c860647ad3f3aef1b68ae8b6074f6ed317d0954bdde8117ac3ce77b9ab33",
+          "triangles": 456,
+          "vertices": 1364
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "1f8b50622b6aa6170a0d408e6bd90246df6aefa3265179ad08a1403f8140ccd8",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 210,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "mercedes_s_class_1999/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1332,
+      "native_aabb_sha256": "f79da8196828eae0a881bfa288d09d4a59e10ec84d4d0cb39b96d16a1638d92c",
+      "render_mesh_sha256": "abec865eb87d84ee9e22cad40ee72c776b913ffa83305727119b145ae3edc4ac",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "f700134f6f2207515c3a5c0d549a52be8017aaf138d83fb9994e79b4f5d69bf8",
+          "material_name": "Paint",
+          "material_sha256": "e305c860647ad3f3aef1b68ae8b6074f6ed317d0954bdde8117ac3ce77b9ab33",
+          "triangles": 900,
+          "vertices": 2696
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "a33fcb8a7d5b8210120c90ef6d248a09232ac5e590beb5f4709712de7c9744e4",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 412,
+          "vertices": 816
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "65befe59a5987f7b80e6364da3532272e9dafab9992f3006d4b61b1dc9be559c",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "mercedes_s_class_1999/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 388,
+      "native_aabb_sha256": "214e3878bbdb104deb42f4203b9bc510b861e2eef3a37e606f26d65b0318949f",
+      "render_mesh_sha256": "4f572ba32cd1770231f825a5c3e804690fe010acbf5b036eae0d3313cff2a5f4",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "b0babd0027cf6d9b3ed1d6bd4682a2fa10865c1be9d3c986feaa8e27362391e7",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 388,
+          "vertices": 714
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "mercedes_s_class_1999/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "2824bea2deeaca98a4f86ae94ce3da8231f1bcd0c3acad036f7e3dbd52b1cfa9",
+      "render_mesh_sha256": "afd00426f59909b8cafe991e89138ae35b02b56eebfae0b3dbc338ec7ba156a1",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "250cf4871c9ccb56fc451847ac20b65f5ddf4ccce440014ba2a81733b4bd3d50",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "mercedes_s_class_1999/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 548,
+      "native_aabb_sha256": "2824bea2deeaca98a4f86ae94ce3da8231f1bcd0c3acad036f7e3dbd52b1cfa9",
+      "render_mesh_sha256": "e9897afb3efebf1f52987f0804bd4fcae5a1f8c318783cbbad87e174bc06bc28",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "0335d6d5febb1fbb00aeac240ce26100edb974b51cbdd5693a9622efab73ad7c",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 548,
+          "vertices": 812
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "opel_astra_g/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 634,
+      "native_aabb_sha256": "940ed110348e373506c1c50f46c43395496aad063c0377a1b60e4c03c847bf29",
+      "render_mesh_sha256": "24c316884d6542140df50a70d72d381c6ca22f741669888b5a48fe4080e9c743",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "017964039b6a8cfb5b49308a23830fa9f9c6195ccb6071b1a575725a7382c979",
+          "material_name": "Paint",
+          "material_sha256": "449f7f02d552404c9a80b8846e0ff5bb2ef88e88e795c23ebca73cef3bfdf9ea",
+          "triangles": 448,
+          "vertices": 1340
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "6877d09c3766f99e23509928bbeb86395ce5dd95b8666b54561cee2f294f1fc9",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 186,
+          "vertices": 364
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "opel_astra_g/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1234,
+      "native_aabb_sha256": "d69b351a4313990126e79b41ee8d5def35cd36591bbad61a242ed4730047e403",
+      "render_mesh_sha256": "f1f61ecdadd8452602c526827c1639a5a5a6d0799adce8f4119102cb78ec83e2",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "61bbabba07b6cdae16e8abd3ed88994d6375da9d8028d8c4bc0141b0777958a9",
+          "material_name": "Paint",
+          "material_sha256": "449f7f02d552404c9a80b8846e0ff5bb2ef88e88e795c23ebca73cef3bfdf9ea",
+          "triangles": 852,
+          "vertices": 2552
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "aabb8ff97a5e3d3d81bcd63ccea62bb2614b5fd0c48e5f8036c4a6ac17a64c48",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 362,
+          "vertices": 764
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "738b3ba6a064cf6ae1aa528170146bbe0881dc3f414d075ac3076260604c0ce1",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "opel_astra_g/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 414,
+      "native_aabb_sha256": "9f438a5bb10dba4ce565091d696b6b8b58369f776dc54d35520ec2c2486ac5cd",
+      "render_mesh_sha256": "8a27240163d22fcf87860b620a958a4fa341021dc37547388a57b714caf11047",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "f2a7bdbc0e9c291246df00741d59b90b7f0e72eda6c6c0975614240b7cb53074",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 414,
+          "vertices": 736
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "opel_astra_g/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "c924e9053a36669567cba7e5dfeb500c815ea90721e20aca050c018a2f807335",
+      "render_mesh_sha256": "bef294e4598934a694d4b4ff691b2d09fa2138d4aca2ca4884c3621b21b11b0b",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "ebc6f3a8cdf4b28bfb014c4ecb549480aa3fb6120044a7e4751d69a1cb67960e",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "opel_astra_g/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 548,
+      "native_aabb_sha256": "c924e9053a36669567cba7e5dfeb500c815ea90721e20aca050c018a2f807335",
+      "render_mesh_sha256": "37f2aa4ef6f64a52ed32dd433b4ab39ccefd4bfacd4431ce4f1232ce093ce17e",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "f4646653e616b81070030b9efab0a7cc385e77b5414ad7f4de7a0267e2eaeee0",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 548,
+          "vertices": 812
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "toyota_prado_120/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 694,
+      "native_aabb_sha256": "7c01eee650a36ce32a07df93e350511612ea38d5bdd9d6fbc66adb095dfc0438",
+      "render_mesh_sha256": "5c1a08707152dca6f6a20476207f8cf5b0b191997ed43ccf8365815b625a3024",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "9eac404359de45bdafba9b64377cf33d3e5cede61462ba98bc01413b06ab533b",
+          "material_name": "Paint",
+          "material_sha256": "23f20642b1f2b37525d7081a3111330082544a06712343cedfa7df2c2e8ccc89",
+          "triangles": 440,
+          "vertices": 1293
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "c40e2eeb17832c247d44aa920a0d5ba5d2613587e7518110dbf775266711261d",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 254,
+          "vertices": 504
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "toyota_prado_120/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1390,
+      "native_aabb_sha256": "bbb49d56e040332ea2360abcd12d080829acbf494350722b48441810b8df0d41",
+      "render_mesh_sha256": "bef0a20b6696ac70260775dfc698ac4a96ee8a521f64fea7ccb0e4dc106290bc",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "61993ca6696c5cac6cd067a035bd085464c26091d97f1be3e630d2d305380770",
+          "material_name": "Paint",
+          "material_sha256": "23f20642b1f2b37525d7081a3111330082544a06712343cedfa7df2c2e8ccc89",
+          "triangles": 822,
+          "vertices": 2427
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "fece074aa8df7b9ec4b7618cabacffe3293470662aeb845d4d238ca0a9940985",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 548,
+          "vertices": 1140
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "87949109faef0e6b6458235ee000b3fe39f63b7e36302bc436795a44e41c53bb",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "toyota_prado_120/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 448,
+      "native_aabb_sha256": "5c72ac9187c590809dc0d5990c7ee470182421d4874f309927c86317331b2a4d",
+      "render_mesh_sha256": "f716db0531adeba1a384593c7bbdd955928fc3e250ce9ba5a0c2298eed433f74",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "9d4608ac00dbe93cb296a02156927935dd3658bff6ac026b063518a2b0336e67",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 448,
+          "vertices": 777
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "toyota_prado_120/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "e0666ce606a7590f98774e1d07628f4e8463faf1eb66913d8f5f14e9b7526c75",
+      "render_mesh_sha256": "611bcf9853692eb7b0a09b595dc6f7e6ed6d4d3e699bca16172aa532a58724a7",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "662d3e0d86666472d21909f2eebaff133f2555a360b556f1aae72c7c0cd43680",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "toyota_prado_120/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 552,
+      "native_aabb_sha256": "e0666ce606a7590f98774e1d07628f4e8463faf1eb66913d8f5f14e9b7526c75",
+      "render_mesh_sha256": "cbc9becab8365951a5f75e3573a797c5ccfe4e02580ae07a10da0dc91ba977da",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "b2a797640b374d64315f6afa490e44b7dababaef14eb006e67145f93d5932ed2",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 552,
+          "vertices": 820
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2106/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 706,
+      "native_aabb_sha256": "952a89c31efd1e6807b0b298e2f88ef2ab72497ee53b21f89dd4c2c7bd9fae05",
+      "render_mesh_sha256": "499ba15a36d383ff6cf1e35e7bcd5823de5ef5a2acde484f1c90b1ce3cba0f81",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "7a474a05bdf7e52fc48160aea84e8c9816b4538fbe7b7fc1edf6aad894ec1019",
+          "material_name": "Paint",
+          "material_sha256": "fd5dc400a9ec3fb4b0d64d3d8d15f8c970defd23a71b1af8b021734544475318",
+          "triangles": 492,
+          "vertices": 1472
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "3e9b50aba702757f4b73bdd20d3eed1f70a6beb81dfdbf6c0610ac73540a04d6",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 214,
+          "vertices": 392
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2106/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1368,
+      "native_aabb_sha256": "2764b7e0f9c91d0cd32080cf0651a81c42e3e150edc34f574b47967906a4a867",
+      "render_mesh_sha256": "00da7e5448caf69efa4ffe828ff41a7752ce4ca38890d9625387e011437ca347",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "f0ead8f077e12c34bb132c156df516433c8cb7308841ab59eaf2b1c2451e4e6a",
+          "material_name": "Paint",
+          "material_sha256": "fd5dc400a9ec3fb4b0d64d3d8d15f8c970defd23a71b1af8b021734544475318",
+          "triangles": 932,
+          "vertices": 2792
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "c09e0068bde000603bb3c056e28d43c0d8f2052164da33029d94d975773c56fa",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 416,
+          "vertices": 820
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "ed8ff3366eb4756061eedbad79a74e69277af09bc757f79c27759229f5c1c407",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2106/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 346,
+      "native_aabb_sha256": "9e581be52896bfc02b11359ed46214cd227db0a282c55a49fc012168125744d0",
+      "render_mesh_sha256": "e8e21e002f595aa2b3ca0404a30d8b56c3d3979a432afa42f96870a4772a180d",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "02d4e34d8bcd5160bd9ebfa11242fa7ac82d36006610b026bb0f30fad5d8a276",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 346,
+          "vertices": 644
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2106/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "6ab4ea0284f92ebb33d5fbfae78c9c709f8909ca684e5e29143112ca8fda1be2",
+      "render_mesh_sha256": "46fa2d746349c20bf9319eb388e86e1afee33cf12e4a5441410c45fa17508bbf",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "aa8d50b376d0aff5801c217af9b9a8e99468af14fdb08f88987b00f3a333e507",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2106/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 544,
+      "native_aabb_sha256": "6ab4ea0284f92ebb33d5fbfae78c9c709f8909ca684e5e29143112ca8fda1be2",
+      "render_mesh_sha256": "62b08ec0121b32019cd5db1001c88ee537d344531184281e599404962da296f6",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "374332c965efdcfdb0a2585d998fade0baa65a919f8c87b21412a95ac70f5de1",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 544,
+          "vertices": 804
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2107/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 662,
+      "native_aabb_sha256": "ea4952df4b0aa65d055e3762aeb5ae954961ca0a428d7dac6d234cc5782e77dd",
+      "render_mesh_sha256": "12450005dda6333bbccdbd17e8f8bf534317b681e5ea6dc05ca6713c80f24d0b",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "0944d9f2b8161703d8895e787ee1780da0c91eba4fc2e6f20d195c8a98a83b8f",
+          "material_name": "Paint",
+          "material_sha256": "49c3469c0a66baead20a737ad2d794f15cf6ebb385072a0900e0f1783e314651",
+          "triangles": 476,
+          "vertices": 1424
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "09a166fec42261a7df9bf798fd23bf7ae60d1478670a8c1e35322f22e4cb9198",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 186,
+          "vertices": 364
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2107/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1322,
+      "native_aabb_sha256": "532be37b7b9f6dd9896679a9e2e34086975c7e6f08f37bf39dfc9a4296138727",
+      "render_mesh_sha256": "6c7501280f6a48535e5a4cbd70bfd65fb9ad27dec363a63faef56cf17a362713",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "feb5b07b07a84ed59cb57df96ac3f40f10ddd8fedd59f70e4887ecbeea9e8d6a",
+          "material_name": "Paint",
+          "material_sha256": "49c3469c0a66baead20a737ad2d794f15cf6ebb385072a0900e0f1783e314651",
+          "triangles": 932,
+          "vertices": 2782
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "a1bb16e52c8b6df038e1e6975feee99a4c6b691ae370ff7e67d3a7e2e8dcc3fa",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 370,
+          "vertices": 780
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "5dd921cc5c8c94b57d50141d5bac6da76fc7dd66c4e1ce0a674211c2b0d6b168",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2107/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 346,
+      "native_aabb_sha256": "db1c751d6c7d6c561d543d0f735ad62c642e18bd2dd76d6386cfc5d2d5f941a1",
+      "render_mesh_sha256": "77854b70b37d68f167b04a9ca0ff7526b5243101617316395f11ec42ca4c5ca3",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "bc343c2b08f9c8c47b78a48bacd29a214cd248b53ac5710f1103be2304231706",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 346,
+          "vertices": 644
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2107/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "8b4847fbde07b277995ca4bf112f052f62d01c56613516a56fa70ebfaa07e279",
+      "render_mesh_sha256": "fb08f85b0955c4ca7c47bea81fc385003e2755c8193b896979c213a5fe578373",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "e4486d92721a31ca31aa5a3eca48a0db3a8e90431fc02f4a7d46090eea31cd23",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2107/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 544,
+      "native_aabb_sha256": "8b4847fbde07b277995ca4bf112f052f62d01c56613516a56fa70ebfaa07e279",
+      "render_mesh_sha256": "771094d0015b27965d7839a17d89bb9831e34f0b69a49d152d60997c3e691b24",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "4dea0f628761d017b600a8018e27bc209975d1da59775e8bd4741c6615c86ff2",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 544,
+          "vertices": 804
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2110/body_far": {
+      "amount_surfaces": 2,
+      "amount_triangles": 618,
+      "native_aabb_sha256": "b0638b45008f43bb699b0b90975836708b4623f141bd9c9d32c40dcb761efd9a",
+      "render_mesh_sha256": "c7fac03e459e8c8df58eec37cb283e5b223056dee73b54b7a69081b519cba8f3",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "73fd52664b97c1431ed41f71b8ef52069e31eb2271bf724f1a95dc8bd78b06e9",
+          "material_name": "Paint",
+          "material_sha256": "718b99fc715a6a3d634eb71fa497b9521171235879a9676fb5ab953f05acb840",
+          "triangles": 432,
+          "vertices": 1292
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "4f7c190610af82f4ccb290bed0c8be9bfda99dd4565be4de80424d9eeefd00e7",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 186,
+          "vertices": 364
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2110/body_near": {
+      "amount_surfaces": 3,
+      "amount_triangles": 1196,
+      "native_aabb_sha256": "ba7aaa039ae8d1292a28e13c9ec0007cee8061ddca4951c4318548eef96acad0",
+      "render_mesh_sha256": "763fdfd14e7da87888baba89459e34e134b4c2a0b12ca1ceed3d8b11b29ebc94",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "4853c62d542fea0ea8bd3001e1c14f5c56f04c47ed48ba2866d6c1a002c512db",
+          "material_name": "Paint",
+          "material_sha256": "718b99fc715a6a3d634eb71fa497b9521171235879a9676fb5ab953f05acb840",
+          "triangles": 812,
+          "vertices": 2432
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "3305ca4dee9f804a205959843553977f76a5f84aa41d93ef5911e4db7942865a",
+          "material_name": "ExteriorTrim",
+          "material_sha256": "2dcb396b471999cbf9b28d69dd67cbd5a83690c593ed62e35ad7988dc5cfe1a8",
+          "triangles": 364,
+          "vertices": 768
+        },
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "df3950565de87c3ac33311e2da9c68bf3276ea87a00bb2dd7743c33e73232bd4",
+          "material_name": "Glass",
+          "material_sha256": "cce2275675d1f656a044f993b60f474d603e9698d13766df801f0996c5f96876",
+          "triangles": 20,
+          "vertices": 56
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2110/interior_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 408,
+      "native_aabb_sha256": "1c1629e3e93db0ec08d2fb718808fcb83662d6c4e4630c97e0b0558f3e9f2ebc",
+      "render_mesh_sha256": "cae4758d5510ada895fe7aa17986aa24506a0c0c8b5e104bf0e6f5246fe41f60",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "5c2f995a2dbf5c3a85580f73109ce78c619d7c3cc1d73b359b842538d678a3fd",
+          "material_name": "Interior",
+          "material_sha256": "f649c59d99e3da0e3de70aabfaa1eb18f95b1e253ae168fe47491ec21e39c823",
+          "triangles": 408,
+          "vertices": 736
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2110/wheel_far": {
+      "amount_surfaces": 1,
+      "amount_triangles": 264,
+      "native_aabb_sha256": "9dfa0c2634a47ba04109ce5e5c1338352c2256c8403c01a24397ae7c69d2c9f0",
+      "render_mesh_sha256": "3bd452013f45c50300f45fba436d1dbc9c8afacb81002201dc634b297b72ba02",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "470de0fe63b01d9183b214420d2fc9d9ebf4037f1282a37559e6f545ced98f9a",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 264,
+          "vertices": 388
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    },
+    "vaz_2110/wheel_near": {
+      "amount_surfaces": 1,
+      "amount_triangles": 548,
+      "native_aabb_sha256": "9dfa0c2634a47ba04109ce5e5c1338352c2256c8403c01a24397ae7c69d2c9f0",
+      "render_mesh_sha256": "3fc7bc1a115645e5b8679925e53668cb8976e3415e71b13e9c9c27b238f23804",
+      "surface_readback": [
+        {
+          "blend_shape_records": 0,
+          "geometry_arrays_sha256": "b9b1bf20ca1e1e1552029e7d8592a602de8782190eafdc3822fea21768652d0a",
+          "material_name": "Wheel",
+          "material_sha256": "f5b2f6b55b7b6a6612770459b38e17ffbe1d89c27bb4717cff96e145ec81e069",
+          "triangles": 548,
+          "vertices": 812
+        }
+      ],
+      "transform_sha256": "be9f301699d258d220426ad8735455710ff34570d90324037dfb901c8dc72950"
+    }
+  },
+  "paired_iterations": 3,
+  "paired_readings": [
+    {
+      "after": {
+        "all_imported_cache_artifact_bytes": 811592,
+        "cold_native_mesh_readback_sum_us": 29167,
+        "cold_only_for_project_import_cache_not_os_file_cache": true,
+        "cold_process_first_resource_load_sum_us": 20198,
+        "cold_process_node_creation_sum_us": 953,
+        "cold_project_editor_import_wall_us": 7725499,
+        "format": "glb",
+        "godot_counters_by_phase": {
+          "empty": {
+            "godot_static_bytes": 21814427,
+            "godot_static_peak_bytes": 22859848,
+            "native_nodes": 1,
+            "native_objects": 1456,
+            "native_resources": 1
+          },
+          "mounted": {
+            "godot_static_bytes": 24521663,
+            "godot_static_peak_bytes": 24679919,
+            "native_nodes": 82,
+            "native_objects": 1764,
+            "native_resources": 185
+          },
+          "reused": {
+            "godot_static_bytes": 24524519,
+            "godot_static_peak_bytes": 24679919,
+            "native_nodes": 82,
+            "native_objects": 1765,
+            "native_resources": 185
+          }
+        },
+        "godot_static_mounted_bytes": 24521663,
+        "godot_static_mounted_minus_empty_bytes": 2707236,
+        "imported_scene_cache_files": 40,
+        "imported_scene_cache_payload_bytes": 807952,
+        "isolated_project_generated_import_sidecars": 40,
+        "native_role_digest": "06dd313e3d38f28ec28bf32198fd4b9f1afa514e4681325242fde4472fb77f71",
+        "os_memory": {
+          "all_phases_supported": true,
+          "interpretation": "Linux desktop CPU-process memory categories, not renderer texture allocations, GPU VRAM or game-wide RAM",
+          "measurements": {
+            "EMPTY": {
+              "median_kib": {
+                "Private_Clean": 896.0,
+                "Private_Dirty": 29504.0,
+                "Pss": 68899.0,
+                "Pss_Anon": 29504.0,
+                "Pss_File": 38737.0,
+                "Pss_Shmem": 658.0,
+                "Rss": 109024.0,
+                "Swap": 0.0
+              },
+              "samples": 12
+            },
+            "MOUNTED": {
+              "median_kib": {
+                "Private_Clean": 896.0,
+                "Private_Dirty": 31132.0,
+                "Pss": 70784.0,
+                "Pss_Anon": 31132.0,
+                "Pss_File": 38994.0,
+                "Pss_Shmem": 658.0,
+                "Rss": 111168.0,
+                "Swap": 0.0
+              },
+              "samples": 8
+            },
+            "WARM_REUSED": {
+              "median_kib": {
+                "Private_Clean": 896.0,
+                "Private_Dirty": 31132.0,
+                "Pss": 70784.0,
+                "Pss_Anon": 31132.0,
+                "Pss_File": 38994.0,
+                "Pss_Shmem": 658.0,
+                "Rss": 111168.0,
+                "Swap": 0.0
+              },
+              "samples": 14
+            }
+          },
+          "pss_mounted_minus_empty_kib": 1885.0,
+          "source": "child /proc/PID/smaps_rollup; median within guarded native phase"
+        },
+        "os_pss_mounted_kib": 70784.0,
+        "os_pss_mounted_minus_empty_kib": 1885.0,
+        "warm_cache_lookup_sum_us": 358,
+        "warm_resource_cache_identity_matches": 120,
+        "warm_resource_cache_lookup_count": 120
+      },
+      "before": {
+        "all_imported_cache_artifact_bytes": 811566,
+        "cold_native_mesh_readback_sum_us": 28164,
+        "cold_only_for_project_import_cache_not_os_file_cache": true,
+        "cold_process_first_resource_load_sum_us": 19843,
+        "cold_process_node_creation_sum_us": 1074,
+        "cold_project_editor_import_wall_us": 6724744,
+        "format": "gltf",
+        "godot_counters_by_phase": {
+          "empty": {
+            "godot_static_bytes": 21814635,
+            "godot_static_peak_bytes": 22859896,
+            "native_nodes": 1,
+            "native_objects": 1456,
+            "native_resources": 1
+          },
+          "mounted": {
+            "godot_static_bytes": 24522959,
+            "godot_static_peak_bytes": 24681139,
+            "native_nodes": 82,
+            "native_objects": 1764,
+            "native_resources": 185
+          },
+          "reused": {
+            "godot_static_bytes": 24525815,
+            "godot_static_peak_bytes": 24681139,
+            "native_nodes": 82,
+            "native_objects": 1765,
+            "native_resources": 185
+          }
+        },
+        "godot_static_mounted_bytes": 24522959,
+        "godot_static_mounted_minus_empty_bytes": 2708324,
+        "imported_scene_cache_files": 40,
+        "imported_scene_cache_payload_bytes": 807926,
+        "isolated_project_generated_import_sidecars": 40,
+        "native_role_digest": "06dd313e3d38f28ec28bf32198fd4b9f1afa514e4681325242fde4472fb77f71",
+        "os_memory": {
+          "all_phases_supported": true,
+          "interpretation": "Linux desktop CPU-process memory categories, not renderer texture allocations, GPU VRAM or game-wide RAM",
+          "measurements": {
+            "EMPTY": {
+              "median_kib": {
+                "Private_Clean": 75580.0,
+                "Private_Dirty": 30836.0,
+                "Pss": 107088.0,
+                "Pss_Anon": 29520.0,
+                "Pss_File": 76252.0,
+                "Pss_Shmem": 1316.0,
+                "Rss": 109040.0,
+                "Swap": 0.0
+              },
+              "samples": 12
+            },
+            "MOUNTED": {
+              "median_kib": {
+                "Private_Clean": 76092.0,
+                "Private_Dirty": 32456.0,
+                "Pss": 109222.0,
+                "Pss_Anon": 31140.0,
+                "Pss_File": 76766.0,
+                "Pss_Shmem": 1316.0,
+                "Rss": 111176.0,
+                "Swap": 0.0
+              },
+              "samples": 8
+            },
+            "WARM_REUSED": {
+              "median_kib": {
+                "Private_Clean": 76092,
+                "Private_Dirty": 32456,
+                "Pss": 109222,
+                "Pss_Anon": 31140,
+                "Pss_File": 76766,
+                "Pss_Shmem": 1316,
+                "Rss": 111176,
+                "Swap": 0
+              },
+              "samples": 15
+            }
+          },
+          "pss_mounted_minus_empty_kib": 2134.0,
+          "source": "child /proc/PID/smaps_rollup; median within guarded native phase"
+        },
+        "os_pss_mounted_kib": 109222.0,
+        "os_pss_mounted_minus_empty_kib": 2134.0,
+        "warm_cache_lookup_sum_us": 495,
+        "warm_resource_cache_identity_matches": 120,
+        "warm_resource_cache_lookup_count": 120
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "after": {
+        "all_imported_cache_artifact_bytes": 811586,
+        "cold_native_mesh_readback_sum_us": 33412,
+        "cold_only_for_project_import_cache_not_os_file_cache": true,
+        "cold_process_first_resource_load_sum_us": 27453,
+        "cold_process_node_creation_sum_us": 1654,
+        "cold_project_editor_import_wall_us": 6878689,
+        "format": "glb",
+        "godot_counters_by_phase": {
+          "empty": {
+            "godot_static_bytes": 21814427,
+            "godot_static_peak_bytes": 22859848,
+            "native_nodes": 1,
+            "native_objects": 1456,
+            "native_resources": 1
+          },
+          "mounted": {
+            "godot_static_bytes": 24521663,
+            "godot_static_peak_bytes": 24679919,
+            "native_nodes": 82,
+            "native_objects": 1764,
+            "native_resources": 185
+          },
+          "reused": {
+            "godot_static_bytes": 24524519,
+            "godot_static_peak_bytes": 24679919,
+            "native_nodes": 82,
+            "native_objects": 1765,
+            "native_resources": 185
+          }
+        },
+        "godot_static_mounted_bytes": 24521663,
+        "godot_static_mounted_minus_empty_bytes": 2707236,
+        "imported_scene_cache_files": 40,
+        "imported_scene_cache_payload_bytes": 807946,
+        "isolated_project_generated_import_sidecars": 40,
+        "native_role_digest": "06dd313e3d38f28ec28bf32198fd4b9f1afa514e4681325242fde4472fb77f71",
+        "os_memory": {
+          "all_phases_supported": true,
+          "interpretation": "Linux desktop CPU-process memory categories, not renderer texture allocations, GPU VRAM or game-wide RAM",
+          "measurements": {
+            "EMPTY": {
+              "median_kib": {
+                "Private_Clean": 75580.0,
+                "Private_Dirty": 30832.0,
+                "Pss": 107084.0,
+                "Pss_Anon": 29516.0,
+                "Pss_File": 76252.0,
+                "Pss_Shmem": 1316.0,
+                "Rss": 109036.0,
+                "Swap": 0.0
+              },
+              "samples": 12
+            },
+            "MOUNTED": {
+              "median_kib": {
+                "Private_Clean": 76092.0,
+                "Private_Dirty": 32452.0,
+                "Pss": 109218.0,
+                "Pss_Anon": 31136.0,
+                "Pss_File": 76766.0,
+                "Pss_Shmem": 1316.0,
+                "Rss": 111172.0,
+                "Swap": 0.0
+              },
+              "samples": 6
+            },
+            "WARM_REUSED": {
+              "median_kib": {
+                "Private_Clean": 76092.0,
+                "Private_Dirty": 32452.0,
+                "Pss": 109218.0,
+                "Pss_Anon": 31136.0,
+                "Pss_File": 76766.0,
+                "Pss_Shmem": 1316.0,
+                "Rss": 111172.0,
+                "Swap": 0.0
+              },
+              "samples": 14
+            }
+          },
+          "pss_mounted_minus_empty_kib": 2134.0,
+          "source": "child /proc/PID/smaps_rollup; median within guarded native phase"
+        },
+        "os_pss_mounted_kib": 109218.0,
+        "os_pss_mounted_minus_empty_kib": 2134.0,
+        "warm_cache_lookup_sum_us": 402,
+        "warm_resource_cache_identity_matches": 120,
+        "warm_resource_cache_lookup_count": 120
+      },
+      "before": {
+        "all_imported_cache_artifact_bytes": 811585,
+        "cold_native_mesh_readback_sum_us": 26091,
+        "cold_only_for_project_import_cache_not_os_file_cache": true,
+        "cold_process_first_resource_load_sum_us": 18090,
+        "cold_process_node_creation_sum_us": 912,
+        "cold_project_editor_import_wall_us": 6698665,
+        "format": "gltf",
+        "godot_counters_by_phase": {
+          "empty": {
+            "godot_static_bytes": 21814635,
+            "godot_static_peak_bytes": 22859896,
+            "native_nodes": 1,
+            "native_objects": 1456,
+            "native_resources": 1
+          },
+          "mounted": {
+            "godot_static_bytes": 24522959,
+            "godot_static_peak_bytes": 24681139,
+            "native_nodes": 82,
+            "native_objects": 1764,
+            "native_resources": 185
+          },
+          "reused": {
+            "godot_static_bytes": 24525815,
+            "godot_static_peak_bytes": 24681139,
+            "native_nodes": 82,
+            "native_objects": 1765,
+            "native_resources": 185
+          }
+        },
+        "godot_static_mounted_bytes": 24522959,
+        "godot_static_mounted_minus_empty_bytes": 2708324,
+        "imported_scene_cache_files": 40,
+        "imported_scene_cache_payload_bytes": 807945,
+        "isolated_project_generated_import_sidecars": 40,
+        "native_role_digest": "06dd313e3d38f28ec28bf32198fd4b9f1afa514e4681325242fde4472fb77f71",
+        "os_memory": {
+          "all_phases_supported": true,
+          "interpretation": "Linux desktop CPU-process memory categories, not renderer texture allocations, GPU VRAM or game-wide RAM",
+          "measurements": {
+            "EMPTY": {
+              "median_kib": {
+                "Private_Clean": 75580.0,
+                "Private_Dirty": 30824.0,
+                "Pss": 107076.0,
+                "Pss_Anon": 29508.0,
+                "Pss_File": 76252.0,
+                "Pss_Shmem": 1316.0,
+                "Rss": 109028.0,
+                "Swap": 0.0
+              },
+              "samples": 12
+            },
+            "MOUNTED": {
+              "median_kib": {
+                "Private_Clean": 76092,
+                "Private_Dirty": 32448,
+                "Pss": 109214,
+                "Pss_Anon": 31132,
+                "Pss_File": 76766,
+                "Pss_Shmem": 1316,
+                "Rss": 111168,
+                "Swap": 0
+              },
+              "samples": 9
+            },
+            "WARM_REUSED": {
+              "median_kib": {
+                "Private_Clean": 76092,
+                "Private_Dirty": 32448,
+                "Pss": 109214,
+                "Pss_Anon": 31132,
+                "Pss_File": 76766,
+                "Pss_Shmem": 1316,
+                "Rss": 111168,
+                "Swap": 0
+              },
+              "samples": 11
+            }
+          },
+          "pss_mounted_minus_empty_kib": 2138.0,
+          "source": "child /proc/PID/smaps_rollup; median within guarded native phase"
+        },
+        "os_pss_mounted_kib": 109214,
+        "os_pss_mounted_minus_empty_kib": 2138.0,
+        "warm_cache_lookup_sum_us": 501,
+        "warm_resource_cache_identity_matches": 120,
+        "warm_resource_cache_lookup_count": 120
+      },
+      "order": [
+        "after",
+        "before"
+      ]
+    },
+    {
+      "after": {
+        "all_imported_cache_artifact_bytes": 811580,
+        "cold_native_mesh_readback_sum_us": 24737,
+        "cold_only_for_project_import_cache_not_os_file_cache": true,
+        "cold_process_first_resource_load_sum_us": 15704,
+        "cold_process_node_creation_sum_us": 734,
+        "cold_project_editor_import_wall_us": 6447289,
+        "format": "glb",
+        "godot_counters_by_phase": {
+          "empty": {
+            "godot_static_bytes": 21814427,
+            "godot_static_peak_bytes": 22859848,
+            "native_nodes": 1,
+            "native_objects": 1456,
+            "native_resources": 1
+          },
+          "mounted": {
+            "godot_static_bytes": 24521663,
+            "godot_static_peak_bytes": 24679919,
+            "native_nodes": 82,
+            "native_objects": 1764,
+            "native_resources": 185
+          },
+          "reused": {
+            "godot_static_bytes": 24524519,
+            "godot_static_peak_bytes": 24679919,
+            "native_nodes": 82,
+            "native_objects": 1765,
+            "native_resources": 185
+          }
+        },
+        "godot_static_mounted_bytes": 24521663,
+        "godot_static_mounted_minus_empty_bytes": 2707236,
+        "imported_scene_cache_files": 40,
+        "imported_scene_cache_payload_bytes": 807940,
+        "isolated_project_generated_import_sidecars": 40,
+        "native_role_digest": "06dd313e3d38f28ec28bf32198fd4b9f1afa514e4681325242fde4472fb77f71",
+        "os_memory": {
+          "all_phases_supported": true,
+          "interpretation": "Linux desktop CPU-process memory categories, not renderer texture allocations, GPU VRAM or game-wide RAM",
+          "measurements": {
+            "EMPTY": {
+              "median_kib": {
+                "Private_Clean": 640.0,
+                "Private_Dirty": 29504.0,
+                "Pss": 56164.0,
+                "Pss_Anon": 29504.0,
+                "Pss_File": 26221.0,
+                "Pss_Shmem": 438.0,
+                "Rss": 109024.0,
+                "Swap": 0.0
+              },
+              "samples": 12
+            },
+            "MOUNTED": {
+              "median_kib": {
+                "Private_Clean": 640.0,
+                "Private_Dirty": 31120.0,
+                "Pss": 57994.0,
+                "Pss_Anon": 31120.0,
+                "Pss_File": 26435.0,
+                "Pss_Shmem": 438.0,
+                "Rss": 111156.0,
+                "Swap": 0.0
+              },
+              "samples": 8
+            },
+            "WARM_REUSED": {
+              "median_kib": {
+                "Private_Clean": 1944.0,
+                "Private_Dirty": 31120.0,
+                "Pss": 61197.0,
+                "Pss_Anon": 31120.0,
+                "Pss_File": 29302.0,
+                "Pss_Shmem": 438.0,
+                "Rss": 111180.0,
+                "Swap": 0.0
+              },
+              "samples": 14
+            }
+          },
+          "pss_mounted_minus_empty_kib": 1830.0,
+          "source": "child /proc/PID/smaps_rollup; median within guarded native phase"
+        },
+        "os_pss_mounted_kib": 57994.0,
+        "os_pss_mounted_minus_empty_kib": 1830.0,
+        "warm_cache_lookup_sum_us": 364,
+        "warm_resource_cache_identity_matches": 120,
+        "warm_resource_cache_lookup_count": 120
+      },
+      "before": {
+        "all_imported_cache_artifact_bytes": 811570,
+        "cold_native_mesh_readback_sum_us": 23946,
+        "cold_only_for_project_import_cache_not_os_file_cache": true,
+        "cold_process_first_resource_load_sum_us": 15901,
+        "cold_process_node_creation_sum_us": 849,
+        "cold_project_editor_import_wall_us": 8646254,
+        "format": "gltf",
+        "godot_counters_by_phase": {
+          "empty": {
+            "godot_static_bytes": 21814635,
+            "godot_static_peak_bytes": 22859896,
+            "native_nodes": 1,
+            "native_objects": 1456,
+            "native_resources": 1
+          },
+          "mounted": {
+            "godot_static_bytes": 24522959,
+            "godot_static_peak_bytes": 24681139,
+            "native_nodes": 82,
+            "native_objects": 1764,
+            "native_resources": 185
+          },
+          "reused": {
+            "godot_static_bytes": 24525815,
+            "godot_static_peak_bytes": 24681139,
+            "native_nodes": 82,
+            "native_objects": 1765,
+            "native_resources": 185
+          }
+        },
+        "godot_static_mounted_bytes": 24522959,
+        "godot_static_mounted_minus_empty_bytes": 2708324,
+        "imported_scene_cache_files": 40,
+        "imported_scene_cache_payload_bytes": 807930,
+        "isolated_project_generated_import_sidecars": 40,
+        "native_role_digest": "06dd313e3d38f28ec28bf32198fd4b9f1afa514e4681325242fde4472fb77f71",
+        "os_memory": {
+          "all_phases_supported": true,
+          "interpretation": "Linux desktop CPU-process memory categories, not renderer texture allocations, GPU VRAM or game-wide RAM",
+          "measurements": {
+            "EMPTY": {
+              "median_kib": {
+                "Private_Clean": 9088,
+                "Private_Dirty": 29496,
+                "Pss": 72994,
+                "Pss_Anon": 29496,
+                "Pss_File": 42840,
+                "Pss_Shmem": 658,
+                "Rss": 109016,
+                "Swap": 0
+              },
+              "samples": 11
+            },
+            "MOUNTED": {
+              "median_kib": {
+                "Private_Clean": 38330.0,
+                "Private_Dirty": 32432.0,
+                "Pss": 90207.5,
+                "Pss_Anon": 31116.0,
+                "Pss_File": 57791.5,
+                "Pss_Shmem": 1316.0,
+                "Rss": 111152.0,
+                "Swap": 0.0
+              },
+              "samples": 8
+            },
+            "WARM_REUSED": {
+              "median_kib": {
+                "Private_Clean": 76092,
+                "Private_Dirty": 32432,
+                "Pss": 109184,
+                "Pss_Anon": 31116,
+                "Pss_File": 76752,
+                "Pss_Shmem": 1316,
+                "Rss": 111152,
+                "Swap": 0
+              },
+              "samples": 19
+            }
+          },
+          "pss_mounted_minus_empty_kib": 17213.5,
+          "source": "child /proc/PID/smaps_rollup; median within guarded native phase"
+        },
+        "os_pss_mounted_kib": 90207.5,
+        "os_pss_mounted_minus_empty_kib": 17213.5,
+        "warm_cache_lookup_sum_us": 337,
+        "warm_resource_cache_identity_matches": 120,
+        "warm_resource_cache_lookup_count": 120
+      },
+      "order": [
+        "before",
+        "after"
+      ]
+    }
+  ],
+  "readback_geometry_surfaces": 64,
+  "readback_geometry_triangles": 25158,
+  "schema": "orom.lr130.independent-asset-compatibility/1",
+  "source_release": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "summary": {
+    "all_imported_cache_artifact_bytes": {
+      "after_median": 811586,
+      "after_min_max": [
+        811580,
+        811592
+      ],
+      "before_median": 811570,
+      "before_min_max": [
+        811566,
+        811585
+      ],
+      "paired_after_minus_before_median": 10
+    },
+    "cold_native_mesh_readback_sum_us": {
+      "after_median": 29167,
+      "after_min_max": [
+        24737,
+        33412
+      ],
+      "before_median": 26091,
+      "before_min_max": [
+        23946,
+        28164
+      ],
+      "paired_after_minus_before_median": 1003
+    },
+    "cold_process_first_resource_load_sum_us": {
+      "after_median": 20198,
+      "after_min_max": [
+        15704,
+        27453
+      ],
+      "before_median": 18090,
+      "before_min_max": [
+        15901,
+        19843
+      ],
+      "paired_after_minus_before_median": 355
+    },
+    "cold_process_node_creation_sum_us": {
+      "after_median": 953,
+      "after_min_max": [
+        734,
+        1654
+      ],
+      "before_median": 912,
+      "before_min_max": [
+        849,
+        1074
+      ],
+      "paired_after_minus_before_median": -115
+    },
+    "cold_project_editor_import_wall_us": {
+      "after_median": 6878689,
+      "after_min_max": [
+        6447289,
+        7725499
+      ],
+      "before_median": 6724744,
+      "before_min_max": [
+        6698665,
+        8646254
+      ],
+      "paired_after_minus_before_median": 180024
+    },
+    "godot_static_mounted_bytes": {
+      "after_median": 24521663,
+      "after_min_max": [
+        24521663,
+        24521663
+      ],
+      "before_median": 24522959,
+      "before_min_max": [
+        24522959,
+        24522959
+      ],
+      "paired_after_minus_before_median": -1296
+    },
+    "godot_static_mounted_minus_empty_bytes": {
+      "after_median": 2707236,
+      "after_min_max": [
+        2707236,
+        2707236
+      ],
+      "before_median": 2708324,
+      "before_min_max": [
+        2708324,
+        2708324
+      ],
+      "paired_after_minus_before_median": -1088
+    },
+    "imported_scene_cache_payload_bytes": {
+      "after_median": 807946,
+      "after_min_max": [
+        807940,
+        807952
+      ],
+      "before_median": 807930,
+      "before_min_max": [
+        807926,
+        807945
+      ],
+      "paired_after_minus_before_median": 10
+    },
+    "os_pss_mounted_kib": {
+      "after_median": 70784.0,
+      "after_min_max": [
+        57994.0,
+        109218.0
+      ],
+      "before_median": 109214,
+      "before_min_max": [
+        90207.5,
+        109222.0
+      ],
+      "paired_after_minus_before_median": -32213.5
+    },
+    "os_pss_mounted_minus_empty_kib": {
+      "after_median": 1885.0,
+      "after_min_max": [
+        1830.0,
+        2134.0
+      ],
+      "before_median": 2138.0,
+      "before_min_max": [
+        2134.0,
+        17213.5
+      ],
+      "paired_after_minus_before_median": -249.0
+    },
+    "warm_cache_lookup_sum_us": {
+      "after_median": 364,
+      "after_min_max": [
+        358,
+        402
+      ],
+      "before_median": 495,
+      "before_min_max": [
+        337,
+        501
+      ],
+      "paired_after_minus_before_median": -99
+    }
+  },
+  "timing_scope": "alternating pairs; newly generated separate project with cold import cache (not cleared OS file cache), fresh runtime first loads, then same-process warm lookups; no FPS"
+}
