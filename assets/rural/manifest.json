@@ -24,8 +24,8 @@
     },
     {
       "file": "game/rural_world.gd",
-      "bytes": 24014,
-      "sha256": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86"
+      "bytes": 27161,
+      "sha256": "2f7e80706394b42d4d32c658024eebcc682a6888c65148b46c30a1c36b3a08cb"
     },
     {
       "file": "game/orchard_lod.gd",

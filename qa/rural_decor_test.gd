@@ -4,18 +4,27 @@ const World=preload("res://game/rural_world.gd")
 const Reference=preload("res://qa/fixtures/rural_decor_sync_reference.gd")
 const Climate=preload("res://game/climate.gd")
 const KEYS=[Vector2i(-7,11),Vector2i(-4,12),Vector2i(4,23),Vector2i(6,21),Vector2i(-8,16),Vector2i(7,27)]
+# Exercise the candidate's real frame-budgeted fallback after a worker start
+# denial; do not ask the host to actually run out of threads.
+class RefusedWorker:
+	extends "res://game/rural_world.gd"
+	func _start_decor_worker(_thread: Thread, _action: Callable) -> Error:
+		return ERR_CANT_CREATE
+
 var checks:Array[Dictionary]=[]
 var measurements:Array[Dictionary]=[]
 var world:Node3D
 var scene:Node3D
 var player:CharacterBody3D
 var baseline:=false
+var fallback:=false
 var started:=0
 var partial_exit_refs:Array[WeakRef]=[]
 
 func _initialize() -> void:
 	started=Time.get_ticks_msec()
 	baseline="--baseline" in OS.get_cmdline_user_args()
+	fallback="--fallback" in OS.get_cmdline_user_args()
 	run.call_deferred()
 
 func check(ok:bool,label:String,detail:Variant="") -> void:
@@ -58,7 +67,7 @@ func run() -> void:
 	Engine.max_fps=0
 	scene=Node3D.new();root.add_child(scene)
 	player=CharacterBody3D.new();scene.add_child(player)
-	world=(Reference if baseline else World).new();scene.add_child(world);world.setup(player,Climate.new(),null);world.set_process(false)
+	world=(Reference if baseline else (RefusedWorker if fallback else World)).new();scene.add_child(world);world.setup(player,Climate.new(),null);world.set_process(false)
 	await frame()
 	for key:Vector2i in KEYS:
 		var at:=Vector3((key.x+.5)*world.DECOR_SIZE,0,(key.y+.5)*world.DECOR_SIZE)
@@ -85,10 +94,15 @@ func run() -> void:
 	for instance:MultiMeshInstance3D in world.find_children("*","MultiMeshInstance3D",true,false):owned.append(weakref(instance.multimesh))
 	scene.queue_free();await frame();await frame()
 	check(owned.all(func(ref):return ref.get_ref()==null),"Generated instance resources retire with the world")
-	if not baseline:check(partial_exit_refs.all(func(ref):return ref.get_ref()==null),"SceneTree exit frees an unfinished off-tree cell and native instance buffer")
-	var result:={"passed":checks.all(func(row):return row.passed),"engine":Engine.get_version_info().string,"baseline":baseline,"elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"measurements":measurements,"checks":checks,"diagnostics":details,"layout_sha256":FileAccess.get_sha256("res://game/rural_layout.gd"),"scope":"Native headless cell construction timings; no GPU or Galaxy A35 frame-rate claim."}
+	if not baseline:
+		check(partial_exit_refs.size()==2 and partial_exit_refs.all(func(ref):return ref.get_ref()==null),"SceneTree exit frees an unfinished off-tree cell and native instance buffer")
+		check(details.decor_worker_fallbacks>0 and details.decor_workers_started==0 if fallback else details.decor_worker_fallbacks==0 and details.decor_workers_started>=96 and not details.decor_worker_ran_on_main,
+			"Expected numeric builder path actually ran",{"fallback":fallback,"workers":details.decor_workers_started,"fallbacks":details.decor_worker_fallbacks})
+		if not fallback:await verify_worker_teardown()
+
+	var result:={"passed":checks.all(func(row):return row.passed),"engine":Engine.get_version_info().string,"baseline":baseline,"fallback":fallback,"elapsed_wall_seconds":(Time.get_ticks_msec()-started)/1000.0,"measurements":measurements,"checks":checks,"diagnostics":details,"layout_sha256":FileAccess.get_sha256("res://game/rural_layout.gd"),"scope":"Native headless cell construction timings; no GPU or Galaxy A35 frame-rate claim."}
 	DirAccess.make_dir_recursive_absolute("res://build")
-	FileAccess.open("res://build/rural-decor-"+("baseline" if baseline else "staged")+".json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
+	FileAccess.open("res://build/rural-decor-"+("baseline" if baseline else ("fallback" if fallback else "staged"))+".json",FileAccess.WRITE).store_string(JSON.stringify(result,"\t"))
 	print("OROM_RURAL_DECOR_BASELINE_OK" if baseline and result.passed else ("OROM_RURAL_DECOR_OK" if result.passed else "OROM_RURAL_DECOR_FAILED"))
 	quit(0 if result.passed else 1)
 
@@ -126,14 +140,15 @@ func regressions() -> void:
 	var cancelled:int=world._decor_cancelled
 	world.observers.clear();world.observers.append(Vector3(0,1,7));world._advance_decor()
 	check(world._decor_job.is_empty() and first.get_ref()==null and world._decor_cancelled==cancelled+1,"Observer movement cancels and frees partial sample construction")
+	var retired := await retire_worker()
+	check(retired,"Cancelled numeric worker can retire without publishing a cell")
 	world.observers.clear();world.observers.append(at);world._build_decor(key)
 	# Pause the actual step at a native allocation; excluded from timing.
-	for i in 1000:
-		if world._decor_job.has("multimesh"):break
-		world._decor_step()
-	var pending_refs:Array[WeakRef]=[weakref(world._decor_job.node),weakref(world._decor_job.multimesh)]
+	var ready := await retire_worker()
+	var pending_refs := pause_at_native_buffer() if ready else []
+	check(pending_refs.size()==2,"Real native instance buffer was reached before cancelling")
 	world.observers.clear();world.observers.append(Vector3(0,1,7));world._advance_decor()
-	check(world._decor_job.is_empty() and pending_refs.all(func(ref):return ref.get_ref()==null),"Cancellation releases a partially filled native instance buffer")
+	check(pending_refs.size()==2 and world._decor_job.is_empty() and pending_refs.all(func(ref):return ref.get_ref()==null),"Cancellation releases a partially filled native instance buffer",{"job_empty":world._decor_job.is_empty(),"alive":pending_refs.map(func(ref):return ref.get_ref()!=null)})
 	world.observers.clear()
 	for point:Vector3 in [Vector3(-576,0,480),Vector3(-128,0,480),Vector3(320,0,480),Vector3(576,0,928),Vector3(-576,0,1152),Vector3(-128,0,1152),Vector3(320,0,1536),Vector3(-512,0,1792)]:world.observers.append(point)
 	var maximum:=0
@@ -155,7 +170,41 @@ func regressions() -> void:
 	check(world._decor.is_empty() and resources.all(func(ref):return ref.get_ref()==null),"All stress-instance resources retire after distant unload")
 	world.observers.clear();world.observers.append(at)
 	world._build_decor(key)
+	if await retire_worker():partial_exit_refs=pause_at_native_buffer()
+
+func retire_worker() -> bool:
+	var deadline:=Time.get_ticks_msec()+2500
+	while world._decor_worker!=null and Time.get_ticks_msec()<deadline:
+		await frame()
+		world._collect_decor_worker()
+	return world._decor_worker==null
+
+func pause_at_native_buffer() -> Array[WeakRef]:
+	if world._decor_worker!=null or world._decor_job.is_empty():return []
 	for i in 1000:
-		if world._decor_job.has("multimesh"):break
+		if world._decor_job.has("multimesh"):
+			return [weakref(world._decor_job.node),weakref(world._decor_job.multimesh)]
+		if world._decor_job.is_empty():return []
 		world._decor_step()
-	partial_exit_refs=[weakref(world._decor_job.node),weakref(world._decor_job.multimesh)]
+	return []
+
+func verify_worker_teardown() -> void:
+	var host:=Node3D.new();root.add_child(host)
+	var runner:=CharacterBody3D.new();host.add_child(runner)
+	var rural:=World.new();host.add_child(rural);rural.setup(runner,Climate.new(),null);rural.set_process(false)
+	var key:=Vector2i(-7,11)
+	var at:=Vector3((key.x+.5)*rural.DECOR_SIZE,0,(key.y+.5)*rural.DECOR_SIZE)
+	rural.observers.clear();rural.observers.append(at);rural._build_decor(key)
+	var discarded:=rural._decor_worker_discarded
+	rural.observers.clear();rural.observers.append(Vector3(0,1,7));rural._advance_decor()
+	var deadline:=Time.get_ticks_msec()+2500
+	while rural._decor_worker!=null and Time.get_ticks_msec()<deadline:
+		await frame()
+		rural._collect_decor_worker()
+	check(rural._decor_worker==null and rural._decor_worker_discarded==discarded+1 and not rural._decor.has(key) and rural._decor_job.is_empty(),"Late worker result of a departed tile is discarded")
+	rural.observers.clear();rural.observers.append(at);rural._build_decor(key)
+	var pending:=rural._decor_worker!=null and not rural._decor_job.is_empty()
+	var sample:WeakRef=weakref(rural._decor_samples)
+	var node:WeakRef=weakref(rural._decor_job.get("node"))
+	host.queue_free();await frame();await frame()
+	check(pending and sample.get_ref()==null and node.get_ref()==null,"SceneTree exit joins an outstanding numeric worker and frees all pending data")
