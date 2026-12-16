@@ -1,0 +1,33 @@
+{
+  "schema": "orom.lr118.debland-school-source-admission-handoff/1",
+  "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "live_owner_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "j2_ack": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "detached_school_source_pointer": "6d1e63b2bcab3c3ec841af2a341c4b5839821be7",
+  "accepted_passive_shape_pointer": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b",
+  "detached_school_plan_sha256": "64b366cb4cc87c4dc0e7ced949a3826518ec19e34307f8c792381ef251705766",
+  "passive_shape_observer_sha256": "ee1a5bd658d62beb0e64fc1f7dad1b1701323a851214ca2831b43de30c81682c",
+  "physical_shape_v13_receipt_is_native_admission": false,
+  "roster_pointer": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "same_shape_holds_and_earlier_placements": "UNCHANGED",
+  "original_village_id": "chashmasor",
+  "local_study_labels": 26,
+  "local_roster_teaching_labels": 0,
+  "existing_stock_pupil_bodies": 0,
+  "approved_staff_or_reserve": 0,
+  "confirmed_attendance": 0,
+  "p033_p034_or_any_future_bed_adopted": false,
+  "world_default_native_mount_save_game_routes": "HOLD",
+  "no_employment_or_pupil_scope_activation": true,
+  "scope": "LR118 B source-only attendance/staffing/closure proposal for one detached fictional school, exact age and location evidence",
+  "public_detached_commit_pointers_relayed_by_parent": true,
+  "independent_review_this_cut": null,
+  "worker": {
+    "model": "GPT-6.3 Astra",
+    "mode": "Persistent",
+    "attestation": "parent-selected native worker; no independent backend or billing proof"
+  }
+}

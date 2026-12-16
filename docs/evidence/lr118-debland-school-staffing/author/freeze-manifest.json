@@ -1,0 +1,52 @@
+{
+  "additional_day_minute_cases": 1440,
+  "archived_shape_independent_source_review": "2f160b2c69abcda6c9ba2591f58f83e68ea6e85cd7b86850da96ef4ddb731663",
+  "archived_shape_manifest": "30980fa08475d5065875dead0832bc5e77afefa4950c504177f910c2d7e0e470",
+  "assigned_staff": 0,
+  "confirmed_attendance": 0,
+  "detached_site_source_pointer": "6d1e63b2bcab3c3ec841af2a341c4b5839821be7",
+  "exact_portable_named_controls": 186,
+  "files": {
+    "README.md": {
+      "bytes": 4884,
+      "sha256": "968f3c33e7c98e9fdbe545878450b08b5dfbcba50c9330aec91074e870d43512"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1739,
+      "sha256": "da4140e33afde0464f665b138edee6348f43598fc2e7d67acca12852ab823116"
+    },
+    "school_pilot.py": {
+      "bytes": 17706,
+      "sha256": "32f6e47edd18eec37ba9f06f251fa09f9c239f0e559bdf114b75246ff30d065b"
+    },
+    "source-replay.json": {
+      "bytes": 29609,
+      "sha256": "b998bb1588c78330c814010c838bfdb396565d0f8672babd2ce78c1a3bb1d1aa"
+    },
+    "verify_school_pilot.py": {
+      "bytes": 27109,
+      "sha256": "7dbe80220782c21fe85a0afefeacfb6cbd66c2584bb749b054fcbdb04f665cb6"
+    }
+  },
+  "independent_review_this_cut": null,
+  "j2_ack": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "live_owner_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "passive_shape_source_pointer": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b",
+  "payload_size_without_manifest_bytes": 81047,
+  "profile_mount_real_staff_route_actual_engine": false,
+  "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "same_village_teaching_roster_count": 0,
+  "schema": "orom.lr118.debland-school-staffing-source-author-freeze/1",
+  "school_village": "chashmasor",
+  "scope": "LR118 B source-only attendance/staffing/closure proposal for one detached fictional school, exact age and location evidence",
+  "status": "PASS_PORTABLE_DETACHED_SOURCE_ONLY__HOLD_INDEPENDENT_NATIVE_STAFFING_ATTENDANCE_AND_PLACEMENT",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "study_roster_count_only": 26,
+  "worker": {
+    "attestation": "parent-selected native worker; no independent backend or billing proof",
+    "mode": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}

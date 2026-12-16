@@ -1,0 +1,31 @@
+{
+  "author_manifest": "f26f9904d20fbc36b12b08a4a811964baa5a5015256d33b3d5c54ec6c84c1826",
+  "real_staff_or_attendance": false,
+  "synthetic_terminal_residues": [
+    [
+      "closure",
+      "reference_window_but_no_assigned_staff_or_enrollees",
+      "fixture_closure_reported"
+    ],
+    [
+      "outside_time",
+      "reference_window_but_no_assigned_staff_or_enrollees",
+      "outside_authored_board_window"
+    ],
+    [
+      "rain",
+      "reference_window_but_no_assigned_staff_or_enrollees",
+      "hold_unknown_weather_or_shelter"
+    ],
+    [
+      "path",
+      "reference_window_but_no_assigned_staff_or_enrollees",
+      "hold_unverified_school_access"
+    ],
+    [
+      "identity",
+      "reference_window_but_no_assigned_staff_or_enrollees",
+      "invalid_or_conflicting_fixture"
+    ]
+  ]
+}
