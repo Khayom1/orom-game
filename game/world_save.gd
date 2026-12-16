@@ -18,6 +18,11 @@ var _offline: Dictionary={}
 var _pending: Dictionary={}
 var _pending_stops:Dictionary={}
 var _restore_blocked:=false
+# Unlike a transient restore failure, a disk block cannot be lifted by LAN
+# disconnect or an in-memory restore. Never overwrite an unreadable world.
+var _disk_error:=""
+var _preserve_primary:=false
+var _loading_backup:=false
 var _restore_deadline:=0
 
 func setup(owner_game: Node3D) -> void:
@@ -25,9 +30,47 @@ func setup(owner_game: Node3D) -> void:
 	enabled=not game.inspection and not game.smoke_test and not game.android_test
 	game.products.lan.status_changed.connect(_session_changed)
 	if enabled:
-		var stored:=read_file(path)
-		if stored.is_empty():stored=read_file(path+".bak")
-		if not stored.is_empty():restore_state(stored)
+		_load_checkpoint()
+		if not _disk_error.is_empty():
+			var message:="Сабти пешина ҳифз шуд. Сабти нав ғайрифаъол аст."
+			if _disk_error=="unsupported_world_checkpoint":message="Ин сабт бо бозӣ мувофиқ нест. Сабти нав ғайрифаъол аст."
+			game.call_deferred("_show_subtitle",message,"",7.0)
+
+static func _unsupported(source:String,value:Dictionary) -> bool:
+	# A newer build may change the envelope, version, or terrain revision.
+	# Do not silently downgrade either generation of its world.
+	if not value.is_empty():
+		return not value.get("version") is int or value.version!=2 or (value.has("ridge_revision") and (not value.ridge_revision is int or value.ridge_revision!=1))
+	var file:=FileAccess.open(source,FileAccess.READ)
+	if file==null:return true
+	var header:=file.get_buffer(mini(file.get_length(),MAGIC.length())).get_string_from_ascii()
+	file.close()
+	return header.length()==MAGIC.length() and header.begins_with("OROMWORLD") and header!=MAGIC
+
+func _load_checkpoint() -> void:
+	var primary:=FileAccess.file_exists(path)
+	var backup:=FileAccess.file_exists(path+".bak")
+	if not primary and not backup:
+		if FileAccess.file_exists(path+".tmp"):
+			_disk_error="interrupted_world_save"
+			last_error=_disk_error
+		return
+	var stored:=read_file(path) if primary else {}
+	var previous:=read_file(path+".bak") if backup else {}
+	if (primary and _unsupported(path,stored)) or (backup and _unsupported(path+".bak",previous)):
+		_disk_error="unsupported_world_checkpoint"
+	elif primary and _valid(stored):
+		restore_state(stored)
+		return
+	elif backup and _valid(previous):
+		# A good backup stays in place on the first recovery write. Keep the
+		# rejected file byte-for-byte in one bounded, non-overwriting slot.
+		_preserve_primary=primary
+		if primary and FileAccess.file_exists(path+".rejected"):_disk_error="world_quarantine_occupied"
+		_loading_backup=restore_state(previous)
+	else:
+		_disk_error="no_valid_world_checkpoint"
+	last_error=_disk_error
 
 func capture_state() -> Dictionary:
 	if game==null or game.products==null:return {}
@@ -54,12 +97,13 @@ func capture_state() -> Dictionary:
 		"guests":game.life.dialogue.snapshot(),"households":game.village._memory_snapshot()}
 
 func _valid(value: Dictionary) -> bool:
-	if int(value.get("version",0))!=2 or not value.get("player") is Dictionary or not value.get("cars") is Array:return false
+	if not value.get("version") is int or value.version!=2 or not value.get("player") is Dictionary or not value.get("cars") is Array:return false
 	if value.has("ridge_revision") and (not value.ridge_revision is int or value.ridge_revision!=1):return false
 	var p: Dictionary=value.player
 	if not p.get("position") is Vector3 or not Rural.contains_position(p.position):return false
 	if not p.get("yaw") is float and not p.get("yaw") is int:return false
-	if not is_finite(float(p.yaw)) or not is_finite(float(value.get("time",NAN))) or float(value.time)<0 or float(value.time)>86400000:return false
+	if not value.get("time") is float and not value.get("time") is int:return false
+	if not is_finite(float(p.yaw)) or not is_finite(float(value.time)) or float(value.time)<0 or float(value.time)>86400000:return false
 	if game==null or value.cars.size()!=game.products.fleet.size():return false
 	var ids: Dictionary={}
 	for i in value.cars.size():
@@ -196,6 +240,8 @@ func _abort_restore(reason:String) -> void:
 	# Never let pause/autosave replace the private checkpoint with a fresh
 	# beach spawn after streaming fails. A successful retry unblocks writes.
 	last_error=reason
+	_loading_backup=false
+	if enabled:game.call_deferred("_show_subtitle","Барқарорсозӣ нашуд. Сабти пешина ҳифз шуд.","",7.0)
 	_restore_blocked=true
 	_pending={}
 	_pending_stops.clear()
@@ -248,7 +294,10 @@ func _finish_restore() -> void:
 	game.village._restore_memory(value.households)
 	game._update_climate(0)
 	restores+=1
-	last_error=""
+	last_error=_disk_error
+	if _loading_backup and _disk_error.is_empty():
+		game.call_deferred("_show_subtitle","Бозӣ аз нусхаи эҳтиётӣ барқарор шуд.","",6.0)
+	_loading_backup=false
 
 func _process(delta: float) -> void:
 	if not _pending.is_empty():
@@ -277,15 +326,16 @@ func _process(delta: float) -> void:
 		_elapsed=0;save_now()
 
 func save_now() -> Error:
+	if not _disk_error.is_empty():last_error=_disk_error;return ERR_UNAVAILABLE
 	if not enabled or _remote or _restore_blocked or not _pending.is_empty():return ERR_UNAVAILABLE
 	var value:=capture_state()
 	if not _valid(value):last_error="invalid_capture";return ERR_INVALID_DATA
-	var result:=write_file(path,value)
-	if result==OK:saves+=1;last_error=""
+	var result:=write_file(path,value,_preserve_primary)
+	if result==OK:saves+=1;last_error="";_preserve_primary=false
 	else:last_error="write_error_"+str(result)
 	return result
 
-static func write_file(destination: String,value: Dictionary) -> Error:
+static func write_file(destination: String,value: Dictionary,preserve_primary:=false) -> Error:
 	var payload:=var_to_bytes(value)
 	if payload.size()>MAX_BYTES:return ERR_OUT_OF_MEMORY
 	var hash:=HashingContext.new();hash.start(HashingContext.HASH_SHA256);hash.update(payload)
@@ -296,8 +346,9 @@ static func write_file(destination: String,value: Dictionary) -> Error:
 	if read_file(destination+".tmp").is_empty():return ERR_FILE_CORRUPT
 	var absolute:=ProjectSettings.globalize_path(destination)
 	if FileAccess.file_exists(destination):
-		if FileAccess.file_exists(destination+".bak"):DirAccess.remove_absolute(absolute+".bak")
-		var moved:=DirAccess.rename_absolute(absolute,absolute+".bak")
+		var slot:=".rejected" if preserve_primary else ".bak"
+		if preserve_primary and FileAccess.file_exists(destination+slot):return ERR_ALREADY_EXISTS
+		var moved:=DirAccess.rename_absolute(absolute,absolute+slot)
 		if moved!=OK:return moved
 	return DirAccess.rename_absolute(absolute+".tmp",absolute)
 
@@ -316,7 +367,7 @@ static func read_file(source: String) -> Dictionary:
 
 func _session_changed(state:String,_detail:String) -> void:
 	var remote:=state in ["connecting","connected"]
-	if remote and not _remote:_offline=capture_state()
+	if remote and not _remote:_offline={} if _restore_blocked or not _pending.is_empty() else capture_state()
 	elif _remote and not remote and not _offline.is_empty():restore_state(_offline);_offline={}
 	_remote=remote
 
@@ -324,4 +375,4 @@ func _notification(what:int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST] and enabled:save_now()
 
 func diagnostics() -> Dictionary:
-	return {"saves":saves,"restores":restores,"error":last_error,"pending":not _pending.is_empty(),"remote_write_blocked":_remote,"restore_write_blocked":_restore_blocked,"atomic_backup":true}
+	return {"saves":saves,"restores":restores,"error":last_error,"pending":not _pending.is_empty(),"remote_write_blocked":_remote,"restore_write_blocked":_restore_blocked,"disk_write_blocked":not _disk_error.is_empty(),"backup_recovery":_preserve_primary,"atomic_backup":true}
