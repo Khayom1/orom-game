@@ -189,11 +189,18 @@ func run()->void:
 		scene_site=game.rural_world.sites.get(Building.SITE)
 		ready=scene_site!=null and game.world_stream.is_area_ready(Building.ORIGIN,25) and game.rural_world._decor.has(Vector2i(-5,11)) and game.rural_world._decor.has(Vector2i(-5,12))
 		if ready:break
-	var parcel:=Pair.actual_binding(game,scene_site) if ready else {}
+	var dimension_controls:bool=Pair.same_dimensions([4,3],4.0,3.0) and Pair.same_dimensions(JSON.parse_string("[8,6]"),8.0,6.0) and \
+		not Pair.same_dimensions(["4",3],4.0,3.0) and not Pair.same_dimensions([4,3.125],4.0,3.0) and \
+		not Pair.same_dimensions([4,4],4.0,3.0) and not Pair.same_dimensions([4,3,0],4.0,3.0) and \
+		not Pair.same_dimensions([true,3],4.0,3.0) and not Pair.same_dimensions([INF,3],4.0,3.0)
+	var parcel:=pair.actual_binding(game,scene_site) if ready else {}
 	var original_bovine_count:=get_nodes_in_group(Pair.GROUP).size()
-	var actual:bool=not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel)
+	if not ready:pair.fault="stock site, terrain and two decor cells missed the original readiness deadline"
+	elif not dimension_controls:pair.fault="fixture dimension controls did not preserve exact numeric semantics"
+	elif original_bovine_count!=0:pair.fault="a private preview group was already present"
+	var actual:bool=dimension_controls and not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel)
 	if not record("offline exact plan, real home and caregiver plus full original support inventory before preview",
-		actual,pair.fault if not actual else pair.floor_count):
+		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count}):
 		await done();return
 	game.interaction.performed.connect(func(kind:StringName,target:Node3D):
 		if target in pair.stall.stations and kind in Building.ACTIONS:completed_transfers+=1)

@@ -45,30 +45,50 @@ var _clearance:=INF
 static func requested()->bool:
 	return DisplayServer.get_name()=="headless" and Engine.physics_ticks_per_second==60 and OS.get_cmdline_user_args()==PackedStringArray([MARKER])
 
-static func actual_binding(game:Node3D,site:Node3D)->Dictionary:
-	if FileAccess.get_sha256(PLAN)!=PLAN_HASH:return {}
+static func same_dimensions(value: Variant, width: float, depth: float)->bool:
+	if not value is Array or value.size()!=2:return false
+	for i in range(2):
+		var number:Variant=value[i]
+		if typeof(number) not in [TYPE_INT,TYPE_FLOAT]:return false
+		var metres:=float(number)
+		if not is_finite(metres) or metres!=floor(metres) or metres!=(width if i==0 else depth):return false
+	return true
+
+func _binding_refusal(reason:String)->Dictionary:
+	fault="plan binding: "+reason
+	return {}
+
+func actual_binding(game:Node3D,site:Node3D)->Dictionary:
+	if FileAccess.get_sha256(PLAN)!=PLAN_HASH:return _binding_refusal("exact inventory digest")
 	var data:Variant=JSON.parse_string(FileAccess.get_file_as_string(PLAN))
-	if not data is Dictionary or data.get("intent")!="design_only_never_spawn":return {}
+	if not data is Dictionary or data.get("intent")!="design_only_never_spawn":
+		return _binding_refusal("inventory decode or design-only intent")
 	var person:Dictionary=game.rural_life.records.get(Building.CARETAKER,{})
-	if person.get("family")!=Building.FAMILY or person.get("home")!=Building.HOME:return {}
+	if person.get("family")!=Building.FAMILY or person.get("home")!=Building.HOME:
+		return _binding_refusal("stock caretaker roster home/family")
 	var verified:=false
 	for home:Dictionary in data.households:
 		if home.household_id!=Building.FAMILY:continue
-		if home.site_id!=Building.SITE or home.home_binding.home_id!=Building.HOME or home.caretaker_id!=Building.CARETAKER:return {}
+		if home.site_id!=Building.SITE or home.home_binding.home_id!=Building.HOME or home.caretaker_id!=Building.CARETAKER:
+			return _binding_refusal("planned site/home/caretaker")
 		for pair:Dictionary in home.groups:
 			if pair.id!=Building.PLAN_GROUP:continue
 			var shelter:Dictionary=pair.shelter
 			var members:Array=pair.animals
-			if pair.species_id!="cattle" or shelter.id!=Building.PLAN_SHELTER or shelter.state!="planned_unbuilt" or int(shelter.capacity)!=2 or not is_equal_approx(shelter.gate_width_m,1.8) or shelter.inside_m!=[4,3] or shelter.outside_m!=[8,6]:return {}
-			if members.size()!=2 or members[0].id!=Building.PLANNED_ONLY[0] or members[0].life_stage!="adult" or members[0].guardian_id!=null or members[1].id!=Building.PLANNED_ONLY[1] or members[1].life_stage!="calf" or members[1].guardian_id!=members[0].id:return {}
+			if pair.species_id!="cattle" or shelter.id!=Building.PLAN_SHELTER or shelter.state!="planned_unbuilt" or int(shelter.capacity)!=2 or not is_equal_approx(shelter.gate_width_m,1.8):
+				return _binding_refusal("species, shelter identity, state, capacity or gate width")
+			if not same_dimensions(shelter.inside_m,4.0,3.0) or not same_dimensions(shelter.outside_m,8.0,6.0):
+				return _binding_refusal("exact 4x3m indoor and 8x6m outdoor dimensions")
+			if members.size()!=2 or members[0].id!=Building.PLANNED_ONLY[0] or members[0].life_stage!="adult" or members[0].guardian_id!=null or members[1].id!=Building.PLANNED_ONLY[1] or members[1].life_stage!="calf" or members[1].guardian_id!=members[0].id:
+				return _binding_refusal("exact adult/calf IDs, stages or guardian")
 			verified=true
-	if not verified:return {}
+	if not verified:return _binding_refusal("expected household/pair not present")
 	for home:Dictionary in site.homes:
 		if home.id!=Building.HOME:continue
 		var observed:=home.duplicate(true)
 		observed["site"]=Building.SITE
-		return observed if observed.get("household")==Building.FAMILY else {}
-	return {}
+		return observed if observed.get("household")==Building.FAMILY else _binding_refusal("stock parcel household")
+	return _binding_refusal("stock parcel missing from loaded site")
 
 func allowed()->bool:
 	return permit and is_instance_valid(world) and world.inspection and world.products.lan.state=="offline"
@@ -78,9 +98,15 @@ func ray(a:Vector3,b:Vector3,mask:int,excluding:Array[RID]=[])->Dictionary:
 	q.exclude=excluding
 	return world.get_world_3d().direct_space_state.intersect_ray(q)
 
+func _prepare_refusal(reason:String)->bool:
+	fault="footprint preflight: "+reason
+	return false
+
 func prepare(game:Node3D,parcel:Dictionary)->bool:
 	world=game
-	if not requested() or not allowed() or parcel.is_empty() or is_instance_valid(stage):return false
+	if not requested():return _prepare_refusal("incorrect private fixture marker or engine mode")
+	if not allowed():return _prepare_refusal("inspection/offline authority absent")
+	if parcel.is_empty() or is_instance_valid(stage):return _prepare_refusal("missing parcel or prior private stage")
 	# Check loaded stock terrain/support and overhead against the exact parcel
 	# before installing anything. These are real native cast results.
 	for rect:Rect2 in [YARD,ROOM,ENTRY]:
@@ -107,7 +133,9 @@ func prepare(game:Node3D,parcel:Dictionary)->bool:
 	stage=Node3D.new();stage.name="PrivateFamily01PairFixture"
 	stage.add_to_group(GROUP);world.add_child(stage)
 	stall=Building.new();stage.add_child(stall)
-	return stall.configure_fixture(parcel,world.player,allowed)
+	var built:bool=stall.configure_fixture(parcel,world.player,allowed)
+	if not built:fault="validated parcel could not build the reviewed shell"
+	return built
 
 func foley_sources()->Dictionary:
 	var checked:Dictionary={}
