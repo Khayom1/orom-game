@@ -1,0 +1,93 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "dry.gltf": {
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.112,
+          1.0
+        ]
+      ],
+      "bytes": 36502,
+      "canonical": "j3_012_wet_dry_ground__dry",
+      "materials": 1,
+      "sha256": "402837d8de574c9337e3d2dd743510a6aa41243990801dd4e645a661b8c18a6f",
+      "triangles": 222,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "dry.tres": {
+      "bytes": 119,
+      "sha256": "d694fd99edde85719fbb5c27e942bf57fba5984dfccb5b270dcdb6d9f822d0c5"
+    },
+    "puddle.gltf": {
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.112,
+          1.0
+        ]
+      ],
+      "bytes": 25663,
+      "canonical": "j3_012_wet_dry_ground__puddle",
+      "materials": 2,
+      "sha256": "692cf53f7ea073a209c98b0d3fd0508ef9b3d083bb8747da3957b23bf48486bc",
+      "triangles": 150,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "puddle.tres": {
+      "bytes": 119,
+      "sha256": "99f94a10e6d7c32037a5da24adcb95f0fd53a9f57354f2e9dbc54a8ae96f78d9"
+    },
+    "wet.gltf": {
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.112,
+          1.0
+        ]
+      ],
+      "bytes": 36502,
+      "canonical": "j3_012_wet_dry_ground__wet",
+      "materials": 1,
+      "sha256": "103f01da7fe9bae05386450962c72db6dac9ca776ffc429a3a01d3e265bfad6a",
+      "triangles": 222,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "wet.tres": {
+      "bytes": 121,
+      "sha256": "71672a151c733c1307341ee1e8c385c63374e6b72eea6bfc4106fae496711051"
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-012-wet-dry-ground"
+}
