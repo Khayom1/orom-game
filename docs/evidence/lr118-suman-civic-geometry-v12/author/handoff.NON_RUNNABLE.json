@@ -1,0 +1,28 @@
+{
+  "schema": "orom.lr118.clinic-v1.2-no-native-handoff/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "v11_author_checksum_list_sha256": "bf902165aac5604c7239ec018d19457c87a3f04a06e47065e0d14cd4ca634a77",
+  "v11_independent_freeze_sha256": "410c5391eb6619f8fb43f8df45f421e1e0853aab6f7d67722b38194acef0fa02",
+  "v12_scope": "standing_fictional_npc_overlap_envelope_only",
+  "standing_npc_radius_height_m": [
+    0.3,
+    1.7
+  ],
+  "startup_probe_radius_height_m": [
+    0.29,
+    1.65
+  ],
+  "standing_npc_native_observed": false,
+  "body_or_route_clearance_verified": false,
+  "real_freshness_verified": false,
+  "native_admission": false,
+  "currently_open": false,
+  "real_service_or_treatment": false,
+  "staff_assignments": [],
+  "native_authority": null,
+  "site_or_stock_changed": false,
+  "real_access_or_quote": false,
+  "continue": "HOLD",
+  "independent_v12_review_pending": true
+}

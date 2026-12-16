@@ -1,0 +1,5 @@
+# LR-118 · Суман civic availability v1.2
+
+Detached fictional role and geometry checks only: no staff appointment, opening, queue permission, service or treatment. Strict observations are still inert and cannot prove trusted producer freshness. This source-only cut corrects the distinct clearance dimensions: standing stock NPC capsule radius 0.30 m and height 1.70 m versus the separate 0.29 m/1.65 m startup probe. Two previously false-pass modeled role positions now hold. Exact touching is not proof of either real overlap or native clearance.
+
+Both author portable modes matched. The independent two-mode Decimal comparison ran 108 new combinations, with ten overlapping standing claims rejected and the rest either separated or not claimed present; no active authority established. The peer uses the exact v1.1 peer evidence fixture source as a required input, not embedded here. Original v1.1 bookends, role, weather, terrain, queue expiry, restrictions and proposed-only site stay intact, with no actual integration.

@@ -1,0 +1,116 @@
+{
+  "actual_clearance_proven": false,
+  "checks": {
+    "immutability": [
+      "predecessor_frozen_bytes_unchanged"
+    ],
+    "inert_cases": [
+      "v11_residual_reproduced_and_v12_refused_horizontal_between_probe_and_npc",
+      "v11_residual_reproduced_and_v12_refused_vertical_between_probe_and_npc",
+      "strict_same_1",
+      "strict_same_-1",
+      "strict_horizontal_inside_1",
+      "strict_horizontal_inside_-1",
+      "strict_horizontal_exact_1",
+      "strict_horizontal_exact_-1",
+      "strict_horizontal_outside_1",
+      "strict_horizontal_outside_-1",
+      "strict_vertical_inside_1",
+      "strict_vertical_inside_-1",
+      "strict_vertical_exact_1",
+      "strict_vertical_exact_-1",
+      "strict_vertical_outside_1",
+      "strict_vertical_outside_-1",
+      "strict_interior_diagonal_1",
+      "strict_interior_diagonal_-1",
+      "strict_not_axis_aligned_outside_1",
+      "strict_not_axis_aligned_outside_-1",
+      "strict_distinct_town_points_1",
+      "strict_distinct_town_points_-1",
+      "strict_adjacent_floor_but_outside_envelope_1",
+      "strict_adjacent_floor_but_outside_envelope_-1",
+      "non_active_claim_no_presence_promotion_away",
+      "non_active_claim_no_presence_promotion_on_break",
+      "non_active_claim_no_presence_promotion_unknown",
+      "162_independent_extent_combination_controls",
+      "original_bookend_and_row_tests_run_on_new_cut",
+      "all_1440_logical_minutes_equal_to_v11_without_body_overlap",
+      "expiry_at_last_tick_and_holds_not_changed"
+    ],
+    "source": [
+      "exact_frozen_v11_author_1690_and_peer_170",
+      "every_rule_unchanged_except_four_geometry_declarations_and_documentation",
+      "exact_human_readable_delta",
+      "same_exact_stock_commit_tree",
+      "stock_lock_game/npc.gd",
+      "stock_lock_game/rural_residents.gd",
+      "standing_has_exact_distinct_stock_capsule",
+      "old_author_replay_exact",
+      "old_peer_replay_exact",
+      "only_standing_model_changes_startup_probe_remains_descriptive",
+      "old_peer_exact_two_physical_extent_residuals"
+    ]
+  },
+  "named_checks": 43,
+  "native_executed": false,
+  "producer_or_standing_actor_authority": false,
+  "real_access_care_or_quote_authorized": false,
+  "results": {
+    "additional_overlap_shapes_held": 33,
+    "extent_matrix_cases": 162,
+    "fictional_input_never_authorizes_body_placement_or_care": true,
+    "minutes_compared_exactly": 1440,
+    "same_old_bookend_and_row_controls_on_v12": 124,
+    "strict_touch_boundary": "equality on either dimension is not volumetric overlap; never clearance proof",
+    "v11_residues_closed": {
+      "horizontal_between_probe_and_npc": {
+        "offset_xyz_m": [
+          0.59,
+          0,
+          0
+        ],
+        "reason": "colliding hypothetical bodies",
+        "v1_1": "symbolic",
+        "v1_2": "held"
+      },
+      "vertical_between_probe_and_npc": {
+        "offset_xyz_m": [
+          0,
+          1.66,
+          0
+        ],
+        "reason": "colliding hypothetical bodies",
+        "v1_1": "symbolic",
+        "v1_2": "held"
+      }
+    }
+  },
+  "schema": "orom.lr118.clinic-v1.2-author-source-replay/1",
+  "standing_npc_radius_height_m": [
+    0.3,
+    1.7
+  ],
+  "startup_clearance_probe_radius_height_m": [
+    0.29,
+    1.65
+  ],
+  "status": "PASS_STANDING_NPC_ENVELOPE_SOURCE_CORRECTION__INDEPENDENT_REVIEW_AND_LIVE_HOLD",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_capsule_source_pins": {
+    "game/npc.gd": [
+      "53698e8d3f7d32e7327e7a5d6c4c493073e70c31",
+      "2c8c98cd7a658ebb1f5d93ef0feca0614b622bafd3d072c8ab24940906dad726"
+    ],
+    "game/rural_residents.gd": [
+      "f0db6ae43a335579b6c07f6d4d44a64e78c687b1",
+      "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb"
+    ]
+  },
+  "stock_placement_or_roles_changed": false,
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "v11_author_sha256": "bf902165aac5604c7239ec018d19457c87a3f04a06e47065e0d14cd4ca634a77",
+  "v11_peer_result_sha256": "8411669ce8f07c369d5a597d32c7d2e4077f020b30630c4ea5c8e1a4500e985a",
+  "v11_peer_sha256": "410c5391eb6619f8fb43f8df45f421e1e0853aab6f7d67722b38194acef0fa02",
+  "v11_replay_sha256": "2788cc1eb7b8c9335de0a33de48651ef5a9297ce23a9e51cbb0dddd7580725ac",
+  "v12_source_sha256": "9d4ee9b5825e9d0024998d62cf6f6b5166338379d22b5f5068639baf9b232161"
+}

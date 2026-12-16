@@ -1,0 +1,34 @@
+--- v1.1/clinic_pilot.py
++++ v1.2/clinic_pilot.py
+@@ -1,6 +1,6 @@
+ """Detached LR-118 Суман clinic source admission audit for fictional OROM.
+ No Godot, game, user records, clock, payment, treatment, triage or dispatch.
+-v1.1 uses a combined fixture observer and immutable per-row source witnesses.
++v1.2 retains v1.1's combined reader; distinguishes probe and standing geometry.
+ """
+ from dataclasses import dataclass
+ from hashlib import sha256
+@@ -37,8 +37,12 @@
+ MAX_TICK=10**9
+ MAX_CANON_NODES=1024
+ MAX_CANON_DEPTH=9
+-SYNTHETIC_BODY_RADIUS_M=.29
+-SYNTHETIC_BODY_HEIGHT_M=1.65
++# Original rural startup-clearance query, descriptive only for this fixture.
++STOCK_STARTUP_PROBE_RADIUS_M=.29
++STOCK_STARTUP_PROBE_HEIGHT_M=1.65
++# Conservative envelope of the larger source-authored standing NPC capsule.
++SYNTHETIC_BODY_RADIUS_M=.30
++SYNTHETIC_BODY_HEIGHT_M=1.70
+ 
+ @dataclass(frozen=True,slots=True)
+ class Candidate:
+@@ -158,7 +162,7 @@
+             point=None if r["position"] is None else bounded_position(r["position"],"presence position")
+             if signal=="claimed_present" and point is not None:
+                 for prior in observed_bodies:
+-                    # Conservative stock capsule footprint bound, not clearance.
++                    # Standing NPC envelope, not the startup probe or measured clearance.
+                     need(not (math.hypot(prior[0]-point[0],prior[2]-point[2]) < 2*SYNTHETIC_BODY_RADIUS_M
+                               and abs(prior[1]-point[1]) < SYNTHETIC_BODY_HEIGHT_M),
+                          "colliding hypothetical bodies")

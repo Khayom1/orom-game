@@ -1,0 +1,62 @@
+{
+  "current_access_or_quote_proven": false,
+  "directed_extent_cases": 162,
+  "files": {
+    "README.md": {
+      "bytes": 2657,
+      "sha256": "8c0b1042ab4a0a8c4a119383dfa46fe157a9f72d89e565c1193469173c325cab"
+    },
+    "clinic_pilot.py": {
+      "bytes": 24040,
+      "sha256": "9d4ee9b5825e9d0024998d62cf6f6b5166338379d22b5f5068639baf9b232161"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 968,
+      "sha256": "7787d3af9df9f46d1029ef9d2bd3f23b519c9d908079f035b40b3a09f852b07f"
+    },
+    "narrow-delta.patch": {
+      "bytes": 1590,
+      "sha256": "e2d1a1839932a6f031656f5b6c648c4d5bbe423cf41a396a8469013dc3ea893f"
+    },
+    "source-replay.json": {
+      "bytes": 4334,
+      "sha256": "e65aab478a4f10b0676adf20866f02030e53575e7bab6b042c0aa9e16c999c65"
+    },
+    "verify_clinic_v12.py": {
+      "bytes": 13144,
+      "sha256": "91fb2eaa45cb9f9ac2f803a88b75b6e3ef2f32d47874fcf23a29096e5c0b9e56"
+    }
+  },
+  "independent_review_pending": true,
+  "named_checks": 43,
+  "native_engine_started": false,
+  "old_clock_projection_minutes_equal": 1440,
+  "old_overlap_residues_reproduced_and_held": 2,
+  "old_v11_controls_executed_on_v12": 124,
+  "older_frozen_inputs_written": false,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "role_or_stock_placed": false,
+  "schema": "orom.lr118.clinic-v1.2-author-freeze/1",
+  "scope_only_standing_envelope": true,
+  "source_package_bytes_excluding_manifest": 46733,
+  "standing_npc_radius_height_m": [
+    0.3,
+    1.7
+  ],
+  "startup_probe_description_unchanged": true,
+  "startup_probe_radius_height_m": [
+    0.29,
+    1.65
+  ],
+  "status": "PASS_STANDING_NPC_ENVELOPE_SOURCE_CORRECTION__INDEPENDENT_REVIEW_AND_LIVE_HOLD",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "v11_author_checksum_list_sha256": "bf902165aac5604c7239ec018d19457c87a3f04a06e47065e0d14cd4ca634a77",
+  "v11_author_source_replay_sha256": "2788cc1eb7b8c9335de0a33de48651ef5a9297ce23a9e51cbb0dddd7580725ac",
+  "v11_peer_freeze_sha256": "410c5391eb6619f8fb43f8df45f421e1e0853aab6f7d67722b38194acef0fa02",
+  "v11_peer_receipt_sha256": "8411669ce8f07c369d5a597d32c7d2e4077f020b30630c4ea5c8e1a4500e985a",
+  "v12_observation_source": "9d4ee9b5825e9d0024998d62cf6f6b5166338379d22b5f5068639baf9b232161"
+}
