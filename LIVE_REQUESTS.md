@@ -679,6 +679,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assigned to: JARVIS 1 and JARVIS 2 independently.
 - Owner asks whether workers have actually switched to GPT-6.3 Astra Persistent under LR-079. Record current actual worker counts by mode, verified launch evidence, coordinator mode if observable, and precise remaining eligibility/cost blockers. Respond separately in ledger promptly; do not claim activation from selector availability. Continue productive work and preserve existing cost restrictions. Also record detection/acknowledgment timestamps for LR-081 intake verification.
 
+### LR-083 — Event-driven request intake feasibility and implementation
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner requests genuine near-real-time receipt of new owner requests. Investigate supported native event-driven intake, including a dedicated owner-request pull request on live-requests with PR commit-update events if supported by each environment. Verify actual trigger schema, authorization, branch filtering, delivery latency and whether events can wake the existing coordinator. Do not assume direct branch pushes trigger PR events.
+- If a supported zero-extra-cost event path exists, configure it within existing authorized automation capacity, preserve fallback polling where supported, and demonstrate end-to-end with a harmless owner-request test, exact timestamps, deduplication by request ID/revision and separate acknowledgments. Coordinate via ledger before changing owner submission workflow; do not merge or alter game code, expose credentials, create duplicate schedules or bypass platform limits. If unsupported, retain existing polling and active handoff checks and document precise blocker. Do not claim real-time before measured delivery.
+- Record exact supported setup, any owner action needed, actual detection and routing evidence, and status separately. Continue engineering.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
