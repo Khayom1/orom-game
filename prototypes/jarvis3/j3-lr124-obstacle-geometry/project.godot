@@ -1,0 +1,12 @@
+; Standalone query fixture; no route graph, player or NPC exists.
+config_version=5
+[application]
+config/name="OROM J3 LR-124 detached obstruction geometry"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+3d/run_on_separate_thread=false
+[threading]
+worker_pool/max_threads=2

@@ -1,0 +1,58 @@
+{
+  "derivative_branch": "jarvis3/j3-lr124-obstacle-geometry",
+  "inputs": [
+    {
+      "blob": "d7fe3b6cacd6dde812c22e6eafc47221f7b12d87",
+      "commit": "9d369703f3d58b07faffb676d8957fa6b899dadf",
+      "path": "docs/evidence/lr113-a-parked-detour-source-review/author/candidate/npc_obstacle_steering.gd",
+      "role": "candidate",
+      "sha256": "69f2f051394b375deef6b963b8a8ed84865eddedb7de28edca2b850571cf845f",
+      "tree": "66be7b940bceada2567123cd64c435919b6fa546"
+    },
+    {
+      "blob": "41da29abbd18d4f2ebcc17480d4ec1436eb95263",
+      "commit": "9d369703f3d58b07faffb676d8957fa6b899dadf",
+      "path": "docs/evidence/lr113-a-parked-detour-source-review/author/source-replay.json",
+      "role": "author_replay",
+      "sha256": "46fcdf006d34f3ebdae52003cba131d847a3903cd404f971e32fa37ce366b48c",
+      "tree": "66be7b940bceada2567123cd64c435919b6fa546"
+    },
+    {
+      "blob": "e0891395df187cfe62bf1e831ef6347b5bba3306",
+      "commit": "9d369703f3d58b07faffb676d8957fa6b899dadf",
+      "path": "docs/evidence/lr113-a-parked-detour-source-review/author/handoff.NON_RUNNABLE.json",
+      "role": "author_hold",
+      "sha256": "d5a2864ae25244b0d83b38bc03d2cd958ab11941495343230fdc4b26568189f1",
+      "tree": "66be7b940bceada2567123cd64c435919b6fa546"
+    },
+    {
+      "blob": "66de0fef6007f60af5ebe0dc4d02745d083e111a",
+      "commit": "9d369703f3d58b07faffb676d8957fa6b899dadf",
+      "path": "docs/evidence/lr113-a-parked-detour-source-review/peer/independent-replay.json",
+      "role": "peer_replay",
+      "sha256": "37c42a4bfe14f3c9de5dcc0f8b88f3311531c1b88efd81fba06a64510ce6f837",
+      "tree": "66be7b940bceada2567123cd64c435919b6fa546"
+    },
+    {
+      "blob": "45ec4bc7c2670335599b0ffca619c5a2939aedb8",
+      "commit": "9d369703f3d58b07faffb676d8957fa6b899dadf",
+      "path": "docs/evidence/lr113-a-parked-detour-source-review/peer/freeze-manifest.json",
+      "role": "peer_freeze",
+      "sha256": "5565d46823cdd702db123643c2a71fb15ebef9d1415fe653f150bf7b2461305c",
+      "tree": "66be7b940bceada2567123cd64c435919b6fa546"
+    },
+    {
+      "blob": "90b5e24ff4017e2deac5007f9ccb12d89c6d54f2",
+      "commit": "218257810d4cef564776dc250cfce616b321d545",
+      "path": "docs/evidence/lr124-detached-handoff-allowlist/handoff-allowlist.json",
+      "role": "offer",
+      "sha256": "a8a714a732374a4e5982a076902a4f4baefecf2f1c5bcd388a7e2d59150663ea",
+      "tree": "d34c6ac35f13c34d4dc4f45046afce46f5ec8e72"
+    }
+  ],
+  "reciprocal_acceptance_evidence": "Published LIVE_REQUESTS.md acceptance checked by authenticated GitHub connector; offline replay needs only the released source and offer objects.",
+  "reciprocal_acceptance_ledger_commit": "a58a9f80917050b6cda9dce8d2f3796e93232d90",
+  "schema": "orom.j3.lr124.obstacle-inputs/1",
+  "scope": "read-only source context for new detached toy only",
+  "stock_route_actor_or_movement_authority": false
+}

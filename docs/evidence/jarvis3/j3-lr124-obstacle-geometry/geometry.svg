@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="title caption">
+<title id="title">Detached capsule geometry — three recorded cuts</title>
+<desc id="caption">Diagram of measured toy positions only, not a rendering or a stock route.</desc>
+<rect width="1100" height="470" fill="#101a25"/>
+<style>text{font-family:system-ui,sans-serif;fill:#ebf4fb}.h{font-size:25px;font-weight:700}.sub{font-size:14px;fill:#a9beca}.title{font-size:17px;font-weight:650}.note{font-size:13px;fill:#d6e1e8}.fine{font-size:11px;fill:#aac0cc}</style>
+<text class="h" x="24" y="42">Capsule clearance: the measured prefix is not the whole path</text>
+<text class="sub" x="24" y="66">Godot 4.6.3 fixture receipt • recorded toy plan in metres • diagram, not a stock scene render</text>
+<rect x="20" y="90" width="342" height="315" rx="14" fill="#1c2a38" stroke="#304a5a"/>
+<text class="title" x="35" y="120">A · Clear local prefix</text>
+<text class="note" x="35" y="143">17 support + 9 obstruction queries</text>
+<rect x="75.75" y="246.90" width="143.50" height="60.20" rx="4" fill="#607083"/>
+<text class="fine" x="111" y="294">parked proxy</text>
+<polyline points="39.00,277.00 264.75,277.00" fill="none" stroke="#ef9d96" stroke-width="2" stroke-dasharray="4 5"/>
+<polyline points="39.00,277.00 58.25,219.25 238.50,219.25 264.75,277.00" fill="none" stroke="#75d7a9" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="264.75,277.00 350.50,277.00" fill="none" stroke="#becbd4" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="39.00" cy="277.00" r="4" fill="#bffbe0"/>
+<circle cx="58.25" cy="219.25" r="4" fill="#bffbe0"/>
+<circle cx="238.50" cy="219.25" r="4" fill="#bffbe0"/>
+<circle cx="264.75" cy="277.00" r="4" fill="#bffbe0"/>
+<text class="note" x="35" y="329">Direct line blocked; 8.702 m prefix clear.</text>
+<path d="M 35 373 h 35" stroke="#d4dbe2" stroke-width="2"/><text class="fine" x="78" y="377">1 m</text>
+<rect x="382" y="90" width="342" height="315" rx="14" fill="#1c2a38" stroke="#304a5a"/>
+<text class="title" x="397" y="120">B · New terminal block</text>
+<text class="note" x="397" y="143">Same context · raised 1.000 · body 0.209</text>
+<rect x="437.75" y="246.90" width="143.50" height="60.20" rx="4" fill="#607083"/>
+<text class="fine" x="473" y="294">parked proxy</text>
+<polyline points="401.00,277.00 626.75,277.00" fill="none" stroke="#ef9d96" stroke-width="2" stroke-dasharray="4 5"/>
+<polyline points="401.00,277.00 420.25,219.25 600.50,219.25 605.99,231.32" fill="none" stroke="#75d7a9" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="626.75,277.00 712.50,277.00" fill="none" stroke="#becbd4" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="401.00" cy="277.00" r="4" fill="#bffbe0"/>
+<circle cx="420.25" cy="219.25" r="4" fill="#bffbe0"/>
+<circle cx="600.50" cy="219.25" r="4" fill="#bffbe0"/>
+<circle cx="626.75" cy="277.00" r="4" fill="#bffbe0"/>
+<polyline points="605.99,231.32 626.75,277.00" fill="none" stroke="#ed7873" stroke-width="3" stroke-dasharray="4 4"/>
+<rect x="604.35" y="238.68" width="16.10" height="26.25" rx="4" fill="#ed7873"/>
+<text class="note" x="397" y="329">80 mm block crosses final capsule leg.</text>
+<path d="M 397 373 h 35" stroke="#d4dbe2" stroke-width="2"/><text class="fine" x="440" y="377">1 m</text>
+<rect x="744" y="90" width="342" height="315" rx="14" fill="#1c2a38" stroke="#304a5a"/>
+<text class="title" x="759" y="120">C · Suffix stays unverified</text>
+<text class="note" x="759" y="143">Separate tail body witness 0.344</text>
+<rect x="799.75" y="246.90" width="143.50" height="60.20" rx="4" fill="#607083"/>
+<text class="fine" x="835" y="294">parked proxy</text>
+<polyline points="763.00,277.00 988.75,277.00" fill="none" stroke="#ef9d96" stroke-width="2" stroke-dasharray="4 5"/>
+<polyline points="763.00,277.00 782.25,219.25 962.50,219.25 988.75,277.00" fill="none" stroke="#75d7a9" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="988.75,277.00 1074.50,277.00" fill="none" stroke="#becbd4" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="763.00" cy="277.00" r="4" fill="#bffbe0"/>
+<circle cx="782.25" cy="219.25" r="4" fill="#bffbe0"/>
+<circle cx="962.50" cy="219.25" r="4" fill="#bffbe0"/>
+<circle cx="988.75" cy="277.00" r="4" fill="#bffbe0"/>
+<rect x="1029.00" y="263.00" width="14.00" height="28.00" rx="4" fill="#ed7873"/>
+<text class="note" x="759" y="329">Local prefix clear; tail enters a blocker.</text>
+<path d="M 759 373 h 35" stroke="#d4dbe2" stroke-width="2"/><text class="fine" x="802" y="377">1 m</text>
+<text class="sub" x="24" y="443">Green = measured local clear portion. Dotted gray = outside this prefix proof. No actor moved or route granted.</text>
+</svg>
