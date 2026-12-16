@@ -1,0 +1,1512 @@
+{
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "checks": [
+    {
+      "detail": null,
+      "passed": true,
+      "test": "real Mobile/Vulkan display"
+    },
+    {
+      "detail": null,
+      "passed": true,
+      "test": "assembled main scene initialized"
+    },
+    {
+      "detail": {
+        "aspect": 4,
+        "label": "initial",
+        "logical_ui": [
+          1560.0,
+          720.0
+        ],
+        "mode": 1,
+        "readback": [
+          2340,
+          1080
+        ],
+        "reported_texture": [
+          3510.0,
+          1620.0
+        ],
+        "stretch": [
+          1.5,
+          1.5
+        ],
+        "window": [
+          2340,
+          1080
+        ]
+      },
+      "passed": true,
+      "test": "real rendered output is2340x1080"
+    },
+    {
+      "detail": {
+        "content": {
+          "decor_budget_is_soft": true,
+          "decor_budget_ms": 2.0,
+          "decor_budget_overruns": 34,
+          "decor_build_peak_ms": 4.672,
+          "decor_cancelled": 0,
+          "decor_cells": 2,
+          "decor_created": 2,
+          "decor_limit": 96,
+          "decor_pending": false,
+          "decor_reconcile_peak_ms": 0.059,
+          "decor_removed": 0,
+          "decor_stage_peak_ms": {
+            "attach": 0.056,
+            "grass": 3.138,
+            "instances": 2.022,
+            "trees": 3.365
+          },
+          "decor_step_peak_ms": 3.365,
+          "decor_work_frames": 76,
+          "decor_work_ms": 170.086,
+          "landmarks": [],
+          "site_build_peak_ms": 0.0,
+          "sites_building": [],
+          "sites_loaded": [],
+          "stream": {
+            "attach_stage_max_ms": 1.178,
+            "backdrop_array_bytes": 926088,
+            "backdrop_coverage_skirt_quads": 2977,
+            "backdrop_pending": false,
+            "backdrop_ready": true,
+            "backdrop_triangles": 21074,
+            "backdrop_vertices": 9350,
+            "backdrops_created": 1,
+            "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+            "cell_size": 64.0,
+            "coverage_texture_bytes": 768,
+            "detail_array_bytes": 1679912,
+            "estimated_array_bytes": 2606768,
+            "finalize_batch_max_ms": 3.163,
+            "finalize_batch_over_budget": 1,
+            "finalize_batch_stage_peak": 3,
+            "finalize_was_worker": false,
+            "finalizing": false,
+            "generated_triangles": 27592,
+            "generated_vertices": 19949,
+            "heightmap_cells": 2,
+            "jobs_completed": 74,
+            "jobs_discarded": 0,
+            "jobs_started": 74,
+            "last_error": "",
+            "legacy_owned": false,
+            "loaded": 73,
+            "lod_counts": [
+              5,
+              13,
+              55
+            ],
+            "main_finalize_max_ms": 3.025,
+            "main_over_budget": 1,
+            "main_stage_budget_is_soft": true,
+            "main_stage_budget_us": 2000,
+            "max_cells": 384,
+            "max_physics_cells": 240,
+            "mesh_stage_max_ms": 0.756,
+            "observers": 1,
+            "physics_cells": 5,
+            "physics_peak": 5,
+            "pins": 0,
+            "queue_peak": 73,
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "reconcile_max_ms": 4.224,
+            "resident_cells": 73,
+            "resident_peak": 73,
+            "shape_stage_max_ms": 3.025,
+            "triangles": 27592,
+            "unload_stage_max_ms": 0.0,
+            "unloaded": 0,
+            "vertices": 19949,
+            "visible_cells": 73,
+            "worker_active": false,
+            "worker_max_ms": 336.752,
+            "worker_peak": 1,
+            "worker_peak_array_bytes": 926088,
+            "worker_was_main": false,
+            "world_physics_loaded": false
+          }
+        },
+        "stream": {
+          "attach_stage_max_ms": 1.178,
+          "backdrop_array_bytes": 926088,
+          "backdrop_coverage_skirt_quads": 2977,
+          "backdrop_pending": false,
+          "backdrop_ready": true,
+          "backdrop_triangles": 21074,
+          "backdrop_vertices": 9350,
+          "backdrops_created": 1,
+          "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+          "cell_size": 64.0,
+          "coverage_texture_bytes": 768,
+          "detail_array_bytes": 1679912,
+          "estimated_array_bytes": 2606768,
+          "finalize_batch_max_ms": 3.163,
+          "finalize_batch_over_budget": 1,
+          "finalize_batch_stage_peak": 3,
+          "finalize_was_worker": false,
+          "finalizing": false,
+          "generated_triangles": 27592,
+          "generated_vertices": 19949,
+          "heightmap_cells": 2,
+          "jobs_completed": 74,
+          "jobs_discarded": 0,
+          "jobs_started": 74,
+          "last_error": "",
+          "legacy_owned": false,
+          "loaded": 73,
+          "lod_counts": [
+            5,
+            13,
+            55
+          ],
+          "main_finalize_max_ms": 3.025,
+          "main_over_budget": 1,
+          "main_stage_budget_is_soft": true,
+          "main_stage_budget_us": 2000,
+          "max_cells": 384,
+          "max_physics_cells": 240,
+          "mesh_stage_max_ms": 0.756,
+          "observers": 1,
+          "physics_cells": 5,
+          "physics_peak": 5,
+          "pins": 0,
+          "queue_peak": 73,
+          "queued_cells": 0,
+          "queued_unloads": 0,
+          "reconcile_max_ms": 4.224,
+          "resident_cells": 73,
+          "resident_peak": 73,
+          "shape_stage_max_ms": 3.025,
+          "triangles": 27592,
+          "unload_stage_max_ms": 0.0,
+          "unloaded": 0,
+          "vertices": 19949,
+          "visible_cells": 73,
+          "worker_active": false,
+          "worker_max_ms": 336.752,
+          "worker_peak": 1,
+          "worker_peak_array_bytes": 926088,
+          "worker_was_main": false,
+          "world_physics_loaded": false
+        },
+        "wall_ms": 41691
+      },
+      "passed": true,
+      "test": "real content finishes before each frozen view"
+    },
+    {
+      "detail": {
+        "content": {
+          "decor_budget_is_soft": true,
+          "decor_budget_ms": 2.0,
+          "decor_budget_overruns": 85,
+          "decor_build_peak_ms": 4.672,
+          "decor_cancelled": 0,
+          "decor_cells": 6,
+          "decor_created": 8,
+          "decor_limit": 96,
+          "decor_pending": true,
+          "decor_reconcile_peak_ms": 0.092,
+          "decor_removed": 2,
+          "decor_stage_peak_ms": {
+            "attach": 0.062,
+            "grass": 3.152,
+            "instances": 3.023,
+            "trees": 3.365
+          },
+          "decor_step_peak_ms": 3.365,
+          "decor_work_frames": 260,
+          "decor_work_ms": 548.422,
+          "landmarks": [
+            "orchard",
+            "farm"
+          ],
+          "site_build_peak_ms": 12.531,
+          "sites_building": [],
+          "sites_loaded": [
+            "bogiston"
+          ],
+          "stream": {
+            "attach_stage_max_ms": 1.231,
+            "backdrop_array_bytes": 926088,
+            "backdrop_coverage_skirt_quads": 2977,
+            "backdrop_pending": false,
+            "backdrop_ready": true,
+            "backdrop_triangles": 21074,
+            "backdrop_vertices": 9350,
+            "backdrops_created": 1,
+            "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+            "cell_size": 64.0,
+            "coverage_texture_bytes": 768,
+            "detail_array_bytes": 3442028,
+            "estimated_array_bytes": 4368884,
+            "finalize_batch_max_ms": 3.163,
+            "finalize_batch_over_budget": 1,
+            "finalize_batch_stage_peak": 3,
+            "finalize_was_worker": false,
+            "finalizing": false,
+            "generated_triangles": 89992,
+            "generated_vertices": 60739,
+            "heightmap_cells": 11,
+            "jobs_completed": 208,
+            "jobs_discarded": 0,
+            "jobs_started": 208,
+            "last_error": "",
+            "legacy_owned": false,
+            "loaded": 207,
+            "lod_counts": [
+              11,
+              30,
+              96
+            ],
+            "main_finalize_max_ms": 3.025,
+            "main_over_budget": 1,
+            "main_stage_budget_is_soft": true,
+            "main_stage_budget_us": 2000,
+            "max_cells": 384,
+            "max_physics_cells": 240,
+            "mesh_stage_max_ms": 1.224,
+            "observers": 1,
+            "physics_cells": 11,
+            "physics_peak": 11,
+            "pins": 0,
+            "queue_peak": 134,
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "reconcile_max_ms": 5.271,
+            "resident_cells": 137,
+            "resident_peak": 137,
+            "shape_stage_max_ms": 3.025,
+            "triangles": 62976,
+            "unload_stage_max_ms": 1.127,
+            "unloaded": 70,
+            "vertices": 41225,
+            "visible_cells": 137,
+            "worker_active": false,
+            "worker_max_ms": 336.752,
+            "worker_peak": 1,
+            "worker_peak_array_bytes": 926088,
+            "worker_was_main": false,
+            "world_physics_loaded": false
+          }
+        },
+        "readiness_trace": {
+          "conditions": {
+            "backdrop_not_ready": {
+              "blocked_frames": 0,
+              "last_blocked_ms": null,
+              "transitions": 0
+            },
+            "decor_pending": {
+              "blocked_frames": 185,
+              "last_blocked_ms": 90007,
+              "transitions": 3
+            },
+            "queued_cells": {
+              "blocked_frames": 134,
+              "last_blocked_ms": 68917,
+              "transitions": 2
+            },
+            "queued_unloads": {
+              "blocked_frames": 69,
+              "last_blocked_ms": 43493,
+              "transitions": 2
+            },
+            "sites_building": {
+              "blocked_frames": 6,
+              "last_blocked_ms": 15501,
+              "transitions": 2
+            },
+            "stream_finalizing": {
+              "blocked_frames": 0,
+              "last_blocked_ms": null,
+              "transitions": 0
+            },
+            "stream_worker_active": {
+              "blocked_frames": 135,
+              "last_blocked_ms": 69308,
+              "transitions": 2
+            }
+          },
+          "first_sample": {
+            "blocking_mask": 0,
+            "decor_cancelled": 0,
+            "decor_cells": 2,
+            "decor_created": 2,
+            "decor_job": {
+
+            },
+            "decor_removed": 0,
+            "decor_work_frames": 76,
+            "decor_work_ms": 170.086,
+            "landmarks": [],
+            "pending_sites": {
+
+            },
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "resident_cells": 73,
+            "sites_loaded": [],
+            "stable_ms": 0,
+            "wall_ms": 39
+          },
+          "last_sample": {
+            "blocking_mask": 32,
+            "decor_cancelled": 0,
+            "decor_cells": 6,
+            "decor_created": 8,
+            "decor_job": {
+              "batch": 0,
+              "cell": [
+                -5,
+                10
+              ],
+              "cursor": 59,
+              "stage": "grass"
+            },
+            "decor_removed": 2,
+            "decor_work_frames": 260,
+            "decor_work_ms": 548.422,
+            "landmarks": [
+              "orchard",
+              "farm"
+            ],
+            "pending_sites": {
+
+            },
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "resident_cells": 137,
+            "sites_loaded": [
+              "bogiston"
+            ],
+            "stable_ms": 0,
+            "wall_ms": 90007
+          },
+          "longest_observed_stability_ms": 0,
+          "observations": 189,
+          "readiness_resets": 188,
+          "recent_samples": [
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 0,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 253,
+              "decor_work_ms": 535.341,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 87308
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 6,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 254,
+              "decor_work_ms": 537.352,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 87694
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 12,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 255,
+              "decor_work_ms": 539.281,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 88089
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 14,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 256,
+              "decor_work_ms": 541.094,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 88452
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 5,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 257,
+              "decor_work_ms": 542.978,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 88833
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 23,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 258,
+              "decor_work_ms": 544.798,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 89268
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 41,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 259,
+              "decor_work_ms": 546.599,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 89644
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 59,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 260,
+              "decor_work_ms": 548.422,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 90007
+            }
+          ],
+          "state_resets": 76
+        },
+        "scenario": "village-fog",
+        "stream": {
+          "attach_stage_max_ms": 1.231,
+          "backdrop_array_bytes": 926088,
+          "backdrop_coverage_skirt_quads": 2977,
+          "backdrop_pending": false,
+          "backdrop_ready": true,
+          "backdrop_triangles": 21074,
+          "backdrop_vertices": 9350,
+          "backdrops_created": 1,
+          "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+          "cell_size": 64.0,
+          "coverage_texture_bytes": 768,
+          "detail_array_bytes": 3442028,
+          "estimated_array_bytes": 4368884,
+          "finalize_batch_max_ms": 3.163,
+          "finalize_batch_over_budget": 1,
+          "finalize_batch_stage_peak": 3,
+          "finalize_was_worker": false,
+          "finalizing": false,
+          "generated_triangles": 89992,
+          "generated_vertices": 60739,
+          "heightmap_cells": 11,
+          "jobs_completed": 208,
+          "jobs_discarded": 0,
+          "jobs_started": 208,
+          "last_error": "",
+          "legacy_owned": false,
+          "loaded": 207,
+          "lod_counts": [
+            11,
+            30,
+            96
+          ],
+          "main_finalize_max_ms": 3.025,
+          "main_over_budget": 1,
+          "main_stage_budget_is_soft": true,
+          "main_stage_budget_us": 2000,
+          "max_cells": 384,
+          "max_physics_cells": 240,
+          "mesh_stage_max_ms": 1.224,
+          "observers": 1,
+          "physics_cells": 11,
+          "physics_peak": 11,
+          "pins": 0,
+          "queue_peak": 134,
+          "queued_cells": 0,
+          "queued_unloads": 0,
+          "reconcile_max_ms": 5.271,
+          "resident_cells": 137,
+          "resident_peak": 137,
+          "shape_stage_max_ms": 3.025,
+          "triangles": 62976,
+          "unload_stage_max_ms": 1.127,
+          "unloaded": 70,
+          "vertices": 41225,
+          "visible_cells": 137,
+          "worker_active": false,
+          "worker_max_ms": 336.752,
+          "worker_peak": 1,
+          "worker_peak_array_bytes": 926088,
+          "worker_was_main": false,
+          "world_physics_loaded": false
+        },
+        "wall_ms": 90008
+      },
+      "passed": false,
+      "test": "real content finishes before each frozen view"
+    },
+    {
+      "detail": 0,
+      "passed": true,
+      "test": "audio retires before scene teardown"
+    },
+    {
+      "detail": null,
+      "passed": true,
+      "test": "both original readiness scenarios observed"
+    },
+    {
+      "detail": null,
+      "passed": true,
+      "test": "declared source unchanged"
+    }
+  ],
+  "display": "X11",
+  "driver": "vulkan",
+  "elapsed_ms": 175426,
+  "engine": {
+    "build": "official",
+    "hash": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3",
+    "hex": 263683,
+    "major": 4,
+    "minor": 6,
+    "patch": 3,
+    "status": "stable",
+    "string": "4.6.3-stable (official)",
+    "timestamp": 0
+  },
+  "gates": [
+    {
+      "detail": {
+        "content": {
+          "decor_budget_is_soft": true,
+          "decor_budget_ms": 2.0,
+          "decor_budget_overruns": 34,
+          "decor_build_peak_ms": 4.672,
+          "decor_cancelled": 0,
+          "decor_cells": 2,
+          "decor_created": 2,
+          "decor_limit": 96,
+          "decor_pending": false,
+          "decor_reconcile_peak_ms": 0.059,
+          "decor_removed": 0,
+          "decor_stage_peak_ms": {
+            "attach": 0.056,
+            "grass": 3.138,
+            "instances": 2.022,
+            "trees": 3.365
+          },
+          "decor_step_peak_ms": 3.365,
+          "decor_work_frames": 76,
+          "decor_work_ms": 170.086,
+          "landmarks": [],
+          "site_build_peak_ms": 0.0,
+          "sites_building": [],
+          "sites_loaded": [],
+          "stream": {
+            "attach_stage_max_ms": 1.178,
+            "backdrop_array_bytes": 926088,
+            "backdrop_coverage_skirt_quads": 2977,
+            "backdrop_pending": false,
+            "backdrop_ready": true,
+            "backdrop_triangles": 21074,
+            "backdrop_vertices": 9350,
+            "backdrops_created": 1,
+            "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+            "cell_size": 64.0,
+            "coverage_texture_bytes": 768,
+            "detail_array_bytes": 1679912,
+            "estimated_array_bytes": 2606768,
+            "finalize_batch_max_ms": 3.163,
+            "finalize_batch_over_budget": 1,
+            "finalize_batch_stage_peak": 3,
+            "finalize_was_worker": false,
+            "finalizing": false,
+            "generated_triangles": 27592,
+            "generated_vertices": 19949,
+            "heightmap_cells": 2,
+            "jobs_completed": 74,
+            "jobs_discarded": 0,
+            "jobs_started": 74,
+            "last_error": "",
+            "legacy_owned": false,
+            "loaded": 73,
+            "lod_counts": [
+              5,
+              13,
+              55
+            ],
+            "main_finalize_max_ms": 3.025,
+            "main_over_budget": 1,
+            "main_stage_budget_is_soft": true,
+            "main_stage_budget_us": 2000,
+            "max_cells": 384,
+            "max_physics_cells": 240,
+            "mesh_stage_max_ms": 0.756,
+            "observers": 1,
+            "physics_cells": 5,
+            "physics_peak": 5,
+            "pins": 0,
+            "queue_peak": 73,
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "reconcile_max_ms": 4.224,
+            "resident_cells": 73,
+            "resident_peak": 73,
+            "shape_stage_max_ms": 3.025,
+            "triangles": 27592,
+            "unload_stage_max_ms": 0.0,
+            "unloaded": 0,
+            "vertices": 19949,
+            "visible_cells": 73,
+            "worker_active": false,
+            "worker_max_ms": 336.752,
+            "worker_peak": 1,
+            "worker_peak_array_bytes": 926088,
+            "worker_was_main": false,
+            "world_physics_loaded": false
+          }
+        },
+        "stream": {
+          "attach_stage_max_ms": 1.178,
+          "backdrop_array_bytes": 926088,
+          "backdrop_coverage_skirt_quads": 2977,
+          "backdrop_pending": false,
+          "backdrop_ready": true,
+          "backdrop_triangles": 21074,
+          "backdrop_vertices": 9350,
+          "backdrops_created": 1,
+          "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+          "cell_size": 64.0,
+          "coverage_texture_bytes": 768,
+          "detail_array_bytes": 1679912,
+          "estimated_array_bytes": 2606768,
+          "finalize_batch_max_ms": 3.163,
+          "finalize_batch_over_budget": 1,
+          "finalize_batch_stage_peak": 3,
+          "finalize_was_worker": false,
+          "finalizing": false,
+          "generated_triangles": 27592,
+          "generated_vertices": 19949,
+          "heightmap_cells": 2,
+          "jobs_completed": 74,
+          "jobs_discarded": 0,
+          "jobs_started": 74,
+          "last_error": "",
+          "legacy_owned": false,
+          "loaded": 73,
+          "lod_counts": [
+            5,
+            13,
+            55
+          ],
+          "main_finalize_max_ms": 3.025,
+          "main_over_budget": 1,
+          "main_stage_budget_is_soft": true,
+          "main_stage_budget_us": 2000,
+          "max_cells": 384,
+          "max_physics_cells": 240,
+          "mesh_stage_max_ms": 0.756,
+          "observers": 1,
+          "physics_cells": 5,
+          "physics_peak": 5,
+          "pins": 0,
+          "queue_peak": 73,
+          "queued_cells": 0,
+          "queued_unloads": 0,
+          "reconcile_max_ms": 4.224,
+          "resident_cells": 73,
+          "resident_peak": 73,
+          "shape_stage_max_ms": 3.025,
+          "triangles": 27592,
+          "unload_stage_max_ms": 0.0,
+          "unloaded": 0,
+          "vertices": 19949,
+          "visible_cells": 73,
+          "worker_active": false,
+          "worker_max_ms": 336.752,
+          "worker_peak": 1,
+          "worker_peak_array_bytes": 926088,
+          "worker_was_main": false,
+          "world_physics_loaded": false
+        },
+        "wall_ms": 41691
+      },
+      "passed": true,
+      "scenario": "coast-day"
+    },
+    {
+      "detail": {
+        "content": {
+          "decor_budget_is_soft": true,
+          "decor_budget_ms": 2.0,
+          "decor_budget_overruns": 85,
+          "decor_build_peak_ms": 4.672,
+          "decor_cancelled": 0,
+          "decor_cells": 6,
+          "decor_created": 8,
+          "decor_limit": 96,
+          "decor_pending": true,
+          "decor_reconcile_peak_ms": 0.092,
+          "decor_removed": 2,
+          "decor_stage_peak_ms": {
+            "attach": 0.062,
+            "grass": 3.152,
+            "instances": 3.023,
+            "trees": 3.365
+          },
+          "decor_step_peak_ms": 3.365,
+          "decor_work_frames": 260,
+          "decor_work_ms": 548.422,
+          "landmarks": [
+            "orchard",
+            "farm"
+          ],
+          "site_build_peak_ms": 12.531,
+          "sites_building": [],
+          "sites_loaded": [
+            "bogiston"
+          ],
+          "stream": {
+            "attach_stage_max_ms": 1.231,
+            "backdrop_array_bytes": 926088,
+            "backdrop_coverage_skirt_quads": 2977,
+            "backdrop_pending": false,
+            "backdrop_ready": true,
+            "backdrop_triangles": 21074,
+            "backdrop_vertices": 9350,
+            "backdrops_created": 1,
+            "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+            "cell_size": 64.0,
+            "coverage_texture_bytes": 768,
+            "detail_array_bytes": 3442028,
+            "estimated_array_bytes": 4368884,
+            "finalize_batch_max_ms": 3.163,
+            "finalize_batch_over_budget": 1,
+            "finalize_batch_stage_peak": 3,
+            "finalize_was_worker": false,
+            "finalizing": false,
+            "generated_triangles": 89992,
+            "generated_vertices": 60739,
+            "heightmap_cells": 11,
+            "jobs_completed": 208,
+            "jobs_discarded": 0,
+            "jobs_started": 208,
+            "last_error": "",
+            "legacy_owned": false,
+            "loaded": 207,
+            "lod_counts": [
+              11,
+              30,
+              96
+            ],
+            "main_finalize_max_ms": 3.025,
+            "main_over_budget": 1,
+            "main_stage_budget_is_soft": true,
+            "main_stage_budget_us": 2000,
+            "max_cells": 384,
+            "max_physics_cells": 240,
+            "mesh_stage_max_ms": 1.224,
+            "observers": 1,
+            "physics_cells": 11,
+            "physics_peak": 11,
+            "pins": 0,
+            "queue_peak": 134,
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "reconcile_max_ms": 5.271,
+            "resident_cells": 137,
+            "resident_peak": 137,
+            "shape_stage_max_ms": 3.025,
+            "triangles": 62976,
+            "unload_stage_max_ms": 1.127,
+            "unloaded": 70,
+            "vertices": 41225,
+            "visible_cells": 137,
+            "worker_active": false,
+            "worker_max_ms": 336.752,
+            "worker_peak": 1,
+            "worker_peak_array_bytes": 926088,
+            "worker_was_main": false,
+            "world_physics_loaded": false
+          }
+        },
+        "readiness_trace": {
+          "conditions": {
+            "backdrop_not_ready": {
+              "blocked_frames": 0,
+              "last_blocked_ms": null,
+              "transitions": 0
+            },
+            "decor_pending": {
+              "blocked_frames": 185,
+              "last_blocked_ms": 90007,
+              "transitions": 3
+            },
+            "queued_cells": {
+              "blocked_frames": 134,
+              "last_blocked_ms": 68917,
+              "transitions": 2
+            },
+            "queued_unloads": {
+              "blocked_frames": 69,
+              "last_blocked_ms": 43493,
+              "transitions": 2
+            },
+            "sites_building": {
+              "blocked_frames": 6,
+              "last_blocked_ms": 15501,
+              "transitions": 2
+            },
+            "stream_finalizing": {
+              "blocked_frames": 0,
+              "last_blocked_ms": null,
+              "transitions": 0
+            },
+            "stream_worker_active": {
+              "blocked_frames": 135,
+              "last_blocked_ms": 69308,
+              "transitions": 2
+            }
+          },
+          "first_sample": {
+            "blocking_mask": 0,
+            "decor_cancelled": 0,
+            "decor_cells": 2,
+            "decor_created": 2,
+            "decor_job": {
+
+            },
+            "decor_removed": 0,
+            "decor_work_frames": 76,
+            "decor_work_ms": 170.086,
+            "landmarks": [],
+            "pending_sites": {
+
+            },
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "resident_cells": 73,
+            "sites_loaded": [],
+            "stable_ms": 0,
+            "wall_ms": 39
+          },
+          "last_sample": {
+            "blocking_mask": 32,
+            "decor_cancelled": 0,
+            "decor_cells": 6,
+            "decor_created": 8,
+            "decor_job": {
+              "batch": 0,
+              "cell": [
+                -5,
+                10
+              ],
+              "cursor": 59,
+              "stage": "grass"
+            },
+            "decor_removed": 2,
+            "decor_work_frames": 260,
+            "decor_work_ms": 548.422,
+            "landmarks": [
+              "orchard",
+              "farm"
+            ],
+            "pending_sites": {
+
+            },
+            "queued_cells": 0,
+            "queued_unloads": 0,
+            "resident_cells": 137,
+            "sites_loaded": [
+              "bogiston"
+            ],
+            "stable_ms": 0,
+            "wall_ms": 90007
+          },
+          "longest_observed_stability_ms": 0,
+          "observations": 189,
+          "readiness_resets": 188,
+          "recent_samples": [
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 0,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 253,
+              "decor_work_ms": 535.341,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 87308
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 6,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 254,
+              "decor_work_ms": 537.352,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 87694
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 12,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 255,
+              "decor_work_ms": 539.281,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 88089
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 14,
+                "stage": "trees"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 256,
+              "decor_work_ms": 541.094,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 88452
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 5,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 257,
+              "decor_work_ms": 542.978,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 88833
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 23,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 258,
+              "decor_work_ms": 544.798,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 89268
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 41,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 259,
+              "decor_work_ms": 546.599,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 89644
+            },
+            {
+              "blocking_mask": 32,
+              "decor_cancelled": 0,
+              "decor_cells": 6,
+              "decor_created": 8,
+              "decor_job": {
+                "batch": 0,
+                "cell": [
+                  -5,
+                  10
+                ],
+                "cursor": 59,
+                "stage": "grass"
+              },
+              "decor_removed": 2,
+              "decor_work_frames": 260,
+              "decor_work_ms": 548.422,
+              "landmarks": [
+                "orchard",
+                "farm"
+              ],
+              "pending_sites": {
+
+              },
+              "queued_cells": 0,
+              "queued_unloads": 0,
+              "resident_cells": 137,
+              "sites_loaded": [
+                "bogiston"
+              ],
+              "stable_ms": 0,
+              "wall_ms": 90007
+            }
+          ],
+          "state_resets": 76
+        },
+        "scenario": "village-fog",
+        "stream": {
+          "attach_stage_max_ms": 1.231,
+          "backdrop_array_bytes": 926088,
+          "backdrop_coverage_skirt_quads": 2977,
+          "backdrop_pending": false,
+          "backdrop_ready": true,
+          "backdrop_triangles": 21074,
+          "backdrop_vertices": 9350,
+          "backdrops_created": 1,
+          "bounds": "[P: (-768.0, -24.0), S: (1536.0, 2048.0)]",
+          "cell_size": 64.0,
+          "coverage_texture_bytes": 768,
+          "detail_array_bytes": 3442028,
+          "estimated_array_bytes": 4368884,
+          "finalize_batch_max_ms": 3.163,
+          "finalize_batch_over_budget": 1,
+          "finalize_batch_stage_peak": 3,
+          "finalize_was_worker": false,
+          "finalizing": false,
+          "generated_triangles": 89992,
+          "generated_vertices": 60739,
+          "heightmap_cells": 11,
+          "jobs_completed": 208,
+          "jobs_discarded": 0,
+          "jobs_started": 208,
+          "last_error": "",
+          "legacy_owned": false,
+          "loaded": 207,
+          "lod_counts": [
+            11,
+            30,
+            96
+          ],
+          "main_finalize_max_ms": 3.025,
+          "main_over_budget": 1,
+          "main_stage_budget_is_soft": true,
+          "main_stage_budget_us": 2000,
+          "max_cells": 384,
+          "max_physics_cells": 240,
+          "mesh_stage_max_ms": 1.224,
+          "observers": 1,
+          "physics_cells": 11,
+          "physics_peak": 11,
+          "pins": 0,
+          "queue_peak": 134,
+          "queued_cells": 0,
+          "queued_unloads": 0,
+          "reconcile_max_ms": 5.271,
+          "resident_cells": 137,
+          "resident_peak": 137,
+          "shape_stage_max_ms": 3.025,
+          "triangles": 62976,
+          "unload_stage_max_ms": 1.127,
+          "unloaded": 70,
+          "vertices": 41225,
+          "visible_cells": 137,
+          "worker_active": false,
+          "worker_max_ms": 336.752,
+          "worker_peak": 1,
+          "worker_peak_array_bytes": 926088,
+          "worker_was_main": false,
+          "world_physics_loaded": false
+        },
+        "wall_ms": 90008
+      },
+      "passed": false,
+      "scenario": "village-fog"
+    }
+  ],
+  "method": "mobile",
+  "output_observations": [
+    {
+      "aspect": 4,
+      "label": "initial",
+      "logical_ui": [
+        1560.0,
+        720.0
+      ],
+      "mode": 1,
+      "readback": [
+        2340,
+        1080
+      ],
+      "reported_texture": [
+        3510.0,
+        1620.0
+      ],
+      "stretch": [
+        1.5,
+        1.5
+      ],
+      "window": [
+        2340,
+        1080
+      ]
+    }
+  ],
+  "passed": false,
+  "schema": "orom-mobile-readiness-diagnostic-v1",
+  "scope": "Original coast and Bogiston readiness, real Mobile/Vulkan 2340x1080 setup, shortened warm draws only. No ABBA, full original coast history, Android, APK, or device FPS acceptance.",
+  "source_after": {
+    "game/atmosphere.gd": "5d332a4e50e63fc53422f202e315941b37c64802fa89d2673e4c5c1d7a6b4089",
+    "game/climate.gd": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0",
+    "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+    "game/render_budget.gd": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f",
+    "game/rural_layout.gd": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513",
+    "game/rural_world.gd": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86",
+    "game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+    "qa/render_budget_capture.gd": "cad264e00f408fe634e23c6d475b0fe0b0b4b51c280c185ba3ec7e5a7b958406",
+    "shaders/lake_sky.gdshaderinc": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c",
+    "shaders/panorama.gdshader": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c",
+    "shaders/rural_terrain.gdshader": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224",
+    "shaders/terrain.gdshader": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635",
+    "shaders/water.gdshader": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
+  },
+  "source_before": {
+    "game/atmosphere.gd": "5d332a4e50e63fc53422f202e315941b37c64802fa89d2673e4c5c1d7a6b4089",
+    "game/climate.gd": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0",
+    "game/main.gd": "0d83f3eb3ddaa2878ac1b92aaf397ac685c2e826dfb1fcc9078c22ed892941d8",
+    "game/render_budget.gd": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f",
+    "game/rural_layout.gd": "c88c6230f3f814ed9686c1d4e5a3cb6fcafafca7fd3cdd48da7a79b79c93f513",
+    "game/rural_world.gd": "82613af2fbd18687313b71af1a12c6ea119920a9b089c45d500ea5ce721e7b86",
+    "game/world_stream.gd": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b",
+    "qa/render_budget_capture.gd": "cad264e00f408fe634e23c6d475b0fe0b0b4b51c280c185ba3ec7e5a7b958406",
+    "shaders/lake_sky.gdshaderinc": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c",
+    "shaders/panorama.gdshader": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c",
+    "shaders/rural_terrain.gdshader": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224",
+    "shaders/terrain.gdshader": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635",
+    "shaders/water.gdshader": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
+  }
+}
