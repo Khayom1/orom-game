@@ -1,0 +1,12 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files": {
+    "visual_samples.glb": {
+      "sha256": "033446cbffd14c69236f754da496455145c769133d653e3265259c4d359c8f0a",
+      "size": 66136
+    }
+  },
+  "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+  "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+  "scope": 6
+}
