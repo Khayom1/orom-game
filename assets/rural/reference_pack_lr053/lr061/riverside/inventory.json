@@ -1,0 +1,770 @@
+{
+  "units": "metres",
+  "up": "+Y",
+  "origin": "ground / footprint centre",
+  "base": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/grow.py",
+  "assets": {
+    "willow": {
+      "label": "Willow | narrow river crown",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.2,
+          1.29,
+          0.2
+        ],
+        "center_m": [
+          0.0,
+          0.645,
+          0.0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "willow_near.glb",
+          "sha256": "1a294013ffcf33390a165478b3b6d5493a639c99589cf0219d1275488acad623",
+          "bytes": 114192,
+          "vertices": 3028,
+          "triangles": 4708,
+          "triangle_cap": 5400,
+          "material_slots": 1,
+          "min_m": [
+            -1.83606,
+            -0.01338,
+            -2.06363
+          ],
+          "max_m": [
+            2.13394,
+            5.0556,
+            1.90323
+          ]
+        },
+        "far": {
+          "file": "willow_far.glb",
+          "sha256": "cde02aa8d18b35d0c4e0fee94f36976f61785aa0f3e2fd53e53e8ec75ce6bd05",
+          "bytes": 32468,
+          "vertices": 852,
+          "triangles": 1244,
+          "triangle_cap": 1300,
+          "material_slots": 1,
+          "min_m": [
+            -1.799,
+            -0.01338,
+            -2.01208
+          ],
+          "max_m": [
+            2.03218,
+            5.0556,
+            1.83633
+          ]
+        }
+      }
+    },
+    "reedbed": {
+      "label": "Common reed | ripening plumes",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "reedbed_near.glb",
+          "sha256": "dfce505d4393b954be07457c00f7f38a999e85db3de72592dacb8420541f67d1",
+          "bytes": 41800,
+          "vertices": 1066,
+          "triangles": 1796,
+          "triangle_cap": 1850,
+          "material_slots": 1,
+          "min_m": [
+            -0.46157,
+            -0.007,
+            -0.52662
+          ],
+          "max_m": [
+            0.47224,
+            1.6376,
+            0.47894
+          ]
+        },
+        "far": {
+          "file": "reedbed_far.glb",
+          "sha256": "c52c73b8b0ff07e12ea98c27e15fdc4a7a4731a52b4043259add34a9c6b91d3b",
+          "bytes": 12828,
+          "vertices": 324,
+          "triangles": 432,
+          "triangle_cap": 470,
+          "material_slots": 1,
+          "min_m": [
+            -0.46157,
+            -0.0072,
+            -0.52662
+          ],
+          "max_m": [
+            0.47224,
+            1.6376,
+            0.47894
+          ]
+        }
+      }
+    },
+    "sedge": {
+      "label": "Sedge | gravel rosette",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "sedge_near.glb",
+          "sha256": "720a1225b0e497d77c1c8bac559b4feec9b1809204f8f736efb56529182ea560",
+          "bytes": 18320,
+          "vertices": 444,
+          "triangles": 792,
+          "triangle_cap": 860,
+          "material_slots": 1,
+          "min_m": [
+            -0.21977,
+            -0.003,
+            -0.20108
+          ],
+          "max_m": [
+            0.2637,
+            0.368,
+            0.23397
+          ]
+        },
+        "far": {
+          "file": "sedge_far.glb",
+          "sha256": "a59231047eb95600a901863ca619154d602335ddfaabe59cdc17450916509840",
+          "bytes": 6784,
+          "vertices": 154,
+          "triangles": 224,
+          "triangle_cap": 240,
+          "material_slots": 1,
+          "min_m": [
+            -0.21977,
+            -0.003,
+            -0.20108
+          ],
+          "max_m": [
+            0.2637,
+            0.368,
+            0.23397
+          ]
+        }
+      }
+    },
+    "ravenna": {
+      "label": "Ravenna grass | pale panicles",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "ravenna_near.glb",
+          "sha256": "3f5af1769a1e9195739413694e52c973017af74159f64f5c040ccf6ae1adcc38",
+          "bytes": 39088,
+          "vertices": 984,
+          "triangles": 1728,
+          "triangle_cap": 1950,
+          "material_slots": 1,
+          "min_m": [
+            -0.66743,
+            -0.0049,
+            -0.60692
+          ],
+          "max_m": [
+            0.54303,
+            1.84527,
+            0.72323
+          ]
+        },
+        "far": {
+          "file": "ravenna_far.glb",
+          "sha256": "2af0996e20ff34a8627f02505b1f9d91d149c0c445b9a3fe47be98312e47e60f",
+          "bytes": 10408,
+          "vertices": 248,
+          "triangles": 384,
+          "triangle_cap": 390,
+          "material_slots": 1,
+          "min_m": [
+            -0.66743,
+            -0.00462,
+            -0.60692
+          ],
+          "max_m": [
+            0.54303,
+            1.84527,
+            0.72323
+          ]
+        }
+      }
+    },
+    "poppy": {
+      "label": "Poppy | red cups",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "poppy_near.glb",
+          "sha256": "5f7d81a444a3a60552bb801a662914e58436630cbd666fad0cec8ba9e57bf470",
+          "bytes": 15128,
+          "vertices": 366,
+          "triangles": 624,
+          "triangle_cap": 710,
+          "material_slots": 1,
+          "min_m": [
+            -0.14459,
+            -0.00341,
+            -0.18529
+          ],
+          "max_m": [
+            0.186,
+            0.43,
+            0.13666
+          ]
+        },
+        "far": {
+          "file": "poppy_far.glb",
+          "sha256": "9ce08ce746550ef76d71ee4ac4e8dda3b8ffb978a56b2edf82b0d0f07e9e3fe7",
+          "bytes": 6004,
+          "vertices": 138,
+          "triangles": 168,
+          "triangle_cap": 215,
+          "material_slots": 1,
+          "min_m": [
+            -0.14644,
+            -0.00356,
+            -0.18529
+          ],
+          "max_m": [
+            0.186,
+            0.43,
+            0.13818
+          ]
+        }
+      }
+    },
+    "gagea": {
+      "label": "Gagea | yellow stars",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "gagea_near.glb",
+          "sha256": "2a552fd55900a83b11f72b9f50d77837076ce1f2b4551c4bdac4c3bf398f86fc",
+          "bytes": 15988,
+          "vertices": 388,
+          "triangles": 660,
+          "triangle_cap": 715,
+          "material_slots": 1,
+          "min_m": [
+            -0.1349,
+            -0.00338,
+            -0.11257
+          ],
+          "max_m": [
+            0.10473,
+            0.19243,
+            0.09921
+          ]
+        },
+        "far": {
+          "file": "gagea_far.glb",
+          "sha256": "a97b02b9d54a7b8f74163c75947646d4fbbca38e6c32d2c19c33b33d1313cb5a",
+          "bytes": 6052,
+          "vertices": 138,
+          "triangles": 172,
+          "triangle_cap": 215,
+          "material_slots": 1,
+          "min_m": [
+            -0.1349,
+            -0.00355,
+            -0.11257
+          ],
+          "max_m": [
+            0.10473,
+            0.19243,
+            0.09921
+          ]
+        }
+      }
+    },
+    "fritillary": {
+      "label": "Fritillary | hill bells",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "fritillary_near.glb",
+          "sha256": "1399d4b0a44674d26bedb5b472bd83d87694af8e2d3f6359b3a7dd4e342dace3",
+          "bytes": 26540,
+          "vertices": 716,
+          "triangles": 892,
+          "triangle_cap": 990,
+          "material_slots": 1,
+          "min_m": [
+            -0.16925,
+            -0.00373,
+            -0.17475
+          ],
+          "max_m": [
+            0.17475,
+            0.878,
+            0.16925
+          ]
+        },
+        "far": {
+          "file": "fritillary_far.glb",
+          "sha256": "1601ca2fc1584ce1b1f7b0aa16f1a7801c719729e2c5e15249ee1101d5ee0798",
+          "bytes": 10172,
+          "vertices": 271,
+          "triangles": 242,
+          "triangle_cap": 300,
+          "material_slots": 1,
+          "min_m": [
+            -0.16925,
+            -0.00365,
+            -0.17475
+          ],
+          "max_m": [
+            0.17475,
+            0.878,
+            0.16925
+          ]
+        }
+      }
+    },
+    "wheat": {
+      "label": "Wheat | ripening ears",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "wheat_near.glb",
+          "sha256": "0179194e6d9ae69261d3f2ff6c5b94f251705e175b39f66ca4fd29e692fa68e7",
+          "bytes": 25980,
+          "vertices": 660,
+          "triangles": 1056,
+          "triangle_cap": 1100,
+          "material_slots": 1,
+          "min_m": [
+            -0.27223,
+            -0.00368,
+            -0.24635
+          ],
+          "max_m": [
+            0.24556,
+            0.93381,
+            0.20783
+          ]
+        },
+        "far": {
+          "file": "wheat_far.glb",
+          "sha256": "4a5940e3a830b94c5d0e07e14e8b70d0420c68a499f4c2fcc91ee8607451042f",
+          "bytes": 8260,
+          "vertices": 192,
+          "triangles": 288,
+          "triangle_cap": 310,
+          "material_slots": 1,
+          "min_m": [
+            -0.27223,
+            -0.00372,
+            -0.24635
+          ],
+          "max_m": [
+            0.24556,
+            0.93315,
+            0.20783
+          ]
+        }
+      }
+    },
+    "maize": {
+      "label": "Maize | ears & tassels",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "maize_near.glb",
+          "sha256": "fa1dc3bf51e149c9c965b1b3e371dfd93c7dd004c07159e5c6f989d864b57d21",
+          "bytes": 17776,
+          "vertices": 430,
+          "triangles": 764,
+          "triangle_cap": 770,
+          "material_slots": 1,
+          "min_m": [
+            -0.49944,
+            -0.00637,
+            -0.36403
+          ],
+          "max_m": [
+            0.52358,
+            1.988,
+            0.28206
+          ]
+        },
+        "far": {
+          "file": "maize_far.glb",
+          "sha256": "a3a5fbd9a57b79402571bf07f9c0b0128195c8802e089c88f79ebbbd7c3b5e5f",
+          "bytes": 6688,
+          "vertices": 150,
+          "triangles": 224,
+          "triangle_cap": 240,
+          "material_slots": 1,
+          "min_m": [
+            -0.49944,
+            -0.00578,
+            -0.36403
+          ],
+          "max_m": [
+            0.52358,
+            1.959,
+            0.28206
+          ]
+        }
+      }
+    },
+    "cotton": {
+      "label": "Cotton | open bolls",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "cotton_near.glb",
+          "sha256": "b7132176800da3f3ef85ffd05dc686d016838e9e2f9b6fa8ecb4ceb84e7b0a4f",
+          "bytes": 26504,
+          "vertices": 668,
+          "triangles": 1108,
+          "triangle_cap": 1250,
+          "material_slots": 1,
+          "min_m": [
+            -0.25576,
+            -0.00764,
+            -0.30085
+          ],
+          "max_m": [
+            0.36822,
+            1.02312,
+            0.24292
+          ]
+        },
+        "far": {
+          "file": "cotton_far.glb",
+          "sha256": "de25a96f539990645361b1946aa3bc9b4f44f7e22ba5bc690dfb6cd17164fb19",
+          "bytes": 9592,
+          "vertices": 237,
+          "triangles": 302,
+          "triangle_cap": 370,
+          "material_slots": 1,
+          "min_m": [
+            -0.26832,
+            -0.00772,
+            -0.29823
+          ],
+          "max_m": [
+            0.37108,
+            1.01902,
+            0.23974
+          ]
+        }
+      }
+    },
+    "tamarisk": {
+      "label": "Tamarisk | pink spires",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "tamarisk_near.glb",
+          "sha256": "dfa3ae11963a9b4618a3eefa653cf599ad4142f31f006e227ec3dc69908d1e84",
+          "bytes": 56448,
+          "vertices": 1446,
+          "triangles": 2464,
+          "triangle_cap": 2630,
+          "material_slots": 1,
+          "min_m": [
+            -0.42254,
+            -0.01232,
+            -0.39426
+          ],
+          "max_m": [
+            0.4272,
+            1.7866,
+            0.4048
+          ]
+        },
+        "far": {
+          "file": "tamarisk_far.glb",
+          "sha256": "91ffc9d65cf2321a8363623eacbb8c093668020ebb4f93cd55ab645b7b64b45c",
+          "bytes": 16480,
+          "vertices": 423,
+          "triangles": 578,
+          "triangle_cap": 680,
+          "material_slots": 1,
+          "min_m": [
+            -0.42254,
+            -0.01232,
+            -0.39426
+          ],
+          "max_m": [
+            0.4272,
+            1.7866,
+            0.4048
+          ]
+        }
+      }
+    },
+    "boxthorn": {
+      "label": "Boxthorn | fruiting twigs",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "boxthorn_near.glb",
+          "sha256": "4c9eb53ed9d0c6a20052e136d87d3f91665d52cec21c6e1c7d62fbf824a7e95c",
+          "bytes": 60768,
+          "vertices": 1560,
+          "triangles": 2652,
+          "triangle_cap": 3300,
+          "material_slots": 1,
+          "min_m": [
+            -0.5279,
+            -0.01848,
+            -0.48904
+          ],
+          "max_m": [
+            0.53454,
+            0.8961,
+            0.50348
+          ]
+        },
+        "far": {
+          "file": "boxthorn_far.glb",
+          "sha256": "b243691500ce0f1af84e60b86cfc240a9d3f9b1491ca863660daddf5b5a62f21",
+          "bytes": 15828,
+          "vertices": 411,
+          "triangles": 526,
+          "triangle_cap": 700,
+          "material_slots": 1,
+          "min_m": [
+            -0.519,
+            -0.01847,
+            -0.4872
+          ],
+          "max_m": [
+            0.53454,
+            0.8885,
+            0.49913
+          ]
+        }
+      }
+    },
+    "honeysuckle": {
+      "label": "Honeysuckle | paired blooms",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "honeysuckle_near.glb",
+          "sha256": "5b60d111efcbf35473e785b274b8ab65619c05a6b69fd3899504464a42a3325a",
+          "bytes": 48564,
+          "vertices": 1238,
+          "triangles": 2120,
+          "triangle_cap": 2380,
+          "material_slots": 1,
+          "min_m": [
+            -0.51675,
+            -0.01573,
+            -0.438
+          ],
+          "max_m": [
+            0.51955,
+            1.21303,
+            0.44649
+          ]
+        },
+        "far": {
+          "file": "honeysuckle_far.glb",
+          "sha256": "d8b770fde6d7a345564a86e787d10890c48cb6d2b3dc282b2dc0158c899709ab",
+          "bytes": 14948,
+          "vertices": 381,
+          "triangles": 518,
+          "triangle_cap": 675,
+          "material_slots": 1,
+          "min_m": [
+            -0.5058,
+            -0.01573,
+            -0.438
+          ],
+          "max_m": [
+            0.51955,
+            1.21303,
+            0.45257
+          ]
+        }
+      }
+    },
+    "sedge_patch": {
+      "label": "Sedge patch | three rosettes",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "sedge_patch_near.glb",
+          "sha256": "341b2ea1de24fec8872ae919ce838a84e90590c480f8ea3b5ef39b5b82307323",
+          "bytes": 52736,
+          "vertices": 1332,
+          "triangles": 2376,
+          "triangle_cap": 2600,
+          "material_slots": 1,
+          "min_m": [
+            -0.49305,
+            -0.0033,
+            -0.37016
+          ],
+          "max_m": [
+            0.46219,
+            0.4048,
+            0.30863
+          ]
+        },
+        "far": {
+          "file": "sedge_patch_far.glb",
+          "sha256": "9975facf5ec97602a69385adaa0ec4192f608074752f06669a7eb2384ed7d07d",
+          "bytes": 18140,
+          "vertices": 462,
+          "triangles": 672,
+          "triangle_cap": 720,
+          "material_slots": 1,
+          "min_m": [
+            -0.49305,
+            -0.0033,
+            -0.37016
+          ],
+          "max_m": [
+            0.46219,
+            0.4048,
+            0.30863
+          ]
+        }
+      }
+    },
+    "spring_patch": {
+      "label": "Loess patch | poppies & stars",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "spring_patch_near.glb",
+          "sha256": "86bec64ff6a7ff66eaa4b4061fc57c850187ba4882129284793b5d929665f084",
+          "bytes": 44824,
+          "vertices": 1142,
+          "triangles": 1944,
+          "triangle_cap": 2200,
+          "material_slots": 1,
+          "min_m": [
+            -0.30035,
+            -0.00389,
+            -0.28489
+          ],
+          "max_m": [
+            0.26463,
+            0.4042,
+            0.23922
+          ]
+        },
+        "far": {
+          "file": "spring_patch_far.glb",
+          "sha256": "8dfb4bb191afb35f9c9a8a928094f478ee38f1ab8b60d31d2ef91dedd209e8a0",
+          "bytes": 15836,
+          "vertices": 414,
+          "triangles": 512,
+          "triangle_cap": 650,
+          "material_slots": 1,
+          "min_m": [
+            -0.30247,
+            -0.00408,
+            -0.28489
+          ],
+          "max_m": [
+            0.26463,
+            0.4042,
+            0.23922
+          ]
+        }
+      }
+    },
+    "wheat_row": {
+      "label": "Wheat row | eighteen culms",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "wheat_row_near.glb",
+          "sha256": "78b6ca279cc2a5c599ad16f2023c2b867fea1419942f0d647d04bb00aadba6af",
+          "bytes": 75628,
+          "vertices": 1980,
+          "triangles": 3168,
+          "triangle_cap": 3300,
+          "material_slots": 1,
+          "min_m": [
+            -0.46796,
+            -0.00375,
+            -0.25137
+          ],
+          "max_m": [
+            0.47732,
+            0.95249,
+            0.25829
+          ]
+        },
+        "far": {
+          "file": "wheat_row_far.glb",
+          "sha256": "bea29c24204726c04eb327af4adda89e3832c64ae3173f90db92667b5ae447fd",
+          "bytes": 22484,
+          "vertices": 576,
+          "triangles": 864,
+          "triangle_cap": 930,
+          "material_slots": 1,
+          "min_m": [
+            -0.46796,
+            -0.0038,
+            -0.25137
+          ],
+          "max_m": [
+            0.47732,
+            0.95181,
+            0.25829
+          ]
+        }
+      }
+    },
+    "scrub_patch": {
+      "label": "Scrub patch | two shrubs",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "scrub_patch_near.glb",
+          "sha256": "ad3c44463fadc331bcb590088fd5a334d1ce7101a2f20f013250b1aad9e7464d",
+          "bytes": 116044,
+          "vertices": 3006,
+          "triangles": 5116,
+          "triangle_cap": 5850,
+          "material_slots": 1,
+          "min_m": [
+            -0.87667,
+            -0.01681,
+            -0.59333
+          ],
+          "max_m": [
+            0.66262,
+            1.53647,
+            0.47429
+          ]
+        },
+        "far": {
+          "file": "scrub_patch_far.glb",
+          "sha256": "df6f37c45f8d324c6290092b2431407d646cbd84ba65a178a33c33a0f95af90e",
+          "bytes": 31148,
+          "vertices": 834,
+          "triangles": 1104,
+          "triangle_cap": 1390,
+          "material_slots": 1,
+          "min_m": [
+            -0.87824,
+            -0.0168,
+            -0.59005
+          ],
+          "max_m": [
+            0.66262,
+            1.53647,
+            0.47429
+          ]
+        }
+      }
+    }
+  }
+}
