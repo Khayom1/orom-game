@@ -1,0 +1,26 @@
+# LR-060 · Original sheep and lamb art
+
+This is an **unspawned art package** on [`#40` at `91f4a89b9bd76b03222dabbb6bf5aa4037acbc25`](https://github.com/Khayom1/orom-game/pull/40). There are zero animal or property changes. The new factory only constructs a figure when explicitly called, returns a detached Node3D, and has no process, collision, audio, save, LAN, schedule, graze or movement controller. No downloaded model, texture, image, sound, brand or photo tracing is used. The procedural profile geometry and colors are original to this contribution.
+
+## Regional reference and artistic choices
+
+- The [FAO Hissar entry](https://www.fao.org/4/ah759e/AH759E12.htm#:~:text=HISSAR%20(Gissarskaya)) describes central Tajik sheep with a deep body, short thick neck, hanging ears, a comparatively large rump and commonly dark tan/black coats. Its historical samples put adult ewe withers around 75–80 cm. The art uses these broad regional cues without reproducing a pedigree, exact specimen, coat range claim or exaggerated reserve-fat type.
+- [Tajik Institute of Animal Husbandry and Pastures, *Чорводорӣ – Животноводство* 2(18), 2024, p. 5](https://agrodonish.tj/wp-content/uploads/2025/10/%D0%9C%D0%90%D2%B6%D0%90%D0%9B%D0%9B%D0%90%D0%98-2-18-2024.pdf#page=5) reports locally studied proportions and dates from the Hissar-region historical measurements. Its [p. 17](https://agrodonish.tj/wp-content/uploads/2025/10/%D0%9C%D0%90%D2%B6%D0%90%D0%9B%D0%9B%D0%90%D0%98-2-18-2024.pdf#page=17) documents separate lamb-age observations. Do not treat the game's juvenile dimensions or colors as measured lamb ages, veterinary criteria, or a pure-breed standard.
+- [FAO Tajikistan livestock overview](https://www.fao.org/tajikistan/tajikistan-at-a-glance/en) corroborates the current local context. No specific in-game village distribution follows from the national numbers.
+
+This hornless adult has a robust body and low, broad rear pad; the lamb has a rounder forehead, finer body, a shorter nose and a much smaller tail. The head profile, legs and barrel are individually sculpted, not scaled copies. In both tiers the ears hang, legs visibly reach the ground and head/neck meet at the shoulder. Near details include coarse wool variations, contrasting ear interiors, small eyes and split toes. The three art palettes (rust, charcoal and silt) are author choices, not labels for distinct breeds or heredity.
+
+## Engine interface and budget
+
+- `Art.new().make(&"adult", &"rust")` or `make(&"lamb", &"rust", true)`; the latter starts far. Use one main-thread factory for shared resources. Unknown stage or coat returns null. Prewarm outside a measured gameplay frame if adopting this package; first use builds both tiers.
+- Metres, +Y up, front -Z. The torso, head and four legs are six separate rigid pivots. `set_far()` swaps their shared mesh resources and turns off cast shadows at far range; it does not reparent nodes, change transforms or pick its own distance. No hidden duplicate model nodes. Four distinct mesh objects are used per tier/combination because each leg pair shares one resource. No bones, inverse kinematics, auto-planted walk cycle or slope compensation are implied.
+- One shared opaque rough material, vertex colours, no texture/shader load, no per-figure background work. Design caps: 1,800 near / 650 far submitted triangles per animal and six visible mesh parts. The factory caches at most 12 tier combinations (2 stages × 3 palettes × 2 tiers). These are art budgets, not GPU timings or handset FPS.
+- `hoof_contact_local(i)` returns the digit-sole center for each transformed pivot in figure coordinates, without modifying terrain or acting as a collision shape. Numeric art and pivot results cannot substitute for a later Main, actual walk/pen and phone visual gate.
+
+## Focused native test
+
+```sh
+godot --headless --path . -s qa/lr060_sheep_lamb_art_test.gd
+```
+
+The standalone fixture creates only a synthetic static floor and art figures. Checks cover material/mesh formats, indexed winding, near/far triangle and bounds limits, rasterized silhouettes at side/front/three-quarter views, actual color differences, physical-plane hoof rays, a driven articulation retaining pose through a tier switch, and rejection of unknown stage/coat. It intentionally does not depend on any default world asset. **Native result pending** on the source checkpoint. Not a shipped world or a claim about Android performance.
