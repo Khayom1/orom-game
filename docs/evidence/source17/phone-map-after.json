@@ -1,0 +1,253 @@
+{
+	"checks": [
+		{
+			"detail": "cha_home_01",
+			"passed": true,
+			"test": "real touch selects the inland home"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "panning changes map center without selecting a different destination"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "zoom keeps the touched world coordinate fixed"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "new live positions and follow mode still reach MapView"
+		},
+		{
+			"detail": 368,
+			"passed": true,
+			"test": "every district tile matches its original pigment, including the coast and orchard"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "stationary route returns the same immutable array"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "a moved destination invalidates the exact route despite its unchanged identifier"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "small changes in actual player position invalidate the route"
+		},
+		{
+			"detail": null,
+			"passed": true,
+			"test": "observer and production source bytes stayed unchanged"
+		}
+	],
+	"display": "headless",
+	"engine": "4.6.3-stable (official)",
+	"passed": true,
+	"pixels_sha256": {
+
+	},
+	"renderer": "mobile",
+	"scope": "Production Control._draw CPU submission: native exact fixture. No Android/on-device FPS or frame-time claim.",
+	"sources": {
+		"game/phone_map.gd": "4d3fe465af49a58f4c1dd241460d792020ad8068f51eab07f1f4a91e99ede67e",
+		"game/rural_layout.gd": "0299e00b853588e680de0c5ca5705ea92a975640364a1ae9c9e290f745433fb5",
+		"game/shore.gd": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb",
+		"game/village_layout.gd": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce",
+		"qa/phone_map_redraw_test.gd": "86e461f97028de5b3b74865d8e445c6b91361bcb9b0048c1506ffb0404f580f3"
+	},
+	"timings": {
+		"cold_district_usec": 16358,
+		"moving_pan_usec": [
+			1333,
+			1355,
+			1316,
+			1621,
+			1458,
+			1544,
+			1365,
+			2384,
+			1329,
+			1484,
+			1398,
+			1394,
+			1496,
+			1322,
+			1403,
+			1322,
+			1328,
+			1384,
+			1327,
+			1771,
+			1506,
+			1375,
+			1353,
+			1611
+		],
+		"warm_district_usec": [
+			1136,
+			1126,
+			1139,
+			1147,
+			1269,
+			1143,
+			1121,
+			1158,
+			1139,
+			1308,
+			1143,
+			1250,
+			1128,
+			1148,
+			1129,
+			1412,
+			2364,
+			1326,
+			1231,
+			1405,
+			1165,
+			1276,
+			3375,
+			1325,
+			1132,
+			1150,
+			1151,
+			1194,
+			1178,
+			1168,
+			1155,
+			1165,
+			1175,
+			1188,
+			1131,
+			1284,
+			1388,
+			1310,
+			1182,
+			1172,
+			1196,
+			1184,
+			1769,
+			1160,
+			1182,
+			1241,
+			1123,
+			1265
+		]
+	},
+	"view_states": {
+		"district": {
+			"center": "(0.0, 1000.0)",
+			"destination": "",
+			"heading": 0.0,
+			"markers": {
+				"bog_home_01": "(156.3, 266.8)",
+				"bog_home_02": "(173.7, 266.8)",
+				"bog_home_03": "(156.3, 281.2)",
+				"bogiston": "(165.0, 274.0)",
+				"bogiston_service": "(173.7, 281.2)",
+				"bridge": "(195.69, 333.9374)",
+				"bridge_lower": "(215.0294, 154.7059)",
+				"bridge_shore": "(231.7289, 127.6232)",
+				"cha_home_01": "(315.3, 485.8)",
+				"cha_home_02": "(332.7, 485.8)",
+				"cha_home_03": "(315.3, 500.2)",
+				"chashmasor": "(324.0, 493.0)",
+				"chashmasor_service": "(332.7, 500.2)",
+				"farm": "(135.0, 241.0)",
+				"meadow": "(354.0, 448.0)",
+				"orchard": "(118.5, 250.0)",
+				"rest_valley": "(229.2, 142.0)",
+				"spring": "(391.5, 565.0)"
+			},
+			"player": "(-249.0, 34.0, 775.0)",
+			"zoom": 0.3
+		},
+		"district-route": {
+			"center": "(0.0, 1000.0)",
+			"destination": "cha_home_01",
+			"heading": 0.0,
+			"markers": {
+				"bog_home_01": "(156.3, 266.8)",
+				"bog_home_02": "(173.7, 266.8)",
+				"bog_home_03": "(156.3, 281.2)",
+				"bogiston": "(165.0, 274.0)",
+				"bogiston_service": "(173.7, 281.2)",
+				"bridge": "(195.69, 333.9374)",
+				"bridge_lower": "(215.0294, 154.7059)",
+				"bridge_shore": "(231.7289, 127.6232)",
+				"cha_home_01": "(315.3, 485.8)",
+				"cha_home_02": "(332.7, 485.8)",
+				"cha_home_03": "(315.3, 500.2)",
+				"chashmasor": "(324.0, 493.0)",
+				"chashmasor_service": "(332.7, 500.2)",
+				"farm": "(135.0, 241.0)",
+				"meadow": "(354.0, 448.0)",
+				"orchard": "(118.5, 250.0)",
+				"rest_valley": "(229.2, 142.0)",
+				"spring": "(391.5, 565.0)"
+			},
+			"player": "(-249.0, 34.0, 775.0)",
+			"zoom": 0.3
+		},
+		"local-follow": {
+			"center": "(-249.0, 775.0)",
+			"destination": "cha_home_01",
+			"heading": 0.13,
+			"markers": {
+				"bog_home_01": "(165.0, 336.5)",
+				"bog_home_02": "(310.0, 336.5)",
+				"bog_home_03": "(165.0, 456.5)",
+				"bogiston": "(237.5, 396.5)",
+				"bogiston_service": "(310.0, 456.5)",
+				"bridge": "(493.25, 895.9783)",
+				"bridge_lower": "(654.4117, -597.6177)",
+				"bridge_shore": "(793.574, -823.3064)",
+				"cha_home_01": "(1512.5, 2176.5)",
+				"cha_home_02": "(1635.0, 2161.5)",
+				"cha_home_03": "(1490.0, 2281.5)",
+				"chashmasor": "(1562.5, 2221.5)",
+				"chashmasor_service": "(1635.0, 2281.5)",
+				"farm": "(-12.5, 121.5)",
+				"meadow": "(1812.5, 1846.5)",
+				"orchard": "(-150.0, 196.5)",
+				"rest_valley": "(772.5, -703.5)",
+				"spring": "(2125.0, 2821.5)"
+			},
+			"player": "(-249.0, 34.0, 775.0)",
+			"zoom": 2.5
+		},
+		"pan-and-movement": {
+			"center": "(0.0, 1000.0)",
+			"destination": "cha_home_01",
+			"heading": 2.3000000000000003,
+			"markers": {
+				"bog_home_01": "(156.3, 266.8)",
+				"bog_home_02": "(173.7, 266.8)",
+				"bog_home_03": "(156.3, 281.2)",
+				"bogiston": "(165.0, 274.0)",
+				"bogiston_service": "(173.7, 281.2)",
+				"bridge": "(195.69, 333.9374)",
+				"bridge_lower": "(215.0294, 154.7059)",
+				"bridge_shore": "(231.7289, 127.6232)",
+				"cha_home_01": "(315.3, 485.8)",
+				"cha_home_02": "(332.7, 485.8)",
+				"cha_home_03": "(315.3, 500.2)",
+				"chashmasor": "(324.0, 493.0)",
+				"chashmasor_service": "(332.7, 500.2)",
+				"farm": "(135.0, 241.0)",
+				"meadow": "(354.0, 448.0)",
+				"orchard": "(118.5, 250.0)",
+				"rest_valley": "(229.2, 142.0)",
+				"spring": "(391.5, 565.0)"
+			},
+			"player": "(-243.25, 34.0, 786.5)",
+			"zoom": 0.3
+		}
+	}
+}

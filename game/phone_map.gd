@@ -4,6 +4,11 @@ signal selected(id: String)
 const Shore = preload("res://game/shore.gd")
 const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
+const _TILE_METRES := 96
+const _FIRST_COLUMN := floori(Rural.BOUNDS.position.x / _TILE_METRES)
+const _FIRST_ROW := floori(Rural.BOUNDS.position.y / _TILE_METRES)
+const _TILE_COLUMNS := ceili(Rural.BOUNDS.end.x / _TILE_METRES) - _FIRST_COLUMN
+const _TILE_ROWS := ceili(Rural.BOUNDS.end.y / _TILE_METRES) - _FIRST_ROW
 var player_position := Vector3.ZERO
 var heading := 0.0
 var center := Vector2(-1,24)
@@ -17,11 +22,18 @@ var _touches := {}
 var _pinch := 0.0
 var _last := Vector2.ZERO
 var _font: Font
+var _tile_colors := PackedColorArray()
+var _route_from := Vector3.ZERO
+var _route_to := Vector3.ZERO
+var _route_points: Array[Vector3] = []
+var _route_ready := false
 
 func _ready() -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_font = ThemeDB.fallback_font
+	_tile_colors.resize(_TILE_COLUMNS * _TILE_ROWS)
+	_tile_colors.fill(Color.TRANSPARENT)
 	gui_input.connect(_input_map)
 
 func world_to_map(at: Vector2) -> Vector2:
@@ -98,16 +110,46 @@ func _select(at: Vector2) -> void:
 		selected.emit(destination)
 		queue_redraw()
 
+func _tile_color(column: int, row: int) -> Color:
+	# A 96 m tile samples immutable district data. Retain at most one
+	# Color per tile for this map only; transparent marks uncomputed tiles.
+	var index := (row - _FIRST_ROW) * _TILE_COLUMNS + column - _FIRST_COLUMN
+	var pigment := _tile_colors[index]
+	if pigment.a != 0.0:
+		return pigment
+	var x := column * _TILE_METRES + _TILE_METRES / 2.0
+	var z := row * _TILE_METRES + _TILE_METRES / 2.0
+	var height := Rural.height(x, z)
+	pigment = Color("e8efdf").lerp(Color("b2b9a5"), clampf(height / 210.0, 0, 1))
+	if Rural.biome(x,z) == &"orchard":
+		pigment = Color("bfd4a2")
+	_tile_colors[index] = pigment
+	return pigment
+
+func _route_for(target: Vector3) -> Array[Vector3]:
+	# Panning, zoom and a live refresh don't alter the surveyed route.
+	# Include both exact endpoints, not the ID (a same-ID peer can move).
+	if not _route_ready or _route_from != player_position or _route_to != target:
+		_route_from = player_position
+		_route_to = target
+		_route_points = Rural.road_path(_route_from, _route_to)
+		_route_points.make_read_only()
+		_route_ready = true
+	return _route_points
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("d9e2d3"))
 	var extent_a:=map_to_world(Vector2.ZERO)
 	var extent_b:=map_to_world(size)
-	for z in range(floori(maxf(extent_a.y,Rural.BOUNDS.position.y)/96)*96,ceili(minf(extent_b.y,Rural.BOUNDS.end.y)/96)*96,96):
-		for x in range(floori(maxf(extent_a.x,Rural.BOUNDS.position.x)/96)*96,ceili(minf(extent_b.x,Rural.BOUNDS.end.x)/96)*96,96):
-			var height:=Rural.height(x+48,z+48)
-			var pigment:=Color("e8efdf").lerp(Color("b2b9a5"),clampf(height/210.0,0,1))
-			if Rural.biome(x+48,z+48)==&"orchard": pigment=Color("bfd4a2")
-			draw_rect(Rect2(world_to_map(Vector2(x,z)),Vector2.ONE*96*zoom+Vector2.ONE),pigment)
+	var first_row := floori(maxf(extent_a.y, Rural.BOUNDS.position.y) / _TILE_METRES)
+	var end_row := ceili(minf(extent_b.y, Rural.BOUNDS.end.y) / _TILE_METRES)
+	var first_column := floori(maxf(extent_a.x, Rural.BOUNDS.position.x) / _TILE_METRES)
+	var end_column := ceili(minf(extent_b.x, Rural.BOUNDS.end.x) / _TILE_METRES)
+	var tile_size := Vector2.ONE * _TILE_METRES * zoom + Vector2.ONE
+	for row in range(first_row, end_row):
+		for column in range(first_column, end_column):
+			var corner := world_to_map(Vector2(column * _TILE_METRES, row * _TILE_METRES))
+			draw_rect(Rect2(corner, tile_size), _tile_color(column, row))
 	var river:=PackedVector2Array()
 	for at: Vector3 in Rural.STREAM:river.append(world_to_map(Vector2(at.x,at.z)))
 	draw_polyline(river,Color("78bbc7"),maxf(2.0,zoom*3.3),true)
@@ -164,7 +206,7 @@ func _draw() -> void:
 		var at: Vector3 = target.position
 		var there := world_to_map(Vector2(at.x,at.z))
 		if player_position.z>216 or at.z>216:
-			var path:=Rural.road_path(player_position,at)
+			var path:=_route_for(at)
 			var route:=PackedVector2Array()
 			for p in path:route.append(world_to_map(Vector2(p.x,p.z)))
 			if route.size()>1:draw_polyline(route,Color("428cd7"),4.0,true)
