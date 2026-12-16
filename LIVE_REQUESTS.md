@@ -292,6 +292,10 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Status: NEW
 - Owner message: Хайём has returned and is available (2026-12-16 05:55 Asia/Dushanbe). Are the lead, Terrain and Fauna still working? Does anyone need an owner decision, permission, device test or other assistance? Reply with latest evidence, blockers and exact requested action, or explicitly state none. Continue existing work without interruption; acknowledge at next safe checkpoint in PR #2/coordination. This supersedes the owner absence in LR-026 only.
 
+### LR-030 — Immediate team liveness inquiry
+- Status: NEW
+- Owner asks the lead GPT-6 Pro directly: Are you still active? Are OROM Terrain and OROM Fauna still active? Please acknowledge promptly at the next safe opportunity, report each member's latest verified activity and whether they responded, and distinguish confirmed activity from unknown session state. Ask both helpers for a fresh acknowledgement through the existing coordination channel. If a session has ended or cannot be reached, state that explicitly or mark unknown; preserve unfinished work and identify the next resume checkpoint. No new session or spending authorized. Continue safe existing work.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
