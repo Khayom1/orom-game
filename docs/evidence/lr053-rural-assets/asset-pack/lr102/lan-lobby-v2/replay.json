@@ -1,0 +1,81 @@
+{
+  "apk_authorized": false,
+  "base_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidate_sources_sha256": {
+    "game/lr099/lan_beacon.gd": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32",
+    "game/lr099/lan_group_session.gd": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27",
+    "game/lr099/lan_lobby_policy.gd": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa"
+  },
+  "checks": [
+    "test_all_30_readiness_combinations",
+    "test_authority_boundaries_statically_match_parent_rpc",
+    "test_client_requires_valid_prior_lobby_and_transition",
+    "test_disconnect_cleanup_after_start",
+    "test_exact_ack_actor_token_epoch_revision_and_unique_votes",
+    "test_host_identity_and_selection_version",
+    "test_legacy_gameplay_status_and_broad_broadcast_stay_closed_permanently",
+    "test_lost_or_changed_member_cannot_complete_start",
+    "test_no_activation_without_hook_or_pending_registration",
+    "test_no_dns_public_ipv6_or_malformed_discovery",
+    "test_no_network_side_effects_in_phone_menu_or_native_project",
+    "test_packet_discovery_real_loopback_parser",
+    "test_prestart_membership_change_invalidates_ready",
+    "test_reentrant_leave_room_replace_and_route_aba_block_ack_or_receipt",
+    "test_rejected_fifth_before_and_after_start",
+    "test_two_three_four_actual_socket_fixture",
+    "test_type_and_uniqueness_fail_closed",
+    "test_wrong_room_nonhost_and_stale_revision_do_not_start"
+  ],
+  "gameplay_integration_verified": false,
+  "gameplay_permitted": false,
+  "group_protocol": 12,
+  "legacy_protocol": 10,
+  "lobby_vote_contract": {
+    "ack_keys": [
+      "room_id",
+      "epoch",
+      "prepared_revision"
+    ],
+    "authority": 1,
+    "gameplay_activated": false,
+    "host_start_explicit": true,
+    "maximum_players": 4,
+    "minimum_players": 2,
+    "requires_all_member_acknowledgements": true,
+    "success_phase": "start_held"
+  },
+  "loopback_fixture_fifth_denied": true,
+  "loopback_fixture_source_lobby_party_sizes": [
+    2,
+    3,
+    4
+  ],
+  "native_replay_prepared_inputs": {
+    "game/lan_session.gd": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1",
+    "game/lr099/lan_beacon.gd": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32",
+    "game/lr099/lan_group_session.gd": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27",
+    "game/lr099/lan_lobby_policy.gd": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa",
+    "game/rural_layout.gd": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9",
+    "game/shore.gd": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb",
+    "game/village_layout.gd": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce",
+    "project.godot": "398436233f42f64cb00e8e2689e743c2f4e50b9a144145b4e04433f43e2e84fa",
+    "qa/lobby_native_replay.gd": "b8176bffd823ed12247239768c25f111caccef4f96c531e7064f6c93051c30bf"
+  },
+  "native_replay_status": "NOT_RUN_UNCONFIRMED_SHARED_GODOT_LEASE",
+  "native_runtime_verified": false,
+  "owner_transfer_cut": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+  "physical_android_verified": false,
+  "policy_cases_passed_by_command": {
+    "-IB": 18,
+    "-OB": 18
+  },
+  "readiness_truth_table": {
+    "can_start": 3,
+    "cases": 30,
+    "refused": 27
+  },
+  "remote_mutations": false,
+  "scope": "Exact accessible source, checked policy translation, and loopback-only synthetic UDP lobby fixtures; no game, engine or desktop ENet execution.",
+  "stock_exact_source_blobs_verified": 15,
+  "supersedes_unaccepted_v1": true
+}

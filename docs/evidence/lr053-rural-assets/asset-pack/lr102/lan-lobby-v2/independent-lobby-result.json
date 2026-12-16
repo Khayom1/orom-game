@@ -1,0 +1,69 @@
+{
+  "actual_wifi_hotspot_or_android_checked": false,
+  "candidate_files_sha256": {
+    "README.md": "252aa231d8b286ec51b4af915f3b2ed7f0a719ce21332abb429e6a31fb9d9e40",
+    "baseline.lock.json": "a4b7c16f2ca90535c9867c0a0ae73322b3bf61ac7cc81ce429a3d3ee26f08a5a",
+    "game/lr099/lan_beacon.gd": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32",
+    "game/lr099/lan_group_session.gd": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27",
+    "game/lr099/lan_lobby_policy.gd": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa",
+    "qa/lobby_native_replay.gd": "b8176bffd823ed12247239768c25f111caccef4f96c531e7064f6c93051c30bf",
+    "qa/prepare_native_replay.py": "071f68f146e20e2743b8c60990ea8a1927e84fc790c8fa54f1d2d3f6eb01cb8f",
+    "qa/test_lobby_contract.py": "647a65010bd9d4b65e8f595e2eafdf69e8e7011f058f4179a7585e4892cf563a",
+    "replay.json": "3c492b8b27a9e2ef77284360628e58945abf3bd9883b8a8481fef55115162ef9"
+  },
+  "current_godot_lease_claimed": false,
+  "group_protocol": 12,
+  "independent_ack_reference_not_execution": {
+    "acknowledges_no_actors_saves_or_actual_gameplay": true,
+    "ready_member_ack_orderings": {
+      "2": 1,
+      "3": 2,
+      "4": 6
+    },
+    "synthetic_negative_reference_checks": 95
+  },
+  "native_enet_checked": false,
+  "official_godot_references": {
+    "connection_api": "https://docs.godotengine.org/en/4.6/classes/class_enetmultiplayerpeer.html",
+    "independent_channel_streams": "https://docs.godotengine.org/en/4.6/tutorials/networking/high_level_multiplayer.html#channels",
+    "packet_bind_and_android_permissions": "https://docs.godotengine.org/en/4.6/classes/class_packetpeerudp.html",
+    "signal_connection_semantics": "https://docs.godotengine.org/en/4.6/classes/class_object.html#enum-object-connectflags"
+  },
+  "original_lan_control_bytes_verified": 15,
+  "remote_mutations": false,
+  "reviewed_base_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "reviewed_base_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "schema": "orom.lr102.lan-independent-source-peer/1",
+  "source_and_independent_reference": {
+    "actual_gdscript_execution": false,
+    "actual_player_persistence": false,
+    "independent_reference_ready_party_control_cases": 960,
+    "literal_address_reference_cases": 15,
+    "max_registered_including_host": 4,
+    "max_remote_transport_slots": 3,
+    "reference_explicit_host_start_passes": 3,
+    "regular_save_identity_and_existing_phone_profile_are_public_baseline": true,
+    "route_token_is_ui_correlation_not_a_wire_gate": true,
+    "source_only_same_room_manual_and_discovery_selection": true
+  },
+  "source_flow_review": {
+    "all_member_ack_to_exact_room_epoch_revision": true,
+    "can_reopen_active_world": false,
+    "confirmation_is_not_atomic_network_delivery_or_ready_to_play": true,
+    "gameplay_entry_in_group_mode": false,
+    "reviewed_source_consent_only": true,
+    "same_group_transport_route_and_generation_rechecked_after_signals": true,
+    "source_confirmation_aborts_on_departure_or_timeout": true,
+    "stock_auth_handlers_blocked_by_closed_group_gameplay_gate": [
+      "_call_request",
+      "_drive",
+      "_release_seat",
+      "_request_seat",
+      "_request_sharing",
+      "_send_chat",
+      "_submit_player",
+      "_submit_voice"
+    ]
+  },
+  "verdict": "ACCEPT_STRICT_SOURCE_CONSENT_ONLY"
+}

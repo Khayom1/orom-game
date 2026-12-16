@@ -1,0 +1,103 @@
+{
+  "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files": {
+    "game/lan_session.gd": {
+      "bytes": 47267,
+      "git_blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+      "mode": "100644",
+      "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+    },
+    "game/living_world.gd": {
+      "bytes": 22882,
+      "git_blob": "f1c8d8c3286ec67547f752052eb885f13cd38689",
+      "mode": "100644",
+      "sha256": "f9925f028376852f9ea609cb16a8ce22c7e3cab71866c35a64b135b34f390895"
+    },
+    "game/main.gd": {
+      "bytes": 46651,
+      "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "mode": "100644",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    "game/player.gd": {
+      "bytes": 12101,
+      "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+      "mode": "100644",
+      "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+    },
+    "game/product_world.gd": {
+      "bytes": 45137,
+      "git_blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+      "mode": "100644",
+      "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    },
+    "game/rural_layout.gd": {
+      "bytes": 21327,
+      "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "mode": "100644",
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    "game/rural_world.gd": {
+      "bytes": 30771,
+      "git_blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+      "mode": "100644",
+      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+    },
+    "game/shore.gd": {
+      "bytes": 6154,
+      "git_blob": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "mode": "100644",
+      "sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    },
+    "game/village_layout.gd": {
+      "bytes": 1747,
+      "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "mode": "100644",
+      "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    },
+    "game/world_save.gd": {
+      "bytes": 19026,
+      "git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+      "mode": "100644",
+      "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    },
+    "game/world_stream.gd": {
+      "bytes": 38607,
+      "git_blob": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+      "mode": "100644",
+      "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+    },
+    "project.godot": {
+      "bytes": 826,
+      "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      "mode": "100644",
+      "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    },
+    "tests/test_lan_host_focus.py": {
+      "bytes": 7497,
+      "git_blob": "36517a18e13a040f392e24e326a9a97225e61290",
+      "mode": "100644",
+      "sha256": "969d949acd0ba0db624d75a8026373b6fe1c14136bbec33be7d8e8c564819d32"
+    },
+    "tools/test_lan.py": {
+      "bytes": 3243,
+      "git_blob": "e975470867f910e04e2ba773523c4db1f1df05a1",
+      "mode": "100644",
+      "sha256": "8965e2a47e9ea46414e6d886f07c22ce545ad352864606bba7c5df3b29423691"
+    },
+    "tools/test_lan_host_focus.py": {
+      "bytes": 27684,
+      "git_blob": "92ee8e13a1ed6cf5f9357c4ce6eb1dde5ccefbea",
+      "mode": "100644",
+      "sha256": "24b449af5b144cbaefb7a04e094752757dfcf1273d5dfd34eda2557ef6c6dfb3"
+    }
+  },
+  "native_fixture_requires": [
+    "game/lan_session.gd",
+    "game/rural_layout.gd",
+    "game/shore.gd",
+    "game/village_layout.gd"
+  ],
+  "parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}
