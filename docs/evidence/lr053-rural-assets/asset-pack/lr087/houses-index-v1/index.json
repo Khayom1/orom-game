@@ -1,0 +1,134 @@
+{
+  "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+  "compounds": {
+    "du_hujra": {
+      "far": {
+        "cost": {
+          "bin_after": 43316,
+          "bin_before": 56448,
+          "glb_after": 44472,
+          "glb_before": 57420,
+          "lru16_after": 1490,
+          "lru32_after": 1458,
+          "primitives": 1,
+          "triangles": 672,
+          "v_after": 1403,
+          "v_before": 2016
+        },
+        "file": "du_hujra_far_indexed.glb",
+        "sha256": "be41036e7a1d2782f9e3fdeddbd4b093d87a1622ecd402bdef01728c9713d99d"
+      },
+      "near": {
+        "cost": {
+          "bin_after": 138652,
+          "bin_before": 174384,
+          "glb_after": 142276,
+          "glb_before": 177368,
+          "lru16_after": 4594,
+          "lru32_after": 4562,
+          "primitives": 4,
+          "triangles": 2076,
+          "v_after": 4507,
+          "v_before": 6228
+        },
+        "file": "du_hujra_near_indexed.glb",
+        "sha256": "325819e2003ed1df17938e90a1f6cd9ea73670433317cbe97e884fc79877d324"
+      }
+    },
+    "gil_i_safed": {
+      "far": {
+        "cost": {
+          "bin_after": 23168,
+          "bin_before": 30744,
+          "glb_after": 24316,
+          "glb_before": 31712,
+          "lru16_after": 796,
+          "lru32_after": 780,
+          "primitives": 1,
+          "triangles": 366,
+          "v_after": 749,
+          "v_before": 1098
+        },
+        "file": "gil_i_safed_far_indexed.glb",
+        "sha256": "a57eb62102660d33d3fe1098bc14236d6d32ece5e2a6a87d758a78fd714c3e45"
+      },
+      "near": {
+        "cost": {
+          "bin_after": 66736,
+          "bin_before": 84840,
+          "glb_after": 69512,
+          "glb_before": 87120,
+          "lru16_after": 2214,
+          "lru32_after": 2198,
+          "primitives": 3,
+          "triangles": 1010,
+          "v_after": 2167,
+          "v_before": 3030
+        },
+        "file": "gil_i_safed_near_indexed.glb",
+        "sha256": "d45c920792a225b796163eaf2ed6d5fe3d7332dc779bf49d528d80d0e787d046"
+      }
+    },
+    "havlii_bogh": {
+      "far": {
+        "cost": {
+          "bin_after": 37696,
+          "bin_before": 49896,
+          "glb_after": 38880,
+          "glb_before": 50864,
+          "lru16_after": 1290,
+          "lru32_after": 1262,
+          "primitives": 1,
+          "triangles": 594,
+          "v_after": 1219,
+          "v_before": 1782
+        },
+        "file": "havlii_bogh_far_indexed.glb",
+        "sha256": "118b961ee4a016a6a0792a62e8e981bca189d349f99fd01048ac6b1fdfd33dd9"
+      },
+      "near": {
+        "cost": {
+          "bin_after": 135696,
+          "bin_before": 172200,
+          "glb_after": 139340,
+          "glb_before": 175140,
+          "lru16_after": 4478,
+          "lru32_after": 4450,
+          "primitives": 4,
+          "triangles": 2050,
+          "v_after": 4407,
+          "v_before": 6150
+        },
+        "file": "havlii_bogh_near_indexed.glb",
+        "sha256": "181aea6840fa1cb82c2a02c4cd783782e12c6c62acf5f6a42c448793908bd811"
+      }
+    }
+  },
+  "git_blobs": {
+    "LICENSE.txt": "73e8215ec5a01e299daf676520b9acb812bf1798",
+    "du_hujra_far.glb": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+    "du_hujra_near.glb": "0c7d6dd6c234ac338c277105bbeef8b9d7abb427",
+    "gil_i_safed_far.glb": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+    "gil_i_safed_near.glb": "e01acff3c649d5056be8ca9a5caee9872808ce66",
+    "havlii_bogh_far.glb": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+    "havlii_bogh_near.glb": "b4fc1b9f0b8c3985d86bbea2763f3b3ad667b17a",
+    "inventory.json": "391b064ad1aa302c01ba456d859207f4ddb447c4"
+  },
+  "license": "CC0-1.0 (see ../houses/LICENSE.txt)",
+  "overhead_contract_sha256": "f6885e14cd280e7fc8c99df2b0dec8e85ee72780b5399d70fb62ac8ee9bdab0e",
+  "rule": "Atomic indexed near+far by compound. Use exact pinned original inventory; do not mix with alternate geometry or thresholds. Preserve transforms, order, doors and tints.",
+  "schema": "orom.lr093.houses.index-v1",
+  "state": "STATIC_ONLY; native integration, thresholds and physical A35 unverified",
+  "total": {
+    "bin_after": 445264,
+    "bin_before": 568512,
+    "glb_after": 458796,
+    "glb_before": 579624,
+    "lru16_after": 14862,
+    "lru32_after": 14710,
+    "primitives": 14,
+    "triangles": 6768,
+    "v_after": 14452,
+    "v_before": 20304
+  }
+}

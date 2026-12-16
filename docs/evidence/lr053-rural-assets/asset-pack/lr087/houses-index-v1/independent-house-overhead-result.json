@@ -1,0 +1,66 @@
+{
+  "compounds": {
+    "du_hujra": {
+      "gate_swept_disk_clearance_m": 2.052328,
+      "minimum_added_height_m": 2.13,
+      "near_far_common_porch_triangle_count": 12,
+      "source_closed_solids": 32,
+      "stock_proxy_count": 46,
+      "witnesses": [
+        {
+          "first_normal_jump_tick_past_limit": 5,
+          "id": "\u0430\u0441\u043e\u0441\u04e3_\u0434\u0430\u0440_1",
+          "support_margin_m": 0.24,
+          "top_contact_m": 2.138328
+        }
+      ]
+    },
+    "gil_i_safed": {
+      "gate_swept_disk_clearance_m": 2.575,
+      "minimum_added_height_m": 2.13,
+      "near_far_common_porch_triangle_count": 12,
+      "source_closed_solids": 12,
+      "stock_proxy_count": 26,
+      "witnesses": [
+        {
+          "first_normal_jump_tick_past_limit": 6,
+          "id": "\u0430\u0441\u043e\u0441\u04e3_\u0434\u0430\u0440_1",
+          "support_margin_m": 0.24,
+          "top_contact_m": 2.18
+        }
+      ]
+    },
+    "havlii_bogh": {
+      "gate_swept_disk_clearance_m": 2.534221,
+      "minimum_added_height_m": 2.13,
+      "near_far_common_porch_triangle_count": 12,
+      "source_closed_solids": 36,
+      "stock_proxy_count": 42,
+      "witnesses": [
+        {
+          "first_normal_jump_tick_past_limit": 5,
+          "id": "\u0430\u0441\u043e\u0441\u04e3_\u0434\u0430\u0440_1",
+          "support_margin_m": 0.24,
+          "top_contact_m": 2.130995
+        },
+        {
+          "first_normal_jump_tick_past_limit": 6,
+          "id": "\u0430\u0441\u043e\u0441\u04e3_\u0434\u0430\u0440_2",
+          "support_margin_m": 0.24,
+          "top_contact_m": 2.18
+        }
+      ]
+    }
+  },
+  "contract_sha256": "f6885e14cd280e7fc8c99df2b0dec8e85ee72780b5399d70fb62ac8ee9bdab0e",
+  "modeled_free_dry_capsule_apex_m": 2.69,
+  "motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "negative_controls": [
+    "missing rafter",
+    "shifted porch bound",
+    "far porch index drift",
+    "wrong hit tick"
+  ],
+  "scope": "Only stock source overhead shapes. No ramp, threshold, moving door, native, or device claim.",
+  "stock_commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3"
+}
