@@ -704,6 +704,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - No new APK build/export/sign/upload/distribution or separate release per task until the owner approves the specific consolidated APK/release action. Preserve existing artifacts and exact source evidence. A single consolidated candidate may be proposed when justified, with scope, outstanding issues and test evidence; owner alone approves the APK action. Maintain prior no-extra-cost and exclusive assignment rules.
 - Both JARVIS separately acknowledge this restriction, check existing automation paths for accidental APK triggers and record evidence or blockers. Continue productive non-APK work.
 
+### LR-086 — Execute verified Astra Persistent transition if not already active
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner reiterates: if not already using GPT-6.3 Astra Persistent, transition eligible engineering workers to that mode at the next safe handoff. If already active, report actual mode evidence and continue; do not restart unnecessarily. Prioritize a real verified transition rather than another generic capability report. Check current entitlement and included-only/no-extra-charge enforcement under LR-078/079; no paid fallback, credit purchase, or limit bypass. If that gate cannot be verified, record the precise blocker and continue authorized work in current mode.
+- Separately report actual Persistent and Ultra worker counts, successful launch or handoff evidence, coordinator mode if observable, and any remaining blocker. Preserve current work and independent review; do not trigger APK builds or release actions under LR-085. Keep intake and engineering scopes separate.
+ 
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
