@@ -601,6 +601,42 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Delegate disjoint research, suspension, tires/drivetrain, collision/audio and optimization scopes within actual qualified capacity; independent review. Target sustained 30 FPS on Galaxy A35, distinguish physical device from proxy. No extra spend; follow LR-037/047/059.
 - Acceptance: measured class-specific acceleration/braking/turning/rough-road and collision/stability tests, 21+ playable instances/seven classes, ownership/save/reload/offline/LAN, mobile profiling, integrated exact-source candidate and authorized signed APK evidence. Continue substantive work until verified completion subject to actual platform limits; checkpoint blockers. Research alone is not completion.
 
+### LR-071 — J2 Visual art direction and quality uplift
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Review existing J2 assets against documented rural Tajik visual references; establish coherent scale, silhouette, color, material and seasonal palette. Improve weak forms with original geometry and textures, comparative six-view renders and independent aesthetic review; preserve accepted originals.
+- Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
+
+### LR-072 — J2 Seasonal orchard and vegetation beauty
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Produce at least 12 complementary seasonal/age/health variants across existing vegetation, including blossom, fruit, autumn and dormant forms where biologically plausible; avoid counting recolors as distinct species. Provide near/far tiers and coherent palettes.
+- Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
+
+### LR-073 — J2 Authentic rural decorative and everyday props
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Produce at least 16 new nonduplicative original decorative/everyday asset forms, e.g. woven baskets, pottery, irrigation fittings, garden implements and courtyard details, grounded in local references. Exclude J1 shelters, vehicles, NPCs and runtime.
+- Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
+
+### LR-074 — J2 Terrain surface visual material library
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Create at least eight original reusable surface material sets for rural soil, gravel, stone, mud, dry grass and paths, with plausible variation, seamless textures where appropriate and mobile compression/atlas budgets. Asset-only previews; no terrain or shader runtime edits.
+- Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
+
+### LR-075 — J2 Visual showcase and mobile asset acceptance
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Build an offline asset-only comparison gallery with consistent lighting, near/far and seasonal views, material checks, silhouette/scale/UV checks and measured geometry/texture budgets. Fix actual defects, document exact integration recommendations for J1 without modifying shared scenes. No FPS claims without handset evidence.
+- Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
+
+### LR-076 — J2 Rolling visual production backlog
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Keep five engineering slots and independent reviewer occupied where actual authorized work exists; reconcile prior LR-066 and avoid duplicate work. Recheck ledger on handoffs and before closure; continue until accepted deliverables or genuine platform blocker, record exact evidence and request new scope when exhausted. No fake activity or limit evasion.
+- Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
