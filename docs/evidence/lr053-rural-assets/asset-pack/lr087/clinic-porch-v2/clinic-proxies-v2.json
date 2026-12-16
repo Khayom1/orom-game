@@ -1,0 +1,421 @@
+{
+  "axis": "Y up, +Z outside, root on grade at centre of 10.8 x 6.4 shell",
+  "entrance": {
+    "approach": "from +Z",
+    "landing_xz": [
+      -1.48,
+      3.49,
+      1.48,
+      5.35
+    ],
+    "plane_z": 3.11,
+    "x": [
+      -0.88,
+      0.88
+    ],
+    "y": [
+      0.22,
+      2.49
+    ]
+  },
+  "far": {
+    "bounds_m": [
+      [
+        -5.92,
+        0.0,
+        -3.72
+      ],
+      [
+        5.92,
+        4.925,
+        8.73
+      ]
+    ],
+    "bytes": 86000,
+    "primitives": 2,
+    "sha256": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58",
+    "triangles": 1336,
+    "vertices": 2676
+  },
+  "near": {
+    "bounds_m": [
+      [
+        -5.92,
+        0.0,
+        -3.72
+      ],
+      [
+        5.92,
+        4.925,
+        8.73
+      ]
+    ],
+    "bytes": 369108,
+    "primitives": 2,
+    "sha256": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732",
+    "triangles": 5880,
+    "vertices": 11812
+  },
+  "proxies": [
+    {
+      "max": [
+        5.4,
+        3.42,
+        -2.84
+      ],
+      "min": [
+        -5.4,
+        0.22,
+        -3.42
+      ],
+      "tag": "rear"
+    },
+    {
+      "max": [
+        5.4,
+        4.9,
+        3.2
+      ],
+      "min": [
+        -5.4,
+        3.22,
+        -3.2
+      ],
+      "tag": "upper"
+    },
+    {
+      "max": [
+        0.88,
+        3.32,
+        3.25
+      ],
+      "min": [
+        -0.88,
+        2.49,
+        3
+      ],
+      "tag": "lintel"
+    },
+    {
+      "max": [
+        2.2101,
+        3.1251,
+        5.6101
+      ],
+      "min": [
+        -2.2101,
+        2.9899,
+        3.2499
+      ],
+      "tag": "porch soffit"
+    },
+    {
+      "max": [
+        2.2601,
+        3.2161,
+        5.6601
+      ],
+      "min": [
+        -2.2601,
+        3.1249,
+        3.1999
+      ],
+      "tag": "porch top slab"
+    },
+    {
+      "max": [
+        1.7351,
+        2.9901,
+        5.5726
+      ],
+      "min": [
+        -1.7351,
+        2.5059,
+        5.4874
+      ],
+      "tag": "porch front fascia"
+    },
+    {
+      "max": [
+        1.585,
+        1.01,
+        -1.405
+      ],
+      "min": [
+        -1.585,
+        0.22,
+        -2.315
+      ],
+      "tag": "desk"
+    },
+    {
+      "max": [
+        -0.88,
+        3.42,
+        3.46
+      ],
+      "min": [
+        -5.43,
+        0.22,
+        3
+      ],
+      "tag": "front"
+    },
+    {
+      "max": [
+        -5.11,
+        3.42,
+        3.2
+      ],
+      "min": [
+        -5.68,
+        0.22,
+        -3.2
+      ],
+      "tag": "side"
+    },
+    {
+      "max": [
+        -1.6,
+        3.1,
+        5.22
+      ],
+      "min": [
+        -1.96,
+        0.22,
+        4.86
+      ],
+      "tag": "post"
+    },
+    {
+      "max": [
+        -1.7,
+        1.24,
+        4.49
+      ],
+      "min": [
+        -2.36,
+        0.22,
+        3.85
+      ],
+      "tag": "planter"
+    },
+    {
+      "max": [
+        -0.98,
+        1.16,
+        8.73
+      ],
+      "min": [
+        -1.08,
+        0,
+        5.37
+      ],
+      "tag": "rail"
+    },
+    {
+      "max": [
+        -3.87,
+        1.34,
+        2.64
+      ],
+      "min": [
+        -4.94,
+        0.22,
+        -2.01
+      ],
+      "tag": "bench"
+    },
+    {
+      "max": [
+        -3.05,
+        1.22,
+        -2.08
+      ],
+      "min": [
+        -3.74,
+        0.22,
+        -2.78
+      ],
+      "tag": "planter"
+    },
+    {
+      "max": [
+        5.43,
+        3.42,
+        3.46
+      ],
+      "min": [
+        0.88,
+        0.22,
+        3
+      ],
+      "tag": "front"
+    },
+    {
+      "max": [
+        5.68,
+        3.42,
+        3.2
+      ],
+      "min": [
+        5.11,
+        0.22,
+        -3.2
+      ],
+      "tag": "side"
+    },
+    {
+      "max": [
+        1.96,
+        3.1,
+        5.22
+      ],
+      "min": [
+        1.6,
+        0.22,
+        4.86
+      ],
+      "tag": "post"
+    },
+    {
+      "max": [
+        2.36,
+        1.24,
+        4.49
+      ],
+      "min": [
+        1.7,
+        0.22,
+        3.85
+      ],
+      "tag": "planter"
+    },
+    {
+      "max": [
+        1.08,
+        1.16,
+        8.73
+      ],
+      "min": [
+        0.98,
+        0,
+        5.37
+      ],
+      "tag": "rail"
+    },
+    {
+      "max": [
+        4.94,
+        1.34,
+        2.64
+      ],
+      "min": [
+        3.87,
+        0.22,
+        -2.01
+      ],
+      "tag": "bench"
+    },
+    {
+      "max": [
+        3.74,
+        1.22,
+        -2.08
+      ],
+      "min": [
+        3.05,
+        0.22,
+        -2.78
+      ],
+      "tag": "planter"
+    }
+  ],
+  "revision": {
+    "base_commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+    "fixed_box_count": 21,
+    "replace": "replace clinic.json once, not 19+21 or coexistence",
+    "rollback": "defer this clinic slice and restore approved world baseline; never enable the superseded broad roof proxy at this active site.",
+    "schema": "orom.lr097.clinic-porch/1",
+    "scope": "porch shape revision only; no native runtime or terrain claim",
+    "source_git_blobs": {
+      "clinic.json": "0b6e3c78acd96fe6075564fa647e27e101308d3b",
+      "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+      "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      "suman_far.glb": "7cb6652730ded69db92c6fb92db1df0293fbf9af",
+      "suman_near.glb": "d94e91827ba48ada3b057d30407c560b3ddd0db8"
+    },
+    "source_overhead_guard_m": 0.0001,
+    "visual_lod": "Keep near for waiting-room occupancy, immediate approach, room/door/seat visibility in any view or uncertain state. If required near is unavailable, defer placement. No collision changes at LOD transitions."
+  },
+  "route_sweep": {
+    "height": 2.0,
+    "radius": 0.75,
+    "x": 0,
+    "z": [
+      8.7,
+      -0.47
+    ]
+  },
+  "signs": [
+    "МАРКАЗИ САЛОМАТӢ",
+    "ҚАБУЛ"
+  ],
+  "units": "metres",
+  "walkable": {
+    "level_boxes_min_max": [
+      [
+        -5.4,
+        0,
+        -3.2,
+        5.4,
+        0.22,
+        3.2
+      ],
+      [
+        -2.3,
+        0,
+        3.2,
+        2.3,
+        0.22,
+        5.4
+      ]
+    ],
+    "ramp_cross_section_zy": [
+      [
+        5.4,
+        0
+      ],
+      [
+        5.4,
+        0.22
+      ],
+      [
+        8.7,
+        0
+      ]
+    ],
+    "ramp_top": [
+      [
+        -1.08,
+        0.22,
+        5.4
+      ],
+      [
+        1.08,
+        0.22,
+        5.4
+      ],
+      [
+        1.08,
+        0,
+        8.7
+      ],
+      [
+        -1.08,
+        0,
+        8.7
+      ]
+    ]
+  }
+}

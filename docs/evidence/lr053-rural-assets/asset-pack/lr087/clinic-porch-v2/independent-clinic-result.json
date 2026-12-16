@@ -1,0 +1,89 @@
+{
+  "a35_or_runtime_budget_verified": false,
+  "all_route_support_reserve_m": 0.79,
+  "apk_authorized": false,
+  "author_contract_sha256": "29f45094321b2904c72d845056cba45edc63330e1f3d996c7cd2c7b870984fa3",
+  "defers_if_required_near_unavailable": true,
+  "fixed_min_walk_witness_m": 0.265,
+  "fixed_shapes_unchanged_across_visual_lod": 21,
+  "fixed_widened_axis_witness_m": 0.14,
+  "modeled_jump": {
+    "fascia": {
+      "actual_downward_faces_m": {
+        "far": 2.50600004,
+        "near": 2.50600004
+      },
+      "first_new_contact_tick": 7,
+      "fixed_new_contact_m": 2.5059,
+      "fixed_new_tag": "porch front fascia",
+      "fixed_old_contact_m": 2.506,
+      "fixed_old_tag": "porch roof",
+      "unobstructed_top_m": 2.902
+    },
+    "lintel": {
+      "actual_downward_faces_m": {
+        "far": 2.49000001,
+        "near": 2.49000001
+      },
+      "first_new_contact_tick": 7,
+      "fixed_new_contact_m": 2.49,
+      "fixed_new_tag": "lintel",
+      "fixed_old_contact_m": 2.49,
+      "fixed_old_tag": "lintel",
+      "unobstructed_top_m": 2.91
+    },
+    "porch_center": {
+      "actual_downward_faces_m": {
+        "far": 2.99000001,
+        "near": 2.99000001
+      },
+      "first_new_contact_tick": null,
+      "fixed_new_contact_m": 2.9899,
+      "fixed_new_tag": "porch soffit",
+      "fixed_old_contact_m": 2.506,
+      "fixed_old_tag": "porch roof",
+      "unobstructed_top_m": 2.91
+    },
+    "waiting": {
+      "actual_downward_faces_m": {
+        "far": 3.42000008,
+        "near": 3.42000008
+      },
+      "first_new_contact_tick": null,
+      "fixed_new_contact_m": 3.22,
+      "fixed_new_tag": "upper",
+      "fixed_old_contact_m": 3.22,
+      "fixed_old_tag": "upper",
+      "unobstructed_top_m": 2.91
+    }
+  },
+  "native_forecourt_or_collision_verified": false,
+  "refused": {
+    "reception_route_padding_loss": "rejected",
+    "single_lod_skin_missing": "rejected",
+    "stock_broad_box_breaks_modeled_jump": "rejected",
+    "toe_disc_overhang": "rejected"
+  },
+  "routes": {
+    "far": {
+      "physical_atlas_sha256": "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8",
+      "seam_probes": 24,
+      "triangle_clipped_projected_walk_margin_m": 0.59,
+      "widened_axis_margin_m": 0.14
+    },
+    "near": {
+      "physical_atlas_sha256": "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8",
+      "seam_probes": 24,
+      "triangle_clipped_projected_walk_margin_m": 0.26499997,
+      "widened_axis_margin_m": 0.14
+    }
+  },
+  "scope": "independent source-only binary and paired-clinic proxy review",
+  "shared_closed_cuboids": [
+    "porch front fascia",
+    "porch soffit",
+    "porch top slab"
+  ],
+  "stock_commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+  "unchanged_nonporch_proxies": 18
+}

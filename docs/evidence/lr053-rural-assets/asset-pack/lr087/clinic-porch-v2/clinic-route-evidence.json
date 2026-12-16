@@ -1,0 +1,223 @@
+{
+  "continuous_support": {
+    "external_site_y_at_toe_m": 0.0,
+    "minimum_lateral_support_reserve_m": 0.79,
+    "ramp_to_porch_seam_height_m": 0.0,
+    "support_partitions_xz": {
+      "hall": [
+        -5.4,
+        5.4,
+        -3.2,
+        3.2
+      ],
+      "porch": [
+        -2.3,
+        2.3,
+        3.2,
+        5.4
+      ],
+      "ramp": [
+        -1.08,
+        1.08,
+        5.4,
+        8.7
+      ]
+    },
+    "toe_before_only_matched_support_m": 0.02
+  },
+  "contract_sha256": "29f45094321b2904c72d845056cba45edc63330e1f3d996c7cd2c7b870984fa3",
+  "input_git_blobs": {
+    "clinic.json": "0b6e3c78acd96fe6075564fa647e27e101308d3b",
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+    "suman_far.glb": "7cb6652730ded69db92c6fb92db1df0293fbf9af",
+    "suman_near.glb": "d94e91827ba48ada3b057d30407c560b3ddd0db8"
+  },
+  "jump_model": {
+    "gravity_m_s2": 18.0,
+    "speed_m_s": 5.7,
+    "stock_height_m": 1.74,
+    "stock_radius_m": 0.29,
+    "tick_hz": 60,
+    "witnesses": {
+      "entrance_lintel": {
+        "exact_mesh_contact_top_m": {
+          "far": 2.49,
+          "near": 2.49
+        },
+        "free_top_m": 2.91,
+        "stock_proxy": "lintel",
+        "stock_top_contact_m": 2.49,
+        "v2_modeled_contact_tick": 7,
+        "v2_proxy": "lintel",
+        "v2_top_contact_m": 2.49,
+        "xz_m": [
+          0,
+          3.11
+        ]
+      },
+      "porch_center": {
+        "exact_mesh_contact_top_m": {
+          "far": 2.99,
+          "near": 2.99
+        },
+        "free_top_m": 2.91,
+        "stock_proxy": "porch roof",
+        "stock_top_contact_m": 2.506,
+        "v2_modeled_contact_tick": null,
+        "v2_proxy": "porch soffit",
+        "v2_top_contact_m": 2.9899,
+        "xz_m": [
+          0,
+          4.4
+        ]
+      },
+      "porch_fascia": {
+        "exact_mesh_contact_top_m": {
+          "far": 2.506,
+          "near": 2.506
+        },
+        "free_top_m": 2.902,
+        "stock_proxy": "porch roof",
+        "stock_top_contact_m": 2.506,
+        "v2_modeled_contact_tick": 7,
+        "v2_proxy": "porch front fascia",
+        "v2_top_contact_m": 2.5059,
+        "xz_m": [
+          0,
+          5.52
+        ]
+      },
+      "public_waiting": {
+        "exact_mesh_contact_top_m": {
+          "far": 3.4200001,
+          "near": 3.4200001
+        },
+        "free_top_m": 2.91,
+        "stock_proxy": "upper",
+        "stock_top_contact_m": 3.22,
+        "v2_modeled_contact_tick": null,
+        "v2_proxy": "upper",
+        "v2_top_contact_m": 3.22,
+        "xz_m": [
+          2.55,
+          0.65
+        ]
+      }
+    }
+  },
+  "lod_budgets": {
+    "far": {
+      "draw_primitives": 2,
+      "sha256": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58",
+      "texture_sha256": "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8",
+      "triangles": 1336
+    },
+    "near": {
+      "draw_primitives": 2,
+      "sha256": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732",
+      "texture_sha256": "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8",
+      "triangles": 5880
+    }
+  },
+  "negative_controls": [
+    "stock_broad_canopy",
+    "missing_porch soffit",
+    "missing_porch top slab",
+    "missing_porch front fascia",
+    "old_and_new_canopies_installed",
+    "placeholder_wrong_aperture",
+    "low_blocker_in_waiting_path",
+    "reception_counter_intrusion",
+    "altered_ramp_high_edge",
+    "approach_beyond_pinned_toe"
+  ],
+  "route_xz_m": [
+    [
+      0,
+      8.39
+    ],
+    [
+      0,
+      5.4
+    ],
+    [
+      0,
+      3.11
+    ],
+    [
+      0,
+      0.65
+    ],
+    [
+      2.55,
+      0.65
+    ],
+    [
+      2.55,
+      -0.4
+    ],
+    [
+      2.12,
+      -0.4
+    ],
+    [
+      2.12,
+      0.65
+    ],
+    [
+      2.55,
+      0.65
+    ],
+    [
+      0,
+      0.65
+    ],
+    [
+      0,
+      -0.85
+    ],
+    [
+      0,
+      0.65
+    ],
+    [
+      0,
+      3.11
+    ],
+    [
+      0,
+      5.4
+    ],
+    [
+      0,
+      8.39
+    ]
+  ],
+  "routes": {
+    "far": {
+      "clear_aperture_rays": 9,
+      "limiting_set": "tri:148",
+      "min_margin_m": 0.59,
+      "offset_axis_extra_m": 0.14,
+      "segments": 14,
+      "support_probes": 33
+    },
+    "fixed": {
+      "limiting_set": "desk",
+      "min_margin_m": 0.265,
+      "offset_axis_extra_m": 0.14,
+      "segments": 14
+    },
+    "near": {
+      "clear_aperture_rays": 9,
+      "limiting_set": "tri:4352",
+      "min_margin_m": 0.265,
+      "offset_axis_extra_m": 0.14,
+      "segments": 14,
+      "support_probes": 33
+    }
+  },
+  "scope": "source geometry only; native collision, terrain, people, performance, release and APK not tested",
+  "source_commit": "8e6b7fefacc2710a685c742ac873347f978f840e"
+}
