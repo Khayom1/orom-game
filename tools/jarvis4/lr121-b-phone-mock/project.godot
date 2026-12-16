@@ -1,0 +1,14 @@
+; Standalone only, not a project override.
+config_version=5
+
+[application]
+config/name="OROM J4 Mock Phone"
+run/main_scene="res://mock_panel.tscn"
+
+[display]
+window/size/viewport_width=390
+window/size/viewport_height=780
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0392, 0.0784, 0.1176, 1)

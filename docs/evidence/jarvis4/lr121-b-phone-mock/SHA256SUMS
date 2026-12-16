@@ -1,0 +1,7 @@
+393462782b2686720d24ded9512e2654b39d4a5444de9849d8c79cf8bd3de45a  docs/evidence/jarvis4/lr121-b-phone-mock/README.md
+07a9c6b0c94bf329f361d315b90d0044823c10c020074c703c61b241300465da  tests/jarvis4/lr121-b-phone-mock/run_headless.py
+2b6379c514fd92584fcc365668abcd076cac8acc8eab58df46270c2205d98694  tests/jarvis4/lr121-b-phone-mock/test_mock.gd
+d98e8ba3398e934e373adcd5fa20fdcd3b2b5037648a5414543578e19814f7a1  tools/jarvis4/lr121-b-phone-mock/mock_panel.gd
+79603c2b0a583817e585cf95c58c298227d56d1d6ad3281cee0a5167e2180a9b  tools/jarvis4/lr121-b-phone-mock/mock_panel.tscn
+46f919387df863f157bfc7ece8b8772fd1709e0ad6e65908db216c464fd3f81c  tools/jarvis4/lr121-b-phone-mock/mock_phone.gd
+427d4135f8d440b4cd90af4a13a45e1124d9b8eccc237d99bf2bce9cafcda879  tools/jarvis4/lr121-b-phone-mock/project.godot
