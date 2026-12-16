@@ -9,6 +9,8 @@ var food_carried := 0
 func _ready() -> void:
 	super._ready()
 	if visuals_enabled:
+		if avatar != null and ecosystem != null and ecosystem.get("profiles") is Array:
+			preload("res://game/household_appearance.gd").equip(avatar, actor_id, ecosystem.profiles)
 		var prop:=preload("res://game/rural_carry_visual.gd").new()
 		prop.setup(self,ecosystem.player if ecosystem!=null else null)
 		add_child(prop)
