@@ -1,14 +1,13 @@
 # OROM — traceable requirements and acceptance ledger
 
-**Checkpoint: 15 December 2026; LR-001–LR-028.** This is a requirements ledger,
-not a completion score or a promise of AAA/commercial readiness. A request being
+**Continuation on 16 December 2026 UTC.** All 68 original requirements and LR-001 through LR-030 are tracked. The dated continuation table takes precedence over the historical rows below for the same scope. Device acceptance, commercial release and final art remain open. A request being
 read, a task being assigned, source being present, a local test passing, and a
 shipped/device-accepted result are separate states. Earlier compatible requests
 remain binding when a later request arrives.
 
 The complete owner inbox was read directly from
 [live-requests/LIVE_REQUESTS.md](https://github.com/Khayom1/orom-game/blob/live-requests/LIVE_REQUESTS.md),
-blob **`927041ed070b1f0076b25ac9eaf17a165b9e87ee`**. It is owner-controlled and
+blob **`5ebf430082d618c1d3756faa8bd6f9c8f977b2e5`**. It is owner-controlled and
 has not been edited or merged. Original scope below is reconciled from the
 retained 0.4/0.5 engineering records, the owner's handset reference images,
 the originating vehicle/phone/control and rural-expansion requirements retained
@@ -16,6 +15,26 @@ by the lead, and the complete live requests. It is not presented as a verbatim
 transcript of lost executor/chat state. [PR2](https://github.com/Khayom1/orom-game/pull/2)
 and the [coordination registry](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/TASKS.json)
 record dated acknowledgments, current claims, reservations and handoffs.
+
+## Current engineering handoff
+
+The owner asked the continuing lead to take responsibility for all three roles. No new session was launched. The last recorded Terrain, Fauna and former Lead activity on 15 December was around 20:15, 20:16 and 20:18 UTC respectively. Their present availability is unknown. Fresh acknowledgements requested through [PR2](https://github.com/Khayom1/orom-game/pull/2) remain outstanding. The original drafts and branches stay intact. This lead works on `integration/orom-continuation` from [ed99e25](https://github.com/Khayom1/orom-game/commit/ed99e25fd60b768f56492a0b873c452442d1e1e4). All references below are repository commits. Prior test results stay bound to their original source.
+
+| Assigned work | Recovered state and requirement IDs | Next acceptance |
+|---|---|---|
+| LEAD-PERFORMANCE-02 | M01–05, LR-022/023. The capsule change reduced sampled physics time in the previous walk but whole-game FPS fell from 2.169 to 1.952 in that software run. Stream batching in [335f408](STREAM_FINALIZE_BUDGET_17.md) retained geometry and reduced functional readiness times. The soft work limit still overruns. Automatic render limits are composed in ed99e25. | The 99d6fe8 display preflight failed. [Run 49696076277](https://github.com/Khayom1/orom-game/actions/runs/49696076277) exercises the reviewed a5e0f32 startup repair with all original scene bounds. Audit the 480 raw intervals and eight images, then compare ordinary walking, driving and village/fog load with live gameplay services. Retain the separate 0.4 comparison and physical A35 30 FPS gate. |
+| LEAD-FOUNDATION-02 | H03–10, V01–06, P01–12, A01–04, G01–03. Night, lifecycle, measured contacts, weather and water are composed through 7130145. [Water run 49625285403](https://github.com/Khayom1/orom-game/actions/runs/49625285403) passed five exact clear pairs. [Steering run 49634274113](https://github.com/Khayom1/orom-game/actions/runs/49634274113) succeeded on f9c9586. The 630b799 rim and 3fb2ab8 phone memory timer correction (33 scoped checks) remain separate. | Inspect the 19 original cabin and pose views and actual movie, integrate the reviewed changes, exercise moving and seated skin, media and audio in the combined game. Distant terrain, human weight and commercial voice rights remain open. |
+| LEAD-DELIVERY-03 | N01–04, D01–04, V07–08, W09. Authority timing corrected in QA. Baseline 104 host plus 129 client checks passed. A later combined host terminated by signal and its run stays incomplete. d4450e6 contains the host foreground fix (55 and 22 isolated assertions). Code16 remains the only accepted delivery in this series. | Repeat full combined authority, versioned persistence and media checks. Verify actual in-place update from code16, same package/certificate, ordinary 24-minute soak, real new ARM64 version above 16, native Android and independent artifact inspection. No signer substitution or removal of existing user data. |
+| TERRAIN-02 | W01–02, W12, G02–03. [PR3](https://github.com/Khayom1/orom-game/pull/3) d3bf3bc has 143 image and 167 gameplay assertions. The original cost attempt exited 247 without a report. | Use the original four-view ABBA comparison and retain 960 intervals. Review wet soil, glare, protected shore, raw costs and manifest before integration. |
+| TERRAIN-03 | W01, W11, H06–07. [PR6](https://github.com/Khayom1/orom-game/pull/6) 2653af2 passed mesh 17 and survey 56. Production mesh and collider agree within 0.018 mm over 261 points. Analytic ground differs by up to 0.4915 m. Two finite-water samples cross existing 8 and 10 cm predicates. | Reproduce contacts in the actual world, use measured support where available, keep bridge and finite water authority. Inspect moving reeds, bank and mouth, test wade, stone, drink, swim, save, LAN and cost. |
+| TERRAIN-04 | W01, W04, W10, H10, G02. [PR7](https://github.com/Khayom1/orom-game/pull/7) 6261c38 preserves the dedicated adapter and authored rural tree LODs. Six launcher tests passed. | Execute mesh, orchard, contact, moving LOD, render, memory and time observations. Keep the existing shore trees and porch perches. |
+| FAUNA-03 | W14, A01, G02. [PR4](https://github.com/Khayom1/orom-game/pull/4) 1ad8cc5 has a verified 11,326-triangle rig, import, 98 posed assertions, fauna 18, world 18 and motion 12. dbc1feb is a separate proposed ear, horn and hoof refinement. | Resume from the original flee gate. Retain turn, behavior, recovery, lifecycle, mixer, save, main motion, refuge and cost checks. Generate and inspect the refined mesh with all 15 bones, 64 sole anchors, two opaque surfaces and at most 12,000 triangles. |
+| FAUNA-04 | W13, H08, A01, N01. [PR8](https://github.com/Khayom1/orom-game/pull/8) 586871d fixes a source-level unfair occlusion queue. The four new bird suites and shared adapters await execution and integration. | Verify landing and feeding on the imported skin, moving occlusion, alarm, weather, bounded sound and flight. Bind authoritative observers, horn, role resets and continuous replica time. Preserve seven birds and six public states. |
+| FAUNA-05 | W14, V08, N01–02. [PR9](https://github.com/Khayom1/orom-game/pull/9) b66858d has bounded spacing and vehicle avoidance. Only the launcher has been tested. | Run the five herd and two physical vehicle scenarios and all original checks, including 80 refuge frames. Verify restoration, actual contacts, weight and settled-pose work. |
+
+The owner has returned. No immediate owner decision is needed. Commercial use of the existing 121 Meta MMS clips remains restricted. A physical handset, two-phone acoustics and an independent natural-language listening assessment remain external acceptance needs. Keep W1 and W2 after the foundation, with the same FAUNA-02 poultry identity and the later optional phase E. A new APK is an intermediate milestone. Preserve `main`, the read-only inbox and all historical failures.
+
+## Recovered record through 15 December 2026
 
 ## 1. Source and evidence boundaries
 
@@ -195,7 +214,7 @@ art, bounded simulation/audio and new save/LAN review after foundation gates.
 | **D03 — zero abandonment and supported durable recovery** | Git checkpoints and original evidence preserved; executor losses, emergency_ro, malformed cache and genuine failures documented. E16/E62/EM. | LEAD-DELIVERY-03/all roles: retain all unfinished requirements/IDs, original failures, exact hashes and stop/handoff notices. Use supported tools, no remount/security bypass/hidden process/automatic restart/extra paid services or Codex/Work launch. |
 | **D04 — disciplined cooperative autonomy** | Two owner-launched helpers have separate branches/status/PRs; lead controls shared source and delivery. [Communication protocol](https://github.com/Khayom1/orom-game/blob/coordination/orom-05-parallel/coordination/COMMUNICATION.md). | All nine packages: distinct ownership, fresh SHA/non-force publication, checkpoints and explicit test reservations. Queued work is not a live session; no duplicate CI or status-only busywork. LR027/028 replace only LR021's portfolio-size limit. |
 
-## 9. Individual live-request coverage — nothing silently dropped
+## 9. Individual live-request coverage
 
 The inbox's own `Status: NEW` text is not rewritten by this ledger. The following
 are engineering tracking states; acknowledgments and outcomes retain their
@@ -230,7 +249,9 @@ actual dated PR/checkpoint records rather than being inferred from code.
 | **LR-025** | Foundation first, substantial world next, direct LR010 accounting: G01,M01,F→W1/W2→E. | [Accountability record](LR010_FOUNDATION_ACCOUNTABILITY.md) explicitly says standard not delivered; actual changes, unfinished work, technical recovery and sequencing are named. Foundation/deployment/device/listening gaps cannot be hidden by expansion. |
 | **LR-026** | Owner sleeping; request only essential unblock: LEAD-DELIVERY-03/D03. | **No immediate owner action required** for authorized independent work at this checkpoint. Later A35/settings/raw benchmark and subjective/two-phone tests are useful acceptance dependencies, not reason to demand routine confirmation or wake owner. Preserve durable end notice. |
 | **LR-027** | Three substantial assigned helper packages: section2,D04. | TERRAIN-02/03/04 and FAUNA-03/04/05 are published in coordination1bf71 and explicitly acknowledged in PR2 comments7742207516/7742132944, with safe sequencing; FAUNA-02 poultry retained later. Three open packages do not mean three concurrent edits/tests. Replenish genuine completed work; no task ID reuse or fabricated busywork. |
-| **LR-028** | Lead also has three; complete traceable coverage: entire ledger and LEAD-PERFORMANCE-02/LEAD-FOUNDATION-02/LEAD-DELIVERY-03. | This reconciled ledger is the concrete artifact, pending lead publication with nine-package registry. Maintain it across checkpoints/handoffs, preserve every unfinished original/live requirement, distinguish all acceptance states, and do not mark whole OROM complete. |
+| **LR-028** | Lead also has three; complete traceable coverage: entire ledger and LEAD-PERFORMANCE-02/LEAD-FOUNDATION-02/LEAD-DELIVERY-03. | The original ledger was published at 1a4f06f with the nine-package registry and is maintained through this continuation. Maintain it across checkpoints/handoffs, preserve every unfinished original/live requirement, distinguish all acceptance states, and do not mark whole OROM complete. |
+| **LR-029** | Owner available again, D03–04. | ACK on PR2. Availability supersedes LR-026 only. No immediate assistance needed. Updated session evidence is in the dated handoff. |
+| **LR-030** | Liveness and safe continuity, D03–04. | ACK on PR2 with requests CONT-TERRAIN-001 and CONT-FAUNA-001. Only this continuation is confirmed active. No fresh replies observed at takeover. Preserve the nine packages and all outstanding evidence until actual handoff. |
 
 ## 10. Historical context and next acceptance order
 
