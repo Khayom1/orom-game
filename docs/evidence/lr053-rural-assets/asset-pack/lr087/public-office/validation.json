@@ -1,0 +1,49 @@
+{
+  "near": {
+    "vertices": 4379,
+    "triangles": 2352,
+    "bytes": 132608,
+    "materials": 17,
+    "aabb_m": [
+      [
+        -4.64,
+        -0.045,
+        -3.58
+      ],
+      [
+        4.64,
+        4.046,
+        7.92
+      ]
+    ]
+  },
+  "far": {
+    "vertices": 1013,
+    "triangles": 580,
+    "bytes": 36556,
+    "materials": 11,
+    "aabb_m": [
+      [
+        -4.64,
+        -0.045,
+        -3.58
+      ],
+      [
+        4.64,
+        4.046,
+        7.92
+      ]
+    ]
+  },
+  "triangle_reduction_percent": 75.34,
+  "statically_checked": {
+    "sampled_center_points": 315,
+    "center_probe_diameter_m": 1.32,
+    "public_turn_disk_m": 1.5,
+    "synthetic_collision_only": true
+  },
+  "material_factors": "embedded linear base color derived from documented sRGB palette; no textures, no external dependencies",
+  "source_placement": "compare frozen #64 local convention before native integration",
+  "physical_runtime": "NOT RUN",
+  "pixel_evidence": "software raster from exact decoded GLBs for exterior; visitor cutaway from same source geometry using group mask"
+}

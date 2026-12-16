@@ -1,0 +1,266 @@
+{
+  "axes": "x width, y up, z front; metres; building centered at x0,z0; y0 at the front access route",
+  "shell_width_m": 8.64,
+  "shell_depth_m": 6.18,
+  "roof_peak_m": 4.046,
+  "entry": {
+    "front_axis": "+Z",
+    "minimum_clear_width_m": 1.387,
+    "clear_height_m": 1.99,
+    "finished_floor_m": 0.24,
+    "public_ramp_width_m": 1.72,
+    "run_m": 3.24,
+    "rise_m": 0.24,
+    "grade_percent": 7.4074,
+    "landing_depth_m": 1.56,
+    "clear_turn_diameter_m": 1.5,
+    "turn_center_xz_m": [
+      0,
+      1.64
+    ],
+    "use_case": "fictional static visitor entry; not an accessibility certification"
+  },
+  "collision_source": "original abstract axis-aligned proxies and a walkable ramp plane; not linked to Godot",
+  "boxes": [
+    {
+      "name": "visitor floor and foundation",
+      "min": [
+        -4.36,
+        -0.04,
+        -3.12
+      ],
+      "max": [
+        4.36,
+        0.24,
+        3.18
+      ]
+    },
+    {
+      "name": "front landing",
+      "min": [
+        -2.1,
+        0,
+        3.12
+      ],
+      "max": [
+        2.1,
+        0.24,
+        4.68
+      ]
+    },
+    {
+      "name": "facade west of entry",
+      "min": [
+        -4.32,
+        0.24,
+        2.89
+      ],
+      "max": [
+        -0.703,
+        3.03,
+        3.182
+      ]
+    },
+    {
+      "name": "facade east of entry",
+      "min": [
+        0.703,
+        0.24,
+        2.89
+      ],
+      "max": [
+        4.32,
+        3.03,
+        3.182
+      ]
+    },
+    {
+      "name": "entry header",
+      "min": [
+        -0.84,
+        2.23,
+        2.89
+      ],
+      "max": [
+        0.84,
+        3.03,
+        3.182
+      ]
+    },
+    {
+      "name": "open decorative leaf and grip",
+      "min": [
+        -0.81,
+        0.28,
+        2.56
+      ],
+      "max": [
+        -0.684,
+        2.18,
+        3.04
+      ]
+    },
+    {
+      "name": "west porch post",
+      "min": [
+        -1.875,
+        0.24,
+        4.24
+      ],
+      "max": [
+        -1.605,
+        2.54,
+        4.474
+      ]
+    },
+    {
+      "name": "east porch post",
+      "min": [
+        1.605,
+        0.24,
+        4.24
+      ],
+      "max": [
+        1.875,
+        2.54,
+        4.474
+      ]
+    },
+    {
+      "name": "public room west wall",
+      "min": [
+        -4.32,
+        0.22,
+        -3.04
+      ],
+      "max": [
+        -3.81,
+        3.03,
+        3.09
+      ]
+    },
+    {
+      "name": "public room east wall",
+      "min": [
+        3.81,
+        0.22,
+        -3.04
+      ],
+      "max": [
+        4.32,
+        3.03,
+        3.09
+      ]
+    },
+    {
+      "name": "public room blank backdrop",
+      "min": [
+        -4.1,
+        0.24,
+        -0.69
+      ],
+      "max": [
+        4.1,
+        2.83,
+        -0.49
+      ]
+    },
+    {
+      "name": "exterior rear shell",
+      "min": [
+        -4.32,
+        0.22,
+        -3.09
+      ],
+      "max": [
+        4.32,
+        3.03,
+        -2.84
+      ]
+    },
+    {
+      "name": "bench",
+      "min": [
+        -3.175,
+        0.245,
+        1.155
+      ],
+      "max": [
+        -1.64,
+        0.865,
+        1.66
+      ]
+    },
+    {
+      "name": "low reception counter",
+      "min": [
+        0.83,
+        0.244,
+        0.01
+      ],
+      "max": [
+        1.62,
+        0.986,
+        0.69
+      ]
+    },
+    {
+      "name": "reception counter",
+      "min": [
+        1.54,
+        0.244,
+        0.01
+      ],
+      "max": [
+        3.71,
+        1.257,
+        0.69
+      ]
+    }
+  ],
+  "ramp_top_vertices_xyz": [
+    [
+      -0.86,
+      0,
+      7.92
+    ],
+    [
+      0.86,
+      0,
+      7.92
+    ],
+    [
+      0.86,
+      0.24,
+      4.68
+    ],
+    [
+      -0.86,
+      0.24,
+      4.68
+    ]
+  ],
+  "anchors": {
+    "approach": [
+      0,
+      0,
+      7.92
+    ],
+    "landing": [
+      0,
+      0.24,
+      3.92
+    ],
+    "threshold": [
+      0,
+      0.24,
+      3.17
+    ],
+    "visitor_turn": [
+      0,
+      0.24,
+      1.64
+    ]
+  },
+  "expected_lod": "suggest trial 22–32 m crossfade after device profiling; do not use far mesh for collision or near visitor shots"
+}
