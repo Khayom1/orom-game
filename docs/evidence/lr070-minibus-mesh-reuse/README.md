@@ -1,6 +1,6 @@
 # LR-070 · Reuse existing Rohbalad mesh sections, not prebuilt scenes
 
-**Isolated source candidate; not yet native verified.** Exact [fleet #38](https://github.com/Khayom1/orom-game/pull/38)
+**Scoped native geometry verified; one preliminary paired route, wider acceptance pending.** Exact [fleet #38](https://github.com/Khayom1/orom-game/pull/38)
 `f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8` is the only parent.
 [Rejected async prefab #47](https://github.com/Khayom1/orom-game/pull/47)
 and [rejected descriptor #51](https://github.com/Khayom1/orom-game/pull/51)
@@ -30,6 +30,40 @@ also cautions about loading more shared meshes than needed; individual
 authored parts are reused here, not a common full-scene prefab. These are
 public technical references checked on 2026-12-16, not asset/algorithm imports,
 and not evidence of BeamNG fidelity.
+
+## Exact initial native evidence
+
+Tested exact candidate `6960a0fe5f4204114986f6e11935f02c95b126ed` with official Godot 4.6.3
+and independently copied exact #38 art. **14/14** geometry/assembly checks
+passed without warnings or errors: untouched shader/material properties and mesh
+arrays, independent moving parts, no startup cached data, maximum 8 neutral
+plus 7 white plus 7 beige sections, and **632,436 bytes** of raw retained
+mesh buffers. This is a storage payload, not whole engine or GPU memory.
+In the within-process author microprobe, warm white took 0.184 ms versus
+35.806 ms original; do not use that context to claim a first-class load fix.
+
+One clean cold A/B whole-Main run visited the same five exact bays in order
+(ref → candidate). Both peak offline residency 2 and four legacy slots stayed
+unchanged. The first-cold actor remained expensive, and scenario-dependent
+incidental attachments differed eight total versus six, so no controlled
+causation claim is made for changed whole-scene startup/traversal noise.
+
+| Headless native CPU proxy | #38 reference | Candidate |
+| --- | ---: | ---: |
+| Main startup | 4.722 s | 3.393 s |
+| Whole startup + route | 13.608 s | 10.507 s |
+| Total native process elapsed | 16.448 s | 12.438 s |
+| First process-cold targeted minibus attach | 151.733 ms | 122.865 ms |
+| Targeted attach median | 32.823 ms | 1.570 ms |
+| Wall frame p95 | 185.698 ms | 154.540 ms |
+| Wall frame peak | 297.904 ms | 191.781 ms |
+| Peak process RSS | 406,948 KiB | 405,432 KiB |
+
+The first process-cold spike is **not solved**. This is one preliminary
+pair, not repeatable ABBA acceptance, a controlled full set of incidental
+admissions, a new drive/ownership/LAN run, or an A35 result. Preserve normal
+gameplay and absolute tail gates before integration. See [native-geometry-and-first-pair.json](native-geometry-and-first-pair.json)
+for exact receipts; this review is not an APK.
 
 ## Acceptance
 
@@ -61,4 +95,4 @@ and not evidence of BeamNG fidelity.
    build and physical Galaxy A35 separately. Headless timings are CPU proxies,
    not rendered FPS, GPU memory, Android release or BeamNG simulation parity.
 
-No verification result is inferred from this passing source review alone.
+Only the explicitly reported geometry and first paired route are verified.
