@@ -20,4 +20,14 @@ Sampled each authored straight segment and the preceding shortest yaw turn at 10
 
 Use the approved exact-source/cache receipt and fresh original-equivalent bakes. In one isolated Godot 4.6.3 native slot execute `godot --headless --path PROJECT --script res://qa/lr060_chashmasor_sheep_pilot_test.gd` and retain real exit, verbose checks and log hash. Require a verified existing village with actual clipped ground collision, no default animals from this pilot, correct named pair only after valid source and native spawn checks, rejection of a mutated dam link and temporary hidden obstruction, and grounded render stages. Require the player to use ordinary W, unchanged context gate/water/feed, physically safe player yield, fixed finite demo stock, walking the covered floor and round trip, geometry-derived body/stock/gate distances, bounded movement with visible hooves, normal player exit and closure, and the four prior pasture IDs plus old home links unchanged. Fixture test contract is additive; rerun the exact original empty-yard gate separately. A skeleton/pose-only run, authored catalog, spoofed stock count, or script parser alone does not count.
 
+## Exact failed native attempt retained
+
+Exact `c9a9d386aa138d0984a7588d5f6404f6affe94d7` passed cold import (851 tracked files, 91 allowed assets), and all 48 fresh bakes matched retained manifest `6fc354f77c495917e72fac2ffe38169c3e98fdbee3e01e819dc29e7d44af1a3d`. Native Main never loaded: Godot 4.6.3 reported it could not infer the type of `local_to` from an expression using the dynamically typed yard layout. The stuck failed session was then stopped, exit 130; no gameplay check ran. The isolated follow-up declares that expression's existing type `Transform3D` explicitly and changes neither simulation nor acceptance assertions.
+
+- Cold import receipt SHA‑256: `fb1798fe6bb70b55405d1bbe99623fa65a0a76dd6644007bce4d3b75a4b411ed`.
+- Bake log SHA‑256: `1293778c53c26e07c25d097a4451b7f2c9d74d15e4feaf2ac95b3ed9067b12c7`.
+- Failed Main log SHA‑256: `61e9e7296ac3ac62b12dc6679698b3209b1f964b7310c12e0c5fb64cc97893c1`.
+
+Before any longer native retry, require a bounded `--check-only --script res://qa/lr060_chashmasor_sheep_pilot_test.gd` on the corrected exact checkout with vetted imports under the shared runner allocation. Require clean output and exit after dependency compilation, then run the unchanged ordinary Main gate.
+
 **Source review draft; exact native evidence is not yet attached.** No decision about inclusion in ordinary gameplay, persistent ownership, hardware performance, signing or release.

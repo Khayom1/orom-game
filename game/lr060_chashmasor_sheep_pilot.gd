@@ -264,7 +264,7 @@ func _track(actor:Mover,delta:float)->void:
 	# Conservative distance of an oriented box edge to the deepest safe
 	# alternative of the existing hinge sweep rectangle.
 	var shape:=actor.shape_pose(actor.global_position,actor.global_rotation.y)
-	var local_to:=pen.layout.global_transform.affine_inverse()*shape
+	var local_to:Transform3D=pen.layout.global_transform.affine_inverse()*shape
 	var extent_x:float=absf(local_to.basis.x.x)*actor.size.x*.5+absf(local_to.basis.z.x)*actor.size.z*.5
 	var extent_z:float=absf(local_to.basis.x.z)*actor.size.x*.5+absf(local_to.basis.z.z)*actor.size.z*.5
 	var basin_extents: Array[Vector2]=[Vector2(.375,.28),Vector2(.35,.35),Vector2(.32,.275)]
