@@ -1,0 +1,456 @@
+{
+  "components": {
+    "base": {
+      "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "files": {
+        "game/audio_manager.gd": {
+          "bytes": 13208,
+          "git_blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+          "repository_path": "game/audio_manager.gd",
+          "sha256": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7"
+        },
+        "game/dialogue.gd": {
+          "bytes": 4131,
+          "git_blob": "da6eda51185401c3a3f58f456108900048f5a51c",
+          "repository_path": "game/dialogue.gd",
+          "sha256": "6ef4f6e350867df105150db40ee42c4ac9ba70ca72dc646b9aaec8a56b30b05b"
+        },
+        "game/lan_session.gd": {
+          "bytes": 47267,
+          "git_blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+          "repository_path": "game/lan_session.gd",
+          "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+        },
+        "game/living_world.gd": {
+          "bytes": 22882,
+          "git_blob": "f1c8d8c3286ec67547f752052eb885f13cd38689",
+          "repository_path": "game/living_world.gd",
+          "sha256": "f9925f028376852f9ea609cb16a8ce22c7e3cab71866c35a64b135b34f390895"
+        },
+        "game/main.gd": {
+          "bytes": 46651,
+          "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+          "repository_path": "game/main.gd",
+          "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+        },
+        "game/main.tscn": {
+          "bytes": 163,
+          "git_blob": "4676d2643b5b667f8dfc82d6882ecb3563c3f86c",
+          "repository_path": "game/main.tscn",
+          "sha256": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21"
+        },
+        "game/phone_ui.gd": {
+          "bytes": 49519,
+          "git_blob": "fa3423762ce782b3a55e061c2128dc4af4512600",
+          "repository_path": "game/phone_ui.gd",
+          "sha256": "6b2d220df8079bf92b269c8fc213aeaf2dfd2506c458787ec782315c521ef207"
+        },
+        "game/player.gd": {
+          "bytes": 12101,
+          "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+          "repository_path": "game/player.gd",
+          "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+        },
+        "game/rural_layout.gd": {
+          "bytes": 21327,
+          "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+          "repository_path": "game/rural_layout.gd",
+          "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+        },
+        "game/settings_panel.gd": {
+          "bytes": 9563,
+          "git_blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+          "repository_path": "game/settings_panel.gd",
+          "sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+        },
+        "game/settlement.gd": {
+          "bytes": 30759,
+          "git_blob": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+          "repository_path": "game/settlement.gd",
+          "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+        },
+        "game/touch_controls.gd": {
+          "bytes": 17203,
+          "git_blob": "5c6ca5d191e9beb952beb38660edcbf90ff2a78e",
+          "repository_path": "game/touch_controls.gd",
+          "sha256": "bd4499a113f81150f84a869315e8012e440dde29c556b42b5a288e245283f689"
+        },
+        "game/village_layout.gd": {
+          "bytes": 1747,
+          "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+          "repository_path": "game/village_layout.gd",
+          "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+        },
+        "game/village_residents.gd": {
+          "bytes": 33856,
+          "git_blob": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6",
+          "repository_path": "game/village_residents.gd",
+          "sha256": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8"
+        },
+        "game/world_save.gd": {
+          "bytes": 19026,
+          "git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+          "repository_path": "game/world_save.gd",
+          "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+        },
+        "project.godot": {
+          "bytes": 826,
+          "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+          "repository_path": "project.godot",
+          "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+        }
+      },
+      "parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+      "prefix": "",
+      "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+    },
+    "dialogue": {
+      "commit": "780b96dd8d5342334182140685a2074ed3650bc8",
+      "files": {
+        "README.md": {
+          "bytes": 10064,
+          "git_blob": "c97c0546e2750e43dd73fcbcb7f6df333769bdf5",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/README.md",
+          "sha256": "28e7188010fdb7a67db3b29c2d8d72f72a1668eb7237735df235f9179ddb115c"
+        },
+        "audit_baseline.py": {
+          "bytes": 4143,
+          "git_blob": "b5af49a31c48a25dcb9be73c3bdf03619531426c",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/audit_baseline.py",
+          "sha256": "8d4115c0e4ce3b79d71c03dc92abcfed29e3fb4bec45211b706b88e44d2fc6dd"
+        },
+        "check_native_contract.gd": {
+          "bytes": 2336,
+          "git_blob": "94d4761610248fdfec7ff2a6425ae0c19a05dbbb",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/check_native_contract.gd",
+          "sha256": "eb29e07e7df6edc84474786f800204709b7604259112405542ac4a2838f80fd3"
+        },
+        "contextual_dialogue.py": {
+          "bytes": 23108,
+          "git_blob": "03d63c6bae5ab04a51ca2367323385216b53f368",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/contextual_dialogue.py",
+          "sha256": "a2b263b00c833a120793fb34b3cc131a1c7d2ddf26c121ad47fb55ce238adf8f"
+        },
+        "corpus.tg.json": {
+          "bytes": 28535,
+          "git_blob": "bc63a6a87c31f26f248ac1c8452968a364db283b",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/corpus.tg.json",
+          "sha256": "5737db900adc88bec214693b7590dd2e32818c15c52a560fd2fc492219d869f1"
+        },
+        "dialogue_context_native.gd": {
+          "bytes": 18354,
+          "git_blob": "757ce834ab256da555e44071353141ee0bfdad29",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/dialogue_context_native.gd",
+          "sha256": "00e8568af83de1473dcf4e0af51fb4a8445ddf7268ccc6bcd4a711416062b4f8"
+        },
+        "dialogue_host_bridge.gd": {
+          "bytes": 2136,
+          "git_blob": "fc5d248ab952fe0677b278a053cebd84728e3c0f",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/dialogue_host_bridge.gd",
+          "sha256": "481ff1f7810227a747c0507483dc1bdba6b88822cec9dbd4cd956bfc0fb07699"
+        },
+        "generate_native_trace.py": {
+          "bytes": 4369,
+          "git_blob": "b390965ecde54db0011f0760ff4b8808ed732d10",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/generate_native_trace.py",
+          "sha256": "297311990d231ae1f11142a073df085e23039dd3b5e86e9688db4147d37a708e"
+        },
+        "independent-dialogue-v2.json": {
+          "bytes": 2343,
+          "git_blob": "dccf836b5dc7561036b02cb88249873dee73e660",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/independent-dialogue-v2.json",
+          "sha256": "88f42229d6b2df36be6a92770ff93ba7fabd67fa0fafd5e822e7d26dd159d2f3"
+        },
+        "independent_dialogue_v2.py": {
+          "bytes": 15035,
+          "git_blob": "7c9e541f32d7628fec8a244c3f13dc8eb499bbcb",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/independent_dialogue_v2.py",
+          "sha256": "058f04c375a40e3d8f7bedf986ca3224541bfc8d9ed42f0603ceb9abe5c6b085"
+        },
+        "native-trace.json": {
+          "bytes": 45040,
+          "git_blob": "7439ff2970f34ffb09e6e9bc95e274724b91c9b7",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/native-trace.json",
+          "sha256": "4351ae35c9711af6bcc545bf215a82336ced6e09e08e5d06051b25308469b3a7"
+        },
+        "source-evidence.json": {
+          "bytes": 634,
+          "git_blob": "0a655c6d78babdeb39a1ae40873ebb232b9a21c8",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/source-evidence.json",
+          "sha256": "a395378867e21496e2de78fccda293365c247bc8c97c8537119cf75c166f1877"
+        },
+        "source-lock.json": {
+          "bytes": 2536,
+          "git_blob": "8231a5c7bf67026df7f5e96bc088564a0dafc9b6",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/source-lock.json",
+          "sha256": "8062039317eda3beebd819a2fd212f19490768b3d73620bd6585b842327970f4"
+        },
+        "source-parser-receipt.json": {
+          "bytes": 618,
+          "git_blob": "689a51617c77f7dcf9e1bca7cb52872ca74da9b4",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/source-parser-receipt.json",
+          "sha256": "d0e920c0523fe482f43f0ec537a6a266865c1be5b3a99a8d76e9ad9dd87f61b0"
+        },
+        "test_contextual_dialogue.py": {
+          "bytes": 18339,
+          "git_blob": "048a58b68f4223914fc4e847f39b2f84549101d4",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/test_contextual_dialogue.py",
+          "sha256": "bf1b8da57af89bfa3cf8340e60c0a951ac633c56d53cf6d4e30cbf5591d1b6b9"
+        }
+      },
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/dialogue-context-v2/",
+      "tree": "2af86d9e5a747a902aaf7ab1daf38b79893ca69f"
+    },
+    "lan": {
+      "commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+      "files": {
+        "README.md": {
+          "bytes": 6315,
+          "git_blob": "f377b808e7b31500c3a43274a22cbfcaae338694",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/README.md",
+          "sha256": "252aa231d8b286ec51b4af915f3b2ed7f0a719ce21332abb429e6a31fb9d9e40"
+        },
+        "baseline.lock.json": {
+          "bytes": 3725,
+          "git_blob": "a4042c57008158752bb7943c0e02c61774cf89c1",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/baseline.lock.json",
+          "sha256": "a4b7c16f2ca90535c9867c0a0ae73322b3bf61ac7cc81ce429a3d3ee26f08a5a"
+        },
+        "game/lr099/lan_beacon.gd": {
+          "bytes": 5647,
+          "git_blob": "ce7ecb965967d4a7d5b9c5f9c5337caceb30b463",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/game/lr099/lan_beacon.gd",
+          "sha256": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32"
+        },
+        "game/lr099/lan_group_session.gd": {
+          "bytes": 22642,
+          "git_blob": "4d484ee88ebb160256625dde44cc3e9b4db800da",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/game/lr099/lan_group_session.gd",
+          "sha256": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27"
+        },
+        "game/lr099/lan_lobby_policy.gd": {
+          "bytes": 7562,
+          "git_blob": "61016a867ceecfedef190f944a4a1f78c403a4be",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/game/lr099/lan_lobby_policy.gd",
+          "sha256": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa"
+        },
+        "independent-lobby-result.json": {
+          "bytes": 3374,
+          "git_blob": "205b679e89bb4c1097b831837fe2e26fcae1dd84",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/independent-lobby-result.json",
+          "sha256": "b2343ff9b4195014ab89da7b88a81a32145876bfa4a8be1c93c1df8b95adf9ec"
+        },
+        "independent_lobby_peer.py": {
+          "bytes": 20819,
+          "git_blob": "ea865086085e732720fb2494c69e50b36c5e81f9",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/independent_lobby_peer.py",
+          "sha256": "2a6477bc2e5667074c5e941cb7ab182a39a8ff34801ff5111890d52f4b7dbe71"
+        },
+        "qa/lobby_native_replay.gd": {
+          "bytes": 9063,
+          "git_blob": "41babf837edcc560ba98ec148ade3f4e18d942cd",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/qa/lobby_native_replay.gd",
+          "sha256": "b8176bffd823ed12247239768c25f111caccef4f96c531e7064f6c93051c30bf"
+        },
+        "qa/prepare_native_replay.py": {
+          "bytes": 2358,
+          "git_blob": "a725a732e331bf9e2713555284872acd5a03fa3b",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/qa/prepare_native_replay.py",
+          "sha256": "071f68f146e20e2743b8c60990ea8a1927e84fc790c8fa54f1d2d3f6eb01cb8f"
+        },
+        "qa/test_lobby_contract.py": {
+          "bytes": 28925,
+          "git_blob": "7a307fd54e4da06a51f153dbce4f495581600fa3",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/qa/test_lobby_contract.py",
+          "sha256": "647a65010bd9d4b65e8f595e2eafdf69e8e7011f058f4179a7585e4892cf563a"
+        },
+        "replay.json": {
+          "bytes": 3622,
+          "git_blob": "8da0e4f20720b2b41a628cc31535c9fb9737fdac",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/replay.json",
+          "sha256": "3c492b8b27a9e2ef77284360628e58945abf3bd9883b8a8481fef55115162ef9"
+        }
+      },
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/lan-lobby-v2/",
+      "tree": "829f5415b416c34a9a2f9b8ed1e8e868cadfe4c8"
+    },
+    "menu": {
+      "commit": "326613e95d31ff640d1da04733f39d4c8b8e65f9",
+      "files": {
+        "README.md": {
+          "bytes": 11134,
+          "git_blob": "6c81fa1a805edab4fb7f577b9adc3d9af6f860a5",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/README.md",
+          "sha256": "9a491d506f05287dfe8c1e675eeae409a68b4084e7072408fd8622daa364317c"
+        },
+        "game/lr099_startup/startup_flow.gd": {
+          "bytes": 19641,
+          "git_blob": "0dbcb429800f7c555be070fdedf8bb08f1531231",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/game/lr099_startup/startup_flow.gd",
+          "sha256": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421"
+        },
+        "game/lr099_startup/startup_menu.gd": {
+          "bytes": 16947,
+          "git_blob": "9849c096c2d9d717f400a6764453b6c52c17ef2a",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/game/lr099_startup/startup_menu.gd",
+          "sha256": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30"
+        },
+        "game/lr099_startup/startup_menu.tscn": {
+          "bytes": 324,
+          "git_blob": "460e19f635b6335cd3fd6c9b15a05ca153349279",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/game/lr099_startup/startup_menu.tscn",
+          "sha256": "adf06e8903cb1a7f399386bedbf582017d330ac71c37f8547931fd5c7567e311"
+        },
+        "game/lr099_startup/startup_policy.gd": {
+          "bytes": 12331,
+          "git_blob": "fb1a9f1df27d65782fa3680f501614cb92331715",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/game/lr099_startup/startup_policy.gd",
+          "sha256": "ba6e58f2bff3791432e5b9448869535493576eac1828cca586f047a974ce593a"
+        },
+        "game/lr099_startup/startup_settings.gd": {
+          "bytes": 6894,
+          "git_blob": "458ea746692d9c67ec76a0c7a6534951019cef45",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/game/lr099_startup/startup_settings.gd",
+          "sha256": "5c874f16f93737e347e363d95d991268aac771c420eeafb787d0e37cec3f2c47"
+        },
+        "independent-menu-v3.json": {
+          "bytes": 2446,
+          "git_blob": "9d5e94c772e53ea3e59a61f8a889186ef31047fb",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/independent-menu-v3.json",
+          "sha256": "6606124d103c2c91c52d7fff7a40ac7ca35c70dccb75b8da38c5dad303b34256"
+        },
+        "independent_menu_v3.py": {
+          "bytes": 25751,
+          "git_blob": "a1cbe166921305f9281408c8a985ab84f56be237",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/independent_menu_v3.py",
+          "sha256": "2e11e660aa80812f95c04f19665fc76c93f72a267f2f4596b69b4983c1cc60a1"
+        },
+        "integration/lr099_startup_handoff.json": {
+          "bytes": 4874,
+          "git_blob": "34f628fd36c7812a32ac0ae35d4aa4db0fa6f6e2",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/integration/lr099_startup_handoff.json",
+          "sha256": "2b9a5529b719903b16a1ce1fa3b03fa077f8893a0078310c2f3520f8828dfde1"
+        },
+        "qa/lr099_startup_menu_test.gd": {
+          "bytes": 18139,
+          "git_blob": "557a5be306cbb7a1c036321ebe3905968b5a7934",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/qa/lr099_startup_menu_test.gd",
+          "sha256": "2912e99901f22d4736ad257a4c8aa8f8ca4736b17d9adbe1f6524ba044528e0e"
+        },
+        "source-receipt.json": {
+          "bytes": 313,
+          "git_blob": "d390c845219fbe3d7611737c5231b770bc300bfe",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/source-receipt.json",
+          "sha256": "8385f3fa24db6e1b45e2bcea82618c7ef2013bdd554605204fb9e5c5c2349e92"
+        },
+        "tests/test_lr099_startup_contract.py": {
+          "bytes": 23965,
+          "git_blob": "fd49bca3209d96b63a15889f8d6bab9ec0e791f8",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/tests/test_lr099_startup_contract.py",
+          "sha256": "7f7f105cdd498a5bd939a73d433235eff9150176b2487dc13fac02964a1db04e"
+        }
+      },
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/startup-menu-v3/",
+      "tree": "d6e1fbebe31386c5029f97522fe0500583fa695e"
+    },
+    "village": {
+      "commit": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+      "files": {
+        "README.md": {
+          "bytes": 5809,
+          "git_blob": "c30f77dac936541387f4cce006db4ad2f9e091fa",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/README.md",
+          "sha256": "9a0ca03516a1a20f7af55d66f303a3e621df5f3333fbe4b1336ca15daaa84f5a"
+        },
+        "game/village_identity.gd": {
+          "bytes": 1072,
+          "git_blob": "a036ba8cb60570450378e4948ffe9b5afa706be5",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/game/village_identity.gd",
+          "sha256": "b35f32848abcc903dfba5b33d0c4fd880852e2a6d4c027df93dfa91dc45852b3"
+        },
+        "game/village_start_adapter.gd": {
+          "bytes": 9937,
+          "git_blob": "0398b2a6966857b03c1118055bf0e23c2539292c",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/game/village_start_adapter.gd",
+          "sha256": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937"
+        },
+        "game/village_start_policy.gd": {
+          "bytes": 1517,
+          "git_blob": "0933f803fdd8b93140fff9c14167a0d9124bd16a",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/game/village_start_policy.gd",
+          "sha256": "97df593cafe5bcff9084f2da3361f51b9109821d97b4cd6592f16d5cb3235f14"
+        },
+        "handoff/INTEGRATION.md": {
+          "bytes": 8764,
+          "git_blob": "6e607932d91d9a8816329533f8ae1ab9c0dae6bf",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/handoff/INTEGRATION.md",
+          "sha256": "e64dae0f35a67444dc71af740de5f21e047a196cf23be207b2ff977b8e546c41"
+        },
+        "handoff/contract.json": {
+          "bytes": 4510,
+          "git_blob": "301706050ab4b70b9fad26f7c7804e9f6c591efa",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/handoff/contract.json",
+          "sha256": "d54921d46f8c01a62101406804e6c211c86f1a128bc461d55b5d08aa091063ee"
+        },
+        "handoff/evidence.json": {
+          "bytes": 13243,
+          "git_blob": "b41a0ad2ab8108d1ce88835216586927e76a1672",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/handoff/evidence.json",
+          "sha256": "c6e592b99fe744973ab1a52e82dbb03ea4b6b5abf58a9b8ef48773f5b8df14a1"
+        },
+        "handoff/labels-only.patch": {
+          "bytes": 7345,
+          "git_blob": "c5eef9426ee8ccb1e118693470e7f8e420cbed1a",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/handoff/labels-only.patch",
+          "sha256": "4a2393f0927c5e297b86ce9addb2a95358b72a693148f920bc5ffb226c83c94b"
+        },
+        "handoff/presentation-transforms.json": {
+          "bytes": 2330,
+          "git_blob": "ffca4455b6efcbb423e5b3aa93069d7e5565d9cc",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/handoff/presentation-transforms.json",
+          "sha256": "77b5368ca0fe12bea32f166c284508c68a1eab942a865019cf238feb4e335b0f"
+        },
+        "handoff/stock-source-lock.json": {
+          "bytes": 4991,
+          "git_blob": "0745e2a4e1328c4d6181bdbc45bf8cece4153950",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/handoff/stock-source-lock.json",
+          "sha256": "54f779354d782788746bfa0cbb3616c74862da48bd0dba3548e5f05e483870af"
+        },
+        "independent-village-result.json": {
+          "bytes": 5677,
+          "git_blob": "d7a5245b266adb1245156ad5d2b523b496b26383",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/independent-village-result.json",
+          "sha256": "3f7de9de5af9d5810a3aaca69821b59c2d28e28f8ba8731205b3008cf7d5bb05"
+        },
+        "independent_village.py": {
+          "bytes": 27784,
+          "git_blob": "5924c789441459e37941680761b7c16bf1f22183",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/independent_village.py",
+          "sha256": "5195fc9f74f898167ce141dcf5d13a51f019bc39dfc3ffe254dbb3e3e927bc12"
+        },
+        "verify_spawn_geometry.py": {
+          "bytes": 18638,
+          "git_blob": "f067404a540f315c1ff61da0709b5087cd14eedc",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/verify_spawn_geometry.py",
+          "sha256": "b65aee146210d3fe1ee161f76bab7529486094ec15657c9e4be644b37209339f"
+        },
+        "verify_village_candidate.py": {
+          "bytes": 31168,
+          "git_blob": "7f29172bf51f6c1b65374e60eb2dedde68c02e32",
+          "repository_path": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/verify_village_candidate.py",
+          "sha256": "8fd756b6c8e9874b9c147ccf0f22d5885c43849e55a9d5834540c6e49cc6b402"
+        }
+      },
+      "parent": "dc94cc705bf6d5be3736befb2b067abc5175affa",
+      "prefix": "docs/evidence/lr053-rural-assets/asset-pack/lr102/village-start-v1/",
+      "tree": "6cf39e81232239a21e9c9e301780dec82e7aa3a3"
+    }
+  },
+  "receipt_cut": "d8eed3e95dd37abbb869b0a371568a380a96ec4b",
+  "repo": "Khayom1/orom-game",
+  "schema": "orom.lr102.composition-inputs/1",
+  "selection": "exact input only, native and live integration remain held"
+}

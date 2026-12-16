@@ -1,0 +1,166 @@
+{
+  "actual_game_files_changed": false,
+  "atomic_readback": {
+    "held": [
+      "APK_A35_CI_release",
+      "LAN_gameplay_and_voice",
+      "LAN_transport_bridge",
+      "current_private_writer_and_native_lease",
+      "dialogue_presentation",
+      "live_Main_and_native_receiver",
+      "managed_resident_relationships",
+      "stock_WorldCheckpoint_setup_and_restore"
+    ],
+    "scenarios": [
+      "guest_ready_epoch_rebase_then_correlated_failure",
+      "selected_Continue_no_new_spawn",
+      "source_host_vote_refusal_then_exact_held_never_gameplay",
+      "stock_protected_numbered_New_then_caption_shutdown"
+    ],
+    "seal_sha256": "01afff3eeb10014b4324f3a71d882b768cb618088d837acfc1512b13aef114d8",
+    "witnesses": 31
+  },
+  "audio": false,
+  "author_replay": {
+    "exact_refusal_specimens": [
+      "menu",
+      "lan",
+      "dialogue"
+    ],
+    "normal_equals_optimized": true,
+    "replay_sha256": "a1db906c38561f4accfd816e87853234d5f6a7608a19cc3a91d80ff2e6b0862a",
+    "reported_checks": 132
+  },
+  "freeze": {
+    "README.md": {
+      "bytes": 8855,
+      "sha256": "8d5e02d33ca6f8bf41939adb236a7eb021ff2b59a5c864e40ccddf0b8eec4be0"
+    },
+    "model.py": {
+      "bytes": 16293,
+      "sha256": "3b9aff5204e26ca8b332d5d3443abed8d40010a342d8c4c5de61ea2baf73bede"
+    },
+    "preflight.py": {
+      "bytes": 22339,
+      "sha256": "d970f9b6aa6a5863857de4c4848782688716d65a613541e635481bb9ed1dda78"
+    },
+    "source-replay.json": {
+      "bytes": 2057,
+      "sha256": "50eeec76360bd3fe7f865770acc060bf70f134794fa9365de28222a96e9fc337"
+    },
+    "test_preflight.py": {
+      "bytes": 16568,
+      "sha256": "fa8e38405f0dffe21860d7c178c999ac93789a3cc509bf9c20fab817736c995a"
+    },
+    "upstream.lock.json": {
+      "bytes": 24412,
+      "sha256": "822ee3af38763f88159407dbd760596b1e5e14d0a65109f01ebadeb0d9455ea8"
+    }
+  },
+  "freeze_bytes": 90524,
+  "live_lan": false,
+  "native": false,
+  "schema": "orom.lr102.independent-composition/1",
+  "source_boundary": [
+    "stock setup/restore/exit acknowledged as native blockers",
+    "both resident sidecars and legacy default protected; numbered New and selected Continue distinct",
+    "menu and LAN v2 local route/epoch semantics and no world handoff",
+    "local-only contextual caption prepare/reserve/commit/cancel; no audio",
+    "no composited active engine dependency"
+  ],
+  "status": "ACCEPT_SOURCE_ONLY",
+  "synthetic_model": {
+    "covers": [
+      "Ready same-revision retry vs newer serial",
+      "exact LAN route and phase, epoch and Start readiness rebase",
+      "legacy default and six held local gates",
+      "one-shot New and same-target caption after reservation"
+    ],
+    "distinct_refused_without_state_change": 33,
+    "modeled_current_path_recheck": true,
+    "negative_controls": [
+      "same-key failed Ready serial cannot be reissued",
+      "stale retry failure cannot clear still-live identical dispatch",
+      "stale epoch Ready cannot be dispatched",
+      "old epoch failure cannot clear rebased Ready",
+      "reissued start slot is denied",
+      "old veto cannot clear fresh host start",
+      "same epoch readiness change invalidates prior host start",
+      "untrusted route cannot import start prep",
+      "old v1 receipt never admits game",
+      "true gameplay never admitted",
+      "legacy default remains protected for New",
+      "legacy resident sidecar maintains default Continue hold",
+      "byte-identical wrong numbered slot is not exact preimage",
+      "same bytes and slot, different exact reservation",
+      "canonically different path cannot alias the selected basename",
+      "typed boot ticket must not be an aliased Boolean",
+      "changed resident sidecar proof cannot admit same digest",
+      "Boolean-aliased changed lease cannot admit",
+      "missing held gate: player_held",
+      "missing held gate: touch_held",
+      "missing held gate: checkpoint_held",
+      "missing held gate: stock_setup_bypassed",
+      "missing held gate: living_before_attach",
+      "missing held gate: village_before_attach",
+      "second placement cannot enter again",
+      "wrong audience cannot commit pending offer",
+      "unreserved presenter cannot commit pending offer",
+      "retired caption ticket cannot produce another subtitle",
+      "stale caption flush after shutdown",
+      "zero reservation is not attestation",
+      "Continue may not verify another canonical slot even when bytes match",
+      "Continue sidecar and actual reservation must match",
+      "verified Continue still may not run New placement"
+    ]
+  },
+  "transaction_negatives": [
+    "symlink no-follow",
+    "hardlink refused",
+    "extra leaf directory refused",
+    "failed second stage write left scratch unmodified",
+    "source changed before publication refused; temporary output removed"
+  ],
+  "upstream_integrity": {
+    "base": {
+      "bytes": 330229,
+      "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "files": 16,
+      "independent_author_bytes": 0,
+      "independent_peer_bytes": 0,
+      "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+    },
+    "dialogue": {
+      "bytes": 177590,
+      "commit": "780b96dd8d5342334182140685a2074ed3650bc8",
+      "files": 15,
+      "independent_author_bytes": 13,
+      "independent_peer_bytes": 2,
+      "tree": "2af86d9e5a747a902aaf7ab1daf38b79893ca69f"
+    },
+    "lan": {
+      "bytes": 114052,
+      "commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+      "files": 11,
+      "independent_author_bytes": 9,
+      "independent_peer_bytes": 2,
+      "tree": "829f5415b416c34a9a2f9b8ed1e8e868cadfe4c8"
+    },
+    "menu": {
+      "bytes": 142759,
+      "commit": "326613e95d31ff640d1da04733f39d4c8b8e65f9",
+      "files": 12,
+      "independent_author_bytes": 10,
+      "independent_peer_bytes": 2,
+      "tree": "d6e1fbebe31386c5029f97522fe0500583fa695e"
+    },
+    "village": {
+      "bytes": 142785,
+      "commit": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+      "files": 14,
+      "independent_author_bytes": 12,
+      "independent_peer_bytes": 2,
+      "tree": "6cf39e81232239a21e9c9e301780dec82e7aa3a3"
+    }
+  }
+}

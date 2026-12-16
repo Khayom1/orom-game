@@ -1,0 +1,66 @@
+{
+  "author_control_result": {
+    "checks": {
+      "model": 74,
+      "source": 39,
+      "transactions": 19
+    },
+    "godot_started": false,
+    "inputs": 68,
+    "integration_ready": false,
+    "model_traces": 4,
+    "native": false,
+    "total": 132
+  },
+  "canonical_demo_sha256": "1c6fe31707ce3348b42bf8c55ba6994a58c5d1f3e8321e7b0c6fe5093192dc0f",
+  "component_commits": {
+    "base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "dialogue": "780b96dd8d5342334182140685a2074ed3650bc8",
+    "lan": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+    "menu": "326613e95d31ff640d1da04733f39d4c8b8e65f9",
+    "village": "69432eaea5f79a9b4d0a1de514861b37e6639320"
+  },
+  "holds": [
+    "APK_A35_CI_release",
+    "LAN_gameplay_and_voice",
+    "LAN_transport_bridge",
+    "current_private_writer_and_native_lease",
+    "dialogue_presentation",
+    "live_Main_and_native_receiver",
+    "managed_resident_relationships",
+    "stock_WorldCheckpoint_setup_and_restore"
+  ],
+  "input_bytes": 907415,
+  "input_files": 68,
+  "lock_sha256": "822ee3af38763f88159407dbd760596b1e5e14d0a65109f01ebadeb0d9455ea8",
+  "modeled_admission_rechecks": [
+    "current canonical slot equality",
+    "strict typed same opaque reservation",
+    "same exact digest and resident/lease flags"
+  ],
+  "normal_and_optimized_equal": true,
+  "proof_levels": {
+    "device": false,
+    "native": false,
+    "release": false,
+    "source_only": true
+  },
+  "refusal_specimens": {
+    "dialogue-v1-bridge": {
+      "bytes": 2113,
+      "sha256": "03bcfe3d90fec5a9683d75b2ab9b6fb1e13728d07d244171d2132c9b06652ab5"
+    },
+    "lan-v1-session": {
+      "bytes": 17113,
+      "sha256": "cb888cf27d93e6c49f2c1e7b7a5adfe3992ada606dabe9ecf13e7cb5543e4c13"
+    },
+    "menu-v2-flow": {
+      "bytes": 18098,
+      "sha256": "61d2cc50732f9d27a9fa9a74708fbec5660057f32f9c171d0c0af4d55928e1a1"
+    }
+  },
+  "relational_preimages": 31,
+  "scenario_events": 47,
+  "schema": "orom.lr102.composition-source-replay/1",
+  "seal_sha256": "01afff3eeb10014b4324f3a71d882b768cb618088d837acfc1512b13aef114d8"
+}
