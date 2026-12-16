@@ -1,0 +1,127 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "hinged_leaf.gltf": {
+      "bounds": [
+        [
+          -0.025,
+          0.19,
+          -0.0465
+        ],
+        [
+          1.34,
+          1.04,
+          0.1005
+        ]
+      ],
+      "bytes": 16360,
+      "canonical": "j3_009_farm_props__hinged_leaf",
+      "materials": 1,
+      "sha256": "897b414a9388ff9e5eefadcb6f508549363c4f25b7353dcb729a21067fc6a58d",
+      "triangles": 96,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "slat_pallet.gltf": {
+      "bounds": [
+        [
+          -0.5,
+          0.0,
+          -0.4125
+        ],
+        [
+          0.5,
+          0.13,
+          0.4125
+        ]
+      ],
+      "bytes": 18259,
+      "canonical": "j3_009_farm_props__slat_pallet",
+      "materials": 1,
+      "sha256": "d56ce627cb06ed95dd17e86df4520af657906eeb6979df57ef09f25dee7710d7",
+      "triangles": 108,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "split_rail_fence.gltf": {
+      "bounds": [
+        [
+          -1.245,
+          0.0,
+          -0.105
+        ],
+        [
+          1.245,
+          1.22,
+          0.105
+        ]
+      ],
+      "bytes": 25978,
+      "canonical": "j3_009_farm_props__split_rail_fence",
+      "materials": 1,
+      "sha256": "15f197c4da5341b162fdc9ca117b71b9a3002961c830070c2c421d76280fa2bd",
+      "triangles": 156,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "stone_trough.gltf": {
+      "bounds": [
+        [
+          -0.975,
+          0.0,
+          -0.355
+        ],
+        [
+          0.975,
+          0.63,
+          0.355
+        ]
+      ],
+      "bytes": 16369,
+      "canonical": "j3_009_farm_props__stone_trough",
+      "materials": 1,
+      "sha256": "419419748a1c96fff2923425f205357970d04940416b5395263e50a920ed227e",
+      "triangles": 96,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "straw_stack.gltf": {
+      "bounds": [
+        [
+          -0.4061,
+          0.0,
+          -0.3013
+        ],
+        [
+          0.5128,
+          0.58,
+          0.2816
+        ]
+      ],
+      "bytes": 8728,
+      "canonical": "j3_009_farm_props__straw_stack",
+      "materials": 1,
+      "sha256": "c068a9dc87f47468b9a215494dfec9903b7b6b3f9a3ba79d7afa38e3b5f6a38b",
+      "triangles": 48,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-009-farm-props"
+}
