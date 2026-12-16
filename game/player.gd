@@ -211,9 +211,16 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < -15.0 or not Rural.contains_position(global_position,2.0):
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
-	distance_since_step += travelled if is_on_floor() and not swimming else 0.0
-	var cadence_contact := not swimming and distance_since_step > (1.30 if running else 0.93)
-	var landing_contact := not supported_before and is_on_floor() and impact_velocity < -1.3 and not swimming
+	# Releasing a run lowers the stride threshold. A partially completed
+	# stride must not become an airborne step, a seated step or a swim stroke.
+	var supported_step := is_on_floor() and not swimming and not sitting
+	var sprint_step := running and not in_water
+	if supported_step:
+		distance_since_step += travelled
+	else:
+		distance_since_step = 0.0
+	var cadence_contact := supported_step and travelled > 0.0 and distance_since_step > (1.30 if sprint_step else 0.93)
+	var landing_contact := supported_step and not supported_before and impact_velocity < -1.3
 	if cadence_contact or landing_contact:
 		distance_since_step = 0.0
 	idle_time = idle_time + delta if locomotion_speed < 0.1 else 0.0
@@ -234,8 +241,11 @@ func _physics_process(delta: float) -> void:
 		_water_stroke_contact()
 	# Current skin/contact now precedes impact audio and surface response.
 	if cadence_contact or landing_contact:
-		var strength := clampf(-impact_velocity / 8.0, 0.28, 0.82) if landing_contact else (0.8 if running else 0.42)
-		stepped.emit(global_position, &"water" if in_water else &"ground", strength)
+		# Movement sampled the start of this tick. Use the actual supported
+		# endpoint and SwimMotion's 8 cm wading threshold for the contact only.
+		var wet := water_surface_at(global_position.x, global_position.z) > global_position.y + 0.08
+		var strength := clampf(-impact_velocity / 8.0, 0.28, 0.82) if landing_contact else (0.8 if sprint_step and not wet else 0.42)
+		stepped.emit(global_position, &"water" if wet else &"ground", strength)
 	_update_camera(delta)
 
 func _water_stroke_contact() -> void:
@@ -272,6 +282,7 @@ func _update_camera(delta: float) -> void:
 
 func reset_motion() -> void:
 	velocity = Vector3.ZERO
+	distance_since_step = 0.0
 	jump_buffer = 0.0
 	_jump_prepare_time = -1.0
 	jump_preparation = 0.0
