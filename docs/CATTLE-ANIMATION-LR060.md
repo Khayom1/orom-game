@@ -84,6 +84,17 @@ godot --headless --audio-driver Dummy --path "$PRIVATE_SNAPSHOT" \
 Fixture reads the actual native Skeleton3D hoof/muzzle transforms at each
 pose, samples phase wraps and transition time, compares independent near
 and far variants, verifies finite angular/height limits, and writes
-`build/cattle-animation.json`. Native run pending at source checkpoint.
+`build/cattle-animation.json`. Original exact run `26f751d65e3765bd3a166b793d29ab2f53375827`:
+**101/105**, exit 1. Chestnut reached 58.7 mm above the authored floor
+plane, below the fixture's reach buffer, and three adults' mouth
+transitions jumped 100.6–109.6 mm between pose samples against a 96 mm
+cap. All gait, stance, rest, cadence and LOD checks passed. The
+correction derives the neck slide independently for each morph and
+slows the visual posture transition; acceptance thresholds and source
+fixture are unchanged. Corrected exact native run pending.
+
+- Original log SHA-256: `0503000d37a3517e2486091abf3e58d6dbd63f5749a869bdf6bde8d7b03bdb6a`
+- Original report SHA-256: `15e89accecf0d9c960006d502e1c2116b62b1774634b3323294a8cf113ff2485`
+
 No Main, ordinary gameplay, pen/terrain contact, audible cues, GPU shots,
 or Galaxy A35 performance are inferred from it.

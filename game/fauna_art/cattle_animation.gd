@@ -28,6 +28,7 @@ var _muzzle := Vector3.ZERO
 var _neck_base := Vector3.ZERO
 var _withers := 0.0
 var _barrel := 0.0
+var _forage_drop := 0.0
 var _calf := false
 var _seed := 0.0
 var _phase := 0.0
@@ -60,6 +61,12 @@ func configure(rig: Rig, individual_phase: float = 0.0) -> bool:
 	_barrel = anatomy.frame.z
 	_muzzle = Vector3(0.0, -float(anatomy.head) * .245, -float(anatomy.head) * .82)
 	_calf = rig.cohort == &"calf"
+	# Same visible grazing reach across differently proportioned morphs.
+	# Solve the neutral lowered muzzle once; don't over-lower a long face.
+	var low_muzzle_y := _joints[3].y - .007*_withers
+	low_muzzle_y += (Basis(Vector3.RIGHT, -1.38) * (_joints[4] - _joints[3])).y
+	low_muzzle_y += (Basis(Vector3.RIGHT, -1.57) * _muzzle).y
+	_forage_drop = clampf(low_muzzle_y - _withers*(.25 if _calf else .18), .19*_withers, .38*_withers)
 	_seed = fposmod(individual_phase, 1.0)
 	_phase = _seed
 	_angles.resize(Profiles.NAMES.size())
@@ -88,7 +95,7 @@ func advance(delta: float, posture: StringName, speed_mps: float = 0.0, water_he
 	var dt := minf(delta, MAX_SAMPLE_DT)
 	var speed := minf(speed_mps, MAX_WALK_MPS) if posture == WALK else 0.0
 	var step_mix := 1.0 - exp(-dt * 5.2)
-	var head_mix := 1.0 - exp(-dt * 2.9)
+	var head_mix := 1.0 - exp(-dt * 1.75)
 	_walk = lerpf(_walk, smoothstep(.06, .56 if _calf else .68, speed), step_mix)
 	_forage = lerpf(_forage, 1.0 if posture == FORAGE else 0.0, head_mix)
 	_drink = lerpf(_drink, 1.0 if posture == DRINK else 0.0, head_mix)
@@ -196,7 +203,7 @@ func _draw_pose() -> void:
 	_skeleton.set_bone_pose_position(0, Vector3(0.0, body_y, 0.0))
 	# Head articulation plus a small local neck slide uses the rig's weighted
 	# neck; adapt collision separately in the eventual actor.
-	_skeleton.set_bone_pose_position(3, _neck_base + Vector3(0.0, -(.32 if _calf else .355)*_withers*head_low, -.083*_barrel*head_low))
+	_skeleton.set_bone_pose_position(3, _neck_base + Vector3(0.0, -_forage_drop*head_low, -.083*_barrel*head_low))
 	for i in range(1, _angles.size()):
 		_skeleton.set_bone_pose_rotation(i, Quaternion.from_euler(_angles[i]))
 	_writes += 1
