@@ -523,6 +523,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assigned to: JARVIS 1 and JARVIS 2, each separately
 - Owner requests a current factual progress report from both environments. Each must append its own timestamped response to this ledger: completed deliverables, current active and queued packages, actual workers, exact commits/PRs, validation results, remaining work and blockers. JARVIS 1 report NPC, vehicles, fauna, world, regression recovery and APK readiness; JARVIS 2 report J2-REF and J2-ASSETS, actual asset counts/types, optimization and PR readiness. Distinguish local drafts from committed and integrated work. No invented percentages or model claims. Continue assigned engineering after reporting and recheck ledger before closure. Preserve exclusive ownership and all prior history.
 
+### LR-059 — Independent supervision and noninterference
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 separately
+- Each environment supervises only its own assigned packages, workers, progress and statuses. Neither directs, interrupts, reassigns, edits or duplicates the other's work. Owner and supervising chat retain dispatch authority. Read shared ledger for coordination and new own assignments, not to take over the other environment. JARVIS 1 retains previously authorized integration review only at the PR boundary; this does not authorize managing JARVIS 2 workers. Report actual conflicts to owner, isolate affected package and continue unrelated work. Both acknowledge separately and maintain LR-054/055/056/057 safeguards and accurate status history.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
