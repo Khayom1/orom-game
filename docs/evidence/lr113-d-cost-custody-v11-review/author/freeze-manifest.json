@@ -1,0 +1,37 @@
+{
+  "both_modes_byte_identical": [
+    "-IB",
+    "-IOB"
+  ],
+  "cross_context_pooling_disallowed": true,
+  "files": {
+    "README.md": {
+      "bytes": 5655,
+      "sha256": "b72647c66225636d7c3df8da59f4b4ee78a6276717470c709698ca0dc0430d8d"
+    },
+    "custody-replay.json": {
+      "bytes": 73251,
+      "sha256": "5ced4960ec31ee3346314d8386f5f893d4e7ca7082e7b5a0965e37e30757d901"
+    },
+    "custody_gate.py": {
+      "bytes": 28590,
+      "sha256": "b28c753705753898873c35fc364ec1b6b10f49b9b812adf6323de624f3faf2e2"
+    }
+  },
+  "legacy_numeric_refusals_preserved": 26,
+  "method_only_chronological_independent_shape_lanes": [
+    "route",
+    "far",
+    "render"
+  ],
+  "native_measurements": 0,
+  "new_capture_custody_refusal_controls": 26,
+  "no_authorization_or_stock_settings_A35_APK_runtime_J3_J4_changes": true,
+  "predecessor_numeric_replay": "8fc9a5165732ab421b78465d676c577f1e92088ff6fd26d23f98dbc438dd648e",
+  "predecessor_seal": "50fd8d24248fb793cacc88d8464ea9f9843c583fa513b8393536ad922ff85cfe",
+  "schema": "orom.lr113-D.mobile-cost-custody-v1.1-freeze/1",
+  "status": "PASS_TYPED_SINGLE_CLOCK_CUSTODY_SHAPE_ONLY__PHYSICAL_AND_INTEGRATION_HOLD",
+  "verified_independent_v1_peer": "ac08c64dfb178a48f210bcb505e6e53f41473d812b544baf8b8ff3416f5f9a3f",
+  "verified_independent_v1_receipt": "5de6ac3fdf499642322d4f3d36aa5cdac8b387db81db65143f01837b8ddd15a6",
+  "zero_physical_matches_when_unwitnessed": true
+}

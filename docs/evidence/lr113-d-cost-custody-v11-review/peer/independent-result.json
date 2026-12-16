@@ -1,0 +1,1154 @@
+{
+  "author_manifest": "441090d74e4e92894690dbf80e8fb316d96a0603e4ece4c5f99c043f18ade54f",
+  "author_receipt": "5ced4960ec31ee3346314d8386f5f893d4e7ca7082e7b5a0965e37e30757d901",
+  "author_source": "b28c753705753898873c35fc364ec1b6b10f49b9b812adf6323de624f3faf2e2",
+  "check_names": [
+    "Exact original numeric author payload COMPARE_CONTRACT.md",
+    "Exact original numeric author payload README.md",
+    "Exact original numeric author payload cost-readiness-replay.json",
+    "Exact original numeric author payload cost_gate.py",
+    "Exact original numeric author payload public-source-provenance.json",
+    "Exact exact overlap peer payload README.md",
+    "Exact exact overlap peer payload independent-result.json",
+    "Exact exact overlap peer payload peer-external-method.json",
+    "Exact exact overlap peer payload peer-unwitnessed-render.json",
+    "Exact exact overlap peer payload review_cost.py",
+    "Exact own-source correction under review payload README.md",
+    "Exact own-source correction under review payload custody-replay.json",
+    "Exact own-source correction under review payload custody_gate.py",
+    "Exact full offline authored replay custody_gate.py",
+    "Exact full offline authored replay cost_gate.py",
+    "Original A35 10521 synthetic callback intervals in exact immutable archive, no device or trusted prior",
+    "Exact v1 prior simultaneous shifted-vector problem independently reproduced route",
+    "route exact three copied envelopes after v1.1",
+    "route same-window history false physical android_clock_boottime_us",
+    "route same-window history false physical android_clock_monotonic_us",
+    "route same-window with changed subgroup",
+    "Exact v1 prior simultaneous shifted-vector problem independently reproduced far",
+    "far exact three copied envelopes after v1.1",
+    "far same-window history false physical android_clock_boottime_us",
+    "far same-window history false physical android_clock_monotonic_us",
+    "far same-window with changed subgroup",
+    "Exact v1 prior simultaneous shifted-vector problem independently reproduced render",
+    "render exact three copied envelopes after v1.1",
+    "render same-window history false physical android_clock_boottime_us",
+    "render same-window history false physical android_clock_monotonic_us",
+    "render same-window with changed subgroup",
+    "Nine exact distinct full callback sequences selected independently from same-scale dense_clear archive",
+    "Synthetic three separate chronological route visits pass exact no-change predecessor core and no input mutation",
+    "Global typed interval and ordinal audit independently matches each route payload count",
+    "Synthetic three separate chronological far visits pass exact no-change predecessor core and no input mutation",
+    "Global typed interval and ordinal audit independently matches each far payload count",
+    "Synthetic three separate chronological render visits pass exact no-change predecessor core and no input mutation",
+    "Global typed interval and ordinal audit independently matches each render payload count",
+    "route full typed structural claim ('android_clock_boottime_us', 'clock epoch one', 'old report-looking')",
+    "route full typed structural claim ('android_clock_boottime_us', 'clock epoch one', 'packet-bytes-self-sign')",
+    "route full typed structural claim ('android_clock_boottime_us', 'separate clock epoch two', 'old report-looking')",
+    "route full typed structural claim ('android_clock_boottime_us', 'separate clock epoch two', 'packet-bytes-self-sign')",
+    "route full typed structural claim ('android_clock_monotonic_us', 'clock epoch one', 'old report-looking')",
+    "route full typed structural claim ('android_clock_monotonic_us', 'clock epoch one', 'packet-bytes-self-sign')",
+    "route full typed structural claim ('android_clock_monotonic_us', 'separate clock epoch two', 'old report-looking')",
+    "route full typed structural claim ('android_clock_monotonic_us', 'separate clock epoch two', 'packet-bytes-self-sign')",
+    "No mixed BOOTTIME and MONOTONIC even with one hash-looking separate leg route",
+    "No mixed recorder ordinals in common packet route",
+    "Cannot silently swap origin while keeping exact previously packed leg hashes route",
+    "No clock bridge in isolated CPU route",
+    "far full typed structural claim ('android_clock_boottime_us', 'clock epoch one', 'old report-looking')",
+    "far full typed structural claim ('android_clock_boottime_us', 'clock epoch one', 'packet-bytes-self-sign')",
+    "far full typed structural claim ('android_clock_boottime_us', 'separate clock epoch two', 'old report-looking')",
+    "far full typed structural claim ('android_clock_boottime_us', 'separate clock epoch two', 'packet-bytes-self-sign')",
+    "far full typed structural claim ('android_clock_monotonic_us', 'clock epoch one', 'old report-looking')",
+    "far full typed structural claim ('android_clock_monotonic_us', 'clock epoch one', 'packet-bytes-self-sign')",
+    "far full typed structural claim ('android_clock_monotonic_us', 'separate clock epoch two', 'old report-looking')",
+    "far full typed structural claim ('android_clock_monotonic_us', 'separate clock epoch two', 'packet-bytes-self-sign')",
+    "No mixed BOOTTIME and MONOTONIC even with one hash-looking separate leg far",
+    "No mixed recorder ordinals in common packet far",
+    "Cannot silently swap origin while keeping exact previously packed leg hashes far",
+    "No clock bridge in isolated CPU far",
+    "render full typed structural claim ('android_clock_boottime_us', 'clock epoch one', 'old report-looking')",
+    "render full typed structural claim ('android_clock_boottime_us', 'clock epoch one', 'packet-bytes-self-sign')",
+    "render full typed structural claim ('android_clock_boottime_us', 'separate clock epoch two', 'old report-looking')",
+    "render full typed structural claim ('android_clock_boottime_us', 'separate clock epoch two', 'packet-bytes-self-sign')",
+    "render full typed structural claim ('android_clock_monotonic_us', 'clock epoch one', 'old report-looking')",
+    "render full typed structural claim ('android_clock_monotonic_us', 'clock epoch one', 'packet-bytes-self-sign')",
+    "render full typed structural claim ('android_clock_monotonic_us', 'separate clock epoch two', 'old report-looking')",
+    "render full typed structural claim ('android_clock_monotonic_us', 'separate clock epoch two', 'packet-bytes-self-sign')",
+    "No mixed BOOTTIME and MONOTONIC even with one hash-looking separate leg render",
+    "No mixed recorder ordinals in common packet render",
+    "Cannot silently swap origin while keeping exact previously packed leg hashes render",
+    "App surface clock bridge no assumed translation clock_source",
+    "App surface clock bridge no assumed translation clock_unit",
+    "App surface clock bridge no assumed translation clock_origin_sha256",
+    "App surface clock bridge no assumed translation mapping",
+    "App surface clock bridge no assumed translation app_surface_identity_sha256",
+    "App surface needs exact presentation bridge metadata",
+    "Predecessor witness without v1.1 clock and recording lineage cannot carry over",
+    "route inclusive temporal endpoint abuts next visit",
+    "route one microsecond overlap at boundary",
+    "route one microsecond beyond closed timestamp bounds is safe method-only shape",
+    "route inclusive raw ordinal endpoint abuts next visit",
+    "route one previous ordinal from another context is held",
+    "route adjacent positive ordinal immediately after inclusive prior last is valid synthetic",
+    "route global duplicate ordinals cannot move to new camera subgroup",
+    "route timebase rejects unknown third clock provenance",
+    "route missing real capture origin fingerprint",
+    "route scope changed after recording timebase bind",
+    "route boolean sample ending ordinal",
+    "route partial ordinal count hides a captured sample",
+    "route scope expiry unsupported field cannot authorize reuse",
+    "route packet TTL assertion cannot give a clock origin",
+    "route integer capture windows beyond declared bounded range",
+    "route integer sample ordinals beyond declared bounded range",
+    "route disjoint scope split 2+1 never pools to minimum 3",
+    "far inclusive temporal endpoint abuts next visit",
+    "far one microsecond overlap at boundary",
+    "far one microsecond beyond closed timestamp bounds is safe method-only shape",
+    "far inclusive raw ordinal endpoint abuts next visit",
+    "far one previous ordinal from another context is held",
+    "far adjacent positive ordinal immediately after inclusive prior last is valid synthetic",
+    "far global duplicate ordinals cannot move to new camera subgroup",
+    "far timebase rejects unknown third clock provenance",
+    "far missing real capture origin fingerprint",
+    "far scope changed after recording timebase bind",
+    "far boolean sample ending ordinal",
+    "far partial ordinal count hides a captured sample",
+    "far scope expiry unsupported field cannot authorize reuse",
+    "far packet TTL assertion cannot give a clock origin",
+    "far integer capture windows beyond declared bounded range",
+    "far integer sample ordinals beyond declared bounded range",
+    "far disjoint scope split 2+1 never pools to minimum 3",
+    "render inclusive temporal endpoint abuts next visit",
+    "render one microsecond overlap at boundary",
+    "render one microsecond beyond closed timestamp bounds is safe method-only shape",
+    "render inclusive raw ordinal endpoint abuts next visit",
+    "render one previous ordinal from another context is held",
+    "render adjacent positive ordinal immediately after inclusive prior last is valid synthetic",
+    "render global duplicate ordinals cannot move to new camera subgroup",
+    "render timebase rejects unknown third clock provenance",
+    "render missing real capture origin fingerprint",
+    "render scope changed after recording timebase bind",
+    "render boolean sample ending ordinal",
+    "render partial ordinal count hides a captured sample",
+    "render scope expiry unsupported field cannot authorize reuse",
+    "render packet TTL assertion cannot give a clock origin",
+    "render integer capture windows beyond declared bounded range",
+    "render integer sample ordinals beyond declared bounded range",
+    "render disjoint scope split 2+1 never pools to minimum 3",
+    "Within-bound last CPU sample endpoint can reach maximum, no inferred expiry or actual time",
+    "Expired prior route generation still cannot qualify a current route hit",
+    "Missing epoch retirement/invalidation still fails unchanged original accounting",
+    "route exact v1 projection preserves full numeric tapes, measurements and grouping prerequisites",
+    "far exact v1 projection preserves full numeric tapes, measurements and grouping prerequisites",
+    "render exact v1 projection preserves full numeric tapes, measurements and grouping prerequisites",
+    "Reused exact callback vectors remain rejected even with disjoint spans"
+  ],
+  "clock_scope_relabels_do_not_authorize_cross_packet_pooling": true,
+  "matching_valid_synthetic_shapes": {
+    "far": {
+      "authority": false,
+      "capture_custody": {
+        "all_spans_share_one_declared_clock_and_recording": true,
+        "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+        "bound_custody_plot_by_visit": [
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  0,
+                  1
+                ],
+                "window_us_inclusive_boundaries": [
+                  304000000,
+                  307114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  2,
+                  3
+                ],
+                "window_us_inclusive_boundaries": [
+                  324000000,
+                  327113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  4,
+                  5
+                ],
+                "window_us_inclusive_boundaries": [
+                  344000000,
+                  347124855
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-0",
+            "visit_envelope_record_scope": [
+              0,
+              5
+            ],
+            "visit_envelope_us": [
+              304000000,
+              347124855
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  6,
+                  7
+                ],
+                "window_us_inclusive_boundaries": [
+                  364000000,
+                  367114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  8,
+                  9
+                ],
+                "window_us_inclusive_boundaries": [
+                  384000000,
+                  387113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  10,
+                  11
+                ],
+                "window_us_inclusive_boundaries": [
+                  404000000,
+                  407124855
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-1",
+            "visit_envelope_record_scope": [
+              6,
+              11
+            ],
+            "visit_envelope_us": [
+              364000000,
+              407124855
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  12,
+                  13
+                ],
+                "window_us_inclusive_boundaries": [
+                  424000000,
+                  427114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  14,
+                  15
+                ],
+                "window_us_inclusive_boundaries": [
+                  444000000,
+                  447113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  16,
+                  17
+                ],
+                "window_us_inclusive_boundaries": [
+                  464000000,
+                  467124855
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-2",
+            "visit_envelope_record_scope": [
+              12,
+              17
+            ],
+            "visit_envelope_us": [
+              424000000,
+              467124855
+            ]
+          }
+        ],
+        "numerical_custody_is_not_independent_physical_witness": true,
+        "presentation_bridge_required_and_declared": false,
+        "recording_custody_sha256": "9fbc51bb17899f063ad075856e8f6579c4b2a129b66b5bb45a6cfa02c06dc781",
+        "timebase_sha256": "b159ccab558cd3399ca4e971d094b623c70779f5c6fbb0fed9e67b469f1b9379",
+        "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+        "window_clock_unit": "us"
+      },
+      "method_only_group_counts": {
+        "43e1453c9a3cd6cf6de1508042dd70021100cf1001042bd932444ed4b654cc3c": 3
+      },
+      "render_scale_milli_only_if_render": null,
+      "visits": 3
+    },
+    "render": {
+      "authority": false,
+      "capture_custody": {
+        "all_spans_share_one_declared_clock_and_recording": true,
+        "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+        "bound_custody_plot_by_visit": [
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  0,
+                  132
+                ],
+                "window_us_inclusive_boundaries": [
+                  304000000,
+                  307109852
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  133,
+                  265
+                ],
+                "window_us_inclusive_boundaries": [
+                  324000000,
+                  327119092
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  266,
+                  397
+                ],
+                "window_us_inclusive_boundaries": [
+                  344000000,
+                  347101762
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-0",
+            "visit_envelope_record_scope": [
+              0,
+              397
+            ],
+            "visit_envelope_us": [
+              304000000,
+              347101762
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  398,
+                  529
+                ],
+                "window_us_inclusive_boundaries": [
+                  364000000,
+                  367108437
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  530,
+                  661
+                ],
+                "window_us_inclusive_boundaries": [
+                  384000000,
+                  387116827
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  662,
+                  793
+                ],
+                "window_us_inclusive_boundaries": [
+                  404000000,
+                  407121537
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-1",
+            "visit_envelope_record_scope": [
+              398,
+              793
+            ],
+            "visit_envelope_us": [
+              364000000,
+              407121537
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  794,
+                  924
+                ],
+                "window_us_inclusive_boundaries": [
+                  424000000,
+                  427107968
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  925,
+                  1055
+                ],
+                "window_us_inclusive_boundaries": [
+                  444000000,
+                  447111324
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  1056,
+                  1165
+                ],
+                "window_us_inclusive_boundaries": [
+                  464000000,
+                  467118082
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-2",
+            "visit_envelope_record_scope": [
+              794,
+              1165
+            ],
+            "visit_envelope_us": [
+              424000000,
+              467118082
+            ]
+          }
+        ],
+        "numerical_custody_is_not_independent_physical_witness": true,
+        "presentation_bridge_required_and_declared": false,
+        "recording_custody_sha256": "9fbc51bb17899f063ad075856e8f6579c4b2a129b66b5bb45a6cfa02c06dc781",
+        "timebase_sha256": "b159ccab558cd3399ca4e971d094b623c70779f5c6fbb0fed9e67b469f1b9379",
+        "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+        "window_clock_unit": "us"
+      },
+      "method_only_group_counts": {
+        "b39d7633e435ef62ca9c82697fa08dff4e1245cb3c370591ee0df9b14817e349": 3
+      },
+      "render_scale_milli_only_if_render": 666,
+      "visits": 3
+    },
+    "route": {
+      "authority": false,
+      "capture_custody": {
+        "all_spans_share_one_declared_clock_and_recording": true,
+        "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+        "bound_custody_plot_by_visit": [
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  0,
+                  5
+                ],
+                "window_us_inclusive_boundaries": [
+                  304000000,
+                  307114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  6,
+                  13
+                ],
+                "window_us_inclusive_boundaries": [
+                  324000000,
+                  327113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  14,
+                  19
+                ],
+                "window_us_inclusive_boundaries": [
+                  344000000,
+                  347124855
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-0",
+            "visit_envelope_record_scope": [
+              0,
+              19
+            ],
+            "visit_envelope_us": [
+              304000000,
+              347124855
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  20,
+                  25
+                ],
+                "window_us_inclusive_boundaries": [
+                  364000000,
+                  367114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  26,
+                  33
+                ],
+                "window_us_inclusive_boundaries": [
+                  384000000,
+                  387113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  34,
+                  39
+                ],
+                "window_us_inclusive_boundaries": [
+                  404000000,
+                  407124855
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-1",
+            "visit_envelope_record_scope": [
+              20,
+              39
+            ],
+            "visit_envelope_us": [
+              364000000,
+              407124855
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  40,
+                  45
+                ],
+                "window_us_inclusive_boundaries": [
+                  424000000,
+                  427114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  46,
+                  53
+                ],
+                "window_us_inclusive_boundaries": [
+                  444000000,
+                  447113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  54,
+                  59
+                ],
+                "window_us_inclusive_boundaries": [
+                  464000000,
+                  467124855
+                ]
+              }
+            ],
+            "visit": "read-only-study-visit-2",
+            "visit_envelope_record_scope": [
+              40,
+              59
+            ],
+            "visit_envelope_us": [
+              424000000,
+              467124855
+            ]
+          }
+        ],
+        "numerical_custody_is_not_independent_physical_witness": true,
+        "presentation_bridge_required_and_declared": false,
+        "recording_custody_sha256": "9fbc51bb17899f063ad075856e8f6579c4b2a129b66b5bb45a6cfa02c06dc781",
+        "timebase_sha256": "b159ccab558cd3399ca4e971d094b623c70779f5c6fbb0fed9e67b469f1b9379",
+        "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+        "window_clock_unit": "us"
+      },
+      "method_only_group_counts": {
+        "43e1453c9a3cd6cf6de1508042dd70021100cf1001042bd932444ed4b654cc3c": 3
+      },
+      "render_scale_milli_only_if_render": null,
+      "visits": 3
+    }
+  },
+  "named_checks": 138,
+  "negative_controls": [
+    {
+      "case": "route exact three copied envelopes after v1.1",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "route same-window history false physical android_clock_boottime_us",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "route same-window history false physical android_clock_monotonic_us",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "route same-window with changed subgroup",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "far exact three copied envelopes after v1.1",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "far same-window history false physical android_clock_boottime_us",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "far same-window history false physical android_clock_monotonic_us",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "far same-window with changed subgroup",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "render exact three copied envelopes after v1.1",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "render same-window history false physical android_clock_boottime_us",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "render same-window history false physical android_clock_monotonic_us",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "render same-window with changed subgroup",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "No mixed BOOTTIME and MONOTONIC even with one hash-looking separate leg route",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "No mixed recorder ordinals in common packet route",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "Cannot silently swap origin while keeping exact previously packed leg hashes route",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "No clock bridge in isolated CPU route",
+      "reason": "CPU scope with an optional/unmapped presentation clock cannot be mixed"
+    },
+    {
+      "case": "No mixed BOOTTIME and MONOTONIC even with one hash-looking separate leg far",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "No mixed recorder ordinals in common packet far",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "Cannot silently swap origin while keeping exact previously packed leg hashes far",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "No clock bridge in isolated CPU far",
+      "reason": "CPU scope with an optional/unmapped presentation clock cannot be mixed"
+    },
+    {
+      "case": "No mixed BOOTTIME and MONOTONIC even with one hash-looking separate leg render",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "No mixed recorder ordinals in common packet render",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "Cannot silently swap origin while keeping exact previously packed leg hashes render",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "App surface clock bridge no assumed translation clock_source",
+      "reason": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion"
+    },
+    {
+      "case": "App surface clock bridge no assumed translation clock_unit",
+      "reason": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion"
+    },
+    {
+      "case": "App surface clock bridge no assumed translation clock_origin_sha256",
+      "reason": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion"
+    },
+    {
+      "case": "App surface clock bridge no assumed translation mapping",
+      "reason": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion"
+    },
+    {
+      "case": "App surface clock bridge no assumed translation app_surface_identity_sha256",
+      "reason": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion"
+    },
+    {
+      "case": "App surface needs exact presentation bridge metadata",
+      "reason": "independent app-surface presentation bridge schema"
+    },
+    {
+      "case": "Predecessor witness without v1.1 clock and recording lineage cannot carry over",
+      "reason": "no carry-over of narrower predecessor witness hashes"
+    },
+    {
+      "case": "route inclusive temporal endpoint abuts next visit",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "route one microsecond overlap at boundary",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "route inclusive raw ordinal endpoint abuts next visit",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "route one previous ordinal from another context is held",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "route global duplicate ordinals cannot move to new camera subgroup",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "route timebase rejects unknown third clock provenance",
+      "reason": "public relative callback fixture is not Android time or presentation"
+    },
+    {
+      "case": "route missing real capture origin fingerprint",
+      "reason": "microsecond origin and recording custody commitments required; unknown time origin HOLD"
+    },
+    {
+      "case": "route scope changed after recording timebase bind",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "route boolean sample ending ordinal",
+      "reason": "invalid raw capture ordinal range"
+    },
+    {
+      "case": "route partial ordinal count hides a captured sample",
+      "reason": "raw ordinal count must cover the complete input tape"
+    },
+    {
+      "case": "route scope expiry unsupported field cannot authorize reuse",
+      "reason": "typed timebase/custody schema"
+    },
+    {
+      "case": "route packet TTL assertion cannot give a clock origin",
+      "reason": "v1.1 custody comparison packet schema"
+    },
+    {
+      "case": "route integer capture windows beyond declared bounded range",
+      "reason": "invalid window microseconds"
+    },
+    {
+      "case": "route integer sample ordinals beyond declared bounded range",
+      "reason": "invalid raw capture ordinal range"
+    },
+    {
+      "case": "far inclusive temporal endpoint abuts next visit",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "far one microsecond overlap at boundary",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "far inclusive raw ordinal endpoint abuts next visit",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "far one previous ordinal from another context is held",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "far global duplicate ordinals cannot move to new camera subgroup",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "far timebase rejects unknown third clock provenance",
+      "reason": "public relative callback fixture is not Android time or presentation"
+    },
+    {
+      "case": "far missing real capture origin fingerprint",
+      "reason": "microsecond origin and recording custody commitments required; unknown time origin HOLD"
+    },
+    {
+      "case": "far scope changed after recording timebase bind",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "far boolean sample ending ordinal",
+      "reason": "invalid raw capture ordinal range"
+    },
+    {
+      "case": "far partial ordinal count hides a captured sample",
+      "reason": "raw ordinal count must cover the complete input tape"
+    },
+    {
+      "case": "far scope expiry unsupported field cannot authorize reuse",
+      "reason": "typed timebase/custody schema"
+    },
+    {
+      "case": "far packet TTL assertion cannot give a clock origin",
+      "reason": "v1.1 custody comparison packet schema"
+    },
+    {
+      "case": "far integer capture windows beyond declared bounded range",
+      "reason": "invalid window microseconds"
+    },
+    {
+      "case": "far integer sample ordinals beyond declared bounded range",
+      "reason": "invalid raw capture ordinal range"
+    },
+    {
+      "case": "render inclusive temporal endpoint abuts next visit",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "render one microsecond overlap at boundary",
+      "reason": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held"
+    },
+    {
+      "case": "render inclusive raw ordinal endpoint abuts next visit",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "render one previous ordinal from another context is held",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "render global duplicate ordinals cannot move to new camera subgroup",
+      "reason": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels"
+    },
+    {
+      "case": "render timebase rejects unknown third clock provenance",
+      "reason": "public relative callback fixture is not Android time or presentation"
+    },
+    {
+      "case": "render missing real capture origin fingerprint",
+      "reason": "microsecond origin and recording custody commitments required; unknown time origin HOLD"
+    },
+    {
+      "case": "render scope changed after recording timebase bind",
+      "reason": "mixed, relabeled or different capture origin/recording"
+    },
+    {
+      "case": "render boolean sample ending ordinal",
+      "reason": "invalid raw capture ordinal range"
+    },
+    {
+      "case": "render partial ordinal count hides a captured sample",
+      "reason": "raw ordinal count must cover the complete input tape"
+    },
+    {
+      "case": "render scope expiry unsupported field cannot authorize reuse",
+      "reason": "typed timebase/custody schema"
+    },
+    {
+      "case": "render packet TTL assertion cannot give a clock origin",
+      "reason": "v1.1 custody comparison packet schema"
+    },
+    {
+      "case": "render integer capture windows beyond declared bounded range",
+      "reason": "invalid window microseconds"
+    },
+    {
+      "case": "render integer sample ordinals beyond declared bounded range",
+      "reason": "invalid raw capture ordinal range"
+    },
+    {
+      "case": "Expired prior route generation still cannot qualify a current route hit",
+      "reason": "no stale/forged/unprepared candidate route"
+    },
+    {
+      "case": "Missing epoch retirement/invalidation still fails unchanged original accounting",
+      "reason": "closed measured lifetimes; include first setup and retirement"
+    },
+    {
+      "case": "Reused exact callback vectors remain rejected even with disjoint spans",
+      "reason": "reused raw pacing intervals despite relabeled visit/clock"
+    }
+  ],
+  "negative_count": 75,
+  "physical_case_count": 24,
+  "physical_void_proof": [
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "route",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "route",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "route",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "route",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "route",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "route",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "route",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "route",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "far",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "far",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "far",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "far",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "far",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "far",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "far",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "far",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "render",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "render",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "render",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_boottime_us",
+      "lane": "render",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "render",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "render",
+      "other_clock_separate": "clock epoch one",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "render",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "old report-looking"
+    },
+    {
+      "clock": "android_clock_monotonic_us",
+      "lane": "render",
+      "other_clock_separate": "separate clock epoch two",
+      "physical_match_count": 0,
+      "physical_metrics": null,
+      "self_witness_type": "packet-bytes-self-sign"
+    }
+  ],
+  "real_device_cpu_gpu_frames_or_capture_acquired": 0,
+  "real_witness_allowed": 0,
+  "schema": "orom.lr113-D.mobile-cost-v11-independent-denominator-custody-peer/1",
+  "stock_runtime_J3_J4_settings_APK_CI_and_cost_changed": false,
+  "v1_independent_peer_preserved": "ac08c64dfb178a48f210bcb505e6e53f41473d812b544baf8b8ff3416f5f9a3f",
+  "v1_same_window_exact_repro_for_all_lanes": [
+    {
+      "historical_claim_ids": 3,
+      "historical_unique_wall_triplet": 1,
+      "lane": "route",
+      "new_status": "blank HOLD at preflight",
+      "old_enough": true,
+      "preserved_numeric_no_physical_metrics": true
+    },
+    {
+      "historical_claim_ids": 3,
+      "historical_unique_wall_triplet": 1,
+      "lane": "far",
+      "new_status": "blank HOLD at preflight",
+      "old_enough": true,
+      "preserved_numeric_no_physical_metrics": true
+    },
+    {
+      "historical_claim_ids": 3,
+      "historical_unique_wall_triplet": 1,
+      "lane": "render",
+      "new_status": "blank HOLD at preflight",
+      "old_enough": true,
+      "preserved_numeric_no_physical_metrics": true
+    }
+  ],
+  "verdict": "ACCEPT_NARROW_TYPED_SINGLE_CLOCK_DENOMINATOR_SOURCE__NATIVE_AND_CAPTURE_AUTHORITY_HELD",
+  "wrong_clock_scope_or_retired_route_epoch_not_admitted": true
+}

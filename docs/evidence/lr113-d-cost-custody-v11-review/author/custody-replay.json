@@ -1,0 +1,2033 @@
+{
+  "closed_clock_design": "no multiple boot/mapping/recorder roots in a packet; no cross-packet pooling",
+  "device_cpu_GPU_frame_metrics_witnessed": 0,
+  "previous_exact_numeric_replay": "8fc9a5165732ab421b78465d676c577f1e92088ff6fd26d23f98dbc438dd648e",
+  "previous_seal": "50fd8d24248fb793cacc88d8464ea9f9843c583fa513b8393536ad922ff85cfe",
+  "public_source_pins": {
+    "a35": "5fe5ba6e41e54571879bd5501f7983176c02f233",
+    "far": "d65ce53c624ee533c12876d7311a819efe355a2b",
+    "render": "5e3ed30e2daa1d22a1019f6c2b6ba29652c47d93",
+    "route": "bec9bf421f8f69d6f7a2843e079f5a084603e701"
+  },
+  "review": {
+    "chronological_disjoint_positive_methods": {
+      "far": {
+        "one_exact_inherited_pair_no_threshold": {
+          "approved_to_integrate_ship_or_apply_settings": false,
+          "capture_custody": {
+            "all_spans_share_one_declared_clock_and_recording": true,
+            "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+            "bound_custody_plot_by_visit": [
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      0,
+                      1
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      304000000,
+                      307114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      2,
+                      3
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      324000000,
+                      327113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      4,
+                      5
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      344000000,
+                      347124855
+                    ]
+                  }
+                ],
+                "visit": "public-fixture-only",
+                "visit_envelope_record_scope": [
+                  0,
+                  5
+                ],
+                "visit_envelope_us": [
+                  304000000,
+                  347124855
+                ]
+              }
+            ],
+            "numerical_custody_is_not_independent_physical_witness": true,
+            "presentation_bridge_required_and_declared": false,
+            "recording_custody_sha256": "d6834ade987c885511fe10b2d7198cdd433c459fb31d1f03c7b73a74e0e3e078",
+            "timebase_sha256": "a4cd9cfd986ec756ccd83783a9e33c1725aa0115428b383622685c3c2a722343",
+            "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+            "window_clock_unit": "us"
+          },
+          "comparison_group_counts": {
+            "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250": 1
+          },
+          "device_custody_or_cross_packet_clock_correlation_verified": false,
+          "domain": "clock_data_absent",
+          "enough_matches_per_context": false,
+          "enough_nonoverlapping_shape_matches_per_context": false,
+          "minimum_repeats_per_context": 3,
+          "not_actual_FPS_from_callback": true,
+          "pairs": [
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 2,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                }
+              ],
+              "render_profile": null,
+              "visit": "public-fixture-only"
+            }
+          ],
+          "scope_shape_and_context_comparable": true,
+          "status": "METHOD_ONLY_NO_DEVICE_ADMISSION",
+          "witness_verified": false
+        },
+        "three_rebased_synthetic_matching_disjoint_visits": {
+          "approved_to_integrate_ship_or_apply_settings": false,
+          "capture_custody": {
+            "all_spans_share_one_declared_clock_and_recording": true,
+            "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+            "bound_custody_plot_by_visit": [
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      0,
+                      1
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      304000000,
+                      307114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      2,
+                      3
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      324000000,
+                      327113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      4,
+                      5
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      344000000,
+                      347124855
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-0",
+                "visit_envelope_record_scope": [
+                  0,
+                  5
+                ],
+                "visit_envelope_us": [
+                  304000000,
+                  347124855
+                ]
+              },
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      6,
+                      7
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      364000000,
+                      367114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      8,
+                      9
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      384000000,
+                      387113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      10,
+                      11
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      404000000,
+                      407124855
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-1",
+                "visit_envelope_record_scope": [
+                  6,
+                  11
+                ],
+                "visit_envelope_us": [
+                  364000000,
+                  407124855
+                ]
+              },
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      12,
+                      13
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      424000000,
+                      427114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      14,
+                      15
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      444000000,
+                      447113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      16,
+                      17
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      464000000,
+                      467124855
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-2",
+                "visit_envelope_record_scope": [
+                  12,
+                  17
+                ],
+                "visit_envelope_us": [
+                  424000000,
+                  467124855
+                ]
+              }
+            ],
+            "numerical_custody_is_not_independent_physical_witness": true,
+            "presentation_bridge_required_and_declared": false,
+            "recording_custody_sha256": "d6834ade987c885511fe10b2d7198cdd433c459fb31d1f03c7b73a74e0e3e078",
+            "timebase_sha256": "a4cd9cfd986ec756ccd83783a9e33c1725aa0115428b383622685c3c2a722343",
+            "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+            "window_clock_unit": "us"
+          },
+          "comparison_group_counts": {
+            "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250": 3
+          },
+          "device_custody_or_cross_packet_clock_correlation_verified": false,
+          "domain": "clock_data_absent",
+          "enough_matches_per_context": true,
+          "enough_nonoverlapping_shape_matches_per_context": true,
+          "minimum_repeats_per_context": 3,
+          "not_actual_FPS_from_callback": true,
+          "pairs": [
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 2,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                }
+              ],
+              "render_profile": null,
+              "visit": "synthetic-visit-0"
+            },
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 2,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                }
+              ],
+              "render_profile": null,
+              "visit": "synthetic-visit-1"
+            },
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 2,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                },
+                {
+                  "candidate_pure_reads": 0,
+                  "fresh_same_tick_nonreused": true,
+                  "read_count": 2
+                }
+              ],
+              "render_profile": null,
+              "visit": "synthetic-visit-2"
+            }
+          ],
+          "scope_shape_and_context_comparable": true,
+          "status": "METHOD_ONLY_NO_DEVICE_ADMISSION",
+          "witness_verified": false
+        }
+      },
+      "render": {
+        "one_exact_inherited_pair_no_threshold": {
+          "approved_to_integrate_ship_or_apply_settings": false,
+          "capture_custody": {
+            "all_spans_share_one_declared_clock_and_recording": true,
+            "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+            "bound_custody_plot_by_visit": [
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      0,
+                      109
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      304000000,
+                      307114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      110,
+                      223
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      324000000,
+                      327113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      224,
+                      333
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      344000000,
+                      347124855
+                    ]
+                  }
+                ],
+                "visit": "public-fixture-only",
+                "visit_envelope_record_scope": [
+                  0,
+                  333
+                ],
+                "visit_envelope_us": [
+                  304000000,
+                  347124855
+                ]
+              }
+            ],
+            "numerical_custody_is_not_independent_physical_witness": true,
+            "presentation_bridge_required_and_declared": false,
+            "recording_custody_sha256": "d6834ade987c885511fe10b2d7198cdd433c459fb31d1f03c7b73a74e0e3e078",
+            "timebase_sha256": "a4cd9cfd986ec756ccd83783a9e33c1725aa0115428b383622685c3c2a722343",
+            "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+            "window_clock_unit": "us"
+          },
+          "comparison_group_counts": {
+            "e35abf667672f42993569ac4ce91827fb9a8c8349c1ab0140ff8959df7641169": 1
+          },
+          "device_custody_or_cross_packet_clock_correlation_verified": false,
+          "domain": "synthetic_callback_interval_us",
+          "enough_matches_per_context": false,
+          "enough_nonoverlapping_shape_matches_per_context": false,
+          "minimum_repeats_per_context": 3,
+          "not_actual_FPS_from_callback": true,
+          "pairs": [
+            {
+              "comparison_group": "e35abf667672f42993569ac4ce91827fb9a8c8349c1ab0140ff8959df7641169",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": {
+                "baseline_p95_drift_acceptable": true,
+                "elapsed_rate_nonregression_vs_both": {
+                  "over_100ms": true,
+                  "over_150pct_pacing_budget": false,
+                  "over_250ms": true,
+                  "over_50ms": true
+                },
+                "matched_observed_exposure": true,
+                "p95_vs_both_noninferior_or_better_by_registered_gate": false,
+                "p99_nonregression_with_registered_tolerance": true
+              },
+              "phase_reports_in_declared_domain": [
+                {
+                  "count": 109,
+                  "observed_us": 3114485,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 109,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 28337,
+                  "p95_us": 30219,
+                  "p99_us": 39913,
+                  "series_frequency_per_second_milli": 34997
+                },
+                {
+                  "count": 113,
+                  "observed_us": 3113985,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 113,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 27231,
+                  "p95_us": 29113,
+                  "p99_us": 39019,
+                  "series_frequency_per_second_milli": 36287
+                },
+                {
+                  "count": 109,
+                  "observed_us": 3124855,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 109,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 28331,
+                  "p95_us": 30743,
+                  "p99_us": 39801,
+                  "series_frequency_per_second_milli": 34881
+                }
+              ],
+              "render_profile": "all_zero_branch",
+              "visit": "public-fixture-only"
+            }
+          ],
+          "scope_shape_and_context_comparable": true,
+          "status": "METHOD_ONLY_NO_DEVICE_ADMISSION",
+          "witness_verified": false
+        },
+        "three_rebased_synthetic_matching_disjoint_visits": {
+          "approved_to_integrate_ship_or_apply_settings": false,
+          "capture_custody": {
+            "all_spans_share_one_declared_clock_and_recording": true,
+            "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+            "bound_custody_plot_by_visit": [
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      0,
+                      132
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      304000000,
+                      307109852
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      133,
+                      265
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      324000000,
+                      327119092
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      266,
+                      397
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      344000000,
+                      347101762
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-0",
+                "visit_envelope_record_scope": [
+                  0,
+                  397
+                ],
+                "visit_envelope_us": [
+                  304000000,
+                  347101762
+                ]
+              },
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      398,
+                      529
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      364000000,
+                      367108437
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      530,
+                      661
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      384000000,
+                      387116827
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      662,
+                      793
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      404000000,
+                      407121537
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-1",
+                "visit_envelope_record_scope": [
+                  398,
+                  793
+                ],
+                "visit_envelope_us": [
+                  364000000,
+                  407121537
+                ]
+              },
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      794,
+                      924
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      424000000,
+                      427107968
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      925,
+                      1055
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      444000000,
+                      447111324
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      1056,
+                      1185
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      464000000,
+                      467114456
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-2",
+                "visit_envelope_record_scope": [
+                  794,
+                  1185
+                ],
+                "visit_envelope_us": [
+                  424000000,
+                  467114456
+                ]
+              }
+            ],
+            "numerical_custody_is_not_independent_physical_witness": true,
+            "presentation_bridge_required_and_declared": false,
+            "recording_custody_sha256": "d6834ade987c885511fe10b2d7198cdd433c459fb31d1f03c7b73a74e0e3e078",
+            "timebase_sha256": "a4cd9cfd986ec756ccd83783a9e33c1725aa0115428b383622685c3c2a722343",
+            "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+            "window_clock_unit": "us"
+          },
+          "comparison_group_counts": {
+            "35a0a4587b3d2c79303d5469c0b283bfba6885e2810f388ac66bfd2b6e822b79": 3
+          },
+          "device_custody_or_cross_packet_clock_correlation_verified": false,
+          "domain": "synthetic_callback_interval_us",
+          "enough_matches_per_context": true,
+          "enough_nonoverlapping_shape_matches_per_context": true,
+          "minimum_repeats_per_context": 3,
+          "not_actual_FPS_from_callback": true,
+          "pairs": [
+            {
+              "comparison_group": "35a0a4587b3d2c79303d5469c0b283bfba6885e2810f388ac66bfd2b6e822b79",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": {
+                "baseline_p95_drift_acceptable": true,
+                "elapsed_rate_nonregression_vs_both": {
+                  "over_100ms": true,
+                  "over_150pct_pacing_budget": true,
+                  "over_250ms": true,
+                  "over_50ms": true
+                },
+                "matched_observed_exposure": true,
+                "p95_vs_both_noninferior_or_better_by_registered_gate": false,
+                "p99_nonregression_with_registered_tolerance": true
+              },
+              "phase_reports_in_declared_domain": [
+                {
+                  "count": 132,
+                  "observed_us": 3109852,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23261,
+                  "p95_us": 25249,
+                  "p99_us": 34943,
+                  "series_frequency_per_second_milli": 42445
+                },
+                {
+                  "count": 132,
+                  "observed_us": 3119092,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23331,
+                  "p95_us": 25637,
+                  "p99_us": 34801,
+                  "series_frequency_per_second_milli": 42320
+                },
+                {
+                  "count": 131,
+                  "observed_us": 3101762,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23482,
+                  "p95_us": 25364,
+                  "p99_us": 35058,
+                  "series_frequency_per_second_milli": 42234
+                }
+              ],
+              "render_profile": "all_zero_branch",
+              "visit": "synthetic-visit-0"
+            },
+            {
+              "comparison_group": "35a0a4587b3d2c79303d5469c0b283bfba6885e2810f388ac66bfd2b6e822b79",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": {
+                "baseline_p95_drift_acceptable": true,
+                "elapsed_rate_nonregression_vs_both": {
+                  "over_100ms": true,
+                  "over_150pct_pacing_budget": false,
+                  "over_250ms": true,
+                  "over_50ms": true
+                },
+                "matched_observed_exposure": true,
+                "p95_vs_both_noninferior_or_better_by_registered_gate": false,
+                "p99_nonregression_with_registered_tolerance": true
+              },
+              "phase_reports_in_declared_domain": [
+                {
+                  "count": 131,
+                  "observed_us": 3108437,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23431,
+                  "p95_us": 25737,
+                  "p99_us": 34901,
+                  "series_frequency_per_second_milli": 42143
+                },
+                {
+                  "count": 131,
+                  "observed_us": 3116827,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23597,
+                  "p95_us": 25479,
+                  "p99_us": 35173,
+                  "series_frequency_per_second_milli": 42029
+                },
+                {
+                  "count": 131,
+                  "observed_us": 3121537,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23531,
+                  "p95_us": 25837,
+                  "p99_us": 35001,
+                  "series_frequency_per_second_milli": 41966
+                }
+              ],
+              "render_profile": "all_zero_branch",
+              "visit": "synthetic-visit-1"
+            },
+            {
+              "comparison_group": "35a0a4587b3d2c79303d5469c0b283bfba6885e2810f388ac66bfd2b6e822b79",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": {
+                "baseline_p95_drift_acceptable": true,
+                "elapsed_rate_nonregression_vs_both": {
+                  "over_100ms": true,
+                  "over_150pct_pacing_budget": false,
+                  "over_250ms": true,
+                  "over_50ms": true
+                },
+                "matched_observed_exposure": true,
+                "p95_vs_both_noninferior_or_better_by_registered_gate": false,
+                "p99_nonregression_with_registered_tolerance": true
+              },
+              "phase_reports_in_declared_domain": [
+                {
+                  "count": 130,
+                  "observed_us": 3107968,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23606,
+                  "p95_us": 25594,
+                  "p99_us": 35288,
+                  "series_frequency_per_second_milli": 41827
+                },
+                {
+                  "count": 130,
+                  "observed_us": 3111324,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23631,
+                  "p95_us": 25937,
+                  "p99_us": 35101,
+                  "series_frequency_per_second_milli": 41782
+                },
+                {
+                  "count": 129,
+                  "observed_us": 3114456,
+                  "over_100ms": 0,
+                  "over_150pct_pacing_budget": 9,
+                  "over_250ms": 0,
+                  "over_50ms": 0,
+                  "p50_us": 23942,
+                  "p95_us": 25824,
+                  "p99_us": 35518,
+                  "series_frequency_per_second_milli": 41419
+                }
+              ],
+              "render_profile": "all_zero_branch",
+              "visit": "synthetic-visit-2"
+            }
+          ],
+          "scope_shape_and_context_comparable": true,
+          "status": "METHOD_ONLY_NO_DEVICE_ADMISSION",
+          "witness_verified": false
+        }
+      },
+      "route": {
+        "one_exact_inherited_pair_no_threshold": {
+          "approved_to_integrate_ship_or_apply_settings": false,
+          "capture_custody": {
+            "all_spans_share_one_declared_clock_and_recording": true,
+            "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+            "bound_custody_plot_by_visit": [
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      0,
+                      5
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      304000000,
+                      307114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      6,
+                      13
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      324000000,
+                      327113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      14,
+                      19
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      344000000,
+                      347124855
+                    ]
+                  }
+                ],
+                "visit": "public-fixture-only",
+                "visit_envelope_record_scope": [
+                  0,
+                  19
+                ],
+                "visit_envelope_us": [
+                  304000000,
+                  347124855
+                ]
+              }
+            ],
+            "numerical_custody_is_not_independent_physical_witness": true,
+            "presentation_bridge_required_and_declared": false,
+            "recording_custody_sha256": "d6834ade987c885511fe10b2d7198cdd433c459fb31d1f03c7b73a74e0e3e078",
+            "timebase_sha256": "a4cd9cfd986ec756ccd83783a9e33c1725aa0115428b383622685c3c2a722343",
+            "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+            "window_clock_unit": "us"
+          },
+          "comparison_group_counts": {
+            "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250": 1
+          },
+          "device_custody_or_cross_packet_clock_correlation_verified": false,
+          "domain": "clock_data_absent",
+          "enough_matches_per_context": false,
+          "enough_nonoverlapping_shape_matches_per_context": false,
+          "minimum_repeats_per_context": 3,
+          "not_actual_FPS_from_callback": true,
+          "pairs": [
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 1,
+                    "prepare_status": "prepared",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 1,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": "prepare_hold",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ]
+              ],
+              "render_profile": null,
+              "visit": "public-fixture-only"
+            }
+          ],
+          "scope_shape_and_context_comparable": true,
+          "status": "METHOD_ONLY_NO_DEVICE_ADMISSION",
+          "witness_verified": false
+        },
+        "three_rebased_synthetic_matching_disjoint_visits": {
+          "approved_to_integrate_ship_or_apply_settings": false,
+          "capture_custody": {
+            "all_spans_share_one_declared_clock_and_recording": true,
+            "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+            "bound_custody_plot_by_visit": [
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      0,
+                      5
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      304000000,
+                      307114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      6,
+                      13
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      324000000,
+                      327113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      14,
+                      19
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      344000000,
+                      347124855
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-0",
+                "visit_envelope_record_scope": [
+                  0,
+                  19
+                ],
+                "visit_envelope_us": [
+                  304000000,
+                  347124855
+                ]
+              },
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      20,
+                      25
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      364000000,
+                      367114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      26,
+                      33
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      384000000,
+                      387113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      34,
+                      39
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      404000000,
+                      407124855
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-1",
+                "visit_envelope_record_scope": [
+                  20,
+                  39
+                ],
+                "visit_envelope_us": [
+                  364000000,
+                  407124855
+                ]
+              },
+              {
+                "legs": [
+                  {
+                    "arm": "A0",
+                    "raw_record_span_inclusive": [
+                      40,
+                      45
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      424000000,
+                      427114485
+                    ]
+                  },
+                  {
+                    "arm": "B",
+                    "raw_record_span_inclusive": [
+                      46,
+                      53
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      444000000,
+                      447113985
+                    ]
+                  },
+                  {
+                    "arm": "A1",
+                    "raw_record_span_inclusive": [
+                      54,
+                      59
+                    ],
+                    "window_us_inclusive_boundaries": [
+                      464000000,
+                      467124855
+                    ]
+                  }
+                ],
+                "visit": "synthetic-visit-2",
+                "visit_envelope_record_scope": [
+                  40,
+                  59
+                ],
+                "visit_envelope_us": [
+                  424000000,
+                  467124855
+                ]
+              }
+            ],
+            "numerical_custody_is_not_independent_physical_witness": true,
+            "presentation_bridge_required_and_declared": false,
+            "recording_custody_sha256": "d6834ade987c885511fe10b2d7198cdd433c459fb31d1f03c7b73a74e0e3e078",
+            "timebase_sha256": "a4cd9cfd986ec756ccd83783a9e33c1725aa0115428b383622685c3c2a722343",
+            "window_clock_source": "public_fixture_only_relative_to_rebased_monotonic_us",
+            "window_clock_unit": "us"
+          },
+          "comparison_group_counts": {
+            "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250": 3
+          },
+          "device_custody_or_cross_packet_clock_correlation_verified": false,
+          "domain": "clock_data_absent",
+          "enough_matches_per_context": true,
+          "enough_nonoverlapping_shape_matches_per_context": true,
+          "minimum_repeats_per_context": 3,
+          "not_actual_FPS_from_callback": true,
+          "pairs": [
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 1,
+                    "prepare_status": "prepared",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 1,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": "prepare_hold",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ]
+              ],
+              "render_profile": null,
+              "visit": "synthetic-visit-0"
+            },
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 1,
+                    "prepare_status": "prepared",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 1,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": "prepare_hold",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ]
+              ],
+              "render_profile": null,
+              "visit": "synthetic-visit-1"
+            },
+            {
+              "comparison_group": "3f3de8af51f302fd7bf3b8a4adb500c4338787d64915cf1b8afb255ecc453250",
+              "intended_optimization_path_exercised_by_design": true,
+              "measurement_delta": null,
+              "phase_reports_in_declared_domain": [
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 1,
+                    "prepare_status": "prepared",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 1,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": "prepare_hold",
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ],
+                [
+                  {
+                    "fallbacks": 0,
+                    "g": 1,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  },
+                  {
+                    "fallbacks": 0,
+                    "g": 2,
+                    "hits": 0,
+                    "prepare_status": null,
+                    "queries": 1,
+                    "queries_thread_ns": null,
+                    "retire_thread_ns": null,
+                    "setup_thread_ns": null,
+                    "site": "bogiston"
+                  }
+                ]
+              ],
+              "render_profile": null,
+              "visit": "synthetic-visit-2"
+            }
+          ],
+          "scope_shape_and_context_comparable": true,
+          "status": "METHOD_ONLY_NO_DEVICE_ADMISSION",
+          "witness_verified": false
+        }
+      }
+    },
+    "device_samples_acquired_or_promoted": 0,
+    "exact_prev_adverse_v1_showed_three_with_only_one_envelope": {
+      "far": {
+        "actual_unique_time_envelope_count": 1,
+        "phantom_metrics_emitted": false,
+        "three_id_aliases_previously_counted": 3
+      },
+      "render": {
+        "actual_unique_time_envelope_count": 1,
+        "phantom_metrics_emitted": false,
+        "three_id_aliases_previously_counted": 3
+      },
+      "route": {
+        "actual_unique_time_envelope_count": 1,
+        "phantom_metrics_emitted": false,
+        "three_id_aliases_previously_counted": 3
+      }
+    },
+    "independent_exact_peer_and_own_reproduction": {
+      "peer_lanes": {
+        "far": {
+          "absolute_triplet_intervals_independent": 1,
+          "fake_claim_present_or_cpu_metrics": null,
+          "logical_visit_ids": 3,
+          "no_actual_device": true,
+          "render_interior_offset_us": null,
+          "reported_minimum_matches_structural": true,
+          "same_clock_windows": [
+            [
+              304000000,
+              307114485
+            ],
+            [
+              324000000,
+              327113985
+            ],
+            [
+              344000000,
+              347124855
+            ]
+          ]
+        },
+        "render": {
+          "absolute_triplet_intervals_independent": 1,
+          "fake_claim_present_or_cpu_metrics": null,
+          "logical_visit_ids": 3,
+          "no_actual_device": true,
+          "render_interior_offset_us": [
+            1,
+            2,
+            3
+          ],
+          "reported_minimum_matches_structural": true,
+          "same_clock_windows": [
+            [
+              304000000,
+              307114485
+            ],
+            [
+              324000000,
+              327113985
+            ],
+            [
+              344000000,
+              347124855
+            ]
+          ]
+        },
+        "route": {
+          "absolute_triplet_intervals_independent": 1,
+          "fake_claim_present_or_cpu_metrics": null,
+          "logical_visit_ids": 3,
+          "no_actual_device": true,
+          "render_interior_offset_us": null,
+          "reported_minimum_matches_structural": true,
+          "same_clock_windows": [
+            [
+              304000000,
+              307114485
+            ],
+            [
+              324000000,
+              327113985
+            ],
+            [
+              344000000,
+              347124855
+            ]
+          ]
+        }
+      },
+      "peer_manifest": "ac08c64dfb178a48f210bcb505e6e53f41473d812b544baf8b8ff3416f5f9a3f",
+      "peer_old_packet_seal_checked": true,
+      "peer_receipt": "5de6ac3fdf499642322d4f3d36aa5cdac8b387db81db65143f01837b8ddd15a6"
+    },
+    "new_denominator_rejection_count": 26,
+    "new_denominator_rejections": {
+      "Android monotonic vs boottime no identity bridge": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion",
+      "CPU scopes must not pull in render bridge clock": "CPU scope with an optional/unmapped presentation clock cannot be mixed",
+      "arms interleaved despite individual nonoverlap cannot contribute": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "both literal endpoints touch in same timebase": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "clock identity has no known origin": "microsecond origin and recording custody commitments required; unknown time origin HOLD",
+      "clock kind unknown": "public relative callback fixture is not Android time or presentation",
+      "disjoint plot still rejects exact raw frame-vector replay": "reused raw pacing intervals despite relabeled visit/clock",
+      "distinct subgroup with partial absolute overlap remains HOLD": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "far exact Road same-window replay including adjusted interior timestamp": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "far same-window replay relabeled as an unwitnessed physical packet": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "fixture callback cannot attach a purported native presentation map": "public relative callback fixture is not Android time or presentation",
+      "invalid raw span booleans cannot be integers": "invalid raw capture ordinal range",
+      "late standalone context claims already-used ordinals": "same recording ordinals reused, shared, or reversed despite distinct window/caller labels",
+      "legacy v1 packet is not silently upgraded to independent timebase": "v1.1 custody comparison packet schema",
+      "one leg claims another recording identity": "mixed, relabeled or different capture origin/recording",
+      "one leg claims different clock alias": "mixed, relabeled or different capture origin/recording",
+      "other custody nested field cannot override clock": "leg custody schema",
+      "overlarge declared ordinal width hides missing raw samples": "raw ordinal count must cover the complete input tape",
+      "physical presentation without optional validated bridge": "independent app-surface presentation bridge schema",
+      "render exact Road same-window replay including adjusted interior timestamp": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "render same-window replay relabeled as an unwitnessed physical packet": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "reverse ordering of already disjoint visits": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "route exact Road same-window replay including adjusted interior timestamp": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "route same-window replay relabeled as an unwitnessed physical packet": "same-clock visits and legs must be disjoint in declared chronology; overlapping/rewound/touching window held",
+      "source capture timestamp origin not inferred through unknown offset": "present timestamps must already be independently tied to the identical monotonic origin; no implicit clock conversion",
+      "unit nanoseconds not implicitly converted": "microsecond origin and recording custody commitments required; unknown time origin HOLD"
+    },
+    "old_scope_and_numeric_controls_unchanged": {
+      "cross_domain_authority_still_disabled": true,
+      "first_use": {
+        "full": {
+          "A0": 1909,
+          "A1": 1909,
+          "B": 2092,
+          "B_strictly_lower_than_both": false,
+          "stock_minus_B": [
+            -183,
+            -183
+          ],
+          "unit": "modeled_operation_count"
+        },
+        "illegitimate_steady_only": {
+          "A0": 1909,
+          "A1": 1909,
+          "B": 1448,
+          "B_strictly_lower_than_both": true,
+          "stock_minus_B": [
+            461,
+            461
+          ],
+          "unit": "modeled_operation_count"
+        }
+      },
+      "method_positive": 3,
+      "negative": 26,
+      "severe_tail_callback_controls": {
+        "over_100ms": {
+          "callback_p99_us": [
+            74000,
+            32681,
+            74000
+          ],
+          "not_a_ripple_pair_or_real_presentation": true,
+          "source_trace": "severe_under_p99_100",
+          "tail_guard_passed": false,
+          "window_tail_counts": [
+            0,
+            1,
+            0
+          ]
+        },
+        "over_250ms": {
+          "callback_p99_us": [
+            135000,
+            32791,
+            135000
+          ],
+          "not_a_ripple_pair_or_real_presentation": true,
+          "source_trace": "severe_under_p99_250",
+          "tail_guard_passed": false,
+          "window_tail_counts": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "relative_callback_vectors_source_mapping": [
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "771a7a682e9b1f2551bdb22c77361e439bdc0ae097bd0737154434d14ae440c1",
+        "source_leg": "A0",
+        "source_pattern": "thermal_hot",
+        "trace_index": 5
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "cd6d5022fb4d1ec63020ac997cfa76eec095fffd42dad0d2db2e0a3a00c53868",
+        "source_leg": "A1",
+        "source_pattern": "thermal_hot",
+        "trace_index": 5
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "6ceed2f4fb95567a0514bfb42fbda96077effeceb4afa5af58af45744d9cbdca",
+        "source_leg": "A0",
+        "source_pattern": "thermal_unknown",
+        "trace_index": 6
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "ba9fdeea8edd0ba20b76dba8e1ee59f94632c639f928db1dfd454d262f19f3d6",
+        "source_leg": "A1",
+        "source_pattern": "thermal_unknown",
+        "trace_index": 6
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "5172026986d4ff70fbb2fddfc5f9e046bd796ef3ff8147522729164414dddb8c",
+        "source_leg": "A0",
+        "source_pattern": "thermal_stale",
+        "trace_index": 7
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "0482d701d5f47f0704f53e7abbe73fff74cb21fbbb4fe6948f185fac19fbc5c3",
+        "source_leg": "A1",
+        "source_pattern": "thermal_stale",
+        "trace_index": 7
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "8a2d316ae5efa170d6e1006dcb758e78c305ac1522024c76560a0ad02c1e3c7a",
+        "source_leg": "A0",
+        "source_pattern": "missing_pss",
+        "trace_index": 8
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "fbfb99f62b8f88a140f0fad88d34ccbd02d767150717fbc4cfefcc01e12376dc",
+        "source_leg": "A1",
+        "source_pattern": "missing_pss",
+        "trace_index": 8
+      },
+      {
+        "output_recorder_shape_only": true,
+        "raw_relative_sha256": "3aa00da6769a7646b143cb737d41f083c9c692713daec02de5a20fef95df71cf",
+        "source_leg": "A0",
+        "source_pattern": "menu_overlap",
+        "trace_index": 10
+      }
+    ],
+    "same_clock_disjoint_different_context_groups_do_not_pool": [
+      1,
+      2
+    ],
+    "typed_scope_gate_never_authorizes_ship_settings_or_capture": true,
+    "unwitnessed_disjoint_CPU_still_no_physical_count": {
+      "approved_to_integrate_ship_or_apply_settings": false,
+      "capture_custody": {
+        "all_spans_share_one_declared_clock_and_recording": true,
+        "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+        "bound_custody_plot_by_visit": [
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  0,
+                  5
+                ],
+                "window_us_inclusive_boundaries": [
+                  304000000,
+                  307114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  6,
+                  13
+                ],
+                "window_us_inclusive_boundaries": [
+                  324000000,
+                  327113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  14,
+                  19
+                ],
+                "window_us_inclusive_boundaries": [
+                  344000000,
+                  347124855
+                ]
+              }
+            ],
+            "visit": "synthetic-visit-0",
+            "visit_envelope_record_scope": [
+              0,
+              19
+            ],
+            "visit_envelope_us": [
+              304000000,
+              347124855
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  20,
+                  25
+                ],
+                "window_us_inclusive_boundaries": [
+                  364000000,
+                  367114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  26,
+                  33
+                ],
+                "window_us_inclusive_boundaries": [
+                  384000000,
+                  387113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  34,
+                  39
+                ],
+                "window_us_inclusive_boundaries": [
+                  404000000,
+                  407124855
+                ]
+              }
+            ],
+            "visit": "synthetic-visit-1",
+            "visit_envelope_record_scope": [
+              20,
+              39
+            ],
+            "visit_envelope_us": [
+              364000000,
+              407124855
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  40,
+                  45
+                ],
+                "window_us_inclusive_boundaries": [
+                  424000000,
+                  427114485
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  46,
+                  53
+                ],
+                "window_us_inclusive_boundaries": [
+                  444000000,
+                  447113985
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  54,
+                  59
+                ],
+                "window_us_inclusive_boundaries": [
+                  464000000,
+                  467124855
+                ]
+              }
+            ],
+            "visit": "synthetic-visit-2",
+            "visit_envelope_record_scope": [
+              40,
+              59
+            ],
+            "visit_envelope_us": [
+              424000000,
+              467124855
+            ]
+          }
+        ],
+        "numerical_custody_is_not_independent_physical_witness": true,
+        "presentation_bridge_required_and_declared": false,
+        "recording_custody_sha256": "729faffd6c89482876405a957810b4e67fe2038a515024b377f64706591d8549",
+        "timebase_sha256": "6bc8047c28c2384aef0f3400c6f89cdcbbd74175086f0301eac0ea9e707ea258",
+        "window_clock_source": "android_clock_boottime_us",
+        "window_clock_unit": "us"
+      },
+      "comparison_group_counts": {},
+      "device_custody_or_cross_packet_clock_correlation_verified": false,
+      "domain": "scoped_thread_cpu_ns",
+      "enough_matches_per_context": false,
+      "enough_nonoverlapping_shape_matches_per_context": true,
+      "minimum_repeats_per_context": 3,
+      "not_actual_FPS_from_callback": true,
+      "pairs": [
+        {
+          "comparison_group": "c6312e0697701c817d376bcaeb5bb02abcf4a37ef9c6a73ffe0bcea1dee5ec19",
+          "intended_optimization_path_exercised_by_design": true,
+          "measurement_delta": null,
+          "phase_reports_in_declared_domain": [],
+          "render_profile": null,
+          "visit": "synthetic-visit-0"
+        },
+        {
+          "comparison_group": "c6312e0697701c817d376bcaeb5bb02abcf4a37ef9c6a73ffe0bcea1dee5ec19",
+          "intended_optimization_path_exercised_by_design": true,
+          "measurement_delta": null,
+          "phase_reports_in_declared_domain": [],
+          "render_profile": null,
+          "visit": "synthetic-visit-1"
+        },
+        {
+          "comparison_group": "c6312e0697701c817d376bcaeb5bb02abcf4a37ef9c6a73ffe0bcea1dee5ec19",
+          "intended_optimization_path_exercised_by_design": true,
+          "measurement_delta": null,
+          "phase_reports_in_declared_domain": [],
+          "render_profile": null,
+          "visit": "synthetic-visit-2"
+        }
+      ],
+      "scope_shape_and_context_comparable": true,
+      "status": "HOLD_UNWITNESSED_PHYSICAL",
+      "unwitnessed_structural_group_counts": {
+        "c6312e0697701c817d376bcaeb5bb02abcf4a37ef9c6a73ffe0bcea1dee5ec19": 3
+      },
+      "witness_verified": false
+    },
+    "unwitnessed_disjoint_present_still_no_physical_count": {
+      "approved_to_integrate_ship_or_apply_settings": false,
+      "capture_custody": {
+        "all_spans_share_one_declared_clock_and_recording": true,
+        "all_visit_envelopes_and_raw_ranges_globally_disjoint_before_context_count": true,
+        "bound_custody_plot_by_visit": [
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  0,
+                  132
+                ],
+                "window_us_inclusive_boundaries": [
+                  304000000,
+                  307109852
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  133,
+                  265
+                ],
+                "window_us_inclusive_boundaries": [
+                  324000000,
+                  327119092
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  266,
+                  397
+                ],
+                "window_us_inclusive_boundaries": [
+                  344000000,
+                  347101762
+                ]
+              }
+            ],
+            "visit": "synthetic-visit-0",
+            "visit_envelope_record_scope": [
+              0,
+              397
+            ],
+            "visit_envelope_us": [
+              304000000,
+              347101762
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  398,
+                  529
+                ],
+                "window_us_inclusive_boundaries": [
+                  364000000,
+                  367108437
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  530,
+                  661
+                ],
+                "window_us_inclusive_boundaries": [
+                  384000000,
+                  387116827
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  662,
+                  793
+                ],
+                "window_us_inclusive_boundaries": [
+                  404000000,
+                  407121537
+                ]
+              }
+            ],
+            "visit": "synthetic-visit-1",
+            "visit_envelope_record_scope": [
+              398,
+              793
+            ],
+            "visit_envelope_us": [
+              364000000,
+              407121537
+            ]
+          },
+          {
+            "legs": [
+              {
+                "arm": "A0",
+                "raw_record_span_inclusive": [
+                  794,
+                  924
+                ],
+                "window_us_inclusive_boundaries": [
+                  424000000,
+                  427107968
+                ]
+              },
+              {
+                "arm": "B",
+                "raw_record_span_inclusive": [
+                  925,
+                  1055
+                ],
+                "window_us_inclusive_boundaries": [
+                  444000000,
+                  447111324
+                ]
+              },
+              {
+                "arm": "A1",
+                "raw_record_span_inclusive": [
+                  1056,
+                  1185
+                ],
+                "window_us_inclusive_boundaries": [
+                  464000000,
+                  467114456
+                ]
+              }
+            ],
+            "visit": "synthetic-visit-2",
+            "visit_envelope_record_scope": [
+              794,
+              1185
+            ],
+            "visit_envelope_us": [
+              424000000,
+              467114456
+            ]
+          }
+        ],
+        "numerical_custody_is_not_independent_physical_witness": true,
+        "presentation_bridge_required_and_declared": true,
+        "recording_custody_sha256": "729faffd6c89482876405a957810b4e67fe2038a515024b377f64706591d8549",
+        "timebase_sha256": "7fc503e66e5d4a98d58965b67d4d7eb53059307e04549a635de1a685b18517d4",
+        "window_clock_source": "android_clock_boottime_us",
+        "window_clock_unit": "us"
+      },
+      "comparison_group_counts": {},
+      "device_custody_or_cross_packet_clock_correlation_verified": false,
+      "domain": "android_app_surface_present_interval_us",
+      "enough_matches_per_context": false,
+      "enough_nonoverlapping_shape_matches_per_context": true,
+      "minimum_repeats_per_context": 3,
+      "not_actual_FPS_from_callback": true,
+      "pairs": [
+        {
+          "comparison_group": "de303e8da41ab1d300435ff9f7e141b8d1831c737875c3ccaa8d131ffc6a9b5c",
+          "intended_optimization_path_exercised_by_design": true,
+          "measurement_delta": null,
+          "phase_reports_in_declared_domain": [],
+          "render_profile": "all_zero_branch",
+          "visit": "synthetic-visit-0"
+        },
+        {
+          "comparison_group": "de303e8da41ab1d300435ff9f7e141b8d1831c737875c3ccaa8d131ffc6a9b5c",
+          "intended_optimization_path_exercised_by_design": true,
+          "measurement_delta": null,
+          "phase_reports_in_declared_domain": [],
+          "render_profile": "all_zero_branch",
+          "visit": "synthetic-visit-1"
+        },
+        {
+          "comparison_group": "de303e8da41ab1d300435ff9f7e141b8d1831c737875c3ccaa8d131ffc6a9b5c",
+          "intended_optimization_path_exercised_by_design": true,
+          "measurement_delta": null,
+          "phase_reports_in_declared_domain": [],
+          "render_profile": "all_zero_branch",
+          "visit": "synthetic-visit-2"
+        }
+      ],
+      "scope_shape_and_context_comparable": true,
+      "status": "HOLD_UNWITNESSED_PHYSICAL",
+      "unwitnessed_structural_group_counts": {
+        "de303e8da41ab1d300435ff9f7e141b8d1831c737875c3ccaa8d131ffc6a9b5c": 3
+      },
+      "witness_verified": false
+    }
+  },
+  "schema": "orom.lr113-D.cost-readiness-capture-custody-v1.1/1",
+  "status": "PASS_TYPED_SINGLE_CLOCK_CUSTODY_SHAPE_ONLY__PHYSICAL_AND_INTEGRATION_HOLD"
+}

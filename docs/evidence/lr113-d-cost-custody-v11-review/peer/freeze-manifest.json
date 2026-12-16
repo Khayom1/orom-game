@@ -1,0 +1,36 @@
+{
+  "additional_refusals": 75,
+  "bytes_excluding_manifest": 72104,
+  "current_author_manifest": "441090d74e4e92894690dbf80e8fb316d96a0603e4ece4c5f99c043f18ade54f",
+  "current_author_receipt": "5ced4960ec31ee3346314d8386f5f893d4e7ca7082e7b5a0965e37e30757d901",
+  "files": {
+    "README.md": {
+      "bytes": 2832,
+      "sha256": "830b06885f79948ec4ff0eb17b31a02fbe5547168543ef9a50fe5d40dbb0b6ea"
+    },
+    "independent-result.json": {
+      "bytes": 45577,
+      "sha256": "04ed596714ef2765946716623ca35cdb9fc171ad56f153ba4a249b0ebcad469d"
+    },
+    "review_clock_custody.py": {
+      "bytes": 23695,
+      "sha256": "1db3ee2a75eb792d5044c0d5fbe90aa38d2141202210ee147daa0a392711f465"
+    }
+  },
+  "named_controls": 138,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "real_device_or_capture_clock_evidence": 0,
+  "schema": "orom.lr113-D.mobile-cost-v11-independent-clock-custody-freeze/1",
+  "stock_author_native_J3_J4_settings_APK_CI_changed": false,
+  "structurally_typed_unwitnessed_cases": 24,
+  "v1_independent_predecessor": "ac08c64dfb178a48f210bcb505e6e53f41473d812b544baf8b8ff3416f5f9a3f",
+  "verdict": "ACCEPT_NARROW_TYPED_SINGLE_CLOCK_DENOMINATOR_SOURCE__NATIVE_AND_CAPTURE_AUTHORITY_HELD",
+  "worker": {
+    "attestation": "parent-selected worker; no independent backend or billing proof",
+    "mode": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}

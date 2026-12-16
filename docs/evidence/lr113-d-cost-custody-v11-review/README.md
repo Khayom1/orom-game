@@ -1,0 +1,7 @@
+# LR-113-D / LR-124 · comparison sample custody
+
+Candidate guard rejects claimed A0/B/A1 'visits' that overlap in the same explicit recorder/timebase or reuse ordinal lineage, even if renamed or interior times change by 1–3 µs. Legitimate disjoint synthetic visits remain useful as method examples. A typed host-timing or physical-device record is not independently trusted just by satisfying shape or chronology; there are no physical metrics or admitted physical visits.
+
+Both exact source modes and independent 138 checks matched throughout. 75 malformed/custody controls refused and 24 self-asserted physical claims yielded no metrics or extra repeats. Same-scale replay is not an actual A35 speed result; the archived synthetic trial used 666→606→666 render scale, so it cannot isolate ripple costs. Route first-use overhead, last-generation invalidation and portable operation counts remain separate from CPU/GPU/FPS. Unknown device clocks are not converted or assumed.
+
+Selected source evidence. Author's environment-specific reproduction README and checksum list are omitted, and exact predecessor archives + public inputs are required to execute the frozen peer script. Graphics derivative methodology may be consumed read-only by J3 under LR-124; authoritative route/physical stream, stock, assets and actual device/build authority remain separate and held. No real settings changes, native run, Android, CI, APK, merge or release.
