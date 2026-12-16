@@ -1,0 +1,280 @@
+{
+  "schema": "orom.lr124.j2-detached-transfer-offer/1",
+  "owner_request": {
+    "sha": "d213291a7a5b40acf3693d8924f4a54faf372a35",
+    "tree": "8ba596ee4a85362203129b5ee2fd491ec366e39d",
+    "github_author_id": 142344499,
+    "published_utc": "2026-12-16T13:38:17Z",
+    "verified_inbox_blob": "1e33877a8e413474ce6e58d30e22782dcd5ee5f1"
+  },
+  "separately_accepted": false,
+  "runtime_authority": false,
+  "source_transfer_only": true,
+  "active_j2_preserved": [
+    "LR-113-A swim/visual boundary independent peer, await exact standalone public handoff on natural freeze",
+    "LR-113-D cost-readiness v1.1 author's denominator fix and independent peer; route generations and physical stream remain J2",
+    "LR-118 civic v1.1 exact redaction independent; authority and source never transferred; later display QA only",
+    "J2 NPC, placement, land and household, real saves held; no stock or shared runtime permission"
+  ],
+  "offers": [
+    {
+      "id": "LR-113-D/124-J3-GFX",
+      "successor": "J3",
+      "exclusive_new_branch": "jarvis3/j3-lr124-graphics-parity",
+      "exclusive_new_prefixes": [
+        "prototypes/jarvis3/j3-lr124-graphics-parity/",
+        "tests/jarvis3/j3-lr124-graphics-parity/",
+        "docs/evidence/jarvis3/j3-lr124-graphics-parity/"
+      ],
+      "scope": "Read-only GPU-facing parity and eventual exact isolated target comparisons. Only queued graphics derivative released from J2. No physical stream algorithm, stock renderer, configured settings or device metrics without proof.",
+      "immutable_inputs": [
+        {
+          "revision": "5e3ed30e2daa1d22a1019f6c2b6ba29652c47d93",
+          "tree": "ff3462e38b624fd0881c4ec00c953d61856a0bb9",
+          "immutable_paths": [
+            "docs/evidence/lr113-d-stream-ripple-source-review/README.md",
+            "docs/evidence/lr113-d-stream-ripple-source-review/author/candidate/rural_stream_ring.fragment.txt",
+            "docs/evidence/lr113-d-stream-ripple-source-review/author/freeze-manifest.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/author/handoff.NON_RUNNABLE.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/author/published-a35-provenance.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/author/source-replay.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/author/verify_render_source.py",
+            "docs/evidence/lr113-d-stream-ripple-source-review/peer/freeze-manifest.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/peer/independent-mobile-render.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/peer/public-a35-readback.json",
+            "docs/evidence/lr113-d-stream-ripple-source-review/peer/review_mobile_render.py"
+          ]
+        },
+        {
+          "revision": "b749e2d296c18dc8feadd1c910088b4c408288b9",
+          "tree": "a833a878f8cc7b048f0270e1be4e2f15e642b6c1",
+          "immutable_paths": [
+            "docs/evidence/lr113-d-physical-queue-source-review/README.md",
+            "docs/evidence/lr113-d-physical-queue-source-review/author/README.md",
+            "docs/evidence/lr113-d-physical-queue-source-review/author/freeze-manifest.json",
+            "docs/evidence/lr113-d-physical-queue-source-review/author/game/lr113_stream_queue_budget/physical_queue_region.gd",
+            "docs/evidence/lr113-d-physical-queue-source-review/author/handoff.NON_RUNNABLE.json",
+            "docs/evidence/lr113-d-physical-queue-source-review/author/qa/replay_physical_queue_regions.py",
+            "docs/evidence/lr113-d-physical-queue-source-review/author/source-replay.json",
+            "docs/evidence/lr113-d-physical-queue-source-review/peer/independent-stream-result.json",
+            "docs/evidence/lr113-d-physical-queue-source-review/peer/review_stream_budget.py"
+          ]
+        },
+        {
+          "revision": "5fe5ba6e41e54571879bd5501f7983176c02f233",
+          "tree": "585467d2df4ad2a2b82a6515bdac21febd047a6e",
+          "immutable_paths": [
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/analyze_perf.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/fixtures/synthetic-aba.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/freeze-manifest.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/game/lr103_perf/a35_frame_windows.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/game/lr103_perf/a35_render_trial.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/generate_fixtures.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/peer/independent-a35-v1.2.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/peer/independent_a35.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/peer/independent_review.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/qa/lr103_trial_contract.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/qa/replay_source_guards.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/qa/source-guards-replay.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/source-replay.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/stock.lock.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/stock_benchmark_ingest.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/test_perf.py"
+          ]
+        }
+      ],
+      "j2_active_writers_in_released_derivative_prefixes": 0,
+      "status": "J2 writer lease released on proposed additive scope, reciprocal J3/J4 acceptance pending",
+      "negative": [
+        "Original exact files not writable via offer",
+        "No stock/shared runtime, actual owner assets, profile, device, APK, PR, CI dispatch, merge, release or spend"
+      ]
+    },
+    {
+      "id": "LR-113-A/124-J3-OBSTACLE-GEOMETRY",
+      "successor": "J3",
+      "exclusive_new_branch": "jarvis3/j3-lr124-obstacle-geometry",
+      "exclusive_new_prefixes": [
+        "prototypes/jarvis3/j3-lr124-obstacle-geometry/",
+        "tests/jarvis3/j3-lr124-obstacle-geometry/",
+        "docs/evidence/jarvis3/j3-lr124-obstacle-geometry/"
+      ],
+      "scope": "Detached obstacle/prefix geometry verification only. J2 retains actor, route ownership, blocked/retry/detour decisions, world and original detour code. Existing LR-119 physics remit stays J3, no new native world or stock.",
+      "immutable_inputs": [
+        {
+          "revision": "9d369703f3d58b07faffb676d8957fa6b899dadf",
+          "tree": "66be7b940bceada2567123cd64c435919b6fa546",
+          "immutable_paths": [
+            "docs/evidence/lr113-a-parked-detour-source-review/README.md",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/README.md",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/candidate/npc_obstacle_steering.gd",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/derive_candidate.py",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/detour-publication.diff",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/dry_commit_model.py",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/freeze-manifest.json",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/handoff.NON_RUNNABLE.json",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/source-replay.json",
+            "docs/evidence/lr113-a-parked-detour-source-review/author/verify_detour_source.py",
+            "docs/evidence/lr113-a-parked-detour-source-review/peer/README.md",
+            "docs/evidence/lr113-a-parked-detour-source-review/peer/freeze-manifest.json",
+            "docs/evidence/lr113-a-parked-detour-source-review/peer/independent-replay.json",
+            "docs/evidence/lr113-a-parked-detour-source-review/peer/review_parked_detour.py"
+          ]
+        }
+      ],
+      "j2_active_writers_in_released_derivative_prefixes": 0,
+      "status": "J2 writer lease released on proposed additive scope, reciprocal J3/J4 acceptance pending",
+      "negative": [
+        "Original exact files not writable via offer",
+        "No stock/shared runtime, actual owner assets, profile, device, APK, PR, CI dispatch, merge, release or spend"
+      ]
+    },
+    {
+      "id": "LR-113-A/124-J4-WORLD-VERIFY",
+      "successor": "J4",
+      "exclusive_new_branch": "jarvis4/lr124-world-readiness-crosscheck",
+      "exclusive_new_prefixes": [
+        "prototypes/jarvis4/lr124-world-readiness-crosscheck/",
+        "tests/jarvis4/lr124-world-readiness-crosscheck/",
+        "docs/evidence/jarvis4/lr124-world-readiness-crosscheck/"
+      ],
+      "scope": "Queued independent world readiness/cross-bundle verification tooling; exact existing validator consumed, do not duplicate. J4 cannot load, attest or change actual assets/seat, startup trust, stock or runtime.",
+      "immutable_inputs": [
+        {
+          "revision": "68a5c9ce085dccac080af9a7f27202148fe1628d",
+          "tree": "2cc161a9d6d23283118606549e10c51dd5040149",
+          "immutable_paths": [
+            "docs/evidence/lr113-a-world-bootstrap-preflight/README.md",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/author/freeze-manifest.json",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/author/public-readback.json",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/author/replay_world.py",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/author/source-replay.json",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/author/world_preflight.py",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/peer/peer-IB.json",
+            "docs/evidence/lr113-a-world-bootstrap-preflight/peer/verify_world_hold.py"
+          ]
+        },
+        {
+          "revision": "dce065afee3012dab07b7e7f8c3379de5d246973",
+          "tree": "cc91b7b879235c7e4997c736f3f1bbbf1139ebb0",
+          "immutable_paths": [
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/desktop-source-receipt.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/entry.lock.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_entry.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_entry.tscn",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_lease.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_solo_broker.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/PEER_SCOPE.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/engine-source-preflight.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/engine_source_guard.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/entry_exact_predicates.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/independent-stage3-result.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/independent_stage3.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/physical_stage3.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/qa/lr103_desktop_pending_detach.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/stage3.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/test_stage3.py"
+          ]
+        },
+        {
+          "revision": "e113d8ebe99a0cf6524817d1348b06b1a949ffe0",
+          "tree": "65d77ff050c3f33d974059b9b16b7dbf4cffa994",
+          "immutable_paths": [
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/freeze-manifest.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/glb_shape.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/new-cc0-baseline.NON_RUNNABLE.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/peer/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/peer/independent-hydration-result.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/peer/independent_hydration.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/review_hydration.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/source-receipt.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/source.lock.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/native-hydration/test_hydration.py"
+          ]
+        }
+      ],
+      "j2_active_writers_in_released_derivative_prefixes": 0,
+      "status": "J2 writer lease released on proposed additive scope, reciprocal J3/J4 acceptance pending",
+      "negative": [
+        "Original exact files not writable via offer",
+        "No stock/shared runtime, actual owner assets, profile, device, APK, PR, CI dispatch, merge, release or spend"
+      ]
+    },
+    {
+      "id": "LR-103/113-A/124-J4-CONTINUE-VERIFY",
+      "successor": "J4",
+      "exclusive_new_branch": "jarvis4/lr124-continue-regression-verification",
+      "exclusive_new_prefixes": [
+        "prototypes/jarvis4/lr124-continue-regression-verification/",
+        "tests/jarvis4/lr124-continue-regression-verification/",
+        "docs/evidence/jarvis4/lr124-continue-regression-verification/"
+      ],
+      "scope": "Independent synthetic Continue/interaction regression verification only, reuse existing J4 save UX and exact continue-pose outputs. No actual save path, settings, migration, parser authorization, world data, shared startup or APK.",
+      "immutable_inputs": [
+        {
+          "revision": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b",
+          "tree": "4a1eb1ee481713e42ed033713f8db5ed23356469",
+          "immutable_paths": [
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/SHA256SUMS",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/handoff/evidence.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/handoff/source-version.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/pose_guard.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/review_pose.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/source_pins.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/SHA256SUMS",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/audit_routine.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/geometry_peer.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/review.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/strict_probe.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/strict_recommend.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/test_adapter.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/fixture/school_physical_shape_probe.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/freeze-manifest.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/handoff.NON_RUNNABLE.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/SHA256SUMS",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/independent-school-v1.3.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/review_school_v13.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/source-replay.json"
+          ]
+        },
+        {
+          "revision": "dce065afee3012dab07b7e7f8c3379de5d246973",
+          "tree": "cc91b7b879235c7e4997c736f3f1bbbf1139ebb0",
+          "immutable_paths": [
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/README.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/desktop-source-receipt.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/entry.lock.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_entry.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_entry.tscn",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_lease.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/game/lr103_desktop/desktop_solo_broker.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/PEER_SCOPE.md",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/engine-source-preflight.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/engine_source_guard.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/entry_exact_predicates.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/independent-stage3-result.json",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/independent_stage3.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/peer/physical_stage3.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/qa/lr103_desktop_pending_detach.gd",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/stage3.py",
+            "docs/evidence/lr053-rural-assets/asset-pack/lr103/desktop-entry-v1.3/test_stage3.py"
+          ]
+        }
+      ],
+      "j2_active_writers_in_released_derivative_prefixes": 0,
+      "status": "J2 writer lease released on proposed additive scope, reciprocal J3/J4 acceptance pending",
+      "negative": [
+        "Original exact files not writable via offer",
+        "No stock/shared runtime, actual owner assets, profile, device, APK, PR, CI dispatch, merge, release or spend"
+      ]
+    }
+  ]
+}
