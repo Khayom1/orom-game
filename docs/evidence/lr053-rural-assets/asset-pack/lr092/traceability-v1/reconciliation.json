@@ -1,0 +1,2258 @@
+{
+  "schema": "orom.lr092.snapshot.v1",
+  "repo": "Khayom1/orom-game",
+  "ledger": {
+    "commit": "66254af2ff18edba3b141b2e550b456fe7c66871",
+    "path": "LIVE_REQUESTS.md",
+    "sha256": "c76dd709401fa6ea5ca6e9fd07d578bfd7fdd6d95cdc677a65281d3d172efab0",
+    "blob": "a5eb0ef99104c9fa0db35baa938bef3a1cdc4c5f",
+    "at": "2026-12-16T07:57:34Z"
+  },
+  "rows": [
+    {
+      "id": "LR-001",
+      "title": "Live inbox connection test",
+      "range": [
+        15,
+        18
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        760
+      ],
+      "witnesses": [],
+      "assessment": "Chat and PR #2 handshake only; no product work."
+    },
+    {
+      "id": "LR-002",
+      "title": "Gameplay realism, animation quality and proactive defect correction",
+      "range": [
+        20,
+        38
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        797,
+        830,
+        907
+      ],
+      "witnesses": [
+        "fleet"
+      ],
+      "assessment": "Gesture checks do not close phone grip, stone release, jump pose or vehicle drift. Retest all in ordinary play."
+    },
+    {
+      "id": "LR-003",
+      "title": "Correct footprint rendering and surface logic",
+      "range": [
+        40,
+        45
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "unverified",
+      "level": "native",
+      "evidence": [
+        762
+      ],
+      "witnesses": [],
+      "assessment": "Baseline contact, day/night and fade recorded. No consolidated candidate footprint comparison."
+    },
+    {
+      "id": "LR-004",
+      "title": "Real swimming and automatic water locomotion transitions",
+      "range": [
+        47,
+        53
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "unverified",
+      "level": "native",
+      "evidence": [
+        763
+      ],
+      "witnesses": [],
+      "assessment": "Baseline swimming and 35 checks retained. Repeat the shore, deep-water, turn and return route with NPCs on the candidate."
+    },
+    {
+      "id": "LR-005",
+      "title": "Premium gameplay quality: physics, graphics and sound without sacrificing optimization",
+      "range": [
+        55,
+        78
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        798,
+        831
+      ],
+      "witnesses": [],
+      "assessment": "Contact audio has evidence. Matched listening, graphics and physics comparisons remain."
+    },
+    {
+      "id": "LR-006",
+      "title": "NPC dynamic obstacle avoidance, rerouting and stuck recovery",
+      "range": [
+        80,
+        85
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "unverified",
+      "level": "native",
+      "evidence": [
+        765
+      ],
+      "witnesses": [],
+      "assessment": "Baseline parked-car detour is recorded. Reconfirm reroute, goal retention and recovery in actual combined traffic."
+    },
+    {
+      "id": "LR-007",
+      "title": "Non-disruptive live session health check",
+      "range": [
+        87,
+        92
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        766
+      ],
+      "witnesses": [],
+      "assessment": "Historical health reply only; no continuing uptime inferred."
+    },
+    {
+      "id": "LR-008",
+      "title": "Brief non-interrupting progress inquiry",
+      "range": [
+        94,
+        99
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        767
+      ],
+      "witnesses": [],
+      "assessment": "Prior progress inquiry answered at the time."
+    },
+    {
+      "id": "LR-009",
+      "title": "Creative autonomy, genuinely large open world and first-class quality",
+      "range": [
+        101,
+        108
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        821,
+        832,
+        906
+      ],
+      "witnesses": [
+        "world"
+      ],
+      "assessment": "Connected district and northern extension measured separately. Preserve world size; extent is not playable area."
+    },
+    {
+      "id": "LR-010",
+      "title": "High-fidelity Tajik open world, human physics and Galaxy A35 performance",
+      "range": [
+        110,
+        155
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        799,
+        833,
+        906
+      ],
+      "witnesses": [
+        "world"
+      ],
+      "assessment": "Partial world and native route evidence; full physics, visual, audio and Galaxy A35 targets remain."
+    },
+    {
+      "id": "LR-011",
+      "title": "Owner's chat connection lost: non-disruptive status and preservation check",
+      "range": [
+        157,
+        163
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        770
+      ],
+      "witnesses": [],
+      "assessment": "Historical interruption and preservation status recorded."
+    },
+    {
+      "id": "LR-012",
+      "title": "Owner appreciation and resilient recovery of authorized engineering work",
+      "range": [
+        165,
+        170
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        771,
+        910
+      ],
+      "witnesses": [],
+      "assessment": "Continue scoped recovery at safe checkpoints; no claim of continuous execution."
+    },
+    {
+      "id": "LR-013",
+      "title": "Report any genuine blocker promptly",
+      "range": [
+        172,
+        176
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        772
+      ],
+      "witnesses": [],
+      "assessment": "Record real blockers and next steps, not status churn."
+    },
+    {
+      "id": "LR-014",
+      "title": "Publish a durable final checkpoint before ending the session",
+      "range": [
+        178,
+        182
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        800
+      ],
+      "witnesses": [],
+      "assessment": "A prior checkpoint exists; repeat at every true session close."
+    },
+    {
+      "id": "LR-015",
+      "title": "Session outlook and optional parallel engineering assistance",
+      "range": [
+        184,
+        189
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        774
+      ],
+      "witnesses": [],
+      "assessment": "Original staffing recommendation was supplied, without inferring current helpers."
+    },
+    {
+      "id": "LR-016",
+      "title": "Prepare both parallel GPT-6 Pro work packages and launch prompts safely",
+      "range": [
+        191,
+        199
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        775
+      ],
+      "witnesses": [],
+      "assessment": "Historical Terrain and Fauna handoff materials only."
+    },
+    {
+      "id": "LR-017",
+      "title": "Confirm actual executor recovery and resumed engineering",
+      "range": [
+        201,
+        205
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        776
+      ],
+      "witnesses": [],
+      "assessment": "Earlier recovery evidence is time-bound."
+    },
+    {
+      "id": "LR-018",
+      "title": "Notify owner when parallel onboarding is ready and give exact launch steps",
+      "range": [
+        207,
+        210
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        777
+      ],
+      "witnesses": [],
+      "assessment": "Original onboarding steps recorded."
+    },
+    {
+      "id": "LR-019",
+      "title": "Owner has launched both requested GPT-6 Pro helpers",
+      "range": [
+        212,
+        217
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        778
+      ],
+      "witnesses": [],
+      "assessment": "Original helpers launched; no current liveness claim."
+    },
+    {
+      "id": "LR-020",
+      "title": "Active team coordination, two-way communication and safe continuity",
+      "range": [
+        219,
+        226
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        779,
+        925
+      ],
+      "witnesses": [],
+      "assessment": "Preserve separate scopes and two-way handoffs; no authority over the other coordinator."
+    },
+    {
+      "id": "LR-021",
+      "title": "Rolling task assignments with safe completion and no unnecessary idle gaps",
+      "range": [
+        228,
+        235
+      ],
+      "declared": "ACCEPTED",
+      "scope": "legacy",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        780,
+        786
+      ],
+      "witnesses": [],
+      "by": 27,
+      "assessment": "Rolling queue supersedes one-follow-on limit; safe review remains."
+    },
+    {
+      "id": "LR-022",
+      "title": "HIGH PRIORITY: owner-tested Android build16 runs at 10–20 FPS in fog and village",
+      "range": [
+        237,
+        245
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "device_report",
+      "evidence": [
+        239,
+        781,
+        801,
+        834
+      ],
+      "witnesses": [],
+      "assessment": "Owner-reported build16 fog/village 10–20 FPS, not measured candidate A35 performance. Compare physical matched traces, p50/p95/p99, sustained 30 FPS target."
+    },
+    {
+      "id": "LR-023",
+      "title": "Owner clarification: lead autonomy for LR-022",
+      "range": [
+        247,
+        252
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        782
+      ],
+      "witnesses": [],
+      "assessment": "Keep performance investigation independent of costly feature additions."
+    },
+    {
+      "id": "LR-024",
+      "title": "Commercial-quality foundation first; optional additional Codex/GPT-6 assistance",
+      "range": [
+        254,
+        259
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        783,
+        835,
+        906
+      ],
+      "witnesses": [
+        "world"
+      ],
+      "assessment": "Foundation is not commercially accepted; no automatic extra sessions or sale."
+    },
+    {
+      "id": "LR-025",
+      "title": "AAA-inspired foundation, then substantial world expansion; explicit LR-010 accountability",
+      "range": [
+        261,
+        267
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        784
+      ],
+      "witnesses": [],
+      "assessment": "Retain LR-010 accountability and quality before expansion."
+    },
+    {
+      "id": "LR-026",
+      "title": "Owner going to sleep: request any necessary owner action",
+      "range": [
+        269,
+        273
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "superseded",
+      "level": "record",
+      "evidence": [
+        785,
+        788
+      ],
+      "witnesses": [],
+      "by": 29,
+      "assessment": "Historical owner absence ended."
+    },
+    {
+      "id": "LR-027",
+      "title": "Three substantial assigned work packages per helper; rolling replenishment",
+      "range": [
+        275,
+        281
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        786,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Maintain real follow-ons where available, not duplicate or artificial occupancy."
+    },
+    {
+      "id": "LR-028",
+      "title": "Lead's own three-task portfolio and complete owner-requirement coverage",
+      "range": [
+        283,
+        289
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        787,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Reconcile portfolio to current requests; earlier 68-item overlay is historical."
+    },
+    {
+      "id": "LR-029",
+      "title": "Owner available again; current status and assistance inquiry",
+      "range": [
+        291,
+        293
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        788
+      ],
+      "witnesses": [],
+      "assessment": "Owner availability was acknowledged."
+    },
+    {
+      "id": "LR-030",
+      "title": "Immediate team liveness inquiry",
+      "range": [
+        295,
+        297
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        789
+      ],
+      "witnesses": [],
+      "assessment": "Past liveness inquiry was answered; not a current worker roster."
+    },
+    {
+      "id": "LR-031",
+      "title": "JARVIS: resume OROM engineering and complete all prior owner requirements",
+      "range": [
+        299,
+        309
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        802,
+        822,
+        836,
+        906
+      ],
+      "witnesses": [
+        "world"
+      ],
+      "assessment": "Separate combined smoke and regression work do not establish a final source."
+    },
+    {
+      "id": "LR-032",
+      "title": "JARVIS: parallel engineering capacity and minimum model quality",
+      "range": [
+        311,
+        317
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        803,
+        1116,
+        1128
+      ],
+      "witnesses": [],
+      "by": 91,
+      "assessment": "Old worker minimum and slot interpretation replaced; no coordinator-mode inference."
+    },
+    {
+      "id": "LR-033",
+      "title": "Mandatory final live-inbox recheck before every session ends",
+      "range": [
+        319,
+        325
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        804,
+        1021
+      ],
+      "witnesses": [],
+      "assessment": "Re-read live source at closure and handoffs; this snapshot cannot do live scheduling."
+    },
+    {
+      "id": "LR-034",
+      "title": "AAA-inspired studio-grade production and Galaxy A35 optimization",
+      "range": [
+        327,
+        336
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        805,
+        823,
+        837
+      ],
+      "witnesses": [],
+      "assessment": "Headless CPU evidence does not close rendering, mobile performance or audio/animation."
+    },
+    {
+      "id": "LR-035",
+      "title": "Unrestricted authorized parallel agent count",
+      "range": [
+        338,
+        344
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        806,
+        1128
+      ],
+      "witnesses": [],
+      "by": 91,
+      "assessment": "Capacity directive refined to seven places including the coordinator and empty reserve."
+    },
+    {
+      "id": "LR-036",
+      "title": "Mandatory persistent request status tracking in this file",
+      "range": [
+        346,
+        353
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        807,
+        1054,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Use dated dispositions in addition to declaration status; never overwrite original text."
+    },
+    {
+      "id": "LR-037",
+      "title": "Evidence-first real engineering and strict model requirement",
+      "range": [
+        355,
+        361
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        815,
+        1116
+      ],
+      "witnesses": [],
+      "assessment": "Preserve evidence-first engineering. Native Persistent now governs eligible worker starts; no pricing guarantee."
+    },
+    {
+      "id": "LR-038",
+      "title": "Final product readiness challenge and continued studio execution",
+      "range": [
+        363,
+        369
+      ],
+      "declared": "REOPENED",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        824,
+        838,
+        912
+      ],
+      "witnesses": [],
+      "assessment": "Scoped native proof only; no consolidated signed-ready candidate."
+    },
+    {
+      "id": "LR-039",
+      "title": "Living wildlife, domestic animals and birds",
+      "range": [
+        371,
+        377
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        825,
+        839,
+        909
+      ],
+      "witnesses": [
+        "fauna"
+      ],
+      "assessment": "Some birds, goats and ducks observed; complete plausible fauna, behavior, persistence and device proof remain."
+    },
+    {
+      "id": "LR-040",
+      "title": "Diverse vehicle fleet and evidence-based advanced vehicle simulation",
+      "range": [
+        379,
+        386
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        826,
+        840,
+        907
+      ],
+      "witnesses": [
+        "fleet"
+      ],
+      "assessment": "Isolated fleet and wagon evidence. Suspension, dynamics, integration and long drives remain."
+    },
+    {
+      "id": "LR-041",
+      "title": "Large authentic rural open world: parallel production, physics, reliability and optimization",
+      "range": [
+        388,
+        398
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        851,
+        906
+      ],
+      "witnesses": [
+        "world"
+      ],
+      "assessment": "One measured extension; preserve accepted districts, roads and homes through combined staging."
+    },
+    {
+      "id": "LR-042",
+      "title": "URGENT regression recovery against yesterday's signed APK",
+      "range": [
+        400,
+        408
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        828,
+        906,
+        912
+      ],
+      "witnesses": [
+        "world"
+      ],
+      "assessment": "Prior source16 identified in earlier work. Need matched regression against signed reference, playable extent, preservation and rollback proof."
+    },
+    {
+      "id": "LR-043",
+      "title": "Continue substantive engineering until verified completion",
+      "range": [
+        410,
+        416
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        842
+      ],
+      "witnesses": [],
+      "assessment": "Continue substantive authorized work; withhold readiness until combined evidence."
+    },
+    {
+      "id": "LR-044",
+      "title": "URGENT: owner reports animals absent in playable APK; repair LR-039",
+      "range": [
+        418,
+        423
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        843,
+        909
+      ],
+      "witnesses": [
+        "fauna"
+      ],
+      "assessment": "Two ducks and goat access verified on isolated sources; ordinary combined visibility with live animals remains."
+    },
+    {
+      "id": "LR-045",
+      "title": "Mandatory completion; retire NOT_COMPLETED as a current status",
+      "range": [
+        425,
+        431
+      ],
+      "declared": "COMPLETED",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        844
+      ],
+      "witnesses": [],
+      "assessment": "Do not resurrect retired status for current rows. Preserve historical text."
+    },
+    {
+      "id": "LR-046",
+      "title": "Fine-grained agent delegation and urgent playable vehicle correction",
+      "range": [
+        433,
+        438
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        847,
+        907
+      ],
+      "witnesses": [
+        "fleet"
+      ],
+      "assessment": "Separate vehicle access improved; verify normal discovery, driving and braking after consolidation."
+    },
+    {
+      "id": "LR-047",
+      "title": "Safe multi-agent engineering workflow and regression prevention",
+      "range": [
+        440,
+        447
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        852,
+        910
+      ],
+      "witnesses": [],
+      "assessment": "Isolation and native lease procedures are distinct from actual combined acceptance."
+    },
+    {
+      "id": "LR-048",
+      "title": "Minimum 21 playable-world vehicles, seven distinct rural vehicle types",
+      "range": [
+        449,
+        455
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        856,
+        907
+      ],
+      "witnesses": [
+        "fleet"
+      ],
+      "assessment": "Isolated 21 vehicles and seven types; 17 solo-only additions, cold-start stalls and full integration remain."
+    },
+    {
+      "id": "LR-049",
+      "title": "Living rural population: 40 households and 120–240 persistent NPCs",
+      "range": [
+        457,
+        464
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        858,
+        908,
+        1101
+      ],
+      "witnesses": [
+        "residents"
+      ],
+      "assessment": "40 households and 159 authored identities; later audit cites 12 linked, 28 unplaced. Roster is not population gameplay."
+    },
+    {
+      "id": "LR-050",
+      "title": "Mandatory one owner request to multiple specialist agents",
+      "range": [
+        466,
+        471
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        860,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Split independent engineering and rotate peer review rather than count seats as progress."
+    },
+    {
+      "id": "LR-051",
+      "title": "Remove arbitrary six-worker ceiling; maximize verified parallel capacity",
+      "range": [
+        473,
+        477
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "legacy",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        862,
+        1128
+      ],
+      "witnesses": [],
+      "by": 91,
+      "assessment": "Real seven-place limit and one urgent reserve govern."
+    },
+    {
+      "id": "LR-052",
+      "title": "Owner offers a second JARVIS environment for coordinated engineering",
+      "range": [
+        479,
+        483
+      ],
+      "declared": "COMPLETED",
+      "scope": "shared",
+      "classification": "superseded",
+      "level": "record",
+      "evidence": [
+        864,
+        894,
+        900
+      ],
+      "witnesses": [],
+      "by": 54,
+      "assessment": "Original second-environment proposal replaced by confirmed exclusive dispatch."
+    },
+    {
+      "id": "LR-053",
+      "title": "Proposed coordinated second engineering environment",
+      "range": [
+        485,
+        490
+      ],
+      "declared": "COMPLETED",
+      "scope": "shared",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        899,
+        921
+      ],
+      "witnesses": [
+        "rural"
+      ],
+      "assessment": "Scoped setup and original asset handoff only, not game integration."
+    },
+    {
+      "id": "LR-054",
+      "title": "Two-environment exclusive ownership and owner-controlled dispatch",
+      "range": [
+        492,
+        498
+      ],
+      "declared": "COMPLETED",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        894,
+        900,
+        925
+      ],
+      "witnesses": [],
+      "assessment": "Both acknowledged; J2 works on reserved assets and J1 alone owns gameplay integration."
+    },
+    {
+      "id": "LR-055",
+      "title": "Owner dispatch authority and independent execution of reserved packages",
+      "range": [
+        500,
+        505
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        892,
+        895,
+        921
+      ],
+      "witnesses": [
+        "rural"
+      ],
+      "assessment": "Owner dispatch and scoped J2 production, not shared-runtime authority."
+    },
+    {
+      "id": "LR-056",
+      "title": "JARVIS 2 mandatory final ledger recheck and shared engineering rules",
+      "range": [
+        507,
+        512
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        896,
+        1058
+      ],
+      "witnesses": [],
+      "assessment": "Fresh ledger recheck remains mandatory; no stale polling claims."
+    },
+    {
+      "id": "LR-057",
+      "title": "JARVIS 2 mandatory explicit acceptance and live status parity",
+      "range": [
+        514,
+        519
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        897,
+        1059
+      ],
+      "witnesses": [],
+      "assessment": "Initial J2 acknowledgment and parity received; subsequent updates follow LR-081."
+    },
+    {
+      "id": "LR-058",
+      "title": "Immediate separate engineering progress reports",
+      "range": [
+        521,
+        524
+      ],
+      "declared": "COMPLETED",
+      "scope": "shared",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        916,
+        921,
+        922,
+        927
+      ],
+      "witnesses": [
+        "rural"
+      ],
+      "assessment": "Separate historical progress reports only."
+    },
+    {
+      "id": "LR-059",
+      "title": "Independent supervision and noninterference",
+      "range": [
+        526,
+        529
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        914,
+        925
+      ],
+      "witnesses": [],
+      "assessment": "Do not direct, assign or change other team work."
+    },
+    {
+      "id": "LR-060",
+      "title": "Comprehensive Tajik rural fauna and twelve livestock households",
+      "range": [
+        531,
+        538
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "j1",
+      "classification": "partial",
+      "level": "source",
+      "evidence": [
+        909,
+        930,
+        932
+      ],
+      "witnesses": [
+        "fauna"
+      ],
+      "assessment": "Prior animal sources are not proof of 12 functioning livestock households or all age/appearance variants."
+    },
+    {
+      "id": "LR-061",
+      "title": "JARVIS 2 five engineering workers and ledger-only coordination",
+      "range": [
+        540,
+        545
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        934,
+        1058,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Retain disjoint engineering. LR-091 replaces the dedicated independent seat; communications follow later owner direction."
+    },
+    {
+      "id": "LR-062",
+      "title": "J2 Orchard and shade tree diversity",
+      "range": [
+        547,
+        551
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        953,
+        1060
+      ],
+      "witnesses": [
+        "trees"
+      ],
+      "assessment": "Eight tree forms and two seasonal variants verified at source; apply separate placement holds."
+    },
+    {
+      "id": "LR-063",
+      "title": "J2 Rural ground vegetation",
+      "range": [
+        553,
+        557
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        965,
+        1060
+      ],
+      "witnesses": [
+        "ground"
+      ],
+      "assessment": "Twelve ground forms plus four clusters and supplemental willow; not a scene acceptance."
+    },
+    {
+      "id": "LR-064",
+      "title": "J2 Stone and riverbank asset collection",
+      "range": [
+        559,
+        563
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        964,
+        1060
+      ],
+      "witnesses": [
+        "stone"
+      ],
+      "assessment": "Eight stone forms, scale presets and nominal proxies; no gameplay colliders implied."
+    },
+    {
+      "id": "LR-065",
+      "title": "J2 Timber and rural courtyard props",
+      "range": [
+        565,
+        569
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        948,
+        1060
+      ],
+      "witnesses": [
+        "timber"
+      ],
+      "assessment": "Twelve timber/courtyard forms, 24 GLBs; no functional shelters implied."
+    },
+    {
+      "id": "LR-066",
+      "title": "J2 Asset materials and mobile quality",
+      "range": [
+        571,
+        575
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        979,
+        1060
+      ],
+      "witnesses": [
+        "materials"
+      ],
+      "assessment": "Atlas, UV references and geometry diagnostics accepted offline. Model GPU memory separately."
+    },
+    {
+      "id": "LR-067",
+      "title": "J2 Continuous completion and independent acceptance",
+      "range": [
+        577,
+        581
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        943,
+        1010,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Continuous review and handoffs within real capacity; rotate independent review."
+    },
+    {
+      "id": "LR-068",
+      "title": "Persistent household histories, property and adaptive daily life",
+      "range": [
+        583,
+        589
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "j1",
+      "classification": "unverified",
+      "level": "record",
+      "evidence": [
+        951,
+        967
+      ],
+      "witnesses": [],
+      "assessment": "Property draft and planning only at this cut. No combined identity, property, schedule, care and save acceptance."
+    },
+    {
+      "id": "LR-069",
+      "title": "J2 immediate factual progress and active work report",
+      "range": [
+        591,
+        594
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        959,
+        960,
+        962
+      ],
+      "witnesses": [],
+      "assessment": "Dated allocation report only, not current staff."
+    },
+    {
+      "id": "LR-070",
+      "title": "Complete vehicle dynamics and BeamNG-inspired simulation fidelity",
+      "range": [
+        596,
+        602
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "j1",
+      "classification": "partial",
+      "level": "native",
+      "evidence": [
+        907,
+        968,
+        970,
+        1142
+      ],
+      "witnesses": [
+        "fleet"
+      ],
+      "assessment": "Limited traction and impact-observer checks; a cosmetic QA join is not delivered vehicle dynamics."
+    },
+    {
+      "id": "LR-071",
+      "title": "J2 Visual art direction and quality uplift",
+      "range": [
+        604,
+        608
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        989,
+        1062
+      ],
+      "witnesses": [
+        "silhouette"
+      ],
+      "assessment": "Six revised GLBs and measured views accepted as assets. Isolated imports are not gameplay."
+    },
+    {
+      "id": "LR-072",
+      "title": "J2 Seasonal orchard and vegetation beauty",
+      "range": [
+        610,
+        614
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        990,
+        1062
+      ],
+      "witnesses": [
+        "season"
+      ],
+      "assessment": "Twelve seasonal or age variants, not twelve species."
+    },
+    {
+      "id": "LR-073",
+      "title": "J2 Authentic rural decorative and everyday props",
+      "range": [
+        616,
+        620
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        994,
+        1062
+      ],
+      "witnesses": [
+        "utility"
+      ],
+      "assessment": "Sixteen original forms with support checks, not scene placement."
+    },
+    {
+      "id": "LR-074",
+      "title": "J2 Terrain surface visual material library",
+      "range": [
+        622,
+        626
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        986,
+        1062
+      ],
+      "witnesses": [
+        "terrain"
+      ],
+      "assessment": "Eight terrain sets, 24 maps and static seam evidence. Modeled texture budget only."
+    },
+    {
+      "id": "LR-075",
+      "title": "J2 Visual showcase and mobile asset acceptance",
+      "range": [
+        628,
+        632
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "complete",
+      "level": "asset",
+      "evidence": [
+        1008,
+        1062
+      ],
+      "witnesses": [
+        "gallery"
+      ],
+      "assessment": "Offline Chromium gallery and checks only. Do not infer a phone benchmark."
+    },
+    {
+      "id": "LR-076",
+      "title": "J2 Rolling visual production backlog",
+      "range": [
+        634,
+        638
+      ],
+      "declared": "NEW",
+      "scope": "j2",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        1010,
+        1058,
+        1128
+      ],
+      "witnesses": [],
+      "assessment": "Replenish legitimate visual scopes, avoid duplicate workers, rotate review."
+    },
+    {
+      "id": "LR-077",
+      "title": "Verify and use supported Persistent Reasoning",
+      "range": [
+        640,
+        645
+      ],
+      "declared": "COMPLETED",
+      "scope": "shared",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        997,
+        1005
+      ],
+      "witnesses": [],
+      "assessment": "Capability assessment only. LR-089 later supersedes cost-proof precondition."
+    },
+    {
+      "id": "LR-078",
+      "title": "Owner authorizes Astra Persistent mode",
+      "range": [
+        647,
+        652
+      ],
+      "declared": "BLOCKED",
+      "scope": "shared",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        1003,
+        1116
+      ],
+      "witnesses": [],
+      "by": 89,
+      "assessment": "Earlier independent entitlement gate replaced by owner confirmation; explicit charges remain prohibited."
+    },
+    {
+      "id": "LR-079",
+      "title": "Switch to GPT-6.3 Astra Persistent at safe handoff",
+      "range": [
+        654,
+        659
+      ],
+      "declared": "BLOCKED",
+      "scope": "shared",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        1009,
+        1116
+      ],
+      "witnesses": [],
+      "by": 89,
+      "assessment": "Use supported native Persistent on existing access; no paid fallback."
+    },
+    {
+      "id": "LR-080",
+      "title": "Owner quality escalation: measurable engineering outcomes",
+      "range": [
+        661,
+        667
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "shared",
+      "classification": "partial",
+      "level": "asset",
+      "evidence": [
+        1027,
+        1045,
+        1046,
+        1094,
+        1141
+      ],
+      "witnesses": [
+        "far",
+        "silt",
+        "setback"
+      ],
+      "assessment": "J2 corrections accepted only at source. Keep low apricot at least 4.025 m back in studied range plus tolerance, avoid global mip swaps; scene and device acceptance open."
+    },
+    {
+      "id": "LR-081",
+      "title": "Dedicated live request intake and status coordination",
+      "range": [
+        669,
+        675
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        1023,
+        1034,
+        1038
+      ],
+      "witnesses": [],
+      "assessment": "One coordinator receives tasks; observed poll/checkpoint timing is not webhook latency."
+    },
+    {
+      "id": "LR-082",
+      "title": "Immediate Persistent transition status from both JARVIS",
+      "range": [
+        677,
+        680
+      ],
+      "declared": "IN_PROGRESS",
+      "scope": "shared",
+      "classification": "complete",
+      "level": "record",
+      "evidence": [
+        1035,
+        1038
+      ],
+      "witnesses": [],
+      "assessment": "Historical status receipt, not a lasting model count."
+    },
+    {
+      "id": "LR-083",
+      "title": "Event-driven request intake feasibility and implementation",
+      "range": [
+        682,
+        687
+      ],
+      "declared": "BLOCKED",
+      "scope": "shared",
+      "classification": "blocked",
+      "level": "policy",
+      "evidence": [
+        1048,
+        1049
+      ],
+      "witnesses": [],
+      "assessment": "No direct branch/file event delivery established. Keep current poll distinct from live events."
+    },
+    {
+      "id": "LR-084",
+      "title": "Secure event-driven architecture and engineering quality gates",
+      "range": [
+        689,
+        696
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "blocked",
+      "level": "source",
+      "evidence": [
+        1087,
+        1093,
+        1095
+      ],
+      "witnesses": [
+        "intake",
+        "audit"
+      ],
+      "assessment": "Offline checks are not a production event path. Live activation lacks owner attribution, safe channel and actual delivery evidence."
+    },
+    {
+      "id": "LR-085",
+      "title": "Explicit owner approval gate for APK and separate release actions",
+      "range": [
+        698,
+        705
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        1081,
+        1084
+      ],
+      "witnesses": [],
+      "assessment": "No APK, export, signing, upload or release without separate fresh owner approval. CI status and this checker confer none."
+    },
+    {
+      "id": "LR-086",
+      "title": "Execute verified Astra Persistent transition if not already active",
+      "range": [
+        707,
+        711
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        1082,
+        1116
+      ],
+      "witnesses": [],
+      "by": 89,
+      "assessment": "Native mode handoff governed by LR-089; never incur an explicit extra charge."
+    },
+    {
+      "id": "LR-087",
+      "title": "Authentic rural Tajik houses, shops and public-service buildings",
+      "range": [
+        713,
+        718
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "partial",
+      "level": "asset",
+      "evidence": [
+        1101,
+        1110,
+        1112,
+        1119,
+        1137,
+        1139,
+        1144
+      ],
+      "witnesses": [
+        "office",
+        "houses",
+        "shops",
+        "clinic",
+        "school",
+        "hinge"
+      ],
+      "assessment": "Five original packages and paired v2 hinge, not integrated. Grocery, visitor ceiling and visibility, canopy, catalog and native routes stay held."
+    },
+    {
+      "id": "LR-088",
+      "title": "Mandatory owner directive: Astra Persistent",
+      "range": [
+        720,
+        724
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        1106,
+        1116
+      ],
+      "witnesses": [],
+      "by": 89,
+      "assessment": "Earlier evidence gate superseded at safe handoff with native selector only."
+    },
+    {
+      "id": "LR-089",
+      "title": "Owner confirms included Persistent use and authorizes native transition",
+      "range": [
+        726,
+        731
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        1116
+      ],
+      "witnesses": [],
+      "assessment": "Native Persistent admission recorded, not pricing proof. No paid API or restart to test billing."
+    },
+    {
+      "id": "LR-090",
+      "title": "Owner-directed Persistent staffing and urgent reserve",
+      "range": [
+        733,
+        738
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "superseded",
+      "level": "policy",
+      "evidence": [
+        1117,
+        1128
+      ],
+      "witnesses": [],
+      "by": 91,
+      "assessment": "No dedicated reviewer seat. LR-091 requires one supervisor-coordinator, five engineering peers and a vacant urgent reserve."
+    },
+    {
+      "id": "LR-091",
+      "title": "Owner correction: seven total places per JARVIS",
+      "range": [
+        740,
+        744
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "standing",
+      "level": "policy",
+      "evidence": [
+        1128,
+        1129
+      ],
+      "witnesses": [],
+      "assessment": "Five permitted workers, one empty urgent place, one coordinator. Do not infer present staffing."
+    },
+    {
+      "id": "LR-092",
+      "title": "Priority consolidated completion, integration and acceptance for owner APK test",
+      "range": [
+        746,
+        752
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "partial",
+      "level": "source",
+      "evidence": [
+        749,
+        750,
+        751,
+        752,
+        1110,
+        1112,
+        1119,
+        1137,
+        1139,
+        1144
+      ],
+      "witnesses": [
+        "shops",
+        "hinge",
+        "office"
+      ],
+      "assessment": "Priority consolidation requested, not approved for export. Close asset and candidate gates before any specific approval request."
+    }
+  ],
+  "witnesses": {
+    "fleet": {
+      "line": 907,
+      "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "tree": "3526d7b054fc7a373b76285d54b793f4a68f9497",
+      "date": "2026-12-16T05:07:11Z",
+      "path": "game/fleet_parking_catalog.gd",
+      "blob": "3728f7ad4330c603f0dfefb4497640f259129c40",
+      "size": 5562,
+      "sha256": "c0db6b7e5d07ee6b827f4ff9921d0ee4a44b221a6cd6905874f8819ba72a1b65"
+    },
+    "world": {
+      "line": 906,
+      "commit": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+      "tree": "898c48f47d89bcec13a7e6067e4d969ba4719f2e",
+      "date": "2026-12-16T05:05:28Z",
+      "path": "game/rural_highland_stop.gd",
+      "blob": "cae3bccc97a433403bbf6863f9b017216d0039c1",
+      "size": 3352,
+      "sha256": "d741f600728a8c06c290362fd9b89023f15e7590a3624d9e5740d3c126ec1435"
+    },
+    "residents": {
+      "line": 908,
+      "commit": "3b06f6e62ea3d6806144e35dd3b4ead65f0f54fc",
+      "tree": "acbf59dfa47f7ca184c71438a47be4c337f6c23b",
+      "date": "2026-12-16T05:32:46Z",
+      "path": "qa/infill_household_activation_test.gd",
+      "blob": "a63a83917a7834f5f00547e5de21a0b120761e53",
+      "size": 7966,
+      "sha256": "57960693cd20bae4992a1223fec7ecf2f255f382a0f248a0f99425dc7a0165d5"
+    },
+    "fauna": {
+      "line": 909,
+      "commit": "37465aae411e7881ca2097d83fcdef7cb8f7c69d",
+      "tree": "a6b244b4a6da133366ed663a6de69190308e6173",
+      "date": "2026-12-16T04:41:42Z",
+      "path": "game/shore_ducks.gd",
+      "blob": "40aa61f36aca9b9d4927670db40747b65cbc4580",
+      "size": 6016,
+      "sha256": "031afaca96a6964070fb5fea10c78b90da48b01fea52ce1d61724ddad5227922"
+    },
+    "rural": {
+      "line": 921,
+      "commit": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+      "tree": "9b4fe9799494cae940cbae2ab7cb2878d12a6b8c",
+      "date": "2026-12-16T05:33:00Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/check.py",
+      "blob": "433a09cbaa0dc03568207ea2e6a44a41cc19ffd5",
+      "size": 6647,
+      "sha256": "3ee4bf3862d18d880cf53f20ae31070fd200654b2a222105cb9c5c405a5eeb47"
+    },
+    "timber": {
+      "line": 948,
+      "commit": "ec7858cdb0fc498d0db47f126bb630ed7f5ca0d8",
+      "tree": "d3c50e349518763da20a945fec5e575f19fd3198",
+      "date": "2026-12-16T06:06:20Z",
+      "path": "assets/rural/reference_pack_lr053/lr061/timber/inventory.json",
+      "blob": "7b544652602e5da8b89a36546b82d82aaee5f287",
+      "size": 7901,
+      "sha256": "f7387ff71511bccb24fc63fc83e3b25919c1dff20a8c60f92813322d1107b2fc"
+    },
+    "trees": {
+      "line": 953,
+      "commit": "7aa435ae7ce5eb6f799512d0c4967c3b3c6e9033",
+      "tree": "65eb0ced19b5aaf03f4c6120a1fa604ac1a57b0b",
+      "date": "2026-12-16T06:09:01Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr061/orchard/inspect_orchard.py",
+      "blob": "bbfbf705a1c59a68f6893288ff30df5e714feaf0",
+      "size": 8479,
+      "sha256": "dd6d83e7fc6f9025fa721139a134bd3ed29d943b09593858e37939ce677d48aa"
+    },
+    "stone": {
+      "line": 964,
+      "commit": "078bc9d2853c77c47ca9db42987f21526c2459f7",
+      "tree": "f4fb0e0894e23b7450899061c414a94526797ab9",
+      "date": "2026-12-16T06:10:15Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr061/stone/verify_stone.py",
+      "blob": "77d539f516287dd01ffc5191e72acbbcbfae6c00",
+      "size": 8054,
+      "sha256": "488ca63dde240a6259587140194fb5a7375599072da7dcd683e93f0b62bada6d"
+    },
+    "ground": {
+      "line": 965,
+      "commit": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "tree": "0b2aa655a27b733e692da4217ea3445f2284db84",
+      "date": "2026-12-16T06:11:00Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr061/riverside/verify.py",
+      "blob": "ed152d8341427ea4a2be0d72622c2039423864da",
+      "size": 4284,
+      "sha256": "680755bff4383cd4c1837e92c3bd361cf3ee230e4d9ad00d168de157de124db0"
+    },
+    "materials": {
+      "line": 979,
+      "commit": "d5ce6ed51695520bb45f8ad606fe148c49d3d47a",
+      "tree": "6e34352e552f45c5209416524e0d72c4d7ea8e17",
+      "date": "2026-12-16T06:14:23Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr061/review/README.md",
+      "blob": "2e80cd257daf07273c9601f21a7b68bd2a2947ff",
+      "size": 5531,
+      "sha256": "8fe18b4b29b262a65ae6572892aed1f1cd5ad0de830841e24d088eb42ef7bfb5"
+    },
+    "terrain": {
+      "line": 986,
+      "commit": "84f0351d5660b36647df14403fac173de78c8b2e",
+      "tree": "7ffd7de9b2b9126f9f6d0f2aa1eb3ce222e89121",
+      "date": "2026-12-16T06:25:55Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr074/verify.py",
+      "blob": "1d9a7f4274875afc69c965cecf25fd413e87304a",
+      "size": 5189,
+      "sha256": "6dd1323f906e16aa82d45b03209282a476c476d40e53ecd40c796efa0621ec40"
+    },
+    "silhouette": {
+      "line": 989,
+      "commit": "3326a10c2b3ff097ca40914fe65e2530f0be4c43",
+      "tree": "e76d8be58163ab657e9843b3897433f856323bc5",
+      "date": "2026-12-16T06:26:58Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr071/verify_import.gd",
+      "blob": "6925744e2596cb9a2584eed5e1c012c9f3e6ac13",
+      "size": 1786,
+      "sha256": "3890a090826cbf2d61c8f36912cb2644121d29646ff6a445c6ba8cce1201d48d"
+    },
+    "far": {
+      "line": 1027,
+      "commit": "ce42720aed09e53db3c81b929a30424c8c3056a6",
+      "tree": "6366b9652770dc1c0fc3a041278e319256b45c12",
+      "date": "2026-12-16T06:46:53Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/verify_lod.py",
+      "blob": "2eb4b015d707b93dbf05c348fd29008a01dfdc7f",
+      "size": 10510,
+      "sha256": "d771f1af5b8439826cbc9e935ec5d748e5e5b620fa4693f5b864b5a4e042e746"
+    },
+    "utility": {
+      "line": 994,
+      "commit": "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+      "tree": "66187144cc99cde765f0478b43cc4e59613b7de1",
+      "date": "2026-12-16T06:29:05Z",
+      "path": "assets/rural/reference_pack_lr053/lr073/utility/inventory.json",
+      "blob": "6cf151982cfdd328fe7011ea1d766e473ad0b8ce",
+      "size": 8980,
+      "sha256": "2b69ede6a86e78c7705dc23c9b7582bb4ee1b3cde25c8d4f513357baf927da12"
+    },
+    "gallery": {
+      "line": 1008,
+      "commit": "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+      "tree": "1144e5d9297c620784f79e9a6ce5f6895f1671e5",
+      "date": "2026-12-16T06:38:47Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr075/check_gallery.py",
+      "blob": "0e988704090c8935cfb764d9a9cae82fbc0d562b",
+      "size": 6300,
+      "sha256": "2f3ceaa12cbd5efa9a70c9ac85d7b32d00a8e8a28f07222fd41370fc3e48d677"
+    },
+    "season": {
+      "line": 990,
+      "commit": "0a66d68c8b4996fe18590a38d97293a530b661fa",
+      "tree": "aaf5c27a8a3c8f4c25135c6370afe2ad7ba227a7",
+      "date": "2026-12-16T06:28:09Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr072/verify.py",
+      "blob": "babda260b6dfc82d981335401b8049a7873eaf4c",
+      "size": 10559,
+      "sha256": "48bf7cc98f65ff3062332b03b1cf007fec22c65f3b5a303f70d9438781542a48"
+    },
+    "intake": {
+      "line": 1093,
+      "commit": "106187ba1e7b38b7985bfb794d035c1733bf4bee",
+      "tree": "a7baf1d9d242f27696aaaa86fcbd688aca24571d",
+      "date": "2026-12-16T07:05:54Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr084/intake/test_intake.py",
+      "blob": "a7fb9b08b39f1e6c9766210d18db08b167743149",
+      "size": 11286,
+      "sha256": "07486631b66d66515135f98cac110dff8b14d7ba6b473922c29bcd3059d65caf"
+    },
+    "audit": {
+      "line": 1093,
+      "commit": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+      "tree": "083a14aefabde631fd9e78b7b840e8b44ecc73c6",
+      "date": "2026-12-16T07:10:07Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr084-quality-gates/expected.json",
+      "blob": "5fbf926a4a7803fb5a729d1a975ee53ff6ab000b",
+      "size": 496,
+      "sha256": "0b34edac9dc40db95889be0689bcc54d582a35be0ef05c76b80860d68fda8487"
+    },
+    "silt": {
+      "line": 1027,
+      "commit": "2608206b2ce15857054458ac9a09b447a4b9ce61",
+      "tree": "b4651702ee1e577100cc0f88d07ea7fb6b0635ce",
+      "date": "2026-12-16T06:46:05Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr080/materials/scores.json",
+      "blob": "2e160c3f6b4dab80f974ae545b5f73b82ecb12c3",
+      "size": 2137,
+      "sha256": "1ab1b2720b6dab2897f4f8d343adb76b073bfa1dc85d4bc73c20203fc95294c8"
+    },
+    "setback": {
+      "line": 1045,
+      "commit": "883ace1c91bafc8b5d920898a30ae1f3b03ba8a1",
+      "tree": "47eda830205b2f3d3b34c0c8ce061972c9ac1a5d",
+      "date": "2026-12-16T06:47:57Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr080/placement/placement_report.json",
+      "blob": "55e459be7f94b11f7ff59f3a16c514b7a4ce31a6",
+      "size": 44010,
+      "sha256": "88545f48fd208f8e386cc05e202141b944c1140e29fd464473828bbe0b958106"
+    },
+    "houses": {
+      "line": 1112,
+      "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "tree": "34ccbac163fea1a93f12d92373ac59756b175be6",
+      "date": "2026-12-16T07:20:17Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/checks.json",
+      "blob": "a4d0cab6831203c384ea4137ca7e924ed106f64e",
+      "size": 536,
+      "sha256": "870ff814c3d7f3b8d7e4687d002f4556a7205fefd195144938a1c8f759ee031c"
+    },
+    "clinic": {
+      "line": 1119,
+      "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "tree": "84f5ec74d1f56dde1b23225dcd097fa08c251030",
+      "date": "2026-12-16T07:24:59Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/clinic.json",
+      "blob": "0b6e3c78acd96fe6075564fa647e27e101308d3b",
+      "size": 4964,
+      "sha256": "27605a91ae28cec6f90917982537944e2ce207e029e55f519072df47ecc68577"
+    },
+    "office": {
+      "line": 1110,
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "tree": "7e92718d391d8c2c6e120e8275d09f1853f29650",
+      "date": "2026-12-16T07:19:20Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/placement.json",
+      "blob": "7ab606155a7838a7625869bdf1753c9f9e601bc3",
+      "size": 4067,
+      "sha256": "ec260ec7d0433d90d7f27ae53566e13a96fdd55a8661a9a9896770527a16e67e"
+    },
+    "shops": {
+      "line": 1112,
+      "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b",
+      "date": "2026-12-16T07:20:15Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shops/shop-proxies.json",
+      "blob": "ff28564e6779c3bfbc2b6b56ad6ce06c771f6688",
+      "size": 12674,
+      "sha256": "bf318705fa02954a41a8f4381d6fa2128e1cc75f29b28518e30f8e3ebf1e3899"
+    },
+    "hinge": {
+      "line": 1137,
+      "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4",
+      "date": "2026-12-16T07:47:03Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-hinge-v2/independent-result.json",
+      "blob": "7d059cb59203fb32a9c009998ca1d75fb85693ee",
+      "size": 7009,
+      "sha256": "75d84208edd6991db922611f872fd15b1694866d34e812c215f665e1b0f3feb7"
+    },
+    "school": {
+      "line": 1119,
+      "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "tree": "9192b095c8e139e6231250dbf2e056d5bdf3bcbb",
+      "date": "2026-12-16T07:25:01Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school.json",
+      "blob": "6f5b9929eb5d72430d1167d545be3db59eec8bc0",
+      "size": 6958,
+      "sha256": "d7507179aca9557b388d11cdfdbfd37751ece4ab4f095bcc66a3a627a5e4c8cd"
+    }
+  },
+  "holds": [
+    {
+      "id": "grocery",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1112,
+        750
+      ],
+      "open": "Replace the stock grocery's 9 mm static margin with a reviewed matched door, entrance, both LODs, fixed and moving proxies and negative controls. Require native clearance separately."
+    },
+    {
+      "id": "visitor",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1110,
+        1139
+      ],
+      "open": "Align the missing reachable canopy collision; verify walk, jumps, occupied/visible near LOD and no early far swap."
+    },
+    {
+      "id": "general_canopy",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1137,
+        1144
+      ],
+      "open": "Keep the accepted paired v2 hinge; cover the separate 2.534351 m canopy clearance hazard, walk/jump and near/far witnesses."
+    },
+    {
+      "id": "catalog",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-062",
+        "LR-063",
+        "LR-064",
+        "LR-065",
+        "LR-066",
+        "LR-071",
+        "LR-072",
+        "LR-073",
+        "LR-074",
+        "LR-075",
+        "LR-080",
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1046,
+        1094,
+        1119,
+        1129
+      ],
+      "open": "Require independently reviewed cross-kit pins, corrected dependencies, retained placement and budget holds; do not use the original low apricot at 4 m arbitrary yaw."
+    },
+    {
+      "id": "combined_source",
+      "stage": "j1_boundary",
+      "requirements": [
+        "LR-031",
+        "LR-041",
+        "LR-042",
+        "LR-047",
+        "LR-092"
+      ],
+      "evidence": [
+        906,
+        907,
+        912,
+        751
+      ],
+      "open": "One isolated source SHA with dependency manifest, rollback and matched prior signed reference. Distinguish playable area from loaded extent."
+    },
+    {
+      "id": "ordinary_routes",
+      "stage": "native",
+      "requirements": [
+        "LR-002",
+        "LR-003",
+        "LR-004",
+        "LR-005",
+        "LR-006",
+        "LR-009",
+        "LR-010",
+        "LR-034",
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        762,
+        763,
+        765,
+        797,
+        798,
+        1112,
+        1119,
+        751
+      ],
+      "open": "Normal input, door obstruction, camera, LOD and full routes for all building kits including 70 mm house transition, swimming, footprints, handling, animation and audio."
+    },
+    {
+      "id": "residents_fauna",
+      "stage": "native",
+      "requirements": [
+        "LR-039",
+        "LR-044",
+        "LR-049",
+        "LR-060",
+        "LR-068",
+        "LR-092"
+      ],
+      "evidence": [
+        908,
+        909,
+        1101,
+        750
+      ],
+      "open": "40 functioning households and linked residents, daily life, visible wildlife and at least 12 functional livestock households with persistent care."
+    },
+    {
+      "id": "vehicle_dynamics",
+      "stage": "native",
+      "requirements": [
+        "LR-040",
+        "LR-046",
+        "LR-048",
+        "LR-070",
+        "LR-092"
+      ],
+      "evidence": [
+        907,
+        1142,
+        750
+      ],
+      "open": "At least 21 instances/seven actual classes, ordinary drive, stability and cold loading; account for solo/peer separation."
+    },
+    {
+      "id": "save_offline_lan",
+      "stage": "native",
+      "requirements": [
+        "LR-031",
+        "LR-042",
+        "LR-049",
+        "LR-060",
+        "LR-068",
+        "LR-092"
+      ],
+      "evidence": [
+        906,
+        907,
+        908,
+        751
+      ],
+      "open": "Test save/reload, ordinary offline and LAN together on the same candidate, not a union of branch results."
+    },
+    {
+      "id": "performance",
+      "stage": "native",
+      "requirements": [
+        "LR-010",
+        "LR-022",
+        "LR-024",
+        "LR-034",
+        "LR-042",
+        "LR-092"
+      ],
+      "evidence": [
+        239,
+        801,
+        907,
+        751
+      ],
+      "open": "Same-source cold starts, rendering, audio, frame-time tails, memory and thermal proxies under matched fog and village routes."
+    },
+    {
+      "id": "specific_approval",
+      "stage": "permission",
+      "requirements": [
+        "LR-085",
+        "LR-092"
+      ],
+      "evidence": [
+        1081,
+        1084,
+        751
+      ],
+      "open": "No build, export, signing, upload or distribution: separate explicit owner decision required for a specific consolidated APK."
+    },
+    {
+      "id": "a35_retest",
+      "stage": "device_after_approval",
+      "requirements": [
+        "LR-010",
+        "LR-022",
+        "LR-034",
+        "LR-042",
+        "LR-092"
+      ],
+      "evidence": [
+        239,
+        243,
+        751
+      ],
+      "open": "Only after separate authorization and a traceable build, verify physical Galaxy A35 settings, matched before/after routes, stable sustained FPS, thermal and memory evidence. Not required to request initial test approval."
+    }
+  ]
+}

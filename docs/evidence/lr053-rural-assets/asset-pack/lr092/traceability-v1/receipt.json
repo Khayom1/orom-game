@@ -1,0 +1,53 @@
+{
+  "apk_authorized": false,
+  "classification": {
+    "blocked": 2,
+    "complete": 27,
+    "partial": 22,
+    "standing": 26,
+    "superseded": 11,
+    "unverified": 4
+  },
+  "combined_native_candidate": "not_verified",
+  "consolidated_test_ready": false,
+  "historical_records_complete": 17,
+  "ledger_blob": "a5eb0ef99104c9fa0db35baa938bef3a1cdc4c5f",
+  "matrix_sha256": "1ce602bf3a0800ba7a163b1135ec2521a6f866edd72c6aa4ed0b769ea6ac1bd7",
+  "observed_source_witnesses": {
+    "bytes": 201253,
+    "hinge_pair_only": "verified-source",
+    "isolated_extra_fleet_bays": 17,
+    "original_grocery_margin_mm": 9.0,
+    "stock_ceiling_holds_retained": true,
+    "verified": 26
+  },
+  "offline_asset_packages_complete": 10,
+  "open_gates": {
+    "device_after_approval": [
+      "a35_retest"
+    ],
+    "j1_boundary": [
+      "combined_source"
+    ],
+    "j2_asset": [
+      "grocery",
+      "visitor",
+      "general_canopy",
+      "catalog"
+    ],
+    "native": [
+      "ordinary_routes",
+      "residents_fauna",
+      "vehicle_dynamics",
+      "save_offline_lan",
+      "performance"
+    ],
+    "permission": [
+      "specific_approval"
+    ]
+  },
+  "physical_A35": "not_verified",
+  "release_authorized": false,
+  "requirements": 92,
+  "snapshot": "66254af2ff18edba3b141b2e550b456fe7c66871"
+}
