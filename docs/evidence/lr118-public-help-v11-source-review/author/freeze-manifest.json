@@ -1,0 +1,35 @@
+{
+  "actual_assigned_roles": 0,
+  "actual_world_change": false,
+  "exact_handoff_owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "explicit_synthetic_current_absence_required_for_relief": true,
+  "independent_v1_receipt_reproduced": "59602611c053360c53a1d3b9bb8b1040acf051d5eda52de83a80fe0e0537c191",
+  "native_engine_started": false,
+  "original_v1_manifest_unchanged": "4bed3be13e8b3fb6bc94f85b11c207f60ebc88b77c419a4bb48cb4ba6e6040a8",
+  "schema": "orom.lr118.public-help-relief-v11-offline-source-freeze/1",
+  "source_files": {
+    "README.md": {
+      "bytes": 4052,
+      "sha256": "9e9aad2b056df5c1ed8d6921b244fc13c5aaacc435671d4eb5ced641feec21f2"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1576,
+      "sha256": "599c9374248817b24e4c151d55966e24aa2be2ea0d0be2d14b72accb1de51491"
+    },
+    "help_desk_v11.py": {
+      "bytes": 11507,
+      "sha256": "d262525a1cea4695a4457fb5a8c82c63553b58d153efe65206f12decb3fa151c"
+    },
+    "source-replay.json": {
+      "bytes": 22291,
+      "sha256": "fdcdef0a7a75378a487797c01594fe948e0fb1e1d97e6d3f80a85341c7ba72e9"
+    },
+    "verify_help_relief_v11.py": {
+      "bytes": 14929,
+      "sha256": "7bfd7dd8d0a64a72c7c3b9da1637f9520e25aceee3c23b99581c2a61b1058bcc"
+    }
+  },
+  "source_only_pending_independent_this_cut": true,
+  "stock_files_changed": false,
+  "total_bytes_excluding_manifest": 54355
+}

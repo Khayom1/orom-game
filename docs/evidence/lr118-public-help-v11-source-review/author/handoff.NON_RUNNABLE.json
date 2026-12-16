@@ -1,0 +1,28 @@
+{
+  "schema": "orom.lr118.yoqand-public-help-relief-source-handoff/1.1",
+  "scope": "existing J2-113-B, dry fictional public-help desk substitute presence/source conflict repair only",
+  "owner_LR118_head": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "owner_blob": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "owner_ack_J2": "98699d0f50f181c8180e4357a6b0b254af33b0be",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "original_offline_archive_manifest": "dcbf7853e49db61c34f2fbf4defd7f1e2b33ce948dc27830a852f134db034eb7",
+  "original_site_plan": "e4ffccb08298bc3876ef2b16abf49b82b1b350cb82d9b1487897c05eeef9ff08",
+  "v1_manifest_untouched": "4bed3be13e8b3fb6bc94f85b11c207f60ebc88b77c419a4bb48cb4ba6e6040a8",
+  "old_independent_relief_replay": "59602611c053360c53a1d3b9bb8b1040acf051d5eda52de83a80fe0e0537c191",
+  "site": "lr106_yoqand_public_help_candidate",
+  "historical_village_id": "sarband",
+  "hours_half_open_game_minutes": [480,1080],
+  "only_local_dry_ground_geometry_and_text": true,
+  "synthetic_separate_bound_absence_required_for_relief": true,
+  "actual_primary_workers_or_substitutes": 0,
+  "actual_dispatch_write_legal_or_enforcement_authority": false,
+  "default_continue_lan_native_mount": "HOLD",
+  "game_stock_saves_school_clinic_bakery_workshop_road_J3_J4_unchanged": true,
+  "independent_review_this_cut": null,
+  "worker": {
+    "model": "GPT-6.3 Astra",
+    "mode": "Persistent",
+    "attestation": "parent-selected worker; no independent backend or billing proof"
+  }
+}
