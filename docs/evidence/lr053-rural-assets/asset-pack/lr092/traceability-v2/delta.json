@@ -1,0 +1,350 @@
+{
+  "schema": "orom.lr094.traceability-overlay/1",
+  "repository": "Khayom1/orom-game",
+  "parent": {
+    "commit": "dca4d46fd1d3e062e49e8cf9e71d21d0d14037eb",
+    "path": "docs/evidence/lr053-rural-assets/asset-pack/lr092/traceability-v1",
+    "matrix_sha256": "1ce602bf3a0800ba7a163b1135ec2521a6f866edd72c6aa4ed0b769ea6ac1bd7",
+    "receipt_sha256": "46957170296c0753a32480a3dfb98b4ae893601e03f5f7f3dc0798e1f03e1f2a",
+    "ledger_size": 296556
+  },
+  "ledger": {
+    "commit": "eb37c47bfd4ec608883bfa64c764aaedb0c827f0",
+    "path": "LIVE_REQUESTS.md",
+    "date": "2026-12-16T08:10:19Z",
+    "size": 310139,
+    "sha256": "264403a25f1fbc3f551fd59c89119c4e24db057be3593202d6b583c41e7821f4",
+    "blob": "f5a88ee9a2fae3f1c71aa1d9114b64cfe59ef35a"
+  },
+  "insert": {
+    "size": 5087,
+    "sha256": "550782676ae2472dc6590c90fcfede630bec6cec5bfc159d27bea69a120eab49",
+    "blob": "957397768a8563d3aafbcffc872a560ca46c818a"
+  },
+  "rows": [
+    {
+      "id": "LR-093",
+      "title": "Full Persistent staffing, iterative acceptance and Galaxy A35 optimization",
+      "range": [
+        754,
+        760
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "partial",
+      "level": "policy",
+      "owner_change": {
+        "commit": "24e799e0db5f48d85f5643f64b08d820c703c877",
+        "date": "2026-12-16T08:06:00Z",
+        "blob": "19f632bc7510ce184119e1f9cef0ff08a61d1a75"
+      },
+      "evidence": [
+        1175,
+        1181
+      ],
+      "assessment": "J2 intake records the six-worker capacity change. No assertion that all independent acceptance, shared integration, optimization or handset criteria passed."
+    },
+    {
+      "id": "LR-094",
+      "title": "Full Persistent capacity, iterative acceptance and Galaxy A35 optimization",
+      "range": [
+        762,
+        768
+      ],
+      "declared": "NEW",
+      "scope": "shared",
+      "classification": "partial",
+      "level": "policy",
+      "owner_change": {
+        "commit": "5b8f991c062288da0917fdb9a78f365e66966cd9",
+        "date": "2026-12-16T08:07:16Z",
+        "blob": "1af7a8324c4ba531ed378b170ed6c3cfd49e0a3f"
+      },
+      "evidence": [
+        1178,
+        1181
+      ],
+      "assessment": "Same six active J2 lanes reaffirmed at intake; no duplicate launch or simultaneous independent review slot. Cross-package correction and comparable performance evidence still open."
+    }
+  ],
+  "priority_cycle": {
+    "temporarily_supersedes": "LR-091",
+    "also_overrides": "LR-092:750 reserve clause only",
+    "retained": "seven seats and all unrelated safeguards",
+    "reaffirmed_by": "LR-094",
+    "applies_to": "J2 staffing recorded at intake, not live availability or a pricing guarantee",
+    "coordinator": 1,
+    "workers": 6,
+    "reserve": 0,
+    "assignment_line": 1175,
+    "continuation_line": 1178,
+    "assignments": [
+      "school swept route verification/correction",
+      "house threshold kit",
+      "grocery canopy independent review",
+      "exact catalog",
+      "requirements traceability",
+      "new independent mobile asset optimization/regression repair"
+    ],
+    "peer_review": "rotate at handoff; reopen any failed criterion; no self-approval"
+  },
+  "source_changes": [
+    {
+      "key": "grocery",
+      "replaces_hold": "grocery",
+      "line": 1171,
+      "context": "LR-087 / LR-092",
+      "accepted": "Matched grocery v2 shell, leaf and proxies only. Never combine with stock shell. At 90 degrees the modeled extra margin is 69 mm, not the old 9 mm."
+    },
+    {
+      "key": "general_canopy",
+      "replaces_hold": "general_canopy",
+      "line": 1172,
+      "context": "LR-087 / LR-092",
+      "accepted": "One shared static convex with the accepted general v2 hinge. Modeled head contact is intentional, not evidence of native slide or clearance."
+    },
+    {
+      "key": "visitor",
+      "replaces_hold": "visitor",
+      "line": 1179,
+      "context": "LR-087 / LR-092",
+      "accepted": "15 original + 3 overhead boxes, one ramp, visible/occupied/approaching/uncertain entrance must use near or defer. Far is closed."
+    },
+    {
+      "key": "grocery_canopy",
+      "replaces_hold": null,
+      "line": 1184,
+      "context": "LR-087 / LR-092",
+      "accepted": "One shared convex in addition to the 19 fixed and six separate moving boxes. Pair only with grocery v2; keep finite slope and both LODs."
+    }
+  ],
+  "extra_holds": [
+    {
+      "id": "house_facade",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1184
+      ],
+      "open": "Preserve accepted houses; isolate near-only low projections, check matching LOD and swept collision before new placement."
+    },
+    {
+      "id": "house_entry_vector",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1184
+      ],
+      "open": "Resolve the inward-vector discrepancy against the same entrance geometry. Do not use a sign-only change as proof of a safe transition."
+    },
+    {
+      "id": "house_porch",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1184
+      ],
+      "open": "Reconcile porch overhead solids with walking and jump paths, both LODs and threshold. No step-free or new placement claim."
+    },
+    {
+      "id": "school_sweep",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-087",
+        "LR-092"
+      ],
+      "evidence": [
+        1175
+      ],
+      "open": "School stock is retained. Require independent continuous route and obstruction checks before expanded entrance claims."
+    },
+    {
+      "id": "asset_regression",
+      "stage": "j2_asset",
+      "requirements": [
+        "LR-092",
+        "LR-093",
+        "LR-094"
+      ],
+      "evidence": [
+        757,
+        768,
+        1175,
+        1178
+      ],
+      "open": "Verify matched-package deltas at fixed scope and scene density (near/far geometry, materials, storage, draw and collision budgets), correct regressions and rotate peer review. Not a frame-rate measure."
+    },
+    {
+      "id": "motion_rebase",
+      "stage": "native",
+      "requirements": [
+        "LR-087",
+        "LR-092",
+        "LR-093",
+        "LR-094"
+      ],
+      "evidence": [
+        751,
+        1184
+      ],
+      "open": "Different historical player blobs: replay all building approaches, jump contacts, collision, ordinary camera and forced visual LOD on one consolidated source, not a union of local proofs."
+    }
+  ],
+  "comparison": {
+    "requirements": [
+      "LR-093",
+      "LR-094"
+    ],
+    "device": "SM-A356E family; 8/128 owner-reported, verify exact variant",
+    "baseline": "prior signed build and one exact isolated source candidate",
+    "target_sustained_fps": 30,
+    "frame_budget_ms": 33.3,
+    "optional_60": "measured only",
+    "routes": [
+      "cold start",
+      "dense village in fog",
+      "driving and streaming",
+      "NPC, livestock and fauna"
+    ],
+    "metrics": [
+      "CPU/GPU frame time and p95/p99",
+      "memory, draw calls, shader compilation",
+      "thermal stability and battery impact"
+    ],
+    "controls": "Same settings, scenes and content. No hidden feature/world reduction. Separate desktop proxies from physical device evidence."
+  },
+  "witnesses": {
+    "grocery": {
+      "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "tree": "4598b20d606afe88241e82d855e11c92f81c6d15",
+      "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+      "date": "2026-12-16T08:05:48Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-door-v2/independent-grocery-result.json",
+      "blob": "35af6344953a862b39d3ae9f07011fb938e8ce9d",
+      "size": 4134,
+      "sha256": "c9f5c026dd78e243b2e85311a69b57e60331a1c73df9db3d267130cb53786933"
+    },
+    "general_canopy": {
+      "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78",
+      "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "date": "2026-12-16T08:06:24Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/independent-evidence.json",
+      "blob": "cc9109de7e3a3c1cde82e0e3744c594759859788",
+      "size": 1136,
+      "sha256": "40258d988119d6f5f893e4ece32f38d05042f69b1405d50399c6b1170080693a"
+    },
+    "visitor": {
+      "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+      "tree": "6f69e05f0d9da227d5bfd9a876edda5fec210bfb",
+      "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "date": "2026-12-16T08:08:33Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/independent-evidence.json",
+      "blob": "3d87778afbd058b6ceda8fff40c9a7e7f3507ff5",
+      "size": 2010,
+      "sha256": "0907ad02ccea35b538439ae93e48539fd1017c387d0a58884a96d7e43b85c53c"
+    },
+    "grocery_canopy": {
+      "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b",
+      "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "date": "2026-12-16T08:09:52Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/independent-grocery-canopy-result.json",
+      "blob": "c19c0ea59a9d2c7ebb2334f07de4e52c337fedd4",
+      "size": 3127,
+      "sha256": "c933ff16e0a4feb7868a2c7e1aa605af26045c29728b888383335000f71b6419"
+    },
+    "general_canopy_contract": {
+      "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78",
+      "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "date": "2026-12-16T08:06:24Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/canopy-contract.json",
+      "blob": "68dd19c09370ca53e487ac81b0b7a4e2ae26267d",
+      "size": 2944,
+      "sha256": "0450de446d988e15c4f4143f4fe0f33f009fecb1e1d355eeca573e42f4833874"
+    },
+    "grocery_canopy_contract": {
+      "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b",
+      "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "date": "2026-12-16T08:09:52Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/grocery-canopy-contract.json",
+      "blob": "b87e7e367f21d1083a91ebe39180570c3c4ab3d3",
+      "size": 3147,
+      "sha256": "ea95969483aeb1d4e4e3529d8dfe142b9407bd95b8bf1dc7948e1853efd0c32e"
+    },
+    "visitor_contract": {
+      "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+      "tree": "6f69e05f0d9da227d5bfd9a876edda5fec210bfb",
+      "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "date": "2026-12-16T08:08:33Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/visitor-overhead-v2/placement-v2.json",
+      "blob": "8b3f08696f01a108523193a9c544c7c9d554b6f6",
+      "size": 6070,
+      "sha256": "c1bde30abb1b11f94bb00a1e5f547928e432aec83f54c5c95842a66798762ea0"
+    },
+    "general_canopy_motion": {
+      "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78",
+      "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+      "date": "2026-12-16T08:06:24Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/general-canopy-v1/static-evidence.json",
+      "blob": "f04275750d033b7c99eb1cddebe4829fad9c71f3",
+      "size": 2951,
+      "sha256": "25a35ee74601e9b04ee6be1ae2d0b95c94c1988855a37dc111895eed9a775364"
+    },
+    "grocery_canopy_motion": {
+      "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b",
+      "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "date": "2026-12-16T08:09:52Z",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/grocery-canopy-v1/static-evidence.json",
+      "blob": "4cd763c60f3963ba9b6a126f5ebfdd358ea04008",
+      "size": 3040,
+      "sha256": "8bd59f47247f982d2da77ad28856ad211e37dffa3848dbb4ef39b96e936c4d32"
+    },
+    "visitor_player": {
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "path": "game/player.gd",
+      "blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+      "size": 12101,
+      "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+    },
+    "canopy_player": {
+      "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "path": "game/player.gd",
+      "blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+      "size": 11330,
+      "sha256": "0427a4d7502dae264862de28f28ff0f56e3a81c47f3635d7aa4509ccc189303d"
+    },
+    "visitor_stock": {
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/placement.json",
+      "blob": "7ab606155a7838a7625869bdf1753c9f9e601bc3",
+      "size": 4067,
+      "sha256": "ec260ec7d0433d90d7f27ae53566e13a96fdd55a8661a9a9896770527a16e67e"
+    }
+  },
+  "boundaries": {
+    "runtime_owner": "J1",
+    "source_only": true,
+    "combined_native_candidate": "not_verified",
+    "physical_A35": "not_verified",
+    "consolidated_test_ready": false,
+    "apk_authorized": false,
+    "ci_authorized": false,
+    "release_authorized": false,
+    "protected_merge_authorized": false,
+    "spend_authorized": false
+  }
+}

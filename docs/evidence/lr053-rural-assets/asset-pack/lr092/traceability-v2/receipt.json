@@ -1,0 +1,76 @@
+{
+  "apk_authorized": false,
+  "can_combine_motion_proofs": false,
+  "ci_authorized": false,
+  "classification": {
+    "blocked": 2,
+    "complete": 27,
+    "partial": 24,
+    "standing": 25,
+    "superseded": 12,
+    "unverified": 4
+  },
+  "combined_native_candidate": "not_verified",
+  "consolidated_test_ready": false,
+  "delta_sha256": "4c6a26c56fdab66c6af220e1d1b613a06332d710b43643f526d06eb8bf1e1339",
+  "historical_ledger": "66254af2ff18edba3b141b2e550b456fe7c66871",
+  "historical_player_blobs": {
+    "canopy_player": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+    "visitor_player": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd"
+  },
+  "historical_records_complete": 17,
+  "input_bytes": 56057,
+  "ledger_blob": "f5a88ee9a2fae3f1c71aa1d9114b64cfe59ef35a",
+  "offline_asset_packages_complete": 10,
+  "open_gates": {
+    "device_after_approval": [
+      "a35_retest"
+    ],
+    "j1_boundary": [
+      "combined_source"
+    ],
+    "j2_asset": [
+      "catalog",
+      "house_facade",
+      "house_entry_vector",
+      "house_porch",
+      "school_sweep",
+      "asset_regression"
+    ],
+    "native": [
+      "ordinary_routes",
+      "residents_fauna",
+      "vehicle_dynamics",
+      "save_offline_lan",
+      "performance",
+      "motion_rebase"
+    ],
+    "permission": [
+      "specific_approval"
+    ]
+  },
+  "parent": "dca4d46fd1d3e062e49e8cf9e71d21d0d14037eb",
+  "physical_A35": "not_verified",
+  "priority_cycle": {
+    "J2_coordinator": 1,
+    "J2_workers_at_intake": 6,
+    "LR-094": "reaffirms; no relaunch",
+    "reserve": 0,
+    "temporarily_superseded": "LR-091"
+  },
+  "protected_merge_authorized": false,
+  "release_authorized": false,
+  "requirements": 94,
+  "runtime_owner": "J1",
+  "scope": "dated policy and asset overlay, not a combined candidate",
+  "snapshot": "eb37c47bfd4ec608883bfa64c764aaedb0c827f0",
+  "source_acceptances": {
+    "general_canopy": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+    "grocery": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+    "grocery_canopy": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+    "visitor": "6795574d086892e801b4d0bfdc3fd733708ef99a"
+  },
+  "source_only": true,
+  "spend_authorized": false,
+  "verified_source_inputs": 12
+}

@@ -1,0 +1,37 @@
+{
+  "apk_authorized": false,
+  "black_box_exit_codes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "combined_native_candidate": "not_verified",
+  "cut": "eb37c47bfd4ec608883bfa64c764aaedb0c827f0",
+  "guarded_transform_sites_independently_observed": 2,
+  "ids": 94,
+  "immutable_baseline": "dca4d46fd1d3e062e49e8cf9e71d21d0d14037eb",
+  "motion_witnesses_split": true,
+  "new_source_acceptances_only": [
+    "general_canopy",
+    "grocery",
+    "grocery_canopy",
+    "visitor"
+  ],
+  "open_gates": 15,
+  "physical_A35": "not_verified",
+  "raw_witnesses": 12,
+  "release_authorized": false,
+  "replayed_package_controls": 84,
+  "retained_classifications": {
+    "blocked": 2,
+    "complete": 27,
+    "partial": 24,
+    "standing": 25,
+    "superseded": 12,
+    "unverified": 4
+  },
+  "scope": "dated static traceability only",
+  "specific_approval_required": true,
+  "status": "PASS"
+}
