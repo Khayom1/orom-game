@@ -1,0 +1,37 @@
+{
+  "base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files": {
+    "README.md": {
+      "bytes": 7185,
+      "sha256": "b0dcb4bb8ab3cb2a7ee39a2951ba26d49492fd573e0c46f86671854b8a98184c"
+    },
+    "glb_shape.py": {
+      "bytes": 19233,
+      "sha256": "a058e48e28bf5deab3c5d45fc8f657e5da040f0af0fd3193c454ce6e1cfaded3"
+    },
+    "new-cc0-baseline.NON_RUNNABLE.json": {
+      "bytes": 8580,
+      "sha256": "28d3c2202f880272addf9ab46f5d6a5c3d94cf5a324681eaeb3367f74ddafaea"
+    },
+    "review_hydration.py": {
+      "bytes": 19521,
+      "sha256": "ce5391db3cc1ccba6dcdaff18d064ffd2fcc3a152be98a18dbea74661aa93141"
+    },
+    "source-receipt.json": {
+      "bytes": 2555,
+      "sha256": "cd84333f647a7c1265f0cbecdeed80d0b477b19cb925618c0ad77667b5d8c32e"
+    },
+    "source.lock.json": {
+      "bytes": 4388,
+      "sha256": "6752ea14860d9c2d12cbb65b506c2f9dc843c1eba03246d98d1fd25bde4092f2"
+    },
+    "test_hydration.py": {
+      "bytes": 17594,
+      "sha256": "27e463d848ff77193b5b2a5d97a8588a7e9556da250aa2dee142bda9fc8c24a2"
+    }
+  },
+  "reference": "20 tracked source preimages solely as separate replay input; no binaries; individually pinned by source.lock.json",
+  "schema": "orom.lr103.native-hydration-freeze/1",
+  "status": "SOURCE_AND_SYNTHETIC_TESTS_PASS_REAL_5_AND_OPTIONAL_ARMS_HOLD",
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

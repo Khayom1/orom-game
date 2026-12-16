@@ -1,0 +1,62 @@
+{
+  "arms_source_pin_theory_only": {
+    "documented_arm_triangles": 2195,
+    "documented_body_triangles": 7426,
+    "documented_historical_archive": {
+      "archive_sha256": "0a13ed9a6eaf72315304651e35d706911adf40b76fd0b91312968ee3e71fef79",
+      "artifact_id": "16884718147",
+      "documented_comparison_base": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "run_id": "49544759209"
+    },
+    "documented_historical_outputs": {
+      "assets/characters/player.glb": "9164a3a41b60a4abbf3f8777f07b953f721d250a26ff1de95cba00f5b4b8cb76",
+      "assets/characters/player_arms.glb": "7027587b9eb0dbf989b21aab5ae101ce45455adafd2341ac07d62af33ff721b8"
+    },
+    "historical_not_exact_current_acceptance": true,
+    "original_mit_sources": {
+      "Male_Adult_01.fbx": {
+        "bytes": 521472,
+        "sha256": "8d1edb51b4dc3427ae2456f4407fc105532c145dd019e53cd42bab31cc948a29"
+      },
+      "Male_Adult_09.mid.glb": {
+        "bytes": 1112096,
+        "sha256": "771fc45c454df61dcc72efd3da75f3a08fee8b44f06048849aae23557567ec19"
+      },
+      "m_run_neutral.max.fbx": {
+        "bytes": 877760,
+        "sha256": "2f5647b86022ddbb702819ce939c7012e3636796fff93d1b979ea716a71dff5f"
+      },
+      "meshopt_decoder.mjs": {
+        "bytes": 29604,
+        "sha256": "d7ecda608bd766b28abd3009dc740eeae3f4f72414b2eab460bb3c890815d5dd"
+      },
+      "rocketbox-anims-male.glb": {
+        "bytes": 1532664,
+        "sha256": "10d4eafc626f2791940b88f623143c50ee03769095601f5177f6b361b3574583"
+      }
+    },
+    "source_id": "Male_Adult_09"
+  },
+  "artist_binary_exposed": false,
+  "audited_stock_bytes": 278428,
+  "audited_stock_files": 20,
+  "authored_player_requires": "assets/characters/player.glb",
+  "engine_started": false,
+  "missing_arms_proves_grip_defect": false,
+  "native_ready": false,
+  "optional_generated_arms": "assets/characters/player_arms.glb",
+  "other_dependency_scope": "Not a complete runtime/source/import inventory.",
+  "real_output_bytes_verified": false,
+  "schema": "orom.lr103.optional-native-hydration-review/1",
+  "source_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "source_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "startup_main_missing_code_2": [
+    "assets/visual/lighting.hdr",
+    "assets/visual/ground_diff.jpg",
+    "assets/visual/ground_normal.jpg",
+    "assets/visual/ground_rough.jpg",
+    "assets/visual/rock/rock.glb"
+  ],
+  "status": "SOURCE_FACTS_ONLY_NO_HYDRATION_ADMITTED",
+  "stock_if_arms_absent": "raw resource load may log; full body remains enabled, no rendered FP arms shell"
+}

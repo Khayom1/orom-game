@@ -1,0 +1,107 @@
+{
+  "schema": "orom.lr103.hydration-exact-source/1",
+  "source_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "source_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "tracked_preimages": {
+    ".github/workflows/android.yml": {
+      "bytes": 57286,
+      "git_blob": "78e95dff30f5705d27bc4f54928f6ad6d0e4c784",
+      "sha256": "97540fb286f9f5eb770f843c69a3473b44a2551b3ee4edc97fdb07919106739c"
+    },
+    ".gitignore": {
+      "bytes": 703,
+      "git_blob": "67bc3b52cd46a27099a6a2818fe38e445d0c4be2",
+      "sha256": "3c81dd4a6657e4316fce6c47e083b1ec01b77efc90182b78610d1179905b3cf4"
+    },
+    "assets/characters/LICENSE-CONVERSION.md": {
+      "bytes": 1070,
+      "git_blob": "08b836469ae29cb1c5883bc66496fcf6918fed52",
+      "sha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c"
+    },
+    "assets/characters/LICENSE-MESHOPTIMIZER.md": {
+      "bytes": 1079,
+      "git_blob": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d",
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634"
+    },
+    "assets/characters/LICENSE-MICROSOFT.md": {
+      "bytes": 1066,
+      "git_blob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    "assets/characters/README.md": {
+      "bytes": 5348,
+      "git_blob": "7114db2cfc9679f46b71582464f9adff115e5b2b",
+      "sha256": "0a726fac4f7e1478fb44a28e97cc244f70154da81f92d09333ce4176cb6e00a7"
+    },
+    "assets/characters/sources.json": {
+      "bytes": 4395,
+      "git_blob": "cf5f35dad692cf2732f4f9ded3c066352c116340",
+      "sha256": "a94566adf903f267a08d52e237750587228da271972499f1b140f04f82c53fce"
+    },
+    "assets/visual/.gitkeep": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/HAND_QUALITY_16_FOLLOWUP.md": {
+      "bytes": 14975,
+      "git_blob": "7c17907f771bd9047e93bd116894d1025ea0a6f1",
+      "sha256": "d76ac7f2b34a83520592b60ac3bc6ebc7a577688e66f70933668c4963fdeadfc"
+    },
+    "docs/TERRAIN_QUALITY_01.md": {
+      "bytes": 20117,
+      "git_blob": "1ca1198da6c6895296fa435de6990ff21361050c",
+      "sha256": "2b8877bf38b53694e64f930590a4d309d73d4ebd65458532b3785972e6ef7b8c"
+    },
+    "game/character_visual.gd": {
+      "bytes": 42589,
+      "git_blob": "c7e1888b306b78cb84790edf37f74111ffeb93c4",
+      "sha256": "6362d091518e3ef6ffed2944092a7ff5f048f1ba31adfe9551c489ac9ed07222"
+    },
+    "game/main.gd": {
+      "bytes": 46651,
+      "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    "game/world_stream.gd": {
+      "bytes": 38607,
+      "git_blob": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+      "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+    },
+    "tests/test_character_assets.py": {
+      "bytes": 4157,
+      "git_blob": "3ff628f0dbffdab312b5e44e7152a4176da76fd2",
+      "sha256": "797613e6a87b78572f73db71e9d70a93beb645668d442f096554a3fd10b11302"
+    },
+    "tools/convert_character_run.py": {
+      "bytes": 9765,
+      "git_blob": "e202f7f044d2ddd4474bb46d652d83f8e9dade96",
+      "sha256": "19f21b5da1129226e01f5960049be7604faabf13f1251e12a72464cc6ec4446a"
+    },
+    "tools/decode_character.mjs": {
+      "bytes": 2726,
+      "git_blob": "44b5d2ce661d389d5dda6570b2db4dbd0240f355",
+      "sha256": "f5328e6caf238f4e2f4e7578b9cf054143909f86a6698ee611b77026f5bb72ec"
+    },
+    "tools/fetch_assets.py": {
+      "bytes": 6367,
+      "git_blob": "99e687c23e130bba92e0ef0204c004a0dfb8f1bd",
+      "sha256": "100562959fc186d173adb97a5a8e67efa900aaa71afb880d9d8599f499fef1e1"
+    },
+    "tools/fetch_character.py": {
+      "bytes": 20232,
+      "git_blob": "157828b8e9eea15f75c80e3a2b70392a4732249f",
+      "sha256": "157f0342698e0292f6e4ee9143a86e30fe8385a1310e55819e6ea4c12e24219d"
+    },
+    "tools/optimize_rock.py": {
+      "bytes": 892,
+      "git_blob": "1bcf31ad6da604efd96520f48a37dd3213102c27",
+      "sha256": "17693c7fcf32b6348292769b1dde39d926bc3faaa73c69576229bdee799f4b21"
+    },
+    "tools/tonemap.py": {
+      "bytes": 403,
+      "git_blob": "794d29bc27e398f491a722f4368cd6d2b48e3d90",
+      "sha256": "01a71543373d60934647e74b2d18151d44daa317c2136beaeefcd4aec75cde02"
+    }
+  }
+}
