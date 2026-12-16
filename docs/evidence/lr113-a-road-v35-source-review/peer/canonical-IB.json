@@ -1,0 +1,9 @@
+{
+  "actual_physics_or_device": false,
+  "candidate_manifest": "fe0bdfee30094e360b85f09235e7248a839dcd21124afbbe05e80daed753135e",
+  "checks": {
+    "normal_same_fixture_passes": 4,
+    "ordinary_transit_no_gate_call": 4,
+    "prospective_success_late_frame_holds": 4
+  }
+}

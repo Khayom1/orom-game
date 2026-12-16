@@ -1,0 +1,50 @@
+{
+  "schema": "orom.lr113.road-v3.5-source-freeze/1",
+  "status": "PASS_EXACT_ON_DISK_ENTRY_ATTEMPT_REPAIR__INDEPENDENT_AND_NATIVE_HELD",
+  "receipt_packaging_revision": 2,
+  "engine_started": false,
+  "native_authority": false,
+  "author_control_count": 506,
+  "previous_v35_packaging_manifest": "6ec000b731c4c4f28e29d82312cca172c92f10f29e22c2a92ee3c2c5d8fd7ef2",
+  "prior_3_4_and_independent_hold": {
+    "manifest": "3c802febfe9da79bf6e2ca03bede7259877c477975cd8bdd66fb424d74bc15f2",
+    "source": "8849075796a8b21e329a0d61c2f672b41ab5b4104954f9b70f62635915f0c2a7",
+    "replay": "3a52dfc00867bd424979816a321a49d8a992ba8ee6e24cd87de212d62d3eb08c",
+    "independent_manifest": "d1dc96d913e6053b5263df5aeda61317cd5a343d24bbd5e57fac3c6f93d80f0f",
+    "independent_replay": "ece17193dd4e56ecebd7577f2d6a8cfa45fe3fd0e247978eb12ba33fcf468f9f"
+  },
+  "exact_stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "exact_stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "source_gate_rows_with_inherited_thresholds": 31,
+  "forward": 16,
+  "return": 15,
+  "report_cap": 32,
+  "nominal_source_polyline_m": 60.35135282,
+  "stock_or_ordinary_or_j3_or_device_changed": false,
+  "files": {
+    "qa/lr106_travel_native_fixture.gd": {
+      "bytes": 48875,
+      "sha256": "703b7d5d4aa7d8b74618e945394b6996fec7ee17318aa4a6d611b8113955a12d"
+    },
+    "tests/replay_v35.py": {
+      "bytes": 13572,
+      "sha256": "5df690bd173c6f227ac2fb5802123ab2df311ec9a4d30cb2c790b57329f3778a"
+    },
+    "qa/v35-witness-replay.json": {
+      "bytes": 8250,
+      "sha256": "2b203e6d00b87e670ea2086d388e3c65773897937871f9bd40bcd0b5d314dcfc"
+    },
+    "README.md": {
+      "bytes": 3284,
+      "sha256": "bd772c3598a39fcaa98c5a2488173c669133e88fae68fa88783cfaa79a30608e"
+    },
+    "patch/chikal-entry-taint.patch": {
+      "bytes": 4919,
+      "sha256": "06d455ca635707e765d5c019f542be42aec279fc09bf79be490e9e3effd9951e"
+    },
+    "fixture-handoff.NON_RUNNABLE.json": {
+      "bytes": 5921,
+      "sha256": "a17b308a2172cfe72c2af34069b855f79468e74e530302c41fc114dc01a63d3f"
+    }
+  }
+}

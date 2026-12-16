@@ -1,0 +1,241 @@
+{
+  "boundaries": {
+    "ordinary_no_attempt_including_near_transit_kept": true,
+    "out": 16,
+    "report_cap": 32,
+    "return": 15,
+    "source_gate_rows": 31,
+    "stock_3d_source_polyline_m": 60.35135282
+  },
+  "counters": {
+    "all_late_noncontact_control_faults_hold_stock_road_telemetry": 24,
+    "attributable_entry_latches_before_gate_provider_and_ordinary_path_still_available": 1,
+    "explicit_near_entry_attempt_rejects_failed_provider_or_bad_draft": 4,
+    "grammar_only_not_engine_compile": 1,
+    "matched_24_entry_and_48_strict_foot_reject_without_accepted_telemetry": 72,
+    "matched_one_entry_and_two_strict_suv_refuse_if_stock_wheel_flag_lost": 3,
+    "minted_private_receipt_revoked_by_entry_taint": 3,
+    "near_but_no_attributable_entry_ordinary_transit_preserved": 4,
+    "next_frame_cannot_skip_entry_taint_in_active_observation": 29,
+    "only_markers_and_three_transaction_methods_plus_schema_report_changed": 1,
+    "peer_entry_plot_exit_scope_pinned": 1,
+    "previous_independent_and_its_embedded_author_replays_byte_exact": 1,
+    "real_gate_attempt_late_foot_captured_after_successful_selected_read": 72,
+    "same_exact_14_stock_scripts": 1,
+    "sha256_exact_input": 12,
+    "taint_no_replacement_contact_receipt_even_if_input_restored": 29,
+    "taint_only_additional_private_frame_fence": 1,
+    "tainted_attempt_was_consumed_and_cannot_directly_stage": 29,
+    "tainted_entry_never_rewrites_prefix_of_already_accepted_gate_data": 2,
+    "tainted_epoch_cannot_start_or_query_or_claim_same_frame_again": 29,
+    "turned_off_exact_source_preimages_only": 12
+  },
+  "engine_started": false,
+  "live_body_global_mode_or_pose_observed": false,
+  "live_support_or_per_wheel_rids_observed": false,
+  "native_or_device_performance_or_ci_or_release": false,
+  "predecessor": {
+    "author_replay": "3a52dfc00867bd424979816a321a49d8a992ba8ee6e24cd87de212d62d3eb08c",
+    "manifest": "3c802febfe9da79bf6e2ca03bede7259877c477975cd8bdd66fb424d74bc15f2",
+    "peer_manifest": "d1dc96d913e6053b5263df5aeda61317cd5a343d24bbd5e57fac3c6f93d80f0f",
+    "peer_replay": "ece17193dd4e56ecebd7577f2d6a8cfa45fe3fd0e247978eb12ba33fcf468f9f",
+    "script": "8849075796a8b21e329a0d61c2f672b41ab5b4104954f9b70f62635915f0c2a7"
+  },
+  "prior_peer_nominal_controls": {
+    "attempt_consumed_even_after_abort": 2,
+    "continuity_and_summary_thresholds_exact": 1,
+    "counter_only_commit_no_callbacks_and_last_accepted_telemetry_fields": 1,
+    "ended_actual_run_not_reusable": 2,
+    "exact_actual_single_frame_ledger_from_run": 1,
+    "exact_sha_and_size": 2,
+    "independent_scalar_receipt_draft_public_copy_no_alias": 36,
+    "mutating_draft_cannot_rewrite_committed_gate": 36,
+    "no_native_authority_or_backend_mode_claim": 1,
+    "nominal_exact_foot_suv_both_directions_entry_plot_exit": 36,
+    "ordinary_pregate_transit_outside_gate_not_retired_or_tainted": 2,
+    "original_mode_specific_step_cap_no_clamp_or_teleport": 4,
+    "private_source_receipt_rejects_direct_write": 36,
+    "read_only_exact_direct_file": 2,
+    "read_only_standin_binds_exact_private_receipt": 1,
+    "same_31_gate_rows_and_original_reporting_cap": 1,
+    "same_3d_stock_source_polyline_length_not_native_route": 1,
+    "same_and_old_claims_refused_even_without_terminal_latch": 2,
+    "same_stock_contact_and_gate_geometry_guards": 6,
+    "skipped_rejected_chronology_fails_even_with_clean_newer_scope": 2
+  },
+  "replayed_entry_late_foot": {
+    "False:nested_key:collider_id": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:nested_key:foot_flag": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:nested_key:position": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:nested_key:rid": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:nested_key:slide": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:nested_key:wrong_normal": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:stream:collider_id": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:stream:foot_flag": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:stream:position": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:stream:rid": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:stream:slide": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "False:stream:wrong_normal": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:nested_key:collider_id": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:nested_key:foot_flag": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:nested_key:position": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:nested_key:rid": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:nested_key:slide": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:nested_key:wrong_normal": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:stream:collider_id": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:stream:foot_flag": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:stream:position": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:stream:rid": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:stream:slide": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    },
+    "True:stream:wrong_normal": {
+      "attempted_frame_tainted": 81,
+      "gate": null,
+      "last_accepted_frame": 80,
+      "metres_after": 100.0,
+      "metres_before": 100.0
+    }
+  },
+  "schema": "orom.lr113.road-v3.5-entry-attempt-author-replay/1",
+  "script_sha256": "703b7d5d4aa7d8b74618e945394b6996fec7ee17318aa4a6d611b8113955a12d",
+  "status": "AUTHOR_PASS_PORTABLE_ENTRY_SCOPE__INDEPENDENT_AND_NATIVE_HELD",
+  "stock_or_ordinary_world_or_j3_changed": false,
+  "total_controls": 506
+}

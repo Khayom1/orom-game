@@ -1,0 +1,94 @@
+--- v3.4/qa/lr106_travel_native_fixture.gd
++++ v3.5/qa/lr106_travel_native_fixture.gd
+@@ -15,10 +15,10 @@
+ const StockControls := preload("res://game/touch_controls.gd")
+ const StockSettings := preload("res://game/settings_panel.gd")
+ const MAIN := "res://game/main.tscn"
+-const MODES := ["foot-round-trip-v3.4","suv-round-trip-v3.4"]
++const MODES := ["foot-round-trip-v3.5","suv-round-trip-v3.5"]
+ const MAIN_GD_SHA := "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+ const MAIN_SCENE_SHA := "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21"
+-const MARKER := ".orom-lr106-travel-v34-exclusive-fixture"
++const MARKER := ".orom-lr106-travel-v35-exclusive-fixture"
+ const CASE_SECONDS := [2100, 1200]
+ const MAX_REPORT_ROWS := 32
+ const FORWARD := [
+@@ -91,6 +91,9 @@
+ var _last_frame := -1
+ var _last_attempt_frame := -1
+ var _attempt_consumed := true
++# An attempted entry that loses evidence cannot mint a replacement during
++# its rejected frame. This is scratch provenance, not accepted telemetry.
++var _entry_tainted_frame := -1
+ var _moving := 0
+ var _supported := 0
+ var _gravel_samples := 0
+@@ -289,6 +292,8 @@
+ 		and body.shape_find_owner(0)==pin["owner"]
+ 
+ func _start_sample(gate: Array) -> bool:
++	if Engine.get_physics_frames()==_entry_tainted_frame:
++		return false
+ 	_sample={}
+ 	if not _offline():
+ 		return false
+@@ -327,7 +332,7 @@
+ 	return _sample_current(_district)
+ 
+ func _sample_current(world: Node) -> bool:
+-	if _sample.is_empty() or not is_instance_valid(world) or world!=_district or not _offline() \
++	if _sample.is_empty() or _sample["frame"]==_entry_tainted_frame or not is_instance_valid(world) or world!=_district or not _offline() \
+ 			or Engine.get_physics_frames()!=_sample["frame"] or not is_instance_valid(_sample["direct"]) \
+ 			or _world_3d.direct_space_state!=_sample["direct"] or not is_same(_stream.get("_cells"),_sample["cells"]):
+ 		return false
+@@ -781,13 +786,31 @@
+ 		if not _chikal_proof_current(current_chikal_support,world):
+ 			return {"failure":"Chikal frame lacks fresh exact stock support; no generic flag, cached foot or ray alone"}
+ 	var gate_record: Dictionary = {}
++	var attempted_entry := false
+ 	if _near(at,row[1],row[2]):
+ 		if direct_hit.is_empty():
+ 			direct_hit=_supported_at(at)
+-		gate_record=_observe_gate(row,at,world,direct_hit,outbound,current_chikal_support,next_metres)
++		if not strict and row[0]=="chikal_north_enter":
++			# Being in a radius is not an entry attempt. First bind the
++			# original stock centre and an eligible actor using passive reads.
++			# Before calling the remaining gate providers, keep this fact:
++			# an attributable attempt cannot become ordinary transit on failure.
++			var entry_contact: Dictionary = {}
++			if _actor_supported():
++				entry_contact=_pinned_hit(direct_hit,world)
++			attempted_entry=not entry_contact.is_empty()
++			if attempted_entry:
++				gate_record=_observe_gate(row,at,world,direct_hit,outbound,current_chikal_support,next_metres)
++		else:
++			gate_record=_observe_gate(row,at,world,direct_hit,outbound,current_chikal_support,next_metres)
+ 	var actor_support := _actor_supported()
+ 	if not _sample_current(world):
++		if attempted_entry:
++			_entry_tainted_frame=frame
+ 		return {"failure":"world, ownership, input, camera, direct state or support cells changed during sample"}
++	if attempted_entry and gate_record.is_empty():
++		_entry_tainted_frame=frame
++		return {"failure":"attributable Chikal entry attempt lost its gate or support; no ordinary motion accepted"}
+ 	# Providers have returned. The remaining validation reads only current
+ 	# objects and the selected registered measurements, then stages plain values.
+ 	if strict and not _chikal_proof_current(current_chikal_support,world):
+@@ -796,6 +819,8 @@
+ 	if not gate_record.is_empty() and row[0].begins_with("chikal_"):
+ 		var retained: Dictionary = _sample.get("chikal_receipt",{})
+ 		if not _chikal_proof_current(retained,world) or gate_record["chikal_same_frame_support"]!=retained:
++			if attempted_entry:
++				_entry_tainted_frame=frame
+ 			return {"failure":"gate lacks the unchanged private observed contact value"}
+ 	return {"pose":at,"frame":frame,"metres":next_metres,"maximum":next_maximum,
+ 		"moving":int(delta>.02),"supported":int(delta>.02 and actor_support),
+@@ -827,7 +852,7 @@
+ 	if _done:
+ 		return
+ 	_done=true
+-	print("LR106_TRAVEL_OBSERVATION " + JSON.stringify({"schema":"orom.lr106.travel-v3.4-deferred-operator-observation/1",
++	print("LR106_TRAVEL_OBSERVATION " + JSON.stringify({"schema":"orom.lr106.travel-v3.5-deferred-operator-observation/1",
+ 		"scope":"dedicated desktop exact stock physics operator witness, not Galaxy A35",
+ 		"case":MODES[_case] if _case>=0 else "none","passed":ok,"reason":why,"gates":_records,
+ 		"boot_frame":_boot_frame,"continuous_observation_window":"sarband_gate_to_return_sarband","distance_m":_metres,"largest_step_m":_maximum_step,
