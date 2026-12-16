@@ -45,7 +45,7 @@ const BASE_ROADS := [
 # The lane leaves the original spring at its existing endpoint, climbing the
 # shoulder before following the contour west. The overlook is a foot spur.
 const RIDGE_ENTRY_Z := 1792.0
-const RIDGE_BOUNDS := Rect2(-188.0,RIDGE_ENTRY_Z,750.0,232.0)
+const RIDGE_BOUNDS := Rect2(-188.0,RIDGE_ENTRY_Z,852.0,232.0)
 const RIDGE_ROADS := [
 	{"id":"upper_watershed","name":"Роҳи пуштаи боло","width":3.0,"points":[
 		Vector3(500,109,1770),Vector3(500,111,1792),Vector3(493,113,1812),Vector3(488,119.5,1857),
@@ -96,10 +96,12 @@ const _CELL := 128.0
 const _COLS := ceili(BOUNDS.size.x / _CELL)
 const _ROWS := ceili(BOUNDS.size.y / _CELL)
 static var _road_cells := _index_segments(BASE_ROADS)
-static var _ridge_cells := _index_segments(RIDGE_ROADS)
+# A farther strip can control a bank by its elevation. The 32 m range
+# of surveyed heights / .72 gradient + width slack fits an extra 52 m.
+static var _ridge_cells := _index_segments(RIDGE_ROADS,52.0)
 static var _stream_cells := _index_segments([{"points": STREAM, "width": 0.0}])
 
-static func _index_segments(routes: Array) -> Array:
+static func _index_segments(routes: Array, grade_slack:=0.0) -> Array:
 	# Construct once during script loading. Foreground and mesh workers
 	# subsequently share these immutable lists without lazy writes or locks.
 	var all := []
@@ -111,7 +113,7 @@ static func _index_segments(routes: Array) -> Array:
 			all.append(segment)
 	all.make_read_only()
 	var cells := []
-	var slack := _CELL * sqrt(2.0) + 0.25
+	var slack := _CELL * sqrt(2.0) + 0.25 + grade_slack
 	var distances := PackedFloat32Array()
 	distances.resize(all.size())
 	for row in _ROWS:
@@ -236,20 +238,52 @@ static func height(x: float,z: float) -> float:
 	if not RIDGE_BOUNDS.has_point(p) or channel.x<=5.0:return value
 	return _ridge_grade(p,value,channel.x)
 
+# Limit both the cut and the fill. A fixed 34 m blend produced walls where
+# the old mountainside differed from the lane by >50 m. Each surveyed strip
+# or flat pad constrains the bank; take their envelope rather than switching
+# abruptly between two nearest elevations at a bend. Ease the first 2 m.
+static func _bank_rise(metres:float) -> float:
+	if metres<=0.0:return 0.0
+	return 0.72*(metres-1.0 if metres>=2.0 else metres*metres*.25)
+
 static func _ridge_grade(p:Vector2,ground:float,water_distance:float) -> float:
-	var road:=_ridge_road_sample(p)
-	var shoulder:=lerpf(0.05,34.0,smoothstep(RIDGE_ENTRY_Z,1815.0,p.y))
-	var slope_blend:=(1.0-smoothstep(road.z,road.z+shoulder,road.x))*smoothstep(RIDGE_ENTRY_Z,1810.0,p.y)
-	var height_value:=lerpf(ground,road.y,slope_blend)
-	# Flat stop pads share the same collision terrain without flattening lanes.
-	var off_lane:=smoothstep(road.z,road.z+2.0,road.x)
+	var top:=INF
+	var bottom:=-INF
+	var nearest:=INF
+	var level:=ground
+	var verge:=INF
+	for segment in _nearby(_ridge_cells,p):
+		var a:Vector3=segment[0]
+		var b:Vector3=segment[1]
+		var hit:=_segment(p,a,b)
+		var y:=lerpf(a.y,b.y,hit.y)
+		var margin:=hit.x-float(segment[2])
+		var rise:=_bank_rise(margin)
+		top=minf(top,y+rise)
+		bottom=maxf(bottom,y-rise)
+		if hit.x<nearest:
+			nearest=hit.x
+			level=y
+			verge=margin
 	for stop in RIDGE_STOPS:
 		var center:Vector3=stop.position
-		var distance:=p.distance_to(Vector2(center.x,center.z))
-		if distance<22.0:
-			height_value=lerpf(height_value,center.y,off_lane*(1.0-smoothstep(6.0,22.0,distance)))
-	# Leave the natural spring channel and its immediate bank unchanged.
-	return lerpf(ground,height_value,smoothstep(5.0,10.0,water_distance))
+		var margin:=p.distance_to(Vector2(center.x,center.z))-6.0
+		var rise:=_bank_rise(margin)
+		top=minf(top,center.y+rise)
+		bottom=maxf(bottom,center.y-rise)
+		if margin<verge:
+			level=center.y
+			verge=margin
+	# The natural eastern flank already climbs eastwards. Match that rise
+	# progressively to preserve the high crest rather than carve it away.
+	top+=.16*maxf(0.0,p.x-520.0)
+	var bank:=maxf(bottom,minf(ground,top))
+	var graded:=lerpf(level,bank,smoothstep(0.0,1.0,verge))
+	# Widen the entry blend away from the spring to avoid a sharp seam on
+	# the eastern flank. No grading along the stream or the old approach.
+	var end_z:=1810.0+.95*maxf(0.0,p.x-508.0)
+	var blend:=smoothstep(RIDGE_ENTRY_Z,end_z,p.y)*smoothstep(5.0,10.0,water_distance)
+	return lerpf(ground,graded,blend)
 
 static func bridge_coordinates(x:float,z:float,definition:Dictionary=BRIDGES[0]) -> Vector2:
 	var center:Vector3=definition.center
