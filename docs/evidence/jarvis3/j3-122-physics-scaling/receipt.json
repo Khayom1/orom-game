@@ -1,0 +1,346 @@
+{
+  "control_runs": 3,
+  "controls": {
+    "body_count": 18,
+    "checks": {
+      "active_work_never_charged_to_optional_budget": true,
+      "all_unstable_kept_full": true,
+      "before_impulse_still_sleeping": true,
+      "epoch_change_discards_proofs": true,
+      "fixture_policy_stable_control": 0,
+      "invalid_epoch_rejected_from_optional": true,
+      "moving_after_wake_stays_full": 1,
+      "native_impulse_displacement_m": 0.1992,
+      "native_impulse_wakes_body": true,
+      "non_boolean_occupancy_forces_full": 1,
+      "nonfinite_velocity_rejected_from_optional": true,
+      "occupancy_forces_full": 1,
+      "overcapacity_expiry_promotes_to_full": true,
+      "overcapacity_optional_cap_intact": 4,
+      "pending_input_forces_full": 1,
+      "stable_proxy_initially_sleeping": true,
+      "stable_proxy_optional_not_full": 0,
+      "stable_reenters_after_lease_and_window": 0,
+      "stale_frame_fails_closed": 1,
+      "support_loss_forced_full_in_ticks": 1,
+      "support_miss_observed_in_ticks": 1,
+      "tile_lost_after_clean_audit": true,
+      "toy_body_engine_sleep_eligible": true,
+      "unclassified_role_kept_full": 1,
+      "unforced_transition_drift_m": 0.0,
+      "visibility_forces_full": 1,
+      "wrong_population_fails_closed": 1
+    },
+    "engine": "4.6.3-stable (official)",
+    "failures": [],
+    "mode": "controls",
+    "no_mandatory_full_skip": true,
+    "scope": "optional current-support diagnostics only; native rigid bodies unchanged"
+  },
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "host": "Linux/x86_64",
+  "measurement_limits": "Only synthetic probe-scheduler callback time; excludes solver, rendering, game and mobile.",
+  "no_required_physics_workload_removed": true,
+  "pairs": [
+    {
+      "order": [
+        "baseline",
+        "bounded"
+      ],
+      "result": {
+        "baseline": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "baseline",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 4955,
+          "p95_us": 16514,
+          "p99_us": 29309,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 122880
+        },
+        "bounded": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "bounded",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 1757,
+          "p95_us": 3708,
+          "p99_us": 7548,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 12800
+        }
+      }
+    },
+    {
+      "order": [
+        "bounded",
+        "baseline"
+      ],
+      "result": {
+        "baseline": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "baseline",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 3731,
+          "p95_us": 6030,
+          "p99_us": 15546,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 122880
+        },
+        "bounded": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "bounded",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 2009,
+          "p95_us": 5174,
+          "p99_us": 7525,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 12800
+        }
+      }
+    },
+    {
+      "order": [
+        "baseline",
+        "bounded"
+      ],
+      "result": {
+        "baseline": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "baseline",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 3709,
+          "p95_us": 6068,
+          "p99_us": 7590,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 122880
+        },
+        "bounded": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "bounded",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 1472,
+          "p95_us": 2370,
+          "p99_us": 2966,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 12800
+        }
+      }
+    },
+    {
+      "order": [
+        "bounded",
+        "baseline"
+      ],
+      "result": {
+        "baseline": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "baseline",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 3645,
+          "p95_us": 4877,
+          "p99_us": 9601,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 122880
+        },
+        "bounded": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "bounded",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 1478,
+          "p95_us": 2404,
+          "p99_us": 4637,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 12800
+        }
+      }
+    },
+    {
+      "order": [
+        "baseline",
+        "bounded"
+      ],
+      "result": {
+        "baseline": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "baseline",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 3611,
+          "p95_us": 5445,
+          "p99_us": 8455,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 122880
+        },
+        "bounded": {
+          "audit_vehicle_ticks": 640,
+          "body_count": 96,
+          "end_tick": 374,
+          "engine": "4.6.3-stable (official)",
+          "failures": [],
+          "full_vehicle_ticks": 960,
+          "max_audit_gap_ticks": 23,
+          "max_audits_per_tick": 4,
+          "mode": "bounded",
+          "moving_slot_displacement_m": 4.6174,
+          "moving_slot_final_speed_m_s": 1.7111,
+          "no_mandatory_full_skip": true,
+          "p50_us": 1477,
+          "p95_us": 2238,
+          "p99_us": 2815,
+          "parked_drift_max_m": 0.0,
+          "probe_misses": 0,
+          "sample_ticks": 160,
+          "scope": "optional current-support diagnostics only; native rigid bodies unchanged",
+          "start_tick": 215,
+          "total_probing_rays": 12800
+        }
+      }
+    }
+  ],
+  "reference": {
+    "blob": "0e20d16e268ffe08e40481a993547efd7d2700b4",
+    "commit": "07144e70a89254677a387ec56243a34cfd677509",
+    "old_ray_suspension_allowed_to_sleep": false,
+    "path": "prototypes/jarvis3/j3-119-vehicle-physics/vehicle_body.gd",
+    "sha256": "5cb85aa858d955cc3c7f14362c8dd7bd3f6a8cb2b356ed81830611b296b80f59",
+    "tree": "516dcdd1d50e7c440b0b50a110e3d161696fa02d",
+    "verified_from_local_git": true
+  },
+  "replay_sha256": "9ce694473b3e43ef8039efae8558d466c4f66c656fff2938bae02c0ea6222eaa",
+  "same_machine_alternating_order": true,
+  "schema": 1,
+  "source_sha256": {
+    "benchmark.gd": "7cef1e317c66a90c49f043fa84664e6c06681a7d2be223af4131688127313244",
+    "probe_budget.gd": "e6c8194ec33208beec796cad549a557ee382ec0fd045ad7e0c31e73bb3c3cafe",
+    "project.godot": "ff79f7ffd6b1b55066505465312f8ce5b7db4adc01f9794cd8a44a090aab070b"
+  },
+  "time_summary": {
+    "baseline": {
+      "max_run_p50_us": 4955,
+      "median_of_run_p50_us": 3709,
+      "min_run_p50_us": 3611
+    },
+    "bounded": {
+      "max_run_p50_us": 2009,
+      "median_of_run_p50_us": 1478,
+      "min_run_p50_us": 1472
+    }
+  }
+}
