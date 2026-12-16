@@ -463,6 +463,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Maintain persistent identities and schedules while streaming nearby NPCs, using simulation LOD, pooled visuals, animation budgets, staggered pathfinding and lightweight distant simulation. Do not require all residents to be fully simulated/rendered simultaneously; do not delete population or shrink world to achieve performance. Preserve prior NPC work, save compatibility where feasible, offline/LAN and prior signed baseline.
 - Acceptance: machine-verifiable roster of at least 40 unique households with 3–6 distinct members each, no duplicate identities, valid family/home links; normal gameplay evidence across representative households, ages, routines, graphics/audio/physics, streaming and persistence; measured mobile performance, exact commits and signed APK provenance. Distinguish actual Galaxy A35 tests from proxy evidence. Follow LR-042/043/045/047; no extra cost or model substitution.
 
+### LR-050 — Mandatory one owner request to multiple specialist agents
+- Status: NEW
+- Assigned to: JARVIS / lead engineering coordination
+- Owner explicitly reiterates LR-046: one owner request must not be treated as one worker assignment. Decompose each substantial request into multiple small independently actionable engineering packages and delegate each to a dedicated verified GPT-6.3 Astra Ultra worker where capacity permits. Even small implementation fixes should be delegated; use parallel independent scopes and replenish worker slots as they finish.
+- Apply immediately to LR-049 NPC households, LR-048 vehicles, LR-044 fauna and other open requests. For NPCs split roster, household links, models, clothing, rigging, animation, routines, navigation, physics, audio, world integration and optimization into separate scopes as appropriate. Lead coordinates dependencies, reviews and integration under LR-047. Do not duplicate work or manufacture trivial tasks merely to inflate agent counts.
+- Report actual worker assignments, scopes, active versus queued counts and capacity constraints; never claim queued workers are active. If only one slot is available, queue independent packages and use slots as they become available; do not bypass limits, substitute models or incur extra cost. Continue substantive implementation and evidence-based acceptance under LR-037/043/045.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
