@@ -1,0 +1,1547 @@
+{
+  "schema_version": 1,
+  "population_id": "orom_lr060_livestock_plan",
+  "intent": "design_only_never_spawn",
+  "roster": {
+    "path": "assets/population/roster.v1.json",
+    "sha256": "31a502f2d08715d2af52ce2b4354905d59e54dc4de2a26be033cdb702898ab2e",
+    "commit": "91f4a89b9bd76b03222dabbb6bf5aa4037acbc25"
+  },
+  "sources": {
+    "stats": {
+      "title": "Agency on Statistics of Tajikistan, V.3",
+      "url": "https://climate.stat.tj/indicator/V.3?lang=en",
+      "scope": "National statistics",
+      "limits": "Cattle and horses separate; sheep/goats and all poultry aggregated. No village mix."
+    },
+    "survey": {
+      "title": "UNICEF Tajikistan, 2023 nutrition survey, Table 10",
+      "url": "https://www.unicef.org/tajikistan/ru/media/5861/file/IDD%20survey_RUS%202023.pdf",
+      "scope": "National/region surveyed households",
+      "limits": "Self-consumption subgroup, not a census. Separate cattle, sheep, goats, poultry and horse columns."
+    },
+    "feed": {
+      "title": "FAO, feed-livestock nexus in Tajikistan, Table 3",
+      "url": "https://www.fao.org/4/aq338e/aq338e.pdf#page=17",
+      "scope": "Historical 2007 national stock/forage data",
+      "limits": "Donkeys and yaks separately reported then; not current village prevalence. Broad forage context only."
+    },
+    "questionnaire": {
+      "title": "World Bank Microdata, Tajikistan household baseline 2015, livestock variables",
+      "url": "https://microdata.worldbank.org/catalog/2798/data-dictionary/F1?file_name=line_total",
+      "scope": "Household instrument, Tajikistan",
+      "limits": "Donkey/mule and rabbit/hare variables mix taxa; no species prevalence inferred."
+    },
+    "ifad": {
+      "title": "IFAD, Obidova’s poultry household",
+      "url": "https://www.ifad.org/en/w/rural-voices/tajikistan-poultry",
+      "scope": "One documented project household, rural Tajikistan",
+      "limits": "Chickens/chicks, ducks and turkeys documented in one supported case. No typical size inference."
+    },
+    "goose_list": {
+      "title": "Tajik National Center of Legislation, historical poultry-law terms",
+      "url": "https://ncz.tj/content/%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD-%D1%80%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8-%D1%82%D0%B0%D0%B4%D0%B6%D0%B8%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD-%D0%BE-%D0%BF%D1%82%D0%B8%D1%86%D0%B5%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5",
+      "scope": "Tajikistan, archival official categories",
+      "limits": "Domestic goose taxonomy only; no village occurrence estimate or current legal advice."
+    },
+    "pets": {
+      "title": "ADLIA Tajik administrative code, Article 276",
+      "url": "https://mmih.adlia.tj/SEARCH/DocumentView?DocumentId=34208&compareid=174507",
+      "scope": "Tajik settlement categories",
+      "limits": "Names domestic dogs and cats; no rural ownership rates or husbandry guidance."
+    },
+    "sarazm": {
+      "title": "KBA Sarazm site assessment, nesting birds",
+      "url": "https://www.keybiodiversityareas.org/en/site/factsheet/21998",
+      "scope": "Sarazm / Zeravshan, Tajikistan",
+      "limits": "Mallard, house sparrow, white wagtail and Eurasian magpie recorded. Habitat analogue, not an OROM census."
+    },
+    "cattle_care": {
+      "title": "WOAH dairy cattle welfare, Chapter 7.11",
+      "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_dairy_cattle.htm",
+      "scope": "General cattle welfare",
+      "limits": "Informs dry shelter, compatible groups, water and feed. No dimensions or counts taken from this source."
+    },
+    "equid_care": {
+      "title": "WOAH working equid welfare, Chapter 7.12",
+      "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/current/en_chapitre_aw_working_equids.htm",
+      "scope": "General equid welfare",
+      "limits": "Shelter, water, forage and rest principles. No work/load gameplay added."
+    },
+    "bird_care": {
+      "title": "FAO Poultry Gateway, management and housing",
+      "url": "https://www.fao.org/poultry-production-products/production/management-and-housing/",
+      "scope": "General poultry welfare",
+      "limits": "Informs protected age-appropriate shelter, feed and clean water; does not prove local occurrence."
+    }
+  },
+  "species": {
+    "cattle": {
+      "label_tg": "Гов ва гӯсола",
+      "taxon": "Bos taurus",
+      "role": "livestock",
+      "status": "core_candidate",
+      "evidence_level": "regional_survey",
+      "location_refs": [
+        "stats",
+        "survey",
+        "feed"
+      ],
+      "care_refs": [
+        "cattle_care"
+      ],
+      "note": "Four model-slot IDs by stage are not verified breeds or assets."
+    },
+    "sheep": {
+      "label_tg": "Гӯсфанд ва барра",
+      "taxon": "Ovis aries",
+      "role": "livestock",
+      "status": "core_candidate",
+      "evidence_level": "regional_survey",
+      "location_refs": [
+        "survey",
+        "questionnaire",
+        "feed"
+      ],
+      "care_refs": [
+        "feed"
+      ],
+      "note": "Separate supervised same-family ewe/lamb group."
+    },
+    "goat": {
+      "label_tg": "Буз ва бузғола",
+      "taxon": "Capra hircus",
+      "role": "livestock",
+      "status": "core_candidate",
+      "evidence_level": "regional_survey",
+      "location_refs": [
+        "survey",
+        "questionnaire",
+        "feed"
+      ],
+      "care_refs": [
+        "feed"
+      ],
+      "note": "Planned goats are not a reclassification of the old herd."
+    },
+    "chicken": {
+      "label_tg": "Мурғи хонагӣ ва чӯҷа",
+      "taxon": "Gallus gallus domesticus",
+      "role": "poultry",
+      "status": "core_candidate",
+      "evidence_level": "documented_household",
+      "location_refs": [
+        "ifad",
+        "survey"
+      ],
+      "care_refs": [
+        "bird_care"
+      ],
+      "note": "Brood-safe plan; no existing chicks or automatic breeding implied."
+    },
+    "domestic_duck": {
+      "label_tg": "Мурғобии хонагӣ",
+      "taxon": "Domestic Anas platyrhynchos design type",
+      "role": "poultry",
+      "status": "limited_candidate",
+      "evidence_level": "documented_household",
+      "location_refs": [
+        "ifad"
+      ],
+      "care_refs": [
+        "bird_care"
+      ],
+      "note": "Separate prospective run and drinker; not a claim about the taxon or ownership of the existing lake ducks."
+    },
+    "domestic_goose": {
+      "label_tg": "Ғози хонагӣ",
+      "taxon": "Domestic goose, exact stock taxon unresolved",
+      "role": "poultry",
+      "status": "research_hold",
+      "evidence_level": "historical_category_only",
+      "location_refs": [
+        "goose_list"
+      ],
+      "care_refs": [
+        "bird_care"
+      ],
+      "note": "Hold until household evidence and a separate viable pen are available."
+    },
+    "turkey": {
+      "label_tg": "Мурғи марҷон",
+      "taxon": "Meleagris gallopavo (domestic)",
+      "role": "poultry",
+      "status": "catalogue_only",
+      "evidence_level": "documented_household",
+      "location_refs": [
+        "ifad"
+      ],
+      "care_refs": [
+        "bird_care"
+      ],
+      "note": "One supported case is real; no typical prevalence or mixed-coop booking inferred."
+    },
+    "donkey": {
+      "label_tg": "Хар",
+      "taxon": "Equus asinus",
+      "role": "working",
+      "status": "catalogue_only",
+      "evidence_level": "historical_and_grouped",
+      "location_refs": [
+        "feed",
+        "questionnaire"
+      ],
+      "care_refs": [
+        "equid_care"
+      ],
+      "note": "Country occurrence confirmed historically; verify modern stable and compatible peer before allocation."
+    },
+    "horse": {
+      "label_tg": "Асп",
+      "taxon": "Equus caballus",
+      "role": "working",
+      "status": "catalogue_only",
+      "evidence_level": "regional_survey",
+      "location_refs": [
+        "stats",
+        "survey",
+        "feed"
+      ],
+      "care_refs": [
+        "equid_care"
+      ],
+      "note": "Documented presence, not a village ownership rate. Needs dedicated site/stable and peer plan before allocation."
+    },
+    "dog": {
+      "label_tg": "Саги хонагӣ",
+      "taxon": "Canis lupus familiaris",
+      "role": "companion",
+      "status": "limited_candidate",
+      "evidence_level": "settlement_category_only",
+      "location_refs": [
+        "pets"
+      ],
+      "care_refs": [],
+      "note": "Fictional supervised companion; no rural frequency or guard/combat role claimed."
+    },
+    "cat": {
+      "label_tg": "Гурбаи хонагӣ",
+      "taxon": "Felis catus",
+      "role": "companion",
+      "status": "limited_candidate",
+      "evidence_level": "settlement_category_only",
+      "location_refs": [
+        "pets"
+      ],
+      "care_refs": [],
+      "note": "Fictional supervised companion with quiet refuge, not a claim of rural frequency."
+    },
+    "house_sparrow": {
+      "label_tg": "Гунҷишки хонагӣ",
+      "taxon": "Passer domesticus",
+      "role": "wild",
+      "status": "ambient_only",
+      "evidence_level": "site_inventory",
+      "location_refs": [
+        "sarazm"
+      ],
+      "care_refs": [],
+      "note": "Unowned visitor catalogue; preserve existing actors."
+    },
+    "mallard": {
+      "label_tg": "Мурғобии ваҳшӣ (кряква)",
+      "taxon": "Anas platyrhynchos",
+      "role": "wild",
+      "status": "ambient_only",
+      "evidence_level": "site_inventory",
+      "location_refs": [
+        "sarazm"
+      ],
+      "care_refs": [],
+      "note": "Wet-edge reference only, not any existing duck’s identification or ownership."
+    },
+    "white_wagtail": {
+      "label_tg": "Думҷунбонаки сафед",
+      "taxon": "Motacilla alba",
+      "role": "wild",
+      "status": "ambient_only",
+      "evidence_level": "site_inventory",
+      "location_refs": [
+        "sarazm"
+      ],
+      "care_refs": [],
+      "note": "Possible unowned edge visitor, no count or placement."
+    },
+    "eurasian_magpie": {
+      "label_tg": "Акка",
+      "taxon": "Pica pica as listed at Sarazm",
+      "role": "wild",
+      "status": "ambient_only",
+      "evidence_level": "site_inventory",
+      "location_refs": [
+        "sarazm"
+      ],
+      "care_refs": [],
+      "note": "A site-reported unowned visitor candidate; no automatic spawn."
+    },
+    "yak": {
+      "label_tg": "Қутос",
+      "taxon": "Bos grunniens",
+      "role": "livestock",
+      "status": "research_hold",
+      "evidence_level": "historical_national_only",
+      "location_refs": [
+        "feed"
+      ],
+      "care_refs": [],
+      "note": "No ordinary valley placement inferred from old national data."
+    },
+    "rabbit": {
+      "label_tg": "Харгӯш",
+      "taxon": "Domestic/wild taxon unresolved",
+      "role": "unresolved",
+      "status": "research_hold",
+      "evidence_level": "mixed_taxon_question",
+      "location_refs": [
+        "questionnaire"
+      ],
+      "care_refs": [],
+      "note": "A grouped rabbit/hare survey field is not proof of domestic rabbit keeping."
+    }
+  },
+  "daily_minutes": [
+    [
+      0,
+      "shelter"
+    ],
+    [
+      360,
+      "feed_and_water_check"
+    ],
+    [
+      420,
+      "bounded_day_yard"
+    ],
+    [
+      720,
+      "shade_and_water_check"
+    ],
+    [
+      780,
+      "bounded_day_yard"
+    ],
+    [
+      1020,
+      "return_to_shelter"
+    ],
+    [
+      1060,
+      "feed_and_water_check"
+    ],
+    [
+      1140,
+      "shelter"
+    ]
+  ],
+  "households": [
+    {
+      "household_id": "family_01",
+      "site_id": "sarband",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "home_01"
+      },
+      "caretaker_id": "navruz",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_family_01_sheep",
+          "species_id": "sheep",
+          "shelter": {
+            "id": "lr060_family_01_sheep_shelter",
+            "state": "planned_unbuilt",
+            "kind": "ventilated_sheep_shed",
+            "day_run": "dry_group_run",
+            "inside_m": [
+              3,
+              3
+            ],
+            "outside_m": [
+              7,
+              5
+            ],
+            "capacity": 4,
+            "gate_width_m": 1.2,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 22,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "shallow_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "lamb_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_family_01_sheep_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_01_sheep_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_01_sheep_03",
+              "life_stage": "lamb",
+              "sex": "unspecified",
+              "guardian_id": "lr060_family_01_sheep_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "family_02",
+      "site_id": "sarband",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "home_02"
+      },
+      "caretaker_id": "shirin",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_family_02_chicken",
+          "species_id": "chicken",
+          "shelter": {
+            "id": "lr060_family_02_chicken_shelter",
+            "state": "planned_unbuilt",
+            "kind": "secure_dry_coop",
+            "day_run": "covered_separate_poultry_run",
+            "inside_m": [
+              2,
+              2
+            ],
+            "outside_m": [
+              5,
+              4
+            ],
+            "capacity": 6,
+            "gate_width_m": 0.7,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 12,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hen_feed_and_chick_section",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "chick_safe_drinker",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "chick_brood_guardian"
+          },
+          "animals": [
+            {
+              "id": "lr060_family_02_chicken_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_02_chicken_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_02_chicken_03",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_02_chicken_04",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_family_02_chicken_01",
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_02_chicken_05",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_family_02_chicken_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "family_03",
+      "site_id": "sarband",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "home_03"
+      },
+      "caretaker_id": "gulnora",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_family_03_goat",
+          "species_id": "goat",
+          "shelter": {
+            "id": "lr060_family_03_goat_shelter",
+            "state": "planned_unbuilt",
+            "kind": "raised_dry_goat_shed",
+            "day_run": "secure_group_run",
+            "inside_m": [
+              3,
+              3
+            ],
+            "outside_m": [
+              7,
+              5
+            ],
+            "capacity": 4,
+            "gate_width_m": 1.2,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 20,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "browse_and_hay",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "shallow_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "kid_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_family_03_goat_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_03_goat_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_family_03_goat_03",
+              "life_stage": "kid",
+              "sex": "unspecified",
+              "guardian_id": "lr060_family_03_goat_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "bog_family_01",
+      "site_id": "bogiston",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "bog_home_01"
+      },
+      "caretaker_id": "bog_mavluda",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_bog_family_01_cattle",
+          "species_id": "cattle",
+          "shelter": {
+            "id": "lr060_bog_family_01_cattle_shelter",
+            "state": "planned_unbuilt",
+            "kind": "dry_cow_calf_stall",
+            "day_run": "tall_fenced_yard",
+            "inside_m": [
+              4,
+              3
+            ],
+            "outside_m": [
+              8,
+              6
+            ],
+            "capacity": 2,
+            "gate_width_m": 1.8,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 28,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "protected_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "calf_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_bog_family_01_cattle_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": "adult_01"
+            },
+            {
+              "id": "lr060_bog_family_01_cattle_02",
+              "life_stage": "calf",
+              "sex": "female",
+              "guardian_id": "lr060_bog_family_01_cattle_01",
+              "appearance_slot": "calf_01"
+            }
+          ]
+        },
+        {
+          "id": "lr060_bog_family_01_dog",
+          "species_id": "dog",
+          "shelter": {
+            "id": "lr060_bog_family_01_dog_shelter",
+            "state": "planned_unbuilt",
+            "kind": "shaded_dog_retreat",
+            "day_run": "supervised_companion_yard",
+            "inside_m": [
+              2,
+              2
+            ],
+            "outside_m": [
+              4,
+              4
+            ],
+            "capacity": 1,
+            "gate_width_m": 0.9,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 8,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "companion_feed",
+            "young_feed_separated": false,
+            "water": {
+              "kind": "clean_bowl",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "adult_with_caregiver"
+          },
+          "animals": [
+            {
+              "id": "lr060_bog_family_01_dog_01",
+              "life_stage": "adult",
+              "sex": "unspecified",
+              "guardian_id": null,
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "bog_family_02",
+      "site_id": "bogiston",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "bog_home_02"
+      },
+      "caretaker_id": "bog_zebo",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_bog_family_02_chicken",
+          "species_id": "chicken",
+          "shelter": {
+            "id": "lr060_bog_family_02_chicken_shelter",
+            "state": "planned_unbuilt",
+            "kind": "secure_dry_coop",
+            "day_run": "covered_separate_poultry_run",
+            "inside_m": [
+              2,
+              2
+            ],
+            "outside_m": [
+              5,
+              4
+            ],
+            "capacity": 6,
+            "gate_width_m": 0.7,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 12,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hen_feed_and_chick_section",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "chick_safe_drinker",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "chick_brood_guardian"
+          },
+          "animals": [
+            {
+              "id": "lr060_bog_family_02_chicken_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_02_chicken_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_02_chicken_03",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_02_chicken_04",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_bog_family_02_chicken_01",
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_02_chicken_05",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_bog_family_02_chicken_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "bog_family_03",
+      "site_id": "bogiston",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "bog_home_03"
+      },
+      "caretaker_id": "bog_aziz",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_bog_family_03_goat",
+          "species_id": "goat",
+          "shelter": {
+            "id": "lr060_bog_family_03_goat_shelter",
+            "state": "planned_unbuilt",
+            "kind": "raised_dry_goat_shed",
+            "day_run": "secure_group_run",
+            "inside_m": [
+              3,
+              3
+            ],
+            "outside_m": [
+              7,
+              5
+            ],
+            "capacity": 4,
+            "gate_width_m": 1.2,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 20,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "browse_and_hay",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "shallow_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "kid_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_bog_family_03_goat_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_03_goat_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_03_goat_03",
+              "life_stage": "kid",
+              "sex": "unspecified",
+              "guardian_id": "lr060_bog_family_03_goat_01",
+              "appearance_slot": null
+            }
+          ]
+        },
+        {
+          "id": "lr060_bog_family_03_chicken",
+          "species_id": "chicken",
+          "shelter": {
+            "id": "lr060_bog_family_03_chicken_shelter",
+            "state": "planned_unbuilt",
+            "kind": "secure_dry_coop",
+            "day_run": "covered_separate_poultry_run",
+            "inside_m": [
+              2,
+              2
+            ],
+            "outside_m": [
+              5,
+              4
+            ],
+            "capacity": 6,
+            "gate_width_m": 0.7,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 12,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hen_feed_and_chick_section",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "chick_safe_drinker",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "chick_brood_guardian"
+          },
+          "animals": [
+            {
+              "id": "lr060_bog_family_03_chicken_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_03_chicken_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_03_chicken_03",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_03_chicken_04",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_bog_family_03_chicken_01",
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_bog_family_03_chicken_05",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_bog_family_03_chicken_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "cha_family_01",
+      "site_id": "chashmasor",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "cha_home_01"
+      },
+      "caretaker_id": "cha_nigina",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_cha_family_01_cattle",
+          "species_id": "cattle",
+          "shelter": {
+            "id": "lr060_cha_family_01_cattle_shelter",
+            "state": "planned_unbuilt",
+            "kind": "dry_cow_calf_stall",
+            "day_run": "tall_fenced_yard",
+            "inside_m": [
+              4,
+              3
+            ],
+            "outside_m": [
+              8,
+              6
+            ],
+            "capacity": 2,
+            "gate_width_m": 1.8,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 28,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "protected_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "calf_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_cha_family_01_cattle_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": "adult_02"
+            },
+            {
+              "id": "lr060_cha_family_01_cattle_02",
+              "life_stage": "calf",
+              "sex": "male",
+              "guardian_id": "lr060_cha_family_01_cattle_01",
+              "appearance_slot": "calf_02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "cha_family_02",
+      "site_id": "chashmasor",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "cha_home_02"
+      },
+      "caretaker_id": "cha_yusuf",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_cha_family_02_sheep",
+          "species_id": "sheep",
+          "shelter": {
+            "id": "lr060_cha_family_02_sheep_shelter",
+            "state": "planned_unbuilt",
+            "kind": "ventilated_sheep_shed",
+            "day_run": "dry_group_run",
+            "inside_m": [
+              3,
+              3
+            ],
+            "outside_m": [
+              7,
+              5
+            ],
+            "capacity": 4,
+            "gate_width_m": 1.2,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 22,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "shallow_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "lamb_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_cha_family_02_sheep_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_cha_family_02_sheep_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_cha_family_02_sheep_03",
+              "life_stage": "lamb",
+              "sex": "unspecified",
+              "guardian_id": "lr060_cha_family_02_sheep_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "cha_family_03",
+      "site_id": "chashmasor",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "cha_home_03"
+      },
+      "caretaker_id": "cha_firuza",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_cha_family_03_cattle",
+          "species_id": "cattle",
+          "shelter": {
+            "id": "lr060_cha_family_03_cattle_shelter",
+            "state": "planned_unbuilt",
+            "kind": "dry_cow_calf_stall",
+            "day_run": "tall_fenced_yard",
+            "inside_m": [
+              4,
+              3
+            ],
+            "outside_m": [
+              8,
+              6
+            ],
+            "capacity": 2,
+            "gate_width_m": 1.8,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 28,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "protected_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "calf_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_cha_family_03_cattle_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": "adult_03"
+            },
+            {
+              "id": "lr060_cha_family_03_cattle_02",
+              "life_stage": "calf",
+              "sex": "female",
+              "guardian_id": "lr060_cha_family_03_cattle_01",
+              "appearance_slot": "calf_03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "household_p021",
+      "site_id": "bogiston",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "bog_infill_01"
+      },
+      "caretaker_id": "p021_n01",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_household_p021_cattle",
+          "species_id": "cattle",
+          "shelter": {
+            "id": "lr060_household_p021_cattle_shelter",
+            "state": "planned_unbuilt",
+            "kind": "dry_cow_calf_stall",
+            "day_run": "tall_fenced_yard",
+            "inside_m": [
+              4,
+              3
+            ],
+            "outside_m": [
+              8,
+              6
+            ],
+            "capacity": 2,
+            "gate_width_m": 1.8,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 28,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "protected_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "calf_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_household_p021_cattle_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": "adult_04"
+            },
+            {
+              "id": "lr060_household_p021_cattle_02",
+              "life_stage": "calf",
+              "sex": "male",
+              "guardian_id": "lr060_household_p021_cattle_01",
+              "appearance_slot": "calf_04"
+            }
+          ]
+        },
+        {
+          "id": "lr060_household_p021_cat",
+          "species_id": "cat",
+          "shelter": {
+            "id": "lr060_household_p021_cat_shelter",
+            "state": "planned_unbuilt",
+            "kind": "quiet_high_cat_refuge",
+            "day_run": "enclosed_companion_yard",
+            "inside_m": [
+              2,
+              2
+            ],
+            "outside_m": [
+              3,
+              3
+            ],
+            "capacity": 1,
+            "gate_width_m": 0.7,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 6,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "companion_feed",
+            "young_feed_separated": false,
+            "water": {
+              "kind": "clean_bowl",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "adult_with_refuge"
+          },
+          "animals": [
+            {
+              "id": "lr060_household_p021_cat_01",
+              "life_stage": "adult",
+              "sex": "unspecified",
+              "guardian_id": null,
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "household_p022",
+      "site_id": "bogiston",
+      "home_binding": {
+        "state": "existing_home",
+        "home_id": "bog_infill_02"
+      },
+      "caretaker_id": "p022_n02",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_household_p022_chicken",
+          "species_id": "chicken",
+          "shelter": {
+            "id": "lr060_household_p022_chicken_shelter",
+            "state": "planned_unbuilt",
+            "kind": "secure_dry_coop",
+            "day_run": "covered_separate_poultry_run",
+            "inside_m": [
+              2,
+              2
+            ],
+            "outside_m": [
+              5,
+              4
+            ],
+            "capacity": 6,
+            "gate_width_m": 0.7,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 12,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hen_feed_and_chick_section",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "chick_safe_drinker",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "chick_brood_guardian"
+          },
+          "animals": [
+            {
+              "id": "lr060_household_p022_chicken_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p022_chicken_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p022_chicken_03",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p022_chicken_04",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_household_p022_chicken_01",
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p022_chicken_05",
+              "life_stage": "chick",
+              "sex": "unspecified",
+              "guardian_id": "lr060_household_p022_chicken_01",
+              "appearance_slot": null
+            }
+          ]
+        },
+        {
+          "id": "lr060_household_p022_domestic_duck",
+          "species_id": "domestic_duck",
+          "shelter": {
+            "id": "lr060_household_p022_domestic_duck_shelter",
+            "state": "planned_unbuilt",
+            "kind": "dry_duck_house",
+            "day_run": "separate_duck_run",
+            "inside_m": [
+              3,
+              2
+            ],
+            "outside_m": [
+              6,
+              4
+            ],
+            "capacity": 4,
+            "gate_width_m": 0.8,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 14,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "duck_feed_separate",
+            "young_feed_separated": false,
+            "water": {
+              "kind": "separate_drinker_and_head_dip_basin",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "adult_flock"
+          },
+          "animals": [
+            {
+              "id": "lr060_household_p022_domestic_duck_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p022_domestic_duck_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p022_domestic_duck_03",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "household_id": "household_p023",
+      "site_id": "bogiston",
+      "home_binding": {
+        "state": "awaiting_placement",
+        "home_id": null
+      },
+      "caretaker_id": "p023_n01",
+      "readiness": "unplaced_livestock_plan",
+      "groups": [
+        {
+          "id": "lr060_household_p023_sheep",
+          "species_id": "sheep",
+          "shelter": {
+            "id": "lr060_household_p023_sheep_shelter",
+            "state": "planned_unbuilt",
+            "kind": "ventilated_sheep_shed",
+            "day_run": "dry_group_run",
+            "inside_m": [
+              3,
+              3
+            ],
+            "outside_m": [
+              7,
+              5
+            ],
+            "capacity": 4,
+            "gate_width_m": 1.2,
+            "separate_from_other_species": true,
+            "dry_resting_area": true
+          },
+          "range": {
+            "mode": "fenced_day_yard",
+            "radius_m": 22,
+            "no_road_or_river_crossing": true,
+            "weather_fallback": "stay_at_shelter"
+          },
+          "care": {
+            "feed": "hay_and_cut_forage",
+            "young_feed_separated": true,
+            "water": {
+              "kind": "shallow_trough",
+              "clean_drinking_access": "continuous",
+              "locations": [
+                "shelter",
+                "day_yard"
+              ]
+            },
+            "dependent_policy": "lamb_dam_follow"
+          },
+          "animals": [
+            {
+              "id": "lr060_household_p023_sheep_01",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p023_sheep_02",
+              "life_stage": "adult",
+              "sex": "female",
+              "guardian_id": null,
+              "appearance_slot": null
+            },
+            {
+              "id": "lr060_household_p023_sheep_03",
+              "life_stage": "lamb",
+              "sex": "unspecified",
+              "guardian_id": "lr060_household_p023_sheep_01",
+              "appearance_slot": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prior_witnesses": [
+    {
+      "id": "existing_goats_and_sparrows",
+      "kind": "preserve_existing",
+      "species_ids": [
+        "goat",
+        "house_sparrow"
+      ],
+      "pr": 30,
+      "commit": "e9421b6f6cc0d0ed65f31fcba5396abb15728cd9",
+      "binding_claim": "No LR060 ownership or functional pen transferred."
+    },
+    {
+      "id": "lakeside_ducks",
+      "kind": "review_draft_witness",
+      "species_ids": [],
+      "pr": 24,
+      "commit": "37465aae411e7881ca2097d83fcdef7cb8f7c69d",
+      "binding_claim": "Lake spawn/animation witness only; taxonomy, ownership and shelter are not asserted."
+    },
+    {
+      "id": "sarband_hens",
+      "kind": "review_draft_witness",
+      "species_ids": [
+        "chicken"
+      ],
+      "pr": 50,
+      "commit": "5f7a54d01ff3e8f07e083f2ccee835fbaa1d84bb",
+      "binding_claim": "Three decorative hens in home_02: cold 18/20 retained, warm 22/22. No persistent ownership, functional LR060 pen or tag activation."
+    }
+  ]
+}
