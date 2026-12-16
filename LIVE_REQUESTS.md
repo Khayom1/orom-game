@@ -537,6 +537,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Split into independent specialist scopes for research, animal models/rigs, animation, behavior/navigation, audio, household shelters/ownership, physics and mobile optimization; maximize actual authorized qualified capacity, preserve J2 reserved paths, existing world and prior signed baseline. Use streaming, simulation LOD and bounded active physics without deleting required animals. Follow LR-037/047/059 and zero extra cost.
 - Acceptance: species/appearance and per-household inventory table, actual playable evidence for all 12 households and animal types, save/reload and relevant offline/LAN checks, exact PR/commit and measured performance, eventual signed APK evidence. No completion for roster-only or invisible assets; distinguish physical Galaxy A35 evidence from proxy tests. Continue and update ledger.
 
+### LR-061 — JARVIS 2 five engineering workers and ledger-only coordination
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Owner directs a seven-slot structure where actually supported: five qualified engineering workers on distinct authorized J2 packages, one independent quality/review worker, and JARVIS 2 as coordinator monitoring its own assignments and new ledger entries. Verify actual capacity and model eligibility; do not invent slots, bypass limits or incur extra costs. Replenish workers with substantive authorized work; if insufficient scoped work exists, report that in the ledger and request owner dispatch rather than duplicate J1 work.
+- Continue the reserved rural asset scope: review/fix PR #49 as needed and develop complementary original rural vegetation, rocks, timber and props only within authorized J2 paths, using disjoint worker ownership, verified sources, LOD/material budgets and independent validation. No shared scene/runtime edits or J1 assignments. Keep integration review at the PR boundary.
+- Owner does not read routine J2 chat messages. Use LIVE_REQUESTS.md as the sole routine reporting and coordination channel: acceptance, active/queued worker counts, progress, blockers, PRs and final rechecks. Do not send routine chat updates or questions; record necessary owner decisions in the ledger. Respect platform-required approvals and actual session limits; do not claim continuous monitoring unless supported. Follow LR-037/047/056/057/059. Acknowledge this request explicitly and report actual allocation.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
