@@ -1,0 +1,346 @@
+{
+  "units": "metres",
+  "up": "+Y",
+  "origin": "ground / design centre",
+  "base": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr061/props/make_props.py",
+  "assets": {
+    "basket": {
+      "label": "Harvest basket | Open shell and bent grip",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.42,
+          0.18,
+          0.32
+        ],
+        "center_m": [
+          0,
+          0.09,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "basket_near.glb",
+          "sha256": "10521f9f68731690f28b56d7a3097217b903be19bb4847bcbec2678133b2fbc7",
+          "bytes": 47092,
+          "vertices": 1216,
+          "triangles": 1992,
+          "triangle_cap": 2100,
+          "material_slots": 1,
+          "min_m": [
+            -0.246,
+            0.0,
+            -0.18967
+          ],
+          "max_m": [
+            0.246,
+            0.435,
+            0.18967
+          ]
+        },
+        "far": {
+          "file": "basket_far.glb",
+          "sha256": "627dce3ef12b057c57a2822f1ff0772a125df536b482146e079aaa7fd02010ec",
+          "bytes": 7848,
+          "vertices": 192,
+          "triangles": 232,
+          "triangle_cap": 290,
+          "material_slots": 1,
+          "min_m": [
+            -0.245,
+            0.0,
+            -0.1889
+          ],
+          "max_m": [
+            0.245,
+            0.435,
+            0.1889
+          ]
+        }
+      }
+    },
+    "stool": {
+      "label": "Sorting stool | Tripod and through pegs",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.34,
+          0.33,
+          0.31
+        ],
+        "center_m": [
+          0,
+          0.165,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "stool_near.glb",
+          "sha256": "5649799e984bdf56bc0f8e5656e29a96dfa2052e75ce30b5818e8178860ba979",
+          "bytes": 55688,
+          "vertices": 1710,
+          "triangles": 1116,
+          "triangle_cap": 1200,
+          "material_slots": 1,
+          "min_m": [
+            -0.191,
+            0.0,
+            -0.18048
+          ],
+          "max_m": [
+            0.191,
+            0.3337,
+            0.17265
+          ]
+        },
+        "far": {
+          "file": "stool_far.glb",
+          "sha256": "e191105519c5f6f665e4beab13ef2d5d9dacc30976d9d75c9fc423e7638af08d",
+          "bytes": 8236,
+          "vertices": 228,
+          "triangles": 128,
+          "triangle_cap": 180,
+          "material_slots": 1,
+          "min_m": [
+            -0.191,
+            0.0,
+            -0.18185
+          ],
+          "max_m": [
+            0.191,
+            0.333,
+            0.173
+          ]
+        }
+      }
+    },
+    "pottery": {
+      "label": "Clay jar | Narrow lip and paired ears",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.29,
+          0.315,
+          0.29
+        ],
+        "center_m": [
+          0,
+          0.1575,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "pottery_near.glb",
+          "sha256": "af5b83308fe628ab0ecf21cbb5da4be30f48c21ae98abbccde501f5c8954d569",
+          "bytes": 47908,
+          "vertices": 1240,
+          "triangles": 2012,
+          "triangle_cap": 2200,
+          "material_slots": 1,
+          "min_m": [
+            -0.204,
+            0,
+            -0.174
+          ],
+          "max_m": [
+            0.204,
+            0.423,
+            0.174
+          ]
+        },
+        "far": {
+          "file": "pottery_far.glb",
+          "sha256": "fa7b73d8a53a9974e7476d3bd03d9e46f8b1a790df750147c0862f0fc4bbeb8a",
+          "bytes": 9460,
+          "vertices": 236,
+          "triangles": 292,
+          "triangle_cap": 350,
+          "material_slots": 1,
+          "min_m": [
+            -0.201,
+            0,
+            -0.172
+          ],
+          "max_m": [
+            0.201,
+            0.421,
+            0.172
+          ]
+        }
+      }
+    },
+    "grain": {
+      "label": "Grain sack | Gathered neck and stripe",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.37,
+          0.5,
+          0.286
+        ],
+        "center_m": [
+          0,
+          0.25,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "grain_near.glb",
+          "sha256": "62e9583fdc0e39b888c445e7849dd635bd63a30d33382c39fa52094056e6dac6",
+          "bytes": 36472,
+          "vertices": 950,
+          "triangles": 1456,
+          "triangle_cap": 1600,
+          "material_slots": 1,
+          "min_m": [
+            -0.22407,
+            0.0,
+            -0.17046
+          ],
+          "max_m": [
+            0.23709,
+            0.656,
+            0.16304
+          ]
+        },
+        "far": {
+          "file": "grain_far.glb",
+          "sha256": "13650754be60cc138fbec8049b132f542b5197c5658855a56ebf5788252ebc8e",
+          "bytes": 5672,
+          "vertices": 132,
+          "triangles": 140,
+          "triangle_cap": 155,
+          "material_slots": 1,
+          "min_m": [
+            -0.2228,
+            0.0,
+            -0.16805
+          ],
+          "max_m": [
+            0.2317,
+            0.65979,
+            0.15831
+          ]
+        }
+      }
+    },
+    "drying": {
+      "label": "Drying tray | Slats and apricot halves",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.51,
+          0.07,
+          0.33
+        ],
+        "center_m": [
+          0,
+          0.035,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "drying_near.glb",
+          "sha256": "f82715464fd94d8f8a08a8294772d505e6faa20ebafb9d3bec78bc2a8d7009e8",
+          "bytes": 80412,
+          "vertices": 2400,
+          "triangles": 2016,
+          "triangle_cap": 2200,
+          "material_slots": 1,
+          "min_m": [
+            -0.269,
+            0.0,
+            -0.174
+          ],
+          "max_m": [
+            0.269,
+            0.074,
+            0.174
+          ]
+        },
+        "far": {
+          "file": "drying_far.glb",
+          "sha256": "ea64a47f1d7c6ef5ce854a7b781983477d209ffce66bd545e2fe8550cbea6d3e",
+          "bytes": 29788,
+          "vertices": 924,
+          "triangles": 468,
+          "triangle_cap": 480,
+          "material_slots": 1,
+          "min_m": [
+            -0.269,
+            0.0,
+            -0.174
+          ],
+          "max_m": [
+            0.269,
+            0.074,
+            0.174
+          ]
+        }
+      }
+    },
+    "pail": {
+      "label": "Water pail | Resting bail and beading",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.266,
+          0.292,
+          0.266
+        ],
+        "center_m": [
+          0,
+          0.146,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "pail_near.glb",
+          "sha256": "7ebfbf32426f1ff36d621dbed734a96b4aefbaffa65b340410676bae8cce4f42",
+          "bytes": 37876,
+          "vertices": 1002,
+          "triangles": 1456,
+          "triangle_cap": 1650,
+          "material_slots": 1,
+          "min_m": [
+            -0.173,
+            0.0,
+            -0.162
+          ],
+          "max_m": [
+            0.173,
+            0.303,
+            0.162
+          ]
+        },
+        "far": {
+          "file": "pail_far.glb",
+          "sha256": "c42ee3ab77363932ace9451d07d8ff24a29c91cf38604c23805b8e1512631f46",
+          "bytes": 8772,
+          "vertices": 228,
+          "triangles": 220,
+          "triangle_cap": 265,
+          "material_slots": 1,
+          "min_m": [
+            -0.173,
+            0.0,
+            -0.163
+          ],
+          "max_m": [
+            0.173,
+            0.301,
+            0.163
+          ]
+        }
+      }
+    }
+  }
+}
