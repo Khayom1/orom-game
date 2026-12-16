@@ -2,6 +2,7 @@ extends Control
 ## Original OROM phone shell. Separate, functioning apps share one 2D viewport
 ## on the physical handset. All labels and saved content belong to the game.
 const MapView = preload("res://game/phone_map.gd")
+const VehicleDirectory = preload("res://game/vehicle_directory.gd")
 const APPS := {
 	"phone":{"name":"Зангҳо","color":"16b85c"}, "messages":{"name":"Паёмҳо","color":"278ad4"},
 	"gallery":{"name":"Галерея","color":"d951a4"}, "camera":{"name":"Камера","color":"6c7f92"},
@@ -33,6 +34,7 @@ var _clock_fields: Array[Label] = []
 var _icons := {}
 var _swipe_origin := Vector2.ZERO
 var _swipe_pointer := -99
+var _fleet_page: Control
 var _map: Control
 var _map_distance: Label
 var _camera_preview: TextureRect
@@ -151,6 +153,7 @@ func _clear() -> void:
 	content.mouse_filter=Control.MOUSE_FILTER_PASS
 	chrome=Control.new(); chrome.size=size; chrome.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(chrome)
 	_weather_fields.clear(); _battery_fields.clear(); _clock_fields.clear()
+	_fleet_page=null
 	_map=null; _camera_preview=null; _music_play=null; _media_picture=null; _calc_display=null
 	_video_play=null;_video_progress=null
 	_stopwatch_label=null; _breath_label=null; _breath_orb=null; _note_editor=null
@@ -266,6 +269,7 @@ func _shell_input(event: InputEvent) -> void:
 
 func back() -> void:
 	if is_instance_valid(quick): quick.queue_free(); quick=null; return
+	if is_instance_valid(_fleet_page): _fleet_page.restore(); return
 	if current_app=="gallery" and is_instance_valid(_media_picture): open_app("gallery"); return
 	if current_app=="messages" and _conversation_id!=0: _conversation_id=0; open_app("messages"); return
 	if not current_app.is_empty(): show_home(); return
@@ -451,6 +455,8 @@ func _maps() -> void:
 	_button(content,"Соҳил",Rect2(20,882,137,51),func():_map.destination="beach";_update_map(),Color("e2eaf4"),18)
 	_button(content,"Меҳмонхона",Rect2(167,882,147,51),func():_map.destination="lodge0";_update_map(),Color("e2eaf4"),18)
 	_button(content,"Мошин",Rect2(324,882,137,51),func():_map.destination="vehicle";_update_map(),Color("e2eaf4"),18)
+	if is_instance_valid(phone.products) and not phone.products.fleet.is_empty():
+		_button(content,"Мошинҳо",Rect2(211,61,174,56),func(): VehicleDirectory.new().open(self),Color("d9efe7"),21)
 	var shared:Variant=phone.take_map_focus()
 	if shared is Vector3:
 		_map.follow=false;_map.center=Vector2(shared.x,shared.z);_map.destination="shared"
@@ -459,6 +465,7 @@ func _maps() -> void:
 func _update_map() -> void:
 	if not is_instance_valid(_map): return
 	var places: Array[Dictionary]=phone.map_points()
+	VehicleDirectory.resolve_owner(phone,_map,places)
 	_map.update_world(phone.player.global_position,float(phone.player.get("yaw") if phone.player.get("yaw")!=null else 0),places)
 	_map_distance.text="Харитаи ҷаҳони OROM · кашед / наздик кунед"
 	for point in places:
@@ -787,6 +794,7 @@ func live_tick(delta: float) -> void:
 		_video_progress.text="%.1f с · бе садо"%phone.gallery_seconds()
 
 func _refresh_live() -> void:
+	if is_instance_valid(_fleet_page): _fleet_page.refresh()
 	if is_instance_valid(status_time):status_time.text=phone.world_time()
 	if is_instance_valid(status_battery):status_battery.text=phone.battery_text()
 	if is_instance_valid(status_connection):status_connection.text="LAN" if phone.connected() else ""
