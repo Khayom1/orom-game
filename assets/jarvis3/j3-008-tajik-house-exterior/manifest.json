@@ -1,0 +1,104 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "blue_door_module.gltf": {
+      "bounds": [
+        [
+          -0.49,
+          0.0,
+          -0.0775
+        ],
+        [
+          0.49,
+          2.0,
+          0.185
+        ]
+      ],
+      "bytes": 12526,
+      "canonical": "j3_008_tajik_house_exterior__blue_door_module",
+      "materials": 1,
+      "sha256": "e380b48d6f521c9e05d2716ec9fbbcdf582511e9a419562ce91baf5a425ab041",
+      "triangles": 72,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "courtyard_facade.gltf": {
+      "bounds": [
+        [
+          -2.475,
+          0.0,
+          -1.97
+        ],
+        [
+          2.475,
+          3.355,
+          2.26
+        ]
+      ],
+      "bytes": 60538,
+      "canonical": "j3_008_tajik_house_exterior__courtyard_facade",
+      "materials": 1,
+      "sha256": "6d0c46268ad7b1dd6e5375968922deba291a2e4a76b51a1265ad84082dc77a36",
+      "triangles": 372,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "earthen_wall_sample.gltf": {
+      "bounds": [
+        [
+          -0.5,
+          0.0,
+          -0.099
+        ],
+        [
+          0.5,
+          1.0,
+          0.131
+        ]
+      ],
+      "bytes": 4843,
+      "canonical": "j3_008_tajik_house_exterior__earthen_wall_sample",
+      "materials": 1,
+      "sha256": "f9db1d0a223a71b92f23b843b08066880179b15e8054deabc5cde49734651e5c",
+      "triangles": 24,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "window_module.gltf": {
+      "bounds": [
+        [
+          -0.365,
+          0.0,
+          -0.125
+        ],
+        [
+          0.365,
+          0.87,
+          0.127
+        ]
+      ],
+      "bytes": 10604,
+      "canonical": "j3_008_tajik_house_exterior__window_module",
+      "materials": 1,
+      "sha256": "0bf01b877dfa8f8c4d3f54edccd45919c98b5f92449be5ef0f78752e04dccdb5",
+      "triangles": 60,
+      "weight_range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-008-tajik-house-exterior"
+}
