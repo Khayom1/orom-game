@@ -1,0 +1,101 @@
+{
+  "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "replacement_tier": "far",
+  "units": "metres",
+  "up": "+Y",
+  "license": "CC0-1.0",
+  "source_inventory_blob": "7f878381c82dd23c2536aae8a47771e1700921e5",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr080/ground-lod/build_lod.py",
+  "assets": {
+    "gagea": {
+      "source_near": {
+        "file": "assets/rural/reference_pack_lr053/lr061/riverside/gagea_near.glb",
+        "git_blob": "7e3fe3aad438482f88ede2093e40a8f976b76855"
+      },
+      "source_far": {
+        "file": "assets/rural/reference_pack_lr053/lr061/riverside/gagea_far.glb",
+        "git_blob": "fd35b38b6909397e3042d0990f39e747245cabea"
+      },
+      "far": {
+        "file": "gagea_repaired_far.glb",
+        "bytes": 7672,
+        "sha256": "f9cd441392ded36e097c9ff433e13b0a4fa9a44835b425365aff01ba3b03e602",
+        "triangles": 252,
+        "triangle_cap": 260,
+        "byte_cap": 8000,
+        "vertices": 178,
+        "material_slots": 1,
+        "min_m": [
+          -0.1349,
+          -0.00355,
+          -0.11257
+        ],
+        "max_m": [
+          0.10473,
+          0.19243,
+          0.09921
+        ]
+      }
+    },
+    "honeysuckle": {
+      "source_near": {
+        "file": "assets/rural/reference_pack_lr053/lr061/riverside/honeysuckle_near.glb",
+        "git_blob": "ab6a66906f55811bb99740b756a744bad4daf9f5"
+      },
+      "source_far": {
+        "file": "assets/rural/reference_pack_lr053/lr061/riverside/honeysuckle_far.glb",
+        "git_blob": "7dbf08f5418d03408f43370d21a68210b9d44383"
+      },
+      "far": {
+        "file": "honeysuckle_repaired_far.glb",
+        "bytes": 18324,
+        "sha256": "f74f62b951c743cf0e5ba0e8dce4a49bdadb3ca106434e53950d47c72b7d36f0",
+        "triangles": 686,
+        "triangle_cap": 700,
+        "byte_cap": 18800,
+        "vertices": 465,
+        "material_slots": 1,
+        "min_m": [
+          -0.48391,
+          -0.01573,
+          -0.438
+        ],
+        "max_m": [
+          0.51955,
+          1.21303,
+          0.4494
+        ]
+      }
+    },
+    "spring_patch": {
+      "source_near": {
+        "file": "assets/rural/reference_pack_lr053/lr061/riverside/spring_patch_near.glb",
+        "git_blob": "be8dbb30573529d5fe97460892779fbeaa15c6cd"
+      },
+      "source_far": {
+        "file": "assets/rural/reference_pack_lr053/lr061/riverside/spring_patch_far.glb",
+        "git_blob": "32938b452550db80ec78d7306301924e97b7e03e"
+      },
+      "far": {
+        "file": "spring_patch_repaired_far.glb",
+        "bytes": 19056,
+        "sha256": "775bef39d5a7da6caa0f5ec85790b013d0d8c21fc2cda58735a2201085936ef1",
+        "triangles": 672,
+        "triangle_cap": 680,
+        "byte_cap": 20000,
+        "vertices": 494,
+        "material_slots": 1,
+        "min_m": [
+          -0.30247,
+          -0.00408,
+          -0.28489
+        ],
+        "max_m": [
+          0.26463,
+          0.4042,
+          0.23922
+        ]
+      }
+    }
+  }
+}
