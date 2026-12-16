@@ -1,0 +1,203 @@
+{
+  "APK_CI_PR": false,
+  "app_source": {
+    "actual_failed_menu_prefix_on_fake_nodes": {
+      "already_closing": [],
+      "invalid_namespace": [
+        "free_owned_valid_detached_view",
+        "park_restore"
+      ],
+      "late_lost_scope": [
+        "park_restore"
+      ],
+      "none": [],
+      "null_menu": [
+        "park_restore"
+      ],
+      "obsolete_nonmenu_call": [],
+      "store_missing": [
+        "free_owned_valid_detached_view",
+        "park_restore"
+      ],
+      "unrelated_script": [
+        "free_owned_valid_detached_view",
+        "park_restore"
+      ]
+    },
+    "captured_scene_policy_on_fake_trees": {
+      "destroyed_old": false,
+      "no_lease": false,
+      "not_sole_current": false,
+      "other_tree": false,
+      "valid": true
+    },
+    "checkpoint_both_residents_and_Main_settings_held": true,
+    "continue_terminal_held_no_witness_issued": true,
+    "detached_cleanup_before_scene_tree_flag_access": true,
+    "exact_actual_input_branches_on_fakes": {
+      "admitted_barrier": [
+        "root_handled"
+      ],
+      "back_edge": [
+        "root_handled",
+        "park_and_reopen"
+      ],
+      "closing_tail": [
+        "root_handled"
+      ],
+      "fresh_key": [
+        "root_handled",
+        "child_forward_local"
+      ],
+      "fresh_pointer": [
+        "root_handled",
+        "child_forward_local"
+      ],
+      "held_raw": [],
+      "invalid_runtime": [
+        "root_handled",
+        "park"
+      ],
+      "keyboard_echo": [
+        "root_handled"
+      ],
+      "lobby_raw": [],
+      "mounting_raw": [],
+      "no_receiver": [
+        "root_handled",
+        "park"
+      ],
+      "pairing_tail": [
+        "root_handled"
+      ],
+      "receiver_revoked": [
+        "root_handled",
+        "park"
+      ],
+      "reentrant": [],
+      "requested_raw": []
+    },
+    "explicit_opt_in_menu_fixture_settings_only_not_universal_profile_immutability": true,
+    "failed_menu_install_uses_owned_policy_cleanup": true,
+    "historical_input_sources_sha256": {
+      "game/interaction.gd": "08095e711dbfd91b72ee0fc7dc169bdac996870b03744685824bac001fbb0cea",
+      "game/main.gd": "399bf13566bbd64cc9dc328b1fe01783633c033fd8248a897f0034ba467f397f",
+      "game/player.gd": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed",
+      "game/product_world.gd": "ea8566228126bfa9559824326aea9106705ae89cc72be4e481bd52dfa95b84c6",
+      "game/touch_controls.gd": "bd4499a113f81150f84a869315e8012e440dde29c556b42b5a288e245283f689"
+    },
+    "managed_ordinary_player_uses_local_controls_not_global_Input": true,
+    "native_detach_fixture_source_unmounted": "e98d0fb50d23d1214e4a8172fbf53b74ac0698fd87b3dd5f5223023c4b26627a",
+    "pending_source_cases": {
+      "foreground_loss_revokes": {
+        "admitted": true,
+        "awaiting_initial_foreground": false,
+        "closed": false,
+        "closing": false,
+        "held": true,
+        "menu": true,
+        "mounting": true,
+        "pairing": true,
+        "requested": true
+      },
+      "pending_token_and_foreground": {
+        "already_closing": false,
+        "authority_revoked": false,
+        "different_phase": false,
+        "focus_loss": false,
+        "missing_ticket": false,
+        "none": true,
+        "old_boot": false,
+        "old_view": false,
+        "wrong_ticket": false
+      }
+    },
+    "sole_scene_and_foreground_source_cases": {
+      "app_paused": [
+        true,
+        false,
+        false
+      ],
+      "app_unfocused": [
+        true,
+        false,
+        false
+      ],
+      "detached": [
+        false,
+        false,
+        false
+      ],
+      "internal_sibling": [
+        false,
+        false,
+        false
+      ],
+      "lease_expired": [
+        true,
+        true,
+        false
+      ],
+      "pending_next": [
+        false,
+        false,
+        false
+      ],
+      "sole_current": [
+        true,
+        true,
+        true
+      ],
+      "tree_paused": [
+        true,
+        false,
+        false
+      ],
+      "window_focus_false_live": [
+        true,
+        false,
+        false
+      ],
+      "window_unfocused": [
+        true,
+        false,
+        false
+      ],
+      "wrong_parent": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "engine_executed": false,
+  "engine_primary_revision": "35e80b3a8822a9df9be390814b62f44c0a9c69e8",
+  "native": false,
+  "physical": {
+    "bytes": 23822169,
+    "files": 835,
+    "manifest_sha256": "ac49d4be5af92c5657bf055729b1b4654aa895a056d88ff9098156fb5d1b1b8f",
+    "physical_replayed": true,
+    "stage_receipt_sha256": "0d2631604174fb91b4d379979493746b51475efc08eec4c57c99885df53d3c42",
+    "stock_default_entry": "res://game/main.tscn",
+    "tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f"
+  },
+  "proof_level": "exact isolated source and narrow fake-node predicate checks only",
+  "real_save_profile_access": false,
+  "revision": "current",
+  "superseded_v1_faults": {
+    "focus_loss_revokes_by_phase": {
+      "admitted": true,
+      "closed": false,
+      "closing": false,
+      "held": true,
+      "menu": false,
+      "mounting": true,
+      "pairing": true,
+      "requested": false
+    },
+    "no_runtime_or_live_storage": true,
+    "same_proof_after_distinct_lease_epoch_and_candidate": true,
+    "syntactically_typed_unbacked_native_receipt_accepted": true
+  }
+}

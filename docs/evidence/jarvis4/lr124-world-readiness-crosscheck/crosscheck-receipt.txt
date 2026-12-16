@@ -1,0 +1,13 @@
+LR-113-A/124-J4-WORLD-VERIFY downstream detached evidence.
+Offer 218257810d4cef564776dc250cfce616b321d545 / 90b5e24ff4017e2deac5007f9ccb12d89c6d54f2.
+Seven inputs matched published Git blobs and exact SHA-256.
+Python 3.12.16: 17 tests pass in normal and optimized modes.
+
+Default CLI: exit 0 / FROZEN_SOURCE_AXES_CONSISTENT__NATIVE_HELD.
+--require-native: exit 2 / byte-identical JSON.
+Decision JSON stdout SHA-256: 12965d185f0ce8adc18c2649e7dd83c7d51fd130e1bb900f89c5c29b2f918519
+
+Same public stock and five mandatory missing slots; separate opt-in New
+assembly scope; optional arms not mandatory; CC0 remains an unbuilt
+alternative. Owner seat, actual payloads/import, engine/lease, Continue,
+writers and stock startup all remain held. No runtime authority.

@@ -1,0 +1,111 @@
+{
+  "schema": "orom.lr103.non-runnable-cc0-compatibility-plan/1",
+  "status": "HOLD_METADATA_TOOLCHAIN_AUTHORITY_AND_BYTES_NOT_COMPLETE",
+  "compatible_source_base": {
+    "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "proposed_review_lineage": "new_cc0_baseline_for_90_compatibility_not_recovery",
+  "is_original_current_90_recovery": false,
+  "network_media_or_tool_archive_fetched": false,
+  "generation_or_native_started": false,
+  "runtime_or_assembly_authorization": false,
+  "initial_public_metadata": {
+    "provider": "Poly Haven",
+    "license": "CC0 1.0",
+    "license_url": "https://polyhaven.com/license",
+    "api_docs": "https://polyhaven.com/our-api",
+    "api_schema": "https://github.com/Poly-Haven/Public-API/blob/master/swagger.yml",
+    "api_terms": "https://github.com/Poly-Haven/Public-API/blob/master/ToS.md",
+    "availability_note": "Official asset pages, titles and recipe-derived slots verified. The metadata tool could not open the selected file records; that is not evidence that the endpoints are offline or the asset is absent. No guessed download URL, revision, checksum or size is accepted."
+  },
+  "assets": [
+    {
+      "slug": "lakeside_dawn",
+      "official_asset": "https://polyhaven.com/a/lakeside_dawn",
+      "official_file_metadata_endpoint": "https://api.polyhaven.com/files/lakeside_dawn",
+      "official_revision_metadata_endpoint": "https://api.polyhaven.com/info/lakeside_dawn",
+      "credits": ["Greg Zaal (photography)", "Jarod Guest (processing)"],
+      "vendor_files_revision": null,
+      "selected_inputs": [
+        {"selector": ["hdri", "2k", "hdr"], "exact_url": null, "vendor_md5": null, "size": null, "input_sha256": null}
+      ],
+      "outputs": {
+        "assets/visual/lighting.hdr": {"bytes": null, "sha256": null}
+      },
+      "transformation": "Write identical selected 2K HDR bytes, no tonemap, transcoding, panoramas or optional visual outputs. Verify Radiance 2048x1024 structure, and output size and SHA equal to official input."
+    },
+    {
+      "slug": "forrest_ground_01",
+      "official_asset": "https://polyhaven.com/a/forrest_ground_01",
+      "official_file_metadata_endpoint": "https://api.polyhaven.com/files/forrest_ground_01",
+      "official_revision_metadata_endpoint": "https://api.polyhaven.com/info/forrest_ground_01",
+      "credits": ["Rob Tuytel"],
+      "vendor_files_revision": null,
+      "selected_inputs": [
+        {"selector": ["Diffuse or legacy diff", "2k", "prefer jpg, otherwise png before locking"], "exact_url": null, "vendor_md5": null, "size": null, "input_sha256": null},
+        {"selector": ["nor_gl", "2k", "prefer jpg, otherwise png before locking"], "exact_url": null, "vendor_md5": null, "size": null, "input_sha256": null},
+        {"selector": ["Rough or legacy rough", "2k", "prefer jpg, otherwise png before locking"], "exact_url": null, "vendor_md5": null, "size": null, "input_sha256": null}
+      ],
+      "outputs": {
+        "assets/visual/ground_diff.jpg": {"bytes": null, "sha256": null},
+        "assets/visual/ground_normal.jpg": {"bytes": null, "sha256": null},
+        "assets/visual/ground_rough.jpg": {"bytes": null, "sha256": null}
+      },
+      "transformation": "Pillow 11.3.0 selected wheel, RGB conversion as #90 (including roughness); 2048x2048 unchanged; JPEG format, quality 95, subsampling 0, no progressive/optimize, do not pass through ICC/EXIF or add metadata. Never interchange diffuse, OpenGL normal, or roughness; no artist substitutions."
+    },
+    {
+      "slug": "rock_07",
+      "official_asset": "https://polyhaven.com/a/rock_07",
+      "official_file_metadata_endpoint": "https://api.polyhaven.com/files/rock_07",
+      "official_revision_metadata_endpoint": "https://api.polyhaven.com/info/rock_07",
+      "credits": ["Jenelle van Heerden"],
+      "vendor_files_revision": null,
+      "selected_inputs": [
+        {"selector": ["gltf", "1k", "gltf"], "exact_url": null, "vendor_md5": null, "size": null, "input_sha256": null}
+      ],
+      "exact_dependency_closure": null,
+      "outputs": {
+        "assets/visual/rock/rock.glb": {"bytes": null, "sha256": null}
+      },
+      "transformation": "Every actual glTF buffer and image URI must map uniquely to reviewed vendor entry and a local relative file with exact vendor byte length, MD5 and computed SHA-256; preserve its authored URI case. Reject ambiguous, extraneous or escaping dependencies. Use exact locked optimize_rock.py with Blender factory-startup/background and threads=1 in separately authorized offline scratch; glTF import, per-mesh DECIMATE ratio 4200/original triangle count only above 4200, GLB with export_apply=True. Expected closure is self-contained, or only separately approved exact assets/visual/rock/rock_rock_07_nor_gl_1k.jpg if the actual GLB declares it. Do not re-export to hide closure failures."
+    }
+  ],
+  "toolchain": {
+    "platform": "Linux x86-64; exact hermetic environment and CPU architecture locked before any execution",
+    "environment_manifest_sha256": null,
+    "python": {
+      "version": "3.12.16",
+      "official_release": "https://www.python.org/downloads/release/python-31216/",
+      "locally_observed_interpreter_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "selected_hermetic_interpreter_and_library_closure_sha256": null
+    },
+    "pillow": {
+      "version": "11.3.0",
+      "official_metadata": "https://pypi.org/project/pillow/11.3.0/",
+      "wheel": "pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "official_wheel_sha256": "676b2815362456b5b3216b4fd5bd89d362100dc6f4945154ff172e206a22c024",
+      "selected_jpeg_codec_and_dynamic_closure_sha256": null
+    },
+    "blender": {
+      "version": "4.3.2",
+      "official_release_index": "https://download.blender.org/release/Blender4.3/",
+      "archive_url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
+      "official_archive_bytes": 368852356,
+      "official_checksum_manifest": "https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256",
+      "official_archive_sha256": null,
+      "selected_executable_python_gltf_addon_and_shared_library_closure_sha256": null
+    },
+    "stock_selection_recipe_sha256": "100562959fc186d173adb97a5a8e67efa900aaa71afb880d9d8599f499fef1e1",
+    "stock_rock_transform_sha256": "17693c7fcf32b6348292769b1dde39d926bc3faaa73c69576229bdee799f4b21",
+    "required_future_execution_controls": ["SCRATCH_ONLY", "NETWORK_DISABLED_DURING_TRANSFORM", "NO HOME OR user:// REUSE", "PIN LOCALE C.UTF-8/TZ UTC/HASH SEED/SOURCE_DATE_EPOCH", "PIN CPU THREADS AND GLTF ADDON", "SAME CANONICAL RELATIVE INPUT AND OUTPUT NAMES", "OFFLINE TWO CLEAN READBACKS", "NO UNVERSIONED APT OR NETWORK STOCK FETCH SCRIPT"]
+  },
+  "required_order_and_authority": [
+    "Verified project owner acting through the J2 coordinator separately authorizes this exact source family, distinct new lineage, private non-production scratch, and authorized origin acquisition/processing at zero cost. This plan and candidate review do not grant that access.",
+    "Named J2 asset producer records sealed official metadata response, selected asset revision or immutable snapshot SHA when the vendor exposes no revision identifier, exact URL/length/vendor MD5, separately computed SHA-256 and the complete asset-file closure. All authorized input must be locally available before transform; no fetch silently fills a missing input.",
+    "The separately authorized producer locks the complete toolchain and runs the disclosed transforms twice in two clean offline environments with identical pins. Reject unequal output bytes, format drift or unexpected closures; never substitute historical outputs.",
+    "Independent graphics/provenance reviewer validates upstream eligibility/metadata and both raw receipts, checks exact per-output byte count and SHA-256 for both reproductions and native-facing visual/geometry review prerequisites. Output receipts are scoped to this clearly named new compatibility baseline, not originals, other assets, or the engine.",
+    "J2 coordinator accepts the candidate by exact manifest digest; Stage3 assembler and native launcher owners separately bind only the approved output rows and exact closure. Admit no output before the official metadata, source bytes, toolchain and two-run proof are complete. Real native seat and run authorization are additional gates."
+  ],
+  "retained_optional_arms_in_scope_of_this_plan": false
+}

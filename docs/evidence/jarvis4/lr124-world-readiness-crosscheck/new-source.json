@@ -1,0 +1,137 @@
+{
+  "accepted_receiver_core_sha256": "c647c1e239116b63c1727530a7b3317d2ac1276de6df5a6f15b5e24e51464f75",
+  "accepted_receiver_tree": "95f163d6c68bf97b0e996ccec8276dd2d822ee1e",
+  "canonical_source_plan_sha256": "5c3750aa7ccb41fa4de5a7740d5cb361562598939dfbcb461c1b065a6b3097fc",
+  "default_entry_changed": false,
+  "default_stock_scene": "res://game/main.tscn",
+  "desktop_continue_terminal_hold": true,
+  "desktop_new_source_path": true,
+  "engine_executed": false,
+  "entry_additions": [
+    "game/lr103_desktop/desktop_entry.gd",
+    "game/lr103_desktop/desktop_entry.tscn",
+    "game/lr103_desktop/desktop_lease.gd",
+    "game/lr103_desktop/desktop_solo_broker.gd"
+  ],
+  "entry_literal_closure": {
+    "game/lr103_desktop/desktop_entry.gd": [
+      "game/lr099_startup/startup_menu.tscn",
+      "game/lr103_desktop/desktop_lease.gd",
+      "game/lr103_desktop/desktop_solo_broker.gd",
+      "game/lr103_solo/solo_receiver.gd",
+      "game/main.gd",
+      "game/main.tscn",
+      "game/world_save.gd"
+    ],
+    "game/lr103_desktop/desktop_entry.tscn": [
+      "game/lr103_desktop/desktop_entry.gd"
+    ],
+    "game/lr103_desktop/desktop_lease.gd": [],
+    "game/lr103_desktop/desktop_solo_broker.gd": [
+      "game/lr103_desktop/desktop_lease.gd"
+    ],
+    "game/lr103_solo/solo_receiver.gd": [
+      "game/lr103_legacy/legacy_relationships_bridge.gd",
+      "game/lr103_solo/solo_receiver_policy.gd",
+      "game/village_start_adapter.gd"
+    ],
+    "game/lr103_solo/solo_receiver_policy.gd": []
+  },
+  "existing_files_changed": [],
+  "explicit_opt_in_desktop_scene": "res://game/lr103_desktop/desktop_entry.tscn",
+  "holds": {
+    "desktop_host_scope_only": {
+      "reason": "No LAN, voice/A35 performance or handset layout tested; no Android, native engine, CI, APK or release.",
+      "status": "HOLD"
+    },
+    "historical_missing_optional_arms": {
+      "reason": "Exact historical source does not carry assets/characters/player_arms.glb; original fallback path remains, optional hydration and rendered review are separate.",
+      "status": "HOLD"
+    },
+    "managed_checkpoint_and_sidecar_writes": {
+      "reason": "Remain disabled; never call the existing writer-admission definition. Actual stock/default mode is untouched and is not a safe route for a private managed fixture.",
+      "status": "HOLD"
+    },
+    "native_exclusive_lease": {
+      "reason": "No engine was started, nor is a physical private fixture/process lock or Godot lease conveyed by this source stage.",
+      "status": "HOLD"
+    },
+    "native_playable_new": {
+      "reason": "Only the guarded New source path is included; actual viewport routing/relative coordinates, physics lane placement, frame drain and foreground/window lifecycle remain unrun.",
+      "status": "HOLD"
+    },
+    "native_prevalidated_continue": {
+      "reason": "Terminal HOLD in this first explicit shell: no Continue proof is consumed and no request minted. A separately reviewed exact native fixture/lease/epoch/nonce/project/grant binding and actual stock restore are future work.",
+      "status": "HOLD"
+    },
+    "resident_continuity": {
+      "reason": "No Continue method or resident artifact is admitted in the first desktop shell. Legacy relationship/household continuity requires dedicated future review.",
+      "status": "HOLD"
+    }
+  },
+  "input_lock_sha256": "4b05f45b09b49235cb5d509ba11a32f97a7cf7e636c016c2e35480ee8437c4f6",
+  "managed_writer_admitted": false,
+  "native_semantics": false,
+  "normal_and_optimized_replay_equal": true,
+  "optional_missing_for_visuals": [
+    "res://assets/characters/player_arms.glb"
+  ],
+  "parent_full_manifest_sha256": "26f98e96bda734ca8ae62212b99eec498ebada07333c7b1c4393cc4d4788b2e1",
+  "parent_tree": "dda628bacba165064d0129dd28c5d85759608018",
+  "physical_assembly_receipt_sha256": "0d2631604174fb91b4d379979493746b51475efc08eec4c57c99885df53d3c42",
+  "project_bytes": 23822169,
+  "project_files": 835,
+  "project_manifest_sha256": "ac49d4be5af92c5657bf055729b1b4654aa895a056d88ff9098156fb5d1b1b8f",
+  "read_only_managed": "writer admission excluded, real engine unverified",
+  "receiver_additions": [
+    "game/lr103_solo/solo_receiver.gd",
+    "game/lr103_solo/solo_receiver_policy.gd"
+  ],
+  "receiver_source_origin": {
+    "kind": "independently_accepted_frozen_source_receipt",
+    "known_core_sha256": "c647c1e239116b63c1727530a7b3317d2ac1276de6df5a6f15b5e24e51464f75",
+    "peer_sha256": "7a034153ab00af75437f5508b45794d728c09f25f99a3b7d1c77e0d86522c4a7"
+  },
+  "runtime_integration": false,
+  "runtime_ownership_policy": "exact sole current_scene, tracked foreground, critical source readback, and owned weak-tree quit policy restored on failed menu setup and guarded across retained detach cleanup",
+  "schema": "orom.lr103.exact-managed-desktop-source/1",
+  "source_only": true,
+  "source_tests": {
+    "Godot_engine_started": false,
+    "checks": {
+      "atomic": 10,
+      "identity": 7,
+      "policy_model": 1362,
+      "refusal": 6,
+      "source_contract": 63
+    },
+    "native_save_exercised": false,
+    "runtime_integration": false,
+    "stage_tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f",
+    "total": 1448
+  },
+  "stage_tree": "0c9a617ddb9370a54f001a933ec18acb758b7b3f",
+  "standalone_syntax": {
+    "Godot_engine_started": false,
+    "checked_files": [
+      "game/lr103_desktop/desktop_entry.gd",
+      "game/lr103_desktop/desktop_lease.gd",
+      "game/lr103_desktop/desktop_solo_broker.gd",
+      "game/lr103_solo/solo_receiver.gd",
+      "game/lr103_solo/solo_receiver_policy.gd",
+      "qa/lr103_desktop_pending_detach.gd (unmounted source fixture)"
+    ],
+    "count": 6,
+    "native_semantics": false,
+    "passed": true,
+    "scope": "standalone syntax only"
+  },
+  "supersedes_source_tree": "015bc749f71b75778f010636983174fc49edacef",
+  "unmounted_detach_fixture": {
+    "installed_into_project": false,
+    "native_executed": false,
+    "path": "qa/lr103_desktop_pending_detach.gd",
+    "sha256": "e98d0fb50d23d1214e4a8172fbf53b74ac0698fd87b3dd5f5223023c4b26627a"
+  },
+  "whole_staged_source_readback": true
+}
