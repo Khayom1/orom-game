@@ -1,7 +1,6 @@
 # LR-068 · Pure household checkpoint extension prototype
 
-**Isolated source checkpoint. Native and independent cold roundtrip
-pending. No changes to existing saves or WorldSave.** Exact roster
+**Independent native writer and cold reader passed. No changes to existing saves or WorldSave.** Exact roster
 baseline [#71 `7de8fdde1c7f80f6a9ca4177cd9a01a1ff213444`](https://github.com/Khayom1/orom-game/pull/71).
 This package cannot change a household's home, history, animal
 ownership, planner, clock, actor behavior, network, or real data.
@@ -103,3 +102,32 @@ API references: [Godot 4.6 JSON & parser limits](https://docs.godotengine.org/en
 and [PackedByteArray](https://docs.godotengine.org/en/4.6/classes/class_packedbytearray.html).
 No save/world/LAN integration, public release, Android result, or
 actual household-story completion is implied.
+
+## Independent native writer and cold reader
+
+Exact tested source [`9b06d3858cb87d3304e8ad5bd82ac9674cd0c540`](https://github.com/Khayom1/orom-game/commit/9b06d3858cb87d3304e8ad5bd82ac9674cd0c540),
+tree `f5d5bed3c473a0d9798e4806cc2b10a1dfc6596b`. Official Godot 4.6.3 pinned SHA-256
+`f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`.
+The independent operator verified the original project, roster, codec and
+fixture hashes before and after; no resources, cache, Main, or planner
+runtime was imported. These were independent engine processes sharing only
+a fresh private synthetic HOME/XDG and the dedicated QA record. Both used
+the documented flags and a six-second launcher timeout.
+
+| Exact operation | Checks | Exit | Observed wrapper wall time | stdout SHA-256 |
+|---|---:|---:|---:|---|
+| `-- --write-fixture` | 25/25 | 0 | 0.891 s | `067bd9e5fd0c3efa40f31aa30c15b5d4d8c4a2b9529860a342d193fa21b959ef` |
+| `-- --read-fixture` | 23/23 | 0 | 0.880 s | `acb604a327cb151dea7827736d39ba0a07135106fc46b38a55d446c5d8911942` |
+
+Both reported 82 **synthetic** authority callbacks, with empty stderr
+(SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`).
+The 661-byte QA packet was byte-identical across the native write and
+fresh-engine read; before/after checksum comparison matched
+`d0a28726d409dd83e66fe12ed514cd4daa9c864b9fa5754c0394ac9328e75e5a`.
+The first wrapper invocation exited before starting any Godot process
+because an optional shell timer binary was absent; it is not a failed
+codec replay or a success and its stderr hash is retained
+(`bb04dd6d443bfad3d984257fddccdcb791a221e6c09d9c53694c837d1a543696`).
+No game/user save, world object, authority implementation, LAN state or
+actual household behavior was exercised. Timings are wrapper wall time
+on one environment, not game/device benchmarks.
