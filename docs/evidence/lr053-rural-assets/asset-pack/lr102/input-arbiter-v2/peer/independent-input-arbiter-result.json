@@ -1,0 +1,70 @@
+{
+  "apk_ci_or_git_writes": false,
+  "candidate_files_sha256": {
+    "README.md": "b9154c827d24bb4161f407d63069e41a519559900bb1cefbd661782582a35125",
+    "build_exact_patch.py": "c6ab8d196a9f79669a0e43629f02fefe5df1501a1d1dec4f961d9400b154ed34",
+    "game/lr102_startup_input_gate.gd": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03",
+    "handoff/source-receipt.json": "5e267f8cd0bd717473284eef4e324a0304d64546f9c7e36e80a1a74ff6f61526",
+    "handoff/startup-input-held.patch": "6ec2f9855318461fd76a61e4b5da0c3c6cec6eb871b10e2a57f76acb4d8493d4",
+    "preimages.json": "0c41219d6f58525515fc7c0aa928ef414998eedb148b0f1adbc0c46146ef2281",
+    "qa/lr102_input_gate_native_test.gd": "77c99bc53a0ba40bcc0c2dd86e5b8fe555112791d4bd43af3c7ea9ea9c724432",
+    "qa/prepare_native_replay.py": "fa5aad56f12ea1e26d3b40ed5c77fcf8649059e0fbee870dfa3de6b15c54894d",
+    "qa/test_input_arbiter.py": "5d42a6d1e50e53a23e4015e0d25aaa340a1e68c556b462cad933bd2b2f31ebd7"
+  },
+  "deterministically_patched_result_hashes": {
+    "game/main.gd": "399bf13566bbd64cc9dc328b1fe01783633c033fd8248a897f0034ba467f397f",
+    "game/product_world.gd": "ea8566228126bfa9559824326aea9106705ae89cc72be4e481bd52dfa95b84c6"
+  },
+  "exact_stock_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "exact_stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "interpreted_phone_callbacks_only": {
+    "admitted/False/False": false,
+    "admitted/False/True": true,
+    "admitted/True/False": false,
+    "admitted/True/True": false,
+    "held/False/False": false,
+    "held/False/True": false,
+    "held/True/False": false,
+    "held/True/True": false,
+    "revoked/False/False": false,
+    "revoked/False/True": false,
+    "revoked/True/False": false,
+    "revoked/True/True": false
+  },
+  "native_engine_executed": false,
+  "native_scene_adopted": false,
+  "reference_model": {
+    "accepted_handoff_shapes": {
+      "held_continue": 1,
+      "held_new": 1,
+      "lan_guest": 0,
+      "lan_host": 0,
+      "legacy": 0,
+      "revoked": 0
+    },
+    "executes_no_godot_or_candidate_code": true,
+    "gate_combinations": 57600,
+    "legal_setup_combinations": 19,
+    "setup_combinations": 1440
+  },
+  "schema": "orom.lr102.independent-input-arbiter-peer/1",
+  "source": {
+    "admission_does_not_arm_checkpoint_or_legacy_settings_writes": true,
+    "admission_requires_exact_current_checkpoint_status_and_two_disabled_resident_writers": true,
+    "checkpoint_bound_to_preloaded_exact_script_class_statically": true,
+    "direct_phone_restore_rechecks_live_gate": true,
+    "held_window_has_independent_player_physics_touch_event_and_touch_tick_brakes": true,
+    "legacy_original_startup_order_verified_after_rejoining_helper": true,
+    "managed_boot_does_not_attach_stock_phone_or_lan": true,
+    "scope_does_not_authenticate_minted_slot_receipt_on_its_own": true,
+    "stock_exit_and_pause_methods_remain_exact": [
+      "_complete_exit",
+      "_notification"
+    ],
+    "stock_main_legacy_back_close_behavior_unchanged": true,
+    "storage_scope": "Both stock auxiliary services excluded during managed boot. No claim of arbitrary user-root or native I/O exhaustion.",
+    "unmanaged_guard_removal_preserves_stock_callback_bytes": 8
+  },
+  "stock_runtime_blobs_rehashed": 9,
+  "verdict": "ACCEPT_ISOLATED_INPUT_GATE_SOURCE_ONLY"
+}
