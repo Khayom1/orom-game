@@ -368,6 +368,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - If gaps remain, continue actual authorized implementation and increase the number of qualified GPT-6.3 Astra Ultra workers when independent work and available resources justify it. Assign substantial non-overlapping packages, integrate and verify results; do not stop merely because a checkpoint or report is complete. Preserve LR-037 strict model gate: if required configuration is unavailable or unverifiable, report and await owner direction rather than substitute or bypass limits. No additional spending or unauthorized sessions.
 - Acceptance: provide a truthful readiness verdict, concrete remaining gaps and evidence, actual fixes and verified agent capacity, updated LR-036 statuses and LR-033 final inbox recheck. If blocked, preserve an exact resumable handoff.
 
+### LR-039 — Living wildlife, domestic animals and birds
+- Status: NEW
+- Assigned to: JARVIS / dedicated Fauna engineering workers
+- Owner asks: Does the actual playable OROM world already contain functioning animals and birds? Identify implemented species, behavior, locations and integration evidence, distinguishing assets, isolated prototypes and actual gameplay. Reconcile existing Fauna work and branches before assigning anything; preserve completed work and avoid duplication.
+- If absent or incomplete, allocate dedicated qualified GPT-6.3 Astra Ultra agents to independent fauna work packages under LR-037. Implement a coherent Tajik ecosystem with appropriate domestic animals (e.g. sheep, goats, cattle, donkeys, chickens) and regional wildlife/birds where suitable. Species examples are illustrative; select authentic, licensed or original assets and realistic habitats.
+- Deliver actual integrated models, materials, rigs, locomotion and bird flight/landing/perching, idle/grazing/flocking behavior where appropriate, environmental reactions, spatial audio, terrain-aware movement, collision and population management. Use distance-based simulation, LOD, pooling and bounded spawn budgets to preserve Galaxy A35 performance and offline operation. Avoid gratuitous complexity and duplicate existing Fauna packages.
+- Acceptance: report species actually present in playable builds, source commits, meaningful integration/runtime evidence, performance impact and outstanding gaps; implement missing features rather than only audit. Record status under LR-036, obey LR-033, LR-037 and zero additional cost.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
