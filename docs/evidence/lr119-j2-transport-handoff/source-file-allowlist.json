@@ -1,0 +1,30 @@
+{
+  "lanes": {
+    "fleet-v3.2": {
+      "README.md": "9b2229e8ccac536b268ee4a94718c09ecdc3446404acd41ad0fe3da63a866449",
+      "game/lr116_fleet_v3_2/dry_parking_observer.gd": "f69dd09206d1f2112406ad1b9952724eb8ed7c8d96538ec33e8b2c95ab84722c",
+      "game/lr116_fleet_v3_2/dry_policy.gd": "d5c751e563519f35d3be1d4bc810f88194f0c976bb8217dceb6e14240b78df13",
+      "native-review.NON_RUNNABLE.json": "c8c3827c3968cef9d882249704be79e2c5c9a7c5eea5c9df4f88121f0d810508",
+      "qa/author_builder.py": "36fe24e0f2c440d4d186b99463b257759567a0686729affdf268935540851773",
+      "qa/narrow-delta.patch": "7541e84ae0754b8a2587964b805e158dfae5ff2e6a67e93c6063e8b9a109fb6a",
+      "qa/physics-fragment.gd.txt": "c252d065105decd2a5e016e751aa975e0050f5406bf47b37b67088eae5e91717",
+      "qa/replay_fleet_v3_2.py": "7482879b8efd5a78ff5d14d1dd0c05be222d0dd18372bda2881b4548f8dba966",
+      "source-replay.json": "bbd88f1cce5b6de8b29eb68de7b4012e8099b20f805c8bb9d4bb2d9a4cd3f503"
+    },
+    "traction-source": {
+      "README.md": "14d562bb79d158433be5d66ac478b886c168b1926611a2022afd8d959b572d47",
+      "additive/qa/lr116/traction_observer.gd": "e40c18236df91e53f69d928078ba9f004a61998c46b1577542b987f1080452ce",
+      "fixture-handoff.NON_RUNNABLE.json": "d4e8a9d5ece33314fa48b653d5efe7bc05d269916931c457fef224cdecf391a8",
+      "source-replay.json": "aad2047c577c75bf1c10ca9339451857a7e6f0803d11ae6926495db14a88f8b0",
+      "tooling/inert_reader.py": "7b7f24fc81426b939adfa36f118000598a8ce089f716a8eb8d87ca84cee488e0",
+      "tooling/replay.py": "bbd5e81944b09f4e0b286a6e654d79459a361d7241d947605d1748a5684830ba",
+      "tooling/stock_equations.py": "d1f6d5acd304bdda5fd959bbe1f7b11f0b11c925a5ad757d22bf698a1a046057",
+      "tooling/traction_receipt.py": "54d3b8f93accf59694cebaba212e9d6017af528d8f8bb5dcf826ed77ef294b28"
+    }
+  },
+  "native_approval": false,
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_approval": false,
+  "transfer_effected": false,
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

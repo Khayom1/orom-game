@@ -1,0 +1,380 @@
+--- v3.1/dry_parking_observer.gd
++++ v3.2/dry_parking_observer.gd
+@@ -1,10 +1,13 @@
+ extends RefCounted
+ ## Only samples existing isolated stock actors. This revision has NO native enrollment or writer.
+-const Policy := preload("res://game/lr113_fleet_v3_1/dry_policy.gd")
++const Policy := preload("res://game/lr116_fleet_v3_2/dry_policy.gd")
+ const Rural := preload("res://game/rural_layout.gd")
+ const NATIVE_RECEIPT_SHA256 := ""
+ const OWNER_LR116 := "daa731521d09ec7943ef410076bf3375649bfed5"
+-const MOUNT_DOMAIN := "orom.lr113.stock-registered-shapes/3.1"
++const MOUNT_DOMAIN := "orom.lr113.stock-registered-shapes-and-phase/3.2"
++const PHASE_CONTRACT := "godotphysics3d_scene_tree_pre_nodes_after_sync_exact_closed_pose_v1"
++const ENGINE_SOURCE_TAG := "35e80b3a8822a9df9be390814b62f44c0a9c69e8"
++const PROJECT_SHA256 := "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+ const TREE := "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+ const PROFILE := "isolated_offline_dry_observer"
+ const MAIN := "res://game/main.tscn"
+@@ -65,6 +68,7 @@
+ var _mounted: Dictionary = {}
+ var _frames := 0
+ var _last_frame := -1
++var _last_physics_stamp: Dictionary = {}
+ var _support_identity := 0
+ var _shape_identity := 0
+ var _resource_identity := 0
+@@ -76,6 +80,7 @@
+ func _result(state: String, why: String, id: String = "") -> Dictionary:
+ 	return {"state":state,"reason":why,"vehicle_id":id,"consecutive_frames":_frames,
+ 		"classification":"nominal_original_ground_rays_with_positive_spring_model_only",
++		"native_phase_admitted":false,"hidden_server_shape_disabled_read":false,
+ 		"native_tyre_load_measured":false,"may_save":false,"may_load_assets":false,
+ 		"may_change_access":false,"may_play_or_activate":false}
+ 
+@@ -89,7 +94,7 @@
+ 	for p: String in STOCK_PINS:
+ 		if FileAccess.get_sha256(p)!=STOCK_PINS[p]:
+ 			return false
+-	return true
++	return FileAccess.get_sha256("res://project.godot")==PROJECT_SHA256
+ 
+ func _approved_record(raw: String, epoch: int, id: String) -> Dictionary:
+ 	# The frozen cut cannot nominate its own supervisor. An independently reviewed future
+@@ -97,7 +102,9 @@
+ 	if NATIVE_RECEIPT_SHA256.is_empty() or raw.length()<30 or raw.length()>2048 or raw.sha256_text()!=NATIVE_RECEIPT_SHA256:
+ 		return {}
+ 	var r: Variant = JSON.parse_string(raw)
+-	if not r is Dictionary or r.size()!=11 or r.get("schema")!="orom.lr113.independent-dry-stock-observer/3.1" \
++	if not r is Dictionary or r.size()!=14 or r.get("schema")!="orom.lr113.independent-dry-stock-observer/3.2" \
++			or r.get("phase_contract")!=PHASE_CONTRACT or r.get("engine_source_tag")!=ENGINE_SOURCE_TAG \
++			or r.get("project_sha256")!=PROJECT_SHA256 \
+ 			or r.get("base")!=Policy.BASE or r.get("tree")!=TREE or r.get("owner")!=Policy.OWNER \
+ 			or r.get("stage")!=Policy.STAGE or r.get("role")!=PROFILE or r.get("vehicle_id")!=id \
+ 			or r.get("epoch")!=epoch or r.get("dedicated_offline_readonly_profile")!=true:
+@@ -113,6 +120,9 @@
+ 
+ func arm(game: Node3D, epoch: int, id: String, external_record: String) -> bool:
+ 	if NATIVE_RECEIPT_SHA256.is_empty() or not Thread.is_main_thread() or not Engine.is_in_physics_frame() or _scope!=0 or epoch<=_high_scope or epoch>2147483647:
++		return false
++	var frame := Engine.get_physics_frames()
++	if not _phase_current(frame):
+ 		return false
+ 	var approved := _approved_record(external_record,epoch,id)
+ 	var lane := Policy.bay(id)
+@@ -142,11 +152,14 @@
+ 		_fleet.append(found[i])
+ 	# The supervisor must already have precommitted the original registration.
+ 	# Never nominate a digest from whichever object happens to be here at arm.
+-	var frame := Engine.get_physics_frames()
+ 	var selected: RigidBody3D = _fleet[lane["slot"]]
+ 	var stamp := _mount_snapshot(lane,selected,frame)
+ 	var expected: String = approved["mount_sha256"]
+-	if not _matches_expected(stamp,expected,epoch) or not _bound_offline() or not _current_fleet() or frame!=Engine.get_physics_frames():
++	if not _matches_expected(stamp,expected,epoch) or not _bound_offline() or not _current_fleet() or not _phase_current(frame):
++		_clear()
++		return false
++	if _panel_physics_stamp(lane,selected,frame,stamp["panel_signature"]).is_empty() \
++			or not _bound_offline() or not _current_fleet() or not _phase_current(frame):
+ 		_clear()
+ 		return false
+ 	_expected_mount=expected
+@@ -164,6 +177,7 @@
+ func _reset_interval() -> void:
+ 	_frames=0
+ 	_last_frame=-1
++	_last_physics_stamp={}
+ 	_support_identity=0
+ 	_shape_identity=0
+ 	_resource_identity=0
+@@ -460,6 +474,88 @@
+ 		collider_ids.append(collider.get_instance_id())
+ 	return {"rids":rids,"panels":panel_ids,"leaves":leaf_ids,"colliders":collider_ids,"boxes":boxes}
+ 
++func _independent_phase_attested(_frame: int) -> bool:
++	# No approved dispatcher or native receipt can bind a caller to the tagged
++	# SceneTree.physics_frame signal here. In particular Engine's flag alone includes
++	# node callbacks and cannot certify post-sync / pre-node timing. Fail closed.
++	return false
++
++func _phase_current(frame: int) -> bool:
++	return not NATIVE_RECEIPT_SHA256.is_empty() and Thread.is_main_thread() \
++		and frame>0 and Engine.is_in_physics_frame() and Engine.get_physics_frames()==frame \
++		and Engine.physics_ticks_per_second==60 and Engine.time_scale==1.0 \
++		and ProjectSettings.get_setting("physics/3d/physics_engine")=="GodotPhysics3D" \
++		and _independent_phase_attested(frame)
++
++func _pose_owner(body: PhysicsBody3D, world: World3D, space: RID, rid: RID, identity: int, mode: int, frame: int) -> bool:
++	if not _phase_current(frame) or not is_instance_valid(body) or not is_instance_valid(world) \
++			or not is_instance_valid(_game) or not body.is_inside_tree() or body.is_queued_for_deletion() \
++			or _game.get_world_3d()!=world or body.get_world_3d()!=world or world.space!=space \
++			or not space.is_valid() or not rid.is_valid() or body.get_rid()!=rid or body.get_instance_id()!=identity:
++		return false
++	return PhysicsServer3D.body_get_space(rid)==space and PhysicsServer3D.body_get_object_instance_id(rid)==identity \
++		and PhysicsServer3D.body_get_mode(rid)==mode
++
++func _body_world_pose(body: PhysicsBody3D, world: World3D, space: RID, mode: int, frame: int) -> Variant:
++	if not _phase_current(frame) or not is_instance_valid(body):
++		return null
++	var rid := body.get_rid()
++	var identity := body.get_instance_id()
++	if not _pose_owner(body,world,space,rid,identity,mode,frame):
++		return null
++	# This is the applied GLOBAL body frame, not its shape-relative frame, and
++	# not a pending kinematic target. It is not sourced from leaf.global_transform.
++	var value: Variant = PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM)
++	if not _pose_owner(body,world,space,rid,identity,mode,frame) or not value is Transform3D or not value.is_finite():
++		return null
++	return value
++
++func _panel_physics_stamp(row: Dictionary, car: RigidBody3D, frame: int, panels: Dictionary) -> Dictionary:
++	if not _phase_current(frame) or not is_instance_valid(_game) or not is_instance_valid(car) or panels.is_empty():
++		return {}
++	var world := _game.get_world_3d()
++	if world==null or not world.space.is_valid() or car.get_world_3d()!=world:
++		return {}
++	var space := world.space
++	var slot: int = row["slot"]
++	var rids: Variant = panels.get("rids")
++	var registered: Variant = panels.get("panels")
++	var leaves: Variant = panels.get("leaves")
++	var doors: Variant = car.get("doors")
++	if slot<1 or slot>3 or not rids is Array or rids.size()!=7 or rids[0]!=car.get_rid() \
++			or not registered is Array or registered.size()!=6 or not leaves is Array or leaves.size()!=6 \
++			or not doors is Array or doors.size()!=6:
++		return {}
++	var chassis_native: Variant = _body_world_pose(car,world,space,PhysicsServer3D.BODY_MODE_RIGID,frame)
++	if not chassis_native is Transform3D or chassis_native!=car.global_transform:
++		return {}
++	var chassis: Transform3D = chassis_native
++	# No subject leaf may nominate its own expected pose. Use the applied
++	# chassis state, independently agreed phase and pinned authored closed pivots.
++	var pivots := PICKUP_PANEL_PIVOTS if slot==3 else SUV_PANEL_PIVOTS
++	var applied: Array = []
++	for i: int in range(PANEL_NAMES.size()):
++		var panel := doors[i] as Node3D
++		if not _same_mount(panel,car) or panel.get_instance_id()!=registered[i]:
++			return {}
++		var leaf := panel.get("leaf") as AnimatableBody3D
++		if not _same_mount(leaf,panel) or leaf.get_instance_id()!=leaves[i] or leaf.get_rid()!=rids[i+1]:
++			return {}
++		var expected := chassis*Transform3D(Basis.IDENTITY,pivots[i])
++		if not expected.is_finite() or panel.global_transform!=expected or leaf.global_transform!=expected:
++			return {}
++		var physical: Variant = _body_world_pose(leaf,world,space,PhysicsServer3D.BODY_MODE_KINEMATIC,frame)
++		if not physical is Transform3D or physical!=expected or not _same_mount(leaf,panel) \
++				or leaf.global_transform!=expected or panel.global_transform!=expected:
++			return {}
++		applied.append([i,leaves[i],rids[i+1],physical])
++	if not _phase_current(frame) or not is_instance_valid(car) or car.global_transform!=chassis \
++			or _body_world_pose(car,world,space,PhysicsServer3D.BODY_MODE_RIGID,frame)!=chassis:
++		return {}
++	return {"contract":PHASE_CONTRACT,"frame":frame,"world":world.get_instance_id(),"space":space,
++		"vehicle":car.get_instance_id(),"chassis_rid":rids[0],"chassis":chassis,"leaves":applied}
++
++
+ func _mount_snapshot(row: Dictionary, car: RigidBody3D, frame: int) -> Dictionary:
+ 	# This reads only the current registrations. No terrain provider or ray.
+ 	var slot: int = row["slot"]
+@@ -489,7 +585,8 @@
+ 	var p: Dictionary = stamp["panel_signature"]
+ 	var g: Dictionary = stamp["ground"]
+ 	var s: Dictionary = g["server"]
+-	var values: Array = [MOUNT_DOMAIN,Policy.BASE,TREE,Policy.OWNER,OWNER_LR116,Policy.STAGE,epoch,stamp["slot"],stamp["actors"],
++	var values: Array = [MOUNT_DOMAIN,Policy.BASE,TREE,Policy.OWNER,OWNER_LR116,Policy.STAGE,
++		PHASE_CONTRACT,ENGINE_SOURCE_TAG,PROJECT_SHA256,epoch,stamp["slot"],stamp["actors"],
+ 		g["tile"],g["body"],g["body_rid"].get_id(),g["shape"],g["resource"],g["resource_rid"].get_id(),
+ 		g["ready_frame"],g["shape_frame"],s["owner"],s["index"],s["rid"].get_id(),s["frame"]]
+ 	for i: int in range(6):
+@@ -508,37 +605,43 @@
+ 	var current := _mount_snapshot(row,car,frame)
+ 	return not current.is_empty() and current==_mounted and _matches_expected(current,_expected_mount,scope)
+ 
+-func _read_scope(row: Dictionary, scope: int, frame: int, stamp: int, car: RigidBody3D, pose: Transform3D) -> bool:
++func _read_scope(row: Dictionary, scope: int, frame: int, stamp: int, car: RigidBody3D, pose: Transform3D, phase: Dictionary) -> bool:
+ 	if NATIVE_RECEIPT_SHA256.is_empty() or _scope!=scope or not is_instance_valid(car) or not Engine.is_in_physics_frame() \
+-			or frame!=Engine.get_physics_frames():
++			or phase.is_empty() or phase.get("frame")!=frame or not _phase_current(frame):
+ 		return false
+ 	var now := Time.get_ticks_msec()
+ 	if not Policy.same_sample(scope,_scope,_live_role(scope,now),_lease_role,stamp,now):
+ 		return false
+-	return car.global_transform==pose and _local_safe(car) and _mount_current(row,car,frame,scope)
+-
+-func _area_current(row: Dictionary, car: RigidBody3D, scope: int, frame: int, stamp: int, pose: Transform3D) -> bool:
+-	if not _read_scope(row,scope,frame,stamp,car,pose):
++	if car.global_transform!=pose or not _local_safe(car) or not _mount_current(row,car,frame,scope):
++		return false
++	if _panel_physics_stamp(row,car,frame,_mounted["panel_signature"])!=phase:
++		return false
++	var after := Time.get_ticks_msec()
++	return _phase_current(frame) and Policy.same_sample(scope,_scope,_live_role(scope,after),_lease_role,stamp,after) \
++		and is_instance_valid(car) and car.global_transform==pose and _local_safe(car)
++
++func _area_current(row: Dictionary, car: RigidBody3D, scope: int, frame: int, stamp: int, pose: Transform3D, phase: Dictionary) -> bool:
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 		return false
+ 	var landmark: Vector2 = row["center"]
+ 	var at := Vector3(landmark.x,row["ground_y"],landmark.y)
+ 	var ready: Variant = _stream.call("is_area_ready",pose.origin,4.25)
+-	if not _read_scope(row,scope,frame,stamp,car,pose) or not ready is bool or not ready:
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase) or not ready is bool or not ready:
+ 		return false
+ 	ready=_stream.call("is_area_ready",at,4.25)
+-	if not _read_scope(row,scope,frame,stamp,car,pose) or not ready is bool or not ready:
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase) or not ready is bool or not ready:
+ 		return false
+ 	if row["shore_child"]<0:
+ 		var cell: Variant = _stream.call("cell_for",at)
+-		if not _read_scope(row,scope,frame,stamp,car,pose) or cell!=row["cell"]:
++		if not _read_scope(row,scope,frame,stamp,car,pose,phase) or cell!=row["cell"]:
+ 			return false
+ 	return true
+ 
+ func _read_dry_tyre_support(row: Dictionary, car: RigidBody3D, scope: int, frame: int,
+-		stamp: int, pose: Transform3D) -> Dictionary:
+-	if not _read_scope(row,scope,frame,stamp,car,pose):
+-		return {}
+-	if not _area_current(row,car,scope,frame,stamp,pose):
++		stamp: int, pose: Transform3D, phase: Dictionary) -> Dictionary:
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase):
++		return {}
++	if not _area_current(row,car,scope,frame,stamp,pose,phase):
+ 		return {}
+ 	var first_ground: Dictionary = _mounted["ground"]
+ 	var panels: Dictionary = _mounted["panel_signature"]
+@@ -550,18 +653,20 @@
+ 	if space==null or space.direct_space_state==null or car.get_world_3d()!=space or live_stream.get_world_3d()!=space or live_player.get_world_3d()!=space:
+ 		return {}
+ 	var scene_space := space.direct_space_state
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase):
++		return {}
+ 	var rids: Array[RID] = panels["rids"]
+ 	var up := pose.basis.orthonormalized().y
+ 	var points: Array = Policy.PICKUP_ANCHORS if slot==3 else Policy.SUV_ANCHORS
+ 	var ray_length: float = Policy.PICKUP_RAY_M if slot==3 else Policy.SUV_RAY_M
+ 	var accepted_models: Array[float] = []
+ 	for i: int in range(points.size()):
+-		if not _read_scope(row,scope,frame,stamp,car,pose):
++		if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 			return {}
+ 		var origin: Vector3 = pose*points[i]
+ 		var ray := PhysicsRayQueryParameters3D.create(origin,origin-up*ray_length,1|16,rids)
+ 		var hit := scene_space.intersect_ray(ray)
+-		if not _read_scope(row,scope,frame,stamp,car,pose):
++		if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 			return {}
+ 		var body := hit.get("collider") as StaticBody3D
+ 		var index: Variant = hit.get("shape")
+@@ -572,18 +677,18 @@
+ 			return {}
+ 		var contact: Vector3 = hit["position"]
+ 		var normal: Vector3 = hit["normal"]
+-		if not contact.is_finite() or not _read_scope(row,scope,frame,stamp,car,pose):
++		if not contact.is_finite() or not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 			return {}
+ 		var ready: Variant = live_stream.call("is_ground_ready",contact)
+-		if not _read_scope(row,scope,frame,stamp,car,pose) or not ready is bool or not ready:
++		if not _read_scope(row,scope,frame,stamp,car,pose,phase) or not ready is bool or not ready:
+ 			return {}
+ 		var surveyed: Variant = live_game.call("_shore_height",contact.x,contact.z)
+-		if not _read_scope(row,scope,frame,stamp,car,pose) or not (surveyed is float or surveyed is int):
++		if not _read_scope(row,scope,frame,stamp,car,pose,phase) or not (surveyed is float or surveyed is int):
+ 			return {}
+ 		var water: Variant = live_player.call("water_surface_at",contact.x,contact.z)
+ 		# No previously captured object or physics state is read after the
+ 		# provider until the current epoch, world, role, frame and pose pass.
+-		if not _read_scope(row,scope,frame,stamp,car,pose):
++		if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 			return {}
+ 		if _game!=live_game or _stream!=live_stream or _player!=live_player or _game.get_world_3d()!=space:
+ 			return {}
+@@ -596,13 +701,13 @@
+ 		if modeled<=0.0:
+ 			return {}
+ 		accepted_models.append(modeled)
+-	if accepted_models.size()!=4 or not _read_scope(row,scope,frame,stamp,car,pose):
++	if accepted_models.size()!=4 or not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 		return {}
+ 	return {"ground":first_ground.duplicate(true),"panel_signature":panels.duplicate(true),"count":accepted_models.size(),
+-		"min_modeled_compression_m":accepted_models.min()}
+-
+-func _ground_still_current(row: Dictionary, frame: int, car: RigidBody3D, evidence: Dictionary) -> bool:
+-	return not evidence.is_empty() and evidence.get("count")==4 \
++		"min_modeled_compression_m":accepted_models.min(),"panel_world_pose":phase.duplicate(true)}
++
++func _ground_still_current(row: Dictionary, frame: int, car: RigidBody3D, evidence: Dictionary, phase: Dictionary) -> bool:
++	return not evidence.is_empty() and evidence.get("count")==4 and evidence.get("panel_world_pose")==phase \
+ 		and _panel_set(car,row["slot"])==evidence.get("panel_signature") \
+ 		and _ground_stamp(_anchor_ground(row,frame))==evidence.get("ground")
+ 
+@@ -614,33 +719,43 @@
+ 	if NATIVE_RECEIPT_SHA256.is_empty() or scope<=0 or scope!=_scope or id!=_vehicle \
+ 			or not Thread.is_main_thread() or not Engine.is_in_physics_frame():
+ 		return _result("hold","no_exact_local_observer_or_wrong_physics_scope",id)
++	var frame: int = Engine.get_physics_frames()
++	if not _phase_current(frame):
++		_reset_interval()
++		return _result("hold","no_independent_pre_node_solver_phase",id)
+ 	var stamp: int = Time.get_ticks_msec()
+ 	if not _live_role(scope,stamp):
+ 		revoke(scope)
+ 		return _result("hold","stale_owned_offline_role_or_expired_lease",id)
+ 	var row := Policy.bay(id)
+ 	var car: RigidBody3D = _fleet[row["slot"]]
+-	var frame: int = Engine.get_physics_frames()
+ 	var pose := car.global_transform
+-	if not _read_scope(row,scope,frame,stamp,car,pose):
++	var phase := _panel_physics_stamp(row,car,frame,_mounted.get("panel_signature",{}))
++	if phase.is_empty():
++		_reset_interval()
++		return _result("hold","applied_chassis_or_panel_pose_unmatched",id)
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 		if _scope==scope:
+ 			_reset_interval()
+ 		return _result("hold","original_mount_or_local_occupancy_changed",id)
+ 	if frame==_last_frame:
++		if _last_physics_stamp!=phase:
++			_reset_interval()
++			return _result("hold","same_frame_applied_panel_pose_changed",id)
+ 		return _result("observe","repeated_physics_frame_not_counted",id)
+ 	var at := pose.origin
+ 	var stock_height: Variant = _game.call("_shore_height",at.x,at.z)
+-	if not _read_scope(row,scope,frame,stamp,car,pose) or not (stock_height is float or stock_height is int) or not Policy.pose_fits(row,pose,float(stock_height)):
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase) or not (stock_height is float or stock_height is int) or not Policy.pose_fits(row,pose,float(stock_height)):
+ 		if _scope==scope:
+ 			_reset_interval()
+ 		return _result("hold","not_unoccupied_stationary_inside_dry_stock_bay_pose",id)
+-	var evidence := _read_dry_tyre_support(row,car,scope,frame,stamp,pose)
+-	if not _read_scope(row,scope,frame,stamp,car,pose):
++	var evidence := _read_dry_tyre_support(row,car,scope,frame,stamp,pose,phase)
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 		if _scope==scope:
+ 			revoke(scope)
+ 		return _result("hold","binding_changed_during_read_no_park_evidence",id)
+-	var still_supported := _ground_still_current(row,frame,car,evidence)
+-	if not _read_scope(row,scope,frame,stamp,car,pose):
++	var still_supported := _ground_still_current(row,frame,car,evidence,phase)
++	if not _read_scope(row,scope,frame,stamp,car,pose,phase):
+ 		if _scope==scope:
+ 			revoke(scope)
+ 		return _result("hold","binding_changed_at_final_support_read",id)
+@@ -661,6 +776,7 @@
+ 		_support_frame=ground["shape_frame"]
+ 		_panel_signature=evidence["panel_signature"]
+ 	_last_frame=frame
++	_last_physics_stamp=phase.duplicate(true)
+ 	_frames=mini(Policy.REQUIRED_FRAMES,_frames+1)
+ 	return _result("source_sample","four_original_ground_rays_with_positive_nominal_spring_model_only",id) \
+ 		if _frames==Policy.REQUIRED_FRAMES else _result("observe","await_uninterrupted_original_support_window",id)
+--- v3.1/dry_policy.gd
++++ v3.2/dry_policy.gd
+@@ -2,7 +2,7 @@
+ ## Exact stock IDs; geometry is a proposed witness envelope, not a delivered new bay.
+ const BASE := "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+ const OWNER := "9ae867f456c9e22bdc71b61f5ef97e4ec7d0a8d4"
+-const STAGE := "exact90_stock_dry_parking_observer_v3_1"
++const STAGE := "exact90_stock_dry_parking_observer_v3_2"
+ const IDS := ["beach","family_01_car","family_03_car","bogiston_pickup"]
+ const REQUIRED_FRAMES := 90
+ const MAX_LEASE_MS := 8000

@@ -1,0 +1,68 @@
+{
+  "additional_inert_float32_poses": 162,
+  "additive_candidate": {
+    "mounted": false,
+    "proposed_destination": "qa/lr116/traction_observer.gd",
+    "source": "additive/qa/lr116/traction_observer.gd"
+  },
+  "assignment": "LR-116",
+  "candidate_total_bytes_without_manifest": 98008,
+  "engine_or_native_run": false,
+  "external_publication": false,
+  "files": {
+    "README.md": {
+      "bytes": 9208,
+      "sha256": "14d562bb79d158433be5d66ac478b886c168b1926611a2022afd8d959b572d47"
+    },
+    "additive/qa/lr116/traction_observer.gd": {
+      "bytes": 8861,
+      "sha256": "e40c18236df91e53f69d928078ba9f004a61998c46b1577542b987f1080452ce"
+    },
+    "fixture-handoff.NON_RUNNABLE.json": {
+      "bytes": 3034,
+      "sha256": "d4e8a9d5ece33314fa48b653d5efe7bc05d269916931c457fef224cdecf391a8"
+    },
+    "source-replay.json": {
+      "bytes": 18160,
+      "sha256": "aad2047c577c75bf1c10ca9339451857a7e6f0803d11ae6926495db14a88f8b0"
+    },
+    "tooling/inert_reader.py": {
+      "bytes": 15395,
+      "sha256": "7b7f24fc81426b939adfa36f118000598a8ce089f716a8eb8d87ca84cee488e0"
+    },
+    "tooling/replay.py": {
+      "bytes": 14163,
+      "sha256": "bbd5e81944b09f4e0b286a6e654d79459a361d7241d947605d1748a5684830ba"
+    },
+    "tooling/stock_equations.py": {
+      "bytes": 15559,
+      "sha256": "d1f6d5acd304bdda5fd959bbe1f7b11f0b11c925a5ad757d22bf698a1a046057"
+    },
+    "tooling/traction_receipt.py": {
+      "bytes": 13628,
+      "sha256": "54d3b8f93accf59694cebaba212e9d6017af528d8f8bb5dcf826ed77ef294b28"
+    }
+  },
+  "named_source_controls": 302,
+  "owner_or_device_measurement": false,
+  "real_checkpoint_access": false,
+  "schema": "orom.lr116.j2-113-c.traction-source-freeze/1",
+  "status": "PASS_SOURCE_AND_INERT_CONTROLS_ONLY__NATIVE_AND_ORDINARY_OBSERVATION_HOLD",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_changes": false,
+  "stock_collider_attribution": false,
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "surface_holds": {
+    "gravel": "NO_AUTHORIZED_CAPTURE",
+    "ground": "NO_AUTHORIZED_CAPTURE",
+    "sand": "NO_AUTHORIZED_CAPTURE"
+  },
+  "task": "J2-113-C",
+  "test_counts": {
+    "equations": 55,
+    "inert_gd_tree": 109,
+    "reducer": 108,
+    "source": 30
+  },
+  "vehicle_git_blob": "96a752486d3a60a50f44a5af59143af98a7de474"
+}

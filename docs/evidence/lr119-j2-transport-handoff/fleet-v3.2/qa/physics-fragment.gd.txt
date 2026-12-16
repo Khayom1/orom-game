@@ -1,0 +1,80 @@
+func _independent_phase_attested(_frame: int) -> bool:
+	# No approved dispatcher or native receipt can bind a caller to the tagged
+	# SceneTree.physics_frame signal here. In particular Engine's flag alone includes
+	# node callbacks and cannot certify post-sync / pre-node timing. Fail closed.
+	return false
+
+func _phase_current(frame: int) -> bool:
+	return not NATIVE_RECEIPT_SHA256.is_empty() and Thread.is_main_thread() \
+		and frame>0 and Engine.is_in_physics_frame() and Engine.get_physics_frames()==frame \
+		and Engine.physics_ticks_per_second==60 and Engine.time_scale==1.0 \
+		and ProjectSettings.get_setting("physics/3d/physics_engine")=="GodotPhysics3D" \
+		and _independent_phase_attested(frame)
+
+func _pose_owner(body: PhysicsBody3D, world: World3D, space: RID, rid: RID, identity: int, mode: int, frame: int) -> bool:
+	if not _phase_current(frame) or not is_instance_valid(body) or not is_instance_valid(world) \
+			or not is_instance_valid(_game) or not body.is_inside_tree() or body.is_queued_for_deletion() \
+			or _game.get_world_3d()!=world or body.get_world_3d()!=world or world.space!=space \
+			or not space.is_valid() or not rid.is_valid() or body.get_rid()!=rid or body.get_instance_id()!=identity:
+		return false
+	return PhysicsServer3D.body_get_space(rid)==space and PhysicsServer3D.body_get_object_instance_id(rid)==identity \
+		and PhysicsServer3D.body_get_mode(rid)==mode
+
+func _body_world_pose(body: PhysicsBody3D, world: World3D, space: RID, mode: int, frame: int) -> Variant:
+	if not _phase_current(frame) or not is_instance_valid(body):
+		return null
+	var rid := body.get_rid()
+	var identity := body.get_instance_id()
+	if not _pose_owner(body,world,space,rid,identity,mode,frame):
+		return null
+	# This is the applied GLOBAL body frame, not its shape-relative frame, and
+	# not a pending kinematic target. It is not sourced from leaf.global_transform.
+	var value: Variant = PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM)
+	if not _pose_owner(body,world,space,rid,identity,mode,frame) or not value is Transform3D or not value.is_finite():
+		return null
+	return value
+
+func _panel_physics_stamp(row: Dictionary, car: RigidBody3D, frame: int, panels: Dictionary) -> Dictionary:
+	if not _phase_current(frame) or not is_instance_valid(_game) or not is_instance_valid(car) or panels.is_empty():
+		return {}
+	var world := _game.get_world_3d()
+	if world==null or not world.space.is_valid() or car.get_world_3d()!=world:
+		return {}
+	var space := world.space
+	var slot: int = row["slot"]
+	var rids: Variant = panels.get("rids")
+	var registered: Variant = panels.get("panels")
+	var leaves: Variant = panels.get("leaves")
+	var doors: Variant = car.get("doors")
+	if slot<1 or slot>3 or not rids is Array or rids.size()!=7 or rids[0]!=car.get_rid() \
+			or not registered is Array or registered.size()!=6 or not leaves is Array or leaves.size()!=6 \
+			or not doors is Array or doors.size()!=6:
+		return {}
+	var chassis_native: Variant = _body_world_pose(car,world,space,PhysicsServer3D.BODY_MODE_RIGID,frame)
+	if not chassis_native is Transform3D or chassis_native!=car.global_transform:
+		return {}
+	var chassis: Transform3D = chassis_native
+	# No subject leaf may nominate its own expected pose. Use the applied
+	# chassis state, independently agreed phase and pinned authored closed pivots.
+	var pivots := PICKUP_PANEL_PIVOTS if slot==3 else SUV_PANEL_PIVOTS
+	var applied: Array = []
+	for i: int in range(PANEL_NAMES.size()):
+		var panel := doors[i] as Node3D
+		if not _same_mount(panel,car) or panel.get_instance_id()!=registered[i]:
+			return {}
+		var leaf := panel.get("leaf") as AnimatableBody3D
+		if not _same_mount(leaf,panel) or leaf.get_instance_id()!=leaves[i] or leaf.get_rid()!=rids[i+1]:
+			return {}
+		var expected := chassis*Transform3D(Basis.IDENTITY,pivots[i])
+		if not expected.is_finite() or panel.global_transform!=expected or leaf.global_transform!=expected:
+			return {}
+		var physical: Variant = _body_world_pose(leaf,world,space,PhysicsServer3D.BODY_MODE_KINEMATIC,frame)
+		if not physical is Transform3D or physical!=expected or not _same_mount(leaf,panel) \
+				or leaf.global_transform!=expected or panel.global_transform!=expected:
+			return {}
+		applied.append([i,leaves[i],rids[i+1],physical])
+	if not _phase_current(frame) or not is_instance_valid(car) or car.global_transform!=chassis \
+			or _body_world_pose(car,world,space,PhysicsServer3D.BODY_MODE_RIGID,frame)!=chassis:
+		return {}
+	return {"contract":PHASE_CONTRACT,"frame":frame,"world":world.get_instance_id(),"space":space,
+		"vehicle":car.get_instance_id(),"chassis_rid":rids[0],"chassis":chassis,"leaves":applied}

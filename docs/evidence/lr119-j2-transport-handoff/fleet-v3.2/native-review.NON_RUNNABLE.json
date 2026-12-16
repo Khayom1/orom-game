@@ -1,0 +1,24 @@
+{
+  "schema": "orom.lr116.fleet-v3.2-native-review-not-runnable/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "stage": "exact90_stock_dry_parking_observer_v3_2",
+  "native_authority_receipt_sha256": null,
+  "approved_mount_digest_sha256": null,
+  "approved_current_seat": null,
+  "current_phase_attested": false,
+  "independent_dispatcher_present": false,
+  "prospective_phase": "godotphysics3d_scene_tree_pre_nodes_after_sync_exact_closed_pose_v1",
+  "native_pose_samples": 0,
+  "native_parking_samples": 0,
+  "actual_tyre_loads": 0,
+  "server_hidden_shape_disabled_read": false,
+  "mounted": false,
+  "stock_modified": false,
+  "allowed_real_actions": [],
+  "hold": [
+    "Independent exact-source and role/custody review",
+    "A separately approved exact tagged native build/backend and an independently implemented trusted dispatcher for this exact phase",
+    "Real-world transforms, original support attribution, actual load, braking and stationary behavior have no native evidence here"
+  ]
+}

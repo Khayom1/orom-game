@@ -1,0 +1,79 @@
+{
+  "actual_physics_or_load_measured": false,
+  "approved_native_dispatcher": false,
+  "assignment": "LR-116",
+  "bytes_excluding_manifest": 136856,
+  "check_counts": {
+    "inert_paths": 51,
+    "source": 51,
+    "standalone_syntax": 2
+  },
+  "directed_provider_tests": 696,
+  "earlier_worktrees_modified": false,
+  "external_publication_or_apk_or_ci": false,
+  "files": {
+    "README.md": {
+      "bytes": 6964,
+      "sha256": "9b2229e8ccac536b268ee4a94718c09ecdc3446404acd41ad0fe3da63a866449"
+    },
+    "game/lr116_fleet_v3_2/dry_parking_observer.gd": {
+      "bytes": 40633,
+      "sha256": "f69dd09206d1f2112406ad1b9952724eb8ed7c8d96538ec33e8b2c95ab84722c"
+    },
+    "game/lr116_fleet_v3_2/dry_policy.gd": {
+      "bytes": 5340,
+      "sha256": "d5c751e563519f35d3be1d4bc810f88194f0c976bb8217dceb6e14240b78df13"
+    },
+    "native-review.NON_RUNNABLE.json": {
+      "bytes": 1076,
+      "sha256": "c8c3827c3968cef9d882249704be79e2c5c9a7c5eea5c9df4f88121f0d810508"
+    },
+    "qa/author_builder.py": {
+      "bytes": 8367,
+      "sha256": "36fe24e0f2c440d4d186b99463b257759567a0686729affdf268935540851773"
+    },
+    "qa/narrow-delta.patch": {
+      "bytes": 20698,
+      "sha256": "7541e84ae0754b8a2587964b805e158dfae5ff2e6a67e93c6063e8b9a109fb6a"
+    },
+    "qa/physics-fragment.gd.txt": {
+      "bytes": 4654,
+      "sha256": "c252d065105decd2a5e016e751aa975e0050f5406bf47b37b67088eae5e91717"
+    },
+    "qa/replay_fleet_v3_2.py": {
+      "bytes": 36539,
+      "sha256": "7482879b8efd5a78ff5d14d1dd0c05be222d0dd18372bda2881b4548f8dba966"
+    },
+    "source-replay.json": {
+      "bytes": 12585,
+      "sha256": "bbd88f1cce5b6de8b29eb68de7b4012e8099b20f805c8bb9d4bb2d9a4cd3f503"
+    }
+  },
+  "independent_review_pending": true,
+  "named_checks": 104,
+  "native_admission": false,
+  "native_hidden_shape_disabled_bit_observed": false,
+  "native_or_device_started": false,
+  "native_pose_sample_count": 0,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "prospective_phase": "godotphysics3d_scene_tree_pre_nodes_after_sync_exact_closed_pose_v1",
+  "same_frame_global_state_read_back_in_inert_model_only": true,
+  "schema": "orom.lr116.fleet-v3.2-author-source-freeze/1",
+  "status": "PASS_NARROW_APPLIED_LEAF_GLOBAL_POSE_CORRECTION__INDEPENDENT_REVIEW_AND_NATIVE_HOLD",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_additive_paths_proposed_not_mounted": [
+    "game/lr116_fleet_v3_2/dry_parking_observer.gd",
+    "game/lr116_fleet_v3_2/dry_policy.gd"
+  ],
+  "stock_modified": false,
+  "syntax_is_not_engine_typechecking": true,
+  "task": "J2-113-C",
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "v31_independent_result_sha256": "f055962d6691b243a2e8de4c4f7a01645dcfac50670fb67f29ae5438a552aa7e",
+  "v31_manifest_sha256": "4eb251b078b6da78be8c91cd07d5c8f07c3726bb8753c8a08b0e59caf1d4d791",
+  "v31_observer_sha256": "a301ebb4f0a7b44ebd203e60393b7e94cef6e8e414c67e8dae8e58bdd36e2686",
+  "v31_residues_reproduced_and_held": 12
+}

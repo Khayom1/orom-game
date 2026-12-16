@@ -1,0 +1,77 @@
+{
+  "schema": "orom.lr116.j2-113-c.traction-handoff/1",
+  "task": "J2-113-C",
+  "scope": "#90 stock beach SUV, passive per-surface observations; no native execution or enrollment",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "vehicle_git_blob": "96a752486d3a60a50f44a5af59143af98a7de474",
+  "additive_path": "qa/lr116/traction_observer.gd",
+  "additive_sha256": "e40c18236df91e53f69d928078ba9f004a61998c46b1577542b987f1080452ce",
+  "admission": {
+    "decision": "HOLD",
+    "native_receipt_sha256": "",
+    "provides_launcher": false,
+    "mount": false,
+    "engine": false,
+    "live_game": false,
+    "controller_input": false,
+    "checkpoint_or_profile_io": false,
+    "media": false,
+    "device": false,
+    "remote": false,
+    "compiler": false,
+    "apk": false,
+    "ci": false,
+    "physical_results": false
+  },
+  "external_requirements_not_granted": [
+    "Independent source/shape/ownership and transform review of exact complete composition; custody and native-use authorization.",
+    "A separately reviewed gate, stock #90 source identity receipt, session continuity, offline single local role, fresh isolated disposable profile and zero access to real user saves.",
+    "A physically observed ordinary local driver, single current beach SUV, no staging/spawning/injected controls. A controlled capture phase after ProductWorld, no forced drive or clock changes.",
+    "Separate review of lossless held telemetry and comparison trace. Identity/RID, support loads, surface attribution and independent slip are not certified here."
+  ],
+  "future_data_only": {
+    "sample_schema": "orom.lr116.beach-stock-sample/1",
+    "mode": "60 Hz simulated time, every observation; not wall-clock performance",
+    "sequence": [
+      "driver power",
+      "driver coast",
+      "driver service brake",
+      "optional pedal release before exit",
+      "forced exit brake (not driver service brake)",
+      "first parked sample + 120 settle intervals + 600 measured intervals"
+    ],
+    "cases": [
+      {
+        "surface": "gravel",
+        "state": "HOLD_NO_OBSERVATIONS",
+        "vehicle": "beach",
+        "all_four_stored_positive_unclamped_contacts": true,
+        "vehicle_wetness": 0
+      },
+      {
+        "surface": "ground",
+        "state": "HOLD_NO_OBSERVATIONS",
+        "vehicle": "beach",
+        "all_four_stored_positive_unclamped_contacts": true,
+        "vehicle_wetness": 0
+      },
+      {
+        "surface": "sand",
+        "state": "HOLD_NO_OBSERVATIONS",
+        "vehicle": "beach",
+        "all_four_stored_positive_unclamped_contacts": true,
+        "vehicle_wetness": 0
+      }
+    ],
+    "unobserved_not_assumed": [
+      "wetness changes from climate on beach SUV",
+      "pickup or family-car equivalence",
+      "independent slip velocity",
+      "actual solver force or load",
+      "actual patch collider or shape",
+      "uninterrupted ordinary input authenticity",
+      "physical handset performance"
+    ]
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "check_counts": {
+    "inert_paths": 51,
+    "source": 51,
+    "standalone_syntax": 2
+  },
+  "checks": {
+    "inert_paths": [
+      "literal_empty_receipt",
+      "nonempty_mock_receipt_without_dispatch_attester",
+      "coherent_yawed_6_applied_leaves_and_4_nominal_rays_1",
+      "independent_v32_precommit_and_no_v31_reuse_1",
+      "old_frame_seal_refused_1",
+      "classified_read_never_grants_actions_1",
+      "coherent_yawed_6_applied_leaves_and_4_nominal_rays_2",
+      "independent_v32_precommit_and_no_v31_reuse_2",
+      "old_frame_seal_refused_2",
+      "classified_read_never_grants_actions_2",
+      "coherent_yawed_6_applied_leaves_and_4_nominal_rays_3",
+      "independent_v32_precommit_and_no_v31_reuse_3",
+      "old_frame_seal_refused_3",
+      "classified_read_never_grants_actions_3",
+      "all_12_exact_prior_false_positives_refused",
+      "every_registered_leaf_each_provider_boundary_translation_and_rotation",
+      "pre_provider_reject_mode_2",
+      "pre_provider_reject_applied_None",
+      "pre_provider_reject_applied_[1, 2, 3]",
+      "pre_provider_reject_uid_42",
+      "pre_provider_reject_space_foreign",
+      "nonfinite_basis_or_origin_does_not_certify",
+      "phase_gate_phase_node_physics_callback",
+      "phase_gate_phase_after_step",
+      "phase_gate_hz_30",
+      "phase_gate_backend_Jolt Physics",
+      "phase_gate_time_scale_2.0",
+      "phase_gate_main_thread_False",
+      "phase_gate_in_physics_False",
+      "queued_target_does_not_grant_applied_match",
+      "matching_applied_state_does_not_certify_hidden_queue_or_next_frame",
+      "same_injected_node_and_server_pose_not_a_reference",
+      "authoritative_chassis_and_scene_mismatch_held",
+      "incorrect_physical_pose_refuses_arm_even_if_local_mount_digest_same",
+      "body_stamp_refuses_frame_change_during_applied_getter",
+      "body_stamp_refuses_space_rebind_during_applied_getter",
+      "body_read_cannot_outlive_sample_time_budget",
+      "coherent_pose_change_on_duplicate_frame_resets_window",
+      "90_coherent_inert_frames_without_hashing_world_poses_across_frames",
+      "exact_v31_90_frame_inert_residual_recreated",
+      "90_frame_persisted_mismatch_no_positive_frame",
+      "hidden_per_shape_native_disabled_still_outside_readback",
+      "v31_registration_hold_retained_node_disabled",
+      "v31_registration_hold_retained_owner_disabled",
+      "v31_registration_hold_retained_box_resource_changed",
+      "v31_registration_hold_retained_box_transform_changed",
+      "v31_registration_hold_retained_server_actor",
+      "v31_registration_hold_retained_wrong_server_data",
+      "v31_registration_hold_retained_coherent_owner_change",
+      "v31_registration_hold_retained_ground_resource_change",
+      "v31_registration_hold_retained_terrain_ready_changed"
+    ],
+    "source": [
+      "exact_six_v31_frozen_files",
+      "peer_manifest_binds_exact_observer_and_ordered_residue",
+      "peer_report_classification_no_native",
+      "only_narrow_expected_observer_functions_changed",
+      "policy_only_changes_stage_marker",
+      "portable_patch_reconstructs_exact_source_delta",
+      "stock_car_fleet_role_bays_shore_and_panels_inherited_exactly",
+      "admission_literal_blank_and_phase_attester_always_false",
+      "phase_and_stock_project_and_engine_pin_received",
+      "body_mode_space_and_instance_before_and_after_finite_typed_global_state",
+      "expected_leaf_pose_composed_from_independent_applied_chassis_and_stock_pivots",
+      "phase_seal_is_not_a_cross_frame_mount_digest_field",
+      "late_frame_and_elapsed_recheck",
+      "original_nominal_rays_and_limits_remain",
+      "no_new_writer_launcher_or_runtime_connection",
+      "exact_local_public_commit_and_tree",
+      "same_17_stock_resources_in_new_cut",
+      "pinned_stock_game/main.tscn",
+      "pinned_stock_game/main.gd",
+      "pinned_stock_game/product_world.gd",
+      "pinned_stock_game/world_save.gd",
+      "pinned_stock_game/lan_session.gd",
+      "pinned_stock_game/world_stream.gd",
+      "pinned_stock_game/player.gd",
+      "pinned_stock_game/shore.gd",
+      "pinned_stock_game/rural_layout.gd",
+      "pinned_stock_game/village_layout.gd",
+      "pinned_stock_game/vehicle.gd",
+      "pinned_stock_game/village_vehicle.gd",
+      "pinned_stock_game/rural_pickup.gd",
+      "pinned_stock_game/pass_wagon.gd",
+      "pinned_stock_game/vehicle_door.gd",
+      "pinned_stock_game/pickup_tailgate.gd",
+      "pinned_stock_game/settlement.gd",
+      "pinned_stock_project.godot",
+      "project_has_tagged_backend_and_rate",
+      "stock_leaf_scene_sync_off",
+      "tagged_reference_animatable",
+      "tagged_reference_body",
+      "tagged_reference_local",
+      "tagged_reference_server_bindings",
+      "tagged_reference_native_server",
+      "tagged_reference_main_loop",
+      "tagged_reference_scene_tree",
+      "tagged_bound_getter_reaches_applied_global_transform",
+      "kinematic_queue_is_not_applied_state",
+      "no_scene_sync_when_enabled_flag_false",
+      "tagged_phase_precedes_node_process_and_actual_step",
+      "hidden_disabled_bit_has_no_bound_match",
+      "gds_backend_flag_not_treated_as_phase_admission",
+      "all_required_provider_returns_use_same_phase_guard"
+    ],
+    "standalone_syntax": [
+      "standalone_syntax_only_observer",
+      "standalone_syntax_only_policy"
+    ]
+  },
+  "exact_observer_sha256": "f69dd09206d1f2112406ad1b9952724eb8ed7c8d96538ec33e8b2c95ab84722c",
+  "exact_policy_sha256": "d5c751e563519f35d3be1d4bc810f88194f0c976bb8217dceb6e14240b78df13",
+  "inert": {
+    "actual_physics_samples": 0,
+    "all_panel_provider_mismatch_controls": 696,
+    "coherent_inert_consecutive_frames": 90,
+    "observational_limit": "Only bracket-visible applied transforms. No hidden disabled bit, future pending target, or fully reverted interior change observed.",
+    "prior_exact_residue_replaced": [
+      {
+        "ordinal": 1,
+        "slot": 1,
+        "stage": "ray",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 2,
+        "slot": 1,
+        "stage": "ready",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 3,
+        "slot": 1,
+        "stage": "height",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 4,
+        "slot": 1,
+        "stage": "water",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 1,
+        "slot": 2,
+        "stage": "ray",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 2,
+        "slot": 2,
+        "stage": "ready",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 3,
+        "slot": 2,
+        "stage": "height",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 4,
+        "slot": 2,
+        "stage": "water",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 1,
+        "slot": 3,
+        "stage": "ray",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 2,
+        "slot": 3,
+        "stage": "ready",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 3,
+        "slot": 3,
+        "stage": "height",
+        "v31_count": 4,
+        "v32_count": 0
+      },
+      {
+        "ordinal": 4,
+        "slot": 3,
+        "stage": "water",
+        "v31_count": 4,
+        "v32_count": 0
+      }
+    ],
+    "prior_negative_90_frame_window_now_held": true,
+    "real_phase_attested": false
+  },
+  "native_admission": false,
+  "native_or_real_vehicle_tests": 0,
+  "parser_pins": {
+    "gdscript.lark": "0d006ffdce0eec4c47f6356c215445fd142029d694e9245614ed8803fcd9d2e5",
+    "gdscript_indenter.py": "c20fdc6197d4e413ed1f3dd38641bda6059230900b395d8b973e4e33daa1ac07",
+    "parser.py": "7f38c7c2d4b1b95f404faf114ab2647835440e71f3d0956a176265c0ed78661a"
+  },
+  "prospective_phase": "godotphysics3d_scene_tree_pre_nodes_after_sync_exact_closed_pose_v1",
+  "result": "PASS_NARROW_APPLIED_LEAF_GLOBAL_POSE_CORRECTION__INDEPENDENT_REVIEW_AND_NATIVE_HOLD",
+  "reviewed_v31_independent_receipt": "f055962d6691b243a2e8de4c4f7a01645dcfac50670fb67f29ae5438a552aa7e",
+  "reviewed_v31_manifest": "4eb251b078b6da78be8c91cd07d5c8f07c3726bb8753c8a08b0e59caf1d4d791",
+  "reviewed_v31_observer": "a301ebb4f0a7b44ebd203e60393b7e94cef6e8e414c67e8dae8e58bdd36e2686",
+  "schema": "orom.lr116.fleet-v3.2.source-checks/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_blobs_and_sha256": {
+    "game/lan_session.gd": [
+      "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+      "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+    ],
+    "game/main.gd": [
+      "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    ],
+    "game/main.tscn": [
+      "4676d2643b5b667f8dfc82d6882ecb3563c3f86c",
+      "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21"
+    ],
+    "game/pass_wagon.gd": [
+      "55971268af2ceeab40c6d116965ea4bb2de60849",
+      "5c0b84f0665d01290a869d8c0ac4f6539984f8a60303e5f01b36e6c2a20f0c9c"
+    ],
+    "game/pickup_tailgate.gd": [
+      "2ba3e0465759748cc89b25400895b55a1fbd45f1",
+      "c58b5e29624898f71e88611ee8adf1f8f3e1f2af6c3e84975b9d40828d98555f"
+    ],
+    "game/player.gd": [
+      "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+      "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+    ],
+    "game/product_world.gd": [
+      "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+      "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    ],
+    "game/rural_layout.gd": [
+      "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    ],
+    "game/rural_pickup.gd": [
+      "254bcdc6abe9c38d8010f5b68c7bf8f050178aca",
+      "89a290b43310b499085d367f939acbfcfda1d4cfcfe084e272a382bd4946d615"
+    ],
+    "game/settlement.gd": [
+      "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+      "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+    ],
+    "game/shore.gd": [
+      "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    ],
+    "game/vehicle.gd": [
+      "96a752486d3a60a50f44a5af59143af98a7de474",
+      "339fad507e693c240a6dfc076146dfd279883ed848db6626f15f255a9cf552a5"
+    ],
+    "game/vehicle_door.gd": [
+      "2506e8d30a468198f85b23178b312c51fc21f06f",
+      "42c6592a222c3e4a04fc4d281c1cdbad07b3cac1d3d31398f71100eb034c1c6c"
+    ],
+    "game/village_layout.gd": [
+      "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    ],
+    "game/village_vehicle.gd": [
+      "04b638e05607f28bf431afbd49cac95c92ec8ced",
+      "2be4c4838554f1f0cdf17277d0c67665021daaeb3d6b067b1d03b7e9d6357c02"
+    ],
+    "game/world_save.gd": [
+      "18066e9479863defd7d6a8700a25ba9ec8f45153",
+      "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    ],
+    "game/world_stream.gd": [
+      "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+      "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+    ],
+    "project.godot": [
+      "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    ]
+  },
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "tagged_engine_source": "35e80b3a8822a9df9be390814b62f44c0a9c69e8",
+  "tagged_source_pins": {
+    "animatable": [
+      "407e23a57ee1b597035a957fc1e9937fac38a2f7",
+      "c1013b5e8aa6b46dc41b432c43772119593ee24479527adf193d8c803215bef3"
+    ],
+    "body": [
+      "397eb0d544bd406dc3b0a21530d2e7eac2586d6d",
+      "6bde36aaa736d5e3126d4616c9253215996a84ddf8c2a1941d20ee121aa538f0"
+    ],
+    "local": [
+      "b8a3fe478221abaa2e3eae7628b28fdc91a004a2",
+      "f7bf88e4e5b33c593ddd79256888000d9e20d4f014f4b4a3763ca02b25c76e17"
+    ],
+    "main_loop": [
+      "7dc15057ad96bfa86b16ba99621ef1289e074656",
+      "a286542613447670ac3a8b409ae8af0a2dea3bb63b9a8829dfb4d4a3f7879c6a"
+    ],
+    "native_server": [
+      "66ca5ca223b7f8ed6324524b7f82ab143593d18b",
+      "3d0abb21d322589d7f6ffa5850e3a3ac75897ce66559a747e2297d15a721fe83"
+    ],
+    "scene_tree": [
+      "78e2181da18e6792ba51b318365fd4ee5f08a27d",
+      "ff390847c015422bfdb1f4401bc393ddedb1d04f327cc320e298ba700bbd8394"
+    ],
+    "server_bindings": [
+      "b1e0905c08e332d6694f2c6f7c83d56f49f2f014",
+      "12e3a2b3d256ca5e1052ac8cc458f8f9a461e7cd48d03d1179fdba2a8dbf7296"
+    ]
+  }
+}
