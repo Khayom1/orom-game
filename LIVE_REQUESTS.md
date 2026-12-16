@@ -637,6 +637,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Keep five engineering slots and independent reviewer occupied where actual authorized work exists; reconcile prior LR-066 and avoid duplicate work. Recheck ledger on handoffs and before closure; continue until accepted deliverables or genuine platform blocker, record exact evidence and request new scope when exhausted. No fake activity or limit evasion.
 - Use only new disjoint subdirectories within existing authorized J2 asset/evidence paths; preserve #49/#64 and J1 scope, exact base, independent review and zero extra cost. Follow LR-037/047/059/061/067. Acceptance requires actual committed assets/evidence and reviewed PR, not plans or visual claims alone. Numerical targets are proposed engineering minimums.
 
+### LR-077 — Verify and use supported Persistent Reasoning
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently, each for its own workers only.
+- Owner requests each JARVIS to verify whether the actual environment exposes Persistent Reasoning or an equivalent officially supported long-running reasoning mode for the required GPT-6.3 Astra Ultra model and delegated workers. Consult current official documentation and actual platform controls/metadata; distinguish coordinator and worker eligibility, API-only features and current environment access. Do not infer activation from a prompt or invent capabilities.
+- If genuinely available within existing authorized resources and zero additional cost, enable it for eligible agents on substantial unfinished tasks, preserving current work, scope isolation, independent review and model restrictions. Do not restart productive work unnecessarily, purchase API usage, bypass limits or substitute models. If unavailable or unverifiable, continue authorized existing work and report exact limitation.
+- Both JARVIS instances must separately acknowledge and record availability, actual activation evidence, eligible worker count, limitations and ongoing task disposition in this ledger. No routine chat reports; follow LR-037/047/059/067. Completion applies to verified capability assessment and configuration, not guaranteed completion of other tasks.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
