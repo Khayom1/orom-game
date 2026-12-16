@@ -1,0 +1,1235 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "glyphs": {
+    "font_checked": true,
+    "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "missing_from_font": [],
+    "not_observed_special": [
+      "Ғ",
+      "Ӣ",
+      "Ӯ"
+    ],
+    "observed_special": [
+      "ғ",
+      "Қ",
+      "қ",
+      "Ҳ",
+      "ҳ",
+      "Ҷ",
+      "ҷ",
+      "ӣ",
+      "ӯ"
+    ]
+  },
+  "keyed_translation_coverage": "unverified; direct GDScript literals, no parallel locale catalog in this scan",
+  "rows": [
+    {
+      "issues": [],
+      "line": 46,
+      "path": "game/settings_panel.gd",
+      "text": "ОРОМ · Танзимот"
+    },
+    {
+      "issues": [],
+      "line": 57,
+      "path": "game/settings_panel.gd",
+      "text": "Графика"
+    },
+    {
+      "issues": [],
+      "line": 57,
+      "path": "game/settings_panel.gd",
+      "text": "Сарфакор"
+    },
+    {
+      "issues": [],
+      "line": 57,
+      "path": "game/settings_panel.gd",
+      "text": "Мутавозин"
+    },
+    {
+      "issues": [],
+      "line": 57,
+      "path": "game/settings_panel.gd",
+      "text": "Баланд"
+    },
+    {
+      "issues": [],
+      "line": 58,
+      "path": "game/settings_panel.gd",
+      "text": "Ҳадди кадрҳо"
+    },
+    {
+      "issues": [],
+      "line": 58,
+      "path": "game/settings_panel.gd",
+      "text": "30 кадр/с"
+    },
+    {
+      "issues": [],
+      "line": 58,
+      "path": "game/settings_panel.gd",
+      "text": "60 кадр/с"
+    },
+    {
+      "issues": [],
+      "line": 58,
+      "path": "game/settings_panel.gd",
+      "text": "120 кадр/с"
+    },
+    {
+      "issues": [],
+      "line": 59,
+      "path": "game/settings_panel.gd",
+      "text": "Нишон додани FPS"
+    },
+    {
+      "issues": [],
+      "line": 60,
+      "path": "game/settings_panel.gd",
+      "text": "Мутобиқсозии худкори сифат"
+    },
+    {
+      "issues": [],
+      "line": 61,
+      "path": "game/settings_panel.gd",
+      "text": "Ҳассосияти нигоҳ"
+    },
+    {
+      "issues": [],
+      "line": 62,
+      "path": "game/settings_panel.gd",
+      "text": "Андозаи тугмаҳо"
+    },
+    {
+      "issues": [],
+      "line": 63,
+      "path": "game/settings_panel.gd",
+      "text": "Самти амудии баръакс"
+    },
+    {
+      "issues": [],
+      "line": 64,
+      "path": "game/settings_panel.gd",
+      "text": "Зернависҳои тоҷикӣ"
+    },
+    {
+      "issues": [],
+      "line": 65,
+      "path": "game/settings_panel.gd",
+      "text": "Садои табиат"
+    },
+    {
+      "issues": [],
+      "line": 66,
+      "path": "game/settings_panel.gd",
+      "text": "Қадамҳо ва таъсирҳо"
+    },
+    {
+      "issues": [],
+      "line": 68,
+      "path": "game/settings_panel.gd",
+      "text": "Овози персонажҳо"
+    },
+    {
+      "issues": [],
+      "line": 69,
+      "path": "game/settings_panel.gd",
+      "text": "Мусиқии ором"
+    },
+    {
+      "issues": [],
+      "line": 70,
+      "path": "game/settings_panel.gd",
+      "text": "Нишондиҳандаҳои иҷро"
+    },
+    {
+      "issues": [],
+      "line": 71,
+      "path": "game/settings_panel.gd",
+      "text": "Нигоҳ доштани ташхиси дастгоҳ"
+    },
+    {
+      "issues": [],
+      "line": 72,
+      "path": "game/settings_panel.gd",
+      "text": "Манзараи бе тугмаҳо"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 75,
+      "path": "game/settings_panel.gd",
+      "text": "Ҳама чиз дар дастгоҳ мемонад. Бозӣ офлайн аст.\n30, 60 ё 120 — ҳадди интихобшуда; суръати воқеӣ\nаз дастгоҳ ва манзара вобаста аст."
+    },
+    {
+      "issues": [],
+      "line": 78,
+      "path": "game/settings_panel.gd",
+      "text": "Бозгашт ба соҳил"
+    },
+    {
+      "issues": [],
+      "line": 141,
+      "path": "game/settings_panel.gd",
+      "text": "Санҷиши дастгоҳ"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 142,
+      "path": "game/settings_panel.gd",
+      "text": "Ҳолатро интихоб кунед ва худатон бозӣ кунед. Садо, одамон ва нигоҳдории худкор фаъол мемонанд. Натиҷа танҳо бозии воқеии шумо дар ҳамин дастгоҳро чен мекунад."
+    },
+    {
+      "issues": [],
+      "line": 143,
+      "path": "game/settings_panel.gd",
+      "text": "Ҳолати санҷиш"
+    },
+    {
+      "issues": [],
+      "line": 147,
+      "path": "game/settings_panel.gd",
+      "text": "Давомнокии бозӣ"
+    },
+    {
+      "issues": [],
+      "line": 149,
+      "path": "game/settings_panel.gd",
+      "text": "%d сония"
+    },
+    {
+      "issues": [],
+      "line": 151,
+      "path": "game/settings_panel.gd",
+      "text": "Оғози санҷиш"
+    },
+    {
+      "issues": [],
+      "line": 153,
+      "path": "game/settings_panel.gd",
+      "text": "Қатъ ва нигоҳ доштани натиҷа"
+    },
+    {
+      "issues": [],
+      "line": 154,
+      "path": "game/settings_panel.gd",
+      "text": "Санҷиш оғоз нашудааст."
+    },
+    {
+      "issues": [],
+      "line": 156,
+      "path": "game/settings_panel.gd",
+      "text": "Нусха гирифтани натиҷа"
+    },
+    {
+      "issues": [],
+      "line": 166,
+      "path": "game/settings_panel.gd",
+      "text": " · Дар пасзамина"
+    },
+    {
+      "issues": [],
+      "line": 167,
+      "path": "game/settings_panel.gd",
+      "text": " · Меню ҷудогона ҳисоб мешавад"
+    },
+    {
+      "issues": [],
+      "line": 168,
+      "path": "game/settings_panel.gd",
+      "text": "%s: %.1f / %d с · %d кадр%s"
+    },
+    {
+      "issues": [],
+      "line": 168,
+      "path": "game/settings_panel.gd",
+      "text": "Санҷиш"
+    },
+    {
+      "issues": [],
+      "line": 170,
+      "path": "game/settings_panel.gd",
+      "text": "Натиҷа дар дастгоҳ нигоҳ дошта шуд: "
+    },
+    {
+      "issues": [],
+      "line": 171,
+      "path": "game/settings_panel.gd",
+      "text": "Санҷиш оғоз нашудааст."
+    },
+    {
+      "issues": [],
+      "line": 176,
+      "path": "game/settings_panel.gd",
+      "text": "Нусха гирифтани натиҷа"
+    },
+    {
+      "issues": [],
+      "line": 182,
+      "path": "game/settings_panel.gd",
+      "text": "Нусхабардорӣ дар ин муҳит дастрас нест."
+    },
+    {
+      "issues": [],
+      "line": 184,
+      "path": "game/settings_panel.gd",
+      "text": "Нусха гирифта шуд"
+    },
+    {
+      "issues": [],
+      "line": 7,
+      "path": "game/phone_ui.gd",
+      "text": "Зангҳо"
+    },
+    {
+      "issues": [],
+      "line": 7,
+      "path": "game/phone_ui.gd",
+      "text": "Паёмҳо"
+    },
+    {
+      "issues": [],
+      "line": 8,
+      "path": "game/phone_ui.gd",
+      "text": "Галерея"
+    },
+    {
+      "issues": [],
+      "line": 8,
+      "path": "game/phone_ui.gd",
+      "text": "Камера"
+    },
+    {
+      "issues": [],
+      "line": 9,
+      "path": "game/phone_ui.gd",
+      "text": "Харита"
+    },
+    {
+      "issues": [],
+      "line": 9,
+      "path": "game/phone_ui.gd",
+      "text": "Обу ҳаво"
+    },
+    {
+      "issues": [],
+      "line": 10,
+      "path": "game/phone_ui.gd",
+      "text": "Мусиқӣ"
+    },
+    {
+      "issues": [],
+      "line": 10,
+      "path": "game/phone_ui.gd",
+      "text": "Танзимот"
+    },
+    {
+      "issues": [],
+      "line": 11,
+      "path": "game/phone_ui.gd",
+      "text": "Тамосҳо"
+    },
+    {
+      "issues": [],
+      "line": 11,
+      "path": "game/phone_ui.gd",
+      "text": "Соат"
+    },
+    {
+      "issues": [],
+      "line": 12,
+      "path": "game/phone_ui.gd",
+      "text": "Барномаҳо"
+    },
+    {
+      "issues": [],
+      "line": 12,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳисобкунак"
+    },
+    {
+      "issues": [],
+      "line": 13,
+      "path": "game/phone_ui.gd",
+      "text": "Ёддоштҳо"
+    },
+    {
+      "issues": [],
+      "line": 13,
+      "path": "game/phone_ui.gd",
+      "text": "Чароғак"
+    },
+    {
+      "issues": [],
+      "line": 14,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳамроҳ"
+    },
+    {
+      "issues": [],
+      "line": 15,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷуфтҳо"
+    },
+    {
+      "issues": [],
+      "line": 15,
+      "path": "game/phone_ui.gd",
+      "text": "Нафас"
+    },
+    {
+      "issues": [],
+      "line": 145,
+      "path": "game/phone_ui.gd",
+      "text": "Асбобҳо"
+    },
+    {
+      "issues": [],
+      "line": 170,
+      "path": "game/phone_ui.gd",
+      "text": "Танзимоти зуд"
+    },
+    {
+      "issues": [],
+      "line": 189,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷустуҷӯ"
+    },
+    {
+      "issues": [],
+      "line": 224,
+      "path": "game/phone_ui.gd",
+      "text": "⌕   Ҷустуҷӯи барнома"
+    },
+    {
+      "issues": [],
+      "line": 235,
+      "path": "game/phone_ui.gd",
+      "text": "Соҳили Сарбанд"
+    },
+    {
+      "issues": [],
+      "line": 243,
+      "path": "game/phone_ui.gd",
+      "text": "Вақти OROM"
+    },
+    {
+      "issues": [],
+      "line": 250,
+      "path": "game/phone_ui.gd",
+      "text": "Батарея\nдастгоҳ"
+    },
+    {
+      "issues": [],
+      "line": 251,
+      "path": "game/phone_ui.gd",
+      "text": "Маълумот дастрас нест"
+    },
+    {
+      "issues": [],
+      "line": 280,
+      "path": "game/phone_ui.gd",
+      "text": "Ин барнома насб нашудааст."
+    },
+    {
+      "issues": [],
+      "line": 306,
+      "path": "game/phone_ui.gd",
+      "text": "Номи барнома"
+    },
+    {
+      "issues": [],
+      "line": 326,
+      "path": "game/phone_ui.gd",
+      "text": "Асбобҳо"
+    },
+    {
+      "issues": [],
+      "line": 332,
+      "path": "game/phone_ui.gd",
+      "text": "Барномаҳои бештар"
+    },
+    {
+      "issues": [],
+      "line": 349,
+      "path": "game/phone_ui.gd",
+      "text": "Чароғак"
+    },
+    {
+      "issues": [],
+      "line": 350,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷойгиршавӣ"
+    },
+    {
+      "issues": [],
+      "line": 351,
+      "path": "game/phone_ui.gd",
+      "text": "Экран"
+    },
+    {
+      "issues": [],
+      "line": 352,
+      "path": "game/phone_ui.gd",
+      "text": "Асосӣ"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 356,
+      "path": "game/phone_ui.gd",
+      "text": "Wi-Fi ба иҷозати бозигар пайваст мешавад. Ҷойгиршавӣ танҳо мавқеи дохили OROM аст."
+    },
+    {
+      "issues": [],
+      "line": 357,
+      "path": "game/phone_ui.gd",
+      "text": "Ба экран баргаштан"
+    },
+    {
+      "issues": [],
+      "line": 386,
+      "path": "game/phone_ui.gd",
+      "text": "ПОРТРЕТ"
+    },
+    {
+      "issues": [],
+      "line": 386,
+      "path": "game/phone_ui.gd",
+      "text": "АКС"
+    },
+    {
+      "issues": [],
+      "line": 386,
+      "path": "game/phone_ui.gd",
+      "text": "ВИДЕО"
+    },
+    {
+      "issues": [],
+      "line": 393,
+      "path": "game/phone_ui.gd",
+      "text": "Кашед: нигоҳ • видео бе садо"
+    },
+    {
+      "issues": [],
+      "line": 406,
+      "path": "game/phone_ui.gd",
+      "text": "%d файл · %.1f / 96 МиБ"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 408,
+      "path": "game/phone_ui.gd",
+      "text": "Аксу наворҳои аз ҷаҳони бозӣ гирифтаатон дар ин ҷо мемонанд."
+    },
+    {
+      "issues": [],
+      "line": 409,
+      "path": "game/phone_ui.gd",
+      "text": "Камераро кушоед"
+    },
+    {
+      "issues": [],
+      "line": 431,
+      "path": "game/phone_ui.gd",
+      "text": "Сарбанд"
+    },
+    {
+      "issues": [],
+      "line": 433,
+      "path": "game/phone_ui.gd",
+      "text": "▷ Пахш"
+    },
+    {
+      "issues": [],
+      "line": 434,
+      "path": "game/phone_ui.gd",
+      "text": "Видеои хомӯш"
+    },
+    {
+      "issues": [],
+      "line": 436,
+      "path": "game/phone_ui.gd",
+      "text": "Ба рӯйхат"
+    },
+    {
+      "issues": [],
+      "line": 437,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳазф"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 442,
+      "path": "game/phone_ui.gd",
+      "text": "Ин файл аз галереяи дохили бозӣ ҳазф шавад?"
+    },
+    {
+      "issues": [],
+      "line": 443,
+      "path": "game/phone_ui.gd",
+      "text": "Бекор"
+    },
+    {
+      "issues": [],
+      "line": 444,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳазф"
+    },
+    {
+      "issues": [],
+      "line": 452,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳама"
+    },
+    {
+      "issues": [],
+      "line": 454,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷойеро интихоб кунед."
+    },
+    {
+      "issues": [],
+      "line": 455,
+      "path": "game/phone_ui.gd",
+      "text": "Соҳил"
+    },
+    {
+      "issues": [],
+      "line": 456,
+      "path": "game/phone_ui.gd",
+      "text": "Меҳмонхона"
+    },
+    {
+      "issues": [],
+      "line": 457,
+      "path": "game/phone_ui.gd",
+      "text": "Мошин"
+    },
+    {
+      "issues": [],
+      "line": 459,
+      "path": "game/phone_ui.gd",
+      "text": "Мошинҳо"
+    },
+    {
+      "issues": [],
+      "line": 470,
+      "path": "game/phone_ui.gd",
+      "text": "Харитаи ҷаҳони OROM · кашед / наздик кунед"
+    },
+    {
+      "issues": [],
+      "line": 474,
+      "path": "game/phone_ui.gd",
+      "text": "%s · %.0f м\n%s"
+    },
+    {
+      "issues": [],
+      "line": 474,
+      "path": "game/phone_ui.gd",
+      "text": "Роҳи мошин; масофаи охир то даромад пиёда."
+    },
+    {
+      "issues": [],
+      "line": 474,
+      "path": "game/phone_ui.gd",
+      "text": "Самти мустақим; роҳро худ интихоб кунед."
+    },
+    {
+      "issues": [],
+      "line": 479,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷаҳон омода шуда истодааст."
+    },
+    {
+      "issues": [],
+      "line": 483,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳамроҳи шумо"
+    },
+    {
+      "issues": [],
+      "line": 484,
+      "path": "game/phone_ui.gd",
+      "text": "Нон · %d порча"
+    },
+    {
+      "issues": [],
+      "line": 485,
+      "path": "game/phone_ui.gd",
+      "text": "Нон хӯрдан"
+    },
+    {
+      "issues": [],
+      "line": 491,
+      "path": "game/phone_ui.gd",
+      "text": "Деҳаҳо"
+    },
+    {
+      "issues": [],
+      "line": 496,
+      "path": "game/phone_ui.gd",
+      "text": "Боғистон"
+    },
+    {
+      "issues": [],
+      "line": 496,
+      "path": "game/phone_ui.gd",
+      "text": "Чашмасор"
+    },
+    {
+      "issues": [],
+      "line": 497,
+      "path": "game/phone_ui.gd",
+      "text": "Хизмат кушода аст"
+    },
+    {
+      "issues": [],
+      "line": 497,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳоло хизмат баста аст"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 503,
+      "path": "game/phone_ui.gd",
+      "text": "Муносибатҳо ҳангоми суҳбат нишон дода мешаванд."
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 503,
+      "path": "game/phone_ui.gd",
+      "text": "Дар деҳаҳо %d нафар шуморо мешиносанд. Суҳбат ва рафторатон дар хотираи онҳо мемонад."
+    },
+    {
+      "issues": [],
+      "line": 505,
+      "path": "game/phone_ui.gd",
+      "text": "Нигоҳ доштани лаҳза"
+    },
+    {
+      "issues": [],
+      "line": 508,
+      "path": "game/phone_ui.gd",
+      "text": "Лаҳза нигоҳ дошта шуд."
+    },
+    {
+      "issues": [],
+      "line": 508,
+      "path": "game/phone_ui.gd",
+      "text": "Дар ин ҳолат сабти маҳаллӣ дастрас нест."
+    },
+    {
+      "issues": [],
+      "line": 513,
+      "path": "game/phone_ui.gd",
+      "text": "Пешгӯии ҳамин ҷаҳон"
+    },
+    {
+      "issues": [],
+      "line": 520,
+      "path": "game/phone_ui.gd",
+      "text": "Борон %d%% · шамол %.1f м/с"
+    },
+    {
+      "issues": [],
+      "line": 521,
+      "path": "game/phone_ui.gd",
+      "text": "Шамол %.1f м/с  ·  туман %d%%"
+    },
+    {
+      "issues": [],
+      "line": 522,
+      "path": "game/phone_ui.gd",
+      "text": "1 дақиқаи воқеӣ = 1 соати бозӣ"
+    },
+    {
+      "issues": [],
+      "line": 528,
+      "path": "game/phone_ui.gd",
+      "text": "Оҳангҳои аслии OROM · офлайн"
+    },
+    {
+      "issues": [],
+      "line": 539,
+      "path": "game/phone_ui.gd",
+      "text": "Экран ва садо"
+    },
+    {
+      "issues": [],
+      "line": 540,
+      "path": "game/phone_ui.gd",
+      "text": "Равшанӣ"
+    },
+    {
+      "issues": [],
+      "line": 541,
+      "path": "game/phone_ui.gd",
+      "text": "Мусиқӣ"
+    },
+    {
+      "issues": [],
+      "line": 542,
+      "path": "game/phone_ui.gd",
+      "text": "Хомӯш кардани экран"
+    },
+    {
+      "issues": [],
+      "line": 543,
+      "path": "game/phone_ui.gd",
+      "text": "Дӯстон дар Wi-Fi / Hotspot"
+    },
+    {
+      "issues": [],
+      "line": 546,
+      "path": "game/phone_ui.gd",
+      "text": "Номи шумо"
+    },
+    {
+      "issues": [],
+      "line": 549,
+      "path": "game/phone_ui.gd",
+      "text": "Кушодани ҷаҳон (Host)"
+    },
+    {
+      "issues": [],
+      "line": 551,
+      "path": "game/phone_ui.gd",
+      "text": "Пайваст шудан (Join)"
+    },
+    {
+      "issues": [],
+      "line": 552,
+      "path": "game/phone_ui.gd",
+      "text": "Қатъи пайвастшавӣ"
+    },
+    {
+      "issues": [],
+      "line": 553,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷойгиршавӣ: "
+    },
+    {
+      "issues": [],
+      "line": 553,
+      "path": "game/phone_ui.gd",
+      "text": "муштарак"
+    },
+    {
+      "issues": [],
+      "line": 553,
+      "path": "game/phone_ui.gd",
+      "text": "махфӣ"
+    },
+    {
+      "issues": [],
+      "line": 554,
+      "path": "game/phone_ui.gd",
+      "text": "Галерея ва маълумот"
+    },
+    {
+      "issues": [],
+      "line": 555,
+      "path": "game/phone_ui.gd",
+      "text": "Галерея · %.1f / 96 МиБ"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 557,
+      "path": "game/phone_ui.gd",
+      "text": "Телефони симулятсионии OROM. Барномаҳо дар дохили бозӣ кор мекунанд. Харита GPS-и воқеӣ нест. Зангҳо танҳо ба дӯстон дар LAN."
+    },
+    {
+      "issues": [],
+      "line": 574,
+      "path": "game/phone_ui.gd",
+      "text": "Соати дохили бозӣ"
+    },
+    {
+      "issues": [],
+      "line": 576,
+      "path": "game/phone_ui.gd",
+      "text": "Сониясанҷ · вақти фаъол"
+    },
+    {
+      "issues": [],
+      "line": 578,
+      "path": "game/phone_ui.gd",
+      "text": "Таваққуф"
+    },
+    {
+      "issues": [],
+      "line": 578,
+      "path": "game/phone_ui.gd",
+      "text": "Оғоз"
+    },
+    {
+      "issues": [],
+      "line": 579,
+      "path": "game/phone_ui.gd",
+      "text": "Аз нав"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 580,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳангоми пасзамина ё таваққуфи бозӣ сониясанҷ пеш намеравад."
+    },
+    {
+      "issues": [],
+      "line": 597,
+      "path": "game/phone_ui.gd",
+      "text": "Ифода нопурра аст."
+    },
+    {
+      "issues": [],
+      "line": 599,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳисоб имконнопазир аст."
+    },
+    {
+      "issues": [],
+      "line": 609,
+      "path": "game/phone_ui.gd",
+      "text": "Фикр ё хотираи соҳилро нависед…"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 615,
+      "path": "game/phone_ui.gd",
+      "text": "Худкор дар ҳамин дастгоҳ нигоҳ дошта мешавад."
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 618,
+      "path": "game/phone_ui.gd",
+      "text": "Барномаҳои хурди офлайн барои телефони OROM. Насби Android ё ҳисоби беруна лозим нест."
+    },
+    {
+      "issues": [],
+      "line": 620,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳисоби рӯзмарра"
+    },
+    {
+      "issues": [],
+      "line": 620,
+      "path": "game/phone_ui.gd",
+      "text": "Хотираҳои нигоҳдошта"
+    },
+    {
+      "issues": [],
+      "line": 620,
+      "path": "game/phone_ui.gd",
+      "text": "Нури воқеӣ дар ҷаҳон"
+    },
+    {
+      "issues": [],
+      "line": 620,
+      "path": "game/phone_ui.gd",
+      "text": "Бозии ёфтани ҷуфтҳо"
+    },
+    {
+      "issues": [],
+      "line": 620,
+      "path": "game/phone_ui.gd",
+      "text": "Ритми ороми нафас"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 632,
+      "path": "game/phone_ui.gd",
+      "text": "Чароғ воқеан рӯ ба пеши телефон равшан мекунад."
+    },
+    {
+      "issues": [],
+      "line": 633,
+      "path": "game/phone_ui.gd",
+      "text": "Хомӯш"
+    },
+    {
+      "issues": [],
+      "line": 633,
+      "path": "game/phone_ui.gd",
+      "text": "Равшан"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 638,
+      "path": "game/phone_ui.gd",
+      "text": "Дӯсти пайвастшуда нест. Аз Танзимот ҷаҳон кушоед ё бо IP-и маҳаллӣ ҳамроҳ шавед."
+    },
+    {
+      "issues": [],
+      "line": 645,
+      "path": "game/phone_ui.gd",
+      "text": "Паём"
+    },
+    {
+      "issues": [],
+      "line": 646,
+      "path": "game/phone_ui.gd",
+      "text": "Занг"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 653,
+      "path": "game/phone_ui.gd",
+      "text": "Паёмҳо ба дӯстони воқеан пайвастшудаи LAN мерасанд. Таърихи маҳаллӣ нигоҳ дошта мешавад."
+    },
+    {
+      "issues": [],
+      "line": 654,
+      "path": "game/phone_ui.gd",
+      "text": "Дӯстон / пайвастшавӣ"
+    },
+    {
+      "issues": [],
+      "line": 663,
+      "path": "game/phone_ui.gd",
+      "text": "Паёми шумо"
+    },
+    {
+      "issues": [],
+      "line": 666,
+      "path": "game/phone_ui.gd",
+      "text": "◎  Фиристодани ҷойи ман"
+    },
+    {
+      "issues": [],
+      "line": 681,
+      "path": "game/phone_ui.gd",
+      "text": "◎ Дар харита"
+    },
+    {
+      "issues": [],
+      "line": 690,
+      "path": "game/phone_ui.gd",
+      "text": "Занги воридотӣ"
+    },
+    {
+      "issues": [],
+      "line": 690,
+      "path": "game/phone_ui.gd",
+      "text": "Даъват…"
+    },
+    {
+      "issues": [],
+      "line": 690,
+      "path": "game/phone_ui.gd",
+      "text": "Пайваст · овози LAN"
+    },
+    {
+      "issues": [],
+      "line": 691,
+      "path": "game/phone_ui.gd",
+      "text": "Қабул"
+    },
+    {
+      "issues": [],
+      "line": 692,
+      "path": "game/phone_ui.gd",
+      "text": "Қатъ"
+    },
+    {
+      "issues": [],
+      "line": 692,
+      "path": "game/phone_ui.gd",
+      "text": "Рад"
+    },
+    {
+      "issues": [],
+      "line": 694,
+      "path": "game/phone_ui.gd",
+      "text": "Тамосҳои LAN"
+    },
+    {
+      "issues": [],
+      "line": 695,
+      "path": "game/phone_ui.gd",
+      "text": "Зангҳои охирин"
+    },
+    {
+      "issues": [
+        "truncation_risk_heuristic"
+      ],
+      "line": 697,
+      "path": "game/phone_ui.gd",
+      "text": "Ҳоло занге нест. Рақамҳои берун аз бозӣ истифода намешаванд."
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Анҷом ёфт"
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Рад шуд"
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Дастрас нест"
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Пайваст шуд"
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Баромад"
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Воридотӣ"
+    },
+    {
+      "issues": [],
+      "line": 700,
+      "path": "game/phone_ui.gd",
+      "text": "Занг"
+    },
+    {
+      "issues": [],
+      "line": 708,
+      "path": "game/phone_ui.gd",
+      "text": "Ҷуфтҳои якхеларо ёбед"
+    },
+    {
+      "issues": [],
+      "line": 709,
+      "path": "game/phone_ui.gd",
+      "text": "%d / 6 ҷуфт · %d кӯшиш"
+    },
+    {
+      "issues": [],
+      "line": 715,
+      "path": "game/phone_ui.gd",
+      "text": "Аз нав"
+    },
+    {
+      "issues": [],
+      "line": 735,
+      "path": "game/phone_ui.gd",
+      "text": "%d / 6 ҷуфт · %d кӯшиш"
+    },
+    {
+      "issues": [],
+      "line": 772,
+      "path": "game/phone_ui.gd",
+      "text": "Як лаҳза оромӣ"
+    },
+    {
+      "issues": [],
+      "line": 773,
+      "path": "game/phone_ui.gd",
+      "text": "Таваққуф"
+    },
+    {
+      "issues": [],
+      "line": 773,
+      "path": "game/phone_ui.gd",
+      "text": "Оғоз"
+    },
+    {
+      "issues": [],
+      "line": 774,
+      "path": "game/phone_ui.gd",
+      "text": "Ритми ихтиёрӣ · бе ҳисобу ҳадаф"
+    },
+    {
+      "issues": [],
+      "line": 788,
+      "path": "game/phone_ui.gd",
+      "text": "Оҳиста нафас гиред"
+    },
+    {
+      "issues": [],
+      "line": 788,
+      "path": "game/phone_ui.gd",
+      "text": "Оҳиста нафас бароред"
+    },
+    {
+      "issues": [],
+      "line": 788,
+      "path": "game/phone_ui.gd",
+      "text": "Як лаҳза оромӣ"
+    },
+    {
+      "issues": [],
+      "line": 793,
+      "path": "game/phone_ui.gd",
+      "text": "Ⅱ Таваққуф"
+    },
+    {
+      "issues": [],
+      "line": 793,
+      "path": "game/phone_ui.gd",
+      "text": "▷ Пахш"
+    },
+    {
+      "issues": [],
+      "line": 794,
+      "path": "game/phone_ui.gd",
+      "text": "%.1f с · бе садо"
+    },
+    {
+      "issues": [],
+      "line": 812,
+      "path": "game/phone_ui.gd",
+      "text": "●  %.1f / 12 с"
+    }
+  ],
+  "sources": [
+    {
+      "count": 42,
+      "duplicate_setting_keys": [],
+      "path": "game/settings_panel.gd",
+      "sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+    },
+    {
+      "count": 152,
+      "duplicate_setting_keys": [],
+      "path": "game/phone_ui.gd",
+      "sha256": "6b2d220df8079bf92b269c8fc213aeaf2dfd2506c458787ec782315c521ef207"
+    }
+  ]
+}
