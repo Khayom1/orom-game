@@ -81,9 +81,10 @@ def source_contract(root):
             homes[sid, hid] = family
     # Authoritative streamed infill definitions, not the NPC home graph.
     # Add only verified, represented geometry to the shared source contract.
-    infill = root / "game/rural_home_plots.gd"
-    if infill.is_file():
-        for row in list_literal(root, str(infill.relative_to(root)), "PLOTS"):
+    for source in ("game/rural_home_plots.gd", "game/bogiston_p023_home.gd"):
+        if not (root / source).is_file():
+            continue
+        for row in list_literal(root, source, "PLOTS"):
             sid, hid, family = row["site"], row["id"], row["household"]
             need(sid in sites and stable(hid) and stable(family) and (sid, hid) not in homes,
                  f"Duplicate or missing infill anchor {sid}/{hid}")
@@ -185,6 +186,7 @@ def relationship_graph(members, edges):
 
 def validate(value, contract, *, require_all_homes=False):
     sites, homes, original = contract
+    source_bound_families = {(site, family) for (site, _), family in homes.items()}
     keys(value, "schema_version population_id routine_templates households", "root")
     need(type(value["schema_version"]) is int and value["schema_version"] == 1
          and value["population_id"] == "orom_rural_roster", "Wrong roster revision")
@@ -208,6 +210,7 @@ def validate(value, contract, *, require_all_homes=False):
         else:
             keys(binding, "state plot_key", hid)
             place = binding["plot_key"]
+            need((site_id, hid) not in source_bound_families, f"Verified source home link missing: {hid}")
             need(state == "awaiting_placement" and stable(place) and place not in placements
                  and place not in sites[site_id], f"Duplicate or false proposed plot: {hid}")
             placements.add(place)

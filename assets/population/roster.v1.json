@@ -404,7 +404,7 @@
     {
       "id": "household_p023",
       "site_id": "bogiston",
-      "home_binding": {"state":"awaiting_placement","plot_key":"p023"},
+      "home_binding": {"state":"existing_home","home_id":"bog_infill_03"},
       "members": [
         {"id":"p023_n01","name":"Заррина","age_years":67,"life_stage":"elder","day_role":"gardening","routine":"garden"},
         {"id":"p023_n02","name":"Мақсуд","age_years":14,"life_stage":"adolescent","day_role":"study","routine":"school_am"},
