@@ -5,6 +5,9 @@ uniform vec3 dir_to_sun = vec3(0.65, 0.47, -0.6);
 uniform vec4 sky_state = vec4(1.0, 0.0, 0.2, 0.0); // day, twilight, cloud cover, approaching front
 uniform vec2 drift = vec2(0.0);
 uniform float mist = 0.0;
+// Linear Environment fog color and added weather extinction per metre.
+uniform vec4 weather_haze = vec4(0.0);
+uniform float weather_layer_height = 8.0;
 
 vec2 panorama_uv(vec3 d) {
     return vec2(fract(atan(d.x, -d.z) / TAU + 0.5), acos(clamp(d.y, -1.0, 1.0)) / PI);
@@ -61,6 +64,17 @@ vec4 ridge_sample(vec3 ray, bool reflection) {
 // A west-to-east pressure front occludes the sun before the first drops fall.
 // All texture reads in this body use explicit LOD; it contains no derivatives.
 vec3 lit_sky_prepared(vec3 ray, vec3 texel, bool reflection, vec4 land) {
+    float weather_opacity = 0.0;
+    if (weather_haze.a > 0.0) {
+        // Approximate a shallow layer with a finite horizontal path. Reflect
+        // the same layer below the horizon in the distant water continuation.
+        float path = 1200.0 / (1.0 + abs(ray.y) * (1200.0 / weather_layer_height));
+        weather_opacity = 1.0 - exp(-weather_haze.a * path);
+        // Once the mix rounds to full opacity, sky lighting cannot affect it.
+        if (weather_opacity == 1.0) {
+            return weather_haze.rgb;
+        }
+    }
     bool below_horizon = ray.y < 0.0;
     // The background lake mirrors the same ridges. This extends the finite
     // playable water mesh without a flat photographic horizon stripe.
@@ -105,7 +119,10 @@ vec3 lit_sky_prepared(vec3 ray, vec3 texel, bool reflection, vec4 land) {
     stone = mix(stone, stone * vec3(1.23, 0.83, 0.66), dusk * 0.57);
     color = mix(color, stone, land.a);
     if (below_horizon) color *= vec3(0.68, 0.77, 0.82);
-    return mix(color, horizon * 0.8, mist * (1.0 - smoothstep(0.0, 0.63, y)));
+    if (weather_opacity > 0.0) {
+        color = mix(color, weather_haze.rgb, weather_opacity);
+    }
+    return color;
 }
 
 vec3 lit_sky(vec3 ray, vec3 texel, bool reflection) {

@@ -6,6 +6,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,11 +38,22 @@ class RenderWorkTests(unittest.TestCase):
             self.assertEqual(row["sha256"], expected[row["original"]])
             self.assertEqual(hashlib.sha256((ROOT / row["fixture"]).read_bytes()).hexdigest(), row["sha256"])
 
-    def test_entire_weather_lighting_math_is_retained(self):
+    def test_sky_lighting_before_weather_scattering_is_retained(self):
         previous = (ROOT / "qa/fixtures/lake_sky_5ca9795.gdshaderinc").read_text()
         current = (ROOT / "shaders/lake_sky.gdshaderinc").read_text()
         old_body = body(previous, "lit_sky").replace("    vec4 land = ridge_sample(ray, reflection);\n", "")
-        self.assertEqual(old_body, body(current, "lit_sky_prepared"))
+        new_body = body(current, "lit_sky_prepared")
+        start = "    bool below_horizon"
+        old_end = "    return mix(color, horizon"
+        new_end = "    if (weather_opacity > 0.0)"
+        self.assertEqual(
+            old_body[old_body.index(start):old_body.index(old_end)],
+            new_body[new_body.index(start):new_body.index(new_end)],
+        )
+        self.assertIn("float weather_opacity = 0.0;", new_body)
+        self.assertIn("if (weather_haze.a > 0.0)", new_body)
+        self.assertIn("if (weather_opacity == 1.0)", new_body[:new_body.index(start)])
+        self.assertIn("mix(color, weather_haze.rgb, weather_opacity)", new_body)
 
     def test_branched_lighting_and_sampling_contain_no_derivatives(self):
         source = (ROOT / "shaders/lake_sky.gdshaderinc").read_text()
@@ -63,11 +75,16 @@ class RenderWorkTests(unittest.TestCase):
         self.assertIn("lit_sky_prepared(distant_ray, vec3(0.0), true, distant_land)", code[split:])
         self.assertIsNone(re.search(r"\b(?:dFdx|dFdy|fwidth|lit_sky|ridge_sample|ridge_reflection_lod|texture)\s*\(", code[split:]))
 
-    def test_all_prior_water_operations_are_identical(self):
+    def test_water_surface_and_clear_air_operations_are_identical(self):
         previous = (ROOT / "qa/fixtures/water_5ca9795.gdshader").read_text()
         current = (ROOT / "shaders/water.gdshader").read_text()
-        marker = "    // Blend to the same geometric horizon"
-        self.assertEqual(previous.split(marker)[0], current.split(marker)[0])
+        old_air = previous.index("    float air =")
+        new_air = current.index("    // Clear weather")
+        self.assertEqual(previous[:old_air], current[:new_air])
+        old_clear = previous[old_air:previous.index("    // Blend to the same geometric horizon")]
+        dry_branch = "if (mist == 0.0 && rain == 0.0) {"
+        new_clear = current[current.index(dry_branch) + len(dry_branch):current.index("    } else {", new_air)]
+        self.assertEqual(textwrap.dedent(old_clear).strip(), textwrap.dedent(new_clear).strip())
 
 
 if __name__ == "__main__":

@@ -73,6 +73,15 @@ func apply(state: Dictionary, eye: Vector3, delta: float, indoors: bool) -> void
 	var aerial_tint:=Color(0.39,0.50,0.57).lerp(Color(0.77,0.82,0.87),weather_tint)
 	env.fog_light_color = Color(0.106, 0.165, 0.29).lerp(aerial_tint.lerp(golden, dusk * 0.65), day)
 	env.fog_light_energy = lerpf(0.61, 0.86 - clouds * 0.40, day)
+	# Match the terrain's added weather extinction and linear fog color. Mist
+	# occupies a shallower layer than rain, so upper sky retains some detail.
+	var mist_extinction := mist * 0.071
+	var rain_extinction := strength * 0.012
+	var weather_extinction := mist_extinction + rain_extinction
+	var rain_share := rain_extinction / weather_extinction if weather_extinction > 0.0 else 0.0
+	var weather_layer_height := lerpf(8.0, 24.0, rain_share)
+	var fog_linear := env.fog_light_color.srgb_to_linear() * env.fog_light_energy
+	var weather_haze := Vector4(fog_linear.r, fog_linear.g, fog_linear.b, weather_extinction if env.fog_enabled else 0.0)
 	# Integral of wind, so a gust never jumps the clouds to a new position.
 	drift += Vector2(0.0044, 0.0014) * delta * (0.27 + state.wind)
 	for mat in [sky, water]:
@@ -80,6 +89,8 @@ func apply(state: Dictionary, eye: Vector3, delta: float, indoors: bool) -> void
 		mat.set_shader_parameter("sky_state", Vector4(day, dusk, clouds, state.front))
 		mat.set_shader_parameter("drift", drift)
 		mat.set_shader_parameter("mist", mist)
+		mat.set_shader_parameter("weather_haze", weather_haze)
+		mat.set_shader_parameter("weather_layer_height", weather_layer_height)
 	water.set_shader_parameter("rain", strength)
 	earth.set_shader_parameter("rain_wetness", state.wetness)
 	drops_clock = fposmod(drops_clock + delta, 1800.0)
