@@ -1,0 +1,220 @@
+{
+  "invalid_bounds_rejected": 6,
+  "invalid_triangle_index_rejected": 6,
+  "references_checked": [
+    "GLB local/channel layouts and world AABB",
+    "material/sampler objects",
+    "decoder-independent clinic PNG bytes and pixels",
+    "all rendered tiles and foreground counts in displayed PNG"
+  ],
+  "scope": "CPU source and existing reference image comparison; not native behavior or hardware output.",
+  "source_pairs": {
+    "clinic.far": {
+      "declared_position_extrema": 2,
+      "displayed_lit_tile_hashes_replayed": [
+        "front",
+        "angle",
+        "rear",
+        "entry"
+      ],
+      "parsed": {
+        "actual_bounds_m": [
+          [
+            -5.9200001,
+            0.0,
+            -3.72
+          ],
+          [
+            5.9200001,
+            4.9250002,
+            8.7299995
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [
+          "9e1d279c60455efdd68a7b2641d1d64c4d60e747d37ae9c47b36266b6a7d35dd"
+        ],
+        "embedded_texture_bytes": 996,
+        "material_policy_sha256": "b304b0aa829f6e27b973c9f91a459660b6c78c37bf5553b915c84c1fe2512651",
+        "material_records": 2,
+        "source_draw_primitives": 2,
+        "texture_sha256": [
+          "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8"
+        ],
+        "triangles": 1336,
+        "vertex_records": 2676
+      },
+      "source_git_blob": "7cb6652730ded69db92c6fb92db1df0293fbf9af",
+      "source_sha256": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58"
+    },
+    "clinic.near": {
+      "declared_position_extrema": 2,
+      "displayed_lit_tile_hashes_replayed": [
+        "front",
+        "angle",
+        "rear",
+        "entry"
+      ],
+      "parsed": {
+        "actual_bounds_m": [
+          [
+            -5.9200001,
+            0.0,
+            -3.72
+          ],
+          [
+            5.9200001,
+            4.9250002,
+            8.7299995
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [
+          "9e1d279c60455efdd68a7b2641d1d64c4d60e747d37ae9c47b36266b6a7d35dd"
+        ],
+        "embedded_texture_bytes": 996,
+        "material_policy_sha256": "b304b0aa829f6e27b973c9f91a459660b6c78c37bf5553b915c84c1fe2512651",
+        "material_records": 2,
+        "source_draw_primitives": 2,
+        "texture_sha256": [
+          "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8"
+        ],
+        "triangles": 5880,
+        "vertex_records": 11812
+      },
+      "source_git_blob": "d94e91827ba48ada3b057d30407c560b3ddd0db8",
+      "source_sha256": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732"
+    },
+    "school.far": {
+      "declared_position_extrema": 1,
+      "displayed_lit_tile_hashes_replayed": [
+        "front",
+        "angle",
+        "rear",
+        "entry"
+      ],
+      "parsed": {
+        "actual_bounds_m": [
+          [
+            -5.96,
+            -0.25,
+            -4.8000002
+          ],
+          [
+            5.96,
+            5.1444998,
+            4.8000002
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "embedded_texture_bytes": 0,
+        "material_policy_sha256": "9f39d39a18a228ba05befcc6b4117291fd611b9495d3bd3fb850b383496d0aff",
+        "material_records": 1,
+        "source_draw_primitives": 1,
+        "texture_sha256": [],
+        "triangles": 588,
+        "vertex_records": 1178
+      },
+      "source_git_blob": "060456e5fd5c5073d6f56d264d6403ca58c0c6d0",
+      "source_sha256": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212"
+    },
+    "school.near": {
+      "declared_position_extrema": 3,
+      "displayed_lit_tile_hashes_replayed": [
+        "front",
+        "angle",
+        "rear",
+        "entry"
+      ],
+      "parsed": {
+        "actual_bounds_m": [
+          [
+            -5.96,
+            -0.25,
+            -4.8289204
+          ],
+          [
+            5.96,
+            5.15556,
+            4.8289204
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "embedded_texture_bytes": 0,
+        "material_policy_sha256": "9f39d39a18a228ba05befcc6b4117291fd611b9495d3bd3fb850b383496d0aff",
+        "material_records": 1,
+        "source_draw_primitives": 3,
+        "texture_sha256": [],
+        "triangles": 4186,
+        "vertex_records": 8374
+      },
+      "source_git_blob": "8ea41a9bb540c19d8aacbf9667d4f1a3dee9b7c0",
+      "source_sha256": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47"
+    },
+    "visitor.far": {
+      "declared_position_extrema": 11,
+      "displayed_lit_tile_hashes_replayed": [
+        "front",
+        "angle",
+        "rear",
+        "entry"
+      ],
+      "parsed": {
+        "actual_bounds_m": [
+          [
+            -4.6399999,
+            -0.045,
+            -3.5799999
+          ],
+          [
+            4.6399999,
+            4.046,
+            7.9200001
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "embedded_texture_bytes": 0,
+        "material_policy_sha256": "cd19e559fd633287312bc24fc0f19f8603c965d8600365dfa4ab7262489258c6",
+        "material_records": 11,
+        "source_draw_primitives": 11,
+        "texture_sha256": [],
+        "triangles": 580,
+        "vertex_records": 1013
+      },
+      "source_git_blob": "e10d0a4cdcc64975e52b5f4a3c0ced704628a1ce",
+      "source_sha256": "3924a2be0236b91203bf725acdd946f75e9f5abc3b3926c730acc551c52a5eb4"
+    },
+    "visitor.near": {
+      "declared_position_extrema": 17,
+      "displayed_lit_tile_hashes_replayed": [
+        "front",
+        "angle",
+        "rear",
+        "entry"
+      ],
+      "parsed": {
+        "actual_bounds_m": [
+          [
+            -4.6399999,
+            -0.045,
+            -3.5799999
+          ],
+          [
+            4.6399999,
+            4.046,
+            7.9200001
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "embedded_texture_bytes": 0,
+        "material_policy_sha256": "195acf443ffbf5971f12268487b60fc4450b7746f8fdd441ab32489be2d69bd1",
+        "material_records": 17,
+        "source_draw_primitives": 17,
+        "texture_sha256": [],
+        "triangles": 2352,
+        "vertex_records": 4379
+      },
+      "source_git_blob": "7b648e2c95e1bc9eb7010b74c3b8eabe06b02f77",
+      "source_sha256": "dd31cec27246f784521ac53958a111390a291bcc421f2e80921ec538cb1d3872"
+    }
+  },
+  "topology_and_tiles": "PASS"
+}

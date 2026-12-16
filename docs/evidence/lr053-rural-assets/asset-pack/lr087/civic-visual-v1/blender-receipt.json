@@ -1,0 +1,130 @@
+{
+  "blender": "4.3.2",
+  "observed": {
+    "clinic.far": {
+      "imported_images_wh": [
+        [
+          512,
+          128
+        ]
+      ],
+      "loop_triangles": 1336,
+      "materials": 2,
+      "max_reference_bounds_distance_m": 4e-08,
+      "mesh_objects": 1,
+      "source_coordinate_bounds_m": [
+        [
+          -5.92,
+          0.0,
+          -3.72
+        ],
+        [
+          5.92,
+          4.925,
+          8.73
+        ]
+      ]
+    },
+    "clinic.near": {
+      "imported_images_wh": [
+        [
+          512,
+          128
+        ]
+      ],
+      "loop_triangles": 5880,
+      "materials": 2,
+      "max_reference_bounds_distance_m": 4e-08,
+      "mesh_objects": 1,
+      "source_coordinate_bounds_m": [
+        [
+          -5.92,
+          0.0,
+          -3.72
+        ],
+        [
+          5.92,
+          4.925,
+          8.73
+        ]
+      ]
+    },
+    "school.far": {
+      "imported_images_wh": [],
+      "loop_triangles": 588,
+      "materials": 1,
+      "max_reference_bounds_distance_m": 4e-08,
+      "mesh_objects": 1,
+      "source_coordinate_bounds_m": [
+        [
+          -5.96,
+          -0.25,
+          -4.8
+        ],
+        [
+          5.96,
+          5.1445,
+          4.8
+        ]
+      ]
+    },
+    "school.near": {
+      "imported_images_wh": [],
+      "loop_triangles": 4186,
+      "materials": 1,
+      "max_reference_bounds_distance_m": 4e-08,
+      "mesh_objects": 3,
+      "source_coordinate_bounds_m": [
+        [
+          -5.96,
+          -0.25,
+          -4.82892
+        ],
+        [
+          5.96,
+          5.15556,
+          4.82892
+        ]
+      ]
+    },
+    "visitor.far": {
+      "imported_images_wh": [],
+      "loop_triangles": 580,
+      "materials": 11,
+      "max_reference_bounds_distance_m": 3e-08,
+      "mesh_objects": 1,
+      "source_coordinate_bounds_m": [
+        [
+          -4.64,
+          -0.045,
+          -3.58
+        ],
+        [
+          4.64,
+          4.046,
+          7.92
+        ]
+      ]
+    },
+    "visitor.near": {
+      "imported_images_wh": [],
+      "loop_triangles": 2352,
+      "materials": 17,
+      "max_reference_bounds_distance_m": 3e-08,
+      "mesh_objects": 1,
+      "source_coordinate_bounds_m": [
+        [
+          -4.64,
+          -0.045,
+          -3.58
+        ],
+        [
+          4.64,
+          4.046,
+          7.92
+        ]
+      ]
+    }
+  },
+  "scope": "desktop importer geometry and embedded image only; no native solver, frame time or FPS run"
+}

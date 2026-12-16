@@ -1,0 +1,84 @@
+{
+  "controls": {
+    "false_position_accessor_extent": "rejected",
+    "far_as_near_is_not_compatible": [
+      "material and sampler contract",
+      "front silhouette",
+      "front canonical albedo",
+      "front lit composition",
+      "angle silhouette",
+      "angle canonical albedo",
+      "angle lit composition",
+      "rear silhouette",
+      "rear canonical albedo",
+      "rear lit composition",
+      "entry silhouette",
+      "entry canonical albedo",
+      "entry lit composition"
+    ],
+    "identical_source_positive_control": "accepted",
+    "near_as_far_breaks_mobile_draw_limit": [
+      "budget glb_bytes",
+      "budget triangles",
+      "budget vertex_records",
+      "budget source_draw_primitives",
+      "budget material_records",
+      "material and sampler contract",
+      "front silhouette",
+      "front canonical albedo",
+      "front lit composition",
+      "angle silhouette",
+      "angle canonical albedo",
+      "angle lit composition",
+      "rear silhouette",
+      "rear canonical albedo",
+      "rear lit composition",
+      "entry silhouette",
+      "entry canonical albedo",
+      "entry lit composition"
+    ],
+    "no_external_fetch": "rejected",
+    "palette_drift": [
+      "material and sampler contract",
+      "front canonical albedo",
+      "front lit composition",
+      "angle canonical albedo",
+      "angle lit composition",
+      "rear canonical albedo",
+      "rear lit composition",
+      "entry canonical albedo",
+      "entry lit composition"
+    ],
+    "roughness_drift_not_silently_ignored": [
+      "material and sampler contract"
+    ],
+    "silhouette_shift": [
+      "budget glb_bytes",
+      "compound local bounds",
+      "front silhouette",
+      "front canonical albedo",
+      "front lit composition",
+      "angle silhouette",
+      "angle canonical albedo",
+      "angle lit composition",
+      "rear silhouette",
+      "rear canonical albedo",
+      "rear lit composition",
+      "entry silhouette",
+      "entry canonical albedo",
+      "entry lit composition"
+    ],
+    "unsupported_material_substitute": "rejected",
+    "unsupported_transform": "rejected",
+    "valid_embedded_sign_texture_substitute": [
+      "decoded albedo texture contract",
+      "front canonical albedo",
+      "front lit composition",
+      "angle canonical albedo",
+      "angle lit composition",
+      "entry canonical albedo",
+      "entry lit composition"
+    ]
+  },
+  "result": "PASS"
+}

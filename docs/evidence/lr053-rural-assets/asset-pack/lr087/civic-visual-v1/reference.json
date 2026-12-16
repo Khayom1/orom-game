@@ -1,0 +1,1060 @@
+{
+  "composition_holds": {
+    "clinic": "Original source pair only; do not use data as a native entrance or later collision/geometry acceptance.",
+    "school": "Original far omits desks and parked leaves; use near for occupied/approaching/visible classroom. Native view transitions not exercised.",
+    "visitor": "Original far deliberately shades the mouth closed; near before visibility, approach, occupancy or uncertainty. Do not use far facade as a collider."
+  },
+  "contact_sheet_sha256": "7966780d5a297eee45d1ca813c117e072d5c77e43f119b60f84da6de794dd33d",
+  "descriptive_near_far_deltas_not_acceptance_thresholds": {
+    "clinic": {
+      "angle": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9950937,
+        "mean_abs_rgb_delta_shared_pixels": 10.6171646,
+        "near_only_pixels": 50
+      },
+      "entry": {
+        "far_only_pixels": 0,
+        "mask_iou": 1.0,
+        "mean_abs_rgb_delta_shared_pixels": 21.9217405,
+        "near_only_pixels": 0
+      },
+      "front": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.996472,
+        "mean_abs_rgb_delta_shared_pixels": 12.3386441,
+        "near_only_pixels": 36
+      },
+      "rear": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9997825,
+        "mean_abs_rgb_delta_shared_pixels": 9.5632909,
+        "near_only_pixels": 2
+      }
+    },
+    "school": {
+      "angle": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9954152,
+        "mean_abs_rgb_delta_shared_pixels": 11.2113613,
+        "near_only_pixels": 54
+      },
+      "entry": {
+        "far_only_pixels": 0,
+        "mask_iou": 1.0,
+        "mean_abs_rgb_delta_shared_pixels": 37.3348036,
+        "near_only_pixels": 0
+      },
+      "front": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9953464,
+        "mean_abs_rgb_delta_shared_pixels": 16.0129004,
+        "near_only_pixels": 54
+      },
+      "rear": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9949724,
+        "mean_abs_rgb_delta_shared_pixels": 6.160364,
+        "near_only_pixels": 62
+      }
+    },
+    "visitor": {
+      "angle": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9992742,
+        "mean_abs_rgb_delta_shared_pixels": 5.3330566,
+        "near_only_pixels": 7
+      },
+      "entry": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9985924,
+        "mean_abs_rgb_delta_shared_pixels": 29.9826894,
+        "near_only_pixels": 44
+      },
+      "front": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9970619,
+        "mean_abs_rgb_delta_shared_pixels": 19.2409317,
+        "near_only_pixels": 28
+      },
+      "rear": {
+        "far_only_pixels": 0,
+        "mask_iou": 0.9978394,
+        "mean_abs_rgb_delta_shared_pixels": 5.8840646,
+        "near_only_pixels": 19
+      }
+    }
+  },
+  "pixel_policy": {
+    "background_srgb": [
+      29,
+      39,
+      48
+    ],
+    "candidate": "exact mask, albedo and lit pixel comparators at all four cameras; exact material/sampler and decoded texture contract; no single source budget exceedance; conservative visual-equivalent substitutions only",
+    "height": 148,
+    "lighting_direction": [
+      -0.61,
+      0.9,
+      0.73
+    ],
+    "limits": "not engine PBR/specular/shadows, hardware mips, texture filtering, camera visibility, draw batching, GPU memory, performance or device output",
+    "material": "GLB linear base color × normalized vertex tint × decoded sRGB embedded PNG at level-zero nearest clamp; reference lambert shade 0.64 ambient + 0.36 directional",
+    "software_cpu": "opaque triangles; orthographic; stable primitive order and back-face culling; no AA",
+    "width": 216
+  },
+  "schema": "orom.lr097.civic-fixed-camera/1",
+  "source_pairs": {
+    "clinic.far": {
+      "budget": {
+        "actual_bounds_m": [
+          [
+            -5.9200001,
+            0.0,
+            -3.72
+          ],
+          [
+            5.9200001,
+            4.9250002,
+            8.7299995
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [
+          "9e1d279c60455efdd68a7b2641d1d64c4d60e747d37ae9c47b36266b6a7d35dd"
+        ],
+        "decoded_texture_count": 1,
+        "embedded_texture_bytes": 996,
+        "glb_bytes": 86000,
+        "material_policy_sha256": "b304b0aa829f6e27b973c9f91a459660b6c78c37bf5553b915c84c1fe2512651",
+        "material_records": 2,
+        "modeled_rgba8_mip_bytes": 349532,
+        "source_draw_primitives": 2,
+        "texture_sha256": [
+          "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8"
+        ],
+        "triangles": 1336,
+        "vertex_records": 2676
+      },
+      "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "git_blob": "7cb6652730ded69db92c6fb92db1df0293fbf9af",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/suman_far.glb",
+      "sha256": "d953a4da3cdc0dfc36dd0dfb60f99db21bfa165b397edbbca5b64833844f0a58",
+      "views": {
+        "angle": {
+          "albedo_sha256": "ea5f54091e569598505ee1ea28376bda6aab811baa4f951a005f902163ec0ea3",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.45,
+              2.5
+            ],
+            19.1,
+            [
+              1.0,
+              0.66,
+              1.31
+            ]
+          ],
+          "embedded_enamel_pixels": 137,
+          "foreground_albedo_mean_rgb": [
+            110.7503205,
+            141.6181836,
+            134.1390395
+          ],
+          "foreground_pixels": 10141,
+          "lit_raster_sha256": "ea08a8d6438a8f4b380a47aca7a3c26b6b21f74790bab239cd99869e1528e12c",
+          "mask_sha256": "33987360d25b99078a54e84fc2bf36c339ff3240da16167295062678d35538d5",
+          "projected_bbox_xyxy": [
+            46,
+            26,
+            203,
+            122
+          ]
+        },
+        "entry": {
+          "albedo_sha256": "f96dc762840ca2d6bc4cb6d03f104a951f6d41f2068d9e5c04ac88f3f1dedcfa",
+          "camera_center_width_direction": [
+            [
+              0,
+              1.85,
+              2.5
+            ],
+            6.4,
+            [
+              0,
+              0.018,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 1710,
+          "foreground_albedo_mean_rgb": [
+            138.5699184,
+            155.0032785,
+            143.0566038
+          ],
+          "foreground_pixels": 29892,
+          "lit_raster_sha256": "7dafc1ee0e0552863ad1106f97a23a191106d4f360777a1cabd12127109b964c",
+          "mask_sha256": "a072fdd5f6e239d7ba9c4c4a91150454325f9d5ad9556970ab9ecc8e48b307ab",
+          "projected_bbox_xyxy": [
+            0,
+            0,
+            215,
+            139
+          ]
+        },
+        "front": {
+          "albedo_sha256": "1a66de1b382feb88c416e7fe97865c220dbbe71fa0d0f4c28ebe4415b7246beb",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.45,
+              2.5
+            ],
+            16.2,
+            [
+              0,
+              0.1,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 276,
+          "foreground_albedo_mean_rgb": [
+            124.3680173,
+            148.1805665,
+            139.1959087
+          ],
+          "foreground_pixels": 10168,
+          "lit_raster_sha256": "f56fe0d41941a91e9da12ea9283cbb98e879a41ad978c2b6bf519847b68e56f2",
+          "mask_sha256": "33724d4f57892973270ec595e8f6a18a0a9a9472f17e3509e03a66cc9027a354",
+          "projected_bbox_xyxy": [
+            29,
+            38,
+            186,
+            114
+          ]
+        },
+        "rear": {
+          "albedo_sha256": "8f3c98514c4643ed6c5673d986d194ab57186ac18bcc4720d4ebe32dc8070c79",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.45,
+              2.5
+            ],
+            18.9,
+            [
+              -0.94,
+              0.52,
+              -1.21
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            119.0200152,
+            149.2072229,
+            141.544436
+          ],
+          "foreground_pixels": 9193,
+          "lit_raster_sha256": "d16ecb7f78b00e12ec376a9c38f1a58f43682b08182ea48c4a176ef48250ffc5",
+          "mask_sha256": "ae042024d739425539df0961ddca96acc831f14f6b855b3449e647f2e15a3bdc",
+          "projected_bbox_xyxy": [
+            11,
+            44,
+            169,
+            128
+          ]
+        }
+      }
+    },
+    "clinic.near": {
+      "budget": {
+        "actual_bounds_m": [
+          [
+            -5.9200001,
+            0.0,
+            -3.72
+          ],
+          [
+            5.9200001,
+            4.9250002,
+            8.7299995
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [
+          "9e1d279c60455efdd68a7b2641d1d64c4d60e747d37ae9c47b36266b6a7d35dd"
+        ],
+        "decoded_texture_count": 1,
+        "embedded_texture_bytes": 996,
+        "glb_bytes": 369108,
+        "material_policy_sha256": "b304b0aa829f6e27b973c9f91a459660b6c78c37bf5553b915c84c1fe2512651",
+        "material_records": 2,
+        "modeled_rgba8_mip_bytes": 349532,
+        "source_draw_primitives": 2,
+        "texture_sha256": [
+          "c9b8826190bda76e7be976c60594a82d48e54fdbbcb9138e46edc5f02fd38ea8"
+        ],
+        "triangles": 5880,
+        "vertex_records": 11812
+      },
+      "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "git_blob": "d94e91827ba48ada3b057d30407c560b3ddd0db8",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic/suman_near.glb",
+      "sha256": "95d69f9bb6878f48302cffa07f92447814d78e5c4aea8e2f3d463e02433f4732",
+      "views": {
+        "angle": {
+          "albedo_sha256": "f2374a4be6e366c4c50006150c3da6b8d9281f26401a31ba603ef32b6d88832c",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.45,
+              2.5
+            ],
+            19.1,
+            [
+              1.0,
+              0.66,
+              1.31
+            ]
+          ],
+          "embedded_enamel_pixels": 137,
+          "foreground_albedo_mean_rgb": [
+            108.5120204,
+            138.9143362,
+            131.5927779
+          ],
+          "foreground_pixels": 10191,
+          "lit_raster_sha256": "401482a7157739a71fe332cf4fab124af764552a020f78b28fd202dcc6f28973",
+          "mask_sha256": "986f59d8d726b81813fd8156aaa38b81b6af7e3141ef7ff7c86fc8b400bc48cb",
+          "projected_bbox_xyxy": [
+            46,
+            26,
+            203,
+            122
+          ]
+        },
+        "entry": {
+          "albedo_sha256": "736c21f13a819be525417bacba105bfc4cb9f1ab40f207460662e36a76b71e3e",
+          "camera_center_width_direction": [
+            [
+              0,
+              1.85,
+              2.5
+            ],
+            6.4,
+            [
+              0,
+              0.018,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 2718,
+          "foreground_albedo_mean_rgb": [
+            126.3372474,
+            147.083601,
+            135.326308
+          ],
+          "foreground_pixels": 29892,
+          "lit_raster_sha256": "ea90226574e242d089affb39c7bd3c2fc9dbea84c46f9357a55d8b8efd887ef3",
+          "mask_sha256": "a072fdd5f6e239d7ba9c4c4a91150454325f9d5ad9556970ab9ecc8e48b307ab",
+          "projected_bbox_xyxy": [
+            0,
+            0,
+            215,
+            139
+          ]
+        },
+        "front": {
+          "albedo_sha256": "b47737f05f40c609011987183f33d3e866bd3abf71eb5752b5cc9a32dc0d0de2",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.45,
+              2.5
+            ],
+            16.2,
+            [
+              0,
+              0.1,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 298,
+          "foreground_albedo_mean_rgb": [
+            121.2398079,
+            145.6043708,
+            136.5829087
+          ],
+          "foreground_pixels": 10204,
+          "lit_raster_sha256": "42784670c7f5deb48f340ab0b09f1fc429a126af3fefb30060c0b0bcc3478ab5",
+          "mask_sha256": "4bc78ed97d2e0512af5d26ac7aeaadbe8b6ab7d1be75a4d26dd07ae9ee4f6b4c",
+          "projected_bbox_xyxy": [
+            29,
+            38,
+            186,
+            114
+          ]
+        },
+        "rear": {
+          "albedo_sha256": "c118060fb227bc3f96896bb1e1c2488abe55de44644875a8e0852c0cac67a155",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.45,
+              2.5
+            ],
+            18.9,
+            [
+              -0.94,
+              0.52,
+              -1.21
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            114.1293094,
+            145.2250136,
+            138.2346928
+          ],
+          "foreground_pixels": 9195,
+          "lit_raster_sha256": "a7a94cad93c07c50f04b2fdcfb4aaa6ce6224a07c6572bd9723790ed4192e27f",
+          "mask_sha256": "306c66c0a9d5a036b7c1d0bbd0b084acc9fcbce7d4ddaf26db6b65916e3725a5",
+          "projected_bbox_xyxy": [
+            11,
+            44,
+            169,
+            128
+          ]
+        }
+      }
+    },
+    "school.far": {
+      "budget": {
+        "actual_bounds_m": [
+          [
+            -5.96,
+            -0.25,
+            -4.8000002
+          ],
+          [
+            5.96,
+            5.1444998,
+            4.8000002
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "decoded_texture_count": 0,
+        "embedded_texture_bytes": 0,
+        "glb_bytes": 37676,
+        "material_policy_sha256": "9f39d39a18a228ba05befcc6b4117291fd611b9495d3bd3fb850b383496d0aff",
+        "material_records": 1,
+        "modeled_rgba8_mip_bytes": 0,
+        "source_draw_primitives": 1,
+        "texture_sha256": [],
+        "triangles": 588,
+        "vertex_records": 1178
+      },
+      "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "git_blob": "060456e5fd5c5073d6f56d264d6403ca58c0c6d0",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_far.glb",
+      "sha256": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212",
+      "views": {
+        "angle": {
+          "albedo_sha256": "168dfc29b7cd89fd4958c327d61b1c77836689816e0461c037a4848cb15ccede",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.52,
+              0
+            ],
+            18.7,
+            [
+              1.0,
+              0.66,
+              1.31
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            174.9984647,
+            129.5633743,
+            104.5782156
+          ],
+          "foreground_pixels": 11724,
+          "lit_raster_sha256": "b7bf80091884217060bcbcb6520d4a340da8b47deace1f99e2ea3813dbce7ecd",
+          "mask_sha256": "65b2a0012eff4934d954681cf5672e2451ab5a4c7b5b3db110e8100cafe2b139",
+          "projected_bbox_xyxy": [
+            20,
+            30,
+            195,
+            132
+          ]
+        },
+        "entry": {
+          "albedo_sha256": "1d5f20e0d4173501c99f781ad2d7cedb542a6bfe8630d774486afaf618237305",
+          "camera_center_width_direction": [
+            [
+              0,
+              1.85,
+              0
+            ],
+            6.1,
+            [
+              0,
+              0.018,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            166.335961,
+            151.0132633,
+            128.6529029
+          ],
+          "foreground_pixels": 31968,
+          "lit_raster_sha256": "cdc67cefe317e3fe5b604481fb102077a1017dbd63906691e47232aec0908a50",
+          "mask_sha256": "2f1debe2b9d702cbb8bb41fe70cd7d792414f2c30b2790926f3812ac53fcd967",
+          "projected_bbox_xyxy": [
+            0,
+            0,
+            215,
+            147
+          ]
+        },
+        "front": {
+          "albedo_sha256": "7d270022e93d8946f261a8c770b62c013cf71c2b8cec2d08a50469842d01127a",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.52,
+              0
+            ],
+            16.4,
+            [
+              0,
+              0.1,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            165.2116017,
+            128.1892641,
+            105.9577489
+          ],
+          "foreground_pixels": 11550,
+          "lit_raster_sha256": "b73f55791a3df1aa55b5374ec8f75205420b0ab9b2a7be60628984b35dacd8c7",
+          "mask_sha256": "267e29885f61996b4c47785efb068bad7618f4ba31261fe1dc6eda1686590dbc",
+          "projected_bbox_xyxy": [
+            30,
+            39,
+            185,
+            115
+          ]
+        },
+        "rear": {
+          "albedo_sha256": "52946fd5230985bb79d8331e0501cb36a579786db7c66e8f5931870e28bf7e6c",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.52,
+              0
+            ],
+            17.8,
+            [
+              -0.94,
+              0.52,
+              -1.21
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            197.2977995,
+            149.0637327,
+            117.1832926
+          ],
+          "foreground_pixels": 12270,
+          "lit_raster_sha256": "e8ed7a60d78c69cfe459d132ae05efc701b1a1b26f77e956ee16fb39bfc0c7a9",
+          "mask_sha256": "d4d7c66352a2cddd1d5b7eeee7af3c0714c077a366107dc3adfd7270a82f23d6",
+          "projected_bbox_xyxy": [
+            15,
+            29,
+            200,
+            132
+          ]
+        }
+      }
+    },
+    "school.near": {
+      "budget": {
+        "actual_bounds_m": [
+          [
+            -5.96,
+            -0.25,
+            -4.8289204
+          ],
+          [
+            5.96,
+            5.15556,
+            4.8289204
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "decoded_texture_count": 0,
+        "embedded_texture_bytes": 0,
+        "glb_bytes": 262448,
+        "material_policy_sha256": "9f39d39a18a228ba05befcc6b4117291fd611b9495d3bd3fb850b383496d0aff",
+        "material_records": 1,
+        "modeled_rgba8_mip_bytes": 0,
+        "source_draw_primitives": 3,
+        "texture_sha256": [],
+        "triangles": 4186,
+        "vertex_records": 8374
+      },
+      "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "git_blob": "8ea41a9bb540c19d8aacbf9667d4f1a3dee9b7c0",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_near.glb",
+      "sha256": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47",
+      "views": {
+        "angle": {
+          "albedo_sha256": "612a1ec61d4c58360c94e01ff102f36c6aa896022894a9bba50d743b02c91d14",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.52,
+              0
+            ],
+            18.7,
+            [
+              1.0,
+              0.66,
+              1.31
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            177.3785872,
+            131.0415181,
+            105.5314994
+          ],
+          "foreground_pixels": 11778,
+          "lit_raster_sha256": "382fc9673800b5b2ba47197f1de18a78ba7cdbb6c37c936b3e7205f945a35a18",
+          "mask_sha256": "783c04d36df9c334058249e84c781e8666f5b5ecf4732a437e03666b47bff78e",
+          "projected_bbox_xyxy": [
+            19,
+            30,
+            196,
+            132
+          ]
+        },
+        "entry": {
+          "albedo_sha256": "61e8ea4616b7e7705c05b5d68b7e2fb23ef544cb9cea3aebc04a46bfdcab7e8f",
+          "camera_center_width_direction": [
+            [
+              0,
+              1.85,
+              0
+            ],
+            6.1,
+            [
+              0,
+              0.018,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            140.1783346,
+            127.7913226,
+            110.1895958
+          ],
+          "foreground_pixels": 31968,
+          "lit_raster_sha256": "3301a3f0fad9545225518c8c5b2266b8fec03864026cfd6fced8cf7cb1e3b078",
+          "mask_sha256": "2f1debe2b9d702cbb8bb41fe70cd7d792414f2c30b2790926f3812ac53fcd967",
+          "projected_bbox_xyxy": [
+            0,
+            0,
+            215,
+            147
+          ]
+        },
+        "front": {
+          "albedo_sha256": "6125adee131b994d563c6fe608780b02de3ed36d2472fc8c2c66bb3cc7403dfd",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.52,
+              0
+            ],
+            16.4,
+            [
+              0,
+              0.1,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            163.0400724,
+            126.3177353,
+            104.3728887
+          ],
+          "foreground_pixels": 11604,
+          "lit_raster_sha256": "b107323c97aa57c491ffbaab4cf0ca78a444886db177a2ddd8c882e5d6d3140b",
+          "mask_sha256": "45eb3ade669b0ec7587ab263a617acd73942ecb64312ac8acaf4c61af0ca898d",
+          "projected_bbox_xyxy": [
+            30,
+            39,
+            185,
+            115
+          ]
+        },
+        "rear": {
+          "albedo_sha256": "42f4c0a72da94dacc8691f7f52976136b442d4bf60ed2a20dcf489a9190a3e68",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.52,
+              0
+            ],
+            17.8,
+            [
+              -0.94,
+              0.52,
+              -1.21
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            200.2483782,
+            152.4279922,
+            120.3153584
+          ],
+          "foreground_pixels": 12332,
+          "lit_raster_sha256": "8ac466d7d975de3e64d66a50db766034b3b760162ff9de63f88a9ac559ae42dd",
+          "mask_sha256": "756025d32c873d38c330036d29c80d22c79c63aed42ecac235d45662c472d749",
+          "projected_bbox_xyxy": [
+            15,
+            29,
+            200,
+            132
+          ]
+        }
+      }
+    },
+    "visitor.far": {
+      "budget": {
+        "actual_bounds_m": [
+          [
+            -4.6399999,
+            -0.045,
+            -3.5799999
+          ],
+          [
+            4.6399999,
+            4.046,
+            7.9200001
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "decoded_texture_count": 0,
+        "embedded_texture_bytes": 0,
+        "glb_bytes": 36556,
+        "material_policy_sha256": "cd19e559fd633287312bc24fc0f19f8603c965d8600365dfa4ab7262489258c6",
+        "material_records": 11,
+        "modeled_rgba8_mip_bytes": 0,
+        "source_draw_primitives": 11,
+        "texture_sha256": [],
+        "triangles": 580,
+        "vertex_records": 1013
+      },
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "git_blob": "e10d0a4cdcc64975e52b5f4a3c0ced704628a1ce",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-far.glb",
+      "sha256": "3924a2be0236b91203bf725acdd946f75e9f5abc3b3926c730acc551c52a5eb4",
+      "views": {
+        "angle": {
+          "albedo_sha256": "13e40fd8d5ccc6c3e93cf28554f988e89b2899d87d912888609ecea48783d44d",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.05,
+              2.17
+            ],
+            17.3,
+            [
+              1.0,
+              0.66,
+              1.31
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            120.2968766,
+            110.3228183,
+            86.4974577
+          ],
+          "foreground_pixels": 9637,
+          "lit_raster_sha256": "9dbfad0ee9d649afe933d58a6cece37a656a2f3b64c168b6f6db640fd0570ae0",
+          "mask_sha256": "4f33e60176c07e73e33786667293edfb030a032f8e1b808450f02860d54636a4",
+          "projected_bbox_xyxy": [
+            51,
+            28,
+            196,
+            121
+          ]
+        },
+        "entry": {
+          "albedo_sha256": "f7101d528b64df42b526bf03804d94e0de4b47e41c442c761497a645bb2e2508",
+          "camera_center_width_direction": [
+            [
+              0,
+              1.85,
+              2.17
+            ],
+            5.7,
+            [
+              0,
+              0.018,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            132.8035177,
+            125.7250272,
+            100.8087717
+          ],
+          "foreground_pixels": 31214,
+          "lit_raster_sha256": "5863e967f91d59b691cc9aeacfcfc8ae7305641d2c6fa31cbac53e9ed5a823e2",
+          "mask_sha256": "32a9e411496b3722b45e14896ca6e66d1d526c3a887f56212fdd5bbd272d4408",
+          "projected_bbox_xyxy": [
+            0,
+            0,
+            215,
+            147
+          ]
+        },
+        "front": {
+          "albedo_sha256": "b7558b495c6c991200db93f25c0870b35d653d645a012b82d4ab1edde82c322a",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.05,
+              2.17
+            ],
+            13.8,
+            [
+              0,
+              0.1,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            130.5477794,
+            121.6658598,
+            96.5368344
+          ],
+          "foreground_pixels": 9502,
+          "lit_raster_sha256": "564d8a55ce372c0c1e198f49e902febc1a0e464a26c7c5fc7e7428f2a0ebbde7",
+          "mask_sha256": "2e5903328ff59bfa8c829d5de6ddeb2ed6dd690969243e249dcfae635694d63d",
+          "projected_bbox_xyxy": [
+            35,
+            34,
+            180,
+            115
+          ]
+        },
+        "rear": {
+          "albedo_sha256": "8a552a7ae4564def86ad072b9dd38bb8003810b5f644680495f3b12741bdccda",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.05,
+              2.17
+            ],
+            17.0,
+            [
+              -0.94,
+              0.52,
+              -1.21
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            142.7156695,
+            127.8698575,
+            98.3846154
+          ],
+          "foreground_pixels": 8775,
+          "lit_raster_sha256": "0631d96faa07b3950803aeb203c1b7379acb3bfef79802b152285565c367a3a7",
+          "mask_sha256": "dfd78183a19e865ec95fb44231e6deb76ae099bdf916773f478f7c76d134f57f",
+          "projected_bbox_xyxy": [
+            17,
+            45,
+            165,
+            126
+          ]
+        }
+      }
+    },
+    "visitor.near": {
+      "budget": {
+        "actual_bounds_m": [
+          [
+            -4.6399999,
+            -0.045,
+            -3.5799999
+          ],
+          [
+            4.6399999,
+            4.046,
+            7.9200001
+          ]
+        ],
+        "decoded_albedo_texture_sha256": [],
+        "decoded_texture_count": 0,
+        "embedded_texture_bytes": 0,
+        "glb_bytes": 132608,
+        "material_policy_sha256": "195acf443ffbf5971f12268487b60fc4450b7746f8fdd441ab32489be2d69bd1",
+        "material_records": 17,
+        "modeled_rgba8_mip_bytes": 0,
+        "source_draw_primitives": 17,
+        "texture_sha256": [],
+        "triangles": 2352,
+        "vertex_records": 4379
+      },
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "git_blob": "7b648e2c95e1bc9eb7010b74c3b8eabe06b02f77",
+      "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/public-office/public-office-near.glb",
+      "sha256": "dd31cec27246f784521ac53958a111390a291bcc421f2e80921ec538cb1d3872",
+      "views": {
+        "angle": {
+          "albedo_sha256": "690e7099c4293af59509e1edb92a92933a64a09dfc82d0916a4fa9123e2792cf",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.05,
+              2.17
+            ],
+            17.3,
+            [
+              1.0,
+              0.66,
+              1.31
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            123.0855454,
+            111.7701161,
+            87.3666528
+          ],
+          "foreground_pixels": 9644,
+          "lit_raster_sha256": "8b4754828fef078bd5f2770cc5acfe36b17445a64bbcfc865813af1d260dd144",
+          "mask_sha256": "b15421787c650340fba1f27469c39b2dcb7614d7a5a64456a22f95b5f3a979c3",
+          "projected_bbox_xyxy": [
+            51,
+            28,
+            196,
+            121
+          ]
+        },
+        "entry": {
+          "albedo_sha256": "28dfb9b2673a6abacbd48fc42df30e2fa5c5e8b553ec8f9a9e7c1f0f4a239bc0",
+          "camera_center_width_direction": [
+            [
+              0,
+              1.85,
+              2.17
+            ],
+            5.7,
+            [
+              0,
+              0.018,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            157.4701836,
+            142.031288,
+            113.1877599
+          ],
+          "foreground_pixels": 31258,
+          "lit_raster_sha256": "7de0cf8716f52645cd35ea4d164818e86970d34133fc392da6e0b09e4f577939",
+          "mask_sha256": "c0fd9c91ecd384a584a4a64a8287099c267de4d85b041a08d40758e64b3531cf",
+          "projected_bbox_xyxy": [
+            0,
+            0,
+            215,
+            147
+          ]
+        },
+        "front": {
+          "albedo_sha256": "7df9633f524a49772d058f26916b7da6f7b17392a2b8c55336241b1c3f9775b6",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.05,
+              2.17
+            ],
+            13.8,
+            [
+              0,
+              0.1,
+              1
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            142.5700944,
+            128.9577125,
+            101.9333683
+          ],
+          "foreground_pixels": 9530,
+          "lit_raster_sha256": "736536a3129241b4e68a6e8eb0beb6d31ab413de48d3c70ce2053d75af3e8a32",
+          "mask_sha256": "5f0132f40901fe7c3c4ad443f51120bc3699d464b7ff81f8efc4afe30c18742e",
+          "projected_bbox_xyxy": [
+            35,
+            34,
+            180,
+            115
+          ]
+        },
+        "rear": {
+          "albedo_sha256": "ecfa0d68d9642195478cf7762f0169e8d5fba873158c18d345af187492f89213",
+          "camera_center_width_direction": [
+            [
+              0,
+              2.05,
+              2.17
+            ],
+            17.0,
+            [
+              -0.94,
+              0.52,
+              -1.21
+            ]
+          ],
+          "embedded_enamel_pixels": 0,
+          "foreground_albedo_mean_rgb": [
+            140.6399818,
+            126.2713214,
+            97.6084831
+          ],
+          "foreground_pixels": 8794,
+          "lit_raster_sha256": "60b125001c5329e76a27f659ab5df8a7a08f033e2999e20a111a2d8206d6db74",
+          "mask_sha256": "2c399cf0cb6686b0ffd09d6d266d33eb3c7e8f89476b2ba13ec773385bcee729",
+          "projected_bbox_xyxy": [
+            17,
+            45,
+            165,
+            126
+          ]
+        }
+      }
+    }
+  },
+  "static_scope": "Exact three accepted fictional civic source pairs. No site, runtime, collision, navigation, GPU, APK or A35 claim."
+}
