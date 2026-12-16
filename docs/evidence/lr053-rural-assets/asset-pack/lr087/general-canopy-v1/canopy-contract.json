@@ -1,0 +1,93 @@
+{
+  "base_shop": {
+    "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+    "relative_dir": "../shops",
+    "sha256": {
+      "general-far.glb": "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960",
+      "general-near.glb": "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3",
+      "shop-proxies.json": "bf318705fa02954a41a8f4381d6fa2128e1cc75f29b28518e30f8e3ebf1e3899"
+    }
+  },
+  "integration": {
+    "doors": "Keep the accepted v2 hinge locality and all six moving leaf proxies separate.",
+    "keep_two_lods_shared": true,
+    "native_gate": "J1 must verify bidirectional walking, actual player jump head contact, NPC and vehicle collision policy, camera, LOD toggle, and removal/rollback. Do not modify locomotion or jump physics.",
+    "navigation": "Do not bake this canopy into ground walkability or replace static posts.",
+    "no_lod_switch_instantiation": true,
+    "operation": "append exactly one shape to the unchanged 20 fixed shell shapes",
+    "scope": "common main sloped skin only; shallow corrugation is decorative; no broadened box/plane",
+    "shape_engine_hint": "ConvexPolygonShape3D on the same static shop-local collision installation",
+    "transform": "Use the same rigid world transform as either shell. No extra point rotation, scaling or translation."
+  },
+  "required_door_pair": {
+    "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+    "relative_dir": "../general-hinge-v2",
+    "sha256": {
+      "general-door-leaf-v2.glb": "45189d77f7d244caea7df2c15980defcffbb1287a6872ea0783750d48af4e926",
+      "general-proxies-v2.json": "af4482a98eee64a32e3438c9f334731b85ce9bee4a524200ca8e574957f1cf3b"
+    }
+  },
+  "schema": "orom.lr092.general-shop.canopy/1",
+  "scope": "additive static general-shop collision contract",
+  "shape": {
+    "kind": "static_convex_hull",
+    "local_transform": {
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "yaw_degrees": 0
+    },
+    "name": "general-shop-canopy-skin-v1",
+    "point_space": "unmirrored_general_shop_local_m",
+    "points_m": [
+      [
+        -4.070000171661377,
+        2.4830000400543213,
+        4.28000020980835
+      ],
+      [
+        -4.070000171661377,
+        2.5450000762939453,
+        4.28000020980835
+      ],
+      [
+        -4.070000171661377,
+        2.677999973297119,
+        2.8369998931884766
+      ],
+      [
+        -4.070000171661377,
+        2.740000009536743,
+        2.8369998931884766
+      ],
+      [
+        4.070000171661377,
+        2.4830000400543213,
+        4.28000020980835
+      ],
+      [
+        4.070000171661377,
+        2.5450000762939453,
+        4.28000020980835
+      ],
+      [
+        4.070000171661377,
+        2.677999973297119,
+        2.8369998931884766
+      ],
+      [
+        4.070000171661377,
+        2.740000009536743,
+        2.8369998931884766
+      ]
+    ],
+    "shape_count": 1
+  }
+}

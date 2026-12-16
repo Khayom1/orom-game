@@ -1,0 +1,34 @@
+{
+  "continuous_release_witness": {
+    "apex_without_canopy_m": 2.8100000000000005,
+    "clear_ramp_gap_m": 0.5799997901916507,
+    "first_contact_tick": 8.940281005052286,
+    "first_negative_tick": 9,
+    "jump_airborne_rise_m": 0.9500000000000004,
+    "landing_bottom_y_m": 2.5343513909108837,
+    "leaf_gap_m": 0.22100008010864247,
+    "tick8_normal_gap_m": 0.05124962523192039,
+    "tick9_normal_gap_m": -0.003254958989761858,
+    "walk_gap_m": 0.6230000400543214
+  },
+  "contract_sha256": "0450de446d988e15c4f4143f4fe0f33f009fecb1e1d355eeca573e42f4833874",
+  "convex_planes": 6,
+  "native_claim": false,
+  "negative_controls": {
+    "corner_1_mm_drift": "rejected",
+    "duplicate_collider": "rejected",
+    "duplicate_corner": "rejected",
+    "flat_box": "rejected",
+    "lod_collider_duplication": "rejected",
+    "missing_corner": "rejected",
+    "one_lod_hull_face_missing": "rejected",
+    "reflection": "rejected",
+    "unexpected_rotation": "rejected",
+    "unexpected_translation": "rejected"
+  },
+  "triangle_counts": {
+    "general-far.glb": 832,
+    "general-near.glb": 1624
+  },
+  "verified_immutable_git_blobs": 7
+}
