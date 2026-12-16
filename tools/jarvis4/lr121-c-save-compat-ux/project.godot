@@ -1,0 +1,19 @@
+config_version=5
+
+[application]
+config/name="OROM-LR121-CZ-Preview"
+run/main_scene="res://save_compat_ux.tscn"
+config/features=PackedStringArray("4.6","GL Compatibility")
+
+[display]
+window/size/viewport_width=520
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.10, 0.17, 0.16, 1)
+
+[debug]
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false
