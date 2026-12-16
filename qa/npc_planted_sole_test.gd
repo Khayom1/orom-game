@@ -129,6 +129,7 @@ func crossing(case: Array) -> void:
 	physical.start(HashingContext.HASH_SHA256)
 	protected.start(HashingContext.HASH_SHA256)
 	var per_rig: Array[Dictionary] = []
+	var matched_stance: Array[Array] = []
 	var toe_ids: Array[Vector2i] = []
 	for i in range(6):
 		var actor := new_actor(i,lane,state,wet,replica)
@@ -165,11 +166,14 @@ func crossing(case: Array) -> void:
 				if not representative_stance(av.active_clip,phase,side,i+1):
 					continue
 				var gap_at_origin := (foot.origin - Vector3(foot.origin.x,lane.ground(foot.origin.x,foot.origin.z),foot.origin.z)).dot(normal)
-				if absf(gap_at_origin - .065) > .09:
-					continue
 				var n := foot.basis.transposed() * normal
 				var clearance := gap_at_origin + SOLE_CENTER.dot(n) - SOLE_HALF.dot(n.abs())
-				var theta := rad_to_deg(acos(clampf(-foot.basis.x.normalized().dot(normal),-1.0,1.0)))
+				var shoe_up := -foot.basis.x.normalized()
+				var theta := rad_to_deg(acos(clampf(shoe_up.dot(normal),-1.0,1.0)))
+				if grade_fit and tick % 4 == 0:
+					matched_stance.append([tick,i,side,quant(phase),theta,clearance,foot.origin.x,foot.origin.y,foot.origin.z,shoe_up.x,shoe_up.y,shoe_up.z])
+				if absf(gap_at_origin - .065) > .09:
+					continue
 				row.samples += 1
 				row.mean_deg += theta
 				row.mean_clearance_m += clearance
@@ -182,7 +186,7 @@ func crossing(case: Array) -> void:
 	check(label + " actual rigs and stable physical scenario", per_rig.all(func(row): return row.valid and row.swim_ticks == 0 and (replica or row.ground_ticks > 260) and (not wet or row.wade_ticks > 250)))
 	if grade_fit:
 		check(label + " two feet on six actual stock rigs supply finite mid-support traces", per_rig.all(func(row): return row.samples > 20 and row.lowest_m > -.24 and row.upper_m < .19),per_rig.map(func(row):return row.samples))
-	cases[label] = {"rigs":per_rig, "physical_sha256":physical.finish().hex_encode(), "protected_pose_sha256":protected.finish().hex_encode()}
+	cases[label] = {"rigs":per_rig, "physical_sha256":physical.finish().hex_encode(), "protected_pose_sha256":protected.finish().hex_encode(), "matched_stance":matched_stance}
 	world.queue_free()
 	await process_frame
 
