@@ -1,0 +1,1781 @@
+{
+  "effective_live_assignments_or_permissions": 0,
+  "household_activity_refs": {
+    "bog_said": {
+      "occupation": "orchard_work",
+      "post": "bog_home_02_garden",
+      "presence_strict_mm": 480,
+      "qualification_reference": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279",
+      "source_role": "garden",
+      "strict_own_home": "bog_home_02",
+      "venue": "bog_home_02"
+    },
+    "bog_zebo": {
+      "occupation": "gardening",
+      "post": "bog_home_02_garden_b",
+      "presence_strict_mm": 480,
+      "qualification_reference": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279",
+      "source_role": "household",
+      "strict_own_home": "bog_home_02",
+      "venue": "bog_home_02"
+    }
+  },
+  "occupation_labels_by_village": {
+    "bogiston": {
+      "baker": 2,
+      "clinic_admin": 1,
+      "cold_storage": 1,
+      "food_processing": 2,
+      "gardening": 5,
+      "health_service": 1,
+      "mechanic": 1,
+      "orchard_work": 7,
+      "retired": 3,
+      "shop_work": 2,
+      "study": 24,
+      "teaching": 2
+    },
+    "chashmasor": {
+      "clinic_admin": 1,
+      "food_processing": 1,
+      "gardening": 3,
+      "health_service": 1,
+      "mechanic": 3,
+      "minibus_service": 1,
+      "orchard_work": 2,
+      "phone_repair": 1,
+      "retired": 5,
+      "shop_work": 1,
+      "study": 26,
+      "tailoring": 2,
+      "tea_service": 2,
+      "transport": 2,
+      "water_service": 2,
+      "woodwork": 1
+    },
+    "sarband": {
+      "baker": 1,
+      "clinic_admin": 1,
+      "food_processing": 2,
+      "gardening": 2,
+      "health_service": 3,
+      "mechanic": 1,
+      "minibus_service": 1,
+      "orchard_work": 1,
+      "phone_repair": 1,
+      "retired": 4,
+      "shop_work": 2,
+      "study": 25,
+      "tailoring": 1,
+      "teaching": 3,
+      "transport": 2,
+      "water_service": 1,
+      "woodwork": 3
+    }
+  },
+  "occupation_labels_global": {
+    "baker": 3,
+    "clinic_admin": 3,
+    "cold_storage": 1,
+    "food_processing": 5,
+    "gardening": 10,
+    "health_service": 5,
+    "mechanic": 5,
+    "minibus_service": 2,
+    "orchard_work": 10,
+    "phone_repair": 2,
+    "retired": 12,
+    "shop_work": 5,
+    "study": 75,
+    "tailoring": 3,
+    "tea_service": 2,
+    "teaching": 5,
+    "transport": 4,
+    "water_service": 3,
+    "woodwork": 4
+  },
+  "owner": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+  "owner_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+  "people": {
+    "bahrom": {
+      "age": 43,
+      "basis": "stock_adult",
+      "home": "home_03",
+      "label": "mechanic",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": "no_source_staff_post"
+    },
+    "bog_aziz": {
+      "age": 33,
+      "basis": "stock_adult",
+      "home": "bog_home_03",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": "garden"
+    },
+    "bog_family_01_n01": {
+      "age": 12,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_home_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "bog_family_01_n02": {
+      "age": 8,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_home_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "bog_family_02_n01": {
+      "age": 72,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_home_02",
+      "label": "retired",
+      "routine": "retired",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "bog_family_02_n02": {
+      "age": 15,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_home_02",
+      "label": "study",
+      "routine": "school_pm",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "bog_family_02_n03": {
+      "age": 10,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_home_02",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "bog_family_03_n01": {
+      "age": 7,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_home_03",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "bog_madina": {
+      "age": 30,
+      "basis": "stock_adult",
+      "home": "bog_home_03",
+      "label": "gardening",
+      "routine": "garden",
+      "site": "bogiston",
+      "stock_role": "household"
+    },
+    "bog_mavluda": {
+      "age": 36,
+      "basis": "stock_adult",
+      "home": "bog_home_01",
+      "label": "shop_work",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": "shopkeeper"
+    },
+    "bog_rustam": {
+      "age": 38,
+      "basis": "stock_adult",
+      "home": "bog_home_01",
+      "label": "baker",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": "baker"
+    },
+    "bog_said": {
+      "age": 44,
+      "basis": "stock_adult",
+      "home": "bog_home_02",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": "garden"
+    },
+    "bog_zebo": {
+      "age": 40,
+      "basis": "stock_adult",
+      "home": "bog_home_02",
+      "label": "gardening",
+      "routine": "garden",
+      "site": "bogiston",
+      "stock_role": "household"
+    },
+    "cha_family_01_n01": {
+      "age": 17,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_01",
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_family_01_n02": {
+      "age": 13,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_01",
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_family_01_n03": {
+      "age": 9,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_family_02_n01": {
+      "age": 65,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_02",
+      "label": "retired",
+      "routine": "retired",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_family_02_n02": {
+      "age": 9,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_02",
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_family_03_n01": {
+      "age": 13,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_03",
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_family_03_n02": {
+      "age": 6,
+      "basis": "roster_only_mapped_home",
+      "home": "cha_home_03",
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "cha_firuza": {
+      "age": 35,
+      "basis": "stock_adult",
+      "home": "cha_home_03",
+      "label": "gardening",
+      "routine": "garden",
+      "site": "chashmasor",
+      "stock_role": "household"
+    },
+    "cha_jamshed": {
+      "age": 38,
+      "basis": "stock_adult",
+      "home": "cha_home_03",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": "garden"
+    },
+    "cha_nigina": {
+      "age": 42,
+      "basis": "stock_adult",
+      "home": "cha_home_01",
+      "label": "tea_service",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": "tea_host"
+    },
+    "cha_sitora": {
+      "age": 33,
+      "basis": "stock_adult",
+      "home": "cha_home_02",
+      "label": "gardening",
+      "routine": "garden",
+      "site": "chashmasor",
+      "stock_role": "household"
+    },
+    "cha_somon": {
+      "age": 46,
+      "basis": "stock_adult",
+      "home": "cha_home_01",
+      "label": "mechanic",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": "mechanic"
+    },
+    "cha_yusuf": {
+      "age": 36,
+      "basis": "stock_adult",
+      "home": "cha_home_02",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": "garden"
+    },
+    "family_01_n01": {
+      "age": 10,
+      "basis": "roster_only_mapped_home",
+      "home": "home_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "family_01_n02": {
+      "age": 7,
+      "basis": "roster_only_mapped_home",
+      "home": "home_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "family_02_n01": {
+      "age": 67,
+      "basis": "roster_only_mapped_home",
+      "home": "home_02",
+      "label": "retired",
+      "routine": "retired",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "family_02_n02": {
+      "age": 14,
+      "basis": "roster_only_mapped_home",
+      "home": "home_02",
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "family_03_n01": {
+      "age": 16,
+      "basis": "roster_only_mapped_home",
+      "home": "home_03",
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "family_03_n02": {
+      "age": 11,
+      "basis": "roster_only_mapped_home",
+      "home": "home_03",
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "farhod": {
+      "age": 41,
+      "basis": "stock_adult",
+      "home": "home_02",
+      "label": "woodwork",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": "no_source_staff_post"
+    },
+    "gulnora": {
+      "age": 39,
+      "basis": "stock_adult",
+      "home": "home_03",
+      "label": "teaching",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": "no_source_staff_post"
+    },
+    "mehrona": {
+      "age": 34,
+      "basis": "stock_adult",
+      "home": "home_01",
+      "label": "shop_work",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": "no_source_staff_post"
+    },
+    "navruz": {
+      "age": 37,
+      "basis": "stock_adult",
+      "home": "home_01",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": "no_source_staff_post"
+    },
+    "p010_n01": {
+      "age": 39,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "health_service",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p010_n02": {
+      "age": 37,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "woodwork",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p010_n03": {
+      "age": 68,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p010_n04": {
+      "age": 13,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p010_n05": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p011_n01": {
+      "age": 69,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p011_n02": {
+      "age": 16,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p011_n03": {
+      "age": 11,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p012_n01": {
+      "age": 30,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "teaching",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p012_n02": {
+      "age": 32,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "food_processing",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p012_n03": {
+      "age": 9,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p012_n04": {
+      "age": 6,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p013_n01": {
+      "age": 35,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "tailoring",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p013_n02": {
+      "age": 13,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p013_n03": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p014_n01": {
+      "age": 51,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "water_service",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p014_n02": {
+      "age": 30,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "shop_work",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p014_n03": {
+      "age": 12,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p015_n01": {
+      "age": 74,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p015_n02": {
+      "age": 45,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "health_service",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p015_n03": {
+      "age": 41,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "transport",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p016_n01": {
+      "age": 46,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "minibus_service",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p016_n02": {
+      "age": 41,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "clinic_admin",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p016_n03": {
+      "age": 16,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p016_n04": {
+      "age": 12,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p016_n05": {
+      "age": 7,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p017_n01": {
+      "age": 36,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "phone_repair",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p017_n02": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "teaching",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p017_n03": {
+      "age": 10,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p017_n04": {
+      "age": 9,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p018_n01": {
+      "age": 35,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "food_processing",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p018_n02": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "transport",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p018_n03": {
+      "age": 60,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "gardening",
+      "routine": "garden",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p018_n04": {
+      "age": 13,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p018_n05": {
+      "age": 7,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p018_n06": {
+      "age": 6,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p019_n01": {
+      "age": 42,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "baker",
+      "routine": "paid_early",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p019_n02": {
+      "age": 15,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p019_n03": {
+      "age": 10,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p020_n01": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "gardening",
+      "routine": "garden",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p020_n02": {
+      "age": 33,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "woodwork",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p020_n03": {
+      "age": 9,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "sarband",
+      "stock_role": null
+    },
+    "p021_n01": {
+      "age": 31,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_01",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p021_n02": {
+      "age": 33,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_01",
+      "label": "gardening",
+      "routine": "garden",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p021_n03": {
+      "age": 9,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p021_n04": {
+      "age": 6,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_01",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p022_n01": {
+      "age": 45,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_02",
+      "label": "food_processing",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p022_n02": {
+      "age": 47,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_02",
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p022_n03": {
+      "age": 73,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_02",
+      "label": "retired",
+      "routine": "retired",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p022_n04": {
+      "age": 17,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_02",
+      "label": "study",
+      "routine": "school_pm",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p022_n05": {
+      "age": 12,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_02",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p022_n06": {
+      "age": 7,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_02",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p023_n01": {
+      "age": 67,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_03",
+      "label": "gardening",
+      "routine": "garden",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p023_n02": {
+      "age": 14,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_03",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p023_n03": {
+      "age": 9,
+      "basis": "roster_only_mapped_home",
+      "home": "bog_infill_03",
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p024_n01": {
+      "age": 36,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "cold_storage",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p024_n02": {
+      "age": 39,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "shop_work",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p024_n03": {
+      "age": 14,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p024_n04": {
+      "age": 10,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p025_n01": {
+      "age": 44,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "baker",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p025_n02": {
+      "age": 16,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p025_n03": {
+      "age": 11,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p025_n04": {
+      "age": 7,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p026_n01": {
+      "age": 35,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p026_n02": {
+      "age": 37,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "clinic_admin",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p026_n03": {
+      "age": 12,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p026_n04": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p027_n01": {
+      "age": 39,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "teaching",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p027_n02": {
+      "age": 35,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p027_n03": {
+      "age": 9,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p027_n04": {
+      "age": 6,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p028_n01": {
+      "age": 31,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "food_processing",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p028_n02": {
+      "age": 33,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "mechanic",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p028_n03": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p029_n01": {
+      "age": 70,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p029_n02": {
+      "age": 42,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "orchard_work",
+      "routine": "paid_early",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p029_n03": {
+      "age": 36,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "health_service",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p030_n01": {
+      "age": 36,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "gardening",
+      "routine": "garden",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p030_n02": {
+      "age": 33,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "teaching",
+      "routine": "paid_day",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p030_n03": {
+      "age": 12,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p030_n04": {
+      "age": 9,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "bogiston",
+      "stock_role": null
+    },
+    "p031_n01": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "transport",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p031_n02": {
+      "age": 41,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "water_service",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p031_n03": {
+      "age": 74,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p031_n04": {
+      "age": 14,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p031_n05": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p032_n01": {
+      "age": 37,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "mechanic",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p032_n02": {
+      "age": 39,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "tea_service",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p032_n03": {
+      "age": 14,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p032_n04": {
+      "age": 11,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p032_n05": {
+      "age": 6,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p033_n01": {
+      "age": 68,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p033_n02": {
+      "age": 15,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p033_n03": {
+      "age": 9,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p034_n01": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "shop_work",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p034_n02": {
+      "age": 13,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p034_n03": {
+      "age": 10,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p035_n01": {
+      "age": 36,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "gardening",
+      "routine": "garden",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p035_n02": {
+      "age": 33,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "tailoring",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p035_n03": {
+      "age": 10,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p035_n04": {
+      "age": 7,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p036_n01": {
+      "age": 34,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "phone_repair",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p036_n02": {
+      "age": 37,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "water_service",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p036_n03": {
+      "age": 11,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p036_n04": {
+      "age": 7,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p037_n01": {
+      "age": 69,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p037_n02": {
+      "age": 44,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "transport",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p037_n03": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "clinic_admin",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p038_n01": {
+      "age": 40,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "tailoring",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p038_n02": {
+      "age": 43,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "mechanic",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p038_n03": {
+      "age": 15,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p038_n04": {
+      "age": 12,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p038_n05": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p039_n01": {
+      "age": 43,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "woodwork",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p039_n02": {
+      "age": 41,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "health_service",
+      "routine": "paid_day",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p039_n03": {
+      "age": 71,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "retired",
+      "routine": "retired",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p039_n04": {
+      "age": 12,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p039_n05": {
+      "age": 7,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p040_n01": {
+      "age": 35,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "food_processing",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p040_n02": {
+      "age": 38,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "minibus_service",
+      "routine": "paid_early",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p040_n03": {
+      "age": 13,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_pm",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "p040_n04": {
+      "age": 8,
+      "basis": "roster_only_unplaced",
+      "home": null,
+      "label": "study",
+      "routine": "school_am",
+      "site": "chashmasor",
+      "stock_role": null
+    },
+    "shirin": {
+      "age": 39,
+      "basis": "stock_adult",
+      "home": "home_02",
+      "label": "health_service",
+      "routine": "paid_day",
+      "site": "sarband",
+      "stock_role": "no_source_staff_post"
+    }
+  },
+  "pinned_prior": {
+    "files": {
+      "orom-lr106-housing-chekal/inputs/roster.v1.json": [
+        "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298",
+        "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0"
+      ],
+      "orom-lr125-family-routine-v1.1/exact-family-catalog.json": [
+        "3901ef339f179e914e72f6f81d42609e56a20b1852578959a74a9f9595b91d00",
+        null
+      ],
+      "rural_anchors.gd": [
+        "d023c20e887d8d03b3bd4af8313215f4a0ef7c2c0b299d6152921b8ba0541e08",
+        "a5edddadcb965966cfd486ade0e2e18bea0a62e7"
+      ],
+      "rural_layout.gd": [
+        "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9",
+        "9365c7a890a4db64a0b497e1300f4cdf64c15c48"
+      ],
+      "rural_life.gd": [
+        "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea",
+        "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5"
+      ],
+      "rural_profiles.gd": [
+        "e70f8d558968cde63727e885c5276b914553271f35dc08fdde4c4b195d47715d",
+        "8b47994b494d00da86306b1e89550546bb50d8bc"
+      ]
+    },
+    "previous_detached": {
+      "bakery": [
+        "orom-lr118-bakery-v131-public-j2",
+        "cfdcd784d8af8c664d42de00645ace9f98d83e34332eba8fd85527a38b534a68",
+        "independent-result.json",
+        "adb92744b60aeaf3f84a83b5169bd798265516609d4017af24e7adf0886ee9fa",
+        "bakery_pilot.py",
+        "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0"
+      ],
+      "civic_help": [
+        "orom-lr118-public-help-offline-public",
+        "4bed3be13e8b3fb6bc94f85b11c207f60ebc88b77c419a4bb48cb4ba6e6040a8",
+        "peer-replay.json",
+        "59602611c053360c53a1d3b9bb8b1040acf051d5eda52de83a80fe0e0537c191",
+        "help_desk.py",
+        "f101edb82a57108c96286ac26a5ca672cdeb9418fb833931d63dd09342590198"
+      ],
+      "clinic": [
+        "orom-lr118-clinic-v12-public",
+        "5db416c6083e7db1182fbd48f962bcefcafb60edfb98544375c69b176f10aa7f",
+        "peer-replay.json",
+        "c6b9fe1735b998e926235d876da80d1d918f224ce66e9f575b4e14f011c8fd8a",
+        "clinic_pilot.py",
+        "9d4ee9b5825e9d0024998d62cf6f6b5166338379d22b5f5068639baf9b232161"
+      ],
+      "garden": [
+        "orom-lr118-home-garden-public-j2",
+        "d7bcf93270327c0eb4c9514363f6e5158df5dcaab7385c92a26af97cddb3542d",
+        "independent-garden-result.json",
+        "527a3b2e98059a6258a77f19f0294bad2def8214b0c9531d30c7ba1aabf94f13",
+        "garden_routine.py",
+        "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279"
+      ],
+      "school": [
+        "orom-lr118-school-v11-public-j2",
+        "91013e529da8fc6b70530231bc0e507076f240490d6cacf27d01a4d808743547",
+        "peer-replay.json",
+        "91b46ea49f1e0002688ce2f3de465b0d143c0e134df56c858852ac11ba02a5e1",
+        "school_pilot_v11.py",
+        "f091f5d22d7bcf6fb26f1aa5818aa809a7c85292c3dfa3ffa39bc98b0399587d"
+      ],
+      "workshop": [
+        "orom-lr119-workshop-v11-public",
+        "1db6a3e6bb148c60961f4754c7ef42a80befe38681b7bddff08c81ee16f02753",
+        "peer-replay.json",
+        "f310191c81cace128d832ef1b20535b3a834690cbd1842a090442fe7a9a52044",
+        "source-replay.json",
+        "08fcb79e609e8a59b9120795c72ec1bfcba2b9286284b78f3c2c3abacd54068a"
+      ]
+    },
+    "upstream_non_runnable_handoffs": {
+      "bakery": "462939268ae2a107b84c8dd790fe2194bc1386f096c790575389083ab730fd2e",
+      "civic_help": "8d947b829146ba24996d8d697f8ec3cf369f3ebdfcd4733dd79c1dffbf51718c",
+      "clinic": "7787d3af9df9f46d1029ef9d2bd3f23b519c9d908079f035b40b3a09f852b07f",
+      "garden": "dbe86f9b4dae599404e78e9fd38e7215cbc6c0312e5b311374cf030dcd689741",
+      "school": "a9031a4cf9566a70815bde1de95e911976efef2fc0dac53a57b5493f2a419400",
+      "workshop": "724e5d2a544b8500463d10a12e31019ee71372879bd3c53e58bc9437db680032"
+    }
+  },
+  "reviewed_people": 159,
+  "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "roster_revision": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "schema": "orom.lr126.fictional-livelihood-source-catalog/1",
+  "source_grounded_stock_adults": 18,
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "stock_work_posts": {
+    "bog_mavluda": {
+      "occupation": "shop_work",
+      "post": "bogiston_assistant",
+      "presence_strict_mm": 650,
+      "qualification_reference": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+      "source_role": "shopkeeper",
+      "strict_own_home": null,
+      "venue": "bogiston_service"
+    },
+    "bog_rustam": {
+      "occupation": "baker",
+      "post": "bogiston_staff",
+      "presence_strict_mm": 650,
+      "qualification_reference": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+      "source_role": "baker",
+      "strict_own_home": null,
+      "venue": "bogiston_service"
+    },
+    "cha_nigina": {
+      "occupation": "tea_service",
+      "post": "chashmasor_assistant",
+      "presence_strict_mm": 650,
+      "qualification_reference": "08fcb79e609e8a59b9120795c72ec1bfcba2b9286284b78f3c2c3abacd54068a",
+      "source_role": "tea_host",
+      "strict_own_home": null,
+      "venue": "chashmasor_service"
+    },
+    "cha_somon": {
+      "occupation": "mechanic",
+      "post": "chashmasor_staff",
+      "presence_strict_mm": 650,
+      "qualification_reference": "08fcb79e609e8a59b9120795c72ec1bfcba2b9286284b78f3c2c3abacd54068a",
+      "source_role": "mechanic",
+      "strict_own_home": null,
+      "venue": "chashmasor_service"
+    }
+  },
+  "venue_sources": {
+    "bog_home_02": {
+      "capacity": null,
+      "hours": [
+        [
+          486,
+          708
+        ],
+        [
+          840,
+          960
+        ]
+      ],
+      "kind": "voluntary_home_reference",
+      "option": "garden",
+      "origin": "own garden only; role label is not orchard/farm placement or payment",
+      "roles": {
+        "garden": "orchard_work",
+        "household": "gardening"
+      },
+      "village": "bogiston"
+    },
+    "bogiston_service": {
+      "capacity": 24,
+      "hours": [
+        [
+          390,
+          990
+        ]
+      ],
+      "kind": "stock_venue",
+      "option": "bakery",
+      "origin": "#90 authored stock site, route and presence unobserved",
+      "roles": {
+        "baker": "baker",
+        "shopkeeper": "shop_work"
+      },
+      "village": "bogiston"
+    },
+    "chashmasor_service": {
+      "capacity": 24,
+      "hours": [
+        [
+          540,
+          1050
+        ]
+      ],
+      "kind": "stock_venue",
+      "option": "workshop",
+      "origin": "#90 authored stock site; no real repair/appointment",
+      "roles": {
+        "mechanic": "mechanic",
+        "tea_host": "tea_service"
+      },
+      "village": "chashmasor"
+    },
+    "hire_transit_lane": {
+      "capacity": null,
+      "hours": [],
+      "kind": "delegated",
+      "option": null,
+      "origin": "other lane owns qualification, vehicle eligibility, or fare; no route inferred",
+      "roles": {
+        "driver": "transport",
+        "minibus": "minibus_service"
+      },
+      "village": null
+    },
+    "lr106_chikal_suman_east_candidate": {
+      "capacity": null,
+      "hours": [
+        [
+          480,
+          1020
+        ]
+      ],
+      "kind": "detached_proposal",
+      "option": "clinic",
+      "origin": "detached alternate fictional site, no medical service or staff",
+      "roles": {
+        "examination": "health_service",
+        "reception": "clinic_admin"
+      },
+      "village": "bogiston"
+    },
+    "lr106_debland_school": {
+      "capacity": null,
+      "hours": [
+        [
+          480,
+          930
+        ]
+      ],
+      "kind": "detached_proposal",
+      "option": "school",
+      "origin": "detached board only; zero assignments or real attendance",
+      "roles": {
+        "teacher": "teaching"
+      },
+      "village": "chashmasor"
+    },
+    "lr106_yoqand_public_help_candidate": {
+      "capacity": null,
+      "hours": [
+        [
+          480,
+          1080
+        ]
+      ],
+      "kind": "detached_proposal",
+      "option": "civic_help",
+      "origin": "offline local directions and lost-property guidance only; no employee or service",
+      "roles": {
+        "directions_and_lost_property": "public_help"
+      },
+      "village": "sarband"
+    }
+  }
+}

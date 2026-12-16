@@ -1,0 +1,213 @@
+{
+  "actual_civic_school_medical_or_transit_service": false,
+  "canonical_roster": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "checks": {
+    "all_exact_person_ids_and_roster_labels": 1,
+    "always_inert_world_flags": 10264,
+    "approaching_weather_with_complete_prior_scope_explicitly_switches_away_from_garden_work": 2,
+    "author_freeze_and_input_never_modified": 1,
+    "author_source_and_replay_exact_in_active_mode": 2,
+    "both_retain_separate_reference_inside_personal_routine": 6,
+    "civic_help_is_detached_read_only_directions_and_lost_property_only": 1,
+    "education_health_and_transit_have_no_staff_services_or_economic_actions": 1,
+    "exact_author_inventory_file_sizes_and_checksums": 1,
+    "exact_pos_is_inert_stage_agreement_only": 6,
+    "exact_pure_candidate_author_receipt_and_owner": 1,
+    "exact_separate_bakery_role_routine": 2,
+    "exact_source_commit_tree_and_roster_blob": 1,
+    "exactly_six_inert_admissions_out_of_whole_source_crosswalk": 1,
+    "expected_exact_fixture_disposition": 10264,
+    "expected_exact_fixture_reason": 8289,
+    "four_original_work_post_anchors_not_current_workers": 1,
+    "garden_and_mechanic_never_gain_monetary_ready_offer_from_supply": 15,
+    "home_garden_rows_optional_and_do_not_add_capital_or_job": 1,
+    "immutable_source_role_labels_exact_including_unplaced": 159,
+    "missing_false_and_unknown_stage_never_implicitly_fills_the_other_fragment": 96,
+    "new_typed_envelope_cannot_attest_missing_prior_garden_conditions": 8,
+    "no_false_anchor_on_any_hold": 10264,
+    "no_garden_approach_or_prior_route_or_safety_handoff_fields_available_in_target_projection": 1,
+    "only_unchanged_grounded_source_has_toy_reference": 6,
+    "original_bound_garden_additional_hold_cannot_be_promoted_to_actual_work": 8,
+    "original_garden_exact_clean_weather_also_yields_only_existing_own_anchor": 2,
+    "outside_personal_reference_window_old_producer_and_narrow_new_reference_deliberately_different": 6,
+    "pinned_regular_source_path": 14,
+    "pinned_source_bytes_digest": 14,
+    "proposal_or_other_lane_never_assigns_work_or_qualification": 954,
+    "pure_policy_has_no_service_or_file_api": 1,
+    "roster_history_and_original_gd_code_not_invented": 4,
+    "roster_labels_never_a_current_fixture_employment": 1,
+    "safety_veto_does_not_change_known_role_or_create_employment_by_layer": 7776,
+    "source_digest_identifies_code_not_independent_current_qualification_or_permission": 4,
+    "source_pantry_tells_stock_priority_but_does_not_become_economy_in_classifier": 1,
+    "stock_does_not_revoke_post_qualification_permission_or_presence": 15,
+    "stock_public_open_and_observed_fixture_post_not_individual_shift_right": 12,
+    "stock_service_hours_differ_from_staff_presence_and_stock_availability": 1,
+    "strict_mm_source_distance_and_current_stage": 30,
+    "superficial_label_never_activates_current_job_reference": 1902,
+    "two_distinct_immutable_containers_may_agree_on_one_exact_stamp": 1,
+    "unpaired_or_invalid_inputs_publish_no_job_or_proof_prefix": 93
+  },
+  "evidence": {
+    "admitted_source_rows": [
+      [
+        "bog_mavluda",
+        "bogiston_service",
+        "shopkeeper"
+      ],
+      [
+        "bog_rustam",
+        "bogiston_service",
+        "baker"
+      ],
+      [
+        "bog_said",
+        "bog_home_02",
+        "garden"
+      ],
+      [
+        "bog_zebo",
+        "bog_home_02",
+        "household"
+      ],
+      [
+        "cha_nigina",
+        "chashmasor_service",
+        "tea_host"
+      ],
+      [
+        "cha_somon",
+        "chashmasor_service",
+        "mechanic"
+      ]
+    ],
+    "exact_scope": {
+      "already_authored_optional_garden_anchors": 2,
+      "authored_existing_post_reference_count": 4,
+      "labels": 19,
+      "measured_current_service_or_roles": 0,
+      "public_help": "lr106_yoqand_public_help_candidate",
+      "roster": 159,
+      "stock_adults": 18
+    },
+    "prior_garden_not_substitutable_by_new_positive_anchor": {
+      "same_authoring_scope_no_earnings_land_or_actor_movement": true,
+      "sample_differences": [
+        [
+          "bog_said",
+          "approaching_weather_even_with_exact_covered_alternative",
+          "own_cover_reference_no_chores",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_said",
+          "approaching_weather",
+          "hold_segment_not_bound_or_blocked",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_said",
+          "unresolved_ground",
+          "hold_current_actor_pose_or_local_owner",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_said",
+          "interrupted_current_preexisting_route",
+          "hold_current_actor_pose_or_local_owner",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_zebo",
+          "approaching_weather_even_with_exact_covered_alternative",
+          "own_cover_reference_no_chores",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_zebo",
+          "approaching_weather",
+          "hold_segment_not_bound_or_blocked",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_zebo",
+          "unresolved_ground",
+          "hold_current_actor_pose_or_local_owner",
+          "consider_voluntary_own_garden_reference_only"
+        ],
+        [
+          "bog_zebo",
+          "interrupted_current_preexisting_route",
+          "hold_current_actor_pose_or_local_owner",
+          "consider_voluntary_own_garden_reference_only"
+        ]
+      ],
+      "status": "HOLD_PRIOR_GARDEN_COMPATIBILITY_NOT_NATIVE_RIGHTS"
+    },
+    "same_cut_custody_limit": {
+      "caller_stamping_all_rows_consistently": "can produce a toy reference; no independent observer or chronology authentication",
+      "changed_initial_or_terminal": "blank hold",
+      "mismatched_old_fragments": "blank hold",
+      "native_effect": false,
+      "qualification_and_permission_share_pinned_code_identity_not_signed_semantics": true,
+      "separate_expected_fixture_records": "required"
+    },
+    "venue_vs_personal_routine": {
+      "exact_predecessor_examples": [
+        [
+          "bog_rustam",
+          390,
+          "public venue in range",
+          "old separate routine out of range",
+          "new post-reference only, no entitlement"
+        ],
+        [
+          "bog_rustam",
+          449,
+          "public venue in range",
+          "old separate routine out of range",
+          "new post-reference only, no entitlement"
+        ],
+        [
+          "bog_rustam",
+          975,
+          "public venue in range",
+          "old separate routine out of range",
+          "new post-reference only, no entitlement"
+        ],
+        [
+          "bog_rustam",
+          989,
+          "public venue in range",
+          "old separate routine out of range",
+          "new post-reference only, no entitlement"
+        ],
+        [
+          "bog_mavluda",
+          390,
+          "public venue in range",
+          "old separate routine out of range",
+          "new post-reference only, no entitlement"
+        ],
+        [
+          "bog_mavluda",
+          539,
+          "public venue in range",
+          "old separate routine out of range",
+          "new post-reference only, no entitlement"
+        ]
+      ],
+      "scope": "narrow physical post-reference not a protected role shift"
+    }
+  },
+  "exact_author_manifest": "4c44be45ce911ce99f39a49a0b4a9d3ef5259360612f6bcfece513a6d5441499",
+  "exact_author_receipt": "aa7b22a68d10f188e91c9c8aa13d41645e007b94cd984926781f7344853239b7",
+  "exact_author_source": "8994f69edcbf2ed9f547481e58cb1462820157e07e21f81ae9dd5907a5075012",
+  "exact_canonical_source": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "native_or_actual_profile_or_save_or_stock_or_ci_changed": false,
+  "owner": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+  "owner_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+  "paid_or_work_or_routing_authority": false,
+  "schema": "orom.lr126.detached-livelihood-independent-peer/1",
+  "status": "ACCEPT_NARROW_DETACHED_REFERENCE__HOLD_PRIOR_GARDEN_AND_INDIVIDUAL_SHIFT_EQUIVALENCE_NATIVE",
+  "total": 50233
+}

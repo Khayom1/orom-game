@@ -1,0 +1,105 @@
+{
+  "actual_staffing_clinic_school_civic_help_repairs_or_garden_work": 0,
+  "assertions": 6586,
+  "catalog_sha256": "a21ec8ae5962169c0a816fd05450eaedfe75b0b56649c503f7d0fc808890e19b",
+  "checks": {
+    "all_advice_is_inert": 2245,
+    "all_roster_minors_refused_independent_fictional_work": 900,
+    "arrival_separate_from_qualification_and_permission": 6,
+    "clinic_role_counts_not_assignments": 1,
+    "exact_four_source_staff_posts": 1,
+    "exact_half_open_post_or_own_home_windows": 32,
+    "exact_independent_source_projection_rebuild": 1,
+    "exact_two_nonemployment_household_anchors": 1,
+    "expected_reason": 95,
+    "full_role_crosswalk_exact_result": 1,
+    "held_or_unsupported_has_no_anchor": 2245,
+    "independent_portable_capture_container": 1,
+    "invalid_capture_all_stage_values_blank": 33,
+    "modified_catalog_unissued": 3,
+    "no_rights_or_external_transaction_data": 1,
+    "only_exact_authored_admissions_with_no_extra_job": 6,
+    "original_catalog_ground_count": 1,
+    "permission_separate_from_qualification_and_arrival": 6,
+    "proposal_or_related_lane_never_maps_to_qualification_or_arrival": 954,
+    "public_help_absent_role_not_other_offices": 1,
+    "qualification_separate_from_exact_arrival_and_scope_permission": 6,
+    "ready_offering_stock_separate_from_role_dims": 6,
+    "scope_owner_stock_roster": 1,
+    "separate_immutable_stamps_have_same_values_but_distinct_observation_scope": 1,
+    "six_exact_grounded_references_not_new_work": 6,
+    "source_guest_roster_studies_parts_separate": 1,
+    "strict_source_presence_distance": 30,
+    "uninitialized_catalog_cleanly_held": 1
+  },
+  "decision_reasons": {
+    "consider_existing_staff_post_reference_only": 72,
+    "consider_voluntary_own_garden_reference_only": 27,
+    "detached_facility_has_no_assigned_staff_or_current_open_service": 636,
+    "malformed_or_unscoped_complete_observation": 23,
+    "no_current_arrival_and_access_at_exact_role_post": 50,
+    "no_exact_current_role_qualification_fixture": 13,
+    "no_separate_local_review_scope_permission_fixture": 13,
+    "occupation_not_a_registered_local_role_or_owned_garden_reference": 948,
+    "outside_reference_window_or_closed_or_unknown_fixture": 29,
+    "rest_break_or_higher_priority_before_optional_livelihood": 37,
+    "same_current_capture_not_confirmed": 10,
+    "seasonal_own_garden_is_optional_and_no_new_land_or_work_is_assigned": 12,
+    "separate_transit_lane_no_driver_vehicle_fare_or_route_evaluation": 318,
+    "service_availability_held_no_ready_stock_in_fixture": 7,
+    "stock_report_does_not_apply_to_this_role": 12,
+    "weather_or_current_access_conditions_unknown_or_unsuitable": 38
+  },
+  "exact_universe": {
+    "proposed_for_fixture_only": [
+      [
+        "bog_mavluda",
+        "bogiston_service",
+        "shopkeeper"
+      ],
+      [
+        "bog_rustam",
+        "bogiston_service",
+        "baker"
+      ],
+      [
+        "bog_said",
+        "bog_home_02",
+        "garden"
+      ],
+      [
+        "bog_zebo",
+        "bog_home_02",
+        "household"
+      ],
+      [
+        "cha_nigina",
+        "chashmasor_service",
+        "tea_host"
+      ],
+      [
+        "cha_somon",
+        "chashmasor_service",
+        "mechanic"
+      ]
+    ],
+    "scope_veto_counts": {
+      "civic_help_modeled_checks": 159,
+      "clinic_modeled_checks": 318,
+      "delegated_modeled_checks": 318,
+      "school_modeled_checks": 159
+    }
+  },
+  "grounded_stock_adults": 18,
+  "occupation_label_kinds": 19,
+  "owner": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+  "owner_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+  "portable_inert_decisions": 2245,
+  "roster_people": 159,
+  "schema": "orom.lr126.detached-livelihood-author-replay/1",
+  "source_sha256": "8994f69edcbf2ed9f547481e58cb1462820157e07e21f81ae9dd5907a5075012",
+  "staff_post_rows": 4,
+  "status": "DETACHED_TYPED_LOCAL_ROLE_REFERENCE__NO_ACTUAL_ASSIGNMENTS",
+  "traffic_transaction_world_stock_saves_native_or_APK_CI": false,
+  "voluntary_garden_rows": 2
+}
