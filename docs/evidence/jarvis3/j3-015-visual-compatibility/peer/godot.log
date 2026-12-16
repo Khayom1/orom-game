@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"blue_door_module.gltf","nonopaque":0,"tri":72,"vertices":216}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"courtyard_facade.gltf","nonopaque":0,"tri":372,"vertices":1116}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"earthen_wall_sample.gltf","nonopaque":0,"tri":24,"vertices":72}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"window_module.gltf","nonopaque":0,"tri":60,"vertices":180}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"hinged_leaf.gltf","nonopaque":0,"tri":96,"vertices":288}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"slat_pallet.gltf","nonopaque":0,"tri":108,"vertices":324}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"split_rail_fence.gltf","nonopaque":0,"tri":156,"vertices":468}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"stone_trough.gltf","nonopaque":0,"tri":96,"vertices":288}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"straw_stack.gltf","nonopaque":0,"tri":48,"vertices":144}
+PEER_JSON {"alpha_bins":25,"alpha_max":1.0,"alpha_min":0.0,"bend_max_error":0.00376897720364527,"hidden_color":0,"mesh_surfaces":1,"name":"alpine_cushion_far.gltf","nonopaque":0,"tri":48,"vertices":144}
+PEER_JSON {"alpha_bins":44,"alpha_max":1.0,"alpha_min":0.0,"bend_max_error":0.00389105896783284,"hidden_color":0,"mesh_surfaces":1,"name":"alpine_cushion_near.gltf","nonopaque":0,"tri":98,"vertices":294}
+PEER_JSON {"alpha_bins":36,"alpha_max":1.0,"alpha_min":0.0,"bend_max_error":0.00381478577916128,"hidden_color":0,"mesh_surfaces":1,"name":"mountain_juniper_far.gltf","nonopaque":0,"tri":60,"vertices":180}
+PEER_JSON {"alpha_bins":79,"alpha_max":1.0,"alpha_min":0.0,"bend_max_error":0.003921576975768,"hidden_color":0,"mesh_surfaces":1,"name":"mountain_juniper_near.gltf","nonopaque":0,"tri":180,"vertices":540}
+PEER_JSON {"alpha_bins":31,"alpha_max":1.0,"alpha_min":0.0,"bend_max_error":0.00363165722402348,"hidden_color":0,"mesh_surfaces":1,"name":"sage_scrub_far.gltf","nonopaque":0,"tri":64,"vertices":192}
+PEER_JSON {"alpha_bins":51,"alpha_max":1.0,"alpha_min":0.0,"bend_max_error":0.00366217091684151,"hidden_color":0,"mesh_surfaces":1,"name":"sage_scrub_near.gltf","nonopaque":0,"tri":126,"vertices":378}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"eroded_spur_far.gltf","nonopaque":0,"tri":28,"vertices":84}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"eroded_spur_near.gltf","nonopaque":0,"tri":90,"vertices":270}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"ridgeline_far.gltf","nonopaque":0,"tri":28,"vertices":84}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"ridgeline_near.gltf","nonopaque":0,"tri":90,"vertices":270}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"talus_outcrop_far.gltf","nonopaque":0,"tri":28,"vertices":84}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"talus_outcrop_near.gltf","nonopaque":0,"tri":90,"vertices":270}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"dry.gltf","nonopaque":0,"tri":222,"vertices":666}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":2,"name":"puddle.gltf","nonopaque":0,"tri":150,"vertices":450}
+PEER_JSON {"alpha_bins":1,"alpha_max":1.0,"alpha_min":1.0,"bend_max_error":0.0,"hidden_color":0,"mesh_surfaces":1,"name":"wet.gltf","nonopaque":0,"tri":222,"vertices":666}
+PEER_ISSUES []

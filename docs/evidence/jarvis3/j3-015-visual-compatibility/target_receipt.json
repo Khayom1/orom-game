@@ -1,0 +1,222 @@
+{
+  "archive_sha256": "d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3",
+  "archive_sha512": "a035258da32b77f966a5376f9fa29c30a6adde826a85ba918e1605bd1fc9823eba7d85f1dd5e748956bd2ba72827c0025ffa11bb82aec91128c407a2e723c99c",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "packages": [
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "blue_door_module.gltf": "e380b48d6f521c9e05d2716ec9fbbcdf582511e9a419562ce91baf5a425ab041",
+        "courtyard_facade.gltf": "6d0c46268ad7b1dd6e5375968922deba291a2e4a76b51a1265ad84082dc77a36",
+        "earthen_wall_sample.gltf": "f9db1d0a223a71b92f23b843b08066880179b15e8054deabc5cde49734651e5c",
+        "window_module.gltf": "0bf01b877dfa8f8c4d3f54edccd45919c98b5f92449be5ef0f78752e04dccdb5"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "f3a0ad317265af2032cf755704d323af1775ed1f67653954e36870672dea8d19",
+        "scope": "j3-008-tajik-house-exterior",
+        "stats": {
+          "lights": 0,
+          "materials": 0,
+          "meshes": 4,
+          "part_nodes": 0,
+          "scene_files": 0,
+          "surfaces": 4,
+          "triangles": 528,
+          "wind_meshes": 0
+        }
+      }
+    },
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "hinged_leaf.gltf": "897b414a9388ff9e5eefadcb6f508549363c4f25b7353dcb729a21067fc6a58d",
+        "slat_pallet.gltf": "d56ce627cb06ed95dd17e86df4520af657906eeb6979df57ef09f25dee7710d7",
+        "split_rail_fence.gltf": "15f197c4da5341b162fdc9ca117b71b9a3002961c830070c2c421d76280fa2bd",
+        "stone_trough.gltf": "419419748a1c96fff2923425f205357970d04940416b5395263e50a920ed227e",
+        "straw_stack.gltf": "c068a9dc87f47468b9a215494dfec9903b7b6b3f9a3ba79d7afa38e3b5f6a38b"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "f1ed123683f20c16dd4148aa040a61133059a448d6f0147721b1aa614918710b",
+        "scope": "j3-009-farm-props",
+        "stats": {
+          "lights": 0,
+          "materials": 0,
+          "meshes": 5,
+          "part_nodes": 0,
+          "scene_files": 0,
+          "surfaces": 5,
+          "triangles": 504,
+          "wind_meshes": 0
+        }
+      }
+    },
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "alpine_cushion_far.gltf": "846428e9fe5acc7a5e22c1d17bf845ee1aa391ea121e49acb63f8f2aff37119a",
+        "alpine_cushion_near.gltf": "76d51cfe2faba4aeff888127022aadb5649ade3378b7e19e0b1f2da211a5ed72",
+        "mountain_juniper_far.gltf": "6e2645dcc413b5f22b1b5d19ddac1ec28ba48a1c95f7ac373db0e24761dc57c2",
+        "mountain_juniper_near.gltf": "e20c66796e43cb9d925dc6d0deba5ffd68e5a65bda7e10408caf85a8b8dce797",
+        "sage_scrub_far.gltf": "ea68f809c22c8be0939cc344f694bca5dc30337015c0e498315873ab219d3688",
+        "sage_scrub_near.gltf": "9219a41315de5959ac7421ec71ab73dc5950baea7ff82af319cbba10f870b98f"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "074e864b4fc868bda3684aaf1b194c0eecca92a6e4a40c61b1659d187b337a79",
+        "scope": "j3-010-native-vegetation",
+        "stats": {
+          "lights": 0,
+          "materials": 0,
+          "meshes": 6,
+          "part_nodes": 0,
+          "scene_files": 0,
+          "surfaces": 6,
+          "triangles": 576,
+          "wind_meshes": 6
+        }
+      }
+    },
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "eroded_spur_far.gltf": "adaaab594a1fbf80a0997dc4afafa6300354190ab81457fef704fd88b642b064",
+        "eroded_spur_near.gltf": "843bc81ea9fa862e1f8733d9f9589e920ce8028638b6fcd2f2bf888f4145df2c",
+        "ridgeline_far.gltf": "0441301555f3a138c9d8bce572092cab5ca7cecb80d55293d5bb855f409ac6c9",
+        "ridgeline_near.gltf": "17e0856dfd266a2315bbda251da9379e7b3e12293c51f551da868b8a5448f838",
+        "talus_outcrop_far.gltf": "ca1b79212e77c76e0e5147d9a3cfbcb5c669cab03c7c4758b80c9b2bd7b2e057",
+        "talus_outcrop_near.gltf": "8355eefc26fe44025b9f453cda5d24fe23c2019699f6e3d4bd5e7b4347de4fe9"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "52f45eb604193d641e99b5cfd437ac89d02204ca2d6574321ba4e27ed7a05f6f",
+        "scope": "j3-011-mountain-erosion",
+        "stats": {
+          "lights": 0,
+          "materials": 0,
+          "meshes": 6,
+          "part_nodes": 0,
+          "scene_files": 0,
+          "surfaces": 6,
+          "triangles": 354,
+          "wind_meshes": 0
+        }
+      }
+    },
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "dry.gltf": "402837d8de574c9337e3d2dd743510a6aa41243990801dd4e645a661b8c18a6f",
+        "dry.tres": "d694fd99edde85719fbb5c27e942bf57fba5984dfccb5b270dcdb6d9f822d0c5",
+        "puddle.gltf": "692cf53f7ea073a209c98b0d3fd0508ef9b3d083bb8747da3957b23bf48486bc",
+        "puddle.tres": "99f94a10e6d7c32037a5da24adcb95f0fd53a9f57354f2e9dbc54a8ae96f78d9",
+        "wet.gltf": "103f01da7fe9bae05386450962c72db6dac9ca776ffc429a3a01d3e265bfad6a",
+        "wet.tres": "71672a151c733c1307341ee1e8c385c63374e6b72eea6bfc4106fae496711051"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "e4a30e36e14c748576081a62c42d3067cd7610d394366bc33d39880d51dc500e",
+        "scope": "j3-012-wet-dry-ground",
+        "stats": {
+          "lights": 0,
+          "materials": 3,
+          "meshes": 3,
+          "part_nodes": 0,
+          "scene_files": 0,
+          "surfaces": 4,
+          "triangles": 594,
+          "wind_meshes": 0
+        }
+      }
+    },
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "ambient_fallback.tscn": "199512b09e5913a445c770abe06e34da00aa5e09c4dafc5d48fb6cddec48bcd4",
+        "day.tscn": "36155d1eacd49721a646976bd7c745576e7d308631a216a41348f3195bb605bf",
+        "fog.tscn": "070927342788219b2897269c707cc17ebad1a42fbc44a02f6bb64efb53f91ec5",
+        "night.tscn": "7cb5d11b6ed89b5917ea155758383ab63221ec2460a5903e5f075cf32ccae82b",
+        "reference_stage.gltf": "a5231f1079c841ff3a8f24a0bc2553d5f47b47ed81d544b7c96f875b2f6b9436"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "c8b9ceab47b3acfb865763c0b1691cbc1094efb123f9dfc79a15a9ff597abe84",
+        "scope": "j3-013-lighting-references",
+        "stats": {
+          "lights": 4,
+          "materials": 0,
+          "meshes": 1,
+          "part_nodes": 0,
+          "scene_files": 4,
+          "surfaces": 1,
+          "triangles": 104,
+          "wind_meshes": 0
+        }
+      }
+    },
+    {
+      "import": 0,
+      "ok": true,
+      "payload_sha256": {
+        "bird_body.gltf": "ed65f2acc9033d889d09935836cc0a5cc226a91f45094009701d11abff0bb577",
+        "bird_left_wing.gltf": "ad480f5135cc7698e0cc519c218c9fe8e876324ce3a1ceacdedc90d88ccec5f4",
+        "bird_right_wing.gltf": "7533d8d838f568e2d5195ba94bd7b6fb839f75bb8ccf8cb61e3e29ebd8558358",
+        "bird_tail.gltf": "e1592c47871eb8fe2260f736e18118d75dae4058f2470812bfbf58b36dcd82f1",
+        "pivot_rigs.tscn": "28f9bb2e31d208873ad6d7969780f237667df6288737e63367a77f5e99470bc9",
+        "sheep_body.gltf": "460c0ce2a5c176124cbb3ad9456fae2d433337c2188a9687420cb93c858dd3c7",
+        "sheep_head.gltf": "590798acfba51f64cf153d8d2464d543b1b8146d3fc9991bd5fb291cebabd20c",
+        "sheep_leg.gltf": "beb99a8f506c91450185f12deea80451226f6e9ad5df5c8db887c3e4f5cbf7e2"
+      },
+      "probe": 0,
+      "receipt": {
+        "engine": "4.6.3-stable (official)",
+        "errors": [],
+        "manifest_sha256": "562401873c891fe41d8a568b5e5033f8b83d4c912b57e94684f5b05469c5ecc1",
+        "scope": "j3-014-animal-prototypes",
+        "stats": {
+          "lights": 0,
+          "materials": 0,
+          "meshes": 7,
+          "part_nodes": 10,
+          "scene_files": 1,
+          "surfaces": 7,
+          "triangles": 378,
+          "wind_meshes": 0
+        }
+      }
+    }
+  ],
+  "probe_sha256": "6367b943c94fda266bf6e64e19766d39d6deb94dcfce5149f53eee11e6157860",
+  "scope": "Isolated Godot 4.6.3 desktop headless import and load; not integrated gameplay, graphics, mobile, device or performance evidence",
+  "totals": {
+    "lights": 4,
+    "materials": 3,
+    "meshes": 32,
+    "part_nodes": 10,
+    "payloads": 40,
+    "scene_files": 5,
+    "surfaces": 33,
+    "triangles": 3038,
+    "wind_meshes": 6
+  }
+}

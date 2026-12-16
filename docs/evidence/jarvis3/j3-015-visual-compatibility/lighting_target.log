@@ -1,0 +1,18 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SHA256 ambient_fallback.tscn 199512b09e5913a445c770abe06e34da00aa5e09c4dafc5d48fb6cddec48bcd4
+SHA256 day.tscn 36155d1eacd49721a646976bd7c745576e7d308631a216a41348f3195bb605bf
+SHA256 fog.tscn 070927342788219b2897269c707cc17ebad1a42fbc44a02f6bb64efb53f91ec5
+SHA256 night.tscn 7cb5d11b6ed89b5917ea155758383ab63221ec2460a5903e5f075cf32ccae82b
+SHA256 reference_stage.gltf a5231f1079c841ff3a8f24a0bc2553d5f47b47ed81d544b7c96f875b2f6b9436
+day camera_center=true house=true rock=true stage_meshes=1 ambient_source=2 ambient_luma=0.84502607584 light_energy=1.0 fog=false density=0.07500000298023 shadows=false
+night camera_center=true house=true rock=true stage_meshes=1 ambient_source=2 ambient_luma=0.37610799074173 light_energy=0.25999999046326 fog=false density=0.07500000298023 shadows=false
+fog camera_center=true house=true rock=true stage_meshes=1 ambient_source=2 ambient_luma=0.6607740521431 light_energy=0.5 fog=true density=0.07500000298023 shadows=false
+ambient_fallback camera_center=true house=true rock=true stage_meshes=1 ambient_source=2 ambient_luma=0.73290002346039 light_energy=0.0 fog=false density=0.07500000298023 shadows=false
+J3_013_SCENE_AUDIT failures=0 scope=standalone scene semantics only; no rendered pixels, FPS, device, or world
+REJECT 1 day: ambient source must be Color, not Sky
+REJECT 2 fog: fog selection
+REJECT 3 night: directional light
+REJECT 4 ambient_fallback: directional light
+REJECT 5 day: center outside view
+J3_013_REPINNED_NEGATIVE_CONTROLS_OK 5

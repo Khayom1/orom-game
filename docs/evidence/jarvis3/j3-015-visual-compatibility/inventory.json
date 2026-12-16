@@ -1,0 +1,255 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "limits_per_scope": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "mount": "One fresh isolated project root per payload. Not a shared-world mount.",
+  "packages": {
+    "j3-008-tajik-house-exterior": {
+      "commit": "96363f5bb3a42b1a391ff7ba8963b80f9cf0a1c9",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {},
+      "manifest_sha256": "f3a0ad317265af2032cf755704d323af1775ed1f67653954e36870672dea8d19",
+      "material_slots": 4,
+      "mesh_count": 4,
+      "mesh_ids": [
+        "j3_008_tajik_house_exterior__blue_door_module",
+        "j3_008_tajik_house_exterior__courtyard_facade",
+        "j3_008_tajik_house_exterior__earthen_wall_sample",
+        "j3_008_tajik_house_exterior__window_module"
+      ],
+      "payload_bytes": 88511,
+      "payload_sha256": {
+        "blue_door_module.gltf": "e380b48d6f521c9e05d2716ec9fbbcdf582511e9a419562ce91baf5a425ab041",
+        "courtyard_facade.gltf": "6d0c46268ad7b1dd6e5375968922deba291a2e4a76b51a1265ad84082dc77a36",
+        "earthen_wall_sample.gltf": "f9db1d0a223a71b92f23b843b08066880179b15e8054deabc5cde49734651e5c",
+        "window_module.gltf": "0bf01b877dfa8f8c4d3f54edccd45919c98b5f92449be5ef0f78752e04dccdb5"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "c7519bfebda8057ccc6de21b0e99f7c3a5a6f39cf764abb7c6c20d02c9834953",
+      "resource_count": 4,
+      "source_sha256": "8e9f917501d887a69f4b78aecfeb630839cb9a3c7bd6550ddf2d93dddd1bb9dd",
+      "source_triangles": 528
+    },
+    "j3-009-farm-props": {
+      "commit": "49467c88521b615ac4962aab99617cf44980a193",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {},
+      "manifest_sha256": "f1ed123683f20c16dd4148aa040a61133059a448d6f0147721b1aa614918710b",
+      "material_slots": 5,
+      "mesh_count": 5,
+      "mesh_ids": [
+        "j3_009_farm_props__hinged_leaf",
+        "j3_009_farm_props__slat_pallet",
+        "j3_009_farm_props__split_rail_fence",
+        "j3_009_farm_props__stone_trough",
+        "j3_009_farm_props__straw_stack"
+      ],
+      "payload_bytes": 85694,
+      "payload_sha256": {
+        "hinged_leaf.gltf": "897b414a9388ff9e5eefadcb6f508549363c4f25b7353dcb729a21067fc6a58d",
+        "slat_pallet.gltf": "d56ce627cb06ed95dd17e86df4520af657906eeb6979df57ef09f25dee7710d7",
+        "split_rail_fence.gltf": "15f197c4da5341b162fdc9ca117b71b9a3002961c830070c2c421d76280fa2bd",
+        "stone_trough.gltf": "419419748a1c96fff2923425f205357970d04940416b5395263e50a920ed227e",
+        "straw_stack.gltf": "c068a9dc87f47468b9a215494dfec9903b7b6b3f9a3ba79d7afa38e3b5f6a38b"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "3ea44e24864abef619eb39cf85ec39a7c447b667b896e8b5233edfc5c0c00be7",
+      "resource_count": 5,
+      "source_sha256": "94e243b17155ef13a7660085ff0e254036ecc1499fefdc2d9f1753f43051ed92",
+      "source_triangles": 504
+    },
+    "j3-010-native-vegetation": {
+      "commit": "c5ed58ebd8a3decc7a4949d0f76bb4a07e9ae454",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {},
+      "manifest_sha256": "074e864b4fc868bda3684aaf1b194c0eecca92a6e4a40c61b1659d187b337a79",
+      "material_slots": 6,
+      "mesh_count": 6,
+      "mesh_ids": [
+        "j3_010_native_vegetation__alpine_cushion_far",
+        "j3_010_native_vegetation__alpine_cushion_near",
+        "j3_010_native_vegetation__mountain_juniper_far",
+        "j3_010_native_vegetation__mountain_juniper_near",
+        "j3_010_native_vegetation__sage_scrub_far",
+        "j3_010_native_vegetation__sage_scrub_near"
+      ],
+      "payload_bytes": 98582,
+      "payload_sha256": {
+        "alpine_cushion_far.gltf": "846428e9fe5acc7a5e22c1d17bf845ee1aa391ea121e49acb63f8f2aff37119a",
+        "alpine_cushion_near.gltf": "76d51cfe2faba4aeff888127022aadb5649ade3378b7e19e0b1f2da211a5ed72",
+        "mountain_juniper_far.gltf": "6e2645dcc413b5f22b1b5d19ddac1ec28ba48a1c95f7ac373db0e24761dc57c2",
+        "mountain_juniper_near.gltf": "e20c66796e43cb9d925dc6d0deba5ffd68e5a65bda7e10408caf85a8b8dce797",
+        "sage_scrub_far.gltf": "ea68f809c22c8be0939cc344f694bca5dc30337015c0e498315873ab219d3688",
+        "sage_scrub_near.gltf": "9219a41315de5959ac7421ec71ab73dc5950baea7ff82af319cbba10f870b98f"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "a09e87e2bc746bfa66ab2722297f403b94664cdd6777dd4227f48e7bbcf6c2d2",
+      "resource_count": 6,
+      "source_sha256": "dc57392141aa0497729930440c6199edf3628ca4676f5713fed74a9cc54e6c90",
+      "source_triangles": 576
+    },
+    "j3-011-mountain-erosion": {
+      "commit": "d1853e2b58ac9f336a852b2a7d45ee6627e4f6d6",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {},
+      "manifest_sha256": "52f45eb604193d641e99b5cfd437ac89d02204ca2d6574321ba4e27ed7a05f6f",
+      "material_slots": 6,
+      "mesh_count": 6,
+      "mesh_ids": [
+        "j3_011_mountain_erosion__eroded_spur_far",
+        "j3_011_mountain_erosion__eroded_spur_near",
+        "j3_011_mountain_erosion__ridgeline_far",
+        "j3_011_mountain_erosion__ridgeline_near",
+        "j3_011_mountain_erosion__talus_outcrop_far",
+        "j3_011_mountain_erosion__talus_outcrop_near"
+      ],
+      "payload_bytes": 62937,
+      "payload_sha256": {
+        "eroded_spur_far.gltf": "adaaab594a1fbf80a0997dc4afafa6300354190ab81457fef704fd88b642b064",
+        "eroded_spur_near.gltf": "843bc81ea9fa862e1f8733d9f9589e920ce8028638b6fcd2f2bf888f4145df2c",
+        "ridgeline_far.gltf": "0441301555f3a138c9d8bce572092cab5ca7cecb80d55293d5bb855f409ac6c9",
+        "ridgeline_near.gltf": "17e0856dfd266a2315bbda251da9379e7b3e12293c51f551da868b8a5448f838",
+        "talus_outcrop_far.gltf": "ca1b79212e77c76e0e5147d9a3cfbcb5c669cab03c7c4758b80c9b2bd7b2e057",
+        "talus_outcrop_near.gltf": "8355eefc26fe44025b9f453cda5d24fe23c2019699f6e3d4bd5e7b4347de4fe9"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "dad2e02af98f81d997ff9a06b1d70a0bbaab16608890d1cea49ef2b6922edafd",
+      "resource_count": 6,
+      "source_sha256": "d2d7e2493d131c6b10110b3e806572fe550a319d78e2dcbbb3436d7f6a8da1ea",
+      "source_triangles": 354
+    },
+    "j3-012-wet-dry-ground": {
+      "commit": "c75188a971775f26e1c1d75095967139e6908f8d",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {
+        "dry.tres": [],
+        "puddle.tres": [],
+        "wet.tres": []
+      },
+      "manifest_sha256": "e4a30e36e14c748576081a62c42d3067cd7610d394366bc33d39880d51dc500e",
+      "material_slots": 4,
+      "mesh_count": 3,
+      "mesh_ids": [
+        "j3_012_wet_dry_ground__dry",
+        "j3_012_wet_dry_ground__puddle",
+        "j3_012_wet_dry_ground__wet"
+      ],
+      "payload_bytes": 99026,
+      "payload_sha256": {
+        "dry.gltf": "402837d8de574c9337e3d2dd743510a6aa41243990801dd4e645a661b8c18a6f",
+        "dry.tres": "d694fd99edde85719fbb5c27e942bf57fba5984dfccb5b270dcdb6d9f822d0c5",
+        "puddle.gltf": "692cf53f7ea073a209c98b0d3fd0508ef9b3d083bb8747da3957b23bf48486bc",
+        "puddle.tres": "99f94a10e6d7c32037a5da24adcb95f0fd53a9f57354f2e9dbc54a8ae96f78d9",
+        "wet.gltf": "103f01da7fe9bae05386450962c72db6dac9ca776ffc429a3a01d3e265bfad6a",
+        "wet.tres": "71672a151c733c1307341ee1e8c385c63374e6b72eea6bfc4106fae496711051"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "f54b564682394e611359d4d1b4ec49887a0987d5ebcc2c81a57560715ac6e117",
+      "resource_count": 6,
+      "source_sha256": "c9a2c7ca849e104bbd76302e44488e4bfd656b6ab02a75fce17315e61665c2f7",
+      "source_triangles": 594
+    },
+    "j3-013-lighting-references": {
+      "commit": "edc77a06b09a18aa0ff455280c60f039b66c87e8",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {
+        "ambient_fallback.tscn": [
+          "reference_stage.gltf"
+        ],
+        "day.tscn": [
+          "reference_stage.gltf"
+        ],
+        "fog.tscn": [
+          "reference_stage.gltf"
+        ],
+        "night.tscn": [
+          "reference_stage.gltf"
+        ]
+      },
+      "manifest_sha256": "c8b9ceab47b3acfb865763c0b1691cbc1094efb123f9dfc79a15a9ff597abe84",
+      "material_slots": 1,
+      "mesh_count": 1,
+      "mesh_ids": [
+        "j3_013_lighting_references__reference_stage"
+      ],
+      "payload_bytes": 21259,
+      "payload_sha256": {
+        "ambient_fallback.tscn": "199512b09e5913a445c770abe06e34da00aa5e09c4dafc5d48fb6cddec48bcd4",
+        "day.tscn": "36155d1eacd49721a646976bd7c745576e7d308631a216a41348f3195bb605bf",
+        "fog.tscn": "070927342788219b2897269c707cc17ebad1a42fbc44a02f6bb64efb53f91ec5",
+        "night.tscn": "7cb5d11b6ed89b5917ea155758383ab63221ec2460a5903e5f075cf32ccae82b",
+        "reference_stage.gltf": "a5231f1079c841ff3a8f24a0bc2553d5f47b47ed81d544b7c96f875b2f6b9436"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "a27958b511ff51eba406e29744b83da622619df00f442b3ea396e0527e2b1965",
+      "resource_count": 5,
+      "source_sha256": "7cdf296a415524a4c1a3326d433d0190a8d050fbb1e6480b118457dc2ed5df5f",
+      "source_triangles": 104
+    },
+    "j3-014-animal-prototypes": {
+      "commit": "2ef22cd0b9fc7843c207ddf705ee0c94f5574318",
+      "declaration": "Original project contribution; no third-party payload",
+      "dependencies": {
+        "pivot_rigs.tscn": [
+          "bird_body.gltf",
+          "bird_left_wing.gltf",
+          "bird_right_wing.gltf",
+          "bird_tail.gltf",
+          "sheep_body.gltf",
+          "sheep_head.gltf",
+          "sheep_leg.gltf"
+        ]
+      },
+      "manifest_sha256": "562401873c891fe41d8a568b5e5033f8b83d4c912b57e94684f5b05469c5ecc1",
+      "material_slots": 7,
+      "mesh_count": 7,
+      "mesh_ids": [
+        "j3_014_animal_prototypes__bird_body",
+        "j3_014_animal_prototypes__bird_left_wing",
+        "j3_014_animal_prototypes__bird_right_wing",
+        "j3_014_animal_prototypes__bird_tail",
+        "j3_014_animal_prototypes__sheep_body",
+        "j3_014_animal_prototypes__sheep_head",
+        "j3_014_animal_prototypes__sheep_leg"
+      ],
+      "payload_bytes": 69332,
+      "payload_sha256": {
+        "bird_body.gltf": "ed65f2acc9033d889d09935836cc0a5cc226a91f45094009701d11abff0bb577",
+        "bird_left_wing.gltf": "ad480f5135cc7698e0cc519c218c9fe8e876324ce3a1ceacdedc90d88ccec5f4",
+        "bird_right_wing.gltf": "7533d8d838f568e2d5195ba94bd7b6fb839f75bb8ccf8cb61e3e29ebd8558358",
+        "bird_tail.gltf": "e1592c47871eb8fe2260f736e18118d75dae4058f2470812bfbf58b36dcd82f1",
+        "pivot_rigs.tscn": "28f9bb2e31d208873ad6d7969780f237667df6288737e63367a77f5e99470bc9",
+        "sheep_body.gltf": "460c0ce2a5c176124cbb3ad9456fae2d433337c2188a9687420cb93c858dd3c7",
+        "sheep_head.gltf": "590798acfba51f64cf153d8d2464d543b1b8146d3fc9991bd5fb291cebabd20c",
+        "sheep_leg.gltf": "beb99a8f506c91450185f12deea80451226f6e9ad5df5c8db887c3e4f5cbf7e2"
+      },
+      "producer_tests_sha256": "6ac35754eb42517966b86519915b2a3d06ee45b2886d3aed1c7bb9588eae9cb3",
+      "readme_sha256": "28e3c91019a748949e53d9b845660afe4b223298c474621e74bf8d0e08e42c13",
+      "resource_count": 8,
+      "source_sha256": "f1a138a1ba96b2e0e001a84d04b1bbb3f0bbc9cb3f9b3088a61c3839462a715a",
+      "source_triangles": 378
+    }
+  },
+  "pin_verification": "local_git_content",
+  "schema": "orom.j3.lr114.v1",
+  "scope": "Offline file audit. Supplied probe logs are versioned observations, not target-engine, GPU or device acceptance.",
+  "target_load_evidence": {
+    "engine": "4.6.3.stable.official.7d41c59c4",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "probe_sha256": "6367b943c94fda266bf6e64e19766d39d6deb94dcfce5149f53eee11e6157860",
+    "receipt_sha256": "589667f8a9c8d647a55449a648a0717358312b037013c611f5534713d802e1a0",
+    "scope": "Headless desktop import/load only. No stock game, rendering, device or FPS acceptance.",
+    "scopes_matched": 7
+  },
+  "totals": {
+    "material_slots": 33,
+    "mesh_count": 32,
+    "payload_bytes": 525341,
+    "resource_count": 40,
+    "source_triangles": 3038
+  }
+}

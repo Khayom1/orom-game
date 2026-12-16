@@ -1,0 +1,381 @@
+{
+  "j3-008-tajik-house-exterior": {
+    "geometry": {
+      "blue_door_module.gltf": {
+        "coplanar_color_seams": 36,
+        "embedded_buffer_bytes": 8640,
+        "flat_bottom_triangles_down": 12,
+        "ground_contact_components": 1,
+        "max_abs_xz": 0.49,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 6,
+        "triangles": 72
+      },
+      "courtyard_facade.gltf": {
+        "coplanar_color_seams": 186,
+        "embedded_buffer_bytes": 44640,
+        "flat_bottom_triangles_down": 62,
+        "ground_contact_components": 2,
+        "max_abs_xz": 2.475,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 31,
+        "triangles": 372
+      },
+      "earthen_wall_sample.gltf": {
+        "coplanar_color_seams": 12,
+        "embedded_buffer_bytes": 2880,
+        "flat_bottom_triangles_down": 4,
+        "ground_contact_components": 2,
+        "max_abs_xz": 0.5,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 2,
+        "triangles": 24
+      },
+      "window_module.gltf": {
+        "coplanar_color_seams": 30,
+        "embedded_buffer_bytes": 7200,
+        "flat_bottom_triangles_down": 10,
+        "ground_contact_components": 1,
+        "max_abs_xz": 0.365,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 5,
+        "triangles": 60
+      }
+    },
+    "lod_silhouettes": {},
+    "manifest_sha256": "f3a0ad317265af2032cf755704d323af1775ed1f67653954e36870672dea8d19",
+    "payload_bytes": 88511
+  },
+  "j3-009-farm-props": {
+    "geometry": {
+      "hinged_leaf.gltf": {
+        "coplanar_color_seams": 48,
+        "embedded_buffer_bytes": 11520,
+        "flat_bottom_triangles_down": 14,
+        "ground_contact_components": 0,
+        "max_abs_xz": 1.34,
+        "min_y": 0.19,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 8,
+        "triangles": 96
+      },
+      "slat_pallet.gltf": {
+        "coplanar_color_seams": 54,
+        "embedded_buffer_bytes": 12960,
+        "flat_bottom_triangles_down": 18,
+        "ground_contact_components": 2,
+        "max_abs_xz": 0.5,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 9,
+        "triangles": 108
+      },
+      "split_rail_fence.gltf": {
+        "coplanar_color_seams": 78,
+        "embedded_buffer_bytes": 18720,
+        "flat_bottom_triangles_down": 26,
+        "ground_contact_components": 2,
+        "max_abs_xz": 1.245,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 13,
+        "triangles": 156
+      },
+      "stone_trough.gltf": {
+        "coplanar_color_seams": 48,
+        "embedded_buffer_bytes": 11520,
+        "flat_bottom_triangles_down": 16,
+        "ground_contact_components": 2,
+        "max_abs_xz": 0.975,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 8,
+        "triangles": 96
+      },
+      "straw_stack.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 5760,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 1,
+        "max_abs_xz": 0.5128,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 3,
+        "triangles": 48
+      }
+    },
+    "lod_silhouettes": {},
+    "manifest_sha256": "f1ed123683f20c16dd4148aa040a61133059a448d6f0147721b1aa614918710b",
+    "payload_bytes": 85694
+  },
+  "j3-010-native-vegetation": {
+    "geometry": {
+      "alpine_cushion_far.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 5760,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 6,
+        "max_abs_xz": 0.30281,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 6,
+        "triangles": 48
+      },
+      "alpine_cushion_near.gltf": {
+        "coplanar_color_seams": 1,
+        "embedded_buffer_bytes": 11760,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 7,
+        "max_abs_xz": 0.29984,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 7,
+        "triangles": 98
+      },
+      "mountain_juniper_far.gltf": {
+        "coplanar_color_seams": 6,
+        "embedded_buffer_bytes": 7200,
+        "flat_bottom_triangles_down": 2,
+        "ground_contact_components": 1,
+        "max_abs_xz": 1.08027,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 7,
+        "triangles": 60
+      },
+      "mountain_juniper_near.gltf": {
+        "coplanar_color_seams": 6,
+        "embedded_buffer_bytes": 21600,
+        "flat_bottom_triangles_down": 2,
+        "ground_contact_components": 1,
+        "max_abs_xz": 1.08027,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 13,
+        "triangles": 180
+      },
+      "sage_scrub_far.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 7680,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 8,
+        "max_abs_xz": 0.39904,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 8,
+        "triangles": 64
+      },
+      "sage_scrub_near.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 15120,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 9,
+        "max_abs_xz": 0.38251,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 9,
+        "triangles": 126
+      }
+    },
+    "lod_silhouettes": {
+      "alpine_cushion": {
+        "iou_mean": 0.835,
+        "iou_min_az_elev_area_ratio": [
+          0.748,
+          90,
+          30,
+          0.753
+        ]
+      },
+      "mountain_juniper": {
+        "iou_mean": 0.821,
+        "iou_min_az_elev_area_ratio": [
+          0.758,
+          45,
+          0,
+          0.762
+        ]
+      },
+      "sage_scrub": {
+        "iou_mean": 0.881,
+        "iou_min_az_elev_area_ratio": [
+          0.813,
+          135,
+          0,
+          0.817
+        ]
+      }
+    },
+    "manifest_sha256": "074e864b4fc868bda3684aaf1b194c0eecca92a6e4a40c61b1659d187b337a79",
+    "payload_bytes": 98582
+  },
+  "j3-011-mountain-erosion": {
+    "geometry": {
+      "eroded_spur_far.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 3360,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 3,
+        "max_abs_xz": 1.25301,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 3,
+        "triangles": 28
+      },
+      "eroded_spur_near.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 10800,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 6,
+        "max_abs_xz": 1.25507,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 6,
+        "triangles": 90
+      },
+      "ridgeline_far.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 3360,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 3,
+        "max_abs_xz": 3.09431,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 3,
+        "triangles": 28
+      },
+      "ridgeline_near.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 10800,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 6,
+        "max_abs_xz": 3.09431,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 6,
+        "triangles": 90
+      },
+      "talus_outcrop_far.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 3360,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 3,
+        "max_abs_xz": 1.70689,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 3,
+        "triangles": 28
+      },
+      "talus_outcrop_near.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 10800,
+        "flat_bottom_triangles_down": 0,
+        "ground_contact_components": 6,
+        "max_abs_xz": 1.78871,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 6,
+        "triangles": 90
+      }
+    },
+    "lod_silhouettes": {
+      "eroded_spur": {
+        "iou_mean": 0.768,
+        "iou_min_az_elev_area_ratio": [
+          0.737,
+          135,
+          30,
+          0.81
+        ]
+      },
+      "ridgeline": {
+        "iou_mean": 0.782,
+        "iou_min_az_elev_area_ratio": [
+          0.649,
+          90,
+          30,
+          0.743
+        ]
+      },
+      "talus_outcrop": {
+        "iou_mean": 0.768,
+        "iou_min_az_elev_area_ratio": [
+          0.7,
+          135,
+          30,
+          0.728
+        ]
+      }
+    },
+    "manifest_sha256": "52f45eb604193d641e99b5cfd437ac89d02204ca2d6574321ba4e27ed7a05f6f",
+    "payload_bytes": 62937
+  },
+  "j3-012-wet-dry-ground": {
+    "geometry": {
+      "dry.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 26640,
+        "flat_bottom_triangles_down": 2,
+        "ground_contact_components": 1,
+        "max_abs_xz": 1.0,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 22,
+        "triangles": 222
+      },
+      "puddle.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 18000,
+        "flat_bottom_triangles_down": 2,
+        "ground_contact_components": 1,
+        "max_abs_xz": 1.0,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 18,
+        "primitive_count": 2,
+        "shells_positive_volume": 13,
+        "triangles": 150
+      },
+      "wet.gltf": {
+        "coplanar_color_seams": 0,
+        "embedded_buffer_bytes": 26640,
+        "flat_bottom_triangles_down": 2,
+        "ground_contact_components": 1,
+        "max_abs_xz": 1.0,
+        "min_y": 0.0,
+        "open_only_water_triangles_up": 0,
+        "primitive_count": 1,
+        "shells_positive_volume": 22,
+        "triangles": 222
+      }
+    },
+    "lod_silhouettes": {},
+    "manifest_sha256": "e4a30e36e14c748576081a62c42d3067cd7610d394366bc33d39880d51dc500e",
+    "payload_bytes": 99026
+  }
+}

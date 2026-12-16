@@ -1,0 +1,86 @@
+{
+  "controls": [
+    {
+      "exit": 2,
+      "expected": "decoded triangle count",
+      "mutated_file": "manifest.json",
+      "observed": [
+        "blue_door_module.gltf decoded triangle count: 72"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-008-tajik-house-exterior"
+    },
+    {
+      "exit": 2,
+      "expected": "decoded surface count",
+      "mutated_file": "manifest.json",
+      "observed": [
+        "hinged_leaf.gltf decoded surface count"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-009-farm-props"
+    },
+    {
+      "exit": 2,
+      "expected": "sha256",
+      "mutated_file": "manifest.json",
+      "observed": [
+        "alpine_cushion_far.gltf sha256"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-010-native-vegetation"
+    },
+    {
+      "exit": 2,
+      "expected": "bounds",
+      "mutated_file": "manifest.json",
+      "observed": [
+        "eroded_spur_far.gltf bounds 0"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-011-mountain-erosion"
+    },
+    {
+      "exit": 2,
+      "expected": "roughness/opacity",
+      "mutated_file": "puddle.tres",
+      "observed": [
+        "puddle.tres roughness/opacity"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-012-wet-dry-ground"
+    },
+    {
+      "exit": 2,
+      "expected": "ambient source",
+      "mutated_file": "ambient_fallback.tscn",
+      "observed": [
+        "ambient_fallback.tscn ambient source expected 2, got 3"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-013-lighting-references"
+    },
+    {
+      "exit": 2,
+      "expected": "fog flag",
+      "mutated_file": "fog.tscn",
+      "observed": [
+        "fog.tscn fog flag"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-013-lighting-references"
+    },
+    {
+      "exit": 2,
+      "expected": "missing Sheep/Leg2",
+      "mutated_file": "pivot_rigs.tscn",
+      "observed": [
+        "pivot_rigs.tscn missing Sheep/Leg2"
+      ],
+      "rejected_as_expected": true,
+      "scope": "j3-014-animal-prototypes"
+    }
+  ],
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "probe_sha256": "6367b943c94fda266bf6e64e19766d39d6deb94dcfce5149f53eee11e6157860"
+}

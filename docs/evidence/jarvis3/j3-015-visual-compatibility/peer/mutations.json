@@ -1,0 +1,47 @@
+[
+  [
+    "earthen_wall_sample.gltf",
+    "inward",
+    "inward component"
+  ],
+  [
+    "puddle.gltf",
+    "inward",
+    "unintended boundary or down-facing water"
+  ],
+  [
+    "puddle.gltf",
+    "transparent",
+    "material status"
+  ],
+  [
+    "mountain_juniper_near.gltf",
+    "invalid_wind",
+    "wind ramp"
+  ],
+  [
+    "blue_door_module.gltf",
+    "bad_normal",
+    "normal agreement"
+  ],
+  [
+    "split_rail_fence.gltf",
+    "external_uri",
+    "nonembedded URI"
+  ],
+  [
+    "talus_outcrop_far.gltf",
+    "bad_float",
+    "finite"
+  ],
+  [
+    "sage_scrub_far.gltf",
+    "textures",
+    "unexpected texture/extension/rig"
+  ],
+  [
+    "dry.gltf",
+    "flatten",
+    "zero area"
+  ]
+]
