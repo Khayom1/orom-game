@@ -1,0 +1,363 @@
+{
+  "compatible_repair_fixture": {
+    "condition_bp": {
+      "battery": 8869,
+      "body": 8500,
+      "brakes": 9206,
+      "cooling": 8000,
+      "engine": 7657,
+      "steering": 7802,
+      "suspension": 8121,
+      "tires": 9408,
+      "transmission": 9039
+    },
+    "factors": {
+      "brakes": 0.9206,
+      "engine": 0.7657,
+      "steering": 0.7802,
+      "suspension": 0.8121,
+      "tires": 0.9408,
+      "transmission": 0.9039
+    },
+    "fuel_ml": 65521,
+    "odo_m": 25900,
+    "projection": {
+      "can_start": true,
+      "drive_permission": "drive",
+      "fuel_low": false,
+      "handling_bp": {
+        "body_damage": 1500,
+        "brake_authority": 9618,
+        "engine_power": 8781,
+        "mechanical_reliability": 8711,
+        "rolling_noise_added": 262,
+        "start_reliability": 9038,
+        "steering_precision": 9142,
+        "suspension_damping": 9154,
+        "tire_grip": 9745
+      },
+      "reasons": [],
+      "recovery_hint": null,
+      "vehicle_id": "prototype:pickup",
+      "visible_damage": "light"
+    }
+  },
+  "evidence_kind": "synthetic detached Python source lifecycle; not stock/native/A35",
+  "normal_25km": {
+    "condition_bp": {
+      "battery": 10000,
+      "body": 10000,
+      "brakes": 9998,
+      "cooling": 10000,
+      "engine": 10000,
+      "steering": 10000,
+      "suspension": 9999,
+      "tires": 9996,
+      "transmission": 10000
+    },
+    "factors": {
+      "brakes": 0.9998,
+      "engine": 1.0,
+      "steering": 1.0,
+      "suspension": 0.9999,
+      "tires": 0.9996,
+      "transmission": 1.0
+    },
+    "fuel_burned_ml": 3116,
+    "fuel_ml": 66884,
+    "impact_loss_bp": {
+      "battery": 0,
+      "body": 0,
+      "brakes": 0,
+      "cooling": 0,
+      "engine": 0,
+      "steering": 0,
+      "suspension": 0,
+      "tires": 0,
+      "transmission": 0
+    },
+    "odo_m": 25000,
+    "projection": {
+      "can_start": true,
+      "drive_permission": "drive",
+      "fuel_low": false,
+      "handling_bp": {
+        "body_damage": 0,
+        "brake_authority": 9999,
+        "engine_power": 10000,
+        "mechanical_reliability": 10000,
+        "rolling_noise_added": 0,
+        "start_reliability": 10000,
+        "steering_precision": 10000,
+        "suspension_damping": 9999,
+        "tire_grip": 9998
+      },
+      "reasons": [],
+      "recovery_hint": null,
+      "vehicle_id": "prototype:pickup",
+      "visible_damage": "clean"
+    },
+    "rolling_friction_and_exposure_loss_bp": {
+      "battery": 0,
+      "body": 0,
+      "brakes": 2,
+      "cooling": 0,
+      "engine": 0,
+      "steering": 0,
+      "suspension": 1,
+      "tires": 4,
+      "transmission": 0
+    }
+  },
+  "ordinary_1000km": {
+    "condition_bp": {
+      "battery": 9990,
+      "body": 10000,
+      "brakes": 9905,
+      "cooling": 9976,
+      "engine": 9972,
+      "steering": 9975,
+      "suspension": 9935,
+      "tires": 9840,
+      "transmission": 9968
+    },
+    "factors": {
+      "brakes": 0.9905,
+      "engine": 0.9972,
+      "steering": 0.9975,
+      "suspension": 0.9935,
+      "tires": 0.984,
+      "transmission": 0.9968
+    },
+    "fuel_ml": 45000,
+    "odo_m": 1000000,
+    "projection": {
+      "can_start": true,
+      "drive_permission": "drive",
+      "fuel_low": false,
+      "handling_bp": {
+        "body_damage": 0,
+        "brake_authority": 9954,
+        "engine_power": 9983,
+        "mechanical_reliability": 9982,
+        "rolling_noise_added": 23,
+        "start_reliability": 9991,
+        "steering_precision": 9990,
+        "suspension_damping": 9970,
+        "tire_grip": 9931
+      },
+      "reasons": [],
+      "recovery_hint": null,
+      "vehicle_id": "prototype:ordinary",
+      "visible_damage": "clean"
+    },
+    "refuel_stop_count": 2
+  },
+  "recovered_900m": {
+    "condition_bp": {
+      "battery": 8869,
+      "body": 2000,
+      "brakes": 9206,
+      "cooling": 2600,
+      "engine": 7657,
+      "steering": 7802,
+      "suspension": 8121,
+      "tires": 9408,
+      "transmission": 9039
+    },
+    "factors": {
+      "brakes": 0.9206,
+      "engine": 0.26,
+      "steering": 0.7802,
+      "suspension": 0.8121,
+      "tires": 0.9408,
+      "transmission": 0.9039
+    },
+    "fuel_burned_ml": 0,
+    "fuel_ml": 65521,
+    "impact_loss_bp": {
+      "battery": 0,
+      "body": 0,
+      "brakes": 0,
+      "cooling": 0,
+      "engine": 0,
+      "steering": 0,
+      "suspension": 0,
+      "tires": 0,
+      "transmission": 0
+    },
+    "odo_m": 25900,
+    "projection": {
+      "can_start": false,
+      "drive_permission": "tow_only",
+      "fuel_low": false,
+      "handling_bp": {
+        "body_damage": 8000,
+        "brake_authority": 9618,
+        "engine_power": 6152,
+        "mechanical_reliability": 5930,
+        "rolling_noise_added": 522,
+        "start_reliability": 9038,
+        "steering_precision": 9142,
+        "suspension_damping": 9154,
+        "tire_grip": 9745
+      },
+      "reasons": [
+        "body"
+      ],
+      "recovery_hint": "recover_to_workshop",
+      "vehicle_id": "prototype:pickup",
+      "visible_damage": "severe"
+    },
+    "rolling_friction_and_exposure_loss_bp": {
+      "battery": 0,
+      "body": 0,
+      "brakes": 0,
+      "cooling": 0,
+      "engine": 0,
+      "steering": 0,
+      "suspension": 0,
+      "tires": 0,
+      "transmission": 0
+    }
+  },
+  "scope": "j3-119-vehicle-condition",
+  "sha256": {
+    "prototypes/jarvis3/j3-119-vehicle-condition/vehicle_condition.py": "d719f5c9ee4d157c95a79b63a20bf4a035caba2938f8f27846391e66069303d1",
+    "tests/jarvis3/j3-119-vehicle-condition/test_vehicle_condition.py": "a24f72573e8bfbbd15e58f2f87c406bb91628a9c0b6be9816e9fd1c7120d0ff5"
+  },
+  "stop_after_crash": {
+    "condition_bp": {
+      "battery": 8869,
+      "body": 2000,
+      "brakes": 9206,
+      "cooling": 2600,
+      "engine": 7657,
+      "steering": 7802,
+      "suspension": 8121,
+      "tires": 9408,
+      "transmission": 9039
+    },
+    "factors": {
+      "brakes": 0.9206,
+      "engine": 0.26,
+      "steering": 0.7802,
+      "suspension": 0.8121,
+      "tires": 0.9408,
+      "transmission": 0.9039
+    },
+    "fuel_burned_ml": 0,
+    "fuel_ml": 65521,
+    "impact_loss_bp": {
+      "battery": 1130,
+      "body": 8000,
+      "brakes": 775,
+      "cooling": 6564,
+      "engine": 1777,
+      "steering": 2197,
+      "suspension": 1873,
+      "tires": 581,
+      "transmission": 872
+    },
+    "odo_m": 25000,
+    "projection": {
+      "can_start": false,
+      "drive_permission": "tow_only",
+      "fuel_low": false,
+      "handling_bp": {
+        "body_damage": 8000,
+        "brake_authority": 9618,
+        "engine_power": 6152,
+        "mechanical_reliability": 5930,
+        "rolling_noise_added": 522,
+        "start_reliability": 9038,
+        "steering_precision": 9142,
+        "suspension_damping": 9154,
+        "tire_grip": 9745
+      },
+      "reasons": [
+        "body"
+      ],
+      "recovery_hint": "recover_to_workshop",
+      "vehicle_id": "prototype:pickup",
+      "visible_damage": "severe"
+    },
+    "rolling_friction_and_exposure_loss_bp": {
+      "battery": 0,
+      "body": 0,
+      "brakes": 0,
+      "cooling": 0,
+      "engine": 0,
+      "steering": 0,
+      "suspension": 0,
+      "tires": 0,
+      "transmission": 0
+    }
+  },
+  "stress_25km": {
+    "condition_bp": {
+      "battery": 9999,
+      "body": 10000,
+      "brakes": 9981,
+      "cooling": 9164,
+      "engine": 9434,
+      "steering": 9999,
+      "suspension": 9994,
+      "tires": 9989,
+      "transmission": 9911
+    },
+    "factors": {
+      "brakes": 0.9981,
+      "engine": 0.9164,
+      "steering": 0.9999,
+      "suspension": 0.9994,
+      "tires": 0.9989,
+      "transmission": 0.9911
+    },
+    "fuel_burned_ml": 4479,
+    "fuel_ml": 65521,
+    "impact_loss_bp": {
+      "battery": 0,
+      "body": 0,
+      "brakes": 0,
+      "cooling": 0,
+      "engine": 0,
+      "steering": 0,
+      "suspension": 0,
+      "tires": 0,
+      "transmission": 0
+    },
+    "odo_m": 25000,
+    "projection": {
+      "can_start": true,
+      "drive_permission": "drive",
+      "fuel_low": false,
+      "handling_bp": {
+        "body_damage": 0,
+        "brake_authority": 9990,
+        "engine_power": 9565,
+        "mechanical_reliability": 9540,
+        "rolling_noise_added": 1,
+        "start_reliability": 9999,
+        "steering_precision": 9999,
+        "suspension_damping": 9997,
+        "tire_grip": 9995
+      },
+      "reasons": [],
+      "recovery_hint": null,
+      "vehicle_id": "prototype:pickup",
+      "visible_damage": "clean"
+    },
+    "rolling_friction_and_exposure_loss_bp": {
+      "battery": 1,
+      "body": 0,
+      "brakes": 19,
+      "cooling": 836,
+      "engine": 566,
+      "steering": 1,
+      "suspension": 6,
+      "tires": 11,
+      "transmission": 89
+    }
+  }
+}
