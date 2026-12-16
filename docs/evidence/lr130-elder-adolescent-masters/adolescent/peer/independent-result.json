@@ -1,0 +1,114 @@
+{
+  "capsule_data_only": {
+    "axis": "+Y",
+    "center_m": [
+      0,
+      0.755,
+      -0.006
+    ],
+    "coverage": "adolescent central proxy only; not hands, surface collision, locomotion or registration",
+    "data_only": true,
+    "kind": "capsule",
+    "radius_m": 0.18,
+    "total_height_including_caps_m": 1.45
+  },
+  "exact": {
+    "adolescent_glb": "3efd7cf701f52234e2865907fb49ece9acd38f7d938e41c832c042b3d461092e",
+    "adolescent_rig": "ebe1b88cfa9a82da79b1edd395c94ff3667ad130948a3f5c2e46f03a836273c0",
+    "adult_glb": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+    "adult_manifest": "03b521b3f30e2ce3652e86a031e991bcda47748855c05d54195bea20980dfb46",
+    "adult_rig": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+    "author_manifest": "93295a639fa0d385e26ee732307adb686f233878adc97de9cedb88255bc9edc6",
+    "author_replay": "d8e02aaf667a6ce19620847db646703c736097bfe2efaeb3bcf25c5736c21de7",
+    "peer_common_glb_reader": "b5a9aefb6581d4a532142b6d5e598103056af4dcfc555cbd473a7aa20a0b39dc"
+  },
+  "measurements": {
+    "adolescent": {
+      "anchors": 8,
+      "bounds_max_m": [
+        0.5658017992973328,
+        1.562999963760376,
+        0.2040727287530899
+      ],
+      "bounds_min_m": [
+        -0.5658017992973328,
+        0.008999999612569809,
+        -0.10745455324649811
+      ],
+      "max_neutral_error_m": 8.979847336641828e-08,
+      "parts": 22,
+      "skin_count": 21,
+      "triangles": 10990,
+      "vertices": 6724,
+      "vertices_with_multiple_influences": 1420
+    },
+    "adolescent_crown_m": 1.563,
+    "adult": {
+      "anchors": 8,
+      "bounds_max_m": [
+        0.6789496541023254,
+        1.7944999933242798,
+        0.23000000417232513
+      ],
+      "bounds_min_m": [
+        -0.6789496541023254,
+        0.008999999612569809,
+        -0.1222061812877655
+      ],
+      "max_neutral_error_m": 9.061092357465016e-08,
+      "parts": 23,
+      "skin_count": 21,
+      "triangles": 11407,
+      "vertices": 6956,
+      "vertices_with_multiple_influences": 1727
+    },
+    "adult_crown_m": 1.7945,
+    "adult_then_adolescent_shoulder_rest_span_m": [
+      0.306,
+      0.254124
+    ],
+    "neck_ratio": 0.96649659,
+    "same_bone_parent_anchor_count": 8,
+    "same_semantic_moved_rest_nodes": 29,
+    "segment_length_ratio_range": [
+      0.78851389,
+      0.96649659
+    ],
+    "shin_ratio": 0.78851389
+  },
+  "negative_static_structure_controls_held": [
+    "reused_adult_translation",
+    "reordered_joint_number",
+    "wrong_skin_or_root",
+    "missing_anchor_binding"
+  ],
+  "no_scope_expansion": {
+    "actual_engine_integration": false,
+    "adult_motion_or_module_transferred": false,
+    "asset_source_or_stock_public_native_CI_APK_changed": false,
+    "exact_real_world_age_or_identity": false,
+    "roster_assignment_or_spawn": false,
+    "younger_child_master_claim": false
+  },
+  "scalp_neutral_sample_probe": {
+    "hair_face_centroid_count": 736,
+    "hair_vertex_count": 385,
+    "only_radial_and_neutral_not_full_triangle_collision_or_motion": true,
+    "sampled_clearance_max_mm": 23.773189,
+    "sampled_clearance_min_mm": 4.85271,
+    "samples_below_or_at_skin": 0,
+    "skin_shell_triangle_count": 768
+  },
+  "schema": "orom.lr130.original-adolescent-school-independent-neutral-art/1",
+  "status": "ONE_DISTINCT_FULLY_CLOTHED_FICTIONAL_ADOLESCENT_MASTER__NO_CHILD_OR_NATIVE_AUTHORITY",
+  "viewed_exact_author_blender_stills": {
+    "front": "139dd4b5f60991c540f4c8e90b3e90dc58991e397463fc9f2a7451d55977212e",
+    "portrait": "8564a2e16d340946de4825aaad18a0c285578913a8fd5d51db0f1760d7462971",
+    "three-quarter": "9c3e0ece982e299949b826f8ccb58ec1eed9ba9bb9c4537f04b81342af11edd9"
+  },
+  "visual_observations": {
+    "clothing": "fully clothed purple/aubergine zip front, mint welts and laces, neutral practical lower layers",
+    "residual": "angular groom has subtle sweep but can look cap-like; shoulders and head-neck transition are stylized and blocky; tiny highlight at collar visible, not a measured seam or motion defect",
+    "younger_cues": "narrower shoulders and trunk; shorter shin; young cheek planes and smaller nose"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "art_category": "older_adult",
+  "bounds": {
+    "all_materials_are_distinct_original_color_recipes": true,
+    "collision_proxy_is_data_only": true,
+    "no_native_or_current_game_import": true,
+    "no_stored_clips_no_adult_clip_transfer": true
+  },
+  "bytes": 420632,
+  "glb_sha256": "3d9fc43437c357a00dc92d7cb6b34e7ccadb95bda9e67adfd18012bc04ee5e30",
+  "invalid_mutations_rejected": {
+    "detached dust animation": "fixed no-external asset schema and no clip",
+    "drifted root": "fixed assembly and actual skinned mesh",
+    "evidence of wrong inverse bind": "rest joint by inverse bind is identity",
+    "incorrect anchor transform": "exact metre local rest translation",
+    "incorrect skin joint": "bounded ordered skin joint references",
+    "incorrect triangle vertex index": "triangle references within primitive",
+    "lost real mesh skin": "fixed assembly and actual skinned mesh",
+    "negative influence": "normalized non-negative skin weights",
+    "nonfinite surface direction": "finite unit surface normal",
+    "proxy promoted to action": "separate exact age-profile central data-only capsule",
+    "unauthorized external asset": "no external buffer",
+    "wrong skin joint order": "exact skin joint order"
+  },
+  "new_nonuniform_deformation_contract": {
+    "joint_segment_length_ratios_relative_to_adult": {
+      "Chest": 0.91094593,
+      "Foot.L": 0.94176115,
+      "Foot.R": 0.94176115,
+      "Forearm.L": 1.01385226,
+      "Forearm.R": 1.01385226,
+      "Hand.L": 0.98185116,
+      "Hand.R": 0.98185116,
+      "Head": 0.84478376,
+      "Neck": 1.10931491,
+      "Shin.L": 0.89840816,
+      "Shin.R": 0.89840816,
+      "Shoulder.L": 1.00686395,
+      "Shoulder.R": 1.00686395,
+      "Spine": 0.76462612,
+      "Thigh.L": 1.09552111,
+      "Thigh.R": 1.09552111,
+      "Toe.L": 1.02490569,
+      "Toe.R": 1.02490569,
+      "UpperArm.L": 0.95870101,
+      "UpperArm.R": 0.95870101
+    },
+    "new_profile_specific_capsule": {
+      "axis": "+Y",
+      "center_m": [
+        0,
+        0.82,
+        0.018
+      ],
+      "coverage": "older-adult central proxy only; not hands, surface collision, locomotion or registration",
+      "data_only": true,
+      "kind": "capsule",
+      "radius_m": 0.21,
+      "total_height_including_caps_m": 1.57
+    },
+    "ratio_range": [
+      0.76462612,
+      1.10931491
+    ],
+    "rest_nodes_different": 29,
+    "valid_clip_transfer_from_adult": false
+  },
+  "portable": {
+    "actual_bounds_max_m": [
+      0.6547787189483643,
+      1.694000005722046,
+      0.23361602425575256
+    ],
+    "actual_bounds_min_m": [
+      -0.6547787189483643,
+      0.008999999612569809,
+      -0.11871010810136795
+    ],
+    "anchors": 8,
+    "attachment_displacements_m": {
+      "Anchor_Chest": 0.0,
+      "Anchor_Hair": 0.00164727,
+      "Anchor_Hand.L": 0.13903774,
+      "Anchor_Hand.R": 0.0
+    },
+    "changed": 4041,
+    "head": 2731,
+    "highest_neutral_error_m": 6.856513111198659e-08,
+    "influence_counts": {
+      "Chest": 731,
+      "Foot.L": 375,
+      "Foot.R": 375,
+      "Forearm.L": 239,
+      "Forearm.R": 239,
+      "Hand.L": 338,
+      "Hand.R": 338,
+      "Head": 2879,
+      "Hips": 844,
+      "Neck": 91,
+      "Shin.L": 271,
+      "Shin.R": 271,
+      "Shoulder.L": 116,
+      "Shoulder.R": 116,
+      "Spine": 666,
+      "Thigh.L": 205,
+      "Thigh.R": 205,
+      "Toe.L": 170,
+      "Toe.R": 170,
+      "UpperArm.L": 120,
+      "UpperArm.R": 120
+    },
+    "joints": 21,
+    "left_forearm": 427,
+    "max_pose_displacement_m": 0.226032405268204,
+    "right_arm_unchanged": 427,
+    "right_shin": 656,
+    "skin_pose": "simultaneous local Forearm.L +0.61 rad Z, Shin.R +0.43 rad X, Head -0.28 rad Y; root and right arm stationary",
+    "triangles": 11892,
+    "vertices": 7233,
+    "vertices_with_multiple_influences": 1646
+  },
+  "profile": "original_elder_neutral_a",
+  "rig_sha256": "9bdef9b47122e9a9a7f639fce3db220e41ab1b174d53ba4fbcc3aa2328e60836",
+  "schema": "orom.lr130.original-age-proportion-skinned-glb-proof/1",
+  "shape_source_sha256": "f32b21ddcd438f44f25f3eb992de57c06610f3e0b042828744dde659af74bd4d"
+}

@@ -1,0 +1,129 @@
+{
+  "adult_baseline_decoded": {
+    "bounds_max_m": [
+      0.6789496541023254,
+      1.7944999933242798,
+      0.23000000417232513
+    ],
+    "bounds_min_m": [
+      -0.6789496541023254,
+      0.008999999612569809,
+      -0.1222061812877655
+    ],
+    "max_independent_rest_error_m": 9.061092357465016e-08,
+    "part_count": 23,
+    "triangles": 11407,
+    "used_skin_joints": 21,
+    "vertices": 6956,
+    "vertices_with_several_nonzero_influences": 1727
+  },
+  "author_and_comparison_exact": {
+    "adult_glb": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+    "adult_polish_manifest": "03b521b3f30e2ce3652e86a031e991bcda47748855c05d54195bea20980dfb46",
+    "adult_rig": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+    "elder_author_receipt": "38dd75496db9547fe3353520d8472cc03eefaf9f6002e1fcca48cc0e3ecc8466",
+    "elder_glb": "3d9fc43437c357a00dc92d7cb6b34e7ccadb95bda9e67adfd18012bc04ee5e30",
+    "elder_manifest": "8bfcd71c27a0b1769cb642ea6a0d4e56796fc10d4b25c463f1bf479949267aed",
+    "elder_rig": "9bdef9b47122e9a9a7f639fce3db220e41ab1b174d53ba4fbcc3aa2328e60836"
+  },
+  "capsule_data_only": {
+    "axis": "+Y",
+    "center_m": [
+      0,
+      0.82,
+      0.018
+    ],
+    "coverage": "older-adult central proxy only; not hands, surface collision, locomotion or registration",
+    "data_only": true,
+    "kind": "capsule",
+    "radius_m": 0.21,
+    "total_height_including_caps_m": 1.57
+  },
+  "elder_decoded": {
+    "bounds_max_m": [
+      0.6547787189483643,
+      1.694000005722046,
+      0.23361602425575256
+    ],
+    "bounds_min_m": [
+      -0.6547787189483643,
+      0.008999999612569809,
+      -0.11871010810136795
+    ],
+    "max_independent_rest_error_m": 6.856513111198659e-08,
+    "part_count": 25,
+    "triangles": 11892,
+    "used_skin_joints": 21,
+    "vertices": 7233,
+    "vertices_with_several_nonzero_influences": 1646
+  },
+  "elder_neutral_scalp_probe": {
+    "neutral_hair_face_centroids": 736,
+    "neutral_hair_vertices": 385,
+    "sample_max_above_scalp_mm": 20.991828,
+    "sample_min_above_scalp_mm": 5.917474,
+    "sampled_only_no_claim_full_scalp_ear_clothes_or_motion_intersection": true,
+    "samples_at_or_below_scalp": 0,
+    "scalp_triangles": 768
+  },
+  "local_inert_structure_mutations_held": [
+    "fictional_renamed_hair_slot",
+    "duplicate_root_child",
+    "old_clothes_anchor_rebound",
+    "painted_scale_on_rig",
+    "skin_order_wrong"
+  ],
+  "never_claimed": {
+    "CI_APK_or_public_state_changed": false,
+    "animations_carried_between_bodies": false,
+    "elder_hair_adult_module_retarget": false,
+    "engine_import_or_device_native_fit": false,
+    "new_likeness_asset_from_this_review": false,
+    "stock_spawn_or_40_family_models": false
+  },
+  "schema": "orom.lr130.original-elder-neutral-art-school-independent-review/1",
+  "semantics": {
+    "bone_order": 21,
+    "head_forward_offset_m": 0.049,
+    "moved_rest_samples": 29,
+    "order_and_parent_match": 29,
+    "segment_length_ratio_range": [
+      0.76462612,
+      1.10931491
+    ],
+    "slot_count": 8
+  },
+  "status": "ONE_DISTINCT_DETACHED_ELDER_MASTER_GEOMETRY_ACCEPTED__NATIVE_CLOTHING_MOTION_OR_ROSTER_HELD",
+  "viewed_adult_reference_stills": {
+    "evidence/adult-a-portrait.png": "4d41848e536f8b3abca43df28ab1231a92b2014a20dc2ca086f819760ef6302d",
+    "evidence/adult-a-three-quarter.png": "836091353612c9989ee46aaf84bf247236abd398572be8f8a33cb9cf48ee33eb"
+  },
+  "viewed_exact_elder_author_stills": {
+    "front": {
+      "sha256": "070b028ac5ece69bd0bcd8e62ce97f29be9b612d0bbce1354a1672ad7327d301",
+      "size_px": [
+        660,
+        840
+      ]
+    },
+    "portrait": {
+      "sha256": "6370bc25b419b8a9e28ccbd7c63b0ffedae773388ecb4ad6a28092a35f5b6ced",
+      "size_px": [
+        660,
+        660
+      ]
+    },
+    "three-quarter": {
+      "sha256": "57665e8a0e78c5ce10692b920fdd081a9f82f3209413b3bf3954ab9e92edb066",
+      "size_px": [
+        660,
+        840
+      ]
+    }
+  },
+  "visual_read": {
+    "older_styling": "receding silver short groom, small moustache, eye/forehead lines, wider cheeks and forward head",
+    "outfit": "clay button front coat with pale inner layer, raised cuffs and olive trousers",
+    "remaining_polish": "angular crown and dark temple rim can read as a close cap; shoulders are blocky; tiny bright stipple at the neck opening also occurs in adult still; stills alone do not establish a seam cause or motion fit"
+  }
+}

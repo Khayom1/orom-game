@@ -1,0 +1,77 @@
+{
+  "schema": "orom.lr130.villager-adult-original-rig/1",
+  "profile": "original_adult_neutral_a",
+  "scope": "rig geometry and modular art fit only; not age inference or gameplay",
+  "units": "meter",
+  "coordinate_system": {
+    "handedness": "right",
+    "up": "+Y",
+    "character_forward": "+Z",
+    "anatomical_left": "+X",
+    "root_origin": "between resting feet on the ground plane"
+  },
+  "assembly": {"scene_root": "Character", "skeleton_root": "Rig", "skinned_mesh": "VillagerMesh"},
+  "rest": {
+    "joint_basis_rotation_xyzw": [0, 0, 0, 1],
+    "joint_local_scale_xyz": [1, 1, 1],
+    "translation_rule": "local displacement equals node absolute rest_m minus parent absolute rest_m; Rig rest is [0,0,0]",
+    "joint_order_is_skin_index_order": true,
+    "left_right_suffixes": [".L", ".R"],
+    "rest_pose": "relaxed A-pose; no whole-body or root motion",
+    "animation_bounds": "neutral-only normative; arms/elbows/hips/knees bend by local rotation without translation",
+    "headroom_m": 1.782
+  },
+  "joints": [
+    {"name":"Hips", "parent":"Rig", "rest_m":[0,0.979,0]},
+    {"name":"Spine", "parent":"Hips", "rest_m":[0,1.106,0]},
+    {"name":"Chest", "parent":"Spine", "rest_m":[0,1.301,0]},
+    {"name":"Neck", "parent":"Chest", "rest_m":[0,1.480,0]},
+    {"name":"Head", "parent":"Neck", "rest_m":[0,1.554,0]},
+    {"name":"Shoulder.L", "parent":"Chest", "rest_m":[0.153,1.426,0]},
+    {"name":"UpperArm.L", "parent":"Shoulder.L", "rest_m":[0.219,1.412,0]},
+    {"name":"Forearm.L", "parent":"UpperArm.L", "rest_m":[0.421,1.284,-0.009]},
+    {"name":"Hand.L", "parent":"Forearm.L", "rest_m":[0.569,1.191,0.005]},
+    {"name":"Shoulder.R", "parent":"Chest", "rest_m":[-0.153,1.426,0]},
+    {"name":"UpperArm.R", "parent":"Shoulder.R", "rest_m":[-0.219,1.412,0]},
+    {"name":"Forearm.R", "parent":"UpperArm.R", "rest_m":[-0.421,1.284,-0.009]},
+    {"name":"Hand.R", "parent":"Forearm.R", "rest_m":[-0.569,1.191,0.005]},
+    {"name":"Thigh.L", "parent":"Hips", "rest_m":[0.112,0.967,0]},
+    {"name":"Shin.L", "parent":"Thigh.L", "rest_m":[0.128,0.530,0.020]},
+    {"name":"Foot.L", "parent":"Shin.L", "rest_m":[0.130,0.105,0.016]},
+    {"name":"Toe.L", "parent":"Foot.L", "rest_m":[0.130,0.054,0.130]},
+    {"name":"Thigh.R", "parent":"Hips", "rest_m":[-0.112,0.967,0]},
+    {"name":"Shin.R", "parent":"Thigh.R", "rest_m":[-0.128,0.530,0.020]},
+    {"name":"Foot.R", "parent":"Shin.R", "rest_m":[-0.130,0.105,0.016]},
+    {"name":"Toe.R", "parent":"Foot.R", "rest_m":[-0.130,0.054,0.130]}
+  ],
+  "slots": [
+    {"name":"Anchor_Hair", "parent":"Head", "rest_m":[0,1.752,-0.010], "purpose":"Optional scalp overlay replacing base groom, not hide/buy/use authority"},
+    {"name":"Anchor_Headwear", "parent":"Head", "rest_m":[0,1.752,-0.010], "purpose":"Optional cap hat placement; clear ears and visible face"},
+    {"name":"Anchor_Hand.L", "parent":"Hand.L", "rest_m":[0.620,1.156,0.016], "purpose":"Art icon or hand prop grip, not action rights"},
+    {"name":"Anchor_Hand.R", "parent":"Hand.R", "rest_m":[-0.620,1.156,0.016], "purpose":"Art icon or hand prop grip, not action rights"},
+    {"name":"Anchor_Torso", "parent":"Chest", "rest_m":[0,1.259,0], "purpose":"Centered fitted mesh datum; flexible garment must use this exact skin"},
+    {"name":"Anchor_Chest", "parent":"Chest", "rest_m":[0,1.343,0.142], "purpose":"Small front rigid decorative attachment datum"},
+    {"name":"Anchor_Back", "parent":"Chest", "rest_m":[0,1.284,-0.131], "purpose":"Rigid back attachment datum"},
+    {"name":"Anchor_Waist", "parent":"Hips", "rest_m":[0,1.046,0.129], "purpose":"Small front rigid belt attachment datum"}
+  ],
+  "fit": {
+    "unit": "meters",
+    "scalp_half_width_nominal": 0.103,
+    "headwear_half_width_min_where_ears_overlap": 0.118,
+    "headwear_clearance_extra_over_base_groom": 0.012,
+    "face_zone_front_z_max_nominal": 0.132,
+    "torso_chest_half_width_nominal": 0.239,
+    "torso_chest_half_depth_nominal": 0.127,
+    "torso_chest_overfit_clearance_min": 0.012,
+    "shoe_span_y_nominal": [0.009,0.153],
+    "headwear_and_hair_are_different_uses_of_overlapping_datum": true,
+    "age_shape_or_scale": "not specified; adult art profile only; viewport scaling is not an age/anthropometry policy"
+  },
+  "collision_proxy": {"data_only":true,"kind":"capsule","axis":"+Y","radius_m":0.22,"total_height_including_caps_m":1.66,"center_m":[0,0.86,0],"coverage":"central body proxy only, not arms, rendered mesh or engine registration"},
+  "skin": {
+    "indices": "JOINTS_0 includes exactly four padded slots in stated order for each vertex; unsigned byte",
+    "weights": "WEIGHTS_0 float32 nonnegative sum 1; up to four nonzero weights, with neutral skin and smooth elbow/knee/hip seam weights",
+    "inverse_bind": "MAT4 column-major inverse of each rest joint world translation; mesh and scene roots at identity",
+    "slot_policy": "rigid accessories parent to exact named anchor; deformable clothing must use identical joint/inverse-bind order and independently validated weight fit; no second armature"
+  }
+}

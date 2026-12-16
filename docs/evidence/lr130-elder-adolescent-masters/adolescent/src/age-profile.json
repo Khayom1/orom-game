@@ -1,0 +1,16 @@
+{
+  "schema":"orom.lr130.original-age-body-shape/1",
+  "id":"original_adolescent_neutral_a",
+  "art_category":"adolescent",
+  "age_semantics":"adolescent visual design only; original fictional fully clothed neutral, no exact age or identity inferred",
+  "span_y_map":[[0,0],[0.009,0.009],[0.054,0.046],[0.105,0.089],[0.53,0.444],[0.967,0.788],[0.979,0.805],[1.106,0.917],[1.301,1.097],[1.48,1.270],[1.554,1.337],[1.7945,1.563]],
+  "width_scale_by_y":[[0,0.88],[0.55,0.83],[0.95,0.83],[1.12,0.80],[1.31,0.81],[1.48,0.84],[1.6,0.958],[1.795,0.96]],
+  "depth_scale_by_y":[[0,0.889],[0.55,0.839],[0.95,0.820],[1.12,0.82],[1.31,0.82],[1.48,0.86],[1.6,0.935],[1.795,0.974]],
+  "rest_forward_shift_by_y":[[0,0],[0.149,0],[0.53,0.002],[0.967,-0.006],[1.106,-0.010],[1.301,-0.006],[1.48,-0.005],[1.554,0.004],[1.795,0.011]],
+  "outer_arm_width_scale":0.835,
+  "outer_arm_additional_drop_m":0.010,
+  "capsule":{"data_only":true,"kind":"capsule","axis":"+Y","radius_m":0.18,"total_height_including_caps_m":1.45,"center_m":[0,0.755,-0.006],"coverage":"adolescent central proxy only; not hands, surface collision, locomotion or registration"},
+  "fit":{"head_width_nominal_m":0.223,"scalp_half_width_nominal_m":0.101,"torso_half_width_nominal_m":0.198,"torso_half_depth_nominal_m":0.110,"note":"different neutral adolescent art envelope; previously fitted apparel, hair and clips not certified"},
+  "collar_silhouette":"dark aubergine zip overshirt with green welt highlights, asymmetric short chestnut groom, simple practical shoes",
+  "visual_identity":"original fully clothed neutral adolescent; independently authored relative head-to-height, shoulder span, lower limb lengths, sole and capsule"
+}
