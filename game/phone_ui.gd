@@ -58,6 +58,8 @@ var _memory_deck: Array[int] = []
 var _memory_open: Array[int] = []
 var _memory_found: Array[int] = []
 var _memory_turns := 0
+var _memory_generation := 0
+var _memory_timer: Timer
 var _memory_label: Label
 var _breath_label: Label
 var _breath_orb: Control
@@ -697,13 +699,24 @@ func _memory() -> void:
 		for i in 6:_memory_deck.append(i);_memory_deck.append(i)
 		_memory_deck.shuffle()
 	_memory_label=_label(content,"Ҷуфтҳои якхеларо ёбед",Rect2(25,143,430,63),26,INK,true)
+	if _memory_turns>0:_memory_label.text="%d / 6 ҷуфт · %d кӯшиш"%[_memory_found.size()/2,_memory_turns]
 	for i in 12:
 		var card:=_button(content,"?",Rect2(28+(i%3)*148,244+(i/3)*131,129,112),func():_memory_flip(i),Color("e2d6ee"),44)
 		_memory_cards.append(card)
-		if i in _memory_found:card.text=["☀","♫","✿","⌂","☾","♧"][_memory_deck[i]];card.disabled=true
-	_button(content,"Аз нав",Rect2(93,810,294,66),func():_memory_deck.clear();_memory_found.clear();_memory_open.clear();_memory_turns=0;open_app("memory"),Color.WHITE,26)
+		if i in _memory_found or i in _memory_open:card.text=["☀","♫","✿","⌂","☾","♧"][_memory_deck[i]]
+		card.disabled=i in _memory_found
+	_button(content,"Аз нав",Rect2(93,810,294,66),_memory_reset,Color.WHITE,26)
+
+func _memory_reset() -> void:
+	# An older mismatch timer owns only its original round. Restarting must
+	# invalidate it before a new pair can be selected on the rebuilt screen.
+	_memory_generation+=1
+	_memory_cancel_timer()
+	_memory_deck.clear();_memory_found.clear();_memory_open.clear();_memory_turns=0
+	open_app("memory")
 
 func _memory_flip(index: int) -> void:
+	if current_app!="memory" or index<0 or index>=_memory_cards.size() or index>=_memory_deck.size():return
 	if _memory_open.size()>=2 or index in _memory_open or index in _memory_found:return
 	_memory_cards[index].text=["☀","♫","✿","⌂","☾","♧"][_memory_deck[index]]
 	_memory_open.append(index)
@@ -714,11 +727,37 @@ func _memory_flip(index: int) -> void:
 		_memory_open.clear()
 		_memory_label.text="%d / 6 ҷуфт · %d кӯшиш"%[_memory_found.size()/2,_memory_turns]
 		return
-	await get_tree().create_timer(0.85).timeout
+	_memory_generation+=1
+	var generation:=_memory_generation
+	var pending:Array[int]=_memory_open.duplicate()
+	# A child owns the delay so destroying this UI also destroys its callback.
+	# Keep the original0.85s idle delay and always-processing policy.
+	var timer:=Timer.new()
+	timer.one_shot=true
+	timer.process_mode=Node.PROCESS_MODE_ALWAYS
+	timer.process_callback=Timer.TIMER_PROCESS_IDLE
+	add_child(timer);_memory_timer=timer
+	timer.timeout.connect(_memory_finish_mismatch.bind(timer,generation,pending),CONNECT_ONE_SHOT)
+	timer.start(0.85)
+
+func _memory_finish_mismatch(timer: Timer, generation: int, pending: Array[int]) -> void:
+	if _memory_timer==timer:_memory_timer=null
+	timer.queue_free()
+	if generation!=_memory_generation or _memory_open!=pending:return
 	if current_app=="memory":
-		for id in _memory_open:
+		for id in pending:
 			if id<_memory_cards.size() and is_instance_valid(_memory_cards[id]):_memory_cards[id].text="?"
 	_memory_open.clear()
+
+func _memory_cancel_timer() -> void:
+	if is_instance_valid(_memory_timer):
+		_memory_timer.stop()
+		_memory_timer.queue_free()
+	_memory_timer=null
+
+func _exit_tree() -> void:
+	_memory_generation+=1
+	_memory_cancel_timer()
 
 func _breathing_app() -> void:
 	_breath_orb=_panel(content,Rect2(114,238,252,252),Color("b3dfd2"),126)
