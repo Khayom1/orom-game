@@ -386,7 +386,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: list implemented vehicle classes, dedicated agent assignments and verified configurations, official source references, actual changes, test evidence, fidelity gaps and blockers. Continue implementation where gaps remain; preserve previous work, LR-033/036/037/038 and zero additional cost.
 
 ### LR-041 — Large authentic rural open world: parallel production, physics, reliability and optimization
-- Status: ACCEPTED
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / dedicated world-production engineering teams
 - Owner direction: substantially expand the actual playable world into a coherent, lifelike Tajik rural landscape, not merely a larger empty map. Reconcile existing Terrain, Fauna, Vehicle and world-streaming work first; preserve completed features, existing saves, LAN/offline behavior and source history. Deliver actual integrated content and engineering, not an audit-only response.
 - Allocate dedicated verified GPT-6.3 Astra Ultra workers under LR-037 to independent substantial scopes: (1) terrain, mountains, fields, roads, paths, rivers and banks; (2) trees and orchards; (3) high-quality authentic houses, courtyards, roofs, walls, interiors where appropriate and village architecture; (4) rocks, soil, flowers, grasses, crops and shrubs; (5) timber, planks, fences, gates, bridges, tools and everyday rural props; (6) multiple world-physics specialists covering terrain/contact, structures/props, vegetation interaction and water/environment; (7) multiple reliability specialists finding and fixing actual world defects, collision holes, stuck states, invalid spawns, streaming seams, save regressions and resource risks; (8) multiple optimization specialists covering rendering, streaming/memory, physics/CPU and mobile thermal/frame pacing. Assign separate specialists for other necessary content such as lighting/weather, environmental audio and settlement layout. Scale concurrency according to actual independent work, verified model availability and resources; no arbitrary cap or duplicate work.
@@ -438,7 +438,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Require normal gameplay evidence of distinct usable vehicles and measurable physical differences, official-source references, exact commits and signed candidate provenance. Do not claim BeamNG parity or device results without evidence. Preserve prior work, LAN/offline functionality, world extent and quality. Update LR-040 and this request under LR-045; continue until verified or genuinely blocked, with resumable handoff.
 
 ### LR-047 — Safe multi-agent engineering workflow and regression prevention
-- Status: ACCEPTED
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / lead integration and all workers
 - Owner direction: correct the actual engineering workflow so parallel agents cannot inadvertently damage existing work, overwrite each other, shrink the world or degrade the playable game. Implement enforceable safeguards, not merely a policy document.
 - Preserve the prior signed APK and exact source baseline under LR-042 and checkpoint current useful work. Assign every worker an explicit scope, base SHA, owned paths, dependencies, acceptance criteria and resource budget; use isolated branches/worktrees, least privilege and coordinated shared-file ownership. No direct writes to protected integration/main, force pushes, destructive cleanup, unauthorized signing changes or silent quality reductions. Lead alone coordinates reviewed integration; shared changes require explicit coordination and conflict reconciliation.
@@ -542,3 +542,6 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-046 · NEW → IN_PROGRESS · Dedicated verified Astra Ultra worker checking signed baseline versus candidate and implementing independent normal-play vehicle corrections.
 
 - 2026-12-16 UTC · JARVIS · LR-047 · NEW → ACCEPTED · Existing isolated work and signed reference retained. Queue an enforceable changed-path and exact-base integration preflight for the next qualified worker slot; conduct targeted negative tests before accepting. No reconfiguration of shared repository protections or signing.
+
+- 2026-12-16 UTC · JARVIS · LR-041 · ACCEPTED → IN_PROGRESS · Separate verified Astra Ultra worker now implementing isolated original rural housing with collision, preserved baseline, and licensing checks; no integration before regression gates.
+- 2026-12-16 UTC · JARVIS · LR-047 · ACCEPTED → IN_PROGRESS · Verified Astra Ultra engineer implementing an offline exact-base/changed-path/combined-content preflight with negative Git history fixtures. Remote security configuration unchanged.
