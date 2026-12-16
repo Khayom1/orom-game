@@ -422,6 +422,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Prioritize actual integration and repair using verified GPT-6.3 Astra Ultra workers under LR-037. Ensure domestic animals and birds visibly appear and behave naturally in appropriate playable rural locations during ordinary gameplay, not only isolated demos or debug scenes. Preserve existing fauna assets and world quality, optimize population and simulation, and avoid duplicate work.
 - Acceptance: provide exact commits, normal-gameplay visual/runtime evidence of animals and birds in representative locations, spawn/streaming and export verification, and evidence from the next authorized signed APK; distinguish device evidence from proxy tests. Update LR-039 and this request truthfully under LR-036. If blocked, report exact cause. Follow LR-042/043 and zero additional cost.
 
+### LR-045 — Mandatory completion; retire NOT_COMPLETED as a current status
+- Status: NEW
+- Assigned to: JARVIS and all authorized workers
+- Owner direction: NOT_COMPLETED is no longer an allowed current request status. Assigned tasks are mandatory and must not be abandoned merely because an attempt failed or a checkpoint ended. Supersedes LR-036 only regarding this status.
+- Reconcile every existing NOT_COMPLETED request: use REOPENED for work requiring renewed action, IN_PROGRESS for actual ongoing implementation, or BLOCKED for a genuine external dependency that prevents authorized progress. BLOCKED is nonterminal and must include exact evidence, remaining work, recovery path and next action; do not use it as an excuse to abandon work. Preserve historical NOT_COMPLETED transitions unchanged for auditability.
+- Continue resolving actionable gaps, reassign qualified workers as needed, and mark COMPLETED only after actual acceptance criteria are verified. Do not conceal failures or falsely claim completion. Respect LR-037 model gate, platform limits, explicit owner stop, permissions and zero additional cost; checkpoint genuine blockers and continue independent authorized work where possible.
+- Acceptance: update current statuses and status definitions consistently, retain historical evidence, and ensure every unfinished request has a concrete continuation or documented blocker. Prioritize LR-039/044 playable fauna and LR-042 regression recovery.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
