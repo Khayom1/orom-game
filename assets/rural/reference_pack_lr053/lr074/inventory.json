@@ -1,0 +1,221 @@
+{
+  "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "pixels": [
+    256,
+    256
+  ],
+  "addressing": "repeat U/V",
+  "license": "CC0-1.0 (original OROM rural visual patterns; see ../../LICENSE.txt)",
+  "maps": {
+    "albedo": "sRGB RGB8",
+    "normal": "linear OpenGL +Y tangent RGB8",
+    "roughness": "linear L8, R channel"
+  },
+  "total_png_bytes": 1944766,
+  "estimated_block_bytes_full_mips_per_set": {
+    "ETC2 RGB8 + EAC RG11 + EAC R11": 174816,
+    "ETC2 RGB8 only (flat normal, scalar roughness)": 43704
+  },
+  "materials": [
+    {
+      "id": "orchard_loam",
+      "title": "Orchard loam",
+      "seed": 741,
+      "repeat_metres": 1.6,
+      "design": "Clods, leaf fragments and fine mineral flecks.",
+      "maps": {
+        "albedo": {
+          "file": "orchard_loam_albedo.png",
+          "bytes": 107767,
+          "sha256": "a35f8ef6aa97c45e737f56022f22cae7821acf210df4d44aa50bbae1baaf7f4b"
+        },
+        "normal": {
+          "file": "orchard_loam_normal.png",
+          "bytes": 119948,
+          "sha256": "b180839be1872a3d7b71243af6990a4606fa2e77afd5d9d2740e84384dacd8e1"
+        },
+        "roughness": {
+          "file": "orchard_loam_roughness.png",
+          "bytes": 37745,
+          "sha256": "f869d5f5e1a4217b05640785dd904a0016772fe8b942d7bd07998e14ece0e77c"
+        }
+      },
+      "png_bytes": 265460
+    },
+    {
+      "id": "cracked_clay",
+      "title": "Dry terrace clay",
+      "seed": 742,
+      "repeat_metres": 1.6,
+      "design": "Oxide-rich plates divided by irregular narrow cracks.",
+      "maps": {
+        "albedo": {
+          "file": "cracked_clay_albedo.png",
+          "bytes": 114810,
+          "sha256": "d32a678fa2c2388fc0ed86343933ae68f39635f46fe9c8aceebf15c3c4e2672b"
+        },
+        "normal": {
+          "file": "cracked_clay_normal.png",
+          "bytes": 103210,
+          "sha256": "29c657a1a388d99eab91e38583851bf6099be4f062294df3e67cd93ab7029c97"
+        },
+        "roughness": {
+          "file": "cracked_clay_roughness.png",
+          "bytes": 34531,
+          "sha256": "7d6203119245d79c7d9e69b138834a63ceb346f819a1791f65a70bac04de021f"
+        }
+      },
+      "png_bytes": 252551
+    },
+    {
+      "id": "bar_gravel",
+      "title": "River gravel",
+      "seed": 743,
+      "repeat_metres": 1.6,
+      "design": "Worn flattened stones in a fine alluvial matrix.",
+      "maps": {
+        "albedo": {
+          "file": "bar_gravel_albedo.png",
+          "bytes": 113956,
+          "sha256": "32d68bd313effd68cd40290e266daef4ba06dfbfc9748957f439f3b8e2226d86"
+        },
+        "normal": {
+          "file": "bar_gravel_normal.png",
+          "bytes": 118730,
+          "sha256": "af069af51bde889565026bab5f44e90c1487f55cdf4c3b9a3477c35981c664bb"
+        },
+        "roughness": {
+          "file": "bar_gravel_roughness.png",
+          "bytes": 38916,
+          "sha256": "b7f1645ac08cf5659f598fb396ccd623f096198bee2663ec79da6805c709f31f"
+        }
+      },
+      "png_bytes": 271602
+    },
+    {
+      "id": "split_stone",
+      "title": "Split fieldstone",
+      "seed": 744,
+      "repeat_metres": 2.0,
+      "design": "Broad angular pieces with oblique mineral bands.",
+      "maps": {
+        "albedo": {
+          "file": "split_stone_albedo.png",
+          "bytes": 103291,
+          "sha256": "483d8c0dcef107a34d9c894394ab55c88a57a70c4d4bd2cd84e0d3ab71d29a67"
+        },
+        "normal": {
+          "file": "split_stone_normal.png",
+          "bytes": 99188,
+          "sha256": "68fa3dae2220e84458a7354c7b2d4067004c495ae108ac97fef16e3c4e23441c"
+        },
+        "roughness": {
+          "file": "split_stone_roughness.png",
+          "bytes": 35951,
+          "sha256": "1f7aeaf01276a2d4fd47a845842ba2bf5d01db5b5bede11d39f18a582f327133"
+        }
+      },
+      "png_bytes": 238430
+    },
+    {
+      "id": "canal_mud",
+      "title": "Canal silt",
+      "seed": 745,
+      "repeat_metres": 1.6,
+      "design": "Damp smooth hollows interrupted by rough drying crust.",
+      "maps": {
+        "albedo": {
+          "file": "canal_mud_albedo.png",
+          "bytes": 91023,
+          "sha256": "68a39595f063067e28f816e25adde3e1391413c0684c03b1087a9ea53dd03149"
+        },
+        "normal": {
+          "file": "canal_mud_normal.png",
+          "bytes": 59479,
+          "sha256": "ae2ad6778cb3bed3b2b66dda7c0c4b4e38fe42b0111b33c16f6182d569f9f56d"
+        },
+        "roughness": {
+          "file": "canal_mud_roughness.png",
+          "bytes": 35059,
+          "sha256": "db19373d090e4cb586f817075d53ea5b689775440c9d2b87c11eec765ea5415e"
+        }
+      },
+      "png_bytes": 185561
+    },
+    {
+      "id": "straw_verge",
+      "title": "Straw verge",
+      "seed": 746,
+      "repeat_metres": 1.6,
+      "design": "Matted stems, crossed tufts and glimpses of ochre earth.",
+      "maps": {
+        "albedo": {
+          "file": "straw_verge_albedo.png",
+          "bytes": 151720,
+          "sha256": "93e9d27ebbd4a91640e7c8c8a19ab68d084f670da3a93fb41510ee27b4fcead6"
+        },
+        "normal": {
+          "file": "straw_verge_normal.png",
+          "bytes": 114525,
+          "sha256": "f409c5f44654527af9215d9dc00f3cc4228ece2dca808d77b712baa7d6fdab9f"
+        },
+        "roughness": {
+          "file": "straw_verge_roughness.png",
+          "bytes": 34332,
+          "sha256": "4149b67d1c24383f36f025d91319cd9b7567e4177d0e88c75aa1638263e1689d"
+        }
+      },
+      "png_bytes": 300577
+    },
+    {
+      "id": "cart_path",
+      "title": "Cart lane",
+      "seed": 747,
+      "repeat_metres": 3.2,
+      "design": "A parallel pair of compressed wheel lines along V.",
+      "maps": {
+        "albedo": {
+          "file": "cart_path_albedo.png",
+          "bytes": 100732,
+          "sha256": "3465163bffb1b1e0784094496e6bb05613fbb6b5c0fa4b04af1ed2580b58bd90"
+        },
+        "normal": {
+          "file": "cart_path_normal.png",
+          "bytes": 92065,
+          "sha256": "e6ad91decb7ea2070f6d58a80b8543acfb409bfc727a5f6ba00fc6857c01b0d6"
+        },
+        "roughness": {
+          "file": "cart_path_roughness.png",
+          "bytes": 35035,
+          "sha256": "7d64384d43195f3ae076186c9a777db74b06d474b8581e58c195f0476a3a405d"
+        }
+      },
+      "png_bytes": 227832
+    },
+    {
+      "id": "ripple_sand",
+      "title": "Fine bank sand",
+      "seed": 748,
+      "repeat_metres": 1.6,
+      "design": "Low sinuous ridges and tiny dark mineral grains.",
+      "maps": {
+        "albedo": {
+          "file": "ripple_sand_albedo.png",
+          "bytes": 91780,
+          "sha256": "725b3fddb59f8d054acbeb286fc0d0b790312d6e1829f996514884d2367706aa"
+        },
+        "normal": {
+          "file": "ripple_sand_normal.png",
+          "bytes": 77528,
+          "sha256": "702e4f617d39f471931c597e3c44d7894121e8ec2da6a53f83176a8254088d5b"
+        },
+        "roughness": {
+          "file": "ripple_sand_roughness.png",
+          "bytes": 33445,
+          "sha256": "80f9001f8c5e6c3fcb8c84bbe413ddcd0487feb327181eda902bab65ef3b11e8"
+        }
+      },
+      "png_bytes": 202753
+    }
+  ]
+}
