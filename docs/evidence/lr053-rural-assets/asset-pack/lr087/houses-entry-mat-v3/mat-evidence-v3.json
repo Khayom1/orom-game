@@ -1,0 +1,237 @@
+{
+  "apertures_replayed": [
+    {
+      "center_m": [
+        1.66,
+        0.951,
+        -1.32
+      ],
+      "half_m": [
+        0.32,
+        0.949,
+        0.275
+      ],
+      "id": "асосӣ_дар_1",
+      "inward": [
+        0,
+        0,
+        -1
+      ],
+      "touching_triangles": {
+        "bound_near": 0,
+        "original_far": 0,
+        "stock_near": 22
+      }
+    },
+    {
+      "center_m": [
+        -2.695,
+        0.951,
+        -1.05
+      ],
+      "half_m": [
+        0.275,
+        0.949,
+        0.32
+      ],
+      "id": "канорӣ_дар_1",
+      "inward": [
+        -1,
+        0,
+        0
+      ],
+      "touching_triangles": {
+        "bound_near": 0,
+        "original_far": 0,
+        "stock_near": 32
+      }
+    }
+  ],
+  "bytes_changed": 294,
+  "closed_solids": [
+    {
+      "after": [
+        [
+          -5.340000152587891,
+          0.014999999664723873,
+          -2.1500000953674316
+        ],
+        [
+          -4.039999961853027,
+          0.06199999898672104,
+          -1.4199999570846558
+        ]
+      ],
+      "after_capsule_gap_m": 0.144607833,
+      "after_nearest_nonfloor_proxy_gap_m": 0.239999847,
+      "before": [
+        [
+          -5.340000152587891,
+          0.014999999664723873,
+          -1.8899999856948853
+        ],
+        [
+          -4.039999961853027,
+          0.06199999898672104,
+          -1.159999966621399
+        ]
+      ],
+      "before_capsule_gap_m": -0.036851836,
+      "first_triangle": 982
+    },
+    {
+      "after": [
+        [
+          -5.260000228881836,
+          0.06499999761581421,
+          -2.0900001525878906
+        ],
+        [
+          -5.188000202178955,
+          0.07900000363588333,
+          -1.4800000190734863
+        ]
+      ],
+      "after_capsule_gap_m": 0.816989349,
+      "after_nearest_nonfloor_proxy_gap_m": 0.319999771,
+      "before": [
+        [
+          -5.260000228881836,
+          0.06499999761581421,
+          -1.8300000429153442
+        ],
+        [
+          -5.188000202178955,
+          0.07900000363588333,
+          -1.2200000286102295
+        ]
+      ],
+      "before_capsule_gap_m": 0.744130268,
+      "first_triangle": 994
+    },
+    {
+      "after": [
+        [
+          -4.260000228881836,
+          0.06499999761581421,
+          -2.0900001525878906
+        ],
+        [
+          -4.188000202178955,
+          0.07900000363588333,
+          -1.4800000190734863
+        ]
+      ],
+      "after_capsule_gap_m": 0.188979138,
+      "after_nearest_nonfloor_proxy_gap_m": 0.981611012,
+      "before": [
+        [
+          -4.260000228881836,
+          0.06499999761581421,
+          -1.8300000429153442
+        ],
+        [
+          -4.188000202178955,
+          0.07900000363588333,
+          -1.2200000286102295
+        ]
+      ],
+      "before_capsule_gap_m": -0.019036888,
+      "first_triangle": 1006
+    }
+  ],
+  "detached_path": [
+    [
+      0.52,
+      0,
+      7.1000000000000005
+    ],
+    [
+      0.52,
+      0,
+      6.5200000000000005
+    ],
+    [
+      0.52,
+      0,
+      5.7
+    ],
+    [
+      0.52,
+      0,
+      0.42
+    ],
+    [
+      -1.96,
+      0,
+      0.42
+    ],
+    [
+      -1.96,
+      0,
+      -1.05
+    ],
+    [
+      -1.92,
+      0,
+      -1.05
+    ],
+    [
+      -2.3899999999999997,
+      0,
+      -1.05
+    ],
+    [
+      -2.8999999999999995,
+      0,
+      -1.05
+    ],
+    [
+      -4.1899999999999995,
+      0,
+      -1.05
+    ]
+  ],
+  "expanded_corner_count_changed": 108,
+  "f32_position_z_records_changed": 84,
+  "full_leaf_disk_to_group_m": 0.511405709,
+  "model": "Signed gaps to the static reference capsule along final Y0 leg only; negative means modeled visual overlap, not a physics result.",
+  "motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+  "motion_git_blobs": {
+    "game/player.gd": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+    "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338"
+  },
+  "near_sha256": "91fdc9abda8ee354f766797a414f166b366a8677456b50b0138f5ebc9f44b471",
+  "original_far_prism_hits": [],
+  "radius_m": 0.29,
+  "schema": "orom.lr093.du-mat-evidence-v3",
+  "square_prism_half_width_m": 0.32,
+  "square_prism_y_m": [
+    0.002,
+    1.9
+  ],
+  "standing_height_m": 1.74,
+  "static_gate_and_leaves_identical": true,
+  "swept_segments": 9,
+  "v2_near_sha256": "1df7f6414f8ee2cf639449986b4e4422216bd41b1df4495464668b25405bea0c",
+  "v2_prism_hits": [
+    984,
+    985,
+    986,
+    987,
+    990,
+    993,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1014,
+    1015,
+    1016,
+    1017
+  ],
+  "v3_prism_hits": [],
+  "v3_proxy_hits": []
+}

@@ -1,0 +1,57 @@
+{
+  "bytes_changed": 294,
+  "decorative_group_original_air_gap_preserved_m": 0.015,
+  "frozen_variant_sha256": "91fdc9abda8ee354f766797a414f166b366a8677456b50b0138f5ebc9f44b471",
+  "full_leaf_proxy_disk_gap_m": 0.511405709,
+  "mat_component_stand_clearances": [
+    {
+      "closest_supported_pose_x": -4.1899999999999995,
+      "new_gap_m": 0.144607833,
+      "nonfloor_proxy_clearance_m": 0.239999847,
+      "old_gap_m": -0.036851836,
+      "triangle_start": 982
+    },
+    {
+      "closest_supported_pose_x": -4.1899999999999995,
+      "new_gap_m": 0.816989349,
+      "nonfloor_proxy_clearance_m": 0.319999771,
+      "old_gap_m": 0.744130268,
+      "triangle_start": 994
+    },
+    {
+      "closest_supported_pose_x": -4.1899999999999995,
+      "new_gap_m": 0.188979138,
+      "nonfloor_proxy_clearance_m": 0.981611012,
+      "old_gap_m": -0.019036888,
+      "triangle_start": 1006
+    }
+  ],
+  "negative_controls": [
+    "unchanged obstructing parent as deliverable",
+    "one unrelated X bit changed",
+    "one unrelated Z bit changed"
+  ],
+  "new_and_far_visual_hits": 0,
+  "old_final_leg_visual_hits": 16,
+  "only_changed_f32_z_records": 84,
+  "only_changed_ordered_corners": 108,
+  "original_far_unchanged": true,
+  "scope": "Visual passage witness above 2 mm and modeled capsule gaps on final indoor leg. No native blockage, support below excluded band or approach validation, movement, timing, solver margin, APK or device claim.",
+  "shared_threshold_hulls": 2,
+  "source_route_segments": 9,
+  "stock_proxies_kept": 46,
+  "unchanged_overhead_slots": 32,
+  "unchanged_y0_floor_under_room_bounds_m": [
+    [
+      -5.83,
+      -0.1,
+      -3.325
+    ],
+    [
+      -2.6899999999999995,
+      0.0,
+      1.2249999999999999
+    ]
+  ],
+  "v2_commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea"
+}

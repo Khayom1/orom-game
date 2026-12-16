@@ -1,0 +1,568 @@
+{
+  "compound": "du_hujra",
+  "evidence_sha256": "6ebd8b4afc433b6b7de163db8fd0536d567629b73fd19d1fc684ddc19236775a",
+  "first_triangles": [
+    982,
+    994,
+    1006
+  ],
+  "mat_translation_in_compound_m": [
+    0,
+    0,
+    -0.26
+  ],
+  "native": "Visual layout witness only. No gameplay obstruction claim. Ground support, collision margins, camera, navigation, actual door motion, native handoff and device checks pending.",
+  "near": {
+    "bytes": 139820,
+    "file": "du_hujra_mat_near_indexed.glb",
+    "primitives": 4,
+    "sha256": "91fdc9abda8ee354f766797a414f166b366a8677456b50b0138f5ebc9f44b471",
+    "triangles": 2040,
+    "vertices": 4427
+  },
+  "original_far": {
+    "immutable_git_blob": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+    "original_source_file": "du_hujra_far.glb",
+    "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf"
+  },
+  "overhead": {
+    "additive_local_aabbs": [
+      {
+        "first_triangle": 228,
+        "kind": "lintel",
+        "max": [
+          2.2300000190734863,
+          2.236999988555908,
+          -1.2400000095367432
+        ],
+        "min": [
+          1.090000033378601,
+          2.1549999713897705,
+          -1.340000033378601
+        ],
+        "stock_first_triangle": 228
+      },
+      {
+        "first_triangle": 574,
+        "kind": "porch",
+        "max": [
+          5.090000152587891,
+          2.2750000953674316,
+          -0.004999999888241291
+        ],
+        "min": [
+          -1.7699999809265137,
+          2.180000066757202,
+          -1.3250000476837158
+        ],
+        "stock_first_triangle": 574
+      },
+      {
+        "first_triangle": 610,
+        "kind": "rafter",
+        "max": [
+          -0.9589999914169312,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          -1.0199999809265137,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 610
+      },
+      {
+        "first_triangle": 622,
+        "kind": "rafter",
+        "max": [
+          -0.4490000009536743,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          -0.5099999904632568,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 622
+      },
+      {
+        "first_triangle": 634,
+        "kind": "rafter",
+        "max": [
+          0.061000000685453415,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          0.0,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 634
+      },
+      {
+        "first_triangle": 646,
+        "kind": "rafter",
+        "max": [
+          0.5709999799728394,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          0.5099999904632568,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 646
+      },
+      {
+        "first_triangle": 658,
+        "kind": "rafter",
+        "max": [
+          1.0809999704360962,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          1.0199999809265137,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 658
+      },
+      {
+        "first_triangle": 670,
+        "kind": "rafter",
+        "max": [
+          1.590999960899353,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          1.5299999713897705,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 670
+      },
+      {
+        "first_triangle": 682,
+        "kind": "rafter",
+        "max": [
+          2.1010000705718994,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          2.0399999618530273,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 682
+      },
+      {
+        "first_triangle": 694,
+        "kind": "rafter",
+        "max": [
+          2.6110000610351562,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          2.549999952316284,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 694
+      },
+      {
+        "first_triangle": 706,
+        "kind": "rafter",
+        "max": [
+          3.121000051498413,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          3.059999942779541,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 706
+      },
+      {
+        "first_triangle": 718,
+        "kind": "rafter",
+        "max": [
+          3.63100004196167,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          3.569999933242798,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 718
+      },
+      {
+        "first_triangle": 730,
+        "kind": "rafter",
+        "max": [
+          4.140999794006348,
+          2.2100000381469727,
+          -0.07500000298023224
+        ],
+        "min": [
+          4.079999923706055,
+          2.130000114440918,
+          -1.315000057220459
+        ],
+        "stock_first_triangle": 730
+      },
+      {
+        "first_triangle": 946,
+        "kind": "lintel",
+        "max": [
+          -2.615000009536743,
+          2.236999988555908,
+          -0.47999998927116394
+        ],
+        "min": [
+          -2.7149999141693115,
+          2.1549999713897705,
+          -1.6200000047683716
+        ],
+        "stock_first_triangle": 970
+      },
+      {
+        "first_triangle": 1764,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          2.687999963760376
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          2.630000114440918
+        ],
+        "stock_first_triangle": 1800
+      },
+      {
+        "first_triangle": 1776,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          2.818000078201294
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          2.759999990463257
+        ],
+        "stock_first_triangle": 1812
+      },
+      {
+        "first_triangle": 1788,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          2.947999954223633
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          2.890000104904175
+        ],
+        "stock_first_triangle": 1824
+      },
+      {
+        "first_triangle": 1800,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.078000068664551
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.0199999809265137
+        ],
+        "stock_first_triangle": 1836
+      },
+      {
+        "first_triangle": 1812,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.2079999446868896
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.1500000953674316
+        ],
+        "stock_first_triangle": 1848
+      },
+      {
+        "first_triangle": 1824,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.3380000591278076
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.2799999713897705
+        ],
+        "stock_first_triangle": 1860
+      },
+      {
+        "first_triangle": 1836,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.4679999351501465
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.4100000858306885
+        ],
+        "stock_first_triangle": 1872
+      },
+      {
+        "first_triangle": 1848,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.5980000495910645
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.5399999618530273
+        ],
+        "stock_first_triangle": 1884
+      },
+      {
+        "first_triangle": 1860,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.7279999256134033
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.6700000762939453
+        ],
+        "stock_first_triangle": 1896
+      },
+      {
+        "first_triangle": 1872,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.8580000400543213
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.799999952316284
+        ],
+        "stock_first_triangle": 1908
+      },
+      {
+        "first_triangle": 1884,
+        "kind": "trellis_lath",
+        "max": [
+          4.739999771118164,
+          2.3550000190734863,
+          3.98799991607666
+        ],
+        "min": [
+          2.1500000953674316,
+          2.259999990463257,
+          3.930000066757202
+        ],
+        "stock_first_triangle": 1920
+      },
+      {
+        "first_triangle": 1896,
+        "kind": "trellis_crossbar",
+        "max": [
+          2.309999942779541,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          2.240000009536743,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 1932
+      },
+      {
+        "first_triangle": 1908,
+        "kind": "trellis_crossbar",
+        "max": [
+          2.6700000762939453,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          2.5999999046325684,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 1944
+      },
+      {
+        "first_triangle": 1920,
+        "kind": "trellis_crossbar",
+        "max": [
+          3.0299999713897705,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          2.9600000381469727,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 1956
+      },
+      {
+        "first_triangle": 1932,
+        "kind": "trellis_crossbar",
+        "max": [
+          3.390000104904175,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          3.319999933242798,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 1968
+      },
+      {
+        "first_triangle": 1944,
+        "kind": "trellis_crossbar",
+        "max": [
+          3.75,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          3.680000066757202,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 1980
+      },
+      {
+        "first_triangle": 1956,
+        "kind": "trellis_crossbar",
+        "max": [
+          4.110000133514404,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          4.039999961853027,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 1992
+      },
+      {
+        "first_triangle": 1968,
+        "kind": "trellis_crossbar",
+        "max": [
+          4.46999979019165,
+          2.3580000400543213,
+          4.110000133514404
+        ],
+        "min": [
+          4.400000095367432,
+          2.309999942779541,
+          2.5999999046325684
+        ],
+        "stock_first_triangle": 2004
+      }
+    ],
+    "far_common_porch_first_triangle": 318,
+    "gate_clear_of_new_overheads": true,
+    "indexed_source_sha256": "91fdc9abda8ee354f766797a414f166b366a8677456b50b0138f5ebc9f44b471",
+    "old_boxes_unchanged": 46,
+    "stock_proxy_jump_was_unblocked": [
+      {
+        "capsule_limit_m": 2.138328,
+        "first_crossed_tick": 5,
+        "id": "асосӣ_дар_1",
+        "xz_m": [
+          1.66,
+          -0.665
+        ]
+      }
+    ]
+  },
+  "schema": "orom.lr093.du-mat-v3",
+  "selection": "One optional Du pair: this near OR exact original far. Keep v2 threshold mesh, both entry hulls and directions, proxies and all 32 rebound overheads once. Use near before approach, interaction, occupancy or uncertainty. Never patch v2 in place.",
+  "stock_commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+  "stock_git_blobs": {
+    "LICENSE.txt": "73e8215ec5a01e299daf676520b9acb812bf1798",
+    "du_hujra_far.glb": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+    "du_hujra_near.glb": "0c7d6dd6c234ac338c277105bbeef8b9d7abb427",
+    "gil_i_safed_far.glb": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+    "gil_i_safed_near.glb": "e01acff3c649d5056be8ca9a5caee9872808ce66",
+    "havlii_bogh_far.glb": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+    "havlii_bogh_near.glb": "b4fc1b9f0b8c3985d86bbea2763f3b3ad667b17a",
+    "inventory.json": "391b064ad1aa302c01ba456d859207f4ddb447c4"
+  },
+  "threshold_commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+  "threshold_ramps": {
+    "cost": {
+      "glb_bytes": 3616,
+      "hulls": 2,
+      "overhead_min_y_minus_ramp_max_y_m": 2.13,
+      "primitive_count": 1,
+      "triangles": 32
+    },
+    "file": "ramps/du_hujra_threshold.glb",
+    "instantiate_once_across_lods": true,
+    "preserve_existing_ground_shapes": true,
+    "sha256": "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239"
+  },
+  "threshold_sha256": {
+    "LICENSE.txt": "456e111b672ac40bb4cd733e9e57c1299eb9dd9fd0439ba5352452fa95ffb3b5",
+    "threshold-contract.json": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411",
+    "threshold-evidence.json": "70b9073aab057ca81efad4636859fe778fdda633dcafb75db101d7cb55e1f7a7"
+  },
+  "translation_scope": "Only the three closed cuboids at the listed triangle IDs; never move the node.",
+  "use_entries_from": "threshold-contract.json#/compound_assets/du_hujra/entries",
+  "v2_commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+  "v2_source_sha256": {
+    "du_hujra_entry_near_indexed.glb": "1df7f6414f8ee2cf639449986b4e4422216bd41b1df4495464668b25405bea0c",
+    "entry-index-v2.json": "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba",
+    "entry-overhead-v2.json": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89",
+    "rebind.py": "ab25d0b61c17ad0bd9a77039a310e1299b435b23285e7764c685e9a02e5549b4"
+  }
+}
