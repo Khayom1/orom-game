@@ -1,0 +1,39 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4297,
+      "sha256": "99dfcbea404cc6d03cede13ac9738d34fd2c30aa2206407c919379200e36955b"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1820,
+      "sha256": "f4ab1f03d01cdca678a3fa461371b7b3fee8dc83f28bf3ea5118d3622efa684e"
+    },
+    "tests/j2/lr117/evidence/source-result.json": {
+      "bytes": 16390,
+      "sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796"
+    },
+    "tests/j2/lr117/evidence/test-result.json": {
+      "bytes": 37710,
+      "sha256": "293b6cb042a666ebea711293e31b4b0c16eaf337e828931bb7797899a91ad667"
+    },
+    "tests/j2/lr117/test_successor.py": {
+      "bytes": 22043,
+      "sha256": "79e2151d8a0c099f2add52b1622a447da2233c956300e031158a0078df09f855"
+    },
+    "tools/j2/lr117/driving_contract.py": {
+      "bytes": 27447,
+      "sha256": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44"
+    },
+    "tools/j2/lr117/verify_sources.py": {
+      "bytes": 24000,
+      "sha256": "61470ca0d87bd1bd8bdb076721d3da054c30a93f6d6a452a5481bfd69cccaf14"
+    }
+  },
+  "held_source_report_sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796",
+  "native_started": false,
+  "predecessor_independent_peer_manifest_sha256": "2be40cc7e9092e0984fb723f3b8919a7065ad73aba25e4b9c31d3ce8c477abf5",
+  "predecessor_manifest_sha256": "cc2d7440422e5143b93ddfdc3af4ed91b0774ef076c6da7f1ec5c3b44fa0ccbf",
+  "schema": "orom.lr117.transport-source-freeze/1.1",
+  "source_total_bytes": 133707,
+  "status": "PORTABLE_ONLY__PROPERTY_AND_NATIVE_HELD"
+}

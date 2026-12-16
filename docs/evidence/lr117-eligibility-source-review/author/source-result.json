@@ -1,0 +1,469 @@
+{
+  "authority": {
+    "deploy_pr_ci_apk_or_external_write": false,
+    "game_opened": false,
+    "loans_or_reservations_or_dispatch_created": false,
+    "native_measured": false,
+    "runtime_permissions_granted": false,
+    "saves_read_or_changed": false,
+    "sc001_changed": false,
+    "stock_changed": false,
+    "world_routines_integrated": false
+  },
+  "classification": "HOLD_PROPERTY_ROSTER_PIN_DRIFT_NO_PROMOTION",
+  "composition_gate_inherited_verbatim": {
+    "composition_compatible": false,
+    "counts": {
+      "candidate_households": 40,
+      "candidate_linked_homes": 12,
+      "candidate_residents": 159,
+      "previous_households": 40,
+      "previous_linked_homes": 11,
+      "previous_residents": 159,
+      "property_households": 40,
+      "property_linked_homes": 11
+    },
+    "findings": [
+      {
+        "candidate": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+        "code": "PROPERTY_ROSTER_PIN_MISMATCH",
+        "expected": "9dfcf67d2bb1923ff98533747bcb6a2ab31204c3"
+      },
+      {
+        "affected_planned_groups": [
+          "lr060_household_p023_sheep"
+        ],
+        "candidate_binding": [
+          "home",
+          "bog_infill_03"
+        ],
+        "code": "HOME_BINDING_DRIFT",
+        "household_id": "household_p023",
+        "property_binding": [
+          "plot",
+          "p023"
+        ]
+      }
+    ],
+    "ownership_granted": false,
+    "runtime_verified": false,
+    "source_blobs": {
+      "candidate": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+      "previous": "9dfcf67d2bb1923ff98533747bcb6a2ab31204c3",
+      "property": "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe"
+    }
+  },
+  "eligible_unknown_and_unsupported_relationships_not_inferred": true,
+  "existing_special_case": {
+    "actor_id": "bog_aziz",
+    "classification": "source_authored_local_cargo_not_public_passenger_service",
+    "does_not_establish_general_driving_eligibility_or_current_operation": true,
+    "vehicle_id": "bogiston_pickup"
+  },
+  "historical_catalog_tree": "3526d7b054fc7a373b76285d54b793f4a68f9497",
+  "historical_pool_records_only": {
+    "pool_bogiston_01": {
+      "authorization": null,
+      "historical_body_kind": "sedan",
+      "service_type": null,
+      "site": "bogiston",
+      "vehicle_id": "pool_bogiston_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_bogiston_02": {
+      "authorization": null,
+      "historical_body_kind": "hatchback",
+      "service_type": null,
+      "site": "bogiston",
+      "vehicle_id": "pool_bogiston_02",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_bogiston_03": {
+      "authorization": null,
+      "historical_body_kind": "minibus",
+      "service_type": null,
+      "site": "bogiston",
+      "vehicle_id": "pool_bogiston_03",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_bogiston_04": {
+      "authorization": null,
+      "historical_body_kind": "light_truck",
+      "service_type": null,
+      "site": "bogiston",
+      "vehicle_id": "pool_bogiston_04",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_chashma_01": {
+      "authorization": null,
+      "historical_body_kind": "sedan",
+      "service_type": null,
+      "site": "chashmasor",
+      "vehicle_id": "pool_chashma_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_chashma_02": {
+      "authorization": null,
+      "historical_body_kind": "sedan",
+      "service_type": null,
+      "site": "chashmasor",
+      "vehicle_id": "pool_chashma_02",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_chashma_03": {
+      "authorization": null,
+      "historical_body_kind": "minibus",
+      "service_type": null,
+      "site": "chashmasor",
+      "vehicle_id": "pool_chashma_03",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_lower_01": {
+      "authorization": null,
+      "historical_body_kind": "hatchback",
+      "service_type": null,
+      "site": "lower_valley",
+      "vehicle_id": "pool_lower_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_lower_02": {
+      "authorization": null,
+      "historical_body_kind": "utility_pickup",
+      "service_type": null,
+      "site": "lower_valley",
+      "vehicle_id": "pool_lower_02",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_meadow_01": {
+      "authorization": null,
+      "historical_body_kind": "hatchback",
+      "service_type": null,
+      "site": "meadow",
+      "vehicle_id": "pool_meadow_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_meadow_02": {
+      "authorization": null,
+      "historical_body_kind": "utility_pickup",
+      "service_type": null,
+      "site": "meadow",
+      "vehicle_id": "pool_meadow_02",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_orchard_01": {
+      "authorization": null,
+      "historical_body_kind": "hatchback",
+      "service_type": null,
+      "site": "orchard",
+      "vehicle_id": "pool_orchard_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_orchard_02": {
+      "authorization": null,
+      "historical_body_kind": "suv",
+      "service_type": null,
+      "site": "orchard",
+      "vehicle_id": "pool_orchard_02",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_orchard_03": {
+      "authorization": null,
+      "historical_body_kind": "light_truck",
+      "service_type": null,
+      "site": "orchard",
+      "vehicle_id": "pool_orchard_03",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_sarband_01": {
+      "authorization": null,
+      "historical_body_kind": "sedan",
+      "service_type": null,
+      "site": "sarband",
+      "vehicle_id": "pool_sarband_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_sarband_02": {
+      "authorization": null,
+      "historical_body_kind": "minibus",
+      "service_type": null,
+      "site": "sarband",
+      "vehicle_id": "pool_sarband_02",
+      "vehicle_relation": "historical_pool_unassigned"
+    },
+    "pool_spring_01": {
+      "authorization": null,
+      "historical_body_kind": "suv",
+      "service_type": null,
+      "site": "spring",
+      "vehicle_id": "pool_spring_01",
+      "vehicle_relation": "historical_pool_unassigned"
+    }
+  },
+  "no_auto_dispatch_or_walking_route_or_passenger_seat_inferred": true,
+  "owner_requests": {
+    "LR-116": "daa731521d09ec7943ef410076bf3375649bfed5",
+    "LR-117": "160f2253918a6453902e91fdc5f64eccfdea4fdd"
+  },
+  "private_source_claims": {
+    "bogiston_pickup": {
+      "approved_current_right": false,
+      "authorization": null,
+      "driving_eligibility": null,
+      "holder_occupation": "orchard_work",
+      "home_id": "bog_home_03",
+      "household_id": "bog_family_03",
+      "resident_id": "bog_aziz",
+      "site": "bogiston",
+      "source_relation_kind": "individual_claim_in_household_context",
+      "vehicle_id": "bogiston_pickup"
+    },
+    "family_01_car": {
+      "approved_current_right": false,
+      "authorization": null,
+      "driving_eligibility": null,
+      "holder_occupation": "orchard_work",
+      "home_id": "home_01",
+      "household_id": "family_01",
+      "resident_id": "navruz",
+      "site": "sarband",
+      "source_relation_kind": "individual_claim_in_household_context",
+      "vehicle_id": "family_01_car"
+    },
+    "family_03_car": {
+      "approved_current_right": false,
+      "authorization": null,
+      "driving_eligibility": null,
+      "holder_occupation": "mechanic",
+      "home_id": "home_03",
+      "household_id": "family_03",
+      "resident_id": "bahrom",
+      "site": "sarband",
+      "source_relation_kind": "individual_claim_in_household_context",
+      "vehicle_id": "family_03_car"
+    }
+  },
+  "schema": "orom.lr117.exact-source-status/1",
+  "source_pins": {
+    "historic38": {
+      "catalog": {
+        "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "git_blob": "3728f7ad4330c603f0dfefb4497640f259129c40",
+        "path": "game/fleet_parking_catalog.gd",
+        "sha256": "c0db6b7e5d07ee6b827f4ff9921d0ee4a44b221a6cd6905874f8819ba72a1b65"
+      },
+      "parking_readme": {
+        "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "git_blob": "569194ee876f48bab55d1dfce1d3ef4383e99904",
+        "path": "docs/evidence/lr048-parking/README.md",
+        "sha256": "a63a2a2c27030cc12e17493071ca945605595b22c587d16a6fd82154408ac361"
+      },
+      "product": {
+        "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "git_blob": "6f01d87889870b2ee6d06f4719cce1cf174a3441",
+        "path": "game/product_world.gd",
+        "sha256": "9f432d95c8d184d0161c75542048c1b2bb1b058c0afc2dc72350cc4c826391d9"
+      },
+      "village": {
+        "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+        "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+        "path": "game/village_layout.gd",
+        "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+      }
+    },
+    "later_roster": {
+      "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "git_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+      "path": "assets/population/roster.v1.json",
+      "sha256": "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298"
+    },
+    "legacy_property": {
+      "commit": "dd439782605724289818c4e7c0f1c77fc6721494",
+      "git_blob": "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe",
+      "path": "assets/population/lr068_property.v1.json",
+      "sha256": "d3a11f3432cdccb264792b711feea256a6a91410eaf3f84e284a8b335a8d3087"
+    },
+    "lr116_routine_peer_sha256": "3716ee107038ad67c2a47f44dd264ac02712c06868c6130a5ed9d34af0c37858",
+    "previous_roster": {
+      "commit": "c2c9b748545d8a0ff95885ccc45084968d1d7022",
+      "git_blob": "9dfcf67d2bb1923ff98533747bcb6a2ab31204c3",
+      "path": "assets/population/roster.v1.json",
+      "sha256": "31a502f2d08715d2af52ce2b4354905d59e54dc4de2a26be033cdb702898ab2e"
+    },
+    "public90": {
+      "activity": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "d409af507ffba4e229272fea55e552b4f14e45c8",
+        "path": "game/resident_activity.gd",
+        "sha256": "a46ff44f379db7409684460160973738d18639513c85f1c83cb1be1a539d2066"
+      },
+      "delivery": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "242cc3622c59d7f7ae65f09fd4eb2fc17ad49e4e",
+        "path": "game/rural_delivery.gd",
+        "sha256": "f1ada50e0d319feb1bc8a0d0c35d946c3ae40e799aef01ba3fb7091cde2f61b8"
+      },
+      "lan": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+        "path": "game/lan_session.gd",
+        "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+      },
+      "product": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "path": "game/product_world.gd",
+        "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+      },
+      "rural_life": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+        "path": "game/rural_life.gd",
+        "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+      },
+      "save": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+        "path": "game/world_save.gd",
+        "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+      },
+      "village": {
+        "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+        "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+        "path": "game/village_layout.gd",
+        "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+      }
+    },
+    "sc001_composition": {
+      "git_blob": "48bbed8e309fe995ae74aa12520e0cc0f7cb7405",
+      "sha256": "37a72a5bd56c81ec5fbab540b2ae2b408db08d98c149cbe5b57667f25ab5e64f"
+    }
+  },
+  "stock_shared_beach": {
+    "assigned_resident": null,
+    "assigned_village": null,
+    "authorization_claimed": false,
+    "service_type": null,
+    "vehicle_id": "beach"
+  },
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "totals": {
+    "active_vehicle_count_or_public_service_availability_unknown": true,
+    "adults_eligibility_unknown": 84,
+    "explicit_eligible": 0,
+    "explicit_ineligible_adults": 0,
+    "historical_38_pool_bays_only": 17,
+    "historical_pool_bays_outside_roster_villages": 8,
+    "historical_total_across_visits_not_current": 21,
+    "minibus_service_occupation": 2,
+    "residents": 159,
+    "source_stock_private_claims": 3,
+    "source_stock_shared_beach_not_village_assigned": 1,
+    "source_stock_vehicle_placements": 4,
+    "transport_occupation": 4,
+    "under_18_ordinary_driving_ineligible": 75
+  },
+  "villages": {
+    "bogiston": {
+      "active_service_count_unknown": true,
+      "adults": 27,
+      "authorized_driver_vehicle_records": 0,
+      "current_pool_assignment_records": 0,
+      "documented_trip_grants": 0,
+      "driving_eligibility": {
+        "adult_ineligible_explicit": 0,
+        "adult_unknown": 27,
+        "eligible_explicit": 0,
+        "ineligible_by_under_18_rule": 24
+      },
+      "historic_minibus_body_models_not_active_service": 1,
+      "historic_pool_catalog_bays_unassigned": 4,
+      "household_vehicle_title_records": 0,
+      "occupation_rows_not_driver_or_vehicle_counts": {
+        "minibus_service": 0,
+        "transport": 0
+      },
+      "private_vehicle_source_claims": 1,
+      "residents": 51,
+      "service_type_assignment_records": {
+        "minibus": 0,
+        "taxi": 0
+      },
+      "service_vehicle_assignment_records": 0,
+      "under_18": 24,
+      "unresolved": {
+        "adult_eligibility": 27,
+        "private_claims_without_current_use": 1,
+        "stale_household_home_bindings": 1,
+        "transport_role_without_driving_eligibility": 0
+      }
+    },
+    "chashmasor": {
+      "active_service_count_unknown": true,
+      "adults": 28,
+      "authorized_driver_vehicle_records": 0,
+      "current_pool_assignment_records": 0,
+      "documented_trip_grants": 0,
+      "driving_eligibility": {
+        "adult_ineligible_explicit": 0,
+        "adult_unknown": 28,
+        "eligible_explicit": 0,
+        "ineligible_by_under_18_rule": 26
+      },
+      "historic_minibus_body_models_not_active_service": 1,
+      "historic_pool_catalog_bays_unassigned": 3,
+      "household_vehicle_title_records": 0,
+      "occupation_rows_not_driver_or_vehicle_counts": {
+        "minibus_service": 1,
+        "transport": 2
+      },
+      "private_vehicle_source_claims": 0,
+      "residents": 54,
+      "service_type_assignment_records": {
+        "minibus": 0,
+        "taxi": 0
+      },
+      "service_vehicle_assignment_records": 0,
+      "under_18": 26,
+      "unresolved": {
+        "adult_eligibility": 28,
+        "private_claims_without_current_use": 0,
+        "stale_household_home_bindings": 0,
+        "transport_role_without_driving_eligibility": 3
+      }
+    },
+    "sarband": {
+      "active_service_count_unknown": true,
+      "adults": 29,
+      "authorized_driver_vehicle_records": 0,
+      "current_pool_assignment_records": 0,
+      "documented_trip_grants": 0,
+      "driving_eligibility": {
+        "adult_ineligible_explicit": 0,
+        "adult_unknown": 29,
+        "eligible_explicit": 0,
+        "ineligible_by_under_18_rule": 25
+      },
+      "historic_minibus_body_models_not_active_service": 1,
+      "historic_pool_catalog_bays_unassigned": 2,
+      "household_vehicle_title_records": 0,
+      "occupation_rows_not_driver_or_vehicle_counts": {
+        "minibus_service": 1,
+        "transport": 2
+      },
+      "private_vehicle_source_claims": 2,
+      "residents": 54,
+      "service_type_assignment_records": {
+        "minibus": 0,
+        "taxi": 0
+      },
+      "service_vehicle_assignment_records": 0,
+      "under_18": 25,
+      "unresolved": {
+        "adult_eligibility": 29,
+        "private_claims_without_current_use": 2,
+        "stale_household_home_bindings": 0,
+        "transport_role_without_driving_eligibility": 3
+      }
+    }
+  }
+}

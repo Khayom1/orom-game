@@ -1,0 +1,1128 @@
+{
+  "dispatch_assignment_passenger_booking_or_payment_performed": false,
+  "held_property_source_report_sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796",
+  "inherited_author_freeze": "cc2d7440422e5143b93ddfdc3af4ed91b0774ef076c6da7f1ec5c3b44fa0ccbf",
+  "inherited_independent_review_evidence": "dcaa1e55b648bee4e2f7b701ad2c60d2b34f7419e3efedb2c167a54b6d7b42d4",
+  "inherited_independent_review_freeze": "2be40cc7e9092e0984fb723f3b8919a7065ad73aba25e4b9c31d3ce8c477abf5",
+  "launch_metadata": {
+    "independent_or_billing_attestation": false,
+    "model_reported_by_coordinator": "gpt-6.3-astra",
+    "reasoning_reported_by_coordinator": "persistent"
+  },
+  "namespace": "sim117_",
+  "new_direct_cases": {
+    "decision_and_negative_trace_sha": "166be2c9448ab96768e308a969970dfc2a1215824ed1374063652b01868856e6",
+    "direct_named_count": 69,
+    "fixture_only_proof": true,
+    "foreign_id_field_cases": 360,
+    "half_open_overlap_matrix": 1395,
+    "named_cases": {
+      "actual_fallback_overlap_not_hidden_by_separate_old_drive_time": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_RESIDENT_SCHEDULE_OVERLAP",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "actual_movement_adjacent_to_valid_drive": {
+        "fallback_movement_window": [
+          540,
+          545
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "walk",
+        "vehicle": "sim117_car_a"
+      },
+      "both_vetoes_are_reported": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP",
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "distinct_fallbacks_touch_end_exclusive_rider": {
+        "fallback_movement_window": [
+          545,
+          550
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_b",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "passenger",
+        "vehicle": "sim117_car_b"
+      },
+      "distinct_fallbacks_touch_end_exclusive_walker": {
+        "fallback_movement_window": [
+          540,
+          545
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "walk",
+        "vehicle": "sim117_car_a"
+      },
+      "explicit_later_time_with_no_later_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_UNRESOLVED",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[490, 500]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[490, 501]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[490, 540]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[500, 520]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[507, 511]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[519, 530]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[520, 550]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[490, 500]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[490, 501]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[490, 540]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[500, 520]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[507, 511]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[519, 530]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[520, 550]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[490, 500]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[490, 501]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[490, 540]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[500, 520]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[507, 511]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[519, 530]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[520, 550]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "no_fallback_denied": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_WITNESS_SCOPE_OR_TIME_UNVERIFIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "no_fallback_other_actor": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_WITNESS_SCOPE_OR_TIME_UNVERIFIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "no_fallback_other_destination": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_WITNESS_SCOPE_OR_TIME_UNVERIFIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "no_fallback_partly_confirmed": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_WITNESS_SCOPE_OR_TIME_UNVERIFIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "no_fallback_unknown": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_WITNESS_SCOPE_OR_TIME_UNVERIFIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "no_fallback_wrong_purpose": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_WITNESS_SCOPE_OR_TIME_UNVERIFIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "other_scope_does_not_block_destination_bay": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "other_scope_does_not_block_issuer": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "other_scope_does_not_block_mode": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "other_scope_does_not_block_origin_bay": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "other_scope_does_not_block_resident": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_conflicting_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_family": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_no_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_UNRESOLVED",
+          "ROUTINE_WINDOW_UNRESOLVED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_partial_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_private_travel": {
+        "fallback_movement_window": [
+          500,
+          520
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "passenger",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_rest": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_unassigned": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "passenger_during_work": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "positive_matches_cli_data_only": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "private_travel_is_not_service_duty_for_same_window_minibus": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "private_travel_is_not_service_duty_for_same_window_taxi": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "separately_confirmed_later_time": {
+        "fallback_movement_window": [
+          530,
+          540
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "walk",
+        "vehicle": "sim117_car_a"
+      },
+      "service_duty_exact_modeled_passenger_minibus": {
+        "fallback_movement_window": [
+          500,
+          520
+        ],
+        "fallback_purpose": "service",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "passenger",
+        "vehicle": "sim117_car_a"
+      },
+      "service_duty_exact_modeled_passenger_taxi": {
+        "fallback_movement_window": [
+          500,
+          520
+        ],
+        "fallback_purpose": "service",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "passenger",
+        "vehicle": "sim117_car_a"
+      },
+      "true_drive_not_removed_by_competing_fallback": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_b"
+      },
+      "two_actual_fallbacks_intersect_trip_a": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_RESIDENT_SCHEDULE_OVERLAP",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "two_actual_fallbacks_intersect_trip_b": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_RESIDENT_SCHEDULE_OVERLAP",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_b"
+      },
+      "typed_routine_confirmation_passenger_False": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_STATUS_DENIED",
+          "ROUTINE_STATUS_DENIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "typed_routine_confirmation_passenger_None": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_STATUS_UNKNOWN",
+          "ROUTINE_STATUS_UNKNOWN",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "typed_routine_confirmation_passenger_True": {
+        "fallback_movement_window": [
+          500,
+          520
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "passenger",
+        "vehicle": "sim117_car_a"
+      },
+      "typed_routine_confirmation_walk_False": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_STATUS_DENIED",
+          "ROUTINE_STATUS_DENIED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "typed_routine_confirmation_walk_None": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_STATUS_UNKNOWN",
+          "ROUTINE_STATUS_UNKNOWN",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "typed_routine_confirmation_walk_True": {
+        "fallback_movement_window": [
+          500,
+          520
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "walk",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_conflicting_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_family": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_no_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_UNRESOLVED",
+          "ROUTINE_WINDOW_UNRESOLVED",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_partial_routine": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_private_travel": {
+        "fallback_movement_window": [
+          500,
+          520
+        ],
+        "fallback_purpose": "private",
+        "fallback_witness_id": "sim117_f_new",
+        "holds": [
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "walk",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_rest": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_unassigned": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "walk_during_work": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "FALLBACK_ROUTINE_WINDOW_CONFLICT",
+          "ROUTINE_WINDOW_CONFLICT",
+          "VEHICLE_UNAVAILABLE"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      }
+    },
+    "scope_or_foreign_refusal_digest": "e6c47cc1ae995b483edb18f2c214664ab074833687c517f1be3a0575bdd5ab39",
+    "short_matching_intervals": {
+      "grant_False_[490, 500]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[490, 501]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[490, 540]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[500, 520]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[507, 511]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[519, 530]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_False_[520, 550]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[490, 500]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[490, 501]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[490, 540]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[500, 520]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS",
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[507, 511]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[519, 530]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_None_[520, 550]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[490, 500]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[490, 501]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[490, 540]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[500, 520]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [
+          "AUTHORIZATION_AMBIGUOUS"
+        ],
+        "resident": "sim117_driver_a",
+        "suggestion": "hold",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[507, 511]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[519, 530]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      },
+      "grant_True_[520, 550]": {
+        "fallback_movement_window": null,
+        "fallback_purpose": null,
+        "fallback_witness_id": null,
+        "holds": [],
+        "resident": "sim117_driver_a",
+        "suggestion": "drive_candidate",
+        "vehicle": "sim117_car_a"
+      }
+    }
+  },
+  "no_stock_or_old_author_changes": true,
+  "original_applicable_cases": {
+    "count": 52,
+    "executed_exact_original_test_bodies": [
+      "Contract.test_authored_bay_must_fit_body_in_fixture",
+      "Contract.test_authorization_unknown_and_denied_are_distinct",
+      "Contract.test_contradictory_duplicate_scope_cannot_approve",
+      "Contract.test_deny_fallback_over_valid_drive_for_same_actor",
+      "Contract.test_duplicate_vehicle_id_refuses_conflicting_title",
+      "Contract.test_explicit_nonowner_borrow_is_route_time_and_issuer_scoped",
+      "Contract.test_fallback_witness_requires_exact_passenger_route_confirmed_window",
+      "Contract.test_half_open_windows_and_no_midnight_rollover",
+      "Contract.test_household_cross_house_requires_explicit_borrow",
+      "Contract.test_household_membership_does_not_translate_to_individual_title",
+      "Contract.test_household_shared_vehicle_requires_grant",
+      "Contract.test_independent_bays_allow_concurrent_distinct_trips",
+      "Contract.test_independent_private_and_service",
+      "Contract.test_ineligible_minor_with_no_private_authorization_can_be_passenger",
+      "Contract.test_invalid_issuer_and_ownership_schema_fail_closed",
+      "Contract.test_minibus_body_not_service_and_private_body_not_taxi_licence",
+      "Contract.test_minor_false_even_if_occupation_is_transport_fixture",
+      "Contract.test_minors_never_can_be_declared_eligible",
+      "Contract.test_missing_and_unverified_route_does_not_silently_connect_bays",
+      "Contract.test_missing_reservation_and_route_eligibility_not_a_grant",
+      "Contract.test_multiple_fallback_seats_do_not_auto_select",
+      "Contract.test_no_initial_location_assumed_from_ownership_or_bay",
+      "Contract.test_no_numeric_or_string_boolean_coercion",
+      "Contract.test_non_driver_occupation_can_drive_own_vehicle",
+      "Contract.test_nonprofessional_driving_qualification_not_inferred_as_prohibition",
+      "Contract.test_occupation_never_supplies_eligibility",
+      "Contract.test_one_vehicle_cannot_occupy_two_bays_at_once",
+      "Contract.test_overlapping_driver_reservations_hold_both",
+      "Contract.test_overlapping_resident_fallbacks_held",
+      "Contract.test_overlapping_vehicle_reservations_hold_both",
+      "Contract.test_parking_per_phase_or_unknown_clearance_hold",
+      "Contract.test_pool_membership_never_auto_issues_permission",
+      "Contract.test_professional_no_private_car_with_explicit_separate_service",
+      "Contract.test_scheduling_no_implicit_routine_and_conflict",
+      "Contract.test_service_requires_route_endpoints_role_duty_not_transport_job",
+      "Contract.test_shared_bay_collision_and_no_teleport_after_denied_predecessor",
+      "Contract.test_strict_json_and_cli_guard",
+      "Contract.test_structured_dangling_reference_and_cramped_fields_refuse",
+      "Contract.test_unknown_and_false_separate_for_all_adult_ages",
+      "Contract.test_unknown_title_allows_neither_inference_nor_claim",
+      "Contract.test_unknown_unavailable_and_no_new_trips_from_fallback",
+      "Contract.test_window_superset_checker_grid",
+      "SourceAudit.test_changed_exact_git_blob_fails_before_using_text",
+      "SourceAudit.test_exact_roster_roles_and_eligibility_states",
+      "SourceAudit.test_exact_source_cli_replay_is_deterministic_and_held",
+      "SourceAudit.test_exact_source_pins_and_no_files_modified",
+      "SourceAudit.test_historical_private_owner_pool_separation_and_minibus_model",
+      "SourceAudit.test_inherited_11_12_mismatch_not_legal_repin",
+      "SourceAudit.test_recompute_private_conflict_instead_of_trusting_pinned_claim_count",
+      "SourceAudit.test_refuse_unpinned_bytes_or_inheritance_before_use",
+      "SourceAudit.test_source_loan_not_new_right_and_existing_cargo_is_not_passenger_service",
+      "SourceAudit.test_wrong_source_path_and_cross_cut_cli_leave_no_output"
+    ],
+    "namespace_and_explicit_movement_adapter_is_test_only": true,
+    "unchanged_original_held_source_result_sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796"
+  },
+  "runtime_adopted_or_native_verified": false,
+  "schema": "orom.lr117.transport-source-regression/1.1",
+  "source_policy_sha256": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+  "unchanged_current_roster_authority": {
+    "actual_license_or_live_id_use": false,
+    "fictional_minors_ineligible": 75,
+    "unknown_adults": 84
+  }
+}

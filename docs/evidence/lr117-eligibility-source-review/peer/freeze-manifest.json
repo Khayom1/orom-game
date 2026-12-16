@@ -1,0 +1,33 @@
+{
+  "classification": "ACCEPT_SYNTHETIC_CORRECTIONS_HOLD_PROPERTY_AND_NATIVE_WITH_TYPED_ISSUER_INPUT_LIMIT_NOT_AUTHORITY",
+  "model_evaluations": 475,
+  "named_checks": 26,
+  "native_or_real_action_allowed": false,
+  "peer_files": {
+    "README.md": {
+      "bytes": 4015,
+      "sha256": "bfb7f2b0f145a6102214a4b86f73036b17f33f0ce27ea7951a6d6d3bd5268193"
+    },
+    "independent-result.json": {
+      "bytes": 7526,
+      "sha256": "a1362b2c78e6fcd9d7c66e7710e06d9c85eeac27f1fd18a5401f61353c686d6d"
+    },
+    "review_successor.py": {
+      "bytes": 33654,
+      "sha256": "aaae33a9aea9b67ca427a1bba04ad21cc8ad7daf801cf5531c46be80ed9108ea"
+    }
+  },
+  "peer_readback_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "previous_author_sha256": "cc2d7440422e5143b93ddfdc3af4ed91b0774ef076c6da7f1ec5c3b44fa0ccbf",
+  "previous_independent_sha256": "2be40cc7e9092e0984fb723f3b8919a7065ad73aba25e4b9c31d3ce8c477abf5",
+  "reviewed_v11_author_manifest_sha256": "6e02f63a3b4b070bcd1b4c86de174d9e68ad724faeb27a66c34fdde78aecdfbb",
+  "reviewed_v11_authored_result_sha256": "293b6cb042a666ebea711293e31b4b0c16eaf337e828931bb7797899a91ad667",
+  "schema": "orom.lr117.independent-source-review-freeze/1.1",
+  "source_hold_sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796",
+  "source_or_earlier_files_changed": false,
+  "structural_refusals": 500,
+  "total_bytes_excluding_manifest": 45195
+}

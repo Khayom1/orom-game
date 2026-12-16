@@ -1,0 +1,171 @@
+{
+  "actual_reservations_or_passenger_seats_created": false,
+  "checks": [
+    "successor exact seven/pinned manifest and SHA256SUMS closure",
+    "successor checksum-list not double counting",
+    "old author hashes and separate independent result remain untouched",
+    "identical pinned intake tool does not bridge synthetic suggestions into authority",
+    "exact source report still the older property lock, not new fixture evidence",
+    "source facts remain 159 with no current rights, 11 links vs 12 still held",
+    "property is held without repin, two exact SC-001 findings",
+    "no runtime authority in handoff",
+    "frozen v1.1 author suite exact bytes on this interpreter mode",
+    "all three predecessor review problem classes independently reproduced and new candidate refuses",
+    "independent discrete interval oracle applies short deny/unknown to all six typed use modes",
+    "coexisting short deny and unknown are never silently replaced by longer positive",
+    "60 validly formed other route, vehicle, actor or use-mode records do not veto target",
+    "valid different issuers and identical IDs in other typed tables neither authorize nor veto target",
+    "optional schema hardening: unresolved issuer is ignored, never grants or vetoes current typed owner",
+    "independent fake work/rest/unknown/typed routine and uncovered schedule controls",
+    "same absolute minute touching routine and cross-purpose checks independent of evidence label",
+    "actual fallback movement pairing independent from original drive timestamps, including one-minute overlap/adjacency",
+    "valid drive never removed; its actual interval blocks conflicting fallback only",
+    "explicit deny/unknown never becomes a drive, independent passenger witness does not change the denial",
+    "explicit earlier or cross-midnight alternative can be planned, no current clock or retrospective dispatch assumed",
+    "all synthetic entity/typed-ref positions reject old stock and malformed namespace variants independently",
+    "boundary length full prefixed 64 character trip ID remains synthetic",
+    "occupation is inert taxonomy label and never echoed as actor identity",
+    "real successor CLI matches pure result and cannot grant physical authority",
+    "candidate author earlier author and earlier independent hashes unchanged"
+  ],
+  "classification": "ACCEPT_SYNTHETIC_CORRECTIONS_HOLD_PROPERTY_AND_NATIVE_WITH_TYPED_ISSUER_INPUT_LIMIT_NOT_AUTHORITY",
+  "exact_successor_policy_sha256": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+  "exact_successor_sha256": "6e02f63a3b4b070bcd1b4c86de174d9e68ad724faeb27a66c34fdde78aecdfbb",
+  "exact_successor_support_files": {
+    "README.md": {
+      "bytes": 4297,
+      "sha256": "99dfcbea404cc6d03cede13ac9738d34fd2c30aa2206407c919379200e36955b"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1820,
+      "sha256": "f4ab1f03d01cdca678a3fa461371b7b3fee8dc83f28bf3ea5118d3622efa684e"
+    },
+    "tests/j2/lr117/evidence/source-result.json": {
+      "bytes": 16390,
+      "sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796"
+    },
+    "tests/j2/lr117/evidence/test-result.json": {
+      "bytes": 37710,
+      "sha256": "293b6cb042a666ebea711293e31b4b0c16eaf337e828931bb7797899a91ad667"
+    },
+    "tests/j2/lr117/test_successor.py": {
+      "bytes": 22043,
+      "sha256": "79e2151d8a0c099f2add52b1622a447da2233c956300e031158a0078df09f855"
+    },
+    "tools/j2/lr117/driving_contract.py": {
+      "bytes": 27447,
+      "sha256": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44"
+    },
+    "tools/j2/lr117/verify_sources.py": {
+      "bytes": 24000,
+      "sha256": "61470ca0d87bd1bd8bdb076721d3da054c30a93f6d6a452a5481bfd69cccaf14"
+    }
+  },
+  "fallback": {
+    "deny_independent_passenger": [
+      [
+        false,
+        "hold",
+        "passenger",
+        [
+          "AUTHORIZATION_DENIAL_OVERLAP"
+        ]
+      ],
+      [
+        null,
+        "hold",
+        "passenger",
+        [
+          "AUTHORIZATION_UNKNOWN_OVERLAP"
+        ]
+      ]
+    ],
+    "fallback_pair_grid": 49,
+    "no_implicit_reschedule_or_passenger_assignment": true,
+    "routine_controls": 22,
+    "same_resident_valid_drive_vs_fallback_controls": 9,
+    "supported_same_minute_overlap": true
+  },
+  "fresh_invalid_input_refusals": 500,
+  "fresh_model_evaluations": 475,
+  "grants": {
+    "all_owner_modes_interval": {
+      "allow": 102,
+      "held": 114,
+      "statuses": 216
+    },
+    "cross_scope_actor_vehicle_route_mode": 60,
+    "recognized_other_or_cross_typed_issuer": 12,
+    "unresolved_issuer_input_limit": [
+      {
+        "issuer_kind": "individual",
+        "namespaced_unknown_issuer_structurally_accepted": true,
+        "no_live_authority_or_scope_cross_from_this_input": true,
+        "wrong_issuer_deny_not_a_veto": "drive_candidate",
+        "wrong_issuer_positive_without_current_holder": "hold"
+      },
+      {
+        "issuer_kind": "household",
+        "namespaced_unknown_issuer_structurally_accepted": true,
+        "no_live_authority_or_scope_cross_from_this_input": true,
+        "wrong_issuer_deny_not_a_veto": "drive_candidate",
+        "wrong_issuer_positive_without_current_holder": "hold"
+      },
+      {
+        "issuer_kind": "pool",
+        "namespaced_unknown_issuer_structurally_accepted": true,
+        "no_live_authority_or_scope_cross_from_this_input": true,
+        "wrong_issuer_deny_not_a_veto": "drive_candidate",
+        "wrong_issuer_positive_without_current_holder": "hold"
+      },
+      {
+        "issuer_kind": "service",
+        "namespaced_unknown_issuer_structurally_accepted": true,
+        "no_live_authority_or_scope_cross_from_this_input": true,
+        "wrong_issuer_deny_not_a_veto": "drive_candidate",
+        "wrong_issuer_positive_without_current_holder": "hold"
+      }
+    ]
+  },
+  "independent_fixture_trace_sha256": "1fcf4c60d6cb999c16a7d9318449f410be221e1d4756de098cd557c72acb9753",
+  "named_checks": 26,
+  "namespace": {
+    "invalid_identifier_controls": 495,
+    "model_foreign_labels_not_actor_identity": true,
+    "value_type_and_known_table_refs_still_distinct": true
+  },
+  "owner_request": "160f2253918a6453902e91fdc5f64eccfdea4fdd",
+  "ownership_or_eligibility_or_services_ever_granted_by_review": false,
+  "runtime_or_integration_or_native_or_save_or_CI": false,
+  "schema": "orom.lr117.independent-transport-source-review/1.1",
+  "source_hold_sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_profiles_or_saves_read": false,
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "successor_author_result_replayed_byte_for_byte_sha256": "293b6cb042a666ebea711293e31b4b0c16eaf337e828931bb7797899a91ad667",
+  "v1_cases_reproduced_then_corrected": {
+    "old_work_time_passenger": [
+      "passenger",
+      "hold"
+    ],
+    "old_work_time_walk": [
+      "walk",
+      "hold"
+    ],
+    "old_world_id_echo": [
+      "drive_candidate",
+      "refused"
+    ],
+    "short_explicit_no": [
+      "drive_candidate",
+      "hold"
+    ],
+    "short_explicit_unknown": [
+      "drive_candidate",
+      "hold"
+    ]
+  },
+  "v1_frozen_unchanged_sha256": "cc2d7440422e5143b93ddfdc3af4ed91b0774ef076c6da7f1ec5c3b44fa0ccbf",
+  "v1_independent_result_unchanged_sha256": "dcaa1e55b648bee4e2f7b701ad2c60d2b34f7419e3efedb2c167a54b6d7b42d4",
+  "v1_independent_unchanged_sha256": "2be40cc7e9092e0984fb723f3b8919a7065ad73aba25e4b9c31d3ce8c477abf5"
+}

@@ -1,0 +1,36 @@
+{
+  "change_summary": [
+    "sim117_ mandatory on every synthetic entity ID and reference",
+    "overlapping matching deny/unknown veto at any minute",
+    "alternative must have explicit purpose/time, exact witness and one matching confirmed routine; actual movement intervals conflict checked"
+  ],
+  "execution_counts": {
+    "foreign_id_field_refusals": 360,
+    "new_named": 69,
+    "original": 52,
+    "scoped_grant_interval_matrix": 1395
+  },
+  "held_source_audit_exit_code": 2,
+  "launch_metadata": {
+    "independent_or_billing_attestation": false,
+    "model_reported_by_coordinator": "gpt-6.3-astra",
+    "reasoning_reported_by_coordinator": "persistent"
+  },
+  "live_runtime_dispatch_reservations_assignment_authority_granted": false,
+  "new_source_policy_sha256": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+  "old_author_manifest_sha256": "cc2d7440422e5143b93ddfdc3af4ed91b0774ef076c6da7f1ec5c3b44fa0ccbf",
+  "old_independent_peer_evidence_sha256": "dcaa1e55b648bee4e2f7b701ad2c60d2b34f7419e3efedb2c167a54b6d7b42d4",
+  "old_independent_peer_manifest_sha256": "2be40cc7e9092e0984fb723f3b8919a7065ad73aba25e4b9c31d3ce8c477abf5",
+  "original_author_and_peer_bytes_preserved": true,
+  "ownership": "J2 inert fixture; no J3 physical system or J4 interface",
+  "portable_test_evidence_sha256": "293b6cb042a666ebea711293e31b4b0c16eaf337e828931bb7797899a91ad667",
+  "preserved_source_counts": {
+    "actual_license_or_live_id_use": false,
+    "fictional_minors_ineligible": 75,
+    "unknown_adults": 84
+  },
+  "schema": "orom.lr117.transport-source-handoff/1.1",
+  "status": "SOURCE_ONLY__INDEPENDENT_SUCCESSOR_REVIEW_HELD__NO_RUNTIME_OR_PROMOTION",
+  "stock_held_source_audit_sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796",
+  "stock_or_SC001_changed": false
+}

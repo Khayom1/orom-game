@@ -1,0 +1,7 @@
+# LR-117 driving eligibility — synthetic-only checkpoint
+
+The reviewed v1.1 policy prevents a short matching denial or unknown interval being skipped by a longer grant, limits fallback to a separately confirmed compatible time/purpose, and separates all synthetic IDs from the literal stock actor and vehicle IDs. No rights, actual passenger seats, pool assignments or vehicle service are issued. The older property pin, p023 move, actual roster eligibility, native gameplay and save use stay held.
+
+Source review: 26 independent named groups, 475 fresh synthetic evaluations and 500 malformed input refusals, both modes byte-identical. Prior 52 carried tests, 69 new checks, 1,395 interval tests and 360 ID substitutions also replayed. Structurally valid but unregistered same-namespace issuers do not gain authority, though the input is not refused solely for that hygiene issue. Stock roster evidence is separate (84 unknown adults, 75 fictional minors ineligible, 4 transport and 2 minibus occupations prove no rights).
+
+Author and peer manifests describe the original immutable full local freezes. This is a selected evidence export: policy and receipts are byte-exact; an author test wrapper with a site-specific path is not in the export. The peer runner is included for inspection and takes the pinned full author/predecessor/peer roots explicitly; it cannot run on this flattened selection alone. No runtime launcher or overwrite.
