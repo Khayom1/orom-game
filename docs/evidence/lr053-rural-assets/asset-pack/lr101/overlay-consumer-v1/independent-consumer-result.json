@@ -1,0 +1,110 @@
+{
+  "artifact_sha256": {
+    "README.md": "d9339cbe6c938c2adda1d43f03c5327b191cac5595a65215eef5e78425420257",
+    "consume_overlay.py": "df01182089a4a9063c35aaaca7ae34225e617ec4ce296ba5d5c1fa42bf7e0546",
+    "independent-overlay-result.json": "c44087a9b4b88254855ada2e15f841fc3359f2dfbcbeb7f2c862fa11d1e31587",
+    "test_overlay_consumer.py": "f95d8d044b9518d3cfa80bb803c347e611b498451e1c64a1f873e81fc2a3ddd6"
+  },
+  "boundaries": {
+    "fallback_is_reviewed_reference_not_a_write": true,
+    "only_one_archive_never_extracted": true
+  },
+  "independent_additional_refusals": [
+    "explicit activation refuses without altering a sealed tree",
+    "same receipt bytes at 0400 cannot retire the seal",
+    "reduced moving-door collider count in staged contract is rejected",
+    "different valid pinned pointer in same source",
+    "stock archival substitute for corrected role",
+    "alter hold text but keep status",
+    "remove live evidence role"
+  ],
+  "owned_scratch_directory_observations": {
+    "preview": {
+      "paired_directory_renames": 0,
+      "root_change_events": 0
+    },
+    "rollback": {
+      "paired_directory_renames": 1,
+      "root_change_events": 3
+    },
+    "stage": {
+      "paired_directory_renames": 1,
+      "root_change_events": 4
+    },
+    "verify": {
+      "paired_directory_renames": 0,
+      "root_change_events": 0
+    }
+  },
+  "schema": "orom.lr101.overlay-consumer-cross-peer/1",
+  "scope": "No activation, deployment, build, runtime, site or device authority. Portable static receipts only.",
+  "upstream_input_census_preserved": true,
+  "verified_lifecycles": {
+    "all_six_handoffs": {
+      "binding_roles": 4,
+      "receipt_sha256": "10d1b2c28cfd400d18e87cff0728ca79b2373606ba6a3ff925737dfd2b705b52",
+      "rollback_sha256": "4fbb94296901a85c856367cd8b6217bab8324135cbdecb155a10796f7948c69e",
+      "source_payloads": 15
+    },
+    "all_source_bindings_with_du": {
+      "binding_roles": 7,
+      "receipt_sha256": "6173a498157725336741af440b98d30e7c7535b7f423efe13a076d4ec2a6e81a",
+      "rollback_sha256": "5eba7de15a1ba776782fbe5c957df1073622ab52e0bab619481e701c6aacc7c2",
+      "source_payloads": 16
+    },
+    "baseline": {
+      "binding_roles": 0,
+      "receipt_sha256": "72e9ccb7f64cddb949f426e6886bb59e561a1386f038845d8bee24b41383450b",
+      "rollback_sha256": "ba08509caa502523e0daf1a2f2fc6911e860029674c76cb0ee10dea48e7ade4f",
+      "source_payloads": 0
+    },
+    "civic_historical": {
+      "binding_roles": 0,
+      "receipt_sha256": "c936a2ea8841a6bb3bf87d820b71b6ab6a3da8c705d169cc0bde56c5e6fde30c",
+      "rollback_sha256": "18d30549db194b46e640167941e77d400d0e37ef48b1a5dab2323bc3f1160e83",
+      "source_payloads": 3
+    },
+    "clinic_only": {
+      "binding_roles": 1,
+      "receipt_sha256": "2e7e3f88a148b1cc3e602b5f6bfb0f296414892e9a1d744961cbe91ece49e34e",
+      "rollback_sha256": "27fb3be52e4fde57c7c94b2a6a0599a12ca1942d9e1f5fd9c94eee26bc58a073",
+      "source_payloads": 3
+    },
+    "corrected_archive": {
+      "binding_roles": 0,
+      "receipt_sha256": "a81751e39efb51a7f1ef460df640e65d17ac47a91c973501cbbe92f9e51d716d",
+      "rollback_sha256": "1787b4b3d0ce26a00b4874153d7a83abf1601265188c35dcc0dce1ed781da796",
+      "source_payloads": 2
+    },
+    "materializer_runbook": {
+      "binding_roles": 0,
+      "receipt_sha256": "3179dde0bdad60d436dae51ddecbb4a13595c621e71dffe059e8ad824494b3a0",
+      "rollback_sha256": "e978931cfb3a0f13ce82a9fd41b12fe74552d2f5b2117f058de6fb3c77ec8106",
+      "source_payloads": 2
+    },
+    "optional_du_atom": {
+      "binding_roles": 3,
+      "receipt_sha256": "d190290ae93ddc57c449f8f52c5230aad4a58fd4ef563f550121716df18790c1",
+      "rollback_sha256": "47bc769c944777c12dcddbda3876d491e03e1cb27f20e3f095637240fd64c8e0",
+      "source_payloads": 5
+    },
+    "school_only": {
+      "binding_roles": 1,
+      "receipt_sha256": "5665a1a76e6d34b87442dee57432561b94f803b17e4948f72ebf50367b091ca5",
+      "rollback_sha256": "e258d86ae20cdd0481ff495f41f51731f479bc955c049b5b5828ae684319b31c",
+      "source_payloads": 3
+    },
+    "shop_atom": {
+      "binding_roles": 2,
+      "receipt_sha256": "bc99b130f095281d7353138a552b65f6541da943a5cf3130199d3fa5d3040b3a",
+      "rollback_sha256": "e8173653e9654779823d8894455c3c486dd8e2d86153e0982519c5ee700344bd",
+      "source_payloads": 2
+    },
+    "stock_archive": {
+      "binding_roles": 0,
+      "receipt_sha256": "62b95d63feec6c8d23f934b543ba8229e0d245f411330cdc4a2d1d6f24b2c43d",
+      "rollback_sha256": "52f3b2d94d7d3ac6d5dedef5bff71aaa6541171a6800e690b898c9df83fd491f",
+      "source_payloads": 2
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "all_pinned_inputs_unchanged": true,
+  "lifecycles": {
+    "all_contracts_and_visual": {
+      "bytes": 328594,
+      "files": 17,
+      "receipt_sha256": "6173a498157725336741af440b98d30e7c7535b7f423efe13a076d4ec2a6e81a",
+      "rollback_sha256": "5eba7de15a1ba776782fbe5c957df1073622ab52e0bab619481e701c6aacc7c2",
+      "selection": [
+        "civic-visual-v1",
+        "clinic-porch-v2",
+        "du-mat-v3",
+        "materializer-v1",
+        "school-lod-v1",
+        "shop-edges-v1"
+      ]
+    },
+    "baseline_no_overlay": {
+      "bytes": 2614,
+      "files": 1,
+      "receipt_sha256": "72e9ccb7f64cddb949f426e6886bb59e561a1386f038845d8bee24b41383450b",
+      "rollback_sha256": "ba08509caa502523e0daf1a2f2fc6911e860029674c76cb0ee10dea48e7ade4f",
+      "selection": []
+    },
+    "clinic_school_two_shops": {
+      "bytes": 77932,
+      "files": 9,
+      "receipt_sha256": "bdcee61a8bee20ff2a15aed38b949b1d85d0b12a7ee86ec1aa760a4a96c5ff81",
+      "rollback_sha256": "66a8ee4b538ccb4c7b6dc1e8a82b67789e9f2f8145f832811e76ea86b2c69027",
+      "selection": [
+        "clinic-porch-v2",
+        "school-lod-v1",
+        "shop-edges-v1"
+      ]
+    },
+    "corrected_transport_evidence": {
+      "bytes": 33665,
+      "files": 3,
+      "receipt_sha256": "a81751e39efb51a7f1ef460df640e65d17ac47a91c973501cbbe92f9e51d716d",
+      "rollback_sha256": "1787b4b3d0ce26a00b4874153d7a83abf1601265188c35dcc0dce1ed781da796",
+      "selection": [
+        "house-transport-entry-v2"
+      ]
+    },
+    "old_stock_transport_evidence": {
+      "bytes": 32543,
+      "files": 3,
+      "receipt_sha256": "62b95d63feec6c8d23f934b543ba8229e0d245f411330cdc4a2d1d6f24b2c43d",
+      "rollback_sha256": "52f3b2d94d7d3ac6d5dedef5bff71aaa6541171a6800e690b898c9df83fd491f",
+      "selection": [
+        "house-transport-stock-v1"
+      ]
+    }
+  },
+  "observed_no_replace_boundaries": [
+    "stage",
+    "rollback"
+  ],
+  "refusal_count": 63,
+  "refusals": [
+    "activation inflation",
+    "select partial subset",
+    "multiply IDs",
+    "missing record",
+    "binding moved into evidence",
+    "stale generation",
+    "drop legacy hold",
+    "claim device acceptance",
+    "claim staff release authority",
+    "remove actual front-lock atom",
+    "crossed shop valid pointer",
+    "stale school LOD recipe",
+    "clinic previous collider",
+    "mat with old near bytes and digest",
+    "mat with old collision",
+    "mat with old selector",
+    "mat with missing optional collision",
+    "mat with alternative honest pointer",
+    "mat mutates retained far",
+    "replaced baseline dependency list",
+    "valid wrong old LOD in prerequisite",
+    "same role also claimed as evidence",
+    "mat graph dependency silently dropped",
+    "source owners' cut changed",
+    "present stock archive as activation",
+    "native authority claims",
+    "evidence contains arbitrary code",
+    "duplicate-select",
+    "unknown-select",
+    "mat alone",
+    "archive pair",
+    "stock/mat",
+    "entry/mat",
+    "duplicate hold key",
+    "duplicate nested role key",
+    "numeric fake proof",
+    "identical archive publisher but wrong zip generation",
+    "real existing outside payload",
+    "linked unrelated scratch",
+    "worktree guard even empty",
+    "missing mat dep from CLI",
+    "duplicate CLI selection",
+    "mutually incompatible archive pointers from CLI",
+    "explicit mat + old archive from CLI",
+    "nonprivate root",
+    "contended guarded scratch",
+    "contended read-only preview",
+    "duplicate JSON member in proposed plan",
+    "partially proposed opt-in despite valid primary plan",
+    "double stage cannot replace chosen tree",
+    "switch to old profile cannot verify new snapshot",
+    "partial choice cannot rollback full tree",
+    "same-size baseline near in optional overlay",
+    "same-size baseline near cannot rollback",
+    "unexpected empty folder",
+    "external hardlink cannot verify",
+    "external hardlink cannot be retired",
+    "invalid ledger history",
+    "altered baseline materializer digest",
+    "lost matched Du overlay",
+    "altered old partner needed by overlay",
+    "injected failure before install restored identical clean directory",
+    "injected failure before retirement leaves sealed exact tree"
+  ],
+  "same_scratch_default_opt_in_default_receipt_sha256": [
+    "72e9ccb7f64cddb949f426e6886bb59e561a1386f038845d8bee24b41383450b",
+    "6173a498157725336741af440b98d30e7c7535b7f423efe13a076d4ec2a6e81a",
+    "72e9ccb7f64cddb949f426e6886bb59e561a1386f038845d8bee24b41383450b"
+  ],
+  "scope": "trusted sealed LR-101 scratch projection only",
+  "unverified": [
+    "native",
+    "placement",
+    "device",
+    "packaging",
+    "release"
+  ]
+}
