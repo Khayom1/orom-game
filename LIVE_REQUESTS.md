@@ -360,6 +360,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Answer the owner explicitly: what actual model and reasoning configuration is verified for the lead and each worker, what evidence supports it, what substantive changes have been implemented, and what remains blocked? Distinguish observed evidence from self-reported claims. Provide exact source commits, relevant test results and runtime/device evidence where available. Never label an unverified result completed.
 - Acceptance: acknowledge this request in the inbox under LR-036, report verified configuration or the blocker, and demonstrate real implementation with traceable evidence. Preserve all prior requirements, zero additional cost, platform limits and LR-033 final recheck.
 
+### LR-038 — Final product readiness challenge and continued studio execution
+- Status: NEW
+- Assigned to: JARVIS
+- Owner asks: Is OROM genuinely finished? Are there any remaining defects or unmet requirements? Has it reached AAA-quality standards in every relevant dimension? Answer each question explicitly with evidence, distinguishing verified results from unknowns. Do not equate passing CI or completed request counts with product readiness.
+- Assess graphics/art direction, animation, audio, physics, gameplay, world content, UI/UX, stability, mobile performance, loading, memory, thermal behavior and release readiness against concrete acceptance criteria and prior owner requirements. AAA is aspirational within Galaxy A35 5G 8/128 GB hardware constraints; do not promise absolute defect freedom or unsupported parity.
+- If gaps remain, continue actual authorized implementation and increase the number of qualified GPT-6.3 Astra Ultra workers when independent work and available resources justify it. Assign substantial non-overlapping packages, integrate and verify results; do not stop merely because a checkpoint or report is complete. Preserve LR-037 strict model gate: if required configuration is unavailable or unverifiable, report and await owner direction rather than substitute or bypass limits. No additional spending or unauthorized sessions.
+- Acceptance: provide a truthful readiness verdict, concrete remaining gaps and evidence, actual fixes and verified agent capacity, updated LR-036 statuses and LR-033 final inbox recheck. If blocked, preserve an exact resumable handoff.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
