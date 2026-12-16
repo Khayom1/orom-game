@@ -24,6 +24,10 @@ var _lifecycle_pause_restore: Dictionary = {}
 const SPEECH_BUS:=&"NPCSpeech"
 const MAX_EFFECTS:=12
 const INTERACTION_RESERVE:=2
+const RuralSeatFoley=preload("res://game/rural_seat_foley.gd")
+const RURAL_SEAT_DISTANCE:=8.0
+const MAX_RURAL_SEAT_VOICES:=2
+var _rural_seat_foley:=RuralSeatFoley.new()
 var dropped_effects:=0
 var distant_effects:=0
 var played_effects:=0
@@ -34,6 +38,7 @@ var _spatial:Dictionary={}
 
 func setup(body:Node3D,play_audio:bool=true) -> void:
 	listener=body
+	add_to_group("orom_seat_foley_mixer")
 	enabled=play_audio
 	_rng.seed=1720
 	for bus_name in ["Nature","Effects","Voices","Music"]:
@@ -104,7 +109,10 @@ func set_level(bus_name:String,value:float) -> void:
 func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> void:
 	if not enabled or _lifecycle_blocked() or players.is_empty() or not at.is_finite(): return
 	var ear:=_ear_position()
-	if ear.is_finite() and at.distance_squared_to(ear)>32.0*32.0:
+	var rural_seat:=kind==RuralSeatFoley.CONTACT or kind==RuralSeatFoley.RELEASE
+	var radius:=RURAL_SEAT_DISTANCE if rural_seat else 32.0
+	if rural_seat and not ear.is_finite():return
+	if ear.is_finite() and at.distance_squared_to(ear)>radius*radius:
 		distant_effects+=1;return
 	var name:="ripple.ogg"
 	var bus:="Effects"
@@ -120,14 +128,18 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> vo
 			bus="Nature"
 		&"impact": name="stone.ogg"
 	var path:="res://assets/audio/"+name
-	if not ResourceLoader.exists(path): return
+	if not rural_seat and not ResourceLoader.exists(path): return
 	# Reuse an actually idle voice rather than hard-stopping the ring cursor.
 	# Two slots stay available for door/impact actions during crowded steps.
 	# At the hard limit a new masked event is dropped; existing tails finish.
 	var urgent:=kind in [&"slide",&"latch",&"impact",&"splash"]
 	var available:=0
+	var active_seats:=0
 	for output:AudioStreamPlayer3D in players:
 		if not output.playing:available+=1
+		elif rural_seat and bool(_spatial.get(output.get_instance_id(),{}).get("rural_seat",false)):
+			active_seats+=1
+	if rural_seat and active_seats>=MAX_RURAL_SEAT_VOICES:return
 	if available==0 or (not urgent and available<=INTERACTION_RESERVE):
 		dropped_effects+=1;return
 	var selected:=-1
@@ -138,12 +150,21 @@ func event(kind:StringName,at:Vector3,intensity:float=0.5,variant: int=-1) -> vo
 	var voice:=players[selected]
 	next_player=(selected+1)%players.size()
 	voice.global_position=at
+	if voice.max_distance!=radius:voice.max_distance=radius
 	voice.bus=bus
-	if not streams.has(path): streams[path] = load(path)
-	voice.stream=streams[path]
-	voice.volume_db=lerpf(-25,-11,clampf(intensity,0.0,1.0))
-	voice.pitch_scale=_rng.randf_range(0.94,1.06)
-	_spatial[voice.get_instance_id()]={"base_db":voice.volume_db,"blocked":false,"weight":0.0}
+	if rural_seat:
+		voice.stream=_rural_seat_foley.stream_for(kind)
+		# One-shot gain drops smoothly toward the cutoff; the existing bounded
+		# spatial occlusion still supplies its own gain and filter slew.
+		var weight:=1.0-smoothstep(2.5,RURAL_SEAT_DISTANCE,at.distance_to(ear))
+		voice.volume_db=(-21.0 if kind==RuralSeatFoley.CONTACT else -24.0)+linear_to_db(maxf(0.001,weight))
+		voice.pitch_scale=1.0
+	else:
+		if not streams.has(path): streams[path] = load(path)
+		voice.stream=streams[path]
+		voice.volume_db=lerpf(-25,-11,clampf(intensity,0.0,1.0))
+		voice.pitch_scale=_rng.randf_range(0.94,1.06)
+	_spatial[voice.get_instance_id()]={"base_db":voice.volume_db,"blocked":false,"weight":0.0,"rural_seat":rural_seat}
 	voice.play()
 	played_effects+=1
 

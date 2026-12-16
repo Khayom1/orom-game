@@ -21,6 +21,7 @@ var replica := false
 var _arrived_goal := ""
 var social_look_target := Vector3.ZERO
 var social_look_until := -1.0
+var _next_seat_contact_frame := 0
 
 func _ready() -> void:
 	super._ready()
@@ -62,9 +63,13 @@ func _physics_process(delta: float) -> void:
 	if replica:
 		return
 	var fatigue_before := fatigue
+	var previous_seat := reservation_id if seated else ""
+	var was_seated := seated
 	super._physics_process(delta)
 	if ecosystem == null:
 		return
+	if seated != was_seated:
+		_seat_contact(reservation_id if seated else previous_seat)
 	if state in ["rest","shelter"] and route.is_empty() and not seated:
 		# A blocked approach is not restorative furniture use.
 		fatigue = clampf(fatigue_before + delta*0.0025,0.0,1.0)
@@ -87,6 +92,20 @@ func _physics_process(delta: float) -> void:
 	# route; no position is extrapolated or snapped to a scheduled destination.
 	if avatar != null and ecosystem.player != null:
 		avatar.visible = global_position.distance_squared_to(ecosystem.player.global_position) < 78.0 * 78.0
+
+func _seat_contact(id: String) -> void:
+	# Only a grounded rural actor that completed a physical seating edge.
+	# Far poses, snapshot/replica updates, beds and trips have no Foley.
+	if id.is_empty() or get("site_id")==null or not is_on_floor() or bool(get_meta("npc_trip_active",false)):
+		return
+	var frame := Engine.get_physics_frames()
+	if frame<_next_seat_contact_frame:return
+	var marker: Dictionary = ecosystem.furniture.get(id,{})
+	if marker.get("kind")!="seat":return
+	var mixer := get_tree().get_first_node_in_group("orom_seat_foley_mixer")
+	if mixer==null:return
+	_next_seat_contact_frame=frame+roundi(Engine.physics_ticks_per_second*0.85)
+	mixer.event(&"rural_seat_contact" if seated else &"rural_seat_release",global_position+Vector3.UP*0.48)
 
 func refresh_replica(delta: float) -> void:
 	if avatar == null:
