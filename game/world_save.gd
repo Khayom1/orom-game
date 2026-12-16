@@ -2,6 +2,8 @@ extends Node
 ## Atomic offline world checkpoints. Network guest state never replaces a
 ## player's own world. Reading Variant bytes never permits Object construction.
 const Rural=preload("res://game/rural_layout.gd")
+const PLAYER_RADIUS:=.33 # leave 4 cm around the standing capsule
+const CAR_RADIUS:=2.65 # conservative half diagonal of the longest body
 const MAGIC:="OROMWORLD2"
 const MAX_BYTES:=2097152
 var game: Node3D
@@ -14,6 +16,8 @@ var _elapsed:=0.0
 var _remote:=false
 var _offline: Dictionary={}
 var _pending: Dictionary={}
+var _pending_stops:Dictionary={}
+var _restore_blocked:=false
 var _restore_deadline:=0
 
 func setup(owner_game: Node3D) -> void:
@@ -42,7 +46,7 @@ func capture_state() -> Dictionary:
 	for door in game.lodges.doors:lodge_doors.append(door.is_open)
 	var village_doors: Array=[]
 	for door in game.settlement.doors:village_doors.append(door.is_open)
-	return {"version":2,"time":game.climate.elapsed_seconds,"player":{"position":at,"yaw":game.player.yaw,"first_person":game.player.first_person},"cars":cars,
+	return {"version":2,"ridge_revision":1,"time":game.climate.elapsed_seconds,"player":{"position":at,"yaw":game.player.yaw,"first_person":game.player.first_person},"cars":cars,
 		"lodge_doors":lodge_doors,"village_doors":village_doors,"rural_world":game.rural_world.capture_state(),
 		"rural_life":game.rural_life.save_state() if game.rural_life!=null else {},
 		"rural_fauna":game.rural_fauna.capture_state() if game.get("rural_fauna")!=null else {},
@@ -51,6 +55,7 @@ func capture_state() -> Dictionary:
 
 func _valid(value: Dictionary) -> bool:
 	if int(value.get("version",0))!=2 or not value.get("player") is Dictionary or not value.get("cars") is Array:return false
+	if value.has("ridge_revision") and (not value.ridge_revision is int or value.ridge_revision!=1):return false
 	var p: Dictionary=value.player
 	if not p.get("position") is Vector3 or not Rural.contains_position(p.position):return false
 	if not p.get("yaw") is float and not p.get("yaw") is int:return false
@@ -86,10 +91,121 @@ func _valid(value: Dictionary) -> bool:
 	if game.rural_life.has_method("valid_trip_state") and not game.rural_life.valid_trip_state(trip,value.rural_life,value.cars):return false
 	return true
 
+# A v2 save from signed code16 stores absolute poses, before the watershed
+# cut/fill and stops existed. Translate only the private restore copy, once.
+# Keep clearance (including jumps) rather than projecting all saves to ground.
+static func _vertex_change(x:float,z:float) -> float:
+	if not Rural.RIDGE_BOUNDS.has_point(Vector2(x,z)):return 0.0
+	var channel:=Rural.stream_sample(x,z)
+	# Outside the old shore blend and channel incision the original height
+	# is exactly _landform. The protected spring bank has no new grade.
+	if channel.x<=5.0:return 0.0
+	return Rural.height(x,z)-Rural._landform(x,z,channel)
+
+static func _ridge_change(at:Vector3) -> float:
+	# Match the physical heightmap, not the continuous road formula. Regular
+	# 2 m terrain cells have a diagonal between (+X,0) and (0,+Z).
+	const STEP:=2.0
+	if not Rural.RIDGE_BOUNDS.grow(STEP).has_point(Vector2(at.x,at.z)):return 0.0
+	var x:=floorf(at.x/STEP)*STEP
+	var z:=floorf(at.z/STEP)*STEP
+	var u:=(at.x-x)/STEP
+	var v:=(at.z-z)/STEP
+	var east:=_vertex_change(x+STEP,z)
+	var south:=_vertex_change(x,z+STEP)
+	if u+v<=1.0:
+		return (1.0-u-v)*_vertex_change(x,z)+u*east+v*south
+	return (u+v-1.0)*_vertex_change(x+STEP,z+STEP)+(1.0-v)*east+(1.0-u)*south
+
+func _queue_ridge_stops(value:Dictionary) -> void:
+	_pending_stops.clear()
+	if value.has("ridge_revision"):return
+	var poses:Array[Vector3]=[value.player.position]
+	for car in value.cars:poses.append(car.transform.origin)
+	for stop in Rural.RIDGE_STOPS:
+		var center:Vector3=stop.position
+		for at in poses:
+			if Vector2(at.x-center.x,at.z-center.z).length_squared()<64.0:
+				_pending_stops[stop.id]=center
+				break
+
+func _stop_footprints() -> Array[Rect2]:
+	# Read the new posts, walls and benches from the actual loaded shapes.
+	# No stale hand-maintained list of furniture coordinates.
+	var footprints:Array[Rect2]=[]
+	for id in _pending_stops:
+		var stop:Node3D=game.rural_world._landmark_nodes[id]
+		for body in stop.get_children():
+			if not body is StaticBody3D:continue
+			for part in body.get_children():
+				if not part is CollisionShape3D or part.disabled or not part.shape is BoxShape3D:continue
+				var size:Vector3=part.shape.size
+				var bounds:AABB=part.global_transform*AABB(-size*.5,size)
+				footprints.append(Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z))
+	return footprints
+
+static func _clear_of(point:Vector2,footprints:Array[Rect2],radius:float) -> bool:
+	for rect in footprints:
+		if rect.grow(radius).has_point(point):return false
+	return true
+
+static func _migrate_pose(at:Vector3,radius:float,footprints:Array[Rect2],other:Array[Rect2]) -> Vector3:
+	var change:=_ridge_change(at)
+	if is_zero_approx(change):return at
+	var ground:=Rural.height(at.x,at.z)
+	# Pre-release ridge saves also lacked a revision. Keep a pose already
+	# supported here when that fit is closer than the old surface.
+	var gap:=at.y-ground-(.66 if radius==CAR_RADIUS else 0.0)
+	if absf(gap)<.18 and absf(gap)<absf(gap+change):change=0.0
+	var point:=Vector2(at.x,at.z)
+	if _clear_of(point,footprints,radius):
+		return at+Vector3.UP*change
+	# A previously free point can now be occupied by a new structure. Search
+	# only the immediate pad, keeping the saved clearance and avoiding parked cars.
+	var adjusted:=at+Vector3.UP*change
+	var clearance:=adjusted.y-ground
+	for ring in range(1,17):
+		for i in 16:
+			var p:=point+Vector2.RIGHT.rotated(i*TAU/16.0)*(.5*ring)
+			if not _clear_of(p,footprints,radius) or not _clear_of(p,other,radius):continue
+			if Rural.normal(p.x,p.y).y<.91:continue
+			return Vector3(p.x,Rural.height(p.x,p.y)+clearance,p.y)
+	return Vector3.INF # never restore into a blocked pad
+
+static func _buffer_at(at:Vector3,radius:float) -> Rect2:
+	return Rect2(Vector2(at.x,at.z),Vector2.ZERO).grow(radius)
+
+func _migrate_ridge(value:Dictionary) -> bool:
+	if value.has("ridge_revision"):return true
+	var obstacles:=_stop_footprints()
+	var poses:Array[Rect2]=[_buffer_at(value.player.position,PLAYER_RADIUS)]
+	for car in value.cars:poses.append(_buffer_at(car.transform.origin,CAR_RADIUS))
+	for i in value.cars.size():
+		var t:Transform3D=value.cars[i].transform
+		var others:=poses.duplicate()
+		others.remove_at(i+1)
+		t.origin=_migrate_pose(t.origin,CAR_RADIUS,obstacles,others)
+		if not Rural.contains_position(t.origin):return false
+		value.cars[i].transform=t
+		poses[i+1]=_buffer_at(t.origin,CAR_RADIUS)
+	poses.remove_at(0)
+	value.player.position=_migrate_pose(value.player.position,PLAYER_RADIUS,obstacles,poses)
+	return _valid(value)
+
+func _abort_restore(reason:String) -> void:
+	# Never let pause/autosave replace the private checkpoint with a fresh
+	# beach spawn after streaming fails. A successful retry unblocks writes.
+	last_error=reason
+	_restore_blocked=true
+	_pending={}
+	_pending_stops.clear()
+	game.player.enabled=true
+
 func restore_state(value: Dictionary) -> bool:
 	if not _valid(value):last_error="invalid_world_state";return false
 	game.products.prepare_world_restore()
 	_pending=value.duplicate(true)
+	_queue_ridge_stops(_pending)
 	_restore_deadline=Time.get_ticks_msec()+30000
 	game.player.enabled=false
 	game.controls.reset_input()
@@ -100,6 +216,11 @@ func restore_state(value: Dictionary) -> bool:
 
 func _finish_restore() -> void:
 	var value:=_pending
+	if not _migrate_ridge(value):
+		_abort_restore("ridge_restore_obstructed")
+		return
+	_restore_blocked=false
+	_pending_stops.clear()
 	_pending={}
 	game.climate.elapsed_seconds=float(value.time)
 	game.player.global_position=value.player.position+Vector3.UP*.06
@@ -138,10 +259,17 @@ func _process(delta: float) -> void:
 			if not driver_ready:
 				var driver:Node=game.rural_life.driver
 				if driver!=null and is_instance_valid(driver.vehicle):locations.append(driver.vehicle.global_position)
-		game.world_stream.set_observers(locations)
-		if driver_ready and game.world_stream.is_area_ready(_pending.player.position,6):_finish_restore()
+		var ready:=true
+		if _pending_stops.is_empty():
+			game.world_stream.set_observers(locations)
+		else:
+			for id in _pending_stops:
+				locations.append(_pending_stops[id])
+				if not game.rural_world._landmark_nodes.has(id):ready=false
+			game.rural_world.set_observers(locations)
+		if ready and driver_ready and game.world_stream.is_area_ready(_pending.player.position,6):_finish_restore()
 		elif Time.get_ticks_msec()>_restore_deadline:
-			last_error="ground_restore_timeout";_pending={};game.player.enabled=true
+			_abort_restore("ground_restore_timeout")
 		return
 	if not enabled or _remote:return
 	_elapsed+=delta
@@ -149,7 +277,7 @@ func _process(delta: float) -> void:
 		_elapsed=0;save_now()
 
 func save_now() -> Error:
-	if not enabled or _remote or not _pending.is_empty():return ERR_UNAVAILABLE
+	if not enabled or _remote or _restore_blocked or not _pending.is_empty():return ERR_UNAVAILABLE
 	var value:=capture_state()
 	if not _valid(value):last_error="invalid_capture";return ERR_INVALID_DATA
 	var result:=write_file(path,value)
@@ -196,4 +324,4 @@ func _notification(what:int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST] and enabled:save_now()
 
 func diagnostics() -> Dictionary:
-	return {"saves":saves,"restores":restores,"error":last_error,"pending":not _pending.is_empty(),"remote_write_blocked":_remote,"atomic_backup":true}
+	return {"saves":saves,"restores":restores,"error":last_error,"pending":not _pending.is_empty(),"remote_write_blocked":_remote,"restore_write_blocked":_restore_blocked,"atomic_backup":true}
