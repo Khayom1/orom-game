@@ -56,7 +56,7 @@ and roof hits, exact prior anchors, streamed content and baked mesh/box budgets.
 It does not compare Android visuals, sustained frame rate, thermal behavior
 or audio. Those and the larger playable-world gate still apply before release.
 
-## Isolated local results (Linux desktop headless, 2026-12-16)
+## Initial isolated local results (Linux desktop headless, 2026-12-16)
 
 Godot `4.6.3.stable.official.7d41c59c4`, SHA-256
 `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`.
@@ -87,3 +87,28 @@ static boxes; the stone court adds 1,932 triangles and four boxes. The four
 compressed bakes add 30,316 bytes. These measurements do not establish draw
 time, visual quality or phone FPS. No live Android installation, camera capture,
 production merge or APK was made.
+
+### Player-only seat contract follow-up
+
+New seats remain normal player context targets (`orom_seat`). They are not
+added to the authored household's NPC furniture roster until the corresponding
+path/walkability/save anchors exist. This preserves `RuralAnchors` compatibility
+and keeps both the original porch chairs and all bed/entry/yard coordinates.
+
+The same Linux Godot engine re-baked 48/48 resources. Every generated mesh and
+material layer is byte-identical to the first courtyard result above; only
+the manifest generator digest changed. At fixed 60 Hz, the final courtyard
+fixture passed **21/21** including both ordinary player sit/stand journeys and
+four old NPC seats plus two separate player targets per variant.
+
+The unchanged `qa/rural_life_test.gd` reported 33 passing checks and zero failed
+checks before the isolated 110-second cap (no full-suite acceptance marker).
+It verified all 62 real furniture/anchor pairs, 79/79 capsule-clear edges,
+home/work/garden behavior and initial private history checks. Its later
+night-rest and LAN exit checks were not reached in this run.
+
+Follow-up SHA-256: `787b08ba47c6ac78ef1a0871fa6a0989ee46904ff955803205280d8bcd6c59e0`
+(settlement source); `12d19fdbecf32af89eb4b19edd7bcc4964ac562f2e7b52cfbfdff0dc59e9980d`
+(updated QA); `889b9960309d63b692cd9bac49d0427d1750271925dbef46a846a59c06eeae5e`
+(rebuilt manifest); `8ebb36edc818f0b8f572953149bd3cbadf66f9c9841db6c0674d9ade31e86877`
+(courtyard witness log). No generated binaries or user state in the draft.

@@ -88,8 +88,10 @@ func inspect_case(row:Dictionary)->void:
 	var home:Node3D=site.get_node(row.home)
 	var seat:Node3D=home.get_node_or_null(row.seat)
 	var existing:Dictionary=site.homes[1]
-	if not check(row.site+"/2 new seats, old seats/beds/doors preserved",is_instance_valid(seat)
-		and existing.seats.size()==6 and existing.seats[2].id==row.home+"_porch_a"
+	var context_only:=home.get_children().filter(func(item):return item.is_in_group("orom_seat") and (str(item.name).contains("_ayvan_") or str(item.name).contains("_court_")))
+	if not check(row.site+"/2 player seats; NPC chair/bed/anchor registry unchanged",is_instance_valid(seat)
+		and context_only.size()==2 and context_only.has(seat)
+		and existing.seats.size()==4 and existing.seats[2].id==row.home+"_porch_a"
 		and (existing.seats[2].feet as Vector3).distance_to(home.to_global(Vector3(1.82,.02,-6.43)))<.001
 		and (existing.entry as Vector3).distance_to(home.to_global(Vector3(-3.6,.02,-6.0)))<.001
 		and (existing.yard as Vector3).distance_to(home.to_global(Vector3(-3.6,.02,-9.0)))<.001

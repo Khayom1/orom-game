@@ -387,7 +387,7 @@ func _build_home(index: int) -> void:
 	_bench(furniture,body,Vector3(2.45,0,-5.70),0,accent,2.5)
 	seats.append(_seat(node,str(data.id)+"_porch_a",Vector3(1.82,.02,-6.43),0,false))
 	seats.append(_seat(node,str(data.id)+"_porch_b",Vector3(3.08,.02,-6.43),0,false))
-	_add_courtyard(node,structure,furniture,body,str(data.id),seats)
+	_add_courtyard(node,structure,furniture,body,str(data.id))
 	Model.sign_text(node,Vector3(-3.6,2.56,-5.33),str(data.name),.22,DARK)
 	structure.finish(node,"Пойдевор девор айвон ва бом",182.0)
 	furniture.finish(node,"Мебел ва ҷиҳози хона",28.0)
@@ -400,9 +400,11 @@ func _build_home(index: int) -> void:
 	walk_points.append(node.to_global(Vector3(-6.9,.02,-8.8)))
 
 func _add_courtyard(node:Node3D, structure:RefCounted, furniture:RefCounted, body:StaticBody3D,
-		home_id:String, seats:Array[Dictionary]) -> void:
+		home_id:String) -> void:
 	# Two public-facing, usable house wings. Their straight left-hand entry
 	# is separate from the original doorway at x=-3.6. No new site/path anchors.
+	# These are player context seats; the NPC roster may use them only after
+	# RuralAnchors owns the corresponding validated route and save markers.
 	var covered := site_id=="bogiston" and home_id=="bog_home_02"
 	if not covered and not (site_id=="chashmasor" and home_id=="cha_home_02"):return
 	var stone := Color("a79980") if covered else Color("968974")
@@ -446,7 +448,7 @@ func _add_courtyard(node:Node3D, structure:RefCounted, furniture:RefCounted, bod
 		# Bench faces the yard entrance without crossing the circulation aisle.
 		_bench(furniture,body,Vector3(2.24,slab_y,-7.81),0,pigment,2.76)
 		for q:int in 2:
-			seats.append(_seat(node,home_id+"_ayvan_"+str(q+1),Vector3(1.57+q*1.32,slab_y+.02,-8.56),0,false))
+			_seat(node,home_id+"_ayvan_"+str(q+1),Vector3(1.57+q*1.32,slab_y+.02,-8.56),0,false)
 	else:
 		# Open stone/plaster court, with a low windbreak and an inward-looking
 		# seating alcove. The opposing and left sides stay physically open.
@@ -467,7 +469,7 @@ func _add_courtyard(node:Node3D, structure:RefCounted, furniture:RefCounted, bod
 			structure.box(Vector3(x,.66,-10.184),Vector3(.067,.061,.009),LINEN,"matte",Basis(Vector3.BACK,PI/4))
 		_bench(furniture,body,Vector3(4.36,slab_y,-8.83),PI/2.0,pigment,2.46)
 		for q:int in 2:
-			seats.append(_seat(node,home_id+"_court_"+str(q+1),Vector3(3.63,slab_y+.02,-9.43+q*1.20),PI/2.0,false))
+			_seat(node,home_id+"_court_"+str(q+1),Vector3(3.63,slab_y+.02,-9.43+q*1.20),PI/2.0,false)
 
 func _guest_room(node: Node3D, furniture: RefCounted, body: StaticBody3D, data: Dictionary, accent: Color, seats: Array[Dictionary]) -> void:
 	# This household hosts tea around two inward-facing benches instead of the
