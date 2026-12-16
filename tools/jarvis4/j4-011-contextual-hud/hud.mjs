@@ -1,7 +1,7 @@
 export const MODES=Object.freeze({walk:['move','camera','jump'],near:['move','camera','jump','interact'],vehicle:['move','camera','interact'],menu:[]});
 export function zones(w,h,safe={}){
  const {left=0,right=0,top=0,bottom=0}=safe;
- if(![w,h,left,right,top,bottom].every(Number.isFinite)||Math.min(w,h)<=0||Math.min(left,right,top,bottom)<0)throw RangeError('viewport');
+ if(![w,h,left,right,top,bottom].every(Number.isFinite)||Math.min(w,h,left,right,top,bottom)<0)throw RangeError('viewport');
  const x=left+12,y=top+12,W=w-left-right-24,H=h-top-bottom-24;
  if(W<148||H<152)return null;
  const side=Math.min(86,Math.floor(W*.25),Math.floor(H*.28));
@@ -30,6 +30,7 @@ export class HUD{
   if(!['move','camera'].includes(v.action))return null;
   const out={action:v.action,dx:x-v.x,dy:y-v.y};v.x=x;v.y=y;return out;
  }
+ rebase(dx,dy){for(const claim of this.owners.values()){claim.x+=dx;claim.y+=dy;}}
  end(id){return this.owners.delete(id)}
  clear(){this.owners.clear()}
 }

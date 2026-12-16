@@ -1,4 +1,5 @@
-6d7ecbb0e97e64452baf878d6c647f9fe47be05a2a2c4ebe36fa71fab4feae4a  tools/jarvis4/j4-011-contextual-hud/hud.mjs
-6937a094dab82be30141d818c03b6807a82b4e41350796d8b6387f2c2107a838  tools/jarvis4/j4-011-contextual-hud/index.html
-81360b1f8f21452bdfaa0a99d2725c700cebb859d41ac5afc67c3a65e0c41c79  tests/jarvis4/j4-011-contextual-hud/test_hud.mjs
-ef3ac3d755aa64aac2a941ccf5843148578359e55ea6d7860a841fadb2a7a494  docs/evidence/jarvis4/j4-011-contextual-hud/README.md
+e003725a55ccd4d8c95a1f7bae672f0715f052a3d0ab855e46ab1b070b3605a8  tools/jarvis4/j4-011-contextual-hud/hud.mjs
+ca84f872726393ecd89e188ea554d0524b7903cc5e9bbf787e2b6e5e10299543  tools/jarvis4/j4-011-contextual-hud/index.html
+0314f312109c40736dfd8340cef3e34b51279527b8253bff5b111c1fccd21891  tools/jarvis4/j4-011-contextual-hud/layout.mjs
+7f7dcd03e395af8510d1801974bd5d8853b3293ea28d0f1c30234f98e8a665b3  tests/jarvis4/j4-011-contextual-hud/test_hud.mjs
+1ce7740c898ceae2692ef39f086fb00ff1d8479c64f8e008d43e285b645e9d47  docs/evidence/jarvis4/j4-011-contextual-hud/README.md
