@@ -110,7 +110,8 @@ func _cap(kind:int)->int:
 
 func station_action(kind:int,actor:CharacterBody3D)->StringName:
 	if not _authorized(actor) or kind<0 or kind>=stations.size() or not actor.is_on_floor():return &""
-	if actor.global_position.distance_squared_to(stations[kind].global_position)>4.84:return &""
+	var reach:=actor.global_position+Vector3.UP*1.12
+	if reach.distance_squared_to(stations[kind].global_position)>2.18*2.18:return &""
 	return LABELS[kind] if _stores[kind]>0 and _troughs[kind]<_cap(kind) else &""
 
 func transfer(kind:int,actor:CharacterBody3D,action:StringName)->bool:
