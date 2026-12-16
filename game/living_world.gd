@@ -32,6 +32,9 @@ var lodges: Node3D
 var terrain_height: Callable
 var humans: Array[CharacterBody3D] = []
 var birds: Array[Node3D] = []
+# Optional, current host observations only. The bird reads its local player
+# directly even without ProductWorld, e.g. standalone offline simulations.
+var bird_observer_provider := Callable()
 var dialogue := Dialogue.new()
 var clock_seconds := 0.0
 var hour := 8.2
@@ -448,10 +451,20 @@ func notify_event(at: Vector3, loudness: float, kind: StringName) -> void:
 		if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			perceived *= 0.45
 		npc.call("hear_event", at, perceived, normalized_kind, clock_seconds)
+	notify_birds(at, strength, kind)
+
+func bird_authority_observers() -> Array:
+	return bird_observer_provider.call() if bird_observer_provider.is_valid() else []
+
+func notify_birds(at: Vector3, loudness: float, kind: StringName) -> void:
+	if not is_processing() or not at.is_finite() or not is_finite(loudness):
+		return
+	var strength := clampf(loudness, 0.0, 1.0)
+	var radius := 2.0 + strength * 16.0
 	for bird in birds:
 		var distance := bird.global_position.distance_to(at)
 		if distance < radius:
-			bird.call("hear_event", at, strength * (1.0 - distance / radius), clock_seconds, false)
+			bird.call("hear_event", at, strength * (1.0 - distance / radius), clock_seconds, false, kind)
 
 func bird_ground_point(at: Vector3) -> Vector3:
 	at.x = clampf(at.x, -24.0, 24.0)
@@ -488,7 +501,7 @@ func _on_alarm_flight(source: Node3D, at: Vector3, strength: float) -> void:
 			continue
 		var distance := other.global_position.distance_to(at)
 		if distance < 7.0:
-			other.call("hear_event", at, strength * 0.75 * (1.0 - distance / 10.0), clock_seconds, true)
+			other.call("hear_event", at, strength * 0.75 * (1.0 - distance / 10.0), clock_seconds, true, &"flock")
 
 func _process(delta: float) -> void:
 	clock_seconds += delta

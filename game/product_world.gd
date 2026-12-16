@@ -80,6 +80,7 @@ func setup(owner_game: Node3D) -> void:
 			car.set_meta("map_name",{"navruz":"Мошини Наврӯз","bahrom":"Мошини Баҳром","bog_aziz":"Пикапи Азиз"}.get(str(car.get("owner_id")),"Мошин"))
 		car.board_requested.connect(_board_requested.bind(car))
 		car.exit_requested.connect(_exit_requested)
+		car.wildlife_disturbed.connect(game.life.notify_birds)
 	car_camera = Camera3D.new()
 	car_camera.name = "VehicleCamera"
 	car_camera.near = 0.06
