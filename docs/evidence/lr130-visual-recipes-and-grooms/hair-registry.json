@@ -1,0 +1,157 @@
+{
+  "adult_anchor_m": [
+    0,
+    1.752,
+    -0.01
+  ],
+  "age_shape_scaling_or_hair_headwear_stacking_proven": false,
+  "exact_detached_base_glb_sha256": "9fa71560e5b3c37593b2dcf2b9e6443b97cf40f174ce32b683177d4e2e146230",
+  "fitted_to_verified_datum_and_nominal_limits": true,
+  "full_motion_deformation_or_all_mesh_intersection_proven": false,
+  "module_assets": {
+    "brushed_back": {
+      "asset": "brushed_back.glb",
+      "bounds_abs_mm": [
+        [
+          -102.59,
+          1620.44,
+          -111.15
+        ],
+        [
+          104.68,
+          1792.75,
+          76.12
+        ]
+      ],
+      "bytes": 32568,
+      "exact_adult_rest_mesh": {
+        "checked_AABB_pairs": 2171200,
+        "inner_rim_sample_count": 32,
+        "largest_exterior_sample_offset_mm": 13.194,
+        "largest_inner_rim_offset_mm": -2.394,
+        "possible_protected_AABB_overlap_pairs": 0,
+        "protected_feature_triangles": 2950,
+        "sampled_exterior_scalp_points": 1121,
+        "sampled_module_outer_triangles": 736,
+        "smallest_exterior_sample_offset_mm": 3.748
+      },
+      "label_tg": "Ба ақиб шонашуда",
+      "outer_triangles": 736,
+      "positive_shell_volume_mm3": 357254.4,
+      "sha256": "ceb075ab750122b2c9453270d184e8418375c79983e4f0a9d8ce1788e881f9e8",
+      "silhouette": "raised temple line, broad swept crown and longer taper at the nape",
+      "triangles": 1536,
+      "vertices": 770
+    },
+    "crop_soft": {
+      "asset": "crop_soft.glb",
+      "bounds_abs_mm": [
+        [
+          -102.42,
+          1646.45,
+          -106.46
+        ],
+        [
+          103.01,
+          1789.04,
+          86.94
+        ]
+      ],
+      "bytes": 32560,
+      "exact_adult_rest_mesh": {
+        "checked_AABB_pairs": 2171200,
+        "inner_rim_sample_count": 32,
+        "largest_exterior_sample_offset_mm": 8.305,
+        "largest_inner_rim_offset_mm": -2.394,
+        "possible_protected_AABB_overlap_pairs": 0,
+        "protected_feature_triangles": 2950,
+        "sampled_exterior_scalp_points": 1121,
+        "sampled_module_outer_triangles": 736,
+        "smallest_exterior_sample_offset_mm": 3.677
+      },
+      "label_tg": "Кӯтоҳи нарм",
+      "outer_triangles": 736,
+      "positive_shell_volume_mm3": 317683.31,
+      "sha256": "a95bd7c115e418a9292ee76e80f673525c9152c5cc64b5e161ac41b90e12a867",
+      "silhouette": "low even crown and squared, unobtrusive temple line",
+      "triangles": 1536,
+      "vertices": 770
+    },
+    "short_curl": {
+      "asset": "short_curl.glb",
+      "bounds_abs_mm": [
+        [
+          -104.07,
+          1638.89,
+          -107.16
+        ],
+        [
+          103.44,
+          1793.83,
+          87.84
+        ]
+      ],
+      "bytes": 32560,
+      "exact_adult_rest_mesh": {
+        "checked_AABB_pairs": 2171200,
+        "inner_rim_sample_count": 32,
+        "largest_exterior_sample_offset_mm": 12.903,
+        "largest_inner_rim_offset_mm": -2.394,
+        "possible_protected_AABB_overlap_pairs": 0,
+        "protected_feature_triangles": 2950,
+        "sampled_exterior_scalp_points": 1121,
+        "sampled_module_outer_triangles": 736,
+        "smallest_exterior_sample_offset_mm": 3.987
+      },
+      "label_tg": "Ҷингилаи кӯтоҳ",
+      "outer_triangles": 736,
+      "positive_shell_volume_mm3": 351118.45,
+      "sha256": "d245cfa9524a49786b4a9b6e5e79d1dfedf497fcf108a6f702c373926ea9d4cb",
+      "silhouette": "quiet scalloped outline and grouped small crown bends",
+      "triangles": 1536,
+      "vertices": 770
+    },
+    "side_part": {
+      "asset": "side_part.glb",
+      "bounds_abs_mm": [
+        [
+          -102.79,
+          1640.66,
+          -106.01
+        ],
+        [
+          104.59,
+          1793.9,
+          89.67
+        ]
+      ],
+      "bytes": 32556,
+      "exact_adult_rest_mesh": {
+        "checked_AABB_pairs": 2171200,
+        "inner_rim_sample_count": 32,
+        "largest_exterior_sample_offset_mm": 12.907,
+        "largest_inner_rim_offset_mm": -2.395,
+        "possible_protected_AABB_overlap_pairs": 0,
+        "protected_feature_triangles": 2950,
+        "sampled_exterior_scalp_points": 1121,
+        "sampled_module_outer_triangles": 736,
+        "smallest_exterior_sample_offset_mm": 3.759
+      },
+      "label_tg": "Ҷудо аз паҳлӯ",
+      "outer_triangles": 736,
+      "positive_shell_volume_mm3": 352630.8,
+      "sha256": "430e6799a75b164ed5b744bb776d5dd25b88bdf1b428962d55e7757520609be5",
+      "silhouette": "offset wedge and part indentation, diagonal front line",
+      "triangles": 1536,
+      "vertices": 770
+    }
+  },
+  "native_or_scene_mount_or_full_NPC": false,
+  "neutral_rest_sampled_scalp_fit_and_conservative_feature_separation_proven": true,
+  "original_module_count": 4,
+  "parent_slot": "Anchor_Hair",
+  "rig_profile": "original_adult_neutral_a",
+  "rig_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.original-adult-modular-hair-registry/1",
+  "status": "GENERATED_ADULT_ART_MODULES_REST_MESH_CHECKED__NO_ADULT_ACTOR_MODELED_OR_IMPORTED"
+}

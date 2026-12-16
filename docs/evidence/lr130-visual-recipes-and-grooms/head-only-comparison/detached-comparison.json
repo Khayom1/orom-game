@@ -1,0 +1,60 @@
+{
+  "data": {
+    "original_hair_registry": "8c6d65f1e631ba3f65fc8610fd4695b2faaff91393d50cb0385b0e4326c218ea",
+    "original_module_manifest": "e0c48c4a50450cf81d6b4e320fbb788ea92d6f1425c84e833df9195188389958",
+    "rig_coordinates": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+    "v11_glb": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+    "v11_manifest": "03b521b3f30e2ce3652e86a031e991bcda47748855c05d54195bea20980dfb46",
+    "v11_mesh_bounds": "b06504ecb77ec500cf66282971e033b3ba9e73bc24a488469264f1d09f188313",
+    "v11_polish_replay": "4c825fd357f602d24e986f730723739a9a3aaf998e054a25bc14401777dc8e00",
+    "v1_glb": "9fa71560e5b3c37593b2dcf2b9e6443b97cf40f174ce32b683177d4e2e146230",
+    "v1_manifest": "ec8dc51ae069232280cbcca6042a12e925f5fadcedc2c9e90771fe480fb460c2",
+    "v1_mesh_bounds": "e2b4bab320bb759b13b61bedbc3eaa3ab683bd503e2ee782d149afabaee23d6a"
+  },
+  "not_run_or_authorized": {
+    "animated_fit_or_clothing": true,
+    "game_or_native_or_engine_import": true,
+    "headwear_stacking": true,
+    "stock_public_or_game_mutation": true,
+    "v11_module_metadata_reissuing": true,
+    "youth_or_elder_fit": true
+  },
+  "schema": "orom.lr130.adult-hair-v1-v11-detached-comparison/1",
+  "scope": "same original adult head and rigid local slot in neutral rest only, both projections exclude original Hair_Base",
+  "status": "HEAD_PREIMAGE_AND_EIGHT_CPU_VIEWS_EQUAL__MODULE_PINS_STILL_V1_ONLY",
+  "verified": {
+    "actual_head_slot": [
+      0.0,
+      1.752,
+      -0.01
+    ],
+    "all_nodes_equal": 32,
+    "changed_non_overlaid_original_materials": [
+      "Hair_Base",
+      "Jacket_Inset",
+      "Jacket_Seam",
+      "Jacket_Teal",
+      "Shirt_Canvas"
+    ],
+    "groom_replaced_in_both_read_only_projections": true,
+    "head_material_primitives_and_bounds_byte_equal": [
+      "Eye_Glint",
+      "Eye_Iris",
+      "Eye_Ivory",
+      "Eye_Pupil",
+      "Face_Brow",
+      "Nostril",
+      "Skin_Lip",
+      "Skin_Shaded",
+      "Skin_Warm"
+    ],
+    "image_sha256": "4a56fcbfe82eaa1abec7dcbcc398ca95a3870f96a0430eb6a8314410a39a1d68",
+    "joints_equal": 21,
+    "matched_assets": 4,
+    "matched_rgb_pixels_including_canvas": 689440,
+    "matched_views": 8,
+    "module_GLBS_all_still_name_original_v1": true,
+    "polish_replay_schema": "orom.lr130.original-adult-neutral-visual-polish-compare/1",
+    "source_v1_module_hard_pin_refuses_v11": true
+  }
+}

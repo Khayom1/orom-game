@@ -1,0 +1,103 @@
+{
+  "art_test_counts_per_mode": {
+    "adult_source_grounding_bit_cannot_change_art": 71,
+    "exact_character_source_and_inert_design_rows": 159,
+    "non_ID_non_continuous_categorical_pair_comparisons": 12561,
+    "separate_modular_GLBs_decoded": 4,
+    "strict_negative_age_or_actor_controls": 6,
+    "strict_negative_preimage_controls": 2
+  },
+  "artist_facts": [
+    {
+      "count": 159,
+      "kind": "individual_character_design_recipe_only"
+    },
+    {
+      "count": 4,
+      "kind": "original_adult_geometry_module"
+    },
+    {
+      "count": 0,
+      "kind": "complete_character_models_by_this_package"
+    },
+    {
+      "count": 0,
+      "kind": "in_game_spawned_actors_or_complete_outfits"
+    }
+  ],
+  "code_examples_only": {
+    "adult_recipe_hair_labels_that_happen_to_match_a_module_name": 44,
+    "categorical_distances": {
+      "2": 2,
+      "3": 19,
+      "4": 122,
+      "5": 520,
+      "6": 1715,
+      "7": 3648,
+      "8": 4297,
+      "9": 2238
+    },
+    "closest_intra_family_categorical_difference": 3,
+    "closest_relevant_categorical_difference": 2,
+    "min_module_coordinate_differences_after_rounding_between_all_pairs": 744,
+    "reference_guides_stature_pm_medians": {
+      "adolescent": 893.5,
+      "adult": 997,
+      "child": 760,
+      "elder": 972
+    }
+  },
+  "hair_registry_sha256": "8c6d65f1e631ba3f65fc8610fd4695b2faaff91393d50cb0385b0e4326c218ea",
+  "invariants": {
+    "actual_apparel_mesh_built": false,
+    "actual_fixture_outfits_or_jobs_or_homes_assigned": false,
+    "actual_hair_mounted": false,
+    "hair_child_adolescent_elder_scaling_or_accessory_stacking_proven": false,
+    "hair_skin_full_motion_or_engine_behavior_proven": false,
+    "p023_placement_inferred": false,
+    "stock_grounded_refs_separate_from_other_roster_people": 18
+  },
+  "neutral_module_evidence": {
+    "brushed_back": {
+      "file": "brushed_back.glb",
+      "protected_pairs": 2171200,
+      "sampled_neutral_scalp_contacts": 1121,
+      "sha256": "ceb075ab750122b2c9453270d184e8418375c79983e4f0a9d8ce1788e881f9e8",
+      "triangles": 1536,
+      "vertices": 770
+    },
+    "crop_soft": {
+      "file": "crop_soft.glb",
+      "protected_pairs": 2171200,
+      "sampled_neutral_scalp_contacts": 1121,
+      "sha256": "a95bd7c115e418a9292ee76e80f673525c9152c5cc64b5e161ac41b90e12a867",
+      "triangles": 1536,
+      "vertices": 770
+    },
+    "short_curl": {
+      "file": "short_curl.glb",
+      "protected_pairs": 2171200,
+      "sampled_neutral_scalp_contacts": 1121,
+      "sha256": "d245cfa9524a49786b4a9b6e5e79d1dfedf497fcf108a6f702c373926ea9d4cb",
+      "triangles": 1536,
+      "vertices": 770
+    },
+    "side_part": {
+      "file": "side_part.glb",
+      "protected_pairs": 2171200,
+      "sampled_neutral_scalp_contacts": 1121,
+      "sha256": "430e6799a75b164ed5b744bb776d5dd25b88bdf1b428962d55e7757520609be5",
+      "triangles": 1536,
+      "vertices": 770
+    }
+  },
+  "recipe_sha256": "e0bc7147244d2f019e9d66fb51b9562fe76b3735ae9b84cfb6a5855c0b041950",
+  "schema": "orom.lr130.original-roster-art-portable-replay/1",
+  "source_age_groups": {
+    "adolescent": 30,
+    "adult": 71,
+    "child": 45,
+    "elder": 13
+  },
+  "status": "PASS_RECIPE_AND_4_ORIGINAL_ADULT_HAIR_MESH_MODULES__ZERO_NPC_INTEGRATION"
+}

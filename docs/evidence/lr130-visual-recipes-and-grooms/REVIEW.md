@@ -1,0 +1,5 @@
+# LR-130: visual-design recipes and four adult hair attachments
+
+The 159 original fictional character concept rows describe appearance designs, not 159 completed models, occupants or workers. Four actual GLBs are optional replacement grooms on the exact technical adult v1 at neutral rest: soft crop, side part, short curl, brushed back. Select one only after disabling the base groom; this is not a stacking or headwear contract. Closed geometry and distinct shape profiles passed 468 independent checks in both modes. View the separate CPU atlas as a still, not a game render.
+
+The second head-only CPU comparison shows matching eight v1/v1.1 views with the same head preimage and attachment offset. It does **not** reissue the v1 assets for v1.1, allow general substitute rigs, or establish motion fit. Keep them under their original explicit preimage. Age body rigs, skin in motion, native game setup, stock and APK are outside this pack. The existing J2 character design verifier remains a separate bounded module.
