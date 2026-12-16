@@ -1,0 +1,150 @@
+{
+  "budget": {
+    "bytes": 524288,
+    "materials_per_mesh": 2,
+    "texture_pixels": 0,
+    "triangles_per_mesh": 600
+  },
+  "files": {
+    "alpine_cushion_far.gltf": {
+      "bounds": [
+        [
+          -0.2216,
+          0.0,
+          -0.2275
+        ],
+        [
+          0.2453,
+          0.21,
+          0.1898
+        ]
+      ],
+      "bytes": 4913,
+      "canonical": "j3_010_native_vegetation__alpine_cushion_far",
+      "materials": 1,
+      "sha256": "cc1e06e9ef0f9e45374920a9b1cbe1b65220dfcd15172dc715a28d00966d18b1",
+      "triangles": 24,
+      "weight_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "alpine_cushion_near.gltf": {
+      "bounds": [
+        [
+          -0.2998,
+          0.0,
+          -0.2832
+        ],
+        [
+          0.2953,
+          0.21,
+          0.2677
+        ]
+      ],
+      "bytes": 16758,
+      "canonical": "j3_010_native_vegetation__alpine_cushion_near",
+      "materials": 1,
+      "sha256": "76d51cfe2faba4aeff888127022aadb5649ade3378b7e19e0b1f2da211a5ed72",
+      "triangles": 98,
+      "weight_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "mountain_juniper_far.gltf": {
+      "bounds": [
+        [
+          -0.8789,
+          0.0,
+          -0.9025
+        ],
+        [
+          1.0803,
+          2.82,
+          0.8686
+        ]
+      ],
+      "bytes": 6824,
+      "canonical": "j3_010_native_vegetation__mountain_juniper_far",
+      "materials": 1,
+      "sha256": "9f402aece7271dbce65120ddab8f99cca52ca1613cbf5eca03e867b90e0c8b5b",
+      "triangles": 36,
+      "weight_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "mountain_juniper_near.gltf": {
+      "bounds": [
+        [
+          -0.9935,
+          0.0,
+          -0.8871
+        ],
+        [
+          1.0803,
+          3.06,
+          0.8635
+        ]
+      ],
+      "bytes": 29882,
+      "canonical": "j3_010_native_vegetation__mountain_juniper_near",
+      "materials": 1,
+      "sha256": "e20c66796e43cb9d925dc6d0deba5ffd68e5a65bda7e10408caf85a8b8dce797",
+      "triangles": 180,
+      "weight_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "sage_scrub_far.gltf": {
+      "bounds": [
+        [
+          -0.293,
+          0.0,
+          -0.317
+        ],
+        [
+          0.3172,
+          0.48,
+          0.3082
+        ]
+      ],
+      "bytes": 6170,
+      "canonical": "j3_010_native_vegetation__sage_scrub_far",
+      "materials": 1,
+      "sha256": "0be934d0b8aa2a6a28b4f1a02ffbba8dd0bdf519dccfd87dff897b2ca262da2d",
+      "triangles": 32,
+      "weight_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "sage_scrub_near.gltf": {
+      "bounds": [
+        [
+          -0.3684,
+          0.0,
+          -0.3608
+        ],
+        [
+          0.3693,
+          0.48,
+          0.3825
+        ]
+      ],
+      "bytes": 21216,
+      "canonical": "j3_010_native_vegetation__sage_scrub_near",
+      "materials": 1,
+      "sha256": "9219a41315de5959ac7421ec71ab73dc5950baea7ff82af319cbba10f870b98f",
+      "triangles": 126,
+      "weight_range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "license": "Original project contribution; no third-party payload",
+  "scope": "j3-010-native-vegetation"
+}
