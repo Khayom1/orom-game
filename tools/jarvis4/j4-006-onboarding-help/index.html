@@ -1,0 +1,22 @@
+<!doctype html><html lang="tg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OROM · Роҳнамои кӯтоҳ</title>
+<style>body{margin:0;background:#fff;color:#142731;font:1rem system-ui;line-height:1.5}main{max-width:42rem;margin:auto;padding:1rem;overflow-wrap:anywhere}nav{display:flex;gap:.6rem;flex-wrap:wrap}button,select{font:inherit;min-height:44px;color:inherit;background:#f0f5f7;border:1px solid #294757;border-radius:.5rem}button{padding:.35em .65em}button:focus-visible,select:focus-visible{outline:3px solid #174caa;outline-offset:2px}svg{width:min(5em,40vw);height:auto;display:block;color:#194657}small{display:block;margin:1em 0}[hidden]{display:none!important}</style>
+<main><h1>Роҳнамои кӯтоҳи OROM</h1><p>Намунаи ҷудогона. Танҳо пешрафти ҳамин роҳнамо дар ин ҷадвали браузер нигоҳ дошта мешавад.</p><label>Андозаи матн <select id="scale"></select></label><section aria-labelledby="title"><p id="progress" role="status"></p><h2 id="title" tabindex="-1"></h2><svg id="illustration" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path></svg><p id="body"></p><small id="source"></small></section><nav aria-label="Гузариш"><button id="back">Бозгашт</button><button id="next">Давом</button><button id="skip">Гузарондан</button><button id="reset">Аз нав</button></nav></main>
+<script type="module">
+import {steps,SCALES,restore,save,reduce} from './help.mjs';
+const el=id=>document.getElementById(id), scale=el('scale');
+const storage={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)};
+let s=restore(storage);
+for(const n of SCALES)scale.add(new Option(n+'%',n));
+function draw(){
+ const a=steps[s.index];document.documentElement.style.fontSize=s.scale+'%';scale.value=s.scale;
+ el('progress').textContent=s.done?'Роҳнамо анҷом ёфт.':'Қадам '+(s.index+1)+' аз '+steps.length;
+ el('title').textContent=s.done?'Тайёр':a.name;
+ el('body').textContent=s.done?'Ба қадами пешина баргардед ё аз нав оғоз кунед.':a.body;
+ el('illustration').hidden=s.done;el('illustration').querySelector('path').setAttribute('d',s.done?'':a.path);
+ el('source').textContent=s.done?'':'Манбаи код: '+a.source;
+ el('next').hidden=s.done;el('skip').hidden=s.done;el('back').disabled=s.index===0&&!s.done;
+}
+function send(e,v){s=reduce(s,e,v);save(storage,s);draw();if(e!=='scale')el('title').focus();}
+for(const e of ['back','next','skip','reset'])el(e).onclick=()=>send(e);
+scale.onchange=()=>send('scale',Number(scale.value));draw();
+</script></html>
