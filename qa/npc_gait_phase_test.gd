@@ -189,7 +189,7 @@ func seat() -> void:
 	var near_rates: Array[float] = []
 	var seat_tick := -1
 	var clips := {}
-	for tick in 148:
+	for tick in 330:
 		await physics_frame
 		lane.player.position = Vector3(0, 16, actor.position.z + .4)
 		signature(actor, tick)
@@ -199,7 +199,7 @@ func seat() -> void:
 		if seat_tick < 0 and actor.seated:
 			seat_tick = tick
 		clips[actor.avatar.active_clip] = true
-	var mode_expected := not near_rates.is_empty() and (near_rates.min() >= .54 if is_baseline else near_rates.min() < .18)
+	var mode_expected: bool = not near_rates.is_empty() and (near_rates.min() >= .54 if is_baseline else near_rates.min() < .18)
 	check("sub-36cm/s authentic final approach obtains a pace from the real NPC", near_rates.size() >= 7 and mode_expected, near_rates)
 	check("same stationary seat target, actual chair transition and final idle", seat_tick in range(20, 75) and clips.has("sit_down_chair") and actor.avatar.active_clip == "sit_chair_idle" and actor.position.distance_to(actor.seat_position) < .012, seat_tick)
 	results.seat = {"first_seated_tick": seat_tick, "slow_approach_rates": near_rates}

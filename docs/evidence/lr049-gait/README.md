@@ -66,3 +66,38 @@ The physics digest quantizes sampled transforms/velocities to 10 µm / 10
 Official engine API references: [CharacterBody3D travel and velocity](https://docs.godotengine.org/en/4.6/classes/class_characterbody3d.html#class-characterbody3d-method-get-position-delta),
 [AnimationPlayer playback](https://docs.godotengine.org/en/4.6/classes/class_animationplayer.html#class-animationplayer-property-speed-scale),
 [Skeleton3D relative/global poses](https://docs.godotengine.org/en/4.6/classes/class_skeleton3d.html#class-skeleton3d-method-get-bone-global-pose).
+
+## Matched results
+
+Native Godot v4.6.3.stable.official.7d41c59c4 (Linux x86_64,
+GodotPhysics3D, 60 physics ticks/s, headless, Dummy audio). Both modes
+passed **16/16** and exited 0, with no reported engine or test warnings.
+The six avatar models ran each disclosed straight lane. Reported values
+are the mean of the six per-model mean absolute toe-marker Z speeds:
+
+| Condition | Exact baseline | Cadence fix | Reduction |
+|---|---:|---:|---:|
+| Shore stroll, 0.76 m/s | 0.355 m/s | 0.111 m/s | 68.6% |
+| Normal walk, 1.17 m/s | 0.262 m/s | 0.068 m/s | 74.1% |
+| Shelter walk, 1.63 m/s | 0.367 m/s | 0.104 m/s | 71.6% |
+| Walk with 0.74× rig scale | 0.484 m/s | 0.058 m/s | 88.0% |
+| Walk at 30 m animation LOD | 0.258 m/s | 0.061 m/s | 76.4% |
+| Unmodified flee/run control | 0.245 m/s | 0.245 m/s | 0.0% |
+
+The readback comparator required at least 20% aggregate improvement in
+each calibrated row, no per-model regression beyond 0.005 m/s, and
+flee parity within 0.005 m/s. The chair target is a disclosed fixture
+marker, not a rendered chair or a chair mesh. Both modes became seated on
+tick 50 and reached the original `sit_chair_idle`; near the target the
+lowest sampled stroll rate changed from 0.550× to 0.137×. The 4.9-second
+authored sit-down source clip was given time to finish. Shallow water and
+default/replica clip rates were unchanged. No extra physics casts, assets,
+or animation updates were introduced; this is not a measured FPS claim.
+
+- Matched sampled physics trace SHA-256: `666049903c75b6385e45b5260ba93d5abe22b71bca7ad8aba3cff80f8de31f15`.
+- Exact QA witness SHA-256: `3e6061cf1da10a1ea4b727180968b6f816ab010339173becf2ac13b42ad25bf1`.
+- Baseline console SHA-256: `63a0c7f018df94a6b23a95e0c26ef620c291faec9d333920faab487125ce6eec`.
+- Candidate console SHA-256: `6559c3dfcd82512f7b50169c4eab15f204fd586f7bfee915deed9e35747ab9f2`.
+
+This is an isolated native result, not integration acceptance, rendered
+shoe contact, turn/slope contact, Android FPS/thermal data or a signed APK.
