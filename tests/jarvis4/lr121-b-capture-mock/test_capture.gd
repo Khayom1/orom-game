@@ -22,6 +22,7 @@ func _run() -> void:
 	_gallery_cases()
 	_walk()
 	await _scene_cases()
+	await _lifecycle_cases()
 	if _failures:
 		print("LR121_BZ_FAIL checks=%d failures=%d" % [_checks, _failures])
 	else:
@@ -226,4 +227,58 @@ func _scene_cases() -> void:
 		and another.get_preview_snapshot().gallery.is_empty(), "second native demo is fresh and distinct")
 	another.queue_free()
 	scene.queue_free()
+	await process_frame
+
+
+func _lifecycle_cases() -> void:
+	var host := Control.new()
+	root.add_child(host)
+	var scene := Demo.instantiate()
+	host.add_child(scene)
+	await process_frame
+	var status := _node(scene, "Status") as Label
+	_press(scene, "RequestButton")
+	var hidden_callback := Model.demo_callback(scene.get_preview_snapshot().pending)
+	var prior_status := status.text
+	scene.hide()
+	_check(scene.get_preview_snapshot().pending.is_empty(), "direct hide synchronously cancels pending capture")
+	scene.receive_demo_callback(hidden_callback)
+	_check(scene.get_preview_snapshot().gallery.is_empty() and status.text == prior_status,
+		"direct hide rejects completion without UI update")
+	scene.show()
+	await process_frame
+	_check(not _node(scene, "RequestButton").disabled and "бекор шуд" in status.text,
+		"reshow exposes cancellation and permits a fresh request")
+	_press(scene, "RequestButton")
+	var ancestor_callback := Model.demo_callback(scene.get_preview_snapshot().pending)
+	host.hide()
+	_check(scene.get_preview_snapshot().pending.is_empty(), "ancestor hide also cancels pending")
+	scene.receive_demo_callback(ancestor_callback)
+	_check(scene.get_preview_snapshot().gallery.is_empty(), "ancestor-hidden completion ignored")
+	host.show()
+	await process_frame
+	_press(scene, "RequestButton")
+	var detached_callback := Model.demo_callback(scene.get_preview_snapshot().pending)
+	prior_status = status.text
+	host.remove_child(scene)
+	_check(is_instance_valid(scene) and not scene.is_inside_tree(), "fixture is detached but not freed")
+	_check(scene.get_preview_snapshot().pending.is_empty(), "tree exit synchronously cancels pending")
+	scene.receive_demo_callback(detached_callback)
+	(_node(scene, "RequestButton") as Button).pressed.emit()
+	_check(scene.get_preview_snapshot().pending.is_empty() and scene.get_preview_snapshot().gallery.is_empty()
+		and status.text == prior_status, "detached callback and queued button do not mutate scene or focus")
+	host.add_child(scene)
+	await process_frame
+	_check(not _node(scene, "RequestButton").disabled and "бекор шуд" in status.text,
+		"reattach shows cancellation without rebuilding the standalone session")
+	_press(scene, "RequestButton")
+	var current: Dictionary = scene.get_preview_snapshot().pending
+	_check(current.generation > detached_callback.token.generation, "reattach does not reuse canceled generation")
+	scene.receive_demo_callback(detached_callback)
+	_check(scene.get_preview_snapshot().pending == current and scene.get_preview_snapshot().gallery.is_empty(),
+		"late result after reattach cannot settle the fresh request")
+	scene.receive_demo_callback(Model.demo_callback(current))
+	_check(scene.get_preview_snapshot().gallery.size() == 1, "new attached matching request succeeds")
+	_check(root.gui_get_focus_owner() == _node(scene, "RequestButton"), "accepted attached callback restores live focus")
+	host.queue_free()
 	await process_frame

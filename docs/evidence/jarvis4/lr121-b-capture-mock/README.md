@@ -20,6 +20,10 @@ and full gallery states, and explicitly labelled removal.
 - Late, canceled, cross-session, duplicate, or mismatched callbacks cannot
   create an entry or settle another request. Malformed/mismatched data
   leaves the valid pending request available for a correct callback.
+- Hiding this view or an ancestor, or removing it from the scene tree,
+  synchronously cancels the pending request without changing the gallery.
+  Callbacks and control signals received while hidden or detached are ignored.
+  Reshowing/reattaching displays the cancellation and requires a new generation.
 - The gallery displays newest generation first. Its capacity is four;
   it requires explicit removal rather than silently evicting old entries.
   Removing an entry does not reuse its identifier, reset the clock,
@@ -37,11 +41,18 @@ sha256sum -c docs/evidence/jarvis4/lr121-b-capture-mock/SHA256SUMS
 
 The launcher imports and boots a disposable copy with isolated XDG paths and
 then runs its GDScript fixture. On the preinstalled **Godot
-4.8.stable.official.6b1d9928d**, import, main scene and **891 assertions** passed.
+4.8.stable.official.6b1d9928d**, import, main scene and **908 assertions** passed.
 The assertions include 480 reproducible seeded events, native signal/focus
 checks, exact descriptor and error cases, and capacity/removal/duplicate
 checks. A disposable mutation removing callback-to-pending identity matching
-was caught by the stale/cross-session assertions.
+was caught by the stale/cross-session assertions in the original package.
+
+The lifecycle follow-on was authored from published commit
+`2ee3618d591ca9a548a8933cf979d4f700a7dda7`. The new tests on that exact
+original code reproduced 12 failures and two detached focus errors. The
+fixed code passed all 908 checks with no engine errors; the extra native
+checks cover direct/ancestor visibility, detached (not freed) callbacks
+and button signals, reattachment, generation replay and safe focus.
 
 **Not verified:** exact Godot 4.6.3, visual/device/assistive-technology,
 actual camera/rendered screenshots, storage/permissions, or game integration.

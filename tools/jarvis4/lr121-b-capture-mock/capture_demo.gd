@@ -31,6 +31,16 @@ var _cancel: Button
 var _status: Label
 var _gallery_title: Label
 var _gallery: VBoxContainer
+var _lifecycle_canceled := false
+
+
+func _enter_tree() -> void:
+	# _ready is not called on a normal reattachment of the same node.
+	_sync_lifecycle_view.call_deferred()
+
+
+func _exit_tree() -> void:
+	_cancel_for_lifecycle()
 
 
 func _ready() -> void:
@@ -85,6 +95,7 @@ func _ready() -> void:
 	_gallery = VBoxContainer.new()
 	_gallery.name = "GalleryRows"
 	controls.add_child(_gallery)
+	visibility_changed.connect(_on_visibility_changed)
 	_refresh()
 
 
@@ -111,12 +122,49 @@ func get_preview_snapshot() -> Dictionary:
 	return _state.duplicate(true)
 
 
+func _live_view() -> bool:
+	return (not is_queued_for_deletion() and is_inside_tree() and is_visible_in_tree()
+		and is_instance_valid(_status) and _status.is_inside_tree())
+
+
+func _cancel_for_lifecycle() -> void:
+	if _state.is_empty() or _state.pending.is_empty():
+		return
+	var canceled := Model.transition(_state, "cancel", _state.pending)
+	if canceled.changed:
+		_state = canceled.state
+		_lifecycle_canceled = true
+
+
+func _on_visibility_changed() -> void:
+	if not is_visible_in_tree():
+		_cancel_for_lifecycle()
+	else:
+		_sync_lifecycle_view()
+
+
+func _sync_lifecycle_view() -> void:
+	if _live_view() and _lifecycle_canceled:
+		_lifecycle_canceled = false
+		_refresh()
+		_status.text = "Дархост бекор шуд: намоиш дигар фаъол набуд."
+
+
+func _focus_if_live(control: Control) -> void:
+	if (_live_view() and is_instance_valid(control) and control.is_inside_tree()
+			and control.is_visible_in_tree() and not control.is_queued_for_deletion()):
+		control.grab_focus()
+
+
 func receive_demo_callback(value: Variant) -> void:
-	if _status != null:
-		_run("complete", value)
+	_run("complete", value)
 
 
 func _run(action: String, value: Variant) -> void:
+	if not _live_view():
+		return
+	# A reattached view may receive a fresh signal before the deferred repaint.
+	_sync_lifecycle_view()
 	var result := Model.transition(_state, action, value)
 	_status.text = MESSAGE[result.code]
 	if not result.changed:
@@ -125,14 +173,14 @@ func _run(action: String, value: Variant) -> void:
 	_refresh()
 	match result.code:
 		"request_issued":
-			_complete.grab_focus()
+			_focus_if_live(_complete)
 		"entry_removed":
-			_gallery_title.grab_focus()
+			_focus_if_live(_gallery_title)
 		_:
 			if _request.disabled:
-				_gallery_title.grab_focus()
+				_focus_if_live(_gallery_title)
 			else:
-				_request.grab_focus()
+				_focus_if_live(_request)
 
 
 func _refresh() -> void:
