@@ -1,0 +1,1157 @@
+{
+  "apk_authorized": false,
+  "changes": {
+    "base_catalog": {
+      "catalog_sha256": "13d00a8f295d1597dfc930ab3d2d90c7c688d3ed30da39a440efd552b2ba04f7",
+      "commit": "bb500a5ffd037e75d6883c19f6e38558999f7bb0"
+    },
+    "blocking_source_holds": {},
+    "buildings": {
+      "du_hujra": {
+        "base_box_count": 46,
+        "constraints": [
+          "Only corrected indexed near OR original unindexed far. Never use a stock-index LOD here.",
+          "Retain original fixed boxes. Add each corrected overhead once; stock triangle IDs are historical.",
+          "Keep one shared visual ramp mesh and one persistent ten-point convex hull per room entry.",
+          "Threshold inward directions override the original metadata. Keep parked leaves and gates.",
+          "Force near before occupancy, contact, approach or uncertain visibility. Defer if unavailable.",
+          "No native approval. Prove the 70 mm level transition, jump, camera, support and actual import."
+        ],
+        "corrected_unindexed_reference_only": {
+          "bounds_m": [
+            [
+              -6.75,
+              -0.17,
+              -6.9
+            ],
+            [
+              6.75,
+              3.481,
+              6.94
+            ]
+          ],
+          "bytes": 174408,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/near/du_hujra_near.glb",
+          "primitives": 4,
+          "sha256": "72a7e0d6d862045495999b098aa57685f48c375eed1e983ece67733a0685ce06",
+          "triangles": 2040
+        },
+        "entry": {
+          "buildings": 2,
+          "entries": 3,
+          "gate_width_m": 1.66,
+          "indoor_y_m": 0,
+          "room_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "yard_y_m": -0.07
+        },
+        "far": {
+          "bounds_m": [
+            [
+              -6.75,
+              -0.17,
+              -6.9
+            ],
+            [
+              6.75,
+              3.481,
+              6.94
+            ]
+          ],
+          "bytes": 57420,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/du_hujra_far.glb",
+          "primitives": 1,
+          "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf",
+          "triangles": 672
+        },
+        "fixed_shape_count_including_ramps": 80,
+        "historical_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        "inward_directions_overriding_stock": {
+          "асосӣ_дар_1": [
+            0,
+            0,
+            -1
+          ],
+          "канорӣ_дар_1": [
+            -1,
+            0,
+            0
+          ]
+        },
+        "json_pointer": "/compounds/du_hujra",
+        "label": "Ду ҳуҷра, як ҳавлӣ",
+        "native": "UNVERIFIED",
+        "near": {
+          "bounds_m": [
+            [
+              -6.75,
+              -0.17,
+              -6.9
+            ],
+            [
+              6.75,
+              3.481,
+              6.94
+            ]
+          ],
+          "bytes": 139820,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/du_hujra_entry_near_indexed.glb",
+          "primitives": 4,
+          "sha256": "1df7f6414f8ee2cf639449986b4e4422216bd41b1df4495464668b25405bea0c",
+          "triangles": 2040
+        },
+        "new_overhead_boxes": 32,
+        "overhead": {
+          "bytes": 32874,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-overhead-v2.json",
+          "sha256": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89"
+        },
+        "overhead_pointer": "/compounds/du_hujra",
+        "placement_authorized": false,
+        "provenance": {
+          "bytes": 4032,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md",
+          "sha256": "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+        },
+        "proxy_contract": {
+          "bytes": 41692,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json",
+          "sha256": "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+        },
+        "ramp": {
+          "bounds_m": [
+            [
+              -2.69,
+              -0.096,
+              -2.31
+            ],
+            [
+              2.92,
+              0.0,
+              0.705
+            ]
+          ],
+          "bytes": 3616,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/ramps/du_hujra_threshold.glb",
+          "primitives": 1,
+          "sha256": "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239",
+          "triangles": 32
+        },
+        "ramp_hulls": 2,
+        "recipe_pointer": "/compounds/du_hujra",
+        "remapped_triangle_starts": 19,
+        "replaced_near_reference_only": {
+          "bounds_m": [
+            [
+              -6.75,
+              -0.17,
+              -6.9
+            ],
+            [
+              6.75,
+              3.481,
+              6.94
+            ]
+          ],
+          "bytes": 177368,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/du_hujra_near.glb",
+          "primitives": 4,
+          "sha256": "16212994471d076b7000aab326a1b2e2e6f2fbb6d11244b91cbdfc9811446b07",
+          "triangles": 2076
+        },
+        "selected_recipe": {
+          "bytes": 9635,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-index-v2.json",
+          "sha256": "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba"
+        },
+        "source_hold": null,
+        "source_rights": "CC0-1.0; see houses/LICENSE.txt",
+        "threshold_contract": {
+          "bytes": 13424,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-contract.json",
+          "sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411"
+        },
+        "threshold_pointer": "/compound_assets/du_hujra"
+      },
+      "gil_i_safed": {
+        "base_box_count": 26,
+        "constraints": [
+          "Only corrected indexed near OR original unindexed far. Never use a stock-index LOD here.",
+          "Retain original fixed boxes. Add each corrected overhead once; stock triangle IDs are historical.",
+          "Keep one shared visual ramp mesh and one persistent ten-point convex hull per room entry.",
+          "Threshold inward directions override the original metadata. Keep parked leaves and gates.",
+          "Force near before occupancy, contact, approach or uncertain visibility. Defer if unavailable.",
+          "No native approval. Prove the 70 mm level transition, jump, camera, support and actual import."
+        ],
+        "corrected_unindexed_reference_only": {
+          "bounds_m": [
+            [
+              -4.5,
+              -0.17,
+              -5.1
+            ],
+            [
+              4.5,
+              3.631,
+              5.14
+            ]
+          ],
+          "bytes": 85172,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/near/gil_i_safed_near.glb",
+          "primitives": 3,
+          "sha256": "ca543af612ab50eda1bde8a58fe48d18d24ebf0a94dbd23aed5641c392ef99ed",
+          "triangles": 986
+        },
+        "entry": {
+          "buildings": 1,
+          "entries": 2,
+          "gate_width_m": 1.66,
+          "indoor_y_m": 0,
+          "room_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "yard_y_m": -0.07
+        },
+        "far": {
+          "bounds_m": [
+            [
+              -4.5,
+              -0.17,
+              -5.1
+            ],
+            [
+              4.5,
+              3.631,
+              5.14
+            ]
+          ],
+          "bytes": 31712,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/gil_i_safed_far.glb",
+          "primitives": 1,
+          "sha256": "5db1c1a0f278b0ec978405f19cdf88a9f44b21961f9f2560f6b7b598c99e8c4d",
+          "triangles": 366
+        },
+        "fixed_shape_count_including_ramps": 39,
+        "historical_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        "inward_directions_overriding_stock": {
+          "асосӣ_дар_1": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "json_pointer": "/compounds/gil_i_safed",
+        "label": "Ҳавлии сафед",
+        "native": "UNVERIFIED",
+        "near": {
+          "bounds_m": [
+            [
+              -4.5,
+              -0.17,
+              -5.1
+            ],
+            [
+              4.5,
+              3.631,
+              5.14
+            ]
+          ],
+          "bytes": 67912,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/gil_i_safed_entry_near_indexed.glb",
+          "primitives": 3,
+          "sha256": "99023c5461092629891112b388db3819242c56aa2777f6be483364f67f0058eb",
+          "triangles": 986
+        },
+        "new_overhead_boxes": 12,
+        "overhead": {
+          "bytes": 32874,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-overhead-v2.json",
+          "sha256": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89"
+        },
+        "overhead_pointer": "/compounds/gil_i_safed",
+        "placement_authorized": false,
+        "provenance": {
+          "bytes": 4032,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md",
+          "sha256": "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+        },
+        "proxy_contract": {
+          "bytes": 41692,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json",
+          "sha256": "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+        },
+        "ramp": {
+          "bounds_m": [
+            [
+              -1.26,
+              -0.096,
+              0.905
+            ],
+            [
+              1.26,
+              0.0,
+              1.745
+            ]
+          ],
+          "bytes": 2268,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/ramps/gil_i_safed_threshold.glb",
+          "primitives": 1,
+          "sha256": "0eb3c2f87ff4980301423443d4ab80f52ebb09be2666e2e798278c6a11d18cc9",
+          "triangles": 16
+        },
+        "ramp_hulls": 1,
+        "recipe_pointer": "/compounds/gil_i_safed",
+        "remapped_triangle_starts": 0,
+        "replaced_near_reference_only": {
+          "bounds_m": [
+            [
+              -4.5,
+              -0.17,
+              -5.1
+            ],
+            [
+              4.5,
+              3.631,
+              5.14
+            ]
+          ],
+          "bytes": 87120,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/gil_i_safed_near.glb",
+          "primitives": 3,
+          "sha256": "0c95a02231f0514e3db1dfc2f28e83c821f3c92788fb0610abfb7753c0d74a16",
+          "triangles": 1010
+        },
+        "selected_recipe": {
+          "bytes": 9635,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-index-v2.json",
+          "sha256": "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba"
+        },
+        "source_hold": null,
+        "source_rights": "CC0-1.0; see houses/LICENSE.txt",
+        "threshold_contract": {
+          "bytes": 13424,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-contract.json",
+          "sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411"
+        },
+        "threshold_pointer": "/compound_assets/gil_i_safed"
+      },
+      "havlii_bogh": {
+        "base_box_count": 42,
+        "constraints": [
+          "Only corrected indexed near OR original unindexed far. Never use a stock-index LOD here.",
+          "Retain original fixed boxes. Add each corrected overhead once; stock triangle IDs are historical.",
+          "Keep one shared visual ramp mesh and one persistent ten-point convex hull per room entry.",
+          "Threshold inward directions override the original metadata. Keep parked leaves and gates.",
+          "Force near before occupancy, contact, approach or uncertain visibility. Defer if unavailable.",
+          "No native approval. Prove the 70 mm level transition, jump, camera, support and actual import."
+        ],
+        "corrected_unindexed_reference_only": {
+          "bounds_m": [
+            [
+              -5.8,
+              -0.17,
+              -6.2
+            ],
+            [
+              5.8,
+              3.901,
+              6.24
+            ]
+          ],
+          "bytes": 172244,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/near/havlii_bogh_near.glb",
+          "primitives": 4,
+          "sha256": "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b",
+          "triangles": 2014
+        },
+        "entry": {
+          "buildings": 1,
+          "entries": 3,
+          "gate_width_m": 1.66,
+          "indoor_y_m": 0,
+          "room_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "yard_y_m": -0.07
+        },
+        "far": {
+          "bounds_m": [
+            [
+              -5.8,
+              -0.17,
+              -6.2
+            ],
+            [
+              5.8,
+              3.901,
+              6.24
+            ]
+          ],
+          "bytes": 50864,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/havlii_bogh_far.glb",
+          "primitives": 1,
+          "sha256": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0",
+          "triangles": 594
+        },
+        "fixed_shape_count_including_ramps": 80,
+        "historical_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        "inward_directions_overriding_stock": {
+          "асосӣ_дар_1": [
+            0,
+            0,
+            -1
+          ],
+          "асосӣ_дар_2": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "json_pointer": "/compounds/havlii_bogh",
+        "label": "Ҳавлии боғ",
+        "native": "UNVERIFIED",
+        "near": {
+          "bounds_m": [
+            [
+              -5.8,
+              -0.17,
+              -6.2
+            ],
+            [
+              5.8,
+              3.901,
+              6.24
+            ]
+          ],
+          "bytes": 136940,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/havlii_bogh_entry_near_indexed.glb",
+          "primitives": 4,
+          "sha256": "b222981bb58c17efaf1db590f026d18a98f015fb216766a1f7a2625bbe991129",
+          "triangles": 2014
+        },
+        "new_overhead_boxes": 36,
+        "overhead": {
+          "bytes": 32874,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-overhead-v2.json",
+          "sha256": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89"
+        },
+        "overhead_pointer": "/compounds/havlii_bogh",
+        "placement_authorized": false,
+        "provenance": {
+          "bytes": 4032,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/README.md",
+          "sha256": "3136c9d0bf96a44e34a8c5ff499d19227ea7a2d4b37df7fe1a208e7bab1c7be2"
+        },
+        "proxy_contract": {
+          "bytes": 41692,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/inventory.json",
+          "sha256": "3b6bf620715716b42fb5fae78859d019c9b0a45fb9339d13b024dda4f01a400b"
+        },
+        "ramp": {
+          "bounds_m": [
+            [
+              -3.385,
+              -0.096,
+              0.575
+            ],
+            [
+              3.385,
+              0.0,
+              1.415
+            ]
+          ],
+          "bytes": 3620,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/ramps/havlii_bogh_threshold.glb",
+          "primitives": 1,
+          "sha256": "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697",
+          "triangles": 32
+        },
+        "ramp_hulls": 2,
+        "recipe_pointer": "/compounds/havlii_bogh",
+        "remapped_triangle_starts": 18,
+        "replaced_near_reference_only": {
+          "bounds_m": [
+            [
+              -5.8,
+              -0.17,
+              -6.2
+            ],
+            [
+              5.8,
+              3.901,
+              6.24
+            ]
+          ],
+          "bytes": 175140,
+          "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses/havlii_bogh_near.glb",
+          "primitives": 4,
+          "sha256": "ede787c13309feeafe5359699122336d17bda313ba504b1333c31f16529492e6",
+          "triangles": 2050
+        },
+        "selected_recipe": {
+          "bytes": 9635,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-index-v2.json",
+          "sha256": "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba"
+        },
+        "source_hold": null,
+        "source_rights": "CC0-1.0; see houses/LICENSE.txt",
+        "threshold_contract": {
+          "bytes": 13424,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-contract.json",
+          "sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411"
+        },
+        "threshold_pointer": "/compound_assets/havlii_bogh"
+      },
+      "school": {
+        "base_box_count": 23,
+        "constraints": [
+          "1.58 m turn square is a measured static space, not a swept capsule route.",
+          "No floor tilt. Preserve parked-leaf anchors, clear the approach and verify forecourt.",
+          "Use 23 proxies once, not both contracts. Only four desk-bank Z bounds change.",
+          "The separate source sweep starts at +4.03 m. The final 20 mm of forecourt lack visual support proof.",
+          "Keep parked leaves. Near on occupancy, approach, view or uncertainty; otherwise defer if required near is missing."
+        ],
+        "entry": {
+          "axis_clear_m": [
+            1.56,
+            2.245
+          ],
+          "door_center_m": [
+            0,
+            0,
+            2.55
+          ],
+          "turn_square_m": 1.58
+        },
+        "far": {
+          "bounds_m": [
+            [
+              -5.96,
+              -0.25,
+              -4.8
+            ],
+            [
+              5.96,
+              5.1445,
+              4.8
+            ]
+          ],
+          "bytes": 37676,
+          "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_far.glb",
+          "primitives": 1,
+          "sha256": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212",
+          "triangles": 588
+        },
+        "forecourt_verified": false,
+        "historical_motion_commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "json_pointer": "",
+        "label": "МАКТАБ",
+        "lod_contract_pointer": "/replacement_contract/far_policy",
+        "native": "UNVERIFIED",
+        "near": {
+          "bounds_m": [
+            [
+              -5.96,
+              -0.25,
+              -4.82892
+            ],
+            [
+              5.96,
+              5.15556,
+              4.82892
+            ]
+          ],
+          "bytes": 262448,
+          "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+          "images": 0,
+          "materials": 1,
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school_near.glb",
+          "primitives": 3,
+          "sha256": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47",
+          "triangles": 4186
+        },
+        "placement_authorized": false,
+        "provenance": {
+          "bytes": 5241,
+          "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/README.md",
+          "sha256": "863187647e0d66bad69ee6c911e950d47c0a4cbcaf1e437c8ac95b75f2f1bcd0"
+        },
+        "proxy_contract": {
+          "bytes": 7884,
+          "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/school-proxies-v2.json",
+          "sha256": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac"
+        },
+        "route_evidence": {
+          "bytes": 5693,
+          "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/route-evidence.json",
+          "sha256": "474a35e128b1578bc4f539b194a374f0722f0dfe20f87a3929e0502055a35e4d"
+        },
+        "route_peer": {
+          "bytes": 2556,
+          "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/independent-school-result.json",
+          "sha256": "be54b14afee7ab6789bf3e159ba8636600270dc945897285879e86ee0cbbe7ed"
+        },
+        "source_hold": null,
+        "source_rights": "Original OROM package; no new public licence inferred",
+        "static_source_route": {
+          "near_margin_m": 0.32,
+          "proxy_margin_m": 0.3,
+          "segments": 13,
+          "start_z_m": 4.03,
+          "unverified_site_join_z_m": 4.35
+        },
+        "superseded_reference_only": {
+          "bytes": 6958,
+          "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school/school.json",
+          "sha256": "d7507179aca9557b388d11cdfdbfd37751ece4ab4f095bcc66a3a627a5e4c8cd"
+        }
+      }
+    },
+    "delta_lock_sha256": "a9af3a28a314b64b8ca6de491f477ac147e5a1bcbe21fdee043ce46483bde30e",
+    "historical_evidence_profiles": {
+      "general_grocery": {
+        "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        "files": {
+          "game/player.gd": {
+            "git_blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+            "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/game/player.gd"
+          },
+          "project.godot": {
+            "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+            "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot"
+          }
+        },
+        "tree": "f8faa0893de3858cf0817f9612856d8917aff082"
+      },
+      "school": {
+        "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "files": {
+          "game/player.gd": {
+            "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+            "verified_bytes_at": "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd"
+          },
+          "project.godot": {
+            "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+            "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot"
+          }
+        },
+        "tree": "9192b095c8e139e6231250dbf2e056d5bdf3bcbb"
+      },
+      "visitor_office": {
+        "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "files": {
+          "game/player.gd": {
+            "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+            "verified_bytes_at": "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd"
+          },
+          "project.godot": {
+            "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+            "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot"
+          }
+        },
+        "tree": "7e92718d391d8c2c6e120e8275d09f1853f29650"
+      }
+    },
+    "historical_motion_inputs": {
+      "candidate_requirement": "All historical player/project pairs are evidence only. Use one independently pinned J1 game commit for every route, jump, approach, occupancy, camera and physics test.",
+      "files": {
+        "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/game/player.gd": {
+          "blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+          "bytes": 11330,
+          "sha256": "0427a4d7502dae264862de28f28ff0f56e3a81c47f3635d7aa4509ccc189303d"
+        },
+        "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot": {
+          "blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+          "bytes": 826,
+          "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+        },
+        "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd": {
+          "blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+          "bytes": 12101,
+          "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+        }
+      },
+      "scope": "Evidence only. Two player revisions differ. Never combine them as runtime files."
+    },
+    "house_variants": {
+      "corrected_entry_index": {
+        "binding": {
+          "bytes": 9635,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-index-v2.json",
+          "sha256": "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba"
+        },
+        "geometry_totals_not_runtime_cost": {
+          "bin_after": 334628,
+          "bin_before": 423360,
+          "flat_jump_witnesses": 4,
+          "glb_after": 344672,
+          "glb_before": 431824,
+          "hulls": 5,
+          "lru16_after": 11076,
+          "lru32_after": 11000,
+          "original_far_bytes": 139996,
+          "original_far_triangles": 1632,
+          "overhead_boxes": 80,
+          "primitives": 11,
+          "ramps_bytes": 9504,
+          "ramps_triangles": 80,
+          "remapped_starts": 37,
+          "retained_boxes": 114,
+          "triangles": 5040,
+          "v_after": 10871,
+          "v_before": 15120
+        },
+        "overhead": {
+          "bytes": 32874,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-overhead-v2.json",
+          "sha256": "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89"
+        },
+        "peer": {
+          "bytes": 2482,
+          "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/independent-entry-index-result.json",
+          "sha256": "a5b32781e9922cb21ee270b0b7adea26296ae16f4372d23e57460efafaf4c29b"
+        },
+        "rule": "One matched kit per compound. Never add stock index savings, shapes or tiers.",
+        "selected": true,
+        "state": "STATIC_SOURCE_ONLY"
+      },
+      "stock_index": {
+        "compounds": {
+          "du_hujra": {
+            "additional_solid_count": 32,
+            "base_box_count": 46,
+            "far": {
+              "bounds_m": [
+                [
+                  -6.75,
+                  -0.17,
+                  -6.9
+                ],
+                [
+                  6.75,
+                  3.481,
+                  6.94
+                ]
+              ],
+              "bytes": 44472,
+              "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+              "images": 0,
+              "materials": 1,
+              "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/du_hujra_far_indexed.glb",
+              "primitives": 1,
+              "sha256": "be41036e7a1d2782f9e3fdeddbd4b093d87a1622ecd402bdef01728c9713d99d",
+              "triangles": 672
+            },
+            "near": {
+              "bounds_m": [
+                [
+                  -6.75,
+                  -0.17,
+                  -6.9
+                ],
+                [
+                  6.75,
+                  3.481,
+                  6.94
+                ]
+              ],
+              "bytes": 142276,
+              "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+              "images": 0,
+              "materials": 1,
+              "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/du_hujra_near_indexed.glb",
+              "primitives": 4,
+              "sha256": "325819e2003ed1df17938e90a1f6cd9ea73670433317cbe97e884fc79877d324",
+              "triangles": 2076
+            },
+            "overhead_pointer": "/compounds/du_hujra"
+          },
+          "gil_i_safed": {
+            "additional_solid_count": 12,
+            "base_box_count": 26,
+            "far": {
+              "bounds_m": [
+                [
+                  -4.5,
+                  -0.17,
+                  -5.1
+                ],
+                [
+                  4.5,
+                  3.631,
+                  5.14
+                ]
+              ],
+              "bytes": 24316,
+              "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+              "images": 0,
+              "materials": 1,
+              "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/gil_i_safed_far_indexed.glb",
+              "primitives": 1,
+              "sha256": "a57eb62102660d33d3fe1098bc14236d6d32ece5e2a6a87d758a78fd714c3e45",
+              "triangles": 366
+            },
+            "near": {
+              "bounds_m": [
+                [
+                  -4.5,
+                  -0.17,
+                  -5.1
+                ],
+                [
+                  4.5,
+                  3.631,
+                  5.14
+                ]
+              ],
+              "bytes": 69512,
+              "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+              "images": 0,
+              "materials": 1,
+              "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/gil_i_safed_near_indexed.glb",
+              "primitives": 3,
+              "sha256": "d45c920792a225b796163eaf2ed6d5fe3d7332dc779bf49d528d80d0e787d046",
+              "triangles": 1010
+            },
+            "overhead_pointer": "/compounds/gil_i_safed"
+          },
+          "havlii_bogh": {
+            "additional_solid_count": 36,
+            "base_box_count": 42,
+            "far": {
+              "bounds_m": [
+                [
+                  -5.8,
+                  -0.17,
+                  -6.2
+                ],
+                [
+                  5.8,
+                  3.901,
+                  6.24
+                ]
+              ],
+              "bytes": 38880,
+              "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+              "images": 0,
+              "materials": 1,
+              "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/havlii_bogh_far_indexed.glb",
+              "primitives": 1,
+              "sha256": "118b961ee4a016a6a0792a62e8e981bca189d349f99fd01048ac6b1fdfd33dd9",
+              "triangles": 594
+            },
+            "near": {
+              "bounds_m": [
+                [
+                  -5.8,
+                  -0.17,
+                  -6.2
+                ],
+                [
+                  5.8,
+                  3.901,
+                  6.24
+                ]
+              ],
+              "bytes": 139340,
+              "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+              "images": 0,
+              "materials": 1,
+              "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/havlii_bogh_near_indexed.glb",
+              "primitives": 4,
+              "sha256": "181aea6840fa1cb82c2a02c4cd783782e12c6c62acf5f6a42c448793908bd811",
+              "triangles": 2050
+            },
+            "overhead_pointer": "/compounds/havlii_bogh"
+          }
+        },
+        "geometry_peer": {
+          "bytes": 6038,
+          "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/review.json",
+          "sha256": "8f7967769f759712753e2ef2aad0b4a5dd214e2a6925991c582673ad834bf3bc"
+        },
+        "historical_motion_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+        "index": {
+          "bytes": 4328,
+          "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/index.json",
+          "sha256": "a0582d8692d9b199a87231cf5155d43683daa08f33a1d4e9d515ed8b27ddf2f7"
+        },
+        "overhead": {
+          "bytes": 29458,
+          "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/overhead.json",
+          "sha256": "f6885e14cd280e7fc8c99df2b0dec8e85ee72780b5399d70fb62ac8ee9bdab0e"
+        },
+        "overhead_peer": {
+          "bytes": 2127,
+          "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/independent-house-overhead-result.json",
+          "sha256": "dafbb0fb4f1eca3b09b6cb79bf609570bcad44ab66bb5ea2123e9fdf32cc3070"
+        },
+        "rule": "Never bind stock-index meshes or stock triangle IDs to a cropped near or a ramp.",
+        "selected": false,
+        "state": "STOCK_ONLY_REFERENCE_HOLD",
+        "storage_only_not_runtime_cost": {
+          "bin_after": 445264,
+          "bin_before": 568512,
+          "bin_if_u32_indices": 485872,
+          "glb_after": 458796,
+          "glb_before": 579624,
+          "primitives": 14,
+          "triangles": 6768,
+          "u16_index_bytes": 40608,
+          "vertices_after": 14452,
+          "vertices_before": 20304
+        }
+      },
+      "threshold": {
+        "contract": {
+          "bytes": 13424,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-contract.json",
+          "sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411"
+        },
+        "cropped_plinth_cuboids": 15,
+        "independent_evidence": {
+          "bytes": 7010,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/independent-evidence.json",
+          "sha256": "59459d361caa4caf99c6a8b0f8a802fa258d28547d48d0ab536a717578b526ae"
+        },
+        "license": {
+          "bytes": 368,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/LICENSE.txt",
+          "sha256": "456e111b672ac40bb4cd733e9e57c1299eb9dd9fd0439ba5352452fa95ffb3b5"
+        },
+        "original_blocked_entrances": 5,
+        "rule": "Never activate this entrance-only kit without its reviewed corrected-source overhead.",
+        "selected": false,
+        "source_evidence": {
+          "bytes": 18663,
+          "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+          "path": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-evidence.json",
+          "sha256": "70b9073aab057ca81efad4636859fe778fdda633dcafb75db101d7cb55e1f7a7"
+        },
+        "state": "ENTRANCE_SOURCE_ONLY"
+      }
+    },
+    "package_pins": {
+      "clinic": {
+        "commit": "8e6b7fefacc2710a685c742ac873347f978f840e",
+        "file_count": 11,
+        "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "tree": "84f5ec74d1f56dde1b23225dcd097fa08c251030"
+      },
+      "entry_index": {
+        "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+        "file_count": 9,
+        "parent": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+        "tree": "b3f9e65ff67ef61598015952ba8ed2eec6944189"
+      },
+      "general_canopy": {
+        "commit": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+        "file_count": 6,
+        "parent": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "tree": "752f5a2da3289b069ce98eaa9e4472cdf2ecfd78"
+      },
+      "grocery_canopy": {
+        "commit": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+        "file_count": 6,
+        "parent": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "tree": "4a9f4d39dc30a1be870585daae03dea300bbdd6b"
+      },
+      "grocery_door": {
+        "commit": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+        "file_count": 10,
+        "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "tree": "4598b20d606afe88241e82d855e11c92f81c6d15"
+      },
+      "hinge": {
+        "commit": "b60e3b5684d0e5f6a49a6f97c79c8670a1d67f4c",
+        "file_count": 7,
+        "parent": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "tree": "9e4a56bde271e5f013055923a25b1e03aebf4dc4"
+      },
+      "houses": {
+        "commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "file_count": 13,
+        "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "tree": "34ccbac163fea1a93f12d92373ac59756b175be6"
+      },
+      "legacy": {
+        "commit": "cd2c3f716c87caf6c635d931e86bd12aa94c9e9b",
+        "file_count": 6,
+        "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "tree": "083a14aefabde631fd9e78b7b840e8b44ecc73c6"
+      },
+      "office_overhead": {
+        "commit": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+        "file_count": 6,
+        "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "tree": "6f69e05f0d9da227d5bfd9a876edda5fec210bfb"
+      },
+      "school": {
+        "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "file_count": 7,
+        "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "tree": "9192b095c8e139e6231250dbf2e056d5bdf3bcbb"
+      },
+      "school_route": {
+        "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+        "file_count": 6,
+        "parent": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+        "tree": "add79a588f39cc25e396eb06ab816c244358fccf"
+      },
+      "shop": {
+        "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+        "file_count": 12,
+        "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "tree": "f25d27e07e52faa743fcc9bec738dec04af09b8b"
+      },
+      "stock_index": {
+        "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+        "file_count": 16,
+        "parent": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "tree": "29f7ca93ca06fd97c103ee9a6714d98fc64ea90c"
+      },
+      "threshold": {
+        "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+        "file_count": 13,
+        "parent": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+        "tree": "58634086cb0391ad010b984074219bd90f310e04"
+      },
+      "visit": {
+        "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+        "file_count": 8,
+        "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+        "tree": "7e92718d391d8c2c6e120e8275d09f1853f29650"
+      }
+    },
+    "paired_source_preflight": "SOURCE_ONLY",
+    "persistent_ramp_triangles_excluding_shells": 80,
+    "remaining_acceptance_holds": {
+      "legacy_siting": "Retain all LR-084 restrictions including low apricot and willow exclusions.",
+      "mobile": "Compare baseline and candidate import, memory, frame times, cold start, thermal and real A35 behavior.",
+      "native": "One J1 game SHA: placement, player/NPC, leaf and head clearance, terrain, cameras, LOD and persistence.",
+      "packaging": "Only raw GLB sizes improve here. Per-file raw DEFLATE grew; no package savings assumed.",
+      "release": "No build, CI, signing, upload, protected merge or APK authority.",
+      "school_forecourt": "Prove the +4.35 m join and actual support; the route starts at +4.03 m."
+    },
+    "reviewed_corrections": {
+      "entry_index": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "general_canopy": "c0a2f7cdf5b6a4c32f77b7037d0700b348e315a7",
+      "grocery_canopy": "393eb88c3b331f4ab58d6d3ed0d6518a7d6dd584",
+      "grocery_door": "f21a40f2d8a8445ab4b461e7dab7401870dd663a",
+      "office_overhead": "6795574d086892e801b4d0bfdc3fd733708ef99a",
+      "school_route": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+      "stock_index": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+      "threshold": "f737c298592d4a77d4ff2b44c18de1a3699f26aa"
+    },
+    "rules": [
+      "Use metres, +Y up and +Z frontage; retain per-kit origin, transforms and paired proxy data.",
+      "Select one visual tier only. Keep near while occupied, approaching or viewing the interior.",
+      "Do not replace collision, nav or occupancy state with a visual tier.",
+      "Require native integration, traversal, LOD, placement, persistence and performance checks.",
+      "Source catalog only; file and triangle totals are not scene cost, usage or FPS.",
+      "Stock-index storage is not an active house tier or a runtime cost claim.",
+      "Never mix stock geometry with a corrected house overlay. No partial compound revisions.",
+      "Use the replacement school proxies once. Prove the external +4.35 m terrain join independently."
+    ],
+    "schema": "orom.j2.integration-catalog.v2",
+    "shell_triangle_sum_excluding_leaves": {
+      "far": 5688,
+      "near": 20558
+    },
+    "verified_bytes": 22253972,
+    "verified_files": 497
+  },
+  "compiled_catalog_sha256": "88d1c004665140eb3b83123af35b7f825b796edd6463a7bbf7c1ff97919b6f45",
+  "device_acceptance": "UNVERIFIED",
+  "inherited_unchanged_buildings": [
+    "clinic",
+    "general",
+    "grocery",
+    "visitor-office"
+  ],
+  "native_acceptance": "UNVERIFIED",
+  "placement_authorized": false,
+  "schema": "orom.j2.reviewed-delta.v2"
+}

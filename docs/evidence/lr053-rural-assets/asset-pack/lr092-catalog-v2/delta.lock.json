@@ -1,0 +1,397 @@
+{
+  "base_catalog": {
+    "commit": "bb500a5ffd037e75d6883c19f6e38558999f7bb0",
+    "files": {
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/README.md": [
+        "100644",
+        "839d82175611ad4cd7a53b2cc8284002395dab6f",
+        5644,
+        "abfe0baefa17b0754c8f6b0b83c2597f2ebe5d84c7fda4076a1b7d4144fc576d"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/catalog.json": [
+        "100644",
+        "51e2b04ecc35f6b002e72d508953a512538789a3",
+        36261,
+        "13d00a8f295d1597dfc930ab3d2d90c7c688d3ed30da39a440efd552b2ba04f7"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/check_catalog.py": [
+        "100644",
+        "70ac78b5071947eccb51ba3aed37a54c310f1c95",
+        35063,
+        "63093738792b14c1af2837dc4df8bc3d89d7e12df78f5c70b2062193dd47c8dc"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/independent-evidence.json": [
+        "100644",
+        "926ffc0815ab9359d6f1a478e30e5a0207a1a128",
+        1912,
+        "7c491a14db50272b0166b657b758df932a3eb18db6a8c9982f977e84d3b09e4a"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/independent_catalog_review.py": [
+        "100644",
+        "316f999cf85cc3dfd70191bd366930314f6b6211",
+        9982,
+        "56e8178a28d6dd01175b36389cb450430b703d4a842d43997db90f8c95067808"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/sources.lock.json": [
+        "100644",
+        "00479f688ecac3aa72404da280c8d5c6785d1eca",
+        28282,
+        "528ce0c776fd5c7254eda1e65042856f6e2b911809f7abfc381cccd37d299b50"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/test_catalog.py": [
+        "100644",
+        "ed627203635dcc1af32de708d4455c773db61061",
+        10065,
+        "2da8479e7a8a224891c88b9f9d3da1174fee9d146afed049e020a4d24568d069"
+      ],
+      "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v1/upstream-receipt.json": [
+        "100644",
+        "19c418f59fc1e117d9576a96f23d9427561117ac",
+        6976,
+        "28d77266d9adc00c8e02bad60fefad20172da8f4d94439d557f28ae1b5306aa7"
+      ]
+    },
+    "parent": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+    "tree": "47b1c40be848b45852f996b777e6c38cb649a3c4"
+  },
+  "historical_profiles": {
+    "general_grocery": {
+      "commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+      "files": {
+        "game/player.gd": {
+          "git_blob": "d8b9732c6b012af0120ff8aba281c6d8dac9e9fb",
+          "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/game/player.gd"
+        },
+        "project.godot": {
+          "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+          "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot"
+        }
+      },
+      "tree": "f8faa0893de3858cf0817f9612856d8917aff082"
+    },
+    "school": {
+      "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "files": {
+        "game/player.gd": {
+          "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+          "verified_bytes_at": "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd"
+        },
+        "project.godot": {
+          "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+          "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot"
+        }
+      },
+      "tree": "9192b095c8e139e6231250dbf2e056d5bdf3bcbb"
+    },
+    "visitor_office": {
+      "commit": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "files": {
+        "game/player.gd": {
+          "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+          "verified_bytes_at": "references/2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b/game/player.gd"
+        },
+        "project.godot": {
+          "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+          "verified_bytes_at": "references/1cefb799ad4b6519b02ead0aded31d546c5cdf31/project.godot"
+        }
+      },
+      "tree": "7e92718d391d8c2c6e120e8275d09f1853f29650"
+    }
+  },
+  "packages": {
+    "entry_index": {
+      "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/README.md": [
+          "100644",
+          "48fac68747c7b8890c504ff3f994a918bc99eb73",
+          6876,
+          "af4ad7d2854f0a6ab685433f0fe1f131d5135461cea9eefe70d22e8f5b3174da"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/du_hujra_entry_near_indexed.glb": [
+          "100644",
+          "e44e7f27f1e1aa87b310df7702e99df529e9e5cc",
+          139820,
+          "1df7f6414f8ee2cf639449986b4e4422216bd41b1df4495464668b25405bea0c"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-index-v2.json": [
+          "100644",
+          "af12a7850eee703b2240063e62101375283dffb4",
+          9635,
+          "3056c1b958db682083ce40df50a72b0861ae5401733f3b63360529bba60f5aba"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/entry-overhead-v2.json": [
+          "100644",
+          "0883d76b928c3d13e58247c3a241ff33c4245c50",
+          32874,
+          "60cccb1df1a025271ac6024891ac4cf5eea84f567b0e4b5d721cf4c5a3840b89"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/gil_i_safed_entry_near_indexed.glb": [
+          "100644",
+          "a0671adc3e426bbb2dab272ab0349d247fcc494a",
+          67912,
+          "99023c5461092629891112b388db3819242c56aa2777f6be483364f67f0058eb"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/havlii_bogh_entry_near_indexed.glb": [
+          "100644",
+          "5039d5277e7696823aae84a32c923f5a81f3d218",
+          136940,
+          "b222981bb58c17efaf1db590f026d18a98f015fb216766a1f7a2625bbe991129"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/independent-entry-index-result.json": [
+          "100644",
+          "f6186c91eb7e175ce9856d41beb0660d4001e482",
+          2482,
+          "a5b32781e9922cb21ee270b0b7adea26296ae16f4372d23e57460efafaf4c29b"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/independent_entry_index.py": [
+          "100644",
+          "92a90b205139c00e84594136ba28e3224e14de7b",
+          14425,
+          "b7d2735309344a91808caf6affeeca843657820def16e47feb6220683a2b9027"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-index-v2/rebind.py": [
+          "100644",
+          "b8497f4a2055d99dfa8aa3f2199eae7fd13ffa36",
+          21276,
+          "ab25d0b61c17ad0bd9a77039a310e1299b435b23285e7764c685e9a02e5549b4"
+        ]
+      },
+      "parent": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+      "tree": "b3f9e65ff67ef61598015952ba8ed2eec6944189"
+    },
+    "school_route": {
+      "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/README.md": [
+          "100644",
+          "6eb8a16f76f7c215186182939b5a31aee14988cb",
+          4546,
+          "f0c428f6f672a55c0ee4e5be6f283621443e8ac61d14de0caf4e94b371131745"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/independent-school-result.json": [
+          "100644",
+          "e3fb0ab126971699f769be442c9b818f75b43c57",
+          2556,
+          "be54b14afee7ab6789bf3e159ba8636600270dc945897285879e86ee0cbbe7ed"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/independent_school_route.py": [
+          "100644",
+          "1d3f5c1ca02023e84d884a8126d2ea764b78c5a7",
+          15882,
+          "290cba7a787d74e12956ac3d929d01fc92f8330aa2c0456a377813e8782dc792"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/route-evidence.json": [
+          "100644",
+          "239bba2d939cd05fc87b8d2aa8baa3f125a6ab0a",
+          5693,
+          "474a35e128b1578bc4f539b194a374f0722f0dfe20f87a3929e0502055a35e4d"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/school-proxies-v2.json": [
+          "100644",
+          "abb30bb9d0f10a91a8e31fd4865da5155d73503a",
+          7884,
+          "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-route-v1/verify_school.py": [
+          "100644",
+          "f9ec48c0b8ab68079e5af1122e9688fb6ee82192",
+          19464,
+          "8eeda25a37cfe2300be6cdf4d68d9882cfd2459edaadd020e34f290f642292ac"
+        ]
+      },
+      "parent": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "tree": "add79a588f39cc25e396eb06ab816c244358fccf"
+    },
+    "stock_index": {
+      "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/README.md": [
+          "100644",
+          "b6729b741c0956ce2748cdb84f26d5d3a490207e",
+          5699,
+          "30ac2dcabcf2b29935b1d6b7c9866e35714f626b23525dd72a65622b6749c920"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/du_hujra_far_indexed.glb": [
+          "100644",
+          "11f2c63a4072e440d0f28cdd5fc6e803e7a1e657",
+          44472,
+          "be41036e7a1d2782f9e3fdeddbd4b093d87a1622ecd402bdef01728c9713d99d"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/du_hujra_near_indexed.glb": [
+          "100644",
+          "14c0914c496e5f9f8cb40080a1cdd112f8dea771",
+          142276,
+          "325819e2003ed1df17938e90a1f6cd9ea73670433317cbe97e884fc79877d324"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/gil_i_safed_far_indexed.glb": [
+          "100644",
+          "f406f078b0c3c0c4ae790444d6b756d9d5650e8a",
+          24316,
+          "a57eb62102660d33d3fe1098bc14236d6d32ece5e2a6a87d758a78fd714c3e45"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/gil_i_safed_near_indexed.glb": [
+          "100644",
+          "b20431b8b3da6ece81f734ddbb604cdbe70a0644",
+          69512,
+          "d45c920792a225b796163eaf2ed6d5fe3d7332dc779bf49d528d80d0e787d046"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/havlii_bogh_far_indexed.glb": [
+          "100644",
+          "b02222f15b9d2f7962a803598b4477b270067538",
+          38880,
+          "118b961ee4a016a6a0792a62e8e981bca189d349f99fd01048ac6b1fdfd33dd9"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/havlii_bogh_near_indexed.glb": [
+          "100644",
+          "fb2db6f9e8ddd45f555bd89728820b4623597b7d",
+          139340,
+          "181aea6840fa1cb82c2a02c4cd783782e12c6c62acf5f6a42c448793908bd811"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/import_check.py": [
+          "100644",
+          "eec634c99ba82b7c0bf8162e138ba39699e48c5e",
+          2961,
+          "e5848213132cd05f63837d0c626db534bd8f5272fca17926b7f1d6ad0ca3b129"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/independent-house-overhead-result.json": [
+          "100644",
+          "d0fa9f0deb121d990ab0e3ee129bfaacb4e4ba3b",
+          2127,
+          "dafbb0fb4f1eca3b09b6cb79bf609570bcad44ab66bb5ea2123e9fdf32cc3070"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/independent.py": [
+          "100644",
+          "0de31aca3ff5d5a8c937a8fe5374ec7d831420ed",
+          7821,
+          "6e6a90168ed72f818aaf9ef78e611aacc66241fc78a9a6d96d289515104c0f2c"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/independent_house_overhead.py": [
+          "100644",
+          "37325f9d23de5241e6b4009ac96dd7dfc6bbb389",
+          11409,
+          "a034e5add7612bf8b2fc4f186d3036e5ffb25f9d2e80172f398a08f1b3288b09"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/index.json": [
+          "100644",
+          "ee4c848a55f4f41a176918641c3bb700da708c97",
+          4328,
+          "a0582d8692d9b199a87231cf5155d43683daa08f33a1d4e9d515ed8b27ddf2f7"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/optimize.py": [
+          "100644",
+          "6bd55312293ee130caa24ee61858b0a8bc75bce2",
+          5830,
+          "a77ca448a1241f334a1a223fa8cacaff36528a0af878d95659f583ed22cc2680"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/overhead.json": [
+          "100644",
+          "1eb967b442ac2b3d2a0c36cfc2c50031126640d9",
+          29458,
+          "f6885e14cd280e7fc8c99df2b0dec8e85ee72780b5399d70fb62ac8ee9bdab0e"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/review.json": [
+          "100644",
+          "1e708ffc18fd68af017ea9661ae4fa8c8c5ad63b",
+          6038,
+          "8f7967769f759712753e2ef2aad0b4a5dd214e2a6925991c582673ad834bf3bc"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-index-v1/verify.py": [
+          "100644",
+          "33c28acbc84c8d4b52e81b756e437ad3245483c8",
+          14348,
+          "18508c3728eed113322288575e19c2d540e4fa9082580aa6cd422ede993cdb8c"
+        ]
+      },
+      "parent": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "tree": "29f7ca93ca06fd97c103ee9a6714d98fc64ea90c"
+    },
+    "threshold": {
+      "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/LICENSE.txt": [
+          "100644",
+          "291fe3aae241cf26a3563a180ac4ffdaa42beaaf",
+          368,
+          "456e111b672ac40bb4cd733e9e57c1299eb9dd9fd0439ba5352452fa95ffb3b5"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/README.md": [
+          "100644",
+          "ba7be7309a521b9cf1d3bfb7b7fc965ee41a0eb7",
+          5281,
+          "0189b62c998a4b1c17ca60ef9d8769e4c85bc79f67f66b17e7304b852a9cc0c6"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/build_threshold.py": [
+          "100644",
+          "3ee70423473e24f189ef13c0d4673469dc6f1c05",
+          25970,
+          "0624e481130b71b83554f531e78796b0f5539e91f2dad5600c7ae1a472761dc0"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/independent-evidence.json": [
+          "100644",
+          "9c9440f8f8d6b87343b50cadff2d59aa962b3a86",
+          7010,
+          "59459d361caa4caf99c6a8b0f8a802fa258d28547d48d0ab536a717578b526ae"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/independent_threshold_review.py": [
+          "100644",
+          "7766c45db66b6b4c6e16ceee155523db0a77eb9a",
+          21129,
+          "ef8168af07e491ad88baec9349dcf9ddd5b5f8634b71959087c310ce1ddd0218"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/near/du_hujra_near.glb": [
+          "100644",
+          "7f83e79c21162498fbea76185c453f7dc84769e6",
+          174408,
+          "72a7e0d6d862045495999b098aa57685f48c375eed1e983ece67733a0685ce06"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/near/gil_i_safed_near.glb": [
+          "100644",
+          "e798efc0b7350e04bf12514432df58642c879497",
+          85172,
+          "ca543af612ab50eda1bde8a58fe48d18d24ebf0a94dbd23aed5641c392ef99ed"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/near/havlii_bogh_near.glb": [
+          "100644",
+          "ac5be3bc6cab067b6f7fd7233c2ce0507d9777dc",
+          172244,
+          "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/ramps/du_hujra_threshold.glb": [
+          "100644",
+          "804959e0e2b01a47dd2c08d468942ea10da4f5c7",
+          3616,
+          "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/ramps/gil_i_safed_threshold.glb": [
+          "100644",
+          "6c41c6794dbfb837b8014420dff74e975e9d5c1f",
+          2268,
+          "0eb3c2f87ff4980301423443d4ab80f52ebb09be2666e2e798278c6a11d18cc9"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/ramps/havlii_bogh_threshold.glb": [
+          "100644",
+          "fe135d46cb0ec2e4762b6a4782e10bd25427871c",
+          3620,
+          "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-contract.json": [
+          "100644",
+          "db3837c431c4b8c634a82b861f901f17b92d02fd",
+          13424,
+          "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411"
+        ],
+        "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-threshold-v1/threshold-evidence.json": [
+          "100644",
+          "4e8d91c292dbbf9185b3249f199fd06889ac6a97",
+          18663,
+          "70b9073aab057ca81efad4636859fe778fdda633dcafb75db101d7cb55e1f7a7"
+        ]
+      },
+      "parent": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "tree": "58634086cb0391ad010b984074219bd90f310e04"
+    }
+  },
+  "repository": "Khayom1/orom-game",
+  "schema": "orom.j2.release-delta-lock.v2"
+}

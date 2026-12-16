@@ -1,0 +1,153 @@
+{
+  "bytes": 22253972,
+  "canonical_sha256": "88d1c004665140eb3b83123af35b7f825b796edd6463a7bbf7c1ff97919b6f45",
+  "corrected_near_only_measurements": {
+    "corrected_unindexed_reference_only": {
+      "deflate6": 33598,
+      "raw": 431824
+    },
+    "near": {
+      "deflate6": 54837,
+      "raw": 344672
+    },
+    "zlib_runtime": "1.4"
+  },
+  "delta_files": 44,
+  "expanded_streams": {
+    "du_hujra": {
+      "corrected_near": "95422f4f7ac2d022b5a3dd4926583aa0d25ddd5ac3e7f4852f111bf057526f58",
+      "far": "5f7bac447ebecd2f7653a709faaf8509cc1c55ff5496129d502ceb0f14d99049",
+      "near": "3de90a1071735ab310ac51294ba6ddbc0b75e152256579bd56b2c59c5c839b41"
+    },
+    "gil_i_safed": {
+      "corrected_near": "e3d665e5344db1d96854928cf769c223d62b85c197c05c86e60f3fc5b92a8adc",
+      "far": "edbdbc2cadc9ae1f6f01ed97d50a91366c091a0fa891828bf1e41f33bba40c1e",
+      "near": "b1b6e8c7dbef7eae3df323b3143063aa93056463377b15f3b7b9fc102062142c"
+    },
+    "havlii_bogh": {
+      "corrected_near": "f4fd1c309f17e6c03d67bafdfc3031c5dbf676d0e5eb31231459b6c62c682bba",
+      "far": "0f71283df1b6737cf2f707f0461f29717fa6dd5807be7f7c606352cdc4e34bd2",
+      "near": "38ce537cc56b7763da50f8ae5002927517fb447108ac8314c5794132c8cc1322"
+    }
+  },
+  "files": 497,
+  "historical_player_blobs": 2,
+  "integration_exit": 2,
+  "modes": [
+    "bundle",
+    "local_git"
+  ],
+  "old_catalog_tree": "ac9343593a5fd6ac7890b8e1da96b589939626db",
+  "rejected_inputs": [
+    "missing school route peer",
+    "missing stock reference",
+    "missing threshold contract",
+    "missing rebind evidence",
+    "replace rebound overhead with valid old contract",
+    "du_hujra stale near bytes",
+    "du_hujra indexed far substitution",
+    "gil_i_safed stale near bytes",
+    "gil_i_safed indexed far substitution",
+    "havlii_bogh stale near bytes",
+    "havlii_bogh indexed far substitution"
+  ],
+  "rejected_plans": [
+    "whole source pin omitted",
+    "wrong ancestral commit",
+    "partial delta tree",
+    "stock index pin exchanged",
+    "partial source bytes",
+    "partial source count",
+    "omit inherited clinic",
+    "remove historical motion file",
+    "collapse historical player identity",
+    "erase earlier placement holds",
+    "school forecourt approval",
+    "school new route with old proxies",
+    "school swept contact reduced to static",
+    "school native claim",
+    "stock index preferred",
+    "du hujra wrong detached vector",
+    "drop persistent ramp shape",
+    "omit persistent ramp counts",
+    "pretend handset verified",
+    "invent A35 benchmark",
+    "pretend native verified",
+    "stage world automatically",
+    "substitute numeric authorization",
+    "grant export",
+    "declare combined readiness",
+    "promote source gate to ready",
+    "du_hujra stale indexed near",
+    "du_hujra stale indexed far",
+    "du_hujra stock porch with cropped near",
+    "du_hujra activation without ramp",
+    "gil_i_safed stale indexed near",
+    "gil_i_safed stale indexed far",
+    "gil_i_safed stock porch with cropped near",
+    "gil_i_safed activation without ramp",
+    "havlii_bogh stale indexed near",
+    "havlii_bogh stale indexed far",
+    "havlii_bogh stock porch with cropped near",
+    "havlii_bogh activation without ramp",
+    "drop legacy_siting hold",
+    "drop mobile hold",
+    "drop native hold",
+    "drop packaging hold",
+    "drop release hold",
+    "drop school_forecourt hold",
+    "drift rebind commit",
+    "select threshold-only",
+    "drop corrected overhead",
+    "restore stale triangle addresses",
+    "lower collider count",
+    "assign raw DEFLATE shrinkage",
+    "duplicate approval key, last false",
+    "whole catalog truncated",
+    "fabricated non-finite device result"
+  ],
+  "remaining_holds": [
+    "legacy_siting",
+    "mobile",
+    "native",
+    "packaging",
+    "release",
+    "school_forecourt"
+  ],
+  "scope": "source selection only; neither placement, release, mobile nor native evidence",
+  "source_exit": 0,
+  "upstream": {
+    "houses-entry-index-v2": {
+      "bytes": 432240,
+      "commit": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "files": 9,
+      "parent": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+      "subtree": "d377b7250dcb3062fa39ce82996d696849085d90",
+      "tree": "b3f9e65ff67ef61598015952ba8ed2eec6944189"
+    },
+    "houses-index-v1": {
+      "bytes": 548815,
+      "commit": "5483668ead48cec9de0b35c5ce4fc8fbe9b8b5ab",
+      "files": 16,
+      "parent": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "subtree": "e3ce13e547cde8c1c32f497bd64c46be3cb2220a",
+      "tree": "29f7ca93ca06fd97c103ee9a6714d98fc64ea90c"
+    },
+    "houses-threshold-v1": {
+      "bytes": 533173,
+      "commit": "f737c298592d4a77d4ff2b44c18de1a3699f26aa",
+      "files": 13,
+      "parent": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+      "subtree": "ba2a2fe7057b2c79f369ef4c25fa0c745f6f125c",
+      "tree": "58634086cb0391ad010b984074219bd90f310e04"
+    },
+    "school-route-v1": {
+      "bytes": 56025,
+      "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+      "files": 6,
+      "parent": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+      "subtree": "667011fac5c23d2d9cf888eb9a4a208044bb1a7a",
+      "tree": "add79a588f39cc25e396eb06ab816c244358fccf"
+    }
+  }
+}
