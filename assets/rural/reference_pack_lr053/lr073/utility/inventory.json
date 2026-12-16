@@ -1,0 +1,362 @@
+{
+  "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "license": "CC0-1.0",
+  "units": "metres",
+  "up": "+Y",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr073/utility/make_utility.py",
+  "origin": "ground under primary support or footprint",
+  "assets": {
+    "turnout": {
+      "label": "Canal turnout | Lift board in guides",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "turnout_near.glb",
+          "bytes": 30392,
+          "sha256": "27fb974caca8be2ab1017966ad52b3d23846b72ccb8da020a47bd16ea17126d1",
+          "vertices": 919,
+          "triangles": 596,
+          "triangle_cap": 1200,
+          "material_slots": 1,
+          "min_m": [
+            -0.647,
+            0.0,
+            -0.2725
+          ],
+          "max_m": [
+            0.647,
+            1.105,
+            0.27
+          ]
+        },
+        "far": {
+          "file": "turnout_far.glb",
+          "bytes": 8808,
+          "sha256": "b05eab526f33e25e0fd847433d6085d6d917d6658741828f0890ab6a8e02d724",
+          "vertices": 248,
+          "triangles": 132,
+          "triangle_cap": 300,
+          "material_slots": 1,
+          "min_m": [
+            -0.645,
+            0.0,
+            -0.27
+          ],
+          "max_m": [
+            0.645,
+            1.101,
+            0.27
+          ]
+        }
+      }
+    },
+    "standpipe": {
+      "label": "Standpipe | Wheel and outlet",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "standpipe_near.glb",
+          "bytes": 41652,
+          "sha256": "fead6991548a7574c6bd903d628cbba409aabdadf977f0e048a1f354dcfb3b3b",
+          "vertices": 1176,
+          "triangles": 1272,
+          "triangle_cap": 1900,
+          "material_slots": 1,
+          "min_m": [
+            -0.1975,
+            0.0,
+            -0.177
+          ],
+          "max_m": [
+            0.262,
+            0.813,
+            0.177
+          ]
+        },
+        "far": {
+          "file": "standpipe_far.glb",
+          "bytes": 12204,
+          "sha256": "7419cb398340ccd10a132199bff0e4cc9e3bc59615b8fe227206081a8601b04e",
+          "vertices": 332,
+          "triangles": 304,
+          "triangle_cap": 440,
+          "material_slots": 1,
+          "min_m": [
+            -0.1975,
+            0.0,
+            -0.177
+          ],
+          "max_m": [
+            0.256,
+            0.801,
+            0.177
+          ]
+        }
+      }
+    },
+    "coil": {
+      "label": "Water line | Spiral with brass union",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "coil_near.glb",
+          "bytes": 44200,
+          "sha256": "fcbaa9074f1b74c8edf63b6a183b1fd88abf1e7d9a905087552ab9989f90a409",
+          "vertices": 1175,
+          "triangles": 1696,
+          "triangle_cap": 2000,
+          "material_slots": 1,
+          "min_m": [
+            -0.306,
+            0.0,
+            -0.310525
+          ],
+          "max_m": [
+            0.318147,
+            0.06,
+            0.281568
+          ]
+        },
+        "far": {
+          "file": "coil_far.glb",
+          "bytes": 11864,
+          "sha256": "17e7a9b2fd84c5fd3d59661c820038ba66248fbe68624a48609a91e41f0949d7",
+          "vertices": 290,
+          "triangles": 436,
+          "triangle_cap": 490,
+          "material_slots": 1,
+          "min_m": [
+            -0.301,
+            0.0,
+            -0.310935
+          ],
+          "max_m": [
+            0.320825,
+            0.058,
+            0.277148
+          ]
+        }
+      }
+    },
+    "watering": {
+      "label": "Watering can | Rolled lip and rose",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "watering_near.glb",
+          "bytes": 52652,
+          "sha256": "8443a5d9e399b9e215fd8f25b1f9e9288f52923b4c68f2ff7f1cdb31cd0547b1",
+          "vertices": 1506,
+          "triangles": 1556,
+          "triangle_cap": 1900,
+          "material_slots": 1,
+          "min_m": [
+            -0.220502,
+            0.0,
+            -0.130487
+          ],
+          "max_m": [
+            0.40058,
+            0.3548,
+            0.130487
+          ]
+        },
+        "far": {
+          "file": "watering_far.glb",
+          "bytes": 11220,
+          "sha256": "2e92c399f28f7894619aed0bf04179942ebeb04eaf620d43edcd766c39f2708d",
+          "vertices": 311,
+          "triangles": 232,
+          "triangle_cap": 420,
+          "material_slots": 1,
+          "min_m": [
+            -0.220502,
+            0.0,
+            -0.127
+          ],
+          "max_m": [
+            0.3975,
+            0.355,
+            0.127
+          ]
+        }
+      }
+    },
+    "rake": {
+      "label": "Garden rake | Ten bent teeth",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "rake_near.glb",
+          "bytes": 34036,
+          "sha256": "26d69d5af040e2fc7b0bd33832efb798ee73a2db48563dac506a7614dc2a8716",
+          "vertices": 1034,
+          "triangles": 660,
+          "triangle_cap": 1350,
+          "material_slots": 1,
+          "min_m": [
+            -0.232,
+            0.0,
+            -0.234976
+          ],
+          "max_m": [
+            0.232,
+            1.490328,
+            0.042722
+          ]
+        },
+        "far": {
+          "file": "rake_far.glb",
+          "bytes": 11192,
+          "sha256": "c094c40a0a1fa049952baaf1db306c07827e8eb800c97467d51d244b81f6e264",
+          "vertices": 318,
+          "triangles": 196,
+          "triangle_cap": 320,
+          "material_slots": 1,
+          "min_m": [
+            -0.232,
+            0.0,
+            -0.234976
+          ],
+          "max_m": [
+            0.232,
+            1.489206,
+            0.043464
+          ]
+        }
+      }
+    },
+    "nursery": {
+      "label": "Nursery flat | Ten shoots, twelve cells",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "nursery_near.glb",
+          "bytes": 51544,
+          "sha256": "3767be447c213925ae675e049b0b1b2cedac07f6242d606b4829b057b24bc78f",
+          "vertices": 1487,
+          "triangles": 1468,
+          "triangle_cap": 2300,
+          "material_slots": 1,
+          "min_m": [
+            -0.247,
+            0.0,
+            -0.185
+          ],
+          "max_m": [
+            0.247,
+            0.162565,
+            0.185
+          ]
+        },
+        "far": {
+          "file": "nursery_far.glb",
+          "bytes": 21564,
+          "sha256": "3cff253fd6c4b34584644a030112062479f4fb9d289e6663751243bfbc5d6027",
+          "vertices": 672,
+          "triangles": 276,
+          "triangle_cap": 510,
+          "material_slots": 1,
+          "min_m": [
+            -0.247,
+            0.0,
+            -0.185
+          ],
+          "max_m": [
+            0.247,
+            0.156809,
+            0.185
+          ]
+        }
+      }
+    },
+    "trellis": {
+      "label": "Vine trellis | Tied double Y frame",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "trellis_near.glb",
+          "bytes": 46300,
+          "sha256": "8c0fdbade5d80780a348a197fcd5bb10172ad4f60bf29a76b9710bf223047252",
+          "vertices": 1405,
+          "triangles": 968,
+          "triangle_cap": 1900,
+          "material_slots": 1,
+          "min_m": [
+            -1.087952,
+            0.0,
+            -0.567858
+          ],
+          "max_m": [
+            1.087952,
+            1.981188,
+            0.567858
+          ]
+        },
+        "far": {
+          "file": "trellis_far.glb",
+          "bytes": 8928,
+          "sha256": "cd0e6a39bba2082d79f4f5ec8abc57e6ef18fd04eac68d7e9024f7d6929f4e27",
+          "vertices": 238,
+          "triangles": 188,
+          "triangle_cap": 460,
+          "material_slots": 1,
+          "min_m": [
+            -1.080868,
+            0.0,
+            -0.567858
+          ],
+          "max_m": [
+            1.080868,
+            1.981188,
+            0.567858
+          ]
+        }
+      }
+    },
+    "sieve": {
+      "label": "Grading sieve | Riveted wood hoop",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "sieve_near.glb",
+          "bytes": 51916,
+          "sha256": "15ee6b9ea6c9eb0eae81b0c9b30e5e441c168f35088f65602765a81da4400e0e",
+          "vertices": 1488,
+          "triangles": 1528,
+          "triangle_cap": 2200,
+          "material_slots": 1,
+          "min_m": [
+            -0.277,
+            0.0,
+            -0.282
+          ],
+          "max_m": [
+            0.277,
+            0.11,
+            0.282
+          ]
+        },
+        "far": {
+          "file": "sieve_far.glb",
+          "bytes": 22304,
+          "sha256": "5e99e0fced2fa48cb138e7e6259cb79d824cf696de0e049186e60ad95ac68d27",
+          "vertices": 681,
+          "triangles": 360,
+          "triangle_cap": 500,
+          "material_slots": 1,
+          "min_m": [
+            -0.272,
+            0.0,
+            -0.272
+          ],
+          "max_m": [
+            0.272,
+            0.11,
+            0.272
+          ]
+        }
+      }
+    }
+  }
+}

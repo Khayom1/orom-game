@@ -1,0 +1,386 @@
+{
+  "units": "metres",
+  "up": "+Y",
+  "origin": "support plane / design centre",
+  "base": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr073/courtyard/make_courtyard.py",
+  "assets": {
+    "teapot": {
+      "label": "Чойник | Lidded teapot",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "teapot_near.glb",
+          "sha256": "35a505eded474037949f3849d85cfceee2417507e798973d16620b14fb844cfe",
+          "bytes": 64292,
+          "vertices": 1682,
+          "triangles": 2680,
+          "triangle_cap": 2800,
+          "material_slots": 1,
+          "min_m": [
+            -0.15974,
+            0.0,
+            -0.092
+          ],
+          "max_m": [
+            0.15149,
+            0.169,
+            0.092
+          ]
+        },
+        "far": {
+          "file": "teapot_far.glb",
+          "sha256": "9a06cd6efd0071b2bf56b4a10ae146ea3cba81c8c6f20a234bb8d3539ca60d71",
+          "bytes": 10316,
+          "vertices": 261,
+          "triangles": 318,
+          "triangle_cap": 350,
+          "material_slots": 1,
+          "min_m": [
+            -0.16076,
+            0.0,
+            -0.092
+          ],
+          "max_m": [
+            0.14885,
+            0.168,
+            0.092
+          ]
+        }
+      }
+    },
+    "piyola": {
+      "label": "Пиёла | Pair of tea bowls",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "piyola_near.glb",
+          "sha256": "e72a03c0f0535bc251352aa42b937d71e643360350e77ae23a20321b072c313f",
+          "bytes": 61160,
+          "vertices": 1644,
+          "triangles": 2340,
+          "triangle_cap": 2450,
+          "material_slots": 1,
+          "min_m": [
+            -0.122,
+            0.0,
+            -0.075
+          ],
+          "max_m": [
+            0.122,
+            0.053,
+            0.075
+          ]
+        },
+        "far": {
+          "file": "piyola_far.glb",
+          "sha256": "b58cf52e4c56a1556940985e170951f14c0054363c4d8b5118555c58f0602bce",
+          "bytes": 14684,
+          "vertices": 396,
+          "triangles": 420,
+          "triangle_cap": 435,
+          "material_slots": 1,
+          "min_m": [
+            -0.122,
+            0.0,
+            -0.075
+          ],
+          "max_m": [
+            0.122,
+            0.053,
+            0.075
+          ]
+        }
+      }
+    },
+    "non": {
+      "label": "Нон | Stamped flatbread",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "non_near.glb",
+          "sha256": "ae5df45bcab8715c4bc60ed12b0b007eba6a9a5c188bf14e05aa54e2dc5751f7",
+          "bytes": 73352,
+          "vertices": 1932,
+          "triangles": 3020,
+          "triangle_cap": 3100,
+          "material_slots": 1,
+          "min_m": [
+            -0.13673,
+            0.0,
+            -0.14127
+          ],
+          "max_m": [
+            0.13927,
+            0.042,
+            0.13492
+          ]
+        },
+        "far": {
+          "file": "non_far.glb",
+          "sha256": "f70ed7ed88ec53951c31541f61f1faa5e2b3eb041ea7534a0b10a4f97a2f0dbd",
+          "bytes": 9720,
+          "vertices": 248,
+          "triangles": 276,
+          "triangle_cap": 290,
+          "material_slots": 1,
+          "min_m": [
+            -0.13475,
+            0.0,
+            -0.13923
+          ],
+          "max_m": [
+            0.13725,
+            0.042,
+            0.13277
+          ]
+        }
+      }
+    },
+    "low_table": {
+      "label": "Миз | Short carved table",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.6,
+          0.266,
+          0.6
+        ],
+        "center_m": [
+          0,
+          0.133,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "low_table_near.glb",
+          "sha256": "5d9f35d4e0eb2e02b0fecd9dce0a2891600ae958997413fdb82705c5aea88aec",
+          "bytes": 100320,
+          "vertices": 2948,
+          "triangles": 2780,
+          "triangle_cap": 2900,
+          "material_slots": 1,
+          "min_m": [
+            -0.451,
+            0.0,
+            -0.451
+          ],
+          "max_m": [
+            0.451,
+            0.266,
+            0.451
+          ]
+        },
+        "far": {
+          "file": "low_table_far.glb",
+          "sha256": "ed8fca842a51d8fc88bfa043ae2ff5806dce5b4137f6f610cc3b4700c84e1565",
+          "bytes": 16276,
+          "vertices": 480,
+          "triangles": 292,
+          "triangle_cap": 340,
+          "material_slots": 1,
+          "min_m": [
+            -0.451,
+            0.0,
+            -0.451
+          ],
+          "max_m": [
+            0.451,
+            0.266,
+            0.451
+          ]
+        }
+      }
+    },
+    "sanduq": {
+      "label": "Сандуқ | Painted chest",
+      "proxy_hint": {
+        "kind": "box",
+        "size_m": [
+          0.868,
+          0.42,
+          0.42
+        ],
+        "center_m": [
+          0,
+          0.21,
+          0
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "sanduq_near.glb",
+          "sha256": "b2a09abdc5e57bee4f39aee6ac0b3d0128190ba8f8342007e5773f21c4b105f1",
+          "bytes": 66288,
+          "vertices": 2128,
+          "triangles": 936,
+          "triangle_cap": 980,
+          "material_slots": 1,
+          "min_m": [
+            -0.4635,
+            0.0,
+            -0.232
+          ],
+          "max_m": [
+            0.4635,
+            0.44,
+            0.252
+          ]
+        },
+        "far": {
+          "file": "sanduq_far.glb",
+          "sha256": "976c52f905b5d14fa46318b2e87412d9357e56841a66c18a642384f60d469f6e",
+          "bytes": 15476,
+          "vertices": 480,
+          "triangles": 160,
+          "triangle_cap": 170,
+          "material_slots": 1,
+          "min_m": [
+            -0.457,
+            0.0,
+            -0.232
+          ],
+          "max_m": [
+            0.457,
+            0.439,
+            0.241
+          ]
+        }
+      }
+    },
+    "kurpacha": {
+      "label": "Кӯрпача | Folded cotton pad",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "kurpacha_near.glb",
+          "sha256": "da313f6a1a74d8822f4ff095035cf186a6e7ef41e3d2176faf1f4a33ba79fc8a",
+          "bytes": 48824,
+          "vertices": 1194,
+          "triangles": 2376,
+          "triangle_cap": 2600,
+          "material_slots": 1,
+          "min_m": [
+            -0.4689,
+            0.0,
+            -0.22924
+          ],
+          "max_m": [
+            0.46577,
+            0.196,
+            0.23028
+          ]
+        },
+        "far": {
+          "file": "kurpacha_far.glb",
+          "sha256": "4740f74ffb11bb1c594acc8926f2348decd8d3232c9bff03bf68a6b7ac15aa14",
+          "bytes": 6064,
+          "vertices": 126,
+          "triangles": 240,
+          "triangle_cap": 270,
+          "material_slots": 1,
+          "min_m": [
+            -0.468,
+            0.0,
+            -0.2288
+          ],
+          "max_m": [
+            0.46488,
+            0.196,
+            0.22984
+          ]
+        }
+      }
+    },
+    "doira": {
+      "label": "Доира | Resting frame drum",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "doira_near.glb",
+          "sha256": "d43306952dadad6dc084b707708bd03743ceb7dfd9aa15f50183c09687c5063a",
+          "bytes": 74496,
+          "vertices": 2148,
+          "triangles": 2204,
+          "triangle_cap": 2450,
+          "material_slots": 1,
+          "min_m": [
+            -0.222,
+            0.0,
+            -0.09458
+          ],
+          "max_m": [
+            0.222,
+            0.43335,
+            0.09471
+          ]
+        },
+        "far": {
+          "file": "doira_far.glb",
+          "sha256": "a2722f38cb49b095368d5d1a62ec28d83caf3fb71b55677b0ffab5c1736d0b97",
+          "bytes": 9712,
+          "vertices": 248,
+          "triangles": 276,
+          "triangle_cap": 290,
+          "material_slots": 1,
+          "min_m": [
+            -0.219,
+            0.0,
+            -0.09541
+          ],
+          "max_m": [
+            0.219,
+            0.43448,
+            0.0936
+          ]
+        }
+      }
+    },
+    "toqi": {
+      "label": "Тоқӣ | Embroidered cap",
+      "proxy_hint": null,
+      "lod": {
+        "near": {
+          "file": "toqi_near.glb",
+          "sha256": "1e983f65b5928cbc4f9ab117784707e2f36e95f097338e452af4b070425e7a74",
+          "bytes": 65236,
+          "vertices": 1716,
+          "triangles": 2684,
+          "triangle_cap": 2750,
+          "material_slots": 1,
+          "min_m": [
+            -0.096,
+            0.0,
+            -0.096
+          ],
+          "max_m": [
+            0.096,
+            0.083,
+            0.096
+          ]
+        },
+        "far": {
+          "file": "toqi_far.glb",
+          "sha256": "485ca1ab1b100233f3984af823cd92af1ee706d25dbcf0e4527da5b18a87a9bf",
+          "bytes": 11464,
+          "vertices": 300,
+          "triangles": 332,
+          "triangle_cap": 350,
+          "material_slots": 1,
+          "min_m": [
+            -0.095,
+            0.0,
+            -0.095
+          ],
+          "max_m": [
+            0.095,
+            0.082,
+            0.095
+          ]
+        }
+      }
+    }
+  }
+}
