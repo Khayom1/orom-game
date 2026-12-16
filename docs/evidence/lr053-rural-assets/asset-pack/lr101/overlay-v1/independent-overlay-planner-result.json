@@ -1,0 +1,116 @@
+{
+  "additional_graph_and_source_refusals": [
+    "promoted activation",
+    "APK claim",
+    "unverified device promoted",
+    "drop mobile hold",
+    "omit one selected ID",
+    "mat old declared dependency",
+    "copy prior selector into current role",
+    "cache old collision into mat",
+    "partial native replacement",
+    "fake custodian control",
+    "nested duplicate JSON",
+    "duplicate privileged field",
+    "nonfinite bytes",
+    "truncated receipt",
+    "missing ownership ledger",
+    "missing anchor hash",
+    "missing optional collision source",
+    "extra unregistered bundle input",
+    "duplicate ID",
+    "unknown ID",
+    "empty ID"
+  ],
+  "all_nine_holds_preserved": true,
+  "dependency_inventory_sha256": "79b634d0d8058653c7cdedbdcb8013cd339008fd151f412e6cf2743dbb0d4c3c",
+  "exact_replays": {
+    "default": "7cf6c8c94a12e489cb8bd636f2359a62f4af8a9cbdfcc2ae774a0f3836d3d4dc",
+    "du_mat_local": "7dd5a2c3d7272209638138b323142b0463daaf96db621e0a9ba0558a76dec086",
+    "six_handoffs": "e3dccf8a05df0ee36a356f2f66009521a4ed2271f5a1e31333d79c0e6f1dd39a",
+    "stock_archive_reference_only": "35eed23ebe2f803d4ee0e24061d8f9898cbbc6f21a070c814a12af7e8755301c"
+  },
+  "independent_cli_selection_lattice": {
+    "allowed": 112,
+    "refused": 144,
+    "total": 256
+  },
+  "scope": "standalone read-only planner only; not the consumer or native acceptance",
+  "source_inventory_unchanged": true,
+  "upstream_git_subtrees": {
+    "catalog": {
+      "bytes": 155126,
+      "commit": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "files": 7,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr092-catalog-v2",
+      "parent": "bb500a5ffd037e75d6883c19f6e38558999f7bb0",
+      "subtree": "8f75a0520a48c1aaa15b818eeff4dda9cb274387",
+      "top_tree": "b979a55c1a1edd11e19c80fd77bc385b0097960b"
+    },
+    "civic_visual": {
+      "bytes": 130303,
+      "commit": "9cf0e32eb8248aca0c8b9787cc40c34b514e4511",
+      "files": 9,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr087/civic-visual-v1",
+      "parent": "2a20de7fbbd018ee6b892d8d11d541b3ed4b4d6b",
+      "subtree": "04800ea8c731b2347c2357633e520c676cb693ff",
+      "top_tree": "1921492795c4a3043db65d792a959bfdd73cf383"
+    },
+    "clinic_porch": {
+      "bytes": 51935,
+      "commit": "04ad5381a6babcd1660f4a0ce921ead7d085ff93",
+      "files": 6,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr087/clinic-porch-v2",
+      "parent": "8e6b7fefacc2710a685c742ac873347f978f840e",
+      "subtree": "52de4ab477da214af8c76b934d1cbdb4aecf383d",
+      "top_tree": "67f36442bdb0f76f4b7b6f4cb87914c088ab236c"
+    },
+    "du_mat": {
+      "bytes": 282788,
+      "commit": "d67bc39369146c246ac293c4ca9152c96cf86fb7",
+      "files": 9,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr087/houses-entry-mat-v3",
+      "parent": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "subtree": "84cde8dfa2d072ad26368599df2e357d647602f0",
+      "top_tree": "254850feff306550ba32b314dec608a3c442cf87"
+    },
+    "house_transport": {
+      "bytes": 137238,
+      "commit": "b5a09666331acedc5c156273c289c3320ab1b239",
+      "files": 11,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr087/house-transport-v1",
+      "parent": "e8ee2e0b7fb434e1c4730cf6cfd53fee12e949ea",
+      "subtree": "385c3864bf6b87a261cde597ea91007a3ca53e0c",
+      "top_tree": "df21a3e5d3b96712df0dbd438a65dafd77f39313"
+    },
+    "materializer": {
+      "bytes": 91518,
+      "commit": "b07e2056efbec859b2d14ca28d576ab3c528f9bf",
+      "files": 7,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr097/consumer-v1",
+      "parent": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "subtree": "eaed0e47d34d79388126680f9d84bad33071acfc",
+      "top_tree": "d4af79f59fbff535bc856eb6411ed6f0b54ff7d0"
+    },
+    "school_lod": {
+      "bytes": 69447,
+      "commit": "2cc0f4639cb2e38fb409dfc33747c1585887bdb1",
+      "files": 6,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr087/school-lod-v1",
+      "parent": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+      "subtree": "181b4e5eda0555d4322e1bb4870622bad9fc78bd",
+      "top_tree": "8b024c9b2cd55208bf06b9ff8be2e24e38c0ef89"
+    },
+    "shop_edges": {
+      "bytes": 95381,
+      "commit": "73964ecaa1b61e0b455eb97cdecd1f9ba12c5100",
+      "files": 7,
+      "folder": "docs/evidence/lr053-rural-assets/asset-pack/lr087/shop-edges-v1",
+      "parent": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+      "subtree": "23d810d00e63c4b0caa0628cf5a1a6563f80931d",
+      "top_tree": "f17b8ef30128209fa86bd1b57dd452f71a451a94"
+    }
+  },
+  "verified_bytes": 4387660,
+  "verified_files": 109
+}

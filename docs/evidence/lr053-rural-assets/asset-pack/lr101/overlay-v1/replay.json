@@ -1,0 +1,126 @@
+{
+  "base_catalog_commit": "87ceda1d0357d6167d7c74414710edcebabc0fbc",
+  "explicit_refusals": {
+    "duplicate_clinic": {
+      "exit": 1,
+      "selected_ids": [
+        "clinic-porch-v2",
+        "clinic-porch-v2"
+      ]
+    },
+    "mat_without_materializer": {
+      "exit": 1,
+      "selected_ids": [
+        "du-mat-v3"
+      ]
+    },
+    "stock_plus_entry": {
+      "exit": 1,
+      "selected_ids": [
+        "house-transport-stock-v1",
+        "house-transport-entry-v2"
+      ]
+    },
+    "transport_plus_mat": {
+      "exit": 1,
+      "selected_ids": [
+        "du-mat-v3",
+        "materializer-v1",
+        "house-transport-entry-v2"
+      ]
+    }
+  },
+  "input_inventory_sha256": "600f0d7f7b3b53543b477305f6fc110cf9444a9221934cdac916b357cbed4490",
+  "ledger_cut": "ab4adf8eda62fb51d43d907b801464003f9a930b",
+  "overlay_lock_sha256": "f4d2f3cdf57539071611ebedfccbb7d8e8fed97427fc0348edacfd90c0d61008",
+  "owner_cut": "b402a920d00f62de5029602d6838eff4b93b6097",
+  "positive_receipts": {
+    "default": {
+      "binding_operations": [],
+      "bytes": 62487,
+      "evidence_operations": [],
+      "hold_count": 9,
+      "integration_exit": 2,
+      "native_authority": false,
+      "selected_ids": [],
+      "sha256": "7cf6c8c94a12e489cb8bd636f2359a62f4af8a9cbdfcc2ae774a0f3836d3d4dc",
+      "source_exit": 0
+    },
+    "du_mat_local": {
+      "binding_operations": [
+        "clinic-porch-v2",
+        "du-mat-v3",
+        "school-lod-v1",
+        "shop-edges-v1"
+      ],
+      "bytes": 86295,
+      "evidence_operations": [
+        "civic-visual-v1",
+        "materializer-v1"
+      ],
+      "hold_count": 9,
+      "integration_exit": 2,
+      "native_authority": false,
+      "selected_ids": [
+        "clinic-porch-v2",
+        "school-lod-v1",
+        "shop-edges-v1",
+        "civic-visual-v1",
+        "materializer-v1",
+        "du-mat-v3"
+      ],
+      "sha256": "7dd5a2c3d7272209638138b323142b0463daaf96db621e0a9ba0558a76dec086",
+      "source_exit": 0
+    },
+    "six_handoffs": {
+      "binding_operations": [
+        "clinic-porch-v2",
+        "school-lod-v1",
+        "shop-edges-v1"
+      ],
+      "bytes": 86243,
+      "evidence_operations": [
+        "civic-visual-v1",
+        "house-transport-entry-v2",
+        "materializer-v1"
+      ],
+      "hold_count": 9,
+      "integration_exit": 2,
+      "native_authority": false,
+      "selected_ids": [
+        "clinic-porch-v2",
+        "school-lod-v1",
+        "shop-edges-v1",
+        "civic-visual-v1",
+        "house-transport-entry-v2",
+        "materializer-v1"
+      ],
+      "sha256": "e3dccf8a05df0ee36a356f2f66009521a4ed2271f5a1e31333d79c0e6f1dd39a",
+      "source_exit": 0
+    },
+    "stock_archive_reference_only": {
+      "binding_operations": [],
+      "bytes": 66545,
+      "evidence_operations": [
+        "house-transport-stock-v1"
+      ],
+      "hold_count": 9,
+      "integration_exit": 2,
+      "native_authority": false,
+      "selected_ids": [
+        "house-transport-stock-v1"
+      ],
+      "sha256": "35eed23ebe2f803d4ee0e24061d8f9898cbbc6f21a070c814a12af7e8755301c",
+      "source_exit": 0
+    }
+  },
+  "schema": "orom.j2.overlay-replay/1",
+  "selection_lookups": {
+    "refused": 144,
+    "subsets": 256,
+    "valid": 112
+  },
+  "suite_passed": 20,
+  "verified_input_bytes": 4387660,
+  "verified_input_files": 109
+}
