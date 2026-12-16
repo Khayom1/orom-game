@@ -1,0 +1,334 @@
+{
+  "additional_geometric_witness": {
+    "distant_board_ray_px": 72.5370518,
+    "near_hit_before_far_wall": true,
+    "off_axis_exit_and_return": {
+      "School_Door_L": {
+        "exit": {
+          "far_visual": [],
+          "near_visual": [
+            0.07486033539532294,
+            "School_Door_L"
+          ],
+          "same_proxy_range_z_m": [
+            2.76,
+            2.96
+          ]
+        },
+        "reverse": {
+          "far_visual": [],
+          "near_visual": [
+            0.8284916196788489,
+            "School_Door_L"
+          ],
+          "same_proxy_range_z_m": [
+            2.76,
+            2.96
+          ]
+        }
+      },
+      "School_Door_R": {
+        "exit": {
+          "far_visual": [],
+          "near_visual": [
+            0.07486033539532294,
+            "School_Door_R"
+          ],
+          "same_proxy_range_z_m": [
+            2.76,
+            2.96
+          ]
+        },
+        "reverse": {
+          "far_visual": [],
+          "near_visual": [
+            0.8284916196788489,
+            "School_Door_R"
+          ],
+          "same_proxy_range_z_m": [
+            2.76,
+            2.96
+          ]
+        }
+      }
+    }
+  },
+  "candidate_sha256": {
+    "README.md": "88e7726a33ef36fa63a8da18b7f97de76e4f8b85ba20f64413a9a8bf13d83669",
+    "school-lod-contract.json": "9a297e3e03759938e197b2d839d4b686fe0b034fb346b88cea3f9f5e6bf80271",
+    "school-lod-evidence.json": "e5f4489418f6e28b8ffce8f99d0847aa24163e1772373d9173364bacba9a87ae",
+    "verify_school_lod.py": "380d440bd76a8c8b93c9431d09a4984fc68a307a6eaed75c049f061674965d29"
+  },
+  "fixed_proxy_git_blob": "abb30bb9d0f10a91a8e31fd4865da5155d73503a",
+  "independent_binary_witness": {
+    "mesh_actual_nodes": {
+      "far": {
+        "School_Pavilion": {
+          "bounds_m": [
+            [
+              -5.960000038146973,
+              -0.25,
+              -4.800000190734863
+            ],
+            [
+              5.960000038146973,
+              5.144499778747559,
+              4.800000190734863
+            ]
+          ],
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "triangles": 588
+        }
+      },
+      "near": {
+        "School_Door_L": {
+          "bounds_m": [
+            [
+              -1.8899999976158142,
+              0.014999999999999902,
+              2.802000000178814
+            ],
+            [
+              -0.95,
+              2.384999885559082,
+              2.955999999344349
+            ]
+          ],
+          "pivot_m": [
+            -0.95,
+            0.015,
+            2.835
+          ],
+          "triangles": 48
+        },
+        "School_Door_R": {
+          "bounds_m": [
+            [
+              0.95,
+              0.014999999999999902,
+              2.802000000178814
+            ],
+            [
+              1.8899999976158142,
+              2.384999885559082,
+              2.955999999344349
+            ]
+          ],
+          "pivot_m": [
+            0.95,
+            0.015,
+            2.835
+          ],
+          "triangles": 48
+        },
+        "School_Pavilion": {
+          "bounds_m": [
+            [
+              -5.960000038146973,
+              -0.25,
+              -4.828920364379883
+            ],
+            [
+              5.960000038146973,
+              5.15556001663208,
+              4.828920364379883
+            ]
+          ],
+          "pivot_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "triangles": 4090
+        }
+      }
+    },
+    "near_only_desk_rays": {
+      "-1": {
+        "desktop_target_xyz_m": [
+          -1.48,
+          0.72,
+          1.54
+        ],
+        "eye_xyz_m": [
+          0,
+          1.28,
+          1.86
+        ],
+        "far_hits": 0,
+        "near_first_hit_fraction": 0.95
+      },
+      "1": {
+        "desktop_target_xyz_m": [
+          1.48,
+          0.72,
+          1.54
+        ],
+        "eye_xyz_m": [
+          0,
+          1.28,
+          1.86
+        ],
+        "far_hits": 0,
+        "near_first_hit_fraction": 0.8526786
+      }
+    },
+    "stock_git_blobs": {
+      "school.json": "6f5b9929eb5d72430d1167d545be3db59eec8bc0",
+      "school_far.glb": "060456e5fd5c5073d6f56d264d6403ca58c0c6d0",
+      "school_near.glb": "8ea41a9bb540c19d8aacbf9667d4f1a3dee9b7c0"
+    },
+    "stock_off_axis_and_parked_leaf_rays": {
+      "leaf_-1": {
+        "far_hits": 0,
+        "first_hit_distance_fraction": 0.8661458,
+        "first_visible_node": "School_Door_L",
+        "front_of_wall_target_xyz_m": [
+          -1.395,
+          1.4,
+          2.76
+        ],
+        "outside_xyz_m": [
+          -1.77,
+          1.4,
+          3.72
+        ]
+      },
+      "leaf_1": {
+        "far_hits": 0,
+        "first_hit_distance_fraction": 0.8661458,
+        "first_visible_node": "School_Door_R",
+        "front_of_wall_target_xyz_m": [
+          1.395,
+          1.4,
+          2.76
+        ],
+        "outside_xyz_m": [
+          1.77,
+          1.4,
+          3.72
+        ]
+      },
+      "room_axis_-1_1.0": {
+        "hits_by_lod": {
+          "far": 0,
+          "near": 0
+        },
+        "outside_xyz_m": [
+          -1.0,
+          1.38,
+          4.66
+        ],
+        "room_xyz_m": [
+          0.15,
+          1.38,
+          0.48
+        ]
+      },
+      "room_axis_-1_1.15": {
+        "hits_by_lod": {
+          "far": 0,
+          "near": 0
+        },
+        "outside_xyz_m": [
+          -1.15,
+          1.38,
+          4.66
+        ],
+        "room_xyz_m": [
+          0.15,
+          1.38,
+          0.48
+        ]
+      },
+      "room_axis_-1_1.3": {
+        "hits_by_lod": {
+          "far": 0,
+          "near": 0
+        },
+        "outside_xyz_m": [
+          -1.3,
+          1.38,
+          4.66
+        ],
+        "room_xyz_m": [
+          0.15,
+          1.38,
+          0.48
+        ]
+      },
+      "room_axis_1_1.0": {
+        "hits_by_lod": {
+          "far": 0,
+          "near": 0
+        },
+        "outside_xyz_m": [
+          1.0,
+          1.38,
+          4.66
+        ],
+        "room_xyz_m": [
+          -0.15,
+          1.38,
+          0.48
+        ]
+      },
+      "room_axis_1_1.15": {
+        "hits_by_lod": {
+          "far": 0,
+          "near": 0
+        },
+        "outside_xyz_m": [
+          1.15,
+          1.38,
+          4.66
+        ],
+        "room_xyz_m": [
+          -0.15,
+          1.38,
+          0.48
+        ]
+      },
+      "room_axis_1_1.3": {
+        "hits_by_lod": {
+          "far": 0,
+          "near": 0
+        },
+        "outside_xyz_m": [
+          1.3,
+          1.38,
+          4.66
+        ],
+        "room_xyz_m": [
+          -0.15,
+          1.38,
+          0.48
+        ]
+      }
+    }
+  },
+  "independent_policy": {
+    "far_history_quiet_loss_resident": "NEAR",
+    "far_history_quiet_loss_unavailable": "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR",
+    "independent_tri_state_cases": 209952,
+    "malformed_values_refused": [
+      "positive_infinity",
+      "negative_infinity",
+      "nan",
+      "bool_pixel_width",
+      "string_width",
+      "negative_width",
+      "missing_other_view_signal",
+      "bad_visibility_tri_value",
+      "bad_quiet_value",
+      "bad_last_visual_state"
+    ],
+    "mode_and_match_cases": 64,
+    "source_only_never_far": true
+  },
+  "scope": "source geometry and pure state only. Native, mode approval, device and APK untested"
+}

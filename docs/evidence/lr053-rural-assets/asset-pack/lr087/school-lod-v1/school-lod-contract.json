@@ -1,0 +1,161 @@
+{
+  "guard_volumes": {
+    "classification": "Conservative trigger regions, not new colliders or certified support. The signed route still ends at the supported gallery and does not certify the external forecourt.",
+    "coordinates": "unmirrored shell meters +Y up +Z front; apply same rigid inverse as exact shader/draw asset; not collision",
+    "exact_parked_visual_leaf_bounds_m": {
+      "School_Door_L": [
+        [
+          -1.89,
+          0.015,
+          2.802
+        ],
+        [
+          -0.95,
+          2.38499989,
+          2.956
+        ]
+      ],
+      "School_Door_R": [
+        [
+          0.95,
+          0.015,
+          2.802
+        ],
+        [
+          1.89,
+          2.38499989,
+          2.956
+        ]
+      ]
+    },
+    "material_scope": "Stock glazing is opaque at static test points. Do not use those rays as a general frustum/occlusion certificate, and do not generate runtime occluders or assume transparent override parity.",
+    "near_only_classroom_aabb_m": [
+      [
+        -5.17,
+        -0.02,
+        -4.31
+      ],
+      [
+        5.17,
+        3.38,
+        2.97
+      ]
+    ],
+    "padded_parked_view_or_swept_bounds_m": {
+      "School_Door_L": [
+        [
+          -1.91,
+          -0.005,
+          2.782
+        ],
+        [
+          -0.93,
+          2.40499989,
+          2.976
+        ]
+      ],
+      "School_Door_R": [
+        [
+          0.93,
+          -0.005,
+          2.782
+        ],
+        [
+          1.91,
+          2.40499989,
+          2.976
+        ]
+      ]
+    },
+    "portal_conservative_view_aabb_m": [
+      [
+        -1.09,
+        0.0,
+        2.27
+      ],
+      [
+        1.09,
+        2.42,
+        2.97
+      ]
+    ],
+    "room_gallery_presence_aabb_m": [
+      [
+        -5.6,
+        -0.25,
+        -4.35
+      ],
+      [
+        5.6,
+        3.38,
+        4.35
+      ]
+    ],
+    "swept_visibility": "Keep near when an actor or its eye/shoulder/lookback can expose the room/parked leaves during ingress/egress. Invalidate negative visibility across camera cuts, interpolation, teleport/reload, fixture changes, view expansion, pending occupants, LOD switching and stale/partial camera data.",
+    "visibility_inputs": "Use every rendering eye/feed that can expose the school and its full frustum, including off-axis portions. A negative center ray is never proof. All negative results must honor exact pose/materials, clip planes and reviewed occlusion; otherwise unknown."
+  },
+  "measured_source_budgets": {
+    "added_colliders": 0,
+    "added_visual_triangles": 0,
+    "far_triangles": 588,
+    "near_triangles": 4186
+  },
+  "native_holds": {
+    "a35_or_fps_verified": false,
+    "native_lod_camera_occupancy_or_site_verified": false,
+    "revalidate": "J1 must measure all-view oblique and reverse exit, camera-cut/swept/pitch behavior, occupant arrival/seat persistence, visual-to-proxy fit and shade, dropout-safe near preload/recovery, identical collision on swaps, ordinary controls, forecourt terrain support separately and Galaxy A35 memory/thermal/frame timing. Keep near or defer until exact-source runtime gate is accepted.",
+    "runtime_owner": "J1"
+  },
+  "policy": {
+    "candidate_trial_requires_native_approval": true,
+    "far_trial": "Only with every safety gate positively reconciled, a stable complete quiet/exclusion window and lead-time to re-admit near. Downgrade below 100 px, restore at 130 px or immediately on any trigger. A preexisting far can remain only within the quiet-safe hysteresis zone.",
+    "last_two_must_be_true_for_far": true,
+    "malformed_or_stale": "Retain/defer near. Never treat unknown, missing inputs, or arbitrary transform as safe negative.",
+    "multi_camera_and_future_pose": "Status false needs proof across all relevant views; the complete quiet/exclusion window must also guarantee sufficient future near re-admission lead time at the validated loading/prediction horizon. Horizon and readiness remain native gates, not a fixed sleep.",
+    "near_unavailable": "Do not substitute far for occupied, visible or uncertain near. Pre-stage near before interaction and defer a new activation until ready. Do not remove an existing active school or its actors to hide a failed LOD swap.",
+    "null_or_missing_blocks_far": true,
+    "quiet_exclusion_required_even_when_already_far": true,
+    "source_default": "near only; if unavailable, defer new activation or retain the last proven valid near without actor despawn",
+    "thresholds_not_device_performance": true,
+    "tri_state_signals": [
+      "actor_presence",
+      "camera_inside_or_exit_active",
+      "any_camera_view_may_see_room_or_leaves",
+      "swept_view_or_shoulder_may_touch_guard",
+      "arrival_or_interaction_pending",
+      "parked_leaf_state_exact",
+      "occlusion_visibility_and_materials_proven"
+    ],
+    "true_means_near_first_five": true,
+    "width_px_downgrade_strictly_below": 100,
+    "width_px_upgrade_at_or_above": 130
+  },
+  "required_fixed_route_contract": {
+    "commit": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+    "exactly_one_fixed_proxy_set": true,
+    "git_blob": "abb30bb9d0f10a91a8e31fd4865da5155d73503a",
+    "path": "../school-route-v1/school-proxies-v2.json",
+    "proxy_count": 23,
+    "sha256": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac"
+  },
+  "schema": "orom.lr097.school-lod-compatibility/1",
+  "scope": "data-only compatibility overlay; no engine state, placement, runtime or device acceptance",
+  "state_ownership": {
+    "do_not_move_or_despawn_residents_furniture_interaction_state": "J1 may only swap visual shells, not actors, names, collision, interaction or authored prop state.",
+    "doors": "Static shown-open leaves at original pair only. Do not animate them or rely on parked boxes out of that pose.",
+    "fixed_proxy_and_parked_leaf_state_does_not_swap": true,
+    "scene_state_independent_of_visual_lod": true
+  },
+  "stock_visuals": {
+    "commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+    "git_blobs": {
+      "school_far.glb": "060456e5fd5c5073d6f56d264d6403ca58c0c6d0",
+      "school_near.glb": "8ea41a9bb540c19d8aacbf9667d4f1a3dee9b7c0"
+    },
+    "path": "../school",
+    "sha256": {
+      "school_far.glb": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212",
+      "school_near.glb": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47"
+    }
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "approved_to_build_apk": false,
+  "contract_sha256": "9a297e3e03759938e197b2d839d4b686fe0b034fb346b88cea3f9f5e6bf80271",
+  "native_lod_placement_verified": false,
+  "offline_policy_model": {
+    "bad_width_values_refused": [
+      "nan",
+      "minus",
+      "infinite",
+      "boolean"
+    ],
+    "centered_frame_ray_not_visibility_certificate": true,
+    "clock_free_quiet_input_must_come_from_reviewed_native_controller": true,
+    "concrete_near_overrides": {
+      "camera_or_occlusion_unknown": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ],
+      "oblique_second_eye": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ],
+      "occupied_while_looking_out": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ],
+      "one_swept_exit_frame": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ],
+      "pending_enter_soon": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ],
+      "small_visible_board": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ],
+      "unparked_or_animated_leaf": [
+        "NEAR",
+        "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      ]
+    },
+    "explicit_transition_sequence": [
+      {
+        "case": "far_outside_all_views",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "FAR"
+      },
+      {
+        "case": "arriving_actor",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "NEAR"
+      },
+      {
+        "case": "gallery_exit_lookback",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "NEAR"
+      },
+      {
+        "case": "current_frustum_uncertain",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "NEAR"
+      },
+      {
+        "case": "safe_quiet_window_not_complete",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "NEAR"
+      },
+      {
+        "case": "safe_exit_proven_after_quiet",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "FAR"
+      },
+      {
+        "case": "preexisting_far_loses_quiet_or_preload_horizon",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "NEAR"
+      },
+      {
+        "case": "quiet_and_preload_horizon_restored",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "FAR"
+      },
+      {
+        "case": "headset_secondary_view_now_active",
+        "fixed_proxy_hash_always": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+        "result": "DEFER_NEW_OR_RETAIN_LAST_PROVEN_NEAR"
+      }
+    ],
+    "typed_tri_state_combinations": 131220
+  },
+  "route_collider_source": "8c710e18bc76e46c8f5ec870778329f44d858be9",
+  "school_source": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+  "scope": "actual glTF mesh rays and offline state only",
+  "source_inputs_sha256": {
+    "school-proxies-v2.json": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+    "school_far.glb": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212",
+    "school_near.glb": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47"
+  },
+  "source_view_witnesses": {
+    "distant_center_under_100_px": {
+      "eye_m": [
+        0,
+        1.6,
+        95
+      ],
+      "far_to_target": null,
+      "look_target_m": [
+        0,
+        1.8,
+        -3.8575
+      ],
+      "projected_near_aabb_width_px": 84.6036232,
+      "ray_crosses_actual_open_front_planes_m": [
+        [
+          0.0,
+          1.78734036,
+          2.4
+        ],
+        [
+          0.0,
+          1.78673343,
+          2.7
+        ]
+      ],
+      "viewport_px": [
+        1280,
+        720
+      ],
+      "visible_chalk_or_board_near": {
+        "hit_distance_m": 98.8502022,
+        "node": "School_Pavilion",
+        "triangle_zero_based": 2683,
+        "xyz_m": [
+          0.0,
+          1.79998483,
+          -3.8499999
+        ]
+      }
+    },
+    "far_benches": 0,
+    "far_parked_leaves": 0,
+    "far_tabletops": 0,
+    "near_benches": 12,
+    "near_parked_leaves": 2,
+    "near_tabletops": 12,
+    "oblique_gallery_cameras": [
+      {
+        "center_opaque_hit": {
+          "hit_distance_m": 1.44405347,
+          "node": "School_Pavilion",
+          "triangle_zero_based": 120,
+          "xyz_m": [
+            -1.9990266,
+            1.62,
+            2.78999996
+          ]
+        },
+        "desk_bank_row_xz_m": [
+          3.44,
+          -1.54
+        ],
+        "desk_far_hit": null,
+        "desk_near_hit": {
+          "hit_distance_m": 7.8986619,
+          "node": "School_Pavilion",
+          "triangle_zero_based": 3530,
+          "xyz_m": [
+            3.22166665,
+            0.74800003,
+            -1.45750002
+          ]
+        },
+        "desk_screen_ndc": [
+          0.71803258,
+          -0.24310357
+        ],
+        "eye_m": [
+          -2.2,
+          1.62,
+          4.22
+        ],
+        "ray_crosses_actual_open_front_planes_m": [
+          [
+            -0.46201087,
+            1.34046853,
+            2.4
+          ],
+          [
+            -0.7484926,
+            1.38654514,
+            2.7
+          ]
+        ],
+        "yaw_probe_deg": 8
+      },
+      {
+        "center_opaque_hit": {
+          "hit_distance_m": 1.44405347,
+          "node": "School_Pavilion",
+          "triangle_zero_based": 845,
+          "xyz_m": [
+            1.9990266,
+            1.62,
+            2.78999996
+          ]
+        },
+        "desk_bank_row_xz_m": [
+          -3.44,
+          -1.54
+        ],
+        "desk_far_hit": null,
+        "desk_near_hit": {
+          "hit_distance_m": 8.2045389,
+          "node": "School_Pavilion",
+          "triangle_zero_based": 2702,
+          "xyz_m": [
+            -3.65833322,
+            0.74800003,
+            -1.45750002
+          ]
+        },
+        "desk_screen_ndc": [
+          -0.77842501,
+          -0.24080862
+        ],
+        "eye_m": [
+          2.2,
+          1.62,
+          4.22
+        ],
+        "ray_crosses_actual_open_front_planes_m": [
+          [
+            0.32203145,
+            1.34046853,
+            2.4
+          ],
+          [
+            0.63158671,
+            1.38654514,
+            2.7
+          ]
+        ],
+        "yaw_probe_deg": -8
+      }
+    ],
+    "off_axis_exit_and_reverse": [
+      {
+        "exit_far": null,
+        "exit_near": {
+          "hit_distance_m": 0.067,
+          "node": "School_Door_L",
+          "triangle_zero_based": 1,
+          "xyz_m": [
+            -1.15,
+            1.58,
+            2.802
+          ]
+        },
+        "fixed_box": "west_leaf_parked",
+        "fixed_entry_fraction": 0.02793296,
+        "fixed_reverse_entry_fraction": 0.74860335,
+        "gallery_to_exit_far": null,
+        "gallery_to_exit_near": {
+          "hit_distance_m": 0.7415,
+          "node": "School_Door_L",
+          "triangle_zero_based": 26,
+          "xyz_m": [
+            -1.15,
+            1.58,
+            2.8885
+          ]
+        },
+        "note": "point sweep outside accepted body center strip; VISUAL mismatch, not camera physics",
+        "offset_sample_x_m": -1.15,
+        "ray_inside_to_gallery_m": [
+          [
+            -1.15,
+            1.58,
+            2.735
+          ],
+          [
+            -1.15,
+            1.58,
+            3.63
+          ]
+        ],
+        "side": "west"
+      },
+      {
+        "exit_far": null,
+        "exit_near": {
+          "hit_distance_m": 0.067,
+          "node": "School_Door_R",
+          "triangle_zero_based": 0,
+          "xyz_m": [
+            1.15,
+            1.58,
+            2.802
+          ]
+        },
+        "fixed_box": "east_leaf_parked",
+        "fixed_entry_fraction": 0.02793296,
+        "fixed_reverse_entry_fraction": 0.74860335,
+        "gallery_to_exit_far": null,
+        "gallery_to_exit_near": {
+          "hit_distance_m": 0.7415,
+          "node": "School_Door_R",
+          "triangle_zero_based": 27,
+          "xyz_m": [
+            1.15,
+            1.58,
+            2.8885
+          ]
+        },
+        "note": "point sweep outside accepted body center strip; VISUAL mismatch, not camera physics",
+        "offset_sample_x_m": 1.15,
+        "ray_inside_to_gallery_m": [
+          [
+            1.15,
+            1.58,
+            2.735
+          ],
+          [
+            1.15,
+            1.58,
+            3.63
+          ]
+        ],
+        "side": "east"
+      }
+    ],
+    "opaque_stock_window_point_probes": [
+      {
+        "both_opaque": true,
+        "eye_m": [
+          -2.665,
+          1.64,
+          4.31
+        ],
+        "row": "front",
+        "target_m": [
+          -2.665,
+          1.64,
+          1.45
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          -4.36,
+          1.64,
+          4.31
+        ],
+        "row": "front",
+        "target_m": [
+          -4.36,
+          1.64,
+          1.45
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          -6.3,
+          1.85,
+          -2.82
+        ],
+        "row": "side",
+        "target_m": [
+          -3.2,
+          1.85,
+          -2.82
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          -6.3,
+          1.85,
+          -0.81
+        ],
+        "row": "side",
+        "target_m": [
+          -3.2,
+          1.85,
+          -0.81
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          -6.3,
+          1.85,
+          1.18
+        ],
+        "row": "side",
+        "target_m": [
+          -3.2,
+          1.85,
+          1.18
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          2.665,
+          1.64,
+          4.31
+        ],
+        "row": "front",
+        "target_m": [
+          2.665,
+          1.64,
+          1.45
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          4.36,
+          1.64,
+          4.31
+        ],
+        "row": "front",
+        "target_m": [
+          4.36,
+          1.64,
+          1.45
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          6.3,
+          1.85,
+          -2.82
+        ],
+        "row": "side",
+        "target_m": [
+          3.2,
+          1.85,
+          -2.82
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          6.3,
+          1.85,
+          -0.81
+        ],
+        "row": "side",
+        "target_m": [
+          3.2,
+          1.85,
+          -0.81
+        ]
+      },
+      {
+        "both_opaque": true,
+        "eye_m": [
+          6.3,
+          1.85,
+          1.18
+        ],
+        "row": "side",
+        "target_m": [
+          3.2,
+          1.85,
+          1.18
+        ]
+      }
+    ]
+  }
+}
