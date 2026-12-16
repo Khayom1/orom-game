@@ -1,0 +1,48 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files": {
+    "cloud_clear.png": {
+      "sha256": "62ba71399bc8f74d23bd4a7b2843c055eeae65520026cfb0074412a017dc56ef",
+      "size": 4095
+    },
+    "cloud_dusk.png": {
+      "sha256": "ad34d01f5bbe15e560d781d07b115f38bf35c508c2fe59528a2a9d329f6116fe",
+      "size": 7561
+    },
+    "cloud_overcast.png": {
+      "sha256": "1f993a65a22731a8511127393b6d4839e210cf066f4c1ac17399b1127a4dfaac",
+      "size": 11100
+    },
+    "preview.gdshader": {
+      "sha256": "ba67a1c134afafeabaafaa61dfef8e38fbce874f01995a5c71a43f7ac19bacce",
+      "size": 380
+    },
+    "preview_1.tres": {
+      "sha256": "c509e6c99eb5674b193640fac3b92761c5407f5de5f77217b2d0f735a281afbc",
+      "size": 383
+    },
+    "preview_2.tres": {
+      "sha256": "ffc38b11bea287772b00cf54fb26702ae1e7f3e03746db6dce9dd2f165c55ded",
+      "size": 389
+    },
+    "preview_3.tres": {
+      "sha256": "e8edec8fc86a21e9150decb7eeb36acc76b5bb2b9c099ae694ce5d26aef96e20",
+      "size": 381
+    },
+    "sky_clear.png": {
+      "sha256": "6df070dd5e7ad0d64af933feea9d5c880c10cd591d56dd386811b6b8ea1e9377",
+      "size": 722
+    },
+    "sky_dusk.png": {
+      "sha256": "b07de5c859f4a3540c807c0bbc568875f7bffb378789a67833cc57658ea6301a",
+      "size": 720
+    },
+    "sky_overcast.png": {
+      "sha256": "14b3d2d0e25036d4854ad937afd2226f8d26f0a9856f23fdfed4b4472c3aa673",
+      "size": 650
+    }
+  },
+  "license": "Original work created for Khayom / OROM; no external asset permissions required. No separate third-party license asserted.",
+  "provenance": "Original procedural mathematics and geometry; no downloaded assets, extracted game files, or external texture/model inputs.",
+  "scope": 5
+}

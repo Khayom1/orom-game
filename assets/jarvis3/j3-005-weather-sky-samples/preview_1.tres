@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="./sky_clear.png" id="1"]
+[ext_resource type="Texture2D" path="./cloud_clear.png" id="2"]
+[ext_resource type="Shader" path="./preview.gdshader" id="shader"]
+[resource]
+shader = ExtResource("shader")
+shader_parameter/detail_a = ExtResource("1")
+shader_parameter/detail_b = ExtResource("2")
