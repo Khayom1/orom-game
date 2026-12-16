@@ -1,0 +1,220 @@
+{
+  "owner_cut": "7b36ad06126304417e9453978838509971eb0a41",
+  "owner_inbox_blob": "df95e6f63700ec8456396ad9ee928681b8d1f4e0",
+  "records": {
+    "chekal_geo": {
+      "bytes": 37479,
+      "kind": "exact_file",
+      "path": "orom-lr106-housing-chekal/chekal-v1/game/lr106_chekal_housing/chekal_geometry_v1.json",
+      "sha256": "64aaf96ee3d19c24763d5413909e2a30ff7cd18f4c0da7f4ff61ac47c474afe1"
+    },
+    "chekal_layout": {
+      "bytes": 6916,
+      "kind": "exact_file",
+      "path": "orom-lr106-housing-chekal/chekal-v1/game/lr106_chekal_housing/chekal_housing_v1.json",
+      "sha256": "5515122c065dae610c5e2f8a658842e7ddccce9071f9a92c386590b05f832d5b"
+    },
+    "chekal_peer": {
+      "bytes": 8638,
+      "kind": "exact_file",
+      "path": "orom-lr106-chekal-peer/independent-chekal-v1-result.json",
+      "sha256": "09782916c4899a0f2b205f8bca8e6dc93dd7e765aa5ade8f89daff009cdf1bf7"
+    },
+    "chekal_proof": {
+      "bytes": 17974,
+      "kind": "exact_file",
+      "path": "orom-lr106-housing-chekal/chekal-v1/handoff/evidence.json",
+      "sha256": "7a1f408fb61eff02d8c4832092fd479de9e38d365149b6fed44309c74108449f"
+    },
+    "civic": {
+      "bytes": 7770,
+      "kind": "exact_file",
+      "path": "orom-lr106-civic-services/civic-sites-v2/game/lr106_civic_dry/school_source_route.json",
+      "sha256": "64b366cb4cc87c4dc0e7ced949a3826518ec19e34307f8c792381ef251705766"
+    },
+    "civic_proof": {
+      "bytes": 11075,
+      "kind": "exact_file",
+      "path": "orom-lr106-civic-services/civic-sites-v2/civic-v2-source-proof.json",
+      "sha256": "4fdf4ccec5a8fcfc4c74249968babca01bbbb8a83c481a278eb276514847b3a8"
+    },
+    "clinic_retired": {
+      "bytes": 11512,
+      "kind": "exact_file",
+      "path": "orom-lr106-civic-services/civic-sites-v1/game/lr106_civic/sites.json",
+      "sha256": "cb9876979857d035fa19fb19d85509e69da65ede615aa81d2afd13a90615e060"
+    },
+    "goat": {
+      "bytes": 11849,
+      "kind": "exact_file",
+      "path": "orom-lr106-livestock-v2/site-source-receipt.json",
+      "sha256": "6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988"
+    },
+    "goat_admission": {
+      "bytes": 648,
+      "kind": "exact_file",
+      "path": "orom-lr106-livestock-v2/site-admission.NON_RUNNABLE.json",
+      "sha256": "f1435386f280755ad36024789296fa05f6ef7fe6c9bae97d0a1c20077a0e66f6"
+    },
+    "goat_retired": {
+      "bytes": 2427,
+      "kind": "exact_file",
+      "path": "orom-lr106-livestock/site-review.NON_RUNNABLE.json",
+      "sha256": "6822cd4cb9dd56053a579ec0726e5c6aae23e6b422c5753eb3447e0f9c7c6905"
+    },
+    "main": {
+      "blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "bytes": 46651,
+      "kind": "stock_git",
+      "path": "game/main.gd",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    "p023": {
+      "blob": "39d5387244ea1eea582305d71ae207cd79af45bb",
+      "bytes": 7928,
+      "historical_public_ref": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "kind": "exact_file",
+      "path": "orom-lr106-housing-chekal/inputs/bogiston_p023_home.gd",
+      "sha256": "a4964ea75fb87bfa83bd2854e020bb1b856421b3e106d6bc53a2baeb21b96a41"
+    },
+    "parking38": {
+      "blob": "3728f7ad4330c603f0dfefb4497640f259129c40",
+      "bytes": 5562,
+      "historical_public_ref": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "kind": "exact_file",
+      "path": "orom-lr106-housing-chekal/inputs/fleet_parking_catalog.gd",
+      "sha256": "c0db6b7e5d07ee6b827f4ff9921d0ee4a44b221a6cd6905874f8819ba72a1b65"
+    },
+    "pass_wagon": {
+      "blob": "55971268af2ceeab40c6d116965ea4bb2de60849",
+      "bytes": 6272,
+      "kind": "stock_git",
+      "path": "game/pass_wagon.gd",
+      "sha256": "5c0b84f0665d01290a869d8c0ac4f6539984f8a60303e5f01b36e6c2a20f0c9c"
+    },
+    "product_world": {
+      "blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+      "bytes": 45137,
+      "kind": "stock_git",
+      "path": "game/product_world.gd",
+      "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    },
+    "rural_bridge": {
+      "blob": "7acfd7b177413cae9a6c99e7fff92c9667d99560",
+      "bytes": 2013,
+      "kind": "stock_git",
+      "path": "game/rural_bridge.gd",
+      "sha256": "b7e18295d342ba635858352586bad0a673cba5296f24910c8abff74c77ef3e12"
+    },
+    "rural_delivery": {
+      "blob": "242cc3622c59d7f7ae65f09fd4eb2fc17ad49e4e",
+      "bytes": 10356,
+      "kind": "stock_git",
+      "path": "game/rural_delivery.gd",
+      "sha256": "f1ada50e0d319feb1bc8a0d0c35d946c3ae40e799aef01ba3fb7091cde2f61b8"
+    },
+    "rural_layout": {
+      "blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "bytes": 21327,
+      "kind": "stock_git",
+      "path": "game/rural_layout.gd",
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    "rural_pickup": {
+      "blob": "254bcdc6abe9c38d8010f5b68c7bf8f050178aca",
+      "bytes": 13710,
+      "kind": "stock_git",
+      "path": "game/rural_pickup.gd",
+      "sha256": "89a290b43310b499085d367f939acbfcfda1d4cfcfe084e272a382bd4946d615"
+    },
+    "rural_world": {
+      "blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+      "bytes": 30771,
+      "kind": "stock_git",
+      "path": "game/rural_world.gd",
+      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+    },
+    "settlement": {
+      "blob": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+      "bytes": 30759,
+      "kind": "stock_git",
+      "path": "game/settlement.gd",
+      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+    },
+    "shore": {
+      "blob": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "bytes": 6154,
+      "kind": "stock_git",
+      "path": "game/shore.gd",
+      "sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    },
+    "supplement": {
+      "blob": "870bc3b11228538cc36c0acf0bd657d8b723c0ba",
+      "bytes": 9197,
+      "historical_public_ref": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "kind": "exact_file",
+      "path": "orom-lr106-housing-chekal/inputs/rural_home_plots.gd",
+      "sha256": "de3b66f6ee03e31ed0dbae43576f894198b3f53af80ff0ff7f6d4d1039157fb9"
+    },
+    "travel": {
+      "bytes": 4772,
+      "kind": "exact_file",
+      "path": "orom-lr106-travel-spine-v2/game/lr106_travel/travel_spine.gd",
+      "sha256": "e0bef3d166534d3a65f11a1009449655ff955e4ae012b5ba356f061acdfa1fb0"
+    },
+    "travel_peer": {
+      "bytes": 2019,
+      "kind": "exact_file",
+      "path": "orom-lr106-travel-spine-peer/independent-travel-v2-result.json",
+      "sha256": "16f0485b338a26d6b459dcccb622d3e5bdf276aa886d23acf16746955c1c495c"
+    },
+    "travel_proof": {
+      "bytes": 12784,
+      "kind": "exact_file",
+      "path": "orom-lr106-travel-spine-v2/source-replay.json",
+      "sha256": "fca4c9a168877340299c748607781f155ab17b5677b281b57216ac2a51e55e12"
+    },
+    "vehicle": {
+      "blob": "96a752486d3a60a50f44a5af59143af98a7de474",
+      "bytes": 32568,
+      "kind": "stock_git",
+      "path": "game/vehicle.gd",
+      "sha256": "339fad507e693c240a6dfc076146dfd279883ed848db6626f15f255a9cf552a5"
+    },
+    "village_layout": {
+      "blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "bytes": 1747,
+      "kind": "stock_git",
+      "path": "game/village_layout.gd",
+      "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    },
+    "world_stream": {
+      "blob": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+      "bytes": 38607,
+      "kind": "stock_git",
+      "path": "game/world_stream.gd",
+      "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+    },
+    "yoqand_geo": {
+      "bytes": 37368,
+      "kind": "exact_file",
+      "path": "orom-lr106-housing/housing-v3/geometry/yoqand_geometry_v1.json",
+      "sha256": "85c9a2afe4d7cb5ce10d54b71745ac6cb43caa33764514765a2f7ec6d18a9904"
+    },
+    "yoqand_layout": {
+      "bytes": 6192,
+      "kind": "exact_file",
+      "path": "orom-lr106-housing/housing-v3/geometry/yoqand_housing_v1.json",
+      "sha256": "2ca377588384307de2cc49108476bafa5c9c4e7296955a4f76bbfd535c9655ed"
+    },
+    "yoqand_proof": {
+      "bytes": 9520,
+      "kind": "exact_file",
+      "path": "orom-lr106-housing/housing-v3/handoff/evidence.json",
+      "sha256": "8d66adc6f48b8ad72eee5cb32fde800f7544b05e8f2f3b671164c686f255f87e"
+    }
+  },
+  "schema": "orom.lr106.spatial-guard-pin-layer/1",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}
