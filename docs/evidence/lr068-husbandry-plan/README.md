@@ -100,5 +100,37 @@ was rejected before any assertion: a fixture Boolean computed from JSON
 fields needed an explicit GDScript type. The stopped run's log SHA-256 is
 `843b6c8f702fa77376a29dcf195cca45ab605a91ee8090ddad343281e8c45417`.
 The correction declares dynamic-sourced local booleans and a receipt string
-explicitly; no schedule logic or conditions were weakened. Native replay pending. No playable households,
+explicitly; no schedule logic or conditions were weakened. The exact corrected native replay is recorded below. No playable households,
 ownership, world motion, scenes, APK, LAN, or handset performance claimed.
+
+## Exact corrected result
+
+Pinned Godot 4.6.3, code checkpoint `66e497f7656faf88825ab2439d7d4bd86d952ba6`, in a clean detached
+snapshot with all 796 committed blobs verified (23,554,499 source bytes);
+no unstaged assets or previous import state: **68/68**, exit 0.
+
+- 12 exact inventory household rows, 16 planned groups, and 48 authored IDs.
+  Fourteen groups took a bounded turnout with fully fabricated safe
+  clear-weather facilities; the two companions kept distinct refuge
+  routines. Each modeled excursion includes water-supported travel and an
+  explicit return; the single caretaker's movements and work do not overlap.
+- Heavy rain, snow, high wind, heat, wet ground, and unknown all preserved
+  required shelter care. Mixed forecast tests include returning before heat,
+  turnout only after rain clears, and blocking the adult-only light-rain
+  exception when footing or the dependent-group condition fails.
+- Mismatched caretaker, forecast gaps/overlaps, impossible times, inadequate
+  shelter capacity, missing safe water, missing caregiver availability,
+  guardian mismatch, duplicated shelter and partial/duplicate receipts
+  fail closed. Optional missing yard water keeps the shelter schedule.
+- The day 210 snow → day 211 rain → day 212 clear scenario replays the
+  JSON-shaped history and keeps the original inputs unchanged. Only
+  explicitly acknowledged simulated receipts yield a state candidate.
+
+Hashes:
+- Native log SHA-256: `784204ecba9372a83359ae375ac00d6198c546ccd9bf7c892e20c7a6ddf84419`
+- JSON report SHA-256: `2e84cf40e67e6a44ab8e342d09aa11f0545d2e1d3db8b12e39a4b8ed41e419a5`
+- Godot executable SHA-256: `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`
+
+These are simulations of planned rows, not evidence of actual ownership,
+active enclosures or observed animal care. No native world, stored saves,
+LAN, images, release package, or handset performance were exercised.
