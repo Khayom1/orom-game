@@ -319,7 +319,8 @@ func _leg(lamb: bool, far: bool, rear: bool, tints: Dictionary) -> ArrayMesh:
 		barrel.remove_at(1)
 	mesh.tube(barrel, 6 if far else 10, frame, tints["face"], 0.0)
 	var hoof: PackedColorArray = tints["hoof"]
-	var toes: Array[float] = [0.0] if far else [-0.015 * weight, 0.015 * weight]
+	var toes := (PackedFloat32Array([0.0]) if far
+		else PackedFloat32Array([-0.015 * weight, 0.015 * weight]))
 	var toe_width := (0.030 if far else 0.014) * weight
 	for toe in toes:
 		mesh.tube([[h - 0.049, toe * 0.48, toe_z + 0.005, toe_width * 0.83, 0.029 * weight],

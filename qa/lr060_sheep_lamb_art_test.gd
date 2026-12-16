@@ -146,7 +146,7 @@ func _good_tier(figure: Art.Figure, near: bool) -> bool:
 	return true
 
 func _good_materials(near: Array[ArrayMesh], far: Array[ArrayMesh]) -> bool:
-	var material: StandardMaterial3D = near[0].surface_get_material(0)
+	var material := near[0].surface_get_material(0) as StandardMaterial3D
 	if material == null or not material.vertex_color_use_as_albedo or material.roughness < 0.90 \
 			or material.albedo_texture != null or material.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED \
 			or material.cull_mode != BaseMaterial3D.CULL_BACK:
@@ -199,7 +199,7 @@ func _plant_ok(figure: Art.Figure) -> bool:
 	if figure.hoof_contact_local(-1).is_finite() or figure.hoof_contact_local(4).is_finite():
 		return false
 	for i in Art.LEG_NAMES.size():
-		var leg := figure.get_node(NodePath(Art.LEG_NAMES[i])) as MeshInstance3D
+		var leg := figure.get_node(NodePath(String(Art.LEG_NAMES[i]))) as MeshInstance3D
 		var contact := figure.hoof_contact_local(i)
 		if absf((leg.transform * leg.mesh.get_aabb()).position.y - contact.y) > 0.0003:
 			return false

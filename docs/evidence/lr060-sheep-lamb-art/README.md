@@ -17,10 +17,21 @@ This hornless adult has a robust body and low, broad rear pad; the lamb has a ro
 - One shared opaque rough material, vertex colours, no texture/shader load, no per-figure background work. Design caps: 1,800 near / 650 far submitted triangles per animal and six visible mesh parts. The factory caches at most 12 tier combinations (2 stages × 3 palettes × 2 tiers). These are art budgets, not GPU timings or handset FPS.
 - `hoof_contact_local(i)` returns the digit-sole center for each transformed pivot in figure coordinates, without modifying terrain or acting as a collision shape. Numeric art and pivot results cannot substitute for a later Main, actual walk/pen and phone visual gate.
 
+## Verified static shape witness
+
+Read back the three Git blobs from the draft and independently reconstructed the exact authored ring profiles and segment formulas in JavaScript without loading Godot. Each row covers one figure; colors do not change topology. Masks use the same 112×84, 67/68 px-per-metre orthographic projection for both tiers, with triangle fill and identical pose. IoU is the area of intersection divided by the area of union.
+
+| Stage | Near → far triangles | Near bounds in metres, X × Y × Z | Near/far mask IoU: side / front / three-quarter | Maximum near/far bounds-corner difference |
+| --- | ---: | --- | --- | --- |
+| adult | 1688 → 640 | 0.4731 × 0.9126 × 1.2460 | 0.9522 / 0.9514 / 0.9580 | 0.0024 m |
+| lamb | 1640 → 640 | 0.3467 × 0.6920 × 0.7610 | 0.9562 / 0.9593 / 0.9752 | 0.0011 m |
+
+All four reconstructed sole minima were Y=0 in both stages and tiers; no degenerate triangles in the independent reconstruction. These static results do not constitute a Godot parser/run, rendered comparison, working hinge test in the engine, physics query, Main activation, or device-performance evidence.
+
 ## Focused native test
 
 ```sh
 godot --headless --path . -s qa/lr060_sheep_lamb_art_test.gd
 ```
 
-The standalone fixture creates only a synthetic static floor and art figures. Checks cover material/mesh formats, indexed winding, near/far triangle and bounds limits, rasterized silhouettes at side/front/three-quarter views, actual color differences, physical-plane hoof rays, a driven articulation retaining pose through a tier switch, and rejection of unknown stage/coat. It intentionally does not depend on any default world asset. **Native result pending** on the source checkpoint. Not a shipped world or a claim about Android performance.
+The standalone fixture creates only a synthetic static floor and art figures. Checks cover material/mesh formats, indexed winding, near/far triangle and bounds limits, rasterized silhouettes at side/front/three-quarter views, actual color differences, physical-plane hoof rays, a driven articulation retaining pose through a tier switch, and rejection of unknown stage/coat. It intentionally does not depend on any default world asset. **Native result not run.** The selected cloud environment failed twice to attach; no engine or app was started. For an independent scoped run, use verified Godot 4.6.3-stable Linux x86_64 (engine SHA-256 `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`). The two GDScript files are also directly runnable in a disposable Godot project using only its ordinary project.godot with no autoloads or other assets. Bound the single run with an outer 15-second timeout, and require both exit 0 and the final `LR060_SHEEP_LAMB_ART` JSON line to treat native fixture assertions as run. Not a shipped world or a claim about Android performance.
