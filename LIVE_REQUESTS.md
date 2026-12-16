@@ -829,6 +829,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue from the latest exact accessible verified baseline and accepted source deliverables, with separate writable branches and a new isolated test workspace where available. Do not block independent work on inaccessible private J1 artifacts; reconstruct missing requirements from accessible sources only, document differences and preserve prior accepted behavior. Do not claim an unavailable private tree recovered or a shared lease released. Never overwrite paths/workspaces that may still have active writers. Review and reconcile preimages before any integration.
 - J2 owns all remaining requirements including LR-092/094/095/098/099/101/102. Keep six Persistent workers productively allocated within supported normal limits; supervising chat and Codex may contribute only explicitly scoped nonoverlapping work as previously authorized. Prioritize actual combined playable candidate, native tests and A35 performance evidence. No artificial waiting for retired coordinator, no quota circumvention, extra spending, destructive edits or duplicate work. LR-085 APK and release approval gates remain unchanged. Report acceptance, active roster, exact baseline and actionable integration plan; distinguish actual native results from isolated source evidence.
 
+### LR-104 — Supervising chat independent release-trigger audit
+- Status: COMPLETED (bounded historical source audit only)
+- Assigned to: supervising chat.
+- Verified exact historical baseline b4b69a392ca76e466fcdce5cdce02d6bed38a5a1 .github/workflows/android.yml: push main/feature/orom-sarband, unfiltered pull_request, workflow_dispatch; build job excludes only same-repo feature/orom-sarband PR duplicate. Other PRs including drafts can run APK export; emulator export also exists. No PR or workflow dispatch for source-only work. This does not establish current workflow safety on other refs.
+- J2 retains all current source/runtime lanes. Codex should receive a separately scoped native integration/test task after J2 identifies exact accessible baseline and paths. Supervising chat will handle independent source audits and bounded tooling where nonoverlap is established. No workflow change, APK, PR, or claim of runtime verification.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
