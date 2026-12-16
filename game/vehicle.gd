@@ -13,6 +13,7 @@ const Door = preload("res://game/vehicle_door.gd")
 const Instruments = preload("res://game/vehicle_instruments.gd")
 const Shore = preload("res://game/shore.gd")
 const Rural = preload("res://game/rural_layout.gd")
+const SuvSuspensionContact = preload("res://game/suv_suspension_contact.gd")
 const MODEL_PATH := "res://assets/vehicles/sarband_4x4.glb"
 const WHEEL_RADIUS := 0.44
 const SPRING_REST := 0.54
@@ -67,6 +68,7 @@ var speed_needle: MeshInstance3D
 var rpm_needle: MeshInstance3D
 var instruments: Node3D
 var _wiper_clock := 0.0
+var _use_static_road_jounce := false
 var _previous_position := Vector3.ZERO
 var _effect_streams := {}
 # Application pause and focus are independent. Preserve any original player
@@ -91,6 +93,8 @@ func configure(height_function: Callable, climate_model: RefCounted = null) -> v
 
 func _ready() -> void:
 	name = "Sarband4x4"
+	# Household/wagon subclasses use this base solver but are not retuned.
+	_use_static_road_jounce = get_script().resource_path == "res://game/vehicle.gd"
 	add_to_group("orom_vehicle")
 	collision_layer = 16
 	collision_mask = 1 | 2 | 4 | 8 | 16
@@ -463,6 +467,10 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var velocity_at := state.get_velocity_at_local_position(offset)
 		var vertical_velocity := velocity_at.dot(up)
 		var load := clampf(compression[index]*SPRING_RATE-vertical_velocity*SPRING_DAMPER,0.0,26000.0)
+		if _use_static_road_jounce:
+			var support := hit.collider as StaticBody3D
+			if support != null and not (support is AnimatableBody3D) and (support.collision_layer & 1) != 0 and support.constant_linear_velocity.is_zero_approx() and support.constant_angular_velocity.is_zero_approx():
+				load = SuvSuspensionContact.stationary_load(compression[index], velocity_at, up, normal, SPRING_RATE, SPRING_DAMPER, 26000.0)
 		state.apply_force(up*load,anchor_world-state.transform.origin)
 		var wheel_forward := (basis*(Vector3.FORWARD.rotated(Vector3.UP,steering_angle if index<2 else 0.0))).slide(normal).normalized()
 		var wheel_right := wheel_forward.cross(normal).normalized()
