@@ -1,6 +1,7 @@
 extends RefCounted
 ## OROM original two-box «Лола» and three-box «Сафо». No imported silhouettes,
 ## meshes or textures. Build one batch per articulated part, cached by model.
+const Templates=preload("res://game/fleet_art_templates.gd")
 const TRIM := Color("232c33")
 const RUBBER := Color("191c21")
 const RIM := Color("a6afb3")
@@ -275,6 +276,11 @@ func _panels(pivots: Array[Vector3]) -> void:
 
 func build(parent: Node3D, small: bool, color: Color, axles: Array[Vector3],
 		radius: float, pivots: Array[Vector3], front: float, back: float, roof: float, span: float) -> void:
+	if Templates.adopted_compact(parent.get_parent(),parent,"hatchback" if small else "sedan"):return
+	build_original(parent,small,color,axles,radius,pivots,front,back,roof,span)
+
+func build_original(parent:Node3D,small:bool,color:Color,axles:Array[Vector3],
+		radius:float,pivots:Array[Vector3],front:float,back:float,roof:float,span:float)->void:
 	_root = parent
 	_small = small
 	_color = color

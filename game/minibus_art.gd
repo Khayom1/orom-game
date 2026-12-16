@@ -2,6 +2,7 @@ extends RefCounted
 ## «Роҳбалад» short-wheelbase passenger van. Original geometry, SI units,
 ## front -Z. No imported model or logo. Fixed trim is batched by assembly.
 const Model = preload("res://game/model.gd")
+const Templates=preload("res://game/fleet_art_templates.gd")
 const RUBBER := Color("242a30")
 const CHARCOAL := Color("343c47")
 const SILVER := Color("b8c6c8")
@@ -24,6 +25,10 @@ const SHIFT := Vector3(0,.14,-.20)
 var paint := Color("e4e7e3")
 
 func build(van: RigidBody3D, body_color: Color) -> Node3D:
+	var baked:=Templates.adopted_shell(van,"minibus","RohbaladArt",WHEEL_NAMES)
+	return baked if baked!=null else build_original(van,body_color)
+
+func build_original(van:RigidBody3D,body_color:Color)->Node3D:
 	paint = body_color
 	var root := Node3D.new()
 	root.name = "RohbaladArt"
