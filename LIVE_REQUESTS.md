@@ -446,6 +446,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Maintain a live assignment and dependency ledger, avoid duplicate work, coordinate limited engine resources, and review actual diffs and evidence before acceptance. Use only verified GPT-6.3 Astra Ultra workers per LR-037 and follow LR-045/046; preserve zero additional cost and platform limits.
 - Acceptance: demonstrate implemented workflow safeguards with exact commits/configuration and meaningful evidence that conflicting or regressive changes are caught before promotion; report any remaining enforcement limitations honestly. Update status under LR-036/045 and continue substantive game improvements.
 
+### LR-048 — Minimum 21 playable-world vehicles, seven distinct rural vehicle types
+- Status: NEW
+- Assigned to: JARVIS / dedicated vehicle modeling, physics, world integration and optimization workers
+- Owner direction: a small vehicle fleet is unacceptable. Deliver more than 20 actual vehicle instances (minimum 21) distributed meaningfully throughout the playable world, representing at least seven genuinely distinct vehicle types, not merely recolors. Use ordinary contemporary rural Tajikistan vehicles as reference, verified from credible current regional sources and lawful assets.
+- Suggested classes: compact hatchback, sedan, station wagon, SUV, pickup, passenger minibus and light cargo truck; adapt to verified local usage while retaining at least seven distinct classes. Use realistic factory-style standard colors (white, silver, gray, black, dark blue, beige and other documented ordinary colors), appropriate materials and proportions. Avoid unlicensed branding/assets and implausible luxury or racing fleets.
+- Integrate vehicles into ordinary gameplay with usable controls and class-appropriate mass, dimensions, suspension, braking, handling and sound; preserve existing vehicles, ownership and LAN/offline features. Distribute parked/active vehicles naturally; use streaming, pooling, LOD and sleeping physics rather than simulating every instance continuously. Do not shrink the world or reduce existing quality to meet mobile budgets.
+- Acceptance: inventory at least 21 distinct placed/spawned vehicle instances and at least seven distinct playable types, demonstrate ordinary gameplay availability, representative colors and class differences, exact commits and signed APK provenance, measured performance and regression evidence under LR-040/042/046/047. Do not count duplicate test-only spawns or recolors as new types. Follow LR-037/045 and zero additional cost.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
