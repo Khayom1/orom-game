@@ -430,6 +430,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue resolving actionable gaps, reassign qualified workers as needed, and mark COMPLETED only after actual acceptance criteria are verified. Do not conceal failures or falsely claim completion. Respect LR-037 model gate, platform limits, explicit owner stop, permissions and zero additional cost; checkpoint genuine blockers and continue independent authorized work where possible.
 - Acceptance: update current statuses and status definitions consistently, retain historical evidence, and ensure every unfinished request has a concrete continuation or documented blocker. Prioritize LR-039/044 playable fauna and LR-042 regression recovery.
 
+### LR-046 — Fine-grained agent delegation and urgent playable vehicle correction
+- Status: NEW
+- Assigned to: JARVIS / dedicated vehicle and integration workers
+- Owner direction: delegate even small actionable engineering tasks to dedicated verified GPT-6.3 Astra Ultra agents whenever capacity permits. Break work into clear, independently verifiable scopes, replenish assignments immediately, and coordinate shared files. Do not use delegation as a substitute for implementation or create redundant agents; respect LR-037, platform limits and zero additional cost.
+- Owner reports that meaningful vehicle improvements are not apparent in the playable game. Treat this as an urgent user-reported regression or missing delivery, not proof that no source work exists. Reconcile LR-040 with the exact prior signed APK, current source and current playable build. Identify why vehicle changes are absent or insufficient and fix actual integration, availability, distinct vehicle classes, handling and physics. Assign dedicated agents even to small actionable fixes, including assets, spawning, controls, audio, suspension, tires, collision, export and regression checks as applicable.
+- Require normal gameplay evidence of distinct usable vehicles and measurable physical differences, official-source references, exact commits and signed candidate provenance. Do not claim BeamNG parity or device results without evidence. Preserve prior work, LAN/offline functionality, world extent and quality. Update LR-040 and this request under LR-045; continue until verified or genuinely blocked, with resumable handoff.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
