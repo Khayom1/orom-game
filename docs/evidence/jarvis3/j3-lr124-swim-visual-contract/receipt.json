@@ -1,0 +1,70 @@
+{
+  "c5_human_commit": "d834991b5b2d38825b6149fc04fee526568db7dc",
+  "c5_human_receipt_sha256": "1a5504c22dac6269de40f7d92b5533f22aa62358a5500f9f24578f7f4d427d80",
+  "c5_human_tree": "a931e9f0520f8848eb807dac2cd1343908117779",
+  "c5_visual_commit": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+  "c5_visual_receipt_sha256": "b57844798498f3f222e6b2d1e4766799c80e7fc9e0bc44cb51200558aa31b279",
+  "c5_visual_tree": "9839b3946a7c78d5b3f93f8f194e46c6263e5582",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "j2_author_executed": false,
+  "j2_commit": "e06bf3f36bf7210946a4b0a61ddf103053df3c6e",
+  "j2_packet_files": 13,
+  "j2_peer": {
+    "holds": 175,
+    "raw_admissions": 0,
+    "toy_labels": 10
+  },
+  "j2_tree": "9a495325081a9d3dfa5261fbc694bc10a1633f57",
+  "native": {
+    "coordinates": {
+      "compatible_local_control": 1,
+      "creek_immersion_um": 989998,
+      "lake_immersion_um": 1040000,
+      "local_deep_lake": 7,
+      "raw_creek": 7,
+      "raw_lake": 7,
+      "shifted_local_control": 10,
+      "synthetic_actor_shift_um": 20
+    },
+    "diagram_sha256": "1ec0fdfed80267b5251d56b776fe5f1b8039dfbf0ec7f921caa5dbcebf375735",
+    "false_rights_checks": 405,
+    "holds": 42,
+    "labels": 3,
+    "native_ticks": 383,
+    "raw_admissions": 0,
+    "raw_property_reads": 0,
+    "socket_max_error_um": 0,
+    "trace_head_min_um": 62719,
+    "trace_palm_ranges_um": [
+      364043,
+      414972
+    ],
+    "trace_phase_wraps": 2,
+    "trace_sha256": "0bc20c0e791f04011d430840fb17e250ab0fbaf6c0a6dfccbc43889a7a847b75",
+    "trace_values": 200,
+    "verdict_sha256": "05a32f05be7425dfaa956585ac71b8ae5eb00f8bfbeddf6980de3aa98d2e79d7"
+  },
+  "native_runs": 2,
+  "reciprocal_ledger": "a58a9f80917050b6cda9dce8d2f3796e93232d90",
+  "rejected_controls": [
+    "equal native sequence not identity",
+    "wrong role",
+    "wrong epoch",
+    "raw poisoned objects",
+    "visual input water_y",
+    "authority flag changed",
+    "native stale echo denied",
+    "snapshot not immutable"
+  ],
+  "scope": "LR-124 detached swim visual verification. Fixed label only; no raw game/visual bridge.",
+  "source_sha256": {
+    "diagram.gd": "d4eb12d05d2aeefec9e5d20699b0389f0946623ec079260cfb47273b5389cc80",
+    "fixture_label.gd": "845cdd10c65495b8b668bb83a66f06b4b64197c8f3e809cdf196b38894e0d6ca",
+    "pin_manifest.json": "a41cff4eb38ee77bbb29a929183a43dbc717a45bacd1e52498f93a1c2676fbc6",
+    "probe.gd": "d8be28e909cde56359409160bc7806a111418b1a7164b9c59ad8b61dc99dc3cc",
+    "project.godot": "0822f87a8c8cb079502e357831971111550c66280bc64b80c7b83513c90b0b61",
+    "replay.py": "a6c62ae6852c12ca6f8ceff39b41fd1349fca7f70506ceb7ddfbc38ff4116100",
+    "test_receipt.py": "5f13aee3857556f452685fa645c04b22fc75de524686d511aee37d821d200b7f"
+  }
+}

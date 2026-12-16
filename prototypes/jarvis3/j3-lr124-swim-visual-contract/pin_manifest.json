@@ -1,0 +1,26 @@
+{
+  "component": "LR-113-A/124-J3-SWIM-VISUAL",
+  "scope": "diagnostic rig witness and information-only label",
+  "release_evidence": {
+    "reciprocal_ledger_commit": "a58a9f80917050b6cda9dce8d2f3796e93232d90",
+    "j2_public_commit": "e06bf3f36bf7210946a4b0a61ddf103053df3c6e",
+    "j2_tree": "9a495325081a9d3dfa5261fbc694bc10a1633f57",
+    "j2_author_blob": "73b2606c2a5db9a37a6f723c75f806d7dcb03b4f",
+    "j2_author_sha256": "a69c50ce27f9fd2ea74c99a2cb6c3f06d9e4cb006183ce90f0a4256f0f54a145",
+    "j2_peer_blob": "e550192a56eee6c434967a2eafc7c3b6ced05b5b",
+    "j2_peer_sha256": "86b61cceffc30a86c7b4c042da93c040b7c01ba698b10276b78d6e9b4f63104f",
+    "j2_author_or_peer_executed": false
+  },
+  "rig_inputs": {
+    "visual_commit": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+    "visual_tree": "9839b3946a7c78d5b3f93f8f194e46c6263e5582",
+    "human_commit": "d834991b5b2d38825b6149fc04fee526568db7dc",
+    "human_tree": "a931e9f0520f8848eb807dac2cd1343908117779"
+  },
+  "steady_native_water_y": 0.78,
+  "fixed_label": "toy_swim_pose_agrees",
+  "allowed_sink": "offline evidence only",
+  "may_command_visual": false,
+  "raw_producers_joinable": false,
+  "stock_or_native_game_authority": false
+}
