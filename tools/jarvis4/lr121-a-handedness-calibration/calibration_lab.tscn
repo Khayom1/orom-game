@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://calibration_lab.gd" id="1"]
+[ext_resource type="Script" path="res://touch_board.gd" id="2"]
+
+[node name="CalibrationLab" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+script = ExtResource("1")
+
+[node name="Stack" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Stack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 2
+text = "OROM · Ҷойи тугмаҳо ва ҳассосият"
+
+[node name="Tools" type="HFlowContainer" parent="Stack"]
+layout_mode = 2
+
+[node name="Mirror" type="CheckButton" parent="Stack/Tools"]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+text = "Чапдаст"
+
+[node name="Preset" type="OptionButton" parent="Stack/Tools"]
+custom_minimum_size = Vector2(112, 48)
+layout_mode = 2
+
+[node name="GainLabel" type="Label" parent="Stack/Tools"]
+layout_mode = 2
+text = "Ҳассосият"
+
+[node name="Gain" type="HSlider" parent="Stack/Tools"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+min_value = 0.25
+max_value = 2.5
+step = 0.25
+value = 1.0
+
+[node name="Sample" type="Button" parent="Stack/Tools"]
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+text = "Санҷиши ҳаракат"
+
+[node name="Replay" type="Button" parent="Stack/Tools"]
+custom_minimum_size = Vector2(112, 48)
+layout_mode = 2
+text = "Санҷиши такрор"
+
+[node name="Status" type="Label" parent="Stack"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Намунаи ҷудогона"
+
+[node name="Board" type="Control" parent="Stack"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2")
