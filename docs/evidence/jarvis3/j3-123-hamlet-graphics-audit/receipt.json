@@ -1,0 +1,324 @@
+{
+  "a1_commit": "ae988f027550d9d5ee58e3073a5fd16f94f66e69",
+  "a1_tree": "d2e68e9c5b806d90fef779c2c46ccc3dac203513",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "inventory": {
+    "exact_dependency_gltf_files": 12,
+    "exact_source_files": 4,
+    "mount_sha256": {
+      "dependencies/farm/hinged_leaf.gltf": "897b414a9388ff9e5eefadcb6f508549363c4f25b7353dcb729a21067fc6a58d",
+      "dependencies/farm/slat_pallet.gltf": "d56ce627cb06ed95dd17e86df4520af657906eeb6979df57ef09f25dee7710d7",
+      "dependencies/farm/split_rail_fence.gltf": "15f197c4da5341b162fdc9ca117b71b9a3002961c830070c2c421d76280fa2bd",
+      "dependencies/farm/stone_trough.gltf": "419419748a1c96fff2923425f205357970d04940416b5395263e50a920ed227e",
+      "dependencies/farm/straw_stack.gltf": "c068a9dc87f47468b9a215494dfec9903b7b6b3f9a3ba79d7afa38e3b5f6a38b",
+      "dependencies/house/courtyard_facade.gltf": "6d0c46268ad7b1dd6e5375968922deba291a2e4a76b51a1265ad84082dc77a36",
+      "dependencies/rocks/eroded_spur_far.gltf": "adaaab594a1fbf80a0997dc4afafa6300354190ab81457fef704fd88b642b064",
+      "dependencies/rocks/eroded_spur_near.gltf": "843bc81ea9fa862e1f8733d9f9589e920ce8028638b6fcd2f2bf888f4145df2c",
+      "dependencies/rocks/ridgeline_far.gltf": "0441301555f3a138c9d8bce572092cab5ca7cecb80d55293d5bb855f409ac6c9",
+      "dependencies/rocks/ridgeline_near.gltf": "17e0856dfd266a2315bbda251da9379e7b3e12293c51f551da868b8a5448f838",
+      "dependencies/rocks/talus_outcrop_far.gltf": "ca1b79212e77c76e0e5147d9a3cfbcb5c669cab03c7c4758b80c9b2bd7b2e057",
+      "dependencies/rocks/talus_outcrop_near.gltf": "8355eefc26fe44025b9f453cda5d24fe23c2019699f6e3d4bd5e7b4347de4fe9"
+    },
+    "mounted_gltf_bytes": 209169,
+    "source_sha256": {
+      "hamlet.gd": "4aead4132b8127567aeb5c46152c01c4c53d10966d537248ec20e9c5da8bd46e",
+      "hamlet.tscn": "6ac421529e9353715414955a73f434edfde0ea80c6b59b22a455bab50f72cc02",
+      "project.godot": "81546ee41a83fb2205fa468ac933165cd9e870bf89c0931686b3c7ade1cce728",
+      "terrain.gd": "aeb4106497a2b00406fd826b1459ea7acb1ec95675fc8ced2ac7c081d8021833"
+    }
+  },
+  "limits": [
+    "visible-in-tree/camera AABB candidate not actual backend culling or draws",
+    "material texture references and shadow-map configuration not allocated GPU memory",
+    "no native hardware GPU, device, FPS, stock, shared integration, CI or APK"
+  ],
+  "native_headless_audit": {
+    "checks": 1228,
+    "directional_nonshadow": {
+      "camera_count": 1,
+      "candidate_meshes_in_camera_bounds": 23,
+      "candidate_triangles_in_camera_bounds": 14742,
+      "light_count": 1,
+      "lod_far": 6,
+      "lod_near": 3,
+      "material_texture_resources": 0,
+      "material_texture_slots_all_meshes": 0,
+      "opaque_surfaces": 32,
+      "resident_meshes": 32,
+      "resident_surfaces": 32,
+      "resident_triangles": 15366,
+      "shadow_caster_meshes": 0,
+      "shadow_caster_triangles": 0,
+      "shadow_light_count": 0,
+      "shadow_map_edge_px": 0,
+      "terrain_triangles": 12432,
+      "unique_material_resources": 13,
+      "unique_mesh_resources": 14,
+      "visibility_mask": "NNNFFFFFF",
+      "visible_meshes": 23,
+      "visible_opaque_surfaces": 23,
+      "visible_surfaces": 23,
+      "visible_triangles": 14742
+    },
+    "display": "headless",
+    "failures": [],
+    "native_engine": "4.6.3-stable (official)",
+    "negative_controls": {
+      "double_lod_hidden": [
+        "LOD_VISIBILITY_NOT_EXCLUSIVE:WestOutcrop",
+        "RESIDENT_OR_VISIBLE_COUNTS_NOT_EXACT",
+        "TRIANGLE_OR_LOD_TOTALS_NOT_EXACT"
+      ],
+      "double_lod_shown": [
+        "BUDGET_EXCEEDED:visible_surfaces",
+        "LOD_VISIBILITY_NOT_EXCLUSIVE:WestOutcrop",
+        "RESIDENT_OR_VISIBLE_COUNTS_NOT_EXACT",
+        "TRIANGLE_OR_LOD_TOTALS_NOT_EXACT"
+      ],
+      "extra_post_pass": [
+        "UNEXPECTED_ENVIRONMENT_PASS"
+      ],
+      "fractional_policy": [
+        "POLICY_INVALID_OR_LOOSENED"
+      ],
+      "incomplete_policy": [
+        "POLICY_INVALID_OR_LOOSENED"
+      ],
+      "loosened_policy": [
+        "POLICY_INVALID_OR_LOOSENED"
+      ],
+      "material_additional_overlay": [
+        "UNBUDGETED_MATERIAL_OVERLAY"
+      ],
+      "material_secondary_draw_pass": [
+        "UNBUDGETED_MATERIAL_NEXT_PASS"
+      ],
+      "material_texture_injection": [
+        "BUDGET_EXCEEDED:material_texture_resources"
+      ],
+      "material_transparency_injection": [
+        "NONOPAQUE_MATERIAL"
+      ],
+      "missing_required_visibility": [
+        "REQUIRED_VISIBLE_SLOT_HIDDEN:WestPallet",
+        "RESIDENT_OR_VISIBLE_COUNTS_NOT_EXACT",
+        "TRIANGLE_OR_LOD_TOTALS_NOT_EXACT"
+      ],
+      "oversize_shadow_map": [
+        "BUDGET_EXCEEDED:shadow_map_edge_px",
+        "SHADOW_MAP_SETTING_MISMATCH"
+      ],
+      "removed_hidden_lod": [
+        "LOD_PAIR_INCOMPLETE:WestOutcrop",
+        "RESIDENT_OR_VISIBLE_COUNTS_NOT_EXACT",
+        "TRIANGLE_OR_LOD_TOTALS_NOT_EXACT",
+        "UNEXPECTED_MESH_NODE:j3_011_mountain_erosion__eroded_spur_near"
+      ],
+      "shadow_cascade_work_growth": [
+        "UNEXPECTED_SHADOW_CASCADE_MODE"
+      ],
+      "strict_shadow_budget": [
+        "BUDGET_EXCEEDED:shadow_map_edge_px"
+      ],
+      "strict_triangle_cap": [
+        "BUDGET_EXCEEDED:visible_triangles"
+      ],
+      "unbudgeted_multimesh_node": [
+        "UNBUDGETED_VISUAL_INSTANCE_TYPE:MultiMeshInstance3D"
+      ],
+      "unbudgeted_sky_pass": [
+        "UNBUDGETED_SKY_OR_ENVIRONMENT_TEXTURE"
+      ],
+      "unexpected_additional_light": [
+        "BUDGET_EXCEEDED:light_count",
+        "LIGHT_CAMERA_OR_SHADOW_EXACT_POLICY",
+        "NON_DIRECTIONAL_LIGHT",
+        "UNBUDGETED_VISUAL_INSTANCE_TYPE:OmniLight3D"
+      ]
+    },
+    "optional_render_aids_disabled": {
+      "camera_count": 0,
+      "candidate_meshes_in_camera_bounds": 0,
+      "candidate_triangles_in_camera_bounds": 0,
+      "light_count": 0,
+      "lod_far": 6,
+      "lod_near": 3,
+      "material_texture_resources": 0,
+      "material_texture_slots_all_meshes": 0,
+      "opaque_surfaces": 32,
+      "resident_meshes": 32,
+      "resident_surfaces": 32,
+      "resident_triangles": 15366,
+      "shadow_caster_meshes": 0,
+      "shadow_caster_triangles": 0,
+      "shadow_light_count": 0,
+      "shadow_map_edge_px": 0,
+      "terrain_triangles": 12432,
+      "unique_material_resources": 13,
+      "unique_mesh_resources": 14,
+      "visibility_mask": "NNNFFFFFF",
+      "visible_meshes": 23,
+      "visible_opaque_surfaces": 23,
+      "visible_surfaces": 23,
+      "visible_triangles": 14742
+    },
+    "route": {
+      "actual_collision_proxy_ids_unchanged": true,
+      "all_far": {
+        "camera_count": 1,
+        "candidate_meshes_in_camera_bounds": 23,
+        "candidate_triangles_in_camera_bounds": 14556,
+        "light_count": 1,
+        "lod_far": 9,
+        "lod_near": 0,
+        "material_texture_resources": 0,
+        "material_texture_slots_all_meshes": 0,
+        "opaque_surfaces": 32,
+        "resident_meshes": 32,
+        "resident_surfaces": 32,
+        "resident_triangles": 15366,
+        "shadow_caster_meshes": 2,
+        "shadow_caster_triangles": 744,
+        "shadow_light_count": 1,
+        "shadow_map_edge_px": 1024,
+        "terrain_triangles": 12432,
+        "unique_material_resources": 13,
+        "unique_mesh_resources": 14,
+        "visibility_mask": "FFFFFFFFF",
+        "visible_meshes": 23,
+        "visible_opaque_surfaces": 23,
+        "visible_surfaces": 23,
+        "visible_triangles": 14556
+      },
+      "analytic_visible_triangle_ceiling": 15114,
+      "distinct_accepted_lod_masks": 31,
+      "initial": {
+        "camera_count": 1,
+        "candidate_meshes_in_camera_bounds": 23,
+        "candidate_triangles_in_camera_bounds": 14742,
+        "light_count": 1,
+        "lod_far": 6,
+        "lod_near": 3,
+        "material_texture_resources": 0,
+        "material_texture_slots_all_meshes": 0,
+        "opaque_surfaces": 32,
+        "resident_meshes": 32,
+        "resident_surfaces": 32,
+        "resident_triangles": 15366,
+        "shadow_caster_meshes": 2,
+        "shadow_caster_triangles": 744,
+        "shadow_light_count": 1,
+        "shadow_map_edge_px": 1024,
+        "terrain_triangles": 12432,
+        "unique_material_resources": 13,
+        "unique_mesh_resources": 14,
+        "visibility_mask": "NNNFFFFFF",
+        "visible_meshes": 23,
+        "visible_opaque_surfaces": 23,
+        "visible_surfaces": 23,
+        "visible_triangles": 14742
+      },
+      "near_range": [
+        0,
+        5
+      ],
+      "nonfinite_and_oob_refused": 3,
+      "observed_peak": {
+        "camera_count": 1,
+        "candidate_meshes_in_camera_bounds": 23,
+        "candidate_triangles_in_camera_bounds": 14866,
+        "light_count": 1,
+        "lod_far": 4,
+        "lod_near": 5,
+        "material_texture_resources": 0,
+        "material_texture_slots_all_meshes": 0,
+        "opaque_surfaces": 32,
+        "resident_meshes": 32,
+        "resident_surfaces": 32,
+        "resident_triangles": 15366,
+        "shadow_caster_meshes": 2,
+        "shadow_caster_triangles": 744,
+        "shadow_light_count": 1,
+        "shadow_map_edge_px": 1024,
+        "terrain_triangles": 12432,
+        "unique_material_resources": 13,
+        "unique_mesh_resources": 14,
+        "visibility_mask": "FFFNNNNNF",
+        "visible_meshes": 23,
+        "visible_opaque_surfaces": 23,
+        "visible_surfaces": 23,
+        "visible_triangles": 14866
+      },
+      "pair_switches": 105,
+      "peak_observer_local": [
+        0.0,
+        1.70000004768372,
+        -40.0
+      ],
+      "resident_triangle_ceiling": 15366,
+      "route_samples": 298,
+      "switch_work_upper_bound_pairs_per_public_call": 9
+    },
+    "scope": "actual hydrated A1 tree mesh/material/tris/shadow and conservative frustum operations; no renderer, memory, fps"
+  },
+  "native_missing_asset_refusal": {
+    "checks": 2,
+    "errors": [
+      "FIXTURE_BUILD_INCOMPLETE",
+      "FIXTURE_INVENTORY_INCOMPLETE",
+      "LOD_PAIR_INCOMPLETE:NorthRidgeFour",
+      "LOD_PAIR_INCOMPLETE:NorthRidgeOne",
+      "LOD_PAIR_INCOMPLETE:NorthRidgeSix",
+      "LOD_PAIR_INCOMPLETE:NorthRidgeThree",
+      "RESIDENT_OR_VISIBLE_COUNTS_NOT_EXACT",
+      "TRIANGLE_OR_LOD_TOTALS_NOT_EXACT",
+      "UNEXPECTED_MESH_NODE:j3_011_mountain_erosion__ridgeline_near",
+      "UNEXPECTED_MESH_NODE:j3_011_mountain_erosion__ridgeline_near",
+      "UNEXPECTED_MESH_NODE:j3_011_mountain_erosion__ridgeline_near",
+      "UNEXPECTED_MESH_NODE:j3_011_mountain_erosion__ridgeline_near"
+    ],
+    "failures": [],
+    "publisher_interface": {
+      "error": "missing_pinned_dependency:res://dependencies/rocks/ridgeline_far.gltf",
+      "fixture": "fixture:peer-graphics",
+      "owner_world_placement": false,
+      "placement_count": 17,
+      "proxy_count": 0,
+      "ready": false,
+      "rock_pair_count": 5,
+      "scope": "j3-123-rural-environment",
+      "tile_count": 2,
+      "vehicle_or_npc_enrollment": false
+    }
+  },
+  "normal_preflight_and_main_scene_passed": true,
+  "portable_tests": {
+    "normal": 13,
+    "optimized": 13
+  },
+  "producer_packages": [
+    {
+      "alias": "house",
+      "commit": "96363f5bb3a42b1a391ff7ba8963b80f9cf0a1c9",
+      "mounted_files": 1,
+      "producer": "j3-008-tajik-house-exterior",
+      "tree": "7df24c44b069acd1702f003ba0cca97d6eaa40da"
+    },
+    {
+      "alias": "farm",
+      "commit": "49467c88521b615ac4962aab99617cf44980a193",
+      "mounted_files": 5,
+      "producer": "j3-009-farm-props",
+      "tree": "9917793bc2b46ef81222cec746964b3ee0ad220a"
+    },
+    {
+      "alias": "rocks",
+      "commit": "d1853e2b58ac9f336a852b2a7d45ee6627e4f6d6",
+      "mounted_files": 6,
+      "producer": "j3-011-mountain-erosion",
+      "tree": "235bdbec21f782b576b389c2664e620745b95b50"
+    }
+  ],
+  "read_only_baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+}

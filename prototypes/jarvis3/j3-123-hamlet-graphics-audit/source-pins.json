@@ -1,0 +1,38 @@
+{
+  "a1": {
+    "commit": "ae988f027550d9d5ee58e3073a5fd16f94f66e69",
+    "files": {
+      "docs/evidence/jarvis3/j3-123-rural-environment/dependencies.json": {
+        "blob": "c7595197768655372ba2d65a55f07755fefb7535",
+        "bytes": 6483,
+        "sha256": "faf390438f677cab8fed201c8c02117790a4fec1af51cae1f61afeaf67a369c5"
+      },
+      "docs/evidence/jarvis3/j3-123-rural-environment/receipt.json": {
+        "blob": "a0db75da465ddbf5d466769503b5807d33a1661c",
+        "bytes": 2473,
+        "sha256": "a6e274c63cf452c79b32fbe510750a47f1ef28dfa429107f91ce76a678a69652"
+      },
+      "prototypes/jarvis3/j3-123-rural-environment/hamlet.gd": {
+        "blob": "7f6e6be98ea828f5c0c8fc7754745f10d6109bb3",
+        "bytes": 10676,
+        "sha256": "4aead4132b8127567aeb5c46152c01c4c53d10966d537248ec20e9c5da8bd46e"
+      },
+      "prototypes/jarvis3/j3-123-rural-environment/hamlet.tscn": {
+        "blob": "205178381cc6c6c258b5a3626544ecb20f7890ab",
+        "bytes": 183,
+        "sha256": "6ac421529e9353715414955a73f434edfde0ea80c6b59b22a455bab50f72cc02"
+      },
+      "prototypes/jarvis3/j3-123-rural-environment/project.godot": {
+        "blob": "c92a9bcb36c61f8aeb18b30e52b2996a27879273",
+        "bytes": 455,
+        "sha256": "81546ee41a83fb2205fa468ac933165cd9e870bf89c0931686b3c7ade1cce728"
+      },
+      "prototypes/jarvis3/j3-123-rural-environment/terrain.gd": {
+        "blob": "e8d80ae8cfb3d9b5d45e09516340627f24e069bf",
+        "bytes": 5600,
+        "sha256": "aeb4106497a2b00406fd826b1459ea7acb1ec95675fc8ced2ac7c081d8021833"
+      }
+    },
+    "tree": "d2e68e9c5b806d90fef779c2c46ccc3dac203513"
+  }
+}

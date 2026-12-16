@@ -1,0 +1,8 @@
+8632131f8904c0721b7de70c9aa1ce4215dad40dbc47cc34bad14a9f10cdef09  ./docs/evidence/jarvis3/j3-123-hamlet-graphics-audit/README.md
+44827bdbc4b5b819d21b131b86c6b8013a6b7d881b6e04093b6eade9c15cea07  ./docs/evidence/jarvis3/j3-123-hamlet-graphics-audit/receipt.json
+29c358527d16a25bb6fe87c17725f034141e7d8277e89e2eb38b56a4074ffd74  ./prototypes/jarvis3/j3-123-hamlet-graphics-audit/budget_scan.gd
+28e2462c6beea098c12cc9b840d8f5c7b7e698d4fa1763bc8df7218ba83353e5  ./prototypes/jarvis3/j3-123-hamlet-graphics-audit/hydrate.py
+f3a54d305386d9708adf8822d6c6fe408a5f1003d46b6fbc1683ce9aecab9f02  ./prototypes/jarvis3/j3-123-hamlet-graphics-audit/source-pins.json
+747e95493d97c290b00285a9c51f01228b96a53a0ec3b43edd4c1671b72b771c  ./tests/jarvis3/j3-123-hamlet-graphics-audit/peer_probe.gd
+8ba136ce5bff44adeab4ce6cb8f745c7c03b33725d07d5b65ec6569665ab67b9  ./tests/jarvis3/j3-123-hamlet-graphics-audit/run_peer.py
+ba855b4390b59f586f31eda24b7477b5173b106dd7073f91a160c93dae81bc4a  ./tests/jarvis3/j3-123-hamlet-graphics-audit/test_hydrate.py
