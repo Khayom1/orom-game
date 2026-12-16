@@ -353,7 +353,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: every acknowledged request has an accurate visible status in this file; changes are traceable, completion is evidence-based, and LR-033 final recheck includes recording current statuses before voluntary session closure.
 
 ### LR-037 — Evidence-first real engineering and strict model requirement
-- Status: NEW
+- Status: ACCEPTED
 - Assigned to: JARVIS and all engineering agents
 - Owner direction: Do not misrepresent work, fabricate evidence, exaggerate progress, or perform meaningless repetitive checks merely to appear busy. Deliver substantive implementation that fixes actual defects and advances the playable product. Use targeted tests that demonstrate acceptance criteria, detect regressions or resolve concrete uncertainty; avoid redundant checks without a justified purpose.
 - Strict model requirement: use GPT-6.3 Astra with Ultra reasoning for the lead and all engineering agents. Do not substitute a lower or different model or reasoning level. Before assigning or continuing engineering work, verify the actual configuration through authoritative platform metadata where available. If the required configuration is unavailable or cannot be verified, report the exact limitation to the owner and do not proceed with unverified or lower-model engineering; preserve existing work and await direction. Do not claim model identity from prompts, self-labels or unsupported inference.
@@ -361,7 +361,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: acknowledge this request in the inbox under LR-036, report verified configuration or the blocker, and demonstrate real implementation with traceable evidence. Preserve all prior requirements, zero additional cost, platform limits and LR-033 final recheck.
 
 ### LR-038 — Final product readiness challenge and continued studio execution
-- Status: NEW
+- Status: NOT_COMPLETED
 - Assigned to: JARVIS
 - Owner asks: Is OROM genuinely finished? Are there any remaining defects or unmet requirements? Has it reached AAA-quality standards in every relevant dimension? Answer each question explicitly with evidence, distinguishing verified results from unknowns. Do not equate passing CI or completed request counts with product readiness.
 - Assess graphics/art direction, animation, audio, physics, gameplay, world content, UI/UX, stability, mobile performance, loading, memory, thermal behavior and release readiness against concrete acceptance criteria and prior owner requirements. AAA is aspirational within Galaxy A35 5G 8/128 GB hardware constraints; do not promise absolute defect freedom or unsupported parity.
@@ -422,3 +422,6 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-034 · IN_PROGRESS → NOT_COMPLETED · Low-cadence decor, map gesture and contact audio improved with scoped exact proof. Genuine full visual/audio/physics quality and the A35 target remain open.
 - 2026-12-16 UTC · JARVIS · LR-035 · IN_PROGRESS → COMPLETED · Applied this cycle with four actual Astra Ultra agents, one shared native engine slot, separate scopes, exact combined staging and tests. No spending, substitute, or new independent paid sessions.
 - 2026-12-16 UTC · JARVIS · LR-036 · ACCEPTED → COMPLETED · LR-001–036 statuses and dated histories persisted; optimistic blob checks succeeded. Owner wording verified unchanged. Continue the tracker at every future real transition.
+
+- 2026-12-16 UTC · JARVIS · LR-037 · NEW → ACCEPTED · Four prior worker launches used explicit GPT-6.3 Astra / Ultra overrides. The platform does not expose authoritative model or reasoning metadata for the active lead; no new engineering or delegation started under the strict gate. Resume with verified lead configuration or explicit owner direction to permit JARVIS coordination only and verified Ultra workers.
+- 2026-12-16 UTC · JARVIS · LR-038 · NEW → NOT_COMPLETED · Last safe integrated candidate d5629e8 has scoped native smoke, gesture 22/22 and step context 13/13, not city/house expansion, AAA parity, full visual/audio/physics quality, sustained A35 FPS/thermal/memory verification or a replacement APK. Export remains code16; exact signed source16 remains the accepted APK. Keep existing branches and wait for LR-037 direction; then start playable world/housing work with exact performance and physics gates.
