@@ -1,0 +1,26 @@
+<!doctype html><html lang="tg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OROM · Озмоиши идоракунӣ</title>
+<style>
+:root{color-scheme:dark}body{margin:0;font:1rem system-ui,sans-serif;background:#142636;color:white} header{position:fixed;z-index:2;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));pointer-events:none}h1{font-size:1.25rem;margin:0 0 .35rem}p{margin:0}.target{position:fixed;border:2px solid #63d6f3;background:#223c55;color:#fff;border-radius:16px;font:600 .9rem system-ui;touch-action:none;overflow-wrap:anywhere}.target:focus-visible{outline:3px solid #fff;outline-offset:2px}.target[data-active="true"]{background:#155977}#insets{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style><header><h1>Озмоиши тугмаҳои OROM</h1><p id="summary" role="status">Тугмаҳоро санҷед. Ин худи бозӣ нест.</p></header><div id="insets" aria-hidden="true"></div><button class="target" id="move">Ҳаракат</button><button class="target" id="look">Нигоҳ</button><button class="target" id="interact">Амал</button>
+<script type="module">
+import {layout,PointerState} from './layout.mjs';
+const buttons=[...document.querySelectorAll('.target')], state=new PointerState(), msg=document.querySelector('#summary');
+let events=0;
+function paint(){
+ for(const b of buttons)b.dataset.active=[...state.active.values()].includes(b.id);
+ msg.textContent=state.active.size?'Фаъол: '+buttons.filter(b=>b.dataset.active==='true').map(b=>b.textContent).join(', '):'Амалҳо: '+events+' · Ин худи бозӣ нест.';
+}
+function place(){
+ const style=getComputedStyle(document.querySelector('#insets'));
+ const safe=Object.fromEntries(['top','right','bottom','left'].map(k=>[k,parseFloat(style.getPropertyValue('padding-'+k))||0]));
+ const spec=layout(innerWidth,innerHeight,safe);
+ for(const b of buttons){b.hidden=!spec;if(spec){const r=spec[b.id];Object.assign(b.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});}}
+ if(!spec){state.clear();msg.textContent='Барои намоиши тугмаҳо тирезаро калон кунед.';}
+}
+for(const b of buttons){
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(state.start(e.pointerId,b.id)){b.setPointerCapture(e.pointerId);events++;paint();}});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{if(state.end(e.pointerId))paint();});
+ b.addEventListener('click',e=>{if(e.detail===0){events++;paint();}});
+}
+addEventListener('blur',()=>{state.clear();paint();});addEventListener('resize',place);place();
+</script></html>
