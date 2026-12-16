@@ -1,0 +1,215 @@
+{
+  "base": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+  "units": "metres",
+  "up": "+Y",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr061/materials/make_atlas.py",
+  "atlas": {
+    "file": "atlas.png",
+    "width": 256,
+    "height": 256,
+    "encoding": "sRGB RGB8",
+    "bytes": 22603,
+    "sha256": "b0b542e114ae9fa2ba1a0fc81a9de5b8e6ccc8a2f53898c7977b8f37502636e5",
+    "cell_size": 128,
+    "gutter_px": 8,
+    "core_size": 112
+  },
+  "material": {
+    "name": "OROM_field_atlas_01",
+    "alphaMode": "OPAQUE",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 0
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.94
+    }
+  },
+  "assets": {
+    "stone": {
+      "cell_xy": [
+        0,
+        0
+      ],
+      "lod": {
+        "near": {
+          "file": "stone_near.glb",
+          "bytes": 32124,
+          "sha256": "d5d759bd33a83e311fc5025d3347ae6b79e943571be433cb1c85ba458d9e9846",
+          "min_m": [
+            -0.315232,
+            0,
+            -0.23112
+          ],
+          "max_m": [
+            0.33138,
+            0.176,
+            0.208792
+          ],
+          "vertices": 200,
+          "triangles": 288,
+          "material_slots": 1,
+          "geometry_bytes": 8128
+        },
+        "far": {
+          "file": "stone_far.glb",
+          "bytes": 25696,
+          "sha256": "6de4c0d723340cdf049e1d540f00b91ecbe3e87f189b2953d97fec5603b5e6da",
+          "min_m": [
+            -0.307579,
+            0,
+            -0.238054
+          ],
+          "max_m": [
+            0.341321,
+            0.176,
+            0.206906
+          ],
+          "vertices": 45,
+          "triangles": 48,
+          "material_slots": 1,
+          "geometry_bytes": 1728
+        }
+      }
+    },
+    "timber": {
+      "cell_xy": [
+        128,
+        0
+      ],
+      "lod": {
+        "near": {
+          "file": "timber_near.glb",
+          "bytes": 29988,
+          "sha256": "71879f402da37286fc9c67fd06efcd6da6bf69b4a191b7c0cac1c7808b8901d7",
+          "min_m": [
+            -0.43,
+            0.0,
+            -0.104
+          ],
+          "max_m": [
+            0.43,
+            0.084,
+            0.104
+          ],
+          "vertices": 162,
+          "triangles": 144,
+          "material_slots": 1,
+          "geometry_bytes": 6048
+        },
+        "far": {
+          "file": "timber_far.glb",
+          "bytes": 24856,
+          "sha256": "42b1091521fea5733596de82240c681fd02e3a990f34f92cde367daa1cfc6190",
+          "min_m": [
+            -0.43,
+            0.0,
+            -0.104
+          ],
+          "max_m": [
+            0.43,
+            0.084,
+            0.104
+          ],
+          "vertices": 26,
+          "triangles": 16,
+          "material_slots": 1,
+          "geometry_bytes": 928
+        }
+      }
+    },
+    "vegetation": {
+      "cell_xy": [
+        0,
+        128
+      ],
+      "lod": {
+        "near": {
+          "file": "vegetation_near.glb",
+          "bytes": 42732,
+          "sha256": "7afac7019c57df57b3cd463e76821e946ab36d4cd0f325f8e27ef810cf305c4d",
+          "min_m": [
+            -0.185769,
+            0.0,
+            -0.278352
+          ],
+          "max_m": [
+            0.187527,
+            0.405,
+            0.144757
+          ],
+          "vertices": 450,
+          "triangles": 720,
+          "material_slots": 1,
+          "geometry_bytes": 18720
+        },
+        "far": {
+          "file": "vegetation_far.glb",
+          "bytes": 29124,
+          "sha256": "8487642a4be9967e8e90b411384c108b1d56ad3641c3fc6f5d6a9cf1c8b6ec6b",
+          "min_m": [
+            -0.185706,
+            0.0,
+            -0.278212
+          ],
+          "max_m": [
+            0.187527,
+            0.405,
+            0.144757
+          ],
+          "vertices": 130,
+          "triangles": 160,
+          "material_slots": 1,
+          "geometry_bytes": 5120
+        }
+      }
+    },
+    "props": {
+      "cell_xy": [
+        128,
+        128
+      ],
+      "lod": {
+        "near": {
+          "file": "props_near.glb",
+          "bytes": 43564,
+          "sha256": "c7db13fe7633ea4b17d592f319fe06f21473e051164dff9fc1ef6bbc591187fe",
+          "min_m": [
+            -0.209,
+            0.0,
+            -0.209
+          ],
+          "max_m": [
+            0.209,
+            0.285,
+            0.209
+          ],
+          "vertices": 472,
+          "triangles": 752,
+          "material_slots": 1,
+          "geometry_bytes": 19616
+        },
+        "far": {
+          "file": "props_far.glb",
+          "bytes": 27900,
+          "sha256": "3c5932ae24c7d511357d70ab200376c3b47eb5a4397dd6282510c20a59832cdd",
+          "min_m": [
+            -0.209,
+            0.0,
+            -0.209
+          ],
+          "max_m": [
+            0.209,
+            0.285,
+            0.209
+          ],
+          "vertices": 102,
+          "triangles": 116,
+          "material_slots": 1,
+          "geometry_bytes": 3960
+        }
+      }
+    }
+  }
+}
