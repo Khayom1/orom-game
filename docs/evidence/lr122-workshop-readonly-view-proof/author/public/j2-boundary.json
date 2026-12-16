@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "open_hours_but_no_mechanic": {
+      "diagnostic_choices_informational": true,
+      "gate": "UNSTAFFED",
+      "old_start": "held",
+      "quote": "held"
+    },
+    "unknown_producer_or_availability": {
+      "diagnostic_choices_informational": true,
+      "gate": "CLOSED",
+      "old_start": "held",
+      "quote": "held"
+    }
+  },
+  "live_bridge_safe": false,
+  "native_or_save_or_payment": false,
+  "wrong_generic_boolean_binding_accepts_fictional_quote": true
+}

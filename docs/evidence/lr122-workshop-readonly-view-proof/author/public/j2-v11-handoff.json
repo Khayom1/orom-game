@@ -1,0 +1,21 @@
+{
+  "schema": "orom.lr119.workshop-v1.1-no-native-handoff/1",
+  "assignment": "J2 original Chashmasor site, roles and symbolic inquiry consistency only",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "prior_author_manifest_sha256": "a9a580d2f42e7233a0bc44134a469dbea7fd9e748ff03b7902948bd50ee242f4",
+  "prior_peer_manifest_sha256": "da40ae3b342d14ac2d2939a9daca440b386181d8de353585b1d7e95a178e64c4",
+  "producer_authority": "HOLD_NO_INDEPENDENT_PRODUCER",
+  "source_authority": "HOLD_NO_LIVE_SOURCE_ATTESTATION",
+  "freshness": "HOLD_NO_OBSERVED_EPOCH",
+  "handoff_ready": false,
+  "native_dispatcher": false,
+  "original_staged_paths_changed": false,
+  "architecture_or_collider_verified": false,
+  "native_los_or_ground_proofs": 0,
+  "original_actor_or_observer_sample_count": 0,
+  "real_repairs": 0,
+  "real_appointments": 0,
+  "allowed_real_actions": [],
+  "independent_review_pending": true
+}

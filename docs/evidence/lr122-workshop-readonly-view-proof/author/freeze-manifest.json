@@ -1,0 +1,87 @@
+{
+  "checks": 909,
+  "classification": "J2_PORTABLE_READ_ONLY_SERVICE_STATUS_VALIDATED__NO_AUTHORITY_OR_GRAFT",
+  "files": {
+    "README.md": {
+      "bytes": 3238,
+      "sha256": "f67343b5ff368f30128d9d1fc062448d65ce202e6ec621b3a95c2c9cbf410f25"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 507,
+      "sha256": "633c4bf15eeec76fa40926e36f72e4d2f2d5277a0346f319e378cbce30487a8f"
+    },
+    "public-pins.json": {
+      "bytes": 3623,
+      "sha256": "9d6a75f60f36003227d02a13a3ff0a1fb6b9d30dffe4e3f85bf73d095e85bd6c"
+    },
+    "public/j2-boundary.json": {
+      "bytes": 490,
+      "sha256": "df2397ad75d5cab32482f3dccbf1ec42825a6b6b9219c4c89f127718cb3048a5"
+    },
+    "public/j2-civic-v1.json": {
+      "bytes": 14670,
+      "sha256": "20b61edf6893ee48a7af07c4aec039c92521c8cb97d5029237356f63a42598a5"
+    },
+    "public/j2-v11-author-replay.json": {
+      "bytes": 7762,
+      "sha256": "08fcb79e609e8a59b9120795c72ec1bfcba2b9286284b78f3c2c3abacd54068a"
+    },
+    "public/j2-v11-author-seal.json": {
+      "bytes": 2312,
+      "sha256": "1db6a3e6bb148c60961f4754c7ef42a80befe38681b7bddff08c81ee16f02753"
+    },
+    "public/j2-v11-handoff.json": {
+      "bytes": 969,
+      "sha256": "724e5d2a544b8500463d10a12e31019ee71372879bd3c53e58bc9437db680032"
+    },
+    "public/j2-v11-peer-replay.json": {
+      "bytes": 278,
+      "sha256": "f310191c81cace128d832ef1b20535b3a834690cbd1842a090442fe7a9a52044"
+    },
+    "public/j2-v11-source.gd.txt": {
+      "bytes": 18098,
+      "sha256": "9ad6de6eb7fd7930f7b693f9ec6f497710ed9ad753a2833f0c1f8c20fe07f593"
+    },
+    "public/j3-mock-producer.py.txt": {
+      "bytes": 13068,
+      "sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f"
+    },
+    "public/j4-adapter.gd.txt": {
+      "bytes": 6213,
+      "sha256": "57eabc629ba5066e40661a076aa2d413ef23fa798ba726f17e089ba1835ced76"
+    },
+    "public/j4-checksums.txt": {
+      "bytes": 786,
+      "sha256": "b991f7fc7194c87e8200b46d9d3b45a0ede5c1ad0e45a739f7de4a158668d0ea"
+    },
+    "public/j4-fixtures.json": {
+      "bytes": 1627,
+      "sha256": "8c348a1074b74fa92441fd2dfdbfc2c79796640c01c65067097bb936552fe387"
+    },
+    "replay.py": {
+      "bytes": 19245,
+      "sha256": "6513548d1c6634aa3164fc3451e80a49adac32153603606eaabd989e6752cd38"
+    },
+    "service_status.py": {
+      "bytes": 8638,
+      "sha256": "4a5eebb56d515dc02e35ec91786d6315f76256b84ebbbb9422ac5c9ac4d19ca0"
+    },
+    "source-replay.json": {
+      "bytes": 84813,
+      "sha256": "2e2c8036abb6194f6a136ed3413362442593e86e316d9040cc7ae8f86b859cbb"
+    }
+  },
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "native_or_integration_admission": false,
+  "public_commit_pins": [
+    "c328129d8aadfc373ac56bed4e9bca615881ae2a",
+    "0bf38a352e23b43bdad57c32859eab4696767d18",
+    "421ceb1f736620af82dac232edcaa4c8f927a877",
+    "f66511f0df7e6617e4b2ff59b06ca69c30667ddb"
+  ],
+  "schema": "orom.lr122.j2.read-only-service-validation-seal/1",
+  "views": 409
+}

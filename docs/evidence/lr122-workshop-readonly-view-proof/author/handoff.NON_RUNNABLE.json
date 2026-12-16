@@ -1,0 +1,14 @@
+{
+  "schema": "orom.lr122.j2.display-regression-handoff/1",
+  "classification": "LOCAL_SOURCE_ONLY__NO_RUNTIME_OR_AUTHORITY",
+  "independent_reviewer_pending": true,
+  "workshop_record_producer_authority": false,
+  "actual_freshness_verified": false,
+  "native_staff_or_site_verified": false,
+  "live_adapter_installed": false,
+  "actual_service_active": false,
+  "allowed_real_actions": [],
+  "public_source_roles_read_only": true,
+  "prior_worktrees_modified": false,
+  "native_ci_apk_or_device": false
+}

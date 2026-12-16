@@ -1,0 +1,8 @@
+{
+  "actual_right": false,
+  "actual_service": false,
+  "candidate": "409cb9fd0319c70d206060a121b51a80471835d790a375f450f761a5658ea58e",
+  "diagnostic_only_cases": 72,
+  "typed_boundary_cases": 864,
+  "unknown_or_stale": 828
+}

@@ -1,0 +1,79 @@
+{
+  "j2-boundary.json": {
+    "bytes": 490,
+    "commit": "c328129d8aadfc373ac56bed4e9bca615881ae2a",
+    "path": "docs/evidence/lr119-workshop-civic-boundary/boundary-replay.json",
+    "sha": "d1ec2ec379312512696d03dff8a246fa50cd11f1",
+    "sha256": "df2397ad75d5cab32482f3dccbf1ec42825a6b6b9219c4c89f127718cb3048a5"
+  },
+  "j2-civic-v1.json": {
+    "bytes": 14670,
+    "commit": "c328129d8aadfc373ac56bed4e9bca615881ae2a",
+    "path": "docs/evidence/lr119-workshop-civic-boundary/civic-replay.json",
+    "sha": "19122b37e1405a25b22e6e995812695c8a72bf9f",
+    "sha256": "20b61edf6893ee48a7af07c4aec039c92521c8cb97d5029237356f63a42598a5"
+  },
+  "j2-v11-author-replay.json": {
+    "bytes": 7762,
+    "commit": "0bf38a352e23b43bdad57c32859eab4696767d18",
+    "path": "docs/evidence/lr119-civic-workshop-v11-source/author/source-replay.json",
+    "sha": "e57d1812f5754e2188424e00ea5a7cc04bb54deb",
+    "sha256": "08fcb79e609e8a59b9120795c72ec1bfcba2b9286284b78f3c2c3abacd54068a"
+  },
+  "j2-v11-author-seal.json": {
+    "bytes": 2312,
+    "commit": "0bf38a352e23b43bdad57c32859eab4696767d18",
+    "path": "docs/evidence/lr119-civic-workshop-v11-source/author/freeze-manifest.json",
+    "sha": "070aa154e41d507450f02ad97a114613c37907fc",
+    "sha256": "1db6a3e6bb148c60961f4754c7ef42a80befe38681b7bddff08c81ee16f02753"
+  },
+  "j2-v11-handoff.json": {
+    "bytes": 969,
+    "commit": "0bf38a352e23b43bdad57c32859eab4696767d18",
+    "path": "docs/evidence/lr119-civic-workshop-v11-source/author/handoff.NON_RUNNABLE.json",
+    "sha": "6686ce199e134650329717ccbedc61e1e3e38d88",
+    "sha256": "724e5d2a544b8500463d10a12e31019ee71372879bd3c53e58bc9437db680032"
+  },
+  "j2-v11-peer-replay.json": {
+    "bytes": 278,
+    "commit": "0bf38a352e23b43bdad57c32859eab4696767d18",
+    "path": "docs/evidence/lr119-civic-workshop-v11-source/peer/peer-replay.json",
+    "sha": "d4cf2f6d1bfdfa6d78090ea7fe2b0bd9ceb6304b",
+    "sha256": "f310191c81cace128d832ef1b20535b3a834690cbd1842a090442fe7a9a52044"
+  },
+  "j2-v11-source.gd.txt": {
+    "bytes": 18098,
+    "commit": "0bf38a352e23b43bdad57c32859eab4696767d18",
+    "path": "docs/evidence/lr119-civic-workshop-v11-source/author/fixture/workshop_availability.gd",
+    "sha": "3c76278b8b26e3334455bbb78557c597b3cba8df",
+    "sha256": "9ad6de6eb7fd7930f7b693f9ec6f497710ed9ad753a2833f0c1f8c20fe07f593"
+  },
+  "j3-mock-producer.py.txt": {
+    "bytes": 13068,
+    "commit": "f66511f0df7e6617e4b2ff59b06ca69c30667ddb",
+    "path": "prototypes/jarvis3/j3-119-vehicle-workshop/workshop.py",
+    "sha": "3d81e7dfa9820a9e40db8af49974457dcc41f4c5",
+    "sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f"
+  },
+  "j4-adapter.gd.txt": {
+    "bytes": 6213,
+    "commit": "421ceb1f736620af82dac232edcaa4c8f927a877",
+    "path": "tools/jarvis4/lr121-c-service-adapter-check/availability_probe.gd",
+    "sha": "3a3cadd360f49317e3bc4462888d579e80686064",
+    "sha256": "57eabc629ba5066e40661a076aa2d413ef23fa798ba726f17e089ba1835ced76"
+  },
+  "j4-checksums.txt": {
+    "bytes": 786,
+    "commit": "421ceb1f736620af82dac232edcaa4c8f927a877",
+    "path": "docs/evidence/jarvis4/lr121-c-service-adapter-check/SHA256SUMS",
+    "sha": "3663708039dd3e895862c07350ed03c5f7578ec3",
+    "sha256": "b991f7fc7194c87e8200b46d9d3b45a0ede5c1ad0e45a739f7de4a158668d0ea"
+  },
+  "j4-fixtures.json": {
+    "bytes": 1627,
+    "commit": "421ceb1f736620af82dac232edcaa4c8f927a877",
+    "path": "tests/jarvis4/lr121-c-service-adapter-check/evidence_fixture.json",
+    "sha": "9bbecc037c1e531a78aa486cef620a8681a64c75",
+    "sha256": "8c348a1074b74fa92441fd2dfdbfc2c79796640c01c65067097bb936552fe387"
+  }
+}
