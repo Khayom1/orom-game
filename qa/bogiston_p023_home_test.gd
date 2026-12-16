@@ -81,16 +81,29 @@ func run()->void:
 		and not House.dry_terrace(Rect2(-251,845.8,2.0,1.0)))
 	var world:Node3D=main.rural_world
 	var plot:Node3D
+	var infill:Node3D
+	var waited:=false
 	var deadline:=Time.get_ticks_msec()+32000
 	while Time.get_ticks_msec()<deadline:
 		await process_frame
 		var site:Node3D=world.sites.get("bogiston")
 		if not is_instance_valid(site):continue
-		plot=site.get_node_or_null("BogistonInfill/BogistonThirdHomestead")
-		if is_instance_valid(plot) and (is_instance_valid(plot.home) or not plot.refused.is_empty()):break
+		infill=site.get_node_or_null("BogistonInfill")
+		if not is_instance_valid(infill):continue
+		plot=infill.get_node_or_null("BogistonThirdHomestead")
+		if not is_instance_valid(plot):continue
+		if not plot.refused.is_empty():break
+		# Separate stream children may build on different sub-steps.
+		# Observe the combined readiness predicate before asserting it.
+		if is_instance_valid(plot.home) and infill.houses.size()==2 \
+				and infill.houses.has("bog_infill_01") and infill.houses.has("bog_infill_02"):break
+		if is_instance_valid(plot.home):waited=true
+	var old_ids:Array=infill.houses.keys() if is_instance_valid(infill) else []
+	var new_present:bool=is_instance_valid(plot) and is_instance_valid(plot.home)
 	if not check("original streaming creates one physical p023 home and retains both earlier infill homes",
-		is_instance_valid(plot) and is_instance_valid(plot.home) and world.sites.bogiston.get_node("BogistonInfill").houses.size()==2,
-		plot.refused if is_instance_valid(plot) else "missing"):
+		new_present and old_ids.size()==2 and old_ids.has("bog_infill_01") and old_ids.has("bog_infill_02"),
+		{"p023_present":new_present,"earlier_homes":old_ids,"waited_for_older_homes":waited,
+			"placement_refusal":plot.refused if is_instance_valid(plot) else "missing"}):
 		await finish();return
 	var home:Node3D=plot.home
 	check("stable fictional home marker, no implicit occupant/animal or registered legacy home",
