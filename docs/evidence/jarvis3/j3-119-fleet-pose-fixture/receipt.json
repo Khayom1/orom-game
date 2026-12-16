@@ -1,0 +1,93 @@
+{
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "fresh_headless_processes": 5,
+  "identical_quantized_records": true,
+  "limits": [
+    "Synthetic local scene only",
+    "No stock, fleet, integration, actual tyres, device, native authority, APK or CI"
+  ],
+  "observation_controls": 35,
+  "packet_reference_check": {
+    "commit": "3d5560bd35d69cac5e694b1737969a8b5aeeff1b",
+    "native_authority_granted": false,
+    "sha256": {
+      "README.md": "9b2229e8ccac536b268ee4a94718c09ecdc3446404acd41ad0fe3da63a866449",
+      "game/lr116_fleet_v3_2/dry_parking_observer.gd": "f69dd09206d1f2112406ad1b9952724eb8ed7c8d96538ec33e8b2c95ab84722c",
+      "native-review.NON_RUNNABLE.json": "c8c3827c3968cef9d882249704be79e2c5c9a7c5eea5c9df4f88121f0d810508",
+      "qa/physics-fragment.gd.txt": "c252d065105decd2a5e016e751aa975e0050f5406bf47b37b67088eae5e91717"
+    },
+    "tree": "7718553d004df73767261a4b99226e227a96c184"
+  },
+  "replay_sha256": "2ce5e997a8528b97a4bfef3cf3eb218fbb2d74f12018cf7141f351bc0e633800",
+  "result": {
+    "engine": "4.6.3-stable (official)",
+    "failures": [],
+    "j2_phase_or_seat_attested": false,
+    "pending_target_observable_from_applied_readback": false,
+    "results": {
+      "after_hidden_bit_restore_gate": "MATCH",
+      "after_hidden_bit_restore_ray": true,
+      "after_scene_restore": "MATCH",
+      "after_server_restore": "MATCH",
+      "after_world_restore": "MATCH",
+      "baseline_gate": "MATCH",
+      "baseline_nonzero_rotation": true,
+      "baseline_toy_leaf_ray": true,
+      "before_hidden_bit_gate": "MATCH",
+      "before_hidden_bit_ray": true,
+      "callback_scene_gate": "CALLBACK:SCENE_POSE",
+      "callback_world_gate": "CALLBACK:WORLD",
+      "decoy_is_real_same_space": true,
+      "hidden_bit_gate_hold_demonstration": "MATCH",
+      "hidden_bit_node_still_enabled": true,
+      "hidden_bit_read_api_missing": true,
+      "hidden_bit_toy_ray_missing": true,
+      "late_engine_physics_flag": true,
+      "late_node_gate": "PHASE",
+      "late_same_frame_number": true,
+      "other_world_actually_distinct": true,
+      "pure_rotation_next_frame_gate": "APPLIED_POSE",
+      "pure_rotation_sample": {
+        "position_error_m": 0.0,
+        "rid_and_world_match": true,
+        "scene_error_m": 0.0,
+        "shape_local_matches": true,
+        "x_axis_error": 1.4142
+      },
+      "queued_free_node_gate": "CALLBACK:NODE_GONE",
+      "queued_next_frame_gate": "APPLIED_POSE",
+      "queued_next_frame_sample": {
+        "position_error_m": 0.25,
+        "rid_and_world_match": true,
+        "scene_error_m": 0.0,
+        "shape_local_matches": true,
+        "x_axis_error": 0.0
+      },
+      "queued_same_callback_gate": "MATCH",
+      "queued_same_callback_sample": {
+        "position_error_m": 0.0,
+        "rid_and_world_match": true,
+        "scene_error_m": 0.0,
+        "shape_local_matches": true,
+        "x_axis_error": 0.0
+      },
+      "restored_callback_adverse_midpoint_observed": true,
+      "restored_inside_callback_gate": "MATCH",
+      "signal_before_node_marker": true,
+      "signal_engine_physics_flag": true,
+      "stale_frame_gate": "STALE_FRAME",
+      "wrong_rid_gate": "RID",
+      "wrong_shape_local_gate": "SHAPE_REG"
+    },
+    "scope": "toy synthetic poses only",
+    "server_hidden_bit_read": false,
+    "sim_ticks": 25,
+    "stock_authorized": false
+  },
+  "schema": 1,
+  "source_sha256": {
+    "fixture.gd": "68f908fe3c0c967b7c04240f2f3b152266a980b9f906f1e4af947bd99004ebea",
+    "project.godot": "4f64793756a7b40115b3e09ecd8fef2c6b8d4535a95ee9bdb381d2a915f099b8"
+  }
+}

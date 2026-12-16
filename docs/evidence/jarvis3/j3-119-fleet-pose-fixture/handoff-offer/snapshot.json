@@ -1,0 +1,161 @@
+{
+  "detached_offer": {
+    "allowlist_blob": "07ca1706ebae94228adc679f14eebea59e24f09a",
+    "branch": "refs/heads/j2/lr119-transport-source-handoff",
+    "head": "3d5560bd35d69cac5e694b1737969a8b5aeeff1b",
+    "ledger_blob": "a6e038ed874c7e028d3c8c82443cb61a2b39122e",
+    "ledger_commit": "36dad585bb38dba3b5b8c40635462827fff51e73",
+    "reported_marker": "only under the linked evidence directory",
+    "tree": "7718553d004df73767261a4b99226e227a96c184"
+  },
+  "exchange": null,
+  "freezes": {
+    "4eb251b0": {
+      "advertised_head_matches": [],
+      "api_lookup": "HTTP_422_COMMIT_LOOKUP",
+      "scope": "J2 fleet observer v3.1 author freeze",
+      "source_object": null
+    },
+    "aa71df34": {
+      "advertised_head_matches": [],
+      "api_lookup": "HTTP_422_COMMIT_LOOKUP",
+      "scope": "J2 passive-traction author freeze",
+      "source_object": null
+    },
+    "f055962d": {
+      "advertised_head_matches": [],
+      "api_lookup": "HTTP_422_COMMIT_LOOKUP",
+      "scope": "J2 fleet observer v3.1 peer freeze",
+      "source_object": null
+    }
+  },
+  "related": [
+    {
+      "blobs": {
+        "game/phone_ui.gd": "fa3423762ce782b3a55e061c2128dc4af4512600",
+        "game/product_world.gd": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "game/vehicle_directory.gd": "1c14304ba456a217d7741bf8eda3f429839ac7e7",
+        "game/world_save.gd": "9f59fa62dd8df3f986e10e6f9903b6cff165e0d9",
+        "qa/vehicle_directory_test.gd": "fd64d518186ec4d4f9758c3deb87830f59bb417b"
+      },
+      "branch": "refs/heads/engineering/orom-lr046-vehicle-finder",
+      "commit": "bf95adfa4b8b09725a00119e9beb5a44e1a64993",
+      "role": "vehicle directory + loans historical exact commit; ProductWorld and VehicleDirectory same bytes as #90; its WorldSave predates #90",
+      "tree": "4ed0c19d42042649f713046aae2fc44932e60f01"
+    },
+    {
+      "blobs": {
+        "game/fleet_checkpoint.gd": "b902669e0e906409dfd588dc6e49e09f17cb2c2d",
+        "game/product_world.gd": "d610f6a3b966d0104f4250c58fdc834f09c14822",
+        "game/world_save.gd": "6a7626b2a80ddd790883dff3739ae67e1372d226",
+        "qa/fleet_checkpoint_test.gd": "00d1fbb5b11ad4814978af73f3060ce64d0095db"
+      },
+      "branch": "refs/heads/engineering/orom-lr048-fleet-checkpoint",
+      "commit": "3eb3697fa74cdc956dfe2bc9ccdbc55a7255c26f",
+      "role": "historical fleet-by-stable-ID persistence candidate; its WorldSave and ProductWorld differ from #90",
+      "tree": "cf7b56ec4b7900962a6271626484f8883d9553d9"
+    },
+    {
+      "blobs": {
+        "game/fleet_parking_catalog.gd": "3728f7ad4330c603f0dfefb4497640f259129c40",
+        "game/fleet_parking_stream.gd": "f6cb64d27a990cd096354ce68dd9e504c1d22154",
+        "game/product_world.gd": "6f01d87889870b2ee6d06f4719cce1cf174a3441",
+        "game/rural_compact.gd": "496a2ecf4f3a44512881fb6762fc538adbf0470a",
+        "game/world_save.gd": "6a7626b2a80ddd790883dff3739ae67e1372d226",
+        "qa/fleet_parking_main_test.gd": "9df1633b807236b8c97546de5c51e86face995de"
+      },
+      "branch": "refs/heads/engineering/orom-lr048-fleet-parking",
+      "commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "role": "historical offline seven-type 21-instance source cut, not stock count, retained four LAN slots; not fresh J2 source",
+      "tree": "3526d7b054fc7a373b76285d54b793f4a68f9497"
+    },
+    {
+      "blobs": {
+        "game/compact_traction_split.gd": "557e3f0f6532e2a966fbd23ce430cd4b942b5156",
+        "game/product_world.gd": "6f01d87889870b2ee6d06f4719cce1cf174a3441",
+        "game/rural_compact.gd": "eb49d3aa2e9c9370681ee6ae0ba7664385aa823f",
+        "game/world_save.gd": "6a7626b2a80ddd790883dff3739ae67e1372d226",
+        "qa/lr070_compact_traction_split_test.gd": "7f6b8679b5215067de719420dc28db3f658d3949"
+      },
+      "branch": "refs/heads/engineering/lr070-compact-traction",
+      "commit": "e3a0eac3f84255cd75d2143ce74414b3ecd5cc9c",
+      "role": "narrow historical compact FWD low-speed dry gravel traction adjustment against #38; no stock/fresh acceptance",
+      "tree": "30399d3dac48badb83d769eaa62100d598a3b5db"
+    },
+    {
+      "blobs": {
+        "game/lr070_vehicle_condition.gd": "57f76f68e22d8e1c7ef55939bbecbece38a48c8e",
+        "game/product_world.gd": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+        "game/vehicle.gd": "96a752486d3a60a50f44a5af59143af98a7de474",
+        "game/world_save.gd": "c15a178c5cb369807bd72a447543cfb771f8e4f0",
+        "qa/lr070_vehicle_condition_test.gd": "ce9963b6716f752f0567e10d8b2a8e6426d6a190"
+      },
+      "branch": "refs/heads/review/lr070-vehicle-condition-prototype",
+      "commit": "30d1bfb4fc932fb019015a2e76166b5acdea04aa",
+      "role": "cosmetic collision scuff reducer only; not damage/repair or a native stock outcome",
+      "tree": "b373f5eeb53cda10ce019850fac02b4417c5a54e"
+    },
+    {
+      "blobs": {
+        "game/product_world.gd": "61d6bc12d135aa99d0ba0f8bf1da84e1cd924468",
+        "game/vehicle.gd": "127c6cd45f9ef7b7a6400b56fb4e408ed3462ec0",
+        "game/village_vehicle.gd": "cb0094b01e54f27ddba289be7f8a5b4901f22ff7",
+        "game/world_save.gd": "9f59fa62dd8df3f986e10e6f9903b6cff165e0d9",
+        "qa/vehicle_audio_focus_test.gd": "64df6e3c8fb43c5130bc0f135dbc9bb7cb27ba03"
+      },
+      "branch": "refs/heads/quality/orom-vehicle-audio-lifecycle",
+      "commit": "5255771d37ac6a94cc0ef6d6d2c4d0bfb5d985e1",
+      "role": "older isolated real-engine audio lifecycle controls, branch vehicle/saves/world sources differ from #90",
+      "tree": "5dbd3db17299388d685a9f452bbb87d4f5e2a2f0"
+    }
+  ],
+  "sealed_candidate": {
+    "artifact": {
+      "blob": "63247b16f2b2188ce73390b600c9ede6b1be0af0",
+      "head": "3d5560bd35d69cac5e694b1737969a8b5aeeff1b",
+      "path": "docs/evidence/lr119-j2-transport-handoff/fleet-v3.2/freeze-manifest.json"
+    },
+    "fingerprint": "d038a750068b941d572aed6500a676564ef0d4ead3349008f42eec761d45677b",
+    "ledger_blob": "53db16c584b8305d0d06b0442024c18550f6f230",
+    "ledger_commit": "9e66c6e0c23a7900daa4f41b368a7dc969f42dc8",
+    "peer_state": "READ_ONLY_REVIEW_STARTED_REPORTED",
+    "reported_file_count": 9,
+    "reported_marker": "J2 Fleet v3.2 writer released sealed nine-file candidate `d038a750068b941d572aed6500a676564ef0d4ead3349008f42eec761d45677b` and separate read-only peer review started",
+    "state": "AUTHOR_SEALED_REPORTED"
+  },
+  "stock": {
+    "blobs": {
+      "game/climate.gd": "28babaa56050cd980c0193b3f90814d1a31a1b64",
+      "game/lan_session.gd": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+      "game/main.gd": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "game/pickup_tailgate.gd": "2ba3e0465759748cc89b25400895b55a1fbd45f1",
+      "game/product_world.gd": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+      "game/rural_layout.gd": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "game/rural_life.gd": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+      "game/rural_pickup.gd": "254bcdc6abe9c38d8010f5b68c7bf8f050178aca",
+      "game/settlement.gd": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+      "game/vehicle.gd": "96a752486d3a60a50f44a5af59143af98a7de474",
+      "game/vehicle_directory.gd": "1c14304ba456a217d7741bf8eda3f429839ac7e7",
+      "game/village_layout.gd": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "game/village_vehicle.gd": "04b638e05607f28bf431afbd49cac95c92ec8ced",
+      "game/world_save.gd": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+      "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338"
+    },
+    "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "version": 1,
+  "writer": {
+    "coordinator": "J2",
+    "lanes": [
+      "J2 offers released Fleet v3.2 and traction source author leases only for exact detached sources and disjoint J3 derivations; J3 reciprocal acknowledgment not included in this frozen receipt",
+      "Fleet replay read-only and disjoint, originating both lanes frozen as reported; no stock writer status inferred",
+      "LR-117 eligibility/ownership separate; not physics transfer",
+      "LR-118/119 staffing, world access, not repair logic"
+    ],
+    "ledger_blob": "a6e038ed874c7e028d3c8c82443cb61a2b39122e",
+    "ledger_commit": "36dad585bb38dba3b5b8c40635462827fff51e73",
+    "source": "J2 releases its author/writing lease",
+    "status": "OFFERED_DETACHED_DERIVATIVES_ONLY"
+  }
+}

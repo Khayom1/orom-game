@@ -1,0 +1,12 @@
+; Deliberately synthetic fixture, not a fleet observer or phase attester.
+config_version=5
+[application]
+config/name="OROM J3 toy leaf pose fixture"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+3d/run_on_separate_thread=false
+[threading]
+worker_pool/max_threads=2
