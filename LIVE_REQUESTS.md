@@ -471,7 +471,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Report actual worker assignments, scopes, active versus queued counts and capacity constraints; never claim queued workers are active. If only one slot is available, queue independent packages and use slots as they become available; do not bypass limits, substitute models or incur extra cost. Continue substantive implementation and evidence-based acceptance under LR-037/043/045.
 
 ### LR-051 — Remove arbitrary six-worker ceiling; maximize verified parallel capacity
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / lead coordination
 - Owner clarifies LR-050: six workers shared across many requests is insufficient. Six is not an owner-imposed limit. Determine whether six is an actual platform concurrency ceiling or merely a chosen allocation. Use all additional authorized verified GPT-6.3 Astra Ultra worker slots actually available at zero additional cost; increase parallelism across independent small implementation packages, not just across owner requests.
 - Report actual active count, queued count, per-request allocations, observed platform limit or exact capacity error if any, and whether additional slots were successfully obtained. Do not invent capacity or bypass limits. If a genuine six-slot ceiling exists, keep slots productively occupied, replenish immediately, prioritize critical dependencies and explain the constraint explicitly. Preserve LR-037/047 safeguards and continue substantive implementation.
@@ -583,3 +583,5 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-049 · NEW → IN_PROGRESS · Verified Astra Ultra roster/relationships worker assigned after actual courtyards #27. Separate art, locomotion, schedule/navigation, housing, audio and performance scopes remain queued by capacity; roster is not a count of integrated residents.
 
 - 2026-12-16 UTC · JARVIS · LR-050 · NEW → IN_PROGRESS · Six verified Astra Ultra slots currently occupied. Distinct NPC appearance and schedule active; housing placement, rig/navigation, audio and acceptance queued. Vehicle compact, minibus, persistence and placements active; light truck and combined acceptance queued. Fauna product fix and separately owned combined/export checks executed; later signed-device validation still queued. Do not present queued work as active.
+
+- 2026-12-16 UTC · JARVIS · LR-051 · NEW → IN_PROGRESS · Current platform capacity is seven concurrent agents including lead. Live status verified six running Astra Ultra workers at 04:55 UTC: NPC routines, appearance, navigation; vehicle light truck, placement and persistence. Six distinct queued packages: household links/homes, character animation, resident audio, resident optimization, vehicle suspension and combined fleet acceptance. No spare concurrent slot or model substitution; replenish after verified handoffs.
