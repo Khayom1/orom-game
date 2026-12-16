@@ -1,0 +1,143 @@
+{
+  "independent": {
+    "action_flags_always_false": 9,
+    "out_of_contract_model_limits": {
+      "raw_ignored_during_toy_never_authority": 4,
+      "uninitialized_exact_python_record_not_a_supported_input": 1
+    },
+    "outcomes": {
+      "hold_duplicate_out_of_order_or_unknown_toy_history": 4,
+      "hold_no_common_producer_scope": 67,
+      "hold_no_current_j2_swim_advice": 34,
+      "hold_no_current_quiet_j3_swim": 66,
+      "hold_not_same_harness_sample": 4,
+      "information_only": 10
+    },
+    "raw_calls_ever_permitted": 0,
+    "scope_examples": {
+      "local_npc": {
+        "game_tick": 323,
+        "visual_revision": 31,
+        "visual_sequence": 16100,
+        "world_epoch": 78
+      },
+      "local_player": {
+        "game_tick": 303,
+        "visual_revision": 31,
+        "visual_sequence": 15100,
+        "world_epoch": 77
+      }
+    },
+    "test_count": 185,
+    "tests": {
+      "a_provided_same_tick_prior_suppresses_repeat": 2,
+      "actual_projected_quiet_sources_unjoinable_raw": 2,
+      "cross_side_scope_object_cannot_claim_same_values": 4,
+      "equal_counter_crosswalk_is_never_raw_authority": 2,
+      "exact_stale_echo_cannot_act_even_when_seq_echo_matches": 6,
+      "exact_stale_echo_cannot_act_raw": 6,
+      "forcing_equal_numbers_cannot_retitle_visual_sequence": 2,
+      "invalid_real_projection_never_quiet": 2,
+      "j2_signed_depth_and_immersion_kept_even_with_quiet_visual": 18,
+      "mixed_seat_contact_cannot_be_presented_as_steady_swim_cue": 48,
+      "mixed_seat_only_raw_never_acts": 48,
+      "native_lesser_j2_history_gap_refuses_exact_quiet_visual": 8,
+      "new_sequence_duplicate_token_phase_not_action": 2,
+      "new_sequence_duplicate_token_phase_not_cue": 2,
+      "other_role_both_carriers_same_does_not_retitle_j2": 2,
+      "other_role_keeps_distinct_history_even_numeric_visual_fixture_equal": 2,
+      "raw_rejects_without_reading_arbitrary_placeholder": 4,
+      "raw_safely_rejects_uninitialized_toy_type": 1,
+      "repeated_explicit_toy_values_not_a_persistent_journal": 2,
+      "same_object_can_never_retitle_j2_history_axes": 8,
+      "true_stale_receipt_not_redeemed_by_quiet_input": 6,
+      "unattested_ignored_occupancy_is_at_most_fixed_toy_text": 2,
+      "unattested_ignored_socket_vector_is_at_most_fixed_toy_text": 2,
+      "unattested_ignored_value_raw_never_acts": 2,
+      "valid_predeclared_toy_both_sources_only_fixed_text": 2
+    },
+    "toy_cue_is_only_fixed_static_text": true
+  },
+  "normal_limits": {
+    "native_run": false,
+    "no_donor_CI_APK_device_or_paid_work": true,
+    "no_executable_cue_no_movement_water_seat_camera_controls_effects_save": true,
+    "no_runtime_world_tick_or_actor_observed": true,
+    "source_history_no_live_replay_protection": true,
+    "stock_UI_or_other_lanes_edited": false,
+    "toy_only_ignores_non_predicate_fields_not_full_native_validator": true,
+    "upstream_archive_historical_receipt_rerun": false
+  },
+  "pins": {
+    "author_files": {
+      "README.md": {
+        "bytes": 4126,
+        "sha256": "d984d7a52301a47b229a81ce37158a87d27598e63573ba2b996dcf75c858f844"
+      },
+      "detached_swim_visual_boundary.py": {
+        "bytes": 7993,
+        "sha256": "a69c50ce27f9fd2ea74c99a2cb6c3f06d9e4cb006183ce90f0a4256f0f54a145"
+      },
+      "handoff.NON_RUNNABLE.json": {
+        "bytes": 716,
+        "sha256": "2f0a3a81903fbfd09e30a6557861e7520aec68d05c3aca4fef4de89c618bfe0d"
+      },
+      "public-j3-c5-preimages.json": {
+        "bytes": 27632,
+        "sha256": "022e9080f0394416cfd1708c4b95adffdfd8adb9e4c24038f59b252b62865ed0"
+      },
+      "source-replay.json": {
+        "bytes": 16806,
+        "sha256": "8d7ed9a92457e77bc9a2c8508464c605fcf040e8ce24e147b6dc9a8277525500"
+      },
+      "verify_swim_visual_boundary.py": {
+        "bytes": 31913,
+        "sha256": "f4c6767c7fdf3c8d1daa3e0cf13a43588f518fb267f44f90a8c5ab04476e216f"
+      }
+    },
+    "author_manifest": "587adc764019a39a738bf5430e355641eb14d40555e661f3a7a374393ae07ff0",
+    "author_replay": "8d7ed9a92457e77bc9a2c8508464c605fcf040e8ce24e147b6dc9a8277525500",
+    "independent_public_file_rehash": "933cf52403197c0d3585aab87af0f9dc6b3a9ab68f6a065a4ee3db870c95bcfb",
+    "j2_author": "c42017117ae571f50ea2c4bdeb1d9a1ab0e2e274bc8b2828ee15ab88424602b9",
+    "j2_peer": "2df124130c0a7a34b0464c2ac804337f40ce9c651a24fac26ac0359ee881d68b",
+    "j2_source": "4f8e51cb64d04bb7a5f957bac0de8649d50a6b32adb370bc10a1086a266a3766",
+    "policy": "a69c50ce27f9fd2ea74c99a2cb6c3f06d9e4cb006183ce90f0a4256f0f54a145",
+    "public_5_total_bytes": 19441,
+    "public_commit": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+    "stock_anchor": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+  },
+  "schema": "orom.lr113.swim-visual-boundary-independent/1",
+  "scope": {
+    "common_native_clock_or_identity": false,
+    "j2_envelope_fields": 10,
+    "j2_observation_scope": [
+      "receiver",
+      "world",
+      "epoch",
+      "role",
+      "strict_contiguous_tick",
+      "authored_world_membership_and_bed"
+    ],
+    "j3_input_fields": 22,
+    "j3_input_scope": [
+      "host_fixture_id",
+      "input_only_revision",
+      "increasing_sequence_can_gap",
+      "local_geometry_sequence",
+      "delta_us",
+      "command_token"
+    ],
+    "j3_output_scope": [
+      "stage",
+      "status",
+      "fault",
+      "last_accepted_sequence_echo",
+      "seen_token",
+      "fixture_id",
+      "phase_us",
+      "local_contact_bits"
+    ],
+    "j3_readback_fields": 15
+  },
+  "status": "SCOPED_TOY_INFORMATION_ONLY_PASS__ACTUAL_PRODUCER_JOIN_AND_ACTIONS_HELD"
+}

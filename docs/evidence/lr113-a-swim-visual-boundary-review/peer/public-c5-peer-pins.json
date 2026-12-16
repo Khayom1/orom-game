@@ -1,0 +1,43 @@
+{
+  "commit": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+  "documented_parent": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files_in_public_commit_count": 17,
+  "source": "GitHub exact-commit complete added-file hunks and independent exact-ref raw file readback; historical receipt not executed",
+  "verified_files": {
+    "docs/evidence/jarvis3/j3-123-human-swim-seat/receipt.json": {
+      "sha256": "b57844798498f3f222e6b2d1e4766799c80e7fc9e0bc44cb51200558aa31b279",
+      "blob": "89dddf77a32b706e064499bfc364e1fb15cc02c5",
+      "bytes": 3995,
+      "added_lines": 93,
+      "actual_remote_diff_and_file_bytes_equal": true
+    },
+    "prototypes/jarvis3/j3-123-human-swim-seat/environment_input.gd": {
+      "sha256": "bdf52f7089f7d0ff6206cc701268b9b65008e9c27b94ed9b0a5ca5113de71cf0",
+      "blob": "7a784cdd4bbc1906d5e3109303d14a16d7b36d58",
+      "bytes": 1159,
+      "added_lines": 29,
+      "actual_remote_diff_and_file_bytes_equal": true
+    },
+    "prototypes/jarvis3/j3-123-human-swim-seat/environment_motion.gd": {
+      "sha256": "8dc5d3ff1adb970baae091111b2065ea88ebfd6cf47b7816b7ec9b9b0e166cf5",
+      "blob": "5201cb4bec96ba807d2d60e629fe54e3a95ae5c7",
+      "bytes": 10435,
+      "added_lines": 284,
+      "actual_remote_diff_and_file_bytes_equal": true
+    },
+    "prototypes/jarvis3/j3-123-human-swim-seat/environment_readback.gd": {
+      "sha256": "b2f5fc7b1cbfbac50d4b0e07131d6bfb8012aecbc0e61da0878c893d640289ad",
+      "blob": "0ac8ed3c5b82d4da307618c767b5ae23d484b156",
+      "bytes": 756,
+      "added_lines": 22,
+      "actual_remote_diff_and_file_bytes_equal": true
+    },
+    "prototypes/jarvis3/j3-123-human-swim-seat/interface.json": {
+      "sha256": "4d413c7b7b942f5d8bca293b9b3ec3697e164f8a11fb3b3cfd8c47288f2df45d",
+      "blob": "47a95f0f6a09457843de178eae47588ecef1b886",
+      "bytes": 3096,
+      "added_lines": 51,
+      "actual_remote_diff_and_file_bytes_equal": true
+    }
+  }
+}

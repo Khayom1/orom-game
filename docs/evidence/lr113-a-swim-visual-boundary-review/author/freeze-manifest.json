@@ -1,0 +1,46 @@
+{
+  "schema": "orom.lr113.swim-visual-boundary-source-freeze/1",
+  "status": "RAW_PRODUCER_INTEROP_HELD__DETACHED_INFORMATION_ONLY_PROVEN",
+  "stock_anchor": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "exact_j2_author": "c42017117ae571f50ea2c4bdeb1d9a1ab0e2e274bc8b2828ee15ab88424602b9",
+  "exact_j2_review": "2df124130c0a7a34b0464c2ac804337f40ce9c651a24fac26ac0359ee881d68b",
+  "exact_j3_public_commit": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+  "public_preimage_count": 5,
+  "author_structural_and_portable_checks": 3017,
+  "visual_projections": 140,
+  "actionless_verdicts": 666,
+  "raw_scope_join": false,
+  "source_only": true,
+  "stock_or_producers_changed": false,
+  "native_started": false,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "files": {
+    "README.md": {
+      "sha256": "d984d7a52301a47b229a81ce37158a87d27598e63573ba2b996dcf75c858f844",
+      "bytes": 4126
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "sha256": "2f0a3a81903fbfd09e30a6557861e7520aec68d05c3aca4fef4de89c618bfe0d",
+      "bytes": 716
+    },
+    "detached_swim_visual_boundary.py": {
+      "sha256": "a69c50ce27f9fd2ea74c99a2cb6c3f06d9e4cb006183ce90f0a4256f0f54a145",
+      "bytes": 7993
+    },
+    "verify_swim_visual_boundary.py": {
+      "sha256": "f4c6767c7fdf3c8d1daa3e0cf13a43588f518fb267f44f90a8c5ab04476e216f",
+      "bytes": 31913
+    },
+    "public-j3-c5-preimages.json": {
+      "sha256": "022e9080f0394416cfd1708c4b95adffdfd8adb9e4c24038f59b252b62865ed0",
+      "bytes": 27632
+    },
+    "source-replay.json": {
+      "sha256": "8d7ed9a92457e77bc9a2c8508464c605fcf040e8ce24e147b6dc9a8277525500",
+      "bytes": 16806
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "orom.lr113.swim-visual-boundary-non-runnable/1",
+  "status": "RAW_PRODUCER_INTEROP_HELD__DETACHED_INFORMATION_ONLY_PROVEN",
+  "j2_reviewed_author": "c42017117ae571f50ea2c4bdeb1d9a1ab0e2e274bc8b2828ee15ab88424602b9",
+  "j2_peer": "2df124130c0a7a34b0464c2ac804337f40ce9c651a24fac26ac0359ee881d68b",
+  "j3_public_commit": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+  "raw_comparable": false,
+  "raw_shared_scope": null,
+  "observed_actual_water_or_seat_or_actor": false,
+  "shared_scope_toy_predeclared_by_harness_only": true,
+  "real_actions_permitted": false,
+  "contact_bool_is_never_host_authority": true,
+  "native_integration": "HOLD",
+  "profile_start_save_device_build_or_public_write": false
+}

@@ -1,0 +1,42 @@
+{
+  "actual_hold_outcomes": 175,
+  "actual_producer_join": false,
+  "author_manifest": "587adc764019a39a738bf5430e355641eb14d40555e661f3a7a374393ae07ff0",
+  "author_receipt": "8d7ed9a92457e77bc9a2c8508464c605fcf040e8ce24e147b6dc9a8277525500",
+  "both_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "both_modes_byte_identical": true,
+  "bytes_excluding_manifest_and_sums": 28244,
+  "exact_J2_source": "4f8e51cb64d04bb7a5f957bac0de8649d50a6b32adb370bc10a1086a266a3766",
+  "exact_public_J3": "603fa29c489ac322b9cd8bd7e84c32725943a54d",
+  "files": {
+    "README.md": {
+      "bytes": 2664,
+      "sha256": "7476b9a7ba4ab30cc0d7ab981179bd0147791755f68f01f49aae3065f693b4b2"
+    },
+    "independent-swim-visual-result.json": {
+      "bytes": 5565,
+      "sha256": "86b61cceffc30a86c7b4c042da93c040b7c01ba698b10276b78d6e9b4f63104f"
+    },
+    "public-c5-peer-pins.json": {
+      "bytes": 1927,
+      "sha256": "933cf52403197c0d3585aab87af0f9dc6b3a9ab68f6a065a4ee3db870c95bcfb"
+    },
+    "review_swim_visual.py": {
+      "bytes": 18088,
+      "sha256": "4068e651787a0223cdb2538def155f4e27ab62ac910f3252a25d31094bfdc233"
+    }
+  },
+  "historical_receipt_executed": false,
+  "native_or_device_or_j3_ui_or_graft": false,
+  "public_source_bytes": 19441,
+  "public_source_files": 5,
+  "pure_fixed_toy_information_only_count": 10,
+  "real_action_flags_always_false": 9,
+  "schema": "orom.lr113.swim-visual-boundary-independent-peer-freeze/1",
+  "status": "SCOPED_TOY_INFORMATION_ONLY_PASS__ACTUAL_PRODUCER_JOIN_AND_ACTIONS_HELD",
+  "stock_anchor": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "tests": 185
+}
