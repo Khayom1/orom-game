@@ -287,6 +287,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue the owner's established order: fix existing gameplay logic, physics, animation, graphics, audio, mobile optimization and commercial-quality foundation first; then substantially enrich/expand the coherent playable Tajik world, followed by missions and other entertainment content. The lead independently chooses technical methods, priorities, scope and task allocation under LR-023. Keep LR-010's Far Cry 6/GTA VI qualitative references, physical A35 target, commercial licensing, prior features and all other requested outcomes visible in the ledger. Do not claim AAA parity or commercial readiness without evidence.
 - Publish the lead's and both helpers' three-task portfolios (or justified shortfalls), plus the location of the comprehensive requirement ledger at the next meaningful checkpoint. Avoid unnecessary idle gaps while safe authorized work exists; respect actual platform limits, explicit stops, existing ownership, test reservations and safe handoffs. No automatic restarts, additional sessions, spending, duplicate CI or unauthorized publication. Preserve LR-026 owner-absence instruction; no interruption required solely for this update.
 
+
+### LR-029 — Owner available again; current status and assistance inquiry
+- Status: NEW
+- Owner message: Хайём has returned and is available (2026-12-16 05:55 Asia/Dushanbe). Are the lead, Terrain and Fauna still working? Does anyone need an owner decision, permission, device test or other assistance? Reply with latest evidence, blockers and exact requested action, or explicitly state none. Continue existing work without interruption; acknowledge at next safe checkpoint in PR #2/coordination. This supersedes the owner absence in LR-026 only.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
