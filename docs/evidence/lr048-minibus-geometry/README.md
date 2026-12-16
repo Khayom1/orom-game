@@ -1,6 +1,6 @@
 # LR‑048 · Main-thread geometry pilot for white Rohbalad
 
-**Source-only / unverified.** No binary is present, so all vehicles use the
+**Rejected prototype / source-only record. Do not promote.** No binary is present, so all vehicles use the
 original factory. Exact base `f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8`
 ([review #38](https://github.com/Khayom1/orom-game/pull/38)). This is not a
 descendant of the [rejected PackedScene experiment #47](https://github.com/Khayom1/orom-game/pull/47).
@@ -19,8 +19,37 @@ did not recognize those tangents. The original error did not identify which guar
 failed first, so another missing field or size limit is not ruled out. This revision
 retains the confirmed tangent data explicitly and
 rejects missing, truncated and nonfinite values without changing any budget,
-material, physical behavior or parity gate. Remaining budget fit and
-round-trip parity are unverified. A source fix is not an accepted bake.
+material, physical behavior or parity gate. The subsequent native check isolated that budget was not the blocker; see below.
+
+## Tangent-aware repeat: bake deterministic, exact parity rejected
+
+The tangent-aware exact source `8f51c6d95d1ee8aa098ee45965f077a606d61fa6`
+ran two independent local generator processes under the same official Godot.
+Both emitted exactly **134,094 bytes**, SHA-256
+`707296eab9e6d086868a0809a49dedcf301947158e7dc45e39e0b1f592798813`,
+with byte equality across the isolated directories. It encoded 15 parts and
+28 surfaces (12,646 vertices, 914,720 bytes of raw serialized chunks; the
+largest chunk was 351,976 bytes). No count or byte budget was relaxed.
+
+The warmup reached all 15 parts in 57 stage units, with a 2.717 ms worst step.
+Two units exceeded the 2 ms diagnostic target. During parity the original-white
+assembly also reported Godot's missing optional geometry metadata error
+because `get_meta(key,null)` logs when a key is absent; the intended stock
+fallback must instead check `has_meta` before reading.
+
+Separately, the aggregate exact comparator rejected the reconstructed art:
+at least one mesh array, effective material, assembly value or transform did
+not match the original. The test does not isolate which field, so it is not
+evidence of a loss in any particular geometry attribute. It is a genuine
+failed parity assertion. No semantic tolerances, shaders, normals, tangents
+or material effects were dropped to pass it. The launch+route comparison was
+correctly not started. No package, binary in Git, sign or release.
+
+Do not integrate this serialization route. A safer independent next experiment
+is to amortize the unchanged procedural art batches on the main thread and
+reuse only original meshes, avoiding any numeric re-encoding. It still needs
+same-actor parity, no-wait fallback with no logged errors, measured whole-route
+tails and RSS and the original normal-play/device gates.
 
 ## Design
 
