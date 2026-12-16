@@ -1,0 +1,50 @@
+{
+  "home": {
+    "en": "Home",
+    "tg": "Хона"
+  },
+  "talk": {
+    "en": "Talk",
+    "tg": "Суҳбат"
+  },
+  "door": {
+    "en": "Door",
+    "tg": "Дар"
+  },
+  "shop": {
+    "en": "Shop",
+    "tg": "Мағоза"
+  },
+  "school": {
+    "en": "School",
+    "tg": "Мактаб"
+  },
+  "clinic": {
+    "en": "Clinic",
+    "tg": "Дармонгоҳ"
+  },
+  "map": {
+    "en": "Map",
+    "tg": "Харита"
+  },
+  "settings": {
+    "en": "Settings",
+    "tg": "Танзимот"
+  },
+  "back": {
+    "en": "Back",
+    "tg": "Бозгашт"
+  },
+  "help": {
+    "en": "Help",
+    "tg": "Кумак"
+  },
+  "inventory": {
+    "en": "Inventory",
+    "tg": "Ҷузвдон"
+  },
+  "pause": {
+    "en": "Pause",
+    "tg": "Таваққуф"
+  }
+}
