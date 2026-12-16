@@ -1,0 +1,7 @@
+SPDX-License-Identifier: CC0-1.0
+
+Original LR-087 models, metadata, render and replay sources here are
+dedicated under CC0 1.0 Universal.
+Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The linked research sources remain separate works and are not redistributed.

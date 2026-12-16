@@ -1,0 +1,29 @@
+{
+  "gil_i_safed": {
+    "near": 1010,
+    "far": 366,
+    "entrances": 2,
+    "proxies": 26,
+    "capsule_sweep_samples": 516
+  },
+  "havlii_bogh": {
+    "near": 2050,
+    "far": 594,
+    "entrances": 3,
+    "proxies": 42,
+    "capsule_sweep_samples": 1227
+  },
+  "du_hujra": {
+    "near": 2076,
+    "far": 672,
+    "entrances": 3,
+    "proxies": 46,
+    "capsule_sweep_samples": 1323
+  },
+  "replay": {
+    "byte_identical_generated_outputs": 7,
+    "negative_tests": 2,
+    "runtime": "NOT_TESTED",
+    "apk": "NOT_AUTHORIZED"
+  }
+}
