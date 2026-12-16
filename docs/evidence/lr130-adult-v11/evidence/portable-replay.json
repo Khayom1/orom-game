@@ -1,0 +1,80 @@
+{
+  "bounds": {
+    "all_materials_are_distinct_original_color_recipes": true,
+    "collision_proxy_is_data_only": true,
+    "no_native_or_current_game_import": true,
+    "not_animated_stock_or_age_variant": true
+  },
+  "bytes": 402512,
+  "glb_sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "invalid_mutations_rejected": {
+    "detached dust animation": "fixed no-external asset schema and no clip",
+    "drifted root": "fixed assembly and actual skinned mesh",
+    "evidence of wrong inverse bind": "rest joint by inverse bind is identity",
+    "incorrect anchor transform": "exact metre local rest translation",
+    "incorrect skin joint": "bounded ordered skin joint references",
+    "incorrect triangle vertex index": "triangle references within primitive",
+    "lost real mesh skin": "fixed assembly and actual skinned mesh",
+    "negative influence": "normalized non-negative skin weights",
+    "nonfinite surface direction": "finite unit surface normal",
+    "proxy promoted to action": "separate exact central data-only capsule",
+    "unauthorized external asset": "no external buffer",
+    "wrong skin joint order": "exact skin joint order"
+  },
+  "portable": {
+    "actual_bounds_max_m": [
+      0.6789496541023254,
+      1.7944999933242798,
+      0.23000000417232513
+    ],
+    "actual_bounds_min_m": [
+      -0.6789496541023254,
+      0.008999999612569809,
+      -0.1222061812877655
+    ],
+    "anchors": 8,
+    "attachment_displacements_m": {
+      "Anchor_Chest": 0.0,
+      "Anchor_Hair": 0.00279086,
+      "Anchor_Hand.L": 0.14210563,
+      "Anchor_Hand.R": 0.0
+    },
+    "changed": 3654,
+    "head": 2302,
+    "highest_neutral_error_m": 9.061092357465016e-08,
+    "influence_counts": {
+      "Chest": 882,
+      "Foot.L": 375,
+      "Foot.R": 375,
+      "Forearm.L": 239,
+      "Forearm.R": 239,
+      "Hand.L": 338,
+      "Hand.R": 338,
+      "Head": 2491,
+      "Hips": 804,
+      "Neck": 91,
+      "Shin.L": 271,
+      "Shin.R": 271,
+      "Shoulder.L": 116,
+      "Shoulder.R": 116,
+      "Spine": 747,
+      "Thigh.L": 205,
+      "Thigh.R": 205,
+      "Toe.L": 170,
+      "Toe.R": 170,
+      "UpperArm.L": 120,
+      "UpperArm.R": 120
+    },
+    "joints": 21,
+    "left_forearm": 428,
+    "max_pose_displacement_m": 0.23797258011431915,
+    "right_arm_unchanged": 430,
+    "right_shin": 656,
+    "skin_pose": "simultaneous local Forearm.L +0.61 rad Z, Shin.R +0.43 rad X, Head -0.28 rad Y; root and right arm stationary",
+    "triangles": 11407,
+    "vertices": 6956,
+    "vertices_with_multiple_influences": 1727
+  },
+  "rig_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.original-adult-glb-portable-proof/1"
+}

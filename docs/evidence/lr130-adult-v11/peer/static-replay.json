@@ -1,0 +1,55 @@
+{
+  "clips": [],
+  "metrics": {
+    "active_nodes": 32,
+    "active_primitives": 23,
+    "active_skins": 1,
+    "declared_bin_bytes": 375852,
+    "embedded_image_headers": 0,
+    "glb_bytes": 402512,
+    "joint_count_in_use": 21,
+    "materials": 23,
+    "rest_aabb_xyz_m": [
+      [
+        -0.6789496,
+        0.6789496
+      ],
+      [
+        0.009,
+        1.7945
+      ],
+      [
+        -0.1222062,
+        0.23
+      ]
+    ],
+    "rest_height_m": 1.7855,
+    "skinned_vertices_by_primitive_instance": 6956,
+    "triangles": 11407,
+    "vertices_by_primitive_instance": 6956
+  },
+  "native_or_rendered": false,
+  "proxy": {
+    "axis_floor_top_center_outside_signed_distance_m": [
+      -0.0,
+      -0.0,
+      -0.22,
+      0.22
+    ],
+    "base_y_m": 0.03,
+    "center_m": [
+      0,
+      0.86,
+      0
+    ],
+    "center_xz_offset_m": 0.0538969,
+    "proof": "analytic alignment to scoped rest envelope only; not shape installation, body fitting, contact or motion",
+    "radius_m": 0.22,
+    "shape": "capsule_y",
+    "top_y_m": 1.69,
+    "total_height_m": 1.66
+  },
+  "schema": "orom.lr130.static-character-glb-review/1",
+  "sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "status": "STATIC_PROFILE_PASS"
+}

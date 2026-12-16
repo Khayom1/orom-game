@@ -1,0 +1,93 @@
+{
+  "all_material_parameters_and_exact_21_joint_identity_8_slots_32_nodes_unchanged": true,
+  "candidate": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "changed_primitive_buffers": [
+    "Hair_Base",
+    "Jacket_Inset",
+    "Jacket_Seam",
+    "Jacket_Teal",
+    "Shirt_Canvas"
+  ],
+  "jacket": {
+    "v1": {
+      "Jacket_Inset": {
+        "intersections_deeper_than_1mm": 18,
+        "maximum_m": 0.0166054,
+        "minimum_m": -0.0129533,
+        "outside_vertical_or_horizontal_surface_range": 77,
+        "sample_count": 29
+      },
+      "Shirt_Canvas": {
+        "intersections_deeper_than_1mm": 7,
+        "maximum_m": 0.0071824,
+        "minimum_m": -0.0180384,
+        "outside_vertical_or_horizontal_surface_range": 2,
+        "sample_count": 8
+      },
+      "sleeve_apex_y_m": [
+        1.5205539,
+        1.5205539
+      ]
+    },
+    "v1_1": {
+      "Jacket_Inset": {
+        "intersections_deeper_than_1mm": 0,
+        "maximum_m": 0.0214949,
+        "minimum_m": 0.0122697,
+        "outside_vertical_or_horizontal_surface_range": 160,
+        "sample_count": 630
+      },
+      "Shirt_Canvas": {
+        "intersections_deeper_than_1mm": 0,
+        "maximum_m": 0.0424992,
+        "minimum_m": 0.0100713,
+        "outside_vertical_or_horizontal_surface_range": 15,
+        "sample_count": 344
+      },
+      "sleeve_apex_y_m": [
+        1.4869893,
+        1.4869893
+      ]
+    }
+  },
+  "predecessor": "9fa71560e5b3c37593b2dcf2b9e6443b97cf40f174ce32b683177d4e2e146230",
+  "rig_contract_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "scalp": {
+    "v1": {
+      "intersections_deeper_than_1mm": 1074,
+      "maximum_m": 0.0335713,
+      "minimum_m": -0.0125195,
+      "outside_vertical_or_horizontal_surface_range": 730,
+      "sample_count": 3719
+    },
+    "v1_1": {
+      "intersections_deeper_than_1mm": 0,
+      "maximum_m": 0.0253811,
+      "minimum_m": 0.0071521,
+      "outside_vertical_or_horizontal_surface_range": 106,
+      "sample_count": 4343
+    }
+  },
+  "schema": "orom.lr130.original-adult-neutral-visual-polish-compare/1",
+  "surface_sampling_scope": "finite independent neutral-rest samples, not collision, dynamically fitted clothes or mesh topology guarantees",
+  "unchanged_primitive_buffers": [
+    "Button_Wood",
+    "Eye_Glint",
+    "Eye_Iris",
+    "Eye_Ivory",
+    "Eye_Pupil",
+    "Face_Brow",
+    "Jacket_Cuff",
+    "Nostril",
+    "Shoe_Lace",
+    "Shoe_Leather",
+    "Shoe_Sole",
+    "Skin_Lip",
+    "Skin_Shaded",
+    "Skin_Warm",
+    "Trousers_Seam",
+    "Trousers_Slate",
+    "Weave_Ochre",
+    "Weave_Sand"
+  ]
+}

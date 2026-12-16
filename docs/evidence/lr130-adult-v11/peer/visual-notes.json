@@ -1,0 +1,18 @@
+{
+  "schema": "orom.lr130.original-adult-v1.1-independent-neutral-image-observations/1",
+  "review_type": "direct visual comparison of the actual archived Blender stills, no new render",
+  "original_views_looked_at_sha256": {
+    "near_front_full_v1": "59f2afedc89d2a04476e26c91ec5d4b50315ab1472983d05a57f9ae781818b80",
+    "portrait_v1": "ed2513a688d3628f4deb5f9f3323c68414c3d93d3e0b4530ad86f52af0c2ed18",
+    "front_v1_1": "bc9ab50a5b9c52b9e2af7e1530c61e84508284c3d776b40ff94ff18a8af96f56",
+    "three_quarter_v1_1": "836091353612c9989ee46aaf84bf247236abd398572be8f8a33cb9cf48ee33eb",
+    "portrait_v1_1": "4d41848e536f8b3abca43df28ab1231a92b2014a20dc2ca086f819760ef6302d"
+  },
+  "observations": [
+    "In the v1 near-front and portrait the scalp visibly shows patchy dark hair at the forehead and bare areas across the crown. In the v1.1 front/three-quarter and portrait the dark short hair reads as one continuous, somewhat faceted cap with no comparably large bare crown patch visible.",
+    "The v1 high angular sleeve caps read as blocks offset from the torso. In the v1.1 front and three-quarter the shoulder tops are lower and flow more continuously into the jacket, though seam contours and faceting still show.",
+    "The v1 portrait had disjoint angular teal flaps and pale fragments at the collar. The v1.1 portrait shows two narrow continuous dark-edged lapels around a single visible canvas V, without those prominent pale fragments."
+  ],
+  "conditions": "Frozen neutral A-pose author stills; predecessor full camera was slightly offset, not a perfect front view, and three-quarter and portrait camera positions differ. Qualitative observation only; not pixel-aligned or a universal intersection claim.",
+  "not_observed": ["moving-body or cloth collision", "rendering other poses or camera angles", "foot-ground contact", "Godot import or appearance", "production visual quality on device"]
+}

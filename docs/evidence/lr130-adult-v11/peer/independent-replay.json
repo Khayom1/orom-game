@@ -1,0 +1,168 @@
+{
+  "asset_sha256": "5947fb4afee1e1613d9be377a5b0b5bcb7f74aeca3d5e82e5f2d575badc0af0e",
+  "author_manifest_sha256": "03b521b3f30e2ce3652e86a031e991bcda47748855c05d54195bea20980dfb46",
+  "bone_attachments": 8,
+  "capsule": {
+    "bottom_above_visible_sole_m": 0.021,
+    "central_data_only": true,
+    "engine_registered_or_fitted_collision": false,
+    "radius_m": 0.22,
+    "top_below_groom_crown_m": 0.1045,
+    "total_height_m": 1.66
+  },
+  "changed_material_groups": [
+    "Hair_Base",
+    "Jacket_Inset",
+    "Jacket_Seam",
+    "Jacket_Teal",
+    "Shirt_Canvas"
+  ],
+  "controls": 7342,
+  "counts": {
+    "actual_rest_joints_match_declared_metre_positions_and_parent": 21,
+    "all_eight_attachment_markers_exact_non_skin_parented_rest": 8,
+    "authored_inverse_bind_raw_values_and_length_are_bit_identical": 1,
+    "different_actual_authored_camera_views_not_a_full_matched_front_retest": 1,
+    "direct_sealed_input_no_author_modification": 42,
+    "every_actual_v11_skinned_vertex_has_finite_normalized_weights": 6956,
+    "exact_authored_blender_review_points_to_same_local_glb": 2,
+    "exact_generated_static_receipt_matches_unchanged_gate": 1,
+    "exact_image_header_dimensions_without_rerender": 5,
+    "exact_raw_fingerprint_remap_does_not_leave_its_view": 232,
+    "exact_seal_and_size_are_rehashed": 42,
+    "exact_v11_scope_predecessor_and_review_not_native": 1,
+    "frozen_independent_gate_pin": 1,
+    "only_five_intended_mesh_material_groups_change_no_other_geometry_or_skin": 1,
+    "preserved_21_named_skin_joints_and_explicit_bind": 1,
+    "primitive_material_association_and_triangle_mode_same": 23,
+    "rig_coordinate_fit_and_proxy_JSON_unchanged_byte_for_byte": 1,
+    "rig_hierarchy_order_assembly_nodes_and_materials_identical": 1,
+    "same_central_analytic_capsule_with_readable_gap_not_actual_collision": 1,
+    "v11_actual_rest_height_sole_crown_counts_and_zero_embedded_clips": 1
+  },
+  "exact_author_visual_files": {
+    "predecessor": {
+      "adult-a-full": {
+        "camera_position": [
+          1.65,
+          -6.2,
+          1.65
+        ],
+        "pixels": [
+          660,
+          840
+        ],
+        "sha256": "59f2afedc89d2a04476e26c91ec5d4b50315ab1472983d05a57f9ae781818b80"
+      },
+      "adult-a-portrait": {
+        "camera_position": [
+          1.1,
+          -4.65,
+          1.78
+        ],
+        "pixels": [
+          660,
+          660
+        ],
+        "sha256": "ed2513a688d3628f4deb5f9f3323c68414c3d93d3e0b4530ad86f52af0c2ed18"
+      }
+    },
+    "v1_1": {
+      "adult-a-front": {
+        "camera_position": [
+          0,
+          -6.2,
+          1.6
+        ],
+        "pixels": [
+          660,
+          840
+        ],
+        "sha256": "bc9ab50a5b9c52b9e2af7e1530c61e84508284c3d776b40ff94ff18a8af96f56"
+      },
+      "adult-a-portrait": {
+        "camera_position": [
+          1.6,
+          -4.65,
+          1.78
+        ],
+        "pixels": [
+          660,
+          660
+        ],
+        "sha256": "4d41848e536f8b3abca43df28ab1231a92b2014a20dc2ca086f819760ef6302d"
+      },
+      "adult-a-three-quarter": {
+        "camera_position": [
+          2.5,
+          -6.2,
+          1.65
+        ],
+        "pixels": [
+          660,
+          840
+        ],
+        "sha256": "836091353612c9989ee46aaf84bf247236abd398572be8f8a33cb9cf48ee33eb"
+      }
+    }
+  },
+  "gate_sha256": "776829f8441800a7221c118d8b8dd07ee49784741c3e2a9fc23225f3ab5fd8dd",
+  "metrics": {
+    "active_nodes": 32,
+    "active_primitives": 23,
+    "active_skins": 1,
+    "declared_bin_bytes": 375852,
+    "embedded_image_headers": 0,
+    "glb_bytes": 402512,
+    "joint_count_in_use": 21,
+    "materials": 23,
+    "rest_aabb_xyz_m": [
+      [
+        -0.6789496,
+        0.6789496
+      ],
+      [
+        0.009,
+        1.7945
+      ],
+      [
+        -0.1222062,
+        0.23
+      ]
+    ],
+    "rest_height_m": 1.7855,
+    "skinned_vertices_by_primitive_instance": 6956,
+    "triangles": 11407,
+    "vertices_by_primitive_instance": 6956
+  },
+  "no_new_blender_render_or_Godot_native_gameplay_device_APK_CI_or_public_change": true,
+  "pose_scope": "exact neutral authored adult only; no embedded clips",
+  "predecessor_manifest_sha256": "ec8dc51ae069232280cbcca6042a12e925f5fadcedc2c9e90771fe480fb460c2",
+  "rig_sha256": "3741babfd8ec68d2063d46e334944a5b84e87d9c5b56b4e0c352e05fa2b69b99",
+  "schema": "orom.lr130.original-adult-v1.1-independent-static-review/1",
+  "status": "STATIC_TECHNICAL_ACCEPT__NEUTRAL_BLENDER_STILLS_REVIEWED_V1_1__NATIVE_AND_MOTION_HELD",
+  "unchanged_material_groups": [
+    "Button_Wood",
+    "Eye_Glint",
+    "Eye_Iris",
+    "Eye_Ivory",
+    "Eye_Pupil",
+    "Face_Brow",
+    "Jacket_Cuff",
+    "Nostril",
+    "Shoe_Lace",
+    "Shoe_Leather",
+    "Shoe_Sole",
+    "Skin_Lip",
+    "Skin_Shaded",
+    "Skin_Warm",
+    "Trousers_Seam",
+    "Trousers_Slate",
+    "Weave_Ochre",
+    "Weave_Sand"
+  ],
+  "weight_influences": {
+    "1": 5229,
+    "2": 1727
+  }
+}
