@@ -13,10 +13,12 @@ commits and origin-tracking refs already available:
     slug=lr121-native-readiness
     PYTHONDONTWRITEBYTECODE=1 python3 "tools/jarvis4/$slug/readiness.py" --repo .
     PYTHONDONTWRITEBYTECODE=1 python3 "tools/jarvis4/$slug/readiness.py" --repo . --require-ready
-    PYTHONDONTWRITEBYTECODE=1 python3 "tests/jarvis4/$slug/test_readiness.py" -v
+    LR121_EVIDENCE_TEST_REPO="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 "tests/jarvis4/$slug/test_readiness.py" -v
     sha256sum -c "docs/evidence/jarvis4/$slug/SHA256SUMS"
 
 Use `--repo /path/to/approved-local-mirror` if the tool and mirror differ.
+Give that path in `LR121_EVIDENCE_TEST_REPO` as well to include the real
+local-Git regression in the suite (unit tests can run without it).
 Exit 0 means receipt/manifest verification passed, not that integration
 is ready. Exit 1 means invalid/missing/moved evidence. With
 `--require-ready`, exit 2 means the evidence is internally valid but the
@@ -28,6 +30,12 @@ origin-tracking head, and the corresponding published receipt bytes. It
 does not fetch remote objects. A local mirror is not a live GitHub read;
 a moved ref needs a deliberate pin/evidence review, not automatic reuse
 of old results. `--manifest` does not relax the compiled pin policy.
+
+`--repo` must identify the actual worktree or bare repository root,
+not a non-repository or nested path. Git commands discard inherited
+`GIT_*` selectors and configuration injections and disable global/system
+configuration before applying the offline, no-fetch flags. The selected
+local repository and its checked objects still need to be trusted.
 
 ## Evidence matrix
 
@@ -65,7 +73,12 @@ separately reviewed evidence and a policy update.
 
 ## Verification
 
-Twelve regression tests passed under normal and optimized Python 3.12.16.
+Fifteen regression tests passed under normal and optimized Python 3.12.16
+with the approved local mirror. The old published `cd9a622e` accepted a
+non-repository path with an inherited `GIT_DIR` pointing at the mirror.
+The corrected version rejects it with exit 1 and no verdict stdout;
+the approved mirror produces byte-identical JSON even with conflicting
+inherited Git selectors and config keys.
 The real CLI read four exact local Git refs and receipt blobs. It returned
 exit 0 with `VERIFIED_LOCAL_RECEIPTS / BLOCKED`, and exit 2 when readiness
 was required. See `audit-receipt.txt` for the deterministic report digest.

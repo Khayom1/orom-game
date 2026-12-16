@@ -121,17 +121,39 @@ def check_manifest(manifest):
     return checked
 
 
+def read_only_git_environment():
+    # Most Git commands honor repository selectors before their -C path.
+    # Discard the full ambient Git namespace, including alternate objects,
+    # indexed config injections, private namespaces and discovery overrides.
+    clean = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+    clean.update(
+        GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0",
+        GIT_ALLOW_PROTOCOL="", GIT_CONFIG_NOSYSTEM="1",
+        GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull,
+    )
+    return clean
+
+
 class LocalGit:
     def __init__(self, path):
-        self.path = str(path)
+        target = Path(path).resolve(strict=True)
+        marker = target / ".git"
+        bare_marker = (target / "HEAD").is_file() and (target / "objects").is_dir()
+        require(target.is_dir() and (marker.is_dir() or marker.is_file() or bare_marker),
+                "--repo must point to a Git repository root, not a non-repository or nested path")
+        self.path = str(target)
+        self._environment = read_only_git_environment()
+        mode = self._run("rev-parse", "--is-bare-repository").strip()
+        require(mode in {b"true", b"false"}, "--repo did not produce a valid Git repository mode")
+        option = "--absolute-git-dir" if mode == b"true" else "--show-toplevel"
+        actual_path = Path(os.fsdecode(self._run("rev-parse", option).rstrip(b"\r\n"))).resolve(strict=True)
+        require(actual_path == target, "--repo does not match Git's actual repository root")
 
     def _run(self, *args):
-        environment = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0",
-                           GIT_OPTIONAL_LOCKS="0", GIT_ALLOW_PROTOCOL="")
         try:
             result = subprocess.run(
                 ["git", "--no-replace-objects", "-C", self.path, *args],
-                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=environment, check=False, timeout=8,
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=self._environment, check=False, timeout=8,
             )
         except (OSError, subprocess.TimeoutExpired) as error:
             raise InvalidEvidence(f"cannot read local Git evidence: {error}") from error

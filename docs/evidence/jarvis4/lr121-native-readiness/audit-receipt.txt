@@ -1,6 +1,11 @@
 LR-121 pinned standalone A/B/C native evidence audit.
-Local Python 3.12.16: 12 tests pass, normal and optimized modes.
+Local Python 3.12.16: 15 tests pass, normal and optimized modes, with actual local mirror.
 Four exact origin-tracking subjects and pinned receipt bytes verified locally.
+
+Original published cd9a622ed5011729ba4e35f6fcb91d00353eeeb5:
+wrong existing non-repository --repo plus inherited GIT_DIR returned exit 0/VERIFIED.
+Corrected: same invocation exits 1 without stdout; conflicting GIT_DIR and
+GIT_CONFIG_COUNT cannot change allowed repository output.
 
 Observed exit 0: VERIFIED_LOCAL_RECEIPTS / BLOCKED.
 Observed --require-ready exit 2 with the same blocker report.
