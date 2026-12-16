@@ -658,6 +658,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Do not treat this mode-selection instruction as authorization to purchase credits, use paid API, or incur additional charges. If the launcher cannot establish included-only usage or prevent paid fallback, report the precise blocker and continue existing work. Do not bypass platform limits.
 - Record separate acknowledgements, actual launch/mode evidence and worker counts, and any remaining cost/eligibility blockers. Follow LR-078 and exclusive scope boundaries.
 
+### LR-080 — Owner quality escalation: measurable engineering outcomes
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner is dissatisfied with perceived incomplete work and directs a substantive improvement in engineering quality, not merely a reasoning-mode label change. Persistent transition under LR-079 must serve measurable completion, deeper root-cause analysis, iterative implementation, independent review and defect repair. Apply these standards immediately even while Ultra remains necessary.
+- Audit each own unfinished package against original acceptance criteria; prioritize actual playable integration for J1 and visual fidelity, originality, material coherence and integration-ready assets for J2. Do not count reports, superficial tests, local drafts or isolated assets as finished gameplay. Compare against exact prior baseline, fix regressions, preserve scope and content, and record reproducible before/after evidence. J1 owns integration; J2 must not edit J1 runtime.
+- At each safe handoff use verified Persistent where eligible under LR-079; no extra charges without explicit authorization. Do not stop productive work solely because mode activation is blocked. No claims of guaranteed improvement from model selection alone.
+- Each coordinator separately acknowledges, records concrete quality gaps, assigns corrective work to available qualified workers, and reports actual changes, independent acceptance evidence and unresolved blockers. Continue substantive work within real platform limits; no invented activity, metrics or completion.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
