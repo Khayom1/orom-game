@@ -593,6 +593,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assigned to: JARVIS 2 exclusively
 - Owner requests a fresh concise report in this ledger only: actual active workers and assignments, queued packages, completed asset types and counts, exact PRs/commits, independent review results, blockers and remaining work for LR-061 through LR-067. Distinguish local drafts, published assets and integrated gameplay. Report scheduler wake/dispatch evidence and continue substantive authorized work without waiting for a chat reply. No J1 interference or duplicate work.
 
+### LR-070 — Complete vehicle dynamics and BeamNG-inspired simulation fidelity
+- Status: NEW
+- Assigned to: JARVIS 1 exclusively, existing vehicle owner. Consolidate LR-040/046/048 and PRs #38/#47/#48; no duplicate work or J2 runtime edits.
+- Owner requests complete physics for all 21+ vehicles across seven distinct classes, approaching BeamNG.drive realism within Godot and Galaxy A35 constraints. Research official BeamNG and Godot documentation, original manufacturer/engineering sources and credible technical papers online; record URLs, versions, dates, applicability and licensing. No proprietary copying or unsupported parity claim.
+- Implement class-specific mass/inertia/center of gravity, suspension travel/spring/damping, tire slip/grip on asphalt/gravel/mud/wet surfaces, load transfer, steering, drivetrain/gearing/torque, braking, traction, rollover, collisions, feasible original damage/deformation and contextual vehicle audio. Resolve known rough-road and cold-load/frame-tail regressions without removing vehicles or degrading quality. Preserve ownership, normal gameplay, offline/LAN and persistence.
+- Delegate disjoint research, suspension, tires/drivetrain, collision/audio and optimization scopes within actual qualified capacity; independent review. Target sustained 30 FPS on Galaxy A35, distinguish physical device from proxy. No extra spend; follow LR-037/047/059.
+- Acceptance: measured class-specific acceleration/braking/turning/rough-road and collision/stability tests, 21+ playable instances/seven classes, ownership/save/reload/offline/LAN, mobile profiling, integrated exact-source candidate and authorized signed APK evidence. Continue substantive work until verified completion subject to actual platform limits; checkpoint blockers. Research alone is not completion.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
