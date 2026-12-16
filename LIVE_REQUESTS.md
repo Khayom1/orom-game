@@ -352,6 +352,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Narrow authorization override: JARVIS may edit status fields and append status-history entries in this owner inbox solely for this tracking purpose, superseding earlier no-edit instructions only to that extent. Preserve owner request wording, IDs, history and new entries. Fetch the latest file and use optimistic SHA checks before each update; on conflict refetch and reconcile without overwriting owner changes. Lead coordinates agent updates to avoid concurrent writes. Do not merge the inbox branch or alter unrelated files under this authorization.
 - Acceptance: every acknowledged request has an accurate visible status in this file; changes are traceable, completion is evidence-based, and LR-033 final recheck includes recording current statuses before voluntary session closure.
 
+### LR-037 — Evidence-first real engineering and strict model requirement
+- Status: NEW
+- Assigned to: JARVIS and all engineering agents
+- Owner direction: Do not misrepresent work, fabricate evidence, exaggerate progress, or perform meaningless repetitive checks merely to appear busy. Deliver substantive implementation that fixes actual defects and advances the playable product. Use targeted tests that demonstrate acceptance criteria, detect regressions or resolve concrete uncertainty; avoid redundant checks without a justified purpose.
+- Strict model requirement: use GPT-6.3 Astra with Ultra reasoning for the lead and all engineering agents. Do not substitute a lower or different model or reasoning level. Before assigning or continuing engineering work, verify the actual configuration through authoritative platform metadata where available. If the required configuration is unavailable or cannot be verified, report the exact limitation to the owner and do not proceed with unverified or lower-model engineering; preserve existing work and await direction. Do not claim model identity from prompts, self-labels or unsupported inference.
+- Answer the owner explicitly: what actual model and reasoning configuration is verified for the lead and each worker, what evidence supports it, what substantive changes have been implemented, and what remains blocked? Distinguish observed evidence from self-reported claims. Provide exact source commits, relevant test results and runtime/device evidence where available. Never label an unverified result completed.
+- Acceptance: acknowledge this request in the inbox under LR-036, report verified configuration or the blocker, and demonstrate real implementation with traceable evidence. Preserve all prior requirements, zero additional cost, platform limits and LR-033 final recheck.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
