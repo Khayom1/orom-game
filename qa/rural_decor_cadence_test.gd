@@ -91,7 +91,7 @@ func read_cell(key:Vector2i)->Dictionary:
 					continue
 				shapes.append([shape.transform,shape.shape.size,shape.disabled])
 				colliders+=1
-			exact.append([String(body.name),body.transform,body.collision_layer,body.collision_mask,shapes])
+			exact.append(["StaticBody3D",body.transform,body.collision_layer,body.collision_mask,shapes])
 			if not shapes.is_empty():
 				var first:CollisionShape3D=body.get_child(0)
 				var center:=first.global_position
