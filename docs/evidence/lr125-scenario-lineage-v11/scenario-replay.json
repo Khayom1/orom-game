@@ -1,0 +1,6191 @@
+{
+  "D_cost_boundary": {
+    "author": "441090d74e4e92894690dbf80e8fb316d96a0603e4ece4c5f99c043f18ade54f",
+    "author_receipt": "5ced4960ec31ee3346314d8386f5f893d4e7ca7082e7b5a0965e37e30757d901",
+    "no_capture_or_physical_evidence": true,
+    "no_real_clock_reuse_acceptance": true,
+    "peer": "bb4590e9de042678dfa8ce0cf8541febc3de5ca1add3f163f802027b84281b9a",
+    "peer_receipt": "04ed596714ef2765946716623ca35cdb9fc171ad56f153ba4a249b0ebcad469d",
+    "scenario_operation_units_refused_as_thread_time": true
+  },
+  "all_effects": {
+    "J3_or_J4_written": false,
+    "actor_moved": false,
+    "device_or_FPS_measured": false,
+    "door_opened": false,
+    "engine_started": false,
+    "key_reassigned": false,
+    "live_permissions_changed": false,
+    "release_activated": false,
+    "runtime_contact_started": false,
+    "save_written": false,
+    "vehicle_access_granted": false,
+    "vehicle_moved": false,
+    "world_or_schedule_written": false
+  },
+  "canonical_fixture_wire_only_utf8_exact": true,
+  "cases_by_evidence_class": {
+    "cross_cut_hold": 20,
+    "old_detached_policy": 237,
+    "synthetic_scenario_oracle": 181,
+    "typed_checkpoint_only": 123
+  },
+  "current_branch_binding": "opaque in-process only, compare identity, never serialized or declared globally unique",
+  "end_of_five_day_abstract_observation_tape": {
+    "both_fictional_keys_same_owners_in_ordinary_pockets": true,
+    "day": 5,
+    "slot": "home_observed"
+  },
+  "entry": "narrow School-residual correction, exact original 527 rows; four older source cuts unchanged and latest lane producers not mounted",
+  "entry_hold": {
+    "decision": "HOLD_SOURCE_AND_SYNTHETIC_ONLY",
+    "future_exact_producers": {
+      "car_identity": null,
+      "household_routines": null,
+      "key_custody": null,
+      "kinship": null,
+      "social": null
+    },
+    "no_cross_public_integration": true,
+    "vehicle_expected_oracle_is_not_external_owner_policy": true
+  },
+  "exact_predecessor_and_independent_peer": {
+    "school_exact_peer": "cf3aedb4ad8bde85c0a75dc3fa6f0a4fd5510c3de07bdebfbd37ed4afd753905",
+    "school_four_fixture_residuals": [
+      "Unhashable list/dict resources raise TypeError in the Python preview fixture instead of a structured refusal.",
+      "Fixture writer emits canonical UTF-8; decoder accepts equivalent whitespace and UTF-16. It is a typed shape reader, not a canonical ingestion contract.",
+      "Independently restoring identical bytes yields equal revision counters; typed preview evidence can be replayed between those sibling fictional branches. It rejects the prior revision but does not certify a unique session.",
+      "The declared review_ready fixture latch persists through restoration. With fresh model identity and custody, start_preview can return a positive expectation without separate current latch evidence. Effect remains false and it is not a producer rule."
+    ],
+    "school_old_assertions": 744,
+    "school_receipt": "97b52d7bba8c6fa00bc4fd5c51afd9cefb023b0aeb3898a6805b94e6f91bc185",
+    "v1_manifest": "6db48ba570fcfdffc08b58c836dd4c2c4fb2fa55382e311afd6d7db35a0b02b0",
+    "v1_replay": "cefce533ba220412a302c6652513fee34b6392e6913e6669dab5d7911b2867df",
+    "v1_table": "99b716f8dd7e654f6a08aae31d7e44c9656d683f460f6ce981ed051f90a63be0"
+  },
+  "inert_preview_no_runtime_authority": true,
+  "named_case_count": 561,
+  "operation_counts_by_category_never_CPU_or_FPS": {
+    "ambiguous_or_missing_evidence_orderings": 32,
+    "asserted_cases": 561,
+    "checkpoint_negative_parses": 70,
+    "checkpoint_serialization_round_trips": 20,
+    "eligibility_policy_calls": 45,
+    "garden_policy_calls": 75,
+    "garden_supplied_snapshots": 150,
+    "household_choose_calls": 30,
+    "household_decide_calls": 55,
+    "household_memory_calls": 5,
+    "input_order_invariant_pairs": 20,
+    "ordered_itinerary_witness_evaluations": 35,
+    "presence_policy_calls": 67,
+    "staged_same_wire_restore_branches": 3,
+    "submitted_intent_rows": 158,
+    "submitted_presence_rows": 158,
+    "submitted_transport_rows": 520,
+    "synthetic_custody_intents": 147,
+    "synthetic_itinerary_checkpoints": 15,
+    "synthetic_perception_records": 194
+  },
+  "operation_counts_per_day": {
+    "1": {
+      "asserted_cases": 101,
+      "checkpoint_negative_parses": 14,
+      "checkpoint_serialization_round_trips": 4,
+      "eligibility_policy_calls": 9,
+      "garden_policy_calls": 15,
+      "garden_supplied_snapshots": 30,
+      "household_choose_calls": 6,
+      "household_decide_calls": 11,
+      "household_memory_calls": 1,
+      "input_order_invariant_pairs": 4,
+      "ordered_itinerary_witness_evaluations": 7,
+      "presence_policy_calls": 11,
+      "submitted_intent_rows": 22,
+      "submitted_presence_rows": 22,
+      "submitted_transport_rows": 104,
+      "synthetic_custody_intents": 25,
+      "synthetic_itinerary_checkpoints": 3,
+      "synthetic_perception_records": 26
+    },
+    "2": {
+      "asserted_cases": 102,
+      "checkpoint_negative_parses": 14,
+      "checkpoint_serialization_round_trips": 4,
+      "eligibility_policy_calls": 9,
+      "garden_policy_calls": 15,
+      "garden_supplied_snapshots": 30,
+      "household_choose_calls": 6,
+      "household_decide_calls": 11,
+      "household_memory_calls": 1,
+      "input_order_invariant_pairs": 4,
+      "ordered_itinerary_witness_evaluations": 7,
+      "presence_policy_calls": 11,
+      "submitted_intent_rows": 22,
+      "submitted_presence_rows": 22,
+      "submitted_transport_rows": 104,
+      "synthetic_custody_intents": 25,
+      "synthetic_itinerary_checkpoints": 3,
+      "synthetic_perception_records": 26
+    },
+    "3": {
+      "asserted_cases": 102,
+      "checkpoint_negative_parses": 14,
+      "checkpoint_serialization_round_trips": 4,
+      "eligibility_policy_calls": 9,
+      "garden_policy_calls": 15,
+      "garden_supplied_snapshots": 30,
+      "household_choose_calls": 6,
+      "household_decide_calls": 11,
+      "household_memory_calls": 1,
+      "input_order_invariant_pairs": 4,
+      "ordered_itinerary_witness_evaluations": 7,
+      "presence_policy_calls": 11,
+      "submitted_intent_rows": 22,
+      "submitted_presence_rows": 22,
+      "submitted_transport_rows": 104,
+      "synthetic_custody_intents": 25,
+      "synthetic_itinerary_checkpoints": 3,
+      "synthetic_perception_records": 26
+    },
+    "4": {
+      "asserted_cases": 102,
+      "checkpoint_negative_parses": 14,
+      "checkpoint_serialization_round_trips": 4,
+      "eligibility_policy_calls": 9,
+      "garden_policy_calls": 15,
+      "garden_supplied_snapshots": 30,
+      "household_choose_calls": 6,
+      "household_decide_calls": 11,
+      "household_memory_calls": 1,
+      "input_order_invariant_pairs": 4,
+      "ordered_itinerary_witness_evaluations": 7,
+      "presence_policy_calls": 11,
+      "submitted_intent_rows": 22,
+      "submitted_presence_rows": 22,
+      "submitted_transport_rows": 104,
+      "synthetic_custody_intents": 25,
+      "synthetic_itinerary_checkpoints": 3,
+      "synthetic_perception_records": 26
+    },
+    "5": {
+      "asserted_cases": 102,
+      "checkpoint_negative_parses": 14,
+      "checkpoint_serialization_round_trips": 4,
+      "eligibility_policy_calls": 9,
+      "garden_policy_calls": 15,
+      "garden_supplied_snapshots": 30,
+      "household_choose_calls": 6,
+      "household_decide_calls": 11,
+      "household_memory_calls": 1,
+      "input_order_invariant_pairs": 4,
+      "ordered_itinerary_witness_evaluations": 7,
+      "presence_policy_calls": 11,
+      "submitted_intent_rows": 22,
+      "submitted_presence_rows": 22,
+      "submitted_transport_rows": 104,
+      "synthetic_custody_intents": 25,
+      "synthetic_itinerary_checkpoints": 3,
+      "synthetic_perception_records": 26
+    }
+  },
+  "owner_source_pins": {
+    "directed_kin_pairs": 358,
+    "directed_raw_relationship_projections": 370,
+    "public_files": 24,
+    "public_owner": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+    "roster_minors_not_stock_bodies": 75,
+    "roster_people_not_actor_count": 159,
+    "source_sections": {
+      "eligibility": "dbe31d80d93af7daa03a6aa5aa2fe2b167b060de",
+      "garden": "b89bf2a62357dcc8f7e9e93e34a87666b0a7b216",
+      "household": "e6355c9b7af4655e157673998813c2cb4e576f87",
+      "presence": "a98288ddf09af33bc90f9863b4724e63cbc0ffea"
+    },
+    "source_text_and_roster_preimages": 14,
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_matched_profiles": 18,
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "restored_readiness_hint_requires_independent_current_latch_witness": true,
+  "scenarios": [
+    {
+      "case": "home_from_previous_fictional_day",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "same_documented_home_checkpoint",
+      "notes": null,
+      "observed": "same_documented_home_checkpoint"
+    },
+    {
+      "case": "invitation_cannot_add_private_guest_checkpoint",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "no_private_transfer_or_unknown_target",
+      "notes": null,
+      "observed": "no_private_transfer_or_unknown_target"
+    },
+    {
+      "case": "no_arrival_when_contact_route_blocked",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "clear_route_claim_alone_is_not_arrival",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "separate_public_checkpoint_current",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "family_visit_reference_not_a_route",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "invited_public_meet_fixture",
+      "notes": "old detached household-policy result on a separately supplied abstract observation",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "stale_previous_day_return_cannot_move_observation",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "stale_or_wrong_checkpoint_scope",
+      "notes": null,
+      "observed": "stale_or_wrong_checkpoint_scope"
+    },
+    {
+      "case": "unobserved_home_under_weather_cannot_create_arrival",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "current_local_access_unproven",
+      "notes": null,
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "home_checkpoint_remains_unproved_when_blocked",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "confirmed_independent_return_not_teleport",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "advice_after_return_proof",
+      "category": "itinerary",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "own_familiar_home_fixture",
+      "notes": [
+        [
+          801,
+          "home_observed",
+          "home_observed",
+          "no_private_transfer_or_unknown_target"
+        ],
+        [
+          820,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          855,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          865,
+          "home_observed",
+          "public_outdoor_observed",
+          "record_only_arrival_fixture"
+        ],
+        [
+          1010,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "stale_or_wrong_checkpoint_scope"
+        ],
+        [
+          1012,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          1055,
+          "public_outdoor_observed",
+          "home_observed",
+          "record_only_arrival_fixture"
+        ]
+      ],
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "grounded_partners",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "partner"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "known_historical_kin_not_activation",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "grandchild",
+        "ward"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "historic_house_does_not_activate",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "historical_home_not_in_stock",
+      "notes": null,
+      "observed": "historical_home_not_in_stock"
+    },
+    {
+      "case": "public_invitation_present",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": null,
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "public_invitation_does_not_open_private_home",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "shared_location_or_current_access_unproved",
+      "notes": null,
+      "observed": "shared_location_or_current_access_unproved"
+    },
+    {
+      "case": "neighbor_home_exact_denial",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "meeting_checkpoint_current",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": "Synthetic path blocker withdraws current contact; the old policy does not simulate paths.",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "return_blocked_or_unobserved",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_access_unproven",
+      "notes": "Return advice is not actual travel.",
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "return_own_home_positive_current",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_familiar_home_fixture",
+      "notes": "Return advice is not actual travel.",
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "neighbor_memory_ttl_1799",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "locally_observed_acquaintance",
+      "notes": null,
+      "observed": "locally_observed_acquaintance"
+    },
+    {
+      "case": "neighbor_memory_ttl_1800",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "no_direct_knowledge",
+      "notes": null,
+      "observed": "no_direct_knowledge"
+    },
+    {
+      "case": "own_rest",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_bed_fixture",
+      "notes": null,
+      "observed": "own_bed_fixture"
+    },
+    {
+      "case": "partner_bed_not_owned",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "occupied_own_bed_does_not_override",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_room_or_bed_unavailable",
+      "notes": null,
+      "observed": "own_room_or_bed_unavailable"
+    },
+    {
+      "case": "reciprocal_home_common_room",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "already_shared_room_family_observation",
+      "notes": "paired_family_fixture_after_safety_weather_rest",
+      "observed": "already_shared_room_family_observation"
+    },
+    {
+      "case": "weather_shelter_before_family",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "shelter_already_in_own_home",
+      "notes": "weather_before_rest_or_family",
+      "observed": "shelter_already_in_own_home"
+    },
+    {
+      "case": "safety_hold_does_not_fall_through",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "unsafe_hold_without_route",
+      "observed": "none"
+    },
+    {
+      "case": "tired_in_common_room_not_fake_bed",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "rest_without_current_own_room_no_family_fallback",
+      "observed": "none"
+    },
+    {
+      "case": "work_absence_conflicts_with_family",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "typed_role_absent_from_home_fixture",
+      "notes": null,
+      "observed": "typed_role_absent_from_home_fixture"
+    },
+    {
+      "case": "role_window_exclusive_end",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_untyped_role_window",
+      "notes": null,
+      "observed": "stale_or_untyped_role_window"
+    },
+    {
+      "case": "stale_occupancy_even_equal_readback",
+      "category": "social",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_invalid_snapshot",
+      "notes": null,
+      "observed": "stale_or_invalid_snapshot"
+    },
+    {
+      "case": "minute_before_open",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "outside_garden_window_or_paused",
+      "notes": [],
+      "observed": "outside_garden_window_or_paused"
+    },
+    {
+      "case": "open_boundary",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "blocked_segment",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_segment_not_bound_or_blocked",
+      "notes": [],
+      "observed": "hold_segment_not_bound_or_blocked"
+    },
+    {
+      "case": "different_person_exact_duty_is_preserved",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "preserve_reported_ordinary_priority",
+      "notes": [],
+      "observed": "preserve_reported_ordinary_priority"
+    },
+    {
+      "case": "late_half_open_departure",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "leave_garden_to_own_yard_reference",
+      "notes": [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      "observed": "leave_garden_to_own_yard_reference"
+    },
+    {
+      "case": "wet_confirmed_cover",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_cover_reference_no_chores",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      "observed": "own_cover_reference_no_chores"
+    },
+    {
+      "case": "weather_with_same_home_door_blocked",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_own_entry_not_verified",
+      "notes": [],
+      "observed": "hold_own_entry_not_verified"
+    },
+    {
+      "case": "sheltered_no_chores",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "stay_at_own_covered_reference",
+      "notes": [],
+      "observed": "stay_at_own_covered_reference"
+    },
+    {
+      "case": "no_resume_until_shelter_release",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_shelter_not_released_in_fixture",
+      "notes": [],
+      "observed": "hold_shelter_not_released_in_fixture"
+    },
+    {
+      "case": "fixture_work_pasture_not_earned",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "pasture_landmark_without_household_access_or_rights",
+      "notes": [],
+      "observed": "pasture_landmark_without_household_access_or_rights"
+    },
+    {
+      "case": "household_interest_equality",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "household_garden_interest_below_stock_gate",
+      "notes": [],
+      "observed": "household_garden_interest_below_stock_gate"
+    },
+    {
+      "case": "household_interest_candidate",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "terminal_capture_changed",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "fixture_capture_changed",
+      "notes": [],
+      "observed": "fixture_capture_changed"
+    },
+    {
+      "case": "real_livestock_work_not_claimed",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "separate_historical_livestock_caretaker_proposals_held",
+      "notes": [],
+      "observed": "separate_historical_livestock_caretaker_proposals_held"
+    },
+    {
+      "case": "afternoon_reference",
+      "category": "garden",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "plain",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "drive_candidate",
+      "notes": [],
+      "observed": "drive_candidate"
+    },
+    {
+      "case": "role",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "late",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "walk",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "walk"
+    },
+    {
+      "case": "minor",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "MINOR_NOT_ELIGIBLE"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "unknown",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVING_ELIGIBILITY_UNKNOWN"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "historical",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "HISTORICAL_VEHICLE_NOT_AUTHORITY"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "concurrent",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVER_RESERVATION_OVERLAP",
+        "VEHICLE_RESERVATION_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "denial",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "AUTHORIZATION_DENIAL_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "raw_stock",
+      "category": "eligibility",
+      "day": 1,
+      "evidence_class": "old_detached_policy",
+      "expected": "refused",
+      "notes": [
+        "synthetic_namespace_required"
+      ],
+      "observed": "refused"
+    },
+    {
+      "case": "same_color_model_both_present",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_multiple_matching_appearances",
+      "notes": null,
+      "observed": "inspect_multiple_matching_appearances"
+    },
+    {
+      "case": "appearance_without_legible_plate",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_missing_dirty_or_ambiguous",
+      "notes": null,
+      "observed": "inspect_plate_missing_dirty_or_ambiguous"
+    },
+    {
+      "case": "same_appearance_with_swapped_plates",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_registry_mismatch",
+      "notes": null,
+      "observed": "inspect_plate_registry_mismatch"
+    },
+    {
+      "case": "stale_look_even_same_car",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "different_parking_without_new_registry",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_current_bay_unwitnessed",
+      "notes": null,
+      "observed": "inspect_current_bay_unwitnessed"
+    },
+    {
+      "case": "typed_normalized_fictional_plate",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "locally_identified_for_further_check",
+      "notes": null,
+      "observed": "locally_identified_for_further_check"
+    },
+    {
+      "case": "unknown_similar_looking_id",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_unregistered_hint",
+      "notes": null,
+      "observed": "inspect_unregistered_hint"
+    },
+    {
+      "case": "malformed_identification_container",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "correct_current_owner_key_preview_only",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "wrong_key_same_model_cannot_enter",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "wrong_key_or_bound_holder"
+      ],
+      "notes": null,
+      "observed": [
+        "wrong_key_or_bound_holder"
+      ]
+    },
+    {
+      "case": "owner_absent_refusal",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "late_custody_is_old_even_same_key",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "stock_family_fact_does_not_grant_car_authority",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "detached_driving_suggestion_not_custody",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "garden_reference_not_ignition",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "pocket_not_current_held_proof",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "pocket_or_unproved_custody_not_held"
+      ],
+      "notes": null,
+      "observed": [
+        "pocket_or_unproved_custody_not_held"
+      ]
+    },
+    {
+      "case": "malformed_custody_key_is_never_an_index",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "start_precheck_requires_own_separate_phase_evidence",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "separate_start_precondition_missing"
+      ],
+      "notes": null,
+      "observed": [
+        "separate_start_precondition_missing"
+      ]
+    },
+    {
+      "case": "typed_start_preview_still_no_ignition",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "same_owner_two_concurrent_attempts_both_hold",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "duplicate_event_id_not_consumed",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_a",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_b",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "visitor_cannot_borrow_other_owners_key",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "fictional_owner_only"
+      ],
+      "notes": null,
+      "observed": [
+        "fictional_owner_only"
+      ]
+    },
+    {
+      "case": "distinct_owners_vehicles_and_keys_have_independent_preview",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "post_reload_old_identity_not_reused",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "identity_snapshot_no_longer_current"
+      ],
+      "notes": null,
+      "observed": [
+        "identity_snapshot_no_longer_current"
+      ]
+    },
+    {
+      "case": "post_reload_old_custody_not_reused",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "post_reload_new_current_oracle_only",
+      "category": "vehicle",
+      "day": 1,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "rest_after_hand_rehearsal",
+      "category": "custody_continuity",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "captured_same_owner_key_in_pocket",
+      "notes": null,
+      "observed": "captured_same_owner_key_in_pocket"
+    },
+    {
+      "case": "pocket_round_trip",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "held_round_trip",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "duplicated_key",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_key",
+      "notes": null,
+      "observed": "unique_fixture_key"
+    },
+    {
+      "case": "silent_owner_swap",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "one_key_rebound_to_second_vehicle",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "disappearing_key",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "universal_key_slot",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "duplicate_vehicle",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_vehicle",
+      "notes": null,
+      "observed": "unique_fixture_vehicle"
+    },
+    {
+      "case": "swap_plates",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "two_cars_same_bay",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "key_ref_injected_into_owner_inventory",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_key_fields",
+      "notes": null,
+      "observed": "exact_fixture_key_fields"
+    },
+    {
+      "case": "actual_save_schema_not_induced",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "bool_is_not_revision_int",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "untyped_live_object",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "vehicle_field_types",
+      "notes": null,
+      "observed": "vehicle_field_types"
+    },
+    {
+      "case": "stale_invalid_generation",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "duplicate_json_field",
+      "category": "save_fixture",
+      "day": 1,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "duplicate_json_field",
+      "notes": null,
+      "observed": "duplicate_json_field"
+    },
+    {
+      "case": "home_from_previous_fictional_day",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "same_documented_home_checkpoint",
+      "notes": null,
+      "observed": "same_documented_home_checkpoint"
+    },
+    {
+      "case": "invitation_cannot_add_private_guest_checkpoint",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "no_private_transfer_or_unknown_target",
+      "notes": null,
+      "observed": "no_private_transfer_or_unknown_target"
+    },
+    {
+      "case": "no_arrival_when_contact_route_blocked",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "clear_route_claim_alone_is_not_arrival",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "separate_public_checkpoint_current",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "family_visit_reference_not_a_route",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "invited_public_meet_fixture",
+      "notes": "old detached household-policy result on a separately supplied abstract observation",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "stale_previous_day_return_cannot_move_observation",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "stale_or_wrong_checkpoint_scope",
+      "notes": null,
+      "observed": "stale_or_wrong_checkpoint_scope"
+    },
+    {
+      "case": "unobserved_home_under_weather_cannot_create_arrival",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "current_local_access_unproven",
+      "notes": null,
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "home_checkpoint_remains_unproved_when_blocked",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "confirmed_independent_return_not_teleport",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "advice_after_return_proof",
+      "category": "itinerary",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "own_familiar_home_fixture",
+      "notes": [
+        [
+          801,
+          "home_observed",
+          "home_observed",
+          "no_private_transfer_or_unknown_target"
+        ],
+        [
+          820,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          855,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          865,
+          "home_observed",
+          "public_outdoor_observed",
+          "record_only_arrival_fixture"
+        ],
+        [
+          1010,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "stale_or_wrong_checkpoint_scope"
+        ],
+        [
+          1012,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          1055,
+          "public_outdoor_observed",
+          "home_observed",
+          "record_only_arrival_fixture"
+        ]
+      ],
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "grounded_partners",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "partner"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "known_historical_kin_not_activation",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "grandchild",
+        "ward"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "historic_house_does_not_activate",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "historical_home_not_in_stock",
+      "notes": null,
+      "observed": "historical_home_not_in_stock"
+    },
+    {
+      "case": "public_invitation_present",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": null,
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "public_invitation_does_not_open_private_home",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "shared_location_or_current_access_unproved",
+      "notes": null,
+      "observed": "shared_location_or_current_access_unproved"
+    },
+    {
+      "case": "neighbor_home_exact_denial",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "meeting_attempt_when_independent_checkpoint_missing",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_contact_unproven",
+      "notes": "Synthetic path blocker withdraws current contact; the old policy does not simulate paths.",
+      "observed": "current_local_contact_unproven"
+    },
+    {
+      "case": "return_blocked_or_unobserved",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_access_unproven",
+      "notes": "Return advice is not actual travel.",
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "return_own_home_positive_current",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_familiar_home_fixture",
+      "notes": "Return advice is not actual travel.",
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "neighbor_memory_ttl_1799",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "locally_observed_acquaintance",
+      "notes": null,
+      "observed": "locally_observed_acquaintance"
+    },
+    {
+      "case": "neighbor_memory_ttl_1800",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "no_direct_knowledge",
+      "notes": null,
+      "observed": "no_direct_knowledge"
+    },
+    {
+      "case": "own_rest",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_bed_fixture",
+      "notes": null,
+      "observed": "own_bed_fixture"
+    },
+    {
+      "case": "partner_bed_not_owned",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "occupied_own_bed_does_not_override",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_room_or_bed_unavailable",
+      "notes": null,
+      "observed": "own_room_or_bed_unavailable"
+    },
+    {
+      "case": "reciprocal_home_common_room",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "already_shared_room_family_observation",
+      "notes": "paired_family_fixture_after_safety_weather_rest",
+      "observed": "already_shared_room_family_observation"
+    },
+    {
+      "case": "weather_shelter_before_family",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "shelter_already_in_own_home",
+      "notes": "weather_before_rest_or_family",
+      "observed": "shelter_already_in_own_home"
+    },
+    {
+      "case": "safety_hold_does_not_fall_through",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "unsafe_hold_without_route",
+      "observed": "none"
+    },
+    {
+      "case": "tired_in_common_room_not_fake_bed",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "rest_without_current_own_room_no_family_fallback",
+      "observed": "none"
+    },
+    {
+      "case": "work_absence_conflicts_with_family",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "typed_role_absent_from_home_fixture",
+      "notes": null,
+      "observed": "typed_role_absent_from_home_fixture"
+    },
+    {
+      "case": "role_window_exclusive_end",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_untyped_role_window",
+      "notes": null,
+      "observed": "stale_or_untyped_role_window"
+    },
+    {
+      "case": "stale_occupancy_even_equal_readback",
+      "category": "social",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_invalid_snapshot",
+      "notes": null,
+      "observed": "stale_or_invalid_snapshot"
+    },
+    {
+      "case": "minute_before_open",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "outside_garden_window_or_paused",
+      "notes": [],
+      "observed": "outside_garden_window_or_paused"
+    },
+    {
+      "case": "open_boundary",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "blocked_segment",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_segment_not_bound_or_blocked",
+      "notes": [],
+      "observed": "hold_segment_not_bound_or_blocked"
+    },
+    {
+      "case": "different_person_exact_duty_is_preserved",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "preserve_reported_ordinary_priority",
+      "notes": [],
+      "observed": "preserve_reported_ordinary_priority"
+    },
+    {
+      "case": "late_half_open_departure",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "leave_garden_to_own_yard_reference",
+      "notes": [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      "observed": "leave_garden_to_own_yard_reference"
+    },
+    {
+      "case": "wet_confirmed_cover",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_cover_reference_no_chores",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      "observed": "own_cover_reference_no_chores"
+    },
+    {
+      "case": "weather_with_same_home_door_blocked",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_own_entry_not_verified",
+      "notes": [],
+      "observed": "hold_own_entry_not_verified"
+    },
+    {
+      "case": "sheltered_no_chores",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "stay_at_own_covered_reference",
+      "notes": [],
+      "observed": "stay_at_own_covered_reference"
+    },
+    {
+      "case": "no_resume_until_shelter_release",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_shelter_not_released_in_fixture",
+      "notes": [],
+      "observed": "hold_shelter_not_released_in_fixture"
+    },
+    {
+      "case": "fixture_work_pasture_not_earned",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "pasture_landmark_without_household_access_or_rights",
+      "notes": [],
+      "observed": "pasture_landmark_without_household_access_or_rights"
+    },
+    {
+      "case": "household_interest_equality",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "household_garden_interest_below_stock_gate",
+      "notes": [],
+      "observed": "household_garden_interest_below_stock_gate"
+    },
+    {
+      "case": "household_interest_candidate",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "terminal_capture_changed",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "fixture_capture_changed",
+      "notes": [],
+      "observed": "fixture_capture_changed"
+    },
+    {
+      "case": "real_livestock_work_not_claimed",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "separate_historical_livestock_caretaker_proposals_held",
+      "notes": [],
+      "observed": "separate_historical_livestock_caretaker_proposals_held"
+    },
+    {
+      "case": "afternoon_reference",
+      "category": "garden",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "plain",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "drive_candidate",
+      "notes": [],
+      "observed": "drive_candidate"
+    },
+    {
+      "case": "role",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "late",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "walk",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "walk"
+    },
+    {
+      "case": "minor",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "MINOR_NOT_ELIGIBLE"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "unknown",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVING_ELIGIBILITY_UNKNOWN"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "historical",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "HISTORICAL_VEHICLE_NOT_AUTHORITY"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "concurrent",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVER_RESERVATION_OVERLAP",
+        "VEHICLE_RESERVATION_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "denial",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "AUTHORIZATION_DENIAL_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "raw_stock",
+      "category": "eligibility",
+      "day": 2,
+      "evidence_class": "old_detached_policy",
+      "expected": "refused",
+      "notes": [
+        "synthetic_namespace_required"
+      ],
+      "observed": "refused"
+    },
+    {
+      "case": "overnight_key_holder_and_slot",
+      "category": "custody_continuity",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "same_keys_and_holders_in_pockets",
+      "notes": null,
+      "observed": "same_keys_and_holders_in_pockets"
+    },
+    {
+      "case": "same_color_model_both_present",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_multiple_matching_appearances",
+      "notes": null,
+      "observed": "inspect_multiple_matching_appearances"
+    },
+    {
+      "case": "appearance_without_legible_plate",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_missing_dirty_or_ambiguous",
+      "notes": null,
+      "observed": "inspect_plate_missing_dirty_or_ambiguous"
+    },
+    {
+      "case": "same_appearance_with_swapped_plates",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_registry_mismatch",
+      "notes": null,
+      "observed": "inspect_plate_registry_mismatch"
+    },
+    {
+      "case": "stale_look_even_same_car",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "different_parking_without_new_registry",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_current_bay_unwitnessed",
+      "notes": null,
+      "observed": "inspect_current_bay_unwitnessed"
+    },
+    {
+      "case": "typed_normalized_fictional_plate",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "locally_identified_for_further_check",
+      "notes": null,
+      "observed": "locally_identified_for_further_check"
+    },
+    {
+      "case": "unknown_similar_looking_id",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_unregistered_hint",
+      "notes": null,
+      "observed": "inspect_unregistered_hint"
+    },
+    {
+      "case": "malformed_identification_container",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "correct_current_owner_key_preview_only",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "wrong_key_same_model_cannot_enter",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "wrong_key_or_bound_holder"
+      ],
+      "notes": null,
+      "observed": [
+        "wrong_key_or_bound_holder"
+      ]
+    },
+    {
+      "case": "owner_absent_refusal",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "late_custody_is_old_even_same_key",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "stock_family_fact_does_not_grant_car_authority",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "detached_driving_suggestion_not_custody",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "garden_reference_not_ignition",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "pocket_not_current_held_proof",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "pocket_or_unproved_custody_not_held"
+      ],
+      "notes": null,
+      "observed": [
+        "pocket_or_unproved_custody_not_held"
+      ]
+    },
+    {
+      "case": "malformed_custody_key_is_never_an_index",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "start_precheck_requires_own_separate_phase_evidence",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "separate_start_precondition_missing"
+      ],
+      "notes": null,
+      "observed": [
+        "separate_start_precondition_missing"
+      ]
+    },
+    {
+      "case": "typed_start_preview_still_no_ignition",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "same_owner_two_concurrent_attempts_both_hold",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "duplicate_event_id_not_consumed",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_a",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_b",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "visitor_cannot_borrow_other_owners_key",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "fictional_owner_only"
+      ],
+      "notes": null,
+      "observed": [
+        "fictional_owner_only"
+      ]
+    },
+    {
+      "case": "distinct_owners_vehicles_and_keys_have_independent_preview",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "post_reload_old_identity_not_reused",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "identity_snapshot_no_longer_current"
+      ],
+      "notes": null,
+      "observed": [
+        "identity_snapshot_no_longer_current"
+      ]
+    },
+    {
+      "case": "post_reload_old_custody_not_reused",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "post_reload_new_current_oracle_only",
+      "category": "vehicle",
+      "day": 2,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "rest_after_hand_rehearsal",
+      "category": "custody_continuity",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "captured_same_owner_key_in_pocket",
+      "notes": null,
+      "observed": "captured_same_owner_key_in_pocket"
+    },
+    {
+      "case": "pocket_round_trip",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "held_round_trip",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "duplicated_key",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_key",
+      "notes": null,
+      "observed": "unique_fixture_key"
+    },
+    {
+      "case": "silent_owner_swap",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "one_key_rebound_to_second_vehicle",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "disappearing_key",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "universal_key_slot",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "duplicate_vehicle",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_vehicle",
+      "notes": null,
+      "observed": "unique_fixture_vehicle"
+    },
+    {
+      "case": "swap_plates",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "two_cars_same_bay",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "key_ref_injected_into_owner_inventory",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_key_fields",
+      "notes": null,
+      "observed": "exact_fixture_key_fields"
+    },
+    {
+      "case": "actual_save_schema_not_induced",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "bool_is_not_revision_int",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "untyped_live_object",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "vehicle_field_types",
+      "notes": null,
+      "observed": "vehicle_field_types"
+    },
+    {
+      "case": "stale_invalid_generation",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "duplicate_json_field",
+      "category": "save_fixture",
+      "day": 2,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "duplicate_json_field",
+      "notes": null,
+      "observed": "duplicate_json_field"
+    },
+    {
+      "case": "home_from_previous_fictional_day",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "same_documented_home_checkpoint",
+      "notes": null,
+      "observed": "same_documented_home_checkpoint"
+    },
+    {
+      "case": "invitation_cannot_add_private_guest_checkpoint",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "no_private_transfer_or_unknown_target",
+      "notes": null,
+      "observed": "no_private_transfer_or_unknown_target"
+    },
+    {
+      "case": "no_arrival_when_contact_route_blocked",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "clear_route_claim_alone_is_not_arrival",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "separate_public_checkpoint_current",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "family_visit_reference_not_a_route",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "invited_public_meet_fixture",
+      "notes": "old detached household-policy result on a separately supplied abstract observation",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "stale_previous_day_return_cannot_move_observation",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "stale_or_wrong_checkpoint_scope",
+      "notes": null,
+      "observed": "stale_or_wrong_checkpoint_scope"
+    },
+    {
+      "case": "unobserved_home_under_weather_cannot_create_arrival",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "current_local_access_unproven",
+      "notes": null,
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "home_checkpoint_remains_unproved_when_blocked",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "confirmed_independent_return_not_teleport",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "advice_after_return_proof",
+      "category": "itinerary",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "own_familiar_home_fixture",
+      "notes": [
+        [
+          801,
+          "home_observed",
+          "home_observed",
+          "no_private_transfer_or_unknown_target"
+        ],
+        [
+          820,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          855,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          865,
+          "home_observed",
+          "public_outdoor_observed",
+          "record_only_arrival_fixture"
+        ],
+        [
+          1010,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "stale_or_wrong_checkpoint_scope"
+        ],
+        [
+          1012,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          1055,
+          "public_outdoor_observed",
+          "home_observed",
+          "record_only_arrival_fixture"
+        ]
+      ],
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "grounded_partners",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "partner"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "known_historical_kin_not_activation",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "grandchild",
+        "ward"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "historic_house_does_not_activate",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "historical_home_not_in_stock",
+      "notes": null,
+      "observed": "historical_home_not_in_stock"
+    },
+    {
+      "case": "public_invitation_present",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": null,
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "public_invitation_does_not_open_private_home",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "shared_location_or_current_access_unproved",
+      "notes": null,
+      "observed": "shared_location_or_current_access_unproved"
+    },
+    {
+      "case": "neighbor_home_exact_denial",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "meeting_checkpoint_current",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": "Synthetic path blocker withdraws current contact; the old policy does not simulate paths.",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "return_blocked_or_unobserved",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_access_unproven",
+      "notes": "Return advice is not actual travel.",
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "return_own_home_positive_current",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_familiar_home_fixture",
+      "notes": "Return advice is not actual travel.",
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "neighbor_memory_ttl_1799",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "locally_observed_acquaintance",
+      "notes": null,
+      "observed": "locally_observed_acquaintance"
+    },
+    {
+      "case": "neighbor_memory_ttl_1800",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "no_direct_knowledge",
+      "notes": null,
+      "observed": "no_direct_knowledge"
+    },
+    {
+      "case": "own_rest",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_bed_fixture",
+      "notes": null,
+      "observed": "own_bed_fixture"
+    },
+    {
+      "case": "partner_bed_not_owned",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "occupied_own_bed_does_not_override",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_room_or_bed_unavailable",
+      "notes": null,
+      "observed": "own_room_or_bed_unavailable"
+    },
+    {
+      "case": "reciprocal_home_common_room",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "already_shared_room_family_observation",
+      "notes": "paired_family_fixture_after_safety_weather_rest",
+      "observed": "already_shared_room_family_observation"
+    },
+    {
+      "case": "weather_shelter_before_family",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "shelter_already_in_own_home",
+      "notes": "weather_before_rest_or_family",
+      "observed": "shelter_already_in_own_home"
+    },
+    {
+      "case": "safety_hold_does_not_fall_through",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "unsafe_hold_without_route",
+      "observed": "none"
+    },
+    {
+      "case": "tired_in_common_room_not_fake_bed",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "rest_without_current_own_room_no_family_fallback",
+      "observed": "none"
+    },
+    {
+      "case": "work_absence_conflicts_with_family",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "typed_role_absent_from_home_fixture",
+      "notes": null,
+      "observed": "typed_role_absent_from_home_fixture"
+    },
+    {
+      "case": "role_window_exclusive_end",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_untyped_role_window",
+      "notes": null,
+      "observed": "stale_or_untyped_role_window"
+    },
+    {
+      "case": "stale_occupancy_even_equal_readback",
+      "category": "social",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_invalid_snapshot",
+      "notes": null,
+      "observed": "stale_or_invalid_snapshot"
+    },
+    {
+      "case": "minute_before_open",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "outside_garden_window_or_paused",
+      "notes": [],
+      "observed": "outside_garden_window_or_paused"
+    },
+    {
+      "case": "open_boundary",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "blocked_segment",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_segment_not_bound_or_blocked",
+      "notes": [],
+      "observed": "hold_segment_not_bound_or_blocked"
+    },
+    {
+      "case": "different_person_exact_duty_is_preserved",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "preserve_reported_ordinary_priority",
+      "notes": [],
+      "observed": "preserve_reported_ordinary_priority"
+    },
+    {
+      "case": "late_half_open_departure",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "leave_garden_to_own_yard_reference",
+      "notes": [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      "observed": "leave_garden_to_own_yard_reference"
+    },
+    {
+      "case": "wet_confirmed_cover",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_cover_reference_no_chores",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      "observed": "own_cover_reference_no_chores"
+    },
+    {
+      "case": "weather_with_same_home_door_blocked",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_own_entry_not_verified",
+      "notes": [],
+      "observed": "hold_own_entry_not_verified"
+    },
+    {
+      "case": "sheltered_no_chores",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "stay_at_own_covered_reference",
+      "notes": [],
+      "observed": "stay_at_own_covered_reference"
+    },
+    {
+      "case": "no_resume_until_shelter_release",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_shelter_not_released_in_fixture",
+      "notes": [],
+      "observed": "hold_shelter_not_released_in_fixture"
+    },
+    {
+      "case": "fixture_work_pasture_not_earned",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "pasture_landmark_without_household_access_or_rights",
+      "notes": [],
+      "observed": "pasture_landmark_without_household_access_or_rights"
+    },
+    {
+      "case": "household_interest_equality",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "household_garden_interest_below_stock_gate",
+      "notes": [],
+      "observed": "household_garden_interest_below_stock_gate"
+    },
+    {
+      "case": "household_interest_candidate",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "terminal_capture_changed",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "fixture_capture_changed",
+      "notes": [],
+      "observed": "fixture_capture_changed"
+    },
+    {
+      "case": "real_livestock_work_not_claimed",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "separate_historical_livestock_caretaker_proposals_held",
+      "notes": [],
+      "observed": "separate_historical_livestock_caretaker_proposals_held"
+    },
+    {
+      "case": "afternoon_reference",
+      "category": "garden",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "plain",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "drive_candidate",
+      "notes": [],
+      "observed": "drive_candidate"
+    },
+    {
+      "case": "role",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "late",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "walk",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "walk"
+    },
+    {
+      "case": "minor",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "MINOR_NOT_ELIGIBLE"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "unknown",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVING_ELIGIBILITY_UNKNOWN"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "historical",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "HISTORICAL_VEHICLE_NOT_AUTHORITY"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "concurrent",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVER_RESERVATION_OVERLAP",
+        "VEHICLE_RESERVATION_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "denial",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "AUTHORIZATION_DENIAL_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "raw_stock",
+      "category": "eligibility",
+      "day": 3,
+      "evidence_class": "old_detached_policy",
+      "expected": "refused",
+      "notes": [
+        "synthetic_namespace_required"
+      ],
+      "observed": "refused"
+    },
+    {
+      "case": "overnight_key_holder_and_slot",
+      "category": "custody_continuity",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "same_keys_and_holders_in_pockets",
+      "notes": null,
+      "observed": "same_keys_and_holders_in_pockets"
+    },
+    {
+      "case": "same_color_model_both_present",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_multiple_matching_appearances",
+      "notes": null,
+      "observed": "inspect_multiple_matching_appearances"
+    },
+    {
+      "case": "appearance_without_legible_plate",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_missing_dirty_or_ambiguous",
+      "notes": null,
+      "observed": "inspect_plate_missing_dirty_or_ambiguous"
+    },
+    {
+      "case": "same_appearance_with_swapped_plates",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_registry_mismatch",
+      "notes": null,
+      "observed": "inspect_plate_registry_mismatch"
+    },
+    {
+      "case": "stale_look_even_same_car",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "different_parking_without_new_registry",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_current_bay_unwitnessed",
+      "notes": null,
+      "observed": "inspect_current_bay_unwitnessed"
+    },
+    {
+      "case": "typed_normalized_fictional_plate",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "locally_identified_for_further_check",
+      "notes": null,
+      "observed": "locally_identified_for_further_check"
+    },
+    {
+      "case": "unknown_similar_looking_id",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_unregistered_hint",
+      "notes": null,
+      "observed": "inspect_unregistered_hint"
+    },
+    {
+      "case": "malformed_identification_container",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "correct_current_owner_key_preview_only",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "wrong_key_same_model_cannot_enter",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "wrong_key_or_bound_holder"
+      ],
+      "notes": null,
+      "observed": [
+        "wrong_key_or_bound_holder"
+      ]
+    },
+    {
+      "case": "owner_absent_refusal",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "late_custody_is_old_even_same_key",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "stock_family_fact_does_not_grant_car_authority",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "detached_driving_suggestion_not_custody",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "garden_reference_not_ignition",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "pocket_not_current_held_proof",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "pocket_or_unproved_custody_not_held"
+      ],
+      "notes": null,
+      "observed": [
+        "pocket_or_unproved_custody_not_held"
+      ]
+    },
+    {
+      "case": "malformed_custody_key_is_never_an_index",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "start_precheck_requires_own_separate_phase_evidence",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "separate_start_precondition_missing"
+      ],
+      "notes": null,
+      "observed": [
+        "separate_start_precondition_missing"
+      ]
+    },
+    {
+      "case": "typed_start_preview_still_no_ignition",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "same_owner_two_concurrent_attempts_both_hold",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "duplicate_event_id_not_consumed",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_a",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_b",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "visitor_cannot_borrow_other_owners_key",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "fictional_owner_only"
+      ],
+      "notes": null,
+      "observed": [
+        "fictional_owner_only"
+      ]
+    },
+    {
+      "case": "distinct_owners_vehicles_and_keys_have_independent_preview",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "post_reload_old_identity_not_reused",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "identity_snapshot_no_longer_current"
+      ],
+      "notes": null,
+      "observed": [
+        "identity_snapshot_no_longer_current"
+      ]
+    },
+    {
+      "case": "post_reload_old_custody_not_reused",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "post_reload_new_current_oracle_only",
+      "category": "vehicle",
+      "day": 3,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "rest_after_hand_rehearsal",
+      "category": "custody_continuity",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "captured_same_owner_key_in_pocket",
+      "notes": null,
+      "observed": "captured_same_owner_key_in_pocket"
+    },
+    {
+      "case": "pocket_round_trip",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "held_round_trip",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "duplicated_key",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_key",
+      "notes": null,
+      "observed": "unique_fixture_key"
+    },
+    {
+      "case": "silent_owner_swap",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "one_key_rebound_to_second_vehicle",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "disappearing_key",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "universal_key_slot",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "duplicate_vehicle",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_vehicle",
+      "notes": null,
+      "observed": "unique_fixture_vehicle"
+    },
+    {
+      "case": "swap_plates",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "two_cars_same_bay",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "key_ref_injected_into_owner_inventory",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_key_fields",
+      "notes": null,
+      "observed": "exact_fixture_key_fields"
+    },
+    {
+      "case": "actual_save_schema_not_induced",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "bool_is_not_revision_int",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "untyped_live_object",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "vehicle_field_types",
+      "notes": null,
+      "observed": "vehicle_field_types"
+    },
+    {
+      "case": "stale_invalid_generation",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "duplicate_json_field",
+      "category": "save_fixture",
+      "day": 3,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "duplicate_json_field",
+      "notes": null,
+      "observed": "duplicate_json_field"
+    },
+    {
+      "case": "home_from_previous_fictional_day",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "same_documented_home_checkpoint",
+      "notes": null,
+      "observed": "same_documented_home_checkpoint"
+    },
+    {
+      "case": "invitation_cannot_add_private_guest_checkpoint",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "no_private_transfer_or_unknown_target",
+      "notes": null,
+      "observed": "no_private_transfer_or_unknown_target"
+    },
+    {
+      "case": "no_arrival_when_contact_route_blocked",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "clear_route_claim_alone_is_not_arrival",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "separate_public_checkpoint_current",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "family_visit_reference_not_a_route",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "invited_public_meet_fixture",
+      "notes": "old detached household-policy result on a separately supplied abstract observation",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "stale_previous_day_return_cannot_move_observation",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "stale_or_wrong_checkpoint_scope",
+      "notes": null,
+      "observed": "stale_or_wrong_checkpoint_scope"
+    },
+    {
+      "case": "unobserved_home_under_weather_cannot_create_arrival",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "current_local_access_unproven",
+      "notes": null,
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "home_checkpoint_remains_unproved_when_blocked",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "confirmed_independent_return_not_teleport",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "advice_after_return_proof",
+      "category": "itinerary",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "own_familiar_home_fixture",
+      "notes": [
+        [
+          801,
+          "home_observed",
+          "home_observed",
+          "no_private_transfer_or_unknown_target"
+        ],
+        [
+          820,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          855,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          865,
+          "home_observed",
+          "public_outdoor_observed",
+          "record_only_arrival_fixture"
+        ],
+        [
+          1010,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "stale_or_wrong_checkpoint_scope"
+        ],
+        [
+          1012,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          1055,
+          "public_outdoor_observed",
+          "home_observed",
+          "record_only_arrival_fixture"
+        ]
+      ],
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "grounded_partners",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "partner"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "known_historical_kin_not_activation",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "grandchild",
+        "ward"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "historic_house_does_not_activate",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "historical_home_not_in_stock",
+      "notes": null,
+      "observed": "historical_home_not_in_stock"
+    },
+    {
+      "case": "public_invitation_present",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": null,
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "public_invitation_does_not_open_private_home",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "shared_location_or_current_access_unproved",
+      "notes": null,
+      "observed": "shared_location_or_current_access_unproved"
+    },
+    {
+      "case": "neighbor_home_exact_denial",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "meeting_attempt_when_independent_checkpoint_missing",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_contact_unproven",
+      "notes": "Synthetic path blocker withdraws current contact; the old policy does not simulate paths.",
+      "observed": "current_local_contact_unproven"
+    },
+    {
+      "case": "return_blocked_or_unobserved",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_access_unproven",
+      "notes": "Return advice is not actual travel.",
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "return_own_home_positive_current",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_familiar_home_fixture",
+      "notes": "Return advice is not actual travel.",
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "neighbor_memory_ttl_1799",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "locally_observed_acquaintance",
+      "notes": null,
+      "observed": "locally_observed_acquaintance"
+    },
+    {
+      "case": "neighbor_memory_ttl_1800",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "no_direct_knowledge",
+      "notes": null,
+      "observed": "no_direct_knowledge"
+    },
+    {
+      "case": "own_rest",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_bed_fixture",
+      "notes": null,
+      "observed": "own_bed_fixture"
+    },
+    {
+      "case": "partner_bed_not_owned",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "occupied_own_bed_does_not_override",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_room_or_bed_unavailable",
+      "notes": null,
+      "observed": "own_room_or_bed_unavailable"
+    },
+    {
+      "case": "reciprocal_home_common_room",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "already_shared_room_family_observation",
+      "notes": "paired_family_fixture_after_safety_weather_rest",
+      "observed": "already_shared_room_family_observation"
+    },
+    {
+      "case": "weather_shelter_before_family",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "shelter_already_in_own_home",
+      "notes": "weather_before_rest_or_family",
+      "observed": "shelter_already_in_own_home"
+    },
+    {
+      "case": "safety_hold_does_not_fall_through",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "unsafe_hold_without_route",
+      "observed": "none"
+    },
+    {
+      "case": "tired_in_common_room_not_fake_bed",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "rest_without_current_own_room_no_family_fallback",
+      "observed": "none"
+    },
+    {
+      "case": "work_absence_conflicts_with_family",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "typed_role_absent_from_home_fixture",
+      "notes": null,
+      "observed": "typed_role_absent_from_home_fixture"
+    },
+    {
+      "case": "role_window_exclusive_end",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_untyped_role_window",
+      "notes": null,
+      "observed": "stale_or_untyped_role_window"
+    },
+    {
+      "case": "stale_occupancy_even_equal_readback",
+      "category": "social",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_invalid_snapshot",
+      "notes": null,
+      "observed": "stale_or_invalid_snapshot"
+    },
+    {
+      "case": "minute_before_open",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "outside_garden_window_or_paused",
+      "notes": [],
+      "observed": "outside_garden_window_or_paused"
+    },
+    {
+      "case": "open_boundary",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "blocked_segment",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_segment_not_bound_or_blocked",
+      "notes": [],
+      "observed": "hold_segment_not_bound_or_blocked"
+    },
+    {
+      "case": "different_person_exact_duty_is_preserved",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "preserve_reported_ordinary_priority",
+      "notes": [],
+      "observed": "preserve_reported_ordinary_priority"
+    },
+    {
+      "case": "late_half_open_departure",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "leave_garden_to_own_yard_reference",
+      "notes": [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      "observed": "leave_garden_to_own_yard_reference"
+    },
+    {
+      "case": "wet_confirmed_cover",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_cover_reference_no_chores",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      "observed": "own_cover_reference_no_chores"
+    },
+    {
+      "case": "weather_with_same_home_door_blocked",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_own_entry_not_verified",
+      "notes": [],
+      "observed": "hold_own_entry_not_verified"
+    },
+    {
+      "case": "sheltered_no_chores",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "stay_at_own_covered_reference",
+      "notes": [],
+      "observed": "stay_at_own_covered_reference"
+    },
+    {
+      "case": "no_resume_until_shelter_release",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_shelter_not_released_in_fixture",
+      "notes": [],
+      "observed": "hold_shelter_not_released_in_fixture"
+    },
+    {
+      "case": "fixture_work_pasture_not_earned",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "pasture_landmark_without_household_access_or_rights",
+      "notes": [],
+      "observed": "pasture_landmark_without_household_access_or_rights"
+    },
+    {
+      "case": "household_interest_equality",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "household_garden_interest_below_stock_gate",
+      "notes": [],
+      "observed": "household_garden_interest_below_stock_gate"
+    },
+    {
+      "case": "household_interest_candidate",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "terminal_capture_changed",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "fixture_capture_changed",
+      "notes": [],
+      "observed": "fixture_capture_changed"
+    },
+    {
+      "case": "real_livestock_work_not_claimed",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "separate_historical_livestock_caretaker_proposals_held",
+      "notes": [],
+      "observed": "separate_historical_livestock_caretaker_proposals_held"
+    },
+    {
+      "case": "afternoon_reference",
+      "category": "garden",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "plain",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "drive_candidate",
+      "notes": [],
+      "observed": "drive_candidate"
+    },
+    {
+      "case": "role",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "late",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "walk",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "walk"
+    },
+    {
+      "case": "minor",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "MINOR_NOT_ELIGIBLE"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "unknown",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVING_ELIGIBILITY_UNKNOWN"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "historical",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "HISTORICAL_VEHICLE_NOT_AUTHORITY"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "concurrent",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVER_RESERVATION_OVERLAP",
+        "VEHICLE_RESERVATION_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "denial",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "AUTHORIZATION_DENIAL_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "raw_stock",
+      "category": "eligibility",
+      "day": 4,
+      "evidence_class": "old_detached_policy",
+      "expected": "refused",
+      "notes": [
+        "synthetic_namespace_required"
+      ],
+      "observed": "refused"
+    },
+    {
+      "case": "overnight_key_holder_and_slot",
+      "category": "custody_continuity",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "same_keys_and_holders_in_pockets",
+      "notes": null,
+      "observed": "same_keys_and_holders_in_pockets"
+    },
+    {
+      "case": "same_color_model_both_present",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_multiple_matching_appearances",
+      "notes": null,
+      "observed": "inspect_multiple_matching_appearances"
+    },
+    {
+      "case": "appearance_without_legible_plate",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_missing_dirty_or_ambiguous",
+      "notes": null,
+      "observed": "inspect_plate_missing_dirty_or_ambiguous"
+    },
+    {
+      "case": "same_appearance_with_swapped_plates",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_registry_mismatch",
+      "notes": null,
+      "observed": "inspect_plate_registry_mismatch"
+    },
+    {
+      "case": "stale_look_even_same_car",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "different_parking_without_new_registry",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_current_bay_unwitnessed",
+      "notes": null,
+      "observed": "inspect_current_bay_unwitnessed"
+    },
+    {
+      "case": "typed_normalized_fictional_plate",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "locally_identified_for_further_check",
+      "notes": null,
+      "observed": "locally_identified_for_further_check"
+    },
+    {
+      "case": "unknown_similar_looking_id",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_unregistered_hint",
+      "notes": null,
+      "observed": "inspect_unregistered_hint"
+    },
+    {
+      "case": "malformed_identification_container",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "correct_current_owner_key_preview_only",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "wrong_key_same_model_cannot_enter",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "wrong_key_or_bound_holder"
+      ],
+      "notes": null,
+      "observed": [
+        "wrong_key_or_bound_holder"
+      ]
+    },
+    {
+      "case": "owner_absent_refusal",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "late_custody_is_old_even_same_key",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "stock_family_fact_does_not_grant_car_authority",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "detached_driving_suggestion_not_custody",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "garden_reference_not_ignition",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "pocket_not_current_held_proof",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "pocket_or_unproved_custody_not_held"
+      ],
+      "notes": null,
+      "observed": [
+        "pocket_or_unproved_custody_not_held"
+      ]
+    },
+    {
+      "case": "malformed_custody_key_is_never_an_index",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "start_precheck_requires_own_separate_phase_evidence",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "separate_start_precondition_missing"
+      ],
+      "notes": null,
+      "observed": [
+        "separate_start_precondition_missing"
+      ]
+    },
+    {
+      "case": "typed_start_preview_still_no_ignition",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "same_owner_two_concurrent_attempts_both_hold",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "duplicate_event_id_not_consumed",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_a",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_b",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "visitor_cannot_borrow_other_owners_key",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "fictional_owner_only"
+      ],
+      "notes": null,
+      "observed": [
+        "fictional_owner_only"
+      ]
+    },
+    {
+      "case": "distinct_owners_vehicles_and_keys_have_independent_preview",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "post_reload_old_identity_not_reused",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "identity_snapshot_no_longer_current"
+      ],
+      "notes": null,
+      "observed": [
+        "identity_snapshot_no_longer_current"
+      ]
+    },
+    {
+      "case": "post_reload_old_custody_not_reused",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "post_reload_new_current_oracle_only",
+      "category": "vehicle",
+      "day": 4,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "rest_after_hand_rehearsal",
+      "category": "custody_continuity",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "captured_same_owner_key_in_pocket",
+      "notes": null,
+      "observed": "captured_same_owner_key_in_pocket"
+    },
+    {
+      "case": "pocket_round_trip",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "held_round_trip",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "duplicated_key",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_key",
+      "notes": null,
+      "observed": "unique_fixture_key"
+    },
+    {
+      "case": "silent_owner_swap",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "one_key_rebound_to_second_vehicle",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "disappearing_key",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "universal_key_slot",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "duplicate_vehicle",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_vehicle",
+      "notes": null,
+      "observed": "unique_fixture_vehicle"
+    },
+    {
+      "case": "swap_plates",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "two_cars_same_bay",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "key_ref_injected_into_owner_inventory",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_key_fields",
+      "notes": null,
+      "observed": "exact_fixture_key_fields"
+    },
+    {
+      "case": "actual_save_schema_not_induced",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "bool_is_not_revision_int",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "untyped_live_object",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "vehicle_field_types",
+      "notes": null,
+      "observed": "vehicle_field_types"
+    },
+    {
+      "case": "stale_invalid_generation",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "duplicate_json_field",
+      "category": "save_fixture",
+      "day": 4,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "duplicate_json_field",
+      "notes": null,
+      "observed": "duplicate_json_field"
+    },
+    {
+      "case": "home_from_previous_fictional_day",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "same_documented_home_checkpoint",
+      "notes": null,
+      "observed": "same_documented_home_checkpoint"
+    },
+    {
+      "case": "invitation_cannot_add_private_guest_checkpoint",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "no_private_transfer_or_unknown_target",
+      "notes": null,
+      "observed": "no_private_transfer_or_unknown_target"
+    },
+    {
+      "case": "no_arrival_when_contact_route_blocked",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "clear_route_claim_alone_is_not_arrival",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "separate_public_checkpoint_current",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "family_visit_reference_not_a_route",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "invited_public_meet_fixture",
+      "notes": "old detached household-policy result on a separately supplied abstract observation",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "stale_previous_day_return_cannot_move_observation",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "stale_or_wrong_checkpoint_scope",
+      "notes": null,
+      "observed": "stale_or_wrong_checkpoint_scope"
+    },
+    {
+      "case": "unobserved_home_under_weather_cannot_create_arrival",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "current_local_access_unproven",
+      "notes": null,
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "home_checkpoint_remains_unproved_when_blocked",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "held_moving_or_blocked_without_arrival",
+      "notes": null,
+      "observed": "held_moving_or_blocked_without_arrival"
+    },
+    {
+      "case": "confirmed_independent_return_not_teleport",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "record_only_arrival_fixture",
+      "notes": null,
+      "observed": "record_only_arrival_fixture"
+    },
+    {
+      "case": "advice_after_return_proof",
+      "category": "itinerary",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "own_familiar_home_fixture",
+      "notes": [
+        [
+          801,
+          "home_observed",
+          "home_observed",
+          "no_private_transfer_or_unknown_target"
+        ],
+        [
+          820,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          855,
+          "home_observed",
+          "home_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          865,
+          "home_observed",
+          "public_outdoor_observed",
+          "record_only_arrival_fixture"
+        ],
+        [
+          1010,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "stale_or_wrong_checkpoint_scope"
+        ],
+        [
+          1012,
+          "public_outdoor_observed",
+          "public_outdoor_observed",
+          "held_moving_or_blocked_without_arrival"
+        ],
+        [
+          1055,
+          "public_outdoor_observed",
+          "home_observed",
+          "record_only_arrival_fixture"
+        ]
+      ],
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "grounded_partners",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "partner"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "known_historical_kin_not_activation",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "documented_direct_relationship",
+      "notes": [
+        "grandchild",
+        "ward"
+      ],
+      "observed": "documented_direct_relationship"
+    },
+    {
+      "case": "historic_house_does_not_activate",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "historical_home_not_in_stock",
+      "notes": null,
+      "observed": "historical_home_not_in_stock"
+    },
+    {
+      "case": "public_invitation_present",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": null,
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "public_invitation_does_not_open_private_home",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "shared_location_or_current_access_unproved",
+      "notes": null,
+      "observed": "shared_location_or_current_access_unproved"
+    },
+    {
+      "case": "neighbor_home_exact_denial",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "meeting_checkpoint_current",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "invited_public_meet_fixture",
+      "notes": "Synthetic path blocker withdraws current contact; the old policy does not simulate paths.",
+      "observed": "invited_public_meet_fixture"
+    },
+    {
+      "case": "return_blocked_or_unobserved",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "current_local_access_unproven",
+      "notes": "Return advice is not actual travel.",
+      "observed": "current_local_access_unproven"
+    },
+    {
+      "case": "return_own_home_positive_current",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_familiar_home_fixture",
+      "notes": "Return advice is not actual travel.",
+      "observed": "own_familiar_home_fixture"
+    },
+    {
+      "case": "neighbor_memory_ttl_1799",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "locally_observed_acquaintance",
+      "notes": null,
+      "observed": "locally_observed_acquaintance"
+    },
+    {
+      "case": "neighbor_memory_ttl_1800",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "no_direct_knowledge",
+      "notes": null,
+      "observed": "no_direct_knowledge"
+    },
+    {
+      "case": "own_rest",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_bed_fixture",
+      "notes": null,
+      "observed": "own_bed_fixture"
+    },
+    {
+      "case": "partner_bed_not_owned",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "not_exact_own_assignment",
+      "notes": null,
+      "observed": "not_exact_own_assignment"
+    },
+    {
+      "case": "occupied_own_bed_does_not_override",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_room_or_bed_unavailable",
+      "notes": null,
+      "observed": "own_room_or_bed_unavailable"
+    },
+    {
+      "case": "reciprocal_home_common_room",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "already_shared_room_family_observation",
+      "notes": "paired_family_fixture_after_safety_weather_rest",
+      "observed": "already_shared_room_family_observation"
+    },
+    {
+      "case": "weather_shelter_before_family",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "shelter_already_in_own_home",
+      "notes": "weather_before_rest_or_family",
+      "observed": "shelter_already_in_own_home"
+    },
+    {
+      "case": "safety_hold_does_not_fall_through",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "unsafe_hold_without_route",
+      "observed": "none"
+    },
+    {
+      "case": "tired_in_common_room_not_fake_bed",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "none",
+      "notes": "rest_without_current_own_room_no_family_fallback",
+      "observed": "none"
+    },
+    {
+      "case": "work_absence_conflicts_with_family",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "typed_role_absent_from_home_fixture",
+      "notes": null,
+      "observed": "typed_role_absent_from_home_fixture"
+    },
+    {
+      "case": "role_window_exclusive_end",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_untyped_role_window",
+      "notes": null,
+      "observed": "stale_or_untyped_role_window"
+    },
+    {
+      "case": "stale_occupancy_even_equal_readback",
+      "category": "social",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "stale_or_invalid_snapshot",
+      "notes": null,
+      "observed": "stale_or_invalid_snapshot"
+    },
+    {
+      "case": "minute_before_open",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "outside_garden_window_or_paused",
+      "notes": [],
+      "observed": "outside_garden_window_or_paused"
+    },
+    {
+      "case": "open_boundary",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "blocked_segment",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_segment_not_bound_or_blocked",
+      "notes": [],
+      "observed": "hold_segment_not_bound_or_blocked"
+    },
+    {
+      "case": "different_person_exact_duty_is_preserved",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "preserve_reported_ordinary_priority",
+      "notes": [],
+      "observed": "preserve_reported_ordinary_priority"
+    },
+    {
+      "case": "late_half_open_departure",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "leave_garden_to_own_yard_reference",
+      "notes": [
+        "bog_home_02_garden",
+        "bog_home_02_yard"
+      ],
+      "observed": "leave_garden_to_own_yard_reference"
+    },
+    {
+      "case": "wet_confirmed_cover",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "own_cover_reference_no_chores",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_entry",
+        "bog_home_02_hall",
+        "bog_home_02_sofa_hall",
+        "bog_home_02_sofa_a"
+      ],
+      "observed": "own_cover_reference_no_chores"
+    },
+    {
+      "case": "weather_with_same_home_door_blocked",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_own_entry_not_verified",
+      "notes": [],
+      "observed": "hold_own_entry_not_verified"
+    },
+    {
+      "case": "sheltered_no_chores",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "stay_at_own_covered_reference",
+      "notes": [],
+      "observed": "stay_at_own_covered_reference"
+    },
+    {
+      "case": "no_resume_until_shelter_release",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_shelter_not_released_in_fixture",
+      "notes": [],
+      "observed": "hold_shelter_not_released_in_fixture"
+    },
+    {
+      "case": "fixture_work_pasture_not_earned",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "pasture_landmark_without_household_access_or_rights",
+      "notes": [],
+      "observed": "pasture_landmark_without_household_access_or_rights"
+    },
+    {
+      "case": "household_interest_equality",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "household_garden_interest_below_stock_gate",
+      "notes": [],
+      "observed": "household_garden_interest_below_stock_gate"
+    },
+    {
+      "case": "household_interest_candidate",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden_b"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "terminal_capture_changed",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "fixture_capture_changed",
+      "notes": [],
+      "observed": "fixture_capture_changed"
+    },
+    {
+      "case": "real_livestock_work_not_claimed",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "separate_historical_livestock_caretaker_proposals_held",
+      "notes": [],
+      "observed": "separate_historical_livestock_caretaker_proposals_held"
+    },
+    {
+      "case": "afternoon_reference",
+      "category": "garden",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "start_own_garden_reference",
+      "notes": [
+        "bog_home_02_yard",
+        "bog_home_02_garden"
+      ],
+      "observed": "start_own_garden_reference"
+    },
+    {
+      "case": "plain",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "drive_candidate",
+      "notes": [],
+      "observed": "drive_candidate"
+    },
+    {
+      "case": "role",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "late",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "walk",
+      "notes": [
+        "ROUTINE_WINDOW_CONFLICT"
+      ],
+      "observed": "walk"
+    },
+    {
+      "case": "minor",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "MINOR_NOT_ELIGIBLE"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "unknown",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVING_ELIGIBILITY_UNKNOWN"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "historical",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "HISTORICAL_VEHICLE_NOT_AUTHORITY"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "concurrent",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "DRIVER_RESERVATION_OVERLAP",
+        "VEHICLE_RESERVATION_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "denial",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold",
+      "notes": [
+        "AUTHORIZATION_DENIAL_OVERLAP"
+      ],
+      "observed": "hold"
+    },
+    {
+      "case": "raw_stock",
+      "category": "eligibility",
+      "day": 5,
+      "evidence_class": "old_detached_policy",
+      "expected": "refused",
+      "notes": [
+        "synthetic_namespace_required"
+      ],
+      "observed": "refused"
+    },
+    {
+      "case": "overnight_key_holder_and_slot",
+      "category": "custody_continuity",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "same_keys_and_holders_in_pockets",
+      "notes": null,
+      "observed": "same_keys_and_holders_in_pockets"
+    },
+    {
+      "case": "same_color_model_both_present",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_multiple_matching_appearances",
+      "notes": null,
+      "observed": "inspect_multiple_matching_appearances"
+    },
+    {
+      "case": "appearance_without_legible_plate",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_missing_dirty_or_ambiguous",
+      "notes": null,
+      "observed": "inspect_plate_missing_dirty_or_ambiguous"
+    },
+    {
+      "case": "same_appearance_with_swapped_plates",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_plate_registry_mismatch",
+      "notes": null,
+      "observed": "inspect_plate_registry_mismatch"
+    },
+    {
+      "case": "stale_look_even_same_car",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "different_parking_without_new_registry",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_current_bay_unwitnessed",
+      "notes": null,
+      "observed": "inspect_current_bay_unwitnessed"
+    },
+    {
+      "case": "typed_normalized_fictional_plate",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "locally_identified_for_further_check",
+      "notes": null,
+      "observed": "locally_identified_for_further_check"
+    },
+    {
+      "case": "unknown_similar_looking_id",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_unregistered_hint",
+      "notes": null,
+      "observed": "inspect_unregistered_hint"
+    },
+    {
+      "case": "malformed_identification_container",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": "inspect_stale_or_nonlocal",
+      "notes": null,
+      "observed": "inspect_stale_or_nonlocal"
+    },
+    {
+      "case": "correct_current_owner_key_preview_only",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "wrong_key_same_model_cannot_enter",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "wrong_key_or_bound_holder"
+      ],
+      "notes": null,
+      "observed": [
+        "wrong_key_or_bound_holder"
+      ]
+    },
+    {
+      "case": "owner_absent_refusal",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "late_custody_is_old_even_same_key",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "stock_family_fact_does_not_grant_car_authority",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "detached_driving_suggestion_not_custody",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "garden_reference_not_ignition",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "cross_cut_hold",
+      "expected": [
+        "appearance_or_social_fact_is_not_authority"
+      ],
+      "notes": null,
+      "observed": [
+        "appearance_or_social_fact_is_not_authority"
+      ]
+    },
+    {
+      "case": "pocket_not_current_held_proof",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "pocket_or_unproved_custody_not_held"
+      ],
+      "notes": null,
+      "observed": [
+        "pocket_or_unproved_custody_not_held"
+      ]
+    },
+    {
+      "case": "malformed_custody_key_is_never_an_index",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "start_precheck_requires_own_separate_phase_evidence",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "separate_start_precondition_missing"
+      ],
+      "notes": null,
+      "observed": [
+        "separate_start_precondition_missing"
+      ]
+    },
+    {
+      "case": "typed_start_preview_still_no_ignition",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "same_owner_two_concurrent_attempts_both_hold",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "duplicate_event_id_not_consumed",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ],
+      "notes": null,
+      "observed": [
+        "batch_untyped_duplicate_or_foreign",
+        "batch_untyped_duplicate_or_foreign"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_a",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "same_target_concurrent_owners_order_b",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ],
+      "notes": null,
+      "observed": [
+        "concurrent_claims_no_first_winner",
+        "concurrent_claims_no_first_winner"
+      ]
+    },
+    {
+      "case": "visitor_cannot_borrow_other_owners_key",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "fictional_owner_only"
+      ],
+      "notes": null,
+      "observed": [
+        "fictional_owner_only"
+      ]
+    },
+    {
+      "case": "distinct_owners_vehicles_and_keys_have_independent_preview",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only",
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "post_reload_old_identity_not_reused",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "identity_snapshot_no_longer_current"
+      ],
+      "notes": null,
+      "observed": [
+        "identity_snapshot_no_longer_current"
+      ]
+    },
+    {
+      "case": "post_reload_old_custody_not_reused",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_absent_or_custody_not_current"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_absent_or_custody_not_current"
+      ]
+    },
+    {
+      "case": "post_reload_new_current_oracle_only",
+      "category": "vehicle",
+      "day": 5,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": [
+        "owner_key_identity_preview_only"
+      ],
+      "notes": null,
+      "observed": [
+        "owner_key_identity_preview_only"
+      ]
+    },
+    {
+      "case": "rest_after_hand_rehearsal",
+      "category": "custody_continuity",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "captured_same_owner_key_in_pocket",
+      "notes": null,
+      "observed": "captured_same_owner_key_in_pocket"
+    },
+    {
+      "case": "pocket_round_trip",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "held_round_trip",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identities_and_slot_stable_prior_witness_invalid",
+      "notes": null,
+      "observed": "identities_and_slot_stable_prior_witness_invalid"
+    },
+    {
+      "case": "duplicated_key",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_key",
+      "notes": null,
+      "observed": "unique_fixture_key"
+    },
+    {
+      "case": "silent_owner_swap",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "one_key_rebound_to_second_vehicle",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "disappearing_key",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "universal_key_slot",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "one_owner_exact_key_and_slot",
+      "notes": null,
+      "observed": "one_owner_exact_key_and_slot"
+    },
+    {
+      "case": "duplicate_vehicle",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "unique_fixture_vehicle",
+      "notes": null,
+      "observed": "unique_fixture_vehicle"
+    },
+    {
+      "case": "swap_plates",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "two_cars_same_bay",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fictional_registry_and_slot",
+      "notes": null,
+      "observed": "exact_fictional_registry_and_slot"
+    },
+    {
+      "case": "key_ref_injected_into_owner_inventory",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_key_fields",
+      "notes": null,
+      "observed": "exact_fixture_key_fields"
+    },
+    {
+      "case": "actual_save_schema_not_induced",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "bool_is_not_revision_int",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "untyped_live_object",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "vehicle_field_types",
+      "notes": null,
+      "observed": "vehicle_field_types"
+    },
+    {
+      "case": "stale_invalid_generation",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "fixture_version_and_scope",
+      "notes": null,
+      "observed": "fixture_version_and_scope"
+    },
+    {
+      "case": "duplicate_json_field",
+      "category": "save_fixture",
+      "day": 5,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "duplicate_json_field",
+      "notes": null,
+      "observed": "duplicate_json_field"
+    },
+    {
+      "case": "sarband_submitted_1",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "sarband_submitted_2",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "sarband_submitted_6",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "sarband_submitted_7",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_snapshot",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "hold_snapshot"
+    },
+    {
+      "case": "bogiston_submitted_1",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "bogiston_submitted_2",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "bogiston_submitted_6",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "bogiston_submitted_7",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_snapshot",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "hold_snapshot"
+    },
+    {
+      "case": "chashmasor_submitted_1",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "chashmasor_submitted_2",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "chashmasor_submitted_6",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "reviewed_fixture",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "reviewed_fixture"
+    },
+    {
+      "case": "chashmasor_submitted_7",
+      "category": "budget",
+      "day": 0,
+      "evidence_class": "old_detached_policy",
+      "expected": "hold_snapshot",
+      "notes": "No engine or elapsed timing metric.",
+      "observed": "hold_snapshot"
+    },
+    {
+      "case": "ambiguous_visual_subset_permutations",
+      "category": "vehicle",
+      "day": 0,
+      "evidence_class": "synthetic_scenario_oracle",
+      "expected": 32,
+      "notes": null,
+      "observed": 32
+    },
+    {
+      "case": "kinship",
+      "category": "integration",
+      "day": 0,
+      "evidence_class": "cross_cut_hold",
+      "expected": "pending_exact_LR125_peer_and_authority_binding",
+      "notes": null,
+      "observed": "pending_exact_LR125_peer_and_authority_binding"
+    },
+    {
+      "case": "social",
+      "category": "integration",
+      "day": 0,
+      "evidence_class": "cross_cut_hold",
+      "expected": "pending_exact_LR125_peer_and_authority_binding",
+      "notes": null,
+      "observed": "pending_exact_LR125_peer_and_authority_binding"
+    },
+    {
+      "case": "household_routines",
+      "category": "integration",
+      "day": 0,
+      "evidence_class": "cross_cut_hold",
+      "expected": "pending_exact_LR125_peer_and_authority_binding",
+      "notes": null,
+      "observed": "pending_exact_LR125_peer_and_authority_binding"
+    },
+    {
+      "case": "car_identity",
+      "category": "integration",
+      "day": 0,
+      "evidence_class": "cross_cut_hold",
+      "expected": "pending_exact_LR125_peer_and_authority_binding",
+      "notes": null,
+      "observed": "pending_exact_LR125_peer_and_authority_binding"
+    },
+    {
+      "case": "key_custody",
+      "category": "integration",
+      "day": 0,
+      "evidence_class": "cross_cut_hold",
+      "expected": "pending_exact_LR125_peer_and_authority_binding",
+      "notes": null,
+      "observed": "pending_exact_LR125_peer_and_authority_binding"
+    },
+    {
+      "case": "serializable_state_equal_branch_tokens_distinct",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": true,
+      "notes": "Same-process fixture lineage not a native session or mutable graph authority.",
+      "observed": true
+    },
+    {
+      "case": "malformed_resource_list",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "batch_untyped_duplicate_or_foreign",
+      "notes": null,
+      "observed": "batch_untyped_duplicate_or_foreign"
+    },
+    {
+      "case": "malformed_resource_dict",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "batch_untyped_duplicate_or_foreign",
+      "notes": null,
+      "observed": "batch_untyped_duplicate_or_foreign"
+    },
+    {
+      "case": "malformed_resource_NoneType",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "batch_untyped_duplicate_or_foreign",
+      "notes": null,
+      "observed": "batch_untyped_duplicate_or_foreign"
+    },
+    {
+      "case": "malformed_resource_int",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "batch_untyped_duplicate_or_foreign",
+      "notes": null,
+      "observed": "batch_untyped_duplicate_or_foreign"
+    },
+    {
+      "case": "malformed_resource_bool",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "batch_untyped_duplicate_or_foreign",
+      "notes": null,
+      "observed": "batch_untyped_duplicate_or_foreign"
+    },
+    {
+      "case": "start_left_separate_fresh_latch_fixture",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "owner_key_identity_preview_only",
+      "notes": null,
+      "observed": "owner_key_identity_preview_only"
+    },
+    {
+      "case": "same_byte_restore_sibling_entire_prepared_preview_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identity_snapshot_no_longer_current",
+      "notes": null,
+      "observed": "identity_snapshot_no_longer_current"
+    },
+    {
+      "case": "third_equal_restore_also_holds",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identity_snapshot_no_longer_current",
+      "notes": null,
+      "observed": "identity_snapshot_no_longer_current"
+    },
+    {
+      "case": "sight_reissued_on_right_custody_from_left_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "owner_absent_or_custody_not_current",
+      "notes": null,
+      "observed": "owner_absent_or_custody_not_current"
+    },
+    {
+      "case": "both_right_identity_and_custody_left_latch_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "no_new_latch_despite_serialized_ready_hint_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "right_new_independent_latch_fixture_preview_only",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "owner_key_identity_preview_only",
+      "notes": null,
+      "observed": "owner_key_identity_preview_only"
+    },
+    {
+      "case": "wrong_vehicle_latch_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "wrong_owner_latch_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "stale_latch_tick_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "stale_latch_revision_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "latch_boolean_is_exact_not_numeric_one",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "entry_does_not_inherit_start_latch",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "owner_key_identity_preview_only",
+      "notes": null,
+      "observed": "owner_key_identity_preview_only"
+    },
+    {
+      "case": "custody_with_missing_branch_is_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "owner_absent_or_custody_not_current",
+      "notes": null,
+      "observed": "owner_absent_or_custody_not_current"
+    },
+    {
+      "case": "sight_without_branch_cannot_be_used",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identity_snapshot_no_longer_current",
+      "notes": null,
+      "observed": "identity_snapshot_no_longer_current"
+    },
+    {
+      "case": "repeated_rev_advance_requires_fresh_independent_latch",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "separate_start_precondition_missing",
+      "notes": null,
+      "observed": "separate_start_precondition_missing"
+    },
+    {
+      "case": "old_scope_held_also_after_revision_advance",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "identity_snapshot_no_longer_current",
+      "notes": null,
+      "observed": "identity_snapshot_no_longer_current"
+    },
+    {
+      "case": "white_space_does_not_create_new_wire",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "pretty_equivalent_UTF8_is_noncanonical",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "UTF16_BOM_denied",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "UTF16_LE_without_BOM_denied",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "UTF8_BOM_denied",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "same_fields_reverse_key_order",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "overflow_numeric_spelling_not_a_typed_wire",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "nested_non_fixture_surface_held",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_checkpoint_fields",
+      "notes": null,
+      "observed": "exact_fixture_checkpoint_fields"
+    },
+    {
+      "case": "semantic_escape_alternative_noncanonical",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "noncanonical_fixture_wire",
+      "notes": null,
+      "observed": "noncanonical_fixture_wire"
+    },
+    {
+      "case": "reject_wire_injected_lineage",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": "exact_fixture_checkpoint_fields",
+      "notes": null,
+      "observed": "exact_fixture_checkpoint_fields"
+    },
+    {
+      "case": "newly_observed_identity_and_custody_only_still_not_an_actuator",
+      "category": "fixture_v11",
+      "day": 0,
+      "evidence_class": "typed_checkpoint_only",
+      "expected": true,
+      "notes": null,
+      "observed": true
+    }
+  ],
+  "schema": "orom.lr125.lane6-multiday-scenario-verifier/1.1",
+  "site_budget_probes": {
+    "bogiston_submitted_1": {
+      "decisions": 1,
+      "result": "reviewed_fixture",
+      "submitted": 1
+    },
+    "bogiston_submitted_2": {
+      "decisions": 2,
+      "result": "reviewed_fixture",
+      "submitted": 2
+    },
+    "bogiston_submitted_6": {
+      "decisions": 6,
+      "result": "reviewed_fixture",
+      "submitted": 6
+    },
+    "bogiston_submitted_7": {
+      "decisions": 0,
+      "result": "hold_snapshot",
+      "submitted": 7
+    },
+    "chashmasor_submitted_1": {
+      "decisions": 1,
+      "result": "reviewed_fixture",
+      "submitted": 1
+    },
+    "chashmasor_submitted_2": {
+      "decisions": 2,
+      "result": "reviewed_fixture",
+      "submitted": 2
+    },
+    "chashmasor_submitted_6": {
+      "decisions": 6,
+      "result": "reviewed_fixture",
+      "submitted": 6
+    },
+    "chashmasor_submitted_7": {
+      "decisions": 0,
+      "result": "hold_snapshot",
+      "submitted": 7
+    },
+    "sarband_submitted_1": {
+      "decisions": 1,
+      "result": "reviewed_fixture",
+      "submitted": 1
+    },
+    "sarband_submitted_2": {
+      "decisions": 2,
+      "result": "reviewed_fixture",
+      "submitted": 2
+    },
+    "sarband_submitted_6": {
+      "decisions": 6,
+      "result": "reviewed_fixture",
+      "submitted": 6
+    },
+    "sarband_submitted_7": {
+      "decisions": 0,
+      "result": "hold_snapshot",
+      "submitted": 7
+    }
+  },
+  "time_domain": "five invented logical 24-hour days/categories, not engine traffic"
+}

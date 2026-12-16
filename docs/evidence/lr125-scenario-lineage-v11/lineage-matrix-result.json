@@ -1,0 +1,12 @@
+{
+  "boundary": "typed in-process detached scenario with no actual save, listener, key or actuator authority",
+  "counts": {
+    "alternate_wire_held": 8,
+    "entry_review_held": 1260,
+    "entry_review_preview_only": 36,
+    "malformed_batch_held": 32,
+    "start_review_held": 1290,
+    "start_review_preview_only": 6
+  },
+  "schema": "orom.lr125.fixture-lineage-root-peer/1"
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "orom.lr125.lane6-exact-public-readback/1",
+  "repository": "Khayom1/orom-game",
+  "reads_only": true,
+  "owner": {
+    "commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+    "ledger_raw_sha256": "5a542968ad0c00bc13f9ee8d123f241d12deee07ed86025ea3dbb4c81b1080b7",
+    "ledger_git_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+    "ledger_bytes": 657918,
+    "owner_text_sha256": "1efe4b66fcd43542b71643582f03b01e4170ae0c5bc2fe5ba1cab0263f9edcec",
+    "owner_section": "LR-125"
+  },
+  "predecessors": [
+    {
+      "label": "household",
+      "commit": "e6355c9b7af4655e157673998813c2cb4e576f87",
+      "evidence_prefix": "docs/evidence/lr118-household-source",
+      "commit_only_docs": true,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "b231c2ec18b07b49d1637bee98901871ae5ebd3b1c93a8d0931b005f1e4bebdb",
+          "git_blob": "7d4e567ddaf12cbfea13259e7203e4c9d9e561ab",
+          "bytes": 1469
+        },
+        {
+          "path": "SHA256SUMS",
+          "sha256": "3a6dbdedf5bd8b053ad6bda1f74557d95e27b78f297ccbbffb6d8290ff8e9263",
+          "git_blob": "da81c6a1e6e3611b1573c8ff61166ec1073f511e",
+          "bytes": 602
+        },
+        {
+          "path": "household_scope.py",
+          "sha256": "78cea7cc534678b03c7ddef97732031598f2610600211582ce4eda914889e721",
+          "git_blob": "fb3af0c4fd86f16f479c9afe345fbf0bc0fedc73",
+          "bytes": 20485
+        },
+        {
+          "path": "pinned_source.py",
+          "sha256": "d6f1f0d3449c24d05a22beef1dfc4d6c55df7b79a4a01fbbe9ff8e2cefa35ade",
+          "git_blob": "5bbc3eacf190fa685144ba621c11e87cd1dd1d81",
+          "bytes": 14040
+        },
+        {
+          "path": "source-replay.json",
+          "sha256": "bf8598ed7a0d1af026569971ebf9cfc2ce4deb7c50a0620400080dca5030f4ab",
+          "git_blob": "92a0d0fa7f2c82967956fddeb72883d47f2d730a",
+          "bytes": 17899
+        },
+        {
+          "path": "independent-replay.json",
+          "sha256": "b3c9bfbdd9ed82582608c40d604a27fed4df798084ac5049a5e356ad0da08fc9",
+          "git_blob": "c524e2cc23fc8021fc682ac0373e693d196dc99b",
+          "bytes": 477
+        }
+      ]
+    },
+    {
+      "label": "presence",
+      "commit": "a98288ddf09af33bc90f9863b4724e63cbc0ffea",
+      "evidence_prefix": "docs/evidence/lr118-household-presence-source-review",
+      "commit_only_docs": true,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "b54a5b203c49f6c121b9a1cd1990f8d44b5cd6795f17761de1b2852077b59814",
+          "git_blob": "c111f36ac1dcc40e9af210b2f29b30b992e70635",
+          "bytes": 1380
+        },
+        {
+          "path": "author/freeze-manifest.json",
+          "sha256": "798d823bd80d9d573ff1d434129ad9a2dae524b45bdbcbeba145f3bce2cedca1",
+          "git_blob": "4f17db1ead40ccebfd20f4eca5a6c473170d13d8",
+          "bytes": 1791
+        },
+        {
+          "path": "author/presence_arbitration.py",
+          "sha256": "16f934a21b67468d5a83904e6ca9194e133620db75679b8b29f987fdd057d0df",
+          "git_blob": "d6d089528175cc767f63b1ff1c7a0fbe44e6940a",
+          "bytes": 14889
+        },
+        {
+          "path": "author/source-replay.json",
+          "sha256": "ed0cb059e62107b0c1f22ef57dce80201fb7b41938a384c087e016e8e69336a5",
+          "git_blob": "c76a7d9dc37687eec33defa40c1b0011d063ee62",
+          "bytes": 4514
+        },
+        {
+          "path": "peer/replay-IB.json",
+          "sha256": "07e8530419c95b0ccff446886677f076465e5df04164f1634b2949a4fc94f30a",
+          "git_blob": "adf9fa45c0bd88dcc2658f9f8e5d0d299b33948a",
+          "bytes": 246
+        }
+      ]
+    },
+    {
+      "label": "garden",
+      "commit": "b89bf2a62357dcc8f7e9e93e34a87666b0a7b216",
+      "evidence_prefix": "docs/evidence/lr118-home-garden-source-review",
+      "commit_only_docs": true,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "0d3667822aa3443f8e059d11c754ed22bcb5d791d91c5dbdf95cabe7f002aad6",
+          "git_blob": "6e01d449d61e590708e89610e8cc8952bb494b10",
+          "bytes": 1257
+        },
+        {
+          "path": "author/freeze-manifest.json",
+          "sha256": "d7bcf93270327c0eb4c9514363f6e5158df5dcaab7385c92a26af97cddb3542d",
+          "git_blob": "1bb4dc67d3cd5aa1ac4a0a89c30f2932cf18984d",
+          "bytes": 1087
+        },
+        {
+          "path": "author/garden_routine.py",
+          "sha256": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279",
+          "git_blob": "16b2031ad63a549829c7d34dc7494dbf2457354e",
+          "bytes": 9716
+        },
+        {
+          "path": "author/source-replay.json",
+          "sha256": "7695158fd7846ebfd0025ca2606f234f2dd7594eae99c5ee49def3c689fb833e",
+          "git_blob": "49c5415d7beb07480eecefdb60b8393c49035480",
+          "bytes": 15053
+        },
+        {
+          "path": "peer/freeze-manifest.json",
+          "sha256": "e43eb540631dac48df72105718a07fbff47bdb2843a9f9d548a7bd284fe555b6",
+          "git_blob": "0f75efd8f3157967521ecbd1b5d016b2c010c1a6",
+          "bytes": 1441
+        },
+        {
+          "path": "peer/independent-garden-result.json",
+          "sha256": "527a3b2e98059a6258a77f19f0294bad2def8214b0c9531d30c7ba1aabf94f13",
+          "git_blob": "6700ba69881679b4d100818896164ecec561ac33",
+          "bytes": 8672
+        }
+      ]
+    },
+    {
+      "label": "eligibility",
+      "commit": "dbe31d80d93af7daa03a6aa5aa2fe2b167b060de",
+      "evidence_prefix": "docs/evidence/lr117-eligibility-source-review",
+      "commit_only_docs": true,
+      "files": [
+        {
+          "path": "README.md",
+          "sha256": "a9f25a9d6b40c34c4a9cbb6d0993fdfbb27953412b3a5601759ddd14e22174a7",
+          "git_blob": "7896741ef50d683b4873e0640eee18e0e2750cd3",
+          "bytes": 1442
+        },
+        {
+          "path": "author/freeze-manifest.json",
+          "sha256": "6e02f63a3b4b070bcd1b4c86de174d9e68ad724faeb27a66c34fdde78aecdfbb",
+          "git_blob": "f40d411a2212f2c49f472ca9ee1543a70a185cb2",
+          "bytes": 1572
+        },
+        {
+          "path": "author/driving_contract.py",
+          "sha256": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+          "git_blob": "52cde8d54eceeec1a7bc7cc8f0fb09b7cecf2105",
+          "bytes": 27447
+        },
+        {
+          "path": "author/source-result.json",
+          "sha256": "57591f7b0a0a7a09530fe216ade29ccb0511683e442f8b41b4c9713fbf158796",
+          "git_blob": "d42363972dc37b5e659e5f2011606eae040d7aec",
+          "bytes": 16390
+        },
+        {
+          "path": "author/test-result.json",
+          "sha256": "293b6cb042a666ebea711293e31b4b0c16eaf337e828931bb7797899a91ad667",
+          "git_blob": "8190155b8545b715478da63b33ce90f6f61e5a62",
+          "bytes": 37710
+        },
+        {
+          "path": "peer/freeze-manifest.json",
+          "sha256": "1b780b1336e1257e90fd4137d985fad88c9b8afa9b68b2557d2de966c5fd5890",
+          "git_blob": "c743a93ac292727d2af8ec40cd6cf1f81bf1700d",
+          "bytes": 1394
+        },
+        {
+          "path": "peer/independent-result.json",
+          "sha256": "a1362b2c78e6fcd9d7c66e7710e06d9c85eeac27f1fd18a5401f61353c686d6d",
+          "git_blob": "785481eb9af84a61c439e5048810606daacd5d17",
+          "bytes": 7526
+        }
+      ]
+    }
+  ]
+}
