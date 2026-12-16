@@ -1,0 +1,346 @@
+{
+  "base": "a930c75f42c7c20c1b5058ff2200afbf2b640af3",
+  "units": "metres",
+  "up": "+Y",
+  "origin": "ground / footprint centre",
+  "license": "CC0-1.0",
+  "source": "docs/evidence/lr053-rural-assets/asset-pack/lr061/timber/timber.py",
+  "assets": {
+    "billets": {
+      "label": "Split firewood | five staggered courses",
+      "proxy_hint": {
+        "kind": "box",
+        "center_m": [
+          0,
+          0.24,
+          0
+        ],
+        "size_m": [
+          1.23,
+          0.48,
+          0.42
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "billets_near.glb",
+          "bytes": 56932,
+          "sha256": "4f762518faafb1c21be328279f20463e03126c5f9a58c77e3b522467edabe7ba",
+          "vertices": 1718,
+          "triangles": 1276,
+          "triangle_cap": 1800,
+          "material_slots": 1,
+          "min_m": [
+            -0.70116,
+            -0.00657,
+            -0.27189
+          ],
+          "max_m": [
+            0.69016,
+            0.51995,
+            0.27512
+          ]
+        },
+        "far": {
+          "file": "billets_far.glb",
+          "bytes": 28568,
+          "sha256": "8a1351ca9d1a0a725d7f6a1d2bf574410a2175345449b759bc67549253754b4c",
+          "vertices": 904,
+          "triangles": 348,
+          "triangle_cap": 500,
+          "material_slots": 1,
+          "min_m": [
+            -0.6979,
+            -0.00509,
+            -0.27164
+          ],
+          "max_m": [
+            0.68401,
+            0.51995,
+            0.27477
+          ]
+        }
+      }
+    },
+    "hurdle": {
+      "label": "Orchard hurdle | bound branch rails",
+      "proxy_hint": {
+        "kind": "box",
+        "center_m": [
+          0,
+          0.49,
+          0
+        ],
+        "size_m": [
+          2.04,
+          0.98,
+          0.13
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "hurdle_near.glb",
+          "bytes": 54956,
+          "sha256": "e4c61e802370543d56aa2f3342abb500d64add0812c60a4ea0e4a40b61d1cec1",
+          "vertices": 1477,
+          "triangles": 2076,
+          "triangle_cap": 2300,
+          "material_slots": 1,
+          "min_m": [
+            -1.10688,
+            -0.01542,
+            -0.092
+          ],
+          "max_m": [
+            1.10498,
+            1.21001,
+            0.092
+          ]
+        },
+        "far": {
+          "file": "hurdle_far.glb",
+          "bytes": 11960,
+          "sha256": "fa68ee59a8a903efa4edd158b2f1ba3583dd842e100a5aacc3aebab7ae91d7ab",
+          "vertices": 330,
+          "triangles": 260,
+          "triangle_cap": 410,
+          "material_slots": 1,
+          "min_m": [
+            -1.10691,
+            -0.01482,
+            -0.0878
+          ],
+          "max_m": [
+            1.10498,
+            1.21026,
+            0.08626
+          ]
+        }
+      }
+    },
+    "planks": {
+      "label": "Plank stack | spaced for seasoning",
+      "proxy_hint": {
+        "kind": "box",
+        "center_m": [
+          0,
+          0.19,
+          0
+        ],
+        "size_m": [
+          1.92,
+          0.38,
+          0.65
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "planks_near.glb",
+          "bytes": 70884,
+          "sha256": "59a57fd0653737ee4cee3f60d89ff0c15b73d8e69fa9f971acb9ddbe4c9cfa42",
+          "vertices": 2218,
+          "triangles": 1276,
+          "triangle_cap": 1400,
+          "material_slots": 1,
+          "min_m": [
+            -1.0768,
+            0.0,
+            -0.37
+          ],
+          "max_m": [
+            1.07132,
+            0.41,
+            0.37
+          ]
+        },
+        "far": {
+          "file": "planks_far.glb",
+          "bytes": 22692,
+          "sha256": "fc66066cc7d9411c0cdccf1ed893f8d511b91aab472272f97aab437dc1933eee",
+          "vertices": 696,
+          "triangles": 348,
+          "triangle_cap": 390,
+          "material_slots": 1,
+          "min_m": [
+            -1.0768,
+            0.0,
+            -0.37
+          ],
+          "max_m": [
+            1.07132,
+            0.41,
+            0.37
+          ]
+        }
+      }
+    },
+    "gate": {
+      "label": "Courtyard gate | arched slats and iron",
+      "proxy_hint": {
+        "kind": "box",
+        "center_m": [
+          0,
+          0.62,
+          0
+        ],
+        "size_m": [
+          1.3,
+          1.24,
+          0.1
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "gate_near.glb",
+          "bytes": 54960,
+          "sha256": "89897f1430d12f6b3a3e979246563c977b2c9ae54ed0f5f1cf0b07f4096e72fd",
+          "vertices": 1688,
+          "triangles": 1100,
+          "triangle_cap": 1300,
+          "material_slots": 1,
+          "min_m": [
+            -0.693,
+            0.0,
+            -0.068
+          ],
+          "max_m": [
+            0.661,
+            1.43,
+            0.068
+          ]
+        },
+        "far": {
+          "file": "gate_far.glb",
+          "bytes": 12248,
+          "sha256": "7b8ed1d4af816376772b0d3518541375cc4864097a3121fc247e4a26e0931600",
+          "vertices": 360,
+          "triangles": 180,
+          "triangle_cap": 230,
+          "material_slots": 1,
+          "min_m": [
+            -0.682,
+            0.0,
+            -0.068
+          ],
+          "max_m": [
+            0.661,
+            1.43,
+            0.0575
+          ]
+        }
+      }
+    },
+    "ladder": {
+      "label": "Orchard ladder | tripod and peg joints",
+      "proxy_hint": {
+        "kind": "box",
+        "center_m": [
+          0,
+          0.895,
+          0
+        ],
+        "size_m": [
+          0.69,
+          1.79,
+          0.72
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "ladder_near.glb",
+          "bytes": 43188,
+          "sha256": "d77a16cdab4d4f63d8570b53863cd18d1daffbc5a2f40203d7f968ab5f50d94a",
+          "vertices": 1337,
+          "triangles": 764,
+          "triangle_cap": 950,
+          "material_slots": 1,
+          "min_m": [
+            -0.47323,
+            -0.00528,
+            -0.51753
+          ],
+          "max_m": [
+            0.47323,
+            2.09128,
+            0.49372
+          ]
+        },
+        "far": {
+          "file": "ladder_far.glb",
+          "bytes": 10012,
+          "sha256": "5b346e6d3a5a4bd15452d6406a0fd84a719b049e574768bd1766cdc5d7f33b3f",
+          "vertices": 288,
+          "triangles": 132,
+          "triangle_cap": 155,
+          "material_slots": 1,
+          "min_m": [
+            -0.47344,
+            -0.00621,
+            -0.51753
+          ],
+          "max_m": [
+            0.47344,
+            2.09221,
+            0.49372
+          ]
+        }
+      }
+    },
+    "trestle": {
+      "label": "Trestle | splayed workshop frame",
+      "proxy_hint": {
+        "kind": "box",
+        "center_m": [
+          0,
+          0.38,
+          0
+        ],
+        "size_m": [
+          1.14,
+          0.76,
+          0.48
+        ]
+      },
+      "lod": {
+        "near": {
+          "file": "trestle_near.glb",
+          "bytes": 35304,
+          "sha256": "1669e7e606fdae55e3b41ec3bd3ad7a551d612a77840e4de47056558d9b9ccf4",
+          "vertices": 1103,
+          "triangles": 548,
+          "triangle_cap": 630,
+          "material_slots": 1,
+          "min_m": [
+            -0.698,
+            -0.00714,
+            -0.32446
+          ],
+          "max_m": [
+            0.698,
+            0.846,
+            0.32446
+          ]
+        },
+        "far": {
+          "file": "trestle_far.glb",
+          "bytes": 9060,
+          "sha256": "bcc12eb4d7f1450e5bbb61775c8e8c4ff3783ee09a11ed0a9221b9681cde58f0",
+          "vertices": 260,
+          "triangles": 108,
+          "triangle_cap": 125,
+          "material_slots": 1,
+          "min_m": [
+            -0.698,
+            -0.00775,
+            -0.32446
+          ],
+          "max_m": [
+            0.698,
+            0.8365,
+            0.32446
+          ]
+        }
+      }
+    }
+  }
+}
