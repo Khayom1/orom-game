@@ -1,0 +1,115 @@
+{
+  "limits": {
+    "native_game_real_consent_or_private_home_available": false,
+    "no_expired_ticket_arrival_location_or_success_inference": true,
+    "prior_illust_public_path_names_only": true,
+    "same_values_in_separately_allocated_objects_not_authentic_producers": true,
+    "stock_or_author_or_LR126_or_production_edits": false
+  },
+  "novel": {
+    "all_returned_effect_flags_false": 19,
+    "checks": {
+      "coherent distinct Pair and equal optional contact stay permissible in toy": 1,
+      "complete two-record boolean reciprocity oracle against nonempty trust": 192,
+      "contradiction preserves time, expiring ticket and entire prior ledger": 3,
+      "disagreement does not consume lazy memory trimming or expired old ticket": 1,
+      "event inner pair moment not re-titled by outer event": 5,
+      "expired ticket cannot revive an older/equal consumed invitation": 3,
+      "explicit new unwilling observation can extend boundary without action": 1,
+      "explicit other unwilling records a bounded refusal": 1,
+      "fresh independent addressed public offer can be considered on same expiry cut": 2,
+      "fresh notice remains available for next valid clarified cut": 1,
+      "independent return-ticket construction": 9,
+      "isolated pre/at/post expiry, home/away/absent and independent safety oracle": 180,
+      "new affirmative conversation cannot override active refusal, resumes at exact boundary": 4,
+      "new exact cut suppresses contradictory learned observation": 1,
+      "new exact cut suppresses genuinely late currently observed anchor attribution": 1,
+      "next independently valid cut performs old ticket retirement without attribution": 3,
+      "nonempty detached prior assembled from genuine current fixture": 4,
+      "old retained packet fails entire time cut before consent": 1,
+      "other observation moment not re-titled by edge carrier": 5,
+      "parallel focal contact not same as learning observation": 5,
+      "retire expired trip but hold new offer if requester tired": 1,
+      "same moment missing aliased mistyped or wrong actor/place pair cannot learn": 8,
+      "stale event sequence never partially consumes a fresh same-cut invitation": 2,
+      "stale or repeated refusal id cannot renew blocked boundary": 20
+    },
+    "exact_trials": 454,
+    "families": 24,
+    "reply_reason_histogram": {
+      "addressed_current_public_offer_unproven_or_already_used": 3,
+      "already_observed_home_site_public_anchor": 6,
+      "conversation_cannot_infer_relationship_or_override_boundary": 2,
+      "current_obligation_or_unknown_availability": 36,
+      "current_reciprocal_public_meet_without_occupancy_authority": 3,
+      "decline_witness_requires_own_intent_and_explicit_other_no": 6,
+      "early_return_claim_conflicts_with_typed_travel_clock": 2,
+      "exact_known_public_return_path_fixture_only": 3,
+      "expired_homebound_ticket_retired_no_arrival_attribution": 16,
+      "homebound_requires_new_arrival_observation": 16,
+      "independent_current_consent_missing_or_conflicting": 83,
+      "independent_current_observation_conflicts_with_learning": 5,
+      "invalid_stale_foreign_or_duplicate_packet": 1,
+      "late_or_misbound_packet_component": 5,
+      "no_social_action_from_observation_alone": 13,
+      "observation_pair_not_current_and_reciprocal": 117,
+      "rest_or_unknown_energy_before_social": 37,
+      "safety_or_weather_requires_hold_no_detour": 36,
+      "stale_or_invalid_observation": 22,
+      "typed_illustrative_paths_no_dispatch": 3,
+      "weather_before_route_or_social": 36,
+      "witnessed_public_arrival_not_assignment": 3
+    }
+  },
+  "old_road_findings_in_exact_immutable_receipt": {
+    "expired_return_positive_attribution": 3,
+    "mixed_current_reciprocity_false_positive_memory": 3,
+    "otherwise_valid_new_offer_blocked_by_expired_ticket": 1
+  },
+  "old_version_independent_recreated_controls": {
+    "independent return-ticket construction": 3,
+    "old independent reproduction conflicting willingness incorrectly advanced trust": 1,
+    "old independent reproduction falsely credited late public arrival": 1
+  },
+  "pins": {
+    "author_v11_files": {
+      "README.md": {
+        "bytes": 3716,
+        "sha256": "6416488d1055d7ce10642bd56f3638a4b74a6ea6ffba57995bb77de7699db59b"
+      },
+      "handoff.NON_RUNNABLE.json": {
+        "bytes": 752,
+        "sha256": "6beb91f9cf724efc9cfde0b26cf3b32882f883516191a033e7e1723d3c9df5f1"
+      },
+      "public-source-custody.json": {
+        "bytes": 3533,
+        "sha256": "9dc1a7e25954cb403808d12e6199d37a75584d056b2c773e95982aa3f8a843db"
+      },
+      "social_intelligence.py": {
+        "bytes": 32699,
+        "sha256": "42daf1ae562c230c40770106adc91e308c052bb4517d515770687097995ff43b"
+      },
+      "source-replay.json": {
+        "bytes": 12027,
+        "sha256": "c682f73190a2e40288cf68f359f66336805bd4685ea2a5f30a6274e2698c142f"
+      },
+      "verify_social_intelligence.py": {
+        "bytes": 41154,
+        "sha256": "85439a679037fcd70c8a646d926934e63a8dce18f3606cbc45914332f6e9aa2e"
+      }
+    },
+    "author_v11_manifest": "83f942209625891f59df51a9b78067a5f224a278de634a28825f4536a99458ad",
+    "author_v11_receipt": "c682f73190a2e40288cf68f359f66336805bd4685ea2a5f30a6274e2698c142f",
+    "l118_household": "e6355c9b7af4655e157673998813c2cb4e576f87",
+    "l118_presence": "a98288ddf09af33bc90f9863b4724e63cbc0ffea",
+    "old_author_manifest": "1705e96940080d9240bbd233e6a9ccd831fef9998755fa984e4ebeb67eb1ecd0",
+    "old_author_receipt": "e0f00a6f52143b0f83ff6d70ad31a20f1989e3f2ade4c2858c8df3e72c501cb4",
+    "old_road_peer_manifest": "5d7f25ff5b391571fcd4a62fdaaad34bbf91763aaffa200c8da74c6361462d3e",
+    "old_road_peer_receipt": "58b278ba6464ca5de7628bb990230910d5404a8d82ff61711a8a7b9614fe65eb",
+    "owner": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+    "roster": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+  },
+  "schema": "orom.lr125.social-intelligence-v1.1-independent/1",
+  "status": "ACCEPT_SCOPED_CURRENT_PAIR_AND_FINITE_RETIREMENT_ONLY__LIVE_CONSENT_MOVEMENT_AND_OCCUPANCY_HELD"
+}

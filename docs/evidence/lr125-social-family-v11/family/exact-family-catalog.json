@@ -1,0 +1,582 @@
+{
+  "base": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "global_roster_households": 40,
+  "global_roster_people": 159,
+  "historical_home_ids_never_admitted": [
+    "bog_infill_01",
+    "bog_infill_02",
+    "bog_infill_03"
+  ],
+  "households": [
+    {
+      "adults": [
+        {
+          "age": 38,
+          "bed": "bog_home_01_bed_1",
+          "home": "bog_home_01",
+          "household": "bog_family_01",
+          "id": "bog_rustam",
+          "partner": "bog_mavluda",
+          "roster_occupation": "baker",
+          "roster_routine_label": "paid_early",
+          "site": "bogiston",
+          "slot": 1,
+          "stock_job": "baker"
+        },
+        {
+          "age": 36,
+          "bed": "bog_home_01_bed_2",
+          "home": "bog_home_01",
+          "household": "bog_family_01",
+          "id": "bog_mavluda",
+          "partner": "bog_rustam",
+          "roster_occupation": "shop_work",
+          "roster_routine_label": "paid_day",
+          "site": "bogiston",
+          "slot": 2,
+          "stock_job": "shopkeeper"
+        }
+      ],
+      "home": "bog_home_01",
+      "household": "bog_family_01",
+      "own_common_labels": [
+        "bog_home_01_sofa_a",
+        "bog_home_01_sofa_b"
+      ],
+      "own_yard": "bog_home_01_yard",
+      "paper_dependents": [
+        {
+          "age": 12,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bog_mavluda",
+            "bog_rustam"
+          ],
+          "id": "bog_family_01_n01",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 8,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bog_mavluda",
+            "bog_rustam"
+          ],
+          "id": "bog_family_01_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "bogiston"
+    },
+    {
+      "adults": [
+        {
+          "age": 44,
+          "bed": "bog_home_02_bed_1",
+          "home": "bog_home_02",
+          "household": "bog_family_02",
+          "id": "bog_said",
+          "partner": "bog_zebo",
+          "roster_occupation": "orchard_work",
+          "roster_routine_label": "paid_early",
+          "site": "bogiston",
+          "slot": 1,
+          "stock_job": "garden"
+        },
+        {
+          "age": 40,
+          "bed": "bog_home_02_bed_2",
+          "home": "bog_home_02",
+          "household": "bog_family_02",
+          "id": "bog_zebo",
+          "partner": "bog_said",
+          "roster_occupation": "gardening",
+          "roster_routine_label": "garden",
+          "site": "bogiston",
+          "slot": 2,
+          "stock_job": "household"
+        }
+      ],
+      "home": "bog_home_02",
+      "household": "bog_family_02",
+      "own_common_labels": [
+        "bog_home_02_sofa_a",
+        "bog_home_02_sofa_b"
+      ],
+      "own_yard": "bog_home_02_yard",
+      "paper_dependents": [
+        {
+          "age": 72,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bog_said"
+          ],
+          "id": "bog_family_02_n01",
+          "paper_role": "paper_elder",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 15,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bog_said",
+            "bog_zebo"
+          ],
+          "id": "bog_family_02_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 10,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bog_said",
+            "bog_zebo"
+          ],
+          "id": "bog_family_02_n03",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "bogiston"
+    },
+    {
+      "adults": [
+        {
+          "age": 33,
+          "bed": "bog_home_03_bed_1",
+          "home": "bog_home_03",
+          "household": "bog_family_03",
+          "id": "bog_aziz",
+          "partner": "bog_madina",
+          "roster_occupation": "orchard_work",
+          "roster_routine_label": "paid_early",
+          "site": "bogiston",
+          "slot": 1,
+          "stock_job": "garden"
+        },
+        {
+          "age": 30,
+          "bed": "bog_home_03_bed_2",
+          "home": "bog_home_03",
+          "household": "bog_family_03",
+          "id": "bog_madina",
+          "partner": "bog_aziz",
+          "roster_occupation": "gardening",
+          "roster_routine_label": "garden",
+          "site": "bogiston",
+          "slot": 2,
+          "stock_job": "household"
+        }
+      ],
+      "home": "bog_home_03",
+      "household": "bog_family_03",
+      "own_common_labels": [
+        "bog_home_03_sofa_a",
+        "bog_home_03_sofa_b"
+      ],
+      "own_yard": "bog_home_03_yard",
+      "paper_dependents": [
+        {
+          "age": 7,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bog_aziz",
+            "bog_madina"
+          ],
+          "id": "bog_family_03_n01",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "bogiston"
+    },
+    {
+      "adults": [
+        {
+          "age": 46,
+          "bed": "cha_home_01_bed_1",
+          "home": "cha_home_01",
+          "household": "cha_family_01",
+          "id": "cha_somon",
+          "partner": "cha_nigina",
+          "roster_occupation": "mechanic",
+          "roster_routine_label": "paid_day",
+          "site": "chashmasor",
+          "slot": 1,
+          "stock_job": "mechanic"
+        },
+        {
+          "age": 42,
+          "bed": "cha_home_01_bed_2",
+          "home": "cha_home_01",
+          "household": "cha_family_01",
+          "id": "cha_nigina",
+          "partner": "cha_somon",
+          "roster_occupation": "tea_service",
+          "roster_routine_label": "paid_day",
+          "site": "chashmasor",
+          "slot": 2,
+          "stock_job": "tea_host"
+        }
+      ],
+      "home": "cha_home_01",
+      "household": "cha_family_01",
+      "own_common_labels": [
+        "cha_home_01_sofa_a",
+        "cha_home_01_sofa_b"
+      ],
+      "own_yard": "cha_home_01_yard",
+      "paper_dependents": [
+        {
+          "age": 17,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_nigina",
+            "cha_somon"
+          ],
+          "id": "cha_family_01_n01",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 13,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_nigina",
+            "cha_somon"
+          ],
+          "id": "cha_family_01_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 9,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_nigina",
+            "cha_somon"
+          ],
+          "id": "cha_family_01_n03",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "chashmasor"
+    },
+    {
+      "adults": [
+        {
+          "age": 36,
+          "bed": "cha_home_02_bed_1",
+          "home": "cha_home_02",
+          "household": "cha_family_02",
+          "id": "cha_yusuf",
+          "partner": "cha_sitora",
+          "roster_occupation": "orchard_work",
+          "roster_routine_label": "paid_early",
+          "site": "chashmasor",
+          "slot": 1,
+          "stock_job": "garden"
+        },
+        {
+          "age": 33,
+          "bed": "cha_home_02_bed_2",
+          "home": "cha_home_02",
+          "household": "cha_family_02",
+          "id": "cha_sitora",
+          "partner": "cha_yusuf",
+          "roster_occupation": "gardening",
+          "roster_routine_label": "garden",
+          "site": "chashmasor",
+          "slot": 2,
+          "stock_job": "household"
+        }
+      ],
+      "home": "cha_home_02",
+      "household": "cha_family_02",
+      "own_common_labels": [
+        "cha_home_02_sofa_a",
+        "cha_home_02_sofa_b"
+      ],
+      "own_yard": "cha_home_02_yard",
+      "paper_dependents": [
+        {
+          "age": 65,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_yusuf"
+          ],
+          "id": "cha_family_02_n01",
+          "paper_role": "paper_elder",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 9,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_sitora",
+            "cha_yusuf"
+          ],
+          "id": "cha_family_02_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "chashmasor"
+    },
+    {
+      "adults": [
+        {
+          "age": 38,
+          "bed": "cha_home_03_bed_1",
+          "home": "cha_home_03",
+          "household": "cha_family_03",
+          "id": "cha_jamshed",
+          "partner": "cha_firuza",
+          "roster_occupation": "orchard_work",
+          "roster_routine_label": "paid_early",
+          "site": "chashmasor",
+          "slot": 1,
+          "stock_job": "garden"
+        },
+        {
+          "age": 35,
+          "bed": "cha_home_03_bed_2",
+          "home": "cha_home_03",
+          "household": "cha_family_03",
+          "id": "cha_firuza",
+          "partner": "cha_jamshed",
+          "roster_occupation": "gardening",
+          "roster_routine_label": "garden",
+          "site": "chashmasor",
+          "slot": 2,
+          "stock_job": "household"
+        }
+      ],
+      "home": "cha_home_03",
+      "household": "cha_family_03",
+      "own_common_labels": [
+        "cha_home_03_sofa_a",
+        "cha_home_03_sofa_b"
+      ],
+      "own_yard": "cha_home_03_yard",
+      "paper_dependents": [
+        {
+          "age": 13,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_firuza",
+            "cha_jamshed"
+          ],
+          "id": "cha_family_03_n01",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 6,
+          "exact_household_family_edges_to_allowed_adults": [
+            "cha_firuza",
+            "cha_jamshed"
+          ],
+          "id": "cha_family_03_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "chashmasor"
+    },
+    {
+      "adults": [
+        {
+          "age": 37,
+          "bed": "home_01_bed_1",
+          "home": "home_01",
+          "household": "family_01",
+          "id": "navruz",
+          "partner": "mehrona",
+          "roster_occupation": "orchard_work",
+          "roster_routine_label": "paid_early",
+          "site": "sarband",
+          "slot": 1,
+          "stock_job": "no_source_staff_post"
+        },
+        {
+          "age": 34,
+          "bed": "home_01_bed_2",
+          "home": "home_01",
+          "household": "family_01",
+          "id": "mehrona",
+          "partner": "navruz",
+          "roster_occupation": "shop_work",
+          "roster_routine_label": "paid_day",
+          "site": "sarband",
+          "slot": 2,
+          "stock_job": "no_source_staff_post"
+        }
+      ],
+      "home": "home_01",
+      "household": "family_01",
+      "own_common_labels": [
+        "home_01_sofa_a",
+        "home_01_sofa_b"
+      ],
+      "own_yard": "home_01_yard",
+      "paper_dependents": [
+        {
+          "age": 10,
+          "exact_household_family_edges_to_allowed_adults": [
+            "mehrona",
+            "navruz"
+          ],
+          "id": "family_01_n01",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 7,
+          "exact_household_family_edges_to_allowed_adults": [
+            "mehrona",
+            "navruz"
+          ],
+          "id": "family_01_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "sarband"
+    },
+    {
+      "adults": [
+        {
+          "age": 41,
+          "bed": "home_02_bed_1",
+          "home": "home_02",
+          "household": "family_02",
+          "id": "farhod",
+          "partner": "shirin",
+          "roster_occupation": "woodwork",
+          "roster_routine_label": "paid_day",
+          "site": "sarband",
+          "slot": 1,
+          "stock_job": "no_source_staff_post"
+        },
+        {
+          "age": 39,
+          "bed": "home_02_bed_2",
+          "home": "home_02",
+          "household": "family_02",
+          "id": "shirin",
+          "partner": "farhod",
+          "roster_occupation": "health_service",
+          "roster_routine_label": "paid_day",
+          "site": "sarband",
+          "slot": 2,
+          "stock_job": "no_source_staff_post"
+        }
+      ],
+      "home": "home_02",
+      "household": "family_02",
+      "own_common_labels": [
+        "home_02_sofa_a",
+        "home_02_sofa_b"
+      ],
+      "own_yard": "home_02_yard",
+      "paper_dependents": [
+        {
+          "age": 67,
+          "exact_household_family_edges_to_allowed_adults": [
+            "farhod"
+          ],
+          "id": "family_02_n01",
+          "paper_role": "paper_elder",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 14,
+          "exact_household_family_edges_to_allowed_adults": [
+            "farhod",
+            "shirin"
+          ],
+          "id": "family_02_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "sarband"
+    },
+    {
+      "adults": [
+        {
+          "age": 43,
+          "bed": "home_03_bed_1",
+          "home": "home_03",
+          "household": "family_03",
+          "id": "bahrom",
+          "partner": "gulnora",
+          "roster_occupation": "mechanic",
+          "roster_routine_label": "paid_day",
+          "site": "sarband",
+          "slot": 1,
+          "stock_job": "no_source_staff_post"
+        },
+        {
+          "age": 39,
+          "bed": "home_03_bed_2",
+          "home": "home_03",
+          "household": "family_03",
+          "id": "gulnora",
+          "partner": "bahrom",
+          "roster_occupation": "teaching",
+          "roster_routine_label": "paid_day",
+          "site": "sarband",
+          "slot": 2,
+          "stock_job": "no_source_staff_post"
+        }
+      ],
+      "home": "home_03",
+      "household": "family_03",
+      "own_common_labels": [
+        "home_03_sofa_a",
+        "home_03_sofa_b"
+      ],
+      "own_yard": "home_03_yard",
+      "paper_dependents": [
+        {
+          "age": 16,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bahrom",
+            "gulnora"
+          ],
+          "id": "family_03_n01",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        },
+        {
+          "age": 11,
+          "exact_household_family_edges_to_allowed_adults": [
+            "bahrom",
+            "gulnora"
+          ],
+          "id": "family_03_n02",
+          "paper_role": "paper_child",
+          "stock_bed": null,
+          "stock_body": null
+        }
+      ],
+      "site": "sarband"
+    }
+  ],
+  "roster": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "schema": "orom.lr125.exact-stock-adults-and-paper-household-dependents/1",
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

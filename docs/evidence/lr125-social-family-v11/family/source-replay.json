@@ -1,0 +1,615 @@
+{
+  "actual_real_people_or_work_school_attendance_stock_crop_livestock_medical_activity": false,
+  "directed_cases": 236,
+  "directed_checks": [
+    "Two adults one portion, ordinary breakfast fairness produces one meal and one virtual prep, never a double allocation",
+    "Confirmed synthetic transition preserves shared food total minus one eaten serving, raw→prepared separate",
+    "No hypothetical completion advances only pure cursor, no automatic modeled resource change",
+    "Same game slice explicitly spent cannot consume twice in the projected ledger",
+    "Using older same-looking confirmation cannot be applied to fresh slice ordinal",
+    "Mutating paired schedule or weather recomputes no plan before settlement",
+    "Report not scoped to correct adult anchor cannot settle",
+    "One adult cannot settle two completions for same time slice",
+    "Externally forged completion proof string or copied frame stamp gives no projected change",
+    "No serving materializes from someone else's same-slice cooking",
+    "One new projected portion becomes available only for next source slice",
+    "Empty virtual food holds both meals without inventing supply order or shopping",
+    "Fatigued stock adult retains a rest claim above ordinary household labor 0",
+    "Fatigued stock adult retains a rest claim above ordinary household labor 1",
+    "Exact direct same-home paper-care only bog_family_01_n01",
+    "No request/presence cannot be invented for bog_family_01_n01 unseen",
+    "No request/presence cannot be invented for bog_family_01_n01 away",
+    "No request/presence cannot be invented for bog_family_01_n01 declined",
+    "No request/presence cannot be invented for bog_family_01_n01 unconfirmed",
+    "No private room switch for paper dependent bog_family_01_n01",
+    "No role promotion for paper minor/elder bog_family_01_n01",
+    "Duplicate same dependent report rejected bog_family_01_n01",
+    "Exact direct same-home paper-care only bog_family_01_n02",
+    "No request/presence cannot be invented for bog_family_01_n02 unseen",
+    "No request/presence cannot be invented for bog_family_01_n02 away",
+    "No request/presence cannot be invented for bog_family_01_n02 declined",
+    "No request/presence cannot be invented for bog_family_01_n02 unconfirmed",
+    "No private room switch for paper dependent bog_family_01_n02",
+    "No role promotion for paper minor/elder bog_family_01_n02",
+    "Duplicate same dependent report rejected bog_family_01_n02",
+    "Single advisory care slot no duplicate cross-house assignment in bog_family_01",
+    "Exact direct same-home paper-care only bog_family_02_n01",
+    "No request/presence cannot be invented for bog_family_02_n01 unseen",
+    "No request/presence cannot be invented for bog_family_02_n01 away",
+    "No request/presence cannot be invented for bog_family_02_n01 declined",
+    "No request/presence cannot be invented for bog_family_02_n01 unconfirmed",
+    "No private room switch for paper dependent bog_family_02_n01",
+    "No role promotion for paper minor/elder bog_family_02_n01",
+    "Partner not inferred as adult child's elder-care delegate bog_family_02_n01",
+    "Duplicate same dependent report rejected bog_family_02_n01",
+    "Exact direct same-home paper-care only bog_family_02_n02",
+    "No request/presence cannot be invented for bog_family_02_n02 unseen",
+    "No request/presence cannot be invented for bog_family_02_n02 away",
+    "No request/presence cannot be invented for bog_family_02_n02 declined",
+    "No request/presence cannot be invented for bog_family_02_n02 unconfirmed",
+    "No private room switch for paper dependent bog_family_02_n02",
+    "No role promotion for paper minor/elder bog_family_02_n02",
+    "Duplicate same dependent report rejected bog_family_02_n02",
+    "Exact direct same-home paper-care only bog_family_02_n03",
+    "No request/presence cannot be invented for bog_family_02_n03 unseen",
+    "No request/presence cannot be invented for bog_family_02_n03 away",
+    "No request/presence cannot be invented for bog_family_02_n03 declined",
+    "No request/presence cannot be invented for bog_family_02_n03 unconfirmed",
+    "No private room switch for paper dependent bog_family_02_n03",
+    "No role promotion for paper minor/elder bog_family_02_n03",
+    "Duplicate same dependent report rejected bog_family_02_n03",
+    "Single advisory care slot no duplicate cross-house assignment in bog_family_02",
+    "Exact direct same-home paper-care only bog_family_03_n01",
+    "No request/presence cannot be invented for bog_family_03_n01 unseen",
+    "No request/presence cannot be invented for bog_family_03_n01 away",
+    "No request/presence cannot be invented for bog_family_03_n01 declined",
+    "No request/presence cannot be invented for bog_family_03_n01 unconfirmed",
+    "No private room switch for paper dependent bog_family_03_n01",
+    "No role promotion for paper minor/elder bog_family_03_n01",
+    "Duplicate same dependent report rejected bog_family_03_n01",
+    "Exact direct same-home paper-care only cha_family_01_n01",
+    "No request/presence cannot be invented for cha_family_01_n01 unseen",
+    "No request/presence cannot be invented for cha_family_01_n01 away",
+    "No request/presence cannot be invented for cha_family_01_n01 declined",
+    "No request/presence cannot be invented for cha_family_01_n01 unconfirmed",
+    "No private room switch for paper dependent cha_family_01_n01",
+    "No role promotion for paper minor/elder cha_family_01_n01",
+    "Duplicate same dependent report rejected cha_family_01_n01",
+    "Exact direct same-home paper-care only cha_family_01_n02",
+    "No request/presence cannot be invented for cha_family_01_n02 unseen",
+    "No request/presence cannot be invented for cha_family_01_n02 away",
+    "No request/presence cannot be invented for cha_family_01_n02 declined",
+    "No request/presence cannot be invented for cha_family_01_n02 unconfirmed",
+    "No private room switch for paper dependent cha_family_01_n02",
+    "No role promotion for paper minor/elder cha_family_01_n02",
+    "Duplicate same dependent report rejected cha_family_01_n02",
+    "Exact direct same-home paper-care only cha_family_01_n03",
+    "No request/presence cannot be invented for cha_family_01_n03 unseen",
+    "No request/presence cannot be invented for cha_family_01_n03 away",
+    "No request/presence cannot be invented for cha_family_01_n03 declined",
+    "No request/presence cannot be invented for cha_family_01_n03 unconfirmed",
+    "No private room switch for paper dependent cha_family_01_n03",
+    "No role promotion for paper minor/elder cha_family_01_n03",
+    "Duplicate same dependent report rejected cha_family_01_n03",
+    "Single advisory care slot no duplicate cross-house assignment in cha_family_01",
+    "Exact direct same-home paper-care only cha_family_02_n01",
+    "No request/presence cannot be invented for cha_family_02_n01 unseen",
+    "No request/presence cannot be invented for cha_family_02_n01 away",
+    "No request/presence cannot be invented for cha_family_02_n01 declined",
+    "No request/presence cannot be invented for cha_family_02_n01 unconfirmed",
+    "No private room switch for paper dependent cha_family_02_n01",
+    "No role promotion for paper minor/elder cha_family_02_n01",
+    "Partner not inferred as adult child's elder-care delegate cha_family_02_n01",
+    "Duplicate same dependent report rejected cha_family_02_n01",
+    "Exact direct same-home paper-care only cha_family_02_n02",
+    "No request/presence cannot be invented for cha_family_02_n02 unseen",
+    "No request/presence cannot be invented for cha_family_02_n02 away",
+    "No request/presence cannot be invented for cha_family_02_n02 declined",
+    "No request/presence cannot be invented for cha_family_02_n02 unconfirmed",
+    "No private room switch for paper dependent cha_family_02_n02",
+    "No role promotion for paper minor/elder cha_family_02_n02",
+    "Duplicate same dependent report rejected cha_family_02_n02",
+    "Single advisory care slot no duplicate cross-house assignment in cha_family_02",
+    "Exact direct same-home paper-care only cha_family_03_n01",
+    "No request/presence cannot be invented for cha_family_03_n01 unseen",
+    "No request/presence cannot be invented for cha_family_03_n01 away",
+    "No request/presence cannot be invented for cha_family_03_n01 declined",
+    "No request/presence cannot be invented for cha_family_03_n01 unconfirmed",
+    "No private room switch for paper dependent cha_family_03_n01",
+    "No role promotion for paper minor/elder cha_family_03_n01",
+    "Duplicate same dependent report rejected cha_family_03_n01",
+    "Exact direct same-home paper-care only cha_family_03_n02",
+    "No request/presence cannot be invented for cha_family_03_n02 unseen",
+    "No request/presence cannot be invented for cha_family_03_n02 away",
+    "No request/presence cannot be invented for cha_family_03_n02 declined",
+    "No request/presence cannot be invented for cha_family_03_n02 unconfirmed",
+    "No private room switch for paper dependent cha_family_03_n02",
+    "No role promotion for paper minor/elder cha_family_03_n02",
+    "Duplicate same dependent report rejected cha_family_03_n02",
+    "Single advisory care slot no duplicate cross-house assignment in cha_family_03",
+    "Exact direct same-home paper-care only family_01_n01",
+    "No request/presence cannot be invented for family_01_n01 unseen",
+    "No request/presence cannot be invented for family_01_n01 away",
+    "No request/presence cannot be invented for family_01_n01 declined",
+    "No request/presence cannot be invented for family_01_n01 unconfirmed",
+    "No private room switch for paper dependent family_01_n01",
+    "No role promotion for paper minor/elder family_01_n01",
+    "Duplicate same dependent report rejected family_01_n01",
+    "Exact direct same-home paper-care only family_01_n02",
+    "No request/presence cannot be invented for family_01_n02 unseen",
+    "No request/presence cannot be invented for family_01_n02 away",
+    "No request/presence cannot be invented for family_01_n02 declined",
+    "No request/presence cannot be invented for family_01_n02 unconfirmed",
+    "No private room switch for paper dependent family_01_n02",
+    "No role promotion for paper minor/elder family_01_n02",
+    "Duplicate same dependent report rejected family_01_n02",
+    "Single advisory care slot no duplicate cross-house assignment in family_01",
+    "Exact direct same-home paper-care only family_02_n01",
+    "No request/presence cannot be invented for family_02_n01 unseen",
+    "No request/presence cannot be invented for family_02_n01 away",
+    "No request/presence cannot be invented for family_02_n01 declined",
+    "No request/presence cannot be invented for family_02_n01 unconfirmed",
+    "No private room switch for paper dependent family_02_n01",
+    "No role promotion for paper minor/elder family_02_n01",
+    "Partner not inferred as adult child's elder-care delegate family_02_n01",
+    "Duplicate same dependent report rejected family_02_n01",
+    "Exact direct same-home paper-care only family_02_n02",
+    "No request/presence cannot be invented for family_02_n02 unseen",
+    "No request/presence cannot be invented for family_02_n02 away",
+    "No request/presence cannot be invented for family_02_n02 declined",
+    "No request/presence cannot be invented for family_02_n02 unconfirmed",
+    "No private room switch for paper dependent family_02_n02",
+    "No role promotion for paper minor/elder family_02_n02",
+    "Duplicate same dependent report rejected family_02_n02",
+    "Single advisory care slot no duplicate cross-house assignment in family_02",
+    "Exact direct same-home paper-care only family_03_n01",
+    "No request/presence cannot be invented for family_03_n01 unseen",
+    "No request/presence cannot be invented for family_03_n01 away",
+    "No request/presence cannot be invented for family_03_n01 declined",
+    "No request/presence cannot be invented for family_03_n01 unconfirmed",
+    "No private room switch for paper dependent family_03_n01",
+    "No role promotion for paper minor/elder family_03_n01",
+    "Duplicate same dependent report rejected family_03_n01",
+    "Exact direct same-home paper-care only family_03_n02",
+    "No request/presence cannot be invented for family_03_n02 unseen",
+    "No request/presence cannot be invented for family_03_n02 away",
+    "No request/presence cannot be invented for family_03_n02 declined",
+    "No request/presence cannot be invented for family_03_n02 unconfirmed",
+    "No private room switch for paper dependent family_03_n02",
+    "No role promotion for paper minor/elder family_03_n02",
+    "Duplicate same dependent report rejected family_03_n02",
+    "Single advisory care slot no duplicate cross-house assignment in family_03",
+    "All homes contribute only grounded paper care, all 19 exact dependents replayed",
+    "Exact garden #90 published helper confirms reference shape, not labor for bog_said",
+    "Bridge accepts exact existing own garden output only as a no-harvest continuation bog_said",
+    "Own garden separate bog_said closed",
+    "Own garden separate bog_said bad pin",
+    "Own garden separate bog_said bad site",
+    "Own garden separate bog_said storm",
+    "Own garden separate bog_said role marker only",
+    "Garden continuation cannot generate a confirmed harvest or slot write bog_said",
+    "Exact garden #90 published helper confirms reference shape, not labor for bog_zebo",
+    "Bridge accepts exact existing own garden output only as a no-harvest continuation bog_zebo",
+    "Own garden separate bog_zebo closed",
+    "Own garden separate bog_zebo bad pin",
+    "Own garden separate bog_zebo bad site",
+    "Own garden separate bog_zebo storm",
+    "Own garden separate bog_zebo role marker only",
+    "Garden continuation cannot generate a confirmed harvest or slot write bog_zebo",
+    "Exact previously frozen bakery v1.3.1 emits only inert matching staff and queue shape",
+    "Prior exact personnel receipt remains existing post, cannot authorize work or commuter plan bog_rustam",
+    "Role swap or closed receipt never creates neighboring boilerplate shift bog_rustam",
+    "Prior exact personnel receipt remains existing post, cannot authorize work or commuter plan bog_mavluda",
+    "Role swap or closed receipt never creates neighboring boilerplate shift bog_mavluda",
+    "Shop route not auto assigned, positive existing in-room shopper has no purchase or restored household pantry",
+    "Autonomous shopping is not created by an empty pantry at home",
+    "Existing customer synthetic output cannot confirm a purchase or import pantry",
+    "Household bad evidence wrong age",
+    "Household bad evidence role names are not source jobs",
+    "Household bad evidence other home",
+    "Household bad evidence paper elder cannot be adult",
+    "Household bad evidence bog_infill_03 historical",
+    "Household bad evidence report of other person's room",
+    "Household bad evidence second adult at same common sofa",
+    "Household bad evidence invalid clock slice",
+    "Household bad evidence foreign stock pin",
+    "Household bad evidence malformed weather",
+    "Household bad evidence manual permissions",
+    "Household bad evidence duplicate staff declarations",
+    "No separate current authority for school",
+    "No separate current authority for field",
+    "No separate current authority for orchard",
+    "No separate current authority for animal",
+    "No separate current authority for clinic",
+    "No separate current authority for workshop",
+    "Late same-frame snapshot field change refuses any earlier plan 0",
+    "Late same-frame snapshot field change refuses any earlier plan 1",
+    "Late same-frame snapshot field change refuses any earlier plan 2",
+    "Identical textual stamps in distinct objects do not pretend an atomic owned read",
+    "Unobserved skipped days cannot create plans or credits",
+    "Generation mismatch cannot spend previous toy household state",
+    "Actual own-bed slot typed, occupied own bed not available, no forced path",
+    "Weather-safe ordinary indoor work can continue, but yard does not imply sheltered motion",
+    "No actual bed sharing even reciprocal partner at exactly existing house",
+    "14-day sequence for every stock home only permits a finite food and household chores budget",
+    "Equal workload rotates across two adults while crossing weekly accounting reset",
+    "Defined proposal-only weekday/weekend clean slot 4",
+    "Defined proposal-only weekday/weekend clean slot 5",
+    "Defined proposal-only weekday/weekend clean slot 6",
+    "Defined proposal-only weekday/weekend clean slot 7",
+    "Independent family meal/priority matrix exact finite scenarios"
+  ],
+  "grounded_paper_candidate_cases": 19,
+  "hypothetical_multi_day_household_trials": {
+    "days_each": 14,
+    "equal_load_8_day_projection": {
+      "bog_said": 4,
+      "bog_zebo": 4
+    },
+    "houses": 9,
+    "per_home_fixture_slices": 98,
+    "per_household": {
+      "bog_family_01": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 14,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "bog_rustam",
+          "bog_mavluda"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "bog_family_02": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 9,
+          "paper_elder_help": 5,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "bog_said",
+          "bog_zebo"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "bog_family_03": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 14,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "bog_aziz",
+          "bog_madina"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "cha_family_01": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 14,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "cha_somon",
+          "cha_nigina"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "cha_family_02": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 7,
+          "paper_elder_help": 7,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "cha_yusuf",
+          "cha_sitora"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "cha_family_03": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 14,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "cha_jamshed",
+          "cha_firuza"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "family_01": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 14,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "navruz",
+          "mehrona"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "family_02": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 7,
+          "paper_elder_help": 7,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "farhod",
+          "shirin"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      },
+      "family_03": {
+        "confirmed_virtual_counts": {
+          "clean": 8,
+          "cook": 8,
+          "meal": 10,
+          "paper_child_check_in": 14,
+          "rest": 56
+        },
+        "no_effects": true,
+        "selected_only_stock_adults": [
+          "bahrom",
+          "gulnora"
+        ],
+        "toy_after": [
+          0,
+          0,
+          0
+        ],
+        "toy_before": [
+          8,
+          2,
+          8
+        ]
+      }
+    },
+    "total": 882,
+    "virtual_actions": {
+      "clean": 72,
+      "cook": 72,
+      "meal": 90,
+      "paper_child_check_in": 107,
+      "paper_elder_help": 19,
+      "rest": 504
+    }
+  },
+  "independent_review_this_cut": null,
+  "modeled_lower_before_after": {
+    "after_make_and_one_eat": [
+      1,
+      1,
+      4
+    ],
+    "no_same_slot_new_serving": true,
+    "source_prior_pantry_check_already_exists": true,
+    "starting_toy_ledger": [
+      2,
+      1,
+      4
+    ]
+  },
+  "owner_LR125_blob": "269a52aa96b71bce4f921a20123344a445683d71",
+  "owner_LR125_commit": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "resource_contention_matrix": {
+    "cases": 3888,
+    "counts": {
+      "clean": 1350,
+      "cook": 702,
+      "hold_no_current_prepared_portion": 729,
+      "meal": 1701,
+      "own_common_family_time_reference": 864,
+      "quiet_own_home_reference": 486,
+      "rest": 1944
+    }
+  },
+  "schema": "orom.lr125.detached-household-daily-weekly-routine-replay/1",
+  "source_evidence": [
+    "exact public #90 stock head and tree",
+    "independent immutable local stock byte and Git blob game/village_layout.gd",
+    "independent immutable local stock byte and Git blob game/village_residents.gd",
+    "independent immutable local stock byte and Git blob game/rural_profiles.gd",
+    "independent immutable local stock byte and Git blob game/rural_layout.gd",
+    "independent immutable local stock byte and Git blob game/rural_life.gd",
+    "independent immutable local stock byte and Git blob game/rural_anchors.gd",
+    "independent immutable local stock byte and Git blob game/settlement.gd",
+    "two preceding exact views bind roster to authoritative a627ebdb without stock body claim",
+    "offline reproducible exact intermediate catalog, no placement edits",
+    "exact independent and authored household scopes unchanged; no cloned runtime graph",
+    "source beds unique, three exact homes each district; p023 and 141 roster-only persons have no body or bed added",
+    "exact stable adult own bed bog_rustam",
+    "exact stable adult own bed bog_mavluda",
+    "only exact direct fictional family role for bog_family_01_n01 paper_child",
+    "only exact direct fictional family role for bog_family_01_n02 paper_child",
+    "exact stable adult own bed bog_said",
+    "exact stable adult own bed bog_zebo",
+    "only exact direct fictional family role for bog_family_02_n01 paper_elder",
+    "only exact direct fictional family role for bog_family_02_n02 paper_child",
+    "only exact direct fictional family role for bog_family_02_n03 paper_child",
+    "exact stable adult own bed bog_aziz",
+    "exact stable adult own bed bog_madina",
+    "only exact direct fictional family role for bog_family_03_n01 paper_child",
+    "exact stable adult own bed cha_somon",
+    "exact stable adult own bed cha_nigina",
+    "only exact direct fictional family role for cha_family_01_n01 paper_child",
+    "only exact direct fictional family role for cha_family_01_n02 paper_child",
+    "only exact direct fictional family role for cha_family_01_n03 paper_child",
+    "exact stable adult own bed cha_yusuf",
+    "exact stable adult own bed cha_sitora",
+    "only exact direct fictional family role for cha_family_02_n01 paper_elder",
+    "only exact direct fictional family role for cha_family_02_n02 paper_child",
+    "exact stable adult own bed cha_jamshed",
+    "exact stable adult own bed cha_firuza",
+    "only exact direct fictional family role for cha_family_03_n01 paper_child",
+    "only exact direct fictional family role for cha_family_03_n02 paper_child",
+    "exact stable adult own bed navruz",
+    "exact stable adult own bed mehrona",
+    "only exact direct fictional family role for family_01_n01 paper_child",
+    "only exact direct fictional family role for family_01_n02 paper_child",
+    "exact stable adult own bed farhod",
+    "exact stable adult own bed shirin",
+    "only exact direct fictional family role for family_02_n01 paper_elder",
+    "only exact direct fictional family role for family_02_n02 paper_child",
+    "exact stable adult own bed bahrom",
+    "exact stable adult own bed gulnora",
+    "only exact direct fictional family role for family_03_n01 paper_child",
+    "only exact direct fictional family role for family_03_n02 paper_child",
+    "role counts all executable adults vs paper dependents in the grounded homes",
+    "weekly household chores are a proposal, not existing #90 cooking/cleaning or stock role assignment",
+    " exact garden b89bf2a6 public checkpoint (parent pointer); locally read exact source and independent receipts",
+    "separate bakery staff and customer checkpoint never confers actual work, stock or order",
+    "School remains zero attendance/staff; SC001 unmapped and no actual ownership for family scheduler"
+  ],
+  "source_evidence_count": 54,
+  "source_provenance": {
+    "actual_extra_roles": 0,
+    "old_household_manifest_summary_keys": [
+      "assertion_count",
+      "both_isolated_modes_byte_identical",
+      "current_law_or_work_school_or_bed_permission",
+      "file_bytes_total",
+      "files",
+      "godot_device_CI_APK_private_profiles_or_remote_state_changes",
+      "owner_revision",
+      "roster_commit",
+      "schema",
+      "status",
+      "stock_commit",
+      "stock_p023_J3_J4_changes",
+      "stock_tree",
+      "unchanged_policy_source_replay",
+      "unchanged_public_household_policy",
+      "upstream_peer_evidence",
+      "worker_configuration"
+    ],
+    "paper_children": 16,
+    "paper_elders": 3,
+    "read_only_other_scope_sha256": {
+      "SC001": "d3a11f3432cdccb264792b711feea256a6a91410eaf3f84e284a8b335a8d3087",
+      "bakery_source": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+      "garden_source": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279",
+      "household_peer": "b3c9bfbdd9ed82582608c40d604a27fed4df798084ac5049a5e356ad0da08fc9"
+    },
+    "source_homes": 9,
+    "stock_adults": 18
+  },
+  "verified_separate_detached_bakery": {
+    "actual_effects": 0,
+    "pinned_public_bakery": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+    "stock_staff_slots_from_exact_source": [
+      "bog_rustam",
+      "bog_mavluda"
+    ]
+  },
+  "verified_separate_detached_garden": {
+    "peer_digest": "527a3b2e98059a6258a77f19f0294bad2def8214b0c9531d30c7ba1aabf94f13",
+    "published_exact_source": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279",
+    "synthetic_only": true
+  },
+  "world_runtime_device_game_save_J3_J4_APK_CI_or_release": false
+}

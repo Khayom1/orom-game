@@ -1,0 +1,128 @@
+{
+  "author_unchanged": true,
+  "counts": {
+    "alternative_opening_book_independently_valid": 24,
+    "author_chains_exact_peer_and_original_replica_unchanged": 1,
+    "author_replay_exact_at_active_python_mode": 3,
+    "both_author_versions_and_old_peer_still_exact": 1,
+    "candidate_bindings_cannot_mint_wrong_adult_completion": 3,
+    "catalog_not_a_serializable_proof_or_profile": 1,
+    "every_plan_inert": 1546,
+    "every_settled_packet_inert": 1918,
+    "exact_cryptographic_preimage": 22,
+    "exact_direct_regular_preimage": 22,
+    "exact_inert_known_staff_post_preexisting_not_training_or_work_grant": 2,
+    "exact_published_roster_derivation_bytes_unchanged": 1,
+    "exact_terminal_state": 1918,
+    "explicit_empty_consume_only_virtual_cursor": 9,
+    "explicit_fresh_proof_bound_to_replacement_capture_only": 30,
+    "identical_only_toy_payload_in_active_scope": 6,
+    "incorrect_adult_with_genuine_catalog_rejected_before_any_proposal": 3,
+    "independent_recapture_still_has_same_coincident_actor_plan": 30,
+    "invalid_batch_no_ledger_or_completed_prefix": 320,
+    "known_subject_narrow_external_legacy_weather_hold_not_world_activity": 4,
+    "legacy_bakery_tag_does_not_credit_salary_or_supply": 2,
+    "legacy_garden_has_no_resource_effect_even_when_capture_is_valid": 4,
+    "mapped_catalog_is_read_only_in_ordinary_python": 3,
+    "mint_one_current_fixture_claim": 6,
+    "model_pantry_and_chores_finite_after_receipt_binding": 1458,
+    "new_mint_cannot_turn_legacy_garden_read_into_completion": 4,
+    "no_new_bakery_staff_claim_or_completion": 2,
+    "normal_catalog_clone_no_longer_available": 3,
+    "normal_meal_rest_chore_grid_mints_only_explicit_valid_claims": 1458,
+    "old_exact_catalog_clone_custody_gap_reproduced": 3,
+    "old_source_vulnerability_present_in_all_six_domestic_cases": 6,
+    "one_or_two_confirmations_pantry_conservation_no_order_authority": 9,
+    "one_shot_model_update_consumes_full_slice_not_other_omitted_action": 18,
+    "ordinary_catalog_copy_identity_same_exact_data": 2,
+    "ordinary_mutation_of_terminal_binding_refused": 6,
+    "plain_mapping_or_old_copied_catalog_not_a_canonical_new_catalog": 3,
+    "read_only_alias_copy_is_same_binding_no_new_authorization": 6,
+    "reissued_proof_is_for_that_actual_alternative_book_only": 24,
+    "same_disjoint_exact_action_after_correction": 6,
+    "same_original_pure_snapshot_remains_repeatable_not_globally_consumed": 6,
+    "sealed_exact_inventory_observed": 3,
+    "sealed_source_file_bytes_count": 19,
+    "separate_exact_byte_catalog_valid_but_not_a_previous_receipt": 1,
+    "sha256_roster_matches_exact_manifest": 2,
+    "split_changed_capture_cannot_create_a_new_receipt": 30,
+    "stock_role_weather_care_scope_and_arithmetic_methods_ast_unchanged": 12,
+    "terminal_field_differing_only_in_object_identity": 9,
+    "valid_batch_ledger_projection_only": 1598,
+    "wrapper_serialization_with_receipt_explicitly_refused": 6,
+    "wrong_catalog_cannot_initialize_toy_ledger": 9
+  },
+  "evidence": {
+    "catalog": {
+      "ordinary_copy_on_correction": "same exact immutable catalog",
+      "original_wrong_same_seal_adults": [
+        "paper_child",
+        "paper_elder",
+        "foreign_adult"
+      ],
+      "python_in_process_introspection_is_not_a_security_boundary": true,
+      "wrong_actor_source_packet": "blank hold"
+    },
+    "clean": {
+      "generation_1_1_alternative_ledger_held": true,
+      "generation_1_1_coincident_or_equal_new_endpoints_held": true,
+      "generation_1_both_replaced_same_stamp_projected": true,
+      "native_or_global_one_shot_claim": false,
+      "validated_current_projection_only": true
+    },
+    "cook": {
+      "generation_1_1_alternative_ledger_held": true,
+      "generation_1_1_coincident_or_equal_new_endpoints_held": true,
+      "generation_1_both_replaced_same_stamp_projected": true,
+      "native_or_global_one_shot_claim": false,
+      "validated_current_projection_only": true
+    },
+    "meal": {
+      "generation_1_1_alternative_ledger_held": true,
+      "generation_1_1_coincident_or_equal_new_endpoints_held": true,
+      "generation_1_both_replaced_same_stamp_projected": true,
+      "native_or_global_one_shot_claim": false,
+      "validated_current_projection_only": true
+    },
+    "paper_child_check_in": {
+      "generation_1_1_alternative_ledger_held": true,
+      "generation_1_1_coincident_or_equal_new_endpoints_held": true,
+      "generation_1_both_replaced_same_stamp_projected": true,
+      "native_or_global_one_shot_claim": false,
+      "validated_current_projection_only": true
+    },
+    "paper_elder_help": {
+      "generation_1_1_alternative_ledger_held": true,
+      "generation_1_1_coincident_or_equal_new_endpoints_held": true,
+      "generation_1_both_replaced_same_stamp_projected": true,
+      "native_or_global_one_shot_claim": false,
+      "validated_current_projection_only": true
+    },
+    "rest": {
+      "generation_1_1_alternative_ledger_held": true,
+      "generation_1_1_coincident_or_equal_new_endpoints_held": true,
+      "generation_1_both_replaced_same_stamp_projected": true,
+      "native_or_global_one_shot_claim": false,
+      "validated_current_projection_only": true
+    },
+    "runaway_scope_denials": {
+      "external_weather_and_legacy_source_rules_unchanged": true,
+      "garden_bakery_tags_not_authenticated_current_native_proof": true,
+      "mint_for_nominal_external_reference": false
+    }
+  },
+  "exact_v1_1_author": "866c565c59e7ebeb1370b055bfa221738db4e97012ee5c82504e6301e750b260",
+  "exact_v1_1_author_receipt": "a5115d2141097c7fd722a51367709c763018b100fdf9db953d0e43c88a215300",
+  "exact_v1_1_author_source": "0261dc4079333e162d3681abef331008f81a8f282227f1617e67b86b21f76d44",
+  "exact_v1_author": "a262af9fc6c8bc7d3318b50985b5a51931c7e8acc017dc91164bf2ebed9f21d6",
+  "exact_v1_peer": "12b46b6a5270cefb6e52df0c2198db3f05db33a84845310891da5b23276f2fa9",
+  "exact_v1_peer_receipt": "355eaee7cd76afea5caae118b0a68b70527577fde7fca33ac9f579b4c0ea3266",
+  "exact_v1_receipt": "41c095e2f7b213622772d57aee366f763dcb3699e5bee5c02c3418b52eed80e4",
+  "global_replay_protection_not_claimed": true,
+  "native_or_engine_or_ci_or_actual_profile": false,
+  "no_world_or_resource_or_payment_authorized": true,
+  "schema": "orom.lr125.lane3-v1.1-independent-source-review/1",
+  "status": "ACCEPT_NARROW_PORTABLE_FIXTURE_CUSTODY__NATIVE_AND_ACTUAL_AUTHORITY_HELD",
+  "stock_source_unchanged": true,
+  "total": 10582
+}

@@ -1,0 +1,95 @@
+{
+  "actual_live_effects": false,
+  "cases": {
+    "clean": {
+      "active_world": false,
+      "new_capture_and_base_transplant": "blank hold",
+      "old_capture_and_base_transplant": "projected",
+      "same_source_scope_and_arithmetic": true
+    },
+    "cook": {
+      "active_world": false,
+      "new_capture_and_base_transplant": "blank hold",
+      "old_capture_and_base_transplant": "projected",
+      "same_source_scope_and_arithmetic": true
+    },
+    "foreign_existing_adult_catalog": {
+      "actual_world": false,
+      "alternate_v1_adult_admission": "toy meal",
+      "exact_v1_1_admission": "blank hold"
+    },
+    "meal": {
+      "active_world": false,
+      "new_capture_and_base_transplant": "blank hold",
+      "old_capture_and_base_transplant": "projected",
+      "same_source_scope_and_arithmetic": true
+    },
+    "paper_child_catalog": {
+      "actual_world": false,
+      "alternate_v1_adult_admission": "toy meal",
+      "exact_v1_1_admission": "blank hold"
+    },
+    "paper_child_check_in": {
+      "active_world": false,
+      "new_capture_and_base_transplant": "blank hold",
+      "old_capture_and_base_transplant": "projected",
+      "same_source_scope_and_arithmetic": true
+    },
+    "paper_elder_catalog": {
+      "actual_world": false,
+      "alternate_v1_adult_admission": "toy meal",
+      "exact_v1_1_admission": "blank hold"
+    },
+    "paper_elder_help": {
+      "active_world": false,
+      "new_capture_and_base_transplant": "blank hold",
+      "old_capture_and_base_transplant": "projected",
+      "same_source_scope_and_arithmetic": true
+    },
+    "rest": {
+      "active_world": false,
+      "new_capture_and_base_transplant": "blank hold",
+      "old_capture_and_base_transplant": "projected",
+      "same_source_scope_and_arithmetic": true
+    }
+  },
+  "counts": {
+    "all_refused_captures_blank_ledger_and_completions": 100,
+    "all_returned_world_effects_stay_false": 146,
+    "alternate_exact_byte_construction_only_claims_same_catalog": 1,
+    "alternative_ledger_is_valid_but_not_same_instance": 12,
+    "cannot_create_base_ledger_from_unissued_or_copied_v1_view": 12,
+    "canonical_catalog_refuses_replaced_actor_when_frame_is_rebuilt": 3,
+    "catalog_validation_fails_closed_before_house_lookup": 12,
+    "deterministic_same_pure_input_not_global_replay_security": 6,
+    "exact_files_direct_paths_without_symlinks": 8,
+    "exact_original_capture_and_catalog_finding_receipt": 1,
+    "exact_source_and_peer_preimages": 8,
+    "exact_source_catalog_and_original_scope_unmodified": 1,
+    "exact_terminal_state": 146,
+    "fitting_new_capture_can_issue_distinct_fixture_observation": 18,
+    "invalid_catalog_constructor_input_refused": 5,
+    "literal_prior_both_capture_replacement_reproduced": 6,
+    "literal_prior_replaced_base_reproduced": 6,
+    "new_positive_paired_effect_is_only_known_toy_arithmetic": 18,
+    "no_binding_from_non_domestic_or_alternate_capture": 6,
+    "only_requested_fixture_completion_in_result": 46,
+    "ordinary_catalog_reinitialization_refused": 1,
+    "ordinary_completion_binding_reinitialization_refused": 1,
+    "ordinary_completion_rebinding_refused": 1,
+    "ordinary_houses_assignment_refused": 1,
+    "ordinary_houses_deletion_refused": 1,
+    "original_replace_catalog_custody_gap_reproduced": 3,
+    "paired_replacement_still_same_domestic_policy": 24,
+    "positive_arithmetic_identical_to_prior_release": 6,
+    "proof_cannot_be_minted_from_wrong_family_actor": 3,
+    "public_namedtuple_catalog_replace_api_no_longer_available": 3,
+    "same_value_different_capture_object": 6,
+    "valid_typed_action_bound_only_to_explicit_report": 6
+  },
+  "exact_v1_peer_receipt_sha256": "355eaee7cd76afea5caae118b0a68b70527577fde7fca33ac9f579b4c0ea3266",
+  "schema": "orom.lr125.family-routine-receipt-boundary-author-replay/1",
+  "source_sha256": "0261dc4079333e162d3681abef331008f81a8f282227f1617e67b86b21f76d44",
+  "status": "DETACHED_FIXTURE_CUSTODY_CORRECTED__INDEPENDENT_NATIVE_AND_RELEASE_HELD",
+  "total": 617
+}
