@@ -1,0 +1,93 @@
+{
+  "demo_launch_frames": 560,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "native_repeat_count": 2,
+  "producer_commit": "d834991b5b2d38825b6149fc04fee526568db7dc",
+  "producer_parent": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "producer_receipt_sha256": "1a5504c22dac6269de40f7d92b5533f22aa62358a5500f9f24578f7f4d427d80",
+  "producer_runtime_sha256": {
+    "hand_motion.gd": "1f1d0f718302f7b43524e561d3b4253fba94c7cbf2411ad1781a056fba6e4af3",
+    "human_rig.tscn": "ad2ea69b0093e1eb7b8ebf2c295d416227c0060a1ebc2ea7953143cd3e0c800b",
+    "motion.gd": "0851e4dd5b4acfc91403c0553b40e94f6ab8675b8e1aa5c0ed95b090894dd962",
+    "motion_input.gd": "aa39bcac598c88b1737496df58af69e5f39164fe9df81790e899fdbfb4371926",
+    "motion_readback.gd": "6c0afe2d6bb49d94cd86a90f3c0b64a7381859eabf684f750afd251ac2e6b44d",
+    "rig.gd": "f32dbd687cd6856527ae28c926565413a796a1bb051f9a79600fa4fc6160c176"
+  },
+  "producer_tree": "a931e9f0520f8848eb807dac2cd1343908117779",
+  "rejected_controls": [
+    "stale geometry allowed entry",
+    "replayed sample advanced pose",
+    "occupied midroute did not hold",
+    "sampled blocker accepted",
+    "exit without shore",
+    "flutter alternation",
+    "seat support phases",
+    "exit without occupant"
+  ],
+  "scope": "LR-123 C5 · visual swim and stationary sill/seat adapter, headless desktop",
+  "source_sha256": {
+    "environment_input.gd": "bdf52f7089f7d0ff6206cc701268b9b65008e9c27b94ed9b0a5ca5113de71cf0",
+    "environment_motion.gd": "8dc5d3ff1adb970baae091111b2065ea88ebfd6cf47b7816b7ec9b9b0e166cf5",
+    "environment_readback.gd": "b2f5fc7b1cbfbac50d4b0e07131d6bfb8012aecbc0e61da0878c893d640289ad",
+    "extension.tscn": "27de6efb955349326fb4b02b964fad7dda8b8dc18989ab47a9a6db591293a9a4",
+    "interface.json": "4d413c7b7b942f5d8bca293b9b3ec3697e164f8a11fb3b3cfd8c47288f2df45d",
+    "poses.gd": "b0c500e2d09c8b620e79387d7a10af84daebe771ec26bcd023431ad128ece624",
+    "preview.gd": "c5f38737518dab738ce40642b3d42401cd3e96041c0b85cb4068e8a7066f95d2",
+    "preview.tscn": "373fd75481726ab7cae5ed4ecec77ea7fe998821be3506bd1d72b7887d3c9ef1",
+    "probe.gd": "27335a3d6288f02e9fff6e94fb2ec73d0e51c457a841494fcf7c79fafee69426",
+    "project.godot": "fd960f7fefc46a8ebc974ec06c921980d497e131b73fe8ff86cb04e176dbaf6b",
+    "replay.py": "4dbebe5369a6c6f75c5f56e41ebacfaf0dc566173c00ddc3f38a0d5e0331b99e",
+    "sample_profiles.gd": "36b38762e7150045267d318162ded0eed5e862e822a3a7900c4d9806bb41d949",
+    "sheet.gd": "8ceb4447eaedd6b1b0f10f90c9060ee9d1a43443cb45fcbdcfe55e863930ab4b",
+    "test_receipt.py": "d7383869b1c53eec942766f393d0998cc37ab094a7c846e7db129eca45805782"
+  },
+  "stats": {
+    "frames": 1196,
+    "max_bone_error_um": 0,
+    "max_socket_error_um": 1,
+    "preview_presentation_ticks": 549,
+    "preview_stages": 7,
+    "seat_left_brace_samples": 42,
+    "seat_left_joint_step_um": 66688,
+    "seat_left_reverse_error_um": 0,
+    "seat_left_sill_samples": [
+      8,
+      6
+    ],
+    "seat_left_sill_touch_um": 292,
+    "seat_left_sill_um": 14187,
+    "seat_left_support_samples": 138,
+    "seat_right_brace_samples": 42,
+    "seat_right_joint_step_um": 66688,
+    "seat_right_reverse_error_um": 0,
+    "seat_right_sill_samples": [
+      6,
+      8
+    ],
+    "seat_right_sill_touch_um": 292,
+    "seat_right_sill_um": 14187,
+    "seat_right_support_samples": 138,
+    "sheet_sha256": "7c6c21516cc3b90e12be77ba7effb64a344e2a08a53eb4fb862572219febf2b8",
+    "sockets": 7176,
+    "trace_sha256": "86231df8e70f96526728db5d3dade71d4d3c6efc525b35ac715c18f8c4465bed",
+    "water_crossings": [
+      12,
+      10
+    ],
+    "water_flutter_peak_um": 187519,
+    "water_hand_above_um": [
+      86701,
+      112695
+    ],
+    "water_hand_below_um": [
+      -277370,
+      -302272
+    ],
+    "water_head_clearance_um": 62718,
+    "water_left_hand_range_um": 364071,
+    "water_right_hand_range_um": 414967,
+    "water_step_um": 46782,
+    "water_wraps": 6
+  }
+}

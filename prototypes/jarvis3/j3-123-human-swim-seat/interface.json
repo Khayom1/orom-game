@@ -1,0 +1,51 @@
+{
+  "component": "orom.j3.human_environment_visuals",
+  "version": "1.0.0",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "entry": "extension.tscn",
+  "call": "advance(frame: environment_input.gd) -> environment_readback.gd",
+  "producer": {
+    "commit": "d834991b5b2d38825b6149fc04fee526568db7dc",
+    "tree": "a931e9f0520f8848eb807dac2cd1343908117779",
+    "receipt_sha256": "1a5504c22dac6269de40f7d92b5533f22aa62358a5500f9f24578f7f4d427d80",
+    "runtime_files": ["human_rig.tscn","motion.gd","motion_input.gd","motion_readback.gd","rig.gd","hand_motion.gd"],
+    "destination": "../producer"
+  },
+  "dependencies": {
+    "extension.tscn": ["environment_motion.gd","../producer/human_rig.tscn"],
+    "environment_motion.gd": ["environment_input.gd","environment_readback.gd","poses.gd","../producer/rig.gd"],
+    "poses.gd": ["../producer/rig.gd"],
+    "preview.tscn": ["preview.gd","extension.tscn"],
+    "preview.gd": ["environment_input.gd","environment_readback.gd","sample_profiles.gd"],
+    "sample_profiles.gd": ["environment_input.gd"]
+  },
+  "frame": {
+    "sequence": "strictly increasing positive int, every frame",
+    "delta_us": "int in [1,50000]",
+    "token": "zero for NONE, positive strictly increasing for each command",
+    "geometry_sequence": "must equal sequence on entry and while active",
+    "fixture_id": "positive host-set synthetic identity; unchanged while live",
+    "revision": "positive host-set snapshot revision; changed geometry freezes active pose"
+  },
+  "commands": {"NONE":0,"ENTER_WATER":1,"EXIT_WATER":2,"ENTER_SEAT":3,"EXIT_SEAT":4,"RESET_VISUAL":5},
+  "occupancy": {"EMPTY":0,"THIS_PREVIEW":1,"OTHER":2},
+  "stages": {"IDLE":0,"ENTER_WATER":1,"SWIMMING":2,"LEAVE_WATER":3,"ENTER_SEAT":4,"SEATED":5,"EXIT_SEAT":6,"FAULT_HOLD":7},
+  "results": {
+    "NONE":0,"ACCEPTED":1,"INVALID_FRAME":2,"STALE_SEQUENCE":3,"DUPLICATE_TOKEN":4,"WRONG_STAGE":5,
+    "STALE_GEOMETRY":6,"INVALID_GEOMETRY":7,"UNSAFE":8,"OCCUPIED":9,"REVISED":10,"OWNER_REQUIRED":11
+  },
+  "coordinates": {"unit":"m","axes":"+X actor right, +Y up, -Z forward","outside_plane_y":0},
+  "water": {"surface_y":[0.52,1.03],"effort":[0,1],"blend_us":580000,"phase_range":[0,999999],"requires_shore_on_exit":true},
+  "seat": {
+    "both_sides":true,"travel_us":1380000,"preflight_samples":181,"cue_tolerance_m":0.002,
+    "markers":["sill_top","seat_surface","footwell","brace_grip"],
+    "optional_proxy":"has_blocker + actor-local positive AABB blocker",
+    "entry_requires":"stationary + door_clear + trajectory_clear + EMPTY + numeric guard + sampled dry proxy clearance",
+    "exit_requires":"same valid fixture, owner THIS_PREVIEW, exact reverse path"
+  },
+  "contacts": {
+    "outside_left":1,"outside_right":2,"sill_left":4,"sill_right":8,"brace_left":16,"brace_right":32,
+    "pelvis_seat":64,"well_left":128,"well_right":256,"left_palm_submerged":512,"right_palm_submerged":1024,"head_above":2048
+  },
+  "ownership": "Only one visual writer per skeleton. Never concurrently tick original producer or assign host physics, motion, speed, camera, occupancy or control authority."
+}

@@ -1,0 +1,17 @@
+; Disposable replay project. The replay places checked modules into sibling directories.
+config_version=5
+
+[application]
+config/name="OROM / Waterline and Threshold"
+run/main_scene="res://extension/preview.tscn"
+
+[display]
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+
+[threading]
+worker_pool/max_threads=2
