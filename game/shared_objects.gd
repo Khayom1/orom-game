@@ -1,4 +1,6 @@
 extends Node
+const Ducks = preload("res://game/shore_ducks.gd")
+var ducks: Node3D
 const Rural=preload("res://game/rural_layout.gd")
 ## One finite stone body per world, host-owned physics and exclusive LAN claims.
 ## The original interaction's authored contact event remains the pickup/release
@@ -51,6 +53,10 @@ func setup(world: Node3D, world_product: Node) -> void:
 		if birds.size()>=MAX_BIRDS:break
 		birds.append(bird);_bird_targets.append({});_bird_sample_age.append(0.0)
 	game.life.bird_observer_provider = bird_authority_observers
+	if game.get("rural_fauna") != null:
+		ducks = Ducks.new()
+		add_child(ducks)
+		ducks.setup(game)
 	interaction.item_available=item_available
 	interaction.performed.connect(_performed)
 	lan.peer_left.connect(_peer_left)
@@ -357,6 +363,7 @@ func _water_event(at: Vector2, power: float, index: int) -> void:
 
 func role_changed(is_replica: bool) -> void:
 	replica=is_replica
+	if ducks != null: ducks.role_changed(replica)
 	var state:=str(lan.state)
 	if state!=_last_state:
 		if _pending_id>=0:interaction.busy=false
@@ -390,7 +397,9 @@ func capture_state() -> Dictionary:
 		var bird:=birds[index]
 		bird_rows.append({"id":index,"position":bird.global_position,"rotation":bird.rotation,"heading":bird.heading,"state":bird.state,"age":bird.state_age,
 			"flight_start":bird.flight_start,"flight_end":bird.flight_end,"flight_elapsed":bird.flight_elapsed,"flight_duration":bird.flight_duration,"flight_height":bird.flight_height,"landing":bird._landing_state})
-	return {"stones":stone_rows,"birds":bird_rows,"clock":game.life.clock_seconds}
+	var state := {"stones":stone_rows,"birds":bird_rows,"clock":game.life.clock_seconds}
+	if ducks != null: state.ducks = ducks.capture_state()
+	return state
 
 func receive_state(value: Dictionary) -> void:
 	if not replica or not _connected():return
@@ -430,6 +439,7 @@ func receive_state(value: Dictionary) -> void:
 	var clock: Variant = value.get("clock")
 	if typeof(clock) in [TYPE_INT, TYPE_FLOAT] and is_finite(clock) and clock >= 0.0:
 		_bird_clock = clock
+	if ducks != null: ducks.receive_state(value.get("ducks"))
 	_received_baseline=true;metrics.snapshots+=1
 
 # Accept only fields already sent by capture_state; malformed rows leave
