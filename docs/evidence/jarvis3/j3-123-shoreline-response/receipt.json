@@ -1,0 +1,189 @@
+{
+  "cpu_preview_sha256": {
+    "cpu-calm.png": "5d1563e07d4acec031f5002a4a2e00c6e4bf8346b31fd3d28a95c353aa81fa35",
+    "cpu-raised.png": "9930f7a1afcf0b7f42b5abae0f16f35ac68817c47e22ebea086c6442d8f1e19e"
+  },
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "evidence_kind": "Godot headless native nodes, resources and physics raycasts; not a GPU framebuffer",
+  "fresh_processes": 2,
+  "input_pins": {
+    "assets/jarvis3/j3-004-water-surface-details/foam_1.png": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "d1451cc78ec785f9edd79ff73fad55d3b78b2b84bf8cbf4c5703f50b22bc7795"
+    },
+    "assets/jarvis3/j3-004-water-surface-details/preview.gdshader": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "1e631afc250aa40100698b98cd87c5a5be163345335b595f77df2fbecc5cf5d8"
+    },
+    "assets/jarvis3/j3-004-water-surface-details/preview_1.tres": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "871aff6420ef15de089942bf685b61feabfeaeb4393d222436d5e76bd5effca5"
+    },
+    "assets/jarvis3/j3-004-water-surface-details/ripple_1.png": {
+      "commit": "486bb208b3a8e2cb48b2c130e698656b8b3276f4",
+      "sha256": "ca53ff28373f3b90dabad06ed114801616de05fdf061ba467e82a861730f083c"
+    },
+    "assets/jarvis3/j3-012-wet-dry-ground/dry.tres": {
+      "commit": "c75188a971775f26e1c1d75095967139e6908f8d",
+      "sha256": "d694fd99edde85719fbb5c27e942bf57fba5984dfccb5b270dcdb6d9f822d0c5"
+    },
+    "assets/jarvis3/j3-012-wet-dry-ground/wet.tres": {
+      "commit": "c75188a971775f26e1c1d75095967139e6908f8d",
+      "sha256": "71672a151c733c1307341ee1e8c385c63374e6b72eea6bfc4106fae496711051"
+    },
+    "shaders/shore.gdshaderinc": {
+      "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "sha256": "ef217fe8cd50c0b5b131d9a73992e7d73e1a802ac3639d78c161c7ac27a47151"
+    }
+  },
+  "native_check_count": 3191,
+  "overload_controls": {
+    "accepted": [
+      20,
+      10,
+      8
+    ],
+    "dropped": [
+      153,
+      153,
+      153
+    ],
+    "peak": [
+      20,
+      10,
+      8
+    ],
+    "recycled": 3,
+    "retired_before_reuse": [
+      20,
+      10,
+      8
+    ]
+  },
+  "resolutions": {
+    "calm": {
+      "budget": {
+        "accepted": [
+          7,
+          7,
+          6
+        ],
+        "cue_triangles_upper_bound": 1408,
+        "draw_nodes": 6,
+        "drops": [
+          0,
+          0,
+          0
+        ],
+        "ground_triangles": 4608,
+        "max_queries_per_tick": 2,
+        "mesh_triangles_per_cue": [
+          14,
+          96,
+          21
+        ],
+        "peak": [
+          7,
+          7,
+          4
+        ],
+        "pool_capacity": [
+          20,
+          10,
+          8
+        ],
+        "queries": 56,
+        "retired": [
+          7,
+          7,
+          6
+        ]
+      },
+      "foot_classes": {
+        "dry": 4,
+        "guard": 2,
+        "water": 3,
+        "wet": 3
+      },
+      "skip_sink_events": [
+        "skip",
+        "skip",
+        "sink",
+        "sink"
+      ]
+    },
+    "raised": {
+      "budget": {
+        "accepted": [
+          5,
+          9,
+          8
+        ],
+        "cue_triangles_upper_bound": 1408,
+        "draw_nodes": 6,
+        "drops": [
+          0,
+          0,
+          0
+        ],
+        "ground_triangles": 4608,
+        "max_queries_per_tick": 2,
+        "mesh_triangles_per_cue": [
+          14,
+          96,
+          21
+        ],
+        "peak": [
+          5,
+          9,
+          4
+        ],
+        "pool_capacity": [
+          20,
+          10,
+          8
+        ],
+        "queries": 56,
+        "retired": [
+          5,
+          9,
+          8
+        ]
+      },
+      "foot_classes": {
+        "dry": 1,
+        "guard": 2,
+        "water": 5,
+        "wet": 4
+      },
+      "skip_sink_events": [
+        "skip",
+        "skip",
+        "sink",
+        "sink"
+      ]
+    }
+  },
+  "schema": "orom.j3.shoreline.receipt.v1",
+  "source_sha256": {
+    "bank.gdshader": "f22c37fcb805b4b0eb048c1259b42610b6784be4a4e868693a352c8e4b122c6e",
+    "cue.gdshader": "55b9fcd871f5f6c11e1099fbda2d8316e8e1d9f73d8e34e76f20e6ed45e58e4d",
+    "cue_pool.gd": "10260239d4c7d049d9d27244aa7524ca9b6fb2d2f85ee5a8f3a7eeb9b12dd6ce",
+    "exhibit.gd": "ab574d754ca4b062f3a4a765f878354fe8b9345b6f6f1465b01adbc0649b99df",
+    "prepare.py": "f95f201eab21c9986581265a44ac015859114c1059d02cb55eb307b9c133c8e5",
+    "preview.py": "4902850efa9c68ddbbe32df9ce87ef63ad64b525c4c0bb0d6f50c948a732594f",
+    "probe.gd": "4b15820e42e6b9de67af18aad2f510cf339e561923a595162fca727fd3a3a9a1",
+    "profile.gd": "babb4c6a4828e13eac878cfe7349113fb4e50d29dc9fcc8dcba3ba18d02dec64",
+    "project.godot": "e606a3d5b811db4b9d6866915fe7d6e5b9b1c1ea2951ab37a09b5472212e2c3c",
+    "response.gd": "844652cd4153987e5f428bccfd72de931e2bb734621fa3c6f17070460692a2f4",
+    "run.py": "d09d42dd655bc80fe8208885aeb14059c18f34066df697da18d180ff4694cf83",
+    "sequence.gd": "dc25969da980e674491c5fb374e7fd310a980828232d6879a18062851dbdbb94",
+    "shoreline.tscn": "e13d842876af1c49908fa7dddcc05bbec1626222847dd6ab92ab1d4ad396a59d",
+    "test_evidence.py": "29691d268fbe4772bd38563a27bfafc584a01a581132ea94845ef91f330d2351",
+    "visuals.gd": "635a1e01afc15d593a7deefeeeded210aa03180112f42802b0b30f9b98a1f318",
+    "water.gdshader": "1d949888d674246e1faf5cae69c2d98f8047491e38524121903bdb2688b03a84"
+  },
+  "trace_bytes": 14742,
+  "trace_sha256": "99f1bc358f1eb4a84175bf36087b793f26c8e1eb5694e63bdab6d6001516dcc1"
+}

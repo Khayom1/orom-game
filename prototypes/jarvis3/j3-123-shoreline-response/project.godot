@@ -1,0 +1,23 @@
+config_version=5
+
+[application]
+config/name="OROM · shoreline responses (isolated)"
+run/main_scene="res://shoreline.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1000
+window/size/viewport_height=680
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.055,0.095,0.104,1)
+
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+
+[threading]
+worker_pool/max_threads=2
