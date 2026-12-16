@@ -802,6 +802,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Reconcile existing ENet/LAN implementation rather than replace blindly. Preserve solo saves, existing LAN-compatible features, stable identities and LR-098 spawn; authoritative host synchronization of player movement, relevant NPC/fauna/vehicles, interactions, time/weather and ownership; avoid duplicating NPCs, unsafe save overwrites, or silently suppressing required features. Validate inputs and local network permissions, graceful failure and host departure. Settings include graphics/FPS, sound/music/dialogue, controls and language where supported; persist and apply settings. No menu-only mock.
 - Test cold startup, solo new/continue, host/join with 2, 3 and 4 distinct clients, fifth rejected, discovery and manual join, no internet, disconnect/rejoin, synchronization, saves, touch layouts and A35 performance. Distinguish local multi-process tests from actual multiple physical Android devices; report any device-only gaps. Fix/retest all defined acceptance criteria. Include in LR-092 consolidated candidate; no APK/export/sign/upload or APK-triggering CI without LR-085 approval, no extra spend.
 
+### LR-100 — Fresh worker availability snapshot
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner asks current number of free agents. Immediately report timestamped observed active Persistent workers, idle/unassigned handles, finished handles, blocked workers and vacant seats out of six, excluding coordinator. Include current assignments; distinguish unavailable observations from zero. Do not interrupt work or launch workers solely for this report; retain standing productive refill instruction and report snapshot accurately.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
