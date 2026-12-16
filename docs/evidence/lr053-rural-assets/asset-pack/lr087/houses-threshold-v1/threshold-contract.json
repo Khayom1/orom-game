@@ -1,0 +1,541 @@
+{
+  "compound_assets": {
+    "du_hujra": {
+      "corrected_near": {
+        "file": "near/du_hujra_near.glb",
+        "sha256": "72a7e0d6d862045495999b098aa57685f48c375eed1e983ece67733a0685ce06"
+      },
+      "entries": [
+        {
+          "id": "асосӣ_дар_1",
+          "inward_direction_contract": [
+            0,
+            0,
+            -1
+          ],
+          "inward_direction_stock_record": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_static_opening_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "paired_shape": {
+            "points_compound_local_m": [
+              [
+                0.4,
+                -0.07,
+                -0.135
+              ],
+              [
+                1.24,
+                0.0,
+                -0.135
+              ],
+              [
+                2.08,
+                0.0,
+                -0.135
+              ],
+              [
+                2.92,
+                -0.07,
+                -0.135
+              ],
+              [
+                2.92,
+                -0.07,
+                0.705
+              ],
+              [
+                0.4,
+                -0.07,
+                0.705
+              ],
+              [
+                0.4,
+                -0.096,
+                -0.135
+              ],
+              [
+                2.92,
+                -0.096,
+                -0.135
+              ],
+              [
+                2.92,
+                -0.096,
+                0.705
+              ],
+              [
+                0.4,
+                -0.096,
+                0.705
+              ]
+            ],
+            "room_entry_id": "асосӣ_дар_1",
+            "same_shape_near_far": true,
+            "shape": "convex_hull",
+            "visual_and_collision_origin": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ramp_entry_outward": [
+            0,
+            0,
+            1
+          ],
+          "ramp_high_edge_center_m": [
+            1.66,
+            0.0,
+            -0.135
+          ]
+        },
+        {
+          "id": "канорӣ_дар_1",
+          "inward_direction_contract": [
+            -1,
+            0,
+            0
+          ],
+          "inward_direction_stock_record": [
+            1,
+            0,
+            0
+          ],
+          "nominal_static_opening_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "paired_shape": {
+            "points_compound_local_m": [
+              [
+                -2.69,
+                -0.07,
+                0.21
+              ],
+              [
+                -2.69,
+                0.0,
+                -0.63
+              ],
+              [
+                -2.69,
+                0.0,
+                -1.47
+              ],
+              [
+                -2.69,
+                -0.07,
+                -2.31
+              ],
+              [
+                -1.85,
+                -0.07,
+                -2.31
+              ],
+              [
+                -1.85,
+                -0.07,
+                0.21
+              ],
+              [
+                -2.69,
+                -0.096,
+                0.21
+              ],
+              [
+                -2.69,
+                -0.096,
+                -2.31
+              ],
+              [
+                -1.85,
+                -0.096,
+                -2.31
+              ],
+              [
+                -1.85,
+                -0.096,
+                0.21
+              ]
+            ],
+            "room_entry_id": "канорӣ_дар_1",
+            "same_shape_near_far": true,
+            "shape": "convex_hull",
+            "visual_and_collision_origin": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ramp_entry_outward": [
+            1,
+            0,
+            0
+          ],
+          "ramp_high_edge_center_m": [
+            -2.69,
+            0.0,
+            -1.05
+          ]
+        }
+      ],
+      "matching_unchanged_far": {
+        "immutable_git_blob": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+        "original_source_file": "du_hujra_far.glb",
+        "sha256": "d7627b0153675d9b7e89ca2536be7cfd1c3c03305736409cb9f6b3ca12e384cf"
+      },
+      "optional_static_ramps": {
+        "file": "ramps/du_hujra_threshold.glb",
+        "instantiate_once_across_lods": true,
+        "preserve_existing_ground_shapes": true,
+        "sha256": "0d9c85fc8e1e7f9fb807944126b1a94a4e959c07c706d71634a3277919f68239"
+      },
+      "original_lot_m_unchanged": [
+        13.5,
+        13.8
+      ]
+    },
+    "gil_i_safed": {
+      "corrected_near": {
+        "file": "near/gil_i_safed_near.glb",
+        "sha256": "ca543af612ab50eda1bde8a58fe48d18d24ebf0a94dbd23aed5641c392ef99ed"
+      },
+      "entries": [
+        {
+          "id": "асосӣ_дар_1",
+          "inward_direction_contract": [
+            0,
+            0,
+            -1
+          ],
+          "inward_direction_stock_record": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_static_opening_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "paired_shape": {
+            "points_compound_local_m": [
+              [
+                -1.26,
+                -0.07,
+                0.905
+              ],
+              [
+                -0.42,
+                0.0,
+                0.905
+              ],
+              [
+                0.42,
+                0.0,
+                0.905
+              ],
+              [
+                1.26,
+                -0.07,
+                0.905
+              ],
+              [
+                1.26,
+                -0.07,
+                1.745
+              ],
+              [
+                -1.26,
+                -0.07,
+                1.745
+              ],
+              [
+                -1.26,
+                -0.096,
+                0.905
+              ],
+              [
+                1.26,
+                -0.096,
+                0.905
+              ],
+              [
+                1.26,
+                -0.096,
+                1.745
+              ],
+              [
+                -1.26,
+                -0.096,
+                1.745
+              ]
+            ],
+            "room_entry_id": "асосӣ_дар_1",
+            "same_shape_near_far": true,
+            "shape": "convex_hull",
+            "visual_and_collision_origin": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ramp_entry_outward": [
+            0,
+            0,
+            1
+          ],
+          "ramp_high_edge_center_m": [
+            0.0,
+            0.0,
+            0.905
+          ]
+        }
+      ],
+      "matching_unchanged_far": {
+        "immutable_git_blob": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+        "original_source_file": "gil_i_safed_far.glb",
+        "sha256": "5db1c1a0f278b0ec978405f19cdf88a9f44b21961f9f2560f6b7b598c99e8c4d"
+      },
+      "optional_static_ramps": {
+        "file": "ramps/gil_i_safed_threshold.glb",
+        "instantiate_once_across_lods": true,
+        "preserve_existing_ground_shapes": true,
+        "sha256": "0eb3c2f87ff4980301423443d4ab80f52ebb09be2666e2e798278c6a11d18cc9"
+      },
+      "original_lot_m_unchanged": [
+        9.0,
+        10.2
+      ]
+    },
+    "havlii_bogh": {
+      "corrected_near": {
+        "file": "near/havlii_bogh_near.glb",
+        "sha256": "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b"
+      },
+      "entries": [
+        {
+          "id": "асосӣ_дар_1",
+          "inward_direction_contract": [
+            0,
+            0,
+            -1
+          ],
+          "inward_direction_stock_record": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_static_opening_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "paired_shape": {
+            "points_compound_local_m": [
+              [
+                -3.385,
+                -0.07,
+                0.575
+              ],
+              [
+                -2.545,
+                0.0,
+                0.575
+              ],
+              [
+                -1.705,
+                0.0,
+                0.575
+              ],
+              [
+                -0.865,
+                -0.07,
+                0.575
+              ],
+              [
+                -0.865,
+                -0.07,
+                1.415
+              ],
+              [
+                -3.385,
+                -0.07,
+                1.415
+              ],
+              [
+                -3.385,
+                -0.096,
+                0.575
+              ],
+              [
+                -0.865,
+                -0.096,
+                0.575
+              ],
+              [
+                -0.865,
+                -0.096,
+                1.415
+              ],
+              [
+                -3.385,
+                -0.096,
+                1.415
+              ]
+            ],
+            "room_entry_id": "асосӣ_дар_1",
+            "same_shape_near_far": true,
+            "shape": "convex_hull",
+            "visual_and_collision_origin": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ramp_entry_outward": [
+            0,
+            0,
+            1
+          ],
+          "ramp_high_edge_center_m": [
+            -2.125,
+            0.0,
+            0.575
+          ]
+        },
+        {
+          "id": "асосӣ_дар_2",
+          "inward_direction_contract": [
+            0,
+            0,
+            -1
+          ],
+          "inward_direction_stock_record": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_static_opening_width_height_m": [
+            1.04,
+            2.16
+          ],
+          "paired_shape": {
+            "points_compound_local_m": [
+              [
+                0.865,
+                -0.07,
+                0.575
+              ],
+              [
+                1.705,
+                0.0,
+                0.575
+              ],
+              [
+                2.545,
+                0.0,
+                0.575
+              ],
+              [
+                3.385,
+                -0.07,
+                0.575
+              ],
+              [
+                3.385,
+                -0.07,
+                1.415
+              ],
+              [
+                0.865,
+                -0.07,
+                1.415
+              ],
+              [
+                0.865,
+                -0.096,
+                0.575
+              ],
+              [
+                3.385,
+                -0.096,
+                0.575
+              ],
+              [
+                3.385,
+                -0.096,
+                1.415
+              ],
+              [
+                0.865,
+                -0.096,
+                1.415
+              ]
+            ],
+            "room_entry_id": "асосӣ_дар_2",
+            "same_shape_near_far": true,
+            "shape": "convex_hull",
+            "visual_and_collision_origin": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ramp_entry_outward": [
+            0,
+            0,
+            1
+          ],
+          "ramp_high_edge_center_m": [
+            2.125,
+            0.0,
+            0.575
+          ]
+        }
+      ],
+      "matching_unchanged_far": {
+        "immutable_git_blob": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+        "original_source_file": "havlii_bogh_far.glb",
+        "sha256": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0"
+      },
+      "optional_static_ramps": {
+        "file": "ramps/havlii_bogh_threshold.glb",
+        "instantiate_once_across_lods": true,
+        "preserve_existing_ground_shapes": true,
+        "sha256": "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697"
+      },
+      "original_lot_m_unchanged": [
+        11.6,
+        12.4
+      ]
+    }
+  },
+  "merge_rule": "Corrected near + original exact far (one LOD active) + one independent ramp mesh and the exact shape per entry; no stock near mixed with this kit; do not mix separately indexed near files with a different source.",
+  "permission": "opt-in matched source asset kit, no runtime choice",
+  "schema": "orom.lr093.house-threshold-v1",
+  "stock_commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+  "stock_inputs_git_blobs": {
+    "du_hujra_far.glb": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+    "du_hujra_near.glb": "0c7d6dd6c234ac338c277105bbeef8b9d7abb427",
+    "gil_i_safed_far.glb": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+    "gil_i_safed_near.glb": "e01acff3c649d5056be8ca9a5caee9872808ce66",
+    "havlii_bogh_far.glb": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+    "havlii_bogh_near.glb": "b4fc1b9f0b8c3985d86bbea2763f3b3ad667b17a",
+    "inventory.json": "391b064ad1aa302c01ba456d859207f4ddb447c4"
+  },
+  "surfacing": {
+    "base_overlap_under_yard_m": 0.025999999999999995,
+    "central_top_width_m": 0.84,
+    "max_slope_ratio": 0.08333333333333334,
+    "native": "verify positive ground support across lips and slope, upward/downward continuity, foot placement, terrain, seams and precise imported collision. No generic accessibility certification.",
+    "ramp_width_with_side_flares_m": 2.52,
+    "rise_m": 0.07,
+    "run_m": 0.84,
+    "top_surface": "geometry-conforming, compound local meters"
+  }
+}

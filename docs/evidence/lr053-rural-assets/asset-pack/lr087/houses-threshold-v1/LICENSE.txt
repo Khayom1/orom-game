@@ -1,0 +1,8 @@
+SPDX-License-Identifier: CC0-1.0
+
+Original fictional LR-087 housing art uses CC0-1.0 as documented in
+the pinned houses/LICENSE.txt. This original LR-093 threshold art and
+opt-in decorative derivative carry the same CC0-1.0 dedication.
+No third-party assets, scans, fonts, or real house plans are included.
+
+https://creativecommons.org/publicdomain/zero/1.0/legalcode

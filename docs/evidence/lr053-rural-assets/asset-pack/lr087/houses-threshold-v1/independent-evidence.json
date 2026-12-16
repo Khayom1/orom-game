@@ -1,0 +1,235 @@
+{
+  "compounds": {
+    "du_hujra": {
+      "checked_gate_mesh_unchanged": true,
+      "entries": {
+        "асосӣ_дар_1": {
+          "door_ramp_inward_gap_m": 1.30999995,
+          "exact_aperture_triangle_hits": {
+            "paired_near": 0,
+            "pinned_far": 0,
+            "stock_near": 22
+          },
+          "exact_ramp_max_grade_percent": 8.333333,
+          "verified_non_support_intersection_checks": {
+            "original_non_support_box_sat_tests": 42,
+            "paired_near": 0,
+            "pinned_far": 0
+          }
+        },
+        "канорӣ_дар_1": {
+          "door_ramp_inward_gap_m": 0.13000003,
+          "exact_aperture_triangle_hits": {
+            "paired_near": 0,
+            "pinned_far": 0,
+            "stock_near": 32
+          },
+          "exact_ramp_max_grade_percent": 8.333334,
+          "verified_non_support_intersection_checks": {
+            "original_non_support_box_sat_tests": 42,
+            "paired_near": 0,
+            "pinned_far": 0
+          }
+        }
+      },
+      "localized_cut": {
+        "eligible_stock_plinth_cuboids": 6,
+        "preserved_plinth_remnant_triangles": 36,
+        "stock_unchanged_compound_triangles": 1944
+      },
+      "original_path_events": {
+        "асосӣ_дар_1": [
+          [
+            "асосӣ_дар_1",
+            "upper",
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            "асосӣ_дар_1",
+            "toe",
+            0.0,
+            0.84,
+            -0.07
+          ]
+        ],
+        "дарвозаи_ҳавлӣ": [],
+        "канорӣ_дар_1": [
+          [
+            "асосӣ_дар_1",
+            "toe",
+            -1.14,
+            0.84,
+            -0.06999999999999999
+          ],
+          [
+            "асосӣ_дар_1",
+            "wing",
+            -1.26,
+            0.555,
+            -0.07000000000000002
+          ],
+          [
+            "канорӣ_дар_1",
+            "wing",
+            -1.26,
+            0.73,
+            -0.07000000000000002
+          ],
+          [
+            "канорӣ_дар_1",
+            "upper",
+            0.0,
+            0.0,
+            -0.0
+          ]
+        ]
+      }
+    },
+    "gil_i_safed": {
+      "checked_gate_mesh_unchanged": true,
+      "entries": {
+        "асосӣ_дар_1": {
+          "door_ramp_inward_gap_m": 1.31000001,
+          "exact_aperture_triangle_hits": {
+            "paired_near": 0,
+            "pinned_far": 0,
+            "stock_near": 22
+          },
+          "exact_ramp_max_grade_percent": 8.333333,
+          "verified_non_support_intersection_checks": {
+            "original_non_support_box_sat_tests": 23,
+            "paired_near": 0,
+            "pinned_far": 0
+          }
+        }
+      },
+      "localized_cut": {
+        "eligible_stock_plinth_cuboids": 3,
+        "preserved_plinth_remnant_triangles": 12,
+        "stock_unchanged_compound_triangles": 938
+      },
+      "original_path_events": {
+        "асосӣ_дар_1": [
+          [
+            "асосӣ_дар_1",
+            "toe",
+            -1.15,
+            0.84,
+            -0.06999999999999999
+          ],
+          [
+            "асосӣ_дар_1",
+            "upper",
+            0.0,
+            0.0,
+            -0.0
+          ]
+        ],
+        "дарвозаи_ҳавлӣ": []
+      }
+    },
+    "havlii_bogh": {
+      "checked_gate_mesh_unchanged": true,
+      "entries": {
+        "асосӣ_дар_1": {
+          "door_ramp_inward_gap_m": 1.31000004,
+          "exact_aperture_triangle_hits": {
+            "paired_near": 0,
+            "pinned_far": 0,
+            "stock_near": 22
+          },
+          "exact_ramp_max_grade_percent": 8.333334,
+          "verified_non_support_intersection_checks": {
+            "original_non_support_box_sat_tests": 39,
+            "paired_near": 0,
+            "pinned_far": 0
+          }
+        },
+        "асосӣ_дар_2": {
+          "door_ramp_inward_gap_m": 1.31000004,
+          "exact_aperture_triangle_hits": {
+            "paired_near": 0,
+            "pinned_far": 0,
+            "stock_near": 32
+          },
+          "exact_ramp_max_grade_percent": 8.333334,
+          "verified_non_support_intersection_checks": {
+            "original_non_support_box_sat_tests": 39,
+            "paired_near": 0,
+            "pinned_far": 0
+          }
+        }
+      },
+      "localized_cut": {
+        "eligible_stock_plinth_cuboids": 6,
+        "preserved_plinth_remnant_triangles": 36,
+        "stock_unchanged_compound_triangles": 1918
+      },
+      "original_path_events": {
+        "асосӣ_дар_1": [
+          [
+            "асосӣ_дар_1",
+            "wing",
+            1.26,
+            0.655,
+            -0.07000000000000002
+          ],
+          [
+            "асосӣ_дар_1",
+            "upper",
+            0.0,
+            0.0,
+            -0.0
+          ]
+        ],
+        "асосӣ_дар_2": [
+          [
+            "асосӣ_дар_2",
+            "wing",
+            -1.26,
+            0.655,
+            -0.07000000000000002
+          ],
+          [
+            "асосӣ_дар_2",
+            "upper",
+            0.0,
+            0.0,
+            -0.0
+          ]
+        ],
+        "дарвозаи_ҳавлӣ": []
+      }
+    }
+  },
+  "negative_controls": [
+    "du_hujra:lost_original_triangle",
+    "du_hujra:асосӣ_дар_1:introduced_ramp_triangle_refused",
+    "du_hujra:асосӣ_дар_1:stock_plinth_refused",
+    "du_hujra:канорӣ_дар_1:introduced_ramp_triangle_refused",
+    "du_hujra:канорӣ_дар_1:recorded_outward_vector_refused",
+    "du_hujra:канорӣ_дар_1:stock_plinth_refused",
+    "gil_i_safed:lost_original_triangle",
+    "gil_i_safed:асосӣ_дар_1:introduced_ramp_triangle_refused",
+    "gil_i_safed:асосӣ_дар_1:stock_plinth_refused",
+    "havlii_bogh:lost_original_triangle",
+    "havlii_bogh:асосӣ_дар_1:introduced_ramp_triangle_refused",
+    "havlii_bogh:асосӣ_дар_1:stock_plinth_refused",
+    "havlii_bogh:асосӣ_дар_2:introduced_ramp_triangle_refused",
+    "havlii_bogh:асосӣ_дар_2:stock_plinth_refused"
+  ],
+  "reviewed_contract_sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411",
+  "reviewed_source_git_blobs": {
+    "du_hujra_far.glb": "11f10f13c1b4e7f0ebc565649028d88a4449da5b",
+    "du_hujra_near.glb": "0c7d6dd6c234ac338c277105bbeef8b9d7abb427",
+    "gil_i_safed_far.glb": "bf4b94e014b92532fd4d0860ab26dcfdac174c10",
+    "gil_i_safed_near.glb": "e01acff3c649d5056be8ca9a5caee9872808ce66",
+    "havlii_bogh_far.glb": "1911aefd03c63898c87b9496a869ccd6d2d2d104",
+    "havlii_bogh_near.glb": "b4fc1b9f0b8c3985d86bbea2763f3b3ad667b17a",
+    "inventory.json": "391b064ad1aa302c01ba456d859207f4ddb447c4"
+  },
+  "scope": "source only, exact held runtime integration, all parked doors/gates unchanged",
+  "source_commit": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3"
+}

@@ -1,0 +1,707 @@
+{
+  "negatives": {
+    "detached_rotate_wrong_inward_sign": "refused against the actual inward-drawn leaf",
+    "du_hujra:канорӣ_дар_1:nonflared_support": "rejected",
+    "gil_i_safed:асосӣ_дар_1:nonflared_support": "rejected",
+    "havlii_bogh:асосӣ_дар_1:nonflared_support": "rejected",
+    "havlii_bogh:асосӣ_дар_2:nonflared_support": "rejected",
+    "intrusive_plate": "rejected by exact convex interpenetration check",
+    "original_near_with_ramp": "refused in each of 5 entry prisms",
+    "steeper_toe": "refused: full-face analytic grade must be at most 1:12"
+  },
+  "results": {
+    "du_hujra": {
+      "additive_ramp_triangles": 32,
+      "corrected_near_triangles": 2040,
+      "entries": {
+        "асосӣ_дар_1": {
+          "asset_space_clear_aperture_prism_m": [
+            [
+              -0.32,
+              0.002,
+              -0.28
+            ],
+            [
+              0.32,
+              1.9,
+              0.27
+            ]
+          ],
+          "corrected_near_threshold_collisions": 0,
+          "door": {
+            "analytic_ramp_to_door_sweep_lateral_gap_m": 1.309999952,
+            "inward_axis_as_drawn": [
+              0,
+              0,
+              -1
+            ],
+            "inward_metadata_original": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "paired_collider_overlap": {
+            "corrected_near": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stock_far": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "stock_far_threshold_collisions": 0,
+          "unchanged_annotated_path": {
+            "centered_seam_m": [
+              0.0
+            ],
+            "complete_face_gradient_bound_percent": 8.333333,
+            "yard_overlap_below_finish_mm": 26.0,
+            "zero_lip_wing_crossings": []
+          },
+          "unchanged_fixed_proxy_clearance": {
+            "non_support_boxes_checked": 42,
+            "strict_intersections": 0
+          },
+          "uncropped_near_witnesses": 22
+        },
+        "канорӣ_дар_1": {
+          "asset_space_clear_aperture_prism_m": [
+            [
+              -0.32,
+              0.002,
+              -0.28
+            ],
+            [
+              0.32,
+              1.9,
+              0.27
+            ]
+          ],
+          "corrected_near_threshold_collisions": 0,
+          "door": {
+            "analytic_ramp_to_door_sweep_lateral_gap_m": 0.130000026,
+            "inward_axis_as_drawn": [
+              -1,
+              0,
+              0
+            ],
+            "inward_metadata_original": [
+              1,
+              0,
+              0
+            ]
+          },
+          "paired_collider_overlap": {
+            "corrected_near": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stock_far": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "stock_far_threshold_collisions": 0,
+          "unchanged_annotated_path": {
+            "centered_seam_m": [
+              0.0
+            ],
+            "complete_face_gradient_bound_percent": 8.333333,
+            "yard_overlap_below_finish_mm": 26.0,
+            "zero_lip_wing_crossings": [
+              {
+                "seam_raise_mm": -0.0,
+                "u_m": -1.26,
+                "v_m": 0.73
+              }
+            ]
+          },
+          "unchanged_fixed_proxy_clearance": {
+            "non_support_boxes_checked": 42,
+            "strict_intersections": 0
+          },
+          "uncropped_near_witnesses": 32
+        }
+      },
+      "only_affected_near_shell_primitive": "compound",
+      "original_near_far_triangles": [
+        2076,
+        672
+      ],
+      "plinth_edits": [
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 814,
+          "old_lateral_m": [
+            -0.640000019,
+            -0.390000019
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              -0.640000019,
+              -0.52
+            ]
+          ]
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 826,
+          "old_lateral_m": [
+            -0.230000052,
+            0.019999948
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 838,
+          "old_lateral_m": [
+            0.180000033,
+            0.429999914
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "канорӣ_дар_1",
+          "first_source_triangle": 1332,
+          "old_lateral_m": [
+            -0.545000005,
+            -0.295000005
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              -0.545000005,
+              -0.52
+            ]
+          ]
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "канорӣ_дар_1",
+          "first_source_triangle": 1344,
+          "old_lateral_m": [
+            -0.134999979,
+            0.114999962
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "канорӣ_дар_1",
+          "first_source_triangle": 1356,
+          "old_lateral_m": [
+            0.275000048,
+            0.525000048
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              0.52,
+              0.525000048
+            ]
+          ]
+        }
+      ],
+      "primitive_count_add_on": 1
+    },
+    "gil_i_safed": {
+      "additive_ramp_triangles": 16,
+      "corrected_near_triangles": 986,
+      "entries": {
+        "асосӣ_дар_1": {
+          "asset_space_clear_aperture_prism_m": [
+            [
+              -0.32,
+              0.002,
+              -0.28
+            ],
+            [
+              0.32,
+              1.9,
+              0.27
+            ]
+          ],
+          "corrected_near_threshold_collisions": 0,
+          "door": {
+            "analytic_ramp_to_door_sweep_lateral_gap_m": 1.310000008,
+            "inward_axis_as_drawn": [
+              0,
+              0,
+              -1
+            ],
+            "inward_metadata_original": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "paired_collider_overlap": {
+            "corrected_near": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stock_far": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "stock_far_threshold_collisions": 0,
+          "unchanged_annotated_path": {
+            "centered_seam_m": [
+              0.0
+            ],
+            "complete_face_gradient_bound_percent": 8.333333,
+            "yard_overlap_below_finish_mm": 26.0,
+            "zero_lip_wing_crossings": []
+          },
+          "unchanged_fixed_proxy_clearance": {
+            "non_support_boxes_checked": 23,
+            "strict_intersections": 0
+          },
+          "uncropped_near_witnesses": 22
+        }
+      },
+      "only_affected_near_shell_primitive": "compound",
+      "original_near_far_triangles": [
+        1010,
+        366
+      ],
+      "plinth_edits": [
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 782,
+          "old_lateral_m": [
+            -0.709999979,
+            -0.460000008
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              -0.709999979,
+              -0.52
+            ]
+          ]
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 794,
+          "old_lateral_m": [
+            -0.300000012,
+            -0.050000001
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 806,
+          "old_lateral_m": [
+            0.109999999,
+            0.360000014
+          ],
+          "retained_lateral_intervals_m": []
+        }
+      ],
+      "primitive_count_add_on": 1
+    },
+    "havlii_bogh": {
+      "additive_ramp_triangles": 32,
+      "corrected_near_triangles": 2014,
+      "entries": {
+        "асосӣ_дар_1": {
+          "asset_space_clear_aperture_prism_m": [
+            [
+              -0.32,
+              0.002,
+              -0.28
+            ],
+            [
+              0.32,
+              1.9,
+              0.27
+            ]
+          ],
+          "corrected_near_threshold_collisions": 0,
+          "door": {
+            "analytic_ramp_to_door_sweep_lateral_gap_m": 1.310000038,
+            "inward_axis_as_drawn": [
+              0,
+              0,
+              -1
+            ],
+            "inward_metadata_original": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "paired_collider_overlap": {
+            "corrected_near": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stock_far": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "stock_far_threshold_collisions": 0,
+          "unchanged_annotated_path": {
+            "centered_seam_m": [
+              0.0
+            ],
+            "complete_face_gradient_bound_percent": 8.333333,
+            "yard_overlap_below_finish_mm": 26.0,
+            "zero_lip_wing_crossings": [
+              {
+                "seam_raise_mm": -0.0,
+                "u_m": 1.26,
+                "v_m": 0.655
+              }
+            ]
+          },
+          "unchanged_fixed_proxy_clearance": {
+            "non_support_boxes_checked": 39,
+            "strict_intersections": 0
+          },
+          "uncropped_near_witnesses": 22
+        },
+        "асосӣ_дар_2": {
+          "asset_space_clear_aperture_prism_m": [
+            [
+              -0.32,
+              0.002,
+              -0.28
+            ],
+            [
+              0.32,
+              1.9,
+              0.27
+            ]
+          ],
+          "corrected_near_threshold_collisions": 0,
+          "door": {
+            "analytic_ramp_to_door_sweep_lateral_gap_m": 1.310000038,
+            "inward_axis_as_drawn": [
+              0,
+              0,
+              -1
+            ],
+            "inward_metadata_original": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "paired_collider_overlap": {
+            "corrected_near": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stock_far": {
+              "checked_left_center_right_lateral_m": [
+                -0.32,
+                0,
+                0.32
+              ],
+              "non_support_geometry_intersections": 0,
+              "stock_lower_toe_y_m": [
+                -0.07,
+                -0.07,
+                -0.07
+              ],
+              "stock_upper_toe_y_m": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "stock_far_threshold_collisions": 0,
+          "unchanged_annotated_path": {
+            "centered_seam_m": [
+              0.0
+            ],
+            "complete_face_gradient_bound_percent": 8.333333,
+            "yard_overlap_below_finish_mm": 26.0,
+            "zero_lip_wing_crossings": [
+              {
+                "seam_raise_mm": -0.0,
+                "u_m": -1.26,
+                "v_m": 0.655
+              }
+            ]
+          },
+          "unchanged_fixed_proxy_clearance": {
+            "non_support_boxes_checked": 39,
+            "strict_intersections": 0
+          },
+          "uncropped_near_witnesses": 32
+        }
+      },
+      "only_affected_near_shell_primitive": "compound",
+      "original_near_far_triangles": [
+        2050,
+        594
+      ],
+      "plinth_edits": [
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 1078,
+          "old_lateral_m": [
+            -0.394999981,
+            -0.144999981
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 1090,
+          "old_lateral_m": [
+            0.015000105,
+            0.264999986
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_1",
+          "first_source_triangle": 1102,
+          "old_lateral_m": [
+            0.424999952,
+            0.674999952
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              0.52,
+              0.674999952
+            ]
+          ]
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_2",
+          "first_source_triangle": 1198,
+          "old_lateral_m": [
+            -0.544999957,
+            -0.294999957
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              -0.544999957,
+              -0.52
+            ]
+          ]
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_2",
+          "first_source_triangle": 1210,
+          "old_lateral_m": [
+            -0.13499999,
+            0.11500001
+          ],
+          "retained_lateral_intervals_m": []
+        },
+        {
+          "crop_to_aperture_interval_m": [
+            -0.52,
+            0.52
+          ],
+          "door": "асосӣ_дар_2",
+          "first_source_triangle": 1222,
+          "old_lateral_m": [
+            0.275000095,
+            0.525000095
+          ],
+          "retained_lateral_intervals_m": [
+            [
+              0.52,
+              0.525000095
+            ]
+          ]
+        }
+      ],
+      "primitive_count_add_on": 1
+    }
+  },
+  "scope": "source geometry and annotated route only; no native gameplay, clearance certification or APK",
+  "stock_source": "ec2a1e2b011cda50d00bdc0f45e03d72f521f2c3",
+  "threshold_contract_sha256": "923b97c489070d3f46019b77b358c10ce8569ceec5d52c072d632b2a0a737411"
+}
