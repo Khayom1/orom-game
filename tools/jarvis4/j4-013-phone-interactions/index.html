@@ -1,0 +1,26 @@
+<!doctype html><html lang="tg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OROM · Телефони намунавӣ</title>
+<style>body{font:1rem system-ui;color:#162938;background:#f3fbff;margin:0}main{max-width:30rem;margin:auto;padding:1rem}nav{display:flex;gap:.4rem;flex-wrap:wrap}button{font:inherit;min-height:44px;padding:.5rem;margin:.2rem;background:#fff;color:inherit;border:1px solid;border-radius:8px}button:focus-visible,input:focus-visible{outline:3px solid #1953aa}figure{margin:0;padding:1rem;border:1px solid}svg{width:min(100%,240px);display:block}</style>
+<main><h1>Телефони намунавии OROM</h1><p>Маълумот сохта аст. Бо телефони шумо пайваст нест.</p><nav id="nav" aria-label="Барномаҳо"></nav><h2 id="heading" tabindex="-1"></h2><p id="unread" role="status"></p><div id="content"></div><button id="back">Бозгашт</button><button id="reset">Аз нав</button></main>
+<script type="module">
+import {apps,init,step,remaining} from './phone.mjs';
+let state=init();const el=id=>document.getElementById(id),labels={first:'Намуна: Хуш омадед',second:'Намуна: Галерея дастрас аст',garden:'Боғи намунавӣ',river:'Дарёи намунавӣ'};
+function action(type,value){state=step(state,type,value);draw();el('heading').focus();}
+function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;}
+for(const [id,label] of Object.entries(apps))el('nav').append(btn(label,()=>action('open',id)));
+function draw(){
+ const {screen,item,volume}=state,box=el('content');box.replaceChildren();el('heading').textContent=item?labels[item]:apps[screen];el('unread').textContent='Нохонда: '+remaining(state);el('back').disabled=screen==='home';
+ if(screen==='home'){box.textContent='Барномаро интихоб кунед.';return;}
+ if(screen==='settings'){
+  const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('output');l.textContent='Садои намунавӣ ';r.type='range';r.min=0;r.max=100;r.value=volume;o.value=volume;
+  r.oninput=()=>{state=step(state,'volume',Number(r.value));o.value=state.volume;};l.append(r,o);box.append(l);return;
+ }
+ if(item){
+  if(screen==='notices'){box.textContent='Ин танҳо матни санҷишӣ аст.';return;}
+  const fig=document.createElement('figure'),caption=document.createElement('figcaption');caption.textContent=labels[item];
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),shape=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 120 60');svg.setAttribute('aria-hidden','true');shape.setAttribute('fill',item==='garden'?'#286a41':'#225984');shape.setAttribute('d',item==='garden'?'M4 56L32 12L55 36L78 9L116 56Z':'M4 24Q30 3 60 25T116 24V52Q90 61 65 46T4 50Z');svg.append(shape);fig.append(svg,caption);box.append(fig);return;
+ }
+ for(const id of screen==='notices'?['first','second']:['garden','river'])box.append(btn(labels[id],()=>action('select',id)));
+}
+el('back').onclick=()=>action('back');el('reset').onclick=()=>action('reset');draw();
+</script></html>
