@@ -1,0 +1,8 @@
+97df421e293ee11407c274e3785d7b254288359599b290bf13722c2a21dfee96  tools/jarvis4/lr121-a-camera-transitions/camera_lab.gd
+483bc8a99fcf4abd9b08bae0de693e4ebda7f41c69aaa7e31af1636feabd0756  tools/jarvis4/lr121-a-camera-transitions/camera_lab.tscn
+040f44d56a61690401c6a48473cec20783628925806e2dba783b8f2dd8c2985f  tools/jarvis4/lr121-a-camera-transitions/camera_state.gd
+f5fd9ea07c3a8324ce186804d7262f476b4860ffe10bdf237b074a7e1f6ea3fc  tools/jarvis4/lr121-a-camera-transitions/clearance_fixture.gd
+0779662d2e208a6fa02800fa1b19258924ea24f046ab6aff69e97da77db0640f  tools/jarvis4/lr121-a-camera-transitions/project.godot
+833a38ac08286eb2e0aeb1b18f547facec395d47a4a08dea259b0e27051ef601  tests/jarvis4/lr121-a-camera-transitions/run_native.py
+4f8c7fdc4e6c89e25f40d518dfc8491b820060d8fb3a5a795b0fd585b1b02001  tests/jarvis4/lr121-a-camera-transitions/test_camera.gd
+80948f21612849d408b97fc6af2c882bc5e54b5478c3f8ea4f7059dcb399dcaa  docs/evidence/jarvis4/lr121-a-camera-transitions/README.md

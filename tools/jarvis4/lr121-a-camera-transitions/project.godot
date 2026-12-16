@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="OROM · Camera Transition Lab"
+run/main_scene="res://camera_lab.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=840
+window/size/viewport_height=500
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
