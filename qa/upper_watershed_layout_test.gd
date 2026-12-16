@@ -19,8 +19,9 @@ func run()->void:
 	var base_path:=""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--base="):base_path=arg.trim_prefix("--base=")
-	check("new playable development retains the original district size and rural settlement count",
-		Rural.BOUNDS==Rect2(-768,-24,1536,2048) and Rural.VILLAGES.size()==2)
+	check("new playable development retains all original terrain bounds and rural settlements",
+		Rural.PREVIOUS_DISTRICT==Rect2(-768,-24,1536,2048) and Rural.BOUNDS.encloses(Rural.PREVIOUS_DISTRICT)
+		and Rural.BOUNDS.size.y>=2176.0 and Rural.VILLAGES.size()==2)
 	var base_script:Script=load(base_path) if not base_path.is_empty() else null
 	var base:RefCounted=base_script.new() if base_script!=null else null
 	var samples:=0

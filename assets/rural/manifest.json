@@ -8,7 +8,7 @@
     -768,
     -24,
     1536,
-    2048
+    2176
   ],
   "geometry_bake": "tools/bake_settlements.gd runs in pinned Godot4.6.3 before export; generated assets/rural/baked/manifest.json pins48 meshes and source hashes",
   "materials_reuse": [
@@ -19,13 +19,18 @@
   "files": [
     {
       "file": "game/rural_layout.gd",
-      "bytes": 19011,
-      "sha256": "324670d140f6080de84d4482bb9f76888c35be246c989ff165db119d1159c6ae"
+      "bytes": 21327,
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
     },
     {
       "file": "game/rural_world.gd",
-      "bytes": 30151,
-      "sha256": "920692ed57c70b440e9c62295f183df58aefc76ecd90a9375af890b87446386f"
+      "bytes": 30771,
+      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+    },
+    {
+      "file": "game/rural_highland_stop.gd",
+      "bytes": 3352,
+      "sha256": "d741f600728a8c06c290362fd9b89023f15e7590a3624d9e5740d3c126ec1435"
     },
     {
       "file": "game/orchard_lod.gd",
@@ -44,8 +49,8 @@
     },
     {
       "file": "game/world_stream.gd",
-      "bytes": 38566,
-      "sha256": "1e494fc4f4c94f7c012308ad70665f85c3c13d9c2cdea9819dc5f60c3c9a550b"
+      "bytes": 38607,
+      "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
     },
     {
       "file": "game/settlement.gd",

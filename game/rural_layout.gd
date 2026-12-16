@@ -1,9 +1,10 @@
 extends RefCounted
 ## Shared metre coordinates for terrain, streaming, paths, phone and authority.
-## Three settlements and the upper watershed share one continuous 1.536 x 2.048 km district.
+## Three settlements, the upper watershed and its seasonal pasture share one continuous district.
 ## The lakeshore source remains authoritative inside the original graded site.
 const Shore = preload("res://game/shore.gd")
-const BOUNDS := Rect2(-768.0,-24.0,1536.0,2048.0)
+const PREVIOUS_DISTRICT := Rect2(-768.0,-24.0,1536.0,2048.0)
+const BOUNDS := Rect2(-768.0,-24.0,1536.0,2176.0)
 const LEGACY_BOUNDS := Rect2(-120.0,-24.0,240.0,240.0)
 const ROAD_HALF_WIDTH := 3.3
 const BRIDGE_CENTER := Vector3(-147.7,41.9826086956522,999.791304347826)
@@ -56,7 +57,20 @@ const RIDGE_ROADS := [
 	{"id":"ridge_footpath","name":"Пайроҳаи дидбонгоҳ","width":1.45,"points":[
 		Vector3(159,112,1982),Vector3(155,112,1973),Vector3(143,112,1958),Vector3(132,113,1948)]}
 ]
-const ROADS := BASE_ROADS + RIDGE_ROADS
+# Walk up from a stable ridge vertex, keeping the old terrain and only
+# adding a narrow waymarked path on its natural surface before z=2024.
+const HIGHLAND_ROADS := [
+	{"id":"highland_walk","name":"Пайроҳаи чарогоҳ","width":1.65,"points":[
+		Vector3(280,123,1970),Vector3(288,121.07,1976),Vector3(294,119.76,1986),
+		Vector3(289,120.70,2004),Vector3(282,121.712,2024),Vector3(278,123.724,2046),
+		Vector3(274,125.506,2066),Vector3(267,127.080,2090),Vector3(264,129.463,2116)]}
+]
+const HIGHLAND_PATH_BOUNDS := Rect2(250.0,1966.0,56.0,164.0)
+const HIGHLAND_STOPS := [
+	{"id":"highland_shepherd_rest","name":"Паноҳи чӯпон","position":Vector3(264,129.463,2116),"kind":"highland_rest"}
+]
+const HIGHLAND_STOP:Vector3=HIGHLAND_STOPS[0].position
+const ROADS := BASE_ROADS + RIDGE_ROADS + HIGHLAND_ROADS
 const RIDGE_STOPS := [
 	{"id":"ridge_shelter","name":"Айвони чашма","position":Vector3(370,134,1953),"kind":"ridge_shelter"},
 	{"id":"ridge_lookout","name":"Дидбонгоҳи қаторкӯҳ","position":Vector3(122,113,1945),"kind":"ridge_lookout"},
@@ -77,7 +91,7 @@ const BASE_LANDMARKS := [
 	{"id":"bridge_shore","name":"Пули соҳил","position":BRIDGES[2].center,"kind":"bridge"},
 	{"id":"rest_valley","name":"Сояи бед","position":Vector3(-36,11,360),"kind":"rest"}
 ]
-const LANDMARKS := BASE_LANDMARKS + RIDGE_STOPS
+const LANDMARKS := BASE_LANDMARKS + RIDGE_STOPS + HIGHLAND_STOPS
 
 static func contains_position(at: Vector3, margin := 0.0) -> bool:
 	return at.is_finite() and BOUNDS.grow(margin).has_point(Vector2(at.x,at.z)) and at.y>-20.0 and at.y<500.0
@@ -163,15 +177,35 @@ static func _ridge_road_sample(p: Vector2) -> Vector3:
 			sample=Vector3(hit.x,lerpf(segment[0].y,segment[1].y,hit.y),segment[2])
 	return sample
 
-static func road_sample(x: float, z: float) -> Vector3:
-	var old := _base_road_sample(x,z)
+static func _highland_road_sample(p: Vector2) -> Vector3:
+	var found:=Vector3(INF,0.0,1.65)
+	var lane:Dictionary=HIGHLAND_ROADS[0]
+	var points:Array=lane.points
+	for i in range(points.size()-1):
+		var a:Vector3=points[i]
+		var b:Vector3=points[i+1]
+		var hit:=_segment(p,a,b)
+		if hit.x<found.x:
+			found=Vector3(hit.x,lerpf(a.y,b.y,hit.y),lane.width)
+	return found
+
+static func prior_road_sample(x: float,z: float) -> Vector3:
+	var old:=_base_road_sample(x,z)
 	if z<=RIDGE_ENTRY_Z:return old
-	var p := Vector2(x,z)
+	var p:=Vector2(x,z)
 	if not RIDGE_BOUNDS.has_point(p):return old
-	var ridge := _ridge_road_sample(p)
-	# Only the visible/physical paths belong to the extension. Outside the
-	# narrow trails, old road-distance/collision decisions remain authoritative.
+	var ridge:=_ridge_road_sample(p)
 	return ridge if ridge.x<minf(old.x,8.0) else old
+
+static func road_sample(x: float,z: float) -> Vector3:
+	var old:=prior_road_sample(x,z)
+	var p:=Vector2(x,z)
+	if HIGHLAND_PATH_BOUNDS.has_point(p):
+		var path:=_highland_road_sample(p)
+		# Published standing routes win on their gravel. The narrow walking
+		# spur must not move or reclassify established vehicle centres.
+		if old.x>=old.z and path.x<minf(old.x,4.5):return path
+	return old
 
 static func road_distance(x: float, z: float) -> float:
 	return road_sample(x,z).x
@@ -235,6 +269,16 @@ static func height(x: float,z: float) -> float:
 	value=lerpf(value,minf(value,channel.y-.42),incision)
 	if z<=RIDGE_ENTRY_Z:return value
 	var p:=Vector2(x,z)
+	if z>PREVIOUS_DISTRICT.end.y and HIGHLAND_PATH_BOUNDS.has_point(p):
+		# The two additional rows use the same continuous landform. Only the
+		# new footway and shelter pad need finishing, with zero displacement
+		# and zero blend derivative at the former boundary. No saved old
+		# position sees an altered floor, including at the exact old edge.
+		var path:=_highland_road_sample(p)
+		var entry:=smoothstep(PREVIOUS_DISTRICT.end.y,PREVIOUS_DISTRICT.end.y+12.0,z)
+		var dressed:=lerpf(value,path.y,entry*(1.0-smoothstep(path.z,path.z+4.6,path.x)))
+		var rest_distance:=p.distance_to(Vector2(HIGHLAND_STOP.x,HIGHLAND_STOP.z))
+		return lerpf(dressed,HIGHLAND_STOP.y,1.0-smoothstep(8.0,13.0,rest_distance))
 	if not RIDGE_BOUNDS.has_point(p) or channel.x<=5.0:return value
 	return _ridge_grade(p,value,channel.x)
 
@@ -311,6 +355,8 @@ static func biome(x: float,z: float) -> StringName:
 	if Vector2(x+380,z-718).length()<100.0: return &"orchard"
 	if stream_sample(x,z).x<22.0: return &"riparian"
 	if x>250 and z>1250 and z<1510: return &"pasture"
+	if z>PREVIOUS_DISTRICT.end.y and Vector2(x,z).distance_squared_to(Vector2(HIGHLAND_STOP.x,HIGHLAND_STOP.z))<72.0*72.0:
+		return &"pasture"
 	if absf(x)>530 or z>1800: return &"mountain"
 	return &"meadow"
 

@@ -34,6 +34,14 @@ func reference_road(p: Vector2) -> Vector3:
 				if hit.x<reach:
 					reach=hit.x
 					sample=Vector3(hit.x,lerpf(points[i].y,points[i+1].y,hit.y),route.width)
+	if Rural.HIGHLAND_PATH_BOUNDS.has_point(p) and sample.x>=sample.z:
+		var reach:=minf(sample.x,4.5)
+		for route in Rural.HIGHLAND_ROADS:
+			for i in range(route.points.size()-1):
+				var hit:=project(p,route.points[i],route.points[i+1])
+				if hit.x<reach:
+					reach=hit.x
+					sample=Vector3(hit.x,lerpf(route.points[i].y,route.points[i+1].y,hit.y),route.width)
 	return sample
 
 func reference_stream(p: Vector2) -> Vector2:
@@ -111,6 +119,10 @@ func run() -> void:
 	rng.seed = 3319
 	for i in 10000:
 		points.append(Vector2(rng.randf_range(-850, 850), rng.randf_range(-80, 2100)))
+	for route in Rural.HIGHLAND_ROADS:
+		for point in route.points:
+			for offset in [-4.501,-1.65,0.0,1.65,4.501]:
+				points.append(Vector2(point.x+offset,point.z))
 	var ridge_count:=0
 	for route in Rural.RIDGE_ROADS:
 		ridge_count+=route.points.size()-1
