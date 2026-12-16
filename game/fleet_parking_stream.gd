@@ -2,6 +2,10 @@ extends Node3D
 ## A pooled service vehicle is a normal live body only around a local visitor.
 ## Catalog records are independent of the original four network slots.
 const Catalog=preload("res://game/fleet_parking_catalog.gd")
+const Templates=preload("res://game/fleet_art_templates.gd")
+const ART_LOOKAHEAD_M:=106.0
+const ART_NEAREST_COUNT:=4
+const CONSTRUCTION_SAMPLES:=64
 const MAX_ACTIVE:=4
 const ARRIVE_M:=68.0
 const LEAVE_M:=92.0
@@ -25,6 +29,8 @@ var _query_uses:=0
 var _awake_peak:=0
 var _build_peak_usec:=0
 var _rejected:Dictionary={}
+var _art:=Templates.new()
+var _build_samples:Array[Dictionary]=[]
 
 func setup(host_game:Node3D)->void:
 	game=host_game
@@ -138,10 +144,18 @@ func _attach(bay:Dictionary,pose:Transform3D,save:Node)->bool:
 	car.configure_owned({"id":bay.id,"owner":Catalog.OWNER,"home":"parking_"+bay.site,
 		"kind":bay.kind,"at":bay.at,"yaw":bay.yaw,"color":Catalog.STYLES[bay.paint]},game._shore_height,game.climate)
 	car.set_meta("map_name",Catalog.title(bay))
+	var recipe:=Templates.key(bay.kind,bay.paint)
+	var packed:=_art.get_scene(recipe)
+	if packed!=null:
+		car.set_meta(Templates.KEY_META,recipe)
+		car.set_meta(Templates.SCENE_META,packed)
 	car.audio_enabled=not game.inspection and not game.smoke_test and not game.android_test
 	car.freeze=true
 	car.transform=pose
 	add_child(car)
+	# Live nodes retain the immutable mesh resources they use, not the entire
+	# template or a hidden copy of any vehicle body.
+	if packed!=null:car.remove_meta(Templates.SCENE_META)
 	if car.get_meta("vehicle_kind","suv")!=kind or not save.attach_vehicle(car):
 		car.queue_free()
 		return false
@@ -156,7 +170,12 @@ func _attach(bay:Dictionary,pose:Transform3D,save:Node)->bool:
 	_settling[bay.id]=0.0
 	_peak=maxi(_peak,_live.size())
 	_attaches+=1;_rejected.erase(bay.id);_retry.erase(bay.id)
-	_build_peak_usec=maxi(_build_peak_usec,Time.get_ticks_usec()-began)
+	var used:bool=car.get_meta("parking_art_template_used",false)
+	var built:=Time.get_ticks_usec()-began
+	_build_peak_usec=maxi(_build_peak_usec,built)
+	if _build_samples.size()>=CONSTRUCTION_SAMPLES:_build_samples.pop_front()
+	_build_samples.append({"kind":kind,"art":"baked" if used else "original" if not recipe.is_empty() else "imported",
+		"usec":built})
 	attached.emit(car)
 	return true
 
@@ -195,18 +214,32 @@ func _physics_process(delta:float)->void:
 		if d>far and _idle(car):
 			furthest=id;far=d
 	if far>LEAVE_M and not furthest.is_empty() and _retire(furthest,save):return
-	var offer:Dictionary={}
-	var near:=ARRIVE_M
-	var target:=Transform3D.IDENTITY
+	var candidates:Array[Dictionary]=[]
 	for id:String in _bays:
 		if _live.has(id) or int(_retry.get(id,0))>now:continue
 		var row:Dictionary=save.saved_vehicle(id)
 		# With no trusted persistence registration, omit the car and its pin.
 		if row.is_empty():continue
-		var candidate:=_next_pose(_bays[id],row)
+		var bay:Dictionary=_bays[id]
+		var candidate:=_next_pose(bay,row)
 		var distance:=_xr(candidate.origin).distance_to(_xr(loc))
-		if distance<near:
-			offer=_bays[id];near=distance;target=candidate
+		if distance<ART_LOOKAHEAD_M:
+			candidates.append({"bay":bay,"pose":candidate,"distance":distance,"recipe":Templates.key(bay.kind,bay.paint)})
+	candidates.sort_custom(func(a:Dictionary,b:Dictionary)->bool:return a.distance<b.distance)
+	var recipes:Array[String]=[]
+	for item in candidates:
+		var recipe:String=item.recipe
+		if not recipe.is_empty() and recipe not in recipes:recipes.append(recipe)
+		if recipes.size()>=ART_NEAREST_COUNT:break
+	_art.pump(recipes)
+	var offer:Dictionary={}
+	var near:=ARRIVE_M
+	var target:=Transform3D.IDENTITY
+	for item in candidates:
+		if item.distance>=ARRIVE_M:break
+		if _art.state(item.recipe)=="waiting":continue
+		offer=item.bay;near=item.distance;target=item.pose
+		break
 	if offer.is_empty():return
 	if _live.size()>=MAX_ACTIVE:
 		# Admit a nearer bay only after releasing a more distant, idle body.
@@ -236,4 +269,5 @@ func map_points()->Array[Dictionary]:
 func diagnostics()->Dictionary:
 	return {"available_bays":_bays.size(),"resident":_live.keys(),"resident_peak":_peak,"attaches":_attaches,
 		"detaches":_detaches,"awake_peak":_awake_peak,"native_space_queries":_query_uses,"construction_peak_usec":_build_peak_usec,
-		"rejected":_rejected.duplicate(),"offline_only":true}
+		"rejected":_rejected.duplicate(),"offline_only":true,"construction_samples":_build_samples.duplicate(true),
+		"art_templates":_art.diagnostic()}

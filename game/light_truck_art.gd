@@ -2,6 +2,8 @@ extends RefCounted
 ## Корвон: original cab-over crew truck. Metres, -Z forward. Body, drop
 ## gate, service panel and wheel sets are authored here, not a scaled pickup.
 const Geometry = preload("res://game/model.gd")
+const Templates=preload("res://game/fleet_art_templates.gd")
+const HUBS:=["AxleHub0","AxleHub1","AxleHub2","AxleHub3"]
 const TITLES := ["CabLeft","CabRight","CrewLeft","CrewRight","Service","DropGate"]
 const PIVOTS := [
 	Vector3(-.928,.694,-2.38),Vector3(.928,.694,-2.38),
@@ -22,8 +24,13 @@ const CLOTH := Color("425c66")
 const EARTH := Color("977457")
 const GLASS := Color(.42,.65,.75,.28)
 var enamel: Color
+static var _shared_crate:ArrayMesh
 
 func build(truck: RigidBody3D, color: Color) -> Node3D:
+	var baked:=Templates.adopted_shell(truck,"light_truck","KorvonArt",HUBS)
+	return baked if baked!=null else build_original(truck,color)
+
+func build_original(truck:RigidBody3D,color:Color)->Node3D:
 	enamel = color
 	var root := Node3D.new()
 	root.name = "KorvonArt"
@@ -248,6 +255,7 @@ func _rim(dually: bool) -> ArrayMesh:
 	return _to_mesh(m)
 
 func crate_mesh() -> ArrayMesh:
+	if _shared_crate!=null:return _shared_crate
 	var m := Geometry.new()
 	# Bounded, identical transport boxes. One MultiMesh, collision per load.
 	m.box(Vector3(0,.22,0),Vector3(.643,.44,.522),EARTH)
@@ -256,7 +264,8 @@ func crate_mesh() -> ArrayMesh:
 			m.box(Vector3(0,y,z),Vector3(.655,.086,.028),EARTH.lightened(.1))
 	for x in [-.253,.253]:
 		m.box(Vector3(x,.22,0),Vector3(.035,.457,.591),LINER)
-	return _to_mesh(m)
+	_shared_crate=_to_mesh(m)
+	return _shared_crate
 
 func _to_mesh(m: RefCounted) -> ArrayMesh:
 	var temp := Node3D.new()
