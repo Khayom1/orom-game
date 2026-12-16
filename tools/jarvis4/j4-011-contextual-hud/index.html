@@ -1,0 +1,22 @@
+<!doctype html><html lang="tg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OROM · HUD</title>
+<style>body{margin:0;font:1rem system-ui;background:#182735;color:#fff}header{position:fixed;inset:12px 12px auto;z-index:3;display:flex;flex-wrap:wrap;gap:.5em}h1{font-size:1rem;margin:0}#stage{position:fixed;inset:70px 0 0}.zone{position:absolute;border:2px solid #d4f2ff;background:#244864;color:white;border-radius:12px;touch-action:none;font:inherit;overflow-wrap:anywhere}.zone:focus-visible{outline:3px solid #fff}.zone[data-on=true]{background:#126575}#safe{visibility:hidden;position:fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}</style>
+<header><h1>Намунаи HUD</h1><label>Вазъият <select id="mode"><option value="walk">Пиёда</option><option value="near">Назди ашё</option><option value="vehicle">Дар мошин</option><option value="menu">Меню</option></select></label><output id="status" aria-live="polite">Намунаи ҷудогона</output></header><div id="safe"></div>
+<main id="stage"><button class="zone" id="move">Ҳаракат</button><button class="zone" id="camera">Нигоҳ</button><button class="zone" id="jump">Ҷаҳиш</button><button class="zone" id="interact">Амал</button></main>
+<script type="module">
+import {HUD,MODES,zones} from './hud.mjs';
+const el=id=>document.getElementById(id), hud=new HUD(), stage=el('stage'), btn=[...stage.querySelectorAll('button')];let rects;
+function refresh(){for(const b of btn)b.dataset.on=[...hud.owners.values()].some(v=>v.action===b.id);}
+function place(){
+ const style=getComputedStyle(el('safe')),safe=Object.fromEntries(['top','right','bottom','left'].map(k=>[k,parseFloat(style.getPropertyValue('padding-'+k))||0]));
+ rects=zones(stage.clientWidth,stage.clientHeight,safe);
+ for(const b of btn){b.hidden=!rects||!MODES[hud.mode].includes(b.id);if(rects){const{x,y,w,h}=rects[b.id];Object.assign(b.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});}}refresh();
+}
+el('mode').onchange=e=>{hud.toggle(e.target.value);place();};
+for(const b of btn){
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;const r=stage.getBoundingClientRect();if(hud.begin(e.pointerId,e.clientX-r.x,e.clientY-r.y,rects)){b.setPointerCapture(e.pointerId);el('status').textContent=b.textContent;refresh();}});
+ b.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();hud.drag(e.pointerId,e.clientX-r.x,e.clientY-r.y);});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{hud.end(e.pointerId);refresh();});
+ b.addEventListener('click',e=>{if(e.detail===0)el('status').textContent=b.textContent;});
+}
+addEventListener('blur',()=>{hud.clear();refresh();});addEventListener('resize',()=>{hud.clear();place();});place();
+</script></html>
