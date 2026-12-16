@@ -42,6 +42,14 @@ var _decor_removed:=0
 var _site_build_peak_usec:=0
 var _decor_peak_usec:=0
 var _decor_job:Dictionary={}
+var _decor_samples:DecorSamples
+var _decor_worker:Thread
+var _decor_generation:=0
+var _decor_workers_started:=0
+var _decor_worker_fallbacks:=0
+var _decor_worker_discarded:=0
+var _decor_worker_peak_usec:=0
+var _decor_worker_ran_on_main:=false
 var _decor_cancelled:=0
 var _decor_work_usec:=0
 var _decor_step_peak_usec:=0
@@ -228,13 +236,65 @@ func is_ground_ready(at: Vector3) -> bool:
 
 func map_points() -> Array[Dictionary]: return Rural.points()
 
+# A worker owns only numerics and an independent RNG. Creating or attaching
+# anything in the scene, physics or render servers remains on the main thread.
+class DecorSamples:
+	extends RefCounted
+	const TREE_TRIALS := 18
+	const BLADE_TRIALS := 360
+	const TOTAL := TREE_TRIALS + BLADE_TRIALS
+	var origin: Vector3
+	var rng := RandomNumberGenerator.new()
+	var cursor := 0
+	var trees: Array[Transform3D] = []
+	var blades: Array[Transform3D] = []
+
+	func _init(key: Vector2i, at: Vector3) -> void:
+		origin = at
+		rng.seed = abs(key.x * 73856093 + key.y * 19349663) + 17031
+
+	static func clear_plot(at: Vector3, check_slope: bool) -> bool:
+		if Rural.LEGACY_BOUNDS.grow(5).has_point(Vector2(at.x,at.z)): return false
+		var road:=Rural.road_sample(at.x,at.z)
+		if road.x<road.z+3.5 or Rural.stream_sample(at.x,at.z).x<2.7: return false
+		for definition in Rural.VILLAGES:
+			if (Vector2(at.x,at.z)-definition.center).abs().x<50 and absf(at.z-definition.center.y)<53: return false
+		return not check_slope or Rural.normal(at.x,at.z).y>.84
+
+	func advance() -> void:
+		var i := cursor
+		cursor += 1
+		var x := origin.x + rng.randf_range(-31,31)
+		var z := origin.z + rng.randf_range(-31,31)
+		# Preserve the original Vector3 narrowing at the plot/slope tests.
+		var plot := Vector3(x,0,z)
+		if i < TREE_TRIALS:
+			var biome := Rural.biome(x,z)
+			if biome == &"meadow" and i > 3:return
+			if biome == &"mountain" and i > 1:return
+			if biome == &"pasture" and i > 4:return
+			if not clear_plot(plot,true):return
+			var at := Vector3(x,Rural.height(x,z),z)
+			var scale_y := rng.randf_range(.65,1.10)
+			var width := rng.randf_range(.55,.90)
+			if biome == &"riparian":scale_y *= 1.22;width *= .62
+			var basis := Basis(Vector3.UP,rng.randf_range(-PI,PI)).scaled(Vector3(width,scale_y,width))
+			trees.append(Transform3D(basis,at-origin))
+		else:
+			if not clear_plot(plot,false):return
+			var at := Vector3(x,Rural.height(x,z)-.015,z)
+			var size := rng.randf_range(.8,2.4)
+			blades.append(Transform3D(Basis(Vector3.UP,rng.randf_range(-PI,PI)).scaled(Vector3(size,size,size)),at-origin))
+
+	func prepare(generation: int) -> Dictionary:
+		var started := Time.get_ticks_usec()
+		while cursor < TOTAL:
+			advance()
+		return {"usec":Time.get_ticks_usec()-started, "main":Thread.is_main_thread(), "generation":generation}
+
 func _clear_plot(at: Vector3, check_slope:=true) -> bool:
-	if Rural.LEGACY_BOUNDS.grow(5).has_point(Vector2(at.x,at.z)): return false
-	var road:=Rural.road_sample(at.x,at.z)
-	if road.x<road.z+3.5 or Rural.stream_sample(at.x,at.z).x<2.7: return false
-	for definition in Rural.VILLAGES:
-		if (Vector2(at.x,at.z)-definition.center).abs().x<50 and absf(at.z-definition.center.y)<53: return false
-	return not check_slope or Rural.normal(at.x,at.z).y>.84
+	# Also used by the retained synchronous regression reference.
+	return DecorSamples.clear_plot(at,check_slope)
 
 func _update_decor() -> void:
 	var started:=Time.get_ticks_usec()
@@ -242,7 +302,7 @@ func _update_decor() -> void:
 		var node: Node3D=_decor[key]
 		if _distance(node.position)>DECOR_UNLOAD:
 			node.queue_free();_decor.erase(key);_decor_removed+=1
-	if not _decor_job.is_empty() or _decor.size()>=MAX_DECOR:
+	if not _decor_job.is_empty() or _decor_worker!=null or _decor.size()>=MAX_DECOR:
 		_decor_reconcile_peak_usec=maxi(_decor_reconcile_peak_usec,Time.get_ticks_usec()-started)
 		return
 	# Select one closest missing cell without sorting the full observer union.
@@ -284,25 +344,53 @@ func _tree_instances(node:Node3D,positions:Array[Transform3D]) -> void:
 	for layer in 2:
 		_instances(node,_tree_lods[2][layer],_bark if layer==0 else _leaf,positions,64,"TreeShadow%d"%layer,0,true)
 
+func _start_decor_worker(thread: Thread, action: Callable) -> Error:
+	return thread.start(action,Thread.PRIORITY_LOW)
+
 func _build_decor(key: Vector2i) -> void:
-	if not _decor_job.is_empty() or _decor.has(key) or _decor.size()>=MAX_DECOR:return
+	if not _decor_job.is_empty() or _decor_worker!=null or _decor.has(key) or _decor.size()>=MAX_DECOR:return
 	var node:=Node3D.new();node.name="RuralPlanting_%s_%s"%[key.x,key.y]
 	node.position=Vector3((key.x+.5)*DECOR_SIZE,0,(key.y+.5)*DECOR_SIZE)
-	var rng:=RandomNumberGenerator.new();rng.seed=abs(key.x*73856093+key.y*19349663)+17031
-	var trees: Array[Transform3D]=[]
-	var blades: Array[Transform3D]=[]
 	var body:=StaticBody3D.new();body.collision_layer=1;node.add_child(body)
-	# No visible partial foliage or active trunk physics before completion.
-	_decor_job={"key":key,"node":node,"body":body,"rng":rng,"trees":trees,"blades":blades,"stage":"trees","cursor":0,"batch":0}
+	# Off-tree until all visuals and physics are ready. Never hand a Node to
+	# the worker. Ownership of the sample arrays returns only after the join.
+	_decor_generation+=1
+	_decor_job={"key":key,"node":node,"body":body,"stage":"sampling","cursor":0,"batch":0,"generation":_decor_generation}
+	_decor_samples=DecorSamples.new(key,node.position)
+	var thread:=Thread.new()
+	if _start_decor_worker(thread,_decor_samples.prepare.bind(_decor_generation))==OK:
+		_decor_worker=thread;_decor_workers_started+=1
+	else:
+		# Same bounded steps in the existing soft budget if a thread is denied.
+		_decor_worker_fallbacks+=1
+
+func _accept_decor_samples() -> void:
+	_decor_job.trees=_decor_samples.trees
+	_decor_job.blades=_decor_samples.blades
+	_decor_job.stage="colliders"
+	_decor_samples=null
+
+func _collect_decor_worker() -> void:
+	if _decor_worker==null or _decor_worker.is_alive():return
+	var report:Dictionary=_decor_worker.wait_to_finish()
+	_decor_worker=null
+	_decor_worker_peak_usec=maxi(_decor_worker_peak_usec,int(report.usec))
+	_decor_worker_ran_on_main=_decor_worker_ran_on_main or report.main
+	if _decor_job.is_empty() or int(report.generation)!=int(_decor_job.generation):
+		_cancel_decor_job()
+		_decor_samples=null;_decor_worker_discarded+=1
+	else:
+		_accept_decor_samples()
 
 func _advance_decor() -> void:
-	if _decor_job.is_empty():return
+	if _decor_job.is_empty() and _decor_worker==null:return
 	var started:=Time.get_ticks_usec()
-	if _distance(_decor_job.node.position)>DECOR_UNLOAD:
+	if not _decor_job.is_empty() and _distance(_decor_job.node.position)>DECOR_UNLOAD:
 		_cancel_decor_job()
-	else:
+	_collect_decor_worker()
+	if _decor_worker==null:
 		var steps:=0
-		# Reserve200us for the final indivisible sample/native call.
+		# Keep the same 2 ms soft budget and native-step ceiling.
 		while not _decor_job.is_empty() and steps<DECOR_MAX_STEPS and Time.get_ticks_usec()-started<DECOR_BUDGET_USEC-200:
 			var step_started:=Time.get_ticks_usec()
 			var stage:String="attach" if int(_decor_job.batch)>=9 else str(_decor_job.stage)
@@ -318,37 +406,21 @@ func _advance_decor() -> void:
 
 func _decor_step() -> void:
 	var node:Node3D=_decor_job.node
-	var rng:RandomNumberGenerator=_decor_job.rng
+	if _decor_job.stage=="sampling":
+		if _decor_worker!=null:return
+		# Native worker results are collected before visiting the finalizer.
+		if _decor_samples.cursor<DecorSamples.TOTAL:
+			_decor_samples.advance()
+		else:
+			_accept_decor_samples()
+		return
 	var trees:Array[Transform3D]=_decor_job.trees
 	var blades:Array[Transform3D]=_decor_job.blades
 	var i:int=_decor_job.cursor
-	if _decor_job.stage=="trees":
-		if i>=18:_decor_job.stage="grass";_decor_job.cursor=0;return
+	if _decor_job.stage=="colliders":
+		if i>=trees.size():_decor_job.stage="instances";_decor_job.cursor=0;return
 		_decor_job.cursor=i+1
-		var x:=node.position.x+rng.randf_range(-31,31)
-		var z:=node.position.z+rng.randf_range(-31,31)
-		var at:=Vector3(x,Rural.height(x,z),z)
-		var biome:=Rural.biome(x,z)
-		if not _clear_plot(at):return
-		if biome==&"meadow" and i>3:return
-		if biome==&"mountain" and i>1:return
-		if biome==&"pasture" and i>4:return
-		var scale_y:=rng.randf_range(.65,1.10)
-		var width:=rng.randf_range(.55,.90)
-		if biome==&"riparian": scale_y*=1.22;width*=.62
-		var basis:=Basis(Vector3.UP,rng.randf_range(-PI,PI)).scaled(Vector3(width,scale_y,width))
-		trees.append(Transform3D(basis,at-node.position))
-		Model.collider(_decor_job.body,at-node.position+Vector3.UP*1.5,Vector3(.30,3.0,.30))
-		return
-	if _decor_job.stage=="grass":
-		if i>=360:_decor_job.stage="instances";_decor_job.cursor=0;return
-		_decor_job.cursor=i+1
-		var x:=node.position.x+rng.randf_range(-31,31)
-		var z:=node.position.z+rng.randf_range(-31,31)
-		var at:=Vector3(x,Rural.height(x,z)-.015,z)
-		if not _clear_plot(at,false):return
-		var size:=rng.randf_range(.8,2.4)
-		blades.append(Transform3D(Basis(Vector3.UP,rng.randf_range(-PI,PI)).scaled(Vector3(size,size,size)),at-node.position))
+		Model.collider(_decor_job.body,trees[i].origin+Vector3.UP*1.5,Vector3(.30,3.0,.30))
 		return
 	var batch:int=_decor_job.batch
 	if batch>=9:
@@ -388,12 +460,18 @@ func _cancel_decor_job() -> void:
 	if _decor_job.is_empty():return
 	var node:Node3D=_decor_job.node
 	_decor_job.clear()
+	if _decor_worker==null:_decor_samples=null
 	if is_instance_valid(node):node.free()
 	_decor_cancelled+=1
 
 func _exit_tree() -> void:
-	# Attached children remain owned by the ordinary SceneTree teardown.
+	# A cancelled sample job retains only data until joined. No stale result
+	# can attach to this world or publish under a later cell key.
 	_cancel_decor_job()
+	if _decor_worker!=null:
+		_decor_worker.wait_to_finish()
+		_decor_worker=null
+	_decor_samples=null
 
 func _build_stream() -> void:
 	var mesh:=ArrayMesh.new();var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -505,4 +583,4 @@ func _build_landmark(place: Dictionary) -> void:
 func diagnostics() -> Dictionary:
 	var stages:Dictionary={}
 	for stage in _decor_stage_peak_usec:stages[stage]=float(_decor_stage_peak_usec[stage])/1000.0
-	return {"sites_loaded":sites.keys(),"sites_building":_pending.keys(),"decor_cells":_decor.size(),"decor_limit":MAX_DECOR,"decor_created":_decor_created,"decor_removed":_decor_removed,"decor_pending":not _decor_job.is_empty(),"decor_cancelled":_decor_cancelled,"decor_budget_ms":DECOR_BUDGET_USEC/1000.0,"decor_budget_is_soft":true,"decor_budget_overruns":_decor_budget_overruns,"decor_work_frames":_decor_frames,"decor_work_ms":_decor_work_usec/1000.0,"decor_step_peak_ms":_decor_step_peak_usec/1000.0,"decor_stage_peak_ms":stages,"decor_reconcile_peak_ms":_decor_reconcile_peak_usec/1000.0,"landmarks":_landmark_nodes.keys(),"site_build_peak_ms":_site_build_peak_usec/1000.0,"decor_build_peak_ms":_decor_peak_usec/1000.0,"stream":stream.diagnostics() if stream!=null else {}}
+	return {"sites_loaded":sites.keys(),"sites_building":_pending.keys(),"decor_cells":_decor.size(),"decor_limit":MAX_DECOR,"decor_created":_decor_created,"decor_removed":_decor_removed,"decor_pending":not _decor_job.is_empty() or _decor_worker!=null,"decor_worker_active":_decor_worker!=null,"decor_workers_started":_decor_workers_started,"decor_worker_fallbacks":_decor_worker_fallbacks,"decor_worker_discarded":_decor_worker_discarded,"decor_worker_peak_ms":_decor_worker_peak_usec/1000.0,"decor_worker_ran_on_main":_decor_worker_ran_on_main,"decor_cancelled":_decor_cancelled,"decor_budget_ms":DECOR_BUDGET_USEC/1000.0,"decor_budget_is_soft":true,"decor_budget_overruns":_decor_budget_overruns,"decor_work_frames":_decor_frames,"decor_work_ms":_decor_work_usec/1000.0,"decor_step_peak_ms":_decor_step_peak_usec/1000.0,"decor_stage_peak_ms":stages,"decor_reconcile_peak_ms":_decor_reconcile_peak_usec/1000.0,"landmarks":_landmark_nodes.keys(),"site_build_peak_ms":_site_build_peak_usec/1000.0,"decor_build_peak_ms":_decor_peak_usec/1000.0,"stream":stream.diagnostics() if stream!=null else {}}

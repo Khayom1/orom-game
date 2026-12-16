@@ -138,8 +138,7 @@ func put_away() -> void:
 	gallery_stop()
 	camera_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	screen_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
-	_touch_owners.clear();_last_touch.clear();_mouse_owner=false;_primary_touch=-1
-	_mouse_leave_screen()
+	_drop_pointer_owners()
 	state_changed.emit(is_open,focus_mode)
 
 func set_focus(focused: bool) -> void:
@@ -152,8 +151,7 @@ func set_focus(focused: bool) -> void:
 	else:
 		if is_instance_valid(_previous_camera):_previous_camera.current=true
 		elif is_instance_valid(player) and player.get("camera")!=null:player.camera.current=true
-		_touch_owners.clear();_last_touch.clear();_mouse_owner=false;_primary_touch=-1
-		_mouse_leave_screen()
+		_drop_pointer_owners()
 	state_changed.emit(is_open,focus_mode)
 
 func back() -> void:
@@ -165,6 +163,7 @@ func set_screen(enabled: bool) -> void:
 	screen_on=enabled
 	ui.visible=enabled
 	if not enabled:
+		if is_instance_valid(ui._map):_drop_pointer_owners()
 		_cancel_photo_capture()
 		if recording:stop_recording()
 	_apply_brightness()
@@ -296,6 +295,7 @@ func handle_input(event: InputEvent) -> bool:
 		if kind=="map":
 			var copy:=event.duplicate() as InputEventScreenTouch
 			copy.position=point if point.x>=0 else Vector2(_last_touch.get(event.index,Vector2.ZERO))
+			if point.x<0:copy.canceled=true
 			screen_viewport.push_input(copy,true)
 		elif kind=="mouse":
 			var mouse:=InputEventMouseButton.new()
@@ -345,6 +345,12 @@ func handle_input(event: InputEvent) -> bool:
 		_mouse_enter_screen();screen_viewport.push_input(copy,true)
 		return true
 	return false
+
+func _drop_pointer_owners() -> void:
+	_touch_owners.clear();_last_touch.clear();_mouse_owner=false;_primary_touch=-1
+	_mouse_leave_screen()
+	if is_instance_valid(ui) and is_instance_valid(ui._map):
+		ui._map.cancel_gesture()
 
 func _mouse_enter_screen() -> void:
 	if not _screen_mouse_inside:
@@ -709,8 +715,7 @@ func _notification(what: int) -> void:
 		if recording:stop_recording()
 		if music!=null and music.playing:music.stream_paused=true
 		if store!=null and is_instance_valid(ui):store.save()
-		_touch_owners.clear();_last_touch.clear();_mouse_owner=false;_primary_touch=-1
-		_mouse_leave_screen()
+		_drop_pointer_owners()
 	_update_viewports()
 
 func diagnostics() -> Dictionary:
