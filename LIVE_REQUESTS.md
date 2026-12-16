@@ -666,6 +666,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - At each safe handoff use verified Persistent where eligible under LR-079; no extra charges without explicit authorization. Do not stop productive work solely because mode activation is blocked. No claims of guaranteed improvement from model selection alone.
 - Each coordinator separately acknowledges, records concrete quality gaps, assigns corrective work to available qualified workers, and reports actual changes, independent acceptance evidence and unresolved blockers. Continue substantive work within real platform limits; no invented activity, metrics or completion.
 
+### LR-081 — Dedicated live request intake and status coordination
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner requires one designated intake/monitoring role in each team to watch the authoritative LIVE_REQUESTS.md continuously whenever supported, without diverting all engineering workers. Prefer the existing coordinator or dedicated qualified monitor; use supported event notifications for file changes if actually available, otherwise the shortest supported polling cadence. Preserve existing watchers; do not create duplicates, evade rate limits or incur additional cost. J2 previously verified 10-minute polling, not real-time file events; recheck actual capabilities independently.
+- On each new revision, promptly read and reconcile all new or changed owner requests, identify assignment and scope, explicitly acknowledge own requests, determine accurate status (ACCEPTED, IN_PROGRESS, UNDER_REVIEW, COMPLETED, REOPENED or genuine BLOCKED), and dispatch eligible work. If clarification is necessary record it in the ledger; do not silently ignore requests or claim acceptance of another team's work. Update both current status fields and dated evidence history with optimistic SHA protection; for shared requests record separate J1/J2 dispositions without overwriting each other. Preserve owner wording and prior history.
+- Recheck at startup, worker handoffs, milestones and immediately before session closure. Report actual monitoring role, trigger/cadence, last checked SHA/time, acknowledgment latency and any platform limitations. Never claim real-time or uninterrupted monitoring without evidence. Keep productive engineering running; no fake activity or paid fallback. Follow LR-033/036/045/056/057/059/061/067.
+- Acceptance: each JARVIS separately acknowledges this request and demonstrates a subsequent owner request being detected, acknowledged, status-updated and routed, with timestamps and evidence. If true real-time is unsupported, explicitly report the closest supported behavior.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
