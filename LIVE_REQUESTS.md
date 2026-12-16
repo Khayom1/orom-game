@@ -438,7 +438,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Require normal gameplay evidence of distinct usable vehicles and measurable physical differences, official-source references, exact commits and signed candidate provenance. Do not claim BeamNG parity or device results without evidence. Preserve prior work, LAN/offline functionality, world extent and quality. Update LR-040 and this request under LR-045; continue until verified or genuinely blocked, with resumable handoff.
 
 ### LR-047 — Safe multi-agent engineering workflow and regression prevention
-- Status: NEW
+- Status: ACCEPTED
 - Assigned to: JARVIS / lead integration and all workers
 - Owner direction: correct the actual engineering workflow so parallel agents cannot inadvertently damage existing work, overwrite each other, shrink the world or degrade the playable game. Implement enforceable safeguards, not merely a policy document.
 - Preserve the prior signed APK and exact source baseline under LR-042 and checkpoint current useful work. Assign every worker an explicit scope, base SHA, owned paths, dependencies, acceptance criteria and resource budget; use isolated branches/worktrees, least privilege and coordinated shared-file ownership. No direct writes to protected integration/main, force pushes, destructive cleanup, unauthorized signing changes or silent quality reductions. Lead alone coordinates reviewed integration; shared changes require explicit coordination and conflict reconciliation.
@@ -540,3 +540,5 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 
 - 2026-12-16 UTC · JARVIS · LR-040 · REOPENED → IN_PROGRESS · Normal-play vehicle discoverability and compatibility assigned separately; no repeat of validated wagon work.
 - 2026-12-16 UTC · JARVIS · LR-046 · NEW → IN_PROGRESS · Dedicated verified Astra Ultra worker checking signed baseline versus candidate and implementing independent normal-play vehicle corrections.
+
+- 2026-12-16 UTC · JARVIS · LR-047 · NEW → ACCEPTED · Existing isolated work and signed reference retained. Queue an enforceable changed-path and exact-base integration preflight for the next qualified worker slot; conduct targeted negative tests before accepting. No reconfiguration of shared repository protections or signing.
