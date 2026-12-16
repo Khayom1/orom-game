@@ -95,7 +95,7 @@ func prepare_player(stall:Node3D)->bool:
 		game.player.is_on_floor() and wing_clear(0,true) and wing_clear(3,true)):return false
 	var clicked:=await use(enter,&"door_open")
 	if not await ticks(25):return false
-	var crossed:=clicked and enter.fraction==1.0 and wing_clear(0,false) and await walk(Building.ORIGIN+Vector3(0,0,1.49))
+	var crossed:bool=clicked and enter.fraction==1.0 and wing_clear(0,false) and await walk(Building.ORIGIN+Vector3(0,0,1.49))
 	if not record("player uses normal context and walks into dry stall",crossed,game.player.global_position):return false
 	var actions:=true
 	for n in [0,0,0,1,2]:
@@ -112,12 +112,12 @@ func prepare_player(stall:Node3D)->bool:
 	if not await ticks(25):return false
 	back=back and rear.fraction==1.0 and wing_clear(3,false) and await walk(Building.ORIGIN+Vector3(0,0,4.56))
 	if back:back=await walk(Building.ORIGIN+Vector3(1.58,0,4.58))
-	var water:=back and await use(stall.stations[3],Building.ACTIONS[3])
+	var water:bool=back and await use(stall.stations[3],Building.ACTIONS[3])
 	var measure:Dictionary=stall.fixture_amounts()
 	if not record("separate outdoor protected trough stocked via touch after native approach",
 		water and measure.troughs==[3,1,1,1] and measure.stock==[5,4,5,5] and completed_transfers==6 and floor_ticks>65 and game.player.jump_count==0,measure):return false
 	var stand:=await walk(Building.ORIGIN+Vector3(1.20,0,4.33))
-	var close:=stand and await use(rear,&"door_close")
+	var close:bool=stand and await use(rear,&"door_close")
 	if not await ticks(25):return false
 	return record("player stays to east and authentic reclosed rear gate keeps passage solid",
 		close and not rear.is_open and rear.fraction==0.0 and wing_clear(3,true) and game.player.global_position.x>-290.10,game.player.global_position)
@@ -191,7 +191,7 @@ func run()->void:
 		if ready:break
 	var parcel:=Pair.actual_binding(game,scene_site) if ready else {}
 	var original_bovine_count:=get_nodes_in_group(Pair.GROUP).size()
-	var actual:=not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel)
+	var actual:bool=not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel)
 	if not record("offline exact plan, real home and caregiver plus full original support inventory before preview",
 		actual,pair.fault if not actual else pair.floor_count):
 		await done();return
@@ -210,7 +210,7 @@ func run()->void:
 	sampling=true
 	if not record("native yard readiness: both purpose-built bodies at floor",await ticks(40) and pair.settle_in_yard(),pair.fault):
 		await done();return
-	var closed_response:=pair.situation(9.0,true) and await ticks(180)
+	var closed_response:bool=pair.situation(9.0,true) and await ticks(180)
 	if not record("rain fixture does not bypass the real closed gate; actual body met layer 16 and stayed in yard",
 		closed_response and int(pair.measure.layer16_contacts[0])>0 and pair.measure.seam_crossings==[0,0] and pair.animals[0].global_position.z>Pair.ROOF_SILL_Z,
 		{"fault":pair.fault,"pair":pair_states(),"metrics":pair.measure}):
