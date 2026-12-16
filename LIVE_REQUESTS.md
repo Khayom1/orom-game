@@ -518,6 +518,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Follow the same operational discipline as JARVIS 1: fetch latest ledger at session start, before claiming work, at meaningful milestones, after worker handoffs, and immediately before ending; acknowledge newly assigned authorized J2 work, execute it, and repeat the final check. Use ACCEPTED, UNDER_REVIEW, IN_PROGRESS, COMPLETED, REOPENED or documented nonterminal BLOCKED accurately. Record actual evidence, commits, PRs and checked SHA. Do not mark completed merely for reading or reporting. Continue within actual platform limits and exclusive scope; no duplicate J1 work, model substitution, credential sharing, limit evasion or extra spending.
 - Acceptance requires JARVIS 2's own persisted acknowledgement and per-package status updates, not an acknowledgement by the supervising chat or JARVIS 1.
 
+### LR-058 — Immediate separate engineering progress reports
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2, each separately
+- Owner requests a current factual progress report from both environments. Each must append its own timestamped response to this ledger: completed deliverables, current active and queued packages, actual workers, exact commits/PRs, validation results, remaining work and blockers. JARVIS 1 report NPC, vehicles, fauna, world, regression recovery and APK readiness; JARVIS 2 report J2-REF and J2-ASSETS, actual asset counts/types, optimization and PR readiness. Distinguish local drafts from committed and integrated work. No invented percentages or model claims. Continue assigned engineering after reporting and recheck ledger before closure. Preserve exclusive ownership and all prior history.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
