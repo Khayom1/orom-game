@@ -1,0 +1,1593 @@
+{
+  "schema": "orom.j2.placement-clearance-report.v1",
+  "scope": "asset_evidence_only_no_runtime_collision",
+  "input_sha256": "5f2acec8017ff9c75447483004d95d0d2990a84aa1ef815322ebec00f3b09917",
+  "sources": {
+    "base": {
+      "commit": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "pr": 64
+    },
+    "seasonal": {
+      "commit": "0a66d68c8b4996fe18590a38d97293a530b661fa",
+      "pr": 80
+    },
+    "gallery": {
+      "commit": "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+      "pr": 88
+    }
+  },
+  "units": "metres",
+  "axes": "+Y up; X across strips; assume infinite strip along Z",
+  "policy": {
+    "height_m": 2.15,
+    "grade_samples_m": [
+      -0.25,
+      0.0,
+      0.15,
+      0.25,
+      0.5
+    ],
+    "reference_extra_buffer_m": 0.1,
+    "reference_stem_envelope_m": 0.15,
+    "comparison_tolerance_m": 1e-06,
+    "strip_center_x_m": 0.0
+  },
+  "inventory_proxy_hints_not_used_in_calculations": {
+    "apricot": {
+      "kind": "box",
+      "size_m": [
+        0.26,
+        2.0,
+        0.26
+      ],
+      "center_m": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "training_apricot": {
+      "kind": "box",
+      "size_m": [
+        0.26,
+        2.15,
+        0.26
+      ],
+      "center_m": [
+        0,
+        1.075,
+        0
+      ]
+    },
+    "willow": {
+      "kind": "box",
+      "size_m": [
+        0.2,
+        1.29,
+        0.2
+      ],
+      "center_m": [
+        0.0,
+        0.645,
+        0.0
+      ]
+    },
+    "bank_willow": {
+      "kind": "box",
+      "size_m": [
+        0.99,
+        1.48,
+        0.99
+      ],
+      "center_m": [
+        0,
+        0.74,
+        0
+      ]
+    },
+    "apricot_blossom": {
+      "kind": "box",
+      "size_m": [
+        0.26,
+        2.15,
+        0.26
+      ],
+      "center_m": [
+        0.0,
+        1.075,
+        0.0
+      ]
+    },
+    "apricot_fruit": {
+      "kind": "box",
+      "size_m": [
+        0.26,
+        2.15,
+        0.26
+      ],
+      "center_m": [
+        0.0,
+        1.075,
+        0.0
+      ]
+    },
+    "apricot_autumn": {
+      "kind": "box",
+      "size_m": [
+        0.26,
+        2.15,
+        0.26
+      ],
+      "center_m": [
+        0.0,
+        1.075,
+        0.0
+      ]
+    },
+    "apricot_dormant": {
+      "kind": "box",
+      "size_m": [
+        0.26,
+        2.15,
+        0.26
+      ],
+      "center_m": [
+        0.0,
+        1.075,
+        0.0
+      ]
+    }
+  },
+  "layouts": {
+    "orchard_low": {
+      "variant_ids": [
+        "apricot"
+      ],
+      "center_x_m": -4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0,
+      "grades": [
+        {
+          "band_y_m": [
+            -0.25,
+            1.9
+          ],
+          "grade_range_m": [
+            -0.25,
+            -0.25
+          ],
+          "shown_yaw_margin_m": 0.460523,
+          "any_yaw_margin_m": 0.382452,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 3.717548,
+          "max_radius_m": 2.617548,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "apricot": {
+              "near": {
+                "projected_x_m": [
+                  -0.881927,
+                  2.539477
+                ],
+                "radius_m": 2.617548,
+                "shown_yaw_margin_m": 0.460523,
+                "any_yaw_margin_m": 0.382452
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.881927,
+                  1.510653
+                ],
+                "radius_m": 1.559123,
+                "shown_yaw_margin_m": 1.489347,
+                "any_yaw_margin_m": 1.440877
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.0,
+            2.15
+          ],
+          "grade_range_m": [
+            0.0,
+            0.0
+          ],
+          "shown_yaw_margin_m": 0.180726,
+          "any_yaw_margin_m": 0.090269,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.009731,
+          "max_radius_m": 2.909731,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_shown_yaw_only",
+          "variants": {
+            "apricot": {
+              "near": {
+                "projected_x_m": [
+                  -2.505276,
+                  2.819274
+                ],
+                "radius_m": 2.909731,
+                "shown_yaw_margin_m": 0.180726,
+                "any_yaw_margin_m": 0.090269
+              },
+              "far": {
+                "projected_x_m": [
+                  -2.202214,
+                  2.426631
+                ],
+                "radius_m": 2.50449,
+                "shown_yaw_margin_m": 0.573369,
+                "any_yaw_margin_m": 0.49551
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.15,
+            2.3
+          ],
+          "grade_range_m": [
+            0.15,
+            0.15
+          ],
+          "shown_yaw_margin_m": 0.180726,
+          "any_yaw_margin_m": 0.076236,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.023764,
+          "max_radius_m": 2.923764,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_shown_yaw_only",
+          "variants": {
+            "apricot": {
+              "near": {
+                "projected_x_m": [
+                  -2.902573,
+                  2.819274
+                ],
+                "radius_m": 2.923764,
+                "shown_yaw_margin_m": 0.180726,
+                "any_yaw_margin_m": 0.076236
+              },
+              "far": {
+                "projected_x_m": [
+                  -2.543417,
+                  2.678735
+                ],
+                "radius_m": 2.775188,
+                "shown_yaw_margin_m": 0.321265,
+                "any_yaw_margin_m": 0.224812
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.25,
+            2.4
+          ],
+          "grade_range_m": [
+            0.25,
+            0.25
+          ],
+          "shown_yaw_margin_m": 0.180726,
+          "any_yaw_margin_m": 0.076236,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.023764,
+          "max_radius_m": 2.923764,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_shown_yaw_only",
+          "variants": {
+            "apricot": {
+              "near": {
+                "projected_x_m": [
+                  -2.902573,
+                  2.819274
+                ],
+                "radius_m": 2.923764,
+                "shown_yaw_margin_m": 0.180726,
+                "any_yaw_margin_m": 0.076236
+              },
+              "far": {
+                "projected_x_m": [
+                  -2.583376,
+                  2.678735
+                ],
+                "radius_m": 2.839514,
+                "shown_yaw_margin_m": 0.321265,
+                "any_yaw_margin_m": 0.160486
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.5,
+            2.65
+          ],
+          "grade_range_m": [
+            0.5,
+            0.5
+          ],
+          "shown_yaw_margin_m": 0.180726,
+          "any_yaw_margin_m": 0.076236,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.023764,
+          "max_radius_m": 2.923764,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_shown_yaw_only",
+          "variants": {
+            "apricot": {
+              "near": {
+                "projected_x_m": [
+                  -2.902573,
+                  2.819274
+                ],
+                "radius_m": 2.923764,
+                "shown_yaw_margin_m": 0.180726,
+                "any_yaw_margin_m": 0.076236
+              },
+              "far": {
+                "projected_x_m": [
+                  -2.723924,
+                  2.678735
+                ],
+                "radius_m": 2.839514,
+                "shown_yaw_margin_m": 0.321265,
+                "any_yaw_margin_m": 0.160486
+              }
+            }
+          }
+        }
+      ],
+      "continuous_grade_union": {
+        "band_y_m": [
+          -0.25,
+          2.65
+        ],
+        "grade_range_m": [
+          -0.25,
+          0.5
+        ],
+        "shown_yaw_margin_m": 0.180726,
+        "any_yaw_margin_m": 0.076236,
+        "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.023764,
+        "max_radius_m": 2.923764,
+        "within_reference_stem_envelope": false,
+        "classification": "reference_buffer_met_at_shown_yaw_only",
+        "variants": {
+          "apricot": {
+            "near": {
+              "projected_x_m": [
+                -2.902573,
+                2.819274
+              ],
+              "radius_m": 2.923764,
+              "shown_yaw_margin_m": 0.180726,
+              "any_yaw_margin_m": 0.076236
+            },
+            "far": {
+              "projected_x_m": [
+                -2.723924,
+                2.678735
+              ],
+              "radius_m": 2.839514,
+              "shown_yaw_margin_m": 0.321265,
+              "any_yaw_margin_m": 0.160486
+            }
+          }
+        }
+      }
+    },
+    "orchard_trained": {
+      "variant_ids": [
+        "training_apricot"
+      ],
+      "center_x_m": 4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0,
+      "grades": [
+        {
+          "band_y_m": [
+            -0.25,
+            1.9
+          ],
+          "grade_range_m": [
+            -0.25,
+            -0.25
+          ],
+          "shown_yaw_margin_m": 2.882808,
+          "any_yaw_margin_m": 2.881,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.219,
+          "max_radius_m": 0.119,
+          "within_reference_stem_envelope": true,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "training_apricot": {
+              "near": {
+                "projected_x_m": [
+                  -0.117192,
+                  0.117192
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.882808,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.0,
+            2.15
+          ],
+          "grade_range_m": [
+            0.0,
+            0.0
+          ],
+          "shown_yaw_margin_m": 2.882808,
+          "any_yaw_margin_m": 2.881,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.219,
+          "max_radius_m": 0.119,
+          "within_reference_stem_envelope": true,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "training_apricot": {
+              "near": {
+                "projected_x_m": [
+                  -0.117192,
+                  0.117192
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.882808,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.15,
+            2.3
+          ],
+          "grade_range_m": [
+            0.15,
+            0.15
+          ],
+          "shown_yaw_margin_m": 2.908958,
+          "any_yaw_margin_m": 2.849743,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.250257,
+          "max_radius_m": 0.150257,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "training_apricot": {
+              "near": {
+                "projected_x_m": [
+                  -0.091042,
+                  0.149307
+                ],
+                "radius_m": 0.150257,
+                "shown_yaw_margin_m": 2.908958,
+                "any_yaw_margin_m": 2.849743
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.087901,
+                  0.148416
+                ],
+                "radius_m": 0.148614,
+                "shown_yaw_margin_m": 2.912099,
+                "any_yaw_margin_m": 2.851386
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.25,
+            2.4
+          ],
+          "grade_range_m": [
+            0.25,
+            0.25
+          ],
+          "shown_yaw_margin_m": 2.880246,
+          "any_yaw_margin_m": 2.759569,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.340431,
+          "max_radius_m": 0.240431,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "training_apricot": {
+              "near": {
+                "projected_x_m": [
+                  -0.119754,
+                  0.239448
+                ],
+                "radius_m": 0.240431,
+                "shown_yaw_margin_m": 2.880246,
+                "any_yaw_margin_m": 2.759569
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.119224,
+                  0.238637
+                ],
+                "radius_m": 0.239026,
+                "shown_yaw_margin_m": 2.880776,
+                "any_yaw_margin_m": 2.760974
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.5,
+            2.65
+          ],
+          "grade_range_m": [
+            0.5,
+            0.5
+          ],
+          "shown_yaw_margin_m": 2.738862,
+          "any_yaw_margin_m": 2.461169,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.638831,
+          "max_radius_m": 0.538831,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "training_apricot": {
+              "near": {
+                "projected_x_m": [
+                  -0.261138,
+                  0.4351
+                ],
+                "radius_m": 0.532333,
+                "shown_yaw_margin_m": 2.738862,
+                "any_yaw_margin_m": 2.467667
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.258404,
+                  0.434763
+                ],
+                "radius_m": 0.538831,
+                "shown_yaw_margin_m": 2.741596,
+                "any_yaw_margin_m": 2.461169
+              }
+            }
+          }
+        }
+      ],
+      "continuous_grade_union": {
+        "band_y_m": [
+          -0.25,
+          2.65
+        ],
+        "grade_range_m": [
+          -0.25,
+          0.5
+        ],
+        "shown_yaw_margin_m": 2.738862,
+        "any_yaw_margin_m": 2.461169,
+        "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.638831,
+        "max_radius_m": 0.538831,
+        "within_reference_stem_envelope": false,
+        "classification": "reference_buffer_met_at_all_yaws",
+        "variants": {
+          "training_apricot": {
+            "near": {
+              "projected_x_m": [
+                -0.261138,
+                0.4351
+              ],
+              "radius_m": 0.532333,
+              "shown_yaw_margin_m": 2.738862,
+              "any_yaw_margin_m": 2.467667
+            },
+            "far": {
+              "projected_x_m": [
+                -0.258404,
+                0.434763
+              ],
+              "radius_m": 0.538831,
+              "shown_yaw_margin_m": 2.741596,
+              "any_yaw_margin_m": 2.461169
+            }
+          }
+        }
+      }
+    },
+    "orchard_seasons": {
+      "variant_ids": [
+        "apricot_blossom",
+        "apricot_fruit",
+        "apricot_autumn",
+        "apricot_dormant"
+      ],
+      "center_x_m": 4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0,
+      "grades": [
+        {
+          "band_y_m": [
+            -0.25,
+            1.9
+          ],
+          "grade_range_m": [
+            -0.25,
+            -0.25
+          ],
+          "shown_yaw_margin_m": 2.881,
+          "any_yaw_margin_m": 2.881,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.219,
+          "max_radius_m": 0.119,
+          "within_reference_stem_envelope": true,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "apricot_blossom": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            },
+            "apricot_fruit": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            },
+            "apricot_autumn": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            },
+            "apricot_dormant": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.0,
+            2.15
+          ],
+          "grade_range_m": [
+            0.0,
+            0.0
+          ],
+          "shown_yaw_margin_m": 2.881,
+          "any_yaw_margin_m": 2.881,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.219,
+          "max_radius_m": 0.119,
+          "within_reference_stem_envelope": true,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "apricot_blossom": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            },
+            "apricot_fruit": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            },
+            "apricot_autumn": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            },
+            "apricot_dormant": {
+              "near": {
+                "projected_x_m": [
+                  -0.119,
+                  0.119
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.881,
+                "any_yaw_margin_m": 2.881
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.113176,
+                  0.113176
+                ],
+                "radius_m": 0.119,
+                "shown_yaw_margin_m": 2.886824,
+                "any_yaw_margin_m": 2.881
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.15,
+            2.3
+          ],
+          "grade_range_m": [
+            0.15,
+            0.15
+          ],
+          "shown_yaw_margin_m": 2.907547,
+          "any_yaw_margin_m": 2.851386,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.248614,
+          "max_radius_m": 0.148614,
+          "within_reference_stem_envelope": true,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "apricot_blossom": {
+              "near": {
+                "projected_x_m": [
+                  -0.092453,
+                  0.148416
+                ],
+                "radius_m": 0.148614,
+                "shown_yaw_margin_m": 2.907547,
+                "any_yaw_margin_m": 2.851386
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.087901,
+                  0.142594
+                ],
+                "radius_m": 0.142669,
+                "shown_yaw_margin_m": 2.912099,
+                "any_yaw_margin_m": 2.857331
+              }
+            },
+            "apricot_fruit": {
+              "near": {
+                "projected_x_m": [
+                  -0.092453,
+                  0.148416
+                ],
+                "radius_m": 0.148614,
+                "shown_yaw_margin_m": 2.907547,
+                "any_yaw_margin_m": 2.851386
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.087901,
+                  0.142594
+                ],
+                "radius_m": 0.142669,
+                "shown_yaw_margin_m": 2.912099,
+                "any_yaw_margin_m": 2.857331
+              }
+            },
+            "apricot_autumn": {
+              "near": {
+                "projected_x_m": [
+                  -0.092453,
+                  0.148416
+                ],
+                "radius_m": 0.148614,
+                "shown_yaw_margin_m": 2.907547,
+                "any_yaw_margin_m": 2.851386
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.087901,
+                  0.142594
+                ],
+                "radius_m": 0.142669,
+                "shown_yaw_margin_m": 2.912099,
+                "any_yaw_margin_m": 2.857331
+              }
+            },
+            "apricot_dormant": {
+              "near": {
+                "projected_x_m": [
+                  -0.092453,
+                  0.148416
+                ],
+                "radius_m": 0.148614,
+                "shown_yaw_margin_m": 2.907547,
+                "any_yaw_margin_m": 2.851386
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.087901,
+                  0.142594
+                ],
+                "radius_m": 0.142669,
+                "shown_yaw_margin_m": 2.912099,
+                "any_yaw_margin_m": 2.857331
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.25,
+            2.4
+          ],
+          "grade_range_m": [
+            0.25,
+            0.25
+          ],
+          "shown_yaw_margin_m": 2.880776,
+          "any_yaw_margin_m": 2.760974,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.339026,
+          "max_radius_m": 0.239026,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "apricot_blossom": {
+              "near": {
+                "projected_x_m": [
+                  -0.119224,
+                  0.238637
+                ],
+                "radius_m": 0.239026,
+                "shown_yaw_margin_m": 2.880776,
+                "any_yaw_margin_m": 2.760974
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.114662,
+                  0.233461
+                ],
+                "radius_m": 0.233478,
+                "shown_yaw_margin_m": 2.885338,
+                "any_yaw_margin_m": 2.766522
+              }
+            },
+            "apricot_fruit": {
+              "near": {
+                "projected_x_m": [
+                  -0.119224,
+                  0.238637
+                ],
+                "radius_m": 0.239026,
+                "shown_yaw_margin_m": 2.880776,
+                "any_yaw_margin_m": 2.760974
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.114662,
+                  0.233461
+                ],
+                "radius_m": 0.233478,
+                "shown_yaw_margin_m": 2.885338,
+                "any_yaw_margin_m": 2.766522
+              }
+            },
+            "apricot_autumn": {
+              "near": {
+                "projected_x_m": [
+                  -0.119224,
+                  0.238637
+                ],
+                "radius_m": 0.239026,
+                "shown_yaw_margin_m": 2.880776,
+                "any_yaw_margin_m": 2.760974
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.114662,
+                  0.233461
+                ],
+                "radius_m": 0.233478,
+                "shown_yaw_margin_m": 2.885338,
+                "any_yaw_margin_m": 2.766522
+              }
+            },
+            "apricot_dormant": {
+              "near": {
+                "projected_x_m": [
+                  -0.119224,
+                  0.238637
+                ],
+                "radius_m": 0.239026,
+                "shown_yaw_margin_m": 2.880776,
+                "any_yaw_margin_m": 2.760974
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.114662,
+                  0.233461
+                ],
+                "radius_m": 0.233478,
+                "shown_yaw_margin_m": 2.885338,
+                "any_yaw_margin_m": 2.766522
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.5,
+            2.65
+          ],
+          "grade_range_m": [
+            0.5,
+            0.5
+          ],
+          "shown_yaw_margin_m": 2.7399,
+          "any_yaw_margin_m": 2.557863,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.542137,
+          "max_radius_m": 0.442137,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "apricot_blossom": {
+              "near": {
+                "projected_x_m": [
+                  -0.2601,
+                  0.434763
+                ],
+                "radius_m": 0.442137,
+                "shown_yaw_margin_m": 2.7399,
+                "any_yaw_margin_m": 2.557863
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.25519,
+                  0.431592
+                ],
+                "radius_m": 0.438072,
+                "shown_yaw_margin_m": 2.74481,
+                "any_yaw_margin_m": 2.561928
+              }
+            },
+            "apricot_fruit": {
+              "near": {
+                "projected_x_m": [
+                  -0.2601,
+                  0.434763
+                ],
+                "radius_m": 0.442137,
+                "shown_yaw_margin_m": 2.7399,
+                "any_yaw_margin_m": 2.557863
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.25519,
+                  0.431592
+                ],
+                "radius_m": 0.438072,
+                "shown_yaw_margin_m": 2.74481,
+                "any_yaw_margin_m": 2.561928
+              }
+            },
+            "apricot_autumn": {
+              "near": {
+                "projected_x_m": [
+                  -0.2601,
+                  0.434763
+                ],
+                "radius_m": 0.442137,
+                "shown_yaw_margin_m": 2.7399,
+                "any_yaw_margin_m": 2.557863
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.25519,
+                  0.431592
+                ],
+                "radius_m": 0.438072,
+                "shown_yaw_margin_m": 2.74481,
+                "any_yaw_margin_m": 2.561928
+              }
+            },
+            "apricot_dormant": {
+              "near": {
+                "projected_x_m": [
+                  -0.2601,
+                  0.434763
+                ],
+                "radius_m": 0.442137,
+                "shown_yaw_margin_m": 2.7399,
+                "any_yaw_margin_m": 2.557863
+              },
+              "far": {
+                "projected_x_m": [
+                  -0.25519,
+                  0.431592
+                ],
+                "radius_m": 0.438072,
+                "shown_yaw_margin_m": 2.74481,
+                "any_yaw_margin_m": 2.561928
+              }
+            }
+          }
+        }
+      ],
+      "continuous_grade_union": {
+        "band_y_m": [
+          -0.25,
+          2.65
+        ],
+        "grade_range_m": [
+          -0.25,
+          0.5
+        ],
+        "shown_yaw_margin_m": 2.7399,
+        "any_yaw_margin_m": 2.557863,
+        "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.542137,
+        "max_radius_m": 0.442137,
+        "within_reference_stem_envelope": false,
+        "classification": "reference_buffer_met_at_all_yaws",
+        "variants": {
+          "apricot_blossom": {
+            "near": {
+              "projected_x_m": [
+                -0.2601,
+                0.434763
+              ],
+              "radius_m": 0.442137,
+              "shown_yaw_margin_m": 2.7399,
+              "any_yaw_margin_m": 2.557863
+            },
+            "far": {
+              "projected_x_m": [
+                -0.25519,
+                0.431592
+              ],
+              "radius_m": 0.438072,
+              "shown_yaw_margin_m": 2.74481,
+              "any_yaw_margin_m": 2.561928
+            }
+          },
+          "apricot_fruit": {
+            "near": {
+              "projected_x_m": [
+                -0.2601,
+                0.434763
+              ],
+              "radius_m": 0.442137,
+              "shown_yaw_margin_m": 2.7399,
+              "any_yaw_margin_m": 2.557863
+            },
+            "far": {
+              "projected_x_m": [
+                -0.25519,
+                0.431592
+              ],
+              "radius_m": 0.438072,
+              "shown_yaw_margin_m": 2.74481,
+              "any_yaw_margin_m": 2.561928
+            }
+          },
+          "apricot_autumn": {
+            "near": {
+              "projected_x_m": [
+                -0.2601,
+                0.434763
+              ],
+              "radius_m": 0.442137,
+              "shown_yaw_margin_m": 2.7399,
+              "any_yaw_margin_m": 2.557863
+            },
+            "far": {
+              "projected_x_m": [
+                -0.25519,
+                0.431592
+              ],
+              "radius_m": 0.438072,
+              "shown_yaw_margin_m": 2.74481,
+              "any_yaw_margin_m": 2.561928
+            }
+          },
+          "apricot_dormant": {
+            "near": {
+              "projected_x_m": [
+                -0.2601,
+                0.434763
+              ],
+              "radius_m": 0.442137,
+              "shown_yaw_margin_m": 2.7399,
+              "any_yaw_margin_m": 2.557863
+            },
+            "far": {
+              "projected_x_m": [
+                -0.25519,
+                0.431592
+              ],
+              "radius_m": 0.438072,
+              "shown_yaw_margin_m": 2.74481,
+              "any_yaw_margin_m": 2.561928
+            }
+          }
+        }
+      }
+    },
+    "channel_small_willow": {
+      "variant_ids": [
+        "willow"
+      ],
+      "center_x_m": -3.0,
+      "strip_half_width_m": 0.5,
+      "yaw_deg": 0.0,
+      "grades": [
+        {
+          "band_y_m": [
+            -0.25,
+            1.9
+          ],
+          "grade_range_m": [
+            -0.25,
+            -0.25
+          ],
+          "shown_yaw_margin_m": 0.366057,
+          "any_yaw_margin_m": 0.294552,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 2.805448,
+          "max_radius_m": 2.205448,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "willow": {
+              "near": {
+                "projected_x_m": [
+                  -1.804406,
+                  2.133943
+                ],
+                "radius_m": 2.205448,
+                "shown_yaw_margin_m": 0.366057,
+                "any_yaw_margin_m": 0.294552
+              },
+              "far": {
+                "projected_x_m": [
+                  -1.748953,
+                  2.018074
+                ],
+                "radius_m": 2.134859,
+                "shown_yaw_margin_m": 0.481926,
+                "any_yaw_margin_m": 0.365141
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.0,
+            2.15
+          ],
+          "grade_range_m": [
+            0.0,
+            0.0
+          ],
+          "shown_yaw_margin_m": 0.366057,
+          "any_yaw_margin_m": 0.294552,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 2.805448,
+          "max_radius_m": 2.205448,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "willow": {
+              "near": {
+                "projected_x_m": [
+                  -1.804406,
+                  2.133943
+                ],
+                "radius_m": 2.205448,
+                "shown_yaw_margin_m": 0.366057,
+                "any_yaw_margin_m": 0.294552
+              },
+              "far": {
+                "projected_x_m": [
+                  -1.748953,
+                  2.025136
+                ],
+                "radius_m": 2.134859,
+                "shown_yaw_margin_m": 0.474864,
+                "any_yaw_margin_m": 0.365141
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.15,
+            2.3
+          ],
+          "grade_range_m": [
+            0.15,
+            0.15
+          ],
+          "shown_yaw_margin_m": 0.366057,
+          "any_yaw_margin_m": 0.294552,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 2.805448,
+          "max_radius_m": 2.205448,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "willow": {
+              "near": {
+                "projected_x_m": [
+                  -1.805918,
+                  2.133943
+                ],
+                "radius_m": 2.205448,
+                "shown_yaw_margin_m": 0.366057,
+                "any_yaw_margin_m": 0.294552
+              },
+              "far": {
+                "projected_x_m": [
+                  -1.798995,
+                  2.029373
+                ],
+                "radius_m": 2.134859,
+                "shown_yaw_margin_m": 0.470627,
+                "any_yaw_margin_m": 0.365141
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.25,
+            2.4
+          ],
+          "grade_range_m": [
+            0.25,
+            0.25
+          ],
+          "shown_yaw_margin_m": 0.366057,
+          "any_yaw_margin_m": 0.294552,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 2.805448,
+          "max_radius_m": 2.205448,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "willow": {
+              "near": {
+                "projected_x_m": [
+                  -1.819861,
+                  2.133943
+                ],
+                "radius_m": 2.205448,
+                "shown_yaw_margin_m": 0.366057,
+                "any_yaw_margin_m": 0.294552
+              },
+              "far": {
+                "projected_x_m": [
+                  -1.798995,
+                  2.032178
+                ],
+                "radius_m": 2.134859,
+                "shown_yaw_margin_m": 0.467822,
+                "any_yaw_margin_m": 0.365141
+              }
+            }
+          }
+        },
+        {
+          "band_y_m": [
+            0.5,
+            2.65
+          ],
+          "grade_range_m": [
+            0.5,
+            0.5
+          ],
+          "shown_yaw_margin_m": 0.366057,
+          "any_yaw_margin_m": 0.294552,
+          "min_pivot_setback_any_yaw_including_reference_buffer_m": 2.805448,
+          "max_radius_m": 2.205448,
+          "within_reference_stem_envelope": false,
+          "classification": "reference_buffer_met_at_all_yaws",
+          "variants": {
+            "willow": {
+              "near": {
+                "projected_x_m": [
+                  -1.836061,
+                  2.133943
+                ],
+                "radius_m": 2.205448,
+                "shown_yaw_margin_m": 0.366057,
+                "any_yaw_margin_m": 0.294552
+              },
+              "far": {
+                "projected_x_m": [
+                  -1.798995,
+                  2.032178
+                ],
+                "radius_m": 2.134859,
+                "shown_yaw_margin_m": 0.467822,
+                "any_yaw_margin_m": 0.365141
+              }
+            }
+          }
+        }
+      ],
+      "continuous_grade_union": {
+        "band_y_m": [
+          -0.25,
+          2.65
+        ],
+        "grade_range_m": [
+          -0.25,
+          0.5
+        ],
+        "shown_yaw_margin_m": 0.366057,
+        "any_yaw_margin_m": 0.294552,
+        "min_pivot_setback_any_yaw_including_reference_buffer_m": 2.805448,
+        "max_radius_m": 2.205448,
+        "within_reference_stem_envelope": false,
+        "classification": "reference_buffer_met_at_all_yaws",
+        "variants": {
+          "willow": {
+            "near": {
+              "projected_x_m": [
+                -1.836061,
+                2.133943
+              ],
+              "radius_m": 2.205448,
+              "shown_yaw_margin_m": 0.366057,
+              "any_yaw_margin_m": 0.294552
+            },
+            "far": {
+              "projected_x_m": [
+                -1.798995,
+                2.032178
+              ],
+              "radius_m": 2.134859,
+              "shown_yaw_margin_m": 0.467822,
+              "any_yaw_margin_m": 0.365141
+            }
+          }
+        }
+      }
+    }
+  },
+  "negative_controls": {
+    "low_old_position": {
+      "variant_ids": [
+        "apricot"
+      ],
+      "center_x_m": -2.68,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0,
+      "band_y_m": [
+        0.0,
+        2.15
+      ],
+      "grade_range_m": [
+        0.0,
+        0.0
+      ],
+      "shown_yaw_margin_m": -1.139274,
+      "any_yaw_margin_m": -1.229731,
+      "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.009731,
+      "max_radius_m": 2.909731,
+      "within_reference_stem_envelope": false,
+      "classification": "intersects_or_touches_at_shown_yaw",
+      "variants": {
+        "apricot": {
+          "near": {
+            "projected_x_m": [
+              -2.505276,
+              2.819274
+            ],
+            "radius_m": 2.909731,
+            "shown_yaw_margin_m": -1.139274,
+            "any_yaw_margin_m": -1.229731
+          },
+          "far": {
+            "projected_x_m": [
+              -2.202214,
+              2.426631
+            ],
+            "radius_m": 2.50449,
+            "shown_yaw_margin_m": -0.746631,
+            "any_yaw_margin_m": -0.82449
+          }
+        }
+      },
+      "center_crossing_at_shown_yaw_m": 0.139274
+    },
+    "channel_wrong_variant": {
+      "variant_ids": [
+        "bank_willow"
+      ],
+      "center_x_m": -3.0,
+      "strip_half_width_m": 0.5,
+      "yaw_deg": 0.0,
+      "band_y_m": [
+        0.0,
+        2.15
+      ],
+      "grade_range_m": [
+        0.0,
+        0.0
+      ],
+      "shown_yaw_margin_m": -1.562718,
+      "any_yaw_margin_m": -1.617278,
+      "min_pivot_setback_any_yaw_including_reference_buffer_m": 4.717278,
+      "max_radius_m": 4.117278,
+      "within_reference_stem_envelope": false,
+      "classification": "intersects_or_touches_at_shown_yaw",
+      "variants": {
+        "bank_willow": {
+          "near": {
+            "projected_x_m": [
+              -2.542719,
+              4.062718
+            ],
+            "radius_m": 4.117278,
+            "shown_yaw_margin_m": -1.562718,
+            "any_yaw_margin_m": -1.617278
+          },
+          "far": {
+            "projected_x_m": [
+              -2.460889,
+              3.936216
+            ],
+            "radius_m": 3.990669,
+            "shown_yaw_margin_m": -1.436216,
+            "any_yaw_margin_m": -1.490669
+          }
+        }
+      }
+    },
+    "raised_path": {
+      "variant_ids": [
+        "training_apricot"
+      ],
+      "center_x_m": 4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0,
+      "band_y_m": [
+        0.5,
+        2.65
+      ],
+      "grade_range_m": [
+        0.5,
+        0.5
+      ],
+      "shown_yaw_margin_m": 2.738862,
+      "any_yaw_margin_m": 2.461169,
+      "min_pivot_setback_any_yaw_including_reference_buffer_m": 1.638831,
+      "max_radius_m": 0.538831,
+      "within_reference_stem_envelope": false,
+      "classification": "reference_buffer_met_at_all_yaws",
+      "variants": {
+        "training_apricot": {
+          "near": {
+            "projected_x_m": [
+              -0.261138,
+              0.4351
+            ],
+            "radius_m": 0.532333,
+            "shown_yaw_margin_m": 2.738862,
+            "any_yaw_margin_m": 2.467667
+          },
+          "far": {
+            "projected_x_m": [
+              -0.258404,
+              0.434763
+            ],
+            "radius_m": 0.538831,
+            "shown_yaw_margin_m": 2.741596,
+            "any_yaw_margin_m": 2.461169
+          }
+        }
+      }
+    }
+  }
+}

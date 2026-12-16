@@ -1,0 +1,182 @@
+{
+  "schema": "orom.j2.placement-clearance-inputs.v1",
+  "scope": "asset_evidence_only",
+  "sources": {
+    "base": {
+      "commit": "bdf0be4a95eb6a95c1fbb5e8e80c29f03cfdd58c",
+      "pr": 64,
+      "files": {
+        "assets/rural/reference_pack_lr053/inventory.json": "5ec13a6d9f7d28281822cd083974d8a33dae9114f1b6af2552dcf37b4c00c6fe",
+        "assets/rural/reference_pack_lr053/apricot_near.glb": "d0f676a0942e9788040a605ae57a6170097ce4b88b520ca3f86c7ba8dac3e44b",
+        "assets/rural/reference_pack_lr053/apricot_far.glb": "19924e18f2468fde4ec8e0edf03f5c72cea550ed1542225a709c2211012d103b",
+        "assets/rural/reference_pack_lr053/lr061/orchard/inventory.json": "b31e1b2a5c359f94fc571d2d1dcd39ede10351fc931963d8d9fbc968a2720308",
+        "assets/rural/reference_pack_lr053/lr061/orchard/training_apricot_near.glb": "807396ec887df3258ae8dc61c237604e808c181e2ec5a11a9f6c5939c6a2441a",
+        "assets/rural/reference_pack_lr053/lr061/orchard/training_apricot_far.glb": "30e6c45ff793446cffc192fd88db6196165eb881c6ea4ebcdf961c8bf2427809",
+        "assets/rural/reference_pack_lr053/lr061/riverside/inventory.json": "0709c5d155b756f44270b309954175fb534405d7482a6a73a6477740799d6c51",
+        "assets/rural/reference_pack_lr053/lr061/riverside/willow_near.glb": "1a294013ffcf33390a165478b3b6d5493a639c99589cf0219d1275488acad623",
+        "assets/rural/reference_pack_lr053/lr061/riverside/willow_far.glb": "cde02aa8d18b35d0c4e0fee94f36976f61785aa0f3e2fd53e53e8ec75ce6bd05",
+        "assets/rural/reference_pack_lr053/lr061/orchard/bank_willow_near.glb": "82806e2fed6e78f5c3f87095c02f439b8f0953adda9fdab2192a63a4821d6787",
+        "assets/rural/reference_pack_lr053/lr061/orchard/bank_willow_far.glb": "6489954f08c8766e053fca7bda6702ca99c456396439e4cb75b755a95aaeaf36"
+      }
+    },
+    "seasonal": {
+      "commit": "0a66d68c8b4996fe18590a38d97293a530b661fa",
+      "pr": 80,
+      "files": {
+        "assets/rural/reference_pack_lr053/lr072/inventory.json": "dcd73373c9196eaeb3f02185577b81773105428659fc2c74b02f1d1486835957",
+        "assets/rural/reference_pack_lr053/lr072/apricot_blossom_near.glb": "6739dfbef4eb19a94a47dd07dee6cd82e29ffe65adb610cd947c6efc7a7e1dc9",
+        "assets/rural/reference_pack_lr053/lr072/apricot_blossom_far.glb": "c603b536570bc267fe29f603ae30c3bd89f3b2774598916013dd1e3a8e77e297",
+        "assets/rural/reference_pack_lr053/lr072/apricot_fruit_near.glb": "518b3108e5670d1a187b0d8f3efda3f7f629367a926d5ca2447010cf3ed0e0cd",
+        "assets/rural/reference_pack_lr053/lr072/apricot_fruit_far.glb": "ccb4eadfd10a88b5458258c569df5a22bd5e2a61f7674e83ea26e8e685c71af3",
+        "assets/rural/reference_pack_lr053/lr072/apricot_autumn_near.glb": "f1b8463d1d921f00e55b2cc22a92e3f52b93b386f3456ca59c277d3d3a286fcd",
+        "assets/rural/reference_pack_lr053/lr072/apricot_autumn_far.glb": "b8716508c9afafa08253fa7f6aabd3fdc73a4ad7642af5a4f9a513ed690837c6",
+        "assets/rural/reference_pack_lr053/lr072/apricot_dormant_near.glb": "6a4987c646defad38b1b44bd1140e280b81f41393d7594f60e931f1fd210c83f",
+        "assets/rural/reference_pack_lr053/lr072/apricot_dormant_far.glb": "103c6ea9b1576f3635305bcaf4a6f75166b1f430f2af84212ede8deb7bf42a26"
+      }
+    },
+    "gallery": {
+      "commit": "6763d9cedcb2e59e0f1bc4f077802973e6bb9e75",
+      "pr": 88,
+      "files": {
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/build.py": "cf4e3a4a6b236103624791ac6e4dc5373b694ac6e17fd68d8a9ee051b78b95f5",
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/render.py": "929d865136e188df35f946fcdfcc18adffaffb35982c5981f9e76c996715b794",
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/sources.json": "f7fa3b529b21a4dd57827fed9a7418882d98c14a2dd0b141daa1fa502763bb0e",
+        "docs/evidence/lr053-rural-assets/asset-pack/lr075/media/data.js": "300c14a93b345e0eafb76f5162c1fde52ded783eed2fa02a801801beb450ae1b"
+      }
+    }
+  },
+  "variants": {
+    "apricot": {
+      "source": "base",
+      "inventory": "assets/rural/reference_pack_lr053/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/apricot_near.glb",
+        "far": "assets/rural/reference_pack_lr053/apricot_far.glb"
+      }
+    },
+    "training_apricot": {
+      "source": "base",
+      "inventory": "assets/rural/reference_pack_lr053/lr061/orchard/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr061/orchard/training_apricot_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr061/orchard/training_apricot_far.glb"
+      }
+    },
+    "willow": {
+      "source": "base",
+      "inventory": "assets/rural/reference_pack_lr053/lr061/riverside/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr061/riverside/willow_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr061/riverside/willow_far.glb"
+      }
+    },
+    "bank_willow": {
+      "source": "base",
+      "inventory": "assets/rural/reference_pack_lr053/lr061/orchard/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr061/orchard/bank_willow_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr061/orchard/bank_willow_far.glb"
+      }
+    },
+    "apricot_blossom": {
+      "source": "seasonal",
+      "inventory": "assets/rural/reference_pack_lr053/lr072/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr072/apricot_blossom_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr072/apricot_blossom_far.glb"
+      }
+    },
+    "apricot_fruit": {
+      "source": "seasonal",
+      "inventory": "assets/rural/reference_pack_lr053/lr072/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr072/apricot_fruit_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr072/apricot_fruit_far.glb"
+      }
+    },
+    "apricot_autumn": {
+      "source": "seasonal",
+      "inventory": "assets/rural/reference_pack_lr053/lr072/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr072/apricot_autumn_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr072/apricot_autumn_far.glb"
+      }
+    },
+    "apricot_dormant": {
+      "source": "seasonal",
+      "inventory": "assets/rural/reference_pack_lr053/lr072/inventory.json",
+      "tiers": {
+        "near": "assets/rural/reference_pack_lr053/lr072/apricot_dormant_near.glb",
+        "far": "assets/rural/reference_pack_lr053/lr072/apricot_dormant_far.glb"
+      }
+    }
+  },
+  "policy": {
+    "height_m": 2.15,
+    "grade_samples_m": [
+      -0.25,
+      0.0,
+      0.15,
+      0.25,
+      0.5
+    ],
+    "reference_extra_buffer_m": 0.1,
+    "reference_stem_envelope_m": 0.15,
+    "comparison_tolerance_m": 1e-06,
+    "strip_center_x_m": 0.0
+  },
+  "layouts": {
+    "orchard_low": {
+      "variant_ids": [
+        "apricot"
+      ],
+      "center_x_m": -4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0
+    },
+    "orchard_trained": {
+      "variant_ids": [
+        "training_apricot"
+      ],
+      "center_x_m": 4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0
+    },
+    "orchard_seasons": {
+      "variant_ids": [
+        "apricot_blossom",
+        "apricot_fruit",
+        "apricot_autumn",
+        "apricot_dormant"
+      ],
+      "center_x_m": 4.0,
+      "strip_half_width_m": 1.0,
+      "yaw_deg": 0.0
+    },
+    "channel_small_willow": {
+      "variant_ids": [
+        "willow"
+      ],
+      "center_x_m": -3.0,
+      "strip_half_width_m": 0.5,
+      "yaw_deg": 0.0
+    }
+  },
+  "negative_controls": {
+    "low_old_position": {
+      "layout": "orchard_low",
+      "center_x_m": -2.68
+    },
+    "channel_wrong_variant": {
+      "layout": "channel_small_willow",
+      "variant_ids": [
+        "bank_willow"
+      ]
+    },
+    "raised_path": {
+      "layout": "orchard_trained",
+      "grade_m": 0.5,
+      "min_band_stem_excess_m": 0.38
+    }
+  }
+}
