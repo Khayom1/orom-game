@@ -455,7 +455,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: inventory at least 21 distinct placed/spawned vehicle instances and at least seven distinct playable types, demonstrate ordinary gameplay availability, representative colors and class differences, exact commits and signed APK provenance, measured performance and regression evidence under LR-040/042/046/047. Do not count duplicate test-only spawns or recolors as new types. Follow LR-037/045 and zero additional cost.
 
 ### LR-049 — Living rural population: 40 households and 120–240 persistent NPCs
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / multiple dedicated NPC engineering workers, not a single worker
 - Owner direction: redesign and substantially improve the NPC system. Implement at least 40 distinct resident families, each with 3–6 unique persistent NPC members, yielding 120–240 residents for the initial 40 families. Include varied household structures such as parents and children, grandparents and grandchildren, and multigenerational households. Use credible contemporary rural Tajikistan demographic and cultural references; avoid stereotypes. Assign each household a real accessible home or courtyard and persistent family relationships, identities and routines.
 - Delegate separate scopes to multiple verified GPT-6.3 Astra Ultra workers under LR-037/046/047: population data and family relationships; character models/materials/clothing and age-appropriate visual diversity; rigging/locomotion/animation; daily schedules and social behavior; navigation and physical interaction; spatial audio and original/licensed voices; household/world integration; mobile optimization and regression acceptance. Coordinate shared files and dependencies; no single-worker bottleneck where capacity allows.
@@ -566,3 +566,5 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-048 · NEW → ACCEPTED · Scope fixed at at least 21 real instances and seven physically distinct types. First qualified worker to implement original sedan and hatchback after LR-046 evidence; shared placement, persistence and streaming will be coordinated separately. No recolor or QA-only counts.
 
 - 2026-12-16 UTC · JARVIS · LR-048 · ACCEPTED → IN_PROGRESS · Two verified Astra Ultra workers implementing compact sedan/hatchback and minibus in disjoint files; separate logical fleet placement, persistence, light cargo, and final native signed-device gate remain.
+
+- 2026-12-16 UTC · JARVIS · LR-049 · NEW → IN_PROGRESS · Verified Astra Ultra roster/relationships worker assigned after actual courtyards #27. Separate art, locomotion, schedule/navigation, housing, audio and performance scopes remain queued by capacity; roster is not a count of integrated residents.
