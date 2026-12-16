@@ -526,7 +526,7 @@ func sample()->bool:
 			var collider:=hit.get_collider()
 			if collider is AnimatableBody3D and collider.collision_layer==16:
 				measure.layer16_contacts[i]+=1
-			elif collider==world.player or collider in animals:
+			elif collider is CharacterBody3D and (collider==world.player or collider in animals):
 				fault="physical collision with player/dam/calf "+str(i)
 				return false
 		_last[i]=p
