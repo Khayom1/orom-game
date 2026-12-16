@@ -807,6 +807,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Assigned to: JARVIS 1 and JARVIS 2 independently.
 - Owner asks current number of free agents. Immediately report timestamped observed active Persistent workers, idle/unassigned handles, finished handles, blocked workers and vacant seats out of six, excluding coordinator. Include current assignments; distinguish unavailable observations from zero. Do not interrupt work or launch workers solely for this report; retain standing productive refill instruction and report snapshot accurately.
 
+### LR-101 — Conditional J2 productive backlog refill for consolidated release
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively.
+- Owner requests new concrete work if J2 has no assignments. First verify actual roster and LR-100, preserve ongoing work, then fill genuinely vacant seats up to six Persistent workers with nonoverlapping tasks. Prioritize J1-requested source blockers; do not redo completed LR-097 lanes.
+- Suggested distinct new source-only deliverables where gaps are confirmed: (1) exact post-LR097 opt-in catalog overlay with dependency/conflict checks, preserving frozen v2; (2) independent overlay consumer/rollback negative tests; (3) original reusable rural building signage assets only on J1 request, otherwise audit and repair missing material/UV defects; (4) measured asset texture/mipmap and mesh memory optimization with visual equivalence, not transport-only savings; (5) audit and repair remaining asset collision/LOD contract gaps not covered by accepted packages; (6) exact integration handoff inventory and executable compatibility checks for J1's pinned candidate, without touching runtime. Each lane must deliver substantive implementation or defect repair with independent review and repeatable evidence; skip already satisfied scopes and choose real remaining J2 work instead.
+- No J1 audio, menu, spawn, native placement or runtime edits; no extra spending, quota bypass, APK, APK-triggering PR/CI or protected merge. Report actual assignments and admissions, and genuine blockers; no artificial busywork.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
