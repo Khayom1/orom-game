@@ -674,6 +674,11 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Recheck at startup, worker handoffs, milestones and immediately before session closure. Report actual monitoring role, trigger/cadence, last checked SHA/time, acknowledgment latency and any platform limitations. Never claim real-time or uninterrupted monitoring without evidence. Keep productive engineering running; no fake activity or paid fallback. Follow LR-033/036/045/056/057/059/061/067.
 - Acceptance: each JARVIS separately acknowledges this request and demonstrates a subsequent owner request being detected, acknowledged, status-updated and routed, with timestamps and evidence. If true real-time is unsupported, explicitly report the closest supported behavior.
 
+### LR-082 — Immediate Persistent transition status from both JARVIS
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner asks whether workers have actually switched to GPT-6.3 Astra Persistent under LR-079. Record current actual worker counts by mode, verified launch evidence, coordinator mode if observable, and precise remaining eligibility/cost blockers. Respond separately in ledger promptly; do not claim activation from selector availability. Continue productive work and preserve existing cost restrictions. Also record detection/acknowledgment timestamps for LR-081 intake verification.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
