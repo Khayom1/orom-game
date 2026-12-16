@@ -1,0 +1,365 @@
+{
+  "author": "c42017117ae571f50ea2c4bdeb1d9a1ab0e2e274bc8b2828ee15ab88424602b9",
+  "checks": [
+    "prior author and independent peer receipt counts",
+    "exact v1.1 author totals and unchanged membership count",
+    "exact underlying stock commit/tree rehashed",
+    "independently rehashed exact stock game/player.gd",
+    "independently rehashed exact stock game/npc.gd",
+    "independently rehashed exact stock game/swim_motion.gd",
+    "independently rehashed exact stock game/rural_layout.gd",
+    "independently rehashed exact stock game/rural_bridge.gd",
+    "independently rehashed exact stock game/rural_world.gd",
+    "independently rehashed exact stock game/shore.gd",
+    "independently rehashed exact stock game/main.gd",
+    "independently rehashed exact stock game/product_world.gd",
+    "independently rehashed exact stock game/stone.gd",
+    "independently rehashed exact stock qa/swimming_test.gd",
+    "independently rehashed exact stock qa/rural_water_test.gd",
+    "independently rehashed exact stock qa/swim_objects_test.gd",
+    "independently rehashed exact stock qa/npc_swimming_test.gd",
+    "independently rehashed exact stock docs/SWIMMING_LR004.md",
+    "independently rehashed exact stock docs/NPC_SWIMMING_LR004.md",
+    "independently rehashed exact stock docs/QUALITY_LIVE_REQUESTS.md",
+    "independently rehashed exact stock docs/ENGINEERING_CHECKPOINT.md",
+    "independently rehashed exact stock docs/evidence/lr006/receipt.json",
+    "stock 48/.29 Player capsule and 45/.30 NPC references verified separately",
+    "historical Player raw floor and specific NPC blend guard exactly retained",
+    "authored membership code literal match with original author",
+    "prior independent water/bridge evidence separately remains exact",
+    "pinned double role floor limit local_player",
+    "exact role cutoff ('local_player', 47.99998): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_player', 47.99998)",
+    "component-quantized, not native ('local_player', 47.99998): unchanged and no native/contact/write authority",
+    "exact role cutoff ('local_player', 48.0): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_player', 48.0)",
+    "component-quantized, not native ('local_player', 48.0): unchanged and no native/contact/write authority",
+    "exact role cutoff ('local_player', 48.00002): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_player', 48.00002)",
+    "component-quantized, not native ('local_player', 48.00002): unchanged and no native/contact/write authority",
+    "exact role cutoff ('local_player', 46): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_player', 46)",
+    "component-quantized, not native ('local_player', 46): unchanged and no native/contact/write authority",
+    "off-axis scaled normalized proof ('local_player', 48.013, 1.0007): unchanged and no native/contact/write authority",
+    "raw Y comparison is intentionally misleading ('local_player', 48.013, 1.0007)",
+    "norm-based pure decision or excess-length guard ('local_player', 48.013, 1.0007)",
+    "off-axis scaled normalized proof ('local_player', 47.987, 0.9993): unchanged and no native/contact/write authority",
+    "raw Y comparison is intentionally misleading ('local_player', 47.987, 0.9993)",
+    "norm-based pure decision or excess-length guard ('local_player', 47.987, 0.9993)",
+    "off-axis scaled normalized proof ('local_player', 47.987, 1.002): unchanged and no native/contact/write authority",
+    "norm-based pure decision or excess-length guard ('local_player', 47.987, 1.002)",
+    "down/zero/wall ('local_player', Vec3(x=0, y=-1, z=0)): unchanged and no native/contact/write authority",
+    "direction doesn't count as feet ('local_player', Vec3(x=0, y=-1, z=0))",
+    "down/zero/wall ('local_player', Vec3(x=0, y=0, z=0)): unchanged and no native/contact/write authority",
+    "direction doesn't count as feet ('local_player', Vec3(x=0, y=0, z=0))",
+    "down/zero/wall ('local_player', Vec3(x=-1, y=0, z=0)): unchanged and no native/contact/write authority",
+    "direction doesn't count as feet ('local_player', Vec3(x=-1, y=0, z=0))",
+    "signed sole envelope ('local_player', -0.29, 0): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_player', -0.29, 0)",
+    "signed sole envelope ('local_player', 0.29, 0): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_player', 0.29, 0)",
+    "signed sole envelope ('local_player', 0.29, 1e-07): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_player', 0.29, 1e-07)",
+    "signed sole envelope ('local_player', -0.177, -0.236): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_player', -0.177, -0.236)",
+    "signed sole envelope ('local_player', -0.3, 0): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_player', -0.3, 0)",
+    "implicit zero-tick fixture local_player: unchanged and no native/contact/write authority",
+    "history now carries explicit owner-role local_player",
+    "same-role follow-on local_player: unchanged and no native/contact/write authority",
+    "same role advances without a detached start local_player",
+    "whole-frame role rewrite local_player: unchanged and no native/contact/write authority",
+    "whole-frame role rewrite local_player: exact no-state hold",
+    "foreign water tagged role local_player: unchanged and no native/contact/write authority",
+    "foreign water tagged role local_player: exact no-state hold",
+    "foreign sole tagged role local_player: unchanged and no native/contact/write authority",
+    "foreign sole can't replace valid bed for same receiver local_player",
+    "implicit late reset local_player: unchanged and no native/contact/write authority",
+    "implicit late reset local_player: exact no-state hold",
+    "marker borrowed from another role local_player: unchanged and no native/contact/write authority",
+    "marker borrowed from another role local_player: exact no-state hold",
+    "marker tick coerced to float local_player: unchanged and no native/contact/write authority",
+    "marker tick coerced to float local_player: exact no-state hold",
+    "native-looking marker discriminator local_player: unchanged and no native/contact/write authority",
+    "native-looking marker discriminator local_player: exact no-state hold",
+    "adding spoofed grant to marker local_player: unchanged and no native/contact/write authority",
+    "adding spoofed grant to marker local_player: exact no-state hold",
+    "marker and existing history local_player: unchanged and no native/contact/write authority",
+    "marker and existing history local_player: exact no-state hold",
+    "matching detached marker local_player: unchanged and no native/contact/write authority",
+    "intentionally reproducible synthetic marker without history local_player: unchanged and no native/contact/write authority",
+    "explicit deterministic bootstrap is not replay protection local_player",
+    "returned history prevents same-tick continuation local_player: unchanged and no native/contact/write authority",
+    "returned history prevents same-tick continuation local_player: exact no-state hold",
+    "pinned double role floor limit local_npc",
+    "exact role cutoff ('local_npc', 44.99998): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_npc', 44.99998)",
+    "component-quantized, not native ('local_npc', 44.99998): unchanged and no native/contact/write authority",
+    "exact role cutoff ('local_npc', 45.0): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_npc', 45.0)",
+    "component-quantized, not native ('local_npc', 45.0): unchanged and no native/contact/write authority",
+    "exact role cutoff ('local_npc', 45.00002): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_npc', 45.00002)",
+    "component-quantized, not native ('local_npc', 45.00002): unchanged and no native/contact/write authority",
+    "exact role cutoff ('local_npc', 46): unchanged and no native/contact/write authority",
+    "inclusive cosine cutoff and corresponding pure-mode consequence ('local_npc', 46)",
+    "component-quantized, not native ('local_npc', 46): unchanged and no native/contact/write authority",
+    "off-axis scaled normalized proof ('local_npc', 45.013, 1.0007): unchanged and no native/contact/write authority",
+    "raw Y comparison is intentionally misleading ('local_npc', 45.013, 1.0007)",
+    "norm-based pure decision or excess-length guard ('local_npc', 45.013, 1.0007)",
+    "off-axis scaled normalized proof ('local_npc', 44.987, 0.9993): unchanged and no native/contact/write authority",
+    "raw Y comparison is intentionally misleading ('local_npc', 44.987, 0.9993)",
+    "norm-based pure decision or excess-length guard ('local_npc', 44.987, 0.9993)",
+    "off-axis scaled normalized proof ('local_npc', 44.987, 1.002): unchanged and no native/contact/write authority",
+    "norm-based pure decision or excess-length guard ('local_npc', 44.987, 1.002)",
+    "down/zero/wall ('local_npc', Vec3(x=0, y=-1, z=0)): unchanged and no native/contact/write authority",
+    "direction doesn't count as feet ('local_npc', Vec3(x=0, y=-1, z=0))",
+    "down/zero/wall ('local_npc', Vec3(x=0, y=0, z=0)): unchanged and no native/contact/write authority",
+    "direction doesn't count as feet ('local_npc', Vec3(x=0, y=0, z=0))",
+    "down/zero/wall ('local_npc', Vec3(x=-1, y=0, z=0)): unchanged and no native/contact/write authority",
+    "direction doesn't count as feet ('local_npc', Vec3(x=-1, y=0, z=0))",
+    "signed sole envelope ('local_npc', -0.29, 0): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_npc', -0.29, 0)",
+    "signed sole envelope ('local_npc', 0.29, 0): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_npc', 0.29, 0)",
+    "signed sole envelope ('local_npc', 0.29, 1e-07): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_npc', 0.29, 1e-07)",
+    "signed sole envelope ('local_npc', -0.177, -0.236): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_npc', -0.177, -0.236)",
+    "signed sole envelope ('local_npc', -0.3, 0): unchanged and no native/contact/write authority",
+    "common .29 fixture evidence not NPC clearance ('local_npc', -0.3, 0)",
+    "implicit zero-tick fixture local_npc: unchanged and no native/contact/write authority",
+    "history now carries explicit owner-role local_npc",
+    "same-role follow-on local_npc: unchanged and no native/contact/write authority",
+    "same role advances without a detached start local_npc",
+    "whole-frame role rewrite local_npc: unchanged and no native/contact/write authority",
+    "whole-frame role rewrite local_npc: exact no-state hold",
+    "foreign water tagged role local_npc: unchanged and no native/contact/write authority",
+    "foreign water tagged role local_npc: exact no-state hold",
+    "foreign sole tagged role local_npc: unchanged and no native/contact/write authority",
+    "foreign sole can't replace valid bed for same receiver local_npc",
+    "implicit late reset local_npc: unchanged and no native/contact/write authority",
+    "implicit late reset local_npc: exact no-state hold",
+    "marker borrowed from another role local_npc: unchanged and no native/contact/write authority",
+    "marker borrowed from another role local_npc: exact no-state hold",
+    "marker tick coerced to float local_npc: unchanged and no native/contact/write authority",
+    "marker tick coerced to float local_npc: exact no-state hold",
+    "native-looking marker discriminator local_npc: unchanged and no native/contact/write authority",
+    "native-looking marker discriminator local_npc: exact no-state hold",
+    "adding spoofed grant to marker local_npc: unchanged and no native/contact/write authority",
+    "adding spoofed grant to marker local_npc: exact no-state hold",
+    "marker and existing history local_npc: unchanged and no native/contact/write authority",
+    "marker and existing history local_npc: exact no-state hold",
+    "matching detached marker local_npc: unchanged and no native/contact/write authority",
+    "intentionally reproducible synthetic marker without history local_npc: unchanged and no native/contact/write authority",
+    "explicit deterministic bootstrap is not replay protection local_npc",
+    "returned history prevents same-tick continuation local_npc: unchanged and no native/contact/write authority",
+    "returned history prevents same-tick continuation local_npc: exact no-state hold",
+    "deep true-bed fixture: unchanged and no native/contact/write authority",
+    "illustrative pitched sole ignored: unchanged and no native/contact/write authority",
+    "historic Player false exit, NPC guard keeps swim, v1.1 rejects pitched support",
+    "shifted exact shoreline route 6: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route -1: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route -7: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route -9: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route -10: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route -4: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route -2: unchanged and no native/contact/write authority",
+    "shifted exact shoreline route 6: unchanged and no native/contact/write authority",
+    "one entry/exit and exact prior independent route per-step modes",
+    "independently retained nominal stream membership and deliberately synthetic deck",
+    "dataset's f32 projection is recorded, not asserted as simulation",
+    "all candidate and original file inventories reverified after peer"
+  ],
+  "current_actor_support_observed": false,
+  "finding": "ROLE_AND_DETACHED_START_PORTABLE_CORRECTION_CONFIRMED__NATIVE_AND_GRAFT_HOLD",
+  "native_started": false,
+  "new_checks": 169,
+  "prior_author": "e656fc8e97e47600270248153cff592f90dad2745738ac580bbeacb8fb156891",
+  "prior_peer": "4d6418356ff297580f98e31a305527cffb7fd1522de49263ddd81af960c78626",
+  "real_freshness_or_scene_mount_verified": false,
+  "schema": "orom.lr113.a.swim-ownership-v1.1-independent-review/1",
+  "source_receipt": "4e472ad039a7c98f394c2997684b756fba647f9d19ef064ef839f53a2af18732",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_or_author_edited": false,
+  "witness": {
+    "component_quantization_changes": 1,
+    "component_quantization_only": [
+      [
+        "local_player",
+        47.99998,
+        true,
+        true,
+        [
+          -0.7431445717811584,
+          0.6691308617591858,
+          0.0
+        ]
+      ],
+      [
+        "local_player",
+        48.0,
+        true,
+        true,
+        [
+          -0.7431448101997375,
+          0.6691306233406067,
+          0.0
+        ]
+      ],
+      [
+        "local_player",
+        48.00002,
+        false,
+        false,
+        [
+          -0.7431450486183167,
+          0.6691303253173828,
+          0.0
+        ]
+      ],
+      [
+        "local_player",
+        46,
+        true,
+        true,
+        [
+          -0.7193397879600525,
+          0.6946583986282349,
+          0.0
+        ]
+      ],
+      [
+        "local_npc",
+        44.99998,
+        true,
+        true,
+        [
+          -0.7071065306663513,
+          0.7071070075035095,
+          0.0
+        ]
+      ],
+      [
+        "local_npc",
+        45.0,
+        true,
+        false,
+        [
+          -0.7071067690849304,
+          0.7071067690849304,
+          0.0
+        ]
+      ],
+      [
+        "local_npc",
+        45.00002,
+        false,
+        false,
+        [
+          -0.7071070075035095,
+          0.7071065306663513,
+          0.0
+        ]
+      ],
+      [
+        "local_npc",
+        46,
+        false,
+        false,
+        [
+          -0.7193397879600525,
+          0.6946583986282349,
+          0.0
+        ]
+      ]
+    ],
+    "pitched_depth_player": 0.82,
+    "pitched_source_bed": -1.7687142078657407,
+    "role_limits": [
+      [
+        "local_player",
+        47.99998,
+        true
+      ],
+      [
+        "local_player",
+        48.0,
+        true
+      ],
+      [
+        "local_player",
+        48.00002,
+        false
+      ],
+      [
+        "local_player",
+        46,
+        true
+      ],
+      [
+        "local_npc",
+        44.99998,
+        true
+      ],
+      [
+        "local_npc",
+        45.0,
+        true
+      ],
+      [
+        "local_npc",
+        45.00002,
+        false
+      ],
+      [
+        "local_npc",
+        46,
+        false
+      ]
+    ],
+    "route": [
+      [
+        "dry_supported",
+        0,
+        0
+      ],
+      [
+        "wade",
+        0,
+        0
+      ],
+      [
+        "swim",
+        1,
+        0
+      ],
+      [
+        "swim",
+        1,
+        0
+      ],
+      [
+        "swim",
+        1,
+        0
+      ],
+      [
+        "in_water_unproved_standing",
+        1,
+        1
+      ],
+      [
+        "wade",
+        1,
+        1
+      ],
+      [
+        "dry_supported",
+        1,
+        1
+      ]
+    ],
+    "scope": "normalized portable evidence only; no actual contact, physics timing, native f32 or runtime custody"
+  }
+}

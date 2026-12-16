@@ -1,0 +1,458 @@
+{
+  "candidate_sha256": "4f8e51cb64d04bb7a5f957bac0de8649d50a6b32adb370bc10a1086a266a3766",
+  "checks": {
+    "actual_layout_deck_and_water_distinct_at_authored_center": 3,
+    "adversarial_raw_y_meets_cutoff_but_direction_not_floor": 2,
+    "all_native_movement_contact_save_authority_false": 735,
+    "angle_boundary_refs_from_exact_role_source": 1,
+    "authored_static_bridge_is_separate_from_water_foot_receipts": 1,
+    "authored_water_membership_exact_method_unchanged_from_predecessor": 1,
+    "authoritative_dry_best_effort_scope_clears_only_projected_swim": 1,
+    "canonical_normal_at_each_role_exact_cutoff_is_inclusive": 2,
+    "common_conservative_horizontal_evidence_cap_not_native_clearance": 56,
+    "construction_probe_from_exact_public_boundaries": 7,
+    "degenerate_or_nonnormal_floor_vectors_fall_back_to_authored_bed": 8,
+    "determinate_original_npc_escape_at_both_limits_and_between": 1,
+    "elevated_shallow_stream_stays_wading_at_local_level": 2,
+    "exact_authored_site_membership_nominal_portable_not_native": 488,
+    "exact_distinct_npc_capsule_and_floor_parameters": 1,
+    "exact_distinct_player_capsule_and_floor_parameters": 1,
+    "exact_earlier_peer_support_policy_drift_under_review": 1,
+    "exact_named_function_exists": 38,
+    "exact_source_sha256_and_git_blob": 29,
+    "exact_stock_player_position_fallback_differs_from_npc_pose_guard": 1,
+    "exact_three_separate_authored_bridge_rows": 1,
+    "exact_v1_allowed_fully_retagged_frame_against_other_roles_history": 2,
+    "exactly_scoped_late_fixture_start_is_explicit_source_only": 12,
+    "explicit_invalid_samples_dont_replace_valid_history": 365,
+    "explicit_late_fixture_start_is_deterministic_not_live_replay_custody": 12,
+    "explicitly_synthetic_upper_creek_deck_does_not_adopt_water_as_wading": 2,
+    "fixture_marker_cannot_conflict_with_existing_history": 12,
+    "foreign_or_mistyped_sole_role_cannot_replace_bed": 8,
+    "history_and_duplicate_recipient_scope_is_exact": 10,
+    "hypothetical_pitched_floor_uses_actual_authored_stock_shore_reference": 1,
+    "known_stock_creek_surface_84p5": 1,
+    "late_start_exact_type_shape_role_and_current_sample_required": 168,
+    "layout_deck_cannot_supply_current_recipient_sole": 3,
+    "lr001_to_006_keep_separate_historical_scope": 1,
+    "missing_history_at_nonzero_tick_does_not_reinitialize_without_typed_start": 12,
+    "nan_personal_support_is_not_accepted": 1,
+    "native_reports_are_historical_source_not_rerun": 1,
+    "new_pitched_contact_ignores_body_origin_substitution": 1,
+    "new_synthetic_epoch_needs_fresh_history": 1,
+    "new_witness_records_exact_stock_20_stream_points": 1,
+    "no_authored_membership_transfer_by_renaming": 14,
+    "no_genesis_marker_needed_after_current_same_role_history": 2,
+    "no_partial_fixture_start": 96,
+    "no_role_migration_even_when_all_current_sample_rows_are_retagged": 2,
+    "no_stale_v1_history_or_missing_role_reinterpreted": 2,
+    "nonfinite_world_pose_not_dry_authority": 1,
+    "normalized_role_specific_floor_slope_bound_off_axis": 176,
+    "old_pitched_generic_floor_false_exit_exact_scalar_replay": 1,
+    "one_entry_one_exit_no_threshold_flicker_on_portable_route": 1,
+    "one_local_recipient_no_replica_or_object_authority": 6,
+    "only_constant_expression_translation": 53,
+    "only_pure_source_opcodes": 5097,
+    "only_whitelisted_pure_source_calls": 262,
+    "only_whitelisted_value_attributes": 120,
+    "ordinary_shore_to_wade_to_swim_to_wade_to_ground": 8,
+    "prior_peer_and_author_report_link": 1,
+    "published_enter_boundary_inclusive_both_dimensions": 9,
+    "published_leave_boundary_strict_both_dimensions": 9,
+    "pure_model_never_mutates_input_history_or_start": 735,
+    "radial_footprint_is_not_per_axis_extent": 16,
+    "remaining_capsule_radii_are_source_references_only": 1,
+    "replay_exact_v1_shared_cutoff_vs_v11_roles": 16,
+    "retained_exact_shore_lower_branch": 1,
+    "scaled_steep_offaxis_normal_does_not_restore_spurious_sole": 2,
+    "sealed_lineage_direct_only": 8,
+    "sealed_lineage_named_hash": 8,
+    "sealed_named_lineage_inventory": 2,
+    "source_proposal_sha256_on_all_verification_paths": 1,
+    "stable_direct_source_preimage": 29,
+    "standalone_gdscript_grammar_only": 1,
+    "stock_airborne_and_replica_observations_are_different": 1,
+    "stock_player_swim_buoyancy_preexisting_not_surface_walk": 1,
+    "stock_stone_release_and_cooldown_preserved_as_documents": 1,
+    "stock_walk_surface_is_not_the_true_under_bridge_bed": 1,
+    "synthetic_static_submerged_rock_support_yields_wade_not_swim": 1,
+    "thresholds_are_identical_not_relaxed": 1,
+    "tick_zero_is_a_documented_synthetic_genesis": 2,
+    "typed_qualifying_standing_shelf_does_not_invent_water_motion": 1,
+    "unproved_sole_never_replaces_authored_bed": 20,
+    "upper_creek_deck_is_explicitly_synthetic_no_authored_deck": 1,
+    "using_the_returned_history_does_not_reaccept_same_tick": 12,
+    "valid_slope_and_owned_signed_position_attest_only_reference": 1,
+    "water_bed_row_role_required_and_unambiguous": 2,
+    "wet_depth_and_above_surface_thresholds_not_promoted_to_swim": 9
+  },
+  "engine_or_native_proven": false,
+  "examples": {
+    "actual_stock_bed_hypothetical_pitched_contact": {
+      "at": [
+        0,
+        -0.82,
+        -9
+      ],
+      "current_native_contact_observed": false,
+      "new": {
+        "authored_bed_reference": -1.7687142078657407,
+        "decision_bed_reference": -1.7687142078657407,
+        "depth": 1.7687142078657407,
+        "dry_footing_reference": false,
+        "foot_contact_reference": false,
+        "immersion": 0.82,
+        "may_apply_motion": false,
+        "may_claim_live_authority": false,
+        "may_emit_contact": false,
+        "may_write_position_or_save": false,
+        "mode": "swim",
+        "native_observed": false,
+        "reason": "fixture_source_classification_only",
+        "schema": "orom.lr113.inert-swim-ownership/2",
+        "sole_used": false,
+        "state": {
+          "active": true,
+          "entries": 1,
+          "epoch": 1,
+          "exits": 0,
+          "receiver": "stock_player",
+          "role": "local_player",
+          "schema": "orom.lr113.inert-swim-ownership/2",
+          "tick": 9,
+          "wet": true,
+          "world": "stock_world"
+        },
+        "status": "advice"
+      },
+      "old_npc_guarded": {
+        "active": true,
+        "bed": -1.7687142078657407,
+        "depth": 1.7687142078657407,
+        "entries": 1,
+        "exits": 0,
+        "immersion": 0.82,
+        "in_water": true
+      },
+      "old_player": {
+        "active": false,
+        "bed": -0.82,
+        "depth": 0.82,
+        "entries": 1,
+        "exits": 1,
+        "immersion": 0.82,
+        "in_water": true
+      },
+      "old_without_floor": {
+        "active": true,
+        "bed": -1.7687142078657407,
+        "depth": 1.7687142078657407,
+        "entries": 1,
+        "exits": 0,
+        "immersion": 0.82,
+        "in_water": true
+      },
+      "source_shore_bed": -1.7687142078657407
+    },
+    "bridge_layout_separate_not_current_sole": [
+      {
+        "bridge": "valley",
+        "center": [
+          -147.7,
+          41.9826086956522,
+          999.791304347826
+        ],
+        "deck_layout_reference": 41.9826086956522,
+        "native_support_observed": false,
+        "water_layout_reference": 38.08452173913044
+      },
+      {
+        "bridge": "lower",
+        "center": [
+          -83.2352941176471,
+          14.3455882352941,
+          402.352941176471
+        ],
+        "deck_layout_reference": 14.3455882352941,
+        "native_support_observed": false,
+        "water_layout_reference": 10.323529411764722
+      },
+      {
+        "bridge": "shore",
+        "center": [
+          -27.5704225352113,
+          9.91549295774648,
+          312.077464788732
+        ],
+        "deck_layout_reference": 9.91549295774648,
+        "native_support_observed": false,
+        "water_layout_reference": 5.628521126760558
+      }
+    ],
+    "exact_v1_npc_steep_support_false_accepts_now_held_as_sole": [
+      {
+        "degrees": 45.00001,
+        "new_used": false,
+        "old_used": true,
+        "role": "local_npc"
+      },
+      {
+        "degrees": 46.0,
+        "new_used": false,
+        "old_used": true,
+        "role": "local_npc"
+      },
+      {
+        "degrees": 47.99999,
+        "new_used": false,
+        "old_used": true,
+        "role": "local_npc"
+      },
+      {
+        "degrees": 48.0,
+        "new_used": false,
+        "old_used": true,
+        "role": "local_npc"
+      }
+    ],
+    "local_npc_authored_stream": {
+      "actual_authored_deck": false,
+      "synthetic_upper_creek_deck_mode": "dry_supported",
+      "wade": "wade"
+    },
+    "local_npc_distinct_stock_capsule_and_floor_fixture": {
+      "native_clearance_observed": false,
+      "sole_fixture_cap_m": 0.29,
+      "stock_angle_max_deg": 45.0,
+      "stock_capsule_radius_m": 0.3
+    },
+    "local_player_authored_stream": {
+      "actual_authored_deck": false,
+      "synthetic_upper_creek_deck_mode": "dry_supported",
+      "wade": "wade"
+    },
+    "local_player_distinct_stock_capsule_and_floor_fixture": {
+      "native_clearance_observed": false,
+      "sole_fixture_cap_m": 0.29,
+      "stock_angle_max_deg": 48.0,
+      "stock_capsule_radius_m": 0.29
+    },
+    "role_and_fixture_history_boundary": {
+      "local_npc": [
+        "late_frame_requires_typed_fixture_start",
+        "stale_or_foreign_history",
+        "fixture_source_classification_only"
+      ],
+      "local_player": [
+        "late_frame_requires_typed_fixture_start",
+        "stale_or_foreign_history",
+        "fixture_source_classification_only"
+      ]
+    },
+    "shore_route_portable": [
+      {
+        "foot_owned": true,
+        "mode": "dry_supported",
+        "swim": false,
+        "wet": false,
+        "z": 6
+      },
+      {
+        "foot_owned": true,
+        "mode": "wade",
+        "swim": false,
+        "wet": true,
+        "z": -1
+      },
+      {
+        "foot_owned": true,
+        "mode": "swim",
+        "swim": true,
+        "wet": true,
+        "z": -8
+      },
+      {
+        "foot_owned": false,
+        "mode": "swim",
+        "swim": true,
+        "wet": true,
+        "z": -10
+      },
+      {
+        "foot_owned": false,
+        "mode": "swim",
+        "swim": true,
+        "wet": true,
+        "z": -9
+      },
+      {
+        "foot_owned": false,
+        "mode": "in_water_unproved_standing",
+        "swim": false,
+        "wet": true,
+        "z": -4
+      },
+      {
+        "foot_owned": true,
+        "mode": "wade",
+        "swim": false,
+        "wet": true,
+        "z": -1
+      },
+      {
+        "foot_owned": true,
+        "mode": "dry_supported",
+        "swim": false,
+        "wet": false,
+        "z": 6
+      }
+    ],
+    "upper_creek_explicitly_synthetic_deck": {
+      "at": [
+        420.0,
+        86.9,
+        1472.5
+      ],
+      "mode_with_synthetic_sole": "dry_supported",
+      "source_authored_deck": false
+    }
+  },
+  "historic_not_rerun": {
+    "LAN_two_scenes": 61,
+    "NPC_local": 27,
+    "acknowledged_package": "LR-001 through LR-006",
+    "full_main_controls_and_props_later": 18,
+    "physical_A35": false,
+    "retained_water": 28,
+    "swimming_two_basin_native": 35
+  },
+  "independent_prior_manifest": "4d6418356ff297580f98e31a305527cffb7fd1522de49263ddd81af960c78626",
+  "independent_prior_receipt": "42161fc83577a78361906fb7344228b9ccbe61ec2e9da3c240ffe109a38bc61c",
+  "pinned": [
+    {
+      "bytes": 12101,
+      "git_blob": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+      "path": "game/player.gd",
+      "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+    },
+    {
+      "bytes": 20752,
+      "git_blob": "53698e8d3f7d32e7327e7a5d6c4c493073e70c31",
+      "path": "game/npc.gd",
+      "sha256": "2c8c98cd7a658ebb1f5d93ef0feca0614b622bafd3d072c8ab24940906dad726"
+    },
+    {
+      "bytes": 3688,
+      "git_blob": "f5d725786ecbca768e46b76cee2a30d6eb7a7850",
+      "path": "game/swim_motion.gd",
+      "sha256": "2e97d7d8e91b133dd2174824e66fb15fe1c39fb8f0adb25635023e3d4758e3d3"
+    },
+    {
+      "bytes": 21327,
+      "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "path": "game/rural_layout.gd",
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    {
+      "bytes": 2013,
+      "git_blob": "7acfd7b177413cae9a6c99e7fff92c9667d99560",
+      "path": "game/rural_bridge.gd",
+      "sha256": "b7e18295d342ba635858352586bad0a673cba5296f24910c8abff74c77ef3e12"
+    },
+    {
+      "bytes": 30771,
+      "git_blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+      "path": "game/rural_world.gd",
+      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+    },
+    {
+      "bytes": 6154,
+      "git_blob": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "path": "game/shore.gd",
+      "sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    },
+    {
+      "bytes": 46651,
+      "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "path": "game/main.gd",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    {
+      "bytes": 45137,
+      "git_blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+      "path": "game/product_world.gd",
+      "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    },
+    {
+      "bytes": 4502,
+      "git_blob": "6692e0580ab3a1059dc61ef64bcb7131b53dade0",
+      "path": "game/stone.gd",
+      "sha256": "0eb478101637c5c49990007ebb513a81513fe0599dd1f9dd8a9cc3bb536b7db4"
+    },
+    {
+      "bytes": 11627,
+      "git_blob": "1ff533c718706ccc7f7bccd313f83ef6c0116c60",
+      "path": "qa/swimming_test.gd",
+      "sha256": "8d0ab3d075f70ef900917208985c92657aecd4349ae37f12d2cc9f7e42d557ae"
+    },
+    {
+      "bytes": 12470,
+      "git_blob": "94f876761eafc933596be2f833d84b1902898083",
+      "path": "qa/rural_water_test.gd",
+      "sha256": "73a19842aff1c7ab6fabce0e7b56ec27dc4c9e6ff7ff6728b12b5864967c7a07"
+    },
+    {
+      "bytes": 8576,
+      "git_blob": "d0a0f5d0623f1dd140230d9a4d6c825c0c2e2964",
+      "path": "qa/swim_objects_test.gd",
+      "sha256": "9c0f4a516995d815d54f1c09005e8e827d2c6c71b409d40e04196a109d86ccf8"
+    },
+    {
+      "bytes": 12170,
+      "git_blob": "ef65e5b290197c7b25c628b1d070f143a35e616b",
+      "path": "qa/npc_swimming_test.gd",
+      "sha256": "b37936878e835920f3b100aeda3120481b5d0743c7de69e07766f5b59f2d77a0"
+    },
+    {
+      "bytes": 5956,
+      "git_blob": "72a8be37c6d563d9c9271d4bd3b8ede52f5db485",
+      "path": "docs/SWIMMING_LR004.md",
+      "sha256": "a1c7b95e5f4030f9332b02c5b1df202e618f0d197889778ad8be4f975924095c"
+    },
+    {
+      "bytes": 5105,
+      "git_blob": "88dea19b6d38af1aa875a87d07a413ee6389812e",
+      "path": "docs/NPC_SWIMMING_LR004.md",
+      "sha256": "81c347d0c5033eaa18f5c185f10776190820550da509fbc085a6ffc03da3e695"
+    },
+    {
+      "bytes": 14747,
+      "git_blob": "6791ac5dbf143be0ba2c25b69368e436025bc268",
+      "path": "docs/QUALITY_LIVE_REQUESTS.md",
+      "sha256": "d7e954e11216d4aa50b518743c635fcf64067dfc117f4682ff144110d980b2e1"
+    },
+    {
+      "bytes": 67696,
+      "git_blob": "d92b74458945a2aa0950c6cea642a3450f5028a6",
+      "path": "docs/ENGINEERING_CHECKPOINT.md",
+      "sha256": "071fa3f308faf7845c1512e04147e9379a70b093ac7d2524de4f06822fd2f872"
+    },
+    {
+      "bytes": 725,
+      "git_blob": "9f5e5e09273ac5160abf3a50505545d086585ccf",
+      "path": "docs/evidence/lr006/receipt.json",
+      "sha256": "505b9dfa2c4fcb7f07635c99dd3edc6d81c4454b9456c1bdc2219e4477210557"
+    }
+  ],
+  "prior_author_manifest": "e656fc8e97e47600270248153cff592f90dad2745738ac580bbeacb8fb156891",
+  "prior_author_receipt": "6b406f4264d3fb21af4817ce06ad3cecfb677067650941359fd2f5cce0c5bb0a",
+  "schema": "orom.lr113.swim-ownership-source-compatibility/2",
+  "source_membership_reference_points": 488,
+  "status": "AUTHOR_PORTABLE_ROLE_BOUND_SOURCE_PENDING_INDEPENDENT_AND_NATIVE",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_or_saves_changed": false,
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "total": 8728,
+  "visual_foam_audio_camera_input_owned_elsewhere": true,
+  "water_source_math": "nominal floating geometry readback only, not exact native float32 solver or media"
+}

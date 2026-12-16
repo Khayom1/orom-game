@@ -1,0 +1,29 @@
+{
+  "author": "c42017117ae571f50ea2c4bdeb1d9a1ab0e2e274bc8b2828ee15ab88424602b9",
+  "author_receipt": "4e472ad039a7c98f394c2997684b756fba647f9d19ef064ef839f53a2af18732",
+  "classification": "ROLE_AND_DETACHED_START_PORTABLE_CORRECTION_CONFIRMED__NATIVE_AND_GRAFT_HOLD",
+  "files": {
+    "README.md": {
+      "bytes": 2710,
+      "sha256": "e5b11365738536a39ade1236708eb8c8d13b9e8036ab61b7f0eac6a43afcdb91"
+    },
+    "independent-replay.json": {
+      "bytes": 18096,
+      "sha256": "2de715c34c1c1fa5fd002710b230234621194adbe81b045316e82a864222ec08"
+    },
+    "review_swim_v11.py": {
+      "bytes": 14088,
+      "sha256": "9eb94bbf24bb563fa28a6ded745b932b5b39ed60b5ec6fce6aec87842afa162b"
+    }
+  },
+  "named_checks": 169,
+  "native_or_integration_admission": false,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "prior_author": "e656fc8e97e47600270248153cff592f90dad2745738ac580bbeacb8fb156891",
+  "prior_peer": "4d6418356ff297580f98e31a305527cffb7fd1522de49263ddd81af960c78626",
+  "schema": "orom.lr113.a.swim-v1.1-peer-seal/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "orom.lr113.swim-ownership-source-author-freeze/2",
+  "status": "AUTHOR_V1_1_SOURCE_ONLY__INDEPENDENT_NATIVE_AND_INTEGRATION_HELD",
+  "source_only": true,
+  "exact_stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "exact_stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "prior_author_manifest": "e656fc8e97e47600270248153cff592f90dad2745738ac580bbeacb8fb156891",
+  "prior_peer_manifest": "4d6418356ff297580f98e31a305527cffb7fd1522de49263ddd81af960c78626",
+  "prior_peer_receipt": "42161fc83577a78361906fb7344228b9ccbe61ec2e9da3c240ffe109a38bc61c",
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "source_preimages": 19,
+  "author_structural_and_portable_controls": 8728,
+  "controlled_frame_evaluations_regular": 735,
+  "angular_evaluations": 176,
+  "authored_nominal_map_points": 488,
+  "engine_started": false,
+  "stock_or_prior_modified": false,
+  "files": {
+    "README.md": {
+      "bytes": 4582,
+      "sha256": "ba47bc34b0392031ee641c6b38f504a7dda524e4218908a5e968a724bfdb1fe3"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 993,
+      "sha256": "3c104bc77408a82b10d8aef527dd0c64662c678f508e9eac82e2513b1c5142d6"
+    },
+    "swim_ownership_policy.gd": {
+      "bytes": 10210,
+      "sha256": "4f8e51cb64d04bb7a5f957bac0de8649d50a6b32adb370bc10a1086a266a3766"
+    },
+    "verify_swim_ownership.py": {
+      "bytes": 43210,
+      "sha256": "474afa48ab479335982b1e079116073e8bd697127f244327744be16a20d7782c"
+    },
+    "source-replay.json": {
+      "bytes": 16373,
+      "sha256": "4e472ad039a7c98f394c2997684b756fba647f9d19ef064ef839f53a2af18732"
+    }
+  }
+}
