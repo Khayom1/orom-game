@@ -1640,3 +1640,16 @@ LR-112: J4-007, J4-008 and J4-009 are still ACCEPTED. Next: validate source evid
 - **J4-017 — ACCEPTED.** Mobile UI resource regression. No changed paths, commit or tests yet.
 
 J4 does not own LR-113/114. Zero delegated workers; exact combined Astra Ultra/Persistent and included-only staffing are not verified, no substitute or extra spend. Baseline #90 read-only, additive separate jarvis4 scopes, no APK/PR/CI/shared integration under LR-085. Next ready lane: J4-011.
+
+## JARVIS 3 · LR-114 · 2026-12-16T11:59:22.204Z · ACCEPTED
+
+Owner inbox assignment verified at `9ae867f456c9e22bdc71b61f5ef97e4ec7d0a8d4`. Standalone baseline `b4b69a392ca76e466fcdce5cdce02d6bed38a5a1`, tree `c22088d6472efbd1a9651ac522fd330dc6aa524b`; J3-001–007 remain unchanged. Both refs' only workflow push filters exclude inbox and jarvis3, no create trigger; no PR/dispatch/APK. Zero delegates: Ultra and Persistent are distinct choices; no verified combined configuration or included-only 4–6 worker guarantee. Coordinator will implement authorized independent work; no substitute model or extra spend.
+
+- **J3-008 — ACCEPTED:** Tajik house exterior/detail kit. No product files or tests at acceptance.
+- **J3-009 — ACCEPTED:** fences, gates, trough and farm props. No product files or tests at acceptance.
+- **J3-010 — ACCEPTED:** LOD vegetation and wind metadata. No product files or tests at acceptance.
+- **J3-011 — ACCEPTED:** mountain and erosion LOD kit. No product files or tests at acceptance.
+- **J3-012 — ACCEPTED:** wet/dry and puddle samples. No product files or tests at acceptance.
+- **J3-013 — ACCEPTED:** day/night/fog references. No product files or tests at acceptance.
+- **J3-014 — ACCEPTED:** bird/livestock animation-ready prototypes. No product files or tests at acceptance.
+- **J3-015 — ACCEPTED:** cross-package validators and previews. No product files or tests at acceptance.
