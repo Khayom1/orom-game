@@ -9,6 +9,7 @@ const Foley = preload("res://game/livestock_bovine_foley.gd")
 const PLAN := "res://assets/livestock/lr060_inventory.v1.json"
 const PLAN_HASH := "6c45c905d5a316d07ffca79238d1a94e5892510c03423bdff5e50ed4dd872921"
 const MARKER := "lr060-family01-pair-private-v1"
+const DIAGNOSTIC_MARKER := "lr060-family01-pair-diagnostic-v1"
 const GROUP := &"lr060_qa_family01_pair"
 const YARD := Rect2(-295.0,756.2,8.0,6.0)
 const ROOM := Rect2(-293.0,753.2,4.0,3.0)
@@ -45,6 +46,9 @@ var _clearance:=INF
 
 static func requested()->bool:
 	return DisplayServer.get_name()=="headless" and Engine.physics_ticks_per_second==60 and OS.get_cmdline_user_args()==PackedStringArray([MARKER])
+
+static func diagnostic_requested()->bool:
+	return DisplayServer.get_name()=="headless" and Engine.physics_ticks_per_second==60 and OS.get_cmdline_user_args()==PackedStringArray([DIAGNOSTIC_MARKER])
 
 static func same_dimensions(value: Variant, width: float, depth: float)->bool:
 	if not value is Array or value.size()!=2:return false
@@ -103,9 +107,10 @@ func _prepare_refusal(reason:String)->bool:
 	fault="footprint preflight: "+reason
 	return false
 
-func prepare(game:Node3D,parcel:Dictionary)->bool:
+func prepare(game:Node3D,parcel:Dictionary,diagnostic_only:=false)->bool:
 	world=game
-	if not requested():return _prepare_refusal("incorrect private fixture marker or engine mode")
+	var marker_ok:=diagnostic_requested() if diagnostic_only else requested()
+	if not marker_ok:return _prepare_refusal("incorrect private fixture marker or engine mode")
 	if not allowed():return _prepare_refusal("inspection/offline authority absent")
 	if parcel.is_empty() or is_instance_valid(stage):return _prepare_refusal("missing parcel or prior private stage")
 	# Check loaded stock terrain/support and overhead against the exact parcel
@@ -132,6 +137,8 @@ func prepare(game:Node3D,parcel:Dictionary)->bool:
 					fault="wet, unsupported or unloaded footprint "+str(at)
 					return false
 				floor_count+=1
+	# A clear diagnosis still must not create a stage, shell, cattle or Foley.
+	if diagnostic_only:return true
 	stage=Node3D.new();stage.name="PrivateFamily01PairFixture"
 	stage.add_to_group(GROUP);world.add_child(stage)
 	stall=Building.new();stage.add_child(stall)
@@ -198,7 +205,7 @@ func foley_sources()->Dictionary:
 	return checked
 
 func spawn()->bool:
-	if not allowed() or not is_instance_valid(stall) or not animals.is_empty():return false
+	if not requested() or not allowed() or not is_instance_valid(stall) or not animals.is_empty():return false
 	var nodes:=PackedVector3Array()
 	for xy:Vector2 in WAYPOINTS:
 		var p:=Vector3(xy.x,34,xy.y)

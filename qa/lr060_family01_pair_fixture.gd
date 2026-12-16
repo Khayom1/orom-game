@@ -147,14 +147,15 @@ func pair_states()->Array[Dictionary]:
 func done()->void:
 	sampling=false
 	pair.deauthorize()
-	if witness.all(func(row):return row.passed) and witness.size()!=16:
+	if not Pair.diagnostic_requested() and witness.all(func(row):return row.passed) and witness.size()!=16:
 		record("all sixteen acceptance checks executed",false,pair.fault)
 	var fails:=witness.filter(func(row):return not row.passed).size()
 	var audit:={"failed":fails,"display":DisplayServer.get_name(),"capture_saved":false,"checks":witness,
 		"metrics":pair.measure,"floor_samples_before_shell":pair.floor_count,"player_floor_ticks":floor_ticks,
 		"stocked_transfers":completed_transfers,"ticks":ticks_used,"end":pair_states(),"scope":
 		"Private animated Main fixture, one planned household pair; no real husbandry/ownership/consumption/save/device or audio playback evidence.",
-		"foley":pair.foley.diagnostics() if is_instance_valid(pair.foley) else {}}
+		"foley":pair.foley.diagnostics() if is_instance_valid(pair.foley) else {},
+		"diagnostic_only":Pair.diagnostic_requested()}
 	var out:=FileAccess.open(RESULT,FileAccess.WRITE)
 	if out==null:
 		push_error("Private fixture receipt not writable")
@@ -166,11 +167,14 @@ func done()->void:
 		var retire:=Time.get_ticks_msec()+1700
 		while not game.soundscape.playbacks_retired() and Time.get_ticks_msec()<retire:await process_frame
 		game.queue_free();await ticks(12)
-	print("OROM_FAMILY01_PAIR_"+("OK" if fails==0 else "FAIL")+" checks="+str(witness.size())+" failed="+str(fails))
+	var status_tag:="DIAGNOSTIC_CLEAR" if fails==0 else "DIAGNOSTIC_REFUSED"
+	if not Pair.diagnostic_requested():status_tag="OK" if fails==0 else "FAIL"
+	print("OROM_FAMILY01_PAIR_"+status_tag+" checks="+str(witness.size())+" failed="+str(fails))
 	quit(0 if fails==0 else 1)
 
 func run()->void:
-	if not Pair.requested():
+	var diagnostic_only:=Pair.diagnostic_requested()
+	if not Pair.requested() and not diagnostic_only:
 		printerr("OROM_FAMILY01_PAIR_REFUSED private marker, headless and fixed 60 Hz required")
 		quit(2);return
 	root.size=Vector2i(1280,720)
@@ -198,9 +202,14 @@ func run()->void:
 	if not ready:pair.fault="stock site, terrain and two decor cells missed the original readiness deadline"
 	elif not dimension_controls:pair.fault="fixture dimension controls did not preserve exact numeric semantics"
 	elif original_bovine_count!=0:pair.fault="a private preview group was already present"
-	var actual:bool=dimension_controls and not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel)
-	if not record("offline exact plan, real home and caregiver plus full original support inventory before preview",
-		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count,"stock_obstruction":pair.obstruction_probe}):
+	var actual:bool=dimension_controls and not parcel.is_empty() and original_bovine_count==0 and pair.prepare(game,parcel,diagnostic_only)
+	record("offline exact plan, real home and caregiver plus full original support inventory before preview",
+		actual,{"reason":pair.fault,"stock_ready":ready,"dimension_controls":dimension_controls,"floor_probes":pair.floor_count,"stock_obstruction":pair.obstruction_probe})
+	if diagnostic_only:
+		record("diagnostic-only marker leaves stock Main without pair stage, shell, actor, or Foley",
+			pair.stage==null and pair.stall==null and pair.animals.is_empty() and pair.foley==null and get_nodes_in_group(Pair.GROUP).is_empty())
+		await done();return
+	if not actual:
 		await done();return
 	game.interaction.performed.connect(func(kind:StringName,target:Node3D):
 		if target in pair.stall.stations and kind in Building.ACTIONS:completed_transfers+=1)
