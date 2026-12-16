@@ -1,0 +1,149 @@
+--- a/launch_native.py
++++ b/launch_exact_lan.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """Opt-in isolated OROM native fixture. Inspect mode and invalid runs launch nothing."""
+-import argparse, contextlib, datetime as dt, fcntl, hashlib, json, os, platform, re, secrets, shutil, signal, socket, stat, struct, subprocess, sys, time, unicodedata, zipfile
++import argparse, contextlib, datetime as dt, fcntl, hashlib, json, os, platform, re, secrets, selectors, shutil, signal, socket, stat, struct, subprocess, sys, time, unicodedata, zipfile
+ from pathlib import Path, PurePosixPath
+ 
+ FORMAT="orom.lr103.native-lease/1"
+@@ -22,7 +22,15 @@
+     FIXTURES["checkpoint-"+case]=("checkpoint","qa/checkpoint_gate_native.gd",case,150)
+ FIXTURES["lan-single-process-full-v1"]=("lan","qa/lr103_lan_native_fixture.gd","full-v1",85)
+ ALLOWED_HYDRATED=re.compile(r"assets/rural/baked/[a-z0-9_]+\.res|assets/visual/rock/rock_rock_07_nor_gl_1k\.jpg")
+-HELD_DRAWS=("private_J1_state","physical_A35","LAN_multi_client","APK_CI_PR_release")
++HELD_DRAWS=("private_J1_state","physical_A35","real_Wi-Fi_and_devices","gameplay","APK_CI_PR_release")
++LAN_ASSEMBLY_MANIFEST_SHA = "2eb73a47fd5d6bdd783334b348abec77d86b323d148f5be424fa895fa119d46f"
++LAN_ASSEMBLY_LOCAL_COMMIT = "5cc25ae3aea04a16fddec53878b2c5537bad31b3"
++LAN_ASSEMBLY_TREE = "2f480c7eec4ff8a9703393e8fa7fda92741e0969"
++LAN_ONLY_CASE = "lan-single-process-full-v1"
++LAN_STDIO_MAX = 49152
++LAN_RESULT_PREFIX = "OROM_LR103_LAN_NATIVE_RESULT_V1 "
++LAN_RESULT_CASES = ("two_unanimous_held", "three_stale_revision_rejoin", "four_fifth_refused",
++                    "partial_ack_then_disconnect", "partial_ack_route_aba_timeout")
+ ARTIFICIAL_MARKER=".orom-checkpoint-native-exclusive-fixture"
+ LEASE_FIELDS={"schema","approval_scope","owner_cut","lease_id","issued_utc","expires_utc","execution_authority",
+     "authority_evidence_sha256","environment_fingerprint","namespace_fingerprint","shared_network_namespace_fingerprint",
+@@ -364,6 +372,89 @@
+                 if p.poll() is None:
+                     os.killpg(p.pid,signal.SIGKILL);p.wait()
+                 raise
++def require_this_lan_stage(o):
++    need(o["fixture"] == LAN_ONLY_CASE and o["source_manifest_sha256"] == LAN_ASSEMBLY_MANIFEST_SHA,
++         "LAN successor requires this one exact independent fixture project/manifest")
++
++
++def bounded_lan_chunk(out,data,used):
++    need(type(used) is int and 0 <= used <= LAN_STDIO_MAX, "LAN bounded capture state invalid")
++    left = LAN_STDIO_MAX - used
++    # The retained transcript can never exceed the classifier limit even if
++    # the authorized child writes faster than the monitoring loop.
++    out.write(data[:left])
++    need(len(data) <= left, "LAN native transcript exceeded exactly 49152 bytes")
++    return used + len(data)
++
++
++def bounded_lan_child(argv,log,env,cwd,deadline):
++    with regular_output(log) as out:
++        with subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
++                              env=env,cwd=cwd,start_new_session=True) as p:
++            fd = p.stdout.fileno()
++            os.set_blocking(fd,False)
++            used = 0
++            start = time.monotonic()
++            try:
++                with selectors.DefaultSelector() as waiting:
++                    waiting.register(fd,selectors.EVENT_READ)
++                    while waiting.get_map() or p.poll() is None:
++                        left = deadline - (time.monotonic() - start)
++                        need(left > 0, "only authorized LAN child reached its deadline")
++                        if not waiting.get_map():
++                            time.sleep(min(left,0.025))
++                            continue
++                        for key,_ in waiting.select(min(0.1,left)):
++                            try:
++                                chunk = os.read(key.fd,min(65536,LAN_STDIO_MAX-used+1))
++                            except BlockingIOError:
++                                continue
++                            if not chunk:
++                                waiting.unregister(key.fd)
++                            else:
++                                used = bounded_lan_chunk(out,chunk,used)
++                out.flush()
++                return p.returncode
++            except BaseException:
++                # Never signal an unrelated process: this is only the newly
++                # launched, still-running session leader in the attested seat.
++                if p.poll() is None:
++                    os.killpg(p.pid,signal.SIGKILL)
++                    p.wait()
++                raise
++
++
++def inspect_lan_transcript(raw):
++    need(type(raw) is bytes and 0 < len(raw) <= LAN_STDIO_MAX, "bounded LAN transcript required")
++    lines = raw.decode("utf-8",errors="strict").splitlines()
++    matches = [line[len(LAN_RESULT_PREFIX):] for line in lines if line.startswith(LAN_RESULT_PREFIX)]
++    need(len(matches) == 1, "exactly one LAN result banner")
++    def pairs(items):
++        result = {}
++        for k,v in items:
++            need(k not in result,"duplicate LAN result field")
++            result[k]=v
++        return result
++    def bad(value):
++        raise Hold("nonfinite LAN result")
++    x=json.loads(matches[0],object_pairs_hook=pairs,parse_constant=bad)
++    exact_shape(x,{"schema","fixture","base","lobby_release","source_guarded","scope","engine_processes",
++                   "device_count","cases","failures","gameplay_verified","physical_device_verified","external_network"})
++    need(x["schema"]=="orom.lr103.lan-loopback-result/1" and x["fixture"]==LAN_ONLY_CASE and
++         x["base"]==CANDIDATE and x["lobby_release"]=="8ed819de6afc63da540a7e416cab421b20fa8bd9" and
++         x["scope"]=="single_process_real_loopback","LAN result semantic identity mismatch")
++    need(type(x["engine_processes"]) is int and x["engine_processes"]==1 and type(x["device_count"]) is int
++         and x["device_count"]==0 and all(x[k] is False for k in
++             ("gameplay_verified","physical_device_verified","external_network")),"LAN transcript overclaim")
++    need(x["source_guarded"] is True and x["failures"]==[] and isinstance(x["cases"],list)
++         and len(x["cases"])==len(LAN_RESULT_CASES),"bounded transcript is incomplete or reports failures")
++    for case,wanted in zip(x["cases"],LAN_RESULT_CASES):
++        exact_shape(case,{"id","ok"})
++        need(case["id"]==wanted and case["ok"] is True,"ordered successful LAN cases required")
++    return {"reported_cases":list(LAN_RESULT_CASES),"transcript_bytes":len(raw),"native_claim_scope":"one_process_private_loopback_only",
++            "device_or_gameplay_approval":False}
++
++
+ def actual_run(root,lease_pin):
+     need(sys.platform=="linux" and platform.machine()=="x86_64" and os.getuid()!=0,"unsupported or root runtime")
+     root,m=validated_parent(root)
+@@ -375,7 +466,11 @@
+     known=Path(__file__).with_name("initial-shared-reference.json").read_bytes()
+     shared=strict_json(known)["host_namespace_witness"]
+     o=parse_lease(lease_raw,lease_pin,current_utc(),host,root,m,shared)
++    require_this_lan_stage(o)
+     source=load_manifest(input_bytes(inst/"source-manifest.json",8*1024**2),o["source_manifest_sha256"],o["fixture"])
++    need(source["commit"]==LAN_ASSEMBLY_LOCAL_COMMIT and source["tracked_tree"]==LAN_ASSEMBLY_TREE
++         and len(source["tracked"])==816 and not source["hydrated"] and source["hydration_approval_sha256"] is None,
++         "LAN standalone stage tree or exact source-only asset inventory changed")
+     required_space=4*1024**3
+     need(shutil.disk_usage(root).free>=required_space,"verified private workspace does not have four GiB free")
+     need(not local_observation()["visible_same_uid_godot_adb"],"already visible native/adb runtime; do not stop/reuse it")
+@@ -409,13 +504,17 @@
+             need(set(k.name for k in user.iterdir())=={ARTIFICIAL_MARKER},"user-data root no longer marker-only")
+             argv,seconds=native_argv(binary,work,o["fixture"])
+             need(os.fstat(f.fileno()).st_nlink==1 and remaining()>seconds,"lease cannot cover full allowed fixture deadline")
+-            rc=child(argv,run/"fixture.log",env,work,min(seconds,remaining()))
++            rc=bounded_lan_child(argv,run/"fixture.log",env,work,min(seconds,remaining()))
++            raw_lan = (run/"fixture.log").read_bytes()
++            need(len(raw_lan) <= LAN_STDIO_MAX, "captured LAN transcript exceeded hard bound")
++            lan_report = inspect_lan_transcript(raw_lan) if rc == 0 else None
+             status="FIXTURE_EXIT_0_REVIEW_REQUIRED" if rc==0 else "FIXTURE_FAILED"
+             after=profile_generation(user)
+             receipt={"state":status,"lease_consumed":True,"source_tree":source["tracked_tree"],"source_commit":source["commit"],
+                      "fixture_profile_before_sha256":before,"fixture_profile_after_sha256":after,
+                      "version_log_sha256":sha(input_bytes(version_log,2048)),
+-                     "fixture_log_sha256":sha((run/"fixture.log").read_bytes()),
++                     "fixture_log_sha256":sha(raw_lan),"lan_report":lan_report,
++                     "source_admission":"exact_local_LAN_fixture_source_manifest_only",
+                      "input_tracked_files":cnt,"input_approved_hydration_files":hyd,"fixture":o["fixture"],"exit":rc,
+                      "source_manifest_sha256":o["source_manifest_sha256"],"engine_binary_sha256":bh,"version":observed,
+                      "independent_engine_basis_sha256":o["engine"]["independent_basis_sha256"],

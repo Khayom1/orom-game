@@ -1,0 +1,4090 @@
+{
+  "commit": "5cc25ae3aea04a16fddec53878b2c5537bad31b3",
+  "hydrated": {},
+  "hydration_approval_sha256": null,
+  "schema": "orom.lr103.native-source-manifest/1",
+  "source_kind": "reviewed_reconciled_candidate",
+  "tracked": {
+    ".github/workflows/android.yml": {
+      "bytes": 57286,
+      "mode": "100644",
+      "sha256": "97540fb286f9f5eb770f843c69a3473b44a2551b3ee4edc97fdb07919106739c"
+    },
+    ".gitignore": {
+      "bytes": 703,
+      "mode": "100644",
+      "sha256": "3c81dd4a6657e4316fce6c47e083b1ec01b77efc90182b78610d1179905b3cf4"
+    },
+    "README.md": {
+      "bytes": 24878,
+      "mode": "100644",
+      "sha256": "46425bc67fa9f42aa9b3e86a4e25f9ffab95ec0c406ca690b6da5994a3bc7aa0"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 16079,
+      "mode": "100644",
+      "sha256": "bf2c544ce76ba8b272631e369f0aea4833f628080b28b5b6d8df5c72d651f209"
+    },
+    "assets/audio/NATURE-RECORDING-LICENSES.txt": {
+      "bytes": 1869,
+      "mode": "100644",
+      "sha256": "9114ecf0e1f1e421eb4babc5e61bd4ca4926824f834d3d9fa611f0f21daec879"
+    },
+    "assets/audio/bird_recorded.ogg": {
+      "bytes": 24912,
+      "mode": "100644",
+      "sha256": "7018ec02b1e8e653e3938a4139be034b4f4bc4b734b94a19413e14b99f6a77b2"
+    },
+    "assets/audio/bird_recorded_1.ogg": {
+      "bytes": 24954,
+      "mode": "100644",
+      "sha256": "90992ee607f5b9e5314636343a69dc7bd59fb9402628b6bf39311a220693eb22"
+    },
+    "assets/audio/bird_recorded_2.ogg": {
+      "bytes": 24672,
+      "mode": "100644",
+      "sha256": "895b64b1735360f79929fe221fc0acdc5f7d7bf6a5c1fb267f1f22e61105d3fa"
+    },
+    "assets/audio/fauna/LICENSE.txt": {
+      "bytes": 1010,
+      "mode": "100644",
+      "sha256": "3148b497716cd8bc4d73f71aa71b6fbf5e7c162b0394456f9fe71e677bc9a3b2"
+    },
+    "assets/audio/fauna/bleat_0.wav": {
+      "bytes": 37484,
+      "mode": "100644",
+      "sha256": "e056a1d72feef5810ffde45572a6663971bc53475106266a9cf313bfb08cd466"
+    },
+    "assets/audio/fauna/bleat_1.wav": {
+      "bytes": 45164,
+      "mode": "100644",
+      "sha256": "730d51a3f467d6cc7f5834364ec52768e5bad6ac8c09cb0f246255f062464d06"
+    },
+    "assets/audio/fauna/bleat_2.wav": {
+      "bytes": 50924,
+      "mode": "100644",
+      "sha256": "29d65313c573fe8b8c98c00dd05903a1aa7e63a94974b4c4603ea5f98b1ad394"
+    },
+    "assets/audio/fauna/hoof_ground_0.wav": {
+      "bytes": 7244,
+      "mode": "100644",
+      "sha256": "f130da99c66e2be4a3ea778799b1b3bbea15ff788ceb8694111657531df19bcb"
+    },
+    "assets/audio/fauna/hoof_ground_1.wav": {
+      "bytes": 7244,
+      "mode": "100644",
+      "sha256": "e3b073e89bcb415b77256c4c2014003dbf3fee0f07165d01644d0b9a0dc45e19"
+    },
+    "assets/audio/fauna/hoof_ground_2.wav": {
+      "bytes": 7244,
+      "mode": "100644",
+      "sha256": "869be7d731f63599daa595fa04bae19dffa463e1c1d785f6976daa34aae85c98"
+    },
+    "assets/audio/fauna/hoof_hard_0.wav": {
+      "bytes": 5804,
+      "mode": "100644",
+      "sha256": "26e145db1fbfe90c872ea990709f29e86c7b078dd745b8045809c20d9028c2ed"
+    },
+    "assets/audio/fauna/hoof_hard_1.wav": {
+      "bytes": 5804,
+      "mode": "100644",
+      "sha256": "933f20b6e1a7fc3ca53e3b6726f35e578ffbd271b4d53cab5ae5c03446670992"
+    },
+    "assets/audio/fauna/hoof_hard_2.wav": {
+      "bytes": 5804,
+      "mode": "100644",
+      "sha256": "266aaf96b3d46a5ba3860f77538b27186aa7059212210b401036335e0620c599"
+    },
+    "assets/audio/fauna/manifest.json": {
+      "bytes": 9822,
+      "mode": "100644",
+      "sha256": "81c3ed39648da5304bfe3da7df2349ce82eab3414a6090db5dc6e76b9f74664e"
+    },
+    "assets/audio/sources.json": {
+      "bytes": 4652,
+      "mode": "100644",
+      "sha256": "cb144d623193f4312f9933cb860a64bf1a2b3abbb27a02efca2ea4606ac2979b"
+    },
+    "assets/audio/speech.json": {
+      "bytes": 25462,
+      "mode": "100644",
+      "sha256": "5e42c2266143e1bf8af589b608f04c4e92d0683c7518a01cb2a11fb1025e26ee"
+    },
+    "assets/audio/voices/tg/high/busy_01.ogg": {
+      "bytes": 14639,
+      "mode": "100644",
+      "sha256": "6a834553674c572c3b88f04bedb0538e239023ec03ac9398d5a94c0d20429ed4"
+    },
+    "assets/audio/voices/tg/high/busy_02.ogg": {
+      "bytes": 15257,
+      "mode": "100644",
+      "sha256": "c8ece2923fb6754c04685e53c04980a5ce7b8126723ba4eb6946d87b6d198ec4"
+    },
+    "assets/audio/voices/tg/high/call_01.ogg": {
+      "bytes": 15901,
+      "mode": "100644",
+      "sha256": "aadf1378e92f21066f65968482bd558dd46fdf8dafa8018698189276fc8d3857"
+    },
+    "assets/audio/voices/tg/high/call_02.ogg": {
+      "bytes": 12566,
+      "mode": "100644",
+      "sha256": "ac4acb451942a83321ceadf5eeaf665f388c6429476285658fa5099fe18314d3"
+    },
+    "assets/audio/voices/tg/high/call_03.ogg": {
+      "bytes": 15135,
+      "mode": "100644",
+      "sha256": "33923e0869c991c6dcb3a026220627d59c216ed7c4a19133fb25c04c81a3638f"
+    },
+    "assets/audio/voices/tg/high/call_04.ogg": {
+      "bytes": 14635,
+      "mode": "100644",
+      "sha256": "5d829a3fde16d8fdd65d8ca984042653be469a86204532610ef8ca423bc3bd41"
+    },
+    "assets/audio/voices/tg/high/driver_01.ogg": {
+      "bytes": 17564,
+      "mode": "100644",
+      "sha256": "eabecdc95831effaa0a600d0e0e170c7b9cd8e245232cc6f58d92ef9dc741949"
+    },
+    "assets/audio/voices/tg/high/driver_02.ogg": {
+      "bytes": 19588,
+      "mode": "100644",
+      "sha256": "cf9e733f905c5ce1118fad332f3a9381ee387afcd77c5c14ba475a48d46bcb69"
+    },
+    "assets/audio/voices/tg/high/farewell_01.ogg": {
+      "bytes": 11785,
+      "mode": "100644",
+      "sha256": "c8b37ad4b4c5cefa2dc3b052928bd46ae475b54f98f93b92c844433fdef4a596"
+    },
+    "assets/audio/voices/tg/high/farewell_02.ogg": {
+      "bytes": 15577,
+      "mode": "100644",
+      "sha256": "a066af60b82bbe6be0a24a9d462a50a3623e372f02947dc08d13679484171c16"
+    },
+    "assets/audio/voices/tg/high/farewell_03.ogg": {
+      "bytes": 11576,
+      "mode": "100644",
+      "sha256": "07a2402363214e703afbff92da44318521dcd37bb5ca5886be64554a09714c7f"
+    },
+    "assets/audio/voices/tg/high/fish_01.ogg": {
+      "bytes": 25070,
+      "mode": "100644",
+      "sha256": "586af20ba9e6cfa85457f330e567816fb52973e4f9de41d370abe89d2030e77e"
+    },
+    "assets/audio/voices/tg/high/fish_02.ogg": {
+      "bytes": 21491,
+      "mode": "100644",
+      "sha256": "28b7ab8ee1ab8976398d0fcfcf997eee647a2ed4e36e47ad763f66e39c915c06"
+    },
+    "assets/audio/voices/tg/high/forecast_01.ogg": {
+      "bytes": 19462,
+      "mode": "100644",
+      "sha256": "b20b3d4c1093662ce25db4848d0b351399ebd69d1c58721a0d46731465ae8925"
+    },
+    "assets/audio/voices/tg/high/forecast_02.ogg": {
+      "bytes": 17739,
+      "mode": "100644",
+      "sha256": "c36f17ad69134a77e1464f485c8cfb637161449cccc9d92e38104bfd9534f15f"
+    },
+    "assets/audio/voices/tg/high/greet_01.ogg": {
+      "bytes": 15162,
+      "mode": "100644",
+      "sha256": "71883ba997d008efcec8d92729104c9e17dc824adbec8cee089e4cffed5bc7de"
+    },
+    "assets/audio/voices/tg/high/greet_02.ogg": {
+      "bytes": 20015,
+      "mode": "100644",
+      "sha256": "447ee92e92400ac70305ec8d080a85cb549283fc7a5a4af19603fd4cb32d81ca"
+    },
+    "assets/audio/voices/tg/high/greet_03.ogg": {
+      "bytes": 15455,
+      "mode": "100644",
+      "sha256": "f14a65a76d851bd2e89ae647b4ea140203e118be2e02ceb5556aaf0af9697708"
+    },
+    "assets/audio/voices/tg/high/greet_evening.ogg": {
+      "bytes": 14741,
+      "mode": "100644",
+      "sha256": "5f3e9db1bd098beac6791bb0f6f1f485dbecb31541e3239c0ce1a3ca0198ccc1"
+    },
+    "assets/audio/voices/tg/high/greet_morning.ogg": {
+      "bytes": 16770,
+      "mode": "100644",
+      "sha256": "13e021b32d0d731b940d4b6536105dbde93d44972b47d0211e4cada102299706"
+    },
+    "assets/audio/voices/tg/high/greet_return.ogg": {
+      "bytes": 15617,
+      "mode": "100644",
+      "sha256": "0f993b66fcdc9d2ec71bb59f50ff7753e4c9ec1cf170b7259c23a6209877bd8b"
+    },
+    "assets/audio/voices/tg/high/meet_01.ogg": {
+      "bytes": 13263,
+      "mode": "100644",
+      "sha256": "b31eae381e863fb0599da539f450bb8b849bc0eca33fdd5d232a9420c64b1eb1"
+    },
+    "assets/audio/voices/tg/high/meet_02.ogg": {
+      "bytes": 17250,
+      "mode": "100644",
+      "sha256": "cce837051cfc2ba05fb95f906a454c85d56d7f8f5d4b431d589d62493828fc1c"
+    },
+    "assets/audio/voices/tg/high/music_01.ogg": {
+      "bytes": 14072,
+      "mode": "100644",
+      "sha256": "e0f8ca28870c4c381beb3dc28fb3a287be1b465be56c8e92e611598d87f0fe18"
+    },
+    "assets/audio/voices/tg/high/music_02.ogg": {
+      "bytes": 16613,
+      "mode": "100644",
+      "sha256": "1d36e4ce3140bc0e28b291672ff15e50b9fe4aa5a55720d9393acab924027c3b"
+    },
+    "assets/audio/voices/tg/high/pair_01.ogg": {
+      "bytes": 15257,
+      "mode": "100644",
+      "sha256": "3f7d921f85ed2f386fbfe1c2b6e155717ccef1340931b1d2cffd75c8097fb553"
+    },
+    "assets/audio/voices/tg/high/pair_02.ogg": {
+      "bytes": 13805,
+      "mode": "100644",
+      "sha256": "f7a182ee71b414ab3dcacef83ec90ea6d1304cecc562c2cb7d227975761fc5d9"
+    },
+    "assets/audio/voices/tg/high/pair_03.ogg": {
+      "bytes": 14798,
+      "mode": "100644",
+      "sha256": "be116937263b67868f85962be7009378b409f11398d238ef34669e8433a200c3"
+    },
+    "assets/audio/voices/tg/high/pair_04.ogg": {
+      "bytes": 19097,
+      "mode": "100644",
+      "sha256": "474669ffd031d3c34fab22b4d4832391f9723dec0dc4ce38a65dbed3e427a64a"
+    },
+    "assets/audio/voices/tg/high/quiet_01.ogg": {
+      "bytes": 18444,
+      "mode": "100644",
+      "sha256": "f2d4f14d673326a7a143f0310244169d65b473a8c197102c109dd368465a1054"
+    },
+    "assets/audio/voices/tg/high/quiet_02.ogg": {
+      "bytes": 19295,
+      "mode": "100644",
+      "sha256": "bb28a5fd53671a87dfd10d40621beda4d2e68a74339b44f1a620e41c6070eccc"
+    },
+    "assets/audio/voices/tg/high/quiet_03.ogg": {
+      "bytes": 14507,
+      "mode": "100644",
+      "sha256": "2ea9a442f064ee72b1c0b0673d9949841adddde492daa78fc4a33b565f6ca9e5"
+    },
+    "assets/audio/voices/tg/high/quiet_04.ogg": {
+      "bytes": 19321,
+      "mode": "100644",
+      "sha256": "ad87e06048a97761e8b3e5e72569cd0a4f8a1c6148767c479563a190d55733ae"
+    },
+    "assets/audio/voices/tg/high/quiet_farzona.ogg": {
+      "bytes": 19581,
+      "mode": "100644",
+      "sha256": "aa12d7d902e625de3a8d23c9c0f95ba3b39c145dc07ee942c4b1dc10700c70e8"
+    },
+    "assets/audio/voices/tg/high/reassure_01.ogg": {
+      "bytes": 15409,
+      "mode": "100644",
+      "sha256": "a2a16c0eee76a130ff3ad0ff87ecc74ae6e8eaae19afd0908a949e15e50dd1c1"
+    },
+    "assets/audio/voices/tg/high/reassure_02.ogg": {
+      "bytes": 16336,
+      "mode": "100644",
+      "sha256": "bfb77ffb88a882ade3d1092dea4c1a84afc4eaee57106a85418bea4d3f5bae99"
+    },
+    "assets/audio/voices/tg/high/reassure_03.ogg": {
+      "bytes": 17949,
+      "mode": "100644",
+      "sha256": "483c47576655ad1f37df746c229d228b60539457fd37dc9cf75ac12c1b8670b7"
+    },
+    "assets/audio/voices/tg/high/ride_01.ogg": {
+      "bytes": 17033,
+      "mode": "100644",
+      "sha256": "54ca0feafb30896a2489681b9d7cdf74aa883ae645fe61850cd204b2a6894cb6"
+    },
+    "assets/audio/voices/tg/high/ride_02.ogg": {
+      "bytes": 12109,
+      "mode": "100644",
+      "sha256": "0f79da9c2bf91f7ee5ac71eb78ce4b22824681bdb054e8f9b9baceb91fba7f2c"
+    },
+    "assets/audio/voices/tg/high/room_01.ogg": {
+      "bytes": 19956,
+      "mode": "100644",
+      "sha256": "2086b13fa6da67a863b9e86a5b167d3d14a1c977ddafd92e58839f70e45a4e6d"
+    },
+    "assets/audio/voices/tg/high/room_02.ogg": {
+      "bytes": 16178,
+      "mode": "100644",
+      "sha256": "1b90534b689a036ae84d47a69e75c804c6f90a4ca452d276462c9c5001d792ed"
+    },
+    "assets/audio/voices/tg/high/room_03.ogg": {
+      "bytes": 15667,
+      "mode": "100644",
+      "sha256": "938517f82bd87b8e5cb789101d8516f3f213897fd3f02ccb0893f987ffabc0ba"
+    },
+    "assets/audio/voices/tg/high/room_04.ogg": {
+      "bytes": 16413,
+      "mode": "100644",
+      "sha256": "f6137325dd441ade2767ae95c279f0b6f6e92234e12b03d5ff3f7f27b0662ca9"
+    },
+    "assets/audio/voices/tg/high/space_01.ogg": {
+      "bytes": 14642,
+      "mode": "100644",
+      "sha256": "1c51b803cb198e86a9eb871ae6281d182cedd4076bcdebd76ec8822103c3411a"
+    },
+    "assets/audio/voices/tg/high/space_02.ogg": {
+      "bytes": 22487,
+      "mode": "100644",
+      "sha256": "03d9c5e4bccf325b723b7b2fe3ff4f7f5ae30c212f8f3af8d9a8a565d149ef5d"
+    },
+    "assets/audio/voices/tg/high/space_03.ogg": {
+      "bytes": 14386,
+      "mode": "100644",
+      "sha256": "f519dc33fe122d9431532e534440732eea4a351131c499df400e032f3d53e6b9"
+    },
+    "assets/audio/voices/tg/high/warning_01.ogg": {
+      "bytes": 13393,
+      "mode": "100644",
+      "sha256": "c439310f9e7433c10bc3e1242134c16e93e03a8e939e8f0314bdb749d1817d99"
+    },
+    "assets/audio/voices/tg/high/warning_02.ogg": {
+      "bytes": 17303,
+      "mode": "100644",
+      "sha256": "07b14a0adfaecc667a193aec52b143d7acd7adf1c41613b2a7e74c9f6077704d"
+    },
+    "assets/audio/voices/tg/high/warning_03.ogg": {
+      "bytes": 17155,
+      "mode": "100644",
+      "sha256": "9278a36842b0569e3e4f2f026103d15c1d77f71f0eb4aa39f66ec24178bb64b9"
+    },
+    "assets/audio/voices/tg/high/warning_04.ogg": {
+      "bytes": 13007,
+      "mode": "100644",
+      "sha256": "8fc9a2002fa7484b78bf7113f28fe6d6c9d9ded23250c54bc92aa76738a6f7ab"
+    },
+    "assets/audio/voices/tg/high/water_01.ogg": {
+      "bytes": 18134,
+      "mode": "100644",
+      "sha256": "3470e4a73f046e2918bb167de222fa4914eafb7c5b244a68fae31e2581bda546"
+    },
+    "assets/audio/voices/tg/high/water_02.ogg": {
+      "bytes": 21481,
+      "mode": "100644",
+      "sha256": "2370bb90f30305815f94671186f6c8a8f613136a137748491c3e196a7718bdfd"
+    },
+    "assets/audio/voices/tg/high/water_03.ogg": {
+      "bytes": 21508,
+      "mode": "100644",
+      "sha256": "d2aa045c7e949866347a2ae3ff6d75abb03f2f56d8855310e0386e49450319d5"
+    },
+    "assets/audio/voices/tg/high/water_04.ogg": {
+      "bytes": 20047,
+      "mode": "100644",
+      "sha256": "71bfdf40076b9cebbf63471840b94dd86d4fb02192fb2aed83a24e51b02ca3e2"
+    },
+    "assets/audio/voices/tg/high/weather_01.ogg": {
+      "bytes": 20555,
+      "mode": "100644",
+      "sha256": "451a6fc4934dab81055394511df48d2ab084b5afe321404672aca7ee67f4e4c0"
+    },
+    "assets/audio/voices/tg/high/weather_02.ogg": {
+      "bytes": 13344,
+      "mode": "100644",
+      "sha256": "cfdfa4266cab1e8a66af9cd7a2739ad65246d5d4f0c50efe222d7c1d18e1f81b"
+    },
+    "assets/audio/voices/tg/high/weather_calm.ogg": {
+      "bytes": 23485,
+      "mode": "100644",
+      "sha256": "bda019080c7b0f751c1c4b5be5ca8305a100e92f74e43e1566c9fa277765dd56"
+    },
+    "assets/audio/voices/tg/high/weather_rain.ogg": {
+      "bytes": 16649,
+      "mode": "100644",
+      "sha256": "ed2b71b69869e21f11932d60ba0fd9c8ab19e968733afae72d8fa00eddeeaddf"
+    },
+    "assets/audio/voices/tg/high/weather_wind.ogg": {
+      "bytes": 19427,
+      "mode": "100644",
+      "sha256": "14fc095cc0e4b08e82d40a4ed609431d9b5796877bee20aa989a08b80dc02bec"
+    },
+    "assets/audio/voices/tg/low/ask_01.ogg": {
+      "bytes": 12393,
+      "mode": "100644",
+      "sha256": "d3c4c9eabb9ddb14b8604dd24534a7e1261b7fc33dc76cd86fae37a8fceb6ec4"
+    },
+    "assets/audio/voices/tg/low/ask_02.ogg": {
+      "bytes": 12865,
+      "mode": "100644",
+      "sha256": "04bfcafa0d51e112b0d74861c1e080b0f9c23748c5d2999af7f8d54a5dc31d9c"
+    },
+    "assets/audio/voices/tg/low/ask_03.ogg": {
+      "bytes": 8546,
+      "mode": "100644",
+      "sha256": "f8b4d7e12152e734880a8776de0e366c45f1052216b6121b76cb3441adefb315"
+    },
+    "assets/audio/voices/tg/low/busy_01.ogg": {
+      "bytes": 16115,
+      "mode": "100644",
+      "sha256": "bcc6353bc150f9fa3a9063e5c7979f1737fdb8d888e5fbf07979e20add38e650"
+    },
+    "assets/audio/voices/tg/low/busy_02.ogg": {
+      "bytes": 16968,
+      "mode": "100644",
+      "sha256": "eb194fbf760c8a30903ae7e2f2487e25d1a8cfbfd19fdc347deb5c1839a63ef4"
+    },
+    "assets/audio/voices/tg/low/call_01.ogg": {
+      "bytes": 17646,
+      "mode": "100644",
+      "sha256": "a5b4704d3e231632852ed0efd01138186e0a289fc991149fb63fbe5ed2f2db23"
+    },
+    "assets/audio/voices/tg/low/call_02.ogg": {
+      "bytes": 14056,
+      "mode": "100644",
+      "sha256": "2a74a8c2ba074ae33ec96cfc18a77dc4eb17d0f7dc3cf2af3270f0417ae7e9d9"
+    },
+    "assets/audio/voices/tg/low/call_03.ogg": {
+      "bytes": 16462,
+      "mode": "100644",
+      "sha256": "9b273ef98abd84131421797e3a37fbc5d9f3c02131072535064e3480afce69cb"
+    },
+    "assets/audio/voices/tg/low/call_04.ogg": {
+      "bytes": 16271,
+      "mode": "100644",
+      "sha256": "e4b9e1b6a54813158575ff3ca30648cf65d8beac8884409580ffd07a4ea9675b"
+    },
+    "assets/audio/voices/tg/low/driver_01.ogg": {
+      "bytes": 18954,
+      "mode": "100644",
+      "sha256": "dc1877fa1d3201170b8598570f9dbdedca03e68e2306579bb7d82e752b69d528"
+    },
+    "assets/audio/voices/tg/low/driver_02.ogg": {
+      "bytes": 22053,
+      "mode": "100644",
+      "sha256": "f0fb13627c73b0241e5d4005e3c01b4afa209d399ee1253439fd8ab20269367b"
+    },
+    "assets/audio/voices/tg/low/farewell_01.ogg": {
+      "bytes": 12474,
+      "mode": "100644",
+      "sha256": "47664dd1ca64c633750d159e6bcf8814e683065aa530c7883516ffb02824aeb3"
+    },
+    "assets/audio/voices/tg/low/farewell_02.ogg": {
+      "bytes": 18078,
+      "mode": "100644",
+      "sha256": "62bc6b424b585d16c451a53a1592bea8a76876ffe559f8c69940da78d2774509"
+    },
+    "assets/audio/voices/tg/low/farewell_03.ogg": {
+      "bytes": 13142,
+      "mode": "100644",
+      "sha256": "9592966850b82ddedfadb17403987026e1890e8d807f06a5b22bd74e5e307dde"
+    },
+    "assets/audio/voices/tg/low/fish_01.ogg": {
+      "bytes": 28254,
+      "mode": "100644",
+      "sha256": "4d8ea3aca290e43f650d5b35c13485bafa3b52bc0f6217e34cdb5d5c0e5c0ccf"
+    },
+    "assets/audio/voices/tg/low/fish_02.ogg": {
+      "bytes": 23918,
+      "mode": "100644",
+      "sha256": "b986da9892139dba1be0f6055e531e1c303b8321ce7cd6e059f57a002f88a320"
+    },
+    "assets/audio/voices/tg/low/forecast_01.ogg": {
+      "bytes": 21383,
+      "mode": "100644",
+      "sha256": "f4a32428d1d9643ca10d10d85ee6ec4bb97409203db041c8e11407c66d831a4a"
+    },
+    "assets/audio/voices/tg/low/forecast_02.ogg": {
+      "bytes": 19325,
+      "mode": "100644",
+      "sha256": "989701f43397fce8a05abc336f0ef1cfd28b439f9a45c5f431379052c2e1a6d9"
+    },
+    "assets/audio/voices/tg/low/greet_01.ogg": {
+      "bytes": 16058,
+      "mode": "100644",
+      "sha256": "1a3c24e7181e7908a1fd2b02dedaaa0d18c7ff2b5333f18ec8fb0f326d0b914b"
+    },
+    "assets/audio/voices/tg/low/greet_02.ogg": {
+      "bytes": 21499,
+      "mode": "100644",
+      "sha256": "973e3d718f25ead1454682f4368463043a967c1a5fdd9351c4ae6ff226ed3269"
+    },
+    "assets/audio/voices/tg/low/greet_03.ogg": {
+      "bytes": 16247,
+      "mode": "100644",
+      "sha256": "4be53a1cb3bc32da81c341ac54afd7e67a3cd6810c5136fae1af09082cd083fe"
+    },
+    "assets/audio/voices/tg/low/greet_evening.ogg": {
+      "bytes": 15644,
+      "mode": "100644",
+      "sha256": "3252b0293ef915a18122947b49b73c4119ec0c66e4120f0f864815d747809963"
+    },
+    "assets/audio/voices/tg/low/greet_morning.ogg": {
+      "bytes": 18054,
+      "mode": "100644",
+      "sha256": "4cdaf2293bf98e211a1862b04fdac25ecf3f1440a329d5dc06f9235c9eb53530"
+    },
+    "assets/audio/voices/tg/low/greet_return.ogg": {
+      "bytes": 16749,
+      "mode": "100644",
+      "sha256": "b1f90da4af9146bfe15a3fd0561cda0441f4f5b39eb4c2252049ee7aadeb3c00"
+    },
+    "assets/audio/voices/tg/low/meet_01.ogg": {
+      "bytes": 14602,
+      "mode": "100644",
+      "sha256": "e6704713c6e087dce587ccad09282cec0051f58014f8d985235134a0486c8f9e"
+    },
+    "assets/audio/voices/tg/low/meet_02.ogg": {
+      "bytes": 18490,
+      "mode": "100644",
+      "sha256": "710f95823805677e6bbe2101c94577be84dae320c12d079a0c0bba4aebb07b53"
+    },
+    "assets/audio/voices/tg/low/music_01.ogg": {
+      "bytes": 16049,
+      "mode": "100644",
+      "sha256": "f73e495c4ba85f4f4fade4a081a3a40e40b4902a5ccadcd5f5fa4274b69884db"
+    },
+    "assets/audio/voices/tg/low/music_02.ogg": {
+      "bytes": 17913,
+      "mode": "100644",
+      "sha256": "9a27daf892df6060f7ead66949f740bde45771c5e99d7c521222b8105b8f67a8"
+    },
+    "assets/audio/voices/tg/low/pair_01.ogg": {
+      "bytes": 16768,
+      "mode": "100644",
+      "sha256": "1ffdac516513f9d01fab5a734583b23c95fb093a4404a29acb97d70673d30349"
+    },
+    "assets/audio/voices/tg/low/pair_02.ogg": {
+      "bytes": 16244,
+      "mode": "100644",
+      "sha256": "a19dcbcc410a59a1815dc9dab40335b29e56ebb8e135ea37347ab6aa82232068"
+    },
+    "assets/audio/voices/tg/low/pair_03.ogg": {
+      "bytes": 16553,
+      "mode": "100644",
+      "sha256": "9c2db3d3aa53bab8db81ac51dc7a46fad016d67cf65231aab04b99603593087c"
+    },
+    "assets/audio/voices/tg/low/pair_04.ogg": {
+      "bytes": 20887,
+      "mode": "100644",
+      "sha256": "c6cf0e3ab7a0dfa77131d6cde0607129eb447c1ba9c4c268b5f1a395ea51eb94"
+    },
+    "assets/audio/voices/tg/low/quiet_01.ogg": {
+      "bytes": 20612,
+      "mode": "100644",
+      "sha256": "f72b88c7f7f069b9005dc20171c15724eeee89323d408228e4515b9210348ef3"
+    },
+    "assets/audio/voices/tg/low/quiet_02.ogg": {
+      "bytes": 21740,
+      "mode": "100644",
+      "sha256": "c488657273810c9f7b2e4448da3758e83365f94826e5e8b2abb984958b1d0245"
+    },
+    "assets/audio/voices/tg/low/quiet_03.ogg": {
+      "bytes": 15857,
+      "mode": "100644",
+      "sha256": "4b4a83e23f10f5265968c34ec89d5e7bbb709eb4e6062393cb02d9bb14453528"
+    },
+    "assets/audio/voices/tg/low/quiet_04.ogg": {
+      "bytes": 21443,
+      "mode": "100644",
+      "sha256": "1a008f8ae6c2dae04ede209df933da92c831c3d5b39c39c48b5ad5f608f43fe9"
+    },
+    "assets/audio/voices/tg/low/quiet_daler.ogg": {
+      "bytes": 20336,
+      "mode": "100644",
+      "sha256": "6977f5962b22747d400f43ea19e1cbd386af7f4e39399fc1f75a0d4e522676f3"
+    },
+    "assets/audio/voices/tg/low/reassure_01.ogg": {
+      "bytes": 16590,
+      "mode": "100644",
+      "sha256": "d8df9c5a650acbb824987794b80967d072e7ad6a3732514ef0ff031bc083a046"
+    },
+    "assets/audio/voices/tg/low/reassure_02.ogg": {
+      "bytes": 18577,
+      "mode": "100644",
+      "sha256": "87e6335d80b16dd070194b277510cf20fd6ac3b2f389b04dbe2de05f938a61e1"
+    },
+    "assets/audio/voices/tg/low/reassure_03.ogg": {
+      "bytes": 19286,
+      "mode": "100644",
+      "sha256": "4053e7f9d05188caebbb7089d71b720a1bb9609fd50c452a3debcaec759806f3"
+    },
+    "assets/audio/voices/tg/low/ride_01.ogg": {
+      "bytes": 19283,
+      "mode": "100644",
+      "sha256": "5042c2a3f96008cfec40832d5c0f0f28e73ec265b86adb42754c3bbef857e927"
+    },
+    "assets/audio/voices/tg/low/ride_02.ogg": {
+      "bytes": 13353,
+      "mode": "100644",
+      "sha256": "de92076d1d3894a0e19fc20a21a10f787d6f9f1c33c36821aed56d6fc8ae34cd"
+    },
+    "assets/audio/voices/tg/low/room_01.ogg": {
+      "bytes": 23158,
+      "mode": "100644",
+      "sha256": "bd54cecf0d2c0607f16323481a5806f8f303995efb1c2cfd75ffbae40382ee40"
+    },
+    "assets/audio/voices/tg/low/room_02.ogg": {
+      "bytes": 17968,
+      "mode": "100644",
+      "sha256": "b3042ed8d9b16f7b4c8825d4162cef2d2babce7537785a91482813c03f1fd1d2"
+    },
+    "assets/audio/voices/tg/low/room_03.ogg": {
+      "bytes": 16482,
+      "mode": "100644",
+      "sha256": "b09c18702c8facff100bc6e73b04509c172be81a82a4f585bcf9fc4cdc653e63"
+    },
+    "assets/audio/voices/tg/low/room_04.ogg": {
+      "bytes": 18282,
+      "mode": "100644",
+      "sha256": "e46b693eaeea06a7abd57152cec95cc9b1df763f7cacf3324708273a900e8990"
+    },
+    "assets/audio/voices/tg/low/space_01.ogg": {
+      "bytes": 15997,
+      "mode": "100644",
+      "sha256": "10c273469a57e6969a43373ca9d158ed80939eda54ae9560b3b7fc41fa9eccda"
+    },
+    "assets/audio/voices/tg/low/space_02.ogg": {
+      "bytes": 25010,
+      "mode": "100644",
+      "sha256": "87cf19787dcd68f1bf985f21401e031ae2782c6a089e522cd3656b5117bd73ca"
+    },
+    "assets/audio/voices/tg/low/space_03.ogg": {
+      "bytes": 16006,
+      "mode": "100644",
+      "sha256": "47aee743e842d2032427aef0ec5152ba7c3152b0ea78bd7e4939739c92e943f9"
+    },
+    "assets/audio/voices/tg/low/warning_01.ogg": {
+      "bytes": 14797,
+      "mode": "100644",
+      "sha256": "6535898b90fa50200491edeaedae42b71a04290a35586b1f0aa2b89ee71b31cb"
+    },
+    "assets/audio/voices/tg/low/warning_02.ogg": {
+      "bytes": 19259,
+      "mode": "100644",
+      "sha256": "e3b8ec51c4809073e8016d8360aaff68cb040477775e2bb9a01655b87e61eb42"
+    },
+    "assets/audio/voices/tg/low/warning_03.ogg": {
+      "bytes": 19235,
+      "mode": "100644",
+      "sha256": "04d22586c0d4af423627d9b539e139c39b8dea7970ea4606b733e251b20b9077"
+    },
+    "assets/audio/voices/tg/low/warning_04.ogg": {
+      "bytes": 13797,
+      "mode": "100644",
+      "sha256": "b3a5e77a018daaffb374f964e1d807d7ac7187e21d8039fe7a570279c52dca79"
+    },
+    "assets/audio/voices/tg/low/water_01.ogg": {
+      "bytes": 20982,
+      "mode": "100644",
+      "sha256": "422b5a019f123e91ea4d0715e5b55002db0ae7707bf1b94aad8ae33a63dac420"
+    },
+    "assets/audio/voices/tg/low/water_02.ogg": {
+      "bytes": 24921,
+      "mode": "100644",
+      "sha256": "971cfbdef72d437a981e249f819d5c27032274dbe756f4cd1d83f5dfeaa64734"
+    },
+    "assets/audio/voices/tg/low/water_03.ogg": {
+      "bytes": 24617,
+      "mode": "100644",
+      "sha256": "c6348f6d7c12cb4a52d5449b36e3cb88098c7f34485a56a3ccb0134a64baacb8"
+    },
+    "assets/audio/voices/tg/low/water_04.ogg": {
+      "bytes": 22665,
+      "mode": "100644",
+      "sha256": "0a1dbadde8fc3248b9c39122f99c528049c980624151afa043ecef15a55ddfb1"
+    },
+    "assets/audio/voices/tg/low/weather_01.ogg": {
+      "bytes": 23108,
+      "mode": "100644",
+      "sha256": "5b4c9e02c521ae5023a7b9542628fe8461b24787c2c51d357e75ac1f9f672ddc"
+    },
+    "assets/audio/voices/tg/low/weather_02.ogg": {
+      "bytes": 14026,
+      "mode": "100644",
+      "sha256": "424f8b5f9e45fea7a7dcdc957b50fb8b0435eada399ff4dd2f683aa4dae53130"
+    },
+    "assets/audio/voices/tg/low/weather_calm.ogg": {
+      "bytes": 26383,
+      "mode": "100644",
+      "sha256": "25935460ea5febd272b9b0958e524990c0968d3061caaa53d67fc72aa75e570e"
+    },
+    "assets/audio/voices/tg/low/weather_rain.ogg": {
+      "bytes": 18064,
+      "mode": "100644",
+      "sha256": "b36484cf1b4e55e743d4cfea04468fe7b556a059f50c5047ae62a3b4f38f1cc4"
+    },
+    "assets/audio/voices/tg/low/weather_wind.ogg": {
+      "bytes": 22174,
+      "mode": "100644",
+      "sha256": "e06473230ad85ca0b13356af7600210e2b02b82e5a9ff6a6feac1f84b28ee8b0"
+    },
+    "assets/audio/water_recorded.ogg": {
+      "bytes": 1225847,
+      "mode": "100644",
+      "sha256": "00d2cfe901f6a3c8520857d283667d52cce6a5854a9df750da34d47aac0bd91c"
+    },
+    "assets/audio/wind_recorded.ogg": {
+      "bytes": 867367,
+      "mode": "100644",
+      "sha256": "4de934ac3c0a68b9ebbd0b2f6ca06467020f0b3ad2f3b3da9a992e28a343cf49"
+    },
+    "assets/characters/.gitignore": {
+      "bytes": 30,
+      "mode": "100644",
+      "sha256": "1799fdfdd0a142060faf4a974e406d50ca6dec465952149fb960a7bdcd5fb722"
+    },
+    "assets/characters/LICENSE-CONVERSION.md": {
+      "bytes": 1070,
+      "mode": "100644",
+      "sha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c"
+    },
+    "assets/characters/LICENSE-MESHOPTIMIZER.md": {
+      "bytes": 1079,
+      "mode": "100644",
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634"
+    },
+    "assets/characters/LICENSE-MICROSOFT.md": {
+      "bytes": 1066,
+      "mode": "100644",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    "assets/characters/README.md": {
+      "bytes": 5348,
+      "mode": "100644",
+      "sha256": "0a726fac4f7e1478fb44a28e97cc244f70154da81f92d09333ce4176cb6e00a7"
+    },
+    "assets/characters/sources.json": {
+      "bytes": 4395,
+      "mode": "100644",
+      "sha256": "a94566adf903f267a08d52e237750587228da271972499f1b140f04f82c53fce"
+    },
+    "assets/dialogue/tg.json": {
+      "bytes": 8931,
+      "mode": "100644",
+      "sha256": "085b0c2ff1f5a79a2e3531175e0e365adfd8591bf016b00da13ccc7a6c45c06c"
+    },
+    "assets/icon.svg": {
+      "bytes": 503,
+      "mode": "100644",
+      "sha256": "29c4c9c9409f6cb3fb86bcfbb904bb1a2f7bbcfbb3c6b991b34fa17e23cebd3f"
+    },
+    "assets/phone/LICENSE.txt": {
+      "bytes": 1017,
+      "mode": "100644",
+      "sha256": "2b9e79fca8eb82ec7bbd89e2c707fa6823c0d57e45de2b3d2a050b54f7ea4b0f"
+    },
+    "assets/phone/icons/breathing.svg": {
+      "bytes": 896,
+      "mode": "100644",
+      "sha256": "2f6e1688513a4f4cf91d1d8d70fd67f63abebb367b2efcce2a097f7e04024627"
+    },
+    "assets/phone/icons/calculator.svg": {
+      "bytes": 1056,
+      "mode": "100644",
+      "sha256": "d637c41cde54c9c6a38ef920328f8c1bfbdbcdbad3cfd45e9ad8b645cea88ecf"
+    },
+    "assets/phone/icons/camera.svg": {
+      "bytes": 1121,
+      "mode": "100644",
+      "sha256": "07c8ac5bbe716191565b8c98e3cc0ad3a38a7c606fef6d8d7ccf6779c2bd247f"
+    },
+    "assets/phone/icons/clock.svg": {
+      "bytes": 961,
+      "mode": "100644",
+      "sha256": "1fc7f2ea241a12c8349755d06e9bde34d64c561bc4f810cc1aa7c7aa001afef1"
+    },
+    "assets/phone/icons/companion.svg": {
+      "bytes": 867,
+      "mode": "100644",
+      "sha256": "5a9515e650cc7fd882499f331cb27524b628fe71daaa2d2086c07f916ec68794"
+    },
+    "assets/phone/icons/contacts.svg": {
+      "bytes": 841,
+      "mode": "100644",
+      "sha256": "d57a519183ce756644507d1a4c710c36e3deda40a2929591e67bca8fced3e989"
+    },
+    "assets/phone/icons/flashlight.svg": {
+      "bytes": 894,
+      "mode": "100644",
+      "sha256": "8860c938d8db58d684d197e8ccfe546fed15ecdbd6bf3a2007e8c0a46356253d"
+    },
+    "assets/phone/icons/folder.svg": {
+      "bytes": 1040,
+      "mode": "100644",
+      "sha256": "ede1c70bc478240de1f1bdd49cf93a62d19c4b86d89c83f377003b5965e1c95d"
+    },
+    "assets/phone/icons/gallery.svg": {
+      "bytes": 938,
+      "mode": "100644",
+      "sha256": "d856c5fb739216e0cb6c6d505598e319b3aecc507d12bfa27e47119095ab2be9"
+    },
+    "assets/phone/icons/maps.svg": {
+      "bytes": 901,
+      "mode": "100644",
+      "sha256": "b8479887aaab0fca486de52e0efa796916923f2fe894604a8b4e0c32ea790da0"
+    },
+    "assets/phone/icons/memory.svg": {
+      "bytes": 888,
+      "mode": "100644",
+      "sha256": "2cc534eafca4decff0c1cd5b07a65fe518a3b02a3a8b14fcbdb19adb3cdda08d"
+    },
+    "assets/phone/icons/messages.svg": {
+      "bytes": 986,
+      "mode": "100644",
+      "sha256": "55966c92e3d779a3025c86186219d52651ae17b09be457f3252770a2b3a025f7"
+    },
+    "assets/phone/icons/music.svg": {
+      "bytes": 898,
+      "mode": "100644",
+      "sha256": "25fb7c34e61ce371fa9a2a2fafcd7ee2eb86019715cb50b5459981df467dc10a"
+    },
+    "assets/phone/icons/notes.svg": {
+      "bytes": 979,
+      "mode": "100644",
+      "sha256": "d2c08ad1041cbc2e612bbdb7523f9b4d84c0009db406caa37cd87495384b12b1"
+    },
+    "assets/phone/icons/phone.svg": {
+      "bytes": 874,
+      "mode": "100644",
+      "sha256": "92d0c0aebee23249d3fa45488fb28f68a5b8a0ffe842e1bcc03834eea7a25ba0"
+    },
+    "assets/phone/icons/settings.svg": {
+      "bytes": 989,
+      "mode": "100644",
+      "sha256": "9b28880e11cf1818ba3000bbabc1ee021cc26921632fe107a0efc1c0205573af"
+    },
+    "assets/phone/icons/store.svg": {
+      "bytes": 839,
+      "mode": "100644",
+      "sha256": "ebb1bc993b4a20e1c9cf20fc8b52dae95acc2a4a98bf577d51bca3a32a3b3a9c"
+    },
+    "assets/phone/icons/weather.svg": {
+      "bytes": 842,
+      "mode": "100644",
+      "sha256": "5b3f8c8640a1396448abc845bacd6874f2f0c7ea0a6108c17ec1c582515a918d"
+    },
+    "assets/phone/manifest.json": {
+      "bytes": 8044,
+      "mode": "100644",
+      "sha256": "cd2de4703822875f2b78f05c37a4964b61319f1006dd5947345fd54a5ecaa084"
+    },
+    "assets/phone/music/evening.ogg": {
+      "bytes": 225576,
+      "mode": "100644",
+      "sha256": "945655865b057cb2c0efb83a21d6d201f505293fecb60cc1ef24482d1b833193"
+    },
+    "assets/phone/music/joy.ogg": {
+      "bytes": 200764,
+      "mode": "100644",
+      "sha256": "40a6da33d60f92ce0fac4aadaffb9b23e3d3d5d187dac72ea87ef22a4b03637a"
+    },
+    "assets/phone/music/manifest.json": {
+      "bytes": 1410,
+      "mode": "100644",
+      "sha256": "409e04aa482e15467ca61aa304256db3627fb09da9749de97972bba69dfbe179"
+    },
+    "assets/phone/music/sarband.ogg": {
+      "bytes": 214618,
+      "mode": "100644",
+      "sha256": "c24b439593b68504e4f3c65067563457604bebc30e29050c82754f7bed2290f3"
+    },
+    "assets/phone/wallpaper.svg": {
+      "bytes": 1049,
+      "mode": "100644",
+      "sha256": "20c6910dd80a71c552570e695f30f058fa4081b7edf1328babee8e3e64eb70d5"
+    },
+    "assets/rural/LICENSE.txt": {
+      "bytes": 834,
+      "mode": "100644",
+      "sha256": "29228261e9a86266cca7acec598db4ab2ce9c7b2caea83df641c8d8febffa701"
+    },
+    "assets/rural/manifest.json": {
+      "bytes": 4038,
+      "mode": "100644",
+      "sha256": "1fc28fa482a30629eac9dcfe40e41cde034df78446d3c49af7489d53c6e834a1"
+    },
+    "assets/rural/plaster.tres": {
+      "bytes": 405,
+      "mode": "100644",
+      "sha256": "f5a78a72d37aba8a062e91701500af24a7345769be060df881eaea1b7f34981a"
+    },
+    "assets/rural/plaster_normal.tres": {
+      "bytes": 303,
+      "mode": "100644",
+      "sha256": "a4e154876f7f3d02b8b0fa22bd8ebb0d3f8e1c5901516f974592c0ff5ba04bd7"
+    },
+    "assets/rural_fauna/LICENSE.txt": {
+      "bytes": 671,
+      "mode": "100644",
+      "sha256": "271032b8f0e0c0e95042fc58f0a8adfdbc994d29ac06316811845f866c598e70"
+    },
+    "assets/rural_fauna/goat.glb": {
+      "bytes": 395492,
+      "mode": "100644",
+      "sha256": "eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3"
+    },
+    "assets/rural_fauna/manifest.json": {
+      "bytes": 2331,
+      "mode": "100644",
+      "sha256": "3611d81cd572653461d3d44f2153782e070ba6b1861e36f53e66ee5ae253cfa8"
+    },
+    "assets/rural_fauna/provenance.json": {
+      "bytes": 1638,
+      "mode": "100644",
+      "sha256": "658a82a3cfb0b7d05c9c8de11f216e2c758975c35561373a71374d4709cdb0b2"
+    },
+    "assets/rural_vehicle/LICENSE.txt": {
+      "bytes": 800,
+      "mode": "100644",
+      "sha256": "4540a02b0097794ad01afcab426c1a1530e6f8f0c12ec4ee650ff9d56cd1974f"
+    },
+    "assets/rural_vehicle/audio/engine.ogg": {
+      "bytes": 19823,
+      "mode": "100644",
+      "sha256": "3b3361794710e8495aa84cc1956059c75403bb514beb7a15c480219065ac9d6d"
+    },
+    "assets/rural_vehicle/audio/horn.ogg": {
+      "bytes": 4242,
+      "mode": "100644",
+      "sha256": "8550b0cc9df33ff41d01f6386f5df3280834d5f6eab4365401a1b6667a5e3f84"
+    },
+    "assets/rural_vehicle/audio/latch.ogg": {
+      "bytes": 5806,
+      "mode": "100644",
+      "sha256": "121f55f98ca38e321f759141bafa8abbbb17aa36ea44b21c3d4aac921af97883"
+    },
+    "assets/rural_vehicle/audio/manifest.json": {
+      "bytes": 1914,
+      "mode": "100644",
+      "sha256": "255f3ab656f09175c8efa4fb1b1f09575dc334560182eeab0f48a5da7983db87"
+    },
+    "assets/rural_vehicle/audio/open.ogg": {
+      "bytes": 5934,
+      "mode": "100644",
+      "sha256": "1abbc5925561ab018cc8c647b7f1ef79e9d39469127ca75c8effd47ee3913de5"
+    },
+    "assets/rural_vehicle/audio/tyres.ogg": {
+      "bytes": 20155,
+      "mode": "100644",
+      "sha256": "a68f63f3e44a50d2b3b5390847a38e6588855e2c0a87601cbc248892bd0341ac"
+    },
+    "assets/rural_vehicle/manifest.json": {
+      "bytes": 2841,
+      "mode": "100644",
+      "sha256": "f334d7b3d6300743231bc252c7319119cbbca872f6e689c2d98034f69f316f18"
+    },
+    "assets/rural_vehicle/provenance.json": {
+      "bytes": 3111,
+      "mode": "100644",
+      "sha256": "c6d38e3c2c53f5b257a870b57186170a7daca4cae12109156fe3f55b80662338"
+    },
+    "assets/rural_vehicle/rural_pickup.glb": {
+      "bytes": 947300,
+      "mode": "100644",
+      "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f"
+    },
+    "assets/settlement/manifest.json": {
+      "bytes": 4402,
+      "mode": "100644",
+      "sha256": "65a884eb7eea9c5ff36d5ef6217c1d337ab4fffa5072474833471639850a39af"
+    },
+    "assets/surfaces/cloud_field.png": {
+      "bytes": 686196,
+      "mode": "100644",
+      "sha256": "511e6d5e5e104d9ca6cf0fb712795b336d3cbee31c4b5359b23af4d04399bd89"
+    },
+    "assets/surfaces/coast_sand_02.jpg": {
+      "bytes": 923953,
+      "mode": "100644",
+      "sha256": "6854bc49936d7b2971b579095c21342ad2c8fd1495aa3382b840335202964f53"
+    },
+    "assets/surfaces/distant_ridges.json": {
+      "bytes": 799,
+      "mode": "100644",
+      "sha256": "b55a4306cfd3cfe420427aa23a4191cd3581fc84f5b9d2ebf8e2e4fc2065b521"
+    },
+    "assets/surfaces/distant_ridges.png": {
+      "bytes": 881901,
+      "mode": "100644",
+      "sha256": "80bb9f2a8b29bd9c09f16e90ea1aa05ee78715541e873b5c06b8b868f4b8cedf"
+    },
+    "assets/surfaces/dry_river_pebbles.jpg": {
+      "bytes": 876327,
+      "mode": "100644",
+      "sha256": "fee6e37afda0396857e0b7ae79fb7eaf3aa40eab71fba0cbb66d43f258f564a6"
+    },
+    "assets/surfaces/dry_river_pebbles_normal.jpg": {
+      "bytes": 1137689,
+      "mode": "100644",
+      "sha256": "6e266f6cde5ed79b103533bd14bb4a29fbb5966c00782790bd5db41d12ab4e97"
+    },
+    "assets/surfaces/japanese_cedar_planks.jpg": {
+      "bytes": 704030,
+      "mode": "100644",
+      "sha256": "cce8e8c5e5e6ba7956a6edf9fa6121c57fa2bfab0ebd672951bede9e053cbec4"
+    },
+    "assets/surfaces/roof_slates_02.jpg": {
+      "bytes": 515626,
+      "mode": "100644",
+      "sha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+    },
+    "assets/surfaces/sand_01.jpg": {
+      "bytes": 485088,
+      "mode": "100644",
+      "sha256": "a73b90eaa6d675ef57e7d48a8cf23e1f412e353ab2e29cf73930b8ecd4e76875"
+    },
+    "assets/surfaces/sand_01_normal.jpg": {
+      "bytes": 877821,
+      "mode": "100644",
+      "sha256": "73984aecdc35b1ffbc322d64b7f8d8165b06970d11f37dd47010609fcb532704"
+    },
+    "assets/surfaces/sources.json": {
+      "bytes": 2814,
+      "mode": "100644",
+      "sha256": "36c9a008ad10e6525440c5289f071781312e79f04af4871b44e6489525b6c704"
+    },
+    "assets/surfaces/wood_floor_deck.jpg": {
+      "bytes": 925789,
+      "mode": "100644",
+      "sha256": "1f2c623e87b0ee905f6f4ec8664dd19b4b135207c96e86198ff2919770b47166"
+    },
+    "assets/vehicles/LICENSE.txt": {
+      "bytes": 967,
+      "mode": "100644",
+      "sha256": "3d7f7ed7cbe66ca9e257d0158467257c086cdbf47c198664b031c52d52dc5931"
+    },
+    "assets/vehicles/audio/engine.ogg": {
+      "bytes": 19515,
+      "mode": "100644",
+      "sha256": "77b794dd961226a0708afe6a8351e095ba76b4d4cc0006a7c464cb738b69b018"
+    },
+    "assets/vehicles/audio/horn.ogg": {
+      "bytes": 4160,
+      "mode": "100644",
+      "sha256": "4c96bf7d2e00c1909fae340db6821e28f36559a5c29238608639cac062f48c53"
+    },
+    "assets/vehicles/audio/latch.ogg": {
+      "bytes": 5561,
+      "mode": "100644",
+      "sha256": "6b5070f44f157c16fae4435f9aaf86e31579a4aba1abb10231d469c1f098a877"
+    },
+    "assets/vehicles/audio/manifest.json": {
+      "bytes": 1832,
+      "mode": "100644",
+      "sha256": "445df5b1bc7bba3f29dc8c6e759a77478803c32fc9eec17d2c044060543e0ddd"
+    },
+    "assets/vehicles/audio/open.ogg": {
+      "bytes": 5427,
+      "mode": "100644",
+      "sha256": "8cb13deadb45f4bf54b580ad92a8df3bdfb110e19879a0f9548ca75d6baaf085"
+    },
+    "assets/vehicles/audio/tyres.ogg": {
+      "bytes": 25611,
+      "mode": "100644",
+      "sha256": "922a05fb5407deefb1bd7c23a0bff6038b2b73ab0d1042e0d63af1c14254e889"
+    },
+    "assets/vehicles/instruments/LICENSE.txt": {
+      "bytes": 770,
+      "mode": "100644",
+      "sha256": "e5aebbc63dc64959df24a56240289d69e161780709727e2d9c60dbba49b0952d"
+    },
+    "assets/vehicles/instruments/dial_faces.svg": {
+      "bytes": 12452,
+      "mode": "100644",
+      "sha256": "c5dcc8ad00ebe276b202ce7cecdf3f9fd158b90ba7e2d96efa1902bc1ed6a072"
+    },
+    "assets/vehicles/instruments/manifest.json": {
+      "bytes": 1414,
+      "mode": "100644",
+      "sha256": "930c296cd72f4a02f0ca0f65163a8e8dd6aecfe82a5979e788d95cf7b698e389"
+    },
+    "assets/vehicles/instruments/model_patch.json": {
+      "bytes": 116416,
+      "mode": "100644",
+      "sha256": "ff7a29b61ec66b4a966b883c5466fbafffd763530cf2c1fbfd8cda1cbd5190df"
+    },
+    "assets/vehicles/instruments/rim_patch.json": {
+      "bytes": 118257,
+      "mode": "100644",
+      "sha256": "29aff9931b71916e63ac7b610090e312db4f6004555016be76692563c73ffd51"
+    },
+    "assets/vehicles/manifest.json": {
+      "bytes": 2588,
+      "mode": "100644",
+      "sha256": "03f4b2a144e86c991eca8b2a77fa0c7ab05c7239bdcc7952d4e28f1fa2bf9382"
+    },
+    "assets/vehicles/sarband_4x4.glb": {
+      "bytes": 2206064,
+      "mode": "100644",
+      "sha256": "f7d525306d492b1c8fb1d92a19ef58d99ef105fb51a5bc1930a5b7ffb6966773"
+    },
+    "assets/visual/.gitkeep": {
+      "bytes": 0,
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assets/wildlife/LICENSE-Microsoft-Rocketbox.txt": {
+      "bytes": 1066,
+      "mode": "100644",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    "assets/wildlife/source_manifest.json": {
+      "bytes": 1317,
+      "mode": "100644",
+      "sha256": "41a9616087eca041950107d24bc8a4da4a2de1d9bf6527daefd7b6f25b3735c7"
+    },
+    "docs/ANDROID_FOREGROUND_QA.md": {
+      "bytes": 4211,
+      "mode": "100644",
+      "sha256": "c2830c08f3362ad41d5ae591f45bffe172230de474607583bbc49da229ef5572"
+    },
+    "docs/ANDROID_UPGRADE_05.md": {
+      "bytes": 4267,
+      "mode": "100644",
+      "sha256": "7bbe32d2a05e3235a560702f4bb4aa78491132e0b6c5edd8c1f584aac02925cc"
+    },
+    "docs/AUDIO_FOCUS_16_EVIDENCE/library-receipt.json": {
+      "bytes": 608,
+      "mode": "100644",
+      "sha256": "70d1ea5692b6ba59b824d7bba3462f8fca5f1f8b26704e7225cfe54d0bb5d8cc"
+    },
+    "docs/AUDIO_FOCUS_16_EVIDENCE/manifest.json": {
+      "bytes": 36505,
+      "mode": "100644",
+      "sha256": "b9484f03c3d1b99223c4c36f7e56a843e3516b58816441bd44d5403834426091"
+    },
+    "docs/AUDIO_FOCUS_16_FOLLOWUP.md": {
+      "bytes": 8451,
+      "mode": "100644",
+      "sha256": "eda9ababa04910378a33ad4daffb1bd7dc49fcf625341aef5f8ecbf5520eb9b1"
+    },
+    "docs/AUDIO_QUALITY_LR005.md": {
+      "bytes": 8001,
+      "mode": "100644",
+      "sha256": "ba7bc21c1106bbc0e49c95d674e6265cbdbc9f1b188bc862a5a9ddd548431d32"
+    },
+    "docs/CABIN_QUALITY.md": {
+      "bytes": 7444,
+      "mode": "100644",
+      "sha256": "bfa6f4c8b0a1d79945c737f0c82ed42e9f23dd273cdcdf4f996c44268eadb850"
+    },
+    "docs/CABIN_QUALITY_EVIDENCE.json": {
+      "bytes": 8169,
+      "mode": "100644",
+      "sha256": "62454c2cc490ea91f89f42422a20c6e48d9afc43662ab6d78272d0064fd44ecd"
+    },
+    "docs/COAST_HAZE_LR005.md": {
+      "bytes": 13324,
+      "mode": "100644",
+      "sha256": "695aaa0e1d38e3b87cd13fb386976d65976b3300aae02e761725c0cd12bc8948"
+    },
+    "docs/COAST_SURFACES_LR005.md": {
+      "bytes": 7414,
+      "mode": "100644",
+      "sha256": "ff2aee2e83b7a3c62555ab27039ebed82f5955b1f9ae27934c030284c77c49cb"
+    },
+    "docs/COURTYARD-HENS-LR039.md": {
+      "bytes": 8180,
+      "mode": "100644",
+      "sha256": "7723799949939a740d0be7bc0687f30879b4beb4c79cd72d6a6fdf386adc9a19"
+    },
+    "docs/DELIVERY_VERIFICATION.md": {
+      "bytes": 8267,
+      "mode": "100644",
+      "sha256": "efca6cd921124526b3a95ca66035f552a20e7582876f99be91da4da19da3d2f8"
+    },
+    "docs/ENGINEERING_CHECKPOINT.md": {
+      "bytes": 67696,
+      "mode": "100644",
+      "sha256": "071fa3f308faf7845c1512e04147e9379a70b093ac7d2524de4f06822fd2f872"
+    },
+    "docs/FAUNA_QUALITY_AUDIO.md": {
+      "bytes": 15817,
+      "mode": "100644",
+      "sha256": "099321af8ef5bc3e34735736417b21a64183621edb4c8ec684e698bd57bff3eb"
+    },
+    "docs/FAUNA_QUALITY_BIRDS_LR039.md": {
+      "bytes": 5573,
+      "mode": "100644",
+      "sha256": "0e52a425f7c297bad7e7ed2b9ea5461f60196c20ca9890c11c8a8c0c34299a42"
+    },
+    "docs/FAUNA_QUALITY_ENGINEERING.md": {
+      "bytes": 24250,
+      "mode": "100644",
+      "sha256": "d98d72bc36177a221a532a7330aaf65927b964e48dc16b9d1a090f3c944a8764"
+    },
+    "docs/FOOTPRINTS_05.md": {
+      "bytes": 7554,
+      "mode": "100644",
+      "sha256": "63d612037f66df12b6cb4230125b8ddacdfb278d35f089030e50bb0024d070a7"
+    },
+    "docs/GAMEPLAY_CAPTURE_05.md": {
+      "bytes": 16593,
+      "mode": "100644",
+      "sha256": "25fcf215631407074aea936eb4bba8be1c008b334b1c4d833b6ec88a7644fb22"
+    },
+    "docs/HAND_QUALITY_16_EVIDENCE/library-receipt.json": {
+      "bytes": 954,
+      "mode": "100644",
+      "sha256": "fc24c5295d782f7235a0bf173ae1d9371d3ae2c9ad7b35f34bc6e4ce7f8c5bb4"
+    },
+    "docs/HAND_QUALITY_16_EVIDENCE/manifest.json": {
+      "bytes": 9155,
+      "mode": "100644",
+      "sha256": "45e08c3ee458b6db539d46b443c45ead858cce2d10b8c983f3a0aad6dbbf6160"
+    },
+    "docs/HAND_QUALITY_16_FOLLOWUP.md": {
+      "bytes": 14975,
+      "mode": "100644",
+      "sha256": "d76ac7f2b34a83520592b60ac3bc6ebc7a577688e66f70933668c4963fdeadfc"
+    },
+    "docs/HELD_POSES_LR002.md": {
+      "bytes": 13017,
+      "mode": "100644",
+      "sha256": "d38418907ac568d7461eebf576c4ac9d1af31f662e1083f25ce3cad9983378b3"
+    },
+    "docs/HLOD_SEAMS_05.md": {
+      "bytes": 7201,
+      "mode": "100644",
+      "sha256": "42ae95f6230dfe31acde910066f0c89b2773714f35fb83457e994fd182e92bff"
+    },
+    "docs/HORIZON_05.md": {
+      "bytes": 2283,
+      "mode": "100644",
+      "sha256": "7c6d7b3a914c7c472d568b89120f51f767249aa3b532f68a10555e4b01e350b8"
+    },
+    "docs/INTEGRATION17_FOG_REVIEW.md": {
+      "bytes": 2373,
+      "mode": "100644",
+      "sha256": "59241dc1220271dbb6d48de225d5a1e0d17671000d4ea6ce20662c606e16eb42"
+    },
+    "docs/INTEGRATION17_PYTHON_REVIEW.md": {
+      "bytes": 11600,
+      "mode": "100644",
+      "sha256": "d2257076f6997747ec4f5db5743a0c1a283ea07be1bbcc9032d4e9bf81b24c8c"
+    },
+    "docs/LAN_05.md": {
+      "bytes": 25989,
+      "mode": "100644",
+      "sha256": "df4afc561a252df6e88f448a842df6cad7036ddee6e0a0629283e4e86d1d707d"
+    },
+    "docs/LAN_HOST_FOCUS_17.md": {
+      "bytes": 4827,
+      "mode": "100644",
+      "sha256": "b9b53fd7f96e65d4b9dc2074dff06594803f567f0b5b68873e1e343016787d4b"
+    },
+    "docs/LAN_HOST_FOCUS_17_EVIDENCE/static-proof.json": {
+      "bytes": 1117,
+      "mode": "100644",
+      "sha256": "ad55f2f8ebea0425d3bacd14e91502998c22b94af215fdfcdb159ad12d894ae8"
+    },
+    "docs/LAN_HOST_FOCUS_17_EVIDENCE/static-python.log": {
+      "bytes": 3101,
+      "mode": "100644",
+      "sha256": "ded9572cfa68313d09318c17a208bcf26ca480dc6e7d28e80680f22f7853da52"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17.md": {
+      "bytes": 6921,
+      "mode": "100644",
+      "sha256": "cf3fee1ea9ff832b39da016089083e20ae6088102c9a7fa05aaae63eed44f25a"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/integration-proposal-3e4.patch": {
+      "bytes": 12517,
+      "mode": "100644",
+      "sha256": "a882492d44af7d50fad1f13ab5e6299e3da8d75433b3284eb23e8373bb40b292"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/integration-proposal.json": {
+      "bytes": 864,
+      "mode": "100644",
+      "sha256": "0868525d7ff6fd7fd434af6281c865dbe443542c0bccb1051093de5959caf67a"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/manifest.json": {
+      "bytes": 1960,
+      "mode": "100644",
+      "sha256": "7ba0f03de8a4e7a38a4a36276e086bc0af60a705f2a6612f0d7c7a39aeffb918"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/python-green.json": {
+      "bytes": 2038,
+      "mode": "100644",
+      "sha256": "e1517d969ac16eabb6545b84b88426985105fc2a76429751b4898b6e8d1db858"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/python-green.log": {
+      "bytes": 10349,
+      "mode": "100644",
+      "sha256": "618929f3556f995cd80047ee1a8c4121eebc943f1ba3a47592c9a6518905dd38"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/signal-mask-red.json": {
+      "bytes": 1028,
+      "mode": "100644",
+      "sha256": "796b19f5975f3822efe8e2d977d5494200f93f8f6585cbbd0981e3034ccf28b0"
+    },
+    "docs/LAN_HOST_FOCUS_CI_17_EVIDENCE/signal-mask-red.log": {
+      "bytes": 10680,
+      "mode": "100644",
+      "sha256": "d04dbbf13741907a83eec72ddc8e158dfec4debc450ea5d0b76f229a55438831"
+    },
+    "docs/LAN_HOST_FOCUS_COMPLETION_17.md": {
+      "bytes": 4957,
+      "mode": "100644",
+      "sha256": "1a53c658a54de00ad04fe344bc2276b7e36c38ea6f2f9f796b3910ab6e4ab930"
+    },
+    "docs/LAN_HOST_FOCUS_READINESS_17.md": {
+      "bytes": 5545,
+      "mode": "100644",
+      "sha256": "cda17499a41d1d382e8bc898009c1c2064f71ecabb0a010e9f506ea0f6551739"
+    },
+    "docs/LAN_HOST_FOCUS_READINESS_17_EVIDENCE/before-run02.json": {
+      "bytes": 1423,
+      "mode": "100644",
+      "sha256": "1f463670a84e88ed3be8c7276f7e1dbf33292a7463acf73a7ebcbeea90a3a21e"
+    },
+    "docs/LAN_HOST_FOCUS_READINESS_17_EVIDENCE/manifest.json": {
+      "bytes": 845,
+      "mode": "100644",
+      "sha256": "a5cc52b5031f05bd740f2ab117a2198bf6372fe51579c59047f1413ada827a67"
+    },
+    "docs/LAN_HOST_FOCUS_READINESS_17_EVIDENCE/python.log": {
+      "bytes": 13492,
+      "mode": "100644",
+      "sha256": "170c18628c9de6c6dcc774ebb46aabd606eb317423d90192346c89bccb814ec9"
+    },
+    "docs/LAN_HOST_FOCUS_READINESS_17_EVIDENCE/result.json": {
+      "bytes": 2061,
+      "mode": "100644",
+      "sha256": "16db151b8b4e7d64afba47d11cc90b47218e9cc28a780ea03dc81d128f2290fa"
+    },
+    "docs/LAN_INTEGRATION17.md": {
+      "bytes": 6387,
+      "mode": "100644",
+      "sha256": "cef5dee7b10f3154574fe053ac58600d6dd3215ae5664557e9d72fd625205b68"
+    },
+    "docs/LR010_FOUNDATION_ACCOUNTABILITY.md": {
+      "bytes": 8952,
+      "mode": "100644",
+      "sha256": "1016fe47dbcd3b23beed5c6746653ac6ca12507f73f71c775b6dedcea406a292"
+    },
+    "docs/NIGHT_SKY_QUALITY_16.md": {
+      "bytes": 15481,
+      "mode": "100644",
+      "sha256": "9093be37ba09799c32dfae639569f73530295da494a23010754a48a28299428a"
+    },
+    "docs/NIGHT_SKY_QUALITY_DEBAND_16.md": {
+      "bytes": 15568,
+      "mode": "100644",
+      "sha256": "8b7ed90437da11954b4b87806301acfc042b0ee44829e029e5bfc9a29227b4ff"
+    },
+    "docs/NPC_OBSTACLES_LR006.md": {
+      "bytes": 11914,
+      "mode": "100644",
+      "sha256": "9c59bc9b4434356fb0ff04c53a7867280142faafc0e928dc758b4e79e9db4538"
+    },
+    "docs/NPC_SWIMMING_LR004.md": {
+      "bytes": 5105,
+      "mode": "100644",
+      "sha256": "81c347d0c5033eaa18f5c185f10776190820550da509fbc085a6ffc03da3e695"
+    },
+    "docs/OROM_04.md": {
+      "bytes": 7709,
+      "mode": "100644",
+      "sha256": "5ec9c76de1ff46d05a5de0f4648ae76c0f24b9115833d301a6525b8c7e8eb131"
+    },
+    "docs/OROM_05.md": {
+      "bytes": 24505,
+      "mode": "100644",
+      "sha256": "ec360d7b6e58ae4ba26a9f667922f53f0433d018eebda308ecf86efc5d1f4493"
+    },
+    "docs/OROM_05_RURAL.md": {
+      "bytes": 7205,
+      "mode": "100644",
+      "sha256": "d91de285b022ec4a75cb873ef8dd4412a0ec850da57443e3b9878424580eff77"
+    },
+    "docs/OROM_REQUIREMENTS_LEDGER.md": {
+      "bytes": 68221,
+      "mode": "100644",
+      "sha256": "f09094911998bcfdf9cc0c24ed25b1735854c522a5e9befb2183d5503f237fba"
+    },
+    "docs/PERFORMANCE_05.md": {
+      "bytes": 4197,
+      "mode": "100644",
+      "sha256": "30716888d0ea5ad108a0e656ff571c613d8b34d0646fe7209d17f353671d8661"
+    },
+    "docs/PERFORMANCE_DEVICE_05.md": {
+      "bytes": 16549,
+      "mode": "100644",
+      "sha256": "e05e2d0d5be252ba1cc96c563ea00493b7b1294c5a6685be5085a4f1e185e6fd"
+    },
+    "docs/PERFORMANCE_LR022_CAPSULE.md": {
+      "bytes": 7864,
+      "mode": "100644",
+      "sha256": "ab58a83613736ebd5065aee27d1f33e0964368b165df8de94115312efbdec230"
+    },
+    "docs/PHONE_05.md": {
+      "bytes": 19259,
+      "mode": "100644",
+      "sha256": "70dd2c50a4d6229370713f319b2571d15e6159729cc4568ad82ac58704367220"
+    },
+    "docs/PHONE_AUDIO.md": {
+      "bytes": 4827,
+      "mode": "100644",
+      "sha256": "ffe36557c60b5c4345ce34d13430eee3a37a9a3a53a0bfa73be1846610899e9f"
+    },
+    "docs/PHONE_CLOSE_HAND_05.md": {
+      "bytes": 4132,
+      "mode": "100644",
+      "sha256": "76c591471f1bb136c4c38dd8c54855bfd67e4b7e8d217e4f3599c619d2bd484c"
+    },
+    "docs/PHONE_DORMANT_05.md": {
+      "bytes": 3303,
+      "mode": "100644",
+      "sha256": "ab8acb32859cc69bc986a01848e1f1bc9406eeaa6b905b10cacf786c1f60741d"
+    },
+    "docs/PHONE_LIFECYCLE_16.md": {
+      "bytes": 13090,
+      "mode": "100644",
+      "sha256": "204cf17e8b86c222d83c44fbc5961acefd153fa822d8eb141eded3e4caee363d"
+    },
+    "docs/PHONE_MAP_REDRAW_17.md": {
+      "bytes": 4222,
+      "mode": "100644",
+      "sha256": "856b91664829ee351432411990a21bdc080fe85eb8af00ba4fb3b2a8882060c7"
+    },
+    "docs/PHONE_MEMORY_LIFECYCLE_17.md": {
+      "bytes": 15224,
+      "mode": "100644",
+      "sha256": "8936632a728e5bc4ce611cda938e660f810df8b3d5d757f8c02b6d7a19433fcd"
+    },
+    "docs/PLAYABLE-FAUNA-LR044.md": {
+      "bytes": 6854,
+      "mode": "100644",
+      "sha256": "a33638bf68a938cfc0851c831b026a957a200509effd3c29b1903646372107ae"
+    },
+    "docs/PLAYER_STARTUP_05.md": {
+      "bytes": 2837,
+      "mode": "100644",
+      "sha256": "1384187614bc4b05f50324f8b9ff4252ded943a21a601d5dadc6e8b7935211cf"
+    },
+    "docs/PLAYER_STEP_CONTEXT.md": {
+      "bytes": 4866,
+      "mode": "100644",
+      "sha256": "5fdc75718f642019195ecdd2e4228067a315edeb7cafedcaf32514399e351531"
+    },
+    "docs/QUALITY_INTEGRATION_17.md": {
+      "bytes": 14698,
+      "mode": "100644",
+      "sha256": "4c1dff6225df5b08e17adb886a766ba36728564c1b4d4ee9882f4d7d9cc3ed80"
+    },
+    "docs/QUALITY_LIVE_REQUESTS.md": {
+      "bytes": 14747,
+      "mode": "100644",
+      "sha256": "d7e954e11216d4aa50b518743c635fcf64067dfc117f4682ff144110d980b2e1"
+    },
+    "docs/RECOVERY_16.md": {
+      "bytes": 6260,
+      "mode": "100644",
+      "sha256": "b636dcf663aac7c82009268b3ac48cf4a8f46232f93e1b11e7475c81ffc076d5"
+    },
+    "docs/RENDER_BUDGET_17.md": {
+      "bytes": 14499,
+      "mode": "100644",
+      "sha256": "c7ab465e3e9f12b52c22884ecb75f3287aacf0ae4947b26cf8956eb3fadbc889"
+    },
+    "docs/RENDER_INTEGRATION17.md": {
+      "bytes": 3647,
+      "mode": "100644",
+      "sha256": "c7f2cc2377ebda66309e19b4ba9c6092cb9d3daab8668b5c970aecbb6907a631"
+    },
+    "docs/RENDER_WORK_05.md": {
+      "bytes": 16911,
+      "mode": "100644",
+      "sha256": "11c5cf4398ad3eb8c6e5218ec0c3871adb2945c174542e08c685e53dfa77d124"
+    },
+    "docs/RESIDENT_ACTIVITIES_05.md": {
+      "bytes": 5905,
+      "mode": "100644",
+      "sha256": "dc1f008819b0c5d706c8613c4ef9e7a75db7e2ec3db35b50786858869c5f7466"
+    },
+    "docs/RURAL_BANKS.md": {
+      "bytes": 7555,
+      "mode": "100644",
+      "sha256": "772a2b69a3af2191b27c3c785309e3a642bde4589f97a42908648ee61c856914"
+    },
+    "docs/RURAL_DECOR_05.md": {
+      "bytes": 6428,
+      "mode": "100644",
+      "sha256": "3b8153e2c9a470ca302857b377be91f71f642d3e30db28aa5cdc919135368b05"
+    },
+    "docs/RURAL_DECOR_WORKER_17.md": {
+      "bytes": 4851,
+      "mode": "100644",
+      "sha256": "b45ac8557ce1d728ace5f9c5b208f0d6db0eb806133ea2a08449c57ff8aa34aa"
+    },
+    "docs/RURAL_DRIVER.md": {
+      "bytes": 8756,
+      "mode": "100644",
+      "sha256": "45c2627d14308c5f456b0e4dcf869a025c9d2510b6842c05f2867b6198eda3ea"
+    },
+    "docs/RURAL_FAUNA.md": {
+      "bytes": 7846,
+      "mode": "100644",
+      "sha256": "816f7c1054b7c8fed3488bb6edc5163d4870e02f76f3b2e06576d19e305d7f64"
+    },
+    "docs/RURAL_LAN_05.md": {
+      "bytes": 10751,
+      "mode": "100644",
+      "sha256": "7f3283056130ab443f54f3c323a99e5742b7b165d5d097eb198a7847868599fc"
+    },
+    "docs/RURAL_LIFE.md": {
+      "bytes": 10713,
+      "mode": "100644",
+      "sha256": "54d95dbddcbce60c46a599856ad6b3942b093c4a4c62d626f3ca0b9c6da9abfa"
+    },
+    "docs/RURAL_PICKUP.md": {
+      "bytes": 8466,
+      "mode": "100644",
+      "sha256": "ed1045d7d2eac2a775b508e74cef27e26e30212c3f6944b694969f67a5b97df6"
+    },
+    "docs/RURAL_SAMPLING_17.md": {
+      "bytes": 5364,
+      "mode": "100644",
+      "sha256": "9ecf32f8cb10281a7c9fbb6eb1ab1943b975abaece005ffa17291bf4661c1103"
+    },
+    "docs/RURAL_WATER.md": {
+      "bytes": 7528,
+      "mode": "100644",
+      "sha256": "c1ae9bfb66ed8cabc361c0796a1d533d61ee9e804b2efb39f8286852107b4cb6"
+    },
+    "docs/SESSION_SOAK_05.md": {
+      "bytes": 6864,
+      "mode": "100644",
+      "sha256": "a86f711ed93ac150fbb51473be16764039dad4354a0f87eb8013f9fd3306bc3b"
+    },
+    "docs/SETTLEMENT_05.md": {
+      "bytes": 14695,
+      "mode": "100644",
+      "sha256": "270c090b1814923fef52b32e5f4d2faabaf95391101cf80d907c024d57ec2d33"
+    },
+    "docs/SHARED_OBJECTS_05.md": {
+      "bytes": 9369,
+      "mode": "100644",
+      "sha256": "e1f287b34397538c6c1b951d6dd901517ca51f62b1bcb2e31f2ab9d47c03df88"
+    },
+    "docs/SOURCE17_QUALITY_INTEGRATION.md": {
+      "bytes": 7381,
+      "mode": "100644",
+      "sha256": "8fabb43d437873ba57f34ea81717e523280b325ddd0bf3162edcbfb4d54060df"
+    },
+    "docs/STEERING_GRIP_CAPTURE_17.md": {
+      "bytes": 9870,
+      "mode": "100644",
+      "sha256": "d817588476940000f4a23d61806f5f792b4b2826faaa5ccc793a2bf074d3d313"
+    },
+    "docs/STEERING_GRIP_QUALITY_17.md": {
+      "bytes": 11036,
+      "mode": "100644",
+      "sha256": "62424ac7b53b816698f5c88e96b355d9acafd26d9909772ad8a3c09fa3de996f"
+    },
+    "docs/STEERING_REACH_17.md": {
+      "bytes": 3944,
+      "mode": "100644",
+      "sha256": "f0d03ed2a1ac7c07482df4e1fc35312928409f25510bf0bccca78cf0e08a30c7"
+    },
+    "docs/STEERING_RIM_QUALITY_17.md": {
+      "bytes": 7099,
+      "mode": "100644",
+      "sha256": "bbdd1cb4bb64a50b8e60c52ceecba8dbf07c0616cff357ae97ef0dba34ea14bc"
+    },
+    "docs/STREAM_FINALIZE_BUDGET_17.md": {
+      "bytes": 5205,
+      "mode": "100644",
+      "sha256": "298c4e4bb7f5393a3493fc54586ecff9bd216b939ebaedcde0e977426ca57f78"
+    },
+    "docs/STREAM_INTEGRATION17.md": {
+      "bytes": 2989,
+      "mode": "100644",
+      "sha256": "bf951e521868fc4703ee8d36f7241ce3f4fb70674f1bfb5ba499f0e8287b8c7a"
+    },
+    "docs/SWIMMING_LR004.md": {
+      "bytes": 5956,
+      "mode": "100644",
+      "sha256": "a1c7b95e5f4030f9332b02c5b1df202e618f0d197889778ad8be4f975924095c"
+    },
+    "docs/TERRAIN_QUALITY_01.md": {
+      "bytes": 20117,
+      "mode": "100644",
+      "sha256": "2b8877bf38b53694e64f930590a4d309d73d4ebd65458532b3785972e6ef7b8c"
+    },
+    "docs/UPPER_WATERSHED_17.md": {
+      "bytes": 5279,
+      "mode": "100644",
+      "sha256": "6b9c9d9dae3f1b44bfbe13373b6592f811218f538b5be3d9089211615890502c"
+    },
+    "docs/VALIDATION_05.md": {
+      "bytes": 9379,
+      "mode": "100644",
+      "sha256": "52f4d6666dba40616ea937b6603823f86a4e42aff289f34f92166494c0ede8d0"
+    },
+    "docs/VEHICLE_05.md": {
+      "bytes": 9701,
+      "mode": "100644",
+      "sha256": "6625f3b812b4fb3c5e83205af55bbf9719a44f6a4e93f4dbe8b939c56c5fbac9"
+    },
+    "docs/VEHICLE_AUDIO_FOCUS.md": {
+      "bytes": 6609,
+      "mode": "100644",
+      "sha256": "f5434bb5a0015a77995a8e5d664d9682ead98041a77a644be9f2e08927f24177"
+    },
+    "docs/VEHICLE_AUDIO_FOCUS_EVIDENCE.json": {
+      "bytes": 16829,
+      "mode": "100644",
+      "sha256": "e09a38970275c864c5e5351580af7c0bdd81608684e20c7ce9eb82b7c067e55d"
+    },
+    "docs/VEHICLE_PARKING_LR002.md": {
+      "bytes": 9700,
+      "mode": "100644",
+      "sha256": "c460e553b1fde9a078b3e91b98b64a4dc30aae4f1bb1cfcb1a6a0093b1331481"
+    },
+    "docs/VILLAGE_05.md": {
+      "bytes": 8786,
+      "mode": "100644",
+      "sha256": "75071b2cb13b1c635120a85e533e13db9c9fae3739956cc2bd89bb972fc4c3f0"
+    },
+    "docs/VILLAGE_RESIDENTS.md": {
+      "bytes": 8011,
+      "mode": "100644",
+      "sha256": "a3a0b48228f812c634688a10efbbf21bd540aab3c8e0a153abb93aa6c063e8f5"
+    },
+    "docs/WATER_AIR_17.md": {
+      "bytes": 10545,
+      "mode": "100644",
+      "sha256": "8e2167977d3505c481e1edad4b49254dcc6880affd8b9513d844a6df9890cecb"
+    },
+    "docs/WATER_INTEGRATION17.md": {
+      "bytes": 8350,
+      "mode": "100644",
+      "sha256": "fc0b687cea14eb8b8d0235f62e8fed535569dd3c0c443d2f7878b10c2b8a4987"
+    },
+    "docs/WEATHER_FOG_CONTINUITY.md": {
+      "bytes": 22648,
+      "mode": "100644",
+      "sha256": "757fe872ad6636a5e3a8f747346040ca7ba31d795e565f776ab57300cacd59df"
+    },
+    "docs/WORLD_STREAM_05.md": {
+      "bytes": 9899,
+      "mode": "100644",
+      "sha256": "f36136bb9e37c3994a9467874978d50f49dee9701f7771c02e8e35bc5cf4b7ad"
+    },
+    "docs/evidence/lr006/before-sources.json": {
+      "bytes": 568,
+      "mode": "100644",
+      "sha256": "5e88092d139bbaf49bb89fb62c86793335c0ed99abc0d04fd151944e8550b5ae"
+    },
+    "docs/evidence/lr006/household-yield-before.json": {
+      "bytes": 739,
+      "mode": "100644",
+      "sha256": "973a1688f16912183b046c8a43bc060ea37fac4a36defb14fa35c460e54e4892"
+    },
+    "docs/evidence/lr006/parked-car-before.json": {
+      "bytes": 34493,
+      "mode": "100644",
+      "sha256": "126c8ea86427817404f973d2594a32938a0c067b77acd15fadde6bcf3f4e7087"
+    },
+    "docs/evidence/lr006/receipt.json": {
+      "bytes": 725,
+      "mode": "100644",
+      "sha256": "505b9dfa2c4fcb7f07635c99dd3edc6d81c4454b9456c1bdc2219e4477210557"
+    },
+    "docs/evidence/lr006/rejected-observer-log.txt": {
+      "bytes": 2928,
+      "mode": "100644",
+      "sha256": "4b7f48040982703ed6907bd9fe17af91982b587067f948a64730798675f07ef3"
+    },
+    "docs/evidence/lr006/rejected-observer-receipt.json": {
+      "bytes": 2374,
+      "mode": "100644",
+      "sha256": "d5cc7df8e0963cad805bc63ec152c8cffc6d6a84706f6b8cfc2e942c54160528"
+    },
+    "docs/evidence/lr006/rejected-observer.json": {
+      "bytes": 89493,
+      "mode": "100644",
+      "sha256": "45f9d561b58d06220b5f9faf095441b497a791550c4bd400677aaa00760551e1"
+    },
+    "docs/evidence/lr041-highland/README.md": {
+      "bytes": 4551,
+      "mode": "100644",
+      "sha256": "c1f8e4a835a043c6b5d7157ce055fe6fd6ef09a04dfc4da24e554c69853f9232"
+    },
+    "docs/evidence/lr042-reference/README.md": {
+      "bytes": 5320,
+      "mode": "100644",
+      "sha256": "d26a8c41db91f0c3ba7db028d858ff4167dccb8570e46d45da02de541f688c92"
+    },
+    "docs/evidence/lr042-reference/comparison.json": {
+      "bytes": 4658,
+      "mode": "100644",
+      "sha256": "8922393ad6d3bee5acdb744dd3e0ee9d3c55ba087055b7e8a59fc8249144e576"
+    },
+    "docs/evidence/lr042-visual/README.md": {
+      "bytes": 5214,
+      "mode": "100644",
+      "sha256": "9f52df126b93b3d7298a41d326eab9ebe6a15567ebf8f9a374de9c83a9c96324"
+    },
+    "docs/evidence/lr042-visual/candidate.json": {
+      "bytes": 5904,
+      "mode": "100644",
+      "sha256": "f07f3729e3374b5b4b9b4eee6f53a8e7af0c5ac6f4ef83e5369849e22fae75ac"
+    },
+    "docs/evidence/lr042-visual/source16.json": {
+      "bytes": 5757,
+      "mode": "100644",
+      "sha256": "af423fff45cae4a2a67723145f866007694651426c8a21511599d7bfc70402d5"
+    },
+    "docs/evidence/lr047-preflight/README.md": {
+      "bytes": 10528,
+      "mode": "100644",
+      "sha256": "5f34c1aaea155379ad9aa4f12f8fb1fc3a6fb4c9fd93f2befdb455211df2752f"
+    },
+    "docs/evidence/source17/fauna-candidate05-root-review.json": {
+      "bytes": 3772,
+      "mode": "100644",
+      "sha256": "c688ae2fc11d64558c5df20bb4ee0a4ec3adc415f1815adddf3422adbad4516f"
+    },
+    "docs/evidence/source17/main-lifecycle-native.json": {
+      "bytes": 6446,
+      "mode": "100644",
+      "sha256": "b02ff245af6d8858cfbfd45ac56790bc2a63489a5000dc868a7b97bc12683e16"
+    },
+    "docs/evidence/source17/night-deband-root-review.json": {
+      "bytes": 12193,
+      "mode": "100644",
+      "sha256": "340cefce7b0ead126c67251b73b5e886e8025cadd95888a81e3c0b56e95f9772"
+    },
+    "docs/evidence/source17/night-root-review.json": {
+      "bytes": 2115,
+      "mode": "100644",
+      "sha256": "93fc3ef72ed7d4012c6f9a9ea4416c30cdef8e877ba04027881b6d7e2c1d556a"
+    },
+    "docs/evidence/source17/phone-lifecycle-root-review.json": {
+      "bytes": 1070,
+      "mode": "100644",
+      "sha256": "fea712a95db8b3987aa5dd29e5c5b4cc305ce70d81e164d191adb3204a631bcb"
+    },
+    "docs/evidence/source17/phone-map-after.json": {
+      "bytes": 6023,
+      "mode": "100644",
+      "sha256": "7bd33f0471d7533b33718111d075f3e5baf23afd03e02a8842f9b38e94784632"
+    },
+    "docs/evidence/source17/phone-map-before.json": {
+      "bytes": 5582,
+      "mode": "100644",
+      "sha256": "fbd2532435dd059e0c10e82565a2ba7f158ba0742ed97804ae56e05796eb22a4"
+    },
+    "docs/evidence/source17/phone-map-phone-gates.json": {
+      "bytes": 37379,
+      "mode": "100644",
+      "sha256": "d45a5bd485fd2f2df34ee8954487ba682763c943c75aae95a1652f9d527a95eb"
+    },
+    "docs/evidence/source17/render-budget-memory-fixtures.log": {
+      "bytes": 12065,
+      "mode": "100644",
+      "sha256": "3e60571be40f46d2eade04e595937d086898dc08f288767252af0d94bb75e48f"
+    },
+    "docs/evidence/source17/render-budget-native-run.json": {
+      "bytes": 1504,
+      "mode": "100644",
+      "sha256": "25c25834a60d64f836c3a31f0fb198683bc3c4178e5f72267477296d23e5133f"
+    },
+    "docs/evidence/source17/render-budget-native.json": {
+      "bytes": 21821,
+      "mode": "100644",
+      "sha256": "71e331e1454e7656d07236f7f949f2f8441985470ed5bf2e2952465e383ecdbd"
+    },
+    "docs/evidence/source17/render-budget-native01-refused.json": {
+      "bytes": 8912,
+      "mode": "100644",
+      "sha256": "0e70c07aec82da3985fdca2e529ef733ecd0ee5fdc1f31f318581005b896f8a8"
+    },
+    "docs/evidence/source17/render-budget-native01-report.json": {
+      "bytes": 4107,
+      "mode": "100644",
+      "sha256": "cc8f41de3fda5efb975b01ee1ae908f618cc5449263750a074ca2113436752ad"
+    },
+    "docs/evidence/source17/render-budget-native02-engine.log": {
+      "bytes": 590,
+      "mode": "100644",
+      "sha256": "d84602e0283cf1cfdfb722bd344c5d548ce80b0b1f644728f7c0e5920f9a65f0"
+    },
+    "docs/evidence/source17/render-budget-native02-launch.json": {
+      "bytes": 1853,
+      "mode": "100644",
+      "sha256": "8a5dccedfc2e8dc1d3a9e7966c1fa4984e9ab24def310d37330082170b997812"
+    },
+    "docs/evidence/source17/render-budget-native02-post-failure-memory-observation.json": {
+      "bytes": 2369,
+      "mode": "100644",
+      "sha256": "671ed57fbcb06518332939070c6ccaf6c16fc91f2be1c661677db47dbc584148"
+    },
+    "docs/evidence/source17/render-budget-native02-proof.json": {
+      "bytes": 8764,
+      "mode": "100644",
+      "sha256": "21716188623e6c0042aa7fe1165048d797f6bbf89ad381ba235990e6e17969d0"
+    },
+    "docs/evidence/source17/render-budget-plan01-refused.json": {
+      "bytes": 1016,
+      "mode": "100644",
+      "sha256": "4a695d7caa4999c1c809961e26334af72a4b5fa8fe131d39333f8f47bd39e2b2"
+    },
+    "docs/evidence/source17/render-budget-probe-fixtures.json": {
+      "bytes": 858,
+      "mode": "100644",
+      "sha256": "7defdf0df1360ba282181ffb62ed4bfefb7e021f9a5673ebfdc8ddf597f81986"
+    },
+    "docs/evidence/source17/rural-decor-worker-after.json": {
+      "bytes": 9267,
+      "mode": "100644",
+      "sha256": "a4137f6dfdce517396b43e88c3d5399cce47fa0c69f63f0a984dabe7e6a6694a"
+    },
+    "docs/evidence/source17/rural-decor-worker-before.json": {
+      "bytes": 8368,
+      "mode": "100644",
+      "sha256": "811dcacd5378e57236553ef9ae9966d548e49a4c52bd6afa6678c321ec503fd2"
+    },
+    "docs/evidence/source17/rural-decor-worker-fallback.json": {
+      "bytes": 9056,
+      "mode": "100644",
+      "sha256": "e15c281e08eccffaadf87761490202bf3573d428b9b76ac0865a67e3d1f1e399"
+    },
+    "docs/evidence/source17/rural-decor-worker-rejected.json": {
+      "bytes": 12349,
+      "mode": "100644",
+      "sha256": "961cd5855d9c155120b29018e6214aff720721dfbfc771d1eb381fdb7edaf424"
+    },
+    "docs/evidence/source17/rural-decor-worker-sources.json": {
+      "bytes": 2025,
+      "mode": "100644",
+      "sha256": "d5443f0850cce93419d1e3a0ee00a97989b1f39f8ac5b37b89de8d342dcf5dd1"
+    },
+    "docs/evidence/source17/rural-lan-service-diagnostic.json": {
+      "bytes": 10136,
+      "mode": "100644",
+      "sha256": "16f84efdf77337b39590a0d94de33e1461aace6e9b28a71d503e81b3b11d968c"
+    },
+    "docs/evidence/source17/rural-sampling-after.json": {
+      "bytes": 6694,
+      "mode": "100644",
+      "sha256": "7482bd78eb8d749215ab044279d2ee46c3500d9ec86f6d85fdd412cb4c5df170"
+    },
+    "docs/evidence/source17/rural-sampling-before.json": {
+      "bytes": 6703,
+      "mode": "100644",
+      "sha256": "db4e50cf2858df91ef377efe8d85b087e2d21857cff327cd68944940d5b9f1e5"
+    },
+    "docs/evidence/source17/rural-sampling-gates.json": {
+      "bytes": 27017,
+      "mode": "100644",
+      "sha256": "f1bb75b746d0d1caf6d6d2fd925163967d3bd7366098acbc6ea08becf6eb3008"
+    },
+    "docs/evidence/source17/rural-sampling-stream-after.json": {
+      "bytes": 61721,
+      "mode": "100644",
+      "sha256": "751a5518a7ebbf92ddbe2948ab5b40291f0b316f0aafc9836e10da6dc8e180b0"
+    },
+    "docs/evidence/source17/rural-sampling-stream-before.json": {
+      "bytes": 61300,
+      "mode": "100644",
+      "sha256": "e2d87553aad83ffa4bb9e41c90728a753b67173197bf083751a1b26829786388"
+    },
+    "docs/evidence/source17/static-corrected.log": {
+      "bytes": 11704,
+      "mode": "100644",
+      "sha256": "04253c3a3655f821adb2084606fad4458fac42c9bac5d423b8a51565acedd830"
+    },
+    "docs/evidence/source17/static-first-rejected.log": {
+      "bytes": 11744,
+      "mode": "100644",
+      "sha256": "3dfff1e74812f7bc3e2192a5988a05079d5599be0a044041ca69d32d287a2848"
+    },
+    "docs/evidence/source17/steering-native.json": {
+      "bytes": 200261,
+      "mode": "100644",
+      "sha256": "1b829890e334e2ac8914425ca0910825d7986038ffefe09edee19537b718e5eb"
+    },
+    "docs/evidence/source17/terrain-c3-root-review.json": {
+      "bytes": 7602,
+      "mode": "100644",
+      "sha256": "a5face04c029d6d8493c2690ea9055d9816049265f2e75d0de056f385e166872"
+    },
+    "docs/evidence/source17/terrain-c4-root-review.json": {
+      "bytes": 11072,
+      "mode": "100644",
+      "sha256": "24cd0d3a1a766609a966578ccc935b5c33fb63f21246f0a4b9450eee13091737"
+    },
+    "docs/evidence/source17/texture-header-check.json": {
+      "bytes": 397,
+      "mode": "100644",
+      "sha256": "12d3c9a402061941f265b36fd8fe09502a8c2316b9fab80f4c6d57abb1c4ebf3"
+    },
+    "docs/evidence/source17/upper-watershed-layout.json": {
+      "bytes": 4301,
+      "mode": "100644",
+      "sha256": "4525c84ddbd06f28c314649b7e3096facfaa82915e6884a9f3c11d26872dd7a6"
+    },
+    "docs/evidence/source17/upper-watershed-regressions.json": {
+      "bytes": 14069,
+      "mode": "100644",
+      "sha256": "59ddeb4916478d0092be8300dea9ea3ee46db539917f96c4c18fd539a46796a4"
+    },
+    "docs/evidence/source17/upper-watershed-sources.json": {
+      "bytes": 3230,
+      "mode": "100644",
+      "sha256": "64780d80b634e1b5844328f9f3806b621cf222a458d50a8547c247e54dce1829"
+    },
+    "docs/evidence/source17/upper-watershed-trials.json": {
+      "bytes": 6052,
+      "mode": "100644",
+      "sha256": "a06f9993d0bdf305d24e686479744d91c123bbdf81daf36348e25bac9bd8c0f1"
+    },
+    "docs/evidence/source17/upper-watershed-walk.json": {
+      "bytes": 1807,
+      "mode": "100644",
+      "sha256": "5fc12f863e7f5b89b803083083f775ad062594664d89acab5e086cc3da2624fc"
+    },
+    "docs/evidence/source17/vehicle-directory-lr046.json": {
+      "bytes": 5499,
+      "mode": "100644",
+      "sha256": "15bbad6378d302f7ca5cc205bec0e2da5e5eef9845cd980c3bab9131dacc6cae"
+    },
+    "export_presets.cfg": {
+      "bytes": 1767,
+      "mode": "100644",
+      "sha256": "9af503d9eaa63043238175da1371d3fa1a467c847c693dcd6dd1af7ac11f4ed1"
+    },
+    "game/atmosphere.gd": {
+      "bytes": 5352,
+      "mode": "100644",
+      "sha256": "f4f2e7c07c43827e757c54336b865ce1881da12e1e23eb5f9f19366867486885"
+    },
+    "game/audio_manager.gd": {
+      "bytes": 13208,
+      "mode": "100644",
+      "sha256": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7"
+    },
+    "game/beach_detail.gd": {
+      "bytes": 9363,
+      "mode": "100644",
+      "sha256": "96027ac995e2f0243ff77300cef6d0e34fa080f925446e63d539fe9d4ac8e9e4"
+    },
+    "game/bird.gd": {
+      "bytes": 48507,
+      "mode": "100644",
+      "sha256": "58bbe3b91641733d2d184c86e7d9c7e9a3d5bb5c010918e47da45130d957a0de"
+    },
+    "game/character_visual.gd": {
+      "bytes": 42589,
+      "mode": "100644",
+      "sha256": "6362d091518e3ef6ffed2944092a7ff5f048f1ba31adfe9551c489ac9ed07222"
+    },
+    "game/climate.gd": {
+      "bytes": 3609,
+      "mode": "100644",
+      "sha256": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0"
+    },
+    "game/courtyard_hen_art.gd": {
+      "bytes": 5475,
+      "mode": "100644",
+      "sha256": "3b58f1630642b0108a25949370248397258ad157f3a4847609460cda0d8d1227"
+    },
+    "game/courtyard_hens.gd": {
+      "bytes": 8493,
+      "mode": "100644",
+      "sha256": "f90b2ab6ef8343e4635b22c6a0e04ea33e490bc994a3765bd9a1f5fab07f66b6"
+    },
+    "game/device_benchmark.gd": {
+      "bytes": 22345,
+      "mode": "100644",
+      "sha256": "e0584aab43fd72e4ae27e5e691c2c07d4cbf1a373d0bfb44d9467b47ae845e9e"
+    },
+    "game/dialogue.gd": {
+      "bytes": 4131,
+      "mode": "100644",
+      "sha256": "6ef4f6e350867df105150db40ee42c4ac9ba70ca72dc646b9aaec8a56b30b05b"
+    },
+    "game/duck_art.gd": {
+      "bytes": 3922,
+      "mode": "100644",
+      "sha256": "6974b9ea97ab42411526499650e4dab764a7a8067385294cbda6d8c592bb359f"
+    },
+    "game/fauna_quality_audio.gd": {
+      "bytes": 11214,
+      "mode": "100644",
+      "sha256": "fee4ec61d50237f158941952c989ea84a613e858b972875a81f002207ddfa5b6"
+    },
+    "game/fauna_quality_bird_contact.gd": {
+      "bytes": 30853,
+      "mode": "100644",
+      "sha256": "1f96713865b1ec81c6ea2e5dcc3ef9c7efebc85083c7d29f445332c8da3493bd"
+    },
+    "game/fauna_quality_bird_flight.gd": {
+      "bytes": 14130,
+      "mode": "100644",
+      "sha256": "1833779b8be8d02017eb376f8181b3fab48cacd8d0a13a3d99353b353eb53289"
+    },
+    "game/fauna_quality_bird_senses.gd": {
+      "bytes": 16335,
+      "mode": "100644",
+      "sha256": "cab3ac29e6f158b848e60606a34f34bf2dfff335297afed1abe378d9a1a79415"
+    },
+    "game/fauna_quality_gait.gd": {
+      "bytes": 15963,
+      "mode": "100644",
+      "sha256": "24b27b20d0794064aa832c47d69872add8be9fed762b07d52a91ba08e288c0c2"
+    },
+    "game/fauna_quality_navigation.gd": {
+      "bytes": 10229,
+      "mode": "100644",
+      "sha256": "b0405924aef293e0edf523677341c1db57679e01a784b9d3c46fca43b3a4f428"
+    },
+    "game/interaction.gd": {
+      "bytes": 13929,
+      "mode": "100644",
+      "sha256": "08095e711dbfd91b72ee0fc7dc169bdac996870b03744685824bac001fbb0cea"
+    },
+    "game/jump_pose.gd": {
+      "bytes": 4451,
+      "mode": "100644",
+      "sha256": "d49e4b2f0f112b05e14b6a3e191988a341738cd1b98cc06e20a7adc96c45d9cd"
+    },
+    "game/lan_session.gd": {
+      "bytes": 47267,
+      "mode": "100644",
+      "sha256": "acdc80e81e65ab1c29f8165fd4f6d51b57650984b707b241a540a5c8b522a0d1"
+    },
+    "game/limb_ik.gd": {
+      "bytes": 1709,
+      "mode": "100644",
+      "sha256": "fc119ecdc88f488ee3e7091e5d95bd178fa838c2c51073e3e506b0c40c349acf"
+    },
+    "game/living_world.gd": {
+      "bytes": 22882,
+      "mode": "100644",
+      "sha256": "f9925f028376852f9ea609cb16a8ce22c7e3cab71866c35a64b135b34f390895"
+    },
+    "game/lodges.gd": {
+      "bytes": 12845,
+      "mode": "100644",
+      "sha256": "fe6faa0695bb13b6049da37cf3fad2297b6138eeead3feaa30f1e8230fbe4e0e"
+    },
+    "game/lr099/lan_beacon.gd": {
+      "bytes": 5647,
+      "mode": "100644",
+      "sha256": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32"
+    },
+    "game/lr099/lan_group_session.gd": {
+      "bytes": 22642,
+      "mode": "100644",
+      "sha256": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27"
+    },
+    "game/lr099/lan_lobby_policy.gd": {
+      "bytes": 7562,
+      "mode": "100644",
+      "sha256": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa"
+    },
+    "game/main.gd": {
+      "bytes": 46651,
+      "mode": "100644",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    "game/main.tscn": {
+      "bytes": 163,
+      "mode": "100644",
+      "sha256": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21"
+    },
+    "game/model.gd": {
+      "bytes": 8026,
+      "mode": "100644",
+      "sha256": "6e1f9fda918e070a8d2e5a662310bc82b5979238ae70bbe7b2c827e1cfa48dc2"
+    },
+    "game/nature.gd": {
+      "bytes": 19255,
+      "mode": "100644",
+      "sha256": "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c"
+    },
+    "game/npc.gd": {
+      "bytes": 20752,
+      "mode": "100644",
+      "sha256": "2c8c98cd7a658ebb1f5d93ef0feca0614b622bafd3d072c8ab24940906dad726"
+    },
+    "game/npc_obstacle_steering.gd": {
+      "bytes": 14995,
+      "mode": "100644",
+      "sha256": "c9001e5a556664b44f81bf35e33c29850afcd350aa771f0bd479fa82b4575d63"
+    },
+    "game/orchard_lod.gd": {
+      "bytes": 6680,
+      "mode": "100644",
+      "sha256": "ed7dc02863a1b0ed7cc469291de2121bb11c0f3ea47d6861c11e89439691b5b4"
+    },
+    "game/pass_wagon.gd": {
+      "bytes": 6272,
+      "mode": "100644",
+      "sha256": "5c0b84f0665d01290a869d8c0ac4f6539984f8a60303e5f01b36e6c2a20f0c9c"
+    },
+    "game/performance_meter.gd": {
+      "bytes": 7300,
+      "mode": "100644",
+      "sha256": "5bf465c6965493c45d90d0b5f17110d8607a242c9a3ddf82acd5542c3c97334f"
+    },
+    "game/phone.gd": {
+      "bytes": 32679,
+      "mode": "100644",
+      "sha256": "6d4aeaf59037da189dcd799d6e72357ef535b6eff023668e8014e00fa5a22488"
+    },
+    "game/phone_map.gd": {
+      "bytes": 14527,
+      "mode": "100644",
+      "sha256": "aaf3ed91b46c13fa0401fe8058afaf4cd50e39eac236d98e6a96f1c876c8a8a6"
+    },
+    "game/phone_model.gd": {
+      "bytes": 4595,
+      "mode": "100644",
+      "sha256": "4f183c5fdaff20d1ed468462407914ad12feba4e71d7576e5f6813c3ecb06268"
+    },
+    "game/phone_store.gd": {
+      "bytes": 5631,
+      "mode": "100644",
+      "sha256": "4a2fca99b68c1b3153d6e19826abd273b1127cd2bca2ef145c5a0dc82f7711b8"
+    },
+    "game/phone_ui.gd": {
+      "bytes": 49519,
+      "mode": "100644",
+      "sha256": "6b2d220df8079bf92b269c8fc213aeaf2dfd2506c458787ec782315c521ef207"
+    },
+    "game/phone_video.gd": {
+      "bytes": 5109,
+      "mode": "100644",
+      "sha256": "310de80e74c29d7cdf9cb7bd58cb1c1aa691266a71bd7ac51ecca999f5a69ced"
+    },
+    "game/pickup_tailgate.gd": {
+      "bytes": 537,
+      "mode": "100644",
+      "sha256": "c58b5e29624898f71e88611ee8adf1f8f3e1f2af6c3e84975b9d40828d98555f"
+    },
+    "game/player.gd": {
+      "bytes": 12101,
+      "mode": "100644",
+      "sha256": "096dfe55d867cbbefb54879f371ed8e13a445897679c29d84d5009f0262a80ed"
+    },
+    "game/product_world.gd": {
+      "bytes": 45137,
+      "mode": "100644",
+      "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    },
+    "game/remote_guest.gd": {
+      "bytes": 1880,
+      "mode": "100644",
+      "sha256": "0231ac15f06589d22ded82675a771bd48eb59571d34e8c7ea0b037df62f116e6"
+    },
+    "game/render_budget.gd": {
+      "bytes": 1864,
+      "mode": "100644",
+      "sha256": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f"
+    },
+    "game/resident_activity.gd": {
+      "bytes": 11630,
+      "mode": "100644",
+      "sha256": "a46ff44f379db7409684460160973738d18639513c85f1c83cb1be1a539d2066"
+    },
+    "game/ripple.gd": {
+      "bytes": 449,
+      "mode": "100644",
+      "sha256": "63da89bb8a5f42f3dcd38fc793e85808af1bd7eb0bd4e2ce590a0673a3cbcb29"
+    },
+    "game/rural_anchors.gd": {
+      "bytes": 8093,
+      "mode": "100644",
+      "sha256": "d023c20e887d8d03b3bd4af8313215f4a0ef7c2c0b299d6152921b8ba0541e08"
+    },
+    "game/rural_banks.gd": {
+      "bytes": 13675,
+      "mode": "100644",
+      "sha256": "27a80079810976dead18772bd6f922f663e95f4bca172c3ef3b4c5bee4e86908"
+    },
+    "game/rural_bridge.gd": {
+      "bytes": 2013,
+      "mode": "100644",
+      "sha256": "b7e18295d342ba635858352586bad0a673cba5296f24910c8abff74c77ef3e12"
+    },
+    "game/rural_carry_visual.gd": {
+      "bytes": 4293,
+      "mode": "100644",
+      "sha256": "83972d86105b7278f19d38ccd34e68b56383f3d2e696642ad68af96b2a84564e"
+    },
+    "game/rural_delivery.gd": {
+      "bytes": 10356,
+      "mode": "100644",
+      "sha256": "f1ada50e0d319feb1bc8a0d0c35d946c3ae40e799aef01ba3fb7091cde2f61b8"
+    },
+    "game/rural_driver.gd": {
+      "bytes": 21931,
+      "mode": "100644",
+      "sha256": "14cf739e16ab04393cf70fd32ab362ecaf16dc44a65e0e48156454f9a74495bb"
+    },
+    "game/rural_fauna.gd": {
+      "bytes": 18450,
+      "mode": "100644",
+      "sha256": "8852b4b014bec10daf17fcc78d9d83dba10bcadc8e50d52a30eeb7d6d8596416"
+    },
+    "game/rural_goat.gd": {
+      "bytes": 8898,
+      "mode": "100644",
+      "sha256": "875c9f1adce764b330532e4a72ab15b4315d6b8b8be387fe672b67b809931dc6"
+    },
+    "game/rural_highland_stop.gd": {
+      "bytes": 3352,
+      "mode": "100644",
+      "sha256": "d741f600728a8c06c290362fd9b89023f15e7590a3624d9e5740d3c126ec1435"
+    },
+    "game/rural_layout.gd": {
+      "bytes": 21327,
+      "mode": "100644",
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    "game/rural_life.gd": {
+      "bytes": 55467,
+      "mode": "100644",
+      "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+    },
+    "game/rural_pickup.gd": {
+      "bytes": 13710,
+      "mode": "100644",
+      "sha256": "89a290b43310b499085d367f939acbfcfda1d4cfcfe084e272a382bd4946d615"
+    },
+    "game/rural_profiles.gd": {
+      "bytes": 3547,
+      "mode": "100644",
+      "sha256": "e70f8d558968cde63727e885c5276b914553271f35dc08fdde4c4b195d47715d"
+    },
+    "game/rural_resident.gd": {
+      "bytes": 778,
+      "mode": "100644",
+      "sha256": "cc4d46a3d7479506f5a2b0bd3d607b522429af4ba89b8b05d92a99b123e3db13"
+    },
+    "game/rural_residents.gd": {
+      "bytes": 9747,
+      "mode": "100644",
+      "sha256": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb"
+    },
+    "game/rural_service.gd": {
+      "bytes": 623,
+      "mode": "100644",
+      "sha256": "38d56711811531ed49442eeabd4ee1a825da56873d300848e31bdf5cdc1fb98c"
+    },
+    "game/rural_world.gd": {
+      "bytes": 30771,
+      "mode": "100644",
+      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+    },
+    "game/settings_panel.gd": {
+      "bytes": 9563,
+      "mode": "100644",
+      "sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+    },
+    "game/settlement.gd": {
+      "bytes": 30759,
+      "mode": "100644",
+      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+    },
+    "game/settlement_door.gd": {
+      "bytes": 600,
+      "mode": "100644",
+      "sha256": "cd9a0fd4cb3be7ead8d8c7951d2f6f0f750820f3877ee8c8343368d5bdf94551"
+    },
+    "game/shared_objects.gd": {
+      "bytes": 26230,
+      "mode": "100644",
+      "sha256": "c9d8ccf0ba76a29d6888efb15c0575f039c7268e2c5937c681be1a16f73511ac"
+    },
+    "game/shore.gd": {
+      "bytes": 6154,
+      "mode": "100644",
+      "sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    },
+    "game/shore_ducks.gd": {
+      "bytes": 6016,
+      "mode": "100644",
+      "sha256": "031afaca96a6964070fb5fea10c78b90da48b01fea52ce1d61724ddad5227922"
+    },
+    "game/sliding_door.gd": {
+      "bytes": 3197,
+      "mode": "100644",
+      "sha256": "46c159ece04679a62e4e428c09eef051d1c18ec39baaf5ba43eb2f124cc1def7"
+    },
+    "game/stone.gd": {
+      "bytes": 4502,
+      "mode": "100644",
+      "sha256": "0eb478101637c5c49990007ebb513a81513fe0599dd1f9dd8a9cc3bb536b7db4"
+    },
+    "game/swim_motion.gd": {
+      "bytes": 3688,
+      "mode": "100644",
+      "sha256": "2e97d7d8e91b133dd2174824e66fb15fe1c39fb8f0adb25635023e3d4758e3d3"
+    },
+    "game/swim_pose.gd": {
+      "bytes": 3896,
+      "mode": "100644",
+      "sha256": "7bdcf0279989acd5dfec789f03a3c80c213662249c689b617dd4dde8d7a5eac0"
+    },
+    "game/touch_controls.gd": {
+      "bytes": 17203,
+      "mode": "100644",
+      "sha256": "bd4499a113f81150f84a869315e8012e440dde29c556b42b5a288e245283f689"
+    },
+    "game/vehicle.gd": {
+      "bytes": 32568,
+      "mode": "100644",
+      "sha256": "339fad507e693c240a6dfc076146dfd279883ed848db6626f15f255a9cf552a5"
+    },
+    "game/vehicle_directory.gd": {
+      "bytes": 5802,
+      "mode": "100644",
+      "sha256": "e3a500f0bfb43ec49c428fad11c5efb6008d81d16eea1b4a49153d21b9bec30d"
+    },
+    "game/vehicle_door.gd": {
+      "bytes": 4392,
+      "mode": "100644",
+      "sha256": "42c6592a222c3e4a04fc4d281c1cdbad07b3cac1d3d31398f71100eb034c1c6c"
+    },
+    "game/vehicle_instruments.gd": {
+      "bytes": 7423,
+      "mode": "100644",
+      "sha256": "8f27340c1c19b75b86cbabe156ab7fae52978eee15004131f8d37475fb7e4f0d"
+    },
+    "game/village_layout.gd": {
+      "bytes": 1747,
+      "mode": "100644",
+      "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    },
+    "game/village_resident.gd": {
+      "bytes": 4029,
+      "mode": "100644",
+      "sha256": "7f590b8543f5aba6aa58806689126044f4314bc4193b9790aab827937e65d55b"
+    },
+    "game/village_residents.gd": {
+      "bytes": 33856,
+      "mode": "100644",
+      "sha256": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8"
+    },
+    "game/village_vehicle.gd": {
+      "bytes": 6235,
+      "mode": "100644",
+      "sha256": "2be4c4838554f1f0cdf17277d0c67665021daaeb3d6b067b1d03b7e9d6357c02"
+    },
+    "game/world_save.gd": {
+      "bytes": 19026,
+      "mode": "100644",
+      "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    },
+    "game/world_stream.gd": {
+      "bytes": 38607,
+      "mode": "100644",
+      "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+    },
+    "project.godot": {
+      "bytes": 826,
+      "mode": "100644",
+      "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    },
+    "qa/android_voice_peer.gd": {
+      "bytes": 6309,
+      "mode": "100644",
+      "sha256": "2f5b8089a9bd00e21c1055777bc30ee086d20018b35b291ec53d40a7a399a539"
+    },
+    "qa/audio_context_test.gd": {
+      "bytes": 7734,
+      "mode": "100644",
+      "sha256": "62138df9a3272e8471f9f3a890fc0b1ad36addd52475228b2956535c62ab932e"
+    },
+    "qa/audio_focus_test.gd": {
+      "bytes": 21117,
+      "mode": "100644",
+      "sha256": "3a9762b83fa090d7c0e61df31ae43128426b142bb750acfe69b043758df14f5b"
+    },
+    "qa/cabin_quality_capture.gd": {
+      "bytes": 11862,
+      "mode": "100644",
+      "sha256": "d4aec85d1fe2deb8cff8e81c6f702fd6f35467d0094e060cf933725897aec359"
+    },
+    "qa/cabin_quality_pose_capture.gd": {
+      "bytes": 18273,
+      "mode": "100644",
+      "sha256": "ab1e67e045a67a56545e0e97987d7d5a5092886255978fc386b1e49ad04393b4"
+    },
+    "qa/cabin_quality_test.gd": {
+      "bytes": 7939,
+      "mode": "100644",
+      "sha256": "b66508b55f2648712788e4ce822d61e67f39742cf8f8a40ee367fbe3f5509e9e"
+    },
+    "qa/checkpoint_recovery_test.gd": {
+      "bytes": 6659,
+      "mode": "100644",
+      "sha256": "0510802cd316fe066c5e27b1c8c6b43f7b192574730de4d45aea6c91f6e254e8"
+    },
+    "qa/climate_test.gd": {
+      "bytes": 5443,
+      "mode": "100644",
+      "sha256": "1bc60a987e1025843d8a2fa74e0ad02e7d3315df8a60c1fd4286cba0ce9d8fb2"
+    },
+    "qa/clock_authority_test.gd": {
+      "bytes": 3286,
+      "mode": "100644",
+      "sha256": "93ab9687a71fffe01b0dac6dd86d48c3cdf4ea666e5953f0a80e5edea6b9f376"
+    },
+    "qa/coast_boundary_capture.gd": {
+      "bytes": 5382,
+      "mode": "100644",
+      "sha256": "7db5a9c4ca2759d71685f3ed59639b3b37393d4b962f473beeff0b7f0968161f"
+    },
+    "qa/coast_boundary_equivalence_test.gd": {
+      "bytes": 2734,
+      "mode": "100644",
+      "sha256": "dcc85af96f47aac5d94cfdb57abb1314cee2b78a014d456a4834dee649e5a817"
+    },
+    "qa/coast_boundary_profile.gd": {
+      "bytes": 5840,
+      "mode": "100644",
+      "sha256": "c05122f3ae62528b4a0d90303cc07aa838e9e2361ef1c1e3ea29109e45bde599"
+    },
+    "qa/coast_boundary_test.gd": {
+      "bytes": 5437,
+      "mode": "100644",
+      "sha256": "cc41c4691eaa5da5621458f32d941f1a09f5747b1542fdc1f891d30f4d3ac0af"
+    },
+    "qa/coast_haze_capture.gd": {
+      "bytes": 7408,
+      "mode": "100644",
+      "sha256": "754c262caddcc7b1ecaddba0bac9f6d0b59b931813371edc1b45a12173ce2cfc"
+    },
+    "qa/coast_haze_test.gd": {
+      "bytes": 4956,
+      "mode": "100644",
+      "sha256": "4b261f8a84d1612b58f0dc7ce27f992d5c736a7d82bc045c5c538430666c0e90"
+    },
+    "qa/coast_surface_capture.gd": {
+      "bytes": 11737,
+      "mode": "100644",
+      "sha256": "d11ea6dd919006758c1ec440bc9b74922243f80ab47f33488646c5f353433a70"
+    },
+    "qa/companion_test.gd": {
+      "bytes": 5071,
+      "mode": "100644",
+      "sha256": "c8a20531453e84a4e0a9bd3ba35fc64d0e12269b696cf4a25cad68865890b30b"
+    },
+    "qa/control_context_test.gd": {
+      "bytes": 7147,
+      "mode": "100644",
+      "sha256": "70693981348ac63452c10fdef39afa2b19424e6a9d597ec5badff83c0e3ebc19"
+    },
+    "qa/courtyard_hens_test.gd": {
+      "bytes": 9525,
+      "mode": "100644",
+      "sha256": "fc3833e7a36394e610c7045a1c3aaa44cf2f9685a0ba5116903bfab609a83ec3"
+    },
+    "qa/fauna_quality_audio_test.gd": {
+      "bytes": 22457,
+      "mode": "100644",
+      "sha256": "94baffefb3dd6ec68f7973e47d6c112dcac9aef5dc01cc734b772efecc00ba23"
+    },
+    "qa/fauna_quality_behavior_test.gd": {
+      "bytes": 10532,
+      "mode": "100644",
+      "sha256": "d10a3ce9ae82f83a4490fc9955254aea40d13e65c63809d15a1ac9fa4e19dff7"
+    },
+    "qa/fauna_quality_bird_contact_test.gd": {
+      "bytes": 34069,
+      "mode": "100644",
+      "sha256": "6621111ff58b446a634c2db2afd1ca48dbb70241494fa0fa910774434e286254"
+    },
+    "qa/fauna_quality_bird_feeding_test.gd": {
+      "bytes": 41182,
+      "mode": "100644",
+      "sha256": "25c4f9d61e835adf587ff228ad51a1b4b1196fed6ce7e2f848a04f76b171020c"
+    },
+    "qa/fauna_quality_bird_flight_test.gd": {
+      "bytes": 16758,
+      "mode": "100644",
+      "sha256": "430fcd6aeacab9c5b4f2ba0560a65711cb0f63421ac286b0c050550089fccdaa"
+    },
+    "qa/fauna_quality_bird_senses_test.gd": {
+      "bytes": 45620,
+      "mode": "100644",
+      "sha256": "2fad95d86922b775e51e9c13cedfa0b069768c0490722671b1c65506feff9aa9"
+    },
+    "qa/fauna_quality_bird_world_test.gd": {
+      "bytes": 7651,
+      "mode": "100644",
+      "sha256": "615bb0ca7a0bba74d2facd599f53bd19d1952a6890abbd129b58958abedf5f80"
+    },
+    "qa/fauna_quality_capture.gd": {
+      "bytes": 53480,
+      "mode": "100644",
+      "sha256": "b367c30be93808409e4c25e86b4f42e204b9ef28c86d430bb7d96af1893d9db7"
+    },
+    "qa/fauna_quality_flee_test.gd": {
+      "bytes": 9135,
+      "mode": "100644",
+      "sha256": "9bd1198262a4a7c52b62eec7f5183d2055ecafd868835d039e6ff22e40effb44"
+    },
+    "qa/fauna_quality_json.gd": {
+      "bytes": 5466,
+      "mode": "100644",
+      "sha256": "cc940fb3b6ccb96bbbd8ca8dd65b10d4a3e6fb82356cb68f732b1b4f928d50bf"
+    },
+    "qa/fauna_quality_json_test.gd": {
+      "bytes": 9627,
+      "mode": "100644",
+      "sha256": "28985eacccf2d3315e67669b33697191a309cbcec1d0ce20d726869b6c305e2e"
+    },
+    "qa/fauna_quality_lifecycle_test.gd": {
+      "bytes": 14762,
+      "mode": "100644",
+      "sha256": "bfa35ece19b228524801dcaf5832931328e5cdc3f27327b608614a93a872ce67"
+    },
+    "qa/fauna_quality_motion_test.gd": {
+      "bytes": 7195,
+      "mode": "100644",
+      "sha256": "bed9fa5cc54c10693090480ea8a77cb451deffbc944bb0d1236f92c673efb262"
+    },
+    "qa/fauna_quality_profile.gd": {
+      "bytes": 32057,
+      "mode": "100644",
+      "sha256": "d7b23ae047d40445b7541b4fbcc7d0d961a560efd21c912593cc5c4c2569243b"
+    },
+    "qa/fauna_quality_recovery_test.gd": {
+      "bytes": 10195,
+      "mode": "100644",
+      "sha256": "7f8ac52652cbee8e1f80253946baeb49066311270148c41c530cd79ce7693e93"
+    },
+    "qa/fauna_quality_turn_test.gd": {
+      "bytes": 14067,
+      "mode": "100644",
+      "sha256": "0b782cef9657041514115db9ae5d8d11aadf71862b601dceed46ccc93e0b028a"
+    },
+    "qa/fixtures/android937-launcher-anr.txt": {
+      "bytes": 614,
+      "mode": "100644",
+      "sha256": "afb789552162dbf409b51d59a90f62d5676acd157aff90765063ad843ac9b77d"
+    },
+    "qa/fixtures/atmosphere_bdcf3b.gd": {
+      "bytes": 4181,
+      "mode": "100644",
+      "sha256": "fc89a649aae2a8f72b8a847d0474c671eff3c89de982cc0ed8d90e8a72123bec"
+    },
+    "qa/fixtures/lake_sky_5ca9795.gdshaderinc": {
+      "bytes": 4664,
+      "mode": "100644",
+      "sha256": "183848b1f8fbf3b3bf181d5133c03da2fc7629f0b5a600df624b44b191976946"
+    },
+    "qa/fixtures/render_work_5ca9795.json": {
+      "bytes": 1003,
+      "mode": "100644",
+      "sha256": "2afe3b99f7aaa9a1b9082300e723b83933117de4271803e67f80a93580fc0b25"
+    },
+    "qa/fixtures/rural_decor_937.json": {
+      "bytes": 2196,
+      "mode": "100644",
+      "sha256": "734340c06e3006f9bca85304ce8006f2d9c8b71b60b2f16c56c9b73fefad9194"
+    },
+    "qa/fixtures/rural_decor_sync_reference.gd": {
+      "bytes": 1712,
+      "mode": "100644",
+      "sha256": "e3b958dadcf25a8f352d3234591973de73094ecef091f77d4bf3ae4f374f3297"
+    },
+    "qa/fixtures/rural_terrain_bdcf3b.gdshader": {
+      "bytes": 3925,
+      "mode": "100644",
+      "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
+    },
+    "qa/fixtures/rural_world_5ca9795.gd": {
+      "bytes": 22912,
+      "mode": "100644",
+      "sha256": "b63a1efb260ee2eb7260efe6dd216cacd03796e96904f7e86aabfbf5bf4871b8"
+    },
+    "qa/fixtures/terrain_2939.gdshader": {
+      "bytes": 4508,
+      "mode": "100644",
+      "sha256": "ca6828e6e6edeb641b54ac2bfecee72f724f0f0faf17190ae65460009c602bab"
+    },
+    "qa/fixtures/water_5ca9795.gdshader": {
+      "bytes": 5272,
+      "mode": "100644",
+      "sha256": "ccfa0e2cb133583756ac134862403c1b6893e419e223b025dea40803bb65f01f"
+    },
+    "qa/fixtures/weather_fog_c670/atmosphere.gd": {
+      "bytes": 4604,
+      "mode": "100644",
+      "sha256": "5d332a4e50e63fc53422f202e315941b37c64802fa89d2673e4c5c1d7a6b4089"
+    },
+    "qa/fixtures/weather_fog_c670/lake_sky.gdshaderinc": {
+      "bytes": 9705,
+      "mode": "100644",
+      "sha256": "28c6ce09eef6c934b888df9a6ad7e5668dcc112f295873d889e0b0960901055c"
+    },
+    "qa/fixtures/weather_fog_c670/panorama.gdshader": {
+      "bytes": 353,
+      "mode": "100644",
+      "sha256": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c"
+    },
+    "qa/fixtures/weather_fog_c670/source.json": {
+      "bytes": 1250,
+      "mode": "100644",
+      "sha256": "40d81370ec6f83ec9616e500cdd1229c6efcf3181f07b5aaa080f466239ee1ac"
+    },
+    "qa/fixtures/weather_fog_c670/water.gdshader": {
+      "bytes": 5936,
+      "mode": "100644",
+      "sha256": "920863e89024aca4b34e1d30e51307053036f5c3849d84540a71889d06149c3b"
+    },
+    "qa/fixtures/weather_fog_object_identity.json": {
+      "bytes": 2340,
+      "mode": "100644",
+      "sha256": "49fff0e2a76dbae0352fec4f933dd2d90907fba4873eb5d42b9fc90dbf4eb550"
+    },
+    "qa/fixtures/world_stream_bdcf3b.gd": {
+      "bytes": 32958,
+      "mode": "100644",
+      "sha256": "008382d1973488b47cc90a86f99e38a0109ff2bac9e75ac33bd36cd8973cf75f"
+    },
+    "qa/fixtures/world_stream_fan_unoptimized.gd": {
+      "bytes": 36628,
+      "mode": "100644",
+      "sha256": "2c025b1b2a66ec9e0cc9531fbafb5c4374593eaf872165e7fcbf58ccbbae41e0"
+    },
+    "qa/fleet_lan_peer.gd": {
+      "bytes": 16019,
+      "mode": "100644",
+      "sha256": "6f836ba7594fe21e587f9d9f0e4629b3688109dc9de9385e02b7fdb3612eb5d3"
+    },
+    "qa/footprints_capture.gd": {
+      "bytes": 6235,
+      "mode": "100644",
+      "sha256": "82dbf5c448c9000c34fd07b87d48b93e08a81f2fd44432ecaa6bff25d2e80aea"
+    },
+    "qa/footprints_test.gd": {
+      "bytes": 8164,
+      "mode": "100644",
+      "sha256": "9541e7fbdb475d9009897a217da0f23286f633e1b00d10cbf8c19137614ccd66"
+    },
+    "qa/frame_timing_test.gd": {
+      "bytes": 5751,
+      "mode": "100644",
+      "sha256": "db01922abd99441b44efd22989989289c0d603242ee55e5da91d60d64bdeafdd"
+    },
+    "qa/grip_capture.gd": {
+      "bytes": 9461,
+      "mode": "100644",
+      "sha256": "1d4e87e1262dab46b266c7f768edf80d2d1d24aa2cf5a3b5a5e3022f8f5d62ba"
+    },
+    "qa/guest_crowd_test.gd": {
+      "bytes": 4406,
+      "mode": "100644",
+      "sha256": "2f9be50696fd869274c06dae451abf02aa2266ce85ca876f730f32bc539f531c"
+    },
+    "qa/hand_quality_capture.gd": {
+      "bytes": 910,
+      "mode": "100644",
+      "sha256": "a23a1ac37495f2078265085d03207a67f3c0a523ddc54e81c7cd58a606083cf3"
+    },
+    "qa/hand_quality_test.gd": {
+      "bytes": 7448,
+      "mode": "100644",
+      "sha256": "bb47b2d677020cdfbdfee10ed10fa6f52f124cb399147527b2d43ca2b09dbfe8"
+    },
+    "qa/hand_skin.gd": {
+      "bytes": 4792,
+      "mode": "100644",
+      "sha256": "53bfe46020196da7a1b4665e7992acab065bdb23e49e11cf617bfb8a9d457569"
+    },
+    "qa/held_pose_test.gd": {
+      "bytes": 9329,
+      "mode": "100644",
+      "sha256": "eede7667ed2440555651182d8b850b9f317e1de07f3e5ed637d24a31188b946f"
+    },
+    "qa/highland_layout_test.gd": {
+      "bytes": 5045,
+      "mode": "100644",
+      "sha256": "29cebd72be0c0419e7e4f6b60d53e1ba677b800befba644069510ae92a39b84e"
+    },
+    "qa/highland_walk_test.gd": {
+      "bytes": 8071,
+      "mode": "100644",
+      "sha256": "336ec8e627983a9de2936db1f3daad1ce95f5468d1e6c54d4ab5fe483e036cae"
+    },
+    "qa/interaction_test.gd": {
+      "bytes": 9182,
+      "mode": "100644",
+      "sha256": "73244fa0c5f19f2879ca113de8c5cc5c3f6c87634286e90d1aae4c147888603c"
+    },
+    "qa/jump_capture.gd": {
+      "bytes": 5359,
+      "mode": "100644",
+      "sha256": "e4838f0910e5e5b9d118aed37a9ad960541d60c1f929fa5a9cbccb0cd0d40c4d"
+    },
+    "qa/jump_motion_test.gd": {
+      "bytes": 8724,
+      "mode": "100644",
+      "sha256": "81fcdc359a7a4af2d466f3f4f4d7a034e061059e02d611013ac2defb00f7ea37"
+    },
+    "qa/lan_capture_test.gd": {
+      "bytes": 3811,
+      "mode": "100644",
+      "sha256": "351440526f26f7715e81fc985f4cddb1ebd2117f2ca8cd612b65c18379c23a15"
+    },
+    "qa/lan_fleet_test.gd": {
+      "bytes": 6604,
+      "mode": "100644",
+      "sha256": "7a5f0e3e3dd6af1210eaf1cbb0cfefe7299c678c693386227b8a6ec8eb6b1a0e"
+    },
+    "qa/lan_host_focus_peer.gd": {
+      "bytes": 14011,
+      "mode": "100644",
+      "sha256": "d46f23c64758b1c9b6c42c268d5ca33ad4042dd481f0e0ba5d40e73719114994"
+    },
+    "qa/lan_microphone_lifecycle_test.gd": {
+      "bytes": 12185,
+      "mode": "100644",
+      "sha256": "06ef670cd136b7117c51a7fe8e18134bab8ca6d398ebe7039526df46aa086ec3"
+    },
+    "qa/lan_peer.gd": {
+      "bytes": 13281,
+      "mode": "100644",
+      "sha256": "e1353e613b7356a4381ffde7a52106222782d23bb690698b5cc09679cd8799de"
+    },
+    "qa/lan_unit_test.gd": {
+      "bytes": 6643,
+      "mode": "100644",
+      "sha256": "1016aaf9f5cb3f12743efe81d472c8f531ed44946fd0712e2e7b67113f045ab1"
+    },
+    "qa/living_world_test.gd": {
+      "bytes": 11350,
+      "mode": "100644",
+      "sha256": "eab1b8f4143fdf2925382144cf4823cb7bea358c3f2b13c2ea44426cf9a1fc38"
+    },
+    "qa/lodge_test.gd": {
+      "bytes": 4618,
+      "mode": "100644",
+      "sha256": "f3f1cbb2d83850afff24b68e5a80007b6ffa6feeb99332e067108c135b568cf3"
+    },
+    "qa/lr042_visual.gd": {
+      "bytes": 4817,
+      "mode": "100644",
+      "sha256": "bb1612fd8aa27208f31851a737c8c939974c5764857eb93badf8ac431d0e8c0e"
+    },
+    "qa/lr103_lan_native_fixture.gd": {
+      "bytes": 19013,
+      "mode": "100644",
+      "sha256": "4e1386e661244404d7d279daafa7820f9ffa13b2ce1ac32bc104048640cc92c9"
+    },
+    "qa/mobile_quality_profile_capsule_test.gd": {
+      "bytes": 7560,
+      "mode": "100644",
+      "sha256": "2a8a3a079fb9112a9f427d4d2532dfd9d27c619382bb31169afa54f974ff758c"
+    },
+    "qa/movement_test.gd": {
+      "bytes": 8607,
+      "mode": "100644",
+      "sha256": "7f8d42c26f86cf03b8cd5018eaab5d3d4fd2e4f2b30c3a4c6c2cec27aab9d752"
+    },
+    "qa/night_sky_quality_before.gdshaderinc": {
+      "bytes": 5276,
+      "mode": "100644",
+      "sha256": "1fa4396bbf7d20f185cdc663c5e8a7f09539c767d4abac2aadf3e39cff7c91c3"
+    },
+    "qa/night_sky_quality_capture.gd": {
+      "bytes": 17988,
+      "mode": "100644",
+      "sha256": "a5dbaedf92cf43e8f813a4b7ec85e09f0ffe97eda6ce5d91b800dbc295b9e51b"
+    },
+    "qa/night_sky_quality_deband_capture.gd": {
+      "bytes": 24597,
+      "mode": "100644",
+      "sha256": "20aa2af53bfd6d28fab9f868c15c5f29a411e9ab13055f3f4e775876ffa5e77e"
+    },
+    "qa/night_sky_quality_stars_only.gdshaderinc": {
+      "bytes": 8517,
+      "mode": "100644",
+      "sha256": "1756a035b5ec122578e7ca1a5506cd6f3f2358252c90761f36ee3219ac138ddc"
+    },
+    "qa/night_weather_composition.gd": {
+      "bytes": 6094,
+      "mode": "100644",
+      "sha256": "7b1db248a43e8ba6a1a4f20244a5145bcd88d468202714650396ce3de82c0863"
+    },
+    "qa/night_weather_composition_test.gd": {
+      "bytes": 8246,
+      "mode": "100644",
+      "sha256": "51a7da4b9b2514c5338f0ffc7805f05a6a701a3d7cb49345af3e777d908ba354"
+    },
+    "qa/npc_obstacles_capture.gd": {
+      "bytes": 8329,
+      "mode": "100644",
+      "sha256": "f29ec03a98b5297bacccc83f390c29e0c005f6ab65a01e40ad2ef3c579a35a2d"
+    },
+    "qa/npc_obstacles_test.gd": {
+      "bytes": 20453,
+      "mode": "100644",
+      "sha256": "c37d0d259c6a6ff0d9609917170c1add5ec58a400e39008d0dd2911cc0c0ea75"
+    },
+    "qa/npc_swimming_test.gd": {
+      "bytes": 12170,
+      "mode": "100644",
+      "sha256": "b37936878e835920f3b100aeda3120481b5d0743c7de69e07766f5b59f2d77a0"
+    },
+    "qa/orchard_lod_test.gd": {
+      "bytes": 11007,
+      "mode": "100644",
+      "sha256": "3283a38982941e476c7c87e23dbb2fbcdca3e216ca7da06053536b44091c8f45"
+    },
+    "qa/pass_wagon_test.gd": {
+      "bytes": 9280,
+      "mode": "100644",
+      "sha256": "7c20e7e913f611a24be3b5888ef301b5ff66bb3977a3d9f9e3e8638e9030e88f"
+    },
+    "qa/performance_capture.gd": {
+      "bytes": 15697,
+      "mode": "100644",
+      "sha256": "5afe2a2efc1b52a9b2d95a47771855f036518434a5e27dbd399bc8965cdb33dd"
+    },
+    "qa/performance_meter_test.gd": {
+      "bytes": 14720,
+      "mode": "100644",
+      "sha256": "73dc786a163b672facd9c7f7a73e8735bb2bc8ef37397b97e44cd0e130a67a60"
+    },
+    "qa/performance_settings_test.gd": {
+      "bytes": 7340,
+      "mode": "100644",
+      "sha256": "a6cd03975f8f5bbde1c7df7ff2053035fafdc088194487b68693cac54fc3f7c0"
+    },
+    "qa/phone_audio_test.gd": {
+      "bytes": 9350,
+      "mode": "100644",
+      "sha256": "a77cd33c40467270192346da70fc6a7095263c07b75745ba7719f80c15f3ba02"
+    },
+    "qa/phone_capture.gd": {
+      "bytes": 5807,
+      "mode": "100644",
+      "sha256": "ca0a5194c2123d4c4b165eccf96b3f44852a2a1f15b148cf8b434f000d76d156"
+    },
+    "qa/phone_close_capture.gd": {
+      "bytes": 8313,
+      "mode": "100644",
+      "sha256": "8760d8a7c75e85dd94f8ca4dc3c0b626fae79b40e98d467f1985dc413d147661"
+    },
+    "qa/phone_hand_test.gd": {
+      "bytes": 4043,
+      "mode": "100644",
+      "sha256": "0ac43c5bd3ec5d3f385a462a53c51062fa641ca5b33db359fef66d2970107c82"
+    },
+    "qa/phone_idle_test.gd": {
+      "bytes": 8975,
+      "mode": "100644",
+      "sha256": "dc2e7900009eaa0ca2ea95f95914bfcbf96fd771f0d097224838588b1645554c"
+    },
+    "qa/phone_lifecycle_capture.gd": {
+      "bytes": 10043,
+      "mode": "100644",
+      "sha256": "def7e9adcaf6f35aa4a8c7835fe58d5c55b137145198f70d616e8287a40c8340"
+    },
+    "qa/phone_lifecycle_test.gd": {
+      "bytes": 8835,
+      "mode": "100644",
+      "sha256": "699a1a1e9766c5fd543f73de6dcd88cc70591cdf1f6e1aacfeb68ed4172953bd"
+    },
+    "qa/phone_map_gesture_test.gd": {
+      "bytes": 6674,
+      "mode": "100644",
+      "sha256": "19d80e683f547841962e842c08578db2253d19b00347735fad07b1a3b9cb53a7"
+    },
+    "qa/phone_map_redraw_test.gd": {
+      "bytes": 8054,
+      "mode": "100644",
+      "sha256": "86e461f97028de5b3b74865d8e445c6b91361bcb9b0048c1506ffb0404f580f3"
+    },
+    "qa/phone_memory_lifecycle_test.gd": {
+      "bytes": 10373,
+      "mode": "100644",
+      "sha256": "9759e7edf0835e45d9af949efe5b4783ff01ebe333d288481d18512d1812fc81"
+    },
+    "qa/phone_test.gd": {
+      "bytes": 9612,
+      "mode": "100644",
+      "sha256": "53aceeae176e7db619f367adbc959211923633969576fc7451f1f1503857d68a"
+    },
+    "qa/playable_fauna_test.gd": {
+      "bytes": 10040,
+      "mode": "100644",
+      "sha256": "44736f977fcdc68770411d21541a3cf35bb67a7b1ee8749a2820c8252be29d3a"
+    },
+    "qa/player_startup_test.gd": {
+      "bytes": 7374,
+      "mode": "100644",
+      "sha256": "1da530a8871a7d256676ebf39cd870596ffbaa1d92b08c8a8261050040cadd0b"
+    },
+    "qa/player_step_context_test.gd": {
+      "bytes": 9633,
+      "mode": "100644",
+      "sha256": "3122cc402133da362087a58823ec320801227fba57961e461f8b6889997e893c"
+    },
+    "qa/product_capture.gd": {
+      "bytes": 27451,
+      "mode": "100644",
+      "sha256": "73c0ab9352df30d712ea9033e50f4330b3ac34f977592cfcd43370e66c516519"
+    },
+    "qa/product_lan_peer.gd": {
+      "bytes": 13765,
+      "mode": "100644",
+      "sha256": "d0e3afa335ca5f9e5c83f1714659efc32ac22e559fe268c3710b0bc4ca6e08b5"
+    },
+    "qa/product_test.gd": {
+      "bytes": 13605,
+      "mode": "100644",
+      "sha256": "1dbdf6715dad6c54157738035168d5dce56a4f5be86091baf231fa11ea935f1a"
+    },
+    "qa/profile_route.gd": {
+      "bytes": 5198,
+      "mode": "100644",
+      "sha256": "6d4300c0d64f9aa664e058cd41c3a150d476e3cf48c6ce6bf9a0536f0d6ae059"
+    },
+    "qa/render_budget_capture.gd": {
+      "bytes": 15233,
+      "mode": "100644",
+      "sha256": "703fe600e605fe0f61f0e813bfcdbf068f6a5d6aaf10650ac5c47a7499ddd9d7"
+    },
+    "qa/render_budget_test.gd": {
+      "bytes": 3634,
+      "mode": "100644",
+      "sha256": "661efaa49f98d83b8f6fa212439141eccdbf6784e051ca0305c579cabe297358"
+    },
+    "qa/render_work_capture.gd": {
+      "bytes": 16227,
+      "mode": "100644",
+      "sha256": "b56dc20a243d4cdf3121f2007cd3fb76a9974951e31da0a3ae6d86f9fec0eb4a"
+    },
+    "qa/resident_activity_capture.gd": {
+      "bytes": 2963,
+      "mode": "100644",
+      "sha256": "d1b81b95a658dd2d473d3561232f86ec171a5b5469abd93ead9ba0e48d5d7e44"
+    },
+    "qa/resident_activity_test.gd": {
+      "bytes": 6369,
+      "mode": "100644",
+      "sha256": "b556aeb343d9a9844cb9ebb177f4140eae67e00147493f89c15bb43502ae20fb"
+    },
+    "qa/residents_test.gd": {
+      "bytes": 4317,
+      "mode": "100644",
+      "sha256": "8121eb92e2cd6679292393f92a05527f1c6a35199ce84200ff75e0ff49bfa3a7"
+    },
+    "qa/ridge_bank_grade_test.gd": {
+      "bytes": 2628,
+      "mode": "100644",
+      "sha256": "484e4ac5eebec83808fea34b05bd4da59f60dc8d3c7c321dc44b8ff017dd1978"
+    },
+    "qa/ridge_bank_walk_test.gd": {
+      "bytes": 3445,
+      "mode": "100644",
+      "sha256": "4eeb9ea421eb89ac91adf90839d02cf463b848cc7b68c8b28721ec9e3eee48b1"
+    },
+    "qa/ridge_save_test.gd": {
+      "bytes": 8818,
+      "mode": "100644",
+      "sha256": "03a6c6cbab08dc32e8eb1b02a76e339af3a7f25b2cd9f0f2862045bb7365432b"
+    },
+    "qa/rural_banks_capture.gd": {
+      "bytes": 4588,
+      "mode": "100644",
+      "sha256": "65161e608a4be1c0e01e678f95ecf3683f4b8b37adc0e31ffbd189816044f0b0"
+    },
+    "qa/rural_banks_test.gd": {
+      "bytes": 6199,
+      "mode": "100644",
+      "sha256": "57fb4402ebe8bfeaec2607164b6847dcfa28a4a2ff9008a65c8aac127010496b"
+    },
+    "qa/rural_capture.gd": {
+      "bytes": 3754,
+      "mode": "100644",
+      "sha256": "aa1d7ff5dd79561c614aa6f9fc1ca4e7c55100a8141eaf45b94d2862305aa7a5"
+    },
+    "qa/rural_carry_test.gd": {
+      "bytes": 3217,
+      "mode": "100644",
+      "sha256": "6eaa80c43c4b2371e08f707b894a047a77f3d2ea986ba4ff5892e03464fce5c0"
+    },
+    "qa/rural_content_test.gd": {
+      "bytes": 4520,
+      "mode": "100644",
+      "sha256": "0f2a971f7cbe53d5af028fa1a85db90f135b2b5922afeac5c1c2947ba4a2a466"
+    },
+    "qa/rural_decor_test.gd": {
+      "bytes": 12605,
+      "mode": "100644",
+      "sha256": "6b42b670506553cb16a9a215a1f91f573268ccfda13688d94fa7b76374f4aa64"
+    },
+    "qa/rural_delivery_test.gd": {
+      "bytes": 9230,
+      "mode": "100644",
+      "sha256": "64b4d1a4d7db62fc983b91f39dab3b20609860b0dfb6785f834607c7ce05b024"
+    },
+    "qa/rural_driver_capture.gd": {
+      "bytes": 4925,
+      "mode": "100644",
+      "sha256": "68192c27c3a4fd923332a9373869e4902419148c167b82141c7f4a4f9647b63c"
+    },
+    "qa/rural_driver_loop_test.gd": {
+      "bytes": 6629,
+      "mode": "100644",
+      "sha256": "b7947ae936744890a4a8e2c5c707888653860174dadae5228ddef72a5268b1ab"
+    },
+    "qa/rural_driver_route_test.gd": {
+      "bytes": 5821,
+      "mode": "100644",
+      "sha256": "ca6c371d08e2018626af998e3468d3647c8d66f434c61937f94759d8a2c94f35"
+    },
+    "qa/rural_driver_test.gd": {
+      "bytes": 12376,
+      "mode": "100644",
+      "sha256": "ef809b22d6026bedc28588a5bf9a4494114b8eda02b1809d499d78e8d8f20a58"
+    },
+    "qa/rural_fauna_capture.gd": {
+      "bytes": 3451,
+      "mode": "100644",
+      "sha256": "56f534c6a55174ccd103f226c830bd6509a93f43a3c879e8c389254329c4b79a"
+    },
+    "qa/rural_fauna_test.gd": {
+      "bytes": 8301,
+      "mode": "100644",
+      "sha256": "9cc9a468448027c12e480ea440569d61a1a447a529979668182f7074503c380e"
+    },
+    "qa/rural_fauna_world_test.gd": {
+      "bytes": 6587,
+      "mode": "100644",
+      "sha256": "1aa4d8f110d7e3f7f89f19380a4059b53a3b3a72802e7e8467edb8dd8d4d2290"
+    },
+    "qa/rural_lan_peer.gd": {
+      "bytes": 30349,
+      "mode": "100644",
+      "sha256": "c610dc94d899f72c7af771b4250954c848a454965c1cfa2e765a0f93eabc9c62"
+    },
+    "qa/rural_layout_test.gd": {
+      "bytes": 4199,
+      "mode": "100644",
+      "sha256": "8bb7ddd649a565c4f0784e5cfe3b04dead3e3510116e58238447210dac23cdfc"
+    },
+    "qa/rural_life_capture.gd": {
+      "bytes": 6688,
+      "mode": "100644",
+      "sha256": "03e46fdfcad4dae6eebd8f2c24ba1ddc6ce6ce45cd00ce31a268fe80a6e15744"
+    },
+    "qa/rural_life_test.gd": {
+      "bytes": 15932,
+      "mode": "100644",
+      "sha256": "24a72c74887532075a93eb4ec85eae371e790cb7001e2216c621e31cd62347bf"
+    },
+    "qa/rural_pickup_audio_test.gd": {
+      "bytes": 4013,
+      "mode": "100644",
+      "sha256": "a318e776e16e164e6db85920010b9699dfd30b49a836fc28c47fe13daade112e"
+    },
+    "qa/rural_pickup_capture.gd": {
+      "bytes": 3379,
+      "mode": "100644",
+      "sha256": "8f4ac64d2b381acafd0dfd0cdaca7c978bbbd36716589a7b3038a6d10c6dc556"
+    },
+    "qa/rural_pickup_test.gd": {
+      "bytes": 9079,
+      "mode": "100644",
+      "sha256": "457b364b9da56083d24a703a15150622a584feab8e1d1c8f5d525ea67251306f"
+    },
+    "qa/rural_sampling_profile.gd": {
+      "bytes": 4007,
+      "mode": "100644",
+      "sha256": "d7343c6d6805414463a402a7eb1cc92dbbb3e2b6059462046b03c5f33a14cb66"
+    },
+    "qa/rural_sampling_test.gd": {
+      "bytes": 5911,
+      "mode": "100644",
+      "sha256": "a88eabb9b2771521a7f88c11559b5e190f81eec648e774198a8fb78198119e8f"
+    },
+    "qa/rural_stone_test.gd": {
+      "bytes": 7709,
+      "mode": "100644",
+      "sha256": "a49d476048ad6c70f0a6b01e5fffbec008fe89998e9d4a99cd834560f9ff3d8d"
+    },
+    "qa/rural_terrain_capture.gd": {
+      "bytes": 6730,
+      "mode": "100644",
+      "sha256": "7735db042f73b108b04fe3ab2821e0a507cc7d75f372121025d00d901deb0d54"
+    },
+    "qa/rural_travel_test.gd": {
+      "bytes": 7592,
+      "mode": "100644",
+      "sha256": "8a54f757d4f9b2f776b3b1cab698568e91e9c3e8af80c32c93d70486dc615e1e"
+    },
+    "qa/rural_walk_test.gd": {
+      "bytes": 5222,
+      "mode": "100644",
+      "sha256": "4f69bb84c6d4535562f9fe16fa9e0c6e49626b95c47c306db1d701c331a2bc0c"
+    },
+    "qa/rural_water_capture.gd": {
+      "bytes": 3812,
+      "mode": "100644",
+      "sha256": "4e14fb39c86032a8bb4e545d576429b2619bd1d0e694308d1b905a3c43284652"
+    },
+    "qa/rural_water_test.gd": {
+      "bytes": 12470,
+      "mode": "100644",
+      "sha256": "73a19842aff1c7ab6fabce0e7b56ec27dc4c9e6ff7ff6728b12b5864967c7a07"
+    },
+    "qa/session_soak.gd": {
+      "bytes": 14993,
+      "mode": "100644",
+      "sha256": "33a639f8ef22781c35e69ba24d33d2a942fe2f39503a76dff871aea3ee87dab3"
+    },
+    "qa/settlement_capture.gd": {
+      "bytes": 4477,
+      "mode": "100644",
+      "sha256": "e49a588bc424a7e0375be11e8ae76f45617db76a63ea7a747e9f80805b069afc"
+    },
+    "qa/settlement_guest_room_test.gd": {
+      "bytes": 8795,
+      "mode": "100644",
+      "sha256": "3c3b91281afe2f9a3aaf3a94e9370f10e56f8b5b9b7f9352dbe298921a5dd607"
+    },
+    "qa/settlement_test.gd": {
+      "bytes": 8734,
+      "mode": "100644",
+      "sha256": "ae8076eb22a4c6cf8c0948cce3eb5b40d3c0f773c7bdd4be5b7d7aa356b0a71a"
+    },
+    "qa/shared_objects_peer.gd": {
+      "bytes": 15414,
+      "mode": "100644",
+      "sha256": "193f4add49fe2417e5c45ae68f829bc75b7386f59bf442aaa68d35dcb19091de"
+    },
+    "qa/steering_grip_quality_capture.gd": {
+      "bytes": 10047,
+      "mode": "100644",
+      "sha256": "d9556aad09b968d77a92c5950abe37448310aab57bc37279be4fccc153c08661"
+    },
+    "qa/steering_grip_quality_test.gd": {
+      "bytes": 16697,
+      "mode": "100644",
+      "sha256": "78e92866ca0b6d687452074f46465f60417128ccecb9b8f186b97978fc94742e"
+    },
+    "qa/steering_grip_surface_observer.gd": {
+      "bytes": 9507,
+      "mode": "100644",
+      "sha256": "e574abf1ca82d3b7fb209ce1feba932375e563aafe0ae4484119a95f29e3c431"
+    },
+    "qa/steering_quality_contacts.gd": {
+      "bytes": 6221,
+      "mode": "100644",
+      "sha256": "f7d9eb5aac0bd5b24e46ed52332a588342fc17ee8008ceb620161d6cbde37885"
+    },
+    "qa/stream_finalize_budget_test.gd": {
+      "bytes": 6785,
+      "mode": "100644",
+      "sha256": "db80b2e6cad98c9c6cd38a9ed99cf6e70a1695c22ce16a2efb2249c1f81c9d00"
+    },
+    "qa/swim_objects_test.gd": {
+      "bytes": 8576,
+      "mode": "100644",
+      "sha256": "9c0f4a516995d815d54f1c09005e8e827d2c6c71b409d40e04196a109d86ccf8"
+    },
+    "qa/swimming_capture.gd": {
+      "bytes": 8198,
+      "mode": "100644",
+      "sha256": "e3a0d31bbb7286c6b59b50b2ec39013eca0c49ca6f77fa151aac86fcc8e9dbd3"
+    },
+    "qa/swimming_test.gd": {
+      "bytes": 11627,
+      "mode": "100644",
+      "sha256": "8d0ab3d075f70ef900917208985c92657aecd4349ae37f12d2cc9f7e42d557ae"
+    },
+    "qa/terrain_quality_capture.gd": {
+      "bytes": 16142,
+      "mode": "100644",
+      "sha256": "efa074d0911b3767ff11e89ffe54d65b11a423131a4ca9895d34e9288721562a"
+    },
+    "qa/terrain_quality_coast_source16.gdshader": {
+      "bytes": 5586,
+      "mode": "100644",
+      "sha256": "b2ecad36deaa24c1925037f71e65d0fccf43f367b0b98e5472d34827b84598d3"
+    },
+    "qa/terrain_quality_motion.gd": {
+      "bytes": 5742,
+      "mode": "100644",
+      "sha256": "3d2e0d27dd77d2eb3ba7740c46e4f78799a77091360a4a39136967b97ca61398"
+    },
+    "qa/terrain_quality_rural_c3.gdshader": {
+      "bytes": 6636,
+      "mode": "100644",
+      "sha256": "0916d9d7de4f8e242e0ef3b4a0547d7a5297f3ba613e1fd33919e3fe9f6fd2d1"
+    },
+    "qa/terrain_quality_rural_source16.gdshader": {
+      "bytes": 3925,
+      "mode": "100644",
+      "sha256": "3c1045e7c4c5150b5b2a3be9579d478408760569dabcf0b0b5e247f8f76588ed"
+    },
+    "qa/terrain_quality_source16.json": {
+      "bytes": 747,
+      "mode": "100644",
+      "sha256": "0e8dcd6975a916b4f7c86702f7e0afec26b84a1de4ae6561817f29ccf0b46809"
+    },
+    "qa/terrain_quality_walk_test.gd": {
+      "bytes": 5895,
+      "mode": "100644",
+      "sha256": "6d05c50afeda39557bc1fb66c2b04097d571ef86cdeb45d12ad8e6c8a43e05cc"
+    },
+    "qa/upper_watershed_layout_test.gd": {
+      "bytes": 5315,
+      "mode": "100644",
+      "sha256": "aa4a1b51fb242a13b1dda9ed0bf0f4773c135b2d339a51e78c0b2e6ecde750a9"
+    },
+    "qa/upper_watershed_walk_test.gd": {
+      "bytes": 7041,
+      "mode": "100644",
+      "sha256": "a0f1e741ddedd952957a00c82657f14395dd3222c01e3a6bb6b8e6eb29ed804c"
+    },
+    "qa/vehicle_audio_focus_test.gd": {
+      "bytes": 19933,
+      "mode": "100644",
+      "sha256": "b97baef5fc0ea11b9f06c5d89c24ba0ffb864c853b4f5cb57d5746f468f77f87"
+    },
+    "qa/vehicle_audio_test.gd": {
+      "bytes": 3980,
+      "mode": "100644",
+      "sha256": "0941d3a005a06c086d47bcef6cbad1fbab17019405100d77e15eeff877801516"
+    },
+    "qa/vehicle_capture.gd": {
+      "bytes": 2892,
+      "mode": "100644",
+      "sha256": "677b15a536439d9d18885649d1f16636b26ffc3a0651b7011c955a0341472ed3"
+    },
+    "qa/vehicle_directory_test.gd": {
+      "bytes": 8308,
+      "mode": "100644",
+      "sha256": "78111c935b5ea525f8ba8af6886db7799ba6e6b3aa8c66228b4ccca03b05a858"
+    },
+    "qa/vehicle_dynamics_test.gd": {
+      "bytes": 6885,
+      "mode": "100644",
+      "sha256": "e6648b3634589106d51f8c7a0bbddc8350dc10c128bf2318ce2810866d7397bf"
+    },
+    "qa/vehicle_parking_world_test.gd": {
+      "bytes": 6345,
+      "mode": "100644",
+      "sha256": "5bd6ff5512f91db87ef0830a3f923eed6e65ee106df8277710eff88a061f36a6"
+    },
+    "qa/vehicle_test.gd": {
+      "bytes": 11914,
+      "mode": "100644",
+      "sha256": "47e87f8121d9f26a00c9cfe489c23aff1bd96f6c114cfee1a95bf685ac9381d4"
+    },
+    "qa/village_capture.gd": {
+      "bytes": 2830,
+      "mode": "100644",
+      "sha256": "a80bd995698980441c2ce96f32da946f4432b7b9fa518c4917545f1461fa339f"
+    },
+    "qa/village_life_capture.gd": {
+      "bytes": 7092,
+      "mode": "100644",
+      "sha256": "0c2710bd0f16009cac103d929189f2a97f5ceabe069ac343203f69caac59d627"
+    },
+    "qa/village_life_test.gd": {
+      "bytes": 12742,
+      "mode": "100644",
+      "sha256": "d0069a9fbea5320dbcfa7559f2e3a6697a2ab3f778a66aaf43fbf8d86e200a03"
+    },
+    "qa/village_vehicle_test.gd": {
+      "bytes": 6770,
+      "mode": "100644",
+      "sha256": "e89b9c104a11d9320dc466d08bf3757bb88f50568bf2e57dcaa473fdb6f664e2"
+    },
+    "qa/village_world_test.gd": {
+      "bytes": 6695,
+      "mode": "100644",
+      "sha256": "deb36f8c7afa76224bdcb9794d18b5e18de5264371ea290d30d52ea6f3aada22"
+    },
+    "qa/voice_test.gd": {
+      "bytes": 3298,
+      "mode": "100644",
+      "sha256": "a37490f8814ae94a105fd023cb0197fda254a96032934bea914f8afe53fdf8b5"
+    },
+    "qa/water_air_quality_calibration.gd": {
+      "bytes": 8751,
+      "mode": "100644",
+      "sha256": "cc03665b5a679f61a0ea885723e0ea0eafe3167a03df5edcd1ed57d96429b420"
+    },
+    "qa/water_air_quality_common.gd": {
+      "bytes": 5478,
+      "mode": "100644",
+      "sha256": "ff33658672650095986cc1bc616215d0074c471fc20491abb7bb314ac7ce956c"
+    },
+    "qa/water_air_quality_profile.gd": {
+      "bytes": 9253,
+      "mode": "100644",
+      "sha256": "4dedc911639a6b12b9fddba2dcf9c843d9cefbb1f60add3e9609291625baeace"
+    },
+    "qa/weather_capture.gd": {
+      "bytes": 2131,
+      "mode": "100644",
+      "sha256": "7f219386d53368f7f613daaaba1614a4fa3de8d3e323076d1c9738fea1a49000"
+    },
+    "qa/weather_fog_quality_calibration.gd": {
+      "bytes": 9583,
+      "mode": "100644",
+      "sha256": "aeee0914bc4fc25eb2a9c5c771de4ab13443733bd4e6dd9228cb10764b5af753"
+    },
+    "qa/weather_fog_quality_capture.gd": {
+      "bytes": 20134,
+      "mode": "100644",
+      "sha256": "c60a4b863e1e754bcb162db8f7bdc384c7250efd66a0e8fb8b2de743cba08b77"
+    },
+    "qa/weather_fog_quality_common.gd": {
+      "bytes": 5551,
+      "mode": "100644",
+      "sha256": "dc7dce3721b8c7fc2ee7c857db87c1dc45a0b9205a8c5fb7ff5702afe254215e"
+    },
+    "qa/weather_fog_quality_test.gd": {
+      "bytes": 6062,
+      "mode": "100644",
+      "sha256": "48cbcdbc5342c29283616516e660bc9f5022c8242faca51157c5dc7283db458f"
+    },
+    "qa/world_save_session_test.gd": {
+      "bytes": 6000,
+      "mode": "100644",
+      "sha256": "7372bca2d76d817f6a94527a220c02afc983caab3724b14ddb823bcf0c2e9023"
+    },
+    "qa/world_save_test.gd": {
+      "bytes": 7833,
+      "mode": "100644",
+      "sha256": "5f8e48e6d57d930be0c969cc54143031cb154b71a469bb549034f9c489513446"
+    },
+    "qa/world_stream_capture.gd": {
+      "bytes": 3534,
+      "mode": "100644",
+      "sha256": "6eec3c78b6eab2c905b97e651dc1cf05b40a06d96664a7288e94d05a37b5890b"
+    },
+    "qa/world_stream_seam_test.gd": {
+      "bytes": 8439,
+      "mode": "100644",
+      "sha256": "5093a4ddeb28bdf8b4906d5ad4f47ab62f2b21098f25eabc60009e46a07775e2"
+    },
+    "qa/world_stream_test.gd": {
+      "bytes": 17746,
+      "mode": "100644",
+      "sha256": "208e88ae891ef4d0f28bba867a710155f761a5ba13b9d49616e0e3dc13696966"
+    },
+    "shaders/foliage.gdshader": {
+      "bytes": 2504,
+      "mode": "100644",
+      "sha256": "0666c8bf7159c9e72d2deb0b36a50dfcabcd2ab6e59760040304a5dd1c5e1ad4"
+    },
+    "shaders/footprints.gdshader": {
+      "bytes": 1963,
+      "mode": "100644",
+      "sha256": "b4703faf29e66bdb50d42983e9949ed09490573e5041d6fe7dfcdbc6adb37e71"
+    },
+    "shaders/goat_coat.gdshader": {
+      "bytes": 557,
+      "mode": "100644",
+      "sha256": "28018e2206e57d34d71fef5d0c95824a71072413e0a6058b8e45baea7debb823"
+    },
+    "shaders/goat_details.gdshader": {
+      "bytes": 390,
+      "mode": "100644",
+      "sha256": "7e3cceec4d1338ae50f6e6d943db8f13b1a551624886264a0ee41011216756f7"
+    },
+    "shaders/lake_motion.gdshaderinc": {
+      "bytes": 396,
+      "mode": "100644",
+      "sha256": "33283e92d1e1fda73ba7c94fae90e8635abaf097fc681a9ce0dfa6becbe354f6"
+    },
+    "shaders/lake_sky.gdshaderinc": {
+      "bytes": 9879,
+      "mode": "100644",
+      "sha256": "50fea1d714e28db26fbfda02896e3aa24ad3e105a55fd49280bf1cdaafabd422"
+    },
+    "shaders/panorama.gdshader": {
+      "bytes": 353,
+      "mode": "100644",
+      "sha256": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c"
+    },
+    "shaders/rain.gdshader": {
+      "bytes": 1464,
+      "mode": "100644",
+      "sha256": "a834dd3d9489f9ab52d1df097741e42e1275202360e4f354447e49c05c6d9b66"
+    },
+    "shaders/rural_rushes.gdshader": {
+      "bytes": 1419,
+      "mode": "100644",
+      "sha256": "6620956fbfa1256fa428a1a96c23fcc193412f247bc9fef3ab6e5cbb3f98bdf4"
+    },
+    "shaders/rural_stream.gdshader": {
+      "bytes": 1503,
+      "mode": "100644",
+      "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+    },
+    "shaders/rural_terrain.gdshader": {
+      "bytes": 7096,
+      "mode": "100644",
+      "sha256": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224"
+    },
+    "shaders/shore.gdshaderinc": {
+      "bytes": 866,
+      "mode": "100644",
+      "sha256": "ef217fe8cd50c0b5b131d9a73992e7d73e1a802ac3639d78c161c7ac27a47151"
+    },
+    "shaders/terrain.gdshader": {
+      "bytes": 6936,
+      "mode": "100644",
+      "sha256": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635"
+    },
+    "shaders/terrain_quality_projection.gdshaderinc": {
+      "bytes": 3317,
+      "mode": "100644",
+      "sha256": "fdcd2a8fd42392b3debd55866a46c6c88df09dd9f233efecea6777ff85dfeec9"
+    },
+    "shaders/water.gdshader": {
+      "bytes": 6543,
+      "mode": "100644",
+      "sha256": "b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd"
+    },
+    "tests/.gdignore": {
+      "bytes": 0,
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/character_runtime.gd": {
+      "bytes": 6922,
+      "mode": "100644",
+      "sha256": "0dc9de5ac8a7d9ae48e54555ab413e83653a3314adbf48ffe99adf5008ebde7f"
+    },
+    "tests/character_visual.gd": {
+      "bytes": 3646,
+      "mode": "100644",
+      "sha256": "edd78e1c5a4c80bdcb2d5c1a19882d48e5fdf11b77b2fdbe802d33666caab5a4"
+    },
+    "tests/test_android_evidence.py": {
+      "bytes": 22283,
+      "mode": "100644",
+      "sha256": "6655863defe84dcb51d389758c309b128c374bc0c3e7313735931f24c07f72bc"
+    },
+    "tests/test_android_foreground.py": {
+      "bytes": 6653,
+      "mode": "100644",
+      "sha256": "a2f7189361923d11b4878b45c2e1aa43fdcd7836781922fee61ad64734d5d7b5"
+    },
+    "tests/test_android_phone.py": {
+      "bytes": 6915,
+      "mode": "100644",
+      "sha256": "b57a9efa944aa9b377701bd41cc1ebe77f9c3013b03b33d4fba80100a180b0dc"
+    },
+    "tests/test_android_voice_helpers.py": {
+      "bytes": 12926,
+      "mode": "100644",
+      "sha256": "d9f58ae478449492fb54fa689ef9d46815a09d05f5d7971e8f64783218bd51eb"
+    },
+    "tests/test_asset_bundle_checks.py": {
+      "bytes": 3224,
+      "mode": "100644",
+      "sha256": "fd948e8b934822118ee6c82d65d292325313cadb40f77d8bd5b3ab847cb38944"
+    },
+    "tests/test_cabin_quality_assets.py": {
+      "bytes": 6508,
+      "mode": "100644",
+      "sha256": "6f5467f9690935d9fe2320c23da277213390049bdd5feb6b297aca558285b0c6"
+    },
+    "tests/test_character_assets.py": {
+      "bytes": 4157,
+      "mode": "100644",
+      "sha256": "797613e6a87b78572f73db71e9d70a93beb645668d442f096554a3fd10b11302"
+    },
+    "tests/test_delivery.py": {
+      "bytes": 78800,
+      "mode": "100644",
+      "sha256": "d9452f6148b3a7df917975fb1a1eb52ea62e78344f4ad37be9246d238ce0b2fc"
+    },
+    "tests/test_delivery_contract17.py": {
+      "bytes": 10649,
+      "mode": "100644",
+      "sha256": "a29efb3d3bf9df9e02f3f0b4733957888aa7c39f4a2ecc774c3d85022deaba6c"
+    },
+    "tests/test_distant_ridges.py": {
+      "bytes": 1077,
+      "mode": "100644",
+      "sha256": "0062c17f8823398af1bdc761dfccc25a3b08cabb648d2efe212d66e203f07f68"
+    },
+    "tests/test_emulator_setup.py": {
+      "bytes": 4669,
+      "mode": "100644",
+      "sha256": "be996fe9e6f877adfa1df427140be6bcb7bd2d4b85d0b77e960d00af792fbc2c"
+    },
+    "tests/test_fauna_delivery.py": {
+      "bytes": 17218,
+      "mode": "100644",
+      "sha256": "5655279f3041264bf5dc86ec94e74628ab683966f507ff12f4d7bd8d016f172d"
+    },
+    "tests/test_fauna_quality_launcher.py": {
+      "bytes": 12130,
+      "mode": "100644",
+      "sha256": "37daf1f5c1fedb75c1b90830a63575c7fe72c444c68d3ce276ba0c28f1a5d492"
+    },
+    "tests/test_hand_quality_analysis.py": {
+      "bytes": 7341,
+      "mode": "100644",
+      "sha256": "88599c440f1adb4c78d5686db5f212c1632935f80db9a5057d564fa5c3464582"
+    },
+    "tests/test_host_focus_completion.py": {
+      "bytes": 7858,
+      "mode": "100644",
+      "sha256": "c6a0748053bf7878b7212058a93db213d93cc6f1bbed6d594ab4e71886895bd8"
+    },
+    "tests/test_host_focus_inputs.py": {
+      "bytes": 11258,
+      "mode": "100644",
+      "sha256": "96cec1b2e4d0288f55811469dd89b9483a287bdc00d08d9a21188df487b45acc"
+    },
+    "tests/test_host_focus_readiness.py": {
+      "bytes": 5593,
+      "mode": "100644",
+      "sha256": "174025bab83d7f095835349160b1d4aa224771692dbf3e769941d2da058755b6"
+    },
+    "tests/test_host_focus_runner.py": {
+      "bytes": 11130,
+      "mode": "100644",
+      "sha256": "5472593d810b63dcaa92275c098e4b6f4dc1b091bef06b43913fc5e825416148"
+    },
+    "tests/test_lan_host_focus.py": {
+      "bytes": 7497,
+      "mode": "100644",
+      "sha256": "969d949acd0ba0db624d75a8026373b6fe1c14136bbec33be7d8e8c564819d32"
+    },
+    "tests/test_lr042_reference.py": {
+      "bytes": 2774,
+      "mode": "100644",
+      "sha256": "04e6f8f696568728bf8eb470997a692dc245caff2eb5ab09cb7a0dc20195340f"
+    },
+    "tests/test_nature_audio.py": {
+      "bytes": 6016,
+      "mode": "100644",
+      "sha256": "7d48ee7f25d54e25459f3d2964f5b276a1cc74401227b2a67312d72c7c92bca5"
+    },
+    "tests/test_night_delivery.py": {
+      "bytes": 5157,
+      "mode": "100644",
+      "sha256": "a6930b856ec82d2afb08e1aab48c174a32cf0c4bc2bd32bbd92fc473358902a6"
+    },
+    "tests/test_night_sky_quality_deband.py": {
+      "bytes": 4447,
+      "mode": "100644",
+      "sha256": "fab2431ff037e461feef3e2d54b1f0010519739c42d4d2693c32c41672b5b722"
+    },
+    "tests/test_night_sky_quality_static.py": {
+      "bytes": 4885,
+      "mode": "100644",
+      "sha256": "305abaf816b84dfc31783ad8822bf86e04141616acdd12260297b353921cbd6b"
+    },
+    "tests/test_night_weather_compatibility.py": {
+      "bytes": 19434,
+      "mode": "100644",
+      "sha256": "2dc9b7e084ea61b1bd5e5a2ee64ac648a02790b2261325efbf6729496408065f"
+    },
+    "tests/test_orom_integration_preflight.py": {
+      "bytes": 15135,
+      "mode": "100644",
+      "sha256": "da3f9fe7385c599a7033a5a2acb4be7998ae033865562b5d53590896c3c3c678"
+    },
+    "tests/test_performance_helpers.py": {
+      "bytes": 6469,
+      "mode": "100644",
+      "sha256": "d20fbded228ddddd1e162509f227c3a824d54cce6c190f0c2c89b6f495a2103f"
+    },
+    "tests/test_permissions.py": {
+      "bytes": 1662,
+      "mode": "100644",
+      "sha256": "e683274b444518a317b525ae690589b92118aefdf60138391be4859d06c3444f"
+    },
+    "tests/test_phone_lifecycle_static.py": {
+      "bytes": 6957,
+      "mode": "100644",
+      "sha256": "1dbf1d8da029bb77e8e3ebc460c2216f6fe474dfe0f63f7e9027f833bdb04318"
+    },
+    "tests/test_pipeline.py": {
+      "bytes": 3971,
+      "mode": "100644",
+      "sha256": "5292266b27a3d92995d1a512f8911af8a37c99845a227d0ad83ccbce57de4b0e"
+    },
+    "tests/test_profile_compare.py": {
+      "bytes": 7327,
+      "mode": "100644",
+      "sha256": "3801bb0fbaf8c95dcd4427f58a2ce1f97c536f184d676635b6d66e67bc28ecb8"
+    },
+    "tests/test_render_budget_probe.py": {
+      "bytes": 36918,
+      "mode": "100644",
+      "sha256": "7ff42827d5937c161f52b61b9100a4df04af660159f211b0432894d75f2f9887"
+    },
+    "tests/test_render_work.py": {
+      "bytes": 4758,
+      "mode": "100644",
+      "sha256": "0d4b86f8519c606b46c39d58917dcfc46c34a8c98d6426c64fa4762883735807"
+    },
+    "tests/test_session_soak.py": {
+      "bytes": 6649,
+      "mode": "100644",
+      "sha256": "59c006f7beaa155c555284d75ac8ceb299a7b30bb68308fcbc36bdc70e39ab75"
+    },
+    "tests/test_speech.py": {
+      "bytes": 1953,
+      "mode": "100644",
+      "sha256": "6842c7afb345a8116afc946abca5c1e959949f4966319ab339204f04842c3bb5"
+    },
+    "tests/test_steering_grip_capture_scope.py": {
+      "bytes": 5613,
+      "mode": "100644",
+      "sha256": "e5aefa1648d4c4de9867e05749a3a09ac25836cb31d0bfa11d79e2922c06eb7a"
+    },
+    "tests/test_steering_grip_quality.py": {
+      "bytes": 5720,
+      "mode": "100644",
+      "sha256": "38bc04eabf7789888ca390f81c71599bec2b1f170ad99dcb1df78c68a9191840"
+    },
+    "tests/test_steering_quality_rim_patch.py": {
+      "bytes": 12129,
+      "mode": "100644",
+      "sha256": "3d84f2414f8dc0f6024d3a270915d35799d72cebeabc222ccb56dc586deca58f"
+    },
+    "tests/test_surfaces.py": {
+      "bytes": 1455,
+      "mode": "100644",
+      "sha256": "239ffa740b19ce7c15017b41e78cd4b7b6ae650ee267d39686163159a8072a57"
+    },
+    "tests/test_texture_cache.py": {
+      "bytes": 1495,
+      "mode": "100644",
+      "sha256": "6ecaf9f0d2992aa2bd7944ba8dc01c279de8db40d7654b955db57c909b1c5673"
+    },
+    "tests/test_vehicle_assets.py": {
+      "bytes": 2148,
+      "mode": "100644",
+      "sha256": "3549ebd39c77aac85f626537559ff93f63511fad3d7bac97bfaaee4915802e0c"
+    },
+    "tests/test_water_air_quality.py": {
+      "bytes": 19560,
+      "mode": "100644",
+      "sha256": "b5a9f8ad9735317959782432bff7adcd63e05d3a7ad02c2bc620670e73b00643"
+    },
+    "tests/test_weather_fog_quality.py": {
+      "bytes": 23475,
+      "mode": "100644",
+      "sha256": "7b9b711668eff889fd4d2ad42c7a04e4632e529fe4f0f9967d657218a33aff26"
+    },
+    "tests/test_wildlife_assets.py": {
+      "bytes": 2357,
+      "mode": "100644",
+      "sha256": "c2eb912254bda6d19387e4f3220a8ef848c84941f1feb1c649ae8c29f3f37525"
+    },
+    "tools/.gdignore": {
+      "bytes": 0,
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/android/TouchReplay.java": {
+      "bytes": 6053,
+      "mode": "100644",
+      "sha256": "8888432d7bb70653b7ae6ebf77184bd699e535e40627833c7e2ab677caa19f88"
+    },
+    "tools/android_foreground.py": {
+      "bytes": 6437,
+      "mode": "100644",
+      "sha256": "a094766cf4bc684b259b1850fae2beade05dda04dd9a2219d1b696a1a8b984a9"
+    },
+    "tools/android_performance_test.py": {
+      "bytes": 13051,
+      "mode": "100644",
+      "sha256": "393bb7e433efec62383a12f4ddb43bb0961f29f74fe6964ac91b77ec2198c7f7"
+    },
+    "tools/android_phone_test.py": {
+      "bytes": 18940,
+      "mode": "100644",
+      "sha256": "8f03f314e0e1df64ab160536e34ca8d45618c1eef4db1aa1c169485e454b8c48"
+    },
+    "tools/android_playtest.sh": {
+      "bytes": 5706,
+      "mode": "100755",
+      "sha256": "9ee76346b825235f6a55e86dd8f8b57f6f3f7b0c713514c7208de75966e56d63"
+    },
+    "tools/android_sdk.sh": {
+      "bytes": 1409,
+      "mode": "100755",
+      "sha256": "d8bab2a2cd004afed6aff94eb191da24aa53e0f3a0f74ff84ecf00216c916639"
+    },
+    "tools/assemble_delivery.py": {
+      "bytes": 171300,
+      "mode": "100644",
+      "sha256": "e5289b3b987904530ef58dfb213492f416d9bd211156e603afcb3d722be8a078"
+    },
+    "tools/asset_bundle_checks.py": {
+      "bytes": 6066,
+      "mode": "100644",
+      "sha256": "c6a77e011f5f7cfa8bb55400c1dd44cad3299e754be7994f254c78c9ec1e1c57"
+    },
+    "tools/bake_settlements.gd": {
+      "bytes": 1710,
+      "mode": "100644",
+      "sha256": "e48d8f3f822530a3d35fc97f1a092e6ff03751e001cc402ade71736fbf0c8b44"
+    },
+    "tools/build_distant_ridges.py": {
+      "bytes": 4897,
+      "mode": "100644",
+      "sha256": "f321f67c9fa925f622c4dc958b0016df774f9b2c59fd5cdbd65648498102b863"
+    },
+    "tools/build_rural_goat.py": {
+      "bytes": 15868,
+      "mode": "100644",
+      "sha256": "dd9ca6336e3a4db0a116338259854722acf6cef28c6fbebfa86d3f38df4f3a4b"
+    },
+    "tools/build_rural_pickup.py": {
+      "bytes": 19896,
+      "mode": "100644",
+      "sha256": "2f208d3004e345aad891a643e141ed790c4256c26e866fe1f2ac6d3a33fdf0e9"
+    },
+    "tools/build_vehicle.py": {
+      "bytes": 26481,
+      "mode": "100644",
+      "sha256": "aff0ad717573e3cceb08fb1d72c0d5557f373636ab3a732bb1e7a0d5ad9a834c"
+    },
+    "tools/cabin_quality_assets.py": {
+      "bytes": 7607,
+      "mode": "100644",
+      "sha256": "616f59ba806ae2c9abff0370dc305a1fe95b4f51691936cac602835b592ef169"
+    },
+    "tools/cabin_quality_model_patch.py": {
+      "bytes": 9496,
+      "mode": "100644",
+      "sha256": "a04317d15f3de282737d49f9a547b82436c46b3ad461eddecd525afddce01edc"
+    },
+    "tools/check_android_metrics.py": {
+      "bytes": 9767,
+      "mode": "100644",
+      "sha256": "51d0db57839a24f2a816d54851e70f0d668cd1ec866569eb8f5d30598457c9cc"
+    },
+    "tools/check_android_permissions.py": {
+      "bytes": 2072,
+      "mode": "100644",
+      "sha256": "1e955c5c57574d767d965f5e9827abfc4fc9896978cb0aecf8be94cc8f4997d7"
+    },
+    "tools/check_apk.py": {
+      "bytes": 12416,
+      "mode": "100644",
+      "sha256": "e416e3205bd848c9e5fdf3085871cc1a77c6a1c02824dbd69ae3c8be4c8f06f3"
+    },
+    "tools/check_capture.py": {
+      "bytes": 448,
+      "mode": "100644",
+      "sha256": "b6d68bad6b09366b306fab4c44e9846dd4fece5ef9fa0f89455959139d5d2476"
+    },
+    "tools/check_development_signing.py": {
+      "bytes": 2096,
+      "mode": "100644",
+      "sha256": "aab8282bd2b7cdd0c497f7da2c4b7497ea1dd26c77ec30552ba3937ab88bd6e7"
+    },
+    "tools/check_lr042_reference.py": {
+      "bytes": 12214,
+      "mode": "100644",
+      "sha256": "8f2352697a04997480e9c6e9550a2113cb0a9f099bd04abc3532361f1170c967"
+    },
+    "tools/check_texture_cache.py": {
+      "bytes": 2122,
+      "mode": "100644",
+      "sha256": "e6eb53f67036874e8703e49583c4219735b876dbd5023d365d0d61603ac1fd55"
+    },
+    "tools/cloud_field.py": {
+      "bytes": 1040,
+      "mode": "100644",
+      "sha256": "0cab9a9fb094a4411ee9cadceb57d623ee87624a7eaec2084e5a2b16e6b835c5"
+    },
+    "tools/configure_imports.py": {
+      "bytes": 980,
+      "mode": "100644",
+      "sha256": "842af674981340cdea16c79235a2c6359473bfb4021a78abe240ca77feca5bbc"
+    },
+    "tools/convert_character_run.py": {
+      "bytes": 9765,
+      "mode": "100644",
+      "sha256": "19f21b5da1129226e01f5960049be7604faabf13f1251e12a72464cc6ec4446a"
+    },
+    "tools/convert_wildlife.py": {
+      "bytes": 2690,
+      "mode": "100644",
+      "sha256": "38018299c4ebdff4485559adc09c3b1d34e3d4357c0f588dfce773edba271ace"
+    },
+    "tools/decode_character.mjs": {
+      "bytes": 2726,
+      "mode": "100644",
+      "sha256": "f5328e6caf238f4e2f4e7578b9cf054143909f86a6698ee611b77026f5bb72ec"
+    },
+    "tools/emulator.sh": {
+      "bytes": 5064,
+      "mode": "100755",
+      "sha256": "b8fea7f1a9e2447792df03bd8b14dd5c8556ea7cce9f012188522f4fb626533a"
+    },
+    "tools/encode_product_video.py": {
+      "bytes": 5094,
+      "mode": "100644",
+      "sha256": "fee96d67cd9273a94e246b0d6744e66105e62eb6e48c7f1ae529cd4158bff896"
+    },
+    "tools/fauna_quality_audio.py": {
+      "bytes": 9433,
+      "mode": "100644",
+      "sha256": "d1be7b79415cd4ec48829364f10fbeb4ab39a59987897f714b58f5246c0bc447"
+    },
+    "tools/fauna_quality_render.py": {
+      "bytes": 14748,
+      "mode": "100644",
+      "sha256": "9545cc3a26d1c3409d53e5dc500683022d94aecc1f159445fcc7c2691c7de808"
+    },
+    "tools/fauna_quality_verify.py": {
+      "bytes": 7447,
+      "mode": "100644",
+      "sha256": "68cef3a25488cd1b804e04ad7895705e5c65b5ffd3225f1a82684edfcddda6ba"
+    },
+    "tools/fetch_assets.py": {
+      "bytes": 6367,
+      "mode": "100644",
+      "sha256": "100562959fc186d173adb97a5a8e67efa900aaa71afb880d9d8599f499fef1e1"
+    },
+    "tools/fetch_character.py": {
+      "bytes": 20232,
+      "mode": "100644",
+      "sha256": "157f0342698e0292f6e4ee9143a86e30fe8385a1310e55819e6ea4c12e24219d"
+    },
+    "tools/fetch_nature_audio.py": {
+      "bytes": 10668,
+      "mode": "100644",
+      "sha256": "d51426c8aac095c4a3aa2d6693a051048fd8453eaaa49a802e7bcc64f77e75ea"
+    },
+    "tools/fetch_wildlife.py": {
+      "bytes": 2873,
+      "mode": "100644",
+      "sha256": "0b1ecb8efa96b013162da689856c409a948aaeee749f93b7bb2e941dfa73c84c"
+    },
+    "tools/field_audio.py": {
+      "bytes": 3496,
+      "mode": "100644",
+      "sha256": "ff8ebf3df67271bf0a83f22c05ca8e8091c988e50b538963b727844d7da28399"
+    },
+    "tools/generate_audio.py": {
+      "bytes": 3878,
+      "mode": "100644",
+      "sha256": "2f5f673e87a2523a31aa02ef7f37a61e0923db8629a6bef34dd830b81f0717d7"
+    },
+    "tools/hand_quality_analyze.py": {
+      "bytes": 16307,
+      "mode": "100644",
+      "sha256": "37eecde1268e2e33183f9456aba62d2e4cf8b5c31b61146c125577254fe33b87"
+    },
+    "tools/hand_quality_validate.py": {
+      "bytes": 6904,
+      "mode": "100644",
+      "sha256": "6454375a552023a0c43519d477f1927169f8554543efa126095fbe0e91a938de"
+    },
+    "tools/host_focus_inputs.py": {
+      "bytes": 17598,
+      "mode": "100644",
+      "sha256": "afc0c397b942f36cf6c4e0b2d57ee48be9eec9bb762fc76ad8d8f8611cd48968"
+    },
+    "tools/inspect_delivery.py": {
+      "bytes": 214,
+      "mode": "100644",
+      "sha256": "c2e4adf8c34205e5bc865a114ae0f196683ee5a989a82ae92a43dc83d4917e91"
+    },
+    "tools/local_render.py": {
+      "bytes": 3994,
+      "mode": "100644",
+      "sha256": "05b559705f4fc9004157e7cf94a5c505dca823b2b63f67968f7828afe84602ef"
+    },
+    "tools/night_sky_quality_deband_probe.py": {
+      "bytes": 7398,
+      "mode": "100644",
+      "sha256": "2b5b8f1abdc06e9b659e9bf9c3a3b161221d82ce41de47963957f041a70cd8f6"
+    },
+    "tools/night_sky_quality_probe.py": {
+      "bytes": 15265,
+      "mode": "100644",
+      "sha256": "518fa8c526f8791918b2855689d12977f05efd45cfa3263f1373019f02d90fb5"
+    },
+    "tools/optimize_rock.py": {
+      "bytes": 892,
+      "mode": "100644",
+      "sha256": "17693c7fcf32b6348292769b1dde39d926bc3faaa73c69576229bdee799f4b21"
+    },
+    "tools/orom_integration_preflight.py": {
+      "bytes": 17499,
+      "mode": "100644",
+      "sha256": "31b26ce4c2b5b32f0b69d880e74cbe751b6a6c6709eb4e61b5b45f5d0d1e10e8"
+    },
+    "tools/phone_assets.py": {
+      "bytes": 2720,
+      "mode": "100644",
+      "sha256": "a7e16cd7ea92ac7788df585663b8df902a70b04d2d7d98f65b82d2179206bf6b"
+    },
+    "tools/phone_music.py": {
+      "bytes": 5484,
+      "mode": "100644",
+      "sha256": "fc6a0a7c23cdf3107407be919ae9c459f4787bca6c8202372c15b1faea85d9e9"
+    },
+    "tools/prepare_voices.py": {
+      "bytes": 4336,
+      "mode": "100644",
+      "sha256": "12a193bcbb849ceb2daafbedea4e615eb32d8681c4369573acb05d85659df45f"
+    },
+    "tools/profile_compare.py": {
+      "bytes": 18224,
+      "mode": "100644",
+      "sha256": "bb4fdb104db5adb66ad7600f68cfb63eea156d764506dd9995f23b4dd3cd5930"
+    },
+    "tools/render_budget_probe.py": {
+      "bytes": 47631,
+      "mode": "100644",
+      "sha256": "2694f030dcaa78c0c0d0170c5959b84b219d00c776e93370bb36d26d399c0025"
+    },
+    "tools/run_session_soak.py": {
+      "bytes": 17870,
+      "mode": "100644",
+      "sha256": "da05475e201928ed33cfbe9e40250f61bd386f1e072a1e82347cbf361658cbb2"
+    },
+    "tools/rural_assets.py": {
+      "bytes": 2689,
+      "mode": "100644",
+      "sha256": "f2d37c058d5065353cf68e537c0920ac0d233d319b050ad712fadcf9fde0771b"
+    },
+    "tools/rural_fauna_assets.py": {
+      "bytes": 2753,
+      "mode": "100644",
+      "sha256": "4ad0a9ce2b8e72e87ecfb37dc59147ecb4a63a1d711e8cc60d7278071edcd792"
+    },
+    "tools/rural_meshlib.py": {
+      "bytes": 6603,
+      "mode": "100644",
+      "sha256": "6ea584a7593a4c3ef313ba68418df298b894f7d6a1949c2fb44d5883da6ec44a"
+    },
+    "tools/rural_pickup_audio.py": {
+      "bytes": 2758,
+      "mode": "100644",
+      "sha256": "4c56ca627c71228c2c40aea41743405c9eb04cc0fca15ceff6cf85f61368b43e"
+    },
+    "tools/rural_vehicle_assets.py": {
+      "bytes": 3415,
+      "mode": "100644",
+      "sha256": "999ddf3caccfbeeeb0ef15904041daa6e8373261e775c03a5c3547026a7c292d"
+    },
+    "tools/settlement_assets.py": {
+      "bytes": 3386,
+      "mode": "100644",
+      "sha256": "2f7ad20ae707e3c499e755e4c6ea1488de0d031aa3cfd9f81f9147a5e845c695"
+    },
+    "tools/steering_quality_rim_patch.py": {
+      "bytes": 18390,
+      "mode": "100644",
+      "sha256": "7c5f2d2311d193c23ea2880f60fb6aa41b9f63935ab30dde3e53e6167782331a"
+    },
+    "tools/terrain_quality_render.py": {
+      "bytes": 6385,
+      "mode": "100644",
+      "sha256": "9d60c89281ef90f744d115af8ea6351de781104eec6a2b4dd241a0ef7fc76d10"
+    },
+    "tools/terrain_quality_source16_travel.py": {
+      "bytes": 3690,
+      "mode": "100644",
+      "sha256": "7b239c60de2d96e4631454c6ea9c097c42be000869857f2cc5caecbc0032f562"
+    },
+    "tools/terrain_quality_summarize.py": {
+      "bytes": 4494,
+      "mode": "100644",
+      "sha256": "e0566a13c3bd02c0b60b5f9d4c5f2e15b85633f12c0dff9fede7d7938ac55079"
+    },
+    "tools/terrain_quality_verify.py": {
+      "bytes": 5442,
+      "mode": "100644",
+      "sha256": "5bf989da480c9cd76a798b3fae97dd7aab9b37abfa7b793c96feeb5734cc6957"
+    },
+    "tools/test_android_voice.py": {
+      "bytes": 43652,
+      "mode": "100644",
+      "sha256": "616adc5cba667aca0cee9df85a58995ff44bfd7272bb8266bc04c8147cd2def8"
+    },
+    "tools/test_fleet_lan.py": {
+      "bytes": 3655,
+      "mode": "100644",
+      "sha256": "71ac932b0e28d91ad79f0f285d4e101de1e0f954a87ff2f54b2c089966de6ffd"
+    },
+    "tools/test_lan.py": {
+      "bytes": 3243,
+      "mode": "100644",
+      "sha256": "8965e2a47e9ea46414e6d886f07c22ce545ad352864606bba7c5df3b29423691"
+    },
+    "tools/test_lan_host_focus.py": {
+      "bytes": 27684,
+      "mode": "100644",
+      "sha256": "24b449af5b144cbaefb7a04e094752757dfcf1273d5dfd34eda2557ef6c6dfb3"
+    },
+    "tools/test_performance_capture.py": {
+      "bytes": 3789,
+      "mode": "100644",
+      "sha256": "40ad7183d038c066d75a814b2fdf09d7d6eddfe8fd4bd8088cc11f179b4efc02"
+    },
+    "tools/test_performance_settings.py": {
+      "bytes": 3868,
+      "mode": "100644",
+      "sha256": "20fe028b23dca07e20f4b360d1bdb9593b3072d74f18f71d98325922699f545f"
+    },
+    "tools/test_product_lan.py": {
+      "bytes": 3651,
+      "mode": "100644",
+      "sha256": "587b80973c4a615930374e53b5a05ce51b63d0a6aecfafb0d3e1c14440557fed"
+    },
+    "tools/test_rural_lan.py": {
+      "bytes": 3743,
+      "mode": "100644",
+      "sha256": "e5838444ac41daa9d4030675283358c67057ddbddd1921a48850143733c6dfdf"
+    },
+    "tools/test_shared_objects.py": {
+      "bytes": 3461,
+      "mode": "100644",
+      "sha256": "72bf2276970645ae406ea6890c19f8cd4ce6b0dbece306771f44d83d9d8bbfa7"
+    },
+    "tools/test_water_air_quality.py": {
+      "bytes": 23984,
+      "mode": "100644",
+      "sha256": "7f6950223cdccb19e859606616d6fdeaf8076c7ad1ed9305fa6dcaf60e63c492"
+    },
+    "tools/test_weather_fog_quality.py": {
+      "bytes": 33333,
+      "mode": "100644",
+      "sha256": "df09abb1ce72b355dbbd6975cd1296db117b64708ffdb090b526d8d2a5f539f1"
+    },
+    "tools/test_world_save.py": {
+      "bytes": 2015,
+      "mode": "100644",
+      "sha256": "0ac3f5e9ba88810719e053d5dd6fabb74eba468fdd946ce1bcdb9cc8181586d8"
+    },
+    "tools/tonemap.py": {
+      "bytes": 403,
+      "mode": "100644",
+      "sha256": "01a71543373d60934647e74b2d18151d44daa317c2136beaeefcd4aec75cde02"
+    },
+    "tools/vehicle_audio.py": {
+      "bytes": 2832,
+      "mode": "100644",
+      "sha256": "fe09e084f8a8bc6276e1c7f878de27fdf9a7e3e5faa2bf66d5505af1345fd49c"
+    }
+  },
+  "tracked_tree": "2f480c7eec4ff8a9703393e8fa7fda92741e0969"
+}

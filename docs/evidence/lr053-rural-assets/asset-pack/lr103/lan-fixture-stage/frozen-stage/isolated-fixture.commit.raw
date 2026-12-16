@@ -1,0 +1,9 @@
+tree 2f480c7eec4ff8a9703393e8fa7fda92741e0969
+parent b4b69a392ca76e466fcdce5cdce02d6bed38a5a1
+author OROM lane fixture <fixture@orom.invalid> 1797379200 +0000
+committer OROM lane fixture <fixture@orom.invalid> 1797379200 +0000
+
+LR-103 isolated LAN fixture source, local object only; no gameplay integration
+
+Add exact local destinations from accepted LAN v2 8ed819de6afc63da540a7e416cab421b20fa8bd9.
+Add the exact scoped fixture from published source cut 2a4186119f045fd797907b59ae5c0ef4f212a2fe.

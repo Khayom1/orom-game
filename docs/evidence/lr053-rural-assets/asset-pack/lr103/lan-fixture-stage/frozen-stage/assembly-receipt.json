@@ -1,0 +1,76 @@
+{
+  "APK_CI_PR": false,
+  "Godot_or_socket_executed": false,
+  "added_exact_paths": {
+    "game/lr099/lan_beacon.gd": {
+      "bytes": 5647,
+      "git_blob": "ce7ecb965967d4a7d5b9c5f9c5337caceb30b463",
+      "mode": "100644",
+      "sha256": "9110a82c3ce82ac3b874d45d5e7ccf358f67f59d297d2d0e39fd3b66b22fda32"
+    },
+    "game/lr099/lan_group_session.gd": {
+      "bytes": 22642,
+      "git_blob": "4d484ee88ebb160256625dde44cc3e9b4db800da",
+      "mode": "100644",
+      "sha256": "2ed9bea347e782d2489d6d66cb9dd627f957f2bc290fa1b0ec66267242192a27"
+    },
+    "game/lr099/lan_lobby_policy.gd": {
+      "bytes": 7562,
+      "git_blob": "61016a867ceecfedef190f944a4a1f78c403a4be",
+      "mode": "100644",
+      "sha256": "284d61d6e85075838ab82825f9e486eff3cc55b3d14ac09073da20f4842e17fa"
+    },
+    "qa/lr103_lan_native_fixture.gd": {
+      "bytes": 19013,
+      "git_blob": "5844138fe4d130e10b02327c83c4184ea1b3c14c",
+      "mode": "100644",
+      "sha256": "4e1386e661244404d7d279daafa7820f9ffa13b2ce1ac32bc104048640cc92c9"
+    }
+  },
+  "arguments": [
+    "full-v1"
+  ],
+  "exact_overlay_cuts": {
+    "harness_commit": "2a4186119f045fd797907b59ae5c0ef4f212a2fe",
+    "harness_tree": "b09f51feebc548b1e3ca7ab876f231feac6e2edb",
+    "lan_commit": "8ed819de6afc63da540a7e416cab421b20fa8bd9",
+    "lan_tree": "829f5415b416c34a9a2f9b8ed1e8e868cadfe4c8"
+  },
+  "fixture": "lan-single-process-full-v1",
+  "fixture_specific_scratch_override_created": false,
+  "full_project_tree_physically_read_back": true,
+  "hydrated_assets": 0,
+  "launch_contract_sha256": "b424068e03bd2777af5fb72fb9c7a92b86bf73070a7db81a7b41f21ea8c3baf8",
+  "local_fixture_object": {
+    "commit": "5cc25ae3aea04a16fddec53878b2c5537bad31b3",
+    "commit_raw_sha256": "c03e8d66501f1906722940b66955a2d5f01fb0e2b9cca90e611063f939211b8a",
+    "parent": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "remote_or_ref_written": false,
+    "tree": "2f480c7eec4ff8a9703393e8fa7fda92741e0969"
+  },
+  "main_scene_unchanged": true,
+  "max_fixture_transcript_bytes": 49152,
+  "native_authority_granted": false,
+  "outer_timeout_seconds": 85,
+  "project_godot_default_unchanged": true,
+  "public_baseline": {
+    "all_base_files_byte_exact": true,
+    "asset_entries": 221,
+    "bytes": 23566620,
+    "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "entries": 812,
+    "parent": "1b0cf1f72ecc85d584c7ae139f794431363768fb",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "required_external_native_holds": [
+    "independent live native seat/lease",
+    "official executable provenance/version",
+    "fresh LAN only working loopback and app roots",
+    "actual one-process scoped LAN receipt"
+  ],
+  "source_manifest_sha256": "2eb73a47fd5d6bdd783334b348abec77d86b323d148f5be424fa895fa119d46f",
+  "staged_bytes": 23621484,
+  "staged_paths": 816,
+  "state": "EXACT_ISOLATED_LAN_FIXTURE_SOURCE_ADMITTED_NATIVE_HELD",
+  "tracked_asset_paths": 221
+}
