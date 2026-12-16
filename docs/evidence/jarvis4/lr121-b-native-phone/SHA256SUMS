@@ -1,0 +1,7 @@
+9a0014c200b1854f2ab49808a3e15e8bf1d4de5f3a2424c5dbc332a2f19a4892  tools/jarvis4/lr121-b-native-phone/project.godot
+fc09b2977dbb1f55cc7392bcf3fe140967e8d5c00f6421f2f195097f5d88dd59  tools/jarvis4/lr121-b-native-phone/phone_shell.tscn
+e57b653fe971352bafdf97e637c78eccdcbeeaa6d77c547698ce5364e1cc775c  tools/jarvis4/lr121-b-native-phone/phone_shell.gd
+51004d29871080fa6e6c77e782b8cc7d4eebc537e483e338d1a1ebe438793702  tools/jarvis4/lr121-b-native-phone/phone_model.gd
+1115e067190e8e6287cbbc8bd09668acbf666532074df691f4dfdfa58c5f731f  tests/jarvis4/lr121-b-native-phone/test_phone.gd
+12090bd0853dc72f24d0e6f316d2bc5a52eb520c12836b5aae5e955e66b87a0f  tests/jarvis4/lr121-b-native-phone/run_headless.py
+0c617bb36d18554b0c922c5dfd1698c1481e807385999ce0f3f7323c525e86c5  docs/evidence/jarvis4/lr121-b-native-phone/README.md
