@@ -1,0 +1,66 @@
+{
+  "checks_by_family": {
+    "L5_checkpoint_writer_type_hold": 30,
+    "L5_direct_intent_type_hold": 30,
+    "L5_own_checkpoint_control": 1,
+    "L5_self_hashed_wire_hold": 30,
+    "L5_typed_intent_foreign_scope_held": 30,
+    "L6_foreign_checkpoint_held": 60,
+    "L6_foreign_custody_held": 60,
+    "L6_foreign_perception_held": 60,
+    "L6_foreign_typed_intent_held": 60,
+    "L6_hash_not_activation": 120,
+    "L6_literal_registry_ids_remain_foreign": 6,
+    "L6_separate_local_preview_only": 2,
+    "different_actor_vehicle_pair_held": 6,
+    "exact_L4_diagnostic_not_source_issued": 6,
+    "foreign_or_equal_value_cut": 18,
+    "other_type_no_observation": 15,
+    "partial_or_noninert_typed_shape_held": 6,
+    "role_not_repaired": 3,
+    "six_Road_historical_rekeyed_citations": 6,
+    "six_rekeyed_no_current_observation": 6,
+    "static_lookup": 45,
+    "static_no_diagnostic_parameter": 3,
+    "three_Road_historical_citations": 3,
+    "three_equal_constructed_diagnostics": 3,
+    "uninterpreted_eligibility_still_never_authority": 3,
+    "unmodified_other_subject_held": 6
+  },
+  "exact_L4_manifest": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe",
+  "exact_L5_manifest": "bccefa2f073e5ce0452d4e50d7f304b5ed3fbb781942e56bb32f5441d3b5dfbf",
+  "exact_L6_oracle_sources": [
+    {
+      "code": "410fa882b4e0a73e1479f0d76e9d410cae80b354d722a6c10792599543d591ef",
+      "manifest": "6db48ba570fcfdffc08b58c836dd4c2c4fb2fa55382e311afd6d7db35a0b02b0"
+    },
+    {
+      "code": "357b5f0636a9a1398a055f3794a8cdb7b7236d21c057093c8d68d4512d06e6a4",
+      "manifest": "beead69c025887b05f80f5c0e9dcec51a8ef6f6694f252280208fc8e5c93c719"
+    }
+  ],
+  "independent_checks_per_mode": 618,
+  "limits": {
+    "effectful_L5_or_L6_decisions": 0,
+    "in_process_host_authentication_or_real_permission_proven": false,
+    "local_fixture_object_identity_is_not_actor_cut_provenance": true,
+    "native_key_stock_save_APK_CI_or_public_effect": false,
+    "unused_diagnostic_eligibility_type_is_not_certified": true
+  },
+  "schema": "orom.lr125.l4-l5-static-versus-observation-independent-school-peer/1",
+  "source": {
+    "adapter": "b1dd2717faed5373d91c41c89c3b185df9546e6074f66bac541d69cd13f5f4c1",
+    "author_cases_per_mode": 281,
+    "manifest": "fc03c638230cce76f1ebbdbd6bd23c2c1da395205dc5a8ce5beaa9dd05d8aec4",
+    "prior_author_manifest": "da9dc4582e2a3f3923f52e8dfaa675e2414ebc75cf59c48e87a1125d03e6f359",
+    "prior_literal_cases": 476,
+    "replay": "14779df69822040b22ccfff21c94e0af6349e43bceb0868db6b9e303ff5cd2fd",
+    "road_cases": 1114,
+    "road_prior": "33942580349a7ccccd7a14ccbb62b09c9a82a404d5989e1208a8be94345ff102",
+    "tsv": "c1b9424b055ed0b8405e7c8aa74a677680ebdb00ab4f954333adc2c49409f5ae"
+  },
+  "source_issued_current_observations": 0,
+  "static_pairs": 3,
+  "status": "STATIC_OPAQUE_REGISTRY_ONLY__ALL_SOURCE_ISSUANCE_AND_CUSTODY_HELD",
+  "synthetic_corpus_size": 30
+}

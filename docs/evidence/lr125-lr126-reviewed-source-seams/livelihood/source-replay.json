@@ -1,0 +1,444 @@
+{
+  "author_reference": "4c44be45ce911ce99f39a49a0b4a9d3ef5259360612f6bcfece513a6d5441499",
+  "checks": {
+    "all_original_tested_producer_freezes_still_exact": 1,
+    "both_upstream_local_replays_preserved_and_exact": 2,
+    "direct_cross_source_mode_without_clock_mapping": 4,
+    "exact_authored_and_independent_review_cross_reference": 1,
+    "exact_current_source_capture_indicator": 52,
+    "exact_expected_gate_reason": 271,
+    "exact_expected_join_disposition": 319,
+    "exact_independently_custodied_sha256": 16,
+    "exact_old_author_garden_veto_or_non_garden_advice_preserved": 36,
+    "exact_other_src_manifests_bind_named_policy": 1,
+    "exact_reviewed_public_selection_inventory": 1,
+    "frozen_manifest_byte_inventory_matches": 2,
+    "frozen_source_regular_path": 16,
+    "gate_has_no_native_reader_action_or_os_api": 1,
+    "missing_prior_is_hold_despite_old_positive_local": 16,
+    "never_returns_native_action_permission_or_authority": 319,
+    "no_path_coordinates_private_house_or_staff_mutation_in_result": 319,
+    "old_lower_resolution_local_reference_originally_positive": 36,
+    "original_livelihood_only_references_current_post_in_open_venue": 12,
+    "policy_and_public_selection_custody": 1,
+    "positive_label_is_review_eligibility_not_actual_action": 28,
+    "public_by_commit_exact_hash_matches_local_pinned_reviewed_bytes": 4,
+    "same_immutable_original_fixture_remains_deterministic_no_replay_security": 4,
+    "selected_public_commit_fixed": 1,
+    "standalone_classifier_unchanged_independently_positive": 4
+  },
+  "gate_sha256": "475e796797d2b209a60b513022474ccd50a7fa20610226c43938d88039531a36",
+  "native_authority_work_permissions_or_routing": false,
+  "previous_peer": "b725c1933f6d60b83e86c5e74d14da28ea520a229ff1c87d4c34f84848327007",
+  "prior_schedules_modified": false,
+  "public_custody": "c6779af59a0a9f93a10f43d572a01c02922b36c1e3c071ff60687390356b9f6c",
+  "real_producer_authenticity_or_live_freshness_verified": false,
+  "reports": {
+    "bakery_exact_earlier_shift_veto": [
+      {
+        "actor": "bog_rustam",
+        "game_minute": 390,
+        "joint": "hold",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "prior_bakery_individual_shift_closed_even_if_venue_open",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_rustam",
+        "game_minute": 449,
+        "joint": "hold",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "prior_bakery_individual_shift_closed_even_if_venue_open",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_rustam",
+        "game_minute": 450,
+        "joint": "eligible_for_further_fixture_review",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "both_detached_current_evidence_streams_align",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_rustam",
+        "game_minute": 451,
+        "joint": "eligible_for_further_fixture_review",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "both_detached_current_evidence_streams_align",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_rustam",
+        "game_minute": 974,
+        "joint": "eligible_for_further_fixture_review",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "both_detached_current_evidence_streams_align",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_rustam",
+        "game_minute": 975,
+        "joint": "hold",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "prior_bakery_individual_shift_closed_even_if_venue_open",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_rustam",
+        "game_minute": 989,
+        "joint": "hold",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "prior_bakery_individual_shift_closed_even_if_venue_open",
+        "source_window": [
+          450,
+          975
+        ]
+      },
+      {
+        "actor": "bog_mavluda",
+        "game_minute": 390,
+        "joint": "hold",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "prior_bakery_individual_shift_closed_even_if_venue_open",
+        "source_window": [
+          540,
+          990
+        ]
+      },
+      {
+        "actor": "bog_mavluda",
+        "game_minute": 539,
+        "joint": "hold",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "prior_bakery_individual_shift_closed_even_if_venue_open",
+        "source_window": [
+          540,
+          990
+        ]
+      },
+      {
+        "actor": "bog_mavluda",
+        "game_minute": 540,
+        "joint": "eligible_for_further_fixture_review",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "both_detached_current_evidence_streams_align",
+        "source_window": [
+          540,
+          990
+        ]
+      },
+      {
+        "actor": "bog_mavluda",
+        "game_minute": 541,
+        "joint": "eligible_for_further_fixture_review",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "both_detached_current_evidence_streams_align",
+        "source_window": [
+          540,
+          990
+        ]
+      },
+      {
+        "actor": "bog_mavluda",
+        "game_minute": 989,
+        "joint": "eligible_for_further_fixture_review",
+        "lr126_source_alone": "fixture_reference_only",
+        "reason": "both_detached_current_evidence_streams_align",
+        "source_window": [
+          540,
+          990
+        ]
+      }
+    ],
+    "garden_exact_safety_veto_and_no_cover_action": [
+      [
+        "bog_said",
+        "approaching_no_proof_path",
+        "fixture_reference_only",
+        "hold",
+        "hold_segment_not_bound_or_blocked"
+      ],
+      [
+        "bog_said",
+        "approaching_cover_occupied",
+        "fixture_reference_only",
+        "hold",
+        "hold_no_confirmed_own_cover"
+      ],
+      [
+        "bog_said",
+        "approaching_cover_and_same_home_path",
+        "fixture_reference_only",
+        "hold",
+        "own_cover_reference_no_chores"
+      ],
+      [
+        "bog_said",
+        "approaching_cover_door_not_verified",
+        "fixture_reference_only",
+        "hold",
+        "hold_own_entry_not_verified"
+      ],
+      [
+        "bog_said",
+        "unknown_weather",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_weather_or_surface"
+      ],
+      [
+        "bog_said",
+        "unknown_surface",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_weather_or_surface"
+      ],
+      [
+        "bog_said",
+        "wet_ground",
+        "fixture_reference_only",
+        "hold",
+        "hold_segment_not_bound_or_blocked"
+      ],
+      [
+        "bog_said",
+        "footing_unknown",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_said",
+        "footing_blocked",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_said",
+        "walking_or_route_in_progress",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_said",
+        "not_arrived",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_said",
+        "seated_at_nonseat",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_said",
+        "current_shelter_not_garden",
+        "fixture_reference_only",
+        "hold",
+        "hold_shelter_report_conflicts_with_arrival"
+      ],
+      [
+        "bog_said",
+        "earlier_priority_reports_busy",
+        "fixture_reference_only",
+        "hold",
+        "preserve_reported_ordinary_priority"
+      ],
+      [
+        "bog_said",
+        "earlier_priority_unknown",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_resident_priority"
+      ],
+      [
+        "bog_said",
+        "only_idle_start_candidate_not_current_garden",
+        "fixture_reference_only",
+        "hold",
+        "start_at_current_own_garden_reference"
+      ],
+      [
+        "bog_said",
+        "unknown_closure",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_work_pause"
+      ],
+      [
+        "bog_said",
+        "paused_no_current_route",
+        "fixture_reference_only",
+        "hold",
+        "hold_segment_not_bound_or_blocked"
+      ],
+      [
+        "bog_zebo",
+        "approaching_no_proof_path",
+        "fixture_reference_only",
+        "hold",
+        "hold_segment_not_bound_or_blocked"
+      ],
+      [
+        "bog_zebo",
+        "approaching_cover_occupied",
+        "fixture_reference_only",
+        "hold",
+        "hold_no_confirmed_own_cover"
+      ],
+      [
+        "bog_zebo",
+        "approaching_cover_and_same_home_path",
+        "fixture_reference_only",
+        "hold",
+        "own_cover_reference_no_chores"
+      ],
+      [
+        "bog_zebo",
+        "approaching_cover_door_not_verified",
+        "fixture_reference_only",
+        "hold",
+        "hold_own_entry_not_verified"
+      ],
+      [
+        "bog_zebo",
+        "unknown_weather",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_weather_or_surface"
+      ],
+      [
+        "bog_zebo",
+        "unknown_surface",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_weather_or_surface"
+      ],
+      [
+        "bog_zebo",
+        "wet_ground",
+        "fixture_reference_only",
+        "hold",
+        "hold_segment_not_bound_or_blocked"
+      ],
+      [
+        "bog_zebo",
+        "footing_unknown",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_zebo",
+        "footing_blocked",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_zebo",
+        "walking_or_route_in_progress",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_zebo",
+        "not_arrived",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_zebo",
+        "seated_at_nonseat",
+        "fixture_reference_only",
+        "hold",
+        "hold_current_actor_pose_or_local_owner"
+      ],
+      [
+        "bog_zebo",
+        "current_shelter_not_garden",
+        "fixture_reference_only",
+        "hold",
+        "hold_shelter_report_conflicts_with_arrival"
+      ],
+      [
+        "bog_zebo",
+        "earlier_priority_reports_busy",
+        "fixture_reference_only",
+        "hold",
+        "preserve_reported_ordinary_priority"
+      ],
+      [
+        "bog_zebo",
+        "earlier_priority_unknown",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_resident_priority"
+      ],
+      [
+        "bog_zebo",
+        "only_idle_start_candidate_not_current_garden",
+        "fixture_reference_only",
+        "hold",
+        "start_at_current_own_garden_reference"
+      ],
+      [
+        "bog_zebo",
+        "unknown_closure",
+        "fixture_reference_only",
+        "hold",
+        "hold_unknown_work_pause"
+      ],
+      [
+        "bog_zebo",
+        "paused_no_current_route",
+        "fixture_reference_only",
+        "hold",
+        "hold_segment_not_bound_or_blocked"
+      ]
+    ],
+    "scope": {
+      "clock_values_never_mapped_by_equality": true,
+      "other_lane_or_real_service_admitted": false,
+      "supported_bakery": [
+        "bog_rustam",
+        "bog_mavluda"
+      ],
+      "supported_garden": [
+        "bog_said",
+        "bog_zebo"
+      ],
+      "unmapped_services_held": true
+    }
+  },
+  "schema": "orom.lr126.cross-source-livelihood-compatibility-replay/1",
+  "selected_public": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c",
+  "status": "PORTABLE_JOINT_FIXTURE_ELIGIBILITY_ONLY__INDEPENDENT_NATIVE_AND_AUTHORITY_HELD",
+  "stock_or_producers_changed": false,
+  "total": 1467
+}

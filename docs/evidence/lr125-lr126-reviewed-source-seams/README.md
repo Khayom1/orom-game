@@ -1,0 +1,5 @@
+# OROM: two reviewed detached source joins
+
+**LR-125 vehicle reference vs sight.** An exact static registry pair is a literal reference, not evidence that the actor observed a vehicle. Genuine model diagnostics, copied diagnostics, forged matches and equal-value cuts never yield a fresh observation, custody or save entitlement. Both modes reproduced 281 author and 618 independent assertions. No actual key, ignition, NPC or save state is affected. The actual producer interface remains held.
+
+**LR-126 Bakery and Garden.** Opening hours don't override an individual schedule. Close, unknown/approaching weather, unsuitable or unknown footing, existing route, and cover-only evidence cannot be promoted to garden work. Independent review covered every minute for two fictional bakery roles and retained the Garden safety gates. Both modes reproduced 1,467 author and 3,518 independent checks. All notices are read-only toy review eligibility, never permission, a shift assignment or movement. The exact author and independent outputs are included; one local-path author verifier and original packaging are omitted. Reproduction needs the exact predecessor fixture files.

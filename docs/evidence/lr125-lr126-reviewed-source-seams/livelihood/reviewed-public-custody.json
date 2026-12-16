@@ -1,0 +1,35 @@
+{
+  "schema": "orom.lr126.reviewed-selection-byte-custody/1",
+  "exact_public_commit": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c",
+  "source_prefix": "docs/evidence/lr126-livelihood-references/",
+  "public_by_commit_bytes": [
+    {
+      "filename": "livelihood_evidence.py",
+      "git_blob": "21c7b2c21b4ca669597e6decd41fab134b87ec52",
+      "sha256": "8994f69edcbf2ed9f547481e58cb1462820157e07e21f81ae9dd5907a5075012",
+      "bytes": 11267,
+      "exact": true
+    },
+    {
+      "filename": "exact-livelihood-catalog.json",
+      "git_blob": "30582710d624abcad31ac8c320ffd5527fff5556",
+      "sha256": "a21ec8ae5962169c0a816fd05450eaedfe75b0b56649c503f7d0fc808890e19b",
+      "bytes": 44589,
+      "exact": true
+    },
+    {
+      "filename": "source-replay.json",
+      "git_blob": "248944f8a4e538ff751e31402c043f2301a5d151",
+      "sha256": "aa7b22a68d10f188e91c9c8aa13d41645e007b94cd984926781f7344853239b7",
+      "bytes": 4013,
+      "exact": true
+    },
+    {
+      "filename": "independent-replay.json",
+      "git_blob": "0e3ed950b2a258966b7ddb9430f468f39a1cd3c4",
+      "sha256": "b610ca98c6ae39ce2734a4fc91947dd12e1b40a8122c87318aa2305518cbbece",
+      "bytes": 8274,
+      "exact": true
+    }
+  ]
+}

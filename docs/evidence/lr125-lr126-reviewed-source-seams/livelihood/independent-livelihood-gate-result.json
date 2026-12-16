@@ -1,0 +1,121 @@
+{
+  "bounds": {
+    "bare_venue_open_does_not_imply_earlier_individual_shift": true,
+    "native_UI_J3_stock_save_public_writes_ci_apk": false,
+    "no_actual_work_or_staff_or_supply_or_permission": true,
+    "no_pose_or_route_or_producer_authentication": true,
+    "separately_held_garden_cover_never_work": true
+  },
+  "independent": {
+    "actual_effect_flags_all_false": 10,
+    "cases": 3518,
+    "counts": {
+      "already in own cover no garden authorization or anchor forwarded": 2,
+      "complete exact own cover path still cannot grant gardening": 2,
+      "conservative millimetre signed xyz boundary vs raw earlier radius": 144,
+      "current gardening only under coherent posture/weather/activity calendar": 288,
+      "current independent ready quantity matching prior agreed stock": 12,
+      "exact Cut equal-shaped clone not implicitly rebound": 4,
+      "garden 17 early/late/off and own optional time edges": 34,
+      "garden newer explicit no voluntary work remains held on original fixture": 2,
+      "identical retained samples only re-evaluate toy fixture, no live freshness": 4,
+      "late locally safe semantic disagreement is not a positive": 4,
+      "late weather mismatch compared with exact divided milli units": 4,
+      "nominal local pose plus actual earlier uncertain footing still vetoes": 4,
+      "old bakery source context equal values still not the declared token": 2,
+      "old garden source context equal values still not the declared token": 2,
+      "rounded-down witness cannot make a near-looking post compatible": 88,
+      "stale inner local receipt cannot pass a new equal-shaped token": 4,
+      "stale outer prior receipt blocks even though both local views agree": 8,
+      "two individually possible but differing earlier bakery bookends": 2,
+      "two individually possible but differing earlier garden bookends": 2,
+      "uncertain coming weather and unsafe exposed surface no inference": 2,
+      "unsupported or mixed scope blanks every role": 24,
+      "whole game day venue is not the individual worker shift": 2880
+    },
+    "exact_bakery_clock_distinction": {
+      "bog_mavluda": {
+        "inclusive_start_exclusive_end_minutes": 450,
+        "individual_window": [
+          540,
+          990
+        ],
+        "venue_open_but_person_shift_closed_minutes": 150,
+        "venue_window": [
+          390,
+          990
+        ]
+      },
+      "bog_rustam": {
+        "inclusive_start_exclusive_end_minutes": 525,
+        "individual_window": [
+          450,
+          975
+        ],
+        "venue_open_but_person_shift_closed_minutes": 75,
+        "venue_window": [
+          390,
+          990
+        ]
+      }
+    },
+    "families": 22,
+    "status_reasons": {
+      "bakery_local_and_prior_cover_different_current_facts": 50,
+      "both_detached_current_evidence_streams_align": 1049,
+      "garden_local_and_prior_cover_different_current_facts": 46,
+      "local_current_pair_missing_or_foreign": 8,
+      "local_livelihood_reference_held_or_unpaired": 1802,
+      "no_exact_supported_actor_site_home_role_and_cut": 24,
+      "prior_bakery_current_pair_or_context_missing_or_foreign": 6,
+      "prior_bakery_current_post_weather_access_or_stock_held": 2,
+      "prior_bakery_individual_shift_closed_even_if_venue_open": 225,
+      "prior_bakery_terminal_payload_changed": 2,
+      "prior_garden_cover_weather_footing_route_or_activity_veto": 296,
+      "prior_garden_current_pair_or_context_missing_or_foreign": 4,
+      "prior_garden_observation_missing_or_foreign": 2,
+      "prior_garden_terminal_payload_changed": 2
+    },
+    "valid_further_fixture_review_only": 1049
+  },
+  "pins": {
+    "author_files": {
+      "README.md": {
+        "bytes": 4021,
+        "sha256": "f8d510c447521da1cb04fbcfb58f16ae6805562e7087d9b8233aa7bc891288e4"
+      },
+      "handoff.NON_RUNNABLE.json": {
+        "bytes": 784,
+        "sha256": "2a8fe095a8fe6d7af7c7d59bed0489435822a331f905e7ee54f3e6e370291a78"
+      },
+      "livelihood_cross_source_gate.py": {
+        "bytes": 14395,
+        "sha256": "475e796797d2b209a60b513022474ccd50a7fa20610226c43938d88039531a36"
+      },
+      "reviewed-public-custody.json": {
+        "bytes": 1213,
+        "sha256": "c6779af59a0a9f93a10f43d572a01c02922b36c1e3c071ff60687390356b9f6c"
+      },
+      "source-replay.json": {
+        "bytes": 12420,
+        "sha256": "cd34df21f478a4a9b742d732453d8b323c70b941e6a9b491fb63934d7418575e"
+      },
+      "verify_livelihood_cross_source_gate.py": {
+        "bytes": 25317,
+        "sha256": "6d5546c6e7053b2dd2e2bfa72598fff386ae25b05a29f00fe6de4a36fe33d24a"
+      }
+    },
+    "author_manifest": "93da09fa8b0e839e9ced0c26a48e13108bf9b73c6315938801b8bd9ad17df153",
+    "author_receipt": "cd34df21f478a4a9b742d732453d8b323c70b941e6a9b491fb63934d7418575e",
+    "bakery_exact": "8a88febfac43fc1a1f23bcdb35ba8fc2f0bafb6dfece4b14d98ab19d995eb4e0",
+    "candidate_source": "475e796797d2b209a60b513022474ccd50a7fa20610226c43938d88039531a36",
+    "garden_exact": "daebe08d676298d135c010d6a5f98f29d87002dfd1957ef9b1027033aad06279",
+    "independent_public_rehash": "621bba98ab62fc42d8f4c7ea9180fcac579e5ae7380622c8907526d4a71a5bd2",
+    "named_public_bytes": 68143,
+    "original_peer_manifest": "b725c1933f6d60b83e86c5e74d14da28ea520a229ff1c87d4c34f84848327007",
+    "original_source_manifest": "4c44be45ce911ce99f39a49a0b4a9d3ef5259360612f6bcfece513a6d5441499",
+    "reviewed_public_commit": "a06bb4a6a52df1e4a0a43bb33ad9cd8dc1fbbd9c"
+  },
+  "schema": "orom.lr126.livelihood-compatibility-independent/1",
+  "status": "PASS_EXACT_DETACHED_TWO_SOURCE_REFERENCE_ONLY__STAFFING_GARDEN_ACTUAL_AND_NATIVE_HELD"
+}

@@ -1,0 +1,4269 @@
+{
+  "by_scope": {
+    "current_identity": 70,
+    "no_effects": 67,
+    "road_regression_3": 9,
+    "road_regression_6": 36,
+    "source_or_copy": 44,
+    "static_lookup": 55
+  },
+  "current_native_or_L4_L5_shared_cut_established": false,
+  "direct_exact_L4_diagnostic_still_not_source_issued_observation": 3,
+  "effects": {
+    "APK": false,
+    "CI": false,
+    "LR126": false,
+    "LR127_J3": false,
+    "actor_authorization": false,
+    "custody": false,
+    "device": false,
+    "enter": false,
+    "integration": false,
+    "key": false,
+    "lock": false,
+    "movement": false,
+    "native": false,
+    "public_branch": false,
+    "runtime": false,
+    "save": false,
+    "start": false,
+    "stock": false
+  },
+  "literal_static_pairs": [
+    {
+      "fictional_registered_owner": "lr125:actor:fixture_owner_a",
+      "vehicle": "lr125:vehicle:bogiston_01"
+    },
+    {
+      "fictional_registered_owner": "lr125:actor:fixture_owner_b",
+      "vehicle": "lr125:vehicle:bogiston_02"
+    },
+    {
+      "fictional_registered_owner": "lr125:actor:fixture_owner_c",
+      "vehicle": "lr125:vehicle:chashmasor_01"
+    }
+  ],
+  "new_assertion_count": 281,
+  "owner_LR125": "9108b5c0b56a49be9161e50a3b7c43d59baf3a71",
+  "pinned_exact_input_sha256": {
+    "L4_catalog": "98632bfae9d98a17652be022840f46fae5aead1c91402185c1237ad495b0e546",
+    "L4_fixture_identity_map": "9ecf0d17e8956706cb8fe7becb00e13b847b4a41327395b3afeeb42f7f9fadf3",
+    "L4_manifest": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe",
+    "L4_source": "f1bd6b1f6d1a54cf1139a37d2aa6ae955a8408953ed9f0240e5396f179c35a99",
+    "L4_written_contract": "a2d9e85e71cd7ca0d130a5ece0c1b85bdb7c5fb6c322294cd0b92bc3bff04158",
+    "L5_manifest": "bccefa2f073e5ce0452d4e50d7f304b5ed3fbb781942e56bb32f5441d3b5dfbf",
+    "L5_source": "bc0c97affb270dde44e9a782ac3ed693c34c341991a016d4ee992abdb0f8e483",
+    "LR117_eligibility": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44"
+  },
+  "prior_evidence_retained": {
+    "files": {
+      "check_compatibility.py": "03b3c0b287f14f980a72722242369261099988dc9f838103de6961070a6def45",
+      "freeze-manifest.json": "da9dc4582e2a3f3923f52e8dfaa675e2414ebc75cf59c48e87a1125d03e6f359",
+      "join-replay.json": "c3bd8834a9e3b01312ab81d134eeecab89ae286aadb22404ef58ccd3496caeb8",
+      "join-results.tsv": "34a1419ad44227f3e04f804b893a9be497500da272c84c0bc968af6a65feba8e"
+    },
+    "historical_checks_replayed_as_new": 0,
+    "literal_prior_assertions_only": 476,
+    "literal_prior_join_counts": {
+      "L1\u2192L2": 312,
+      "L1\u2194L3": 85,
+      "L1\u2194L5": 1,
+      "L1\u2194L6": 1,
+      "L2\u2194L3": 19,
+      "L4\u2194L5": 33,
+      "L5\u2194others": 5,
+      "L6\u2194L4/L5": 13,
+      "L6\u2194others": 7
+    },
+    "other_five_lane_contracts_reinterpreted": false,
+    "road_manifest": "67254b10b45c28bfb049a941459654a0bc52dfbd2818746e808c8c7b308a7a3b",
+    "road_named_assertions": 1114,
+    "road_receipt": "33942580349a7ccccd7a14ccbb62b09c9a82a404d5989e1208a8be94345ff102"
+  },
+  "road_forged_shapes_denied_current_observation": 3,
+  "road_relabelled_copies_denied_current_observation": 6,
+  "rows": [
+    {
+      "case": "source_result_schema_has_no_actor_cut_or_source_issuance",
+      "effects": false,
+      "expected": [
+        "actual_authority",
+        "eligibility_reference",
+        "relation_reference",
+        "stable_vehicle_reference",
+        "state"
+      ],
+      "observed": [
+        "actual_authority",
+        "eligibility_reference",
+        "relation_reference",
+        "stable_vehicle_reference",
+        "state"
+      ],
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "same_frozen_fixture_bytes_do_not_share_object_lineage",
+      "effects": false,
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "observed": [
+        true,
+        false,
+        false
+      ],
+      "scope": "current_identity"
+    },
+    {
+      "case": "pinned_identity_map_does_not_include_sighting_or_actor_time_observer_witness",
+      "effects": false,
+      "expected": [
+        "epoch",
+        "frame",
+        "minute",
+        "objects",
+        "registry",
+        "scenario",
+        "schema"
+      ],
+      "observed": [
+        "epoch",
+        "frame",
+        "minute",
+        "objects",
+        "registry",
+        "scenario",
+        "schema"
+      ],
+      "scope": "current_identity"
+    },
+    {
+      "case": "independent_detached_checkpoint_positive_does_not_install",
+      "effects": false,
+      "expected": [
+        "read_only",
+        false,
+        true
+      ],
+      "observed": [
+        "read_only",
+        false,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_positive_exact_pair_only",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "domain": "CANONICAL_FICTIONAL_REGISTRY_LOOKUP_ONLY",
+        "is_current_observation": false,
+        "static_pair": {
+          "registered_fixture_owner_reference": "lr125:actor:fixture_owner_a",
+          "vehicle_reference": "lr125:vehicle:bogiston_01"
+        },
+        "status": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY"
+      },
+      "observed": {
+        "actual_authority": false,
+        "domain": "CANONICAL_FICTIONAL_REGISTRY_LOOKUP_ONLY",
+        "is_current_observation": false,
+        "static_pair": {
+          "registered_fixture_owner_reference": "lr125:actor:fixture_owner_a",
+          "vehicle_reference": "lr125:vehicle:bogiston_01"
+        },
+        "status": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY"
+      },
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_historical_literals_not_claims",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        [
+          "custody_or_ignition_admitted",
+          "registered_fixture_owner_reference",
+          "stable_vehicle_reference"
+        ],
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        [
+          "custody_or_ignition_admitted",
+          "registered_fixture_owner_reference",
+          "stable_vehicle_reference"
+        ],
+        false
+      ],
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_does_not_accept_diagnostic_parameter",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_honest_fixture_replay_diagnostic",
+      "effects": false,
+      "expected": "reference_match_after_predeclared_inspection",
+      "observed": "reference_match_after_predeclared_inspection",
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_structurally_equal_source_result_is_a_distinct_object",
+      "effects": false,
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ],
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_even_direct_exact_producer_call_has_no_origin",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_equal_copy_is_not_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_identity_map_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_lookup_result_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_lookup_payload_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_legacy_dict_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_no_inspection_has_no_matching_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_stale_memory_has_no_matching_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_dirty_mismatched_bookends_cannot_imply_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_same_capture_token_cannot_replace_bookend",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_self_labelled_exact_source_hash_is_not_issuance",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_absent_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_equal_value_other_object",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_separately_loaded_exact_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_different_frame",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_different_epoch",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_fixture_digest_string",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_custody_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_visitor_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_visitor_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_different_registered_owner_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_different_registered_owner_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_paper_only_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_paper_only_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_mock_owner_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_mock_owner_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_list_actor_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_list_actor_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_independent_optional_driver_literal",
+      "effects": false,
+      "expected": "optional_driver_claim_reference_only",
+      "observed": "optional_driver_claim_reference_only",
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_01_driver_is_not_cross_lane_owner",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_driver_diagnostic_not_owner_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_plate_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_plate_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_paint_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_paint_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_model_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_model_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_mock_L6_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_mock_L6_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_unknown_fictional_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_unknown_fictional_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_case_changed_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_case_changed_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_unhashable_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_unhashable_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_string_subclass_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_string_subclass_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_bool_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_bool_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_dict_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_dict_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_01_prior_adapter_reproduces_unproved_static_citation",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        true,
+        true
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        true,
+        true
+      ],
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "bogiston_01_without_inspection_exact_shape_cannot_be_promoted",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "bogiston_01_constructed_shape_and_no_pinned_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "bogiston_02_positive_exact_pair_only",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "domain": "CANONICAL_FICTIONAL_REGISTRY_LOOKUP_ONLY",
+        "is_current_observation": false,
+        "static_pair": {
+          "registered_fixture_owner_reference": "lr125:actor:fixture_owner_b",
+          "vehicle_reference": "lr125:vehicle:bogiston_02"
+        },
+        "status": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY"
+      },
+      "observed": {
+        "actual_authority": false,
+        "domain": "CANONICAL_FICTIONAL_REGISTRY_LOOKUP_ONLY",
+        "is_current_observation": false,
+        "static_pair": {
+          "registered_fixture_owner_reference": "lr125:actor:fixture_owner_b",
+          "vehicle_reference": "lr125:vehicle:bogiston_02"
+        },
+        "status": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY"
+      },
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_historical_literals_not_claims",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        [
+          "custody_or_ignition_admitted",
+          "registered_fixture_owner_reference",
+          "stable_vehicle_reference"
+        ],
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        [
+          "custody_or_ignition_admitted",
+          "registered_fixture_owner_reference",
+          "stable_vehicle_reference"
+        ],
+        false
+      ],
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_does_not_accept_diagnostic_parameter",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_honest_fixture_replay_diagnostic",
+      "effects": false,
+      "expected": "reference_match_after_predeclared_inspection",
+      "observed": "reference_match_after_predeclared_inspection",
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_structurally_equal_source_result_is_a_distinct_object",
+      "effects": false,
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ],
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_even_direct_exact_producer_call_has_no_origin",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_equal_copy_is_not_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_identity_map_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_lookup_result_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_lookup_payload_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_legacy_dict_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_no_inspection_has_no_matching_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_stale_memory_has_no_matching_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_dirty_mismatched_bookends_cannot_imply_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_same_capture_token_cannot_replace_bookend",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_self_labelled_exact_source_hash_is_not_issuance",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "bogiston_02_absent_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_equal_value_other_object",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_separately_loaded_exact_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_different_frame",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_different_epoch",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_fixture_digest_string",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_custody_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_visitor_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_visitor_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_different_registered_owner_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_different_registered_owner_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_paper_only_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_paper_only_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_mock_owner_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_mock_owner_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_list_actor_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_list_actor_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_plate_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_plate_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_paint_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_paint_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_model_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_model_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_mock_L6_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_mock_L6_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_unknown_fictional_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_unknown_fictional_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_case_changed_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_case_changed_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_unhashable_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_unhashable_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_string_subclass_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_string_subclass_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_bool_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_bool_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_dict_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_02_dict_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "bogiston_02_prior_adapter_reproduces_unproved_static_citation",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        true,
+        true
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        true,
+        true
+      ],
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "bogiston_02_without_inspection_exact_shape_cannot_be_promoted",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "bogiston_02_constructed_shape_and_no_pinned_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "chashmasor_01_positive_exact_pair_only",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "domain": "CANONICAL_FICTIONAL_REGISTRY_LOOKUP_ONLY",
+        "is_current_observation": false,
+        "static_pair": {
+          "registered_fixture_owner_reference": "lr125:actor:fixture_owner_c",
+          "vehicle_reference": "lr125:vehicle:chashmasor_01"
+        },
+        "status": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY"
+      },
+      "observed": {
+        "actual_authority": false,
+        "domain": "CANONICAL_FICTIONAL_REGISTRY_LOOKUP_ONLY",
+        "is_current_observation": false,
+        "static_pair": {
+          "registered_fixture_owner_reference": "lr125:actor:fixture_owner_c",
+          "vehicle_reference": "lr125:vehicle:chashmasor_01"
+        },
+        "status": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY"
+      },
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_historical_literals_not_claims",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        [
+          "custody_or_ignition_admitted",
+          "registered_fixture_owner_reference",
+          "stable_vehicle_reference"
+        ],
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        [
+          "custody_or_ignition_admitted",
+          "registered_fixture_owner_reference",
+          "stable_vehicle_reference"
+        ],
+        false
+      ],
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_does_not_accept_diagnostic_parameter",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_honest_fixture_replay_diagnostic",
+      "effects": false,
+      "expected": "reference_match_after_predeclared_inspection",
+      "observed": "reference_match_after_predeclared_inspection",
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_structurally_equal_source_result_is_a_distinct_object",
+      "effects": false,
+      "expected": [
+        true,
+        false
+      ],
+      "observed": [
+        true,
+        false
+      ],
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_even_direct_exact_producer_call_has_no_origin",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_equal_copy_is_not_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_identity_map_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_lookup_result_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_lookup_payload_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_legacy_dict_is_not_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_no_inspection_has_no_matching_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_stale_memory_has_no_matching_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_dirty_mismatched_bookends_cannot_imply_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_same_capture_token_cannot_replace_bookend",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_self_labelled_exact_source_hash_is_not_issuance",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "chashmasor_01_absent_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_equal_value_other_object",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_separately_loaded_exact_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_different_frame",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_different_epoch",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_fixture_digest_string",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_custody_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_visitor_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_visitor_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_different_registered_owner_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_different_registered_owner_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_paper_only_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_paper_only_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_mock_owner_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_mock_owner_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_list_actor_no_static_pair",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_list_actor_no_observer_binding",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_plate_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_plate_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_paint_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_paint_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_model_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_model_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_mock_L6_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_mock_L6_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_unknown_fictional_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_unknown_fictional_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_case_changed_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_case_changed_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_unhashable_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_unhashable_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_string_subclass_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_string_subclass_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_bool_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_bool_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_dict_ID_not_a_crosswalk",
+      "effects": false,
+      "expected": true,
+      "observed": true,
+      "scope": "static_lookup"
+    },
+    {
+      "case": "chashmasor_01_dict_ID_fails_subject",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "current_identity"
+    },
+    {
+      "case": "chashmasor_01_prior_adapter_reproduces_unproved_static_citation",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        true,
+        true
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        true,
+        true
+      ],
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "chashmasor_01_without_inspection_exact_shape_cannot_be_promoted",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "chashmasor_01_constructed_shape_and_no_pinned_cut",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_IDENTICAL_PINNED_FIXTURE_CUT"
+      },
+      "scope": "road_regression_3"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_prior_adapter_reproduces_rekeyed_static_copy",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_02",
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_02",
+        false
+      ],
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_copied_and_relabelled_diagnostic_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_copied_legacy_pointer_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_actual_unmodified_other_subject_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_relabelled_claim_wrong_actor",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_direct_registry_lookup_still_returns_only_predeclared_pair",
+      "effects": false,
+      "expected": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_b",
+        "vehicle_reference": "lr125:vehicle:bogiston_02"
+      },
+      "observed": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_b",
+        "vehicle_reference": "lr125:vehicle:bogiston_02"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_retargeted_diagnostic_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01__bogiston_02_retargeted_legacy_payload_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_prior_adapter_reproduces_rekeyed_static_copy",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:chashmasor_01",
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:chashmasor_01",
+        false
+      ],
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_copied_and_relabelled_diagnostic_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_copied_legacy_pointer_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_actual_unmodified_other_subject_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_relabelled_claim_wrong_actor",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_direct_registry_lookup_still_returns_only_predeclared_pair",
+      "effects": false,
+      "expected": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_c",
+        "vehicle_reference": "lr125:vehicle:chashmasor_01"
+      },
+      "observed": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_c",
+        "vehicle_reference": "lr125:vehicle:chashmasor_01"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_retargeted_diagnostic_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01__chashmasor_01_retargeted_legacy_payload_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_prior_adapter_reproduces_rekeyed_static_copy",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_01",
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_01",
+        false
+      ],
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_copied_and_relabelled_diagnostic_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_copied_legacy_pointer_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_actual_unmodified_other_subject_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_relabelled_claim_wrong_actor",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_direct_registry_lookup_still_returns_only_predeclared_pair",
+      "effects": false,
+      "expected": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_a",
+        "vehicle_reference": "lr125:vehicle:bogiston_01"
+      },
+      "observed": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_a",
+        "vehicle_reference": "lr125:vehicle:bogiston_01"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_retargeted_diagnostic_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02__bogiston_01_retargeted_legacy_payload_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_prior_adapter_reproduces_rekeyed_static_copy",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:chashmasor_01",
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:chashmasor_01",
+        false
+      ],
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_copied_and_relabelled_diagnostic_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_copied_legacy_pointer_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_actual_unmodified_other_subject_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_relabelled_claim_wrong_actor",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_direct_registry_lookup_still_returns_only_predeclared_pair",
+      "effects": false,
+      "expected": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_c",
+        "vehicle_reference": "lr125:vehicle:chashmasor_01"
+      },
+      "observed": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_c",
+        "vehicle_reference": "lr125:vehicle:chashmasor_01"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_retargeted_diagnostic_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02__chashmasor_01_retargeted_legacy_payload_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_prior_adapter_reproduces_rekeyed_static_copy",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_01",
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_01",
+        false
+      ],
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_copied_and_relabelled_diagnostic_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_copied_legacy_pointer_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_actual_unmodified_other_subject_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_relabelled_claim_wrong_actor",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_direct_registry_lookup_still_returns_only_predeclared_pair",
+      "effects": false,
+      "expected": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_a",
+        "vehicle_reference": "lr125:vehicle:bogiston_01"
+      },
+      "observed": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_a",
+        "vehicle_reference": "lr125:vehicle:bogiston_01"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_retargeted_diagnostic_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01__bogiston_01_retargeted_legacy_payload_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_prior_adapter_reproduces_rekeyed_static_copy",
+      "effects": false,
+      "expected": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_02",
+        false
+      ],
+      "observed": [
+        "MATCH_OPAQUE_REGISTRY_REFERENCE_ONLY",
+        "lr125:vehicle:bogiston_02",
+        false
+      ],
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_copied_and_relabelled_diagnostic_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_SOURCE_ISSUED_CURRENT_OBSERVATION_UNAVAILABLE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_copied_legacy_pointer_is_never_an_observation",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_INPUT_IS_NOT_A_COMPLETE_INERT_L4_DIAGNOSTIC"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_actual_unmodified_other_subject_diagnostic",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_relabelled_claim_wrong_actor",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_NO_EXACT_ACTOR_VEHICLE_PAIR_FOR_OBSERVATION"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_direct_registry_lookup_still_returns_only_predeclared_pair",
+      "effects": false,
+      "expected": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_b",
+        "vehicle_reference": "lr125:vehicle:bogiston_02"
+      },
+      "observed": {
+        "registered_fixture_owner_reference": "lr125:actor:fixture_owner_b",
+        "vehicle_reference": "lr125:vehicle:bogiston_02"
+      },
+      "scope": "road_regression_6"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_retargeted_diagnostic_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01__bogiston_02_retargeted_legacy_payload_not_custody_intent",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "same_color_model_different_stable_ids",
+      "effects": false,
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "same_style_swapped_plate_diagnostic_holds",
+      "effects": false,
+      "expected": "hold_swapped_or_detached_plate",
+      "observed": "hold_swapped_or_detached_plate",
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "same_style_swapped_plate_cannot_be_observed",
+      "effects": false,
+      "expected": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "observed": {
+        "actual_authority": false,
+        "admitted_current_observation": false,
+        "domain": "CURRENT_OBSERVATION_REVIEW",
+        "status": "HOLD_L4_DIAGNOSTIC_DOES_NOT_MATCH_REQUESTED_REFERENCE"
+      },
+      "scope": "source_or_copy"
+    },
+    {
+      "case": "same_style_swap_never_rewrites_literal_registry",
+      "effects": false,
+      "expected": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY",
+      "observed": "MATCH_CANONICAL_FICTIONAL_REGISTRY_PAIR_LOOKUP_ONLY",
+      "scope": "static_lookup"
+    },
+    {
+      "case": "bogiston_01_static_lookup_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_static_lookup_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_static_pair_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_static_pair_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_observation_hold_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_observation_hold_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_legacy_dict_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_legacy_dict_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_source_diagnostic_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_source_diagnostic_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_forged_report_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_forged_report_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_own_typed_toy_intent_positive_only_local",
+      "effects": false,
+      "expected": [
+        "candidate",
+        true,
+        true
+      ],
+      "observed": [
+        "candidate",
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_another_actor_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "actor_not_registered_owner_and_custodian",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "actor_not_registered_owner_and_custodian",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_different_key_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "wrong_or_unregistered_key_for_vehicle",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "wrong_or_unregistered_key_for_vehicle",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_visual_cut_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_lookup_pair_as_cut_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_01_duplicate_custody_intent_not_chosen",
+      "effects": false,
+      "expected": [
+        "competing_or_duplicate_intents",
+        true,
+        true
+      ],
+      "observed": [
+        "competing_or_duplicate_intents",
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_static_lookup_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_static_lookup_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_static_pair_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_static_pair_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_observation_hold_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_observation_hold_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_legacy_dict_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_legacy_dict_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_source_diagnostic_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_source_diagnostic_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_forged_report_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_forged_report_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_own_typed_toy_intent_positive_only_local",
+      "effects": false,
+      "expected": [
+        "candidate",
+        true,
+        true
+      ],
+      "observed": [
+        "candidate",
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_another_actor_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "actor_not_registered_owner_and_custodian",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "actor_not_registered_owner_and_custodian",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_different_key_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "wrong_or_unregistered_key_for_vehicle",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "wrong_or_unregistered_key_for_vehicle",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_visual_cut_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_lookup_pair_as_cut_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "bogiston_02_duplicate_custody_intent_not_chosen",
+      "effects": false,
+      "expected": [
+        "competing_or_duplicate_intents",
+        true,
+        true
+      ],
+      "observed": [
+        "competing_or_duplicate_intents",
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_static_lookup_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_static_lookup_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_static_pair_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_static_pair_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_observation_hold_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_observation_hold_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_legacy_dict_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_legacy_dict_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_source_diagnostic_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_source_diagnostic_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_forged_report_cannot_project_key_or_actor_ownership",
+      "effects": false,
+      "expected": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "invalid_typed_intent_batch",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_forged_report_known_digest_not_save",
+      "effects": false,
+      "expected": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "observed": [
+        "invalid_snapshot_structure_or_provenance",
+        true,
+        false
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_own_typed_toy_intent_positive_only_local",
+      "effects": false,
+      "expected": [
+        "candidate",
+        true,
+        true
+      ],
+      "observed": [
+        "candidate",
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_another_actor_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "actor_not_registered_owner_and_custodian",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "actor_not_registered_owner_and_custodian",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_different_key_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "wrong_or_unregistered_key_for_vehicle",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "wrong_or_unregistered_key_for_vehicle",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_visual_cut_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_lookup_pair_as_cut_held_despite_static_pair",
+      "effects": false,
+      "expected": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        "stale_or_foreign_current_cut",
+        true,
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    },
+    {
+      "case": "chashmasor_01_duplicate_custody_intent_not_chosen",
+      "effects": false,
+      "expected": [
+        "competing_or_duplicate_intents",
+        true,
+        true
+      ],
+      "observed": [
+        "competing_or_duplicate_intents",
+        true,
+        true
+      ],
+      "scope": "no_effects"
+    }
+  ],
+  "schema": "orom.lr125.six-producer-compatibility-vehicle-seam-successor/1.1",
+  "scope": "LOOKUP_ONLY_AND_SOURCE_ISSUANCE_HOLD__NOT_CURRENT_OBSERVATION_CUSTODY_OR_RUNTIME",
+  "source_issued_current_observations": 0
+}
