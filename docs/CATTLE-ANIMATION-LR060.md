@@ -91,10 +91,41 @@ transitions jumped 100.6–109.6 mm between pose samples against a 96 mm
 cap. All gait, stance, rest, cadence and LOD checks passed. The
 correction derives the neck slide independently for each morph and
 slows the visual posture transition; acceptance thresholds and source
-fixture are unchanged. Corrected exact native run pending.
+fixture are unchanged. The matched corrected run is recorded below.
 
 - Original log SHA-256: `0503000d37a3517e2486091abf3e58d6dbd63f5749a869bdf6bde8d7b03bdb6a`
 - Original report SHA-256: `15e89accecf0d9c960006d502e1c2116b62b1774634b3323294a8cf113ff2485`
 
 No Main, ordinary gameplay, pen/terrain contact, audible cues, GPU shots,
 or Galaxy A35 performance are inferred from it.
+
+## Matched corrected result
+
+Exact tested head `84c99100d8d267f8e1f8ddbf311a264c61e0bf75`, clean detached snapshot verified against
+811 committed blob IDs, official pinned Godot 4.6.3. **105/105**, exit 0,
+no engine errors. The exact fixture blob
+`eb43097788641248998d10c0a181fee28789e5a6` and the three art/rig blobs
+were unchanged from the first run.
+
+| Measure at .79 m/s or settled posture | Adults (4) | Calves (4) |
+|---|---:|---:|
+| Stride and cycle frequency | .911–1.041 m; .759–.867 Hz | .510–.646 m; 1.223–1.549 Hz |
+| Four swing lifts | .075–.089 m | .076–.092 m |
+| Local stance-anchor height error | under .001 m | under .001 m |
+| Largest sample jump across a running wrap | .068–.079 m | .078–.080 m |
+| Grazing muzzle height in this rig fixture | .201–.237 m | .209–.250 m |
+| Max muzzle sample change through transitions | .043–.063 m | .040–.050 m |
+| Lowered rest body root | .375–.443 m | .282–.338 m |
+| Settled folded carpus/hock above authored plane | .048–.077 m | .035–.087 m |
+| Pose publications in 5.4 s (120 Hz input) | 162 | 162 |
+
+Each hoof landed in the expected four-beat ordering; all four tested
+swing, support and cage limits held. Position, muzzle and local bone
+motion agreed across near and far. Holding the same stride phase at a
+cutover changed no resident pose. This test has neither a ground actor
+nor rendering and does not establish world contact, a visual-quality
+judgment, gameplay activation or handset performance.
+
+- Corrected log SHA-256: `be809d608f58bb6f0e469ba4daa15f417fb27b72a9e07cbf8f20e11e9ceaa16b`
+- Corrected report SHA-256: `667a861bcdd19d19b609cbee02de2e2320398b10d8a925fd69dc7e432a6229aa`
+- Engine SHA-256: `f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`
