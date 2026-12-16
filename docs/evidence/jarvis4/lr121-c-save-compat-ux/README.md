@@ -23,7 +23,9 @@ input, or host dependency.
 
 - Open a current fixture or a supported legacy fixture. The two manual
   loading steps show 1 of 2 and 2 of 2. Cancel either step; no background
-  work or save is left behind.
+  work or save is left behind. Hiding or detaching the Control cancels
+  an in-progress load or backup review. On return the same fixture is
+  shown at its summary and needs a fresh user action.
 - For a fixture whose primary is unreadable, review the backup warning
   and explicitly choose to display it. It remains identified as backup.
   A mismatched slot/role or invalid backup is rejected. An unsupported
@@ -46,6 +48,10 @@ has no fallback to a host. Injecting another source discards the old
 preview/loading state. Input is typed GDScript fixture data; it is **not**
 a file reader or a general JSON decoder.
 
+Callbacks from detached, hidden or queued-for-deletion controls (including
+their ancestors) cannot drive the fixture selection or loading state.
+Focus is requested only for an active, visible and enabled in-tree control.
+
 | Domain | Fictional validation |
 | --- | --- |
 | World | Exact envelope, `orom.j4.fictional-world`, a fixture-only slot, matched primary/backup role and integer version. Version 1 fields are projected into a common version-2 **display** record; version 2 is displayed as-is after validation. Only enumerated fictional locations and bounded integer minutes are accepted. No snapshot is rewritten. |
@@ -67,10 +73,13 @@ In the same isolated XDG environment:
     godot --headless --path "tools/jarvis4/$slug" --script "$PWD/tests/jarvis4/$slug/test_native.gd"
     sha256sum -c "docs/evidence/jarvis4/$slug/SHA256SUMS"
 
-Observed **126 checks passed / 0 failed** on exact Godot
+Observed **148 checks passed / 0 failed** on exact Godot
 `4.8.stable.official.6b1d9928d` headless. The actual native scene,
 controls and signals were exercised, including loading labels, explicit
-backup, version holds, appearance defaults and detached input after
-provider replacement. See `native-headless-receipt.txt`. The project
+backup, version holds, appearance defaults, and retained native signals
+after real detach/reattach, ancestor hide and queued deletion. The expanded
+suite independently reproduced the prior focus error and 11 failures
+against the earlier isolated commit `8224676b3432af32790e7a1f4c78b574f8753d41`.
+See `native-headless-receipt.txt`. The project
 targets 4.6-era APIs; no 4.6.3 run, rendered frame, physical device,
 stock save, gameplay integration, APK or CI is claimed.

@@ -4,10 +4,14 @@ Display driver: headless
 
 Application launch, two frames: exit 0, no startup or script errors.
 Native test driver: exit 0.
-LR121-C typed save compatibility: 126 passed / 0 failed; Godot 4.8-stable (official); display headless
+LR121-C typed save compatibility: 148 passed / 0 failed; Godot 4.8-stable (official); display headless
 
-Included: typed injection and inventory of accepted world schemas, v1 projection
+Included: typed injection and accepted fictional world schemas, v1 projection
 without rewrite, independent appearance acceptance/defaults, slot/role and
 availability holds, explicit backup review, cancellation, two real UI progress
-states, nonmutating source copies, and guard against detached loading signals.
+states, nonmutating source copies, actual remove_child and reattach of retained
+nodes, inherited hide, queued ancestor deletion, and initially hidden mount.
+The expanded test driver against unmodified 8224676b3432af32790e7a1f4c78b574f8753d41:
+exit 1, 137 passed / 11 failed and an out-of-tree grab_focus engine error.
+The corrective fixture rerun is clean (exit 0, no focus/engine errors).
 No actual save, game API, host, storage change, render, device or version 4.6.3 run.

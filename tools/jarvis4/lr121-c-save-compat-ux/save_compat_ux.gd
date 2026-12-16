@@ -44,6 +44,8 @@ const PREF_COPY: Dictionary = {
 }
 
 var _state: Dictionary = {}
+var _selection_index: int = -1
+var _interrupted: bool = false
 var _picker: OptionButton
 var _status: Label
 var _backup: Label
@@ -54,20 +56,64 @@ var _buttons: Dictionary = {}
 
 
 func _ready() -> void:
-	_build()
+	if _status == null:
+		_build()
+		visibility_changed.connect(_visibility_changed)
 	if _state.is_empty():
-		_choose(0)
+		_set_source(Demo.make(Demo.CASES[0]), 0)
 	else:
-		_picker.select(-1)
-		_render()
+		_render_if_visible()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_POST_ENTER_TREE:
+		# The existing Control may be added back without another _ready.
+		_render_if_visible()
+
+
+func _exit_tree() -> void:
+	_cancel_pending_preview()
+
+
+func _visibility_changed() -> void:
+	if not is_visible_in_tree():
+		_cancel_pending_preview()
+	else:
+		_render_if_visible()
+
+
+func _cancel_pending_preview() -> void:
+	if _state.get("phase", "") in ["backup_review", "loading"]:
+		_state = Compat.step(_state, "cancel")
+		_interrupted = true
+
+
+func _widget_active(widget: Control) -> bool:
+	if not is_instance_valid(widget) or not widget.is_inside_tree() or not widget.is_visible_in_tree():
+		return false
+	var part: Node = widget
+	while part != null:
+		if part.is_queued_for_deletion():
+			return false
+		part = part.get_parent()
+	return true
 
 
 func inject_demo(source: Provider) -> void:
 	# Replacement invalidates any in-flight display and revalidates both
 	# domains. No IO, fallback host source or deferred callbacks exist.
+	_set_source(source, -1)
+
+
+func _set_source(source: Provider, selection_index: int) -> void:
 	_state = Compat.begin(source)
-	if _status != null:
-		_picker.select(-1)
+	_selection_index = selection_index
+	_interrupted = false
+	_render_if_visible()
+
+
+func _render_if_visible() -> void:
+	if _status != null and not _state.is_empty() and _widget_active(self):
 		_render()
 
 
@@ -132,25 +178,34 @@ func _build() -> void:
 
 
 func _choose(index: int) -> void:
+	if not _widget_active(_picker) or _picker.disabled:
+		return
 	if index >= 0 and index < Demo.CASES.size():
-		inject_demo(Demo.make(Demo.CASES[index]))
-		_picker.select(index)
+		_set_source(Demo.make(Demo.CASES[index]), index)
 
 
 func _apply(action: String) -> void:
+	var source_button: Button = _buttons.get(action)
+	if not _widget_active(source_button) or source_button.disabled:
+		return
 	if action not in Compat.view(_state).actions:
 		return
+	_interrupted = false
 	_state = Compat.step(_state, action)
-	_render()
+	_render_if_visible()
 	var actions: Array[String] = Compat.view(_state).actions
 	if not actions.is_empty():
 		var button: Button = _buttons[actions[0]]
-		button.grab_focus()
+		if _widget_active(button) and not button.disabled:
+			button.grab_focus()
 
 
 func _render() -> void:
 	var view: Dictionary = Compat.view(_state)
+	_picker.select(_selection_index)
 	_status.text = COPY[view.status]
+	if _interrupted:
+		_status.text += " Намоиши нотамом бекор шуд; метавонед онро аз нав оғоз кунед."
 	_backup.text = BACKUP_COPY[view.backup_status]
 	if view.phase == "summary" and view.status in ["unavailable", "identity_mismatch", "unsupported"] and view.backup_status in Compat.READY:
 		_backup.text += " Дар ин ҳолат намоиши нусха баста аст."

@@ -125,6 +125,86 @@ func _press(scene: Control, action: String) -> void:
 		button.pressed.emit()
 
 
+func _lifecycle_tests() -> void:
+	var reused: Control = Scene.instantiate() as Control
+	root.add_child(reused)
+	await process_frame
+	var old_picker: OptionButton = reused.find_child("Scenario", true, false) as OptionButton
+	var old_next: Button = _button(reused, "next")
+	var reused_progress: ProgressBar = reused.find_child("Progress", true, false) as ProgressBar
+	var reused_status: Label = reused.find_child("Status", true, false) as Label
+	old_picker.item_selected.emit(Demo.CASES.find("legacy"))
+	_press(reused, "open_main")
+	_check(reused_progress.value == 1 and reused_progress.visible, "real detach starts with loading step 1")
+	root.remove_child(reused)
+	_check(is_instance_valid(reused) and not old_next.is_inside_tree(), "real detach keeps retained native nodes alive")
+	var canceled: Dictionary = reused.get("_state")
+	_check(canceled.phase == "summary" and canceled.step == 0 and canceled.selected == "", "detach cancels pending display in model immediately")
+	old_next.pressed.emit()
+	old_picker.item_selected.emit(Demo.CASES.find("future"))
+	_check(reused.get("_state") == canceled, "retained signals cannot change detached state or case selection")
+	root.add_child(reused)
+	await process_frame
+	_check(old_picker.selected == Demo.CASES.find("legacy") and not reused_progress.visible, "reattach rerenders same case at summary with no loading")
+	_check("нотамом бекор шуд" in reused_status.text and _button(reused, "open_main").visible, "reattached preview explains cancellation and remains usable")
+	_press(reused, "open_main")
+	_press(reused, "next")
+	_check(reused_progress.value == 2 and reused_progress.visible, "fresh native input progresses after real reattach")
+	root.remove_child(reused)
+	var canceled_again: Dictionary = reused.get("_state")
+	_check(canceled_again.phase == "summary" and canceled_again.step == 0, "detach also cancels loading step 2")
+	reused.free()
+
+	var holder: Control = Control.new()
+	root.add_child(holder)
+	var hidden: Control = Scene.instantiate() as Control
+	holder.add_child(hidden)
+	await process_frame
+	var hidden_picker: OptionButton = hidden.find_child("Scenario", true, false) as OptionButton
+	var hidden_status: Label = hidden.find_child("Status", true, false) as Label
+	hidden_picker.item_selected.emit(Demo.CASES.find("recover"))
+	_press(hidden, "review_backup")
+	var retained_backup: Button = _button(hidden, "open_backup")
+	holder.hide()
+	_check(not retained_backup.is_visible_in_tree(), "ancestor hide really makes native callback invisible")
+	var hidden_state: Dictionary = hidden.get("_state")
+	_check(hidden_state.phase == "summary" and hidden_state.selected == "", "inherited hide cancels pending backup review")
+	retained_backup.pressed.emit()
+	hidden_picker.item_selected.emit(Demo.CASES.find("future"))
+	_check(hidden.get("_state") == hidden_state, "hidden next action and picker signal cannot advance preview")
+	holder.show()
+	await process_frame
+	_check("нотамом бекор шуд" in hidden_status.text and _button(hidden, "review_backup").visible,
+		"revealed view retains same case and offers a fresh backup review")
+	holder.queue_free()
+
+	var queue_parent: Control = Control.new()
+	root.add_child(queue_parent)
+	var queued: Control = Scene.instantiate() as Control
+	queue_parent.add_child(queued)
+	await process_frame
+	_press(queued, "open_main")
+	var queued_next: Button = _button(queued, "next")
+	var queued_picker: OptionButton = queued.find_child("Scenario", true, false) as OptionButton
+	var pending: Dictionary = queued.get("_state")
+	queue_parent.queue_free()
+	_check(queue_parent.is_queued_for_deletion() and queued_next.is_inside_tree(), "queued ancestor is still attached for current frame")
+	queued_next.pressed.emit()
+	queued_picker.item_selected.emit(Demo.CASES.find("future"))
+	_check(queued.get("_state") == pending and pending.step == 1, "queued ancestor blocks retained signals")
+	await process_frame
+	_check(not is_instance_valid(queued), "queued native Control then frees normally")
+
+	var hidden_at_mount: Control = Scene.instantiate() as Control
+	hidden_at_mount.hide()
+	root.add_child(hidden_at_mount)
+	await process_frame
+	_check(hidden_at_mount.get("_state").phase == "summary", "hidden initial mount prepares summary without simulating input")
+	hidden_at_mount.show()
+	_check(_button(hidden_at_mount, "open_main").visible, "initial hidden mount opens normally when shown")
+	hidden_at_mount.queue_free()
+
+
 func _run() -> void:
 	_model_tests()
 	var scene: Control = Scene.instantiate() as Control
@@ -168,6 +248,7 @@ func _run() -> void:
 		scene.inject_demo(null)
 		_button(scene, "next").pressed.emit()
 		_check(picker.selected == -1 and not progress.visible and "дастнорас" in status.text, "new injected source invalidates in-flight native action")
+	await _lifecycle_tests()
 	await process_frame
 	for why: String in _failures:
 		printerr("FAIL: " + why)
