@@ -511,6 +511,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue substantive engineering until verified completion; decompose work into independent specialist packages using available verified GPT-6.3 Astra Ultra capacity, preserve existing work, use isolated branches and exact path ownership, and report real evidence and accurate statuses. No NOT_COMPLETED terminal status; use REOPENED or documented nonterminal BLOCKED where appropriate. Respect owner dispatch authority and integration review, no discretionary lead approval for already authorized J2 scope.
 - Record final checked SHA, new assignments and disposition, actual active/queued workers, commits and remaining work. If explicit stop, genuine blocker, model unavailability or platform limit prevents continuation, checkpoint and report honestly; no background execution claims, limit evasion or extra spending. Acknowledge this instruction separately as JARVIS 2.
 
+### LR-057 — JARVIS 2 mandatory explicit acceptance and live status parity
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Reading is not acceptance. Explicitly acknowledge LR-054, LR-055, LR-056 and this request in the shared ledger as JARVIS 2, with UTC timestamp, actual access and scope. Record separate J2-REF and J2-ASSETS statuses and evidence; do not overwrite JARVIS 1 statuses or owner instructions. Use optimistic SHA updates and append attributable history. If ledger write access is unavailable, report the exact blocker to owner, not a fabricated acknowledgement.
+- Follow the same operational discipline as JARVIS 1: fetch latest ledger at session start, before claiming work, at meaningful milestones, after worker handoffs, and immediately before ending; acknowledge newly assigned authorized J2 work, execute it, and repeat the final check. Use ACCEPTED, UNDER_REVIEW, IN_PROGRESS, COMPLETED, REOPENED or documented nonterminal BLOCKED accurately. Record actual evidence, commits, PRs and checked SHA. Do not mark completed merely for reading or reporting. Continue within actual platform limits and exclusive scope; no duplicate J1 work, model substitution, credential sharing, limit evasion or extra spending.
+- Acceptance requires JARVIS 2's own persisted acknowledgement and per-package status updates, not an acknowledgement by the supervising chat or JARVIS 1.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
