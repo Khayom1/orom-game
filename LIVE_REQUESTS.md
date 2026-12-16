@@ -308,6 +308,14 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Publish source SHA, actual changes, tests, remaining tasks and blockers in PR #2 or the existing coordination records. Re-read the live inbox at meaningful checkpoints and before stopping. Do not merge or edit the owner inbox branch. Continue until the remaining work is completed or a genuine limit prevents further execution; leave an exact resumable handoff if necessary. Ask the owner only for genuinely necessary decisions or device tests.
 - Acceptance: Every prior substantive requirement is accounted for, existing working functionality is preserved, unfinished work is actually implemented and verified where possible, and all unresolved items are explicitly retained with evidence and next steps. No claim of completion based solely on plans or documentation.
 
+### LR-032 — JARVIS: parallel engineering capacity and minimum model quality
+- Status: NEW
+- Assigned to: JARVIS
+- Owner direction: Extend LR-031. If supported by the authorized environment, use more than two engineering agents, preferably four, five or six according to actual workload, independent work packages, dependencies and available capacity. Choose the number autonomously; do not create idle agents or duplicate work.
+- Minimum requested model: GPT-6.3 Astra or a demonstrably more capable model, with Ultra reasoning (or a documented equivalent or higher reasoning setting). Apply this minimum to engineering agents and the lead where configurable. Do not silently substitute a lower model or reasoning setting. If unavailable or not verifiable, report the exact limitation and request owner direction before delegating to a lower configuration.
+- Assign substantial non-overlapping implementation scopes, coordinate branches and shared resources, review and integrate changes safely, and verify results. Preserve all previous requirements and completed work. Respect existing authorization, zero additional cost, actual platform limits and explicit stop controls. No unauthorized paid resources or bypassing limits. This request authorizes supported parallel delegation within the existing environment, not launching separate paid sessions.
+- Acceptance: Report actual agent count, assigned scopes, verified model/reasoning configuration where exposed, evidence of work, and any capacity or configuration blockers. Never claim agents are active or configured without evidence.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
