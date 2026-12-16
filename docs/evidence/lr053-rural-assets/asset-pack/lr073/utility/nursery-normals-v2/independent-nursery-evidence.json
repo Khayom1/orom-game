@@ -1,0 +1,103 @@
+{
+  "candidate_sha256": "ff3b10588d88ec45006dc1bdef36398c1697146fe67b97cb906a9eecd46118c8",
+  "independent_legacy_anchors": {
+    "exact_legacy_files": 88,
+    "exact_legacy_glbs": 62,
+    "legacy_atlas_sha256": "1975aad241760c5c5d4ecc70084dcc9e5929a19bc58899efdf40214b156cf3d9",
+    "textured_near_triangles": {
+      "jar_redslip": {
+        "min_abs_uv_determinant_texels2": 0.0717757194571483,
+        "min_border_texels": 1.499046,
+        "texture_tiles": [
+          5,
+          6
+        ],
+        "triangle_uv_records": 1216
+      },
+      "maize_archleaf": {
+        "min_abs_uv_determinant_texels2": 35.040375979878036,
+        "min_border_texels": 1.499046,
+        "texture_tiles": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "triangle_uv_records": 494
+      },
+      "verge_alluvium": {
+        "min_abs_uv_determinant_texels2": 21.0143131760513,
+        "min_border_texels": 1.499535,
+        "texture_tiles": [
+          4
+        ],
+        "triangle_uv_records": 480
+      }
+    }
+  },
+  "negative_controls": [
+    "stock near does not count as repair",
+    "no substituted far",
+    "leave one reversed corner",
+    "one unaffected normal changed",
+    "duplicate loses corrective index",
+    "triangle winding reversed",
+    "split-corner RGB edit",
+    "mask by double-sided material",
+    "origin shift",
+    "far digest drift"
+  ],
+  "paired_visual_witness": {
+    "authored_render_replay": "decoded pixel bytes exact; timestamp-bearing PNG metadata may differ",
+    "blender": "4.3.2",
+    "material_light_changed_pixels": 379,
+    "opaque_pixels": 15606,
+    "peer_png_wrapper_sha256": {
+      "normal_v2_near_facing": "a0fb9adef8495d89fd9312b79f7cfa03fb6ebb184dcfa092d1680a390a50e4cf",
+      "normal_v2_near_studio": "8d91c82a4687be779b2a4ac019a213b66ef4ed172b6c9568d0a12bc481033392",
+      "stock_near_facing": "6a0dd3b05359aa62f7845375010464e384298ff2433ab1531685423bc944af4f",
+      "stock_near_studio": "40b8ecf7b8a8169b13d6171047446664d13f64fc9efd4ce1464e56cb3739627f"
+    },
+    "same_mask_alpha_sha256": "b3c1d32440ed1b58bc9c12ffe5dd333c12fb180a3ce17c55150d31351dbeee00",
+    "same_view_rgba_hashes": {
+      "normal_v2_near_facing": "8b6d95a46531ffc86a6db40646656133bb2b42ee88af7aa1e475c66af2de480b",
+      "normal_v2_near_studio": "1fa4aac0fac2dd8843553dcf1589a8a438834b31345aad8286a75ddcf9f61f11",
+      "stock_near_facing": "94d337b62d82d397ee6e27d0e2989cd3902c26046d899ea487b7c4ba21657c4d",
+      "stock_near_studio": "83e98ea094e8170ff6ca5b85fc71dca5031aaa0060fc5b344fd31d408bc4d841"
+    },
+    "visible_diagnostic_red": [
+      100,
+      0
+    ]
+  },
+  "recomputed_binary": {
+    "added_bytes": 5444,
+    "exact_position_color_winding_corners": 4404,
+    "exact_preserved_unaffected_normals": 4210,
+    "faces_affected": 151,
+    "far_min_geometric_dot": -1.43e-07,
+    "independent_reversed_counts": [
+      194,
+      0,
+      0
+    ],
+    "largest_angle_from_original_deg": 46.734899,
+    "max_tangent_formula_component_error": 2.9719047112131136e-08,
+    "min_affected_y_m": 0.091031149,
+    "new_min_geometric_dot": 0.001935242,
+    "old_min_geometric_dot": -0.559567141,
+    "remaining_unreferenced_pre_split_rows": 0,
+    "split_rows_with_exact_original_positions_colors": 194,
+    "triangles_near_far": [
+      1468,
+      276
+    ]
+  },
+  "scope": "CPU source attributes and desktop imported/paired visual witness only. No change to placement or proof of native/Android rendering.",
+  "source_commit": "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+  "stock_git_pins": {
+    "nursery_far.glb": "28551cb018108e737262436ff176a11bedb5a3b0",
+    "nursery_near.glb": "a838c60de8a274ff3897dc96c3ec4264d7f7ba54"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "alike_opacity_masks_exact": true,
+  "blender_import": {
+    "blender": "4.3.2",
+    "objects": {
+      "normal_v2_near": {
+        "color_layers": [
+          "Color"
+        ],
+        "imported": true,
+        "materials": [
+          "OROM_orchard_matte"
+        ],
+        "min_geometric_normal_dot": 0.00188912,
+        "reversed_corner_normals": 0,
+        "triangles": 1468,
+        "uv_layers": 0,
+        "vertices": 1681
+      },
+      "stock_far": {
+        "color_layers": [
+          "Color"
+        ],
+        "imported": true,
+        "materials": [
+          "OROM_orchard_matte"
+        ],
+        "min_geometric_normal_dot": -2.673e-05,
+        "reversed_corner_normals": 0,
+        "triangles": 276,
+        "uv_layers": 0,
+        "vertices": 672
+      },
+      "stock_near": {
+        "color_layers": [
+          "Color"
+        ],
+        "imported": true,
+        "materials": [
+          "OROM_orchard_matte"
+        ],
+        "min_geometric_normal_dot": -0.55956876,
+        "reversed_corner_normals": 194,
+        "triangles": 1468,
+        "uv_layers": 0,
+        "vertices": 1487
+      }
+    },
+    "scope": "offline CPU import/render. No pixel counts are runtime or phone performance"
+  },
+  "input_render_sha256": {
+    "normal_v2_near_facing": "f22277fc06d463750b5ed6f0d73a0343230f35c21e132e39077e349c726df548",
+    "normal_v2_near_studio": "7e5ea84a7336bbc0ebae4b8232f35af86362c57157e220b70ace092c6db65505",
+    "stock_near_facing": "1bd04cf3171e9ae6c0a2783c2114612ec581274855369d5d70f227083a7a4990",
+    "stock_near_studio": "433a4cca0e0322e227d096d81efe24f93e40205e27c1ecd0ba9f1c3490380a05"
+  },
+  "safe_replay_accepts_minimum_stock_diagnostic_pixels": 25,
+  "same_camera_full_alpha_pixels": 15606,
+  "scope": "offline Blender 4.x CPU import, fixed camera. Red is review-only diagnostic, not shipped paint. No device claim.",
+  "visible_authored_material_rgb_pixels_changed_at_least_6": 379,
+  "visible_negative_hemisphere_diagnostic_pixels": {
+    "corrected": 0,
+    "stock": 100
+  }
+}

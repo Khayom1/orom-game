@@ -1,0 +1,84 @@
+{
+  "material_uv_audit": {
+    "asset_normal_texture_binding_absent_by_design": true,
+    "atlas_sha256": "1975aad241760c5c5d4ecc70084dcc9e5929a19bc58899efdf40214b156cf3d9",
+    "audit_immutable_git_blobs": 88,
+    "audit_lock_sha256": "5b8fc5e68126a1409be6bc048ecc4545af34be12b34c62c973233806eb9da5c6",
+    "audited_glbs_lr071_073": 62,
+    "glbs_with_embedded_images": 3,
+    "scope": "actual asset bytes; no runtime material settings; LR-075 gallery not used as truth",
+    "terrain_lr074_normal_max_length_err": 0.00596937,
+    "terrain_lr074_separate_repeat_maps": 24,
+    "three_exact_textured_near_assets": {
+      "jar_redslip": {
+        "bound_sampler_clamp": true,
+        "min_cell_border_texels": 1.499046,
+        "used_cells": [
+          5,
+          6
+        ],
+        "uv_triangles": 1216
+      },
+      "maize_archleaf": {
+        "bound_sampler_clamp": true,
+        "min_cell_border_texels": 1.499046,
+        "used_cells": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "uv_triangles": 494
+      },
+      "verge_alluvium": {
+        "bound_sampler_clamp": true,
+        "min_cell_border_texels": 1.499535,
+        "used_cells": [
+          4
+        ],
+        "uv_triangles": 480
+      }
+    }
+  },
+  "negative_controls": [
+    "stock_normals_substituted",
+    "near_as_far",
+    "geometry_position_bit_changed",
+    "authored_vertex_color_bit_changed",
+    "double_sided_material_masks_wrong_normals",
+    "length_truncated"
+  ],
+  "normal_repair": {
+    "corrected_backwards_corners": 0,
+    "far_backwards_beyond_tolerance": 0,
+    "far_byte_unchanged": 21564,
+    "far_triangles": 276,
+    "far_vertices": 672,
+    "maximum_corner_rotation_degrees": 46.7349,
+    "minimum_all_new_corner_dot": 0.00193524,
+    "minimum_corrected_dot_on_edited_corners": 0.21999997,
+    "near_source_bytes": 51544,
+    "near_variant_bytes": 56988,
+    "new_triangles": 1468,
+    "new_vertices": 1681,
+    "normal_moved_corners": 194,
+    "old_triangles": 1468,
+    "old_vertices": 1487,
+    "same_other_normals": 4210,
+    "same_transformed_triangle_and_color_corners": 4404,
+    "source_backwards_corners": 194,
+    "stock_worst_face_dot": -0.55956714
+  },
+  "optional_near_sha256": "ff3b10588d88ec45006dc1bdef36398c1697146fe67b97cb906a9eecd46118c8",
+  "scope": "source material facing only; no runtime, APK, device or replacement of accepted originals",
+  "stock_commit": "2f0d20e7989f784fe4de96360f6ca62eda44be57",
+  "stock_git_blobs": {
+    "nursery_far.glb": "28551cb018108e737262436ff176a11bedb5a3b0",
+    "nursery_near.glb": "a838c60de8a274ff3897dc96c3ec4264d7f7ba54"
+  },
+  "stock_sha256": {
+    "nursery_far.glb": "3cff253fd6c4b34584644a030112062479f4fb9d289e6663751243bfbc5d6027",
+    "nursery_near.glb": "3767be447c213925ae675e049b0b1b2cedac07f6242d606b4829b057b24bc78f"
+  }
+}
