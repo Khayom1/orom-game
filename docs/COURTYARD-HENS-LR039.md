@@ -60,7 +60,7 @@ A headless timing comparison is a host observation, not GPU or Android
 FPS evidence. Actual screenshots, physical Galaxy A35, APK, sound,
 network multiplayer and broad world acceptance are outside this unit.
 
-Cold run on original checkpoint `3076962efdd07c339aebbfffba951d4d55603948`: **18/20**. Version and cold import passed; native QA exited 1, not a final pass. The two failed checks are retained below. The new probe waits a full unalarmed browse cycle, requires gait and bill dips across all three hens, and separately measures retreat onset, actual clearance and return to ordinary behavior. Production source is unchanged; follow-up pending.
+Cold run on original checkpoint `3076962efdd07c339aebbfffba951d4d55603948`: **18/20**. Version and cold import passed; native QA exited 1, not a final pass. The two failed checks are retained below. The new probe waits a full unalarmed browse cycle, requires gait and bill dips across all three hens, and separately measures retreat onset, actual clearance and return to ordinary behavior. Production source stayed unchanged through the follow-up below.
 
 Original output SHA-256 `5187eb89320b66e42a353426f411b3fc4d2eb2778b1e9fe7ed8f041d3d430d7c`, report SHA-256 `1ddc59fc7a0ee3a8d0ebbb7040319e256d3ca0286ada5ab9e0d21e9eb533eed3`.
 
@@ -89,3 +89,35 @@ PASS Distant release suspends simulation and hides mesh
 PASS Returning wakes same bounded three nodes 
 COURTYARD_HENS 18/20
 ~~~
+
+## Focused warm native replay (verified)
+
+- QA head `4b4084f5c010d5659d65338373be7b270d49d93c` (same production blobs as cold checkpoint),
+  official Godot 4.6.3, headless, exact authored Main. Reused imports
+  from the cold run after verifying source and approved asset digests;
+  274 sidecars matched to their raw sources and 550 import/lookup files
+  copied with hash checks. No editor profile or save state was copied.
+  One extracted rock normal matched the approved parent GLB's embedded
+  JPEG byte-for-byte. Warm inventory SHA-256 `2f56a36d11440736db6bad12a407aa742cfa1827228be9081316fa3753d3035e`.
+- **22/22**, process exit 0. W from the public lane advanced 3.817 m.
+  All three birds had projected, unobstructed first-person rays. The
+  garden support rays put each on the existing ground and at least
+  6.39 m off the road. 2,742 near triangles, 19 surfaces, no collision
+  objects or extra audio players. Two ducks, seven sparrows and four
+  existing goat records were retained.
+- Across an entire unalarmed browse cycle, gait travelled approximately
+  0.79/0.86/0.89 m and real dipping poses were seen on 94/102/73
+  physics frames. Proximity sustained retreat for 48 frames and gained
+  0.856 m of clearance, then resumed browse/forage on 42/42 subsequent
+  observation frames after the player left. Forced dusk/dawn fixture
+  exercised all three perch arrivals and departures. The distant and
+  return checks showed no far simulation and exactly the same limited
+  three meshes on return.
+- ABBA median intervals (off/on/on/off) 12.309/16.224/17.115/16.941 ms;
+  corresponding p95 20.549/28.912/27.407/31.511 ms. Logic advanced
+  0/17/17/0 times per 100 observed physics frames. The ranges overlap;
+  do not treat this as a causal frame-time claim. Separate direct host
+  controller sample: 120 calls, median 85 µs / p95 721 µs. Neither
+  proxy measures handset rendering, GPU performance, battery or sound.
+- Positive report SHA-256 `976337c058f315a025111b5f37ca6dbde019f4a567b910b4f7f0e1cc12d9cd02`;
+  raw warm QA log SHA-256 `7d5ccbe25328d50fa9db43a9fb4e53bf00d1874aaf663ddf194b15227ebdcec7`.
