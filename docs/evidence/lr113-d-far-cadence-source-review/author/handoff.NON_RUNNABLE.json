@@ -1,0 +1,14 @@
+{
+  "schema": "orom.lr113-D.far-activity-cadence-disconnected/1",
+  "owner_lr122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "classification": "AUTHOR_SOURCE_ONLY__PEER_NATIVE_TYPECHECK_MOBILE_PROFILE_AND_INTEGRATION_HELD",
+  "stock_or_world_mutated": false,
+  "weather_interpretation_changed": false,
+  "actual_schedule_or_role_changed": false,
+  "native_or_device_executed": false,
+  "actual_cpu_or_fps_measured": false,
+  "activation_wired": false,
+  "non_local_purity": "only same-call local failed-probe fact; no cache, index, or precomputation",
+  "prior_route_author_frozen_sha256": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976"
+}

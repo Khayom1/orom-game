@@ -1,0 +1,5 @@
+# LR-113-D · detached far-NPC activity inquiry budget
+
+Portable source optimization only: within a pure typed snapshot, a distant agent's repeated failed shop availability inquiry can be reused once, and a closed/empty bakery can avoid a roster copy. No change to the public service-status census, foreground/near consumption, delivery, weather, night/shelter, route cadence, saves or permissions. Stateful/mutating or yieldable providers are outside this contract.
+
+The author matched 240,240 synthetic choices plus 288 time-prefix controls. The peer matched 234 independent controls in both modes, including strict stock 3D arrival bounds and current role, and reproduced a deliberately side-effectful incompatibility outside stock typed inputs. In the same exact portable matrix, staff-record visits go from 155,808 to 14,972 and materialized references from 155,808 to 32,592. These are specific source work counts, not a native speed result, device measurement or general standard. Exact public/near functions were never connected to this fixture. No stock edits, device/A35 claim or release.

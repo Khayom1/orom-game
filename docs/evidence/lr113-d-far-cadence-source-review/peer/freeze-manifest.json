@@ -1,0 +1,32 @@
+{
+  "author_manifest": "138eb6f2746645ccc350132ca82cc2f6771cdc31ab87acbebed192c3e67f5c7d",
+  "author_receipt": "f1dce650ae1070d43c12b1ee46d9eaf65707b087cc2412ccaff7ff6d94dd78d3",
+  "author_receipt_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "classification": "PORTABLE_PURE_FAR_SCOPE_CONFIRMED__NATIVE_PROFILE_AND_GRAFT_HOLD",
+  "files": {
+    "README.md": {
+      "bytes": 4062,
+      "sha256": "22720d525fc3a4855c3b5b55a01158c4eebb3dec78310f96690ff4389b3fec35"
+    },
+    "independent-replay.json": {
+      "bytes": 22759,
+      "sha256": "c5577cd2fa4ca7f2d75f70393cc427a736ef81d0bd1e55e55dae83a31cc9ab41"
+    },
+    "review_far_activity.py": {
+      "bytes": 20995,
+      "sha256": "bf2856c93f8f7e027060fb5b0a8db3809bbc107fda346b72f9d6b9e5a717b22b"
+    }
+  },
+  "named_controls": 234,
+  "native_or_integration_admission": false,
+  "peer_receipt_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "prior_route": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976",
+  "schema": "orom.lr113-d.far-activity-portable-independent-review-seal/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+}

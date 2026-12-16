@@ -1,0 +1,45 @@
+{
+  "actual_performance_measurement": false,
+  "bytes_excluding_manifest": 71838,
+  "cadence_prefix_trials": 288,
+  "classification": "PORTABLE_PURE_DISTANT_DECISION_REDUCTION__NATIVE_AND_INTEGRATION_HOLD",
+  "files": {
+    "README.md": {
+      "bytes": 4739,
+      "sha256": "565a72653caf3c5c5b14c3176188365f0c1c694eb9255bc3c780752ff045070c"
+    },
+    "game/lr113_far_activity_budget/far_activity_decision.gd": {
+      "bytes": 3793,
+      "sha256": "63fa97925a1893165b35bf21fe2ebeee0170731dcd8ef6f9cd61d10862feabe3"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 718,
+      "sha256": "82f2076628179b2b51110ffce7bbadd1a9b24c21d3449b2c5d763f04a279bc8b"
+    },
+    "qa/compare_far_activity.py": {
+      "bytes": 34561,
+      "sha256": "b7fd506787c29284a0ea693fdedbda1c8561b51baa3bae3aecf2231dbaf4132e"
+    },
+    "source-replay.json": {
+      "bytes": 28027,
+      "sha256": "f1dce650ae1070d43c12b1ee46d9eaf65707b087cc2412ccaff7ff6d94dd78d3"
+    }
+  },
+  "matched_activity_grid": 240240,
+  "named_checks": 62,
+  "native_admission": false,
+  "owner_ledger_git_blob": "1ab48711d973cef776fe35777722405a4612895a",
+  "owner_lr122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "portable_candidate_record_visits": 14972,
+  "portable_stock_record_visits": 155808,
+  "same_timestamp_freshness_trials": 11,
+  "schema": "orom.lr113-D.far-activity-weather-cadence-author-freeze/1",
+  "separate_route_author_unchanged_sha256": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "stock_world_or_mode_changes": false,
+  "tested_modes": [
+    "-IB",
+    "-IOB"
+  ]
+}

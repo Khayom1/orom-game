@@ -1,0 +1,480 @@
+{
+  "actual_world_or_user_data_seen": false,
+  "author_counts": [
+    62,
+    240240,
+    288
+  ],
+  "author_manifest": "138eb6f2746645ccc350132ca82cc2f6771cdc31ab87acbebed192c3e67f5c7d",
+  "author_receipt": "f1dce650ae1070d43c12b1ee46d9eaf65707b087cc2412ccaff7ff6d94dd78d3",
+  "checks": [
+    "exact five sealed author files and source receipt",
+    "distinct prior route freeze in full",
+    "independent Git commit and tree object rehash",
+    "exact stock blob rural_life",
+    "exact stock blob rural_layout",
+    "exact stock blob rural_profiles",
+    "exact stock blob rural_anchors",
+    "exact stock blob rural_residents",
+    "exact stock blob climate",
+    "exact stock blob rural_delivery",
+    "exact stock blob main",
+    "only primitive conversions, Dictionary.get and pure schedule between exact stock probes",
+    "full source census's only writes are local flag and output list",
+    "schedule function itself just reads hour and typed site dictionary",
+    "source constructs plain dictionaries and normal Vector3 pose; disk decoding excludes objects",
+    "full census remains outside far chooser in later consumption, phone/inspection, foreground, delivery",
+    "stock synchronous mutations between actors are real, so a per-frame or per-actor batch is not equivalent",
+    "stock cadence and near chooser remain separate from the unmounted helper",
+    "literal authored roles are not generic actor-name or actual service claims",
+    "exact bakery open/empty/staff hour adjacency (6.499999999999999, 9, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.499999999999999, 0, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.499999999999999, 9, 'none')",
+    "exact bakery open/empty/staff hour adjacency (6.499999999999999, -1, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.5, 9, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.5, 0, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.5, 9, 'none')",
+    "exact bakery open/empty/staff hour adjacency (6.5, -1, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.500000000000001, 9, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.500000000000001, 0, 'both')",
+    "exact bakery open/empty/staff hour adjacency (6.500000000000001, 9, 'none')",
+    "exact bakery open/empty/staff hour adjacency (6.500000000000001, -1, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.499999999999996, 9, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.499999999999996, 0, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.499999999999996, 9, 'none')",
+    "exact bakery open/empty/staff hour adjacency (16.499999999999996, -1, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.5, 9, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.5, 0, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.5, 9, 'none')",
+    "exact bakery open/empty/staff hour adjacency (16.5, -1, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.500000000000004, 9, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.500000000000004, 0, 'both')",
+    "exact bakery open/empty/staff hour adjacency (16.500000000000004, 9, 'none')",
+    "exact bakery open/empty/staff hour adjacency (16.500000000000004, -1, 'both')",
+    "full status ready with two staff and zero stock while far boolean remains false",
+    "full status closed keeps IDs, hours and capacity but far still false",
+    "full stock public unknown-site status shape",
+    "public workshop exact opening retains independent roles and far chooser never shops there",
+    "public workshop exact closing remains separate",
+    "role/site/goal/arrival/work fixture ('baker', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('baker', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('baker', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('baker', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('baker', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('baker', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('baker', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('baker', 'chashmasor', True, True, False)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('mechanic', 'chashmasor', True, True, False)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('shopkeeper', 'chashmasor', True, True, False)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('tea_host', 'chashmasor', True, True, False)",
+    "role/site/goal/arrival/work fixture ('garden', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('garden', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('garden', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('garden', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('garden', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('garden', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('garden', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('garden', 'chashmasor', True, True, False)",
+    "role/site/goal/arrival/work fixture ('household', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('household', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('household', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('household', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('household', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('household', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('household', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('household', 'chashmasor', True, True, False)",
+    "role/site/goal/arrival/work fixture ('unknown', 'bogiston', True, True, True)",
+    "role/site/goal/arrival/work fixture ('unknown', 'bogiston', False, True, True)",
+    "role/site/goal/arrival/work fixture ('unknown', 'bogiston', True, False, True)",
+    "role/site/goal/arrival/work fixture ('unknown', 'bogiston', True, True, False)",
+    "role/site/goal/arrival/work fixture ('unknown', 'chashmasor', True, True, True)",
+    "role/site/goal/arrival/work fixture ('unknown', 'chashmasor', False, True, True)",
+    "role/site/goal/arrival/work fixture ('unknown', 'chashmasor', True, False, True)",
+    "role/site/goal/arrival/work fixture ('unknown', 'chashmasor', True, True, False)",
+    "strict 3D .65 staff radius ('bog_rustam', [-0.6499999999999999, 0, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [-0.65, 0, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [-0.6500000000000001, 0, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0.6499999999999999, 0, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0.65, 0, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0.6500000000000001, 0, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, -0.6499999999999999, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, -0.65, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, -0.6500000000000001, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0.6499999999999999, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0.65, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0.6500000000000001, 0])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0, -0.6499999999999999])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0, -0.65])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0, -0.6500000000000001])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0, 0.6499999999999999])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0, 0.65])",
+    "strict 3D .65 staff radius ('bog_rustam', [0, 0, 0.6500000000000001])",
+    "strict 3D .65 staff radius ('bog_rustam', (0.39, 0.39, 0.32))",
+    "strict 3D .65 staff radius ('bog_rustam', (0.4, 0.4, 0.35))",
+    "strict 3D .65 staff radius ('bog_rustam', (0.59, 0, 0.29))",
+    "strict 3D .65 staff radius ('bog_mavluda', [-0.6499999999999999, 0, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [-0.65, 0, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [-0.6500000000000001, 0, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0.6499999999999999, 0, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0.65, 0, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0.6500000000000001, 0, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, -0.6499999999999999, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, -0.65, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, -0.6500000000000001, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0.6499999999999999, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0.65, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0.6500000000000001, 0])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0, -0.6499999999999999])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0, -0.65])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0, -0.6500000000000001])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0, 0.6499999999999999])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0, 0.65])",
+    "strict 3D .65 staff radius ('bog_mavluda', [0, 0, 0.6500000000000001])",
+    "strict 3D .65 staff radius ('bog_mavluda', (0.39, 0.39, 0.32))",
+    "strict 3D .65 staff radius ('bog_mavluda', (0.4, 0.4, 0.35))",
+    "strict 3D .65 staff radius ('bog_mavluda', (0.59, 0, 0.29))",
+    "staff census has no invented direct trip flag exclusion",
+    "stock trip-cleared goal and arrival fields reject worker eligibility",
+    "fresh dependencies at identical clock not ready",
+    "fresh dependencies at identical clock worker present",
+    "fresh dependencies at identical clock anchor moved",
+    "fresh dependencies at identical clock pose followed anchor",
+    "fresh dependencies at identical clock sold out",
+    "fresh dependencies at identical clock shelter preempts",
+    "fresh dependencies at identical clock night preempts",
+    "fresh dependencies at identical clock later supply and weather change",
+    "fresh dependencies at identical clock pantry now preferred",
+    "fresh dependencies at identical clock worker leaves",
+    "same-frame new far actor reevaluates shared state",
+    "outside contract: synthetic effectful distance distinguishes two stock probes from one",
+    "outside contract: missing initial public capacity is not native equivalence",
+    "exact shelter check adjacency (0, 0.07999999999999999)",
+    "exact shelter check adjacency (0, 0.08)",
+    "exact shelter check adjacency (0, 0.08000000000000002)",
+    "exact shelter check adjacency (1, 0.7299999999999999)",
+    "exact shelter check adjacency (1, 0.73)",
+    "exact shelter check adjacency (1, 0.7300000000000001)",
+    "exact shelter check adjacency (2, 0.5499999999999999)",
+    "exact shelter check adjacency (2, 0.55)",
+    "exact shelter check adjacency (2, 0.5500000000000002)",
+    "staggered night exact adjacency ('bog_zebo', 5.6, 5.599999999999999)",
+    "staggered night exact adjacency ('bog_zebo', 5.6, 5.6)",
+    "staggered night exact adjacency ('bog_zebo', 5.6, 5.6000000000000005)",
+    "staggered night exact adjacency ('bog_zebo', 21.0, 20.999999999999996)",
+    "staggered night exact adjacency ('bog_zebo', 21.0, 21.0)",
+    "staggered night exact adjacency ('bog_zebo', 21.0, 21.000000000000004)",
+    "staggered night exact adjacency ('bog_rustam', 5.8999999999999995, 5.899999999999999)",
+    "staggered night exact adjacency ('bog_rustam', 5.8999999999999995, 5.8999999999999995)",
+    "staggered night exact adjacency ('bog_rustam', 5.8999999999999995, 5.9)",
+    "staggered night exact adjacency ('bog_rustam', 21.24, 21.239999999999995)",
+    "staggered night exact adjacency ('bog_rustam', 21.24, 21.24)",
+    "staggered night exact adjacency ('bog_rustam', 21.24, 21.240000000000002)",
+    "staggered night exact adjacency ('bog_mavluda', 5.75, 5.749999999999999)",
+    "staggered night exact adjacency ('bog_mavluda', 5.75, 5.75)",
+    "staggered night exact adjacency ('bog_mavluda', 5.75, 5.750000000000001)",
+    "staggered night exact adjacency ('bog_mavluda', 21.12, 21.119999999999997)",
+    "staggered night exact adjacency ('bog_mavluda', 21.12, 21.12)",
+    "staggered night exact adjacency ('bog_mavluda', 21.12, 21.120000000000005)",
+    "exact decision due, trip and retained route ('bog_zebo', 'early', False, False)",
+    "exact decision due, trip and retained route ('bog_zebo', 'early', False, True)",
+    "exact decision due, trip and retained route ('bog_zebo', 'early', True, False)",
+    "exact decision due, trip and retained route ('bog_zebo', 'early', True, True)",
+    "exact decision due, trip and retained route ('bog_zebo', 'exact', False, False)",
+    "exact decision due, trip and retained route ('bog_zebo', 'exact', False, True)",
+    "exact decision due, trip and retained route ('bog_zebo', 'exact', True, False)",
+    "exact decision due, trip and retained route ('bog_zebo', 'exact', True, True)",
+    "exact decision due, trip and retained route ('bog_zebo', 'late', False, False)",
+    "exact decision due, trip and retained route ('bog_zebo', 'late', False, True)",
+    "exact decision due, trip and retained route ('bog_zebo', 'late', True, False)",
+    "exact decision due, trip and retained route ('bog_zebo', 'late', True, True)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'early', False, False)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'early', False, True)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'early', True, False)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'early', True, True)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'exact', False, False)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'exact', False, True)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'exact', True, False)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'exact', True, True)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'late', False, False)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'late', False, True)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'late', True, False)",
+    "exact decision due, trip and retained route ('bog_mavluda', 'late', True, True)",
+    "exact decision due, trip and retained route ('bog_rustam', 'early', False, False)",
+    "exact decision due, trip and retained route ('bog_rustam', 'early', False, True)",
+    "exact decision due, trip and retained route ('bog_rustam', 'early', True, False)",
+    "exact decision due, trip and retained route ('bog_rustam', 'early', True, True)",
+    "exact decision due, trip and retained route ('bog_rustam', 'exact', False, False)",
+    "exact decision due, trip and retained route ('bog_rustam', 'exact', False, True)",
+    "exact decision due, trip and retained route ('bog_rustam', 'exact', True, False)",
+    "exact decision due, trip and retained route ('bog_rustam', 'exact', True, True)",
+    "exact decision due, trip and retained route ('bog_rustam', 'late', False, False)",
+    "exact decision due, trip and retained route ('bog_rustam', 'late', False, True)",
+    "exact decision due, trip and retained route ('bog_rustam', 'late', True, False)",
+    "exact decision due, trip and retained route ('bog_rustam', 'late', True, True)",
+    "reverified freezes after all controls",
+    "record work includes failed probe, copies and scans separately: closed_double_probe",
+    "record work includes failed probe, copies and scans separately: open_empty_stock_double_probe",
+    "record work includes failed probe, copies and scans separately: open_unstaffed_double_probe",
+    "record work includes failed probe, copies and scans separately: open_threshold_equal_double_probe",
+    "record work includes failed probe, copies and scans separately: open_first_staff_single_probe",
+    "record work includes failed probe, copies and scans separately: open_second_staff_single_probe",
+    "record work includes failed probe, copies and scans separately: weather_prior_to_shop",
+    "grid identities for failed reuse, hour/stock guard and three-vs-four status hours calls",
+    "grid total refs materialized exceeds candidate visited refs; never count as a CPU measure"
+  ],
+  "engine_admission": false,
+  "evidence": {
+    "cadence_cases": 36,
+    "geometry_inside_vs_tested": [
+      14,
+      42
+    ],
+    "inter_probe_calls": [
+      "bool",
+      "float",
+      "get",
+      "int",
+      "scheduled_open",
+      "str"
+    ],
+    "nonstock_effect_fixture": [
+      [
+        "shop",
+        2
+      ],
+      [
+        "walk",
+        1
+      ]
+    ],
+    "nonstock_malformed_fixture": [
+      "projection_missing_public_capacity",
+      "shop"
+    ],
+    "role_eligible_vs_tested": [
+      4,
+      56
+    ],
+    "same_timestamp_events": [
+      [
+        "not ready",
+        "walk"
+      ],
+      [
+        "worker present",
+        "shop"
+      ],
+      [
+        "anchor moved",
+        "walk"
+      ],
+      [
+        "pose followed anchor",
+        "shop"
+      ],
+      [
+        "sold out",
+        "walk"
+      ],
+      [
+        "shelter preempts",
+        "shelter"
+      ],
+      [
+        "night preempts",
+        "night_rest"
+      ],
+      [
+        "later supply and weather change",
+        "shop"
+      ],
+      [
+        "pantry now preferred",
+        "meal"
+      ],
+      [
+        "worker leaves",
+        "walk"
+      ]
+    ],
+    "weather_night_cases": 27,
+    "window_cases": 24
+  },
+  "finding": "PORTABLE_PURE_FAR_SCOPE_CONFIRMED__NATIVE_PROFILE_AND_GRAFT_HOLD",
+  "held": [
+    "native typing/engine precision",
+    "actual CPU and FPS/mobile profiling",
+    "authorized integration and all runtime effects"
+  ],
+  "independent_named_checks": 234,
+  "native_started": false,
+  "operation_ledger": {
+    "complete_cpu_instruction_total": false,
+    "duplicate_failed_queries_removed": 1244,
+    "early_guards_no_array": 9024,
+    "fixed": {
+      "closed_double_probe": [
+        [
+          2,
+          2,
+          24,
+          24,
+          4,
+          8
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "open_empty_stock_double_probe": [
+        [
+          2,
+          2,
+          24,
+          24,
+          4,
+          6
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "open_first_staff_single_probe": [
+        [
+          1,
+          1,
+          12,
+          12,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          12,
+          1,
+          1,
+          0
+        ]
+      ],
+      "open_second_staff_single_probe": [
+        [
+          1,
+          1,
+          12,
+          12,
+          1,
+          3
+        ],
+        [
+          1,
+          1,
+          12,
+          2,
+          1,
+          0
+        ]
+      ],
+      "open_threshold_equal_double_probe": [
+        [
+          2,
+          2,
+          24,
+          24,
+          2,
+          8
+        ],
+        [
+          1,
+          1,
+          12,
+          12,
+          1,
+          0
+        ]
+      ],
+      "open_unstaffed_double_probe": [
+        [
+          2,
+          2,
+          24,
+          24,
+          0,
+          8
+        ],
+        [
+          1,
+          1,
+          12,
+          12,
+          0,
+          0
+        ]
+      ],
+      "weather_prior_to_shop": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "full_status_ready_including_zero_stock": 2828,
+    "ordered_fixed_categories": [
+      "census_or_bool_entries",
+      "array_materializations",
+      "ref_copies",
+      "visits",
+      "distance_checks",
+      "full_schedule_calls_excludes_candidate_inline_guard"
+    ]
+  },
+  "prior_route_manifest": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976",
+  "safe_scope": "authored complete primitive dictionaries and synchronous same-call reads; no cross-call caching",
+  "schema": "orom.lr113-d.far-activity-portable-independent-review/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_or_world_modified": false,
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

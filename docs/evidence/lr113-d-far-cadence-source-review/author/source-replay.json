@@ -1,0 +1,862 @@
+{
+  "cadence_prefix": {
+    "cases": 288,
+    "exact_prefix_only_then_goal_boundary": true,
+    "input_step": 0.5,
+    "same_prefix_trace_sha256": "33b9cbff67ccf68fde76c1bce4302475af608b6b59d20de470df0cdb3aad1ef3"
+  },
+  "candidate_sha256": "63fa97925a1893165b35bf21fe2ebeee0170731dcd8ef6f9cd61d10862feabe3",
+  "checks": [
+    "prior far-route author freeze held exactly",
+    "earlier separate far-route source unchanged README.md",
+    "earlier separate far-route source unchanged game/lr113_far_route_budget/far_route_budget.gd",
+    "earlier separate far-route source unchanged handoff.NON_RUNNABLE.json",
+    "earlier separate far-route source unchanged qa/compare_distant_route_budget.py",
+    "earlier separate far-route source unchanged source-replay.json",
+    "exact public90 baseline commit and tree",
+    "exact public raw rural_life",
+    "exact public raw rural_layout",
+    "exact public raw rural_profiles",
+    "exact public raw rural_anchors",
+    "exact public raw rural_residents",
+    "exact public raw climate",
+    "exact public raw rural_delivery",
+    "exact public raw main",
+    "all 18 return sites and ordered priority preserved",
+    "identical non-shop priority predicates after explicit contextual argument lowering",
+    "byte-exact weather/night/schedule predicate _night",
+    "byte-exact weather/night/schedule predicate _shelter",
+    "byte-exact weather/night/schedule predicate scheduled_open",
+    "same literal staff site/job/arrived/mapped-position tests",
+    "guard is exact bakery half-open hours and strictly positive stock",
+    "stock both callers known, candidate is scoped to distant only",
+    "0.5s step/four cap, climate and save gate retained and disconnected",
+    "exact trip early return, due clock and retained route priorities are untouched",
+    "weather source original, no local weather change or cross-frame cache",
+    "proposed helper no state writes/callbacks/route/floor/UI/autonomy hooks",
+    "exact external standalone grammar bytes gdscript.lark",
+    "exact external standalone grammar bytes gdscript_indenter.py",
+    "standalone syntax parse only (no Godot type checking)",
+    "exact 12 actors / 2 country sites / job and household identity",
+    "exact source bakery vs workshop classification",
+    "actual staffing anchors rooted in stock horizontal layout",
+    "fixed stock decision label: closed_double_probe",
+    "fixed stock decision label: open_empty_stock_double_probe",
+    "fixed stock decision label: open_unstaffed_double_probe",
+    "fixed stock decision label: open_threshold_equal_double_probe",
+    "fixed stock decision label: open_threshold_above",
+    "fixed stock decision label: open_threshold_just_below",
+    "fixed stock decision label: open_staff_wrong_goal",
+    "fixed stock decision label: open_staff_not_arrived",
+    "fixed stock decision label: open_staff_y_outside_exact_sphere",
+    "fixed stock decision label: open_first_staff_single_probe",
+    "fixed stock decision label: open_second_staff_single_probe",
+    "fixed stock decision label: later_pantry_only_probe",
+    "fixed stock decision label: meal_prior_to_shop",
+    "fixed stock decision label: weather_prior_to_shop",
+    "fixed stock decision label: exact_rain_threshold",
+    "fixed stock decision label: still_holding_rest_before_late_shop",
+    "fixed stock decision label: high_alarm_prior_to_shop",
+    "fixed stock decision label: not_a_bakery",
+    "removes only same-call scanning of closed_double_probe",
+    "removes only same-call scanning of open_empty_stock_double_probe",
+    "removes only same-call scanning of open_unstaffed_double_probe",
+    "removes only same-call scanning of open_threshold_equal_double_probe",
+    "with correct first staff candidate stops scan while old status collects both",
+    "held weather still checks shelter not a service in either path",
+    "deterministic hours/weather grid hits every exact activity label",
+    "grid leaves weather checks unchanged and never invents staffed scans",
+    "independent call reads current stock, staff, hour, weather and pantry even at the same clock",
+    "stock prefix cadence preserves trip refusal, due/retained route/plan comparisons, state needs step",
+    "earlier route manifest still exact after this disjoint evaluation"
+  ],
+  "classification": "PORTABLE_PURE_DISTANT_DECISION_REDUCTION__NATIVE_AND_INTEGRATION_HOLD",
+  "distinct_prior_route_candidate_unchanged_sha256": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976",
+  "duplicate_route_author_edit": false,
+  "dynamic_grid": {
+    "activity_counts": {
+      "conversation": 18480,
+      "family_time": 4992,
+      "flee": 18480,
+      "garden": 2592,
+      "home_rest": 26056,
+      "meal": 10444,
+      "night_rest": 35600,
+      "phone": 3964,
+      "shelter": 74600,
+      "shop": 1656,
+      "tea": 3676,
+      "walk": 9580,
+      "work": 11640,
+      "yield": 18480
+    },
+    "candidate_operations": {
+      "candidate__bakery_may_shop": 11740,
+      "candidate__night": 184800,
+      "candidate__shelter": 149200,
+      "candidate_scheduled_open": 23736,
+      "record_array_materializations": 2716,
+      "record_refs_materialized": 32592,
+      "record_visits": 14972,
+      "route_empty_reads": 203280,
+      "staff_position_distance_checks": 1656
+    },
+    "cases": 240240,
+    "same_order_trace_sha256": "1056fcc9d91147f139aa1156af9ce45b66dbd91955d183af9d775b3a79052463",
+    "stock_operations": {
+      "record_array_materializations": 12984,
+      "record_refs_materialized": 155808,
+      "record_visits": 155808,
+      "route_empty_reads": 203280,
+      "staff_position_distance_checks": 16472,
+      "stock__night": 184800,
+      "stock__shelter": 149200,
+      "stock_scheduled_open": 72844,
+      "stock_service_status": 12984
+    }
+  },
+  "engine_typecheck_passed": false,
+  "exact_stock_shared_function_occurrences": [
+    "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1:game/rural_life.gd:214:func choose_activity(value: Dictionary,simulation: Node3D=null) -> String:",
+    "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1:game/rural_life.gd:336:\t\tvar wanted:=choose_activity(value)",
+    "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1:game/rural_residents.gd:112:\treturn manager.choose_activity(manager.live_record(resident),self)"
+  ],
+  "external_changes_made": false,
+  "fixed_workloads": {
+    "fixed_cases": {
+      "closed_double_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "route_empty_reads": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 17.91,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 4,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "exact_rain_threshold": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 1,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "shop",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61,
+            "rain": 0.08
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 2,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 3,
+          "stock_service_status": 1
+        }
+      },
+      "high_alarm_prior_to_shop": {
+        "candidate": {},
+        "decision": "flee",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "alarm": 0.62,
+            "hunger": 0.8
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {}
+      },
+      "later_pantry_only_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 1,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "shop",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 1,
+          "priority_overrides": {},
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 2,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 3,
+          "stock_service_status": 1
+        }
+      },
+      "meal_prior_to_shop": {
+        "candidate": {
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "route_empty_reads": 1
+        },
+        "decision": "meal",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 2,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1
+        }
+      },
+      "not_a_bakery": {
+        "candidate": {
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "route_empty_reads": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "chashmasor",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1
+        }
+      },
+      "open_empty_stock_double_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "route_empty_reads": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 0
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 4,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 6,
+          "stock_service_status": 2
+        }
+      },
+      "open_first_staff_single_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 1,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "shop",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 2,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 3,
+          "stock_service_status": 1
+        }
+      },
+      "open_second_staff_single_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 2,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "shop",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "second",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 3,
+          "stock_service_status": 1
+        }
+      },
+      "open_staff_not_arrived": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "not_arrived",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "open_staff_wrong_goal": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "wrong_goal",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "open_staff_y_outside_exact_sphere": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "vertical",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 2,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "open_threshold_above": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "above",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 2,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "open_threshold_equal_double_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "equal",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 2,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "open_threshold_just_below": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 1,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1
+        },
+        "decision": "shop",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "below",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1,
+          "staff_position_distance_checks": 1,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 3,
+          "stock_service_status": 1
+        }
+      },
+      "open_unstaffed_double_probe": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1,
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "record_array_materializations": 1,
+          "record_refs_materialized": 12,
+          "record_visits": 12,
+          "route_empty_reads": 1
+        },
+        "decision": "walk",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "none",
+          "stock": 9
+        },
+        "stock": {
+          "record_array_materializations": 2,
+          "record_refs_materialized": 24,
+          "record_visits": 24,
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1,
+          "stock_scheduled_open": 8,
+          "stock_service_status": 2
+        }
+      },
+      "still_holding_rest_before_late_shop": {
+        "candidate": {
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "route_empty_reads": 1
+        },
+        "decision": "home_rest",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 1,
+          "priority_overrides": {
+            "activity": "home_rest",
+            "fatigue": 0.39
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1
+        }
+      },
+      "weather_prior_to_shop": {
+        "candidate": {
+          "candidate__night": 1,
+          "candidate__shelter": 1,
+          "route_empty_reads": 1
+        },
+        "decision": "shelter",
+        "inputs": {
+          "hour": 11.95,
+          "pantry": 0,
+          "priority_overrides": {
+            "fog": 0.65,
+            "hunger": 0.61
+          },
+          "site": "bogiston",
+          "staff_state": "both",
+          "stock": 9
+        },
+        "stock": {
+          "route_empty_reads": 1,
+          "stock__night": 1,
+          "stock__shelter": 1
+        }
+      }
+    },
+    "repeated_workload_only_not_frequency_prediction": {
+      "1": {
+        "candidate": {
+          "candidate__bakery_may_shop": 13,
+          "candidate__night": 17,
+          "candidate__shelter": 17,
+          "record_array_materializations": 11,
+          "record_refs_materialized": 132,
+          "record_visits": 78,
+          "route_empty_reads": 17,
+          "staff_position_distance_checks": 8
+        },
+        "fixture_cases": 18,
+        "stock": {
+          "record_array_materializations": 21,
+          "record_refs_materialized": 252,
+          "record_visits": 252,
+          "route_empty_reads": 17,
+          "staff_position_distance_checks": 22,
+          "stock__night": 17,
+          "stock__shelter": 17,
+          "stock_scheduled_open": 77,
+          "stock_service_status": 21
+        }
+      },
+      "12": {
+        "candidate": {
+          "candidate__bakery_may_shop": 156,
+          "candidate__night": 204,
+          "candidate__shelter": 204,
+          "record_array_materializations": 132,
+          "record_refs_materialized": 1584,
+          "record_visits": 936,
+          "route_empty_reads": 204,
+          "staff_position_distance_checks": 96
+        },
+        "fixture_cases": 216,
+        "stock": {
+          "record_array_materializations": 252,
+          "record_refs_materialized": 3024,
+          "record_visits": 3024,
+          "route_empty_reads": 204,
+          "staff_position_distance_checks": 264,
+          "stock__night": 204,
+          "stock__shelter": 204,
+          "stock_scheduled_open": 924,
+          "stock_service_status": 252
+        }
+      },
+      "120": {
+        "candidate": {
+          "candidate__bakery_may_shop": 1560,
+          "candidate__night": 2040,
+          "candidate__shelter": 2040,
+          "record_array_materializations": 1320,
+          "record_refs_materialized": 15840,
+          "record_visits": 9360,
+          "route_empty_reads": 2040,
+          "staff_position_distance_checks": 960
+        },
+        "fixture_cases": 2160,
+        "stock": {
+          "record_array_materializations": 2520,
+          "record_refs_materialized": 30240,
+          "record_visits": 30240,
+          "route_empty_reads": 2040,
+          "staff_position_distance_checks": 2640,
+          "stock__night": 2040,
+          "stock__shelter": 2040,
+          "stock_scheduled_open": 9240,
+          "stock_service_status": 2520
+        }
+      },
+      "60": {
+        "candidate": {
+          "candidate__bakery_may_shop": 780,
+          "candidate__night": 1020,
+          "candidate__shelter": 1020,
+          "record_array_materializations": 660,
+          "record_refs_materialized": 7920,
+          "record_visits": 4680,
+          "route_empty_reads": 1020,
+          "staff_position_distance_checks": 480
+        },
+        "fixture_cases": 1080,
+        "stock": {
+          "record_array_materializations": 1260,
+          "record_refs_materialized": 15120,
+          "record_visits": 15120,
+          "route_empty_reads": 1020,
+          "staff_position_distance_checks": 1320,
+          "stock__night": 1020,
+          "stock__shelter": 1020,
+          "stock_scheduled_open": 4620,
+          "stock_service_status": 1260
+        }
+      }
+    }
+  },
+  "graft_installed": false,
+  "intended_model_scope": "one pure far activity inference call at existing cadence; staffing and stock use live inputs of the current call only",
+  "named_checks": 62,
+  "native_device_or_Godot_session_executed": false,
+  "near_route_or_visibility_or_arrival_or_role_or_save_changed": false,
+  "no_action_priority_or_weather_meaning_changed": true,
+  "no_persistent_memo_or_cross_actor_batches": true,
+  "owner_LR122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "owner_inbox_blob": "1ab48711d973cef776fe35777722405a4612895a",
+  "performance_timing_or_fps_measured": false,
+  "purchased_compute_or_credentials_used": false,
+  "same_clock_freshness_witness": [
+    [
+      "initial current worker",
+      "shop"
+    ],
+    [
+      "same simulated timestamp stock depleted",
+      "walk"
+    ],
+    [
+      "same timestamp stock replenished",
+      "shop"
+    ],
+    [
+      "first worker removed from active service, later worker remains",
+      "shop"
+    ],
+    [
+      "also remove second current worker",
+      "walk"
+    ],
+    [
+      "now make second current worker arrive",
+      "shop"
+    ],
+    [
+      "same timestamp doors close per fixed hour",
+      "walk"
+    ],
+    [
+      "same timestamp next incoming weather now shelters",
+      "shelter"
+    ],
+    [
+      "weather clears and hour open",
+      "shop"
+    ],
+    [
+      "authoritative household pantry becomes full enough",
+      "meal"
+    ],
+    [
+      "per-call stale availability never adopted",
+      "shop"
+    ]
+  ],
+  "schema": "orom.lr113-D.far-decision-weather-cadence-source-only/1",
+  "simulation_catchup_cap": 4,
+  "source_rural_actors": 12,
+  "source_site_count": 2,
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_evidence_pins": {
+    "climate": [
+      "28babaa56050cd980c0193b3f90814d1a31a1b64",
+      "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0"
+    ],
+    "main": [
+      "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    ],
+    "rural_anchors": [
+      "a5edddadcb965966cfd486ade0e2e18bea0a62e7",
+      "d023c20e887d8d03b3bd4af8313215f4a0ef7c2c0b299d6152921b8ba0541e08"
+    ],
+    "rural_delivery": [
+      "242cc3622c59d7f7ae65f09fd4eb2fc17ad49e4e",
+      "f1ada50e0d319feb1bc8a0d0c35d946c3ae40e799aef01ba3fb7091cde2f61b8"
+    ],
+    "rural_layout": [
+      "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    ],
+    "rural_life": [
+      "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+      "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+    ],
+    "rural_profiles": [
+      "8b47994b494d00da86306b1e89550546bb50d8bc",
+      "e70f8d558968cde63727e885c5276b914553271f35dc08fdde4c4b195d47715d"
+    ],
+    "rural_residents": [
+      "f0db6ae43a335579b6c07f6d4d44a64e78c687b1",
+      "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb"
+    ]
+  },
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "world_or_private_save_touched": false
+}
