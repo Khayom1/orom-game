@@ -4,6 +4,9 @@ signal selected(id: String)
 const Shore = preload("res://game/shore.gd")
 const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
+const HERD_BUTTON := Rect2(20,23,146,62)
+var _pasture: Node
+var _herd_panel: StyleBoxFlat
 const _TAP_RADIUS := 2.0 # Logical handset pixels, independent of the Android display.
 const _TILE_METRES := 96
 const _FIRST_COLUMN := floori(Rural.BOUNDS.position.x / _TILE_METRES)
@@ -36,6 +39,11 @@ func _ready() -> void:
 	_tile_colors.resize(_TILE_COLUMNS * _TILE_ROWS)
 	_tile_colors.fill(Color.TRANSPARENT)
 	gui_input.connect(_input_map)
+	_pasture = get_tree().get_first_node_in_group("orom_fauna_manager")
+	if is_instance_valid(_pasture):
+		_herd_panel = StyleBoxFlat.new()
+		_herd_panel.set_corner_radius_all(20)
+		_herd_panel.bg_color = Color("fff9ed")
 
 func world_to_map(at: Vector2) -> Vector2:
 	return size*0.5 + (at-center)*zoom
@@ -136,7 +144,58 @@ func _drag_touch(event: InputEventScreenDrag) -> void:
 				return
 	queue_redraw()
 
+func _herd_target() -> Dictionary:
+	if not is_instance_valid(_pasture) or _pasture.records.is_empty():
+		return {}
+	var id := "pasture_refuge" if _pasture.records[0].state == "shelter" else "meadow"
+	for point in points:
+		if point.id == id:
+			return point
+	return {}
+
+func _show_herd(target: Dictionary) -> void:
+	# Fit the existing surveyed road, not just the two endpoints. Keep
+	# markers clear of zoom and handset controls even at overview scale.
+	destination = target.id
+	var goal: Vector3 = target.position
+	var bounds := Rect2(Vector2(player_position.x,player_position.z),Vector2.ZERO)
+	if player_position.distance_to(goal) >= 86.0:
+		for p in _route_for(goal):
+			bounds = bounds.expand(Vector2(p.x,p.z))
+	else:
+		for row in _pasture.records:
+			bounds = bounds.expand(Vector2(row.position.x,row.position.z))
+	bounds = bounds.expand(Vector2(goal.x,goal.z))
+	follow = false
+	center = bounds.get_center()
+	var scale_fit := (size-Vector2(130,210))/bounds.size.max(Vector2.ONE)
+	set_zoom(minf(10.0,minf(scale_fit.x,scale_fit.y)))
+	selected.emit(destination)
+
+func _draw_herd() -> void:
+	var target := _herd_target()
+	if target.is_empty(): return
+	if destination in ["meadow","pasture_refuge"]:
+		var p: Vector3 = target.position
+		var anchor := world_to_map(Vector2(p.x,p.z))
+		draw_arc(anchor,14,0,TAU,24,Color("914919"),3,true)
+		if zoom > 1.5:
+			for row in _pasture.records:
+				var at := world_to_map(Vector2(row.position.x,row.position.z))
+				draw_circle(at,6,Color.WHITE)
+				draw_circle(at,4,Color("914919"))
+	draw_style_box(_herd_panel,HERD_BUTTON)
+	draw_string(_font, HERD_BUTTON.position+Vector2(0,39), "Бузҳо",
+		HORIZONTAL_ALIGNMENT_CENTER,HERD_BUTTON.size.x,22,Color("613410"))
+
 func _select(at: Vector2) -> void:
+	# The physical phone routes touches over this viewport as raw screen
+	# events, so reuse its drag/pinch-safe map tap rather than a mouse button.
+	if HERD_BUTTON.has_point(at):
+		var herd := _herd_target()
+		if not herd.is_empty():
+			_show_herd(herd)
+			return
 	var closest:=25.0
 	var id:=""
 	for point in points:
@@ -280,3 +339,4 @@ func _draw() -> void:
 	var scale_width := scale_metres*zoom
 	draw_line(Vector2(22,size.y-30),Vector2(22+scale_width,size.y-30),Color("41626a"),3)
 	draw_string(_font,Vector2(22,size.y-40),"%d м"%scale_metres,HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("41626a"))
+	_draw_herd()
