@@ -1,0 +1,122 @@
+{
+  "author": "f1303195df6c693c1fcf88ab0bb1af7d7cd33ecc18c52fe2778b2566c048ccd0",
+  "author_receipt": "8cb6e6f9906a39ecaa5b0c56549a310f6998e3a354d5ee55b5c31cc9dae3387f",
+  "checks": [
+    "all three lineage seals exact and independently recreated found contrast",
+    "old nonholder distinction then equal new blank present",
+    "old nonholder distinction then equal new blank unknown",
+    "old nonholder distinction then equal new blank not_present",
+    "earlier caller-supplied archival viewer key can select only inert category; bare new query blank",
+    "bounded fixed cookbook: twelve draft and six archive cards, distinct reader and fresh subjects",
+    "cloning fixture carrier data doesn't issue rights copyscope",
+    "cloning fixture carrier data doesn't issue rights copyobservation",
+    "cloning fixture carrier data doesn't issue rights copypermit",
+    "ordinary reader clone unsupported before read copy",
+    "cloning fixture carrier data doesn't issue rights deepcopyscope",
+    "cloning fixture carrier data doesn't issue rights deepcopyobservation",
+    "cloning fixture carrier data doesn't issue rights deepcopypermit",
+    "ordinary reader clone unsupported before read deepcopy",
+    "fresh opaque and subclass permit don't mint fixture rights",
+    "sibling reader or sibling card never crosses subjects",
+    "new sibling full independently predeclared card restricted to same synthetic semantics",
+    "public constructor without trusted fixture setup cannot create Reader",
+    "coherent-looking scope changed without issuance",
+    "coherent-looking scope changed without issuance",
+    "coherent-looking scope changed without issuance",
+    "coherent-looking scope changed without issuance",
+    "all wrong scope subject kind asset reader permit/seal cases return blank before three lookup calls",
+    "same scope identity but shifted time value holds before lookup",
+    "same observation identity but changed value holds before lookup",
+    "accepted bound read calls old classification exactly once",
+    "before/start/final/end are separate declared cards and only interior permits a tenant label",
+    "positive matching predeclared class does not alter old data semantics personal",
+    "positive matching predeclared class does not alter old data semantics personal_present",
+    "positive matching predeclared class does not alter old data semantics personal_unknown",
+    "positive matching predeclared class does not alter old data semantics joint",
+    "positive matching predeclared class does not alter old data semantics household",
+    "positive matching predeclared class does not alter old data semantics household_unproved_occupancy",
+    "positive matching predeclared class does not alter old data semantics public",
+    "positive matching predeclared class does not alter old data semantics tenant",
+    "exact archived recipient positive remains historical only",
+    "same immutable fixture permit is repeatable; there is no time/wall-clock or consumption claim",
+    "fresh blank and valid output copies never alter the authorization view",
+    "all seals exact after independent review"
+  ],
+  "mounted_or_real_auth_or_native_or_ci": false,
+  "observations": {
+    "authorized_fixture_categories": [
+      [
+        "personal",
+        "personal",
+        null
+      ],
+      [
+        "personal_present",
+        "personal",
+        null
+      ],
+      [
+        "personal_unknown",
+        "personal",
+        null
+      ],
+      [
+        "joint",
+        "joint",
+        null
+      ],
+      [
+        "household",
+        "household",
+        "household_member_occupant"
+      ],
+      [
+        "household_unproved_occupancy",
+        "household",
+        null
+      ],
+      [
+        "public",
+        "public",
+        null
+      ],
+      [
+        "tenant",
+        "joint",
+        "tenant"
+      ]
+    ],
+    "bounded_setup_sizes": [
+      12,
+      6
+    ],
+    "host_viewer_authenticated": false,
+    "old_presence_branch": [
+      [
+        "present",
+        "own_access_observation_only",
+        "not_disclosed"
+      ],
+      [
+        "unknown",
+        "own_access_observation_only",
+        "not_disclosed"
+      ],
+      [
+        "not_present",
+        "own_access_observation_only",
+        "not_disclosed"
+      ]
+    ],
+    "repeatable_bound_fixture_card_not_live_expiry": true,
+    "trusted_recipe_not_host_gate": true,
+    "unsolicited_lookup_calls": 0
+  },
+  "original_author": "6ba83cdc573e45e085e586d1467f36d9de1ecc1872ffc4f9520dcf83b14e65f9",
+  "original_peer": "e843f3f6ea82f878af0fbf80dc6b317e0cc53df3586a398961acab1edec5f8d4",
+  "peer_count": 39,
+  "real_property_or_save_read": false,
+  "result": "EXACT_PREDECLARED_READ_BOUNDARY_PASS__HOST_AUTH_AND_NATIVE_HOLD",
+  "schema": "orom.lr126.property-closed-fixture-peer/1.1",
+  "source": "a8d097be9a33db0b995b753b244d76076c296214b4cd9f93ee9a345847d3484e"
+}

@@ -1,0 +1,62 @@
+{
+  "author_manifest": "4584cba681fadb8e207c55003dfd0a2223e78d70bff504ea3bb2cacb58e5781d",
+  "author_receipt": "077d451f6bea5af0785a8de973eb2281cd37900a83d275271e14b82252f717d6",
+  "baseline_author_manifest": "69bca729acd39a552a33bbd244d9f1952ce0cd7e3550f25c2de3f6072a7fe3e0",
+  "baseline_school_receipt": "722ef89c9b0fe561fe0adb8523aef1da7b89d38ff314282a551563ac0a28a1c2",
+  "controls": {
+    "author_successor_fixed_arithmetic_and_earlier_independent_reproduce": 3,
+    "canonical_fingerprint_independent_digest_exact": 1,
+    "entirely_recreated_consistent_fictional_history_is_not_authenticated": 1,
+    "exact_frozen_sum_closure": 3,
+    "exact_regular_named_peer_inputs": 20,
+    "exact_source_inventory_bytes": 14,
+    "foreign_intent_digest_cannot_reuse_equal_world_revision_approval": 1,
+    "full_immutable_intent_due_tuple_fences_every_field": 7,
+    "invalid_journal_digest_or_original_terms_stays_unreadable": 4,
+    "isolated_interpreter_no_bytecode": 1,
+    "legitimate_same_terms_payment_no_rights_and_exact_remaining": 1,
+    "new_original_policy_identity_refuses_all_my_prior_rebindings_without_echoing_foreign_balance": 3,
+    "new_source_and_receipts_exact": 1,
+    "old_true_per_wallet_amount_and_route": 1,
+    "original_partial_balance_260_and_policy_identity_unchanged": 1,
+    "original_three_exact_policy_rebindings_reproduced": 1,
+    "positive_registrar_fixture_cut_no_credit": 3,
+    "prior_exact_peer_scope_three_my_own_reproduced_residuals": 1,
+    "same_complete_policy_value_different_object_is_not_rebase": 1,
+    "state_digest_alone_refuses_other_policy_and_old_events": 1,
+    "wrapper_plus_event_digest_cannot_smuggle_unchanged_original_due_terms": 1
+  },
+  "exact_three_prior_vectors": [
+    [
+      "old",
+      [
+        "candidate",
+        "candidate",
+        "candidate"
+      ]
+    ],
+    [
+      "new",
+      [
+        "hold",
+        "hold",
+        "hold"
+      ]
+    ]
+  ],
+  "fully_reauthored_consistent_fictional_history_requires_separate_host_issuance_and_CAS": true,
+  "independent_assertions": 70,
+  "native_real_money_saves_profiles_stock_or_public_changes": false,
+  "new_author_replayed": 66,
+  "old_assertions_retained": 859,
+  "policy_hash_not_signature_or_trusted_genesis": true,
+  "schema": "orom.lr126.economy-policy-custody-independent-peer-v1.1/1",
+  "source": "16ad32d411215a66f5b93504175fb07676120b9828df89565a0fedd0f936fdd5",
+  "status": "ACCEPT_FIXED_DETACHED_POLICY_CUSTODY__HOST_TRUST_NATIVE_AND_REBASE_HELD",
+  "validated_policy_sha256": "de6edf3e18ac29f416cec3006ee0acc84869a752195dda215e8d28942ab69bf8",
+  "worker": {
+    "configuration_only": true,
+    "effort": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}

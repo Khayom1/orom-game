@@ -1,0 +1,88 @@
+{
+  "checks": {
+    "a_valid_fixture_ticket_cannot_be_reused_to_probe_different_assets": 48,
+    "authorized_read_is_not_a_tenure_extension": 2,
+    "cannot_register_new_reader_against_existing_archive_subject_and_reuse_ticket": 1,
+    "car_capability_not_home_capability": 4,
+    "different_or_untyped_reader_subject_no_disclosure": 1,
+    "equal_value_scope_clone_not_grant": 12,
+    "exact_named_old_author_or_peer_named_source": 14,
+    "exact_old_unauthenticated_private_existence_side_branch": 3,
+    "exact_peer_confirmed_all_three_before_contrasts": 1,
+    "exact_preceding_seals_file_sizes": 8,
+    "guessed_exact_own_title_or_tenant_bare_view_and_coherent_presence_never_eligible": 3,
+    "home_capability_not_car_capability": 2,
+    "isolated_read_only_python_mode": 1,
+    "loaded_previous_property_and_linked_stock_graph_exact": 1,
+    "no_permit_uniform_blank_holds_all_three_presence_labels": 3,
+    "observation_exact_identity_not_coherent_caller_assertion": 4,
+    "old_bare_spoof_can_select_archive_own_outcome_new_bare_spoof_cannot": 1,
+    "omitted_book_cloned_permit_or_wrong_book_can_never_use_registered_fixture": 12,
+    "original_observation_identity_with_changed_values_holds": 1,
+    "original_scope_identity_with_changed_values_holds": 1,
+    "other_fresh_draft_reader_cannot_rebind_original_draft_subject": 1,
+    "predeclared_authorized_own_title_tenure_observation_and_public_fiction_preserved": 10,
+    "returned_display_mutation_cannot_write_title_or_access_back": 1,
+    "since_scope_only_fixture_no_guessed_archive_owner_or_family_room": 2,
+    "trusted_archive_own_historic_fact_or_shared_reference_no_current_ownership": 4,
+    "trusted_archive_own_home_reference_matches_older_model_without_rights": 2,
+    "trusted_one_archive_asset_cannot_probe_other_historical_existence": 16,
+    "untouched_old_author_and_independent_peer_replays_exact": 2,
+    "untrusted_wrong_capability_does_not_even_query_legacy_tables": 1
+  },
+  "new_author_checks": 162,
+  "no_real_viewer_authentication_or_ownership_or_tenancy": true,
+  "no_saves_native_ui_or_shared_integration": true,
+  "old_author_manifest": "6ba83cdc573e45e085e586d1467f36d9de1ecc1872ffc4f9520dcf83b14e65f9",
+  "old_author_receipt": "2d27f6e2d9fe92909ea7fc7d78e8d3495faec23b5708b483731e99f7bf708c8c",
+  "old_independent_receipt": "8b9719bacb96f5308436afb46e2ec6a4f8f534c21e03a55d117efb5b634744e5",
+  "previous_author_controls": 1444,
+  "previous_independent_controls": 155,
+  "reference": {
+    "authorized_fixed_archive_cases": 6,
+    "authorized_fixed_draft_cases": 12,
+    "exact_v1_synthetic_presence_existence_contrast": [
+      [
+        "present",
+        "own_access_observation_only",
+        "not_disclosed"
+      ],
+      [
+        "not_present",
+        "own_access_observation_only",
+        "not_disclosed"
+      ],
+      [
+        "unknown",
+        "own_access_observation_only",
+        "not_disclosed"
+      ]
+    ],
+    "no_host_authentication": true,
+    "raw_guessed_own_or_archive_viewer_is_not_authority": true,
+    "v11_uniform_blank_no_existence_branch": [
+      [
+        "present",
+        "not_disclosed",
+        "not_disclosed"
+      ],
+      [
+        "not_present",
+        "not_disclosed",
+        "not_disclosed"
+      ],
+      [
+        "unknown",
+        "not_disclosed",
+        "not_disclosed"
+      ]
+    ]
+  },
+  "schema": "orom.lr126.property-closed-fixture-view-source-replay/1.1",
+  "status": "PASS_UNIFORM_BLANK_OR_EXACT_PREDECLARED_FIXTURE_ONLY__HOST_AND_NATIVE_HELD",
+  "worker": {
+    "configuration_only": true,
+    "effort": "Persistent",
+    "model": "GPT-6.3 Astra"
+  }
+}
