@@ -1,0 +1,65 @@
+# LR-060 · Cattle/calf hoof and forage Foley (standalone)
+
+**Review only; not connected to any animal or game scene.** Exact independent
+base [PR #30](https://github.com/Khayom1/orom-game/pull/30),
+`e9421b6f6cc0d0ed65f31fcba5396abb15728cd9`. No change to the wired audio
+manager/settings, existing fauna voices or loops, cattle movement, herd
+placements, pens, ownership, terrain, devices or signing. This small
+prototype does not satisfy the whole species or twelve-household request.
+
+## Authored phase/ground distinction
+
+| Age | Phase | Texture and timing |
+| --- | --- | --- |
+| Cow | Hoof/soil | Lower body transient, unequal cloven contacts, small soil tail |
+| Cow | Hoof/firm | Short harder contacts, stronger high-band transient, shorter scrape |
+| Calf | Hoof/soil | Weaker shorter contact and slightly higher body component |
+| Calf | Hoof/firm | Weaker faster impacts and short high-frequency grain |
+| Cow | Forage | Separate grip, plant fracture and light chew; never a vocal cue |
+| Calf | Forage | Shorter lighter grip/fracture/chew; never an animal call |
+
+Cattle physically have two digits per hoof ([Purdue Extension](https://www.extension.purdue.edu/extmedia/ID/ID-321-W.pdf)).
+Recorded chewing and biting are distinguishable behaviors
+([Galli et al.](https://pubmed.ncbi.nlm.nih.gov/28994354/)); none of those
+recordings is copied. [FAO's Tajikistan livestock overview](https://www.fao.org/tajikistan/tajikistan-at-a-glance/en)
+supports the rural pasture context. Durations, spectra and levels here are
+original creative targets, not measured Tajik animals. Near-listener level and
+plausibility still need real listening and ordinary-play review.
+
+## Runtime boundary
+
+`game/livestock_bovine_foley.gd` is an optional standalone Node3D adapter.
+It cannot invent a hoof strike or chew: an eventual observed gameplay hook
+must send an actual actor ID, age, phase, contact substrate, world position,
+observer, monotonic sequence and bounded strength. Unknown input, unconfigured
+bus, muted Effects/Master, far listeners, missing samples, duplicate
+phase sequences and a full pool never start playback. There is no queue or
+replacement cry. A single scene-level group admits up to four reserved spatial
+one-shot voices; only six clips and 32 recent actor/phase records can persist.
+A caller must not create one adapter per animal.
+
+The fixed near limits are 15 m for hoof, 8 m for forage, with intentionally low
+gain before distance attenuation. Each pitch remains at its authored value.
+Individual ordinary scene pause/process integration, effects volume balance,
+near terrain contact synchronization, repeated real grazing, cow/calf age
+density, physical smartphone audio and total mobile mix remain acceptance
+separate from this test.
+
+## Verified offline audio and pending mixer check
+
+- Two independent standard-library generator processes on the same Linux host
+  produced byte-identical six WAVs and manifest. Total **81,408 bytes**,
+  PCM16 mono at 22,050 Hz; zero-valued boundaries, short tails, no clipping.
+  Original source/assets only; no third-party assets or new license grants.
+- `python3 -B tools/tests/test_lr060_bovine_foley.py -v`: **4/4 passed**
+  (determinism, manifest hashes/byte limit, signal boundaries/levels and
+  separation of soil/firm/age/forage energy). These are actual WAV/PCM
+  data checks, not evidence of sound perceived on a phone.
+- Pending exact isolated Godot import and then
+  `godot --headless --path . --script res://qa/livestock_bovine_foley_test.gd`.
+  This fixture uses an actual temporary Godot bus and
+  [AudioEffectCapture](https://docs.godotengine.org/en/4.6/classes/class_audioeffectcapture.html)
+  to require nonzero quiet near PCM, silent far/muted/stopped output, and bounded
+  simultaneous admissions. The
+  [Godot spatial audio API](https://docs.godotengine.org/en/4.6/classes/class_audiostreamplayer3d.html)
+  governs attenuation. Root still owns the shared native slot.
