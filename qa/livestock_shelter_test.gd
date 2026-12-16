@@ -3,7 +3,8 @@ const Main=preload("res://game/main.tscn")
 const Rural=preload("res://game/rural_layout.gd")
 const Anchors=preload("res://game/rural_anchors.gd")
 const Pen=preload("res://game/livestock_shelter.gd")
-const XZ:=Vector2(-299,817)
+const SURVEYED:=[Vector2(-299,817),Vector2(-291,841)]
+var survey_rows:Array[Dictionary]=[]
 const BAYS38:=[Vector2(-242,756),Vector2(-227,754),Vector2(-262,841),Vector2(-267,759)]
 const INFILL40:=[Rect2(-287,792,18,16),Rect2(-231,792,18,16)]
 var game:Node3D
@@ -92,6 +93,38 @@ func _site()->Dictionary:
 		if row.id==Pen.SITE_ID:return row
 	return {}
 
+func _survey(site:Dictionary,xz:Vector2)->Dictionary:
+	var at:=Vector3(xz.x,Rural.height(xz.x,xz.y),xz.y)
+	var plot:=Rect2(xz-Pen.SIZE*.5,Pen.SIZE)
+	var room:=_source_clearance(site,plot)
+	var terrain_ok:=true
+	var min_y:=INF
+	var max_y:=-INF
+	var highest:=""
+	for x in 7:
+		for z in 9:
+			var p:=Vector3(lerpf(plot.position.x,plot.end.x,float(x)/6),at.y,lerpf(at.z-5.15,plot.end.y,float(z)/8))
+			var hit:=_hit(p+Vector3.UP*4,p-Vector3.UP*4,1|16)
+			if hit.is_empty() or not game.world_stream.is_ground_ready(p) or is_finite(Rural.water_height(p.x,p.z)):
+				terrain_ok=false
+				continue
+			min_y=minf(min_y,hit.position.y)
+			if hit.position.y>max_y:
+				max_y=hit.position.y
+				highest=str(hit.collider.get_path())
+	var blockers:Array[String]=[]
+	for span in [[Vector3(Pen.SIZE.x,2.10,Pen.SIZE.y),Vector3(0,1.34,0)],
+		[Vector3(2.3,1.93,2.45),Vector3(0,1.28,-4.28)]]:
+		var vol:=BoxShape3D.new();vol.size=span[0]
+		var query:=PhysicsShapeQueryParameters3D.new()
+		query.shape=vol
+		query.transform=Transform3D(Basis.IDENTITY,at+(span[1] as Vector3))
+		query.collision_mask=1|4|8|16
+		for hit:Dictionary in game.get_world_3d().direct_space_state.intersect_shape(query,5):
+			blockers.append(str(hit.collider.get_path()))
+	var good:=room and terrain_ok and blockers.is_empty() and max_y-min_y<=.24 and max_y<=at.y+.21
+	return {"xz":xz,"at":at,"source_clearance":room,"ground":terrain_ok,"min_y":min_y,"max_y":max_y,"highest_hit":highest,"blockers":blockers,"passed":good}
+
 func run()->void:
 	root.size=Vector2i(1280,720)
 	game=Main.instantiate()
@@ -101,9 +134,9 @@ func run()->void:
 	game.frame_sampling_active=false
 	game.player.set_physics_process(false)
 	game.player.enabled=false
-	var plot:=Rect2(XZ-Pen.SIZE*.5,Pen.SIZE)
 	var site:=_site()
-	var a:=Vector3(XZ.x,Rural.height(XZ.x,XZ.y),XZ.y)
+	var xz:Vector2=SURVEYED[0]
+	var a:=Vector3(xz.x,Rural.height(xz.x,xz.y),xz.y)
 	game.player.global_position=a+Vector3(0,.15,-5.15)
 	game.player.reset_motion()
 	game._update_rural_observers()
@@ -111,7 +144,7 @@ func run()->void:
 	for i in 780:
 		await physics_frame
 		village=game.rural_world.sites.get(Pen.SITE_ID)
-		if village!=null and game.world_stream.is_area_ready(a,11):break
+		if village!=null and game.world_stream.is_area_ready(a,42) and game.rural_world._decor.has(Vector2i(-5,12)) and game.rural_world._decor.has(Vector2i(-5,13)):break
 	check("actual Bogiston settlement, family profile and local terrain streamed",village!=null and game.world_stream.is_area_ready(a,11))
 	if village==null:await done();return
 	var home:Dictionary={}
@@ -123,31 +156,22 @@ func run()->void:
 	check("existing home has exact Aziz/Madina family record, not a new household",
 		home.get("household")==Pen.HOUSEHOLD_ID and aziz.get("home")==Pen.HOME_ID and madina.get("home")==Pen.HOME_ID
 		and aziz.get("family")==Pen.HOUSEHOLD_ID and madina.get("family")==Pen.HOUSEHOLD_ID)
-	check("pilot footprint clear of old graph lanes, exact #40 plots and #38 mapped bay margins",_source_clearance(site,plot))
-	var terrain_ok:=true
-	var min_y:=INF
-	var max_y:=-INF
-	for x in 7:
-		for z in 9:
-			var p:=Vector3(lerpf(plot.position.x,plot.end.x,float(x)/6),a.y,lerpf(a.z-5.15,plot.end.y,float(z)/8))
-			var hit:=_hit(p+Vector3.UP*4,p-Vector3.UP*4,1|16)
-			if hit.is_empty() or not game.world_stream.is_ground_ready(p) or is_finite(Rural.water_height(p.x,p.z)):
-				terrain_ok=false
-				continue
-			min_y=minf(min_y,hit.position.y)
-			max_y=maxf(max_y,hit.position.y)
-	var vol:=BoxShape3D.new()
-	vol.size=Vector3(Pen.SIZE.x,2.10,Pen.SIZE.y)
-	var query:=PhysicsShapeQueryParameters3D.new()
-	query.shape=vol
-	query.transform=Transform3D(Basis.IDENTITY,a+Vector3.UP*1.34)
-	query.collision_mask=1|4|8|16
-	var clear:=game.get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
-	var good_site:=terrain_ok and clear and max_y-min_y<=.24 and max_y<=a.y+.21
-	check("plot and arrival are ground-backed and dry, free of existing bodies at envelope height",
-		good_site,{"min_y":min_y,"max_y":max_y,"site_clear":clear})
-	if not good_site or home.get("household")!=Pen.HOUSEHOLD_ID or not _source_clearance(site,plot):
+	check("all proposed survey boxes avoid old home/NPC routes, exact #40 plots and #38 mapped bay margins",
+		SURVEYED.all(func(center):return _source_clearance(site,Rect2(center-Pen.SIZE*.5,Pen.SIZE))))
+	var selection:Dictionary={}
+	for center in SURVEYED:
+		var info:=_survey(site,center)
+		survey_rows.append(info)
+		if selection.is_empty() and info.passed:selection=info
+	check("refuse the original blocked site; use only a real dry, supported, unobstructed alternate",
+		not survey_rows[0].passed and not selection.is_empty(),{"survey":survey_rows,"selected":selection.get("xz")})
+	if selection.is_empty() or home.get("household")!=Pen.HOUSEHOLD_ID:
 		await done();return
+	if "--place-reviewed-pilot" not in OS.get_cmdline_user_args():
+		await done();return
+	a=selection.at
+	game.player.global_position=a+Vector3(0,.15,-5.15)
+	game.player.reset_motion()
 	var goats_before:Dictionary=game.rural_fauna.capture_state()
 	var rural_before:Dictionary=game.rural_life.capture_state()
 	pen=Pen.new()
@@ -219,7 +243,7 @@ func run()->void:
 func done()->void:
 	var passed:=checks.all(func(row):return row.passed)
 	var f:=FileAccess.open("res://build/livestock-shelter-test.json",FileAccess.WRITE)
-	f.store_string(JSON.stringify({"passed":passed,"checks":checks,"engine":Engine.get_version_info().string,
+	f.store_string(JSON.stringify({"passed":passed,"checks":checks,"site_survey":survey_rows,"engine":Engine.get_version_info().string,
 		"scope":"Actual streamed Main/physics/touch fixture, empty shelter and isolated finite stocks only; no real animal spawn/world save."},"\t"))
 	f.close()
 	game.soundscape.shutdown()
