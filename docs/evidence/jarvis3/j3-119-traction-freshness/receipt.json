@@ -1,0 +1,193 @@
+{
+  "certificate": "PINNED_BYTES_AND_INERT_SOURCE_COUNTEREXAMPLE_ONLY",
+  "handoff_commit": "3d5560bd35d69cac5e694b1737969a8b5aeeff1b",
+  "handoff_tree": "7718553d004df73767261a4b99226e227a96c184",
+  "no_game_or_engine_ran": true,
+  "old_sample_counterexample": {
+    "cached_label": "sand",
+    "classifier_treatment_of_renewal": "mixed_wheel_surfaces",
+    "crossing_corner": "RL",
+    "floating_allowance_used": "one 1/60s interval at 0.30m/s plus QA allowance",
+    "old_label": "sand",
+    "raw_prior_boundary_offset_m": -0.002499995,
+    "raw_renewed_boundary_offset_m": 0.002500119,
+    "stale_exposed_to_fitted_origin_m": 0.005000091,
+    "synthetic_body_motion_m": 0.005
+  },
+  "prototype_relpath": "prototypes/jarvis3/j3-119-traction-freshness/traction_freshness.py",
+  "prototype_sha256": "2cd46df49bf59b8f0dbde750869f0107d23e512a94438962b57a3a7035d5a790",
+  "rehashed_traction_freeze_files": 8,
+  "results": {
+    "fresh_boundary": {
+      "binding_verified": true,
+      "confirmed_generation_span": [
+        901,
+        902
+      ],
+      "contact_support_identity_proved": false,
+      "equal_point_words": false,
+      "labels_prior": [
+        "sand",
+        "sand",
+        "sand",
+        "sand"
+      ],
+      "labels_renewed": [
+        "sand",
+        "sand",
+        "ground",
+        "sand"
+      ],
+      "native_admitted": false,
+      "observed_tick_span": [
+        41,
+        42
+      ],
+      "physics_result": false,
+      "prior_cut_sha256": "66fa5b087a610cefbaddf5112c3a8be1e4539983237efd825c15a727c3fe611b",
+      "reason": "RENEWED_BOUNDARY_OR_MIXED_SURFACE_HOLD",
+      "renewed_cut_sha256": "80bfa1ca2e937abd1dafe3a2921d2f2045664ae8527df9b1e45ca6af9d247b86",
+      "schema": "orom.lr119.traction-freshness-report/1",
+      "source_pair_sha256": "37e31012c380ba250d4de659fc2bf77aa999352ed0e48b2a5b54d040e2a66ee7",
+      "status": "HOLD_NO_NATIVE_OR_WET_AUTHORITY",
+      "stock_modified": false,
+      "tyre_load_or_slip_measured": false,
+      "uninterrupted_one_surface_source_candidate": false,
+      "wet_attribution": false
+    },
+    "missing_source": {
+      "binding_verified": false,
+      "contact_support_identity_proved": false,
+      "native_admitted": false,
+      "physics_result": false,
+      "reason": "NO_SEPARATE_PINNED_SOURCE_PAIR",
+      "schema": "orom.lr119.traction-freshness-report/1",
+      "status": "HOLD_NO_NATIVE_OR_WET_AUTHORITY",
+      "stock_modified": false,
+      "tyre_load_or_slip_measured": false,
+      "uninterrupted_one_surface_source_candidate": false,
+      "wet_attribution": false
+    },
+    "source_pair_substitution": {
+      "binding_verified": false,
+      "contact_support_identity_proved": false,
+      "native_admitted": false,
+      "physics_result": false,
+      "reason": "PINNED_SOURCE_PAIR_MISMATCH",
+      "schema": "orom.lr119.traction-freshness-report/1",
+      "status": "HOLD_NO_NATIVE_OR_WET_AUTHORITY",
+      "stock_modified": false,
+      "tyre_load_or_slip_measured": false,
+      "uninterrupted_one_surface_source_candidate": false,
+      "wet_attribution": false
+    },
+    "stale_original_writes": {
+      "binding_verified": false,
+      "contact_support_identity_proved": false,
+      "native_admitted": false,
+      "physics_result": false,
+      "reason": "STALE_PATCH_WRITE",
+      "schema": "orom.lr119.traction-freshness-report/1",
+      "status": "HOLD_NO_NATIVE_OR_WET_AUTHORITY",
+      "stock_modified": false,
+      "tyre_load_or_slip_measured": false,
+      "uninterrupted_one_surface_source_candidate": false,
+      "wet_attribution": false
+    },
+    "stale_retagged_writes": {
+      "binding_verified": false,
+      "contact_support_identity_proved": false,
+      "native_admitted": false,
+      "physics_result": false,
+      "reason": "RENEWED_CUT_MISMATCH",
+      "schema": "orom.lr119.traction-freshness-report/1",
+      "status": "HOLD_NO_NATIVE_OR_WET_AUTHORITY",
+      "stock_modified": false,
+      "tyre_load_or_slip_measured": false,
+      "uninterrupted_one_surface_source_candidate": false,
+      "wet_attribution": false
+    },
+    "stationary_equal_bits_proved_by_separate_cut": {
+      "binding_verified": true,
+      "confirmed_generation_span": [
+        901,
+        902
+      ],
+      "contact_support_identity_proved": false,
+      "equal_point_words": true,
+      "labels_prior": [
+        "sand",
+        "sand",
+        "sand",
+        "sand"
+      ],
+      "labels_renewed": [
+        "sand",
+        "sand",
+        "sand",
+        "sand"
+      ],
+      "native_admitted": false,
+      "observed_tick_span": [
+        71,
+        72
+      ],
+      "physics_result": false,
+      "prior_cut_sha256": "30f5802a543e863a4f5213977911fcef97eab512406e438ff343d1e853df9e31",
+      "reason": "RENEWED_SINGLE_SURFACE_SOURCE_ONLY",
+      "renewed_cut_sha256": "9da38eebdae2504b082d066813561d5cda67939d93377ae3b9d88442a7145518",
+      "schema": "orom.lr119.traction-freshness-report/1",
+      "source_pair_sha256": "4416827ecf8aa51d2fc0f8befb968d6ddef5745a0cdf34a922f825386f640560",
+      "status": "HOLD_NO_NATIVE_OR_WET_AUTHORITY",
+      "stock_modified": false,
+      "tyre_load_or_slip_measured": false,
+      "uninterrupted_one_surface_source_candidate": true,
+      "wet_attribution": false
+    }
+  },
+  "source_pins": {
+    "docs/evidence/lr119-j2-transport-handoff/source-file-allowlist.json": {
+      "git_blob": "07ca1706ebae94228adc679f14eebea59e24f09a",
+      "sha256": "6a8e758b7a37960fc217ee9ab1dd453bbdcb879411d12d21860c92366e76f0ac"
+    },
+    "docs/evidence/lr119-j2-transport-handoff/traction-source/additive/qa/lr116/traction_observer.gd": {
+      "git_blob": "ffe4296b5b8d83601376e4a43f4f76385a270305",
+      "sha256": "e40c18236df91e53f69d928078ba9f004a61998c46b1577542b987f1080452ce"
+    },
+    "docs/evidence/lr119-j2-transport-handoff/traction-source/fixture-handoff.NON_RUNNABLE.json": {
+      "git_blob": "551668d9fadf30f73106fd5464961247fa4f873d",
+      "sha256": "d4e8a9d5ece33314fa48b653d5efe7bc05d269916931c457fef224cdecf391a8"
+    },
+    "docs/evidence/lr119-j2-transport-handoff/traction-source/freeze-manifest.json": {
+      "git_blob": "e3fcf4f9ae9365ef9e0bf9ff9f92f853fa32f0bc",
+      "sha256": "aa71df34c67793dc1520b5d9251ce6249eccf9998eb30f24b4313bb379dfee3d"
+    },
+    "docs/evidence/lr119-j2-transport-handoff/traction-source/source-replay.json": {
+      "git_blob": "5acfc58b14199ecdc5e8f7bd490b4f9465178e94",
+      "sha256": "aad2047c577c75bf1c10ca9339451857a7e6f0803d11ae6926495db14a88f8b0"
+    },
+    "docs/evidence/lr119-j2-transport-handoff/traction-source/tooling/traction_receipt.py": {
+      "git_blob": "46410ae493a1d53448d707ee3878d6c44e1b478a",
+      "sha256": "54d3b8f93accf59694cebaba212e9d6017af528d8f8bb5dcf826ed77ef294b28"
+    },
+    "game/rural_layout.gd": {
+      "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    "game/shore.gd": {
+      "git_blob": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+      "sha256": "56ba88eaa2a106af18b1810e0207807dc58512fa4ebf579ca6c022f8f117b1bb"
+    },
+    "game/vehicle.gd": {
+      "git_blob": "96a752486d3a60a50f44a5af59143af98a7de474",
+      "sha256": "339fad507e693c240a6dfc076146dfd279883ed848db6626f15f255a9cf552a5"
+    },
+    "game/village_layout.gd": {
+      "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    }
+  },
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "tests_sha256": "c4fba55c320e0b7619c667e71c86f3a81a5a5742f2672979ff55fb42b1128bc7"
+}
