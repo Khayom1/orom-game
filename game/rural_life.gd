@@ -8,6 +8,7 @@ signal stepped(at: Vector3, facing: float, foot: float, water: bool)
 const Layout=preload("res://game/rural_layout.gd")
 const Anchors=preload("res://game/rural_anchors.gd")
 const Profiles=preload("res://game/rural_profiles.gd")
+const HouseholdRoutine=preload("res://game/rural_household_schedule.gd")
 const Near=preload("res://game/rural_residents.gd")
 const RuralResident=preload("res://game/rural_resident.gd")
 const Vehicle=preload("res://game/vehicle.gd")
@@ -251,6 +252,12 @@ func choose_goal(value: Dictionary,activity: String,simulation: Node3D=null) -> 
 	if activity=="night_rest":
 		var goal: Dictionary=data.goals[value.bed]
 		if _goal_available(value,goal,simulation):return goal.duplicate()
+	# Daytime hospitality uses pre-existing porch markers. Old goals and
+	# needs still win if the seat belongs to someone else or weather turns.
+	var porch_id:=HouseholdRoutine.preferred_seat(value,activity,hour,_shelter())
+	if not porch_id.is_empty() and data.goals.has(porch_id):
+		var porch:Dictionary=data.goals[porch_id]
+		if _goal_available(value,porch,simulation):return porch.duplicate()
 	if activity in ["night_rest","shelter","home_rest","family_time","meal"]:
 		for suffix in (["sofa_a","sofa_b"] if int(profile_by_id[value.id].model)%2==0 else ["sofa_b","sofa_a"]):
 			var goal: Dictionary=data.goals[str(value.home)+"_"+suffix]
@@ -396,10 +403,10 @@ func _family_far() -> void:
 		var other: Dictionary=records[value.relative]
 		if not bool(value.arrived) or not bool(other.arrived) or value.activity=="night_rest" or other.activity=="night_rest":continue
 		if value.position.distance_to(other.position)>3.6:continue
-		# A common room/goal class is required; mere proximity across a bedroom
-		# partition is not a conversation in the unloaded representation.
+		# A shared room or the explicitly authorized paired porch is required.
+		# Mere proximity across a bedroom partition is never enough.
 		var same_room: bool=str(value.goal).begins_with(str(value.home)+"_sofa") and str(other.goal).begins_with(str(value.home)+"_sofa")
-		if not same_room:continue
+		if not same_room and not HouseholdRoutine.pair_on_porch(value,other,hour,_shelter()):continue
 		var family: Dictionary=families[value.family]
 		if clock_seconds-float(family.last_conversation)<20:continue
 		family.last_conversation=clock_seconds;family.conversations=mini(99999,int(family.conversations)+1)
