@@ -1,6 +1,6 @@
 # LR-060 · Adult/calf fixture in actual Main (isolated review)
 
-**Source initialized; native receipt pending.** This QA-only Main entry point
+**Isolated native QA: 12/12, no default gameplay activation.** This QA-only Main entry point
 shows what the independently reviewed procedural visuals and physical movers
 do together in one isolated offline scenario. Default gameplay does not call
 the adapter. Do not merge the fixture as a game feature or infer that any
@@ -77,3 +77,30 @@ Godot 4.6 contracts: [native overlap/ray queries](https://docs.godotengine.org/e
 [query pose and layer masks](https://docs.godotengine.org/en/4.6/classes/class_physicsshapequeryparameters3d.html),
 and [Camera3D projection](https://docs.godotengine.org/en/4.6/classes/class_camera3d.html).
 A draft source commit is not a runtime or renderer result.
+
+## Independent native result (warmed, headless)
+
+Exact tested source: [`5bdce4876baf91b02f2bd94b5f0289edc1c29f89`](https://github.com/Khayom1/orom-game/commit/5bdce4876baf91b02f2bd94b5f0289edc1c29f89);
+tree `875209ce8930a4472b59b0fd428b6fa16d6a6bf6`. Official Godot 4.6.3 at fixed 60, pinned SHA-256
+`f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3`.
+Read-only verified #30 input/remap bakes; disposable user state. A second
+worker ran the complete test on this exact immutable source: **12/12,
+exit 0**, no engine/script error or warning. This evidence-only commit
+does not change test/runtime sources.
+
+| Observation | Native measurement |
+|---|---|
+| Physical preflight | 150 cattle-envelope + 75 Player-lane floor rays; no blocker; sampled terrain 34.0m |
+| Visual asset budget | Adult 3,020 triangles, calf 2,652; one opaque surface and independent 27-bone skin each |
+| Physical motion on support | Adult 1.228m / 104 supported moving ticks; calf 1.264m / 102 ticks; real-W Player 2.429m / 71 ticks |
+| Pair following | Gap from 3.471m at follow to 2.374m; maximum sampled step .03918457m; minimum rest-mesh envelope separation .76055908m |
+| Player separation | Minimum Player-to-visual margin 3.46268555m; no Player–cattle solver contact |
+| Native CPU camera proxy | 1280×720; adult bounds 164.32×106.42px, calf 102.01×79.46px; two clear torso rays each; capture_saved=false |
+| Scope guard | Stock Main has no default pair; both admitted only by isolated QA; deactivation held exact witnessed positions |
+
+Exact SHA-256:
+- Engine output: `ad6b095876bc56939abdaf050799cddebbcc3bb06b905c800cfc8c9505c5945c`
+- JSON measurement: `ce816ffd7b107af603e175a6ddb26233e3c782de7123736c16aab16748b4cc33`
+
+The #67 physical stall and stations, #66 gait and #62 Foley were not loaded;
+there is no care, persistent ownership, rendering, Android or release result.
