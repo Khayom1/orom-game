@@ -1,0 +1,122 @@
+{
+  "a35": false,
+  "autonomous_ai": false,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "exterior_texture_dependencies": 0,
+  "native": {
+    "cat": {
+      "contact": {
+        "gait_samples": 289,
+        "idle_samples": 61,
+        "max_floor_error_m": 4.3e-08,
+        "max_idle_floor_error_m": 3.2e-08,
+        "max_ik_error_m": 5.2e-08,
+        "max_nominal_pair_stance_drift_m": 5.3e-08,
+        "max_paw_soletilt_chord": 2.68e-07,
+        "max_stance_swing_velocity_handoff_mps": 0.001682,
+        "max_swing_height_m": 0.046996,
+        "min_support_feet": 2,
+        "min_swing_height_m": 1.09e-06,
+        "reach_clamped_samples": 0,
+        "stance_samples": 739,
+        "swing_samples": 417
+      },
+      "far": {
+        "surfaces": 1,
+        "triangles": 678,
+        "vertices": 425
+      },
+      "near": {
+        "surfaces": 1,
+        "triangles": 1448,
+        "vertices": 818
+      },
+      "near_height_m": 0.45,
+      "near_length_m": 0.7696,
+      "near_width_m": 0.194,
+      "rig": {
+        "autonomous_behavior": false,
+        "bone_count": 16,
+        "error": "",
+        "id": "fixture:meter-cat",
+        "lod": 0,
+        "mesh_surfaces": 1,
+        "nominal_stride_m": 0.144,
+        "nominal_swing_lift_m": 0.047,
+        "nominal_walk_mps": 0.216346153846154,
+        "period_s": 1.04,
+        "ready": true,
+        "scope": "j3-123-companion-animals",
+        "species": "cat",
+        "stance_fraction": 0.64,
+        "terrain_contact_authority": false,
+        "unit_m": 1.0,
+        "visual_only": true
+      }
+    },
+    "controls": 57,
+    "dog": {
+      "contact": {
+        "gait_samples": 289,
+        "idle_samples": 61,
+        "max_floor_error_m": 7e-08,
+        "max_idle_floor_error_m": 5.5e-08,
+        "max_ik_error_m": 7.7e-08,
+        "max_nominal_pair_stance_drift_m": 1.08e-07,
+        "max_paw_soletilt_chord": 1.91e-07,
+        "max_stance_swing_velocity_handoff_mps": 0.003522,
+        "max_swing_height_m": 0.057999,
+        "min_support_feet": 2,
+        "min_swing_height_m": -1.9e-08,
+        "reach_clamped_samples": 0,
+        "stance_samples": 740,
+        "swing_samples": 416
+      },
+      "far": {
+        "surfaces": 1,
+        "triangles": 660,
+        "vertices": 414
+      },
+      "near": {
+        "surfaces": 1,
+        "triangles": 1412,
+        "vertices": 794
+      },
+      "near_height_m": 0.761,
+      "near_length_m": 1.0912,
+      "near_width_m": 0.342,
+      "rig": {
+        "autonomous_behavior": false,
+        "bone_count": 16,
+        "error": "",
+        "id": "fixture:meter-dog",
+        "lod": 0,
+        "mesh_surfaces": 1,
+        "nominal_stride_m": 0.215,
+        "nominal_swing_lift_m": 0.058,
+        "nominal_walk_mps": 0.399925595238095,
+        "period_s": 0.84,
+        "ready": true,
+        "scope": "j3-123-companion-animals",
+        "species": "dog",
+        "stance_fraction": 0.64,
+        "terrain_contact_authority": false,
+        "unit_m": 1.0,
+        "visual_only": true
+      }
+    },
+    "failures": []
+  },
+  "original_meshes": true,
+  "scope": "j3-123-companion-animals",
+  "source_hashes": {
+    "companion.gd": "ce80df2b631d961ed40a5a2a038d7c791a11216d1041b835b790636b48e3fc94",
+    "companions.tscn": "2f8226bdd88732d5b4d08b19497755b10897cd27d2f904f3f914a9c6200e7d92",
+    "mesh_builder.gd": "92a31503f7f8f8d8b7df816c79ba30e60537110194ee40729c5b54193ef89a77",
+    "preview.gd": "9425581e33df0bdaa2085d8fa3e51578bfccf7c2231e06a2af20afcf405e8e3a",
+    "project.godot": "8092933e663887b430a43dad2364e600ea45aef767d23f20d7c8693926f576b7"
+  },
+  "stock_runtime": false,
+  "test_sha256": "9e29f3b16487b1af5a9361e98d93618d56ad6d41cdb82a0baec0c728f212f3b7"
+}

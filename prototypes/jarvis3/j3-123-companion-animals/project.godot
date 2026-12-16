@@ -1,0 +1,18 @@
+; Detached preview only.
+config_version=5
+
+[application]
+config/name="OROM J3 — Саг ва гурба"
+run/main_scene="res://companions.tscn"
+
+[display]
+window/size/viewport_width=980
+window/size/viewport_height=620
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/directional_shadow/size=1024
+
+[threading]
+worker_pool/max_threads=3

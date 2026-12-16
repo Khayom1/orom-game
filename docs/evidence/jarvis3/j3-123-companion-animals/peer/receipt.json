@@ -1,0 +1,179 @@
+{
+  "author_test_sha256": "9e29f3b16487b1af5a9361e98d93618d56ad6d41cdb82a0baec0c728f212f3b7",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "fresh_process_repetitions": 2,
+  "isolated_mutant": {
+    "author_control_count": 57,
+    "author_nominal_probe_passed": true,
+    "lowered_rendered_paw_only_m": 0.024,
+    "peer": {
+      "failures": [
+        "actual skinned paw penetrates floor",
+        "skinned paw differs from its contact tag",
+        "planted skinned paw is not on flat plane"
+      ],
+      "species": {
+        "cat": {
+          "blend_samples": 18,
+          "floor_error_m": 0.02400003,
+          "floor_min_m": -0.02400003,
+          "mesh_reconstruction_error_m": 7e-08,
+          "planted_paws_verified": 452,
+          "skinned_points_verified": 98197,
+          "source_geometry": [
+            {
+              "height_m": 0.45,
+              "surfaces": 1,
+              "triangles": 1448
+            },
+            {
+              "height_m": 0.45,
+              "surfaces": 1,
+              "triangles": 678
+            }
+          ]
+        },
+        "dog": {
+          "blend_samples": 18,
+          "floor_error_m": 0.02400009,
+          "floor_min_m": -0.02400009,
+          "mesh_reconstruction_error_m": 1.3e-07,
+          "planted_paws_verified": 462,
+          "skinned_points_verified": 95432,
+          "source_geometry": [
+            {
+              "height_m": 0.761,
+              "surfaces": 1,
+              "triangles": 1412
+            },
+            {
+              "height_m": 0.761,
+              "surfaces": 1,
+              "triangles": 660
+            }
+          ]
+        }
+      }
+    }
+  },
+  "positive": {
+    "boundary": {
+      "failures": [],
+      "results": [
+        {
+          "case": "valid dog",
+          "children": 2,
+          "has_active_mesh": true,
+          "ready": true
+        },
+        {
+          "case": "path ID",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "newline ID",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "non-ASCII ID",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "empty ID tail",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "oversized ID",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "negative starting tier",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "overflow starting tier",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        },
+        {
+          "case": "unknown species",
+          "children": 0,
+          "has_active_mesh": false,
+          "ready": false
+        }
+      ]
+    },
+    "paw": {
+      "failures": [],
+      "species": {
+        "cat": {
+          "blend_samples": 18,
+          "floor_error_m": 4e-08,
+          "floor_min_m": -4e-08,
+          "mesh_reconstruction_error_m": 7e-08,
+          "planted_paws_verified": 452,
+          "skinned_points_verified": 98197,
+          "source_geometry": [
+            {
+              "height_m": 0.45,
+              "surfaces": 1,
+              "triangles": 1448
+            },
+            {
+              "height_m": 0.45,
+              "surfaces": 1,
+              "triangles": 678
+            }
+          ]
+        },
+        "dog": {
+          "blend_samples": 18,
+          "floor_error_m": 7e-08,
+          "floor_min_m": -7e-08,
+          "mesh_reconstruction_error_m": 1.3e-07,
+          "planted_paws_verified": 462,
+          "skinned_points_verified": 95432,
+          "source_geometry": [
+            {
+              "height_m": 0.761,
+              "surfaces": 1,
+              "triangles": 1412
+            },
+            {
+              "height_m": 0.761,
+              "surfaces": 1,
+              "triangles": 660
+            }
+          ]
+        }
+      }
+    }
+  },
+  "probe_sha256": {
+    "boundary.gd": "9d1029f3908a085a15cabef422a83353997b03b1d2e7a09607dd159df12d4b81",
+    "paw_probe.gd": "cd3b36aadf4ff0ab53134dfa27a5b767a3bbaa939a47cb33c0ffe59474a185a1"
+  },
+  "schema": "orom.j3.lr123.companion-peer/1",
+  "scope": "CPU reconstruction of native one-weight skin transforms, not device or GPU skinning evidence.",
+  "source_sha256": {
+    "companion.gd": "ce80df2b631d961ed40a5a2a038d7c791a11216d1041b835b790636b48e3fc94",
+    "companions.tscn": "2f8226bdd88732d5b4d08b19497755b10897cd27d2f904f3f914a9c6200e7d92",
+    "mesh_builder.gd": "92a31503f7f8f8d8b7df816c79ba30e60537110194ee40729c5b54193ef89a77",
+    "preview.gd": "9425581e33df0bdaa2085d8fa3e51578bfccf7c2231e06a2af20afcf405e8e3a",
+    "project.godot": "8092933e663887b430a43dad2364e600ea45aef767d23f20d7c8693926f576b7"
+  }
+}
