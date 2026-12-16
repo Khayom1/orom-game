@@ -37,6 +37,7 @@ REQUIRED_GATES = (
     ("qa/movement_test.gd", "movement.log", "movement.json", "OROM_MOVEMENT_OK"),
     ("qa/interaction_test.gd", "interaction.log", "interaction.json", "OROM_INTERACTION_OK"),
     ("qa/phone_test.gd", "phone.log", "phone.json", "OROM_PHONE_OK"),
+    ("qa/phone_memory_lifecycle_test.gd", "phone-memory-lifecycle.log", "phone-memory-lifecycle.json", "OROM_PHONE_MEMORY_LIFECYCLE_OK"),
     ("qa/phone_lifecycle_test.gd", "phone-lifecycle-native.log", "phone-lifecycle-native.json", "OROM_PHONE_LIFECYCLE_OK"),
     ("qa/phone_lifecycle_capture.gd", "phone-lifecycle-render.log", "phone-lifecycle-render.json", "OROM_PHONE_LIFECYCLE_RENDER_OK"),
     ("qa/product_test.gd", "product.log", "product.json", "OROM_PRODUCT_OK"),
@@ -1061,7 +1062,11 @@ def inspect_required_gates(repo, commit, native, product, soak=None):
             if name == "phone-close-after.json":
                 result["skin_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("asset_hashes"), name,
                     constant="ASSETS", allow_prepared_assets=True)
-        elif name in ("phone-lifecycle-native.json", "phone-lifecycle-render.json"):
+        elif name in ("phone-lifecycle-native.json", "phone-lifecycle-render.json", "phone-memory-lifecycle.json"):
+            if name == "phone-memory-lifecycle.json":
+                require(report.get("fixture_watchdog_retired") is True and report.get("passed") is True
+                        and isinstance(report.get("checks"), list) and result["checks"] >= 33,
+                        "Incomplete phone memory round, replacement or teardown observations")
             require(report.get("source_unchanged") is True, "Phone lifecycle source changed")
             result["source_proof"] = verify_declared_gate_sources(repo, commit, script, report.get("source_hashes"), name)
             if name == "phone-lifecycle-render.json":

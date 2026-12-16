@@ -733,6 +733,23 @@ class PackagerIntegrityTests(unittest.TestCase):
         self.assertIn("/blob/"+commit+"/docs/PROOF.md",row["url"])
         self.assertNotIn("committed docs",json.dumps(proof))
 
+    def test_phone_memory_round_requires_controls_retired_watchdog_and_exact_sources(self):
+        repo, commit, native, product, hashes, floor = self.source_gate_fixture(
+            "qa/phone_memory_lifecycle_test.gd", "phone-memory-lifecycle.json", "OROM_PHONE_MEMORY_LIFECYCLE_OK")
+        checks = [{"passed": True, "test": str(i)} for i in range(33)]
+        valid = {"passed": True, "checks": checks, "source_hashes": hashes,
+                 "fixture_watchdog_retired": True, "source_unchanged": True}
+        path = native / "phone-memory-lifecycle.json"
+        with patch.object(pack, "REQUIRED_GATES", floor):
+            path.write_text(json.dumps(valid))
+            pack.inspect_required_gates(repo, commit, native, product)
+            for change in ({"fixture_watchdog_retired": False}, {"source_hashes": {}},
+                           {"source_unchanged": False}, {"checks": checks[:-1]},
+                           {"checks": checks[:-1] + [{"passed": False}]}):
+                path.write_text(json.dumps({**valid, **change}))
+                with self.subTest(change=change), self.assertRaises(pack.Refusal):
+                    pack.inspect_required_gates(repo, commit, native, product)
+
     def test_phone_idle_requires_complete_unchanged_source_inventory(self):
         repo,commit,native,product,hashes,floor = self.source_gate_fixture(
             "qa/phone_idle_test.gd", "phone-idle.json", "OROM_PHONE_IDLE_OK")

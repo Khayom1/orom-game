@@ -220,6 +220,8 @@ jobs:
           run_gate res://qa/vehicle_test.gd OROM_VEHICLE_OK build/vehicle.log
           run_gate res://qa/phone_test.gd OROM_PHONE_OK build/phone.log
           run_fixed_gate res://qa/phone_lifecycle_test.gd OROM_PHONE_LIFECYCLE_OK build/phone-lifecycle-native.log 120
+          run_gate res://qa/phone_memory_lifecycle_test.gd OROM_PHONE_MEMORY_LIFECYCLE_OK build/phone-memory-lifecycle.log 60
+          if grep -Ei 'ObjectDB instances leaked|resources still in use|RID allocations of type' build/phone-memory-lifecycle.log; then exit 1; fi
           run_gate res://qa/phone_hand_test.gd OROM_PHONE_HAND_OK build/phone-hand.log
           run_fixed_gate res://qa/phone_idle_test.gd OROM_PHONE_IDLE_OK build/phone-idle.log 150
           run_gate res://qa/companion_test.gd OROM_COMPANION_OK build/companion.log
