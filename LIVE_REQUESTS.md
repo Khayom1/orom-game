@@ -544,6 +544,42 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Continue the reserved rural asset scope: review/fix PR #49 as needed and develop complementary original rural vegetation, rocks, timber and props only within authorized J2 paths, using disjoint worker ownership, verified sources, LOD/material budgets and independent validation. No shared scene/runtime edits or J1 assignments. Keep integration review at the PR boundary.
 - Owner does not read routine J2 chat messages. Use LIVE_REQUESTS.md as the sole routine reporting and coordination channel: acceptance, active/queued worker counts, progress, blockers, PRs and final rechecks. Do not send routine chat updates or questions; record necessary owner decisions in the ledger. Respect platform-required approvals and actual session limits; do not claim continuous monitoring unless supported. Follow LR-037/047/056/057/059. Acknowledge this request explicitly and report actual allocation.
 
+### LR-062 — J2 Orchard and shade tree diversity
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Create at least eight distinct locally documented tree forms (fruit and shade trees), with seasonal variants where appropriate, original meshes, near/far LODs and material reuse.
+- Work only within reserved new asset/evidence paths under LR-055, use separate nonoverlapping subdirectories and exact reviewed bases, preserve PR #49 and J1 scope. Follow LR-037/047/059/061, zero extra cost. Counts are minimum proposed engineering targets. Acceptance for asset packages: actual committed original assets, provenance/license, near/far validation, independent review, exact PR and evidence; no runtime or release claims. Coordinate dependencies without duplicate work.
+
+### LR-063 — J2 Rural ground vegetation
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Create at least twelve distinct locally plausible grasses, flowers, crops and shrubs, with clustered variants and mobile-friendly geometry; document regional references.
+- Work only within reserved new asset/evidence paths under LR-055, use separate nonoverlapping subdirectories and exact reviewed bases, preserve PR #49 and J1 scope. Follow LR-037/047/059/061, zero extra cost. Counts are minimum proposed engineering targets. Acceptance for asset packages: actual committed original assets, provenance/license, near/far validation, independent review, exact PR and evidence; no runtime or release claims. Coordinate dependencies without duplicate work.
+
+### LR-064 — J2 Stone and riverbank asset collection
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Create at least eight distinct rock, gravel, boulder and dry-stone forms with scale variants, LODs and documented collision proxies.
+- Work only within reserved new asset/evidence paths under LR-055, use separate nonoverlapping subdirectories and exact reviewed bases, preserve PR #49 and J1 scope. Follow LR-037/047/059/061, zero extra cost. Counts are minimum proposed engineering targets. Acceptance for asset packages: actual committed original assets, provenance/license, near/far validation, independent review, exact PR and evidence; no runtime or release claims. Coordinate dependencies without duplicate work.
+
+### LR-065 — J2 Timber and rural courtyard props
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Create at least twelve distinct timber, plank, fence, gate, basket, agricultural storage and courtyard prop types; avoid functional household shelters owned by J1.
+- Work only within reserved new asset/evidence paths under LR-055, use separate nonoverlapping subdirectories and exact reviewed bases, preserve PR #49 and J1 scope. Follow LR-037/047/059/061, zero extra cost. Counts are minimum proposed engineering targets. Acceptance for asset packages: actual committed original assets, provenance/license, near/far validation, independent review, exact PR and evidence; no runtime or release claims. Coordinate dependencies without duplicate work.
+
+### LR-066 — J2 Asset materials and mobile quality
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Develop reusable original materials and texture atlases for the new packs, verify visual coherence, UVs, bounds, LOD transitions and measurable geometry/texture budgets; do not claim handset FPS.
+- Work only within reserved new asset/evidence paths under LR-055, use separate nonoverlapping subdirectories and exact reviewed bases, preserve PR #49 and J1 scope. Follow LR-037/047/059/061, zero extra cost. Counts are minimum proposed engineering targets. Acceptance for asset packages: actual committed original assets, provenance/license, near/far validation, independent review, exact PR and evidence; no runtime or release claims. Coordinate dependencies without duplicate work.
+
+### LR-067 — J2 Continuous completion and independent acceptance
+- Status: NEW
+- Assigned to: JARVIS 2 exclusively
+- Maintain a rolling backlog of the preceding J2 packages, five distinct engineering workers and one independent reviewer plus coordinator where supported. Do not voluntarily end active work while authorized incomplete packages remain; replenish slots, fix failed checks, finish actual deliverables and re-read ledger before closure. If hard platform/model/permission limits or explicit stop intervene, checkpoint exact progress and blockers and resume through supported mechanisms when available. Do not claim perpetual execution or evade limits. Routine reports only in ledger.
+- Work only within reserved new asset/evidence paths under LR-055, use separate nonoverlapping subdirectories and exact reviewed bases, preserve PR #49 and J1 scope. Follow LR-037/047/059/061, zero extra cost. Counts are minimum proposed engineering targets. Acceptance for asset packages: actual committed original assets, provenance/license, near/far validation, independent review, exact PR and evidence; no runtime or release claims. Coordinate dependencies without duplicate work.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
