@@ -1,0 +1,72 @@
+{
+  "independent_rejections": [
+    {
+      "case": "penultimate_fixed_step_plus_one_us",
+      "reason": "step discontinuity",
+      "rejected": true
+    },
+    {
+      "case": "final_approach_clock_plus_two_us",
+      "reason": "clock discontinuity",
+      "rejected": true
+    },
+    {
+      "case": "six_new_contacts_on_terminal_boundary",
+      "reason": "collision: independent impact data required",
+      "rejected": true
+    },
+    {
+      "case": "late_loaded_wheel_removed_consistently",
+      "reason": "missing tire support",
+      "rejected": true
+    },
+    {
+      "case": "5mm_near_terminal_teleport_under_speed_ceiling",
+      "reason": "velocity-position discontinuity",
+      "rejected": true
+    },
+    {
+      "case": "position_and_velocity_coedited_at_terminal_to_pass_pos_residual",
+      "reason": "impulse discontinuity",
+      "rejected": true
+    },
+    {
+      "case": "actual_native_wall_contacts_masked",
+      "reason": "velocity-position discontinuity",
+      "rejected": true
+    }
+  ],
+  "input_sha256": {
+    "good": "98476564362f647d997631dcd96770dc37c37bb1f5f52554d6173adefb097eaa",
+    "producer_receipt": "1fa1f449c43163939d76d70ee6c2c25169fdb2416af0c8a3002803e0f2ab383c",
+    "wall": "3a733ad2ec8cbff672bae82a4b9a2a8ce3010442256104a9aae776b93fb1e59b"
+  },
+  "isolated_fresh_godot_captures": 4,
+  "oracle_planar_micrometres": {
+    "hard_brake_command_um": 9366298.188239262,
+    "path_um": 33784962.029572055,
+    "powered_um": 20344202.410877082
+  },
+  "positive_exact": true,
+  "reference_sample": {
+    "distance_m": 33,
+    "duration_s": 8,
+    "engine_on_s": 8,
+    "hard_brake_m": 9,
+    "powered_distance_m": 20,
+    "sample_id": 1
+  },
+  "source_sha256": {
+    "capture.gd": "ba8ae600350d5734a56238e8f80db1456b0d02c1463e5d44f6b99ab320834e9a",
+    "probe.gd": "6dec9c8ee98a547e1b3fb42bbaae2583a7af84d039231f129bd0413548567e74",
+    "replay.py": "ceb43331d0c97b7c9dec60d434f1a7f2cdd10d80bba794fe700b10a55babbf29",
+    "telemetry.py": "d45a723f85456c02324518fe9791b95a1aa2fa50da5e2b47c3ed4932d07874e3"
+  },
+  "syntactic_limits_accepted": {
+    "accepted_by_generic_receipt_not_exact_fresh_trace": true,
+    "requires_authenticated_capture_and_placement_for_runtime": true,
+    "soft_brake_commands_relabelled_hard_edited_m": 12,
+    "soft_brake_commands_relabelled_hard_original_m": 9,
+    "whole_trace_18m_x_8m_z_translation_same_metrics": true
+  }
+}
