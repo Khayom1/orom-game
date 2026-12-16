@@ -1,0 +1,109 @@
+{
+  "actual_android_presentation_verified": false,
+  "advisory_default_off": true,
+  "apk_or_ci_executed": false,
+  "baseline_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "baseline_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "candidate_files": {
+    "README.md": {
+      "bytes": 15812,
+      "sha256": "8c8ceee6f848f735a874acb6b2efb8580aa23c0be8b4285c3bd287623078b3a8"
+    },
+    "analyze_perf.py": {
+      "bytes": 20379,
+      "sha256": "3e73bf1c5915471e7027362c1c8dff381d6033fb897f4fa62680f71009669d2d"
+    },
+    "fixtures/synthetic-aba.json": {
+      "bytes": 392459,
+      "sha256": "4b1235a93916cde23c2d553bdfe2ad53bdd44404e54a8348da0d2e9975ceb58d"
+    },
+    "game/lr103_perf/a35_frame_windows.gd": {
+      "bytes": 6131,
+      "sha256": "c896346ae9c195ca160bd5c0489c63d9a952e1ea4cca60b7d831089e5349369f"
+    },
+    "game/lr103_perf/a35_render_trial.gd": {
+      "bytes": 13167,
+      "sha256": "4afc0acda5d02c757a5a7b1b7244ca06e344ffbeb417d935520712ead3c6299e"
+    },
+    "generate_fixtures.py": {
+      "bytes": 5976,
+      "sha256": "079c81b680b611f08b5d9daf148238a25d30e216a6f33180d21abb05df6f6963"
+    },
+    "qa/lr103_trial_contract.gd": {
+      "bytes": 9545,
+      "sha256": "9a2798a321baa8410067d6f3bb467e13735ddc27ba55e5e6b2a6cf6340fa703f"
+    },
+    "qa/replay_source_guards.py": {
+      "bytes": 17374,
+      "sha256": "c981dc77d4f1327227b0ac6cd8e47a14edac692c164fe8992793b4ce1b2441ae"
+    },
+    "qa/source-guards-replay.json": {
+      "bytes": 3286,
+      "sha256": "2f67de54ce672e3f36cf1a73260f087524885d517e62e3134a74094de557ffa2"
+    },
+    "source-replay.json": {
+      "bytes": 102935,
+      "sha256": "cf6c72b33320df4b51ab81ae17fce0dbd9bf02ae0919016a7aad817e71e6a5cf"
+    },
+    "stock.lock.json": {
+      "bytes": 3829,
+      "sha256": "6768649cd2a090faaa5307567c6c6d8552d9727fe36228e08999fb530755fb42"
+    },
+    "stock_benchmark_ingest.py": {
+      "bytes": 5047,
+      "sha256": "263dd75d766dc376131866d5ee8dac63476c375cec2175aa7855cf08d8fe8cce"
+    },
+    "test_perf.py": {
+      "bytes": 17915,
+      "sha256": "68abc02a7bda1aeaaa94ff6b352796954eae95122a3d871e44b9a21e10f44623"
+    }
+  },
+  "engine_fixture_executed": false,
+  "guards": [
+    "ordered observed output framebuffer, refresh/cap/effective pacing and protected settings equality",
+    "raw interval identity independent of visit, origin, route, serial, token and epoch; no physical independence inference",
+    "Balanced q=1 adaptive only and same approved stock/protection context",
+    "strict >100 and >250 ms elapsed-rate nonregression vs both stock brackets",
+    "exact observed goal and lease/epoch/window with preregistration and monotonic bounds"
+  ],
+  "handoff_exclusions": [
+    "exact unchanged original source reference tree",
+    "runtime hookup or scale writer",
+    "native engine/seat/physical measurements",
+    "release/deployment"
+  ],
+  "independent_physical_visits_verified": false,
+  "measured_android_memory_thermal_or_gpu_verified": false,
+  "native_runtime_started": false,
+  "physical_device_verified": false,
+  "predecessor_v1_1_held_manifest_sha256": "2d133fd14861d00c9dd0dba94a85d64bfc68b8f100a0303076ecce50050d955a",
+  "predecessor_v1_1_independent_hold_sha256": "edbd7045e41ada0f64d16adb8401ee4f5a116d9e05eb10774929f0f689ed5bc3",
+  "schema": "orom.lr103.a35-readiness-artifact/1.2",
+  "scope": "isolated offline exact-stock, synthetic ABA evidence and default-off advisory source",
+  "source_acceptance": "author_verified_for_independent_review_only",
+  "stock_bytes": 425779,
+  "stock_files": 18,
+  "stock_import_api_spelling": "4.6.3-stable (official)",
+  "stock_lock_sha256": "6768649cd2a090faaa5307567c6c6d8552d9727fe36228e08999fb530755fb42",
+  "stock_runtime_default_unchanged": true,
+  "synthetic": {
+    "independently_witnessed_device_frames": 0,
+    "numeric_eligible_rows_before_clone_guard": 7,
+    "raw_intervals": 10521,
+    "raw_trace_triplets": 26,
+    "reused_raw_triplet_rows": 2,
+    "source": "synthetic_generated_no_engine_no_device",
+    "stable_synthetic_repeated_profiles": 1
+  },
+  "verification": {
+    "byte_identical_replays_in_both_modes": true,
+    "portable_tests_each_mode": 12,
+    "python_modes": [
+      "-IB",
+      "-IOB"
+    ],
+    "restricted_gdscript_source_fragment_controls": 69,
+    "standalone_gdtoolkit_version": "4.5.0",
+    "standalone_syntax_files": 3
+  }
+}

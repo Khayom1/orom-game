@@ -1,0 +1,97 @@
+{
+  "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "repo": "Khayom1/orom-game",
+  "sources": {
+    ".github/workflows/android.yml": {
+      "bytes": 57286,
+      "git_blob": "78e95dff30f5705d27bc4f54928f6ad6d0e4c784",
+      "sha256": "97540fb286f9f5eb770f843c69a3473b44a2551b3ee4edc97fdb07919106739c"
+    },
+    "export_presets.cfg": {
+      "bytes": 1767,
+      "git_blob": "e1f69bf7577c02531c13be4e100af139ca9bef05",
+      "sha256": "9af503d9eaa63043238175da1371d3fa1a467c847c693dcd6dd1af7ac11f4ed1"
+    },
+    "game/atmosphere.gd": {
+      "bytes": 5352,
+      "git_blob": "b47acb9b5459d5854127c31cc35f3102696e7029",
+      "sha256": "f4f2e7c07c43827e757c54336b865ce1881da12e1e23eb5f9f19366867486885"
+    },
+    "game/device_benchmark.gd": {
+      "bytes": 22345,
+      "git_blob": "8440ea5b2a4333c478f06ab112d5ffff00e8a88d",
+      "sha256": "e0584aab43fd72e4ae27e5e691c2c07d4cbf1a373d0bfb44d9467b47ae845e9e"
+    },
+    "game/lodges.gd": {
+      "bytes": 12845,
+      "git_blob": "003709c75623f4449e6385cf8f93202eef5aef4d",
+      "sha256": "fe6faa0695bb13b6049da37cf3fad2297b6138eeead3feaa30f1e8230fbe4e0e"
+    },
+    "game/main.gd": {
+      "bytes": 46651,
+      "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+      "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+    },
+    "game/nature.gd": {
+      "bytes": 19255,
+      "git_blob": "0bcc1f17a4d76d52803318ac39776fe95525ae9d",
+      "sha256": "88f45ca7402181f6a7d3f253bc257e73e32915edb7ed9a5f2f695038d5ea457c"
+    },
+    "game/performance_meter.gd": {
+      "bytes": 7300,
+      "git_blob": "3e259dbf1452a7013868d472551e21d0488d1060",
+      "sha256": "5bf465c6965493c45d90d0b5f17110d8607a242c9a3ddf82acd5542c3c97334f"
+    },
+    "game/render_budget.gd": {
+      "bytes": 1864,
+      "git_blob": "955431ef6a10adec104fb2659724cd7230c3b508",
+      "sha256": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f"
+    },
+    "game/rural_life.gd": {
+      "bytes": 55467,
+      "git_blob": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+      "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+    },
+    "game/rural_world.gd": {
+      "bytes": 30771,
+      "git_blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+      "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+    },
+    "game/settings_panel.gd": {
+      "bytes": 9563,
+      "git_blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+      "sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+    },
+    "game/settlement.gd": {
+      "bytes": 30759,
+      "git_blob": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+    },
+    "game/village_residents.gd": {
+      "bytes": 33856,
+      "git_blob": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6",
+      "sha256": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8"
+    },
+    "game/world_stream.gd": {
+      "bytes": 38607,
+      "git_blob": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+      "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+    },
+    "project.godot": {
+      "bytes": 826,
+      "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    },
+    "qa/render_budget_test.gd": {
+      "bytes": 3634,
+      "git_blob": "7608472af7488c6f6d1b711944f252f558f46ad9",
+      "sha256": "661efaa49f98d83b8f6fa212439141eccdbf6784e051ca0305c579cabe297358"
+    },
+    "tools/render_budget_probe.py": {
+      "bytes": 47631,
+      "git_blob": "d404dbc9056c2a54b2036980b328f67f6fb349d9",
+      "sha256": "2694f030dcaa78c0c0d0170c5959b84b219d00c776e93370bb36d26d399c0025"
+    }
+  },
+  "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}
