@@ -1,0 +1,163 @@
+{
+  "CI_or_APK": false,
+  "accepted_receiver": {
+    "actual_post_menu_refusal_predicate": {
+      "changed_checkpoint_phase": true,
+      "lost_movement": true,
+      "lost_reservation": true,
+      "none": false,
+      "sink_retired": true,
+      "synchronous_deadline_crossed": true,
+      "writer_armed": true,
+      "wrong_menu_event": true
+    },
+    "actual_predicates_on_fake_nodes": {
+      "continue:changed_sidecar": false,
+      "continue:departed_reattached": false,
+      "continue:detached_checkpoint": false,
+      "continue:detached_main": false,
+      "continue:enabled_writer": false,
+      "continue:none": true,
+      "continue:not_offline": false,
+      "continue:null_lan": false,
+      "continue:null_products": false,
+      "continue:parent_replaced": false,
+      "continue:revoked_main": false,
+      "continue:unmanaged_main": false,
+      "continue:wrong_checkpoint": false,
+      "continue:wrong_checkpoint_tree": false,
+      "continue:wrong_path": false,
+      "continue:wrong_phase": false,
+      "new:changed_sidecar": false,
+      "new:departed_reattached": false,
+      "new:detached_checkpoint": false,
+      "new:detached_main": false,
+      "new:enabled_writer": false,
+      "new:none": true,
+      "new:not_offline": false,
+      "new:null_lan": false,
+      "new:null_products": false,
+      "new:parent_replaced": false,
+      "new:revoked_main": false,
+      "new:unmanaged_main": false,
+      "new:wrong_checkpoint": false,
+      "new:wrong_checkpoint_tree": false,
+      "new:wrong_path": false,
+      "new:wrong_phase": false
+    },
+    "author_replay_stdout_sha256": "f9f4febfc2af5a100912de4b9ad53615d6bac0782f3bd26a8a4caf26dd541848",
+    "holds": [
+      "no actual router/mount/sink",
+      "no native input or restore",
+      "no writer promotion",
+      "no existing profile or mobile claims"
+    ],
+    "overlay_tree_source_only": "95f163d6c68bf97b0e996ccec8276dd2d822ee1e",
+    "peer_posix": {
+      "independent_controls": {
+        "positive": 5,
+        "refused": 8
+      },
+      "namespace_refusals": {
+        "marker_changed": {
+          "probe": "held",
+          "same_old_lease": false
+        },
+        "marker_replaced": {
+          "probe": "held",
+          "same_old_lease": false
+        },
+        "root_missing": {
+          "probe": "held",
+          "same_old_lease": false
+        },
+        "root_replaced": {
+          "probe": "held",
+          "same_old_lease": false
+        }
+      },
+      "scope": "labeled disposable POSIX only"
+    },
+    "policy": "b5a035bf9c5f49faaf3925de3ff7b302c6b2d7308d842683b9a7154e606486a8",
+    "proof_level": "exact isolated source and disposable synthetic fixture only",
+    "receiver": "c647c1e239116b63c1727530a7b3317d2ac1276de6df5a6f15b5e24e51464f75",
+    "resolved_own_direct_edges": [
+      "game/lr103_legacy/legacy_relationships_bridge.gd",
+      "game/lr103_solo/solo_receiver_policy.gd",
+      "game/village_start_adapter.gd"
+    ],
+    "resolved_reachable_edges": 177,
+    "source_receipt": "f9f4febfc2af5a100912de4b9ad53615d6bac0782f3bd26a8a4caf26dd541848",
+    "unhydrated_historical_runtime_loads": [
+      [
+        "game/audio_manager.gd",
+        "assets/audio/reflections.ogg"
+      ],
+      [
+        "game/bird.gd",
+        "assets/wildlife/sparrow.glb"
+      ],
+      [
+        "game/character_visual.gd",
+        "assets/characters/player_arms.glb"
+      ]
+    ]
+  },
+  "base_arbiter_manifest": "26f98e96bda734ca8ae62212b99eec498ebada07333c7b1c4393cc4d4788b2e1",
+  "base_arbiter_tree": "dda628bacba165064d0129dd28c5d85759608018",
+  "native_acceptance_contract_sha256": "b02519b615c7459d37a74c80ea8a1474961fd5dddbf3bf0d79f46dfef2deb811",
+  "private_J1_tree_accessed": false,
+  "real_saves_read": false,
+  "runtime_mounted_or_tested": false,
+  "superseded_v1": {
+    "detachment_guard_missing": true,
+    "false_live_scene_acceptances": [
+      "new:detached_main",
+      "new:detached_checkpoint",
+      "new:unmanaged_main",
+      "new:revoked_main",
+      "new:parent_replaced",
+      "new:wrong_checkpoint_tree",
+      "new:departed_reattached",
+      "continue:detached_main",
+      "continue:detached_checkpoint",
+      "continue:unmanaged_main",
+      "continue:revoked_main",
+      "continue:parent_replaced",
+      "continue:wrong_checkpoint_tree",
+      "continue:departed_reattached"
+    ],
+    "known_temp_ownership_defects": {
+      "marker_changed": {
+        "probe": "empty",
+        "same_old_lease": true
+      },
+      "marker_replaced": {
+        "probe": "empty",
+        "same_old_lease": true
+      },
+      "root_missing": {
+        "probe": "empty",
+        "same_old_lease": true
+      },
+      "root_replaced": {
+        "probe": "empty",
+        "same_old_lease": true
+      }
+    },
+    "old_dependency_pin": "49e68d4c4673a5661eed9e230f0338165a5dcd7418c3df9241b8fab622adbaf4",
+    "old_nested_legacy_preload_absent": true,
+    "post_menu_checkpoint_and_deadline_guard_missing": true,
+    "scope": "superseded v1 only; do not adopt"
+  },
+  "superseded_v2_deadline_predicate": {
+    "changed_checkpoint_phase": true,
+    "lost_movement": true,
+    "lost_reservation": true,
+    "none": false,
+    "sink_retired": true,
+    "synchronous_deadline_crossed": false,
+    "writer_armed": true,
+    "wrong_menu_event": true
+  }
+}
