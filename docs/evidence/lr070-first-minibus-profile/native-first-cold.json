@@ -1,0 +1,153 @@
+{
+  "exact_stock": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+  "diagnostic_source": "bc84cab7830e6232e80b06c08deb3093239adf9b",
+  "warning_or_error_free": true,
+  "passes": [
+    "stock",
+    "scratch_instrumented"
+  ],
+  "overlay_provenance": {
+    "overlays_sha256": {
+      "game/fleet_parking_stream.gd": "a7370feba63af70a8d0441df2eee8f5fa75680ea123ae9040a06e3d4c58a8dc9",
+      "game/passenger_minibus.gd": "9424baeb261423b035beb2ce56f9ae5c19e2670cda89dfa3cc2d00ad11557029"
+    },
+    "purpose": "temporary passive wall-time timestamps only; no release inputs",
+    "source_sha256": {
+      "game/fleet_parking_stream.gd": "d9d357cfa778d40af5d1db61fe2e36b11bca86b500b3e50fa5ef4540babe3dfe",
+      "game/minibus_art.gd": "d1b2f5c8e7020767dd1f74806b29de2b6640334ca2a42ea64cbcd47842d76a9d",
+      "game/model.gd": "6e1f9fda918e070a8d2e5a662310bc82b5979238ae70bbe7b2c827e1cfa48dc2",
+      "game/passenger_minibus.gd": "e81866d67e0861abbdc520596c4a4f81409c2e03f9bff7afcdc7b0a422615f8d"
+    },
+    "stock_commit": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+    "target_bay": "pool_sarband_02"
+  },
+  "source_inputs": {
+    "validated_license_inventory_paths": 21,
+    "identical_runtime_files": 589,
+    "stale_terrain_bakes_excluded": true
+  },
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "scope": "one matched ordinary cold desktop headless attachment; profile is time, not diagnosis of I/O or Android",
+  "plain": {
+    "engine": "4.6.3-stable (official)",
+    "engine_peak_static_bytes": 254719133,
+    "frame_median_usec": 24207,
+    "frame_p95_usec": 40582,
+    "frame_peak_usec": 98046,
+    "frame_samples": 56,
+    "instrumented": false,
+    "native_process": {
+      "elapsed_wall_s": 6.90675,
+      "filesystem_block_inputs": 4648,
+      "filesystem_block_outputs": 0,
+      "major_faults": 4,
+      "minor_faults": 101090,
+      "rss_peak_kib": 391680,
+      "system_cpu_s": 0.60194,
+      "user_cpu_s": 7.45705
+    },
+    "observer": "(-77.01027, 332.2931)",
+    "parked": {
+      "attaches": 1,
+      "available_bays": 17,
+      "awake_peak": 0,
+      "construction_peak_usec": 0,
+      "detaches": 0,
+      "native_space_queries": 5,
+      "offline_only": true,
+      "rejected": {},
+      "resident": [
+        "pool_sarband_02"
+      ],
+      "resident_peak": 1
+    },
+    "problems": [],
+    "receipt": {
+      "arrived_at_usec": 5964990,
+      "art": {},
+      "attach_peak_usec": 76871,
+      "id": "pool_sarband_02",
+      "kind": "minibus",
+      "parking": {},
+      "ready": {}
+    },
+    "scope": "headless stage wall timings; not stage CPU/I/O attribution, overall speed or device evidence",
+    "startup_usec": 2779586,
+    "stock_slots": 4,
+    "target": "pool_sarband_02",
+    "total_until_target_usec": 4288999,
+    "waiting_for_real_cold_park_usec": 1509362
+  },
+  "instrumented": {
+    "engine": "4.6.3-stable (official)",
+    "engine_peak_static_bytes": 254431853,
+    "frame_median_usec": 26977,
+    "frame_p95_usec": 45803,
+    "frame_peak_usec": 123218,
+    "frame_samples": 49,
+    "instrumented": true,
+    "native_process": {
+      "elapsed_wall_s": 5.9444,
+      "filesystem_block_inputs": 0,
+      "filesystem_block_outputs": 0,
+      "major_faults": 0,
+      "minor_faults": 81373,
+      "rss_peak_kib": 389576,
+      "system_cpu_s": 0.42939,
+      "user_cpu_s": 6.74292
+    },
+    "observer": "(-77.01027, 332.2931)",
+    "parked": {
+      "attaches": 1,
+      "available_bays": 17,
+      "awake_peak": 0,
+      "construction_peak_usec": 0,
+      "detaches": 0,
+      "native_space_queries": 5,
+      "offline_only": true,
+      "rejected": {},
+      "resident": [
+        "pool_sarband_02"
+      ],
+      "resident_peak": 1
+    },
+    "problems": [],
+    "receipt": {
+      "arrived_at_usec": 5670197,
+      "art": {
+        "author_mesh_sections_usec": 32814,
+        "door_branches_and_pivots_usec": 290,
+        "lights_and_gauges_usec": 479,
+        "total_usec": 33583
+      },
+      "attach_peak_usec": 90863,
+      "id": "pool_sarband_02",
+      "kind": "minibus",
+      "parking": {
+        "add_child_ready_usec": 33987,
+        "checkpoint_attach_usec": 53,
+        "class_load_usec": 55409,
+        "class_not_in_local_factory_cache": true,
+        "class_present_in_resource_cache": false,
+        "configure_usec": 62,
+        "entry_usec": 9,
+        "finalize_usec": 15,
+        "instance_new_usec": 1328,
+        "total_usec": 90863
+      },
+      "ready": {
+        "art_and_attachments_usec": 33593,
+        "audio_lookup_nodes_usec": 91,
+        "rigid_body_colliders_usec": 188,
+        "shadows_controls_usec": 54,
+        "total_usec": 33926
+      }
+    },
+    "scope": "headless stage wall timings; not stage CPU/I/O attribution, overall speed or device evidence",
+    "startup_usec": 2842317,
+    "stock_slots": 4,
+    "target": "pool_sarband_02",
+    "total_until_target_usec": 4384267,
+    "waiting_for_real_cold_park_usec": 1541891
+  }
+}

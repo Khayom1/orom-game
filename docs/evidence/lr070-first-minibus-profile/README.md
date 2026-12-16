@@ -57,6 +57,46 @@ A deliberate initial test harness path error was corrected before this receipt.
 The accepted test set confirms only two generated overlay files, original
 inputs unchanged, exact action counts still present, duplicate/missing-anchor
 rejection, tampered-source rejection, and no writing inside the original tree
-or to a symlink destination. The native one-body matched probe has **not run**.
-No timings from this instrumentation, performance fix, playable release or
-physical device proof are claimed.
+or to a symlink destination. The native one-body matched probe completed as recorded below. No performance
+fix, playable release or physical device proof is claimed.
+
+## Exact matched native diagnostic
+
+Official Godot **4.6.3.stable.7d41c59c4**, exact #38
+`f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8`, diagnostic source
+`bc84cab7830e6232e80b06c08deb3093239adf9b`. Two independent private trees had the same cached
+import inputs and identical fixture, verified against 21 listed hashes and
+589 runtime file hashes. Prior stale terrain-bake outputs were excluded on
+both. The instrumented tree alone received the two temporary overlays. Both
+clean processes observed the same isolated Sarband vantage, sole real
+`pool_sarband_02` minibus, parked-extra peak one, four original fleet slots
+and 17 mapped bays.
+
+| Actual first-attach wall stage | Instrumented run |
+| --- | ---: |
+| Uncached class Script load | 55.409 ms |
+| Instance new | 1.328 ms |
+| Ordinary configure | 0.062 ms |
+| Native add-child/ready (includes authored geometry) | 33.987 ms |
+| Checkpoint attach | 0.053 ms |
+| Entry and post-ready finalize | 0.024 ms |
+| Total measured attach | 90.863 ms |
+
+Within native ready, original procedural mesh sections took **32.814 ms**,
+audio lookup/player nodes **0.091 ms**, rigid-body/colliders **0.188 ms**,
+doors/pivots **0.290 ms** and lights/gauges **0.479 ms**. Class Script was
+absent in both the parking registry and the engine ResourceLoader cache at
+the observation boundary. In this instrumented sample, Script load and
+original mesh authoring together account for about **97%** of the attach
+wall interval. Audio and checkpoint work did not dominate.
+
+The uninstrumented stock attach was **76.871 ms** versus the probe's
+90.863 ms, so do not quote the second result as a calibrated stock timing or
+subtract that difference as proven probe overhead. The first process saw
+4 major faults and 4,648 filesystem input blocks; the second saw 0 and 0:
+likely different OS/cache conditions despite equal inputs/fresh profiles.
+Actual process-level CPU/fault/RSS and raw nested stage receipts are in
+[native-first-cold.json](native-first-cold.json). Measured phase intervals
+are wall-time snapshots, not isolated I/O/CPU, render, FPS, or device
+profiles. No optimization, proactive loading, menu stall, or release is
+introduced by this diagnostic.
