@@ -1,0 +1,52 @@
+{
+  "actor_facts": 24,
+  "ambient_and_semantic_rate_boundaries": 4,
+  "audience_ordered_slot_cases": 16,
+  "audio_files_opened": 0,
+  "authored_cases_replayed": {
+    "-IB": 45,
+    "-OB": 45
+  },
+  "authored_households": 9,
+  "base_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidate_bytes": 160212,
+  "candidate_files": 13,
+  "candidate_rules": 58,
+  "different_audience_interruption_or_cancel_refused": true,
+  "exact_baseline_blobs": 12,
+  "exact_old_caption_manifest_rows": 6,
+  "family_prompt_answers": 72,
+  "file_hashes": {
+    "README.md": "28e7188010fdb7a67db3b29c2d8d72f72a1668eb7237735df235f9179ddb115c",
+    "audit_baseline.py": "8d4115c0e4ce3b79d71c03dc92abcfed29e3fb4bec45211b706b88e44d2fc6dd",
+    "check_native_contract.gd": "eb29e07e7df6edc84474786f800204709b7604259112405542ac4a2838f80fd3",
+    "contextual_dialogue.py": "a2b263b00c833a120793fb34b3cc131a1c7d2ddf26c121ad47fb55ce238adf8f",
+    "corpus.tg.json": "5737db900adc88bec214693b7590dd2e32818c15c52a560fd2fc492219d869f1",
+    "dialogue_context_native.gd": "00e8568af83de1473dcf4e0af51fb4a8445ddf7268ccc6bcd4a711416062b4f8",
+    "dialogue_host_bridge.gd": "481ff1f7810227a747c0507483dc1bdba6b88822cec9dbd4cd956bfc0fb07699",
+    "generate_native_trace.py": "297311990d231ae1f11142a073df085e23039dd3b5e86e9688db4147d37a708e",
+    "native-trace.json": "4351ae35c9711af6bcc545bf215a82336ced6e09e08e5d06051b25308469b3a7",
+    "source-evidence.json": "a395378867e21496e2de78fccda293365c247bc8c97c8537119cf75c166f1877",
+    "source-lock.json": "8062039317eda3beebd819a2fd212f19490768b3d73620bd6585b842327970f4",
+    "source-parser-receipt.json": "d0e920c0523fe482f43f0ec537a6a266865c1be5b3a99a8d76e9ad9dd87f61b0",
+    "test_contextual_dialogue.py": "bf1b8da57af89bfa3cf8340e60c0a951ac633c56d53cf6d4e30cbf5591d1b6b9"
+  },
+  "live_offer_and_caption_restore_refused": true,
+  "native_execution": false,
+  "native_sources_parsed": 3,
+  "native_trace_prepared_ops": 46,
+  "runtime_integration": false,
+  "same_audience_interruption": true,
+  "same_instance_restore_preserves_incident_ambient_repeat_gates": true,
+  "same_instance_restore_rewinds_clock": false,
+  "source_rating": "PASS",
+  "unknown_or_no_relevant_intent_cases": 24,
+  "weather_threshold_cases": {
+    "approach": 12,
+    "dry": 4,
+    "fog": 48,
+    "light": 8,
+    "rain": 64,
+    "wind": 24
+  }
+}

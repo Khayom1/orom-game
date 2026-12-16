@@ -1,0 +1,1888 @@
+{
+  "cases": [
+    {
+      "authority": false,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "host_authority"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "ask_weather",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 90,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 0
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 351,
+        "ok": true,
+        "token": 1
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "ask_weather",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 90,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 1
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p0",
+        "duration_ms": 2606,
+        "expires_ms": 2617,
+        "id": "d102_weather_light",
+        "legacy_id": "",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Фарзона",
+        "speaker_id": "farzona",
+        "text": "Борон майда-майда меборад.",
+        "token": 1,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "ask_weather",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 90,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 11,
+      "ready": true,
+      "token": 1
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "invalid_context"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "unknown",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 20
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "speech_busy"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "daler",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "talk",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 30
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "not_near_clear_and_available"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "talk",
+        "line_clear": false,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 40
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "speech_busy"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p1",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 200,
+        "event_id": 10,
+        "fog": 0,
+        "hazard": "crowd",
+        "intent": "warning",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 60
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 450,
+        "ok": true,
+        "token": 2
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 200,
+        "event_id": 10,
+        "fog": 0,
+        "hazard": "crowd",
+        "intent": "warning",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 100
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p0",
+        "duration_ms": 2998,
+        "expires_ms": 3108,
+        "id": "d102_warning_crowd",
+        "legacy_id": "space_01",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "p0",
+        "replace_token": 1,
+        "speaker": "Фарзона",
+        "speaker_id": "farzona",
+        "text": "Мешавад каме ҷой диҳед? Ташаккур.",
+        "token": 2,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 200,
+        "event_id": 10,
+        "fog": 0,
+        "hazard": "crowd",
+        "intent": "warning",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 110,
+      "ready": true,
+      "token": 2
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "incident_already_spoken"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 200,
+        "event_id": 10,
+        "fog": 0,
+        "hazard": "crowd",
+        "intent": "warning",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 150
+    },
+    {
+      "audience": "p1",
+      "authority": true,
+      "call": "cancel",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "stale_cancellation"
+      },
+      "now": 180,
+      "reason": "range_lost",
+      "token": 2
+    },
+    {
+      "audience": "p0",
+      "authority": true,
+      "call": "cancel",
+      "expected": {
+        "action": "cancel",
+        "audience": "p0",
+        "ok": true,
+        "reason": "range_lost",
+        "token": 2
+      },
+      "now": 200,
+      "reason": "range_lost",
+      "token": 2
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 1350,
+        "ok": true,
+        "token": 3
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_rustam",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_open",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_mavluda",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 1000
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p0",
+        "duration_ms": 3278,
+        "expires_ms": 4288,
+        "id": "d102_family_rain_open",
+        "legacy_id": "",
+        "next_intent": "family_answer",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Рустам",
+        "speaker_id": "bog_rustam",
+        "text": "То борон қатъ шавад, дар хона бимонем?",
+        "token": 3,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_rustam",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_open",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_mavluda",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 1010,
+      "ready": true,
+      "token": 3
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "no_live_turn"
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_mavluda",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_answer",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_rustam",
+        "to_state": "ready",
+        "turn": 3,
+        "wind": 250
+      },
+      "now": 4438
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "wrong_turn_partner"
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_said",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_answer",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_zebo",
+        "to_state": "ready",
+        "turn": 3,
+        "wind": 250
+      },
+      "now": 4539
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "no_relevant_rule"
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_mavluda",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_answer",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_rustam",
+        "to_state": "ready",
+        "turn": 3,
+        "wind": 250
+      },
+      "now": 4540
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 4891,
+        "ok": true,
+        "token": 4
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_mavluda",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_answer",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_rustam",
+        "to_state": "ready",
+        "turn": 3,
+        "wind": 250
+      },
+      "now": 4541
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p0",
+        "duration_ms": 3614,
+        "expires_ms": 8165,
+        "id": "d102_family_rain_answer",
+        "legacy_id": "",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Мавлуда",
+        "speaker_id": "bog_mavluda",
+        "text": "Ҳа, аввал каме мунтазир шавем. Баъд мебинем.",
+        "token": 4,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_mavluda",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_answer",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_rustam",
+        "to_state": "ready",
+        "turn": 3,
+        "wind": 250
+      },
+      "now": 4551,
+      "ready": true,
+      "token": 4
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "ambient_quiet"
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_said",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_open",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_zebo",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 12000
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "stale_incident"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 2600,
+        "event_id": 88,
+        "fog": 0,
+        "hazard": "stone",
+        "intent": "warning",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 13000
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 20350,
+        "ok": true,
+        "token": 5
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 20000
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "presenter_declined"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 20025,
+      "ready": false,
+      "token": 5
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 21350,
+        "ok": true,
+        "token": 6
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 21000
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "stale_offer"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 21400,
+      "ready": true,
+      "token": 6
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 21850,
+        "ok": true,
+        "token": 7
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 21500
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p0",
+        "duration_ms": 3614,
+        "expires_ms": 25124,
+        "id": "d102_hello_morning",
+        "legacy_id": "",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Фарзона",
+        "speaker_id": "farzona",
+        "text": "Субҳ ба хайр! Корҳоятон чӣ хел пеш мераванд?",
+        "token": 7,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 21510,
+      "ready": true,
+      "token": 7
+    },
+    {
+      "audience": "p0",
+      "authority": true,
+      "call": "cancel",
+      "expected": {
+        "action": "cancel",
+        "audience": "p0",
+        "ok": true,
+        "reason": "presenter_refused",
+        "token": 7
+      },
+      "now": 22000,
+      "reason": "presenter_refused",
+      "token": 7
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p1",
+        "deadline_ms": 23450,
+        "ok": true,
+        "token": 8
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p1",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "talk",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 23100
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "wrong_audience"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p2",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "talk",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 23110,
+      "ready": true,
+      "token": 8
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p1",
+        "duration_ms": 3614,
+        "expires_ms": 26725,
+        "id": "d102_talk_lake",
+        "legacy_id": "",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Фарзона",
+        "speaker_id": "farzona",
+        "text": "Садои мавҷҳо форам аст. Каме ҳамин ҷо истем?",
+        "token": 8,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "farzona",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p1",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "talk",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 23111,
+      "ready": true,
+      "token": 8
+    },
+    {
+      "call": "state",
+      "expected": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    },
+    {
+      "authority": true,
+      "call": "restore",
+      "expected": false,
+      "now": 23112,
+      "state": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    },
+    {
+      "audience": "p1",
+      "authority": true,
+      "call": "cancel",
+      "expected": {
+        "action": "cancel",
+        "audience": "p1",
+        "ok": true,
+        "reason": "paused",
+        "token": 8
+      },
+      "now": 23200,
+      "reason": "paused",
+      "token": 8
+    },
+    {
+      "audience": "p3",
+      "authority": true,
+      "call": "legacy",
+      "expected": 1,
+      "now": 25000,
+      "state": {
+        "firuz": {
+          "encounters": 9,
+          "recent": [
+            "greet_03",
+            "unknown"
+          ]
+        }
+      }
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p3",
+        "deadline_ms": 25351,
+        "ok": true,
+        "token": 9
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "firuz",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p3",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 25001
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p3",
+        "duration_ms": 2942,
+        "expires_ms": 27953,
+        "id": "d102_hello_again",
+        "legacy_id": "",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Фирӯз",
+        "speaker_id": "firuz",
+        "text": "Боз салом. Аз дидани шумо шодам.",
+        "token": 9,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "firuz",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p3",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "greet",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "lake",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 25011,
+      "ready": true,
+      "token": 9
+    },
+    {
+      "call": "state",
+      "expected": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          },
+          {
+            "audience": "p3",
+            "encounters": 10,
+            "pair": [
+              "firuz",
+              "player"
+            ],
+            "recent": [
+              "d102_hello_lake",
+              "d102_hello_again"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    },
+    {
+      "authority": true,
+      "call": "restore",
+      "expected": false,
+      "now": 100,
+      "state": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          },
+          {
+            "audience": "p3",
+            "encounters": 10,
+            "pair": [
+              "firuz",
+              "player"
+            ],
+            "recent": [
+              "d102_hello_lake",
+              "d102_hello_again"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    },
+    {
+      "authority": true,
+      "call": "restore",
+      "expected": true,
+      "now": 40000,
+      "state": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          },
+          {
+            "audience": "p3",
+            "encounters": 10,
+            "pair": [
+              "firuz",
+              "player"
+            ],
+            "recent": [
+              "d102_hello_lake",
+              "d102_hello_again"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "no_live_turn"
+      },
+      "frame": {
+        "activity": "family_time",
+        "actor": "bog_mavluda",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "family_answer",
+        "line_clear": true,
+        "minute": 430,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "home",
+        "rain": 800,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "bogiston",
+        "to": "bog_rustam",
+        "to_state": "ready",
+        "turn": 3,
+        "wind": 250
+      },
+      "now": 40100
+    },
+    {
+      "call": "state",
+      "expected": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          },
+          {
+            "audience": "p3",
+            "encounters": 10,
+            "pair": [
+              "firuz",
+              "player"
+            ],
+            "recent": [
+              "d102_hello_lake",
+              "d102_hello_again"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "silence",
+        "ok": false,
+        "reason": "no_relevant_rule"
+      },
+      "frame": {
+        "activity": "view",
+        "actor": "shirin",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "ask_work",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "shore",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "village",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 40500
+    },
+    {
+      "authority": true,
+      "call": "propose",
+      "expected": {
+        "action": "offer",
+        "audience": "p0",
+        "deadline_ms": 40950,
+        "ok": true,
+        "token": 10
+      },
+      "frame": {
+        "activity": "work",
+        "actor": "cha_somon",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "ask_work",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "work",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "chashmasor",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 40600
+    },
+    {
+      "authority": true,
+      "call": "commit",
+      "expected": {
+        "action": "subtitle",
+        "audience": "p0",
+        "duration_ms": 3334,
+        "expires_ms": 43944,
+        "id": "d102_work_mechanic",
+        "legacy_id": "",
+        "next_intent": "",
+        "ok": true,
+        "pitch": 1.0,
+        "replace_audience": "",
+        "replace_token": 0,
+        "speaker": "Сомон",
+        "speaker_id": "cha_somon",
+        "text": "Ман устои деҳаам. Ҳоло вақти корам аст.",
+        "token": 10,
+        "voice_available": false,
+        "voice_path": "",
+        "voice_seconds": 0.0
+      },
+      "frame": {
+        "activity": "work",
+        "actor": "cha_somon",
+        "actor_state": "ready",
+        "approaching": false,
+        "audience": "p0",
+        "audience_mm": 1900,
+        "distance_mm": 1600,
+        "event_age_ms": 0,
+        "event_id": 0,
+        "fog": 0,
+        "hazard": "none",
+        "intent": "ask_work",
+        "line_clear": true,
+        "minute": 620,
+        "mood": "calm",
+        "observer_clear": true,
+        "place": "work",
+        "rain": 0,
+        "same_space": true,
+        "shelter_open": false,
+        "site": "chashmasor",
+        "to": "player",
+        "to_state": "ready",
+        "turn": 0,
+        "wind": 250
+      },
+      "now": 40610,
+      "ready": true,
+      "token": 10
+    },
+    {
+      "call": "state",
+      "expected": {
+        "records": [
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "bog_mavluda",
+              "bog_rustam"
+            ],
+            "recent": [
+              "d102_family_rain_open",
+              "d102_family_rain_answer"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 2,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_weather_light",
+              "d102_warning_crowd",
+              "d102_hello_morning"
+            ]
+          },
+          {
+            "audience": "p1",
+            "encounters": 1,
+            "pair": [
+              "farzona",
+              "player"
+            ],
+            "recent": [
+              "d102_talk_lake"
+            ]
+          },
+          {
+            "audience": "p3",
+            "encounters": 10,
+            "pair": [
+              "firuz",
+              "player"
+            ],
+            "recent": [
+              "d102_hello_lake",
+              "d102_hello_again"
+            ]
+          },
+          {
+            "audience": "p0",
+            "encounters": 1,
+            "pair": [
+              "cha_somon",
+              "player"
+            ],
+            "recent": [
+              "d102_work_mechanic"
+            ]
+          }
+        ],
+        "schema": "orom.lr102.dialogue-sidecar/1"
+      }
+    }
+  ],
+  "provenance": "Executed Python reference; Godot port must replay these exact cases before any native activation.",
+  "schema": "orom.lr102.dialogue-native-trace/2"
+}

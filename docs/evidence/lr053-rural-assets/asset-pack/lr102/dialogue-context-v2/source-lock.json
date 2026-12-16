@@ -1,0 +1,65 @@
+{
+  "baseline_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "checked_files": {
+    "assets/audio/speech.json": {
+      "bytes": 25462,
+      "git_blob": "7b7cb6758233190a6f45ef3e33fdd04e40c6ab58",
+      "sha256": "5e42c2266143e1bf8af589b608f04c4e92d0683c7518a01cb2a11fb1025e26ee"
+    },
+    "assets/dialogue/tg.json": {
+      "bytes": 8931,
+      "git_blob": "368f3bfda7fbd932f4753d4a79d4f22ab4000ed9",
+      "sha256": "085b0c2ff1f5a79a2e3531175e0e365adfd8591bf016b00da13ccc7a6c45c06c"
+    },
+    "game/audio_manager.gd": {
+      "bytes": 13208,
+      "git_blob": "dd4d5818acb9606e478d8d800875dbcfe74048bb",
+      "sha256": "aabff56416e9060760490c8135fa47db65da108acb50001b4163c35c59ebc6b7"
+    },
+    "game/dialogue.gd": {
+      "bytes": 4131,
+      "git_blob": "da6eda51185401c3a3f58f456108900048f5a51c",
+      "sha256": "6ef4f6e350867df105150db40ee42c4ac9ba70ca72dc646b9aaec8a56b30b05b"
+    },
+    "game/living_world.gd": {
+      "bytes": 22882,
+      "git_blob": "f1c8d8c3286ec67547f752052eb885f13cd38689",
+      "sha256": "f9925f028376852f9ea609cb16a8ce22c7e3cab71866c35a64b135b34f390895"
+    },
+    "game/product_world.gd": {
+      "bytes": 45137,
+      "git_blob": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+      "sha256": "bffc10df8d7a75fbb9783ae477474ee06bea4a3a835357f30ccdb841edfe5511"
+    },
+    "game/rural_profiles.gd": {
+      "bytes": 3547,
+      "git_blob": "8b47994b494d00da86306b1e89550546bb50d8bc",
+      "sha256": "e70f8d558968cde63727e885c5276b914553271f35dc08fdde4c4b195d47715d"
+    },
+    "game/rural_residents.gd": {
+      "bytes": 9747,
+      "git_blob": "f0db6ae43a335579b6c07f6d4d44a64e78c687b1",
+      "sha256": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb"
+    },
+    "game/village_residents.gd": {
+      "bytes": 33856,
+      "git_blob": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6",
+      "sha256": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8"
+    },
+    "game/world_save.gd": {
+      "bytes": 19026,
+      "git_blob": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+      "sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb"
+    },
+    "project.godot": {
+      "bytes": 826,
+      "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+      "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+    },
+    "qa/voice_test.gd": {
+      "bytes": 3298,
+      "git_blob": "379f6dc5a414af953ad2cc5e032cfc17b4085e58",
+      "sha256": "a37490f8814ae94a105fd023cb0197fda254a96032934bea914f8afe53fdf8b5"
+    }
+  }
+}

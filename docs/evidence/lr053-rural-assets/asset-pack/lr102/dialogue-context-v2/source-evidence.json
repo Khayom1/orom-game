@@ -1,0 +1,21 @@
+{
+  "audio_decoded_or_played": false,
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidate_authored_and_legacy_rules": 58,
+  "exact_legacy_caption_ids": [
+    "farewell_01",
+    "greet_03",
+    "space_01"
+  ],
+  "existing_legacy_license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "existing_synthetic_clip_manifest_total": 121,
+  "scope": "Public exact-source identity only. Legacy paths are trace IDs, not playback or licensing approval.",
+  "site_actor_counts": {
+    "bogiston": 6,
+    "chashmasor": 6,
+    "lake": 6,
+    "village": 6
+  },
+  "source_blobs": 12,
+  "verified_clip_manifest_entries": 6
+}

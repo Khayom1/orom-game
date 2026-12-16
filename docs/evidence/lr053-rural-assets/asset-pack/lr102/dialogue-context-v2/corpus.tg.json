@@ -1,0 +1,1198 @@
+{
+  "schema": "orom.lr102.dialogue-corpus/1",
+  "language": "tg-TJ",
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "actors": {
+    "farzona": {
+      "name": "Фарзона",
+      "site": "lake",
+      "job": "",
+      "job_tg": "",
+      "relative": "",
+      "family": "",
+      "profile": "farzona"
+    },
+    "daler": {
+      "name": "Далер",
+      "site": "lake",
+      "job": "",
+      "job_tg": "",
+      "relative": "",
+      "family": "",
+      "profile": "daler"
+    },
+    "manizha": {
+      "name": "Манижа",
+      "site": "lake",
+      "job": "",
+      "job_tg": "",
+      "relative": "",
+      "family": "",
+      "profile": "manizha"
+    },
+    "kamol": {
+      "name": "Камол",
+      "site": "lake",
+      "job": "",
+      "job_tg": "",
+      "relative": "",
+      "family": "",
+      "profile": "kamol"
+    },
+    "nilufar": {
+      "name": "Нилуфар",
+      "site": "lake",
+      "job": "",
+      "job_tg": "",
+      "relative": "",
+      "family": "",
+      "profile": "nilufar"
+    },
+    "firuz": {
+      "name": "Фирӯз",
+      "site": "lake",
+      "job": "",
+      "job_tg": "",
+      "relative": "",
+      "family": "",
+      "profile": "firuz"
+    },
+    "navruz": {
+      "name": "Наврӯз",
+      "site": "village",
+      "job": "",
+      "job_tg": "",
+      "relative": "mehrona",
+      "family": "family_01",
+      "profile": "daler"
+    },
+    "mehrona": {
+      "name": "Меҳрона",
+      "site": "village",
+      "job": "",
+      "job_tg": "",
+      "relative": "navruz",
+      "family": "family_01",
+      "profile": "farzona"
+    },
+    "farhod": {
+      "name": "Фарҳод",
+      "site": "village",
+      "job": "",
+      "job_tg": "",
+      "relative": "shirin",
+      "family": "family_02",
+      "profile": "kamol"
+    },
+    "shirin": {
+      "name": "Ширин",
+      "site": "village",
+      "job": "",
+      "job_tg": "",
+      "relative": "farhod",
+      "family": "family_02",
+      "profile": "manizha"
+    },
+    "bahrom": {
+      "name": "Баҳром",
+      "site": "village",
+      "job": "",
+      "job_tg": "",
+      "relative": "gulnora",
+      "family": "family_03",
+      "profile": "firuz"
+    },
+    "gulnora": {
+      "name": "Гулнора",
+      "site": "village",
+      "job": "",
+      "job_tg": "",
+      "relative": "bahrom",
+      "family": "family_03",
+      "profile": "nilufar"
+    },
+    "bog_rustam": {
+      "name": "Рустам",
+      "site": "bogiston",
+      "job": "baker",
+      "job_tg": "нонпаз",
+      "relative": "bog_mavluda",
+      "family": "bog_family_01",
+      "profile": "daler"
+    },
+    "bog_mavluda": {
+      "name": "Мавлуда",
+      "site": "bogiston",
+      "job": "shopkeeper",
+      "job_tg": "фурӯшандаи дӯкони деҳа",
+      "relative": "bog_rustam",
+      "family": "bog_family_01",
+      "profile": "farzona"
+    },
+    "bog_said": {
+      "name": "Саид",
+      "site": "bogiston",
+      "job": "garden",
+      "job_tg": "боғбон",
+      "relative": "bog_zebo",
+      "family": "bog_family_02",
+      "profile": "kamol"
+    },
+    "bog_zebo": {
+      "name": "Зебо",
+      "site": "bogiston",
+      "job": "household",
+      "job_tg": "нигоҳбони боғчаи хона",
+      "relative": "bog_said",
+      "family": "bog_family_02",
+      "profile": "manizha"
+    },
+    "bog_aziz": {
+      "name": "Азиз",
+      "site": "bogiston",
+      "job": "garden",
+      "job_tg": "боғбон",
+      "relative": "bog_madina",
+      "family": "bog_family_03",
+      "profile": "firuz"
+    },
+    "bog_madina": {
+      "name": "Мадина",
+      "site": "bogiston",
+      "job": "household",
+      "job_tg": "нигоҳбони боғчаи хона",
+      "relative": "bog_aziz",
+      "family": "bog_family_03",
+      "profile": "nilufar"
+    },
+    "cha_somon": {
+      "name": "Сомон",
+      "site": "chashmasor",
+      "job": "mechanic",
+      "job_tg": "устои деҳа",
+      "relative": "cha_nigina",
+      "family": "cha_family_01",
+      "profile": "daler"
+    },
+    "cha_nigina": {
+      "name": "Нигина",
+      "site": "chashmasor",
+      "job": "tea_host",
+      "job_tg": "мизбони чойхона",
+      "relative": "cha_somon",
+      "family": "cha_family_01",
+      "profile": "farzona"
+    },
+    "cha_yusuf": {
+      "name": "Юсуф",
+      "site": "chashmasor",
+      "job": "garden",
+      "job_tg": "боғбон",
+      "relative": "cha_sitora",
+      "family": "cha_family_02",
+      "profile": "kamol"
+    },
+    "cha_sitora": {
+      "name": "Ситора",
+      "site": "chashmasor",
+      "job": "household",
+      "job_tg": "нигоҳбони боғчаи хона",
+      "relative": "cha_yusuf",
+      "family": "cha_family_02",
+      "profile": "manizha"
+    },
+    "cha_jamshed": {
+      "name": "Ҷамшед",
+      "site": "chashmasor",
+      "job": "garden",
+      "job_tg": "боғбон",
+      "relative": "cha_firuza",
+      "family": "cha_family_03",
+      "profile": "firuz"
+    },
+    "cha_firuza": {
+      "name": "Фирӯза",
+      "site": "chashmasor",
+      "job": "household",
+      "job_tg": "нигоҳбони боғчаи хона",
+      "relative": "cha_jamshed",
+      "family": "cha_family_03",
+      "profile": "nilufar"
+    }
+  },
+  "rules": [
+    {
+      "id": "d102_hello_morning",
+      "intent": "greet",
+      "rank": 38,
+      "group": "greeting_morning",
+      "text": "Субҳ ба хайр! Корҳоятон чӣ хел пеш мераванд?",
+      "when": {
+        "time": [
+          "morning"
+        ],
+        "weather": [
+          "dry",
+          "light_rain"
+        ],
+        "mood": [
+          "calm",
+          "friendly"
+        ]
+      }
+    },
+    {
+      "id": "d102_hello_morning_short",
+      "intent": "greet",
+      "rank": 30,
+      "group": "greeting_gentle",
+      "text": "Субҳ ба хайр. Хуш омадед!",
+      "when": {
+        "time": [
+          "morning"
+        ]
+      }
+    },
+    {
+      "id": "d102_hello_evening",
+      "intent": "greet",
+      "rank": 43,
+      "group": "greeting_evening",
+      "text": "Шом ба хайр. Роҳатон хуб гузашт?",
+      "when": {
+        "time": [
+          "evening"
+        ]
+      }
+    },
+    {
+      "id": "d102_hello_night",
+      "intent": "greet",
+      "rank": 60,
+      "group": "greeting_overnight",
+      "text": "Шаб ба хайр. Биёед оҳиста гап занем.",
+      "when": {
+        "time": [
+          "night"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_hello_again",
+      "intent": "greet",
+      "rank": 45,
+      "group": "greeting_return",
+      "text": "Боз салом. Аз дидани шумо шодам.",
+      "when": {
+        "known": [
+          "returning"
+        ],
+        "mood": [
+          "friendly",
+          "calm"
+        ]
+      }
+    },
+    {
+      "id": "d102_hello_day",
+      "intent": "greet",
+      "rank": 30,
+      "group": "greeting_day",
+      "text": "Салом, рӯзи хуш!",
+      "when": {
+        "time": [
+          "day",
+          "evening"
+        ]
+      }
+    },
+    {
+      "id": "d102_hello_lake",
+      "intent": "greet",
+      "rank": 34,
+      "group": "greeting_fresh",
+      "text": "Салом. Ин ҷо ҳавои тозае дорад.",
+      "when": {
+        "site": [
+          "lake"
+        ],
+        "place": [
+          "shore",
+          "lane"
+        ],
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "day"
+        ],
+        "mood": [
+          "calm",
+          "friendly"
+        ]
+      },
+      "legacy": "greet_03"
+    },
+    {
+      "id": "d102_hello_short",
+      "intent": "greet",
+      "rank": 25,
+      "group": "greeting_gentle",
+      "text": "Салом. Хуш омадед.",
+      "when": {}
+    },
+    {
+      "id": "d102_talk_open",
+      "intent": "talk",
+      "rank": 15,
+      "group": "small_talk_invite",
+      "text": "Агар фурсат доред, каме суҳбат кунем.",
+      "when": {
+        "mood": [
+          "friendly",
+          "calm"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_home",
+      "intent": "talk",
+      "rank": 35,
+      "group": "small_talk_home",
+      "text": "Дар хона оромтар аст. Биёед ҳамин ҷо суҳбат кунем.",
+      "when": {
+        "place": [
+          "home"
+        ],
+        "mood": [
+          "calm",
+          "friendly"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_rain_open",
+      "intent": "talk",
+      "rank": 63,
+      "group": "shelter_offer",
+      "text": "Борон сахт шуд. Ба зери айвон равем?",
+      "when": {
+        "weather": [
+          "rain"
+        ],
+        "place": [
+          "lane",
+          "shore",
+          "work"
+        ],
+        "shelter": [
+          "open"
+        ]
+      },
+      "next": "accept_shelter"
+    },
+    {
+      "id": "d102_talk_rain_open_alt",
+      "intent": "talk",
+      "rank": 61,
+      "group": "shelter_invite",
+      "text": "Барои аз борон паноҳ гирифтан ба айвон равем?",
+      "when": {
+        "weather": [
+          "rain"
+        ],
+        "place": [
+          "lane",
+          "shore",
+          "work"
+        ],
+        "shelter": [
+          "open"
+        ]
+      },
+      "next": "accept_shelter"
+    },
+    {
+      "id": "d102_talk_rain_inside",
+      "intent": "talk",
+      "rank": 60,
+      "group": "rain_inside",
+      "text": "Борон сахт меборад. Беҳтараш ҳозир дар ҳамин ҷо бимонем.",
+      "when": {
+        "weather": [
+          "rain"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_rain_out",
+      "intent": "talk",
+      "rank": 55,
+      "group": "rain_outside",
+      "text": "Борон сахт меборад. Дар роҳ эҳтиёт кунед.",
+      "when": {
+        "weather": [
+          "rain"
+        ],
+        "place": [
+          "lane",
+          "shore",
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_fog",
+      "intent": "talk",
+      "rank": 59,
+      "group": "fog_caution",
+      "text": "Роҳ дар туман хуб дида намешавад. Оҳистатар равем.",
+      "when": {
+        "weather": [
+          "fog"
+        ],
+        "place": [
+          "lane",
+          "shore",
+          "work",
+          "garden"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_wind",
+      "intent": "talk",
+      "rank": 57,
+      "group": "wind_caution",
+      "text": "Шамол сахт шуд. Ҷои паноҳтар ҷӯем?",
+      "when": {
+        "weather": [
+          "wind"
+        ],
+        "place": [
+          "lane",
+          "shore",
+          "work",
+          "garden"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_storm",
+      "intent": "talk",
+      "rank": 56,
+      "group": "storm_approaching",
+      "text": "Ҳаво вайрон шуда истодааст. Беҳтараш аз ин ҷо зиёд дур наравем.",
+      "when": {
+        "weather": [
+          "approaching"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_night",
+      "intent": "talk",
+      "rank": 50,
+      "group": "night_quiet",
+      "text": "Шаб шуд. Биёед оромиро вайрон накунем.",
+      "when": {
+        "time": [
+          "night"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_tired",
+      "intent": "talk",
+      "rank": 49,
+      "group": "rest_need",
+      "text": "Каме дам мегирам. Баъд боз гап мезанем.",
+      "when": {
+        "mood": [
+          "tired"
+        ],
+        "activity": [
+          "rest",
+          "home_rest"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_work",
+      "intent": "talk",
+      "rank": 32,
+      "group": "work_concentration",
+      "text": "Ҳоло корамро тамом кунам, баъд озодтар мешавам.",
+      "when": {
+        "activity": [
+          "work",
+          "garden",
+          "shop"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_lake",
+      "intent": "talk",
+      "rank": 27,
+      "group": "lakeside_quiet",
+      "text": "Садои мавҷҳо форам аст. Каме ҳамин ҷо истем?",
+      "when": {
+        "site": [
+          "lake"
+        ],
+        "place": [
+          "shore"
+        ],
+        "weather": [
+          "dry"
+        ],
+        "mood": [
+          "calm",
+          "friendly"
+        ]
+      }
+    },
+    {
+      "id": "d102_talk_recognize",
+      "intent": "talk",
+      "rank": 39,
+      "group": "small_talk_return",
+      "text": "Чанде пеш ҳам суҳбат карда будем. Хуб шуд, ки боз омадед.",
+      "when": {
+        "known": [
+          "returning"
+        ],
+        "mood": [
+          "friendly",
+          "calm"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_baker",
+      "intent": "ask_work",
+      "rank": 67,
+      "group": "job_baker_active",
+      "text": "Ман нонпазам. Ҳоло ба кори нонпазӣ машғулам.",
+      "when": {
+        "job": [
+          "baker"
+        ],
+        "activity": [
+          "work"
+        ],
+        "place": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_shop",
+      "intent": "ask_work",
+      "rank": 67,
+      "group": "job_shop_active",
+      "text": "Ман дар дӯкони деҳа кор мекунам. Ҳоло ҳамин ҷо ҳастам.",
+      "when": {
+        "job": [
+          "shopkeeper"
+        ],
+        "activity": [
+          "shop"
+        ],
+        "place": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_garden",
+      "intent": "ask_work",
+      "rank": 67,
+      "group": "job_garden_active",
+      "text": "Ман боғбонам. Ҳоло дар боғ кор дорам.",
+      "when": {
+        "job": [
+          "garden"
+        ],
+        "activity": [
+          "garden"
+        ],
+        "place": [
+          "garden"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_tea",
+      "intent": "ask_work",
+      "rank": 67,
+      "group": "job_tea_active",
+      "text": "Ман дар чойхона кор мекунам. Ҳоло ба корам машғулам.",
+      "when": {
+        "job": [
+          "tea_host"
+        ],
+        "activity": [
+          "work"
+        ],
+        "place": [
+          "tea"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_mechanic",
+      "intent": "ask_work",
+      "rank": 67,
+      "group": "job_mechanic_active",
+      "text": "Ман устои деҳаам. Ҳоло вақти корам аст.",
+      "when": {
+        "job": [
+          "mechanic"
+        ],
+        "activity": [
+          "work"
+        ],
+        "place": [
+          "work"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_household",
+      "intent": "ask_work",
+      "rank": 52,
+      "group": "job_household",
+      "text": "Боғчаи хонаамонро нигоҳубин мекунам.",
+      "when": {
+        "job": [
+          "household"
+        ]
+      }
+    },
+    {
+      "id": "d102_work_generic",
+      "intent": "ask_work",
+      "rank": 31,
+      "group": "job_known",
+      "text": "Кори ман: {job}.",
+      "when": {
+        "job": [
+          "baker",
+          "shopkeeper",
+          "garden",
+          "mechanic",
+          "tea_host",
+          "household"
+        ]
+      }
+    },
+    {
+      "id": "d102_family_name",
+      "intent": "ask_family",
+      "rank": 48,
+      "group": "relative_name",
+      "text": "Ман бо {relative} ҳамхонаам.",
+      "when": {
+        "relative": [
+          "known"
+        ]
+      }
+    },
+    {
+      "id": "d102_family_share",
+      "intent": "ask_family",
+      "rank": 38,
+      "group": "relative_home",
+      "text": "Ману {relative} дар як хона зиндагӣ мекунем.",
+      "when": {
+        "relative": [
+          "known"
+        ]
+      }
+    },
+    {
+      "id": "d102_weather_rain",
+      "intent": "ask_weather",
+      "rank": 60,
+      "group": "weather_actual_rain",
+      "text": "Борон сахт меборад. Беҳтараш то сабук шуданаш интизор шавем.",
+      "when": {
+        "weather": [
+          "rain"
+        ]
+      }
+    },
+    {
+      "id": "d102_weather_light",
+      "intent": "ask_weather",
+      "rank": 59,
+      "group": "weather_actual_light",
+      "text": "Борон майда-майда меборад.",
+      "when": {
+        "weather": [
+          "light_rain"
+        ]
+      }
+    },
+    {
+      "id": "d102_weather_fog",
+      "intent": "ask_weather",
+      "rank": 59,
+      "group": "weather_actual_fog",
+      "text": "Туман ғафс аст. Дурро хуб дидан намешавад.",
+      "when": {
+        "weather": [
+          "fog"
+        ]
+      }
+    },
+    {
+      "id": "d102_weather_wind",
+      "intent": "ask_weather",
+      "rank": 59,
+      "group": "weather_actual_wind",
+      "text": "Ҳоло шамол сахт аст. Дар ҷои кушод истодан осон нест.",
+      "when": {
+        "weather": [
+          "wind"
+        ]
+      }
+    },
+    {
+      "id": "d102_weather_approach",
+      "intent": "ask_weather",
+      "rank": 58,
+      "group": "weather_possible",
+      "text": "Шояд ҳаво дигар шавад. Пеш аз рафтан каме интизор шавем.",
+      "when": {
+        "weather": [
+          "approaching"
+        ]
+      }
+    },
+    {
+      "id": "d102_weather_dry",
+      "intent": "ask_weather",
+      "rank": 40,
+      "group": "weather_actual_dry",
+      "text": "Ҳоло борон намеборад.",
+      "when": {
+        "weather": [
+          "dry"
+        ]
+      }
+    },
+    {
+      "id": "d102_help_anxious",
+      "intent": "help",
+      "rank": 59,
+      "group": "help_space",
+      "text": "Ташаккур. Лутфан, каме фосила диҳед.",
+      "when": {
+        "mood": [
+          "alarmed",
+          "wary"
+        ]
+      }
+    },
+    {
+      "id": "d102_help_anxious_alt",
+      "intent": "help",
+      "rank": 52,
+      "group": "help_pause",
+      "text": "Як лаҳза истед, илтимос. Мехоҳам ором шавам.",
+      "when": {
+        "mood": [
+          "alarmed",
+          "wary"
+        ]
+      }
+    },
+    {
+      "id": "d102_help_calm",
+      "intent": "help",
+      "rank": 30,
+      "group": "help_ack",
+      "text": "Ташаккур, ки пурсидед. Ҳоло ба ёрӣ эҳтиёҷ надорам.",
+      "when": {
+        "mood": [
+          "calm",
+          "friendly"
+        ]
+      }
+    },
+    {
+      "id": "d102_help_tired",
+      "intent": "help",
+      "rank": 42,
+      "group": "help_rest",
+      "text": "Ташаккур. Фақат каме дам гирифтан мехоҳам.",
+      "when": {
+        "mood": [
+          "tired"
+        ],
+        "activity": [
+          "rest",
+          "home_rest"
+        ]
+      }
+    },
+    {
+      "id": "d102_warning_stone",
+      "intent": "warning",
+      "rank": 75,
+      "group": "hazard_stone",
+      "text": "Эҳтиёт, санг наздик афтод! Каме дуртар истед.",
+      "when": {
+        "hazard": [
+          "stone"
+        ]
+      }
+    },
+    {
+      "id": "d102_warning_vehicle",
+      "intent": "warning",
+      "rank": 75,
+      "group": "hazard_vehicle",
+      "text": "Эҳтиёт, мошин наздик аст! Аз роҳ канортар истед.",
+      "when": {
+        "hazard": [
+          "vehicle"
+        ]
+      }
+    },
+    {
+      "id": "d102_warning_water",
+      "intent": "warning",
+      "rank": 75,
+      "group": "hazard_edge",
+      "text": "Аз лаби об каме дуртар истед, лутфан.",
+      "when": {
+        "hazard": [
+          "water"
+        ]
+      }
+    },
+    {
+      "id": "d102_warning_crowd",
+      "intent": "warning",
+      "rank": 70,
+      "group": "hazard_space",
+      "text": "Мешавад каме ҷой диҳед? Ташаккур.",
+      "when": {
+        "hazard": [
+          "crowd"
+        ]
+      },
+      "legacy": "space_01"
+    },
+    {
+      "id": "d102_warning_storm",
+      "intent": "warning",
+      "rank": 75,
+      "group": "hazard_storm",
+      "text": "Эҳтиёт, ҳаво тез вайрон шуд. Аз ҷои кушод дуртар равед.",
+      "when": {
+        "hazard": [
+          "storm"
+        ],
+        "weather": [
+          "approaching",
+          "rain",
+          "wind"
+        ]
+      }
+    },
+    {
+      "id": "d102_family_rain_open",
+      "intent": "family_open",
+      "rank": 53,
+      "group": "family_start_rain",
+      "text": "То борон қатъ шавад, дар хона бимонем?",
+      "when": {
+        "weather": [
+          "rain",
+          "light_rain"
+        ],
+        "place": [
+          "home"
+        ]
+      },
+      "next": "family_answer",
+      "turn_tag": "rain"
+    },
+    {
+      "id": "d102_family_morning_open",
+      "intent": "family_open",
+      "rank": 52,
+      "group": "family_start_morning",
+      "text": "Пеш аз баромадан каме ҳамин ҷо нишинем?",
+      "when": {
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "morning"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      },
+      "next": "family_answer",
+      "turn_tag": "morning"
+    },
+    {
+      "id": "d102_family_evening_open",
+      "intent": "family_open",
+      "rank": 52,
+      "group": "family_start_evening",
+      "text": "Имшаб корҳоро монему каме суҳбат кунем?",
+      "when": {
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "evening"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      },
+      "next": "family_answer",
+      "turn_tag": "evening"
+    },
+    {
+      "id": "d102_family_day_open",
+      "intent": "family_open",
+      "rank": 46,
+      "group": "family_start_day",
+      "text": "Пеш аз кори дигар як лаҳза суҳбат мекунем?",
+      "when": {
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "day"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      },
+      "next": "family_answer",
+      "turn_tag": "day"
+    },
+    {
+      "id": "d102_family_rain_answer",
+      "intent": "family_answer",
+      "rank": 54,
+      "group": "family_end_rain",
+      "text": "Ҳа, аввал каме мунтазир шавем. Баъд мебинем.",
+      "when": {
+        "prior": [
+          "rain"
+        ],
+        "weather": [
+          "rain",
+          "light_rain"
+        ],
+        "place": [
+          "home"
+        ]
+      }
+    },
+    {
+      "id": "d102_family_morning_answer",
+      "intent": "family_answer",
+      "rank": 54,
+      "group": "family_end_morning",
+      "text": "Бале, ҳоло фурсат ҳаст. Як лаҳза мешинем.",
+      "when": {
+        "prior": [
+          "morning"
+        ],
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "morning"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_family_evening_answer",
+      "intent": "family_answer",
+      "rank": 54,
+      "group": "family_end_evening",
+      "text": "Хуб, ман ҳам мехостам каме бо ту гап занам.",
+      "when": {
+        "prior": [
+          "evening"
+        ],
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "evening"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_family_day_answer",
+      "intent": "family_answer",
+      "rank": 54,
+      "group": "family_end_day",
+      "text": "Бале, ҳоло гӯш мекунам.",
+      "when": {
+        "prior": [
+          "day"
+        ],
+        "weather": [
+          "dry"
+        ],
+        "time": [
+          "day"
+        ],
+        "place": [
+          "home",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_player_shelter_accept",
+      "intent": "accept_shelter",
+      "rank": 54,
+      "group": "shelter_confirmed",
+      "text": "Хуб, то сабук шудани борон зери айвон меистем.",
+      "when": {
+        "prior": [
+          "shelter"
+        ],
+        "weather": [
+          "rain"
+        ],
+        "shelter": [
+          "open"
+        ],
+        "place": [
+          "lane",
+          "shore",
+          "work",
+          "porch"
+        ]
+      }
+    },
+    {
+      "id": "d102_farewell_a",
+      "intent": "farewell",
+      "rank": 47,
+      "group": "farewell_good",
+      "text": "То дидор. Роҳатон бехатар бошад.",
+      "when": {}
+    },
+    {
+      "id": "d102_farewell_b",
+      "intent": "farewell",
+      "rank": 40,
+      "group": "farewell_walk",
+      "text": "Сайругаштатон хуш гузарад.",
+      "when": {
+        "activity": [
+          "walk",
+          "view",
+          "shore"
+        ]
+      },
+      "legacy": "farewell_01"
+    },
+    {
+      "id": "d102_farewell_c",
+      "intent": "farewell",
+      "rank": 34,
+      "group": "farewell_short",
+      "text": "Хайр, рӯзи хуш!",
+      "when": {}
+    }
+  ],
+  "legacy_references": {
+    "manifest_git": "7b7cb6758233190a6f45ef3e33fdd04e40c6ab58",
+    "declared_license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source_population_clip_count": 121,
+    "playback": "not enabled by this candidate",
+    "exact_clip_identifiers": {
+      "greet_03": {
+        "high": {
+          "resource": "res://assets/audio/voices/tg/high/greet_03.ogg",
+          "git_blob": "e614d42f032f9987025c405a4354bb1d5cb58588",
+          "bytes": 15455,
+          "text_sha256": "5e4dc96748706cfbf16df0b61b52e49f813bb32412348f942d19e8df48b8da78",
+          "sha256": "f14a65a76d851bd2e89ae647b4ea140203e118be2e02ceb5556aaf0af9697708"
+        },
+        "low": {
+          "resource": "res://assets/audio/voices/tg/low/greet_03.ogg",
+          "git_blob": "24f80eb5304f97bbbd782217395dcaeac90c8a1d",
+          "bytes": 16247,
+          "text_sha256": "5e4dc96748706cfbf16df0b61b52e49f813bb32412348f942d19e8df48b8da78",
+          "sha256": "4be53a1cb3bc32da81c341ac54afd7e67a3cd6810c5136fae1af09082cd083fe"
+        }
+      },
+      "space_01": {
+        "high": {
+          "resource": "res://assets/audio/voices/tg/high/space_01.ogg",
+          "git_blob": "4080f9433de5761c90709c9ba58bb8f7621c3306",
+          "bytes": 14642,
+          "text_sha256": "9156f4f4e214183cbe272c453b6477e29b0e8ba66336b59bb462e85f4291ed22",
+          "sha256": "1c51b803cb198e86a9eb871ae6281d182cedd4076bcdebd76ec8822103c3411a"
+        },
+        "low": {
+          "resource": "res://assets/audio/voices/tg/low/space_01.ogg",
+          "git_blob": "7c20cbedcd874963886443ff1433629bd8033039",
+          "bytes": 15997,
+          "text_sha256": "9156f4f4e214183cbe272c453b6477e29b0e8ba66336b59bb462e85f4291ed22",
+          "sha256": "10c273469a57e6969a43373ca9d158ed80939eda54ae9560b3b7fc41fa9eccda"
+        }
+      },
+      "farewell_01": {
+        "high": {
+          "resource": "res://assets/audio/voices/tg/high/farewell_01.ogg",
+          "git_blob": "67de30b63c3cfb0246172d84aa9a04992fbbbb7d",
+          "bytes": 11785,
+          "text_sha256": "cba87582187ecf78ff18f49d50c79a803c2238bd231e0da3fbdcc488d89d0a2d",
+          "sha256": "c8b37ad4b4c5cefa2dc3b052928bd46ae475b54f98f93b92c844433fdef4a596"
+        },
+        "low": {
+          "resource": "res://assets/audio/voices/tg/low/farewell_01.ogg",
+          "git_blob": "9be4b6b1be68e2995dfbf95cb094e6d584591516",
+          "bytes": 12474,
+          "text_sha256": "cba87582187ecf78ff18f49d50c79a803c2238bd231e0da3fbdcc488d89d0a2d",
+          "sha256": "47664dd1ca64c633750d159e6bcf8814e683065aa530c7883516ffb02824aeb3"
+        }
+      }
+    }
+  }
+}

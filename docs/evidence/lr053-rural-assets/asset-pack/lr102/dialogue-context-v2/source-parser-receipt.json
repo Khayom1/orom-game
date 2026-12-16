@@ -1,0 +1,13 @@
+{
+  "files": {
+    "check_native_contract.gd": "eb29e07e7df6edc84474786f800204709b7604259112405542ac4a2838f80fd3",
+    "dialogue_context_native.gd": "00e8568af83de1473dcf4e0af51fb4a8445ddf7268ccc6bcd4a711416062b4f8",
+    "dialogue_host_bridge.gd": "481ff1f7810227a747c0507483dc1bdba6b88822cec9dbd4cd956bfc0fb07699"
+  },
+  "godot_typecheck_or_runtime_executed": false,
+  "native_trace_operations": 46,
+  "portable_tests": 45,
+  "scope": "Standalone syntax only. Godot semantic analysis, desktop/native runtime, audio and handset held.",
+  "source_syntax_parsed": true,
+  "standalone_source_parser": "gdtoolkit 4.5.0"
+}
