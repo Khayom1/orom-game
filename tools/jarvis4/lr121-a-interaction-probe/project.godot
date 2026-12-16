@@ -1,0 +1,9 @@
+; Local contract probe only. Never import into the game.
+config_version=5
+
+[application]
+config/name="OROM J4 Context Handoff Probe"
+config/features=PackedStringArray("4.6")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

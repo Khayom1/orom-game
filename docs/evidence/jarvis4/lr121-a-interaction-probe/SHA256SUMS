@@ -1,0 +1,6 @@
+5a78a4c01960526d2739d27cdd681ce8a078ec0ae07aed4353b64be66a9f6439  docs/evidence/jarvis4/lr121-a-interaction-probe/README.md
+5891a4705c9043209e9bd06950ef2c3cab31841109694a284821a3df11dfe719  tests/jarvis4/lr121-a-interaction-probe/run_native.py
+6da4b9a525e07c7517af6b657711e69e2cdebc9be5bbc634675b4e6d752d8f58  tests/jarvis4/lr121-a-interaction-probe/test_probe.gd
+d10b0ead1679cd134d46b49d8c215c85ab074924434bbf32d934a8a5bef7f4c9  tools/jarvis4/lr121-a-interaction-probe/context_double.gd
+60006a6471777665bebd13e54f81eab3bc6d949fe74eb296e7783e9c529d3742  tools/jarvis4/lr121-a-interaction-probe/interaction_probe.gd
+1f175147a59de400fadd9ec5f839b14323f31212e0d8e7b50b676c33310736a0  tools/jarvis4/lr121-a-interaction-probe/project.godot
