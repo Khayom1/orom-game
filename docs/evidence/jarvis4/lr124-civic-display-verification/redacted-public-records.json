@@ -1,0 +1,127 @@
+{
+  "schema": "orom.j4.lr124.civic-public-display-fixtures/1",
+  "source_commit": "83056ee4a986913a5e0040571a97a573d0fa5bbe",
+  "source_tree": "a0e18444445f70da78c0693e6f4cead30488436a",
+  "public_source_replay_blob": "e74df1cac1b68127eb9499c31a6fcc37f9a7cbf9",
+  "independent_replay_blob": "ae65fb17c41037aa55173d384f3001228edc0c55",
+  "independent_vectors": 28,
+  "independent_checks": 144,
+  "records": {
+    "valid_reference": {
+      "common_upstream_axes": [
+        "frame",
+        "minute"
+      ],
+      "effect_flags": {
+        "actual_clinic_action": false,
+        "child_enrollment_or_attendance_verified": false,
+        "dispatch_or_payment": false,
+        "j4_ui_changed": false,
+        "live_freshness": false,
+        "may_assign": false,
+        "may_dispatch": false,
+        "may_issue_route": false,
+        "may_move": false,
+        "may_save": false,
+        "may_serve": false,
+        "native_current_observation": false,
+        "personnel_or_presence_verified": false,
+        "service_open_verified": false,
+        "simultaneous_native_capture": false,
+        "staffing_verified": false
+      },
+      "evidence_label_display_eligible": true,
+      "fixture_scope": {
+        "day": 11,
+        "epoch": 7,
+        "frame": 98,
+        "minute": 730,
+        "not_upstream_live_proof": true,
+        "tick": 112
+      },
+      "only_detached_reference": true,
+      "rows": [
+        {
+          "axes_only_from_detached_envelope": [
+            "tick"
+          ],
+          "closure_state": "no_fixture_notice_not_live",
+          "display_class": "source_ready_reference_only",
+          "kind": "school",
+          "matching_upstream_axes": [
+            "epoch",
+            "frame",
+            "day",
+            "minute"
+          ],
+          "pinned_public_source": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+          "site": "lr106_debland_school",
+          "village": "chashmasor"
+        },
+        {
+          "axes_only_from_detached_envelope": [
+            "day"
+          ],
+          "closure_state": "not_supplied_by_source",
+          "display_class": "source_ready_reference_only",
+          "kind": "clinic",
+          "matching_upstream_axes": [
+            "epoch",
+            "frame",
+            "tick",
+            "minute"
+          ],
+          "pinned_public_source": "76250215ba14d6366e1dc4acd991c27d796c0562",
+          "site": "lr106_chikal_suman_east_candidate",
+          "village": "bogiston"
+        },
+        {
+          "axes_only_from_detached_envelope": [
+            "epoch",
+            "tick"
+          ],
+          "closure_state": "no_fixture_notice_not_live",
+          "display_class": "source_ready_reference_only",
+          "kind": "help",
+          "matching_upstream_axes": [
+            "frame",
+            "day",
+            "minute"
+          ],
+          "pinned_public_source": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+          "site": "lr106_yoqand_public_help_candidate",
+          "village": "sarband"
+        }
+      ],
+      "schema": "orom.lr118.civic-snapshot-source-display/1",
+      "status": "detached_labels_only"
+    },
+    "late_hold": {
+      "common_upstream_axes": [],
+      "effect_flags": {
+        "actual_clinic_action": false,
+        "child_enrollment_or_attendance_verified": false,
+        "dispatch_or_payment": false,
+        "j4_ui_changed": false,
+        "live_freshness": false,
+        "may_assign": false,
+        "may_dispatch": false,
+        "may_issue_route": false,
+        "may_move": false,
+        "may_save": false,
+        "may_serve": false,
+        "native_current_observation": false,
+        "personnel_or_presence_verified": false,
+        "service_open_verified": false,
+        "simultaneous_native_capture": false,
+        "staffing_verified": false
+      },
+      "evidence_label_display_eligible": false,
+      "fixture_scope": null,
+      "only_detached_reference": true,
+      "rows": [],
+      "schema": "orom.lr118.civic-snapshot-source-display/1",
+      "status": "hold_invalid_conflicting_or_changed_source_fixture"
+    }
+  }
+}

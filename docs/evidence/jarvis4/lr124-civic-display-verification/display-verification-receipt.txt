@@ -1,0 +1,13 @@
+LR-118/124-J4-CIVIC-DISPLAY verification only.
+Published detached J2 source 83056ee4a986913a5e0040571a97a573d0fa5bbe / tree a0e18444445f70da78c0693e6f4cead30488436a.
+Two redacted public records checked field by field against upstream replay.
+Upstream replay SHA-256 f006e49e2ba174a952b065a3dbbf67a65044e96e907a07f8211ef2e93f70167d agrees with peer blob ae65fb17c41037aa55173d384f3001228edc0c55.
+No previous synthetic caller-label echoes copied.
+
+Python 3.12.16: 17 tests passed in normal and optimized modes.
+Reference semantic HTML stdout SHA-256: c4365f64bc2316f81384882d8afc505095a74a6bcb483876249a0bbabb5672cb
+Late-hold JSON stdout SHA-256: f99972faf42ab6d9f6929afb8ad0262066d9a3a52682232f01b8c59667dd1e77
+Calculated static text contrast: 12.974:1.
+Reference: three inert rows; empty, late, cancelled and pending: zero rows.
+Every output: 16 false effects, no caller identifiers or service controls.
+No real user data, engine/rendered/AT/device/integration or service evidence.
