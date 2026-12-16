@@ -101,6 +101,10 @@ func _reach_ready(index:int) -> bool:
 
 func _advance(at:Vector3) -> void:
 	var started:=Time.get_ticks_usec();var steps:=0
+	# The production readiness callback only reads the streamed collision
+	# inventory. No terrain frame can run between these synchronous steps.
+	# Re-read on every call and after the finalizer can emit scene signals.
+	var ready_index:=-1
 	while steps<MAX_STEPS and Time.get_ticks_usec()-started<WORK_BUDGET_USEC:
 		if _job.is_empty():
 			var next:=-1
@@ -108,14 +112,21 @@ func _advance(at:Vector3) -> void:
 				if not _active.has(index) and _reach_ready(index):next=index;break
 			if next<0:break
 			_start_job(next)
-		if _distance(int(_job.index),at)>KEEP_RADIUS or not _reach_ready(int(_job.index)):_cancel_job();break
+			ready_index=next
+		var index:=int(_job.index)
+		if _distance(index,at)>KEEP_RADIUS:_cancel_job();break
+		if ready_index!=index:
+			if not _reach_ready(index):_cancel_job();break
+			ready_index=index
 		var begin:=Time.get_ticks_usec()
 		if _reed_mesh==null:_reed_mesh=_make_reeds()
 		elif _stone_mesh==null:_stone_mesh=_make_pebbles()
 		elif _reed_material==null:_make_materials()
 		elif int(_job.cursor)<CANDIDATES:
 			_candidate(_job);_job.cursor+=1
-		else:_finish_step()
+		else:
+			_finish_step()
+			ready_index=-1
 		_metrics.step_peak_usec=maxi(_metrics.step_peak_usec,Time.get_ticks_usec()-begin)
 		steps+=1;_metrics.steps+=1
 	var elapsed:=Time.get_ticks_usec()-started

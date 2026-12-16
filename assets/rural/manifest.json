@@ -39,8 +39,8 @@
     },
     {
       "file": "game/rural_banks.gd",
-      "bytes": 13675,
-      "sha256": "27a80079810976dead18772bd6f922f663e95f4bca172c3ef3b4c5bee4e86908"
+      "bytes": 14032,
+      "sha256": "5e5659d4246db142d1a19c17f9707b0215b15c901bbefc8cc4b4a4213ce8ab94"
     },
     {
       "file": "game/world_stream.gd",
