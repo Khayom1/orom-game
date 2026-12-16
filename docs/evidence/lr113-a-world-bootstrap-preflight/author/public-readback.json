@@ -1,0 +1,166 @@
+{
+  "school_shape_continue": {
+    "sha": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b",
+    "url": "https://github.com/Khayom1/orom-game/commit/24e8d79a49f5cec8d5fde2e818096d54e4fc641b",
+    "changed_paths": [
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/README.md",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/README.md",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/SHA256SUMS",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/handoff/evidence.json",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/handoff/source-version.json",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/pose_guard.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/review_pose.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/source_pins.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/README.md",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/SHA256SUMS",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/audit_routine.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/geometry_peer.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/review.json",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/strict_probe.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/strict_recommend.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/resident-routine-v2/peer/test_adapter.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/README.md",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/fixture/school_physical_shape_probe.gd",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/freeze-manifest.json",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/handoff.NON_RUNNABLE.json",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/README.md",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/SHA256SUMS",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/independent-school-v1.3.json",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/review_school_v13.py",
+      "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/source-replay.json"
+    ],
+    "readbacks": [
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/handoff/evidence.json",
+        "git_blob": "f4d293854cc1071b18c935b67ac776cadae58330",
+        "sha256": "3c1cf7c2da17bfa05a776c1d74303c2969e72a4b64ec0197b1b8fc35bdd5de89",
+        "bytes": 21892
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/continue-pose-v3/handoff/source-version.json",
+        "git_blob": "6a27a67bfda23b543577fa38027ba0a2ef93732e",
+        "sha256": "d146bcad6c748753bd1365f458282a1fb17e49ce8b54716f135c23b4ab127ced",
+        "bytes": 1889
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/freeze-manifest.json",
+        "git_blob": "e602819763162e906534dbbd2e9b0675e7994e11",
+        "sha256": "30980fa08475d5065875dead0832bc5e77afefa4950c504177f910c2d7e0e470",
+        "bytes": 1628
+      },
+      {
+        "path": "docs/evidence/lr053-rural-assets/asset-pack/lr113/verified-source/school-probe-v1.3/peer/independent-school-v1.3.json",
+        "git_blob": "582b053a87b613d97e819bfb6ddca457a788d76d",
+        "sha256": "2f160b2c69abcda6c9ba2591f58f83e68ea6e85cd7b86850da96ef4ddb731663",
+        "bytes": 6375
+      }
+    ]
+  },
+  "debland_staffing": {
+    "sha": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+    "url": "https://github.com/Khayom1/orom-game/commit/4372390aeeaf60e518c177fb1a784d3e3915adea",
+    "changed_paths": [
+      "docs/evidence/lr118-debland-staffing-v11-review/README.md",
+      "docs/evidence/lr118-debland-staffing-v11-review/author/README.md",
+      "docs/evidence/lr118-debland-staffing-v11-review/author/freeze-manifest.json",
+      "docs/evidence/lr118-debland-staffing-v11-review/author/handoff.NON_RUNNABLE.json",
+      "docs/evidence/lr118-debland-staffing-v11-review/author/school_pilot_v11.py",
+      "docs/evidence/lr118-debland-staffing-v11-review/author/source-replay.json",
+      "docs/evidence/lr118-debland-staffing-v11-review/author/verify_school_v11.py",
+      "docs/evidence/lr118-debland-staffing-v11-review/peer/peer-replay.json",
+      "docs/evidence/lr118-debland-staffing-v11-review/peer/review_pair.py"
+    ],
+    "readbacks": [
+      {
+        "path": "docs/evidence/lr118-debland-staffing-v11-review/author/freeze-manifest.json",
+        "git_blob": "e149749921fd01d3356bd2ffc9593077e9525a64",
+        "sha256": "91013e529da8fc6b70530231bc0e507076f240490d6cacf27d01a4d808743547",
+        "bytes": 1292
+      },
+      {
+        "path": "docs/evidence/lr118-debland-staffing-v11-review/peer/peer-replay.json",
+        "git_blob": "044780480dde8019c36b9f47b1cddb1f0d33c6bc",
+        "sha256": "91b46ea49f1e0002688ce2f3de465b0d143c0e134df56c858852ac11ba02a5e1",
+        "bytes": 199
+      }
+    ]
+  },
+  "road": {
+    "sha": "e93f419c54a03641babc381066d509ec5e6a2942",
+    "url": "https://github.com/Khayom1/orom-game/commit/e93f419c54a03641babc381066d509ec5e6a2942",
+    "changed_paths": [
+      "docs/evidence/lr113-a-road-v35-source-review/README.md",
+      "docs/evidence/lr113-a-road-v35-source-review/author/README.md",
+      "docs/evidence/lr113-a-road-v35-source-review/author/fixture-handoff.NON_RUNNABLE.json",
+      "docs/evidence/lr113-a-road-v35-source-review/author/freeze-manifest.json",
+      "docs/evidence/lr113-a-road-v35-source-review/author/patch/chikal-entry-taint.patch",
+      "docs/evidence/lr113-a-road-v35-source-review/author/qa/lr106_travel_native_fixture.gd",
+      "docs/evidence/lr113-a-road-v35-source-review/author/qa/v35-witness-replay.json",
+      "docs/evidence/lr113-a-road-v35-source-review/peer/canonical-IB.json",
+      "docs/evidence/lr113-a-road-v35-source-review/peer/review_terminal.py"
+    ],
+    "readbacks": [
+      {
+        "path": "docs/evidence/lr113-a-road-v35-source-review/author/fixture-handoff.NON_RUNNABLE.json",
+        "git_blob": "ee028fe6245b525a879b55cbb2a5840b68c27c7a",
+        "sha256": "a17b308a2172cfe72c2af34069b855f79468e74e530302c41fc114dc01a63d3f",
+        "bytes": 5921
+      },
+      {
+        "path": "docs/evidence/lr113-a-road-v35-source-review/author/freeze-manifest.json",
+        "git_blob": "e14cb55cb021c84c5fe5455d22cf15673a344040",
+        "sha256": "fe0bdfee30094e360b85f09235e7248a839dcd21124afbbe05e80daed753135e",
+        "bytes": 2078
+      },
+      {
+        "path": "docs/evidence/lr113-a-road-v35-source-review/peer/canonical-IB.json",
+        "git_blob": "d4e533494a29b6834d2927652b33fc72f4c35dd7",
+        "sha256": "13354243838c4556e1fe3320c77b07b171370a322d99af883514dd234d04a3cb",
+        "bytes": 274
+      }
+    ]
+  },
+  "stock": {
+    "sha": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "url": "https://github.com/Khayom1/orom-game/commit/b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "changed_paths": [
+      "docs/COURTYARD-HENS-LR039.md",
+      "game/courtyard_hen_art.gd",
+      "game/courtyard_hens.gd",
+      "game/main.gd",
+      "qa/courtyard_hens_test.gd"
+    ],
+    "readbacks": [
+      {
+        "path": "project.godot",
+        "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+        "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549",
+        "bytes": 826
+      },
+      {
+        "path": "game/main.tscn",
+        "git_blob": "4676d2643b5b667f8dfc82d6882ecb3563c3f86c",
+        "sha256": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21",
+        "bytes": 163
+      },
+      {
+        "path": "game/main.gd",
+        "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+        "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28",
+        "bytes": 46651
+      },
+      {
+        "path": ".gitignore",
+        "git_blob": "67bc3b52cd46a27099a6a2818fe38e445d0c4be2",
+        "sha256": "3c81dd4a6657e4316fce6c47e083b1ec01b77efc90182b78610d1179905b3cf4",
+        "bytes": 703
+      },
+      {
+        "path": "assets/visual/.gitkeep",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ]
+  }
+}

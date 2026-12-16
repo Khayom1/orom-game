@@ -1,0 +1,13 @@
+{
+  "author_manifest": "8272785bbd4adc50ab380c2c0aa717ea851184175c509f1d97d82f193e680baa",
+  "hold_statuses": {
+    "hold_missing_or_reused_composition_digest": 2,
+    "hold_no_pinned_separate_owner_attestation_trust_root": 1,
+    "hold_unbound_or_missing_attestation_input": 1,
+    "hold_wrong_or_nonseparate_seat_custody": 20
+  },
+  "independent_custody_cases": 24,
+  "private_assets_verified": false,
+  "topology": "8a0614230c1e270d5b962c64b0eddc35e6754e55482ebe920ea1ede9795aaa1f",
+  "tracked_assets": 0
+}

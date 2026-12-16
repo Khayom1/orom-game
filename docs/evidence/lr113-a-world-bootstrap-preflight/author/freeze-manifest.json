@@ -1,0 +1,41 @@
+{
+  "actual_required_assets_in_exact_public_stock_tree": 0,
+  "assertions": 145,
+  "detached_exact_publications": {
+    "chikal_road": "e93f419c54a03641babc381066d509ec5e6a2942",
+    "debland_staffing": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+    "school_shape_and_continue": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b"
+  },
+  "exact_stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "exact_stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "files": {
+    "README.md": {
+      "bytes": 3121,
+      "sha256": "2ab67187d9ea409dcfd81d039fe808e5d859d9d6e229f52efdc2365f53f500ae"
+    },
+    "public-readback.json": {
+      "bytes": 9157,
+      "sha256": "71a6d12506f74c6b1dec33fc8a0c6a2ac2fbc06c9d4c4c805e44fd7aef023665"
+    },
+    "replay_world.py": {
+      "bytes": 13311,
+      "sha256": "b56f8e9fbdf4126461ad9a1f338250f4576d4cf4e47115ca00395dac34f22d04"
+    },
+    "source-replay.json": {
+      "bytes": 6474,
+      "sha256": "c9cf5e6a6f458d74491f364e930cb22cafbe5d2f24a2db2b858c3ae27e256e8d"
+    },
+    "world_preflight.py": {
+      "bytes": 16211,
+      "sha256": "c770c2cfffad4b278b395bb4ff739ae1875850582dcd9a8888d0676bd74dc26c"
+    }
+  },
+  "native_or_J4_authority": null,
+  "normal_and_optimized_replays_exact": true,
+  "schema": "orom.lr113.j2-world-only-preflight-freeze/1",
+  "status": "CONSISTENT_PUBLIC_STOCK_SOURCE__ACTUAL_ASSETS_AND_NATIVE_HELD",
+  "stock_world_topology_digest": "8a0614230c1e270d5b962c64b0eddc35e6754e55482ebe920ea1ede9795aaa1f",
+  "sum_file_bytes": 48274,
+  "verified_paused_seat_or_asset_digest": null,
+  "zero_asset_downloads_no_private_input_or_runtime": true
+}

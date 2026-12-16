@@ -1,0 +1,126 @@
+{
+  "checked_portable_assertions": 145,
+  "controls": {
+    "all_changed_files_kept_under_detached_evidence_prefix": 3,
+    "altered_exact_git_commit_or_subtree_bits": 5,
+    "altered_source_bytes_or_placeholder": 5,
+    "asset_claim_alias_duplicate_empty_hash_wrong_role_or_detached_payload_held": 18,
+    "composition_cannot_be_source_or_public_receipt": 7,
+    "even_shape_complete_self_supplied_fake_signature_has_no_authority": 1,
+    "file_names_detached_receipts_and_readiness_json_never_actual_proof": 17,
+    "git_metadata_only_no_visual_payload_paths_in_stock": 1,
+    "isolated_no_bytecode": 1,
+    "mutable_source_bytes_refused": 1,
+    "named_exact_public_source_files_only": 10,
+    "no_attestation_data_or_signature_leaked_back": 1,
+    "ordered_exact_five_paths_only": 1,
+    "partial_object_schema": 1,
+    "partial_or_oversize_world_receipt_never_approves": 5,
+    "positive_exact_stock_consistency_only_zero_public_required_assets": 1,
+    "public_detached_source_proof_byte_matches": 9,
+    "public_expected_original_stock": 1,
+    "stock_public_github_byte_hash_and_git_blob_exact": 5,
+    "synthetic_or_rebound_stock_receipt_cannot_claim_exact_source_consistency": 7,
+    "tampered_source_or_receipt_does_not_bind_detached_cut": 9,
+    "unproved_asset_relative_path_does_not_join_stock_source_matrix": 5,
+    "unsigned_signature_placeholder_or_payload_mismatch_held": 6,
+    "wrong_exact_scene_build_mode_or_public_topology": 8,
+    "wrong_object_schema": 1,
+    "wrong_owner_witness_equal_or_nonseparate_lane": 7,
+    "wrong_stock_or_sibling_commit_not_substitution": 9
+  },
+  "downloads_of_required_visual_asset_bytes": 0,
+  "evidence_outputs": {
+    "structurally_complete_fictional_seat_still_held": {
+      "any_separate_owner_build_seat_contents": null,
+      "asset_and_startup_authority": null,
+      "detached_evidence_sha256": "c529da9048efec5c74b438638854754dd91bcc402d823326f5aee2761b0e4edf",
+      "detached_publications_only": {
+        "chikal_road": "e93f419c54a03641babc381066d509ec5e6a2942",
+        "debland_staffing": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+        "school_shape_and_continue": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b"
+      },
+      "entry_scene": "res://game/main.tscn",
+      "native_authority": null,
+      "native_startup_ready": false,
+      "only_world_source_preflight_not_j4_ui": true,
+      "required_assets_present_in_exact_public_stock_tree": 0,
+      "required_stock_world_asset_paths": [
+        "assets/visual/lighting.hdr",
+        "assets/visual/ground_diff.jpg",
+        "assets/visual/ground_normal.jpg",
+        "assets/visual/ground_rough.jpg",
+        "assets/visual/rock/rock.glb"
+      ],
+      "runtime_or_asset_bytes_observed": false,
+      "schema": "orom.lr113.j2-world-only-preflight/1",
+      "status": "hold_no_pinned_separate_owner_attestation_trust_root",
+      "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "stock_source_sha256": {
+        ".gitignore": "3c81dd4a6657e4316fce6c47e083b1ec01b77efc90182b78610d1179905b3cf4",
+        "assets/visual/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "game/main.gd": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28",
+        "game/main.tscn": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21",
+        "project.godot": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+      },
+      "stock_source_topology_consistent": true,
+      "stock_source_topology_sha256": "8a0614230c1e270d5b962c64b0eddc35e6754e55482ebe920ea1ede9795aaa1f",
+      "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+      "verified_actual_asset_digests": null,
+      "verified_importer_loads": null,
+      "verified_seat_signature": null,
+      "world_target": "orom_stock_main_world_startup"
+    },
+    "world_source_consistent_no_seat": {
+      "any_separate_owner_build_seat_contents": null,
+      "asset_and_startup_authority": null,
+      "detached_evidence_sha256": "c529da9048efec5c74b438638854754dd91bcc402d823326f5aee2761b0e4edf",
+      "detached_publications_only": {
+        "chikal_road": "e93f419c54a03641babc381066d509ec5e6a2942",
+        "debland_staffing": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+        "school_shape_and_continue": "24e8d79a49f5cec8d5fde2e818096d54e4fc641b"
+      },
+      "entry_scene": "res://game/main.tscn",
+      "native_authority": null,
+      "native_startup_ready": false,
+      "only_world_source_preflight_not_j4_ui": true,
+      "required_assets_present_in_exact_public_stock_tree": 0,
+      "required_stock_world_asset_paths": [
+        "assets/visual/lighting.hdr",
+        "assets/visual/ground_diff.jpg",
+        "assets/visual/ground_normal.jpg",
+        "assets/visual/ground_rough.jpg",
+        "assets/visual/rock/rock.glb"
+      ],
+      "runtime_or_asset_bytes_observed": false,
+      "schema": "orom.lr113.j2-world-only-preflight/1",
+      "status": "hold_no_separate_owner_seat_evidence",
+      "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "stock_source_sha256": {
+        ".gitignore": "3c81dd4a6657e4316fce6c47e083b1ec01b77efc90182b78610d1179905b3cf4",
+        "assets/visual/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "game/main.gd": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28",
+        "game/main.tscn": "13f463450f5408db93899835898418533a2cd17bf8df976a8098c4fce02fed21",
+        "project.godot": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+      },
+      "stock_source_topology_consistent": true,
+      "stock_source_topology_sha256": "8a0614230c1e270d5b962c64b0eddc35e6754e55482ebe920ea1ede9795aaa1f",
+      "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+      "verified_actual_asset_digests": null,
+      "verified_importer_loads": null,
+      "verified_seat_signature": null,
+      "world_target": "orom_stock_main_world_startup"
+    }
+  },
+  "model_configuration": {
+    "basis": "coordinator-selected configuration only",
+    "mode": "Persistent",
+    "model": "GPT-6.3 Astra"
+  },
+  "native_or_game_ci_android_packaging_performed": false,
+  "private_j1_files_read": 0,
+  "schema": "orom.lr113.world-only-preflight-replay/1",
+  "separate_owner_key_or_authorization_available": false,
+  "status": "CONSISTENT_PUBLIC_STOCK_SOURCE__ACTUAL_ASSETS_AND_NATIVE_HELD",
+  "tree_observation_kind": "public Git regular metadata and exact source bytes only"
+}
