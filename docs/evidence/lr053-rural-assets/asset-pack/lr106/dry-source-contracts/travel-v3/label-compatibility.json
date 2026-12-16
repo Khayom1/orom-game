@@ -1,0 +1,19 @@
+{
+  "both_orders": [
+    "travel_then_labels",
+    "labels_then_travel"
+  ],
+  "classification": "source two patch orders only, not native adoption",
+  "combined_rural_layout_git_blob": "5e4a7ef3ea9de11344d60372e2258899b36aa929",
+  "combined_rural_layout_sha256": "35a55835cf03efc4896e1b8dce610205ba7cf37c7f1fc8fe971c60f3bfed23ef",
+  "engine_launched": false,
+  "identical_shared_postimage": true,
+  "labels_commit": "69432eaea5f79a9b4d0a1de514861b37e6639320",
+  "labels_patch_git_blob": "c5eef9426ee8ccb1e118693470e7f8e420cbed1a",
+  "labels_patch_sha256": "4a2393f0927c5e297b86ce9addb2a95358b72a693148f920bc5ffb226c83c94b",
+  "old_stock_git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+  "schema": "orom.lr106.shared-rural-label-source-check/1",
+  "shared_source_path": "game/rural_layout.gd",
+  "stock_changed": false,
+  "travel_patch_sha256": "928b16a6f1b47051873ca66f08ee7b05084c256c399d6368e90083cfbf67cfb4"
+}

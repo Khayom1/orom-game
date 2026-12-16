@@ -1,0 +1,14 @@
+{
+  "schema": "orom.lr106.north-bypass-crosscut-not-runnable/1",
+  "status": "independent_source_review_pending; native_scene_and_exact_composition_held",
+  "selected_profile_for_future_review_only": "lr106-travel-spine-source-v3",
+  "selected_authorized_composition_sha256": null,
+  "independent_native_support_and_resident_safety_receipt": null,
+  "reviewer_owned_isolated_seat_and_launcher_receipt": null,
+  "archived_same_part_v1_v2_may_mix": false,
+  "admit_v2_west_feeder_with_approved_p021": false,
+  "stock_paths_and_private_world_mutation_permitted_by_this_artifact": false,
+  "placement_or_save_edits_permitted": false,
+  "main_or_default_selected": false,
+  "native_witness_run": false
+}

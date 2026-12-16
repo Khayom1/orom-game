@@ -1,0 +1,221 @@
+{
+  "actual_foot_or_suv_or_device": false,
+  "analytic_original_ground_min_max_m": [
+    33.50598897,
+    34.0
+  ],
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "bound_to_existing_orchard_at_left_village_border_m": 5.92535463,
+  "combined_labels_memo_sha256_unchanged": "5d1cdbf420ce391a00c9938aeb8d82651b9aaa75aee1632295993bde0647bcd5",
+  "cubic_axis_min_sampled_radius_m": 16.06831216,
+  "dry_world_floor_range_m": [
+    33.50910456,
+    34.0
+  ],
+  "exact_decor_inflated_disks_checked": 514,
+  "existing_dry_height_samples": 3366,
+  "existing_heightmap_quads_intersecting_full_shoulder": 173,
+  "gravel_band_probes": 1870,
+  "historic_fleet38": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+  "historic_p021_p023_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "map_or_retained_world_changed": false,
+  "max_existing_analytic_to_heightmap_floor_error_m": 0.02438871,
+  "native_operator_fixture_executed": false,
+  "northern_waypoints_xyz": [
+    [
+      -308.0,
+      33.511627907,
+      799.1860465116
+    ],
+    [
+      -304.7760416667,
+      33.6236770697,
+      799.1684189276
+    ],
+    [
+      -302.0416666667,
+      33.7179125288,
+      798.7585917313
+    ],
+    [
+      -299.703125,
+      33.7977453107,
+      798.0316133721
+    ],
+    [
+      -297.6666666667,
+      33.8666117923,
+      797.0625322997
+    ],
+    [
+      -295.8385416667,
+      33.9295188415,
+      795.9263969638
+    ],
+    [
+      -294.125,
+      33.9862133905,
+      794.698255814
+    ],
+    [
+      -292.4322916667,
+      34.0,
+      793.4531572997
+    ],
+    [
+      -290.6666666667,
+      34.0,
+      792.2661498708
+    ],
+    [
+      -288.734375,
+      34.0,
+      791.2122819767
+    ],
+    [
+      -286.5416666667,
+      34.0,
+      790.3666020672
+    ],
+    [
+      -283.9947916667,
+      34.0,
+      789.8041585917
+    ],
+    [
+      -281.0,
+      34.0,
+      789.6
+    ],
+    [
+      -250.0,
+      34.0,
+      789.6
+    ]
+  ],
+  "ordinary_cross_cut_activation_approved": false,
+  "p021_p022_required_fit_samples": {
+    "bog_infill_01": {
+      "mandatory_samples": 12,
+      "v2_would_refuse_at_samples": 4,
+      "v3_all_stock_unchanged": true
+    },
+    "bog_infill_02": {
+      "mandatory_samples": 12,
+      "v2_would_refuse_at_samples": 0,
+      "v3_all_stock_unchanged": true
+    }
+  },
+  "p021_stock_nearest_distance_and_half_width_m": [
+    15,
+    2.6
+  ],
+  "physical_checked_stock_cells": [
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ]
+  ],
+  "preexisting_grade_physical_2m_gravel_triangles_upper_slope_ratio": 0.06307922,
+  "preexisting_grade_physical_2m_shoulder_triangles_upper_slope_ratio": 0.13578354,
+  "reservation_continuous_shoulder_margins_xz_m": {
+    "bog_bakery": 27.3881019,
+    "bog_home_01": 1.39,
+    "bog_home_02": 14.20426894,
+    "bog_home_03": 16.11243141,
+    "bog_home_p028_lot_and_walk": 22.23521653,
+    "bog_home_p029_lot_and_walk": 21.0,
+    "bog_infill_01": 1.1044392,
+    "bog_infill_02": 15.91198874,
+    "bog_infill_03_PAD": 40.45923516,
+    "bog_infill_03_REAR_YARD": 36.57118271,
+    "bog_infill_03_YARD_FOOTWAY": 36.06134189,
+    "bog_infill_03_YARD_LINK": 44.5,
+    "clinic_approach_reservation": 14.20944197,
+    "clinic_bounds_reservation": 16.95917388,
+    "goat_v2_parcel_reservation": 18.80564777,
+    "goat_v2_route_0": 26.48,
+    "goat_v2_route_1": 17.88,
+    "goat_v2_route_2": 10.09310199,
+    "goat_v2_route_3": 10.09310199,
+    "owned_pickup": 44.97396847,
+    "pool_bogiston_01": 26.29527538,
+    "pool_bogiston_02": 34.15798309,
+    "pool_bogiston_03": 42.78925049,
+    "pool_bogiston_04": 22.58,
+    "pool_chashma_01": 873.9461943,
+    "pool_chashma_02": 885.42563031,
+    "pool_chashma_03": 943.06487889,
+    "pool_lower_01": 359.65616572,
+    "pool_lower_02": 173.21830689,
+    "pool_meadow_01": 761.88379512,
+    "pool_meadow_02": 775.0599618,
+    "pool_orchard_01": 157.20115838,
+    "pool_orchard_02": 144.17696225,
+    "pool_orchard_03": 144.6667699,
+    "pool_sarband_01": 559.32239058,
+    "pool_sarband_02": 528.99703686,
+    "pool_spring_01": 1039.64992481,
+    "school_approach_reservation": 891.8609584,
+    "school_bounds_reservation": 882.53395178
+  },
+  "reservation_pins": {
+    "civic_v1": [
+      "c576181ed1e1e6e345f98903aec8a98a5675ec3e5d7de680a2c1731e79879062",
+      null
+    ],
+    "civic_v2": [
+      "4fdf4ccec5a8fcfc4c74249968babca01bbbb8a83c481a278eb276514847b3a8",
+      null
+    ],
+    "fleet38": [
+      "c0db6b7e5d07ee6b827f4ff9921d0ee4a44b221a6cd6905874f8819ba72a1b65",
+      "3728f7ad4330c603f0dfefb4497640f259129c40"
+    ],
+    "goat_v2": [
+      "6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988",
+      null
+    ],
+    "north_housing": [
+      "7a1f408fb61eff02d8c4832092fd479de9e38d365149b6fed44309c74108449f",
+      null
+    ],
+    "north_housing_peer": [
+      "09782916c4899a0f2b205f8bca8e6dc93dd7e765aa5ade8f89daff009cdf1bf7",
+      null
+    ],
+    "p021_p022": [
+      "de3b66f6ee03e31ed0dbae43576f894198b3f53af80ff0ff7f6d4d1039157fb9",
+      "870bc3b11228538cc36c0acf0bd657d8b723c0ba"
+    ],
+    "p023": [
+      "a4964ea75fb87bfa83bd2854e020bb1b856421b3e106d6bc53a2baeb21b96a41",
+      "39d5387244ea1eea582305d71ae207cd79af45bb"
+    ],
+    "roster": [
+      "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298",
+      "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0"
+    ]
+  },
+  "schema": "orom.lr106.travel-v3-cross-cut-source/1",
+  "source_polyline_length_m": 60.35135282,
+  "stock_decor_continuous_inflated_candidate_radius_m": 4.02463203,
+  "stock_decor_gated_old_orchard_distance_m": 6.1,
+  "stock_source_patch_sha256_unchanged": "928b16a6f1b47051873ca66f08ee7b05084c256c399d6368e90083cfbf67cfb4",
+  "stock_stream_clearance_m": 117.84038455,
+  "untouched_prev_gravel_samples": 566,
+  "v2_crosses_stock_historic_slab_length_m": 11.34,
+  "v2_manifest": "403ad4256ef91be3d1242eceb72b1dcc1b7224aa76d9ccf77dcad3fa66175bf6",
+  "v2_old_p021_slab_xz": [
+    -283.055,
+    795.43,
+    -271.715,
+    804.57
+  ],
+  "v2_p021_new_distance_m": 0,
+  "v2_p021_simultaneous_activation_permitted": false
+}

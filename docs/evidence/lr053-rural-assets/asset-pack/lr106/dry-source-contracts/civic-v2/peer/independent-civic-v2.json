@@ -1,0 +1,529 @@
+{
+  "author_both_modes_exact": true,
+  "candidate_allowlist_sha256": {
+    "README.md": "53b9e113bd6e9de0d122d243be27500729ee660e65ecb21529e27a88c8bef819",
+    "civic-v2-source-proof.json": "4fdf4ccec5a8fcfc4c74249968babca01bbbb8a83c481a278eb276514847b3a8",
+    "game/lr106_civic_dry/school_dry_gate.gd": "f4141c706a6f1d484b89911d3095678b9ac9cf077fa2fa72ee70295550f6e4a6",
+    "game/lr106_civic_dry/school_source_route.json": "64b366cb4cc87c4dc0e7ced949a3826518ec19e34307f8c792381ef251705766",
+    "verify_civic_v2.py": "d81c054fa9a844f21c8d345b63b8e866051e9c5d8249f59223e2729fbea339fe"
+  },
+  "check_count": 89,
+  "checks": [
+    "exact_author_allowlist",
+    "author_exact_reproduced_both_modes",
+    "pinned_root_and_owner_receipt",
+    "exact_historical_references_not_same_live_tree",
+    "accepted_richer_world_compares_exact_unchanged_land_blob",
+    "only_school_source_plot_not_clinic_default_or_map",
+    "exact_glb_and_old_corrected_proxy_pair",
+    "all_23_exact_fixed_boxes_independently_rebuilt",
+    "right_handed_school_portal_and_board",
+    "physical_school_pose_exact",
+    "separate_pieces_exact_equal_not_total_envelope",
+    "ground_join_exact_3_30m_with_3_00m_gravel",
+    "all_real_grid_vertex_influences_prove_flat92",
+    "993_existing_gravel_link_stations_no_terrain_work",
+    "analytic_swept_centered_envelope_actual_mesh_and_fixed",
+    "real_triangle_interruption_detected",
+    "three_tajik_board_geometric_sightlines_and_wall_negative",
+    "existing_restore_pose_intersects_exact_new_wall_hold",
+    "two_exact_stream_cells_complete_area_covers_all_pieces",
+    "old_77m_observer_cannot_request_82m_east_cell",
+    "p022_exact_3d_and_p021_feeder_separate_holds",
+    "historic_and_new_proposal_separations",
+    "all_seventeen_historical_rotated_bay_polygons",
+    "three_piece_minimum_2p16m_guarded_1p16m",
+    "single_merged_box_false_conflict_and_shifted_strip",
+    "four_real_stock_parking_transforms_closed_chassis_only",
+    "original_vehicles_remain_far_from_school",
+    "six_script_raw_source_pins_rehashed_at_exact_public_head",
+    "only_static_readside_no_reachable_registrar_native_authority_or_state",
+    "exact_bound_stock_read_methods_have_no_emitted_or_injected_callback",
+    "literal_observe_end_to_end_only_structural_stock_status",
+    "refuse_changed_route_bytes",
+    "refuse_raw_script_drift_main.gd",
+    "refuse_raw_script_drift_product_world.gd",
+    "refuse_raw_script_drift_lan_session.gd",
+    "refuse_raw_script_drift_rural_world.gd",
+    "refuse_raw_script_drift_world_stream.gd",
+    "refuse_raw_script_drift_player.gd",
+    "refuse_main_not_current",
+    "refuse_parent_rebind",
+    "refuse_other_stream_bound",
+    "refuse_wrong_scene_path",
+    "refuse_wrong_actual_viewport",
+    "refuse_wrong_world_identity",
+    "refuse_wrong_world_transform",
+    "refuse_invisible_player",
+    "refuse_removal_in_progress",
+    "refuse_unknown_script_layer",
+    "refuse_game_tree_pause",
+    "refuse_variant_player_not_local",
+    "refuse_product__application_paused",
+    "refuse_product__application_focused",
+    "refuse_product__last_state",
+    "refuse_product_seat",
+    "refuse_product_transition",
+    "refuse_product_remote_states",
+    "refuse_product_remote_guests",
+    "refuse_lan_state",
+    "refuse_lan__enet",
+    "refuse_lan_peers",
+    "refuse_lan_player_states",
+    "refuse_active_network_peer",
+    "refuse_77m_legacy_approximate_pose",
+    "refuse_nonfinite_pose",
+    "refuse_above_bound",
+    "refuse_two_primary_arrays_disagree",
+    "refuse_current_primary_drift_gt4m",
+    "refuse_missing_cell_15_24",
+    "refuse_cell_same_attach_frame_15_24",
+    "refuse_visual_not_physical_cell_15_24",
+    "refuse_freed_body_invalid_15_24",
+    "refuse_missing_cell_16_24",
+    "refuse_cell_same_attach_frame_16_24",
+    "refuse_visual_not_physical_cell_16_24",
+    "refuse_freed_body_invalid_16_24",
+    "refuse_foreground_loss_after_final_query",
+    "refuse_peer_change_after_final_query",
+    "refuse_frame_advance_after_final_query",
+    "refuse_actor_move_after_final_query",
+    "refuse_non_bool_area_reply",
+    "refuse_changed_cell_coordinates",
+    "document_stock_boolean_not_ground_live_queued",
+    "document_stock_boolean_not_ground_live_detached",
+    "document_stock_boolean_not_ground_live_layer0",
+    "document_stock_boolean_not_ground_live_disabled",
+    "document_stock_boolean_not_ground_live_wrong_shape",
+    "document_stock_boolean_not_ground_live_after_evicted",
+    "pinned_six_script_digest_probe_is_not_transitive_project_identity",
+    "exact_tajik_clock_gaze_typed_lesson_return_only"
+  ],
+  "exact_public_blobs": {
+    "game/climate.gd": "28babaa56050cd980c0193b3f90814d1a31a1b64",
+    "game/interaction.gd": "6a0f68fca2d3eb79b93d1aa45bbf33a4be34db33",
+    "game/lan_session.gd": "dbe83464b08577d99fc98d26fded8a4f2b3e10b2",
+    "game/main.gd": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+    "game/main.tscn": "4676d2643b5b667f8dfc82d6882ecb3563c3f86c",
+    "game/pass_wagon.gd": "55971268af2ceeab40c6d116965ea4bb2de60849",
+    "game/phone.gd": "e451622f03a734b269bcba394a4a963530736108",
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "game/product_world.gd": "49a3e0b3a8fb4f23fc14817459cea8d159ff931c",
+    "game/rural_anchors.gd": "a5edddadcb965966cfd486ade0e2e18bea0a62e7",
+    "game/rural_layout.gd": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+    "game/rural_pickup.gd": "254bcdc6abe9c38d8010f5b68c7bf8f050178aca",
+    "game/rural_world.gd": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+    "game/settlement.gd": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+    "game/vehicle.gd": "96a752486d3a60a50f44a5af59143af98a7de474",
+    "game/village_layout.gd": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+    "game/village_vehicle.gd": "04b638e05607f28bf431afbd49cac95c92ec8ced",
+    "game/world_save.gd": "18066e9479863defd7d6a8700a25ba9ec8f45153",
+    "game/world_stream.gd": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+    "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338"
+  },
+  "exact_public_ref": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "exact_public_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "gate": {
+    "actual_exact_stock_probe_methods_invoke_no_scene_callback": true,
+    "checked_exact_stock_raw_script_count": 6,
+    "dry_result_map_and_interaction_and_npc_route": false,
+    "dry_result_native_admission": false,
+    "full_clear_scope_and_observe_projected": true,
+    "lesson_outcomes": {
+      "closed": 20,
+      "refused": 28125,
+      "sample": 15
+    },
+    "lesson_typed_case_count": 28160,
+    "licenses_or_native_build_claimed": false,
+    "physical_body_shape_and_liveness_not_revalidated": [
+      "same-frame stock record with still-valid queued body",
+      "same-frame still-valid detached body",
+      "body on layer 0",
+      "disabled CollisionShape3D",
+      "missing actual shape",
+      "required cell removed after final delegation in simulated future callback"
+    ],
+    "raw_digests_do_not_check_main_tscn_or_rural_layout": true,
+    "rechecked_caller_context_liveness_after_queries": true,
+    "requires_separate_load_image_and_dependency_provenance": true,
+    "scope_and_status_refusals": [
+      "refuse_77m_legacy_approximate_pose",
+      "refuse_above_bound",
+      "refuse_active_network_peer",
+      "refuse_actor_move_after_final_query",
+      "refuse_cell_same_attach_frame_15_24",
+      "refuse_cell_same_attach_frame_16_24",
+      "refuse_changed_cell_coordinates",
+      "refuse_changed_route_bytes",
+      "refuse_current_primary_drift_gt4m",
+      "refuse_foreground_loss_after_final_query",
+      "refuse_frame_advance_after_final_query",
+      "refuse_freed_body_invalid_15_24",
+      "refuse_freed_body_invalid_16_24",
+      "refuse_game_tree_pause",
+      "refuse_invisible_player",
+      "refuse_lan__enet",
+      "refuse_lan_peers",
+      "refuse_lan_player_states",
+      "refuse_lan_state",
+      "refuse_main_not_current",
+      "refuse_missing_cell_15_24",
+      "refuse_missing_cell_16_24",
+      "refuse_non_bool_area_reply",
+      "refuse_nonfinite_pose",
+      "refuse_other_stream_bound",
+      "refuse_parent_rebind",
+      "refuse_peer_change_after_final_query",
+      "refuse_product__application_focused",
+      "refuse_product__application_paused",
+      "refuse_product__last_state",
+      "refuse_product_remote_guests",
+      "refuse_product_remote_states",
+      "refuse_product_seat",
+      "refuse_product_transition",
+      "refuse_raw_script_drift_lan_session.gd",
+      "refuse_raw_script_drift_main.gd",
+      "refuse_raw_script_drift_player.gd",
+      "refuse_raw_script_drift_product_world.gd",
+      "refuse_raw_script_drift_rural_world.gd",
+      "refuse_raw_script_drift_world_stream.gd",
+      "refuse_removal_in_progress",
+      "refuse_two_primary_arrays_disagree",
+      "refuse_unknown_script_layer",
+      "refuse_variant_player_not_local",
+      "refuse_visual_not_physical_cell_15_24",
+      "refuse_visual_not_physical_cell_16_24",
+      "refuse_wrong_actual_viewport",
+      "refuse_wrong_scene_path",
+      "refuse_wrong_world_identity",
+      "refuse_wrong_world_transform"
+    ]
+  },
+  "historical_scope_references": {
+    "fleet": [
+      "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "game/fleet_parking_catalog.gd",
+      "3728f7ad4330c603f0dfefb4497640f259129c40"
+    ],
+    "fleet-stream": [
+      "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+      "game/fleet_parking_stream.gd",
+      "f6cb64d27a990cd096354ce68dd9e504c1d22154"
+    ],
+    "infill": [
+      "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "game/rural_home_plots.gd",
+      "870bc3b11228538cc36c0acf0bd657d8b723c0ba"
+    ],
+    "p023": [
+      "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "game/bogiston_p023_home.gd",
+      "39d5387244ea1eea582305d71ae207cd79af45bb"
+    ],
+    "property": [
+      "dd439782605724289818c4e7c0f1c77fc6721494",
+      "assets/population/lr068_property.v1.json",
+      "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe"
+    ],
+    "rich-world": [
+      "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "game/rural_world.gd",
+      "a42d70b3c2eb2835fe869e6146858c00fe07d175"
+    ],
+    "roster": [
+      "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "assets/population/roster.v1.json",
+      "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0"
+    ],
+    "sheep": [
+      "0193be9f3a7395287d64d48fa9cf8b75155dcd79",
+      "game/lr060_chashmasor_sheep_yard.gd",
+      "f502a16e055885ea2421e2f134872d9484dd6be2"
+    ]
+  },
+  "no_external_apk_pr_ci_or_default_change": true,
+  "no_real_terrain_support_scene_mount_or_native_placement": true,
+  "no_runtime_or_profile_or_scene_modified": true,
+  "owner_cut": "7b36ad06126304417e9453978838509971eb0a41",
+  "owner_git_blob": "df95e6f63700ec8456396ad9ee928681b8d1f4e0",
+  "parking": {
+    "authored_bays_gap_by_school_piece_m": {
+      "pool_bogiston_01": {
+        "existing_ground_to_gravel_center": 920.85257539,
+        "school_near_and_fixed": 906.55257588,
+        "school_short_footstrip": 915.74417934
+      },
+      "pool_bogiston_02": {
+        "existing_ground_to_gravel_center": 914.84305339,
+        "school_near_and_fixed": 900.75600227,
+        "school_short_footstrip": 909.86400277
+      },
+      "pool_bogiston_03": {
+        "existing_ground_to_gravel_center": 863.23727674,
+        "school_near_and_fixed": 848.0629279,
+        "school_short_footstrip": 857.58475663
+      },
+      "pool_bogiston_04": {
+        "existing_ground_to_gravel_center": 931.94288774,
+        "school_near_and_fixed": 917.33420074,
+        "school_short_footstrip": 926.64521798
+      },
+      "pool_chashma_01": {
+        "existing_ground_to_gravel_center": 44.48275621,
+        "school_near_and_fixed": 47.64215295,
+        "school_short_footstrip": 46.13963155
+      },
+      "pool_chashma_02": {
+        "existing_ground_to_gravel_center": 3.53632578,
+        "school_near_and_fixed": 2.27107964,
+        "school_short_footstrip": 2.16
+      },
+      "pool_chashma_03": {
+        "existing_ground_to_gravel_center": 44.20797005,
+        "school_near_and_fixed": 47.33152756,
+        "school_short_footstrip": 45.85474523
+      },
+      "pool_lower_01": {
+        "existing_ground_to_gravel_center": 1147.46901675,
+        "school_near_and_fixed": 1136.61238069,
+        "school_short_footstrip": 1144.36578103
+      },
+      "pool_lower_02": {
+        "existing_ground_to_gravel_center": 1039.52648022,
+        "school_near_and_fixed": 1026.45227208,
+        "school_short_footstrip": 1035.15423057
+      },
+      "pool_meadow_01": {
+        "existing_ground_to_gravel_center": 201.49017348,
+        "school_near_and_fixed": 198.72882685,
+        "school_short_footstrip": 202.01242048
+      },
+      "pool_meadow_02": {
+        "existing_ground_to_gravel_center": 200.19834634,
+        "school_near_and_fixed": 198.41885455,
+        "school_short_footstrip": 200.96318425
+      },
+      "pool_orchard_01": {
+        "existing_ground_to_gravel_center": 1082.70841919,
+        "school_near_and_fixed": 1068.02638494,
+        "school_short_footstrip": 1077.36812435
+      },
+      "pool_orchard_02": {
+        "existing_ground_to_gravel_center": 1077.12508187,
+        "school_near_and_fixed": 1061.79925468,
+        "school_short_footstrip": 1071.38009128
+      },
+      "pool_orchard_03": {
+        "existing_ground_to_gravel_center": 1077.22815101,
+        "school_near_and_fixed": 1061.74121645,
+        "school_short_footstrip": 1071.38004305
+      },
+      "pool_sarband_01": {
+        "existing_ground_to_gravel_center": 1275.95821714,
+        "school_near_and_fixed": 1267.25118367,
+        "school_short_footstrip": 1274.03022934
+      },
+      "pool_sarband_02": {
+        "existing_ground_to_gravel_center": 1262.36333813,
+        "school_near_and_fixed": 1253.22908658,
+        "school_short_footstrip": 1260.2057337
+      },
+      "pool_spring_01": {
+        "existing_ground_to_gravel_center": 140.50618226,
+        "school_near_and_fixed": 144.08229988,
+        "school_short_footstrip": 142.4591734
+      }
+    },
+    "authored_rotated_polygons_count": 17,
+    "minimum_raw_m": 2.16,
+    "minimum_with_1m_guard_m": 1.16,
+    "nonzero_yaws": 11,
+    "original_exact_stored_pose_count": 4,
+    "original_stock_closed_chassis_bounds_not_current_cars": {
+      "beach": {
+        "at_xz": [
+          12.0,
+          12.5
+        ],
+        "closed_chassis_gap_m": 1528.24413543,
+        "closed_chassis_source_envelope_xz": [
+          9.71,
+          11.51,
+          14.29,
+          13.49
+        ],
+        "conservative_center_3p3m_box_gap_m": 1525.80777062,
+        "yaw_rad": -1.57079633
+      },
+      "bogiston_pickup": {
+        "at_xz": [
+          -235.0,
+          840.0
+        ],
+        "closed_chassis_gap_m": 833.21158275,
+        "closed_chassis_source_envelope_xz": [
+          -235.995,
+          837.57,
+          -234.005,
+          843.105
+        ],
+        "conservative_center_3p3m_box_gap_m": 831.72574584,
+        "yaw_rad": 0.0
+      },
+      "family_01_car": {
+        "at_xz": [
+          -17.0,
+          132.0
+        ],
+        "closed_chassis_gap_m": 1415.30174878,
+        "closed_chassis_source_envelope_xz": [
+          -19.29,
+          131.01,
+          -14.71,
+          132.99
+        ],
+        "conservative_center_3p3m_box_gap_m": 1412.84527303,
+        "yaw_rad": -1.57079633
+      },
+      "family_03_car": {
+        "at_xz": [
+          -17.0,
+          174.0
+        ],
+        "closed_chassis_gap_m": 1374.04324536,
+        "closed_chassis_source_envelope_xz": [
+          -19.29,
+          173.01,
+          -14.71,
+          174.99
+        ],
+        "conservative_center_3p3m_box_gap_m": 1371.5836123,
+        "yaw_rad": -1.57079633
+      }
+    }
+  },
+  "schema": "orom.lr106.independent-civic-dry-source-review/2",
+  "school": {
+    "actual_triangles": 4186,
+    "additional_clearance_fixed_boxes_m": 0.525,
+    "additional_clearance_mesh_m": 0.525,
+    "analytic_floor_y_m": 92,
+    "author_physical_footstrip_pieces": {
+      "existing_ground_to_gravel_center": [
+        264.7,
+        1529.1,
+        268.0,
+        1530.9
+      ],
+      "school_near_and_fixed": [
+        246.17107963562012,
+        1524.039999961853,
+        255.82892036437988,
+        1535.960000038147
+      ],
+      "school_short_footstrip": [
+        255.32,
+        1529.1,
+        264.7,
+        1530.9
+      ]
+    },
+    "board_xyz": [
+      247.53,
+      93.635,
+      1530
+    ],
+    "center_chest_eye_and_rear_source_ray_count": 3,
+    "door_xyz": [
+      253.55,
+      92.025,
+      1530
+    ],
+    "extra_proxy_headroom_m": 0.655,
+    "historical_and_dry_protected_gap_m": {
+      "BOG_BOUNDS": 870.78559417,
+      "CHA_BOUNDS": 7.0,
+      "bakery": 826.92662983,
+      "bog_home_01": 899.16591148,
+      "bog_home_02": 867.43961814,
+      "bog_home_03": 860.14853157,
+      "bog_infill_01": 884.42301719,
+      "bog_infill_02": 854.58324035,
+      "cha_home_01": 9.03999996,
+      "cha_home_02": 31.34980064,
+      "cha_home_03": 9.03999996,
+      "chikal:bog_home_p028": 883.90673952,
+      "chikal:bog_home_p029": 913.77689639,
+      "goats_care_route_1": 869.08321515,
+      "goats_care_route_2": 869.20093378,
+      "goats_care_route_3": 876.16758173,
+      "goats_care_route_4": 886.51533479,
+      "home_01": 1407.11381559,
+      "home_02": 1398.47041361,
+      "home_03": 1365.85428579,
+      "old_shore_gravel": 1330.08726449,
+      "p023_PAD": 851.32523468,
+      "p023_REAR_YARD": 863.86550531,
+      "p023_YARD_FOOTWAY": 857.32650154,
+      "p023_YARD_LINK": 851.18341881,
+      "proposed_goats_pen": 878.07169107,
+      "sheep_GATE_APPROACH": 29.05,
+      "sheep_HOME_FLANK": 29.05,
+      "sheep_PAD": 36.7,
+      "workshop": 31.34980064,
+      "yoqand:sar_home_p011": 1388.74253056,
+      "yoqand:sar_home_p013": 1380.02598509
+    },
+    "incoming_restore_wall_hold": true,
+    "link_continuous_observed_sample_grid": 993,
+    "link_span_m": 3.3,
+    "physical_cells": [
+      [
+        15,
+        24
+      ],
+      [
+        16,
+        24
+      ]
+    ],
+    "proxied_boxes": 23,
+    "root_xyz": [
+      251,
+      92.025,
+      1530
+    ],
+    "separate_civic_holds": {
+      "clinic_replacement": null,
+      "historical_property_owned_parcels": 11,
+      "historical_roster_rows": 40,
+      "p021_existing_floor_vs_proposed_feeder_xz_m2": 58.968,
+      "p021_feeder_activation": false,
+      "p021_legacy_floor_xz": [
+        -283.055,
+        795.43,
+        -271.715,
+        804.57
+      ],
+      "p021_proposed_feeder_xz": [
+        -294,
+        797.4,
+        -250,
+        802.6
+      ],
+      "p022_clinic_intersection_m3": 2.398336
+    },
+    "unique_tier_vertices_recomputed": 72
+  },
+  "separately_pinned_dry_proposal_refs": {
+    "chikal": "7a1f408fb61eff02d8c4832092fd479de9e38d365149b6fed44309c74108449f",
+    "fixed": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+    "goats": "6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988",
+    "near": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47",
+    "road": "e0bef3d166534d3a65f11a1009449655ff955e4ae012b5ba356f061acdfa1fb0",
+    "v1-data": "cb9876979857d035fa19fb19d85509e69da65ede615aa81d2afd13a90615e060",
+    "yoqand": "3bbdf71c18dca355073d890012869c78d47e7d57d8042b61fc314e58e19004ef"
+  },
+  "verdict": "EXACT_DRY_SCHOOL_RESERVATION_AND_INERT_TAJIK_BOARD_SOURCE_ACCEPTED__CLINIC_FEEDER_AND_NATIVE_SHAPE_AUTHORITY_HOLD"
+}

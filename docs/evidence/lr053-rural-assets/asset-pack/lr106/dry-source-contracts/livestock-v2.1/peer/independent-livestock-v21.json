@@ -1,0 +1,252 @@
+{
+  "author_replay_tests_by_mode": {
+    "-IB": 8,
+    "-IOB": 8
+  },
+  "authority": "strictly isolated planar paper-model source; no placement, native role, gate latch, dynamic support, collision or actual animal lifecycle",
+  "candidate_manifest_sha256": "e6593dbb357aca9cd6a8f8cc46b5906c104cafcd7dbca980efb5508b25470bba",
+  "candidate_motion_receipt_sha256": "0c7d1d1303d8a9222a1afd027af366876aa32d6558e9a24e9f7c581513893b41",
+  "double_and_standard_vector_real_t_projections": {
+    "32": {
+      "independent_rational_checks": {
+        "closest_models_differ_from_exact_binary_rational": [],
+        "doorway_models_differ_from_exact_binary_rational": [],
+        "neighbor_cases": 2365,
+        "neighbor_passes": 2150,
+        "neighbor_refusals": 215,
+        "ordered_union_edge_controls": 26,
+        "wall_cases": 3042,
+        "wall_passes": 1272,
+        "wall_refusals": 1770
+      },
+      "old_failures_and_real_source_corrections": {
+        "adult_radii_sum_m": 0.46,
+        "corrected_actor_kept_initial_center": [
+          3.84,
+          1.02
+        ],
+        "corrected_both_directions_refused": true,
+        "forbidden_t": 0.1,
+        "forbidden_uv": [
+          2.76,
+          2.8674
+        ],
+        "old_actor_step": [
+          4.23,
+          1.02
+        ],
+        "old_corner_accepted": true,
+        "old_modeled_gap_m": 0.45,
+        "strict_guard_m": 0.49
+      },
+      "water_ledger": {
+        "debit_units": 197,
+        "first_units": 90,
+        "last_paper_animal_centers": {
+          "lr060_bog_family_03_goat_01": [
+            1.04,
+            1.72
+          ],
+          "lr060_bog_family_03_goat_02": [
+            1.04,
+            2.5
+          ],
+          "lr060_bog_family_03_goat_03": [
+            1.04,
+            3.28
+          ]
+        },
+        "native_bodies": 0,
+        "nearest_exact_model_gap_m": {
+          "0.42": 0.42724154,
+          "0.49": 0.57397483
+        },
+        "paper_nonzero_moves": 126,
+        "paper_ticks": 900,
+        "refill_credits": 152,
+        "remaining": 45,
+        "stateful_crosschecked_neighbors": 252,
+        "zone_uses_at_short_stock": {
+          "indoor": 2,
+          "outdoor": 2
+        }
+      }
+    },
+    "64": {
+      "independent_rational_checks": {
+        "closest_models_differ_from_exact_binary_rational": [
+          {
+            "a": [
+              0.0,
+              0.0
+            ],
+            "b": [
+              3.0,
+              4.0
+            ],
+            "exact_oracle": false,
+            "floor_m": 1.0,
+            "min_exact_squared_margin_m2": -1.554312234475219e-16,
+            "neighbor": [
+              1.4,
+              0.2
+            ],
+            "source_forward": true,
+            "source_reverse": true
+          }
+        ],
+        "doorway_models_differ_from_exact_binary_rational": [
+          {
+            "a": [
+              2.7265625,
+              2.875
+            ],
+            "b": [
+              3.2734375,
+              2.264534883720935
+            ],
+            "exact_oracle": false,
+            "nominal_upper_corner_signed_param_difference": 2.6294914847206637e-18,
+            "source_forward": true,
+            "source_reverse": true
+          }
+        ],
+        "neighbor_cases": 2365,
+        "neighbor_passes": 2148,
+        "neighbor_refusals": 217,
+        "ordered_union_edge_controls": 26,
+        "wall_cases": 3042,
+        "wall_passes": 1271,
+        "wall_refusals": 1771
+      },
+      "old_failures_and_real_source_corrections": {
+        "adult_radii_sum_m": 0.46,
+        "corrected_actor_kept_initial_center": [
+          3.84,
+          1.02
+        ],
+        "corrected_both_directions_refused": true,
+        "forbidden_t": 0.1,
+        "forbidden_uv": [
+          2.76,
+          2.8674
+        ],
+        "old_actor_step": [
+          4.23,
+          1.02
+        ],
+        "old_corner_accepted": true,
+        "old_modeled_gap_m": 0.45,
+        "strict_guard_m": 0.49
+      },
+      "water_ledger": {
+        "debit_units": 197,
+        "first_units": 90,
+        "last_paper_animal_centers": {
+          "lr060_bog_family_03_goat_01": [
+            1.04,
+            1.72
+          ],
+          "lr060_bog_family_03_goat_02": [
+            1.04,
+            2.5
+          ],
+          "lr060_bog_family_03_goat_03": [
+            1.04,
+            3.28
+          ]
+        },
+        "native_bodies": 0,
+        "nearest_exact_model_gap_m": {
+          "0.42": 0.4272414,
+          "0.49": 0.5739738
+        },
+        "paper_nonzero_moves": 126,
+        "paper_ticks": 900,
+        "refill_credits": 152,
+        "remaining": 45,
+        "stateful_crosschecked_neighbors": 252,
+        "zone_uses_at_short_stock": {
+          "indoor": 2,
+          "outdoor": 2
+        }
+      }
+    }
+  },
+  "exact_candidate_leaf_files": {
+    "README.md": {
+      "bytes": 5248,
+      "sha256": "e436d9c9fc9dd82e66d5cab94a42dcde1dae595b72d21b777429b776ce7edcc7"
+    },
+    "game/lr106_livestock_v21/corrected_geometry.gd": {
+      "bytes": 5510,
+      "sha256": "b6d5c763404b4210c071e34c426eb85e87ff0166ed34ff5ee2f96606d42e07e2"
+    },
+    "game/lr106_livestock_v21/preview_cohort.gd": {
+      "bytes": 3383,
+      "sha256": "c3f86a5962704b6a6931e06c852db51e4742b1da5239980e76b13e9f2ada7ef2"
+    },
+    "game/lr106_livestock_v21/preview_needs.gd": {
+      "bytes": 4664,
+      "sha256": "5e27e9066637ce02a5cf15635247148d698e484d23585ec08d00ced5d6b2aefa"
+    },
+    "site-handoff.NON_RUNNABLE.json": {
+      "bytes": 2274,
+      "sha256": "271f799df7d3669dbd908fdf8aca4b78f60c6efa12f834e1ccd2a69c06fbc292"
+    },
+    "source-motion-receipt.json": {
+      "bytes": 1667,
+      "sha256": "0c7d1d1303d8a9222a1afd027af366876aa32d6558e9a24e9f7c581513893b41"
+    },
+    "tests/replay_preview.py": {
+      "bytes": 4096,
+      "sha256": "ffe1b9c32724465671004e57cbd01a2edcb1790da61100b83025e91a1c563420"
+    },
+    "tests/test_v21.py": {
+      "bytes": 20634,
+      "sha256": "058be4894e2b385e4c9cc7a8afe4ae7bad2cb9d179d2d5afe654bcddce2107a2"
+    }
+  },
+  "immutable_needs_functions_sha256": {
+    "_local_goal": "33b1fc959d38aca819f8c2236989eccf932770c880906f7a91419eeddfddd696",
+    "_window": "c0a419be5c521f27c0c496444b2ec8b17f705caddf8f321fe742a0ef6182f04b",
+    "advance_paper": "062dddae2ee37fea44cfe1883faea230e799ac14a1a44344e22235e0142cf2c0",
+    "begin_paper": "d58e81bec2b11971cc31966a1c3043b606a3b106d201701d6095af1899089248",
+    "paper_refill": "51e7d507fed10905ba1f420d15214d7fc795ba8840c0e53ee83027ffa6975e87",
+    "preview_value": "3a45745d2a47e36a93f6ec774a0e9b0feeadfd83e697443088cbec5f110de0cb"
+  },
+  "native_herd_or_enclosure_count": 0,
+  "no_engine_profile_world_or_author_changes": true,
+  "schema": "orom.lr106.livestock-v2.1-independent-peer/1",
+  "site_provenance_and_p021_hold": {
+    "cross_cut_composition_authorized": false,
+    "nearest_stock_road_at_p021_center_m": 15.0,
+    "old_site_pad_footway_yard_link_refusals": [
+      17.425,
+      13.5,
+      1.2
+    ],
+    "original_site_exact_receipt": "6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988",
+    "original_site_lock": "57f7f9ccb536b5fb56d93a37f808de9666cee27232aa4e4a4ec3a0f5f383ab5f",
+    "preserved_historical_rotated_bays": 17,
+    "preserved_reservation_count": 40,
+    "prior_independent_exact_readback": "3c6d8a7f14038c15c3c45288bf94dbe4d2e52fb43e3b3a4efc22d963926b6253",
+    "proposed_cross_cut_overlap_m2": 58.968,
+    "proposed_feeder_at_same_center_m": 0.0,
+    "public90_layout_git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+    "separate_a627_refs": {
+      "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+      "p021_infill_blob": "870bc3b11228538cc36c0acf0bd657d8b723c0ba",
+      "p023_blob": "39d5387244ea1eea582305d71ae207cd79af45bb"
+    }
+  },
+  "tagged_godot_precision_source_not_native_execution": {
+    "files_git_sha": {
+      "math_defs_h": "5a9be58c29a1c548115c192ae5c7f45a13d77251",
+      "rect2_h": "2ba59fde3529a98fc98bcd3969e934a6048db897",
+      "vector2_h": "98207474a3b02477a59508fc3d1406b26db1f8f0"
+    },
+    "tag": "4.6.3-stable"
+  },
+  "verdict": "TWO_REPORTED_DRY_MOTION_DEFECTS_FIXED__NUMERIC_BOUNDARY_QUALIFICATION_AND_NATIVE_HOLD"
+}

@@ -1,0 +1,56 @@
+diff --git a/game/shore.gd b/game/shore.gd
+--- a/game/shore.gd
++++ b/game/shore.gd
+@@ -5,6 +5,7 @@
+ const MIN_Z := -24.0
+ const MAX_Z := 216.0
+ const Village = preload("res://game/village_layout.gd")
++const TravelSpine = preload("res://game/lr106_travel/travel_spine.gd")
+ const CABIN_X := [-15.0, -5.0, 5.0]
+ const CABIN_Z := 21.0
+ const CABIN_LEVEL := 1.62
+@@ -22,6 +23,7 @@
+ 	return x > -21 and x < 11 and z > 14.5 and z < 27
+ 
+ static func open_ground(x: float, z: float) -> bool:
++	if TravelSpine.is_armed() and TravelSpine.north_contains(x,z,TravelSpine.NORTH_SHOULDER_HALF_WIDTH): return true
+ 	return (track_distance(x, z) < 3.5 or Village.road_distance(x,z) < 3.6 or in_camp(x,z)
+ 		or (x > 3.5 and x < 13 and z > 7.1 and z < 14.0)
+ 		or (absf(x) < 4.3 and z < 11.0)
+@@ -57,6 +59,7 @@
+ 
+ static func surface(at: Vector3) -> StringName:
+ 	if at.y < -0.035: return &"water"
++	if TravelSpine.is_armed() and TravelSpine.north_contains(at.x,at.z,TravelSpine.NORTH_HALF_WIDTH): return &"gravel"
+ 	if minf(track_distance(at.x,at.z),Village.road_distance(at.x,at.z)) < 2.9: return &"gravel"
+ 	if at.z < waterline(at.x) + 7.6: return &"sand"
+ 	if in_camp(at.x, at.z) and at.z >= 16.0 and at.z < 25.0: return &"wood"
+diff --git a/game/rural_layout.gd b/game/rural_layout.gd
+--- a/game/rural_layout.gd
++++ b/game/rural_layout.gd
+@@ -10,6 +10,7 @@
+ const BRIDGE_CENTER := Vector3(-147.7,41.9826086956522,999.791304347826)
+ const BRIDGE_AXIS := Vector2(0.6919053632356148,0.7219882051154242)
+ const STREAM_HALF_WIDTH:=1.65
++const TravelSpine = preload("res://game/lr106_travel/travel_spine.gd")
+ const BRIDGES := [
+ 	{"id":"valley","center":BRIDGE_CENTER,"direction":Vector3(115,10,120),"length":38.0,"label":"ПУЛИ ВОДӢ"},
+ 	{"id":"lower","center":Vector3(-83.2352941176471,14.3455882352941,402.352941176471),"direction":Vector3(-80,7,120),"length":68.0,"label":"ПУЛИ ҶӮЙБОР"},
+@@ -205,6 +206,7 @@
+ 		# Published standing routes win on their gravel. The narrow walking
+ 		# spur must not move or reclassify established vehicle centres.
+ 		if old.x>=old.z and path.x<minf(old.x,4.5):return path
++	if TravelSpine.is_armed(): return TravelSpine.corridor_surface(old,p)
+ 	return old
+ 
+ static func road_distance(x: float, z: float) -> float:
+@@ -376,6 +378,9 @@
+ 		for home in site.homes: result.append({"id":home.id,"name":home.name,"position":Vector3(home.center.x,site.level,home.center.y)})
+ 	for place in LANDMARKS: result.append(place.duplicate(true))
+ 	return result
++
++static func lr106_surveyed_graph() -> Array:
++	return TravelSpine.surveyed_graph(ROADS) if TravelSpine.is_armed() else []
+ 
+ static func road_path(from: Vector3,to: Vector3) -> Array[Vector3]:
+ 	# Dijkstra over the actual published road graph, with nearest-segment insertion.

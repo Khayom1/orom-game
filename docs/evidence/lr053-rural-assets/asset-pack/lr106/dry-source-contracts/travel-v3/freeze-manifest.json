@@ -1,0 +1,72 @@
+{
+  "actual_stock_or_shared_source_changed": false,
+  "baseline_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "baseline_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "bytes_without_manifest": 82067,
+  "files": {
+    "README.md": {
+      "bytes": 6121,
+      "sha256": "a8f61deb2be9b12a735272c7668459baf85c9dac885d8010c3c8c459b60c3abc"
+    },
+    "build_patch.py": {
+      "bytes": 3384,
+      "sha256": "278091df3ff3f9fe84c328f354317893f701f0cafb10a022dcddaa702cef1936"
+    },
+    "crosscut-admission.NON_RUNNABLE.json": {
+      "bytes": 699,
+      "sha256": "2ce00cd45f8483e99d902dac60d5f50ad3167e2384d11b7a6ca004f5937cbb85"
+    },
+    "game/lr106_travel/travel_spine.gd": {
+      "bytes": 6469,
+      "sha256": "fcee7616a1f1bad7f27f58edede6dfdb2a176aff4d3d0a0f56a273a01f144b2f"
+    },
+    "label-compatibility.json": {
+      "bytes": 921,
+      "sha256": "5d1cdbf420ce391a00c9938aeb8d82651b9aaa75aee1632295993bde0647bcd5"
+    },
+    "patch/lr106-travel-spine.patch": {
+      "bytes": 2763,
+      "sha256": "928b16a6f1b47051873ca66f08ee7b05084c256c399d6368e90083cfbf67cfb4"
+    },
+    "qa/lr106_travel_native_fixture.gd": {
+      "bytes": 21353,
+      "sha256": "3d76899ae0bd89380fe13127ca5501d9b13097dad660684fa2d5036962130c5c"
+    },
+    "qa/replay_v3_witness.py": {
+      "bytes": 8302,
+      "sha256": "e1fb7e3c1e416cdb2547d0a286a2a6bf4307011af928814617683316cf099f49"
+    },
+    "qa/v3-witness-replay.json": {
+      "bytes": 1461,
+      "sha256": "f297b31c4d2b6e222dd25a2f8aea95c9d10e54e4281b3fcc4c9d59f7d1a19d01"
+    },
+    "source-v3-replay.json": {
+      "bytes": 6047,
+      "sha256": "66466d3e70fd175a3466fdf5748a924da53b9444a0ee4e56a263a5e1d20e7ea7"
+    },
+    "verify_label_composition.py": {
+      "bytes": 2564,
+      "sha256": "5761e550ccb9d307bc3c70be0c1bd001f2aeda517b89b7e00bfaec8ba0e42273"
+    },
+    "verify_v3_source.py": {
+      "bytes": 21983,
+      "sha256": "1bf350dfb83ea995ca8d682368b071e5d84a263f8bd6dfcfc7dc1a86fe71bb16"
+    }
+  },
+  "held": "ordinary combined stock+historical runtime, separately approved composition and coordinated native/lease/physics/device",
+  "native_default_or_main_changed": false,
+  "native_engine_started": false,
+  "owner_ledger_git_blob": "df95e6f63700ec8456396ad9ee928681b8d1f4e0",
+  "owner_request_commit": "7b36ad06126304417e9453978838509971eb0a41",
+  "pj_or_remote_write": false,
+  "portable": {
+    "new_witness_controls": 28,
+    "source_collision_probes": 3366,
+    "standalone_gdtoolkit_syntax_files": 4,
+    "triangulated_existing_heightmap_quads": 173,
+    "two_mode_match": true
+  },
+  "previous_travel_freeze": "403ad4256ef91be3d1242eceb72b1dcc1b7224aa76d9ccf77dcad3fa66175bf6",
+  "schema": "orom.lr106.travel-spine-source-freeze/3",
+  "scope": "optional no-regrade source bypass, maintain stock roads, v2 labels, Debland, original home IDs and outline"
+}

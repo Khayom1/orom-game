@@ -1,0 +1,26 @@
+# LR-106 · livestock v2.1: continuous paper-motion guards
+
+**Two exact pure-source corrections; still zero animals placed, zero live-owned animals, zero mounted enclosures.** This isolated sibling does not edit frozen v1/v2, public #90, authored media, routes, other proposals, stock home/NPC ownership, native loaders, profile/data paths or saves/LAN. This is not an engine-compiled project or an animal gameplay result.
+
+## Corrected source behavior
+
+- **Doorway:** v2 accepted the local chord (2.73, 2.87) → (3.03, 2.844), despite its own area predicate rejecting (2.76, 2.8674) at t = 0.1. V2.1 clips the **entire** parameter interval [0,1] against the three allowed local regions (barn, doorway band and outside run) and requires coverage by their union. A shared seam is covered only if at least one adjacent interval owns that point. Rectangle/portal inclusion uses matching lower-inclusive, upper-exclusive planar rectangle bounds and closed doorway-band Y edges; each of the two expanded trough rectangles subtracts any intersecting parameter interval. The outer inset pen is convex, so both accepted endpoints bound the whole chord there. No finite probe spacing can skip a portal gap. The exact old input now refuses in both directions.
+- **Animal spacing:** v2's actual source moved an adult (3.84, 1.02) → (4.23, 1.02) beside (4.035, 1.47). Endpoints exceeded 0.49 m, but the mid-chord approach was 0.45 m, inside the 0.46 m proxy adult-radius sum. Before any positional update, v2.1 projects each other stationary paper row onto the entire attempted step, clamps t to [0,1] and checks closest planar distance. It retains the existing 0.49 m adult/adult and 0.42 m adult/kid margins, denying a step with unsafe initial spacing as well as mid-step intrusion. A stationary or endpoint-only case uses the same rule. This is sequential planar paper geometry under floating-point arithmetic, not a simultaneous dynamic collision, topology change or 3-D native sweep.
+- **Untouched:** all dimensions, world transform, six trough stands, three stalls and exact animal/owner/house/caretaker IDs match v2. Adult/kid step limits, weather and needs arbitration, real unit debit from the occupied simulated reservoir, and one explicit refill per caretaker window are unchanged outside the movement predicate. The cohort only updates its geometry preload path to the v2.1 sibling and still exposes no native mount under any supplied assertion.
+
+## Unchanged site and new explicit joint HOLD
+
+The exact v2 external allocation receipt (6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988) and source lock stay immutable. It preserves p023's pad, footway, rear yard and path-link and all 40 audited static reservations including p021/p022, and rejects old pen/route conflicts (17.425 m² pad, 13.5 m² footway, 1.20 m yard link). Existing unit is `bog_family_03` / `bog_home_03` / `bog_aziz`; existing pasture or delivery roles are not reassigned. The proposed rotated pen remains X[−298,−293], Z[821,831], and the 45.6 m portal-external service hypothesis is unchanged. V2's source-only continuous landform and independent triangle-floor checks are prior evidence, not newly simulated ground or native fit.
+
+Do not combine the exact travel v2 Bogiston feeder (SHA e0bef3d166534d3a65f11a1009449655ff955e4ae012b5ba356f061acdfa1fb0) and historical p021 without new compositional proof. At exact p021's source guard sample (−279,800), the nearest modeled stock road distance is 15 m, but if that feeder were armed it would be 0 m with 2.6 m half-width, failing p021's extra 1.2 m road margin. The exact slab also intersects the proposed feeder centerline. The known separated goat proposal does not repair or admit that conflict; no unknown route or composed world is accepted. The new handoff keeps every required native receipt null. There is no physical latch, native trough/body/support/headroom, actual paper-to-live caretaker lift, or actual episode/save/scene diagnosis.
+
+## Replay (no game engine)
+
+```sh
+python3 -IB tests/test_v21.py --emit-receipt | cmp - source-motion-receipt.json
+python3 -IOB tests/test_v21.py --emit-receipt | cmp - source-motion-receipt.json
+LR106_V21_STANDALONE_GDTOOLKIT=/existing/gdtoolkit python3 -IB tests/test_v21.py
+LR106_V21_STANDALONE_GDTOOLKIT=/existing/gdtoolkit python3 -IOB tests/test_v21.py
+```
+
+Exact replays use the v2 predecessor and Traceability's independent v2 peer, and the exact travel-v2 source manifest for cross-cut readback. There are **1,916 wall cases × 2 directions** against separate rational event-interval classification and **1,600 capsule cases × 2** against exact rational projection/cross product, plus refusal boundaries and both published false accepts. In a repeatable **900 paper ticks**, all 126 nonzero committed motions were independently checked, and the old resource accounting is still **90 initial + 152 explicitly credited − 197 debited = 45** left. Separate simulated short-stock indoor and outdoor fixtures prove no drink without a debit. Existing standalone grammar parsing is not Godot compilation or engine execution. Replaying the prior allocation geometry is separate: use the immutable v2 site's own read-only `site_audit.py` and inputs.

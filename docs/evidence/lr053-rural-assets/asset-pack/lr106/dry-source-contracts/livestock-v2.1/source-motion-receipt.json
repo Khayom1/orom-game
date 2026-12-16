@@ -1,0 +1,73 @@
+{
+  "analytic_capsule": {
+    "accepted": 1438,
+    "both_directions": 3200,
+    "extra_boundary_controls": 7,
+    "rational_neighbor_cases": 1600,
+    "refused": 162
+  },
+  "exact_adult": {
+    "declared_proxy_capsule_sum_m": 0.46,
+    "minimum_continuous_distance_m": 0.45,
+    "neighbor": [
+      4.035,
+      1.47
+    ],
+    "requested": [
+      4.23,
+      1.02
+    ],
+    "retained_model_guard_m": 0.49,
+    "start": [
+      3.84,
+      1.02
+    ],
+    "v2_1_stays_at": [
+      3.84,
+      1.02
+    ],
+    "v2_moved_to": [
+      4.23,
+      1.02
+    ]
+  },
+  "exact_portal": {
+    "a": [
+      2.73,
+      2.87
+    ],
+    "b": [
+      3.03,
+      2.844
+    ],
+    "interior_forbidden": [
+      2.76,
+      2.8674
+    ],
+    "t": 0.1,
+    "v2_1_both_directions_refuse": true,
+    "v2_false_accept": true
+  },
+  "geometry": {
+    "accepted_pairs": 760,
+    "both_directions": 3832,
+    "interval_and_nonfinite_controls": 6,
+    "rational_wall_pairs": 1916,
+    "refused_pairs": 1156
+  },
+  "native_engine_or_media": false,
+  "prior_v2_manifest_sha256": "e83ed2b69162c9642dfd884429407bb2e4d97c72560be3f3064d52c899653d9f",
+  "prior_v2_peer_receipt_sha256": "3c6d8a7f14038c15c3c45288bf94dbe4d2e52fb43e3b3a4efc22d963926b6253",
+  "sequential_bookkeeping": {
+    "committed_nonzero_paper_moves": 126,
+    "credited": 152,
+    "debited": 197,
+    "initial": 90,
+    "native_placed_animals": 0,
+    "paper_candidate_checks": 2700,
+    "paper_ticks": 900,
+    "remaining": 45
+  },
+  "status": "LOCAL_PURE_ANALYTIC_PROJECTION_ONLY__CROSS_CUT_AND_NATIVE_HOLD",
+  "unchanged_external_site_receipt_sha256": "6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988"
+}

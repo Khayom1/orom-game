@@ -1,0 +1,48 @@
+{
+  "candidate_total_bytes": 47476,
+  "entries": {
+    "README.md": {
+      "bytes": 5248,
+      "sha256": "e436d9c9fc9dd82e66d5cab94a42dcde1dae595b72d21b777429b776ce7edcc7"
+    },
+    "game/lr106_livestock_v21/corrected_geometry.gd": {
+      "bytes": 5510,
+      "sha256": "b6d5c763404b4210c071e34c426eb85e87ff0166ed34ff5ee2f96606d42e07e2"
+    },
+    "game/lr106_livestock_v21/preview_cohort.gd": {
+      "bytes": 3383,
+      "sha256": "c3f86a5962704b6a6931e06c852db51e4742b1da5239980e76b13e9f2ada7ef2"
+    },
+    "game/lr106_livestock_v21/preview_needs.gd": {
+      "bytes": 4664,
+      "sha256": "5e27e9066637ce02a5cf15635247148d698e484d23585ec08d00ced5d6b2aefa"
+    },
+    "site-handoff.NON_RUNNABLE.json": {
+      "bytes": 2274,
+      "sha256": "271f799df7d3669dbd908fdf8aca4b78f60c6efa12f834e1ccd2a69c06fbc292"
+    },
+    "source-motion-receipt.json": {
+      "bytes": 1667,
+      "sha256": "0c7d1d1303d8a9222a1afd027af366876aa32d6558e9a24e9f7c581513893b41"
+    },
+    "tests/replay_preview.py": {
+      "bytes": 4096,
+      "sha256": "ffe1b9c32724465671004e57cbd01a2edcb1790da61100b83025e91a1c563420"
+    },
+    "tests/test_v21.py": {
+      "bytes": 20634,
+      "sha256": "058be4894e2b385e4c9cc7a8afe4ae7bad2cb9d179d2d5afe654bcddce2107a2"
+    }
+  },
+  "native_actually_placed": 0,
+  "native_mount_allowed": false,
+  "owner": "7b36ad06126304417e9453978838509971eb0a41",
+  "predecessor_v2_freeze_manifest_sha256": "e83ed2b69162c9642dfd884429407bb2e4d97c72560be3f3064d52c899653d9f",
+  "predecessor_v2_independent_peer_sha256": "3c6d8a7f14038c15c3c45288bf94dbe4d2e52fb43e3b3a4efc22d963926b6253",
+  "prior_p023_site_rejection_preserved": true,
+  "schema": "orom.lr106.livestock-v2.1-local-analytic-source-freeze/1",
+  "status": "ISOLATED_PLANAR_PAPER_MOTION_ONLY__NO_NATIVE_OR_COMPOSITION_ADMISSION",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "travel_v2_p021_joint_hold_preserved": true,
+  "unchanged_external_site_sha256": "6392fc84105ec7969f41f724a9534ca8b92a22b8633c01c11fc709c7d4555988"
+}

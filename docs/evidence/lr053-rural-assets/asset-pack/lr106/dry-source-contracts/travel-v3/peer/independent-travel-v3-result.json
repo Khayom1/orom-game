@@ -1,0 +1,260 @@
+{
+  "author_fixture_receipt": "f297b31c4d2b6e222dd25a2f8aea95c9d10e54e4281b3fcc4c9d59f7d1a19d01",
+  "author_manifest": "2ce3c93dc10609480d0d6ef192f976a242c1957578bb128d9852c449078228bf",
+  "author_source_receipt": "66466d3e70fd175a3466fdf5748a924da53b9444a0ee4e56a263a5e1d20e7ea7",
+  "current_goat_v21_handoff_sha256": "271f799df7d3669dbd908fdf8aca4b78f60c6efa12f834e1ccd2a69c06fbc292",
+  "geometry": {
+    "actual_polyline_max_adjacent_heading_change_deg": 8.74478838,
+    "bounds_and_width_m": {
+      "coarse_xz": [
+        -313.0,
+        785.0,
+        68.0,
+        20.0
+      ],
+      "core_half_width": 2.6,
+      "shoulder_per_side": 1.1999999999999997
+    },
+    "coincident_stock_cell_edge_segments": 5,
+    "curve_min_sampled_design_radius_m": 16.06820852,
+    "historical_p021_exact_slab_xz_m": [
+      -283.055,
+      795.43,
+      -271.715,
+      804.57
+    ],
+    "larger_probe_max_analytic_minus_triangle_m": 0.02436457,
+    "mandatory_dry_terrace_road_lookups": {
+      "bog_infill_01": {
+        "new_unchanged": 12,
+        "old_failed": 4
+      },
+      "bog_infill_02": {
+        "new_unchanged": 12,
+        "old_failed": 0
+      }
+    },
+    "min_independent_stream_clearance_m": 117.84038455,
+    "old_road_core_must_preserve_count": 936,
+    "orchard_exclusion_max_perpendicular_m": 5.91706074,
+    "original_branch_floor_probe_count": 4785,
+    "physical_lod0_quads": 173,
+    "physical_regular_range_y_m": [
+      33.5097488,
+      34.0
+    ],
+    "polyline_3d_length_m": 60.35135282,
+    "prior_v2_crosses_11p34m_p021": true,
+    "reservation_margins_xz_m": {
+      "bog_bakery": 27.3881019,
+      "bog_home_01": 1.39,
+      "bog_home_02": 14.20426894,
+      "bog_home_03": 16.11243141,
+      "bog_home_p028_lot_and_walk": 22.23521653,
+      "bog_home_p029_lot_and_walk": 21.0,
+      "bog_infill_01": 1.1044392,
+      "bog_infill_02": 15.91198874,
+      "bog_infill_03_PAD": 40.45923516,
+      "bog_infill_03_REAR_YARD": 36.57118271,
+      "bog_infill_03_YARD_FOOTWAY": 36.06134189,
+      "bog_infill_03_YARD_LINK": 44.5,
+      "clinic_approach_reservation": 14.20944197,
+      "clinic_bounds_reservation": 16.95917388,
+      "goat_v2_parcel_reservation": 18.80564777,
+      "goat_v2_route_0": 26.48,
+      "goat_v2_route_1": 17.88,
+      "goat_v2_route_2": 10.09310199,
+      "goat_v2_route_3": 10.09310199,
+      "owned_pickup": 44.97396847,
+      "pool_bogiston_01": 26.29527538,
+      "pool_bogiston_02": 34.15798309,
+      "pool_bogiston_03": 42.78925049,
+      "pool_bogiston_04": 22.58,
+      "pool_chashma_01": 873.9461943,
+      "pool_chashma_02": 885.42563031,
+      "pool_chashma_03": 943.06487889,
+      "pool_lower_01": 359.65616572,
+      "pool_lower_02": 173.21830689,
+      "pool_meadow_01": 761.88379512,
+      "pool_meadow_02": 775.0599618,
+      "pool_orchard_01": 157.20115838,
+      "pool_orchard_02": 144.17696225,
+      "pool_orchard_03": 144.6667699,
+      "pool_sarband_01": 559.32239058,
+      "pool_sarband_02": 528.99703686,
+      "pool_spring_01": 1039.64992481,
+      "school_approach_reservation": 891.8609584,
+      "school_bounds_reservation": 882.53395178
+    },
+    "source_polyline_xyz_m": [
+      [
+        -308.0,
+        33.511627907,
+        799.1860465116
+      ],
+      [
+        -304.7760416667,
+        33.6236770697,
+        799.1684189276
+      ],
+      [
+        -302.0416666667,
+        33.7179125288,
+        798.7585917313
+      ],
+      [
+        -299.703125,
+        33.7977453107,
+        798.0316133721
+      ],
+      [
+        -297.6666666667,
+        33.8666117923,
+        797.0625322997
+      ],
+      [
+        -295.8385416667,
+        33.9295188415,
+        795.9263969638
+      ],
+      [
+        -294.125,
+        33.9862133905,
+        794.698255814
+      ],
+      [
+        -292.4322916667,
+        34.0,
+        793.4531572997
+      ],
+      [
+        -290.6666666667,
+        34.0,
+        792.2661498708
+      ],
+      [
+        -288.734375,
+        34.0,
+        791.2122819767
+      ],
+      [
+        -286.5416666667,
+        34.0,
+        790.3666020672
+      ],
+      [
+        -283.9947916667,
+        34.0,
+        789.8041585917
+      ],
+      [
+        -281.0,
+        34.0,
+        789.6
+      ],
+      [
+        -250.0,
+        34.0,
+        789.6
+      ]
+    ],
+    "total_core_count": 3045,
+    "triangle_max_slope_ratios": [
+      0.06307922,
+      0.13578354
+    ],
+    "whole_shoulder_inflated_tree_test_rows": 1274
+  },
+  "native_witness_gaps": {
+    "actual_engine_or_device_run": false,
+    "armed_surface_mislabeled_original_only_junction": {
+      "bypass_half_width_m": 2.6,
+      "bypass_nearest_m": 2.58,
+      "distance_within_east_disk_m": 4.42904053,
+      "point_xyz_m": [
+        -253.6,
+        34.0,
+        792.18
+      ],
+      "same_exact_in_tube_armed_accepts_unarmed_refuses": true,
+      "stock_nearest_m": 3.6,
+      "stock_road_half_width_m": 3.3
+    },
+    "author_fixture_metadata_controls": 28,
+    "foot_stock_center_ray_with_unrelated_actual_floor": {
+      "accepted_by_exact_source_prefix": true,
+      "synthetic_floor_rid": 999,
+      "synthetic_stock_center_ray_rid": 100
+    },
+    "slow_motion_supported_threshold_gap": {
+      "pooled_strict_frame_min": 80,
+      "unsupported_0p0029m_frame_accepted_without_support_query": true,
+      "unsupported_0p0031m_refused": true
+    },
+    "stock_shape_guard_and_no_direct_teleport_verified": true,
+    "tyre_excludes_diverge_from_exact_stock": {
+      "fixture_with_explicit_array_excludes_panel_rids": true,
+      "panel_collision_layer_matches_tyre_mask": 16,
+      "sample_is_inert_not_real_collision": true,
+      "stock_getter_append_does_not_commit_panel_rids": true
+    }
+  },
+  "no_engine_media_or_runtime_change": true,
+  "official_source_sha256_and_git_blob": {
+    "godot_shape_3d.cpp": [
+      "02651752ed888a64470d17e415b9f88b581c88b7ad9b96e5194b11c0e364fe75",
+      "10970ee4e9e574ed04f02214ddecb43866063322"
+    ],
+    "physics_server_3d.cpp": [
+      "12e3a2b3d256ca5e1052ac8cc458f8f9a461e7cd48d03d1179fdba2a8dbf7296",
+      "b1e0905c08e332d6694f2c6f7c83d56f49f2f014"
+    ],
+    "scene_tree.cpp": [
+      "ff390847c015422bfdb1f4401bc393ddedb1d04f327cc320e298ba700bbd8394",
+      "78e2181da18e6792ba51b318365fd4ee5f08a27d"
+    ]
+  },
+  "official_source_tag_commit": "35e80b3a8822a9df9be390814b62f44c0a9c69e8",
+  "review_check_count": 38,
+  "review_checks": [
+    "12 author blobs plus manifest exact, no authored changes",
+    "original 22 existing public stock files match independent exact #90 Git objects",
+    "p021-p023 not called active stock",
+    "ordinary live use stays closed: no exact composition, witnessed native support, or one-shot seat",
+    "unchanged exact v2 artifact patch/lr106-travel-spine.patch",
+    "unchanged exact v2 artifact label-compatibility.json",
+    "unchanged exact v2 artifact build_patch.py",
+    "unchanged exact v2 artifact verify_label_composition.py",
+    "the new branch only inserts an old-orchard collinear junction and retains old endpoint",
+    "source material clips can never cut this closed swept 2.60m lane plus 1.20m shoulder",
+    "actual polyline twelve cubic subdivisions and terminal tangent preserved",
+    "radius bound is limited to analytic curve; actual segments are explicit",
+    "two historical house fits and their exact slab bounds derived",
+    "all 4 exact p023 envelope parts preserved",
+    "all 17 independently reconstructed previous parking box envelopes stay reserved",
+    "Chekal exact amendments and older civic spatial reservations remain separate",
+    "v2.1 exact current goat site/path identical to v2 independently held, no permission from v3",
+    "every exact named current/past swept envelope reproduced independently",
+    "old near-line alignment actually enters exact p021 solid for 11.34m",
+    "24 exact p021/p022 stock road lookups restored, historic p021 would lose 4 with old west route",
+    "tagged GodotPhysics ray and body terrain use the same anti-diagonal as stock indexed mesh",
+    "full intersected old collision lattice and both triangle slope bounds verified",
+    "separate denser stock triangle probes remain dry with material and original gravel evidence",
+    "unchanged source 2 m heightmap agrees bitwise on collision cell seam X-256",
+    "no stock procedural trunk enables a cut/reseed in the new shoulder; deterministic filled disk bound",
+    "exact source witness has no direct teleport, force, save write, input injection or active stock change",
+    "both active request and original registered driver/slot/role remain bound in fixture",
+    "registered stock terrain body and its shape ID are guarded separately from visual source geometry",
+    "exact junction source wrongly accepts armed-only material as original gravel",
+    "good source centerline and real stock-disk point still pass, old slab and goat path as true negatives",
+    "actual floor provenance is absent and unrelated contact + correct stock center ray passes",
+    "wrong center-ray hit does refuse, establishing contact-vs-ray distinction",
+    "nonzero unsupported low-speed frame has no ground evidence check",
+    "ordinary faster unsupported step refuses, and source uses one pooled strict count",
+    "tagged engine query getter copies and create final exclude parameter really installs",
+    "actual stock tyre program appends to temporary getter and leaves are included in layer mask",
+    "exact getter/setter model distinguishes true stock panel hit from separately cloned fixture terrain ray",
+    "tagged physics_frame signal is pre-node physics; frame freshness requires same observation semantics"
+  ],
+  "verdict": "ACCEPT_EXACT_OPTIONAL_SOURCE_GEOMETRY__DEFERRED_NATIVE_WITNESS_HOLD__COMPOSITION_AND_DEVICE_HOLD"
+}
