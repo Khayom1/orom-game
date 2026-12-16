@@ -1,0 +1,458 @@
+{
+  "approach_center_m": [
+    0,
+    0,
+    4.35
+  ],
+  "asset": "OROM_School_LR087",
+  "center_stop_z_m": -2.78,
+  "door_center_m": [
+    0,
+    0,
+    2.55
+  ],
+  "foundation_xz_m": [
+    11.2,
+    8.7
+  ],
+  "front": "+Z",
+  "limits": "Body-clearance AABBs only. No roof traversal, moving leaf, terrain, camera or runtime verification.",
+  "material": "matte vertex tint, opaque; roughness 0.83",
+  "nominal_aperture_m": [
+    1.9,
+    2.39
+  ],
+  "origin": "center of foundation at grade",
+  "palette_srgb": {
+    "base": "957f6e",
+    "blue": "4a9193",
+    "book": "c55135",
+    "brick": "97452e",
+    "cream": "fff2ce",
+    "dark": "294746",
+    "deck": "d4baa1",
+    "floor": "e2c9a3",
+    "glint": "db8865",
+    "gold": "eab058",
+    "ivory": "fff4da",
+    "leaf": "427463",
+    "metal": "385455",
+    "mint": "bdcfb4",
+    "oak": "c88b51",
+    "sky": "8eb9bb",
+    "slate": "425e6b",
+    "terra": "bf6243",
+    "wall": "f5e2b6",
+    "wood": "9d5835"
+  },
+  "proxies": [
+    {
+      "center_m": [
+        0,
+        -0.13,
+        0
+      ],
+      "name": "floor",
+      "role": "walkable",
+      "size_m": [
+        11.2,
+        0.26,
+        8.7
+      ]
+    },
+    {
+      "center_m": [
+        0,
+        1.64,
+        -4.15
+      ],
+      "name": "rear",
+      "role": "static",
+      "size_m": [
+        10.8,
+        3.28,
+        0.3
+      ]
+    },
+    {
+      "center_m": [
+        0,
+        3.225,
+        -0.83
+      ],
+      "name": "ceiling",
+      "role": "static",
+      "size_m": [
+        10.3,
+        0.14,
+        6.7
+      ]
+    },
+    {
+      "center_m": [
+        0,
+        2.84,
+        2.55
+      ],
+      "name": "lintel",
+      "role": "static",
+      "size_m": [
+        2.14,
+        0.89,
+        0.52
+      ]
+    },
+    {
+      "center_m": [
+        0,
+        3.09,
+        4.0
+      ],
+      "name": "beam",
+      "role": "static",
+      "size_m": [
+        11.2,
+        0.22,
+        0.27
+      ]
+    },
+    {
+      "center_m": [
+        0,
+        2.76,
+        4.47
+      ],
+      "name": "sign",
+      "role": "static",
+      "size_m": [
+        4.04,
+        0.7,
+        0.16
+      ]
+    },
+    {
+      "center_m": [
+        -5.28,
+        1.64,
+        -0.8
+      ],
+      "name": "west",
+      "role": "static",
+      "size_m": [
+        0.66,
+        3.28,
+        6.4
+      ]
+    },
+    {
+      "center_m": [
+        -3.17,
+        1.64,
+        2.61
+      ],
+      "name": "west_front",
+      "role": "static",
+      "size_m": [
+        4.46,
+        3.28,
+        0.68
+      ]
+    },
+    {
+      "center_m": [
+        -1.42,
+        1.2,
+        2.86
+      ],
+      "name": "west_leaf_parked",
+      "role": "replace_when_animating",
+      "size_m": [
+        0.94,
+        2.37,
+        0.2
+      ]
+    },
+    {
+      "center_m": [
+        -1.38,
+        1.3,
+        4.0
+      ],
+      "name": "west_post_0",
+      "role": "static",
+      "size_m": [
+        0.34,
+        2.6,
+        0.34
+      ]
+    },
+    {
+      "center_m": [
+        -5.04,
+        1.3,
+        4.0
+      ],
+      "name": "west_post_1",
+      "role": "static",
+      "size_m": [
+        0.34,
+        2.6,
+        0.34
+      ]
+    },
+    {
+      "center_m": [
+        -1.47,
+        0.404,
+        0.24375
+      ],
+      "name": "west_desks_inner",
+      "role": "static",
+      "size_m": [
+        1.31,
+        0.808,
+        4.0627
+      ]
+    },
+    {
+      "center_m": [
+        -3.44,
+        0.404,
+        0.24375
+      ],
+      "name": "west_desks_outer",
+      "role": "static",
+      "size_m": [
+        1.31,
+        0.808,
+        4.0627
+      ]
+    },
+    {
+      "center_m": [
+        5.28,
+        1.64,
+        -0.8
+      ],
+      "name": "east",
+      "role": "static",
+      "size_m": [
+        0.66,
+        3.28,
+        6.4
+      ]
+    },
+    {
+      "center_m": [
+        3.17,
+        1.64,
+        2.61
+      ],
+      "name": "east_front",
+      "role": "static",
+      "size_m": [
+        4.46,
+        3.28,
+        0.68
+      ]
+    },
+    {
+      "center_m": [
+        1.42,
+        1.2,
+        2.86
+      ],
+      "name": "east_leaf_parked",
+      "role": "replace_when_animating",
+      "size_m": [
+        0.94,
+        2.37,
+        0.2
+      ]
+    },
+    {
+      "center_m": [
+        1.38,
+        1.3,
+        4.0
+      ],
+      "name": "east_post_0",
+      "role": "static",
+      "size_m": [
+        0.34,
+        2.6,
+        0.34
+      ]
+    },
+    {
+      "center_m": [
+        5.04,
+        1.3,
+        4.0
+      ],
+      "name": "east_post_1",
+      "role": "static",
+      "size_m": [
+        0.34,
+        2.6,
+        0.34
+      ]
+    },
+    {
+      "center_m": [
+        1.47,
+        0.404,
+        0.24375
+      ],
+      "name": "east_desks_inner",
+      "role": "static",
+      "size_m": [
+        1.31,
+        0.808,
+        4.0627
+      ]
+    },
+    {
+      "center_m": [
+        3.44,
+        0.404,
+        0.24375
+      ],
+      "name": "east_desks_outer",
+      "role": "static",
+      "size_m": [
+        1.31,
+        0.808,
+        4.0627
+      ]
+    },
+    {
+      "center_m": [
+        -3.18,
+        0.43,
+        -3.0
+      ],
+      "name": "teacher_table",
+      "role": "static",
+      "size_m": [
+        1.61,
+        0.86,
+        0.69
+      ]
+    },
+    {
+      "center_m": [
+        0,
+        1.62,
+        -3.86
+      ],
+      "name": "board",
+      "role": "static",
+      "size_m": [
+        3.88,
+        1.49,
+        0.38
+      ]
+    },
+    {
+      "center_m": [
+        3.22,
+        0.65,
+        -3.67
+      ],
+      "name": "shelf",
+      "role": "static",
+      "size_m": [
+        1.7,
+        1.3,
+        0.42
+      ]
+    }
+  ],
+  "replacement_contract": {
+    "entry_preflight": "Static swept proof from +4.03 m, stable local pad and broad phase only; native terrain connection at +4.35 m, controller/jump/cameras/NPC/LOD remain J1 gates.",
+    "far_policy": "Only exterior, unoccupied, confidently occluded classroom and parked leaves in every view, with no approach. Any uncertainty or upcoming exposure forces near. If required near is absent, defer placement. Collision unchanged by visual LOD.",
+    "mode": "parked leaves only; no animator or moving-leaf proof",
+    "operation": "replace school.json once; no duplicate shapes",
+    "preserve": "exact near/far GLBs and 19 other fixed/parked/support proxies",
+    "schema": "orom.lr093.school-swept-route/1",
+    "source_commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+    "trial_lod_thresholds": "far below 100 px, restore near above 130 px; no device-performance claim"
+  },
+  "signage": "МАКТАБ",
+  "static_open_leaf_hinges_m": [
+    [
+      -0.95,
+      0.015,
+      2.835
+    ],
+    [
+      0.95,
+      0.015,
+      2.835
+    ]
+  ],
+  "static_strip_z_interval_m": [
+    -3.56,
+    4.8
+  ],
+  "tiers": {
+    "far": {
+      "bounds_m": [
+        [
+          -5.96,
+          -0.25,
+          -4.8
+        ],
+        [
+          5.96,
+          5.1445,
+          4.8
+        ]
+      ],
+      "buffers_bytes": 36512,
+      "bytes": 37676,
+      "file": "school_far.glb",
+      "materials": 1,
+      "primitives": 1,
+      "sha256": "35eb83306d57475e753772ee5b30896ee0d540bff9f9fbd142dc1e0886a7d212",
+      "triangles": 588,
+      "vertices": 1178
+    },
+    "near": {
+      "bounds_m": [
+        [
+          -5.96,
+          -0.25,
+          -4.8289
+        ],
+        [
+          5.96,
+          5.1556,
+          4.8289
+        ]
+      ],
+      "buffers_bytes": 259588,
+      "bytes": 262448,
+      "file": "school_near.glb",
+      "materials": 1,
+      "primitives": 3,
+      "sha256": "7302f81a4a78d5331bb8833d84809f9ce57b83bfaa764138af0ee97540d0ba47",
+      "triangles": 4186,
+      "vertices": 8374
+    }
+  },
+  "turning_square_m": {
+    "center_xz": [
+      0,
+      -2.78
+    ],
+    "side_m": 1.58
+  },
+  "units": "m",
+  "up": "+Y",
+  "verified_axis_clear_m": [
+    1.56,
+    2.245
+  ]
+}

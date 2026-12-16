@@ -1,0 +1,251 @@
+{
+  "modeled_jump": {
+    "closed_binary_lintel_both_lods": true,
+    "closed_binary_trim_near": true,
+    "continuous_free_top_m": 2.6425,
+    "discrete_free_top_m": 2.69,
+    "reference_tick_hz": 60,
+    "witnesses": [
+      {
+        "mesh_top_contact_m": {
+          "far": 2.98,
+          "near": 2.98
+        },
+        "modeled_hit_tick": null,
+        "proxy_first": "beam",
+        "proxy_top_contact_m": 2.98,
+        "station": "supported_gallery",
+        "z_m": 4.03
+      },
+      {
+        "mesh_top_contact_m": {
+          "far": 2.4000001,
+          "near": 2.4000001
+        },
+        "modeled_hit_tick": 9,
+        "proxy_first": "lintel",
+        "proxy_top_contact_m": 2.395,
+        "station": "threshold",
+        "z_m": 2.55
+      },
+      {
+        "mesh_top_contact_m": {
+          "far": 2.401556,
+          "near": 2.3954999
+        },
+        "modeled_hit_tick": 9,
+        "proxy_first": "lintel",
+        "proxy_top_contact_m": 2.395,
+        "station": "under_parked_trim",
+        "z_m": 2.73
+      },
+      {
+        "mesh_top_contact_m": {
+          "far": 3.0940053,
+          "near": 3.0940053
+        },
+        "modeled_hit_tick": null,
+        "proxy_first": "ceiling",
+        "proxy_top_contact_m": 3.155,
+        "station": "classroom_aisle",
+        "z_m": -0.5
+      }
+    ]
+  },
+  "near_far_nodes": {
+    "far": {
+      "School_Pavilion": 588
+    },
+    "near": {
+      "School_Door_L": 48,
+      "School_Door_R": 48,
+      "School_Pavilion": 4090
+    }
+  },
+  "negative_controls": {
+    "closed_visual_portal": "rejected",
+    "edge_off_art_support": "rejected",
+    "missing_support_deck": "rejected",
+    "missing_threshold_overhead": "rejected",
+    "negative_stock_desk_contract": "rejected",
+    "obstructed_aisle": "rejected",
+    "off_axis_crossing": "rejected",
+    "old_desk_reintroduced": "rejected"
+  },
+  "replacement_sha256": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+  "route_and_support": {
+    "far": {
+      "actual_axis_with_shift_allowance": {
+        "limiting_geometry": "School_Pavilion_triangle_256",
+        "minimum_margin_m": 0.23,
+        "segments": 3
+      },
+      "actual_full_path": {
+        "limiting_geometry": "School_Pavilion_triangle_38",
+        "minimum_margin_m": 0.63,
+        "segments": 13
+      },
+      "aperture_ray_passes": 9,
+      "center_support": {
+        "approach_connection_z_m": 4.35,
+        "base_phys_top_m": 0.0,
+        "classroom_finish_rise_m": 0.001,
+        "deck_lateral_edge_reserve_m": 0.01,
+        "unproven_external_approach": "site/terrain y=0 at +4.35; 20 mm past visible deck edge"
+      }
+    },
+    "fixed_proxy": {
+      "axis_with_shift_allowance": {
+        "limiting_geometry": "east_desks_inner",
+        "minimum_margin_m": 0.045,
+        "segments": 3
+      },
+      "full_path": {
+        "limiting_geometry": "board",
+        "minimum_margin_m": 0.3,
+        "segments": 13
+      }
+    },
+    "near": {
+      "actual_axis_with_shift_allowance": {
+        "limiting_geometry": "School_Pavilion_triangle_2974",
+        "minimum_margin_m": 0.045,
+        "segments": 3
+      },
+      "actual_full_path": {
+        "limiting_geometry": "School_Pavilion_triangle_2666",
+        "minimum_margin_m": 0.3200001,
+        "segments": 13
+      },
+      "aperture_ray_passes": 9,
+      "center_support": {
+        "approach_connection_z_m": 4.35,
+        "base_phys_top_m": 0.0,
+        "classroom_finish_rise_m": 0.001,
+        "deck_lateral_edge_reserve_m": 0.01,
+        "unproven_external_approach": "site/terrain y=0 at +4.35; 20 mm past visible deck edge"
+      }
+    }
+  },
+  "scope": "static source only; no controller, moving door, site, runtime or APK.",
+  "shifted_axis_limits_m": [
+    -0.48,
+    0.48
+  ],
+  "source_commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+  "source_desk_coverage": {
+    "east_desks_inner": {
+      "mesh_z_interval_m": [
+        -1.7875,
+        2.275
+      ],
+      "replacement_z_interval_m": [
+        -1.7876,
+        2.2751
+      ],
+      "stock_min_z_m": -1.785,
+      "triangles": 276
+    },
+    "east_desks_outer": {
+      "mesh_z_interval_m": [
+        -1.7875,
+        2.275
+      ],
+      "replacement_z_interval_m": [
+        -1.7876,
+        2.2751
+      ],
+      "stock_min_z_m": -1.785,
+      "triangles": 276
+    },
+    "west_desks_inner": {
+      "mesh_z_interval_m": [
+        -1.7875,
+        2.275
+      ],
+      "replacement_z_interval_m": [
+        -1.7876,
+        2.2751
+      ],
+      "stock_min_z_m": -1.785,
+      "triangles": 276
+    },
+    "west_desks_outer": {
+      "mesh_z_interval_m": [
+        -1.7875,
+        2.275
+      ],
+      "replacement_z_interval_m": [
+        -1.7876,
+        2.2751
+      ],
+      "stock_min_z_m": -1.785,
+      "triangles": 276
+    }
+  },
+  "source_git_blobs": {
+    "game/player.gd": "2d4d9fcf1b2c8595a1089927ac04b037b624cadd",
+    "project.godot": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+    "school.json": "6f5b9929eb5d72430d1167d545be3db59eec8bc0",
+    "school_far.glb": "060456e5fd5c5073d6f56d264d6403ca58c0c6d0",
+    "school_near.glb": "8ea41a9bb540c19d8aacbf9667d4f1a3dee9b7c0"
+  },
+  "swept_center_route_xz_m": [
+    [
+      0.0,
+      4.03
+    ],
+    [
+      0.0,
+      2.55
+    ],
+    [
+      0.0,
+      0.245
+    ],
+    [
+      0.0,
+      -2.78
+    ],
+    [
+      0.28,
+      -2.78
+    ],
+    [
+      0.28,
+      -3.08
+    ],
+    [
+      -0.28,
+      -3.08
+    ],
+    [
+      -0.28,
+      -2.48
+    ],
+    [
+      0.28,
+      -2.48
+    ],
+    [
+      0.28,
+      -2.78
+    ],
+    [
+      0.0,
+      -2.78
+    ],
+    [
+      0.0,
+      0.245
+    ],
+    [
+      0.0,
+      2.55
+    ],
+    [
+      0.0,
+      4.03
+    ]
+  ]
+}

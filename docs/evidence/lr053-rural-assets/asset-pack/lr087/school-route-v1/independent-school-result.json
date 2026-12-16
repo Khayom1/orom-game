@@ -1,0 +1,101 @@
+{
+  "asset_triangle_counts": {
+    "far": {
+      "School_Pavilion": 588
+    },
+    "near": {
+      "School_Door_L": 48,
+      "School_Door_R": 48,
+      "School_Pavilion": 4090
+    }
+  },
+  "continuous_projected_triangle_and_proxy_routes": {
+    "far": {
+      "actual_deck_reserve_m": 0.01,
+      "actual_portal_rays_clear": 9,
+      "shifted_axis_reserve_m": 0.23,
+      "walk_turn_return_margin_m": 0.63
+    },
+    "near": {
+      "actual_deck_reserve_m": 0.01,
+      "actual_portal_rays_clear": 9,
+      "shifted_axis_reserve_m": 0.045,
+      "walk_turn_return_margin_m": 0.3200001
+    },
+    "proxy": {
+      "shifted_axis_reserve_m": 0.045,
+      "walk_turn_return_margin_m": 0.3
+    }
+  },
+  "contract_sha256": "e91b7d8b540c08f94264d83727897c1b3dea1597bfb1543fd4a26b89caa592ac",
+  "desk_correction": {
+    "east_desks_inner": {
+      "old_deficit_mm": 2.5,
+      "source_triangles": 276
+    },
+    "east_desks_outer": {
+      "old_deficit_mm": 2.5,
+      "source_triangles": 276
+    },
+    "west_desks_inner": {
+      "old_deficit_mm": 2.5,
+      "source_triangles": 276
+    },
+    "west_desks_outer": {
+      "old_deficit_mm": 2.5,
+      "source_triangles": 276
+    }
+  },
+  "forecourt_verified": false,
+  "negative_controls": [
+    "4-bank stock desk regression",
+    "unapproved Y change",
+    "near arbitrary off-axis disk",
+    "desk blocks aisle",
+    "use outside slab as supported route",
+    "remove actual support triangles",
+    "remove true threshold surface",
+    "near opaque entrance substitute",
+    "unsafe near/occupied fallback"
+  ],
+  "projected_analyzed_strip_m": 1.54,
+  "proxy_beyond_visual_deck_m": 0.02,
+  "route_segments": 13,
+  "scope": "Static source and asset contract only; no forecourt, site, moving leaves, engine, camera, NPC or APK claim",
+  "source_commit": "fa4ccb34e8e3119e671ca9023009a531e2d39a64",
+  "stock_discrete_free_top_m": 2.69,
+  "vertical_jump_witnesses": {
+    "-0.5": {
+      "first_proxy_tick": null,
+      "head_contacts_m": {
+        "far": 3.0940053,
+        "near": 3.0940053,
+        "proxy": 3.155
+      }
+    },
+    "2.55": {
+      "first_proxy_tick": 9,
+      "head_contacts_m": {
+        "far": 2.4000001,
+        "near": 2.4000001,
+        "proxy": 2.395
+      }
+    },
+    "2.73": {
+      "first_proxy_tick": 9,
+      "head_contacts_m": {
+        "far": 2.401556,
+        "near": 2.3954999,
+        "proxy": 2.395
+      }
+    },
+    "4.03": {
+      "first_proxy_tick": null,
+      "head_contacts_m": {
+        "far": 2.98,
+        "near": 2.98,
+        "proxy": 2.98
+      }
+    }
+  }
+}
