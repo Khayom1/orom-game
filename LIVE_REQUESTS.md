@@ -2441,3 +2441,10 @@ Owner direct 19:34:36 Dushanbe: six agents and speed up. Reused the six already 
 3. **LR-127 J2 acceptance boundary:** one worker separates exact reviewed fixture pins from unavailable actual J3 evidence; upstream J3 manifest/authorship/append immutable mapping remains needed. First reviewer passed 133 detached checks accompanying 125 author checks. J3 reports genuine progress in its own separate lanes; this does not certify a playable 21+ fleet.
 
 No new charges, public producer or shared-scene writes, save changes, native mounting, APK, CI dispatch, merge or release.
+
+
+## LR-125/126/127 · 14:41 V2 wake: civic references accepted offline · 2026-12-16T14:43:18.959Z
+
+- [LR-126 school, alternate clinic and guidance desk](https://github.com/Khayom1/orom-game/commit/3260ef37cbe102ea71424f3e3a3cc736c8078b9d) accepted for detached information only. Exact 34,642 author assertions and 15,648 independent checks repeated in both modes; add-only evidence branch, 0 Actions. Posted hours, relief and matching fixture claims can never staff, open or dispatch these sites. Zero actual site activity, medical practice, attendance, appointments or travel. No real government/police operation.
+- LR-126 Bakery/Garden guard (1,467 author checks) and property/economy reference boundary (189) in independent review. The hire/economy fixture (156 author checks) remains HOLD for display readiness after a typed caller-rebuilt fixture wrapper could show an unbound synthetic quote; no due or payments were accepted. Independent cross-source checks still in progress. Preserve original freezes and do not convert source-shaped data to actual authority.
+- LR-125 registry-pointer vs observation distinction (281 author checks) and LR-127 J2 offline acceptance capsule (117) in distinct outside-worker reviews. Official verified J3 fleet handoff still absent from the J2 consumer. Actual V2 event at 14:41:22Z; current operating protocol unchanged. No change to prior releases, shared game or native device, actual account/financial/rights effects, APK, CI, merges or spending.
