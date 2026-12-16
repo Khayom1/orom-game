@@ -1,0 +1,198 @@
+{
+  "data_controls": {
+    "exact_document_observations": {
+      "lada_niva_4x4": 15,
+      "vaz_2107": 1
+    },
+    "observation_counts": {
+      "adjacent_same_model": 38,
+      "conflicting_variant": 1,
+      "exact_trim_year": 16,
+      "family_approval_index": 1,
+      "family_secondary": 8,
+      "later_family_secondary": 2,
+      "period_same_model_earlier_factory_data": 21,
+      "related_wrong_trim": 1,
+      "same_model_secondary": 2,
+      "same_model_year_uncertain": 13,
+      "same_year_approval_index": 1,
+      "same_year_indexed": 7,
+      "same_year_secondary": 8,
+      "unknown": 41
+    },
+    "source_count": 21
+  },
+  "evidence_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+  "exact_trim_authenticity_overall": "HOLD",
+  "network": false,
+  "new_visuals": false,
+  "release_sha256": {
+    "generated/manifest.json": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1",
+    "integration-manifest.json": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5",
+    "runtime/chassis/chassis_catalog.gd": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "runtime/powertrain/powertrain_specs.json": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f"
+  },
+  "released_native_calibration_readonly": {
+    "lada_niva_4x4": {
+      "all_four_approved_hubs_exact_native_rest_planar": true,
+      "final_drive_ratio": 3.9,
+      "gear_ratios": [
+        3.667,
+        2.1,
+        1.361,
+        1.0,
+        0.821
+      ],
+      "mass_kg": 1210.0,
+      "native_and_art_track_mm": [
+        1440,
+        1420
+      ],
+      "native_and_art_wheelbase_mm": 2200,
+      "native_dimensions_lwh_mm": [
+        3740,
+        1680,
+        1640
+      ],
+      "native_effective_radius_mm": 335,
+      "native_front_mass_fraction": 0.56,
+      "native_hull_clearance_model_mm": 200,
+      "not_manufacturer_parity_proof": true,
+      "peak_engine_power_kw": 61,
+      "peak_engine_torque_nm": 129,
+      "power_rpm": 5000,
+      "reverse_ratio": 3.526,
+      "runtime_calibration_modified": false,
+      "torque_rpm": 4000,
+      "transfer_high": 1.2,
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "visual_nominal_dimensions_lwh_mm": [
+        3740,
+        1680,
+        1640
+      ],
+      "visual_outer_radius_mm": 344
+    },
+    "vaz_2106": {
+      "all_four_approved_hubs_exact_native_rest_planar": true,
+      "final_drive_ratio": 3.9,
+      "gear_ratios": [
+        3.242,
+        1.989,
+        1.289,
+        1.0
+      ],
+      "mass_kg": 1045.0,
+      "native_and_art_track_mm": [
+        1365,
+        1321
+      ],
+      "native_and_art_wheelbase_mm": 2424,
+      "native_dimensions_lwh_mm": [
+        4166,
+        1611,
+        1440
+      ],
+      "native_effective_radius_mm": 282,
+      "native_front_mass_fraction": 0.55,
+      "native_hull_clearance_model_mm": 170,
+      "not_manufacturer_parity_proof": true,
+      "peak_engine_power_kw": 55.5,
+      "peak_engine_torque_nm": 118,
+      "power_rpm": 5400,
+      "reverse_ratio": 3.34,
+      "runtime_calibration_modified": false,
+      "torque_rpm": 3500,
+      "transfer_high": 1.0,
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "visual_nominal_dimensions_lwh_mm": [
+        4166,
+        1611,
+        1440
+      ],
+      "visual_outer_radius_mm": 285
+    },
+    "vaz_2107": {
+      "all_four_approved_hubs_exact_native_rest_planar": true,
+      "final_drive_ratio": 3.9,
+      "gear_ratios": [
+        3.667,
+        2.1,
+        1.361,
+        1.0,
+        0.82
+      ],
+      "mass_kg": 1060.0,
+      "native_and_art_track_mm": [
+        1365,
+        1321
+      ],
+      "native_and_art_wheelbase_mm": 2424,
+      "native_dimensions_lwh_mm": [
+        4145,
+        1620,
+        1435
+      ],
+      "native_effective_radius_mm": 281,
+      "native_front_mass_fraction": 0.54,
+      "native_hull_clearance_model_mm": 150,
+      "not_manufacturer_parity_proof": true,
+      "peak_engine_power_kw": 54.8,
+      "peak_engine_torque_nm": 116,
+      "power_rpm": 5000,
+      "reverse_ratio": 3.526,
+      "runtime_calibration_modified": false,
+      "torque_rpm": 3750,
+      "transfer_high": 1.0,
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "visual_nominal_dimensions_lwh_mm": [
+        4145,
+        1620,
+        1446
+      ],
+      "visual_outer_radius_mm": 286
+    },
+    "vaz_2110": {
+      "all_four_approved_hubs_exact_native_rest_planar": true,
+      "final_drive_ratio": 3.706,
+      "gear_ratios": [
+        3.636,
+        1.95,
+        1.357,
+        0.941,
+        0.784
+      ],
+      "mass_kg": 1035.0,
+      "native_and_art_track_mm": [
+        1410,
+        1380
+      ],
+      "native_and_art_wheelbase_mm": 2492,
+      "native_dimensions_lwh_mm": [
+        4265,
+        1680,
+        1420
+      ],
+      "native_effective_radius_mm": 285,
+      "native_front_mass_fraction": 0.6,
+      "native_hull_clearance_model_mm": 160,
+      "not_manufacturer_parity_proof": true,
+      "peak_engine_power_kw": 68,
+      "peak_engine_torque_nm": 128.3,
+      "power_rpm": 5600,
+      "reverse_ratio": 3.5,
+      "runtime_calibration_modified": false,
+      "torque_rpm": 3800,
+      "transfer_high": 1.0,
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "visual_nominal_dimensions_lwh_mm": [
+        4265,
+        1680,
+        1420
+      ],
+      "visual_outer_radius_mm": 289
+    }
+  },
+  "runtime_mutations": false,
+  "schema": "orom.lr129.east-audit-receipt/1"
+}

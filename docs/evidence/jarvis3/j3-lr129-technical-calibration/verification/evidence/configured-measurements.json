@@ -1,0 +1,352 @@
+{
+  "models": {
+    "lada_niva_4x4": {
+      "curb_mass": {
+        "conditions": {
+          "driver_present": false,
+          "mass_convention": "driverless_empty_vehicle"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "pinned_parameter",
+        "market": "RU",
+        "metric": "curb_mass",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "kg",
+        "value": "1210.0",
+        "year": 2019
+      },
+      "fuel_capacity": {
+        "conditions": {
+          "fuel_capacity_convention": "nominal_total_including_reserve"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "pinned_parameter",
+        "market": "RU",
+        "metric": "fuel_capacity",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "97e19d72b4ccc33bf50477ebb92962bb3819c041a0e75a3a89127d7d17e81032",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "mL",
+        "value": 42000,
+        "year": 2019
+      },
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "pinned_parameter",
+        "market": "RU",
+        "metric": "peak_power",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "kW",
+        "value": 61,
+        "year": 2019
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "pinned_parameter",
+        "market": "RU",
+        "metric": "peak_power_rpm",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "rpm",
+        "value": 5000,
+        "year": 2019
+      }
+    },
+    "opel_astra_g": {
+      "length": {
+        "conditions": {
+          "dimensions_convention": "body_overall_length_as_configured_not_measured"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "pinned_parameter",
+        "market": "PL",
+        "metric": "length",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "m",
+        "value": "4.11",
+        "year": 2007
+      },
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "pinned_parameter",
+        "market": "PL",
+        "metric": "peak_power",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "kW",
+        "value": 76,
+        "year": 2007
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "pinned_parameter",
+        "market": "PL",
+        "metric": "peak_power_rpm",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "rpm",
+        "value": 6000,
+        "year": 2007
+      },
+      "peak_torque": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "pinned_parameter",
+        "market": "PL",
+        "metric": "peak_torque",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "Nm",
+        "value": 147,
+        "year": 2007
+      },
+      "peak_torque_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "pinned_parameter",
+        "market": "PL",
+        "metric": "peak_torque_rpm",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "rpm",
+        "value": 3600,
+        "year": 2007
+      },
+      "wheelbase": {
+        "conditions": {
+          "wheelbase_convention": "axle_centers_longitudinal"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "pinned_parameter",
+        "market": "PL",
+        "metric": "wheelbase",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "m",
+        "value": "2.606",
+        "year": 2007
+      }
+    },
+    "toyota_prado_120": {
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_power",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "kW",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_power_kW",
+        "value": 183,
+        "year": 2006
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_power_rpm",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_power_rpm",
+        "value": 5200,
+        "year": 2006
+      },
+      "peak_torque": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_torque",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "Nm",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_torque_Nm",
+        "value": 380,
+        "year": 2006
+      },
+      "peak_torque_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_torque_rpm",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_torque_rpm",
+        "value": 3800,
+        "year": 2006
+      }
+    }
+  },
+  "scope": "named configured comparisons only; not a measured road outcome"
+}

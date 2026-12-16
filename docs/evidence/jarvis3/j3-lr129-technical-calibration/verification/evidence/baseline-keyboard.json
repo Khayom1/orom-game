@@ -1,0 +1,24 @@
+{
+  "candidate_manifest_sha256": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5",
+  "checked_selected_instance": "lr127_detached_demo02",
+  "engine": "4.6.3-stable (official)",
+  "errors": [],
+  "forward_speed_m_s": 11.6357803344727,
+  "keyboard_probe_sha256": "c612e4699451e278a40a873e8b6a14c0f8a6134a67d6622db6ac06bc1fa74877",
+  "keys": [
+    "Tab",
+    "E",
+    "W",
+    "Space",
+    "R",
+    "S",
+    "Space",
+    "E"
+  ],
+  "model_key": "mercedes_s_class_1999",
+  "reverse_speed_m_s": -4.84523439407349,
+  "schema": "orom.lr127.native-keyboard-entry/1",
+  "scope": "same staged user scene, actual native queued keyboard signals, no display/pixel/device evidence",
+  "staged_yard_actual_instances": 24,
+  "stopped_speed_m_s": 3.2508309232071e-05
+}

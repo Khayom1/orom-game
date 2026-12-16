@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="LR129 detached fuel and audio controls bench"
+[physics]
+common/physics_ticks_per_second=60
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[threading]
+worker_pool/max_threads=2

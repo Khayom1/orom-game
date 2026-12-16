@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 6349,
+      "path": "README.md",
+      "sha256": "53d8a21b43b8998b7fe812106498264c0cea456e5c42cef351086de73527e813"
+    },
+    {
+      "bytes": 37375,
+      "path": "evidence_data.py",
+      "sha256": "f6ff1d0e89a098b08e1c441724673d1351e5279a3237c3db223d513d80a0f7d7"
+    },
+    {
+      "bytes": 5483,
+      "path": "native-reconcile-receipt.json",
+      "sha256": "ee47b4071795b099f5c820b44b53e189017048dd3cc6c42332d540c58299e8ec"
+    },
+    {
+      "bytes": 3757,
+      "path": "test_evidence.py",
+      "sha256": "f0ab3c4199a82e1a4a0f6d0816e1524ecdf15eaaa12c4c6f052695c4d0afcd9f"
+    },
+    {
+      "bytes": 85979,
+      "path": "trim-evidence.json",
+      "sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360"
+    },
+    {
+      "bytes": 11169,
+      "path": "verify_evidence.py",
+      "sha256": "ebe31f96d4111f63731e646c2fc2116e46e5002dd873a0656a063f212a94b1f3"
+    }
+  ],
+  "notes": "Standalone source/read-only evidence and verifier. Omit raw external PDFs, created temporary files, staging candidates and timing-dependent test logs.",
+  "schema": "orom.lr129.east-audit-freeze/1"
+}

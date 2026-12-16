@@ -1,0 +1,30 @@
+{
+  "checks": 184,
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "native_fresh_processes": 2,
+  "native_trace_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+  "pin_sha256": {
+    "integration_public/src/profiles/trim_profiles.gd": "97e19d72b4ccc33bf50477ebb92962bb3819c041a0e75a3a89127d7d17e81032",
+    "lanes/chassis/chassis_catalog.gd": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "lanes/condition/runtime/condition_math.gd": "1ced4934220f567978fb8852525ae4bcc2b2175df946228ef1d1fd5e38bf2380",
+    "lanes/condition/runtime/vehicle_condition.gd": "2c5d8a0ad24b3fffb72bdb1f9f1b01ea7b85823f1c42347f43a65bc73ad616e0",
+    "lanes/powertrain/powertrain.gd": "73ba7e849c821fefc4f89669d4c87a5065564df5fc4de2c570cb00311274f066",
+    "lanes/powertrain/powertrain_input.gd": "37a6238f811e8a010523858e6a432b10af18affd06eea61a549ec92c460d9092",
+    "lanes/powertrain/powertrain_output.gd": "6bfd2725ff5647b5acceadf0f69ccd6e8340df13bb3e6f9da4a3b905782a49ea",
+    "lanes/powertrain/powertrain_specs.json": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f"
+  },
+  "real_road_or_device_measurements": 0,
+  "recordings": 0,
+  "sanitized_runtime_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "schema": "orom.j3.lr129.fuel-audio-receipt.v1",
+  "separate_modeled_vs_published_protocols": true,
+  "source_sha256": {
+    "evidence/references.json": "faf0139a4ff97b9e5b435c00b309c955ac207b972c391a50ae2439fc9e63169a",
+    "runtime/audio_control.gd": "27c8133795d2b1e94b8098f3ea2a3b955841fcddabc2baa0c739d96dfeb13a38",
+    "tests/probe.gd": "81b6a9df144235c61e48d47ee19c8984d4303a89b5d9176c64d96af963593d32",
+    "tests/project.godot": "ea2ed1b9908ace58e1d4d6c46246c78c3cc952c4abc9516e312b2bda1909c1b5",
+    "tests/run.py": "45f57a2a39884bd9917a5c1432ce25a4743ba35ccef5ad8a8622182df6adbe79",
+    "tests/test_evidence.py": "89f13483b68aec0317dc315e83d4ef9191a39894a18f1d6237e680c4fb79d8b0"
+  }
+}

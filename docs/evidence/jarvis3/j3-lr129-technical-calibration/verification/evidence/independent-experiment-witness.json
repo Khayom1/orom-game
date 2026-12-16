@@ -1,0 +1,50 @@
+{
+  "baseline_sha": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "cold_synthetic_replay": [
+    {
+      "path": "evidence/baseline-native.json",
+      "sha256": "d7d9cf56ffc53238657b8a6c92a3ce3dae879728f59d789ed2358ccec8f7228f"
+    },
+    {
+      "path": "evidence/baseline-keyboard.json",
+      "sha256": "0b8d361b64d92e58c4e3e91df564c881a12cfa8f759c1c4269810d7401f4e874"
+    },
+    {
+      "path": "evidence/baseline-wheels.json",
+      "sha256": "1bd8407546c9e60d354cabf05c5ec6f4d6b0a0f7040a17c6224df21d48505a7b"
+    }
+  ],
+  "configuration_controls": [
+    {
+      "path": "evidence/format-tests.normal.txt",
+      "sha256": "b266247cbc590bd14849d9644a00a2e3f7ab555ae73b25cdc9aaf1dab6540f96"
+    },
+    {
+      "path": "evidence/format-tests.optimized.txt",
+      "sha256": "c2ec63c620f1e0319739e28109beb25b5183a0eedc8176d1e78a2b5a9406c954"
+    }
+  ],
+  "exact_runtime_mount": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5",
+  "frozen_fuel_audio_replay": {
+    "checks": 184,
+    "independent_same_trace_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+    "no_recordings_or_played_audio_claim": true
+  },
+  "frozen_loaded_chassis_replayed_identically": {
+    "checks": 933,
+    "independent_trace_equal_frozen_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25"
+  },
+  "powertrain_negative_controls": [
+    {
+      "path": "evidence/powertrain-duplicate-torque-negative.json",
+      "sha256": "98b7151741bb25820a725281439657f81a37be6656d4b025f16ad6765f957327"
+    },
+    {
+      "path": "evidence/powertrain-wheel-feedback-negative.json",
+      "sha256": "60aa5357f2b7781654e945d2ad8928b920ce1b26730609405c2a8c1c83a0ebab"
+    }
+  ],
+  "public_subtree_tree": "c725238d6b843ef827fd28d6849ab21c6ca5d121",
+  "schema": "orom.lr129.independent-positive-and-negative-witness/1",
+  "stock_runtime_or_physical_device_executed": false
+}

@@ -1,0 +1,1475 @@
+{
+  "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "fuel_audio": {
+    "daewoo_nexia": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "2320.501",
+          "mean_wheel_power_W": "-6015.262",
+          "routed_four_stroke_event_rate_Hz": "77.350",
+          "simulated_fuel_ml": "1.056",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.056"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2327.085",
+          "mean_wheel_power_W": "2360.692",
+          "routed_four_stroke_event_rate_Hz": "77.570",
+          "simulated_fuel_ml": "99.261",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "8.272"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "790.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "26.333",
+          "simulated_fuel_ml": "12.667",
+          "simulated_idle_ml_per_h": "760.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2337.392",
+          "mean_wheel_power_W": "13523.481",
+          "routed_four_stroke_event_rate_Hz": "77.913",
+          "simulated_fuel_ml": "109.029",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "9.086"
+        }
+      },
+      "registered_tank_L": "50.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5"
+    },
+    "lada_niva_4x4": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "2662.829",
+          "mean_wheel_power_W": "-8982.609",
+          "routed_four_stroke_event_rate_Hz": "88.761",
+          "simulated_fuel_ml": "1.222",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.222"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2669.708",
+          "mean_wheel_power_W": "1886.805",
+          "routed_four_stroke_event_rate_Hz": "88.990",
+          "simulated_fuel_ml": "131.557",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "10.963"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "840.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "28.000",
+          "simulated_fuel_ml": "14.667",
+          "simulated_idle_ml_per_h": "880.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2680.467",
+          "mean_wheel_power_W": "14525.521",
+          "routed_four_stroke_event_rate_Hz": "89.349",
+          "simulated_fuel_ml": "144.698",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "12.058"
+        }
+      },
+      "registered_tank_L": "42.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "niva_21214_2019_ru_mt5_h4"
+    },
+    "mercedes_s_class_1999": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "1788.354",
+          "mean_wheel_power_W": "-6935.562",
+          "routed_four_stroke_event_rate_Hz": "89.418",
+          "simulated_fuel_ml": "1.361",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.361"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "1798.255",
+          "mean_wheel_power_W": "6104.061",
+          "routed_four_stroke_event_rate_Hz": "89.913",
+          "simulated_fuel_ml": "141.836",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "11.820"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "690.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "34.500",
+          "simulated_fuel_ml": "16.333",
+          "simulated_idle_ml_per_h": "980.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2544.174",
+          "mean_wheel_power_W": "41079.779",
+          "routed_four_stroke_event_rate_Hz": "127.209",
+          "simulated_fuel_ml": "156.382",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "13.032"
+        }
+      },
+      "registered_tank_L": "88.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "s320_w220_065_1999_de_m112_at5"
+    },
+    "opel_astra_g": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "2665.205",
+          "mean_wheel_power_W": "-6926.925",
+          "routed_four_stroke_event_rate_Hz": "88.840",
+          "simulated_fuel_ml": "0.986",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "0.986"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2672.028",
+          "mean_wheel_power_W": "4340.796",
+          "routed_four_stroke_event_rate_Hz": "89.068",
+          "simulated_fuel_ml": "92.529",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "7.711"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "775.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "25.833",
+          "simulated_fuel_ml": "11.833",
+          "simulated_idle_ml_per_h": "710.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2682.695",
+          "mean_wheel_power_W": "19906.266",
+          "routed_four_stroke_event_rate_Hz": "89.423",
+          "simulated_fuel_ml": "101.619",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "8.468"
+        }
+      },
+      "registered_tank_L": "52.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5"
+    },
+    "toyota_prado_120": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "1379.253",
+          "mean_wheel_power_W": "-5079.921",
+          "routed_four_stroke_event_rate_Hz": "68.962",
+          "simulated_fuel_ml": "1.472",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.472"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "1893.202",
+          "mean_wheel_power_W": "6964.820",
+          "routed_four_stroke_event_rate_Hz": "94.660",
+          "simulated_fuel_ml": "171.103",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "14.259"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "680.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "34.000",
+          "simulated_fuel_ml": "17.667",
+          "simulated_idle_ml_per_h": "1060.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2668.221",
+          "mean_wheel_power_W": "47391.149",
+          "routed_four_stroke_event_rate_Hz": "133.411",
+          "simulated_fuel_ml": "187.767",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "15.647"
+        }
+      },
+      "registered_tank_L": "87.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4"
+    },
+    "vaz_2106": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "2635.647",
+          "mean_wheel_power_W": "-8213.153",
+          "routed_four_stroke_event_rate_Hz": "87.855",
+          "simulated_fuel_ml": "1.250",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.250"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2643.152",
+          "mean_wheel_power_W": "1999.781",
+          "routed_four_stroke_event_rate_Hz": "88.105",
+          "simulated_fuel_ml": "117.158",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "9.763"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "785.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "26.167",
+          "simulated_fuel_ml": "15.000",
+          "simulated_idle_ml_per_h": "900.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2654.884",
+          "mean_wheel_power_W": "14633.210",
+          "routed_four_stroke_event_rate_Hz": "88.496",
+          "simulated_fuel_ml": "129.612",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "10.801"
+        }
+      },
+      "registered_tank_L": "39.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "vaz2106_1985_su_2106_mt4"
+    },
+    "vaz_2107": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "2645.654",
+          "mean_wheel_power_W": "-7578.682",
+          "routed_four_stroke_event_rate_Hz": "88.188",
+          "simulated_fuel_ml": "1.083",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.083"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2652.581",
+          "mean_wheel_power_W": "2149.510",
+          "routed_four_stroke_event_rate_Hz": "88.419",
+          "simulated_fuel_ml": "111.209",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "9.267"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "835.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "27.833",
+          "simulated_fuel_ml": "13.000",
+          "simulated_idle_ml_per_h": "780.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2663.414",
+          "mean_wheel_power_W": "14491.407",
+          "routed_four_stroke_event_rate_Hz": "88.780",
+          "simulated_fuel_ml": "122.752",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "10.229"
+        }
+      },
+      "registered_tank_L": "39.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5"
+    },
+    "vaz_2110": {
+      "audible_or_acoustic_waveform": "HOLD_NO_PCM_OR_CALIBRATED_REFERENCE",
+      "bound_routes_muted": {
+        "bad_readback_output": "bad_readback",
+        "output": "empty",
+        "unsupported_engine_output": "unsupported_engine",
+        "wrong_trim_output": "identity"
+      },
+      "factory_cycle_match": "HOLD_NO_REAL_MATCHED_CYCLE",
+      "modelled_distinct_fixture_scenarios": {
+        "coast": {
+          "duration_s": "5.000",
+          "mean_engine_rpm": "2332.918",
+          "mean_wheel_power_W": "-5876.729",
+          "routed_four_stroke_event_rate_Hz": "77.764",
+          "simulated_fuel_ml": "1.014",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "1.014"
+        },
+        "cruise": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2338.898",
+          "mean_wheel_power_W": "2281.806",
+          "routed_four_stroke_event_rate_Hz": "77.963",
+          "simulated_fuel_ml": "94.183",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "7.849"
+        },
+        "idle": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "825.000",
+          "mean_wheel_power_W": "0.000",
+          "routed_four_stroke_event_rate_Hz": "27.500",
+          "simulated_fuel_ml": "12.167",
+          "simulated_idle_ml_per_h": "730.000",
+          "virtual_roll_L_per_100_km": null
+        },
+        "loaded": {
+          "duration_s": "60.000",
+          "mean_engine_rpm": "2348.253",
+          "mean_wheel_power_W": "13303.774",
+          "routed_four_stroke_event_rate_Hz": "78.275",
+          "simulated_fuel_ml": "102.832",
+          "simulated_idle_ml_per_h": null,
+          "virtual_roll_L_per_100_km": "8.569"
+        }
+      },
+      "registered_tank_L": "43.000",
+      "same_tick_readback_before_mute_was_positive": true,
+      "trim_id": "vaz21103_2004_ru_2112_mt5"
+    }
+  },
+  "input_sha256": {
+    "chassis": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+    "fuel_native": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+    "fuel_seal": "3629677ec3e6f368d1e69aa2de8e511f76eba3b49f18c947a96c9b2b42843557",
+    "power_native": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+    "power_reference": "97a6787fbe32399de930d826f07a927dee4f9689eabc1da94479b635680c5808"
+  },
+  "loaded_chassis": {
+    "daewoo_nexia": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1010.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "28.727",
+            "gravel": "42.611",
+            "wet": "45.322"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "154.000",
+          "observed_normal_force_axle_equivalence_kg": [
+            "616.099",
+            "393.894"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "11.578"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "1530.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "30.873",
+            "gravel": "42.704",
+            "wet": "45.426"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "89.670",
+          "observed_normal_force_axle_equivalence_kg": [
+            "934.810",
+            "595.484"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "9.607"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "1530.0",
+        "axle_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "Daewoo Motor Benelux OEM sales brochure p29 for GL 1.5 SOHC 55kW 5MT four-door: 990 empty / 1530 permitted; pinned predecessor curb estimate 1010 retained. Other market 1460 secondary not substituted.",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "lada_niva_4x4": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1210.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "28.126",
+            "gravel": "36.012",
+            "wet": "44.588"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "200.000",
+          "observed_normal_force_axle_equivalence_kg": [
+            "677.588",
+            "532.387"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "15.082"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "1610.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "30.740",
+            "gravel": "36.213",
+            "wet": "44.870"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "158.040",
+          "observed_normal_force_axle_equivalence_kg": [
+            "902.585",
+            "707.842"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.947"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "1610.0",
+        "axle_context": {
+          "adjacent_source_not_adopted": {
+            "approval": "TC RU E-RU.MT02.00271.P2, 2016\u20132018; not an exact 2019 cap reference",
+            "front_cap_kg": "800.0",
+            "rear_cap_kg": "870.0",
+            "used_for_test": false
+          },
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "documented_m": "0.2",
+          "lower_hull_proxy_m": "0.15804",
+          "proxy_shortfall_beyond_resolution_margin": true,
+          "signed_proxy_minus_reference_m": "-0.041960000000000004",
+          "source_protocol": "2019 three-door manual loaded at RMM with 315 mm static tire radius (185/75R16); nominal model uses 335mm effective rolling radius and one lower hull box, not the source measurement",
+          "status": "UNMATCHED_MEASUREMENT_BASIS_NO_SOURCE_PASS"
+        },
+        "mass_basis": "AVTOVAZ June 2019 three-door manual primary 1210 empty / 1610 allowed gross",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=73",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "mercedes_s_class_1999": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1695.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "25.087",
+            "gravel": "38.930",
+            "wet": "39.919"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "149.990",
+          "observed_normal_force_axle_equivalence_kg": [
+            "898.352",
+            "796.653"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "12.428"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "2300.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "28.350",
+            "gravel": "39.064",
+            "wet": "40.059"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "97.520",
+          "observed_normal_force_axle_equivalence_kg": [
+            "1219.509",
+            "1080.120"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "11.001"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "2300.0",
+        "axle_context": {
+          "centered_exceeds_published_axle_cap": true,
+          "centered_gross_sim_axle_kg": [
+            "1219.50855",
+            "1080.1203300000002"
+          ],
+          "maximum_offset_case_target_error_kg": "8.55067",
+          "offset_static_target_within_trial_margin": true,
+          "source": {
+            "federal_family_approval_url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json",
+            "federal_family_range_not_treated_as_single_trim": true,
+            "front_cap_kg": "1045.0",
+            "grade": "normal-base_owner-manual_explicit_caps_supported_by_swb_lwb_family_fedro",
+            "rear_cap_kg": "1310.0",
+            "tested_front_target_kg": "1017.5",
+            "tested_rear_target_kg": "1282.5",
+            "url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya"
+          },
+          "source_constrained_estimate_exceeds_published_cap": false,
+          "source_constrained_native_axle_kg": [
+            "1008.94933",
+            "1290.5826900000002"
+          ]
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "SWB S280/S320 owner-manual table reproduction has 1770 EC / 2300 kg max; long wheelbase 1800 / 2330 excluded",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "s320_w220_065_1999_de_m112_at5",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "opel_astra_g": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1070.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "25.667",
+            "gravel": "38.363",
+            "wet": "40.828"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "144.990",
+          "observed_normal_force_axle_equivalence_kg": [
+            "652.701",
+            "417.302"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "12.693"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "1610.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "29.044",
+            "gravel": "38.612",
+            "wet": "41.099"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "93.340",
+          "observed_normal_force_axle_equivalence_kg": [
+            "982.978",
+            "627.642"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "9.769"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "1610.0",
+        "axle_context": {
+          "centered_exceeds_published_axle_cap": true,
+          "centered_gross_sim_axle_kg": [
+            "982.97815",
+            "627.6415000000001"
+          ],
+          "maximum_offset_case_target_error_kg": "7.37858",
+          "offset_static_target_within_trial_margin": true,
+          "source": {
+            "front_cap_kg": "835.0",
+            "grade": "same_body_market_year_oem_cap_not_measured_load",
+            "note": "Synthetic midpoint between gross minus rear cap and front cap. Neither cap is an actual laden axle share.",
+            "rear_cap_kg": "820.0",
+            "tested_front_target_kg": "812.5",
+            "tested_rear_target_kg": "797.5",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=2"
+          },
+          "source_constrained_estimate_exceeds_published_cap": false,
+          "source_constrained_native_axle_kg": [
+            "805.7999000000001",
+            "804.87858"
+          ]
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "OEM February 2007 Poland Classic II five-door max 1610 kg; 1145 kg EC mass incl. driver/luggage; curb predecessor inferred -75 kg",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=2",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "toyota_prado_120": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "2050.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "26.872",
+            "gravel": "34.999",
+            "wet": "41.819"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "222.000",
+          "observed_normal_force_axle_equivalence_kg": [
+            "1106.995",
+            "943.002"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "15.302"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "2850.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "32.261",
+            "gravel": "35.171",
+            "wet": "42.014"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "173.470",
+          "observed_normal_force_axle_equivalence_kg": [
+            "1539.287",
+            "1310.560"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.566"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "2850.0",
+        "axle_context": {
+          "centered_exceeds_published_axle_cap": true,
+          "centered_gross_sim_axle_kg": [
+            "1539.2867800000001",
+            "1310.5597200000002"
+          ],
+          "maximum_offset_case_target_error_kg": "23.424940000000003",
+          "offset_static_target_within_trial_margin": false,
+          "source": {
+            "front_cap_kg": "1290.0",
+            "grade": "period_same_body_trim_table_not_exact_individual_load",
+            "note": "Source maxima only bound the chosen synthetic arrangement. Manufacturer NCF family GVW allocation is a separate reference; these targets are not factory data.",
+            "rear_cap_kg": "1800.0",
+            "tested_front_target_kg": "1170.0",
+            "tested_rear_target_kg": "1680.0",
+            "url": "https://xr793.com/wp-content/uploads/2022/12/2006-Toyota-Land-Cruiser-UK.pdf#page=19"
+          },
+          "source_constrained_estimate_exceeds_published_cap": false,
+          "source_constrained_native_axle_kg": [
+            "1146.5750600000001",
+            "1702.4900900000002"
+          ]
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "documented_m": "0.222",
+          "lower_hull_proxy_m": "0.17347",
+          "proxy_shortfall_beyond_resolution_margin": true,
+          "signed_proxy_minus_reference_m": "-0.048530000000000004",
+          "source_protocol": "UK period brochure nominal five-door minimum, loading/measurement point not established; cannot compare to gross lower hull proxy",
+          "status": "UNMATCHED_MEASUREMENT_BASIS_NO_SOURCE_PASS"
+        },
+        "mass_basis": "Toyota UK period brochure five-door 4.0 VVT-i 5AT 1910-2080 curb and 2850 GVW; predecessor representative unmeasured 2050kg",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://xr793.com/wp-content/uploads/2022/12/2006-Toyota-Land-Cruiser-UK.pdf#page=19",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "vaz_2106": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1045.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "29.738",
+            "gravel": "43.179",
+            "wet": "47.125"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "170.000",
+          "observed_normal_force_axle_equivalence_kg": [
+            "574.712",
+            "470.224"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.292"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "1445.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "31.177",
+            "gravel": "44.984",
+            "wet": "49.079"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "118.740",
+          "observed_normal_force_axle_equivalence_kg": [
+            "795.665",
+            "649.542"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.255"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "1445.0",
+        "axle_context": {
+          "centered_gross_sim_axle_kg": [
+            "795.6645500000001",
+            "649.54173"
+          ],
+          "maximum_offset_case_target_error_kg": "7.711240000000001",
+          "offset_static_target_within_trial_margin": true,
+          "source": {
+            "grade": "published_handbook_distribution_not_caps",
+            "note": "NI\u0418AT 1985 handbook from factory contemporary source; this is the published distribution for the table load, not independent caps or a claim of our exact year weighing.",
+            "source_empty_front_rear_kg": [
+              "560.0",
+              "485.0"
+            ],
+            "source_laden_front_rear_kg": [
+              "662.0",
+              "783.0"
+            ],
+            "tested_front_target_kg": "662.0",
+            "tested_rear_target_kg": "783.0",
+            "url": "https://djvu.online/file/E7JLHe1SqQfoa"
+          },
+          "source_constrained_native_axle_kg": [
+            "654.28876",
+            "790.3496"
+          ]
+        },
+        "brake_context": {
+          "comparison_class": "variant_context_only",
+          "native_synthetic_m": "31.17743",
+          "signed_synthetic_minus_bound_m": "-12.022570000000002",
+          "source_max_m": "43.2",
+          "source_protocol": "full permitted mass, emergency service braking from 80 km/h; exact period tire and track protocol not given in indexed reproduction",
+          "status": "NONHOMOLOGATION_OUTER_CONTEXT",
+          "synthetic_below_bound_with_resolution_margin": true
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "VAZ-2106/21065 owner manual reproduction 1045 vehicle + 400 kg payload and 1445 gross; period/trim difference possible for circa-1985 4-speed",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://autoinstruction.ru/AvtoVAZ/Zhiguli/2106/owner/manual/195894",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "vaz_2107": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1060.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "29.087",
+            "gravel": "42.481",
+            "wet": "46.110"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "150.000",
+          "observed_normal_force_axle_equivalence_kg": [
+            "572.385",
+            "487.586"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.815"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "1460.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "29.369",
+            "gravel": "42.772",
+            "wet": "46.441"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "101.830",
+          "observed_normal_force_axle_equivalence_kg": [
+            "789.706",
+            "671.076"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.553"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "1460.0",
+        "axle_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "documented_m": "0.09",
+          "lower_hull_proxy_m": "0.10183",
+          "proxy_shortfall_beyond_resolution_margin": false,
+          "signed_proxy_minus_reference_m": "0.01183",
+          "source_protocol": "2010 laden at separate underbody points: 159mm front crossmember, 164mm oil pan, 120mm auxiliary muffler, 90mm catalyst, 154mm rear axle beam; no matching part in the chassis hull proxy",
+          "status": "UNMATCHED_MEASUREMENT_BASIS_NO_SOURCE_PASS"
+        },
+        "mass_basis": "AvtoVAZ June 2010 injection manual indexed p55: 1060 curb / 1460 gross; 1997 brake max is adjacent model family not accepted as exact 2010 protocol",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://cardir.ru/istochnik/270/",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    },
+    "vaz_2110": {
+      "clear_fixture_modes": {
+        "curb": {
+          "actual_fixture_mass_kg": "1035.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "30.187",
+            "gravel": "44.372",
+            "wet": "47.152"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "160.000",
+          "observed_normal_force_axle_equivalence_kg": [
+            "621.002",
+            "413.998"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "11.202"
+        },
+        "laden": {
+          "actual_fixture_mass_kg": "1510.000",
+          "measured_different_surfaces_stop_m": {
+            "dry": "31.431",
+            "gravel": "44.912",
+            "wet": "47.724"
+          },
+          "observed_body_hull_box_plane_clearance_mm": "110.160",
+          "observed_normal_force_axle_equivalence_kg": [
+            "906.857",
+            "603.959"
+          ],
+          "observed_side_patch_m": "0.070",
+          "relative_grade_drive_minus_neutral_m": "10.010"
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": "1510.0",
+        "axle_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "comparison_class": "early_21103_family_outer_bound_2004_exact_equivalence_held",
+          "native_synthetic_m": "31.430880000000002",
+          "signed_synthetic_minus_bound_m": "-6.569120000000001",
+          "source_max_m": "38.0",
+          "source_protocol": "full permitted vehicle mass, service brake, 80 km/h, flat dry level asphalt; common row in period model family table covers 21103",
+          "status": "NONHOMOLOGATION_OUTER_CONTEXT",
+          "synthetic_below_bound_with_resolution_margin": true
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "Period 21103 workshop table 1035 curb + 475 payload = 1510; later/other market weight variants not assumed",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://ru.djvu.online/file/9CZSZj0SzK67H",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "wet_gravel_and_grade_validation": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL"
+    }
+  },
+  "powertrain": {
+    "daewoo_nexia": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "167.56294",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5531.94005",
+          "top_gear": 4,
+          "top_kmh": "167.563",
+          "top_kmh_minus_paper_value": "4.563",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "14.329",
+          "zero_100_s_minus_paper_value": "1.829"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "167.56861",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5532.11696",
+          "top_gear": 4,
+          "top_kmh": "167.569",
+          "top_kmh_minus_paper_value": "4.569",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "15.011",
+          "zero_100_s_minus_paper_value": "2.511"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "Daewoo Motor Benelux p29 four-door GL 1.5 SOHC",
+          "url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+          "value": [
+            55,
+            5400
+          ]
+        },
+        "top_kmh": {
+          "classification": "primary_manufacturer",
+          "locator": "Daewoo Motor Benelux p29 four-door GL 1.5 SOHC 55 kW/5MT",
+          "url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+          "value": 163
+        },
+        "torque_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "Daewoo Motor Benelux p29 four-door GL 1.5 SOHC",
+          "url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+          "value": [
+            123,
+            3200
+          ]
+        },
+        "zero_100_s": {
+          "classification": "primary_manufacturer",
+          "locator": "Daewoo Motor Benelux p29 four-door GL 1.5 SOHC 55 kW/5MT",
+          "url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+          "value": "12.5"
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5"
+    },
+    "lada_niva_4x4": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "147.0893",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "4538.46788",
+          "top_gear": 5,
+          "top_kmh": "147.089",
+          "top_kmh_minus_paper_value": "5.089",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "17.125",
+          "zero_100_s_minus_paper_value": "0.125"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "147.09736",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "4538.71418",
+          "top_gear": 5,
+          "top_kmh": "147.097",
+          "top_kmh_minus_paper_value": "5.097",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "17.159",
+          "zero_100_s_minus_paper_value": "0.159"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "p76 21214 rating",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=78",
+          "value": [
+            61,
+            5000
+          ]
+        },
+        "top_kmh": {
+          "classification": "primary_manufacturer",
+          "locator": "AvtoVAZ June 2019 ownership manual p76 three-door under factory specific methods",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=78",
+          "value": 142
+        },
+        "torque_at_rpm": {
+          "classification": "adjacent_primary_homologation",
+          "locator": "2016\u201318 212140 homologation, exact 2019 version not yet pinned",
+          "url": "https://ruscoc.ru/ru/home/lada-2121-2131-sertifikat-tc-ru-e-ru-mt02-00271/TC%20RU%20E-RU.MT02.00271.P2-original.pdf#page=4",
+          "value": [
+            129,
+            4000
+          ]
+        },
+        "zero_100_s": {
+          "classification": "primary_manufacturer",
+          "locator": "same exact three-door p76",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=78",
+          "value": 17
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "niva_21214_2019_ru_mt5_h4"
+    },
+    "mercedes_s_class_1999": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "232.07275",
+          "limiter_frames": 28,
+          "terminal_censored": false,
+          "top_engine_rpm": "5743.86488",
+          "top_gear": 5,
+          "top_kmh": "232.073",
+          "top_kmh_minus_paper_value": "-7.927",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "7.933",
+          "zero_100_s_minus_paper_value": "-0.267"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "232.08915",
+          "limiter_frames": 16,
+          "terminal_censored": false,
+          "top_engine_rpm": "5744.11846",
+          "top_gear": 5,
+          "top_kmh": "232.089",
+          "top_kmh_minus_paper_value": "-7.911",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "7.928",
+          "zero_100_s_minus_paper_value": "-0.272"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_homologation_shared_variant",
+          "locator": "MV_1MC638 DE row M112.944, single kW and rated rpm",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json",
+          "value": [
+            165,
+            5600
+          ]
+        },
+        "top_kmh": {
+          "classification": "primary_homologation_shared_variant",
+          "locator": "Swiss FEDRO MV_1MC638, DE row maximumSpeedAutomaticGearboxFrom; W220.065 / V220.165 shared a5, identical single maximum",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json",
+          "value": 240
+        },
+        "torque_at_rpm": {
+          "classification": "primary_homologation_shared_variant",
+          "locator": "MV_1MC638 DE row M112.944, single Nm and rated rpm",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json",
+          "value": [
+            315,
+            3000
+          ]
+        },
+        "zero_100_s": {
+          "classification": "secondary_documented_reference_only",
+          "locator": "Contemporary press technical page S320 petrol; not asserted as verified Mercedes exact brochure row or instrumented conditions",
+          "url": "https://www.caradisiac.com/Fiche-technique-44649.htm",
+          "value": "8.2"
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "s320_w220_065_1999_de_m112_at5"
+    },
+    "opel_astra_g": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "188.21319",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5676.9436",
+          "top_gear": 5,
+          "top_kmh": "188.213",
+          "top_kmh_minus_paper_value": "0.213",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "11.280",
+          "zero_100_s_minus_paper_value": "-0.220"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "188.22009",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5677.14301",
+          "top_gear": 5,
+          "top_kmh": "188.220",
+          "top_kmh_minus_paper_value": "0.220",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "11.904",
+          "zero_100_s_minus_paper_value": "0.404"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "same 1.6 76 kW 5MT column",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3",
+          "value": [
+            76,
+            6000
+          ]
+        },
+        "top_kmh": {
+          "classification": "period_primary_engine_column",
+          "locator": "GM Poland 01 Feb 2007 p3, 1.6 Twinport 76 kW 5MT; body not split in performance row",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3",
+          "value": 188
+        },
+        "torque_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "same 1.6 76 kW 5MT column",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3",
+          "value": [
+            147,
+            3600
+          ]
+        },
+        "zero_100_s": {
+          "classification": "period_primary_engine_column",
+          "locator": "same p3 engine column, 0\u2013100 km/h row",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3",
+          "value": "11.5"
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5"
+    },
+    "toyota_prado_120": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "195.19604",
+          "limiter_frames": 660,
+          "terminal_censored": true,
+          "top_engine_rpm": "5924.56673",
+          "top_gear": 4,
+          "top_kmh": null,
+          "top_window_delta_kmh": "0.62562",
+          "zero_100_s": "8.667"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "195.24444",
+          "limiter_frames": 312,
+          "terminal_censored": true,
+          "top_engine_rpm": "5925.37753",
+          "top_gear": 4,
+          "top_kmh": null,
+          "top_window_delta_kmh": "0.63057",
+          "zero_100_s": "8.663"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "UK Euro IV 1GR-FE 5AT LC4/LC5: 249 DIN PS/5200 rounded to 183 kW",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/",
+          "value": [
+            183,
+            5200
+          ]
+        },
+        "top_kmh": {
+          "classification": "primary_model_code_with_euro_iv_power_crosscheck",
+          "locator": "Toyota NCF 276 p251 petrol GRJ120R-GKAEKW 5AT column; crosschecked Toyota GB Euro-IV ratings/LC5 release, not neighboring diesel, still not same test procedure",
+          "url": "https://toyotamanuals.gitlab.io/PZ471-Z00W0-CA/htmlweb/ncf/ncf276e/m_05_0250.pdf#page=2",
+          "value": 180
+        },
+        "torque_at_rpm": {
+          "classification": "primary_manufacturer",
+          "locator": "UK Euro IV 1GR-FE 5AT LC4/LC5",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/",
+          "value": [
+            380,
+            3800
+          ]
+        },
+        "zero_100_s": {
+          "classification": "hold_exact_variant",
+          "locator": "22 Dec 2006 Euro-IV release (retail Jan 2007), no 0\u2013100; do not import 9.1 from UK 382 Nm pre-Euro-IV sheet",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/",
+          "value": null
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4"
+    },
+    "vaz_2106": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "149.76156",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5633.82154",
+          "top_gear": 4,
+          "top_kmh": "149.762",
+          "top_kmh_minus_paper_value": "-2.238",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "16.881",
+          "zero_100_s_minus_paper_value": "0.881"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "149.76517",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5633.94812",
+          "top_gear": 4,
+          "top_kmh": "149.765",
+          "top_kmh_minus_paper_value": "-2.235",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "17.436",
+          "zero_100_s_minus_paper_value": "1.436"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_service_manual_standard_specific",
+          "locator": "Technical and repair, section I base 2106, GOST 55.5@5400 not DIN 56.6",
+          "url": "https://djvu.online/file/hIkezOpUWFBAj",
+          "value": [
+            "55.5",
+            5400
+          ]
+        },
+        "top_kmh": {
+          "classification": "period_variant_reference_conflict",
+          "locator": "base 2106 column technical album 152; later service table 150 driver+passenger and 148 full load; published runtime 3.90 vs period base 4.10, not equivalent",
+          "url": "https://s1.avtoclassika.com/uploads/docs/car/26/docs/album-vaz-2103-06-doc.pdf#page=4",
+          "value": 152
+        },
+        "torque_at_rpm": {
+          "classification": "primary_service_manual_standard_specific",
+          "locator": "Technical and repair, section I base 2106, GOST 116@3000 vs DIN 118@3000; baseline 118@3500 not exact GOST or DIN",
+          "url": "https://djvu.online/file/hIkezOpUWFBAj",
+          "value": [
+            116,
+            3000
+          ]
+        },
+        "zero_100_s": {
+          "classification": "period_variant_reference_conflict",
+          "locator": "base 2106 column driver and passenger 16; later service 17.5 fully loaded; measured one direction/curb not comparable",
+          "url": "https://s1.avtoclassika.com/uploads/docs/car/26/docs/album-vaz-2103-06-doc.pdf#page=4",
+          "value": 16
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "vaz2106_1985_su_2106_mt4"
+    },
+    "vaz_2107": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "153.71478",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "4761.79607",
+          "top_gear": 5,
+          "top_kmh": "153.715",
+          "top_kmh_minus_paper_value": "3.715",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "16.362"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "153.72249",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "4762.03069",
+          "top_gear": 5,
+          "top_kmh": "153.722",
+          "top_kmh_minus_paper_value": "3.722",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "17.321"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "primary_manual_scan_index_includes_engine",
+          "locator": "2010 manual p58 21067-20; exact rated RPM not established by this locator",
+          "url": "https://cardir.ru/istochnik/270/",
+          "value": [
+            "54.8",
+            null
+          ]
+        },
+        "top_kmh": {
+          "classification": "primary_manual_scan_index_includes_trim",
+          "locator": "2010-06-24 AvtoVAZ owner manual p59 max speed explicitly including 21074-30",
+          "url": "https://cardir.ru/istochnik/270/",
+          "value": 150
+        },
+        "torque_at_rpm": {
+          "classification": "engine_family_primary_not_exact_rpm",
+          "locator": "AvtoVAZ service family anchor; -20 exact peak RPM not established",
+          "url": "https://kpias.ru/Doc2/rumo/2022/Monual.pdf#page=7",
+          "value": [
+            116,
+            null
+          ]
+        },
+        "zero_100_s": {
+          "classification": "hold_exact_variant",
+          "locator": "16 s source identifies older -20, not 2010 -30; no interchangeable claim",
+          "url": "https://cardir.ru/lada/2107/harakteristiki/",
+          "value": null
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5"
+    },
+    "vaz_2110": {
+      "native_rate_readings": {
+        "120": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "178.49279",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5930.48751",
+          "top_gear": 4,
+          "top_kmh": "178.493",
+          "top_kmh_minus_paper_value": "-6.507",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "12.594",
+          "zero_100_s_minus_paper_value": "0.094"
+        },
+        "60": {
+          "deviation_from_paper_is_diagnostic_only": true,
+          "highest_observed_kmh_not_accepted_terminal": "178.49674",
+          "limiter_frames": 0,
+          "terminal_censored": false,
+          "top_engine_rpm": "5930.61008",
+          "top_gear": 4,
+          "top_kmh": "178.497",
+          "top_kmh_minus_paper_value": "-6.503",
+          "top_window_delta_kmh": "0.0",
+          "zero_100_s": "13.253",
+          "zero_100_s_minus_paper_value": "0.753"
+        }
+      },
+      "paper_anchors_separate": {
+        "power_at_rpm": {
+          "classification": "period_service_manual_trim_family",
+          "locator": "AvtoVAZ 21103 family table; period 2004 magazine quotes slightly different 67, not same standard claim",
+          "url": "https://ru.djvu.online/file/4QaI11KWsy40S",
+          "value": [
+            68,
+            5600
+          ]
+        },
+        "top_kmh": {
+          "classification": "primary_manufacturer_trim_family",
+          "locator": "AvtoVAZ explicit 21103, initial table p3, payload for this row unspecified",
+          "url": "https://www.ladaklub.com/manualy/obrazova101112/VAZ2110_2111_2112.pdf#page=3",
+          "value": 185
+        },
+        "torque_at_rpm": {
+          "classification": "period_service_manual_range_midpoint",
+          "locator": "AvtoVAZ 21103 family table; 3700\u20133900 interval, 3800 is midpoint, not exact designated unique RPM",
+          "url": "https://ru.djvu.online/file/4QaI11KWsy40S",
+          "value": [
+            "128.3",
+            3800
+          ]
+        },
+        "zero_100_s": {
+          "classification": "primary_manufacturer_trim_family",
+          "locator": "AvtoVAZ explicit 21103, p3, fully loaded; 2004 exact homologation edition not independently established",
+          "url": "https://www.ladaklub.com/manualy/obrazova101112/VAZ2110_2111_2112.pdf#page=3",
+          "value": "12.5"
+        }
+      },
+      "road_curve_or_matched_terminal_test": "HOLD_NO_MATCHED_REAL_ROAD_PROTOCOL",
+      "trim_id": "vaz21103_2004_ru_2112_mt5"
+    }
+  },
+  "published_predecessor_changed": false,
+  "real_road_or_device_acceptance": false,
+  "schema": "orom.lr129.independent-native-peer-review/1"
+}

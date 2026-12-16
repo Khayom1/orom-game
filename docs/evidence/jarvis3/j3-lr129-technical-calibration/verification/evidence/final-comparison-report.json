@@ -1,0 +1,2681 @@
+{
+  "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "exact_model_count": 8,
+  "models": {
+    "daewoo_nexia": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "market": "EU",
+        "model_key": "daewoo_nexia",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "year": 1996
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/daewoo_nexia/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/daewoo_nexia/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/daewoo_nexia/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_power_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/daewoo_nexia/top_speed"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/daewoo_nexia/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 39
+      }
+    },
+    "lada_niva_4x4": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "market": "RU",
+        "model_key": "lada_niva_4x4",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "year": 2019
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/lada_niva_4x4/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/lada_niva_4x4/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_CONDITIONS_MISSING",
+          "detail": "missing required condition fuel_fraction",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/lada_niva_4x4/curb_mass"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/curb_mass"
+          },
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "checks": [
+            {
+              "absolute_limit": "1",
+              "measured": "42.000",
+              "reference": "42",
+              "signed_deviation": "0.000",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "fuel_capacity_convention": "nominal_total_including_reserve"
+          },
+          "group": "fuel",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/lada_niva_4x4/fuel_capacity"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+            "locator": "nominal_fill_with_reserve",
+            "page": "printed p78 / PDF 80",
+            "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/fuel_capacity"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "published usable/nominal definitions must not be exchanged",
+          "unit": "L"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "fuel",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/fuel_combined"
+          },
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/lada_niva_4x4/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "mass",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/maximum_authorized_mass"
+          },
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "checks": [
+            {
+              "absolute_limit": "2.135",
+              "measured": "61",
+              "reference": "61",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/lada_niva_4x4/peak_power"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+            "locator": "net_rated_power",
+            "page": "printed p76 / PDF 78",
+            "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/peak_power"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "kW"
+        },
+        "peak_power_rpm": {
+          "checks": [
+            {
+              "absolute_limit": "100",
+              "measured": "5000",
+              "reference": "5000",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/lada_niva_4x4/peak_power_rpm"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+            "locator": "net_rated_power_speed",
+            "page": "printed p76 / PDF 78",
+            "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/peak_power_rpm"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "rpm"
+        },
+        "peak_torque": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_CONDITIONS_MISSING",
+          "detail": "missing required condition payload_kg",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/lada_niva_4x4/top_speed"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/top_speed"
+          },
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_CONDITIONS_MISSING",
+          "detail": "missing required condition payload_kg",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/lada_niva_4x4/zero_to_100"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/lada_niva_4x4/zero_to_100"
+          },
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 36,
+        "PASS_COMPARABLE": 3
+      }
+    },
+    "mercedes_s_class_1999": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "market": "DE",
+        "model_key": "mercedes_s_class_1999",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "year": 1999
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/mercedes_s_class_1999/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/mercedes_s_class_1999/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/mercedes_s_class_1999/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_power_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/mercedes_s_class_1999/top_speed"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/mercedes_s_class_1999/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 39
+      }
+    },
+    "opel_astra_g": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "market": "PL",
+        "model_key": "opel_astra_g",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "year": 2007
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/opel_astra_g/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/opel_astra_g/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "dimensions",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/front_track"
+          },
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "dimensions",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/height"
+          },
+          "status": "HOLD"
+        },
+        "length": {
+          "checks": [
+            {
+              "absolute_limit": "14",
+              "measured": "4110.00",
+              "reference": "4110",
+              "signed_deviation": "0.00",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "dimensions_convention": "body_overall_length_as_configured_not_measured"
+          },
+          "group": "dimensions",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/opel_astra_g/length"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+            "locator": "length / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+            "page": "PDF 2",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/length"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "allows publication rounding and small bumper/profile measurement differences under matching geometry definitions",
+          "unit": "mm"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/opel_astra_g/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "checks": [
+            {
+              "absolute_limit": "2.660",
+              "measured": "76",
+              "reference": "76",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/opel_astra_g/peak_power"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+            "locator": "power / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+            "page": "PDF 3",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/peak_power"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "kW"
+        },
+        "peak_power_rpm": {
+          "checks": [
+            {
+              "absolute_limit": "120.00",
+              "measured": "6000",
+              "reference": "6000",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/opel_astra_g/peak_power_rpm"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+            "locator": "power_rpm / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+            "page": "PDF 3",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/peak_power_rpm"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "rpm"
+        },
+        "peak_torque": {
+          "checks": [
+            {
+              "absolute_limit": "5.145",
+              "measured": "147",
+              "reference": "147",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/opel_astra_g/peak_torque"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+            "locator": "peak_torque / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+            "page": "PDF 3",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/peak_torque"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "Nm"
+        },
+        "peak_torque_rpm": {
+          "checks": [
+            {
+              "absolute_limit": "100",
+              "measured": "3600",
+              "reference": "3600",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/opel_astra_g/peak_torque_rpm"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+            "locator": "peak_torque_rpm / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+            "page": "PDF 3",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/peak_torque_rpm"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "rpm"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "dimensions",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/rear_track"
+          },
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/opel_astra_g/top_speed"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "checks": [
+            {
+              "absolute_limit": "4",
+              "measured": "2606.000",
+              "reference": "2606",
+              "signed_deviation": "0.000",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "wheelbase_convention": "axle_centers_longitudinal"
+          },
+          "group": "dimensions",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/opel_astra_g/wheelbase"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+            "locator": "wheelbase / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+            "page": "PDF 2",
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/wheelbase"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "allows publication rounding and small bumper/profile measurement differences under matching geometry definitions",
+          "unit": "mm"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "dimensions",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/opel_astra_g/width"
+          },
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/opel_astra_g/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 33,
+        "PASS_COMPARABLE": 6
+      }
+    },
+    "toyota_prado_120": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "market": "UK",
+        "model_key": "toyota_prado_120",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "year": 2006
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/toyota_prado_120/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/toyota_prado_120/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "fuel",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/fuel_combined"
+          },
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "fuel",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/fuel_extraurban"
+          },
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_MEASUREMENT",
+          "detail": "measurement missing; do not accept on source alone",
+          "group": "fuel",
+          "measurement_pointer": null,
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/fuel_urban"
+          },
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/toyota_prado_120/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "checks": [
+            {
+              "absolute_limit": "6.40987160625",
+              "measured": "183",
+              "reference": "183.13918875",
+              "signed_deviation": "-0.13918875",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/toyota_prado_120/peak_power"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+            "locator": "4.0 VVT-i V6 / maximum output in DIN hp",
+            "page": "HTML Land Cruiser performance data",
+            "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/peak_power"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "kW"
+        },
+        "peak_power_rpm": {
+          "checks": [
+            {
+              "absolute_limit": "104.00",
+              "measured": "5200",
+              "reference": "5200",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/toyota_prado_120/peak_power_rpm"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+            "locator": "4.0 VVT-i V6 / maximum output engine speed",
+            "page": "HTML Land Cruiser performance data",
+            "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/peak_power_rpm"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "rpm"
+        },
+        "peak_torque": {
+          "checks": [
+            {
+              "absolute_limit": "13.300",
+              "measured": "380",
+              "reference": "380",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/toyota_prado_120/peak_torque"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+            "locator": "4.0 VVT-i V6 / maximum torque",
+            "page": "HTML Land Cruiser performance data",
+            "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/peak_torque"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "Nm"
+        },
+        "peak_torque_rpm": {
+          "checks": [
+            {
+              "absolute_limit": "100",
+              "measured": "3800",
+              "reference": "3800",
+              "signed_deviation": "0",
+              "within": true
+            }
+          ],
+          "code": "PASS_COMPARABLE",
+          "comparison_kind": "pinned_configuration_consistency_not_native_outcome",
+          "conditions": {
+            "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+          },
+          "group": "engine",
+          "measurement_pointer": {
+            "artifact_id": "pinned_configuration",
+            "pointer": "/models/toyota_prado_120/peak_torque_rpm"
+          },
+          "measurement_source_class": "pinned_parameter",
+          "reference_location": {
+            "applicability": "exact_named_trim_without_cross_market_inference",
+            "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+            "locator": "4.0 VVT-i V6 / maximum torque engine speed",
+            "page": "HTML Land Cruiser performance data",
+            "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+          },
+          "reference_pointer": {
+            "artifact_id": "normalized_reference",
+            "pointer": "/models/toyota_prado_120/peak_torque_rpm"
+          },
+          "reference_source_class": "primary_manufacturer",
+          "status": "PASS_COMPARABLE",
+          "tolerance_reason": "limited repeat/rounding tolerance for the exact engine's documented full-load crank output at identical RPM knots",
+          "unit": "rpm"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/toyota_prado_120/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 35,
+        "PASS_COMPARABLE": 4
+      }
+    },
+    "vaz_2106": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "market": "SU",
+        "model_key": "vaz_2106",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "year": 1985
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2106/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2106/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2106/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_power_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2106/top_speed"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2106/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 39
+      }
+    },
+    "vaz_2107": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "market": "RU",
+        "model_key": "vaz_2107",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "year": 2010
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2107/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2107/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2107/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_power_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2107/top_speed"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2107/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 39
+      }
+    },
+    "vaz_2110": {
+      "all_required_calibration_metrics_comparable_and_in_range": false,
+      "identity": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "market": "RU",
+        "model_key": "vaz_2110",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "year": 2004
+      },
+      "metrics": {
+        "audio_idle_fundamental": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2110/audio_idle_fundamental"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "audio_idle_level": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "audio",
+          "status": "HOLD"
+        },
+        "braking_distance": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "braking",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2110/braking_distance"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "curb_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "dirt_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "drivetrain": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "dry_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "final_drive": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "front_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "front_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "front_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "fuel_capacity": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_combined": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_extraurban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "fuel_urban": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "fuel",
+          "status": "HOLD"
+        },
+        "gear_ratios": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "height": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "length": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "loaded_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2110/loaded_mass"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "maximum_authorized_mass": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "mass",
+          "status": "HOLD"
+        },
+        "peak_power": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_power_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "peak_torque_rpm": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "rear_bump_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_droop_travel": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "suspension",
+          "status": "HOLD"
+        },
+        "rear_loaded_tire_radius": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_tire_size": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "tires",
+          "status": "HOLD"
+        },
+        "rear_track": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "reverse_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "top_speed": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2110/top_speed"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        },
+        "torque_curve": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "engine",
+          "status": "HOLD"
+        },
+        "transfer_high_ratio": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "driveline",
+          "status": "HOLD"
+        },
+        "wet_grip": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "surface",
+          "status": "HOLD"
+        },
+        "wheelbase": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "width": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "dimensions",
+          "status": "HOLD"
+        },
+        "zero_to_100": {
+          "code": "HOLD_NO_QUALIFIED_REFERENCE",
+          "detail": "reference missing; retain as unknown, not zero",
+          "group": "performance",
+          "measurement_pointer": {
+            "artifact_id": "reviewed_isolated_observation",
+            "pointer": "/models/vaz_2110/zero_to_100"
+          },
+          "reference_pointer": null,
+          "status": "HOLD"
+        }
+      },
+      "tally": {
+        "HOLD": 39
+      }
+    }
+  },
+  "oem_certified": false,
+  "owner_supplied_numeric_tolerance": false,
+  "policy_id": "orom.lr129.verifier-tolerances/1",
+  "policy_sha256": "8ed51c871f87135f21e6d9ef4d9a8cfa9524e486972cb64540438f3769063c7f",
+  "required_metrics_per_model": 39,
+  "schema": "orom.lr129.acceptance-report/1",
+  "stock_or_device_validation": false
+}

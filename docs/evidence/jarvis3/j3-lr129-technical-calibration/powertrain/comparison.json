@@ -1,0 +1,985 @@
+{
+  "models": {
+    "daewoo_nexia": {
+      "at_60_hz": {
+        "mass_kg": 1010.0,
+        "terminal_engine_rpm": 5532.11696,
+        "terminal_gear": 4,
+        "terminal_shaft_rpm": 5513.41187,
+        "terminal_wheel_rad_s": 164.11463,
+        "tire_rolling_radius_m": 0.289,
+        "top_kmh": {
+          "delta_native_minus_reference": 4.56861,
+          "evidence_class": "primary_manufacturer",
+          "materiality_band": 6.52,
+          "native_value": 167.56861,
+          "published_value": 163,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "delta_native_minus_reference": 2.51141,
+          "evidence_class": "primary_manufacturer",
+          "materiality_band": 1.0,
+          "native_value": 15.01141,
+          "published_value": 12.5,
+          "state": "OUTSIDE_INVESTIGATIVE_BAND",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.68243,
+        "0–100_within_repeatability_band": false,
+        "terminal_gear_60_120": [
+          4,
+          4
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.00567,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        55.0,
+        5400.0
+      ],
+      "native_rated_torque_at_rpm": [
+        123.0,
+        3200.0
+      ],
+      "published_power_at_rpm": [
+        55,
+        5400
+      ],
+      "published_torque_at_rpm": [
+        123,
+        3200
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01183,
+          "native_value": 3.944,
+          "published_value": 3.944,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": [
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.01064,
+            "native_value": 3.545,
+            "published_value": 3.545,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.952,
+            "published_value": 1.952,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.276,
+            "published_value": 1.276,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 0.892,
+            "published_value": 0.892,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 0.707,
+            "published_value": 0.707,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          }
+        ],
+        "reverse_ratio_magnitude": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01,
+          "native_value": 3.333,
+          "published_value": 3.333,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "native_value": 1.0,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5"
+    },
+    "lada_niva_4x4": {
+      "at_60_hz": {
+        "mass_kg": 1210.0,
+        "terminal_engine_rpm": 4538.71418,
+        "terminal_gear": 5,
+        "terminal_shaft_rpm": 4514.40757,
+        "terminal_wheel_rad_s": 123.03831,
+        "tire_rolling_radius_m": 0.335,
+        "top_kmh": {
+          "delta_native_minus_reference": 5.09736,
+          "evidence_class": "primary_manufacturer",
+          "materiality_band": 5.68,
+          "native_value": 147.09736,
+          "published_value": 142,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "delta_native_minus_reference": 0.15862,
+          "evidence_class": "primary_manufacturer",
+          "materiality_band": 1.36,
+          "native_value": 17.15862,
+          "published_value": 17,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.03372,
+        "0–100_within_repeatability_band": true,
+        "terminal_gear_60_120": [
+          5,
+          5
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.00806,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        61.0,
+        5000.0
+      ],
+      "native_rated_torque_at_rpm": [
+        129.0,
+        4000.0
+      ],
+      "published_power_at_rpm": [
+        61,
+        5000
+      ],
+      "published_torque_at_rpm": [
+        129,
+        4000
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": -0.01,
+          "materiality_band": 0.01173,
+          "native_value": 3.9,
+          "published_value": 3.91,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": [
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.011,
+            "native_value": 3.667,
+            "published_value": 3.667,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 2.1,
+            "published_value": 2.1,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.361,
+            "published_value": 1.361,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.0,
+            "published_value": 1,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.003,
+            "materiality_band": 0.008,
+            "native_value": 0.821,
+            "published_value": 0.818,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          }
+        ],
+        "reverse_ratio_magnitude": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01058,
+          "native_value": 3.526,
+          "published_value": 3.526,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.008,
+          "native_value": 1.2,
+          "published_value": 1.2,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "niva_21214_2019_ru_mt5_h4"
+    },
+    "mercedes_s_class_1999": {
+      "at_60_hz": {
+        "mass_kg": 1695.0,
+        "terminal_engine_rpm": 5744.11846,
+        "terminal_gear": 5,
+        "terminal_shaft_rpm": 4917.63282,
+        "terminal_wheel_rad_s": 201.8577,
+        "tire_rolling_radius_m": 0.327,
+        "top_kmh": {
+          "delta_native_minus_reference": -7.91085,
+          "evidence_class": "primary_homologation_shared_variant",
+          "materiality_band": 9.6,
+          "native_value": 232.08915,
+          "published_value": 240,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "delta_native_minus_reference": -0.27154,
+          "evidence_class": "secondary_documented_reference_only",
+          "materiality_band": 0.75,
+          "native_value": 7.92846,
+          "published_value": 8.2,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.00425,
+        "0–100_within_repeatability_band": true,
+        "terminal_gear_60_120": [
+          5,
+          5
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.0164,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        165.0,
+        5600.0
+      ],
+      "native_rated_torque_at_rpm": [
+        315.0,
+        3000.0
+      ],
+      "published_power_at_rpm": [
+        165,
+        5600
+      ],
+      "published_torque_at_rpm": [
+        315,
+        3000
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.00921,
+          "native_value": 3.07,
+          "published_value": 3.07,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": {
+          "native_value": [
+            3.595,
+            2.186,
+            1.405,
+            1.0,
+            0.831
+          ],
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        },
+        "reverse_ratio_magnitude": {
+          "native_value": 3.167,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "native_value": 1.0,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "s320_w220_065_1999_de_m112_at5"
+    },
+    "opel_astra_g": {
+      "at_60_hz": {
+        "mass_kg": 1070.0,
+        "terminal_engine_rpm": 5677.14301,
+        "terminal_gear": 5,
+        "terminal_shaft_rpm": 5655.31226,
+        "terminal_wheel_rad_s": 177.91952,
+        "tire_rolling_radius_m": 0.3,
+        "top_kmh": {
+          "delta_native_minus_reference": 0.22009,
+          "evidence_class": "period_primary_engine_column",
+          "materiality_band": 7.52,
+          "native_value": 188.22009,
+          "published_value": 188,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "delta_native_minus_reference": 0.40449,
+          "evidence_class": "period_primary_engine_column",
+          "materiality_band": 0.92,
+          "native_value": 11.90449,
+          "published_value": 11.5,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.62419,
+        "0–100_within_repeatability_band": false,
+        "terminal_gear_60_120": [
+          5,
+          5
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.0069,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        76.0,
+        6000.0
+      ],
+      "native_rated_torque_at_rpm": [
+        147.0,
+        3600.0
+      ],
+      "published_power_at_rpm": [
+        76,
+        6000
+      ],
+      "published_torque_at_rpm": [
+        147,
+        3600
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01122,
+          "native_value": 3.74,
+          "published_value": 3.74,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": [
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.01118,
+            "native_value": 3.727,
+            "published_value": 3.727,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 2.136,
+            "published_value": 2.136,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.414,
+            "published_value": 1.414,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.121,
+            "published_value": 1.121,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 0.89,
+            "published_value": 0.89,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          }
+        ],
+        "reverse_ratio_magnitude": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.00992,
+          "native_value": 3.308,
+          "published_value": 3.308,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "native_value": 1.0,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5"
+    },
+    "toyota_prado_120": {
+      "at_60_hz": {
+        "mass_kg": 2050.0,
+        "terminal_engine_rpm": 5925.37753,
+        "terminal_gear": 4,
+        "terminal_shaft_rpm": 5169.76917,
+        "terminal_wheel_rad_s": 145.25811,
+        "tire_rolling_radius_m": 0.377,
+        "top_kmh": {
+          "evidence_class": "primary_model_code_with_euro_iv_power_crosscheck",
+          "native_value": null,
+          "published_value": 180,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "evidence_class": "hold_exact_variant",
+          "native_value": 8.66255,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.00421,
+        "0–100_within_repeatability_band": true,
+        "terminal_gear_60_120": [
+          4,
+          4
+        ],
+        "terminal_speed_absolute_delta_kmh": null,
+        "terminal_speed_within_repeatability_band": false
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        183.0,
+        5200.0
+      ],
+      "native_rated_torque_at_rpm": [
+        380.0,
+        3800.0
+      ],
+      "published_power_at_rpm": [
+        183,
+        5200
+      ],
+      "published_torque_at_rpm": [
+        380,
+        3800
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01118,
+          "native_value": 3.727,
+          "published_value": 3.727,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": [
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.01056,
+            "native_value": 3.52,
+            "published_value": 3.52,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 2.042,
+            "published_value": 2.042,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.4,
+            "published_value": 1.4,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.0,
+            "published_value": 1,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 0.716,
+            "published_value": 0.716,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          }
+        ],
+        "reverse_ratio_magnitude": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.00967,
+          "native_value": 3.224,
+          "published_value": 3.224,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.008,
+          "native_value": 1.0,
+          "published_value": 1,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4"
+    },
+    "vaz_2106": {
+      "at_60_hz": {
+        "mass_kg": 1045.0,
+        "terminal_engine_rpm": 5633.94812,
+        "terminal_gear": 4,
+        "terminal_shaft_rpm": 5614.65155,
+        "terminal_wheel_rad_s": 150.76024,
+        "tire_rolling_radius_m": 0.282,
+        "top_kmh": {
+          "delta_native_minus_reference": -2.23483,
+          "evidence_class": "period_variant_reference_conflict",
+          "materiality_band": 6.08,
+          "native_value": 149.76517,
+          "published_value": 152,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "delta_native_minus_reference": 1.43624,
+          "evidence_class": "period_variant_reference_conflict",
+          "materiality_band": 1.28,
+          "native_value": 17.43624,
+          "published_value": 16,
+          "state": "OUTSIDE_INVESTIGATIVE_BAND",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.55494,
+        "0–100_within_repeatability_band": false,
+        "terminal_gear_60_120": [
+          4,
+          4
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.00361,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        55.5,
+        5400.0
+      ],
+      "native_rated_torque_at_rpm": [
+        118.0,
+        3500.0
+      ],
+      "published_power_at_rpm": [
+        55.5,
+        5400
+      ],
+      "published_torque_at_rpm": [
+        116,
+        3000
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": -0.2,
+          "materiality_band": 0.0123,
+          "native_value": 3.9,
+          "published_value": 4.1,
+          "state": "OUTSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": [
+          {
+            "delta_native_minus_reference": 0.002,
+            "materiality_band": 0.00972,
+            "native_value": 3.242,
+            "published_value": 3.24,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.009,
+            "materiality_band": 0.008,
+            "native_value": 1.989,
+            "published_value": 1.98,
+            "state": "OUTSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": -0.001,
+            "materiality_band": 0.008,
+            "native_value": 1.289,
+            "published_value": 1.29,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.0,
+            "published_value": 1,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          }
+        ],
+        "reverse_ratio_magnitude": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01002,
+          "native_value": 3.34,
+          "published_value": 3.34,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "native_value": 1.0,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "vaz2106_1985_su_2106_mt4"
+    },
+    "vaz_2107": {
+      "at_60_hz": {
+        "mass_kg": 1060.0,
+        "terminal_engine_rpm": 4762.03069,
+        "terminal_gear": 5,
+        "terminal_shaft_rpm": 4739.24489,
+        "terminal_wheel_rad_s": 155.18842,
+        "tire_rolling_radius_m": 0.281,
+        "top_kmh": {
+          "delta_native_minus_reference": 3.72249,
+          "evidence_class": "primary_manual_scan_index_includes_trim",
+          "materiality_band": 6.0,
+          "native_value": 153.72249,
+          "published_value": 150,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "evidence_class": "hold_exact_variant",
+          "native_value": 17.32084,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.95894,
+        "0–100_within_repeatability_band": false,
+        "terminal_gear_60_120": [
+          5,
+          5
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.00771,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        54.8,
+        5000.0
+      ],
+      "native_rated_torque_at_rpm": [
+        116.0,
+        3750.0
+      ],
+      "published_power_at_rpm": [
+        54.8,
+        null
+      ],
+      "published_torque_at_rpm": [
+        116,
+        null
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "native_value": 3.9,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        },
+        "gear_ratios": {
+          "native_value": [
+            3.667,
+            2.1,
+            1.361,
+            1.0,
+            0.82
+          ],
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        },
+        "reverse_ratio_magnitude": {
+          "native_value": 3.526,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "native_value": 1.0,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5"
+    },
+    "vaz_2110": {
+      "at_60_hz": {
+        "mass_kg": 1035.0,
+        "terminal_engine_rpm": 5930.61008,
+        "terminal_gear": 4,
+        "terminal_shaft_rpm": 5911.84297,
+        "terminal_wheel_rad_s": 177.52375,
+        "tire_rolling_radius_m": 0.285,
+        "top_kmh": {
+          "delta_native_minus_reference": -6.50326,
+          "evidence_class": "primary_manufacturer_trim_family",
+          "materiality_band": 7.4,
+          "native_value": 178.49674,
+          "published_value": 185,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "km/h"
+        },
+        "zero_100_s": {
+          "delta_native_minus_reference": 0.75337,
+          "evidence_class": "primary_manufacturer_trim_family",
+          "materiality_band": 1.0,
+          "native_value": 13.25337,
+          "published_value": 12.5,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "s"
+        }
+      },
+      "between_hz": {
+        "0–100_absolute_delta_s": 0.6597,
+        "0–100_within_repeatability_band": false,
+        "terminal_gear_60_120": [
+          4,
+          4
+        ],
+        "terminal_speed_absolute_delta_kmh": 0.00395,
+        "terminal_speed_within_repeatability_band": true
+      },
+      "native_curve_status": "HOLD_NO_EXACT_PUBLISHED_FULL_DYNO_CURVE",
+      "native_rated_power_at_rpm": [
+        68.0,
+        5600.0
+      ],
+      "native_rated_torque_at_rpm": [
+        128.3,
+        3800.0
+      ],
+      "published_power_at_rpm": [
+        68,
+        5600
+      ],
+      "published_torque_at_rpm": [
+        128.3,
+        3800
+      ],
+      "ratio_screen_only": {
+        "final_drive": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.01112,
+          "native_value": 3.706,
+          "published_value": 3.706,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "gear_ratios": [
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.01091,
+            "native_value": 3.636,
+            "published_value": 3.636,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.95,
+            "published_value": 1.95,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 1.357,
+            "published_value": 1.357,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 0.941,
+            "published_value": 0.941,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          },
+          {
+            "delta_native_minus_reference": 0.0,
+            "materiality_band": 0.008,
+            "native_value": 0.784,
+            "published_value": 0.784,
+            "state": "INSIDE_INVESTIGATIVE_BAND",
+            "unit": "ratio"
+          }
+        ],
+        "reverse_ratio_magnitude": {
+          "delta_native_minus_reference": 0.0,
+          "materiality_band": 0.0105,
+          "native_value": 3.5,
+          "published_value": 3.5,
+          "state": "INSIDE_INVESTIGATIVE_BAND",
+          "unit": "ratio"
+        },
+        "transfer_high": {
+          "native_value": 1.0,
+          "published_value": null,
+          "state": "HOLD_NO_NUMERIC_PAIR",
+          "unit": "ratio"
+        }
+      },
+      "road_claim": "HOLD_MISSING_MATCHED_FACTORY_TEST_CONDITIONS",
+      "trim_id": "vaz21103_2004_ru_2112_mt5"
+    }
+  },
+  "native_receipt_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+  "physical_correction_applied": false,
+  "policy": "diagnostic_only",
+  "road_performance_accepted": false,
+  "schema": "orom.lr129.powertrain.materiality_screen/1",
+  "sealed_plan_sha256": "a0686e5e23205f7262f62b822fef4d4edd02f4fc685dd5d945845bb43c6b2477",
+  "sensitivity": {
+    "mercedes_s_class_1999": {
+      "cda_high": {
+        "accel_delta_vs_baseline_s": 0.02377,
+        "cda_m2": 0.759,
+        "extra_crank_loss_nm": 0.0,
+        "last_engine_rpm": 5635.58416,
+        "last_gear": 5,
+        "last_shaft_rpm": 4772.51446,
+        "terminal_kmh": 225.07039,
+        "top_delta_vs_baseline_kmh": -7.01876
+      },
+      "cda_low": {
+        "accel_delta_vs_baseline_s": -0.02348,
+        "cda_m2": 0.621,
+        "extra_crank_loss_nm": 0.0,
+        "last_engine_rpm": 5866.58681,
+        "last_gear": 5,
+        "last_shaft_rpm": 5079.98344,
+        "terminal_kmh": 239.95154,
+        "top_delta_vs_baseline_kmh": 7.86239
+      },
+      "crank_loss": {
+        "accel_delta_vs_baseline_s": 0.41425,
+        "cda_m2": 0.69,
+        "extra_crank_loss_nm": 15.0,
+        "last_engine_rpm": 5644.84062,
+        "last_gear": 5,
+        "last_shaft_rpm": 4829.54052,
+        "terminal_kmh": 228.10276,
+        "top_delta_vs_baseline_kmh": -3.98639
+      }
+    },
+    "toyota_prado_120": {
+      "cda_high": {
+        "accel_delta_vs_baseline_s": 0.03815,
+        "cda_m2": 1.177,
+        "extra_crank_loss_nm": 0.0,
+        "last_engine_rpm": 5868.99198,
+        "last_gear": 4,
+        "last_shaft_rpm": 5086.31422,
+        "terminal_kmh": null,
+        "top_delta_vs_baseline_kmh": null
+      },
+      "cda_low": {
+        "accel_delta_vs_baseline_s": -0.03899,
+        "cda_m2": 0.963,
+        "extra_crank_loss_nm": 0.0,
+        "last_engine_rpm": 5079.9333,
+        "last_gear": 5,
+        "last_shaft_rpm": 3968.74451,
+        "terminal_kmh": 209.04894,
+        "top_delta_vs_baseline_kmh": null
+      },
+      "crank_loss": {
+        "accel_delta_vs_baseline_s": 0.42218,
+        "cda_m2": 1.07,
+        "extra_crank_loss_nm": 15.0,
+        "last_engine_rpm": 5868.7379,
+        "last_gear": 4,
+        "last_shaft_rpm": 5127.84164,
+        "terminal_kmh": null,
+        "top_delta_vs_baseline_kmh": null
+      }
+    }
+  },
+  "source_matrix_sha256": "97a6787fbe32399de930d826f07a927dee4f9689eabc1da94479b635680c5808"
+}

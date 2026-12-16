@@ -1,0 +1,201 @@
+{
+  "edition_guard": {
+    "euro_iv_2006_announcement_jan_2007_retail": true,
+    "pre_Euro_IV_22_2_mpg_excluded": true
+  },
+  "models": {
+    "toyota_prado_120": {
+      "fuel_combined": {
+        "conditions": {
+          "conditioning": null,
+          "fuel_cycle": "manufacturer published UK combined subcycles",
+          "fuel_metering": null,
+          "fuel_subcycle": "combined",
+          "fuel_temp_c": null,
+          "payload_kg": null
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "fuel_combined",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 petrol 5A/T 5-door \u2014 combined",
+          "page": "HTML fuel consumption & emissions table",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "mpg_UK",
+        "value": "22.8",
+        "year": 2006
+      },
+      "fuel_extraurban": {
+        "conditions": {
+          "conditioning": null,
+          "fuel_cycle": "manufacturer published UK combined subcycles",
+          "fuel_metering": null,
+          "fuel_subcycle": "extra-urban",
+          "fuel_temp_c": null,
+          "payload_kg": null
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "fuel_extraurban",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 petrol 5A/T 5-door \u2014 extra-urban",
+          "page": "HTML fuel consumption & emissions table",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "mpg_UK",
+        "value": "28.8",
+        "year": 2006
+      },
+      "fuel_urban": {
+        "conditions": {
+          "conditioning": null,
+          "fuel_cycle": "manufacturer published UK combined subcycles",
+          "fuel_metering": null,
+          "fuel_subcycle": "urban",
+          "fuel_temp_c": null,
+          "payload_kg": null
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "fuel_urban",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 petrol 5A/T 5-door \u2014 urban",
+          "page": "HTML fuel consumption & emissions table",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "mpg_UK",
+        "value": "16.9",
+        "year": 2006
+      },
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_power",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum output in DIN hp",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "PS",
+        "value": 249,
+        "year": 2006
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_power_rpm",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum output engine speed",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "value": 5200,
+        "year": 2006
+      },
+      "peak_torque": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_torque",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum torque",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "Nm",
+        "value": 380,
+        "year": 2006
+      },
+      "peak_torque_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_torque_rpm",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum torque engine speed",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "value": 3800,
+        "year": 2006
+      }
+    }
+  },
+  "verified_scope": "selected exact published primary rows, not the complete eight-model source catalogue"
+}

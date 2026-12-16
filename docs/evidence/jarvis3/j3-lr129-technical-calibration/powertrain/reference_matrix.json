@@ -1,0 +1,73 @@
+{
+  "schema": "orom.lr129.powertrain.reference_matrix/1",
+  "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "performance_scope": "Source anchors for discrepancy triage only. Exact paper declarations do not supply matching launch, tire, payload, speed method and direction conditions. Do not promote to a comparable road test.",
+  "models": {
+    "opel_astra_g": {
+      "trim_id":"astra_g_classic2_2007_pl_z16xep_mt5",
+      "top_kmh":{"value":188,"classification":"period_primary_engine_column","url":"https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3","locator":"GM Poland 01 Feb 2007 p3, 1.6 Twinport 76 kW 5MT; body not split in performance row"},
+      "zero_100_s":{"value":11.5,"classification":"period_primary_engine_column","url":"https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3","locator":"same p3 engine column, 0–100 km/h row"},
+      "power_at_rpm":{"value":[76,6000],"classification":"primary_manufacturer","url":"https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3","locator":"same 1.6 76 kW 5MT column"},
+      "torque_at_rpm":{"value":[147,3600],"classification":"primary_manufacturer","url":"https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3","locator":"same 1.6 76 kW 5MT column"},
+      "gear_source":{"url":"https://workshop-manuals.com/vauxhall/astra-g/k__clutch_and_transmission/manual_transmission_front_wheel_drive/manual_transmission_f_16/f_18/f_20/f_25/f35/specifications/transmission_ratios_%28f13/f13plus/f17/f17plus/f18/f23/f35%29/","locator":"Vauxhall workshop F17 close-ratio 1–5 and reverse. Z16XEP F13+ and F17 CR applications exist; 3.74 selected variant, not an individual VIN guarantee.","candidate_ratios":[3.727,2.136,1.414,1.121,0.89],"candidate_reverse":3.308,"candidate_final":3.74}
+    },
+    "mercedes_s_class_1999": {
+      "trim_id":"s320_w220_065_1999_de_m112_at5",
+      "top_kmh":{"value":240,"classification":"primary_homologation_shared_variant","url":"https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json","locator":"Swiss FEDRO MV_1MC638, DE row maximumSpeedAutomaticGearboxFrom; W220.065 / V220.165 shared a5, identical single maximum"},
+      "zero_100_s":{"value":8.2,"classification":"secondary_documented_reference_only","url":"https://www.caradisiac.com/Fiche-technique-44649.htm","locator":"Contemporary press technical page S320 petrol; not asserted as verified Mercedes exact brochure row or instrumented conditions"},
+      "power_at_rpm":{"value":[165,5600],"classification":"primary_homologation_shared_variant","url":"https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json","locator":"MV_1MC638 DE row M112.944, single kW and rated rpm"},
+      "torque_at_rpm":{"value":[315,3000],"classification":"primary_homologation_shared_variant","url":"https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json","locator":"MV_1MC638 DE row M112.944, single Nm and rated rpm"},
+      "gear_source":{"url":"https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json","locator":"MV_1MC638 DE row a5, gearboxEmissions1.chFinalDriveRatio; no exact individual internal ratios in this public primary row","candidate_final":3.07},
+      "aero":{"url":"https://group.mercedes-benz.com/company/tradition/company-history/history-aerodynamic.html","locator":"Official brand history W220 sedan Cd 0.27; model-specific frontal area/coastdown curve absent","candidate_cd":0.27}
+    },
+    "lada_niva_4x4": {
+      "trim_id":"niva_21214_2019_ru_mt5_h4",
+      "top_kmh":{"value":142,"classification":"primary_manufacturer","url":"https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=78","locator":"AvtoVAZ June 2019 ownership manual p76 three-door under factory specific methods"},
+      "zero_100_s":{"value":17,"classification":"primary_manufacturer","url":"https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=78","locator":"same exact three-door p76"},
+      "power_at_rpm":{"value":[61,5000],"classification":"primary_manufacturer","url":"https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=78","locator":"p76 21214 rating"},
+      "torque_at_rpm":{"value":[129,4000],"classification":"adjacent_primary_homologation","url":"https://ruscoc.ru/ru/home/lada-2121-2131-sertifikat-tc-ru-e-ru-mt02-00271/TC%20RU%20E-RU.MT02.00271.P2-original.pdf#page=4","locator":"2016–18 212140 homologation, exact 2019 version not yet pinned"},
+      "gear_source":{"url":"https://ruscoc.ru/ru/home/lada-2121-2131-sertifikat-tc-ru-e-ru-mt02-00271/TC%20RU%20E-RU.MT02.00271.P2-original.pdf#page=4","locator":"Adjacent 212140 Annex I pp3–4; fifth and final differ slightly, not authorized exact 2019 correction","candidate_ratios":[3.667,2.1,1.361,1,0.818],"candidate_reverse":3.526,"candidate_final":3.91,"candidate_transfer_high":1.2}
+    },
+    "toyota_prado_120": {
+      "trim_id":"prado120_lc5_2006_uk_1grfe_at5_h4",
+      "top_kmh":{"value":180,"classification":"primary_model_code_with_euro_iv_power_crosscheck","url":"https://toyotamanuals.gitlab.io/PZ471-Z00W0-CA/htmlweb/ncf/ncf276e/m_05_0250.pdf#page=2","locator":"Toyota NCF 276 p251 petrol GRJ120R-GKAEKW 5AT column; crosschecked Toyota GB Euro-IV ratings/LC5 release, not neighboring diesel, still not same test procedure"},
+      "zero_100_s":{"value":null,"classification":"hold_exact_variant","url":"https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/","locator":"22 Dec 2006 Euro-IV release (retail Jan 2007), no 0–100; do not import 9.1 from UK 382 Nm pre-Euro-IV sheet"},
+      "power_at_rpm":{"value":[183,5200],"classification":"primary_manufacturer","url":"https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/","locator":"UK Euro IV 1GR-FE 5AT LC4/LC5: 249 DIN PS/5200 rounded to 183 kW"},
+      "torque_at_rpm":{"value":[380,3800],"classification":"primary_manufacturer","url":"https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/","locator":"UK Euro IV 1GR-FE 5AT LC4/LC5"},
+      "gear_source":{"url":"https://toyotamanuals.gitlab.io/PZ471-Z00W0-CA/htmlweb/ncf/ncf276e/m_05_0193.pdf","locator":"Toyota NCF 276 A750F p193; final and high range from GRJ120R-GKAEKW p251, not adjacent 3.909 diesel","final_url":"https://toyotamanuals.gitlab.io/PZ471-Z00W0-CA/htmlweb/ncf/ncf276e/m_05_0250.pdf#page=2","candidate_ratios":[3.52,2.042,1.4,1,0.716],"candidate_reverse":3.224,"candidate_final":3.727,"candidate_transfer_high":1},
+      "aero":{"url":"https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Land-Cruiser-Full-Release-210802M.pdf#page=2","locator":"Successor press-kit comparison cites predecessor Cd 0.37; generation/context pointer only, no exact 1GR-FE LC5 A or validated coastdown","candidate_cd":0.37}
+    },
+    "vaz_2107": {
+      "trim_id":"vaz21074_30_2010_ru_21067_20_mt5",
+      "top_kmh":{"value":150,"classification":"primary_manual_scan_index_includes_trim","url":"https://cardir.ru/istochnik/270/","locator":"2010-06-24 AvtoVAZ owner manual p59 max speed explicitly including 21074-30"},
+      "zero_100_s":{"value":null,"classification":"hold_exact_variant","url":"https://cardir.ru/lada/2107/harakteristiki/","locator":"16 s source identifies older -20, not 2010 -30; no interchangeable claim"},
+      "power_at_rpm":{"value":[54.8,null],"classification":"primary_manual_scan_index_includes_engine","url":"https://cardir.ru/istochnik/270/","locator":"2010 manual p58 21067-20; exact rated RPM not established by this locator"},
+      "torque_at_rpm":{"value":[116,null],"classification":"engine_family_primary_not_exact_rpm","url":"https://kpias.ru/Doc2/rumo/2022/Monual.pdf#page=7","locator":"AvtoVAZ service family anchor; -20 exact peak RPM not established"},
+      "gear_source":{"url":"https://file.autodoc.ru/catalog/katalog_lada_vaz_2107_2007.pdf#page=10","locator":"AvtoVAZ 2107 factory parts manual 21074-30(03) and 21067-1000260-20 mapping. Exact gear and selected 3.90 final build pairing still HOLD."}
+    },
+    "vaz_2110": {
+      "trim_id":"vaz21103_2004_ru_2112_mt5",
+      "top_kmh":{"value":185,"classification":"primary_manufacturer_trim_family","url":"https://www.ladaklub.com/manualy/obrazova101112/VAZ2110_2111_2112.pdf#page=3","locator":"AvtoVAZ explicit 21103, initial table p3, payload for this row unspecified"},
+      "zero_100_s":{"value":12.5,"classification":"primary_manufacturer_trim_family","url":"https://www.ladaklub.com/manualy/obrazova101112/VAZ2110_2111_2112.pdf#page=3","locator":"AvtoVAZ explicit 21103, p3, fully loaded; 2004 exact homologation edition not independently established"},
+      "power_at_rpm":{"value":[68,5600],"classification":"period_service_manual_trim_family","url":"https://ru.djvu.online/file/4QaI11KWsy40S","locator":"AvtoVAZ 21103 family table; period 2004 magazine quotes slightly different 67, not same standard claim"},
+      "torque_at_rpm":{"value":[128.3,3800],"classification":"period_service_manual_range_midpoint","url":"https://ru.djvu.online/file/4QaI11KWsy40S","locator":"AvtoVAZ 21103 family table; 3700–3900 interval, 3800 is midpoint, not exact designated unique RPM"},
+      "gear_source":{"url":"https://ru.djvu.online/file/4QaI11KWsy40S","locator":"AvtoVAZ 21103 early manual, primary service table; table says either 3.706 or 3.937, specific 2004 installation not forced","candidate_ratios":[3.636,1.95,1.357,0.941,0.784],"candidate_reverse":3.5,"candidate_final":3.706}
+    },
+    "vaz_2106": {
+      "trim_id":"vaz2106_1985_su_2106_mt4",
+      "top_kmh":{"value":152,"classification":"period_variant_reference_conflict","url":"https://s1.avtoclassika.com/uploads/docs/car/26/docs/album-vaz-2103-06-doc.pdf#page=4","locator":"base 2106 column technical album 152; later service table 150 driver+passenger and 148 full load; published runtime 3.90 vs period base 4.10, not equivalent"},
+      "zero_100_s":{"value":16,"classification":"period_variant_reference_conflict","url":"https://s1.avtoclassika.com/uploads/docs/car/26/docs/album-vaz-2103-06-doc.pdf#page=4","locator":"base 2106 column driver and passenger 16; later service 17.5 fully loaded; measured one direction/curb not comparable"},
+      "power_at_rpm":{"value":[55.5,5400],"classification":"primary_service_manual_standard_specific","url":"https://djvu.online/file/hIkezOpUWFBAj","locator":"Technical and repair, section I base 2106, GOST 55.5@5400 not DIN 56.6"},
+      "torque_at_rpm":{"value":[116,3000],"classification":"primary_service_manual_standard_specific","url":"https://djvu.online/file/hIkezOpUWFBAj","locator":"Technical and repair, section I base 2106, GOST 116@3000 vs DIN 118@3000; baseline 118@3500 not exact GOST or DIN"},
+      "gear_source":{"url":"https://djvu.online/file/E7JLHe1SqQfoa","locator":"Period national NIIAT 1985 handbook pp28–29, data snapshot 1982; standard 4MT 4.10 main gear; crosscheck repair section I. Frozen 3.90 not established as original period selected variant.","candidate_ratios":[3.24,1.98,1.29,1],"candidate_reverse":3.34,"candidate_final":4.10}
+    },
+    "daewoo_nexia": {
+      "trim_id":"nexia_n100_1996_eu_g15mf_mt5",
+      "top_kmh":{"value":163,"classification":"primary_manufacturer","url":"https://www.autoweek.nl/autobrochures/download/2813/#page=29","locator":"Daewoo Motor Benelux p29 four-door GL 1.5 SOHC 55 kW/5MT"},
+      "zero_100_s":{"value":12.5,"classification":"primary_manufacturer","url":"https://www.autoweek.nl/autobrochures/download/2813/#page=29","locator":"Daewoo Motor Benelux p29 four-door GL 1.5 SOHC 55 kW/5MT"},
+      "power_at_rpm":{"value":[55,5400],"classification":"primary_manufacturer","url":"https://www.autoweek.nl/autobrochures/download/2813/#page=29","locator":"Daewoo Motor Benelux p29 four-door GL 1.5 SOHC"},
+      "torque_at_rpm":{"value":[123,3200],"classification":"primary_manufacturer","url":"https://www.autoweek.nl/autobrochures/download/2813/#page=29","locator":"Daewoo Motor Benelux p29 four-door GL 1.5 SOHC"},
+      "gear_source":{"url":"https://ru.djvu.online/file/moyDFgs2vJYLr","locator":"Nexia technical manual pp8–9 sedan G15MF, not A15MF. Complete period homologation file not established.","candidate_ratios":[3.545,1.952,1.276,0.892,0.707],"candidate_reverse":3.333,"candidate_final":3.944}
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "orom.lr129.powertrain.plan/1",
+  "owner_request": "2fe6f01aeb0547c88a7c6fa5addbfb45d123aa56",
+  "sealed_before_measurement": true,
+  "purpose": "Classify native physical behavior and source/metric holds, not certify any road value or fit a target.",
+  "common_course": {
+    "backend": "Godot Jolt",
+    "rates_hz": [60, 120],
+    "flat_dry_track_m": 20000,
+    "sprint_duration_s": 240,
+    "neutral_settle_s": 1.5,
+    "manual_prelaunch_s": 1.0,
+    "manual_prelaunch_rpm": 2350,
+    "manual_launch_engagement_s": 0.45,
+    "manual_shift_clutch_open_s": 0.15,
+    "manual_shift_engagement_s": 0.2,
+    "manual_shift_trigger": "published redline minus 250 rpm, or rated power rpm plus 420 rpm (whichever lower); no lookup by road speed",
+    "automatic_launch": "Drive from neutral and gross pedal 1 with brake released; no brake-torque preload",
+    "temperature_wind_load": "static 1.225 kg/m^3 still air, original calibration mass, no cargo, ignition enabled, no gradient, no external drag or real-world protocol claim",
+    "timing": "sprint starts on vehicle control release from a stopped settled state; linear interpolation at 100.0 km/h; sustained Vmax is final 20 s mean if speed span <=0.5 km/h and net endpoint displacement <=0.3 km/h; otherwise top is censored",
+    "replays": "two equal canonical native captures at each rate; verification rejects changed frozen producer bytes"
+  },
+  "gates": {
+    "reference_zero_100_s_abs_floor": 0.75,
+    "reference_zero_100_s_relative": 0.08,
+    "reference_top_kmh_abs_floor": 4,
+    "reference_top_kmh_relative": 0.04,
+    "native_rate_zero_100_s_max_delta": 0.3,
+    "native_rate_top_kmh_max_delta": 1.0,
+    "native_shaft_formula_max_rpm_delta": 0.0001,
+    "peak_rated_power_relative": 0.02,
+    "peak_rated_torque_relative": 0.02
+  },
+  "gate_basis": "Provisional engineering preview acceptance bands, fixed before replay; order of 1 s launch/driver uncertainty and 4 percent speed uncertainty (about 12 percent in aero power at fixed CdA). Missing or conflicting exact-market primary reference means HOLD rather than substituting a secondary or different variant. Failure is reported; supplier calibration and cut speeds are not changed to satisfy results.",
+  "sensitivity": {
+    "models": ["mercedes_s_class_1999", "toyota_prado_120"],
+    "native_rate_hz": 60,
+    "common_independent_test_only_cdA_scale": [0.9, 1.1],
+    "common_independent_test_only_crank_loss_nm": 15,
+    "meaning": "Unvalidated sensitivity only, same perturbations for both vehicles. No replacement runtime profile, no hidden speed clamp, no accepting perturbed performance."
+  }
+}

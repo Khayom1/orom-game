@@ -1,0 +1,175 @@
+{
+  "full_audit_regenerates_sha256": "071d19eed78f1d5b34ce44f30cb3ca41afb55292003e3e80dce9fcd87d8a9dad",
+  "ledger_sha256": {
+    "east": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+    "west": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d"
+  },
+  "models": {
+    "daewoo_nexia": {
+      "declared_exact_rows": 0,
+      "nearby_unknown_or_conflicted_case_count": 19,
+      "source_applicability_counts": {
+        "corroborated": 4,
+        "qualified": 34,
+        "unknown": 9
+      },
+      "total_primary_reviewed_claims": 47,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "market": "EU",
+        "model_key": "daewoo_nexia",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "year": 1996
+      }
+    },
+    "lada_niva_4x4": {
+      "declared_exact_rows": 8,
+      "nearby_unknown_or_conflicted_case_count": 7,
+      "source_applicability_counts": {
+        "adjacent_same_model": 17,
+        "exact_trim_year": 15,
+        "same_year_approval_index": 1,
+        "unknown": 8
+      },
+      "total_primary_reviewed_claims": 41,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "market": "RU",
+        "model_key": "lada_niva_4x4",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "year": 2019
+      }
+    },
+    "mercedes_s_class_1999": {
+      "declared_exact_rows": 0,
+      "nearby_unknown_or_conflicted_case_count": 15,
+      "source_applicability_counts": {
+        "corroborated": 11,
+        "exact": 2,
+        "qualified": 29,
+        "unknown": 10
+      },
+      "total_primary_reviewed_claims": 52,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "market": "DE",
+        "model_key": "mercedes_s_class_1999",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "year": 1999
+      }
+    },
+    "opel_astra_g": {
+      "declared_exact_rows": 10,
+      "nearby_unknown_or_conflicted_case_count": 12,
+      "source_applicability_counts": {
+        "corroborated": 2,
+        "exact": 14,
+        "qualified": 22,
+        "unknown": 7
+      },
+      "total_primary_reviewed_claims": 45,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "market": "PL",
+        "model_key": "opel_astra_g",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "year": 2007
+      }
+    },
+    "toyota_prado_120": {
+      "declared_exact_rows": 3,
+      "nearby_unknown_or_conflicted_case_count": 30,
+      "source_applicability_counts": {
+        "corroborated": 9,
+        "derived": 4,
+        "exact": 14,
+        "qualified": 44,
+        "unknown": 10
+      },
+      "total_primary_reviewed_claims": 81,
+      "trim": {
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "market": "UK",
+        "model_key": "toyota_prado_120",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "year": 2006
+      }
+    },
+    "vaz_2106": {
+      "declared_exact_rows": 0,
+      "nearby_unknown_or_conflicted_case_count": 22,
+      "source_applicability_counts": {
+        "later_family_secondary": 2,
+        "period_same_model_earlier_factory_data": 21,
+        "same_model_year_uncertain": 13,
+        "unknown": 10
+      },
+      "total_primary_reviewed_claims": 46,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "market": "SU",
+        "model_key": "vaz_2106",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "year": 1985
+      }
+    },
+    "vaz_2107": {
+      "declared_exact_rows": 0,
+      "nearby_unknown_or_conflicted_case_count": 8,
+      "source_applicability_counts": {
+        "conflicting_variant": 1,
+        "exact_trim_year": 1,
+        "family_approval_index": 1,
+        "family_secondary": 6,
+        "related_wrong_trim": 1,
+        "same_year_indexed": 7,
+        "unknown": 14
+      },
+      "total_primary_reviewed_claims": 31,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "market": "RU",
+        "model_key": "vaz_2107",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "year": 2010
+      }
+    },
+    "vaz_2110": {
+      "declared_exact_rows": 0,
+      "nearby_unknown_or_conflicted_case_count": 17,
+      "source_applicability_counts": {
+        "adjacent_same_model": 21,
+        "family_secondary": 2,
+        "same_model_secondary": 2,
+        "same_year_secondary": 8,
+        "unknown": 9
+      },
+      "total_primary_reviewed_claims": 42,
+      "trim": {
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "market": "RU",
+        "model_key": "vaz_2110",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "year": 2004
+      }
+    }
+  },
+  "schema": "orom.lr129.reference-ledger-summary/1",
+  "scope": "lossless source ledgers shipped separately; this smaller index contains counts and exact input digests only"
+}

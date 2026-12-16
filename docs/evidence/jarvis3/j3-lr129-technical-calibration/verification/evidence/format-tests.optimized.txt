@@ -1,0 +1,9 @@
+test_exact_bound_cli_and_rehashed_tamper (test_acceptance.Acceptance.test_exact_bound_cli_and_rehashed_tamper) ... ok
+test_fuel_cycle_and_audio_proxy (test_acceptance.Acceptance.test_fuel_cycle_and_audio_proxy) ... ok
+test_tolerance_and_witnesses (test_acceptance.Acceptance.test_tolerance_and_witnesses) ... ok
+test_units_and_curve (test_acceptance.Acceptance.test_units_and_curve) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.419s
+
+OK

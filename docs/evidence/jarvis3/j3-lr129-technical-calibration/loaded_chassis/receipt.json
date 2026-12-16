@@ -1,0 +1,3837 @@
+{
+  "checks": 933,
+  "engine": "4.6.3-stable (official)",
+  "execution_failures": [],
+  "experiment_manifest_pins": {
+    "load_protocol.json": "3b717b2acc73879d0da8824684fac115416eccedbb3f7567f96b6951eaff229f",
+    "loaded_chassis_lab.gd": "568ec6a23b3312a5c979253c0f6c12c66ea0d8006d992a325c96cf6ce40e08f0",
+    "offset_ballast_chassis.gd": "33665d27feac89b30f7dd522e078d9764b430abbe34f60b2e916d22c4ac16b0b",
+    "project.godot": "2600ff89c5837700a8a72bee9f1a078e6121c427f706094c3992445728b3ba9c"
+  },
+  "models": [
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 9.620550000000001,
+            "entry_mps": 22.222810000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 440,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.08156000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.87738,
+            "peak_one_tick_decel_mps2": 9.8473,
+            "peak_signed_wheel_compression_m": 0.03663,
+            "stop_distance_m": 25.666580000000003,
+            "stop_duration_s": 2.3069800000000003,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 556
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.43653,
+            "entry_mps": 22.222810000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 692,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.10262,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7896000000000001,
+            "peak_one_tick_decel_mps2": 6.57887,
+            "peak_signed_wheel_compression_m": 0.0245,
+            "stop_distance_m": 38.36332,
+            "stop_duration_s": 3.4532200000000004,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 832
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 6.04804,
+            "entry_mps": 22.222810000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 740,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.10518000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.77893,
+            "peak_one_tick_decel_mps2": 6.183820000000001,
+            "peak_signed_wheel_compression_m": 0.023020000000000002,
+            "stop_distance_m": 40.827560000000005,
+            "stop_duration_s": 3.6757000000000004,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 884
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.50896,
+            "entry_mps": 22.23215,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 240,
+            "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+            "minimum_body_hull_box_plane_m": 0.0204,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.8273100000000001,
+            "peak_one_tick_decel_mps2": 9.082830000000001,
+            "peak_signed_wheel_compression_m": 0.09190000000000001,
+            "stop_distance_m": 29.044010000000004,
+            "stop_duration_s": 2.6005100000000003,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 628
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.400500000000001,
+            "entry_mps": 22.23215,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 684,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.034080000000000006,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7762500000000001,
+            "peak_one_tick_decel_mps2": 6.547160000000001,
+            "peak_signed_wheel_compression_m": 0.0845,
+            "stop_distance_m": 38.61171,
+            "stop_duration_s": 3.4679,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 836
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 6.013140000000001,
+            "entry_mps": 22.23215,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 734,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.037630000000000004,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7664200000000001,
+            "peak_one_tick_decel_mps2": 6.1512,
+            "peak_signed_wheel_compression_m": 0.08246,
+            "stop_distance_m": 41.099070000000005,
+            "stop_duration_s": 3.69315,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 888
+          }
+        },
+        "source_axle_laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 7.956460000000001,
+            "entry_mps": 22.22905,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.020210000000000002,
+            "native_hull_body_entered": {
+              "BasePlane": 3
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 5.0863700000000005,
+            "peak_front_axle_fraction": 0.73636,
+            "peak_one_tick_decel_mps2": 9.74751,
+            "peak_signed_wheel_compression_m": 0.1005,
+            "stop_distance_m": 31.05214,
+            "stop_duration_s": 2.57256,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 620
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.74725,
+            "entry_mps": 22.22897,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 678,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.020210000000000002,
+            "native_hull_body_entered": {
+              "BasePlane": 3
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 5.149870000000001,
+            "peak_front_axle_fraction": 0.6639,
+            "peak_one_tick_decel_mps2": 6.7107,
+            "peak_signed_wheel_compression_m": 0.1005,
+            "stop_distance_m": 42.988150000000005,
+            "stop_duration_s": 3.66332,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 880
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.41776,
+            "entry_mps": 22.22905,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 728,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.020210000000000002,
+            "native_hull_body_entered": {
+              "BasePlane": 3
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 5.16256,
+            "peak_front_axle_fraction": 0.6534000000000001,
+            "peak_one_tick_decel_mps2": 6.2864700000000004,
+            "peak_signed_wheel_compression_m": 0.1005,
+            "stop_distance_m": 45.60286000000001,
+            "stop_duration_s": 3.8938200000000003,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 936
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.28235,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 3.0000000000000004e-05,
+          "minimum_body_hull_box_plane_m": 0.08653000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.9960600000000001,
+          "peak_front_axle_fraction": 0.7246300000000001,
+          "peak_incremental_body_heave_m": 0.022320000000000003,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 1.97937,
+          "peak_signed_wheel_compression_m": 0.08455,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1059
+        },
+        "laden": {
+          "entry_mps": 5.312180000000001,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.00011,
+          "minimum_body_hull_box_plane_m": 0.028220000000000002,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.22025000000000003,
+          "peak_front_axle_fraction": 0.6725800000000001,
+          "peak_incremental_body_heave_m": 0.025810000000000003,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 2.2485500000000003,
+          "peak_signed_wheel_compression_m": 0.12351000000000001,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        },
+        "source_axle_laden": {
+          "entry_mps": 5.308090000000001,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.00015000000000000001,
+          "minimum_body_hull_box_plane_m": 0.00353,
+          "native_hull_body_entered": {
+            "BasePlane": 3,
+            "FrontRightCleat": 1
+          },
+          "native_max_hull_contact_count": 2,
+          "peak_abs_tyre_slip_ratio": 0.36059,
+          "peak_front_axle_fraction": 0.57542,
+          "peak_incremental_body_heave_m": 0.026690000000000002,
+          "peak_incremental_compression_m": 0.07004,
+          "peak_patch_over_plane_right_load_ratio": 1.8044000000000002,
+          "peak_signed_wheel_compression_m": 0.14243,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 12.69256,
+          "applied_total_wheel_nm": 1316.1000000000001,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.12240000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.1074,
+          "neutral_signed_distance_m": -6.2803,
+          "peak_abs_tyre_slip_ratio": 20.245970000000003,
+          "peak_front_axle_fraction": 0.5725100000000001,
+          "peak_signed_wheel_compression_m": 0.015380000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 4.27139,
+          "powered_signed_distance_m": 6.412260000000001,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 9.76945,
+          "applied_total_wheel_nm": 1316.1000000000001,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.07447000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.17855,
+          "neutral_signed_distance_m": -6.4019,
+          "peak_abs_tyre_slip_ratio": 0.07641,
+          "peak_front_axle_fraction": 0.5759200000000001,
+          "peak_signed_wheel_compression_m": 0.06333000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.18858,
+          "powered_signed_distance_m": 3.36756,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "source_axle_laden": {
+          "actual_drive_minus_neutral_m": 9.77012,
+          "applied_total_wheel_nm": 1316.1000000000001,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+          "minimum_body_hull_box_plane_m": 0.02261,
+          "native_hull_body_entered": {
+            "BasePlane": 1
+          },
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.17759,
+          "neutral_signed_distance_m": -6.402800000000001,
+          "peak_abs_tyre_slip_ratio": 0.07936,
+          "peak_front_axle_fraction": 0.46621,
+          "peak_signed_wheel_compression_m": 0.0994,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.1873400000000003,
+          "powered_signed_distance_m": 3.3673200000000003,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "opel_astra_g",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.05165,
+        "source_axle_laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 1610.0,
+        "axle_context": {
+          "centered_exceeds_published_axle_cap": true,
+          "centered_gross_sim_axle_kg": [
+            982.97815,
+            627.6415000000001
+          ],
+          "maximum_offset_case_target_error_kg": 7.37858,
+          "offset_static_target_within_trial_margin": true,
+          "source": {
+            "front_cap_kg": 835.0,
+            "grade": "same_body_market_year_oem_cap_not_measured_load",
+            "note": "Synthetic midpoint between gross minus rear cap and front cap. Neither cap is an actual laden axle share.",
+            "rear_cap_kg": 820.0,
+            "tested_front_target_kg": 812.5,
+            "tested_rear_target_kg": 797.5,
+            "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=2"
+          },
+          "source_constrained_estimate_exceeds_published_cap": false,
+          "source_constrained_native_axle_kg": [
+            805.7999000000001,
+            804.87858
+          ]
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "OEM February 2007 Poland Classic II five-door max 1610 kg; 1145 kg EC mass incl. driver/luggage; curb predecessor inferred -75 kg",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=2",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            0.0
+          ],
+          "axle_front_rear_equivalent_kg": [
+            652.70073,
+            417.30158000000006
+          ],
+          "axle_front_rear_normal_n": [
+            6402.994140000001,
+            4093.72852
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.14499,
+          "expected_mg_n": 10496.7,
+          "fixed_model_effective_rolling_radius_m": 0.3,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.08800000000000001,
+            0.098
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1070.0,
+          "normal_sum_n": 10496.722660000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.0,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 326.35036,
+              "normal_n": 3201.49701,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 326.35036,
+              "normal_n": 3201.49701,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 208.65079000000003,
+              "normal_n": 2046.86426,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 208.65079000000003,
+              "normal_n": 2046.86426,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.050350000000000006,
+            0.046000000000000006
+          ],
+          "axle_front_rear_equivalent_kg": [
+            982.97815,
+            627.6415000000001
+          ],
+          "axle_front_rear_normal_n": [
+            9643.01562,
+            6157.163090000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 540.0,
+          "body_hull_box_min_plane_clearance_m": 0.09334,
+          "expected_mg_n": 15794.100000000002,
+          "fixed_model_effective_rolling_radius_m": 0.3,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.03765,
+            0.052000000000000005
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1610.0,
+          "normal_sum_n": 15800.178710000002,
+          "predicted_centered_linear_spring_compression_m": [
+            0.050230000000000004,
+            0.046060000000000004
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00038,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.050350000000000006,
+              "normal_equivalent_kg": 491.48906000000005,
+              "normal_n": 4821.507680000001,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.050350000000000006,
+              "normal_equivalent_kg": 491.48906000000005,
+              "normal_n": 4821.507680000001,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.046000000000000006,
+              "normal_equivalent_kg": 313.82074,
+              "normal_n": 3078.58147,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.046000000000000006,
+              "normal_equivalent_kg": 313.82074,
+              "normal_n": 3078.58147,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "source_axle_laden": {
+          "actual_front_rear_compression_m": [
+            0.023340000000000003,
+            0.08476
+          ],
+          "axle_front_rear_equivalent_kg": [
+            805.7999000000001,
+            804.87858
+          ],
+          "axle_front_rear_normal_n": [
+            7904.896970000001,
+            7895.85889
+          ],
+          "ballast_center_z_from_curb_com_m": 0.8184800000000001,
+          "ballast_kg": 540.0,
+          "body_hull_box_min_plane_clearance_m": 0.04472,
+          "expected_mg_n": 15794.100000000002,
+          "fixed_model_effective_rolling_radius_m": 0.3,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.06466000000000001,
+            0.013240000000000002
+          ],
+          "load_mode": "source_axle_laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1610.0,
+          "normal_sum_n": 15800.755860000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.024370000000000003,
+            0.08316000000000001
+          ],
+          "shifted_native_com_z_m": 0.27452000000000004,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00042,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.023340000000000003,
+              "normal_equivalent_kg": 402.89994,
+              "normal_n": 3952.4484,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.023340000000000003,
+              "normal_equivalent_kg": 402.89994,
+              "normal_n": 3952.4484,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.08476,
+              "normal_equivalent_kg": 402.43930000000006,
+              "normal_n": 3947.92952,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.08476,
+              "normal_equivalent_kg": 402.43930000000006,
+              "normal_n": 3947.92952,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 9.84964,
+            "entry_mps": 22.230680000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 398,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.06232000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.77361,
+            "peak_one_tick_decel_mps2": 10.11509,
+            "peak_signed_wheel_compression_m": 0.05595000000000001,
+            "stop_distance_m": 25.087380000000003,
+            "stop_duration_s": 2.24777,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 540
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.3474,
+            "entry_mps": 22.230680000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 704,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.09378,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.6883300000000001,
+            "peak_one_tick_decel_mps2": 6.482850000000001,
+            "peak_signed_wheel_compression_m": 0.0359,
+            "stop_distance_m": 38.92958,
+            "stop_duration_s": 3.4959400000000005,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 840
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 6.190130000000001,
+            "entry_mps": 22.230680000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 720,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.09518000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.6845100000000001,
+            "peak_one_tick_decel_mps2": 6.32195,
+            "peak_signed_wheel_compression_m": 0.03501,
+            "stop_distance_m": 39.91864,
+            "stop_duration_s": 3.58537,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 864
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.713790000000001,
+            "entry_mps": 22.22765,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 184,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.00627,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 2,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7285900000000001,
+            "peak_one_tick_decel_mps2": 9.02973,
+            "peak_signed_wheel_compression_m": 0.10880000000000001,
+            "stop_distance_m": 28.349780000000003,
+            "stop_duration_s": 2.53322,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 608
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.323770000000001,
+            "entry_mps": 22.22765,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 696,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.02681,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.67696,
+            "peak_one_tick_decel_mps2": 6.453900000000001,
+            "peak_signed_wheel_compression_m": 0.09619000000000001,
+            "stop_distance_m": 39.064350000000005,
+            "stop_duration_s": 3.50463,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 844
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 6.166720000000001,
+            "entry_mps": 22.22765,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 716,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.028560000000000002,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.6734300000000001,
+            "peak_one_tick_decel_mps2": 6.293450000000001,
+            "peak_signed_wheel_compression_m": 0.09507,
+            "stop_distance_m": 40.05922,
+            "stop_duration_s": 3.5941600000000005,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 864
+          }
+        },
+        "source_axle_laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.882090000000002,
+            "entry_mps": 22.231810000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+            "maximum_force_over_model_friction_circle_n": 0.0002,
+            "minimum_body_hull_box_plane_m": 0.027930000000000003,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 0.25930000000000003,
+            "peak_front_axle_fraction": 0.64905,
+            "peak_one_tick_decel_mps2": 9.604230000000001,
+            "peak_signed_wheel_compression_m": 0.09053000000000001,
+            "stop_distance_m": 27.823050000000002,
+            "stop_duration_s": 2.4884700000000004,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 600
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.3059,
+            "entry_mps": 22.231820000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 686,
+            "maximum_force_over_model_friction_circle_n": 0.00022,
+            "minimum_body_hull_box_plane_m": 0.027930000000000003,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.5898500000000001,
+            "peak_one_tick_decel_mps2": 6.52313,
+            "peak_signed_wheel_compression_m": 0.09053000000000001,
+            "stop_distance_m": 39.189780000000006,
+            "stop_duration_s": 3.5098000000000003,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 844
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 6.148750000000001,
+            "entry_mps": 22.231820000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 700,
+            "maximum_force_over_model_friction_circle_n": 0.0002,
+            "minimum_body_hull_box_plane_m": 0.027930000000000003,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.58614,
+            "peak_one_tick_decel_mps2": 6.356280000000001,
+            "peak_signed_wheel_compression_m": 0.09053000000000001,
+            "stop_distance_m": 40.19145,
+            "stop_duration_s": 3.59919,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 864
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.10113,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.08218,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.06579,
+          "peak_front_axle_fraction": 0.60784,
+          "peak_incremental_body_heave_m": 0.01744,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 1.7493200000000002,
+          "peak_signed_wheel_compression_m": 0.08249000000000001,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        },
+        "laden": {
+          "entry_mps": 5.14475,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.03037,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.0897,
+          "peak_front_axle_fraction": 0.5825100000000001,
+          "peak_incremental_body_heave_m": 0.015550000000000001,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 1.5471400000000002,
+          "peak_signed_wheel_compression_m": 0.12671000000000002,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        },
+        "source_axle_laden": {
+          "entry_mps": 5.14057,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.0,
+          "native_hull_body_entered": {
+            "BasePlane": 1,
+            "FrontRightCleat": 2
+          },
+          "native_max_hull_contact_count": 4,
+          "peak_abs_tyre_slip_ratio": 0.08976,
+          "peak_front_axle_fraction": 0.49145000000000005,
+          "peak_incremental_body_heave_m": 0.02211,
+          "peak_incremental_compression_m": 0.07004,
+          "peak_patch_over_plane_right_load_ratio": 1.6763500000000002,
+          "peak_signed_wheel_compression_m": 0.14876,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 12.428490000000002,
+          "applied_total_wheel_nm": 2272.4865,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+          "minimum_body_hull_box_plane_m": 0.12050000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.14269,
+          "neutral_signed_distance_m": -6.338260000000001,
+          "peak_abs_tyre_slip_ratio": 32.551640000000006,
+          "peak_front_axle_fraction": 0.49503,
+          "peak_signed_wheel_compression_m": 0.01573,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 4.05429,
+          "powered_signed_distance_m": 6.090230000000001,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 11.001080000000002,
+          "applied_total_wheel_nm": 2272.4865,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.07271000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.1868300000000005,
+          "neutral_signed_distance_m": -6.417300000000001,
+          "peak_abs_tyre_slip_ratio": 0.08848,
+          "peak_front_axle_fraction": 0.49790000000000006,
+          "peak_signed_wheel_compression_m": 0.06353,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 3.0178300000000005,
+          "powered_signed_distance_m": 4.58378,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "source_axle_laden": {
+          "actual_drive_minus_neutral_m": 11.00116,
+          "applied_total_wheel_nm": 2272.4865,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.013380000000000001,
+          "native_hull_body_entered": {
+            "BasePlane": 2
+          },
+          "native_max_hull_contact_count": 2,
+          "neutral_exit_signed_mps": -4.18599,
+          "neutral_signed_distance_m": -6.417840000000001,
+          "peak_abs_tyre_slip_ratio": 0.08855,
+          "peak_front_axle_fraction": 0.40693,
+          "peak_signed_wheel_compression_m": 0.09714,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 3.0162600000000004,
+          "powered_signed_distance_m": 4.5833200000000005,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "mercedes_s_class_1999",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.05247,
+        "source_axle_laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 2300.0,
+        "axle_context": {
+          "centered_exceeds_published_axle_cap": true,
+          "centered_gross_sim_axle_kg": [
+            1219.50855,
+            1080.1203300000002
+          ],
+          "maximum_offset_case_target_error_kg": 8.55067,
+          "offset_static_target_within_trial_margin": true,
+          "source": {
+            "federal_family_approval_url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json",
+            "federal_family_range_not_treated_as_single_trim": true,
+            "front_cap_kg": 1045.0,
+            "grade": "normal-base_owner-manual_explicit_caps_supported_by_swb_lwb_family_fedro",
+            "rear_cap_kg": 1310.0,
+            "tested_front_target_kg": 1017.5,
+            "tested_rear_target_kg": 1282.5,
+            "url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya"
+          },
+          "source_constrained_estimate_exceeds_published_cap": false,
+          "source_constrained_native_axle_kg": [
+            1008.94933,
+            1290.5826900000002
+          ]
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "SWB S280/S320 owner-manual table reproduction has 1770 EC / 2300 kg max; long wheelbase 1800 / 2330 excluded",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            0.0
+          ],
+          "axle_front_rear_equivalent_kg": [
+            898.35179,
+            796.65291
+          ],
+          "axle_front_rear_normal_n": [
+            8812.83105,
+            7815.165040000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.14999,
+          "expected_mg_n": 16627.95,
+          "fixed_model_effective_rolling_radius_m": 0.327,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.10500000000000001,
+            0.11000000000000001
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1695.0,
+          "normal_sum_n": 16627.99609,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.0,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 449.17591000000004,
+              "normal_n": 4406.41572,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 449.17591000000004,
+              "normal_n": 4406.41572,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 398.32644000000005,
+              "normal_n": 3907.5824100000004,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 398.32644000000005,
+              "normal_n": 3907.5824100000004,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.05099000000000001,
+            0.04576
+          ],
+          "axle_front_rear_equivalent_kg": [
+            1219.50855,
+            1080.1203300000002
+          ],
+          "axle_front_rear_normal_n": [
+            11963.378910000001,
+            10595.98047
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 605.0,
+          "body_hull_box_min_plane_clearance_m": 0.09752000000000001,
+          "expected_mg_n": 22563.000000000004,
+          "fixed_model_effective_rolling_radius_m": 0.327,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.05401,
+            0.06424
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 2300.0,
+          "normal_sum_n": 22559.35938,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0509,
+            0.045910000000000006
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00016,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.05099000000000001,
+              "normal_equivalent_kg": 609.7542900000001,
+              "normal_n": 5981.68955,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.05099000000000001,
+              "normal_equivalent_kg": 609.7542900000001,
+              "normal_n": 5981.68955,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04576,
+              "normal_equivalent_kg": 540.0601700000001,
+              "normal_n": 5297.990220000001,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04576,
+              "normal_equivalent_kg": 540.0601700000001,
+              "normal_n": 5297.990220000001,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "source_axle_laden": {
+          "actual_front_rear_compression_m": [
+            0.017560000000000003,
+            0.07976000000000001
+          ],
+          "axle_front_rear_equivalent_kg": [
+            1008.94933,
+            1290.5826900000002
+          ],
+          "axle_front_rear_normal_n": [
+            9897.79297,
+            12660.61621
+          ],
+          "ballast_center_z_from_curb_com_m": 0.9875200000000001,
+          "ballast_kg": 605.0,
+          "body_hull_box_min_plane_clearance_m": 0.0461,
+          "expected_mg_n": 22563.000000000004,
+          "fixed_model_effective_rolling_radius_m": 0.327,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.08744,
+            0.030240000000000003
+          ],
+          "load_mode": "source_axle_laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 2300.0,
+          "normal_sum_n": 22558.409180000002,
+          "predicted_centered_linear_spring_compression_m": [
+            0.018920000000000003,
+            0.07844000000000001
+          ],
+          "shifted_native_com_z_m": 0.25976000000000005,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.0002,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.017560000000000003,
+              "normal_equivalent_kg": 504.47467000000006,
+              "normal_n": 4948.89655,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.017560000000000003,
+              "normal_equivalent_kg": 504.47467000000006,
+              "normal_n": 4948.896540000001,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.07976000000000001,
+              "normal_equivalent_kg": 645.29136,
+              "normal_n": 6330.3082,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.07976000000000001,
+              "normal_equivalent_kg": 645.2913500000001,
+              "normal_n": 6330.308190000001,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "s320_w220_065_1999_de_m112_at5"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.785540000000001,
+            "entry_mps": 22.230710000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 470,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.07961,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.9389200000000001,
+            "peak_one_tick_decel_mps2": 9.18823,
+            "peak_signed_wheel_compression_m": 0.07209,
+            "stop_distance_m": 28.12599,
+            "stop_duration_s": 2.5294000000000003,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 608
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.8616,
+            "entry_mps": 22.230710000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 642,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.10579000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.85631,
+            "peak_one_tick_decel_mps2": 7.160800000000001,
+            "peak_signed_wheel_compression_m": 0.05645000000000001,
+            "stop_distance_m": 36.01232,
+            "stop_duration_s": 3.2430600000000003,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 780
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.5419,
+            "entry_mps": 22.230710000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 810,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.12384,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.79983,
+            "peak_one_tick_decel_mps2": 5.783390000000001,
+            "peak_signed_wheel_compression_m": 0.045680000000000005,
+            "stop_distance_m": 44.587990000000005,
+            "stop_duration_s": 4.02182,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 968
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.03762,
+            "entry_mps": 22.22971,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 262,
+            "maximum_force_over_model_friction_circle_n": 0.00017,
+            "minimum_body_hull_box_plane_m": 0.02074,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.89341,
+            "peak_one_tick_decel_mps2": 9.09542,
+            "peak_signed_wheel_compression_m": 0.12297000000000001,
+            "stop_distance_m": 30.740430000000003,
+            "stop_duration_s": 2.7567600000000003,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 664
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.822900000000001,
+            "entry_mps": 22.22971,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 636,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.03721,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.84613,
+            "peak_one_tick_decel_mps2": 7.24422,
+            "peak_signed_wheel_compression_m": 0.11324000000000001,
+            "stop_distance_m": 36.21332,
+            "stop_duration_s": 3.25586,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 784
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.50652,
+            "entry_mps": 22.22971,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 808,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.059960000000000006,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.79198,
+            "peak_one_tick_decel_mps2": 5.82458,
+            "peak_signed_wheel_compression_m": 0.09962000000000001,
+            "stop_distance_m": 44.87041000000001,
+            "stop_duration_s": 4.03927,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 972
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.31348,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 2e-05,
+          "minimum_body_hull_box_plane_m": 0.12104000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.06973,
+          "peak_front_axle_fraction": 0.6447400000000001,
+          "peak_incremental_body_heave_m": 0.01975,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.8041800000000001,
+          "peak_signed_wheel_compression_m": 0.06984,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        },
+        "laden": {
+          "entry_mps": 5.320360000000001,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.07204,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.04122000000000001,
+          "peak_front_axle_fraction": 0.61858,
+          "peak_incremental_body_heave_m": 0.018670000000000003,
+          "peak_incremental_compression_m": 0.07002,
+          "peak_patch_over_plane_right_load_ratio": 1.6000900000000002,
+          "peak_signed_wheel_compression_m": 0.10964000000000002,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 15.082180000000001,
+          "applied_total_wheel_nm": 1661.9350000000002,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.14208,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.02294,
+          "neutral_signed_distance_m": -6.165240000000001,
+          "peak_abs_tyre_slip_ratio": 0.041870000000000004,
+          "peak_front_axle_fraction": 0.50183,
+          "peak_signed_wheel_compression_m": 0.03363,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 5.91776,
+          "powered_signed_distance_m": 8.91694,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 10.94674,
+          "applied_total_wheel_nm": 1661.9350000000002,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.10815000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.07148,
+          "neutral_signed_distance_m": -6.247240000000001,
+          "peak_abs_tyre_slip_ratio": 0.042230000000000004,
+          "peak_front_axle_fraction": 0.5046400000000001,
+          "peak_signed_wheel_compression_m": 0.06960000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 3.08786,
+          "powered_signed_distance_m": 4.6995000000000005,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "lada_niva_4x4",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.041960000000000004
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 1610.0,
+        "axle_context": {
+          "adjacent_source_not_adopted": {
+            "approval": "TC RU E-RU.MT02.00271.P2, 2016\u20132018; not an exact 2019 cap reference",
+            "front_cap_kg": 800.0,
+            "rear_cap_kg": 870.0,
+            "used_for_test": false
+          },
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "documented_m": 0.2,
+          "lower_hull_proxy_m": 0.15804,
+          "proxy_shortfall_beyond_resolution_margin": true,
+          "signed_proxy_minus_reference_m": -0.041960000000000004,
+          "source_protocol": "2019 three-door manual loaded at RMM with 315 mm static tire radius (185/75R16); nominal model uses 335mm effective rolling radius and one lower hull box, not the source measurement",
+          "status": "UNMATCHED_MEASUREMENT_BASIS_NO_SOURCE_PASS"
+        },
+        "mass_basis": "AVTOVAZ June 2019 three-door manual primary 1210 empty / 1610 allowed gross",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=73",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            -1e-05
+          ],
+          "axle_front_rear_equivalent_kg": [
+            677.58784,
+            532.38733
+          ],
+          "axle_front_rear_normal_n": [
+            6647.13672,
+            5222.719730000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.2,
+          "expected_mg_n": 11870.1,
+          "fixed_model_effective_rolling_radius_m": 0.335,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.12300000000000001,
+            0.13501000000000002
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1210.0,
+          "normal_sum_n": 11869.856450000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 2e-05,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 338.79393000000005,
+              "normal_n": 3323.5684300000003,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 338.79393000000005,
+              "normal_n": 3323.5684300000003,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": -1e-05,
+              "normal_equivalent_kg": 266.19367,
+              "normal_n": 2611.35986,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": -1e-05,
+              "normal_equivalent_kg": 266.19367,
+              "normal_n": 2611.35986,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.040870000000000004,
+            0.03735
+          ],
+          "axle_front_rear_equivalent_kg": [
+            902.58545,
+            707.84202
+          ],
+          "axle_front_rear_normal_n": [
+            8854.363280000001,
+            6943.93018
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 400.0,
+          "body_hull_box_min_plane_clearance_m": 0.15804,
+          "expected_mg_n": 15794.100000000002,
+          "fixed_model_effective_rolling_radius_m": 0.335,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.08213000000000001,
+            0.09765000000000001
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1610.0,
+          "normal_sum_n": 15798.29346,
+          "predicted_centered_linear_spring_compression_m": [
+            0.040740000000000005,
+            0.037500000000000006
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00027,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.040870000000000004,
+              "normal_equivalent_kg": 451.29272000000003,
+              "normal_n": 4427.181570000001,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.040870000000000004,
+              "normal_equivalent_kg": 451.29272000000003,
+              "normal_n": 4427.181570000001,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.03735,
+              "normal_equivalent_kg": 353.92100000000005,
+              "normal_n": 3471.9649700000004,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.03735,
+              "normal_equivalent_kg": 353.92100000000005,
+              "normal_n": 3471.9649700000004,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "niva_21214_2019_ru_mt5_h4"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 9.19627,
+            "entry_mps": 22.2315,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 230,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.12267000000000002,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.8697,
+            "peak_one_tick_decel_mps2": 9.675410000000001,
+            "peak_signed_wheel_compression_m": 0.060910000000000006,
+            "stop_distance_m": 26.871740000000003,
+            "stop_duration_s": 2.4079200000000003,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 580
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 7.060790000000001,
+            "entry_mps": 22.2315,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 622,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.14447000000000002,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.79151,
+            "peak_one_tick_decel_mps2": 7.250630000000001,
+            "peak_signed_wheel_compression_m": 0.047510000000000004,
+            "stop_distance_m": 34.99889,
+            "stop_duration_s": 3.1439700000000004,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 756
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.909330000000001,
+            "entry_mps": 22.2315,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 754,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.15722000000000003,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7510300000000001,
+            "peak_one_tick_decel_mps2": 6.0643400000000005,
+            "peak_signed_wheel_compression_m": 0.039700000000000006,
+            "stop_distance_m": 41.8186,
+            "stop_duration_s": 3.75937,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 904
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 7.656600000000001,
+            "entry_mps": 22.22652,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 256,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.06375,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7955000000000001,
+            "peak_one_tick_decel_mps2": 8.114320000000001,
+            "peak_signed_wheel_compression_m": 0.1154,
+            "stop_distance_m": 32.26095,
+            "stop_duration_s": 2.88579,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 696
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 7.023130000000001,
+            "entry_mps": 22.22652,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 578,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.07063000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7794700000000001,
+            "peak_one_tick_decel_mps2": 7.27535,
+            "peak_signed_wheel_compression_m": 0.11108000000000001,
+            "stop_distance_m": 35.170770000000005,
+            "stop_duration_s": 3.1559100000000004,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 760
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.879200000000001,
+            "entry_mps": 22.22652,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 744,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.08744,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7412500000000001,
+            "peak_one_tick_decel_mps2": 6.07063,
+            "peak_signed_wheel_compression_m": 0.10082,
+            "stop_distance_m": 42.014030000000005,
+            "stop_duration_s": 3.7720300000000004,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 908
+          }
+        },
+        "source_axle_laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 7.986190000000001,
+            "entry_mps": 22.23006,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+            "maximum_force_over_model_friction_circle_n": 0.00021,
+            "minimum_body_hull_box_plane_m": 0.05858000000000001,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 0.25686000000000003,
+            "peak_front_axle_fraction": 0.68566,
+            "peak_one_tick_decel_mps2": 8.6483,
+            "peak_signed_wheel_compression_m": 0.11338000000000001,
+            "stop_distance_m": 30.939390000000003,
+            "stop_duration_s": 2.76839,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 668
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 6.9409600000000005,
+            "entry_mps": 22.23006,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 392,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.05858000000000001,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.65032,
+            "peak_one_tick_decel_mps2": 7.4057,
+            "peak_signed_wheel_compression_m": 0.11338000000000001,
+            "stop_distance_m": 35.598530000000004,
+            "stop_duration_s": 3.17411,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 764
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.83232,
+            "entry_mps": 22.23006,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 716,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.05858000000000001,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.61202,
+            "peak_one_tick_decel_mps2": 6.1403300000000005,
+            "peak_signed_wheel_compression_m": 0.11338000000000001,
+            "stop_distance_m": 42.36525,
+            "stop_duration_s": 3.7877500000000004,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 912
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.130470000000001,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.1458,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.09371,
+          "peak_front_axle_fraction": 0.6176600000000001,
+          "peak_incremental_body_heave_m": 0.01819,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.81881,
+          "peak_signed_wheel_compression_m": 0.08048000000000001,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        },
+        "laden": {
+          "entry_mps": 5.17821,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.08573,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.047470000000000005,
+          "peak_front_axle_fraction": 0.58835,
+          "peak_incremental_body_heave_m": 0.017210000000000003,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.5845500000000001,
+          "peak_signed_wheel_compression_m": 0.12636,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        },
+        "source_axle_laden": {
+          "entry_mps": 5.16933,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.00017,
+          "minimum_body_hull_box_plane_m": 1e-05,
+          "native_hull_body_entered": {
+            "BasePlane": 1
+          },
+          "native_max_hull_contact_count": 1,
+          "peak_abs_tyre_slip_ratio": 0.25788,
+          "peak_front_axle_fraction": 0.44621000000000005,
+          "peak_incremental_body_heave_m": 0.017310000000000002,
+          "peak_incremental_compression_m": 0.07009,
+          "peak_patch_over_plane_right_load_ratio": 1.8284600000000002,
+          "peak_signed_wheel_compression_m": 0.17999,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 15.30216,
+          "applied_total_wheel_nm": 3168.6850000000004,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.1716,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.0914600000000005,
+          "neutral_signed_distance_m": -6.266640000000001,
+          "peak_abs_tyre_slip_ratio": 0.046060000000000004,
+          "peak_front_axle_fraction": 0.49051000000000006,
+          "peak_signed_wheel_compression_m": 0.02738,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 6.003380000000001,
+          "powered_signed_distance_m": 9.03552,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 10.566260000000002,
+          "applied_total_wheel_nm": 3168.6850000000004,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.1275,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.13964,
+          "neutral_signed_distance_m": -6.35376,
+          "peak_abs_tyre_slip_ratio": 0.04650000000000001,
+          "peak_front_axle_fraction": 0.49300000000000005,
+          "peak_signed_wheel_compression_m": 0.0727,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.7643500000000003,
+          "powered_signed_distance_m": 4.21251,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "source_axle_laden": {
+          "actual_drive_minus_neutral_m": 10.56639,
+          "applied_total_wheel_nm": 3168.6850000000004,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.03971,
+          "native_hull_body_entered": {
+            "BasePlane": 1
+          },
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.13679,
+          "neutral_signed_distance_m": -6.35256,
+          "peak_abs_tyre_slip_ratio": 0.04658,
+          "peak_front_axle_fraction": 0.35736,
+          "peak_signed_wheel_compression_m": 0.1222,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.7617900000000004,
+          "powered_signed_distance_m": 4.21382,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "toyota_prado_120",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.048530000000000004,
+        "source_axle_laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 2850.0,
+        "axle_context": {
+          "centered_exceeds_published_axle_cap": true,
+          "centered_gross_sim_axle_kg": [
+            1539.2867800000001,
+            1310.5597200000002
+          ],
+          "maximum_offset_case_target_error_kg": 23.424940000000003,
+          "offset_static_target_within_trial_margin": false,
+          "source": {
+            "front_cap_kg": 1290.0,
+            "grade": "period_same_body_trim_table_not_exact_individual_load",
+            "note": "Source maxima only bound the chosen synthetic arrangement. Manufacturer NCF family GVW allocation is a separate reference; these targets are not factory data.",
+            "rear_cap_kg": 1800.0,
+            "tested_front_target_kg": 1170.0,
+            "tested_rear_target_kg": 1680.0,
+            "url": "https://xr793.com/wp-content/uploads/2022/12/2006-Toyota-Land-Cruiser-UK.pdf#page=19"
+          },
+          "source_constrained_estimate_exceeds_published_cap": false,
+          "source_constrained_native_axle_kg": [
+            1146.5750600000001,
+            1702.4900900000002
+          ]
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "documented_m": 0.222,
+          "lower_hull_proxy_m": 0.17347,
+          "proxy_shortfall_beyond_resolution_margin": true,
+          "signed_proxy_minus_reference_m": -0.048530000000000004,
+          "source_protocol": "UK period brochure nominal five-door minimum, loading/measurement point not established; cannot compare to gross lower hull proxy",
+          "status": "UNMATCHED_MEASUREMENT_BASIS_NO_SOURCE_PASS"
+        },
+        "mass_basis": "Toyota UK period brochure five-door 4.0 VVT-i 5AT 1910-2080 curb and 2850 GVW; predecessor representative unmeasured 2050kg",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://xr793.com/wp-content/uploads/2022/12/2006-Toyota-Land-Cruiser-UK.pdf#page=19",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            0.0
+          ],
+          "axle_front_rear_equivalent_kg": [
+            1106.99531,
+            943.0015000000001
+          ],
+          "axle_front_rear_normal_n": [
+            10859.624020000001,
+            9250.84473
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.22200000000000003,
+          "expected_mg_n": 20110.5,
+          "fixed_model_effective_rolling_radius_m": 0.377,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.14300000000000002,
+            0.156
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 2050.0,
+          "normal_sum_n": 20110.46875,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.0,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 553.49765,
+              "normal_n": 5429.811930000001,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 553.49765,
+              "normal_n": 5429.811930000001,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 471.50073000000003,
+              "normal_n": 4625.42219,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 471.50073000000003,
+              "normal_n": 4625.42219,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.04811000000000001,
+            0.046700000000000005
+          ],
+          "axle_front_rear_equivalent_kg": [
+            1539.2867800000001,
+            1310.5597200000002
+          ],
+          "axle_front_rear_normal_n": [
+            15100.403320000001,
+            12856.590820000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 800.0,
+          "body_hull_box_min_plane_clearance_m": 0.17347,
+          "expected_mg_n": 27958.500000000004,
+          "fixed_model_effective_rolling_radius_m": 0.377,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.09489,
+            0.10930000000000001
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 2850.0,
+          "normal_sum_n": 27956.994140000003,
+          "predicted_centered_linear_spring_compression_m": [
+            0.04809,
+            0.04676
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 5e-05,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.04811000000000001,
+              "normal_equivalent_kg": 769.6434,
+              "normal_n": 7550.201730000001,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04811000000000001,
+              "normal_equivalent_kg": 769.6434,
+              "normal_n": 7550.201730000001,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.046700000000000005,
+              "normal_equivalent_kg": 655.27988,
+              "normal_n": 6428.2956,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.046700000000000005,
+              "normal_equivalent_kg": 655.27988,
+              "normal_n": 6428.2956,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "source_axle_laden": {
+          "actual_front_rear_compression_m": [
+            0.004410000000000001,
+            0.09655000000000001
+          ],
+          "axle_front_rear_equivalent_kg": [
+            1146.5750600000001,
+            1702.4900900000002
+          ],
+          "axle_front_rear_normal_n": [
+            11247.901370000001,
+            16701.427730000003
+          ],
+          "ballast_center_z_from_curb_com_m": 1.28689,
+          "ballast_kg": 800.0,
+          "body_hull_box_min_plane_clearance_m": 0.08681000000000001,
+          "expected_mg_n": 27958.500000000004,
+          "fixed_model_effective_rolling_radius_m": 0.377,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.13859000000000002,
+            0.05945
+          ],
+          "load_mode": "source_axle_laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 2850.0,
+          "normal_sum_n": 27949.329100000003,
+          "predicted_centered_linear_spring_compression_m": [
+            0.007010000000000001,
+            0.09366000000000001
+          ],
+          "shifted_native_com_z_m": 0.36123000000000005,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00033000000000000005,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.004410000000000001,
+              "normal_equivalent_kg": 573.28755,
+              "normal_n": 5623.95085,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.004410000000000001,
+              "normal_equivalent_kg": 573.28755,
+              "normal_n": 5623.95084,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.09655000000000001,
+              "normal_equivalent_kg": 851.24503,
+              "normal_n": 8350.713740000001,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.09655000000000001,
+              "normal_equivalent_kg": 851.24503,
+              "normal_n": 8350.713730000001,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.49179,
+            "entry_mps": 22.22623,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 506,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.06365000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.81332,
+            "peak_one_tick_decel_mps2": 8.791350000000001,
+            "peak_signed_wheel_compression_m": 0.052930000000000005,
+            "stop_distance_m": 29.08724,
+            "stop_duration_s": 2.61375,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 628
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.8144800000000005,
+            "entry_mps": 22.22623,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 768,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.09079000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.72792,
+            "peak_one_tick_decel_mps2": 5.998310000000001,
+            "peak_signed_wheel_compression_m": 0.03635,
+            "stop_distance_m": 42.480610000000006,
+            "stop_duration_s": 3.8286100000000003,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 920
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.35686,
+            "entry_mps": 22.22623,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 836,
+            "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+            "minimum_body_hull_box_plane_m": 0.09541000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7133600000000001,
+            "peak_one_tick_decel_mps2": 5.527950000000001,
+            "peak_signed_wheel_compression_m": 0.033510000000000005,
+            "stop_distance_m": 46.10963,
+            "stop_duration_s": 4.158510000000001,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 1000
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.412920000000002,
+            "entry_mps": 22.229730000000004,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 434,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.0,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 2,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.79947,
+            "peak_one_tick_decel_mps2": 9.354740000000001,
+            "peak_signed_wheel_compression_m": 0.10749,
+            "stop_distance_m": 29.36916,
+            "stop_duration_s": 2.6314200000000003,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 632
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.776750000000001,
+            "entry_mps": 22.229730000000004,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 762,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.02493,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.71686,
+            "peak_one_tick_decel_mps2": 5.959280000000001,
+            "peak_signed_wheel_compression_m": 0.09316,
+            "stop_distance_m": 42.771570000000004,
+            "stop_duration_s": 3.84655,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 924
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.320340000000001,
+            "entry_mps": 22.229730000000004,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 830,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.03087,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.70328,
+            "peak_one_tick_decel_mps2": 5.49099,
+            "peak_signed_wheel_compression_m": 0.08955,
+            "stop_distance_m": 46.44073,
+            "stop_duration_s": 4.17855,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 1004
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.20727,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.07888,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.06766000000000001,
+          "peak_front_axle_fraction": 0.6415700000000001,
+          "peak_incremental_body_heave_m": 0.020870000000000003,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.7969400000000002,
+          "peak_signed_wheel_compression_m": 0.06832,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        },
+        "laden": {
+          "entry_mps": 5.22379,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.031670000000000004,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.09373000000000001,
+          "peak_front_axle_fraction": 0.6081500000000001,
+          "peak_incremental_body_heave_m": 0.01974,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.5734000000000001,
+          "peak_signed_wheel_compression_m": 0.10643000000000001,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 10.81517,
+          "applied_total_wheel_nm": 1221.226,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.12169,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.0289600000000005,
+          "neutral_signed_distance_m": -6.17729,
+          "peak_abs_tyre_slip_ratio": 43.830450000000006,
+          "peak_front_axle_fraction": 0.49703,
+          "peak_signed_wheel_compression_m": 0.015590000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 3.07426,
+          "powered_signed_distance_m": 4.63788,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 10.55343,
+          "applied_total_wheel_nm": 1221.226,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+          "minimum_body_hull_box_plane_m": 0.07644000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.087420000000001,
+          "neutral_signed_distance_m": -6.277620000000001,
+          "peak_abs_tyre_slip_ratio": 0.45710000000000006,
+          "peak_front_axle_fraction": 0.5005900000000001,
+          "peak_signed_wheel_compression_m": 0.05969000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.80534,
+          "powered_signed_distance_m": 4.275810000000001,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "vaz_2107",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.048170000000000004
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 1460.0,
+        "axle_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "documented_m": 0.09,
+          "lower_hull_proxy_m": 0.10183,
+          "proxy_shortfall_beyond_resolution_margin": false,
+          "signed_proxy_minus_reference_m": 0.01183,
+          "source_protocol": "2010 laden at separate underbody points: 159mm front crossmember, 164mm oil pan, 120mm auxiliary muffler, 90mm catalyst, 154mm rear axle beam; no matching part in the chassis hull proxy",
+          "status": "UNMATCHED_MEASUREMENT_BASIS_NO_SOURCE_PASS"
+        },
+        "mass_basis": "AvtoVAZ June 2010 injection manual indexed p55: 1060 curb / 1460 gross; 1997 brake max is adjacent model family not accepted as exact 2010 protocol",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://cardir.ru/istochnik/270/",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            0.0
+          ],
+          "axle_front_rear_equivalent_kg": [
+            572.3852300000001,
+            487.58606000000003
+          ],
+          "axle_front_rear_normal_n": [
+            5615.099120000001,
+            4783.21924
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.15000000000000002,
+          "expected_mg_n": 10398.6,
+          "fixed_model_effective_rolling_radius_m": 0.281,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.10300000000000001,
+            0.112
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1060.0,
+          "normal_sum_n": 10398.318360000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 3.0000000000000004e-05,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 286.19262000000003,
+              "normal_n": 2807.5495600000004,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 286.19262000000003,
+              "normal_n": 2807.5495600000004,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 243.79302,
+              "normal_n": 2391.6095400000004,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 243.79302,
+              "normal_n": 2391.6095400000004,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.04607000000000001,
+            0.039380000000000005
+          ],
+          "axle_front_rear_equivalent_kg": [
+            789.7064200000001,
+            671.07568
+          ],
+          "axle_front_rear_normal_n": [
+            7747.020020000001,
+            6583.25244
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 400.0,
+          "body_hull_box_min_plane_clearance_m": 0.10183,
+          "expected_mg_n": 14322.6,
+          "fixed_model_effective_rolling_radius_m": 0.281,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.05693,
+            0.07262
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1460.0,
+          "normal_sum_n": 14330.272460000002,
+          "predicted_centered_linear_spring_compression_m": [
+            0.045860000000000005,
+            0.039540000000000006
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00054,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.04607000000000001,
+              "normal_equivalent_kg": 394.85322,
+              "normal_n": 3873.5100700000003,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04607000000000001,
+              "normal_equivalent_kg": 394.85322,
+              "normal_n": 3873.5100700000003,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.039380000000000005,
+              "normal_equivalent_kg": 335.53785000000005,
+              "normal_n": 3291.62627,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.039380000000000005,
+              "normal_equivalent_kg": 335.53785000000005,
+              "normal_n": 3291.6262600000005,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.217120000000001,
+            "entry_mps": 22.273180000000004,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 494,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.09079000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.59366,
+            "peak_front_axle_fraction": 0.87094,
+            "peak_one_tick_decel_mps2": 8.97972,
+            "peak_signed_wheel_compression_m": 0.038970000000000005,
+            "stop_distance_m": 30.186650000000004,
+            "stop_duration_s": 2.6218500000000002,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 632
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.5895600000000005,
+            "entry_mps": 22.27192,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 772,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.11342,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.6415400000000002,
+            "peak_front_axle_fraction": 0.7838700000000001,
+            "peak_one_tick_decel_mps2": 6.014670000000001,
+            "peak_signed_wheel_compression_m": 0.026260000000000002,
+            "stop_distance_m": 44.37189,
+            "stop_duration_s": 3.8916700000000004,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 936
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.260020000000001,
+            "entry_mps": 22.27192,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 824,
+            "maximum_force_over_model_friction_circle_n": 0.00011,
+            "minimum_body_hull_box_plane_m": 0.11617000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.65084,
+            "peak_front_axle_fraction": 0.7731800000000001,
+            "peak_one_tick_decel_mps2": 5.6554400000000005,
+            "peak_signed_wheel_compression_m": 0.024710000000000003,
+            "stop_distance_m": 47.151770000000006,
+            "stop_duration_s": 4.139810000000001,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 996
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 7.87241,
+            "entry_mps": 22.24575,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 242,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.024100000000000003,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 2.1331,
+            "peak_front_axle_fraction": 0.8422600000000001,
+            "peak_one_tick_decel_mps2": 8.92239,
+            "peak_signed_wheel_compression_m": 0.09663000000000001,
+            "stop_distance_m": 31.430880000000002,
+            "stop_duration_s": 2.70494,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 652
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.50933,
+            "entry_mps": 22.24575,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 768,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.04678,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 2.1964,
+            "peak_front_axle_fraction": 0.7704500000000001,
+            "peak_one_tick_decel_mps2": 6.007230000000001,
+            "peak_signed_wheel_compression_m": 0.0844,
+            "stop_distance_m": 44.912290000000006,
+            "stop_duration_s": 3.9202800000000004,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 944
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.184780000000001,
+            "entry_mps": 22.24575,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 820,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.050530000000000005,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 2.2101300000000004,
+            "peak_front_axle_fraction": 0.76051,
+            "peak_one_tick_decel_mps2": 5.64285,
+            "peak_signed_wheel_compression_m": 0.08229,
+            "stop_distance_m": 47.723690000000005,
+            "stop_duration_s": 4.170120000000001,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 1004
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.2624,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 1e-05,
+          "minimum_body_hull_box_plane_m": 0.09066,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.8582900000000001,
+          "peak_front_axle_fraction": 0.7025600000000001,
+          "peak_incremental_body_heave_m": 0.02306,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 1.90491,
+          "peak_signed_wheel_compression_m": 0.07974,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1059
+        },
+        "laden": {
+          "entry_mps": 5.3384,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 4e-05,
+          "minimum_body_hull_box_plane_m": 0.03406,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.25416,
+          "peak_front_axle_fraction": 0.6612800000000001,
+          "peak_incremental_body_heave_m": 0.022660000000000003,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.98347,
+          "peak_signed_wheel_compression_m": 0.11734000000000001,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 11.20161,
+          "applied_total_wheel_nm": 1209.3975,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.13405,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.069920000000001,
+          "neutral_signed_distance_m": -6.230180000000001,
+          "peak_abs_tyre_slip_ratio": 37.4217,
+          "peak_front_axle_fraction": 0.56111,
+          "peak_signed_wheel_compression_m": 0.015340000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 3.30724,
+          "powered_signed_distance_m": 4.97142,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 10.01036,
+          "applied_total_wheel_nm": 1209.3975,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.08252000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.139010000000001,
+          "neutral_signed_distance_m": -6.34804,
+          "peak_abs_tyre_slip_ratio": 0.08314,
+          "peak_front_axle_fraction": 0.56452,
+          "peak_signed_wheel_compression_m": 0.06516000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.3893,
+          "powered_signed_distance_m": 3.6623200000000002,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "vaz_2110",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.04984
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 1510.0,
+        "axle_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "comparison_class": "early_21103_family_outer_bound_2004_exact_equivalence_held",
+          "native_synthetic_m": 31.430880000000002,
+          "signed_synthetic_minus_bound_m": -6.569120000000001,
+          "source_max_m": 38.0,
+          "source_protocol": "full permitted vehicle mass, service brake, 80 km/h, flat dry level asphalt; common row in period model family table covers 21103",
+          "status": "NONHOMOLOGATION_OUTER_CONTEXT",
+          "synthetic_below_bound_with_resolution_margin": true
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "Period 21103 workshop table 1035 curb + 475 payload = 1510; later/other market weight variants not assumed",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://ru.djvu.online/file/9CZSZj0SzK67H",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            0.0
+          ],
+          "axle_front_rear_equivalent_kg": [
+            621.00202,
+            413.99762000000004
+          ],
+          "axle_front_rear_normal_n": [
+            6092.0297900000005,
+            4061.31665
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.16,
+          "expected_mg_n": 10153.35,
+          "fixed_model_effective_rolling_radius_m": 0.285,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.09200000000000001,
+            0.10500000000000001
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1035.0,
+          "normal_sum_n": 10153.346440000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.0,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 310.50101,
+              "normal_n": 3046.01492,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 310.50101,
+              "normal_n": 3046.01492,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 206.99881000000002,
+              "normal_n": 2030.6583200000002,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 206.99881000000002,
+              "normal_n": 2030.6583200000002,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.04882,
+            0.04564000000000001
+          ],
+          "axle_front_rear_equivalent_kg": [
+            906.85724,
+            603.9589100000001
+          ],
+          "axle_front_rear_normal_n": [
+            8896.269530000001,
+            5924.836910000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 475.0,
+          "body_hull_box_min_plane_clearance_m": 0.11016000000000001,
+          "expected_mg_n": 14813.1,
+          "fixed_model_effective_rolling_radius_m": 0.285,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.04318,
+            0.05936
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1510.0,
+          "normal_sum_n": 14821.106450000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.048720000000000006,
+            0.045680000000000005
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00054,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.04882,
+              "normal_equivalent_kg": 453.4286,
+              "normal_n": 4448.13457,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04882,
+              "normal_equivalent_kg": 453.4286,
+              "normal_n": 4448.13457,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04564000000000001,
+              "normal_equivalent_kg": 301.97945000000004,
+              "normal_n": 2962.41845,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04564000000000001,
+              "normal_equivalent_kg": 301.97945000000004,
+              "normal_n": 2962.41845,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "vaz21103_2004_ru_2112_mt5"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.30893,
+            "entry_mps": 22.23006,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 516,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.07787000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.8214600000000001,
+            "peak_one_tick_decel_mps2": 8.59509,
+            "peak_signed_wheel_compression_m": 0.055850000000000004,
+            "stop_distance_m": 29.737620000000003,
+            "stop_duration_s": 2.67377,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 644
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.72247,
+            "entry_mps": 22.23006,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 778,
+            "maximum_force_over_model_friction_circle_n": 0.00011,
+            "minimum_body_hull_box_plane_m": 0.10644,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7377600000000001,
+            "peak_one_tick_decel_mps2": 5.908130000000001,
+            "peak_signed_wheel_compression_m": 0.03862,
+            "stop_distance_m": 43.178520000000006,
+            "stop_duration_s": 3.8925500000000004,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 936
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.24322,
+            "entry_mps": 22.23006,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 854,
+            "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+            "minimum_body_hull_box_plane_m": 0.11171,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7222700000000001,
+            "peak_one_tick_decel_mps2": 5.41981,
+            "peak_signed_wheel_compression_m": 0.03542,
+            "stop_distance_m": 47.12519,
+            "stop_duration_s": 4.25173,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 1024
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 7.96956,
+            "entry_mps": 22.292170000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 470,
+            "maximum_force_over_model_friction_circle_n": 0.00024000000000000003,
+            "minimum_body_hull_box_plane_m": 0.00445,
+            "native_hull_body_entered": {
+              "BasePlane": 2
+            },
+            "native_max_hull_contact_count": 2,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.8376500000000001,
+            "peak_one_tick_decel_mps2": 9.71569,
+            "peak_signed_wheel_compression_m": 0.11703000000000001,
+            "stop_distance_m": 31.17743,
+            "stop_duration_s": 2.7435600000000004,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 660
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.523580000000001,
+            "entry_mps": 22.292170000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 786,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.03128,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7493700000000001,
+            "peak_one_tick_decel_mps2": 5.894970000000001,
+            "peak_signed_wheel_compression_m": 0.10220000000000001,
+            "stop_distance_m": 44.983540000000005,
+            "stop_duration_s": 3.9790300000000003,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 956
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.062690000000001,
+            "entry_mps": 22.292170000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 862,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.038060000000000004,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7345700000000001,
+            "peak_one_tick_decel_mps2": 5.4015,
+            "peak_signed_wheel_compression_m": 0.09812000000000001,
+            "stop_distance_m": 49.07873000000001,
+            "stop_duration_s": 4.34489,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 1044
+          }
+        },
+        "source_axle_laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 7.95828,
+            "entry_mps": 22.23298,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 270,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.04725000000000001,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7106,
+            "peak_one_tick_decel_mps2": 8.72314,
+            "peak_signed_wheel_compression_m": 0.09249,
+            "stop_distance_m": 31.056040000000003,
+            "stop_duration_s": 2.7838200000000004,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 672
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.65882,
+            "entry_mps": 22.23299,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 758,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.057420000000000006,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.6356,
+            "peak_one_tick_decel_mps2": 5.91396,
+            "peak_signed_wheel_compression_m": 0.08523,
+            "stop_distance_m": 43.67568000000001,
+            "stop_duration_s": 3.9198600000000003,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 944
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.18496,
+            "entry_mps": 22.23298,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 836,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.057420000000000006,
+            "native_hull_body_entered": {
+              "BasePlane": 1
+            },
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.62058,
+            "peak_one_tick_decel_mps2": 5.3995500000000005,
+            "peak_signed_wheel_compression_m": 0.08523,
+            "stop_distance_m": 47.66725,
+            "stop_duration_s": 4.28075,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 1028
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.205760000000001,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.09407,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.07059,
+          "peak_front_axle_fraction": 0.6418100000000001,
+          "peak_incremental_body_heave_m": 0.02126,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.7508500000000002,
+          "peak_signed_wheel_compression_m": 0.06989000000000001,
+          "tagged_tyre_samples": 13,
+          "wheel_grounded_samples": 1060
+        },
+        "laden": {
+          "entry_mps": 5.26979,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.04335000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.09821,
+          "peak_front_axle_fraction": 0.6118300000000001,
+          "peak_incremental_body_heave_m": 0.01879,
+          "peak_incremental_compression_m": 0.07001,
+          "peak_patch_over_plane_right_load_ratio": 1.5377900000000002,
+          "peak_signed_wheel_compression_m": 0.10948000000000001,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        },
+        "source_axle_laden": {
+          "entry_mps": 5.263780000000001,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.0,
+          "native_hull_body_entered": {
+            "BasePlane": 1
+          },
+          "native_max_hull_contact_count": 1,
+          "peak_abs_tyre_slip_ratio": 0.09827000000000001,
+          "peak_front_axle_fraction": 0.5208,
+          "peak_incremental_body_heave_m": 0.0205,
+          "peak_incremental_compression_m": 0.07006000000000001,
+          "peak_patch_over_plane_right_load_ratio": 1.67256,
+          "peak_signed_wheel_compression_m": 0.14388,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 10.291630000000001,
+          "applied_total_wheel_nm": 1208.229,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.1395,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.0166200000000005,
+          "neutral_signed_distance_m": -6.162000000000001,
+          "peak_abs_tyre_slip_ratio": 55.61126,
+          "peak_front_axle_fraction": 0.50644,
+          "peak_signed_wheel_compression_m": 0.01684,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.7307900000000003,
+          "powered_signed_distance_m": 4.129630000000001,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 10.25492,
+          "applied_total_wheel_nm": 1208.229,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 7.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.08943000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.0751,
+          "neutral_signed_distance_m": -6.26219,
+          "peak_abs_tyre_slip_ratio": 3.7058500000000003,
+          "peak_front_axle_fraction": 0.50998,
+          "peak_signed_wheel_compression_m": 0.06538000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.64719,
+          "powered_signed_distance_m": 3.9927300000000003,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "source_axle_laden": {
+          "actual_drive_minus_neutral_m": 10.469330000000001,
+          "applied_total_wheel_nm": 1208.229,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.029910000000000003,
+          "native_hull_body_entered": {
+            "BasePlane": 1
+          },
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.07521,
+          "neutral_signed_distance_m": -6.267580000000001,
+          "peak_abs_tyre_slip_ratio": 0.09561000000000001,
+          "peak_front_axle_fraction": 0.41295000000000004,
+          "peak_signed_wheel_compression_m": 0.09974000000000001,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.75354,
+          "powered_signed_distance_m": 4.2017500000000005,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "vaz_2106",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.05126000000000001,
+        "source_axle_laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        }
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 1445.0,
+        "axle_context": {
+          "centered_gross_sim_axle_kg": [
+            795.6645500000001,
+            649.54173
+          ],
+          "maximum_offset_case_target_error_kg": 7.711240000000001,
+          "offset_static_target_within_trial_margin": true,
+          "source": {
+            "grade": "published_handbook_distribution_not_caps",
+            "note": "NI\u0418AT 1985 handbook from factory contemporary source; this is the published distribution for the table load, not independent caps or a claim of our exact year weighing.",
+            "source_empty_front_rear_kg": [
+              560.0,
+              485.0
+            ],
+            "source_laden_front_rear_kg": [
+              662.0,
+              783.0
+            ],
+            "tested_front_target_kg": 662.0,
+            "tested_rear_target_kg": 783.0,
+            "url": "https://djvu.online/file/E7JLHe1SqQfoa"
+          },
+          "source_constrained_native_axle_kg": [
+            654.28876,
+            790.3496
+          ]
+        },
+        "brake_context": {
+          "comparison_class": "variant_context_only",
+          "native_synthetic_m": 31.17743,
+          "signed_synthetic_minus_bound_m": -12.022570000000002,
+          "source_max_m": 43.2,
+          "source_protocol": "full permitted mass, emergency service braking from 80 km/h; exact period tire and track protocol not given in indexed reproduction",
+          "status": "NONHOMOLOGATION_OUTER_CONTEXT",
+          "synthetic_below_bound_with_resolution_margin": true
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "VAZ-2106/21065 owner manual reproduction 1045 vehicle + 400 kg payload and 1445 gross; period/trim difference possible for circa-1985 4-speed",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://autoinstruction.ru/AvtoVAZ/Zhiguli/2106/owner/manual/195894",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            -1e-05,
+            0.0
+          ],
+          "axle_front_rear_equivalent_kg": [
+            574.71226,
+            470.22395000000006
+          ],
+          "axle_front_rear_normal_n": [
+            5637.927250000001,
+            4612.896970000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.17,
+          "expected_mg_n": 10251.45,
+          "fixed_model_effective_rolling_radius_m": 0.282,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.10501,
+            0.11800000000000001
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1045.0,
+          "normal_sum_n": 10250.82422,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 6.000000000000001e-05,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": -1e-05,
+              "normal_equivalent_kg": 287.35612000000003,
+              "normal_n": 2818.96351,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": -1e-05,
+              "normal_equivalent_kg": 287.35612000000003,
+              "normal_n": 2818.96351,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 235.11198000000002,
+              "normal_n": 2306.44849,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 235.11198000000002,
+              "normal_n": 2306.44849,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.04931000000000001,
+            0.04315
+          ],
+          "axle_front_rear_equivalent_kg": [
+            795.6645500000001,
+            649.54173
+          ],
+          "axle_front_rear_normal_n": [
+            7805.46924,
+            6372.004390000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 400.0,
+          "body_hull_box_min_plane_clearance_m": 0.11874000000000001,
+          "expected_mg_n": 14175.45,
+          "fixed_model_effective_rolling_radius_m": 0.282,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.05569,
+            0.07485
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1445.0,
+          "normal_sum_n": 14177.47363,
+          "predicted_centered_linear_spring_compression_m": [
+            0.04923,
+            0.04342
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00014000000000000001,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.04931000000000001,
+              "normal_equivalent_kg": 397.83227000000005,
+              "normal_n": 3902.73462,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04931000000000001,
+              "normal_equivalent_kg": 397.83227000000005,
+              "normal_n": 3902.73462,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04315,
+              "normal_equivalent_kg": 324.77088000000003,
+              "normal_n": 3186.00228,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04315,
+              "normal_equivalent_kg": 324.77088000000003,
+              "normal_n": 3186.00228,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "source_axle_laden": {
+          "actual_front_rear_compression_m": [
+            0.01771,
+            0.07708000000000001
+          ],
+          "axle_front_rear_equivalent_kg": [
+            654.28876,
+            790.3496
+          ],
+          "axle_front_rear_normal_n": [
+            6418.57275,
+            7753.32959
+          ],
+          "ballast_center_z_from_curb_com_m": 0.80447,
+          "ballast_kg": 400.0,
+          "body_hull_box_min_plane_clearance_m": 0.07049000000000001,
+          "expected_mg_n": 14175.45,
+          "fixed_model_effective_rolling_radius_m": 0.282,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.08729,
+            0.040920000000000005
+          ],
+          "load_mode": "source_axle_laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1445.0,
+          "normal_sum_n": 14171.90234,
+          "predicted_centered_linear_spring_compression_m": [
+            0.019520000000000003,
+            0.07545
+          ],
+          "shifted_native_com_z_m": 0.22269000000000003,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00025,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.01771,
+              "normal_equivalent_kg": 327.14438,
+              "normal_n": 3209.2863300000004,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.01771,
+              "normal_equivalent_kg": 327.14438,
+              "normal_n": 3209.2863300000004,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.07708000000000001,
+              "normal_equivalent_kg": 395.17481000000004,
+              "normal_n": 3876.66485,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.07708000000000001,
+              "normal_equivalent_kg": 395.17481000000004,
+              "normal_n": 3876.66485,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "vaz2106_1985_su_2106_mt4"
+    },
+    {
+      "brakes_80_kmh": {
+        "curb": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.63077,
+            "entry_mps": 22.268120000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 486,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.07949,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.88163,
+            "peak_one_tick_decel_mps2": 9.250720000000001,
+            "peak_signed_wheel_compression_m": 0.04191,
+            "stop_distance_m": 28.726820000000004,
+            "stop_duration_s": 2.5431100000000004,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 612
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.81859,
+            "entry_mps": 22.268120000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 758,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.10339000000000001,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.79888,
+            "peak_one_tick_decel_mps2": 6.1656200000000005,
+            "peak_signed_wheel_compression_m": 0.028450000000000003,
+            "stop_distance_m": 42.610780000000005,
+            "stop_duration_s": 3.79171,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 912
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.4705200000000005,
+            "entry_mps": 22.268120000000003,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 810,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.1063,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.78878,
+            "peak_one_tick_decel_mps2": 5.79426,
+            "peak_signed_wheel_compression_m": 0.02681,
+            "stop_distance_m": 45.32197,
+            "stop_duration_s": 4.03565,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 972
+          }
+        },
+        "laden": {
+          "dry": {
+            "distance_equivalent_decel_mps2": 8.01557,
+            "entry_mps": 22.247120000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 250,
+            "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+            "minimum_body_hull_box_plane_m": 0.00796,
+            "native_hull_body_entered": {
+              "BasePlane": 2
+            },
+            "native_max_hull_contact_count": 2,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.8518300000000001,
+            "peak_one_tick_decel_mps2": 8.71822,
+            "peak_signed_wheel_compression_m": 0.10354000000000001,
+            "stop_distance_m": 30.873300000000004,
+            "stop_duration_s": 2.7306500000000002,
+            "surface": "dry_asphalt",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 656
+          },
+          "gravel": {
+            "distance_equivalent_decel_mps2": 5.79492,
+            "entry_mps": 22.247120000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 754,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.021460000000000003,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7859700000000001,
+            "peak_one_tick_decel_mps2": 6.281890000000001,
+            "peak_signed_wheel_compression_m": 0.09738000000000001,
+            "stop_distance_m": 42.704150000000006,
+            "stop_duration_s": 3.8011500000000003,
+            "surface": "gravel",
+            "wetness": 0.0,
+            "wheel_grounded_samples": 916
+          },
+          "wet": {
+            "distance_equivalent_decel_mps2": 5.44772,
+            "entry_mps": 22.247120000000002,
+            "longitudinal_slip_below_minus_0_80_samples_above_3mps": 806,
+            "maximum_force_over_model_friction_circle_n": 0.00012000000000000002,
+            "minimum_body_hull_box_plane_m": 0.024550000000000002,
+            "native_hull_body_entered": {},
+            "native_max_hull_contact_count": 0,
+            "peak_abs_tyre_slip_ratio": 1.0,
+            "peak_front_axle_fraction": 0.7767200000000001,
+            "peak_one_tick_decel_mps2": 5.816350000000001,
+            "peak_signed_wheel_compression_m": 0.09602000000000001,
+            "stop_distance_m": 45.425830000000005,
+            "stop_duration_s": 4.04602,
+            "surface": "dry_asphalt",
+            "wetness": 1.0,
+            "wheel_grounded_samples": 972
+          }
+        }
+      },
+      "cleat": {
+        "curb": {
+          "entry_mps": 5.31257,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 5e-05,
+          "minimum_body_hull_box_plane_m": 0.08576,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.5308400000000001,
+          "peak_front_axle_fraction": 0.71799,
+          "peak_incremental_body_heave_m": 0.02186,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 1.8241500000000002,
+          "peak_signed_wheel_compression_m": 0.07609,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        },
+        "laden": {
+          "entry_mps": 5.34719,
+          "isolated_front_right_patch_h_m": 0.07,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 7.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.02518,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "peak_abs_tyre_slip_ratio": 0.13499,
+          "peak_front_axle_fraction": 0.6735300000000001,
+          "peak_incremental_body_heave_m": 0.02483,
+          "peak_incremental_compression_m": 0.07,
+          "peak_patch_over_plane_right_load_ratio": 2.0891,
+          "peak_signed_wheel_compression_m": 0.11884000000000002,
+          "tagged_tyre_samples": 12,
+          "wheel_grounded_samples": 1060
+        }
+      },
+      "grade_10deg": {
+        "curb": {
+          "actual_drive_minus_neutral_m": 11.578270000000002,
+          "applied_total_wheel_nm": 1196.749,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 6.000000000000001e-05,
+          "minimum_body_hull_box_plane_m": 0.12669,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.071890000000001,
+          "neutral_signed_distance_m": -6.23404,
+          "peak_abs_tyre_slip_ratio": 32.10808,
+          "peak_front_axle_fraction": 0.57174,
+          "peak_signed_wheel_compression_m": 0.01523,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 3.5577600000000005,
+          "powered_signed_distance_m": 5.3442300000000005,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        },
+        "laden": {
+          "actual_drive_minus_neutral_m": 9.606770000000001,
+          "applied_total_wheel_nm": 1196.749,
+          "grade_deg": 10.0,
+          "longitudinal_slip_below_minus_0_80_samples_above_3mps": 0,
+          "maximum_force_over_model_friction_circle_n": 0.0,
+          "minimum_body_hull_box_plane_m": 0.07705000000000001,
+          "native_hull_body_entered": {},
+          "native_max_hull_contact_count": 0,
+          "neutral_exit_signed_mps": -4.14601,
+          "neutral_signed_distance_m": -6.359660000000001,
+          "peak_abs_tyre_slip_ratio": 0.0829,
+          "peak_front_axle_fraction": 0.57616,
+          "peak_signed_wheel_compression_m": 0.06704,
+          "powered_climbs_relative_to_level_datum": true,
+          "powered_exit_signed_mps": 2.10542,
+          "powered_signed_distance_m": 3.24711,
+          "surface": "packed_dirt",
+          "sweep_s": 3.0,
+          "wetness": 0.35,
+          "wheel_grounded_samples": 720
+        }
+      },
+      "id": "daewoo_nexia",
+      "relative_observations": {
+        "curb": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden": {
+          "dry_shorter_than_gravel": true,
+          "dry_shorter_than_wet": true
+        },
+        "laden_minus_curb_hull_clearance_m": -0.06433000000000001
+      },
+      "source_comparisons": {
+        "allowed_test_mass_reference_kg": 1530.0,
+        "axle_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_LOAD_DISTRIBUTION"
+        },
+        "brake_context": {
+          "status": "SOURCE_HOLD_NO_EXACT_DRY_80_LADEN_PROTOCOL"
+        },
+        "centered_load_distribution": "mass-only stress; not a declared legal axle arrangement",
+        "clearance_context": {
+          "status": "SOURCE_HOLD_NO_MATCHED_LADEN_CLEARANCE"
+        },
+        "mass_basis": "Daewoo Motor Benelux OEM sales brochure p29 for GL 1.5 SOHC 55kW 5MT four-door: 990 empty / 1530 permitted; pinned predecessor curb estimate 1010 retained. Other market 1460 secondary not substituted.",
+        "round_trip_real_road_claim": false,
+        "source_url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+        "wet_gravel_grade_physical_source": "no matched published protocol"
+      },
+      "static": {
+        "curb": {
+          "actual_front_rear_compression_m": [
+            0.0,
+            -1e-05
+          ],
+          "axle_front_rear_equivalent_kg": [
+            616.0989000000001,
+            393.89437000000004
+          ],
+          "axle_front_rear_normal_n": [
+            6043.93018,
+            3864.1037600000004
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 0.0,
+          "body_hull_box_min_plane_clearance_m": 0.15400000000000003,
+          "expected_mg_n": 9908.1,
+          "fixed_model_effective_rolling_radius_m": 0.289,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.09400000000000001,
+            0.10501
+          ],
+          "load_mode": "curb",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1010.0,
+          "normal_sum_n": 9908.033940000001,
+          "predicted_centered_linear_spring_compression_m": [
+            0.0,
+            0.0
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 1e-05,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 308.04946,
+              "normal_n": 3021.9651700000004,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.0,
+              "normal_equivalent_kg": 308.04946,
+              "normal_n": 3021.9651700000004,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": -1e-05,
+              "normal_equivalent_kg": 196.94719,
+              "normal_n": 1932.0518900000002,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": -1e-05,
+              "normal_equivalent_kg": 196.94719,
+              "normal_n": 1932.0518900000002,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        },
+        "laden": {
+          "actual_front_rear_compression_m": [
+            0.06021000000000001,
+            0.04839
+          ],
+          "axle_front_rear_equivalent_kg": [
+            934.81032,
+            595.4835700000001
+          ],
+          "axle_front_rear_normal_n": [
+            9170.48926,
+            5841.693850000001
+          ],
+          "ballast_center_z_from_curb_com_m": 0.0,
+          "ballast_kg": 520.0,
+          "body_hull_box_min_plane_clearance_m": 0.08967000000000001,
+          "expected_mg_n": 15009.300000000001,
+          "fixed_model_effective_rolling_radius_m": 0.289,
+          "front_rear_remaining_bump_before_hard_stop_m": [
+            0.03379,
+            0.05661000000000001
+          ],
+          "load_mode": "laden",
+          "native_hull_contact_count": 0,
+          "native_mass_kg": 1530.0,
+          "normal_sum_n": 15012.183110000002,
+          "predicted_centered_linear_spring_compression_m": [
+            0.060020000000000004,
+            0.04875
+          ],
+          "shifted_native_com_z_m": 0.0,
+          "source_not_parts_specific": true,
+          "tyre_support_relative_error": 0.00019,
+          "tyre_support_within_model_bound": true,
+          "wheel_evidence": [
+            {
+              "compression_m": 0.06021000000000001,
+              "normal_equivalent_kg": 467.40516,
+              "normal_n": 4585.2446,
+              "position": "front_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.06021000000000001,
+              "normal_equivalent_kg": 467.40516,
+              "normal_n": 4585.2446,
+              "position": "front_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04839,
+              "normal_equivalent_kg": 297.7418,
+              "normal_n": 2920.84704,
+              "position": "rear_left",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            },
+            {
+              "compression_m": 0.04839,
+              "normal_equivalent_kg": 297.7418,
+              "normal_n": 2920.84704,
+              "position": "rear_right",
+              "radius_basis": "predecessor_effective_rolling_constant",
+              "supported": true
+            }
+          ],
+          "within_independent_linear_prediction_bound": true
+        }
+      },
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5"
+    }
+  ],
+  "native_backend": "JoltPhysicsDirectSpaceState3D",
+  "physics_hz": 60,
+  "predecessor_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "predecessor_tree": "6e980ce8ddffe1af5834007324ec9c9740115ccf",
+  "published_git_objects": {
+    "runtime/chassis/chassis_catalog.gd": {
+      "blob": "954b764c86345928ac4b70391747f17dab9284c1",
+      "path": "prototypes/jarvis3/j3-lr127-rural-fleet/lanes/chassis/chassis_catalog.gd"
+    },
+    "runtime/chassis/road_chassis_3d.gd": {
+      "blob": "246a4b4f7340666a69575b4b80fd59ddb6bca10f",
+      "path": "prototypes/jarvis3/j3-lr127-rural-fleet/lanes/chassis/road_chassis_3d.gd"
+    }
+  },
+  "schema": "orom.lr129.native-loaded-chassis/1",
+  "scope": "detached synthetic native physics; centered mass-only stress, separate source-constrained ballast cases; not stock, real vehicle, device branding, or certification",
+  "source_runtime_pins": {
+    "runtime/chassis/chassis_catalog.gd": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "runtime/chassis/road_chassis_3d.gd": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf"
+  }
+}

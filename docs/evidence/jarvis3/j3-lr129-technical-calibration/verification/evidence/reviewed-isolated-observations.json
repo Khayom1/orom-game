@@ -1,0 +1,1259 @@
+{
+  "models": {
+    "daewoo_nexia": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "790.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "evidence_class": "native_signal_proxy",
+        "market": "EU",
+        "metric": "audio_idle_fundamental",
+        "model_key": "daewoo_nexia",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "unit": "Hz",
+        "value": "26.333",
+        "year": 1996
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "520.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "evidence_class": "native_measurement",
+        "market": "EU",
+        "metric": "braking_distance",
+        "model_key": "daewoo_nexia",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "unit": "m",
+        "value": "30.873",
+        "year": 1996
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "520.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "evidence_class": "native_measurement",
+        "market": "EU",
+        "metric": "loaded_mass",
+        "model_key": "daewoo_nexia",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "unit": "kg",
+        "value": "1530.000",
+        "year": 1996
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "evidence_class": "native_measurement",
+        "market": "EU",
+        "metric": "top_speed",
+        "model_key": "daewoo_nexia",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "unit": "km/h",
+        "value": "167.569",
+        "year": 1996
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "G15MF",
+        "evidence_class": "native_measurement",
+        "market": "EU",
+        "metric": "zero_to_100",
+        "model_key": "daewoo_nexia",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+        "unit": "s",
+        "value": "15.011",
+        "year": 1996
+      }
+    },
+    "lada_niva_4x4": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "840.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "native_signal_proxy",
+        "market": "RU",
+        "metric": "audio_idle_fundamental",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "Hz",
+        "value": "28.000",
+        "year": 2019
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "400.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "braking_distance",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "m",
+        "value": "30.740",
+        "year": 2019
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "400.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "loaded_mass",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "kg",
+        "value": "1610.000",
+        "year": 2019
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "top_speed",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "km/h",
+        "value": "147.097",
+        "year": 2019
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "zero_to_100",
+        "model_key": "lada_niva_4x4",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "s",
+        "value": "17.159",
+        "year": 2019
+      }
+    },
+    "mercedes_s_class_1999": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "690.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "evidence_class": "native_signal_proxy",
+        "market": "DE",
+        "metric": "audio_idle_fundamental",
+        "model_key": "mercedes_s_class_1999",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "unit": "Hz",
+        "value": "34.500",
+        "year": 1999
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "605.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "evidence_class": "native_measurement",
+        "market": "DE",
+        "metric": "braking_distance",
+        "model_key": "mercedes_s_class_1999",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "unit": "m",
+        "value": "28.350",
+        "year": 1999
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "605.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "evidence_class": "native_measurement",
+        "market": "DE",
+        "metric": "loaded_mass",
+        "model_key": "mercedes_s_class_1999",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "unit": "kg",
+        "value": "2300.000",
+        "year": 1999
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "evidence_class": "native_measurement",
+        "market": "DE",
+        "metric": "top_speed",
+        "model_key": "mercedes_s_class_1999",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "unit": "km/h",
+        "value": "232.089",
+        "year": 1999
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "M112",
+        "evidence_class": "native_measurement",
+        "market": "DE",
+        "metric": "zero_to_100",
+        "model_key": "mercedes_s_class_1999",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "s320_w220_065_1999_de_m112_at5",
+        "unit": "s",
+        "value": "7.928",
+        "year": 1999
+      }
+    },
+    "opel_astra_g": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "775.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "native_signal_proxy",
+        "market": "PL",
+        "metric": "audio_idle_fundamental",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "Hz",
+        "value": "25.833",
+        "year": 2007
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "540.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "native_measurement",
+        "market": "PL",
+        "metric": "braking_distance",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "m",
+        "value": "29.044",
+        "year": 2007
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "540.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "native_measurement",
+        "market": "PL",
+        "metric": "loaded_mass",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "kg",
+        "value": "1610.000",
+        "year": 2007
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "native_measurement",
+        "market": "PL",
+        "metric": "top_speed",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "km/h",
+        "value": "188.220",
+        "year": 2007
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "native_measurement",
+        "market": "PL",
+        "metric": "zero_to_100",
+        "model_key": "opel_astra_g",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "s",
+        "value": "11.904",
+        "year": 2007
+      }
+    },
+    "toyota_prado_120": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "680.000"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "native_signal_proxy",
+        "market": "UK",
+        "metric": "audio_idle_fundamental",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "Hz",
+        "value": "34.000",
+        "year": 2006
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "800.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "native_measurement",
+        "market": "UK",
+        "metric": "braking_distance",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "m",
+        "value": "32.261",
+        "year": 2006
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "800.0"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "native_measurement",
+        "market": "UK",
+        "metric": "loaded_mass",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "kg",
+        "value": "2850.000",
+        "year": 2006
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "native_measurement",
+        "market": "UK",
+        "metric": "zero_to_100",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "s",
+        "value": "8.663",
+        "year": 2006
+      }
+    },
+    "vaz_2106": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "785.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "evidence_class": "native_signal_proxy",
+        "market": "SU",
+        "metric": "audio_idle_fundamental",
+        "model_key": "vaz_2106",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "unit": "Hz",
+        "value": "26.167",
+        "year": 1985
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "400.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "evidence_class": "native_measurement",
+        "market": "SU",
+        "metric": "braking_distance",
+        "model_key": "vaz_2106",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "unit": "m",
+        "value": "31.177",
+        "year": 1985
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "400.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "evidence_class": "native_measurement",
+        "market": "SU",
+        "metric": "loaded_mass",
+        "model_key": "vaz_2106",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "unit": "kg",
+        "value": "1445.000",
+        "year": 1985
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "evidence_class": "native_measurement",
+        "market": "SU",
+        "metric": "top_speed",
+        "model_key": "vaz_2106",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "unit": "km/h",
+        "value": "149.765",
+        "year": 1985
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2106",
+        "evidence_class": "native_measurement",
+        "market": "SU",
+        "metric": "zero_to_100",
+        "model_key": "vaz_2106",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT4",
+        "trim_id": "vaz2106_1985_su_2106_mt4",
+        "unit": "s",
+        "value": "17.436",
+        "year": 1985
+      }
+    },
+    "vaz_2107": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "835.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "evidence_class": "native_signal_proxy",
+        "market": "RU",
+        "metric": "audio_idle_fundamental",
+        "model_key": "vaz_2107",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "unit": "Hz",
+        "value": "27.833",
+        "year": 2010
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "400.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "braking_distance",
+        "model_key": "vaz_2107",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "unit": "m",
+        "value": "29.369",
+        "year": 2010
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "400.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "loaded_mass",
+        "model_key": "vaz_2107",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "unit": "kg",
+        "value": "1460.000",
+        "year": 2010
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "top_speed",
+        "model_key": "vaz_2107",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "unit": "km/h",
+        "value": "153.722",
+        "year": 2010
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21067-20",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "zero_to_100",
+        "model_key": "vaz_2107",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+        "unit": "s",
+        "value": "17.321",
+        "year": 2010
+      }
+    },
+    "vaz_2110": {
+      "audio_idle_fundamental": {
+        "conditions": {
+          "audio_signal_kind": "formula_only_not_PCM",
+          "engine_rpm": "825.000"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "evidence_class": "native_signal_proxy",
+        "market": "RU",
+        "metric": "audio_idle_fundamental",
+        "model_key": "vaz_2110",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "pcm_measured": false,
+          "physics_hz": 60,
+          "producer_sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "unit": "Hz",
+        "value": "27.500",
+        "year": 2004
+      },
+      "braking_distance": {
+        "conditions": {
+          "abs_mode": "model_brake_not_verified_oem_abs",
+          "brake_protocol": "simultaneous_native_service_brake",
+          "end_kmh": "0",
+          "payload_kg": "475.0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "start_kmh": "80",
+          "tire_code": null,
+          "water_depth_mm": "0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "braking_distance",
+        "model_key": "vaz_2110",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "unit": "m",
+        "value": "31.431",
+        "year": 2004
+      },
+      "loaded_mass": {
+        "conditions": {
+          "driver_present": false,
+          "fuel_fraction": null,
+          "mass_convention": "actual fixture loaded center mass, not gross/legal axle homologation",
+          "payload_kg": "475.0"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "loaded_mass",
+        "model_key": "vaz_2110",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "unit": "kg",
+        "value": "1510.000",
+        "year": 2004
+      },
+      "top_speed": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "top_speed",
+        "model_key": "vaz_2110",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "stable_terminal_window_observed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "unit": "km/h",
+        "value": "178.497",
+        "year": 2004
+      },
+      "zero_to_100": {
+        "conditions": {
+          "direction_count": "1",
+          "launch_protocol": "dedicated_synthetic_driver_not_factory_protocol",
+          "payload_kg": "0",
+          "road_grade_pct": "0",
+          "road_surface": "dry_asphalt_fixture",
+          "speed_method": "native_body_velocity_single_direction",
+          "tire_code": null,
+          "transmission_mode": "isolated_calibrated_powertrain_policy"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "2112",
+        "evidence_class": "native_measurement",
+        "market": "RU",
+        "metric": "zero_to_100",
+        "model_key": "vaz_2110",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+          "physics_hz": 60,
+          "producer_sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2",
+          "result_observed": true,
+          "scope": "isolated_synthetic_vehicle",
+          "threshold_physically_crossed": true
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "vaz21103_2004_ru_2112_mt5",
+        "unit": "s",
+        "value": "13.253",
+        "year": 2004
+      }
+    }
+  },
+  "not_direct_road_acceptance": true
+}

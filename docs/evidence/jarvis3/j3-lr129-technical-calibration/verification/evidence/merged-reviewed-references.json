@@ -1,0 +1,675 @@
+{
+  "models": {
+    "lada_niva_4x4": {
+      "curb_mass": {
+        "conditions": {
+          "driver_present": false,
+          "mass_convention": "driverless_empty_vehicle"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "curb_mass",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "driverless_empty_vehicle",
+          "page": "printed p71 / PDF 73",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "kg",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/empty_mass/0",
+        "value": 1210,
+        "year": 2019
+      },
+      "fuel_capacity": {
+        "conditions": {
+          "fuel_capacity_convention": "nominal_total_including_reserve"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "fuel_capacity",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "nominal_fill_with_reserve",
+          "page": "printed p78 / PDF 80",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "L",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/fuel_tank/0",
+        "value": 42,
+        "year": 2019
+      },
+      "fuel_combined": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "fuel_combined",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "regulatory_lab_combined",
+          "page": "printed p76 / PDF 78",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "L/100km",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/fuel_combined/0",
+        "value": "9.9",
+        "year": 2019
+      },
+      "maximum_authorized_mass": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "maximum_authorized_mass",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "rated_gross_vehicle",
+          "page": "printed p71 / PDF 73",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "kg",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/rated_gross_mass/0",
+        "value": 1610,
+        "year": 2019
+      },
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "peak_power",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "net_rated_power",
+          "page": "printed p76 / PDF 78",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "kW",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/engine_power/0",
+        "value": 61,
+        "year": 2019
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "peak_power_rpm",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "net_rated_power_speed",
+          "page": "printed p76 / PDF 78",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "rpm",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/engine_power_rpm/0",
+        "value": 5000,
+        "year": 2019
+      },
+      "top_speed": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "top_speed",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "manufacturer_special_method_speed",
+          "page": "printed p76 / PDF 78",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "km/h",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/top_speed/0",
+        "value": 142,
+        "year": 2019
+      },
+      "zero_to_100": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "21214",
+        "evidence_class": "primary_manufacturer",
+        "market": "RU",
+        "metric": "zero_to_100",
+        "model_key": "lada_niva_4x4",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "LADA 4\u00d74 owner's manual; 04 June 2019 edition; July 2019 imprint",
+          "locator": "manufacturer_special_method_0_100",
+          "page": "printed p76 / PDF 78",
+          "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "niva_21214_2019_ru_mt5_h4",
+        "unit": "s",
+        "upstream_ledger_sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+        "upstream_pointer": "/models/lada_niva_4x4/claims/zero_to_100/0",
+        "value": 17,
+        "year": 2019
+      }
+    },
+    "opel_astra_g": {
+      "front_track": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "front_track",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "track_front / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+          "page": "PDF 2",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "mm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/40",
+        "value": 1484,
+        "year": 2007
+      },
+      "height": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "height",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "height / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+          "page": "PDF 2",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "mm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/16",
+        "value": 1425,
+        "year": 2007
+      },
+      "length": {
+        "conditions": {
+          "dimensions_convention": "body_overall_length_as_configured_not_measured"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "length",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "length / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+          "page": "PDF 2",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "mm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/18",
+        "value": 4110,
+        "year": 2007
+      },
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "peak_power",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "power / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+          "page": "PDF 3",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "kW",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/24",
+        "value": 76,
+        "year": 2007
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "peak_power_rpm",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "power_rpm / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+          "page": "PDF 3",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "rpm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/25",
+        "value": 6000,
+        "year": 2007
+      },
+      "peak_torque": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "peak_torque",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "peak_torque / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+          "page": "PDF 3",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "N*m",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/22",
+        "value": 147,
+        "year": 2007
+      },
+      "peak_torque_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "peak_torque_rpm",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "peak_torque_rpm / Silniki benzynowe; 1.6 Twinport ECOTEC manual column",
+          "page": "PDF 3",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "rpm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/23",
+        "value": 3600,
+        "year": 2007
+      },
+      "rear_track": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "rear_track",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "track_rear / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+          "page": "PDF 2",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "mm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/41",
+        "value": 1460,
+        "year": 2007
+      },
+      "wheelbase": {
+        "conditions": {
+          "wheelbase_convention": "axle_centers_longitudinal"
+        },
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "wheelbase",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "wheelbase / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+          "page": "PDF 2",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "mm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/43",
+        "value": 2606,
+        "year": 2007
+      },
+      "width": {
+        "conditions": {},
+        "edition_scope": "release_named_market_trim",
+        "engine_code": "Z16XEP",
+        "evidence_class": "primary_manufacturer",
+        "market": "PL",
+        "metric": "width",
+        "model_key": "opel_astra_g",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Astra Classic II Dane techniczne, PL_Astra_Classic_2007_tech.xls",
+          "locator": "width / Og\u00f3lna specyfikacja; five-door body, not sedan or estate",
+          "page": "PDF 2",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "MT5",
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "unit": "mm",
+        "upstream_ledger_sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d",
+        "upstream_pointer": "/rows/0/claims/44",
+        "value": 1709,
+        "year": 2007
+      }
+    },
+    "toyota_prado_120": {
+      "fuel_combined": {
+        "conditions": {
+          "conditioning": null,
+          "fuel_cycle": "manufacturer published UK combined subcycles",
+          "fuel_metering": null,
+          "fuel_subcycle": "combined",
+          "fuel_temp_c": null,
+          "payload_kg": null
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "fuel_combined",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 petrol 5A/T 5-door \u2014 combined",
+          "page": "HTML fuel consumption & emissions table",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "mpg_UK",
+        "value": "22.8",
+        "year": 2006
+      },
+      "fuel_extraurban": {
+        "conditions": {
+          "conditioning": null,
+          "fuel_cycle": "manufacturer published UK combined subcycles",
+          "fuel_metering": null,
+          "fuel_subcycle": "extra-urban",
+          "fuel_temp_c": null,
+          "payload_kg": null
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "fuel_extraurban",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 petrol 5A/T 5-door \u2014 extra-urban",
+          "page": "HTML fuel consumption & emissions table",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "mpg_UK",
+        "value": "28.8",
+        "year": 2006
+      },
+      "fuel_urban": {
+        "conditions": {
+          "conditioning": null,
+          "fuel_cycle": "manufacturer published UK combined subcycles",
+          "fuel_metering": null,
+          "fuel_subcycle": "urban",
+          "fuel_temp_c": null,
+          "payload_kg": null
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "fuel_urban",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 petrol 5A/T 5-door \u2014 urban",
+          "page": "HTML fuel consumption & emissions table",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "mpg_UK",
+        "value": "16.9",
+        "year": 2006
+      },
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_power",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum output in DIN hp",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "PS",
+        "value": 249,
+        "year": 2006
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_power_rpm",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum output engine speed",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "value": 5200,
+        "year": 2006
+      },
+      "peak_torque": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_torque",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum torque",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "Nm",
+        "value": 380,
+        "year": 2006
+      },
+      "peak_torque_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "primary_manufacturer",
+        "market": "UK",
+        "metric": "peak_torque_rpm",
+        "model_key": "toyota_prado_120",
+        "publication": {
+          "applicability": "exact_named_trim_without_cross_market_inference",
+          "document": "Toyota GB: Revised Engines For Toyota Land Cruiser, 22 December 2006",
+          "locator": "4.0 VVT-i V6 / maximum torque engine speed",
+          "page": "HTML Land Cruiser performance data",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "role": "reference",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "value": 3800,
+        "year": 2006
+      }
+    }
+  },
+  "original_reference_ledgers_sha256": {
+    "east": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360",
+    "west": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d"
+  }
+}

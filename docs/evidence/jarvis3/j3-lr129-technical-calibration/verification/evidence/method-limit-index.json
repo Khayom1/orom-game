@@ -1,0 +1,93 @@
+{
+  "models": {
+    "daewoo_nexia": {
+      "max_observed_kmh_not_factory_speed": "167.56861",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    },
+    "lada_niva_4x4": {
+      "max_observed_kmh_not_factory_speed": "147.09736",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    },
+    "mercedes_s_class_1999": {
+      "max_observed_kmh_not_factory_speed": "232.08915",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    },
+    "opel_astra_g": {
+      "max_observed_kmh_not_factory_speed": "188.22009",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    },
+    "toyota_prado_120": {
+      "max_observed_kmh_not_factory_speed": "195.24444",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "HELD_NATIVE_UNSETTLED"
+    },
+    "vaz_2106": {
+      "max_observed_kmh_not_factory_speed": "149.76517",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    },
+    "vaz_2107": {
+      "max_observed_kmh_not_factory_speed": "153.72249",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    },
+    "vaz_2110": {
+      "max_observed_kmh_not_factory_speed": "178.49674",
+      "metric_limit_examples": {
+        "audio_idle_fundamental": "four-stroke calculated event rate, not waveform",
+        "audio_idle_level": "not emitted/calibrated without matched PCM and physical reference",
+        "braking_distance": "several synthetic surfaces and weights tested, no exact matched braking protocol",
+        "fuel_combined": "virtual steady roller not real combined cycle",
+        "maximum_authorized_mass": "fixture loaded mass is not an OEM administrative limit"
+      },
+      "native_top_speed": "STABLE_SYNTHETIC_NOT_MATCHED_SOURCE"
+    }
+  },
+  "schema": "orom.lr129.method-limit-index/1"
+}

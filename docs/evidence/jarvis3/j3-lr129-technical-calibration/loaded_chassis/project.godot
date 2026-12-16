@@ -1,0 +1,11 @@
+; LR-129 native mass/load witness, detached; no stock, model, or powertrain setup.
+config_version=5
+[application]
+config/name="Orom LR-129 Loaded Chassis Witness"
+[physics]
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=16
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=9.81
+[rendering]
+renderer/rendering_method="gl_compatibility"

@@ -1,0 +1,2209 @@
+{
+  "artifact_scope": "read_only_source_evidence_and_gaps",
+  "external_source_bytes_attested": false,
+  "models": {
+    "lada_niva_4x4": {
+      "claims": {
+        "body_envelope": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Standard metal-bumper short car, not Urban/Bronto/2131. Mirror is May 2018 release; figures and orientation are reference provenance, not measured new vehicle.",
+            "condition_kind": "length_width_height",
+            "locator": "printed p72 Fig.55 / PDF p74",
+            "source": "niva18",
+            "unit": "mm",
+            "value": [
+              3740,
+              1680,
+              1640
+            ]
+          }
+        ],
+        "brake_torque_dry_wet": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact dynamometer curve for tire/road/weather fitment; do not infer from regulatory distance.",
+            "condition_kind": "factory_brake_torque_curve",
+            "locator": null,
+            "source": null,
+            "unit": "Nm",
+            "value": null
+          }
+        ],
+        "chassis_brakes": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "No related deceleration curve or brake torque supplied; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "chassis_brake_topology",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "architecture",
+            "value": "front independent wishbones, rear live axle; hydro dual circuit, vacuum assist, front discs/rear drums"
+          }
+        ],
+        "coastdown_coefficients": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact applicable coefficient/road-load curve for this release identity.",
+            "condition_kind": "regulated_coastdown",
+            "locator": null,
+            "source": null,
+            "unit": "model",
+            "value": null
+          }
+        ],
+        "curb_clearance": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact unladen measurement in official 2019 owner source.",
+            "condition_kind": "curb_named_clearance_points",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "drive_topology": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "Distinct stage high case only; labels and gear pattern but not a gear ratio table.",
+            "condition_kind": "gearbox_transfer_topology",
+            "locator": "printed pp32–33 / PDF 34–35",
+            "source": "niva19",
+            "unit": "architecture",
+            "value": "permanent 4WD, 5MT, selectable high/low, center differential lock"
+          }
+        ],
+        "effective_rolling_radius": [
+          {
+            "applicability": "unknown",
+            "condition": "315 mm is STATIC laden, not dynamic rolling radius; no approved effective number.",
+            "condition_kind": "effective_rolling_tire_radius",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "empty_mass": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "Standard short 3-door; separate from in-running approval mass.",
+            "condition_kind": "driverless_empty_vehicle",
+            "locator": "printed p71 / PDF 73",
+            "source": "niva19",
+            "unit": "kg",
+            "value": 1210
+          }
+        ],
+        "engine_power": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "GOST 14846 net at 5000 rpm; not wheel power or full torque map.",
+            "condition_kind": "net_rated_power",
+            "locator": "printed p76 / PDF 78",
+            "source": "niva19",
+            "unit": "kW",
+            "value": 61
+          }
+        ],
+        "engine_power_rpm": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "GOST 14846 net rated-power crank speed.",
+            "condition_kind": "net_rated_power_speed",
+            "locator": "printed p76 / PDF 78",
+            "source": "niva19",
+            "unit": "rpm",
+            "value": 5000
+          }
+        ],
+        "engine_torque": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "UNECE R85 engine declaration, peak at 4000 rpm; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "net_peak_torque",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "Nm",
+            "value": 129
+          }
+        ],
+        "engine_torque_rpm": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "UNECE R85 engine declaration; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "net_peak_torque_speed",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "rpm",
+            "value": 4000
+          }
+        ],
+        "exact_2019_front_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "P2 annex 800 is from earlier registry scope, exact June 2019 axle table not verified.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "exact_2019_ratios": [
+          {
+            "applicability": "unknown",
+            "condition": "Same-model P2 numeric uses .818 fifth and 3.910 final; exact 2019 original annex unavailable.",
+            "condition_kind": "matching_type_approval_gear_ratios",
+            "locator": null,
+            "source": null,
+            "unit": "ratio",
+            "value": null
+          }
+        ],
+        "exact_2019_rear_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "P2 annex 870 is from earlier registry scope, exact June 2019 axle table not verified.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "factory_tire": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "All manual variants, ET 58/40 and 5J/5.5J/6J as table; 0.21/0.19 MPa front/rear.",
+            "condition_kind": "manufacturer_fitment",
+            "locator": "printed p56 Table 2 / PDF 58",
+            "source": "niva19",
+            "unit": "fitment",
+            "value": "185/75R16 93T"
+          }
+        ],
+        "final_drive": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Axle final reduction; exclude transfer; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "axle_final_drive",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "ratio",
+            "value": 3.91
+          }
+        ],
+        "front_axle_cap": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Front cap, never add to rear cap as actual loaded mass; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "individual_axle_cap",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "kg",
+            "value": 800
+          }
+        ],
+        "fuel_combined": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "EEC 93/116 and 99/100 on rollers, comparison only; not field consumption or hard fuel-sim target.",
+            "condition_kind": "regulatory_lab_combined",
+            "locator": "printed p76 / PDF 78",
+            "source": "niva19",
+            "unit": "L/100km",
+            "value": 9.9
+          }
+        ],
+        "fuel_tank": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "3-door includes reserve; bracketed 65 L is 5-door only.",
+            "condition_kind": "nominal_fill_with_reserve",
+            "locator": "printed p78 / PDF 80",
+            "source": "niva19",
+            "unit": "L",
+            "value": 42
+          }
+        ],
+        "fuel_type": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "Exact owner manual Fuel section; no ethanol or regional cost inference.",
+            "condition_kind": "manufacturer_fuel_grade",
+            "locator": "printed p82 / PDF 84",
+            "source": "niva19",
+            "unit": "fuel",
+            "value": "Unleaded RON 95"
+          }
+        ],
+        "gear_ratios": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Original five individual mechanical ratios; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "manual_forward_gears",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "ratio",
+            "value": [
+              3.667,
+              2.1,
+              1.361,
+              1.0,
+              0.818
+            ]
+          }
+        ],
+        "idle_range": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "840 ± 40 rpm published minimum engine speed; not simulator stall/limiter.",
+            "condition_kind": "idle_crank_speed_range",
+            "locator": "printed p76 / PDF 78",
+            "source": "niva19",
+            "unit": "rpm",
+            "value": [
+              800,
+              880
+            ]
+          }
+        ],
+        "laden_clearance": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "At 1,610 kg RMM on 185/75R16 with static radius 315 mm; no specific obstacle or ground collision box.",
+            "condition_kind": "laden_minimum_clearance",
+            "locator": "printed p71 / PDF 73",
+            "source": "niva19",
+            "unit": "mm",
+            "value": 200
+          }
+        ],
+        "late_brake_abs": [
+          {
+            "applicability": "same_year_approval_index",
+            "condition": "Same calendar year late filing index, too narrow to generalize to every 2019 build. No annex performance math.",
+            "condition_kind": "chassis_brake_topology",
+            "locator": "December 2019 R9, public working-brake entry",
+            "source": "niva19reg",
+            "unit": "architecture",
+            "value": "Dual hydraulic diagonal split, servo, ABS, front discs/rear drums"
+          }
+        ],
+        "manufacturing_cg": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact mass-distribution CG height/spring/damper data, no manufacturer fit.",
+            "condition_kind": "factory_center_of_gravity",
+            "locator": null,
+            "source": null,
+            "unit": "m",
+            "value": null
+          }
+        ],
+        "older_clearance_points": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "2018 May basis at 314 mm static radius, not later 200 mm minimum.",
+            "condition_kind": "laden_named_clearance_points",
+            "locator": "printed p71 / PDF p73",
+            "source": "niva18",
+            "unit": "mm",
+            "value": {
+              "front_crossmember": 221,
+              "rear_axle_beam": 213
+            }
+          }
+        ],
+        "overhangs": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Standard short three-door only; newer manual preserves Figure 55 heading, independent numerical image not recaptured.",
+            "condition_kind": "front_rear_overhang",
+            "locator": "printed p72 Fig.55 / PDF p74",
+            "source": "niva18",
+            "unit": "mm",
+            "value": [
+              705,
+              835
+            ]
+          }
+        ],
+        "rated_gross_mass": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "Standard short 3-door RMM; this is not test mass for unspecified dynamics.",
+            "condition_kind": "rated_gross_vehicle",
+            "locator": "printed p71 / PDF 73",
+            "source": "niva19",
+            "unit": "kg",
+            "value": 1610
+          }
+        ],
+        "rear_axle_cap": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Rear cap, never add to front cap as actual loaded mass; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "individual_axle_cap",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "kg",
+            "value": 870
+          }
+        ],
+        "reverse_ratio": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Reverse only; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "manual_reverse_ratio",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "ratio",
+            "value": 3.526
+          }
+        ],
+        "running_order_mass": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "1,285 running order is not 1,210 driverless empty; 75 kg difference; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "approval_running_order_mass",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "kg",
+            "value": 1285
+          }
+        ],
+        "static_laden_tire_radius": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "185/75R16 tire at RMM; not dynamic/effective rolling radius.",
+            "condition_kind": "laden_static_tire_radius",
+            "locator": "printed p71 / PDF 73",
+            "source": "niva19",
+            "unit": "mm",
+            "value": 315
+          }
+        ],
+        "top_speed": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "3-door 21214, OEM special procedure; exact payload, wind and test surface not printed.",
+            "condition_kind": "manufacturer_special_method_speed",
+            "locator": "printed p76 / PDF 78",
+            "source": "niva19",
+            "unit": "km/h",
+            "value": 142
+          }
+        ],
+        "track_nominal": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Measurement depends on wheel; standard track only.",
+            "condition_kind": "nominal_front_rear_track",
+            "locator": "printed p72 Fig.55 / PDF p74",
+            "source": "niva18",
+            "unit": "mm",
+            "value": [
+              1440,
+              1420
+            ]
+          }
+        ],
+        "track_range": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Front/rear approval range changes with wheel fitment; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "approval_axle_track_range",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "mm",
+            "value": [
+              [
+                1440,
+                1476
+              ],
+              [
+                1420,
+                1456
+              ]
+            ]
+          }
+        ],
+        "transfer_high": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Separate transfer reduction, not 1.0 direct; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "high_transfer_reduction",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "ratio",
+            "value": 1.2
+          }
+        ],
+        "transfer_low": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Different range, not exposed by released high-only profile; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "low_transfer_reduction",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "ratio",
+            "value": 2.135
+          }
+        ],
+        "turn_radius": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "Smallest outer-front wheel-track axis radius; not curb-to-curb diameter.",
+            "condition_kind": "outside_front_tread_center",
+            "locator": "printed p71 / PDF 73",
+            "source": "niva19",
+            "unit": "m",
+            "value": 5.5
+          }
+        ],
+        "wheelbase": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Short 212140 only; 213100 has 2700 mm; signed P2 expired 2018, unverified under exact 2019 R7/R8/R9.",
+            "condition_kind": "wheelbase",
+            "locator": "Annex 1, PDF pp3–4",
+            "source": "niva16",
+            "unit": "mm",
+            "value": 2200
+          }
+        ],
+        "zero_to_100": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "3-door 21214, OEM special procedure, not fully reproducible from manual.",
+            "condition_kind": "manufacturer_special_method_0_100",
+            "locator": "printed p76 / PDF 78",
+            "source": "niva19",
+            "unit": "s",
+            "value": 17
+          }
+        ]
+      },
+      "identity": "21214 / 212140 standard metal-bumper three-door, 1690 cm³ MPI, 5MT, permanent 4WD high range",
+      "market": "RU",
+      "model_key": "lada_niva_4x4",
+      "real_world_tuning_authorized": false,
+      "release_reconciliation": [
+        "Native 1210 kg and 200 mm calibration coincide with documented distinct empty and loaded values; not proof the modeled unladen hull is true at both loads.",
+        "Native effective 335 mm, visual geometric 344 mm, factory laden static 315 mm are three different notions. Do not overwrite one with another.",
+        "Signed earlier P2 pairs .818 fifth and 3.910 final versus current native .821 and 3.900; high 1.200 matches; period approval difference remains HOLD for numeric tuning.",
+        "Nominal 185/75R16 label geometry computes sidewall/rim radius 341.95 mm, not its working radius."
+      ],
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "visual_change_authorized": false,
+      "year": 2019
+    },
+    "vaz_2106": {
+      "claims": {
+        "body_envelope": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "2106 row shares width with adjacent 2103; historical family geometry",
+            "condition_kind": "length_width_height",
+            "locator": "printed p24 Table 8",
+            "source": "niiat85",
+            "unit": "mm",
+            "value": [
+              4166,
+              1611,
+              1440
+            ]
+          }
+        ],
+        "brake_torque_dry_wet": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact dynamometer curve for tire/road/weather fitment; do not infer from regulatory distance.",
+            "condition_kind": "factory_brake_torque_curve",
+            "locator": null,
+            "source": null,
+            "unit": "Nm",
+            "value": null
+          }
+        ],
+        "braking_service_limit": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "General handbook pp23–24 loaded braking distance; p28 80 km/h, does not establish modern pavement/ABS procedure.",
+            "condition_kind": "historical_loaded_braking_from_80",
+            "locator": "printed pp23, 28",
+            "source": "niiat85",
+            "unit": "m",
+            "value": 38
+          }
+        ],
+        "chassis_brakes": [
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "Narrow geometry architecture only; no exactly matched contemporary ABS/stopping force.",
+            "condition_kind": "chassis_brake_topology",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "architecture",
+            "value": "double wishbone spring front, live axle rear with longitudinal links and Panhard; front disc/rear drum, dual hydraulic and mechanical rear parking"
+          }
+        ],
+        "coastdown_coefficients": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact applicable coefficient/road-load curve for this release identity.",
+            "condition_kind": "regulated_coastdown",
+            "locator": null,
+            "source": null,
+            "unit": "model",
+            "value": null
+          }
+        ],
+        "curb_clearance": [
+          {
+            "applicability": "unknown",
+            "condition": "Unloaded data not source-established for exact 1985 4MT. Do not promote stage 170mm collider offset.",
+            "condition_kind": "curb_named_clearance_points",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "effective_rolling_radius": [
+          {
+            "applicability": "unknown",
+            "condition": "Native .282m is model geometry/calibration, not a 1985 test result.",
+            "condition_kind": "effective_rolling_tire_radius",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "empty_axles": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Published axle distribution at own mass; not permitted maxima",
+            "condition_kind": "historical_empty_axle_distribution",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "kg",
+            "value": [
+              560,
+              485
+            ]
+          }
+        ],
+        "empty_mass": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Soviet own mass, not modern EU running-order convention; actual 560 front +485 rear",
+            "condition_kind": "historical_own_vehicle_mass",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "kg",
+            "value": 1045
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "Later section jointly covers standard/variants; not same convention as 1045 historical own mass.",
+            "condition_kind": "manual_curb_convention_unstated",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "kg",
+            "value": 1035
+          }
+        ],
+        "engine_power": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "80 PS / 58.8 kW at 5400; book does not name net/gross standard here",
+            "condition_kind": "historical_unspecified_rating",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "kW",
+            "value": 58.8
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "GOST 14846-81 for 2106 at 5400; lower number than unspecified NIИAT value.",
+            "condition_kind": "net_rated_power",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "kW",
+            "value": 55.5
+          }
+        ],
+        "engine_power_rpm": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "VAZ-2106 engine 1.57 nominal rpm; standard not identified",
+            "condition_kind": "historical_published_crank_speed",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "rpm",
+            "value": 5400
+          }
+        ],
+        "engine_torque": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "12.4 kgf*m / 121.6 Nm, at 3000; not combine with GOST power",
+            "condition_kind": "historical_unspecified_rating",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "Nm",
+            "value": 121.6
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "GOST 14846-81 at 3000 per specific engine footnote.",
+            "condition_kind": "net_peak_torque",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "Nm",
+            "value": 116
+          }
+        ],
+        "engine_torque_rpm": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Period engine row; do not copy the 2103's 3400 rpm value",
+            "condition_kind": "historical_published_crank_speed",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "rpm",
+            "value": 3000
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "Footnote specifies 3000 for 2106; generic heading above includes 3400 for smaller engines.",
+            "condition_kind": "net_peak_torque_speed",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "rpm",
+            "value": 3000
+          }
+        ],
+        "factory_tire": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Historical radial designation; do not assume aspect ratio of every fitment.",
+            "condition_kind": "historical_manufacturer_fitment",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "fitment",
+            "value": "165SR13"
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "Family manual permitted sizes, chamber/radial; loaded radius not stated.",
+            "condition_kind": "manual_family_fitment",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "fitment",
+            "value": [
+              "165/80R13",
+              "175/70R13"
+            ]
+          }
+        ],
+        "final_drive": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Standard historical 4MT pairing, not exact 1985 factory plate; release picks 3.9.",
+            "condition_kind": "axle_final_drive",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "ratio",
+            "value": 4.1
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "Unbracketed primary ratio then variant; not 3.9 for the explicitly early standard 4MT.",
+            "condition_kind": "available_final_drive_options",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "ratio",
+            "value": [
+              4.1,
+              4.3
+            ]
+          }
+        ],
+        "front_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "662 kg is actual distribution at period full load, not independent front maximum.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "fuel_combined": [
+          {
+            "applicability": "unknown",
+            "condition": "1985 steady 80 result and later 5th-gear data are not exact 4MT combined cycle.",
+            "condition_kind": "regulatory_lab_combined",
+            "locator": null,
+            "source": null,
+            "unit": "L/100km",
+            "value": null
+          }
+        ],
+        "fuel_steady_at_80": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Control consumption at constant 80 km/h, not EU mixed-cycle and not city traffic.",
+            "condition_kind": "historic_steady_80",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "L/100km",
+            "value": 8.5
+          }
+        ],
+        "fuel_tank": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Period published tank, not measured fill.",
+            "condition_kind": "nominal_fill_family_value",
+            "locator": "printed p29",
+            "source": "niiat85",
+            "unit": "L",
+            "value": 39
+          }
+        ],
+        "fuel_type": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Soviet AI-93, not later RON92 instruction or current regional availability.",
+            "condition_kind": "historical_on_market_grade",
+            "locator": "printed p29",
+            "source": "niiat85",
+            "unit": "fuel",
+            "value": "AI-93 petrol"
+          }
+        ],
+        "gear_ratios": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Standard 2106 longitudinal 4MT; bracketed repair alternative separate",
+            "condition_kind": "manual_forward_gears",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "ratio",
+            "value": [
+              3.24,
+              1.98,
+              1.29,
+              1.0
+            ]
+          }
+        ],
+        "gross_axles": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Published distribution at full 1445 kg; not separate axle caps",
+            "condition_kind": "historical_laden_axle_distribution",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "kg",
+            "value": [
+              662,
+              783
+            ]
+          }
+        ],
+        "laden_clearance": [
+          {
+            "applicability": "unknown",
+            "condition": "Period figure reports low axle points for family, but explicit base 2106 cell and overall locator/protocol not established.",
+            "condition_kind": "laden_minimum_clearance",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "late_final_drive": [
+          {
+            "applicability": "later_family_secondary",
+            "condition": "Undated owner table groups 4MT/5MT with alternative axles. It does not show a 1985 4MT assembled with 3.9.",
+            "condition_kind": "available_final_drive_options",
+            "locator": "transmission section, VAZ-2106 family",
+            "source": "classic6later",
+            "unit": "ratio",
+            "value": [
+              3.9,
+              4.1
+            ]
+          }
+        ],
+        "late_fuel_type": [
+          {
+            "applicability": "later_family_secondary",
+            "condition": "Later frame, not contemporary Soviet refuelling grade.",
+            "condition_kind": "later_fuel_grade",
+            "locator": "engine section, VAZ-2106",
+            "source": "classic6later",
+            "unit": "fuel",
+            "value": "RON 92"
+          }
+        ],
+        "manufacturing_cg": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact mass-distribution CG height/spring/damper data, no manufacturer fit.",
+            "condition_kind": "factory_center_of_gravity",
+            "locator": null,
+            "source": null,
+            "unit": "m",
+            "value": null
+          }
+        ],
+        "power_din": [
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "DIN 70020 at 5400, separate power standard.",
+            "condition_kind": "din_power",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "kW",
+            "value": 56.6
+          }
+        ],
+        "rated_gross_mass": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Published full mass for one standard setup, with 662/783 axle distribution",
+            "condition_kind": "historical_full_vehicle_mass",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "kg",
+            "value": 1445
+          }
+        ],
+        "rear_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "783 kg is actual distribution at period full load, not independent rear maximum.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "reverse_ratio": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Standard 4MT pairing",
+            "condition_kind": "manual_reverse_ratio",
+            "locator": "printed p28",
+            "source": "niiat85",
+            "unit": "ratio",
+            "value": 3.34
+          }
+        ],
+        "static_laden_tire_radius": [
+          {
+            "applicability": "unknown",
+            "condition": "Original tire size alone cannot yield loaded radius.",
+            "condition_kind": "laden_static_tire_radius",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "top_speed": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "General handbook method pp23–24 uses driver+one passenger for maximum speed; no exact surface.",
+            "condition_kind": "historical_two_occupant_speed",
+            "locator": "printed pp23, 28",
+            "source": "niiat85",
+            "unit": "km/h",
+            "value": 154
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "At full mass; comparison with 150 two occupants is not a tune discrepancy.",
+            "condition_kind": "repair_manual_full_mass_speed",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "km/h",
+            "value": 148
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "With driver and passenger; manual is later/uncertain edition.",
+            "condition_kind": "repair_manual_two_occupant_speed",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "km/h",
+            "value": 150
+          }
+        ],
+        "torque_din": [
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "DIN 70020 at 3000 per specific engine footnote. Do not pair DIN torque and GOST power as a factory curve.",
+            "condition_kind": "din_torque",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "Nm",
+            "value": 118
+          }
+        ],
+        "track_nominal": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Common body family table, not evidence of exact rim on a 1985 car",
+            "condition_kind": "nominal_front_rear_track",
+            "locator": "printed p24 Table 8",
+            "source": "niiat85",
+            "unit": "mm",
+            "value": [
+              1365,
+              1321
+            ]
+          }
+        ],
+        "wheelbase": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "Definition common to 2103/2106 in body table; period reference",
+            "condition_kind": "wheelbase",
+            "locator": "printed p24 Table 8",
+            "source": "niiat85",
+            "unit": "mm",
+            "value": 2424
+          }
+        ],
+        "zero_to_100": [
+          {
+            "applicability": "period_same_model_earlier_factory_data",
+            "condition": "General handbook protocol driver and one passenger; no same-grade basis for modern simulation targets.",
+            "condition_kind": "historical_two_occupant_0_100",
+            "locator": "printed pp23, 28",
+            "source": "niiat85",
+            "unit": "s",
+            "value": 16
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "Full mass; not the explicit 16s driver+passenger row.",
+            "condition_kind": "repair_manual_full_mass_0_100",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "s",
+            "value": 17.5
+          },
+          {
+            "applicability": "same_model_year_uncertain",
+            "condition": "With driver and passenger; body standard column.",
+            "condition_kind": "repair_manual_two_occupant_0_100",
+            "locator": "Section I general technical comparison and footnotes, standard 2106 column",
+            "source": "classic6manual",
+            "unit": "s",
+            "value": 16
+          }
+        ]
+      },
+      "identity": "Circa-1985 standard USSR-market 2106 1568 cm³ carbureted 4MT; not 21061/63/65",
+      "market": "USSR",
+      "model_key": "vaz_2106",
+      "real_world_tuning_authorized": false,
+      "release_reconciliation": [
+        "Period 1045kg driverless-style own mass and 560/485 historical split differ from model 55% front assumption; use observed historical split when describing period reference, not caps.",
+        "4.10 is the historical standard 4MT pairing (3.24/1.98/1.29/1.0); native 3.9 must stay a calibration HOLD for exact circa-1985 unless later variant is explicitly selected.",
+        "GOST 55.5kW@5400 and 116Nm@3000; DIN 56.6/118@3000. Current 118@3500 mixes ratings. No tuning or new visuals granted.",
+        "No authority to use FIA modified setup, late 21065/fifth or injected 21067 as this car."
+      ],
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "visual_change_authorized": false,
+      "year": 1985
+    },
+    "vaz_2107": {
+      "claims": {
+        "alternative_engine_code": [
+          {
+            "applicability": "conflicting_variant",
+            "condition": "Secondary catalogue not sufficient to replace factory parts mapping for released -30/-20 engine combination.",
+            "condition_kind": "different_trim_conflict",
+            "locator": "21074-30-013 example, engine field",
+            "source": "classicother",
+            "unit": "identity",
+            "value": "VAZ-21067-10"
+          }
+        ],
+        "body_envelope": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Classic shape. Height varies by publication and loaded condition; 1,435 stage hull and 1,446 art are not proven exact factory.",
+            "condition_kind": "length_width_height",
+            "locator": "general geometry table",
+            "source": "classicengspec",
+            "unit": "mm",
+            "value": [
+              4145,
+              1620,
+              1435
+            ]
+          }
+        ],
+        "brake_torque_dry_wet": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact dynamometer curve for tire/road/weather fitment; do not infer from regulatory distance.",
+            "condition_kind": "factory_brake_torque_curve",
+            "locator": null,
+            "source": null,
+            "unit": "Nm",
+            "value": null
+          }
+        ],
+        "chassis_brakes": [
+          {
+            "applicability": "family_approval_index",
+            "condition": "Family chassis description only; no 2010 -30-specific brake stopping metric.",
+            "condition_kind": "chassis_brake_topology",
+            "locator": "2011 210740, suspension and working-brake entries",
+            "source": "classic11reg",
+            "unit": "architecture",
+            "value": "Front independent wishbones, rear live axle; hydraulic front disc/rear drum with servo, axle-split and mechanical rear parking brake"
+          }
+        ],
+        "coastdown_coefficients": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact applicable coefficient/road-load curve for this release identity.",
+            "condition_kind": "regulated_coastdown",
+            "locator": null,
+            "source": null,
+            "unit": "model",
+            "value": null
+          }
+        ],
+        "curb_clearance": [
+          {
+            "applicability": "unknown",
+            "condition": "Point-specific measurements are with RMM; no exact empty result.",
+            "condition_kind": "curb_named_clearance_points",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "effective_rolling_radius": [
+          {
+            "applicability": "unknown",
+            "condition": "Healthy native .281m is a simulation assumption, not published rolling radius.",
+            "condition_kind": "effective_rolling_tire_radius",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "engine_id": [
+          {
+            "applicability": "exact_trim_year",
+            "condition": "Exact factory configuration table; 21074 carb, -20 engine 21067, and 210740 certifications separate.",
+            "condition_kind": "released_engine_identity",
+            "locator": "applicability table, 21074-30 standard row",
+            "source": "classic10parts",
+            "unit": "identity",
+            "value": "VAZ-21067-20, 1568 cm³ MPI Euro-3"
+          }
+        ],
+        "engine_power": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "21067-20 exact engine column, not 21067 without suffix 52.5; peak RPM missing in index",
+            "condition_kind": "net_rated_power",
+            "locator": "indexed printed p58",
+            "source": "classic10idx",
+            "unit": "kW",
+            "value": 54.8
+          }
+        ],
+        "engine_power_rpm": [
+          {
+            "applicability": "unknown",
+            "condition": "Factory 2010 page indexed power but not exact -20 crank speed read.",
+            "condition_kind": "net_rated_power_speed",
+            "locator": null,
+            "source": null,
+            "unit": "rpm",
+            "value": null
+          }
+        ],
+        "engine_torque": [
+          {
+            "applicability": "unknown",
+            "condition": "116 Nm is common 21067/21067-10 family value; exact 21067-20 source not directly read.",
+            "condition_kind": "net_peak_torque",
+            "locator": null,
+            "source": null,
+            "unit": "Nm",
+            "value": null
+          }
+        ],
+        "engine_torque_rpm": [
+          {
+            "applicability": "unknown",
+            "condition": "3750 rpm from adjacent 21067-10 type should not be treated as exact -20.",
+            "condition_kind": "net_peak_torque_speed",
+            "locator": null,
+            "source": null,
+            "unit": "rpm",
+            "value": null
+          }
+        ],
+        "factory_tire": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "Used for full-load clearance measurement, not all factory fitments",
+            "condition_kind": "manufacturer_clearance_fitment",
+            "locator": "indexed printed p55",
+            "source": "classic10idx",
+            "unit": "fitment",
+            "value": "175/70R13"
+          }
+        ],
+        "final_drive": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Period/model-family optional axle pairs; no exact 2010 -30 proof for one",
+            "condition_kind": "available_final_drive_options",
+            "locator": "Transmission comparison table",
+            "source": "classiclate",
+            "unit": "ratio",
+            "value": [
+              3.9,
+              4.1
+            ]
+          }
+        ],
+        "front_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "Exact 2010 RMM does not determine axle cap.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "fuel_combined": [
+          {
+            "applicability": "unknown",
+            "condition": "2010 manual index 8.5 is the 2104 engine row, not this trim. No exact comparable consumption.",
+            "condition_kind": "regulatory_lab_combined",
+            "locator": null,
+            "source": null,
+            "unit": "L/100km",
+            "value": null
+          }
+        ],
+        "fuel_tank": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "Parenthetical 42 retained as family option in manual; distinguish published 39 L reference from actual fill",
+            "condition_kind": "nominal_fill_family_value",
+            "locator": "indexed printed p60",
+            "source": "classic10idx",
+            "unit": "L",
+            "value": 39
+          }
+        ],
+        "fuel_type": [
+          {
+            "applicability": "unknown",
+            "condition": "Indexed original p60 exact under -20 not read for octane.",
+            "condition_kind": "manufacturer_fuel_grade",
+            "locator": null,
+            "source": null,
+            "unit": "fuel",
+            "value": null
+          }
+        ],
+        "gear_ratios": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Earlier Classic five-speed family values, not exact 2010 suffix approval",
+            "condition_kind": "manual_forward_gears",
+            "locator": "Transmission comparison table",
+            "source": "classiclate",
+            "unit": "ratio",
+            "value": [
+              3.67,
+              2.1,
+              1.36,
+              1.0,
+              0.82
+            ]
+          }
+        ],
+        "laden_clearance_points": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "RMM on 175/70R13; do not collapse 90 mm catalyst into whole parked hull offset",
+            "condition_kind": "laden_named_clearance_points",
+            "locator": "indexed printed p55",
+            "source": "classic10idx",
+            "unit": "mm",
+            "value": {
+              "auxiliary_muffler": 120,
+              "catalyst": 90,
+              "front_crossmember": 159,
+              "oil_pan": 164,
+              "rear_beam": 154
+            }
+          }
+        ],
+        "manufacturing_cg": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact mass-distribution CG height/spring/damper data, no manufacturer fit.",
+            "condition_kind": "factory_center_of_gravity",
+            "locator": null,
+            "source": null,
+            "unit": "m",
+            "value": null
+          }
+        ],
+        "rated_gross_mass": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "Family 2105/2107 RMM, not older carb 1430",
+            "condition_kind": "rated_gross_vehicle",
+            "locator": "indexed printed p55",
+            "source": "classic10idx",
+            "unit": "kg",
+            "value": 1460
+          }
+        ],
+        "rear_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "Exact 2010 RMM does not determine axle cap.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "related_variant_zero_to_100": [
+          {
+            "applicability": "related_wrong_trim",
+            "condition": "Actual result for -20/21067 only, not exact -30/21067-20.",
+            "condition_kind": "manufacturer_0_100_other_trim",
+            "locator": "printed p63, 21074-20 row",
+            "source": "classic07",
+            "unit": "s",
+            "value": 16
+          }
+        ],
+        "reverse_ratio": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Rounded service family table",
+            "condition_kind": "manual_reverse_ratio",
+            "locator": "Transmission comparison table",
+            "source": "classiclate",
+            "unit": "ratio",
+            "value": 3.53
+          }
+        ],
+        "running_order_mass": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "Family 2105/2107 curb from table, exact conditions not translated by index",
+            "condition_kind": "manual_curb_convention_unstated",
+            "locator": "indexed printed p55",
+            "source": "classic10idx",
+            "unit": "kg",
+            "value": 1060
+          }
+        ],
+        "static_laden_tire_radius": [
+          {
+            "applicability": "unknown",
+            "condition": "175/70R13 does not itself state the loaded deflection.",
+            "condition_kind": "laden_static_tire_radius",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "top_speed": [
+          {
+            "applicability": "same_year_indexed",
+            "condition": "Explicit 21074-30 passenger sedan row among exact group; procedure/payload not available",
+            "condition_kind": "manufacturer_specified_speed",
+            "locator": "indexed printed p59",
+            "source": "classic10idx",
+            "unit": "km/h",
+            "value": 150
+          }
+        ],
+        "track_nominal": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Classic 2107/21074 shell track; exact 2010 rim convention unknown",
+            "condition_kind": "nominal_front_rear_track",
+            "locator": "general geometry table",
+            "source": "classicengspec",
+            "unit": "mm",
+            "value": [
+              1365,
+              1321
+            ]
+          }
+        ],
+        "wheelbase": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Classic 2107/21074 shell, not separate trim homologation",
+            "condition_kind": "wheelbase",
+            "locator": "general geometry table",
+            "source": "classicengspec",
+            "unit": "mm",
+            "value": 2424
+          }
+        ],
+        "zero_to_100": [
+          {
+            "applicability": "unknown",
+            "condition": "Factory 16 s references earlier -20; exact 2010 -30 no fully sourced run.",
+            "condition_kind": "manufacturer_0_100",
+            "locator": null,
+            "source": null,
+            "unit": "s",
+            "value": null
+          }
+        ]
+      },
+      "identity": "21074-30 sedan, exact parts catalogue engine 21067-20, 1568 cm³ MPI, RWD 5MT",
+      "market": "RU",
+      "model_key": "vaz_2107",
+      "real_world_tuning_authorized": false,
+      "release_reconciliation": [
+        "Frozen art dimensions 4145/1620/1446 vs chassis 4145/1620/1435. Broad family support but no exact signed 2010 tolerance; do not redraw by catalog alone.",
+        "Current 1060kg matches 2010 factory manual family index. Current 150mm hull is not pointwise loaded, including 90mm catalyst.",
+        "3.9 exact vehicle application, 116Nm, 3750 and 5000rpm remain modeled rather than verified matching -20."
+      ],
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "visual_change_authorized": false,
+      "year": 2010
+    },
+    "vaz_2110": {
+      "claims": {
+        "body_envelope": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Actual factory album shared sedan drawing; 2004 period press repeats the envelope.",
+            "condition_kind": "length_width_height",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "mm",
+            "value": [
+              4265,
+              1680,
+              1420
+            ]
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "Exact 2004 comparison quotes manufacturer table; no track.",
+            "condition_kind": "length_width_height",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "mm",
+            "value": [
+              4265,
+              1680,
+              1420
+            ]
+          }
+        ],
+        "brake_torque_dry_wet": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact dynamometer curve for tire/road/weather fitment; do not infer from regulatory distance.",
+            "condition_kind": "factory_brake_torque_curve",
+            "locator": null,
+            "source": null,
+            "unit": "Nm",
+            "value": null
+          }
+        ],
+        "braking_reserve_limit": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Separate single-circuit reserve test, not normal stopping distance.",
+            "condition_kind": "loaded_dry_reserve_braking_from_80",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "m",
+            "value": 85
+          }
+        ],
+        "braking_service_limit": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Full permissible mass, smooth dry level asphalt, service brake limit from 80.",
+            "condition_kind": "loaded_dry_service_braking_from_80",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "m",
+            "value": 38
+          }
+        ],
+        "chassis_brakes": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Architecture combines period article p118 and 1999 Ch1; precise ABS/load-specific brake torque not shown.",
+            "condition_kind": "chassis_brake_topology",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "architecture",
+            "value": "MacPherson front, twist beam rear; ventilated disc on 16V front, rear drum, diagonally-split hydraulic, servo"
+          }
+        ],
+        "coastdown_coefficients": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact applicable coefficient/road-load curve for this release identity.",
+            "condition_kind": "regulated_coastdown",
+            "locator": null,
+            "source": null,
+            "unit": "model",
+            "value": null
+          }
+        ],
+        "curb_clearance": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact 2004 point-specific unloaded table established.",
+            "condition_kind": "curb_named_clearance_points",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "effective_rolling_radius": [
+          {
+            "applicability": "unknown",
+            "condition": "265 mm earlier static loaded value is not a dynamic wheel-radius substitution.",
+            "condition_kind": "effective_rolling_tire_radius",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "engine_id": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "21103 uses engine model 2112; this is not the VAZ-2112 hatchback.",
+            "condition_kind": "released_engine_identity",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "identity",
+            "value": "VAZ-2112 1.5 16V"
+          }
+        ],
+        "engine_power": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Exact 2112 engine early GOST 14846 net at 5600.",
+            "condition_kind": "net_rated_power",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "kW",
+            "value": 68
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "Printed rounded 67 kW at 5600; standard not stated.",
+            "condition_kind": "press_rounded_manufacturer_power",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "kW",
+            "value": 67
+          }
+        ],
+        "engine_power_rpm": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Exact 2112 engine early GOST.",
+            "condition_kind": "net_rated_power_speed",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "rpm",
+            "value": 5600
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "Period table engine speed, test not a new torque map.",
+            "condition_kind": "net_rated_power_speed",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "rpm",
+            "value": 5600
+          }
+        ],
+        "engine_torque": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Early 2112 GOST 14846 at 3700–3900 range.",
+            "condition_kind": "net_peak_torque",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "Nm",
+            "value": 128.3
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "Rounded press table and later workshop agree near 127.5; specification standard underdetermined.",
+            "condition_kind": "press_quoted_manufacturer_torque",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "Nm",
+            "value": 127.5
+          }
+        ],
+        "engine_torque_rpm": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "3800 native is calibration midpoint, not exact published peak.",
+            "condition_kind": "net_peak_torque_speed_band",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "rpm",
+            "value": [
+              3700,
+              3900
+            ]
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "Exact period article's quoted peak speed; standard not stated.",
+            "condition_kind": "net_peak_torque_speed",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "rpm",
+            "value": 3700
+          }
+        ],
+        "exact_2004_track": [
+          {
+            "applicability": "unknown",
+            "condition": "Earlier factory 1400/1370 vs matching secondary 1410/1380. Need exact 2004 fitment homologation to resolve; preserve current art/physics registration.",
+            "condition_kind": "nominal_front_rear_track",
+            "locator": null,
+            "source": null,
+            "unit": "mm",
+            "value": null
+          }
+        ],
+        "factory_tire": [
+          {
+            "applicability": "same_year_secondary",
+            "condition": "2004 comparison tyre fitment only; not sole approved size.",
+            "condition_kind": "period_reported_tire",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "fitment",
+            "value": "185/60R14"
+          },
+          {
+            "applicability": "same_model_secondary",
+            "condition": "Period model-catalogue fitment, not measured 185/60R14 press car.",
+            "condition_kind": "catalogue_tire_fitment",
+            "locator": "same period trim rows, chassis & tyres",
+            "source": "2110catalog04",
+            "unit": "fitment",
+            "value": "175/65R14"
+          }
+        ],
+        "final_drive": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Manual lists both; actual 2004 exact gearbox not shown.",
+            "condition_kind": "available_final_drive_options",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "ratio",
+            "value": [
+              3.706,
+              3.937
+            ]
+          }
+        ],
+        "front_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact trim/year road homologation plate found.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "fuel_combined": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Family mixed-cycle reference, not exact 2004 homologation or field result.",
+            "condition_kind": "regulatory_lab_combined",
+            "locator": "engine 2112 table, mixed cycle",
+            "source": "vazbook2110",
+            "unit": "L/100km",
+            "value": 7.4
+          }
+        ],
+        "fuel_tank": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Early sedan family value; no separately measured exact 2004 tank on test.",
+            "condition_kind": "nominal_fill_family_value",
+            "locator": "appendix 4, fill capacities",
+            "source": "service99",
+            "unit": "L",
+            "value": 43
+          }
+        ],
+        "fuel_type": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Applicable to early injection model with catalyst; not for carb models.",
+            "condition_kind": "manufacturer_fuel_grade",
+            "locator": "appendix 4 fuel footnote",
+            "source": "service99",
+            "unit": "fuel",
+            "value": "Unleaded RON 95"
+          }
+        ],
+        "gear_ratios": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "FWD two-shaft 5MT, shared family application.",
+            "condition_kind": "manual_forward_gears",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "ratio",
+            "value": [
+              3.636,
+              1.95,
+              1.357,
+              0.941,
+              0.784
+            ]
+          }
+        ],
+        "laden_clearance_points": [
+          {
+            "applicability": "family_secondary",
+            "condition": "Different measuring points; curated secondary table does not make them one underbody minimum. Read shadow note page before selecting.",
+            "condition_kind": "named_clearance_unknown_load",
+            "locator": "body/road clearance table, 2112 sedan engine column",
+            "source": "vazbook2110",
+            "unit": "mm",
+            "value": {
+              "catalyst": 130,
+              "muffler": 140,
+              "oil_pan": 165
+            }
+          }
+        ],
+        "manufacturing_cg": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact mass-distribution CG height/spring/damper data, no manufacturer fit.",
+            "condition_kind": "factory_center_of_gravity",
+            "locator": null,
+            "source": null,
+            "unit": "m",
+            "value": null
+          }
+        ],
+        "payload": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Shared useful mass row; can illustrate 1035+475=1510 but not homologation axle/full caps.",
+            "condition_kind": "published_useful_mass",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "kg",
+            "value": 475
+          }
+        ],
+        "rated_gross_mass": [
+          {
+            "applicability": "unknown",
+            "condition": "An arithmetic total from the older album is not a matching 2004 plate value.",
+            "condition_kind": "rated_gross_vehicle",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "rear_axle_cap": [
+          {
+            "applicability": "unknown",
+            "condition": "No exact trim/year road homologation plate found.",
+            "condition_kind": "individual_axle_cap",
+            "locator": null,
+            "source": null,
+            "unit": "kg",
+            "value": null
+          }
+        ],
+        "reverse_ratio": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Five-forward manual family.",
+            "condition_kind": "manual_reverse_ratio",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "ratio",
+            "value": 3.5
+          }
+        ],
+        "running_order_mass": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "1998 21103 dedicated column; 2004 period press quotes 1050, convention and options unresolved.",
+            "condition_kind": "manual_curb_convention_unstated",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "kg",
+            "value": 1035
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "2004 table curb reference; option and fuel convention unresolved.",
+            "condition_kind": "manual_curb_convention_unstated",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "kg",
+            "value": 1050
+          }
+        ],
+        "static_laden_tire_radius": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Reference radius for geometry drawings at RMM, not effective dynamic rolling",
+            "condition_kind": "laden_static_tire_radius",
+            "locator": "section I pp9–11, VAZ-21103 column; braking section for circuit",
+            "source": "service99",
+            "unit": "mm",
+            "value": 265
+          }
+        ],
+        "top_speed": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Factory dedicated 21103 column; exact payload and conditions not specified for this row.",
+            "condition_kind": "manufacturer_specified_speed",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "km/h",
+            "value": 185
+          },
+          {
+            "applicability": "same_year_secondary",
+            "condition": "Factory data reproduced by magazine for test comparison, not necessarily magazine measurement.",
+            "condition_kind": "manufacturer_specified_speed",
+            "locator": "March 2004 pp118–122; quoted manufacturer data p118",
+            "source": "zr04",
+            "unit": "km/h",
+            "value": 185
+          }
+        ],
+        "track_nominal": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Direct earlier factory 21103 album. Different 2004 fitment/caliper protocol not ruled out.",
+            "condition_kind": "nominal_front_rear_track",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "mm",
+            "value": [
+              1400,
+              1370
+            ]
+          },
+          {
+            "applicability": "same_model_secondary",
+            "condition": "Supports existing stage choice as secondary, but conflicts with original 1998 producer; no third-party geometry surface edit authorized/supported.",
+            "condition_kind": "nominal_front_rear_track",
+            "locator": "September 1997–September 2004 21103/2112, dimensions",
+            "source": "2110catalog04",
+            "unit": "mm",
+            "value": [
+              1410,
+              1380
+            ]
+          }
+        ],
+        "wheelbase": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Factory 1998 exact model, older homologation year; no contradicting exact 2004 WB.",
+            "condition_kind": "wheelbase",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "mm",
+            "value": 2492
+          }
+        ],
+        "zero_to_100": [
+          {
+            "applicability": "adjacent_same_model",
+            "condition": "Factory full-mass transmission-shift protocol, not a curb stop-watch standard.",
+            "condition_kind": "full_mass_shifted_0_100",
+            "locator": "PDF p3, 21103 column and common sedan geometry table",
+            "source": "album98",
+            "unit": "s",
+            "value": 12.5
+          }
+        ]
+      },
+      "identity": "21103 four-door sedan, exact 2112 1499 cm³ 16-valve MPI, FWD 5MT; not 1.6 21124/21104",
+      "market": "RU",
+      "model_key": "vaz_2110",
+      "real_world_tuning_authorized": false,
+      "release_reconciliation": [
+        "Original 1998 exact trim factory album 1400/1370 vs current native and approved art 1410/1380 plus contemporary-family catalogue confirmation. Keep both; 5 mm each hub disagreement vs early original is not release-internal mismatch.",
+        "1998 1035 kg vs 2004 period press 1050, unknown same mass convention; do not tune aero from this delta.",
+        "1999 net 68/128.3@3700–3900 vs 2004 table near 67/127.5@3700; 5600 common. Do not promote standards or rounded torque into an exact whole-map tune."
+      ],
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "visual_change_authorized": false,
+      "year": 2004
+    }
+  },
+  "not_stock_or_runtime_mutation": true,
+  "release_inputs_sha256": {
+    "generated/manifest.json": "221e79bcb614a50713a6397302c5c8c8dece62bdecea93dc0b7ff1a3696634e1",
+    "integration-manifest.json": "239d16c2e1e03c890e0a5c39f6bcac40f32c679fe396004bdb7d1f1d021593c5",
+    "runtime/chassis/chassis_catalog.gd": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "runtime/powertrain/powertrain_specs.json": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f"
+  },
+  "request_commit": "2fe6f01aeb0547c88a7c6fa5addbfb45d123aa56",
+  "schema": "orom.lr129.east-trim-evidence/1",
+  "sources": {
+    "2110catalog04": {
+      "access_note": "Dates/engine reported for matching 2004 body family; track and fitment secondary only, no vehicle-specific approval plate.",
+      "author": "Drom catalogue",
+      "canonical_url": null,
+      "class": "secondary_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2110"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "Drom period catalogue, VAZ-21103/2112 through September 2004",
+      "url": "https://www.drom.ru/catalog/lada/2110/201269/"
+    },
+    "album98": {
+      "access_note": "Visible original imprint is 1998; third-party conversion's claimed 2001 date is not adopted. Exact model code, earlier year.",
+      "author": "AO AVTOVAZ, Tolyatti",
+      "canonical_url": null,
+      "class": "manufacturer_document",
+      "market": "RU",
+      "models": [
+        "vaz_2110"
+      ],
+      "publication_year": 1998,
+      "source_sha256": null,
+      "title": "Illustrated album LADA 110/111/112, original Russian edition actually dated 1998",
+      "url": "https://www.ladaklub.com/manualy/obrazova101112/VAZ2110_2111_2112.pdf"
+    },
+    "classic06geometry": {
+      "access_note": "Geometry lead only, prior release citation; unreachable during this audit. Do not call exact 1985 factory proof.",
+      "author": "Technical album presented in LR127; primary imprint not recovered in LR129",
+      "canonical_url": null,
+      "class": "unverified_reference",
+      "market": "USSR",
+      "models": [
+        "vaz_2106"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "Period technical album for VAZ-2103/06",
+      "url": "https://s1.avtoclassika.com/uploads/docs/car/26/docs/album-vaz-2103-06-doc.pdf"
+    },
+    "classic07": {
+      "access_note": "Earlier released variant, not an alternate source of exact -30 tuning.",
+      "author": "OAO AVTOVAZ",
+      "canonical_url": null,
+      "class": "manufacturer_document",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": 2007,
+      "source_sha256": null,
+      "title": "LADA 2105/2107 owner's manual (17 October 2007; earlier 21074-20 row)",
+      "url": "https://expertvaz.ru/wp-content/uploads/lib/VAZ_2105.pdf"
+    },
+    "classic10idx": {
+      "access_note": "Original URL unavailable during audit; numerics are page-addressable index entries, not directly consulted factory pages.",
+      "author": "OAO AVTOVAZ; data transcribed by CarDir",
+      "canonical_url": "http://lada.vaz.ru/files/exp_manual/re_lada_2105_24-06-10.pdf",
+      "class": "manufacturer_index",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": 2010,
+      "source_sha256": null,
+      "title": "Index to AVTOVAZ manual; 24 June 2010 edition, September imprint",
+      "url": "https://cardir.ru/istochnik/270/"
+    },
+    "classic10parts": {
+      "access_note": "Indexed factory document reproduction, exact model/engine row; parts list is not a performance specification.",
+      "author": "OAO AVTOVAZ",
+      "canonical_url": null,
+      "class": "manufacturer_document",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": 2010,
+      "source_sha256": null,
+      "title": "LADA 2107 parts catalog (2010); factory applicability table",
+      "url": "https://ru.scribd.com/document/1000240803/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B5%D0%B9-LADA-2107-2010"
+    },
+    "classic11reg": {
+      "access_note": "Family 210740/21067, 2011 entry; full annex not read. Do not promote to -30-specific chassis hardware.",
+      "author": "SATR-FOND; applicant AVTOVAZ",
+      "canonical_url": null,
+      "class": "regulatory_index",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": 2011,
+      "source_sha256": null,
+      "title": "Type-approval ROSS RU.MT02.E05553.P1 (catalogue transcription)",
+      "url": "https://hpt.su/documents/otts/%D1%80%D0%BE%D1%81%D1%81-ru.%D0%BC%D1%8202.%D0%B505553.%D0%BF1.html"
+    },
+    "classic6later": {
+      "access_note": "Useful for family alternatives only: late RON92, alternative axles/wheels, and fifth-gear cycle not applicable to exact 4MT.",
+      "author": "AutoInstruction source transcription",
+      "canonical_url": null,
+      "class": "secondary_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2106"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "VAZ-2106 owner technical table, date/variant not established",
+      "url": "https://autoinstruction.ru/AvtoVAZ/Zhiguli/2106/owner/manual/195894"
+    },
+    "classic6manual": {
+      "access_note": "Section I row, continuation and footnotes; mixed variants and GOST/DIN separate. No guess of publication year.",
+      "author": "VAZ repair manual published scan; imprint/year not established in audit",
+      "canonical_url": null,
+      "class": "period_technical_reference",
+      "market": "USSR",
+      "models": [
+        "vaz_2106"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "VAZ-2106/21061/21063 repair manual scan, section I",
+      "url": "https://djvu.online/file/hIkezOpUWFBAj"
+    },
+    "classicengspec": {
+      "access_note": "Broad family geometry only; hood/catalyst/height conventions not specific to 2010 -30.",
+      "author": "LADAONLINE",
+      "canonical_url": null,
+      "class": "secondary_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "Later manufacturer-family technical comparison; 2107 model archive",
+      "url": "https://www.ladaonline.ru/catalog/index.php?ELEMENT_ID=12587&SECTION_ID=358"
+    },
+    "classiclate": {
+      "access_note": "Earlier 21074/21074-20 material with 5MT figures; not proof of 2010 engine suffix, final drive or specific fitment.",
+      "author": "VazBook publishing service",
+      "canonical_url": null,
+      "class": "secondary_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "VAZ-2107 family specifications table, 21074/-20, digital service handbook",
+      "url": "https://www.vazbook.ru/07/2107/main/service/tehnicheskie-harakteristiki-vaz-2107"
+    },
+    "classicother": {
+      "access_note": "Conflicting suffix mapping; preserve as counterexample and never equate option suffix automatically.",
+      "author": "Drom catalogue",
+      "canonical_url": null,
+      "class": "secondary_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2107"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "Trim-index example -30-013 quoted with 21067-10, not -20",
+      "url": "https://www.drom.ru/catalog/lada/2107/68963/"
+    },
+    "fia6": {
+      "access_note": "Consultation-only competition homologation (1976–1982). Geometry corroboration only where actually identified, not 1985 USSR road authority.",
+      "author": "FIA / Swedish ASN",
+      "canonical_url": null,
+      "class": "competition_homologation",
+      "market": "SE",
+      "models": [
+        "vaz_2106"
+      ],
+      "publication_year": 1976,
+      "source_sha256": null,
+      "title": "FIA historic homologation No. 1680, VAZ 21011/2106 Group 2",
+      "url": "https://historicdb.fia.com/sites/default/files/car_attachment/1600927801/homologation_form_number_1680_group_2.pdf"
+    },
+    "niiat85": {
+      "access_note": "Preface explicitly says manufacturer material as of 1982; printed p28–29. Good period reference but not a 1985-specific VIN/variant homologation.",
+      "author": "RSFSR Ministry of Motor Transport / NIИAT; A. Ponizovkin (ed.)",
+      "canonical_url": null,
+      "class": "government_historical_reference",
+      "market": "USSR",
+      "models": [
+        "vaz_2106"
+      ],
+      "publication_year": 1985,
+      "source_sha256": null,
+      "title": "NIИAT Short Automotive Handbook, tenth edition 1985",
+      "url": "https://djvu.online/file/E7JLHe1SqQfoa"
+    },
+    "niva16": {
+      "access_note": "Signed original scanned; issue 25 July 2016 to expiry 31 October 2018. Applies to 212140 column when not a common engine row.",
+      "author": "SATR-FOND / Rosstandart; applicant AVTOVAZ",
+      "canonical_url": null,
+      "class": "original_regulatory_document",
+      "market": "RU",
+      "models": [
+        "lada_niva_4x4"
+      ],
+      "publication_year": 2016,
+      "source_sha256": null,
+      "title": "Original EAEU/Rosstandart type approval TC RU E-RU.MT02.00271.P2",
+      "url": "https://ruscoc.ru/ru/home/lada-2121-2131-sertifikat-tc-ru-e-ru-mt02-00271/TC%20RU%20E-RU.MT02.00271.P2-original.pdf"
+    },
+    "niva18": {
+      "access_note": "Factory manual mirror; earlier point-specific clearance protocol and figure 55.",
+      "author": "AO AVTOVAZ",
+      "canonical_url": null,
+      "class": "manufacturer_document",
+      "market": "RU",
+      "models": [
+        "lada_niva_4x4"
+      ],
+      "publication_year": 2018,
+      "source_sha256": null,
+      "title": "LADA 4×4 owner's manual; 30 May 2018 edition",
+      "url": "https://www.niva-faq.msk.ru/tehnika/obsch/lada_4x4_re_30_05_2018.pdf"
+    },
+    "niva19": {
+      "access_note": "Full mirrored factory document read; imprint confirms exact edition and RUS designation. Host PDF path not assumed to be a digest.",
+      "author": "AO AVTOVAZ",
+      "canonical_url": "https://static.lada.ru/files/manuals/lada_4x4_re_04_06_2019.pdf",
+      "class": "manufacturer_document",
+      "market": "RU",
+      "models": [
+        "lada_niva_4x4"
+      ],
+      "publication_year": 2019,
+      "source_sha256": null,
+      "title": "LADA 4×4 owner's manual; 04 June 2019 edition; July 2019 imprint",
+      "url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf"
+    },
+    "niva19reg": {
+      "access_note": "December 2019 index only; another destination also listed, no authorization to sign in, buy, or infer unretrieved annex numerics.",
+      "author": "SATR-FOND; applicant AVTOVAZ",
+      "canonical_url": null,
+      "class": "regulatory_index",
+      "market": "RU",
+      "models": [
+        "lada_niva_4x4"
+      ],
+      "publication_year": 2019,
+      "source_sha256": null,
+      "title": "EAEU type approval TC RU E-RU.MT02.00271.R9 (public catalogue transcription)",
+      "url": "https://bazaotts.ru/otts/ts-ru-e-ru-mt02-00271-r9"
+    },
+    "service99": {
+      "access_note": "Original printed comparison, including explicit 21103 column. Not a verified 2004 regulatory homologation.",
+      "author": "Ignatov et al.; archive OCR of printed manual",
+      "canonical_url": null,
+      "class": "period_technical_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2110"
+      ],
+      "publication_year": 1999,
+      "source_sha256": null,
+      "title": "Workshop manual by Ignatov et al.; VAZ-2110, 2111 and 2112",
+      "url": "https://djvu.online/file/9CZSZj0SzK67H"
+    },
+    "vazbook2110": {
+      "access_note": "Table headings include both engine revisions; 21124 is not a replacement for 2112. Transcribed scope and measurement load not pinned.",
+      "author": "VazBook publishing service",
+      "canonical_url": null,
+      "class": "secondary_reference",
+      "market": "RU",
+      "models": [
+        "vaz_2110"
+      ],
+      "publication_year": null,
+      "source_sha256": null,
+      "title": "Factory-attributed VAZ-2110 service technical tables, 2112 vs 21124",
+      "url": "https://www.vazbook.ru/10/2110/main/service/tehnicheskie-harakteristiki-avtomobiley-po-dannym-izgotovitelya"
+    },
+    "zr04": {
+      "access_note": "Cross-check period specification; OCR is uneven so ambiguous figures are not asserted as measured.",
+      "author": "A. Budkin and V. Kryuchkov / Za Rulem",
+      "canonical_url": null,
+      "class": "contemporary_press_quoted_manufacturer",
+      "market": "RU",
+      "models": [
+        "vaz_2110"
+      ],
+      "publication_year": 2004,
+      "source_sha256": null,
+      "title": "Za Rulem, March 2004, Desyatyi Val; exact 21103 on test, manufacturer data table",
+      "url": "https://www.zr.ru/archive/zr/2004/03/diesiatyi-val"
+    }
+  }
+}

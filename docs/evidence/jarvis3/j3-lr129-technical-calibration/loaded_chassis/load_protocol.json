@@ -1,0 +1,202 @@
+{
+  "backend": "JoltPhysicsDirectSpaceState3D",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "models": [
+    {
+      "axle_source": {
+        "front_cap_kg": 835,
+        "grade": "same_body_market_year_oem_cap_not_measured_load",
+        "note": "Synthetic midpoint between gross minus rear cap and front cap. Neither cap is an actual laden axle share.",
+        "rear_cap_kg": 820,
+        "tested_front_target_kg": 812.5,
+        "tested_rear_target_kg": 797.5,
+        "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=2"
+      },
+      "id": "opel_astra_g",
+      "laden_basis": "OEM February 2007 Poland Classic II five-door max 1610 kg; 1145 kg EC mass incl. driver/luggage; curb predecessor inferred -75 kg",
+      "laden_kg": 1610,
+      "predecessor_mass_kg": 1070,
+      "source_url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=2",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5"
+    },
+    {
+      "axle_source": {
+        "federal_family_approval_url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json",
+        "federal_family_range_not_treated_as_single_trim": true,
+        "front_cap_kg": 1045,
+        "grade": "normal-base_owner-manual_explicit_caps_supported_by_swb_lwb_family_fedro",
+        "rear_cap_kg": 1310,
+        "tested_front_target_kg": 1017.5,
+        "tested_rear_target_kg": 1282.5,
+        "url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya"
+      },
+      "id": "mercedes_s_class_1999",
+      "laden_basis": "SWB S280/S320 owner-manual table reproduction has 1770 EC / 2300 kg max; long wheelbase 1800 / 2330 excluded",
+      "laden_kg": 2300,
+      "predecessor_mass_kg": 1695,
+      "source_url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya",
+      "trim_id": "s320_w220_065_1999_de_m112_at5"
+    },
+    {
+      "adjacent_axle_context": {
+        "approval": "TC RU E-RU.MT02.00271.P2, 2016\u20132018; not an exact 2019 cap reference",
+        "front_cap_kg": 800,
+        "rear_cap_kg": 870,
+        "used_for_test": false
+      },
+      "clearance_grade": "comparison_context_not_matched",
+      "clearance_min_m": 0.2,
+      "clearance_protocol": "2019 three-door manual loaded at RMM with 315 mm static tire radius (185/75R16); nominal model uses 335mm effective rolling radius and one lower hull box, not the source measurement",
+      "id": "lada_niva_4x4",
+      "laden_basis": "AVTOVAZ June 2019 three-door manual primary 1210 empty / 1610 allowed gross",
+      "laden_kg": 1610,
+      "predecessor_mass_kg": 1210,
+      "source_url": "https://device.report/m/70ca35f7e28c48ea7c54dad72160fc23ee3d332f0a225aabec4510b7bb6019d5.pdf#page=73",
+      "trim_id": "niva_21214_2019_ru_mt5_h4"
+    },
+    {
+      "axle_source": {
+        "front_cap_kg": 1290,
+        "grade": "period_same_body_trim_table_not_exact_individual_load",
+        "note": "Source maxima only bound the chosen synthetic arrangement. Manufacturer NCF family GVW allocation is a separate reference; these targets are not factory data.",
+        "rear_cap_kg": 1800,
+        "tested_front_target_kg": 1170,
+        "tested_rear_target_kg": 1680,
+        "url": "https://xr793.com/wp-content/uploads/2022/12/2006-Toyota-Land-Cruiser-UK.pdf#page=19"
+      },
+      "clearance_grade": "comparison_context_not_matched",
+      "clearance_min_m": 0.222,
+      "clearance_protocol": "UK period brochure nominal five-door minimum, loading/measurement point not established; cannot compare to gross lower hull proxy",
+      "id": "toyota_prado_120",
+      "laden_basis": "Toyota UK period brochure five-door 4.0 VVT-i 5AT 1910-2080 curb and 2850 GVW; predecessor representative unmeasured 2050kg",
+      "laden_kg": 2850,
+      "predecessor_mass_kg": 2050,
+      "source_url": "https://xr793.com/wp-content/uploads/2022/12/2006-Toyota-Land-Cruiser-UK.pdf#page=19",
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4"
+    },
+    {
+      "clearance_grade": "comparison_context_not_matched",
+      "clearance_min_m": 0.09,
+      "clearance_protocol": "2010 laden at separate underbody points: 159mm front crossmember, 164mm oil pan, 120mm auxiliary muffler, 90mm catalyst, 154mm rear axle beam; no matching part in the chassis hull proxy",
+      "id": "vaz_2107",
+      "laden_basis": "AvtoVAZ June 2010 injection manual indexed p55: 1060 curb / 1460 gross; 1997 brake max is adjacent model family not accepted as exact 2010 protocol",
+      "laden_kg": 1460,
+      "predecessor_mass_kg": 1060,
+      "source_url": "https://cardir.ru/istochnik/270/",
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5"
+    },
+    {
+      "brake_80_dry_max_m": 38.0,
+      "brake_grade": "early_21103_family_outer_bound_2004_exact_equivalence_held",
+      "brake_protocol": "full permitted vehicle mass, service brake, 80 km/h, flat dry level asphalt; common row in period model family table covers 21103",
+      "factory_album_url": "https://www.ladaklub.com/manualy/obrazova101112/VAZ2110_2111_2112.pdf#page=3",
+      "id": "vaz_2110",
+      "laden_basis": "Period 21103 workshop table 1035 curb + 475 payload = 1510; later/other market weight variants not assumed",
+      "laden_kg": 1510,
+      "predecessor_mass_kg": 1035,
+      "source_url": "https://ru.djvu.online/file/9CZSZj0SzK67H",
+      "trim_id": "vaz21103_2004_ru_2112_mt5"
+    },
+    {
+      "axle_source": {
+        "grade": "published_handbook_distribution_not_caps",
+        "note": "NI\u0418AT 1985 handbook from factory contemporary source; this is the published distribution for the table load, not independent caps or a claim of our exact year weighing.",
+        "source_empty_front_rear_kg": [
+          560,
+          485
+        ],
+        "source_laden_front_rear_kg": [
+          662,
+          783
+        ],
+        "tested_front_target_kg": 662,
+        "tested_rear_target_kg": 783,
+        "url": "https://djvu.online/file/E7JLHe1SqQfoa"
+      },
+      "brake_80_dry_max_m": 43.2,
+      "brake_grade": "variant_context_only",
+      "brake_protocol": "full permitted mass, emergency service braking from 80 km/h; exact period tire and track protocol not given in indexed reproduction",
+      "id": "vaz_2106",
+      "laden_basis": "VAZ-2106/21065 owner manual reproduction 1045 vehicle + 400 kg payload and 1445 gross; period/trim difference possible for circa-1985 4-speed",
+      "laden_kg": 1445,
+      "predecessor_mass_kg": 1045,
+      "source_url": "https://autoinstruction.ru/AvtoVAZ/Zhiguli/2106/owner/manual/195894",
+      "trim_id": "vaz2106_1985_su_2106_mt4"
+    },
+    {
+      "id": "daewoo_nexia",
+      "laden_basis": "Daewoo Motor Benelux OEM sales brochure p29 for GL 1.5 SOHC 55kW 5MT four-door: 990 empty / 1530 permitted; pinned predecessor curb estimate 1010 retained. Other market 1460 secondary not substituted.",
+      "laden_kg": 1530,
+      "predecessor_mass_kg": 1010,
+      "source_url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29",
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5"
+    }
+  ],
+  "native_integrity_bounds": {
+    "actual_mass_kg": 0.05,
+    "brake_entry_absolute_mps": 0.12,
+    "brake_pair_absolute_mps": 0.14,
+    "brake_upper_bound_resolution_margin_m": 0.5,
+    "clearance_proxy_resolution_margin_m": 0.01,
+    "friction_circle_absolute_n": 0.08,
+    "source_axle_target_absolute_kg": 10.0,
+    "spring_prediction_m_per_axle": 0.006,
+    "static_tyre_support_relative": 0.03
+  },
+  "owner_directive_commit": "2fe6f01aeb0547c88a7c6fa5addbfb45d123aa56",
+  "physics_hz": 60,
+  "published_predecessor_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "published_predecessor_tree": "6e980ce8ddffe1af5834007324ec9c9740115ccf",
+  "schema": "orom.lr129.loaded-chassis-protocol/1",
+  "setup": {
+    "ballast_box_width_height_length_m": [
+      1.1,
+      0.4,
+      1.2
+    ],
+    "ballast_center": "same center as curb in all three axes; no invented passengers/Cg",
+    "brake_from_kmh": 80.0,
+    "cleat_height_m": 0.07,
+    "grade": {
+      "degrees": 10.0,
+      "surface": "packed_dirt",
+      "time_s": 3.0,
+      "torque_normalized_by_curb_accel_mps2": 4.1,
+      "wetness": 0.35
+    },
+    "launch_deadline_s": 16.0,
+    "service_brake_deadline_s": 10.0,
+    "stop_threshold_mps": 0.1,
+    "surfaces": [
+      {
+        "name": "dry",
+        "tag": "dry_asphalt",
+        "wetness": 0.0
+      },
+      {
+        "name": "wet",
+        "tag": "dry_asphalt",
+        "wetness": 1.0
+      },
+      {
+        "name": "gravel",
+        "tag": "gravel",
+        "wetness": 0.0
+      }
+    ]
+  },
+  "source_files": {
+    "runtime/chassis/chassis_catalog.gd": "fad2e30c558a4c5ba9c8f93bba2b97f21b463feeb156c097504b8db7db79644b",
+    "runtime/chassis/road_chassis_3d.gd": "f20fa35b986d1af21b9a2465f464e3fda7986d35f90895985d7f319746075bcf"
+  },
+  "source_git_objects": {
+    "runtime/chassis/chassis_catalog.gd": {
+      "blob": "954b764c86345928ac4b70391747f17dab9284c1",
+      "path": "prototypes/jarvis3/j3-lr127-rural-fleet/lanes/chassis/chassis_catalog.gd"
+    },
+    "runtime/chassis/road_chassis_3d.gd": {
+      "blob": "246a4b4f7340666a69575b4b80fd59ddb6bca10f",
+      "path": "prototypes/jarvis3/j3-lr127-rural-fleet/lanes/chassis/road_chassis_3d.gd"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "models": {
+    "toyota_prado_120": {
+      "peak_power": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_power",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "kW",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_power_kW",
+        "value": 183,
+        "year": 2006
+      },
+      "peak_power_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_power_rpm",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_power_rpm",
+        "value": 5200,
+        "year": 2006
+      },
+      "peak_torque": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_torque",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "Nm",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_torque_Nm",
+        "value": 380,
+        "year": 2006
+      },
+      "peak_torque_rpm": {
+        "conditions": {
+          "engine_output_convention": "quoted_manufacturer_engine_crank_maximum"
+        },
+        "edition_scope": "dec_2006_euro_iv_announced_sale_jan_2007",
+        "engine_code": "1GR-FE",
+        "evidence_class": "pinned_parameter",
+        "market": "UK",
+        "metric": "peak_torque_rpm",
+        "model_key": "toyota_prado_120",
+        "native": {
+          "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+          "producer_sha256": "9369998b28a6bca2a8fb8d2a2fbb7035af93878aa5019e24db34ff866bfcb64f",
+          "result_observed": false,
+          "scope": "released_profile_declaration"
+        },
+        "role": "measurement",
+        "schema": "orom.lr129.acceptance-observation/1",
+        "transmission": "AT5",
+        "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+        "unit": "rpm",
+        "upstream_json_pointer": "/models/toyota_prado_120/engine_calibration/peak_torque_rpm",
+        "value": 3800,
+        "year": 2006
+      }
+    }
+  }
+}

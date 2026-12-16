@@ -1,0 +1,350 @@
+{
+  "models": {
+    "daewoo_nexia": {
+      "consumption": {
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "exact_manufacturer",
+        "protocol": "Period Benelux brochure: distinct fixed 90/120 km/h and urban results; not a combined NEDC row",
+        "source": {
+          "document_market": "Benelux, period 1995/96 EU export",
+          "kind": "manufacturer_brochure_archive",
+          "locator": "PDF p. 29 technical table, four-door GL 1.5 8v SOHC 55 kW 5MT; AutoWeek catalog lists brochure",
+          "title": "Daewoo Motor Benelux Nexia brochure",
+          "url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29"
+        },
+        "unit": "cL_per_100_km",
+        "values": {
+          "fixed_120_km_h": 650,
+          "fixed_90_km_h": 530,
+          "urban": 880
+        }
+      },
+      "market": "European export, Daewoo Nexia four-door GL G15MF petrol 55 kW 5MT",
+      "tank": {
+        "basis": "Four-door GL 8-valve capacity, not later Nexia 16-valve geometry. Original manufacturer brochure held in a public archive.",
+        "confidence": "exact_manufacturer",
+        "litres": 50,
+        "source": {
+          "document_market": "Benelux, period 1995/96 EU export",
+          "kind": "manufacturer_brochure_archive",
+          "locator": "PDF p. 29 technical table, four-door GL 1.5 8v SOHC 55 kW 5MT; AutoWeek catalog lists brochure",
+          "title": "Daewoo Motor Benelux Nexia brochure",
+          "url": "https://www.autoweek.nl/autobrochures/download/2813/#page=29"
+        }
+      },
+      "trim_id": "nexia_n100_1996_eu_g15mf_mt5",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "No combined value inferred. Market brochure archive page was reviewed independently."
+      ]
+    },
+    "lada_niva_4x4": {
+      "consumption": {
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "exact_manufacturer",
+        "protocol": "AvtoVAZ mixed-cycle laboratory special methodology; not identified with our roller",
+        "source": {
+          "document_market": "Russia",
+          "kind": "manufacturer_manual",
+          "locator": "Printed pp. 76–77; 3-door engine 21214 mixed-cycle row and lab caveat",
+          "title": "AvtoVAZ 2019 LADA 4x4 operating manual",
+          "url": "https://static.lada.ru/files/manuals/lada_4x4_re_04_06_2019.pdf#page=78"
+        },
+        "unit": "cL_per_100_km",
+        "values": {
+          "combined": 990
+        }
+      },
+      "market": "Russia, AvtoVAZ 2019 LADA 4x4 21214 3-door 1.69 5MT H4",
+      "tank": {
+        "basis": "Includes reserve. 65 L explicitly applies to the five-door variants only.",
+        "confidence": "exact_manufacturer",
+        "litres": 42,
+        "source": {
+          "document_market": "Russia",
+          "kind": "manufacturer_manual",
+          "locator": "Printed p. 79; 42 L including reserve; footnote 65 L for five doors",
+          "title": "AvtoVAZ 2019 LADA 4x4 operating manual",
+          "url": "https://static.lada.ru/files/manuals/lada_4x4_re_04_06_2019.pdf#page=80"
+        }
+      },
+      "trim_id": "niva_21214_2019_ru_mt5_h4",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "Do not extrapolate urban/extra-urban from the combined 2019 line."
+      ]
+    },
+    "mercedes_s_class_1999": {
+      "consumption": {
+        "alternate_context": {
+          "confidence": "manufacturer_family_transcription",
+          "protocol": "W220 reproduced European urban/extra-urban/combined table; exact German 1999 issue not verified",
+          "source": {
+            "document_market": "European W220 family; reproduction not a dated 1999 German brochure",
+            "kind": "manufacturer_manual_transcription",
+            "locator": "Fuel tank table; gasoline S320 row in fuel consumption table",
+            "title": "Mercedes W220 owner-manual specification table, web transcription",
+            "url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya"
+          },
+          "unit": "cL_per_100_km",
+          "values": {
+            "combined": 1100,
+            "extra_urban": 800,
+            "urban": 1620
+          }
+        },
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "original_homologation_variant_shared",
+        "protocol": "EC approval e1*93/116*1712*00, Swiss FEDRO associated homologation gearboxEmissions1",
+        "source": {
+          "document_market": "Switzerland / linked EC approval; joint short and long W220 petrol approval",
+          "kind": "government_original",
+          "locator": "gearboxEmissions1, a5, 11.5 L/100 km and 276 g/km; linked engine M112.944; Baumuster 220.065/.165",
+          "sha256": "73ae84060a5eb0cf150a4b11f9d6551c85df13ff948068a8a31a8c3b1dbdfd08",
+          "title": "Swiss Federal Roads Office (FEDRO/ASTRA) type approval MV_1MC638",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4100-json-Files/MV_1MC638.json"
+        },
+        "unit": "cL_per_100_km",
+        "values": {
+          "combined": 1150
+        }
+      },
+      "market": "Germany/Europe 1999 short S 320 W220.065 3.2 petrol 5AT",
+      "tank": {
+        "basis": "About 88 L, not the reserve or independently measured usable liters.",
+        "confidence": "manufacturer_family_transcription",
+        "litres": 88,
+        "source": {
+          "document_market": "European W220 family; reproduction not a dated 1999 German brochure",
+          "kind": "manufacturer_manual_transcription",
+          "locator": "Fuel tank table; gasoline S320 row in fuel consumption table",
+          "title": "Mercedes W220 owner-manual specification table, web transcription",
+          "url": "https://www.mercedesman.ru/en/S-Class/W220/main/manual/specifikacii-i-razmery-avtomobilya"
+        }
+      },
+      "trim_id": "s320_w220_065_1999_de_m112_at5",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "Official linked Swiss+EC value covers both wheelbases (not a separate 1999 German issue). The transcription is not averaged with it; exact SA ski-bag tank/trim-specific usable volume remains held."
+      ]
+    },
+    "opel_astra_g": {
+      "consumption": {
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "exact_manufacturer",
+        "protocol": "1999/100/EC as designated in GM Poland chart",
+        "source": {
+          "document_market": "Poland",
+          "kind": "manufacturer_sheet_mirror",
+          "locator": "PDF page 3, 1598 cc 76 kW 5MT petrol column",
+          "title": "General Motors Poland Astra Classic II technical sheet, February 2007",
+          "url": "https://dixi-car.pl/doc/opel-astra-classic-dane.pdf#page=3"
+        },
+        "unit": "cL_per_100_km",
+        "values": {
+          "combined": 660,
+          "extra_urban": 540,
+          "urban": 860
+        }
+      },
+      "market": "Poland, 2007 Astra G Classic II five-door Z16XEP 5MT",
+      "tank": {
+        "basis": "Nominal; supported by G-family manual; selected PL sheet does not state tank.",
+        "confidence": "manufacturer_family_edition",
+        "litres": 52,
+        "source": {
+          "document_market": "Czech edition; same G engine family, not the 2007 PL datasheet",
+          "kind": "manufacturer_manual_mirror",
+          "locator": "PDF page 270, Z16XE/Z16XEP and nominal fuel-tank table",
+          "title": "Opel Astra G operating guide, Czech edition",
+          "url": "https://autotrip.cz/wp-content/uploads/2023/04/Navod-k-obsluze-Opel-Astra-G.pdf#page=270"
+        }
+      },
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "Independent PL 2007 5-door exact fuel tank printing not located; not using Astra H."
+      ]
+    },
+    "toyota_prado_120": {
+      "consumption": {
+        "alternate_context": {
+          "combined_cL_per_100_km": 1270,
+          "scope": "Separate 2006 product figure; 22.2 mpg and 305 g/km identify the prior release, different from later 22.8 mpg and 291 g/km.",
+          "source": {
+            "document_market": "United Kingdom five-door; effective emissions revision not shown in the factsheet",
+            "kind": "manufacturer_sheet_mirror",
+            "locator": "PDF p. 2, dimensions/capacity and separate combined 4.0 V6 petrol automatic figure",
+            "title": "Toyota GB Land Cruiser five-door fact sheet",
+            "url": "https://xr793.com/wp-content/uploads/2022/12/2007-Toyota-Land-Cruiser-5-Door-Specs-UK.pdf#page=2"
+          }
+        },
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "exact_manufacturer",
+        "conversion": "(4.54609 L/Imperial gallon)/(1.609344 km/mile)*100/mpg; nearest cL",
+        "converted_cL_per_100_km": {
+          "combined": 1239,
+          "extra_urban": 981,
+          "urban": 1671
+        },
+        "protocol": "Toyota GB Euro IV homologation-style urban/extra-urban/combined figures; not a steady road test",
+        "source": {
+          "document_market": "United Kingdom, Euro IV January 2007 retail",
+          "kind": "manufacturer_release",
+          "locator": "Performance table, rightmost V6 petrol 5A/T 5dr; LC5 petrol price row",
+          "title": "Toyota GB, Revised Engines for Toyota Land Cruiser, 22 Dec 2006",
+          "url": "https://media.toyota.co.uk/revised-engines-for-toyota-land-cruiser/"
+        },
+        "unit": "tenth_Imperial_mpg",
+        "values": {
+          "combined": 228,
+          "extra_urban": 288,
+          "urban": 169
+        }
+      },
+      "market": "UK, December 2006 published Euro IV LC5 4.0 V6 five-door 5AT, January 2007 retail",
+      "tank": {
+        "basis": "Five-door Toyota GB; 87 L nominal, independently not a measured refill. 19.14 Imperial gallons is consistent.",
+        "confidence": "exact_manufacturer",
+        "litres": 87,
+        "source": {
+          "document_market": "United Kingdom five-door; effective emissions revision not shown in the factsheet",
+          "kind": "manufacturer_sheet_mirror",
+          "locator": "PDF p. 2, dimensions/capacity and separate combined 4.0 V6 petrol automatic figure",
+          "title": "Toyota GB Land Cruiser five-door fact sheet",
+          "url": "https://xr793.com/wp-content/uploads/2022/12/2007-Toyota-Land-Cruiser-5-Door-Specs-UK.pdf#page=2"
+        }
+      },
+      "trim_id": "prado120_lc5_2006_uk_1grfe_at5_h4",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "No source-matched idle or BSFC map; no evidence for a 1KD-FTV substitution."
+      ]
+    },
+    "vaz_2106": {
+      "consumption": {
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "period_institute_control_case",
+        "protocol": "Period NIИAT control check at fixed 80 km/h, not an operating norm or urban/combined cycle",
+        "source": {
+          "document_market": "USSR, 1985",
+          "kind": "period_institute_original",
+          "locator": "Printed pp. 28–29, VAZ-2106 column; 80 km/h control check and refill volumes",
+          "title": "NIИAT Short Automobile Handbook, 1985 edition",
+          "url": "https://djvu.online/file/E7JLHe1SqQfoa"
+        },
+        "unit": "cL_per_100_km",
+        "values": {
+          "fixed_80_km_h": 850
+        }
+      },
+      "market": "USSR, circa-1985 VAZ-2106 1.57 carburetor 4MT",
+      "tank": {
+        "basis": "Period refilling-volume table for sedan family; this is not available dynamic volume.",
+        "confidence": "period_institute_spec",
+        "litres": 39,
+        "source": {
+          "document_market": "USSR, 1985",
+          "kind": "period_institute_original",
+          "locator": "Printed pp. 28–29, VAZ-2106 column; 80 km/h control check and refill volumes",
+          "title": "NIИAT Short Automobile Handbook, 1985 edition",
+          "url": "https://djvu.online/file/E7JLHe1SqQfoa"
+        }
+      },
+      "trim_id": "vaz2106_1985_su_2106_mt4",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "NIИAT condition is at full reference mass; our 72 km/h simulated roller does not qualify."
+      ]
+    },
+    "vaz_2107": {
+      "consumption": {
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "unknown_exact_trim",
+        "excluded_context": {
+          "norm_cL_per_100_km": 890,
+          "scope": "Administrative baseline 8.9 for 21074/21067 5MT, does not distinguish -20 suffix or certify a driving cycle. Not silently used for 21074-30.",
+          "source": {
+            "document_market": "Russia",
+            "kind": "government_norm_document",
+            "locator": "Domestic passenger vehicle baseline table; edition/file version varies",
+            "title": "Russian transport ministry AM-23-r baseline reference, reproduced document",
+            "url": "https://files.stroyinf.ru/Data2/1/4293835/4293835172.htm"
+          }
+        },
+        "protocol": "No verified matching manufacturer's cycle for 21074-30/21067-20 from this pass",
+        "source": {
+          "document_market": "Russia",
+          "kind": "manufacturer_manual_transcription",
+          "locator": "Printed p. 60 fill capacities, 39 (42); p. 58 engine variant, p. 59 differing interval rows",
+          "title": "AvtoVAZ 2010 LADA 2104/2105/2107 operating manual indexed by CarDir",
+          "url": "https://cardir.ru/istochnik/270/"
+        },
+        "unit": "cL_per_100_km",
+        "values": {}
+      },
+      "market": "Russia, LADA 21074-30 21067-20 injected 5MT",
+      "tank": {
+        "alternatives_litres": [
+          39,
+          42
+        ],
+        "basis": "Manual family lists 39 (42); the toy uses 39. Do not assert exact variant/fill coordinate without a confirmed footnote.",
+        "confidence": "manufacturer_variant_ambiguous",
+        "litres": 39,
+        "source": {
+          "document_market": "Russia",
+          "kind": "manufacturer_manual_transcription",
+          "locator": "Printed p. 60 fill capacities, 39 (42); p. 58 engine variant, p. 59 differing interval rows",
+          "title": "AvtoVAZ 2010 LADA 2104/2105/2107 operating manual indexed by CarDir",
+          "url": "https://cardir.ru/istochnik/270/"
+        }
+      },
+      "trim_id": "vaz21074_30_2010_ru_21067_20_mt5",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "No numeric factory fuel-economy figure applied; 2106-carb and 2104-family figures are not silently copied."
+      ]
+    },
+    "vaz_2110": {
+      "consumption": {
+        "comparable_to_native_72_km_h_roll": false,
+        "confidence": "period_factory_data_same_engine_family",
+        "protocol": "Period factory values reproduced by Za Rulem: fixed 90/120 km/h and urban; not modern combined",
+        "source": {
+          "document_market": "Russia; printed early 21103 family",
+          "kind": "manufacturer_table_reproduced_by_period_publisher",
+          "locator": "Main vehicle parameters, manufacturer-supplied data; VAZ-2112 engine rightmost column",
+          "title": "Za Rulem 2002 factory-data table for the 21103 1.5 16-valve",
+          "url": "https://www.zr.ru/content/articles/6455-volga_gaz-3110_vaz-21103/"
+        },
+        "unit": "cL_per_100_km",
+        "values": {
+          "fixed_120_km_h": 720,
+          "fixed_90_km_h": 550,
+          "urban": 880
+        }
+      },
+      "market": "Russia, 2004 VAZ-21103 2112 1.5 16V 5MT",
+      "tank": {
+        "basis": "Manual refill table is common to the 2110/2111/2112 family; 21103 has its own early technical column.",
+        "confidence": "family_technical_manual",
+        "litres": 43,
+        "source": {
+          "document_market": "Russia; early service book, 2004 example not separately certified",
+          "kind": "technical_manual_original_mirror",
+          "locator": "Appendix 4 refill quantities: family fuel tank; initial specification tables identify 21103",
+          "title": "1999 VAZ-2110/2111/2112 service book by Ignatov et al.",
+          "url": "https://ru.djvu.online/file/4QaI11KWsy40S"
+        }
+      },
+      "trim_id": "vaz21103_2004_ru_2112_mt5",
+      "unknowns": [
+        "Exact idle fuel rate, warm-load map and original recordings not established.",
+        "Publication covers early 21103; a separate 2004 certification sheet was not verified."
+      ]
+    }
+  },
+  "schema": "orom.j3.lr129.fuel-reference.v1",
+  "source_scope": "variant and protocol only; no fuel calibration authority"
+}

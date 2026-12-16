@@ -1,0 +1,630 @@
+{
+  "artifacts": {
+    "normalized_reference": {
+      "path": "verification/evidence/merged-reviewed-references.json",
+      "role": "reference",
+      "sha256": "3e34397bef069e147c58b1cc56a94c467c1083aeae76bfffa0085c5257976c4e"
+    },
+    "pinned_configuration": {
+      "path": "verification/evidence/configured-measurements.json",
+      "role": "measurement",
+      "sha256": "5cd1b7a4936943f0a7a23658a73b06a721c57f3b42b3feda8a30e24b7da33033"
+    },
+    "reviewed_isolated_observation": {
+      "path": "verification/evidence/reviewed-isolated-observations.json",
+      "role": "measurement",
+      "sha256": "9566274c632472bc27811f4f7bd10f31e1aea9c506e75a76dd8226aa16549996"
+    }
+  },
+  "baseline_commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "cases": [
+    {
+      "measurement": null,
+      "metric": "height",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/height"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/opel_astra_g/length"
+      },
+      "metric": "length",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/length"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/opel_astra_g/peak_torque"
+      },
+      "metric": "peak_torque",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/peak_torque"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/opel_astra_g/peak_torque_rpm"
+      },
+      "metric": "peak_torque_rpm",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/peak_torque_rpm"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/opel_astra_g/peak_power"
+      },
+      "metric": "peak_power",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/peak_power"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/opel_astra_g/peak_power_rpm"
+      },
+      "metric": "peak_power_rpm",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/peak_power_rpm"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "front_track",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/front_track"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "rear_track",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/rear_track"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/opel_astra_g/wheelbase"
+      },
+      "metric": "wheelbase",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/wheelbase"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "width",
+      "model_key": "opel_astra_g",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/opel_astra_g/width"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/lada_niva_4x4/curb_mass"
+      },
+      "metric": "curb_mass",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/curb_mass"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/lada_niva_4x4/peak_power"
+      },
+      "metric": "peak_power",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/peak_power"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/lada_niva_4x4/peak_power_rpm"
+      },
+      "metric": "peak_power_rpm",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/peak_power_rpm"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "fuel_combined",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/fuel_combined"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/lada_niva_4x4/fuel_capacity"
+      },
+      "metric": "fuel_capacity",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/fuel_capacity"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "maximum_authorized_mass",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/maximum_authorized_mass"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/lada_niva_4x4/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/top_speed"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/lada_niva_4x4/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "lada_niva_4x4",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/lada_niva_4x4/zero_to_100"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/toyota_prado_120/peak_torque"
+      },
+      "metric": "peak_torque",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/peak_torque"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/toyota_prado_120/peak_torque_rpm"
+      },
+      "metric": "peak_torque_rpm",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/peak_torque_rpm"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/toyota_prado_120/peak_power_rpm"
+      },
+      "metric": "peak_power_rpm",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/peak_power_rpm"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "fuel_combined",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/fuel_combined"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "fuel_extraurban",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/fuel_extraurban"
+      }
+    },
+    {
+      "measurement": null,
+      "metric": "fuel_urban",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/fuel_urban"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "pinned_configuration",
+        "pointer": "/models/toyota_prado_120/peak_power"
+      },
+      "metric": "peak_power",
+      "model_key": "toyota_prado_120",
+      "reference": {
+        "artifact_id": "normalized_reference",
+        "pointer": "/models/toyota_prado_120/peak_power"
+      }
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/daewoo_nexia/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "daewoo_nexia",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/daewoo_nexia/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "daewoo_nexia",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/daewoo_nexia/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "daewoo_nexia",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/daewoo_nexia/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "daewoo_nexia",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/daewoo_nexia/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "daewoo_nexia",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/lada_niva_4x4/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "lada_niva_4x4",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/lada_niva_4x4/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "lada_niva_4x4",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/lada_niva_4x4/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "lada_niva_4x4",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/mercedes_s_class_1999/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "mercedes_s_class_1999",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/mercedes_s_class_1999/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "mercedes_s_class_1999",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/mercedes_s_class_1999/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "mercedes_s_class_1999",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/mercedes_s_class_1999/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "mercedes_s_class_1999",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/mercedes_s_class_1999/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "mercedes_s_class_1999",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/opel_astra_g/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "opel_astra_g",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/opel_astra_g/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "opel_astra_g",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/opel_astra_g/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "opel_astra_g",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/opel_astra_g/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "opel_astra_g",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/opel_astra_g/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "opel_astra_g",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/toyota_prado_120/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "toyota_prado_120",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/toyota_prado_120/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "toyota_prado_120",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/toyota_prado_120/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "toyota_prado_120",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/toyota_prado_120/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "toyota_prado_120",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2106/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "vaz_2106",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2106/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "vaz_2106",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2106/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "vaz_2106",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2106/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "vaz_2106",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2106/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "vaz_2106",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2107/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "vaz_2107",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2107/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "vaz_2107",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2107/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "vaz_2107",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2107/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "vaz_2107",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2107/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "vaz_2107",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2110/zero_to_100"
+      },
+      "metric": "zero_to_100",
+      "model_key": "vaz_2110",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2110/top_speed"
+      },
+      "metric": "top_speed",
+      "model_key": "vaz_2110",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2110/loaded_mass"
+      },
+      "metric": "loaded_mass",
+      "model_key": "vaz_2110",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2110/braking_distance"
+      },
+      "metric": "braking_distance",
+      "model_key": "vaz_2110",
+      "reference": null
+    },
+    {
+      "measurement": {
+        "artifact_id": "reviewed_isolated_observation",
+        "pointer": "/models/vaz_2110/audio_idle_fundamental"
+      },
+      "metric": "audio_idle_fundamental",
+      "model_key": "vaz_2110",
+      "reference": null
+    }
+  ],
+  "policy_sha256": "8ed51c871f87135f21e6d9ef4d9a8cfa9524e486972cb64540438f3769063c7f",
+  "schema": "orom.lr129.acceptance-input/1"
+}

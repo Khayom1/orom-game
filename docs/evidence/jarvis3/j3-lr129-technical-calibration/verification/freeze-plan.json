@@ -1,0 +1,219 @@
+{
+  "copy_manifest_separately": true,
+  "manifest_itself": "verification/freeze-plan.json",
+  "owner_lane_files": [
+    {
+      "bytes": 2486,
+      "path": "verification/README.md",
+      "sha256": "5313f62e2b2a2cb6996afc41f34b086b03c8d5e440756def0c593400a0d53489"
+    },
+    {
+      "bytes": 3993,
+      "path": "verification/REPORT.md",
+      "sha256": "c8c78468031929e2f0ba97b67187f888ed8a276aaba1e4513b33ffd6a0df1151"
+    },
+    {
+      "bytes": 8485,
+      "path": "verification/acceptance_policy.py",
+      "sha256": "8ed51c871f87135f21e6d9ef4d9a8cfa9524e486972cb64540438f3769063c7f"
+    },
+    {
+      "bytes": 19666,
+      "path": "verification/compare_calibration.py",
+      "sha256": "285d6908c29c699c5ae3b2d48726c9a9944ee69f540a0fef09aa27ab4554fd2c"
+    },
+    {
+      "bytes": 4588,
+      "path": "verification/extract_configuration.py",
+      "sha256": "7ad0c0112a054529e357e60e0fd8d7973efb189725dfa72c7abd06f549660b63"
+    },
+    {
+      "bytes": 4841,
+      "path": "verification/build_spotchecks.py",
+      "sha256": "7131c4581fb370e13ee10e7e5e8ce4d03516120277846951cb88b69dfda286e5"
+    },
+    {
+      "bytes": 13403,
+      "path": "verification/audit_reference_ledgers.py",
+      "sha256": "34fe09e7a9c06faa005c218c124ea5c4b03c81a23d1d4d0b0a758441a9b1e3a2"
+    },
+    {
+      "bytes": 5870,
+      "path": "verification/attach_native_pairs.py",
+      "sha256": "987529b8e0c3daf12a35f1db79e2bbeb2023d86b11fdcf7c7d746ce34995ebbf"
+    },
+    {
+      "bytes": 11304,
+      "path": "verification/review_peer_measurements.py",
+      "sha256": "d4d0f5939ba88b7a0287f08249d4c6b6458cffc8618a3e6a14198cbed0416382"
+    },
+    {
+      "bytes": 5881,
+      "path": "verification/render_report.py",
+      "sha256": "362ad95e4941e14cf60fb72ea5e54a8def0dd756816c342efd16923fb76e5686"
+    },
+    {
+      "bytes": 4385,
+      "path": "verification/replay_published_baseline.py",
+      "sha256": "8ac7778a41973c49b18abbab5135eac485a187031d49f59590f98a94505e3ed2"
+    },
+    {
+      "bytes": 7472,
+      "path": "verification/tests/test_acceptance.py",
+      "sha256": "40b11eada1743b32573b7704aa9fa7bd0400ec5141d0149fd4fa8e79b0b4f40e"
+    },
+    {
+      "bytes": 89253,
+      "path": "verification/evidence/baseline-native.json",
+      "sha256": "d7d9cf56ffc53238657b8a6c92a3ce3dae879728f59d789ed2358ccec8f7228f"
+    },
+    {
+      "bytes": 771,
+      "path": "verification/evidence/baseline-keyboard.json",
+      "sha256": "0b8d361b64d92e58c4e3e91df564c881a12cfa8f759c1c4269810d7401f4e874"
+    },
+    {
+      "bytes": 8469,
+      "path": "verification/evidence/baseline-wheels.json",
+      "sha256": "1bd8407546c9e60d354cabf05c5ec6f4d6b0a0f7040a17c6224df21d48505a7b"
+    },
+    {
+      "bytes": 25256,
+      "path": "verification/evidence/published-profile-inventory.json",
+      "sha256": "09288a215010cdbbeadb675f8af2d476d43c6092b26ed7f6aa19a1f55b22a1c7"
+    },
+    {
+      "bytes": 8161,
+      "path": "verification/evidence/independent-reference-spotchecks.json",
+      "sha256": "32188bc8b21213d9b89302fd1ef27358d984c9956841a3ef429b4da724d4bd3d"
+    },
+    {
+      "bytes": 4133,
+      "path": "verification/evidence/independent-config-spotchecks.json",
+      "sha256": "46089f7a7bd19cb77ba2983ec4c1ca3d20ee242afb0ef0b8bb7493d9ab57d6a9"
+    },
+    {
+      "bytes": 5377,
+      "path": "verification/evidence/reference-ledger-summary.json",
+      "sha256": "27dd23da3e0033ecfe847cba79f16ae61f65c4beabe8e905865feb4ff05875a2"
+    },
+    {
+      "bytes": 28723,
+      "path": "verification/evidence/merged-reviewed-references.json",
+      "sha256": "3e34397bef069e147c58b1cc56a94c467c1083aeae76bfffa0085c5257976c4e"
+    },
+    {
+      "bytes": 13270,
+      "path": "verification/evidence/configured-measurements.json",
+      "sha256": "5cd1b7a4936943f0a7a23658a73b06a721c57f3b42b3feda8a30e24b7da33033"
+    },
+    {
+      "bytes": 8180,
+      "path": "verification/evidence/reviewed-comparison-bundle.json",
+      "sha256": "3007cd426fc444ad960b5b8aa84b119fca66de9de9836a8f278b94e499a1f533"
+    },
+    {
+      "bytes": 17948,
+      "path": "verification/evidence/final-comparison-bundle.json",
+      "sha256": "ea3d2c352c3f42280effb258fb63492c48f50c43814cd6c40d94a3ab1293fbd4"
+    },
+    {
+      "bytes": 99632,
+      "path": "verification/evidence/final-comparison-report.json",
+      "sha256": "563dd8541b910d55f5812590e4c40654a4d262b4846bed0e0d087cc5da3d2498"
+    },
+    {
+      "bytes": 49425,
+      "path": "verification/evidence/reviewed-isolated-observations.json",
+      "sha256": "9566274c632472bc27811f4f7bd10f31e1aea9c506e75a76dd8226aa16549996"
+    },
+    {
+      "bytes": 59208,
+      "path": "verification/evidence/peer-measurement-review.json",
+      "sha256": "a38ceafb90aaebc8f57ef61a1fbfeb95a9a5393c0a0cd491d186ca74639c61f8"
+    },
+    {
+      "bytes": 5272,
+      "path": "verification/evidence/method-limit-index.json",
+      "sha256": "fbaca47a5efc22c0a8059070316363c64d4a3d546d62ff532c45f22480869f03"
+    },
+    {
+      "bytes": 1905,
+      "path": "verification/evidence/independent-experiment-witness.json",
+      "sha256": "ce76bc8d4d76e5c424dfd8c662326a2ac4db248210a4658d9ea6bc4c7e1d60fe"
+    },
+    {
+      "bytes": 88,
+      "path": "verification/evidence/fuel-audio-independent-replay.log",
+      "sha256": "40f46d101a6d91644ea24598bf20c4033de9ca24916860cd42dfc652e26d68b9"
+    },
+    {
+      "bytes": 168,
+      "path": "verification/evidence/powertrain-duplicate-torque-negative.json",
+      "sha256": "98b7151741bb25820a725281439657f81a37be6656d4b025f16ad6765f957327"
+    },
+    {
+      "bytes": 165,
+      "path": "verification/evidence/powertrain-wheel-feedback-negative.json",
+      "sha256": "60aa5357f2b7781654e945d2ad8928b920ce1b26730609405c2a8c1c83a0ebab"
+    },
+    {
+      "bytes": 488,
+      "path": "verification/evidence/format-tests.normal.txt",
+      "sha256": "b266247cbc590bd14849d9644a00a2e3f7ab555ae73b25cdc9aaf1dab6540f96"
+    },
+    {
+      "bytes": 488,
+      "path": "verification/evidence/format-tests.optimized.txt",
+      "sha256": "c2ec63c620f1e0319739e28109beb25b5183a0eedc8176d1e78a2b5a9406c954"
+    }
+  ],
+  "producer_reproducibility_inputs": [
+    {
+      "bytes": 138196,
+      "path": "primary_west/ledger.json",
+      "sha256": "8db2ae22f52d132926cbf4f75a6bc29d26d8f9980afb8749443a21c4212d260d"
+    },
+    {
+      "bytes": 85979,
+      "path": "primary_east/trim-evidence.json",
+      "sha256": "b088563aa0d3c9972824cf56026894ed93b84e64768109e9d12d26fdc4c48360"
+    },
+    {
+      "bytes": 160244,
+      "path": "loaded_chassis/receipt.json",
+      "sha256": "132a891e8ceb6550c1fcd7e0f7da1d898b0c31e4a71b2f7fc7e9b1cb542aee25"
+    },
+    {
+      "bytes": 26543,
+      "path": "powertrain/native_receipt.json",
+      "sha256": "5ea0e308fd97408a5b9bd6311355344b572226c3690e5c3231a4e720237aa8e2"
+    },
+    {
+      "bytes": 12408,
+      "path": "powertrain/reference_matrix.json",
+      "sha256": "97a6787fbe32399de930d826f07a927dee4f9689eabc1da94479b635680c5808"
+    },
+    {
+      "bytes": 34282,
+      "path": "fuel_audio/evidence/native.json",
+      "sha256": "01133e78d4f755e6765cb3ea1038c8f1ceb82a703e4b6588945c48fe0c259f07"
+    },
+    {
+      "bytes": 2046,
+      "path": "fuel_audio/evidence/receipt.json",
+      "sha256": "3629677ec3e6f368d1e69aa2de8e511f76eba3b49f18c947a96c9b2b42843557"
+    }
+  ],
+  "read_only_predecessor_sha": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+  "relative_root": "all paths relative to lr129 packet root",
+  "schema": "orom.lr129.independent-verification-freeze/1",
+  "scope": "exact eight named published trim identities and synthetic verification only",
+  "stock_device_or_publish_authority": false,
+  "unshipped": [
+    "work",
+    "__pycache__",
+    "duplicate full chassis receipt",
+    "duplicate full reference ledger aggregate"
+  ]
+}
