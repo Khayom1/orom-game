@@ -835,6 +835,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Verified exact historical baseline b4b69a392ca76e466fcdce5cdce02d6bed38a5a1 .github/workflows/android.yml: push main/feature/orom-sarband, unfiltered pull_request, workflow_dispatch; build job excludes only same-repo feature/orom-sarband PR duplicate. Other PRs including drafts can run APK export; emulator export also exists. No PR or workflow dispatch for source-only work. This does not establish current workflow safety on other refs.
 - J2 retains all current source/runtime lanes. Codex should receive a separately scoped native integration/test task after J2 identifies exact accessible baseline and paths. Supervising chat will handle independent source audits and bounded tooling where nonoverlap is established. No workflow change, APK, PR, or claim of runtime verification.
 
+### LR-105 — Explicit standard-chat engineering ownership and coordination
+- Status: NEW
+- Assigned to: JARVIS 2 for coordination; owner-supervised standard chat for independent implementation.
+- Owner reserves tasks that can be fully implemented and verified without native Godot/device access for standard chat. First dispatched task SC-001: executable Python validator and positive/negative tests for actual household/NPC data (identity, references, relations, ages, homes, ownership, schedules). Reserve new files under tools/standard_chat/ and tests/standard_chat/ on isolated non-PR branches; J2 must not duplicate SC-001. Read-only shared source inputs, no runtime modifications. If a current overlapping validator exists, coordinate reuse rather than duplicate. Report any overlap and exact source baseline.
+- Further standard-chat candidates: deterministic data/schema/reference validators, pure algorithm unit tests, localization coverage checks, offline asset manifest/license/hash verification, portable evidence tooling and static source defect repairs in explicitly assigned paths. Allocate individually after checking existing coverage and current writers; no blanket claim of complete game verification. J2 retains native integration, world/3D/physics/animation/audio playback, actual LAN and performance tests; Codex may receive separate exact native tasks. Notify owner of acceptance and scope conflicts. Preserve LR-085, no APK-triggering PR/CI, extra spend or protected writes.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
