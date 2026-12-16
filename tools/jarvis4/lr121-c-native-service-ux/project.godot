@@ -1,0 +1,21 @@
+; Isolated JARVIS 4 Control fixture, not the OROM game project.
+config_version=5
+
+[application]
+config/name="OROM · LR-121-C — намуна"
+run/main_scene="res://workshop_civic.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[display]
+window/size/viewport_width=540
+window/size/viewport_height=820
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.09, 0.16, 0.14, 1)
+
+[debug]
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false

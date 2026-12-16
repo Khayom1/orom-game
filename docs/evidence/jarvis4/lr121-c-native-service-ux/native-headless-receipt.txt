@@ -1,0 +1,13 @@
+LR-121-C additive, standalone Godot Control display fixture.
+Godot --version: 4.8.stable.official.6b1d9928d
+Display driver: headless
+
+Main project, two frames: exit 0; no engine or parser errors on final settings.
+Native test driver: exit 0.
+LR121-C native isolated checks: 114 passed / 0 failed; Godot 4.8-stable (official); display headless
+
+Covered: native scene and signals, target minima, Tajik glyphs in theme font,
+read-only closed workshop diagnosis, missing/non-authoritative service,
+exact shared quote, expiry/refresh, candidate-only confirmation, no civic
+service action, lookup failure, cancel and retry without establishing service.
+No rendered frame, device, engine 4.6.3, or real integration claimed.
