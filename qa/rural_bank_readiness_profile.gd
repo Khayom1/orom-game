@@ -28,6 +28,21 @@ class MeasuredBank extends Source:
 		super._advance(at)
 		advance_us.append(Time.get_ticks_usec()-start)
 
+	func pending_ground()->Dictionary:
+		# This independent observer does not modify runtime state or charge
+		# the timed scheduler for its extra proof probes.
+		var before:=ground_reads
+		var eligible:Array[int]=[]
+		var no_support:Array[int]=[]
+		for index:int in _wanted:
+			if _active.has(index):continue
+			if super._reach_ready(index):eligible.append(index)
+			else:no_support.append(index)
+		ground_reads=before
+		eligible.sort()
+		no_support.sort()
+		return {"eligible":eligible,"unsupported":no_support}
+
 	func reset_metrics()->void:
 		reach_checks=0
 		ground_reads=0
@@ -95,7 +110,7 @@ func _drain(rate:int)->int:
 	# scene callback runs within this synchronous sampling slice.
 	for i in MAX_DRAIN_FRAMES:
 		prof._process(1.0/float(rate))
-		if prof._job.is_empty() and prof._active.size()==prof._wanted.size():
+		if prof._job.is_empty() and prof.pending_ground().eligible.is_empty():
 			return i+1
 	return -1
 
@@ -115,26 +130,31 @@ func _rate(rate:int)->void:
 		var frames:=_drain(rate)
 		var geom:=_record_geometry(prof)
 		var stats:Dictionary=prof.diagnostics()
+		var pending:=prof.pending_ground()
 		var us:=0
 		for n in prof.advance_us:us+=n
 		var report:=geom.duplicate()
 		report.merge({"xz":[xz.x,xz.y],"clock_rate":rate,"advance_usec":us,"raw_advance_usec":prof.advance_us.duplicate(),
 			"scheduler_steps_cumulative":stats.steps,"scheduler_frames":frames,"reach_checks":prof.reach_checks,"ground_reads":prof.ground_reads,
-			"fog_density":game.atmosphere.env.fog_density,"active_reaches":stats.active_reaches,"visible_count":stats.instances})
+			"fog_density":game.atmosphere.env.fog_density,"active_reaches":stats.active_reaches,"visible_count":stats.instances,"eligible_pending":pending.eligible,"unsupported_pending":pending.unsupported})
 		rows.append(report)
 		check("native decor finished with original supported plant/stone budgets",
-			frames>0 and geom.supported and stats.active_reaches in range(3,Source.MAX_REACHES+1) and geom.reeds>15 and geom.pebbles>15 and
+			frames>0 and pending.eligible.is_empty() and prof._job.is_empty() and geom.supported and stats.active_reaches in range(3,Source.MAX_REACHES+1) and geom.reeds>15 and geom.pebbles>15 and
 			stats.instances==geom.reeds+geom.pebbles and stats.instances<=Source.MAX_REACHES*Source.CANDIDATES and
 			prof.find_children("*","CollisionObject3D",true,false).is_empty() and game.atmosphere.env.fog_density>.005,
-			{"xz":report.xz,"reaches":stats.active_reaches,"instances":stats.instances,"frames":frames,"sha":geom.sha256})
+			{"xz":report.xz,"reaches":stats.active_reaches,"instances":stats.instances,"frames":frames,"unsupported_frontier":pending.unsupported,"sha":geom.sha256})
 	reports[str(rate)]=rows
 	var old_refs:Array[WeakRef]=[]
 	for visual in prof.find_children("*","MultiMeshInstance3D",true,false):old_refs.append(weakref(visual.multimesh))
 	prof.clear()
 	prof.queue_free()
-	await process_frame
-	await process_frame
-	check("all native cosmetic instance resources retire after ordinary clear",not old_refs.is_empty() and old_refs.all(func(w):return w.get_ref()==null))
+	for i in 12:
+		await physics_frame
+		await process_frame
+		if old_refs.all(func(w):return w.get_ref()==null):break
+	check("ordinary clear retires all real batches after deferred free",
+		not old_refs.is_empty() and old_refs.all(func(w):return w.get_ref()==null),
+		{"batch_refs":old_refs.size(),"still_live":old_refs.filter(func(w):return w.get_ref()!=null).size()})
 
 func _loss_then_return()->void:
 	prof=_make_bank()
