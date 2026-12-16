@@ -1,0 +1,5 @@
+# LR-127: J2-only offline consumer and acceptance checks
+
+This evidence is separate from JARVIS 3's actual fleet, models or vehicle physics. No production/actual J3 manifest is accepted by this code. The capsule accepts only one exact, explicitly selected sealed offline fixture and its independent review. Caller-supplied recomputations are not proof of provenance. Public, actual and unsupported ingress paths return a uniform blank. One toy result can refer to five fictional instance slots: three personal and two hire references. Neither owners nor keys are invented for the game.
+
+J2 independently repeated the base 125, base peer 133, capsule 117, and capsule peer 95 scenario receipts in both modes. The last peer made 942 assertions across those 95 vectors and verified every effect flag remains false. No actual vehicles, keys, permissions, seats, funds, accounts, files, movement, saves or game runtime were authorized. A genuine future transfer requires a verified J3 identity/version and exact producer commit/tree/blobs, stable immutable mappings, independently corroborated J2 observations and the relevant owner-approved scope. None of that is claimed here.

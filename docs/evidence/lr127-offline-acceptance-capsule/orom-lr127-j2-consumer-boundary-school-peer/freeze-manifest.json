@@ -1,0 +1,55 @@
+{
+  "author_exact": {
+    "blank_holds": 119,
+    "code": "706e0a11cf554888ceba42518f7e73e4452bea478558063efba3a4380dba794f",
+    "fixture_information_only": 6,
+    "manifest": "07d5ec4a5d1fe962847f26940ca4d41c48cbc834fe4e23c6be86bbc188c5abb0",
+    "owner_lr127": "757eb5434166654449dc61034b00a911a39a969e",
+    "replay": "fd183537a77a37908ec092886d42198edc1d3a30645d5f020d562d543439f596",
+    "replay_cases_per_mode": 125,
+    "sha256sums": "4a227052221602c2deeb491af08ddf4dd629abd72166a3933727fcca730ef398"
+  },
+  "both_modes_byte_identical": true,
+  "decisions_per_mode": 126,
+  "files": {
+    "README.md": {
+      "bytes": 3204,
+      "sha256": "9b8632209e1cec4bd9361972d7a9edfcc2da64f82a02372d598d095d13042d7e"
+    },
+    "independent-result.json": {
+      "bytes": 5136,
+      "sha256": "81d4f26cc1156f710f728f44caad1d0319037506b1927232accb1d9dca2a0ff5"
+    },
+    "review_consumer_boundary.py": {
+      "bytes": 24878,
+      "sha256": "45a6fa435b30bebec3dee363c5fe2929371792d697b06e1693b16655a79e6de7"
+    }
+  },
+  "hold_blank_decisions_per_mode": 122,
+  "independent_cases_per_mode": 133,
+  "information_only_per_mode": 4,
+  "local_preimage_refusals_per_mode": 7,
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "predecessors_exact": {
+    "LR117_code": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+    "custody_independent": "66c8bb74e2071fc189164d420701b3b7327ff4c4d0342690c20453db30579d7e",
+    "custody_manifest": "bccefa2f073e5ce0452d4e50d7f304b5ed3fbb781942e56bb32f5441d3b5dfbf",
+    "hire_independent": "a7572124467d991fd3e0fffc7a2ba875a394b88d9dd2414d8fffea1f687fef14",
+    "hire_manifest": "c43d384e6597f779ec578e891f51dd8bbdacb42c9016b62688381df85298e615",
+    "identity_independent": "0d146d45d8418d06f5c5ba87c2af4ea17638d614a81c24c94a63072b74921350",
+    "identity_manifest": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe"
+  },
+  "schema": "orom.lr127.j2-consumer-boundary-independent-school-freeze/1",
+  "scope": {
+    "access_key_service_payment_native_or_public_effect": false,
+    "actual_J3_schema_or_adapter_inferred": false,
+    "embedded_artifact_digest_is_exact_not_currentness_or_host_attestation": true,
+    "fixture_pins_are_a_harness_precondition_not_credential": true,
+    "real_fleet_or_21_concurrent_instances_inspected_or_verified": false,
+    "redeclared_synthetic_cut_is_information_only_not_live": true
+  },
+  "status": "PASS_INERT_SYNTHETIC_CONSUMER__CALLER_PIN_ORIGIN_AND_ALL_ACTUAL_USE_HELD"
+}

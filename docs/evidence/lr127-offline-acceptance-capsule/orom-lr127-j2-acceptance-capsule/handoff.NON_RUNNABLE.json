@@ -1,0 +1,21 @@
+{
+  "accepted_actual_J3_manifest_or_schema": false,
+  "future_prerequisites": [
+    "separate_owner_approval_and_reviewed_actual_J3_schema_version",
+    "exact_immutable_J3_repository_commit_tree_blob_and_artifact_binding",
+    "verified_J3_producer_binding_and_per_instance_lifecycle",
+    "independently_reviewed_one_to_one_migration_and_explicit_J2_mapping",
+    "independently_verified_J2_same_cut_witness_and_versioned_owner_key_history",
+    "separate_J3_and_J2_integration_and_host_permission"
+  ],
+  "one_explicit_offline_fixture_behavior_only": true,
+  "producer_pin_origin_or_currentness_authenticated": false,
+  "publication_transport_permissions_native_or_payment_authority": false,
+  "review": {
+    "manifest": "9f1a3ffe20e3807c70425dce8550ff814d7b8e1c28f2f21c3b414e041d21a1c2",
+    "receipt": "81d4f26cc1156f710f728f44caad1d0319037506b1927232accb1d9dca2a0ff5",
+    "sha256sums": "78c7aa6112011331ad27cb6fed4aef9c295361a95d69869aa430df858bd4006d"
+  },
+  "schema": "orom.lr127.j2-offline-acceptance-capsule.handoff/1",
+  "status": "ONE_PREDECLARED_REVIEWED_OFFLINE_FIXTURE_ONLY__ALL_REAL_PUBLIC_J3_HELD"
+}

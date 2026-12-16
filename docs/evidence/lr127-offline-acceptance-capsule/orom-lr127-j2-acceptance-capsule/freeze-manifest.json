@@ -1,0 +1,49 @@
+{
+  "a_new_actual_J3_schema_or_capability_inferred": false,
+  "always_false_effect_flags": 8,
+  "author_freeze": {
+    "manifest": "07d5ec4a5d1fe962847f26940ca4d41c48cbc834fe4e23c6be86bbc188c5abb0",
+    "receipt": "fd183537a77a37908ec092886d42198edc1d3a30645d5f020d562d543439f596",
+    "sha256sums": "4a227052221602c2deeb491af08ddf4dd629abd72166a3933727fcca730ef398",
+    "source": "706e0a11cf554888ceba42518f7e73e4452bea478558063efba3a4380dba794f"
+  },
+  "both_modes_byte_identical": true,
+  "cases_per_mode": 117,
+  "files": {
+    "README.md": {
+      "bytes": 3133,
+      "sha256": "6c2c460d278c316a80d61f6b8df5cdb2edbe366bc689aa92c6954a421d368b0d"
+    },
+    "acceptance_capsule.py": {
+      "bytes": 11623,
+      "sha256": "e6e759bc5b2f45a83a97500a35bc7c79658919cf5182f40aa81e1cabf1da17bf"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 1119,
+      "sha256": "630d815c82a8474cdd54bd87ad84b9462cd90c0c3d8194376133ca869efacf07"
+    },
+    "replay_acceptance.py": {
+      "bytes": 17443,
+      "sha256": "7040fb6a4d496bec25b201dc471c9ccdb14bea0b6b6ab8b95e347de5f29985de"
+    },
+    "source-replay.json": {
+      "bytes": 4243,
+      "sha256": "cb028d86c58e012f9e6f18f8af081f55cb9ac54aa001675c052289c7ba87c638"
+    }
+  },
+  "held_blank_per_mode": 113,
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "offline_information_only_per_mode": 4,
+  "owner_lr127": "757eb5434166654449dc61034b00a911a39a969e",
+  "pinned_independent_review": {
+    "manifest": "9f1a3ffe20e3807c70425dce8550ff814d7b8e1c28f2f21c3b414e041d21a1c2",
+    "receipt": "81d4f26cc1156f710f728f44caad1d0319037506b1927232accb1d9dca2a0ff5",
+    "sha256sums": "78c7aa6112011331ad27cb6fed4aef9c295361a95d69869aa430df858bd4006d"
+  },
+  "predeclared_offline_scenarios": 1,
+  "schema": "orom.lr127.j2-offline-acceptance-capsule.freeze/1",
+  "status": "ONE_PREDECLARED_REVIEWED_OFFLINE_FIXTURE_ONLY__ALL_REAL_PUBLIC_J3_HELD"
+}

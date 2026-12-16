@@ -1,0 +1,85 @@
+{
+  "actual_metadata_parser_or_observer": false,
+  "assertion_groups": {
+    "actual metadata held": 1,
+    "actual prerequisites fixed": 95,
+    "all frozen inputs byte-identical after review": 1,
+    "all held rows blank": 91,
+    "alternate same-world cut": 12,
+    "closed ingress performs zero downstream operation": 75,
+    "earlier source contrast": 2,
+    "eight exact false projection flags": 95,
+    "exact approved call path": 4,
+    "exact neutral row projection": 4,
+    "isolated execution": 1,
+    "negative never parses evidence or evaluates model": 91,
+    "private fixture symbols and provenance excluded": 95,
+    "proof distinction": 1,
+    "same reviewed fixture before after all negative probes": 1,
+    "static exact inputs": 181,
+    "static hire schedule only": 1,
+    "static key policy summaries only": 1,
+    "statuses": 95,
+    "temporary module registry integrity": 95
+  },
+  "author": {
+    "manifest": "9ec6ebbeab52fa160d1b6f8acc8a252ff2e7db8afa1c589e3767fc50f87cd7af",
+    "receipt": "cb028d86c58e012f9e6f18f8af081f55cb9ac54aa001675c052289c7ba87c638",
+    "sha256sums": "13a0ef6f58a878c0bea2c4c9133decbbcb3c44c74aed4817de676976ae33493f",
+    "source": "e6e759bc5b2f45a83a97500a35bc7c79658919cf5182f40aa81e1cabf1da17bf"
+  },
+  "author_capsule_vectors_reproduced_per_mode": 117,
+  "downstream_probes_on_closed_ingress": 0,
+  "earlier_exact": {
+    "orom-lr127-j2-consumer-boundary": {
+      "manifest": "07d5ec4a5d1fe962847f26940ca4d41c48cbc834fe4e23c6be86bbc188c5abb0",
+      "receipt": "fd183537a77a37908ec092886d42198edc1d3a30645d5f020d562d543439f596"
+    },
+    "orom-lr127-j2-consumer-boundary-school-peer": {
+      "manifest": "9f1a3ffe20e3807c70425dce8550ff814d7b8e1c28f2f21c3b414e041d21a1c2",
+      "receipt": "81d4f26cc1156f710f728f44caad1d0319037506b1927232accb1d9dca2a0ff5"
+    }
+  },
+  "exact_copied_evidence_authenticates_caller": false,
+  "exact_offline_rows": {
+    "all_toy": true,
+    "dedicated_hire": 2,
+    "personal": 3
+  },
+  "existing_toy_pin_origin_authenticated": false,
+  "false_projection_flags": 8,
+  "independent_named_assertions_per_mode": 942,
+  "independent_vectors_per_mode": 95,
+  "native_actual_j3_key_or_save_executed": false,
+  "new_schema_derived": false,
+  "prior_packages_immutable": true,
+  "real_enablement_prerequisites": [
+    "separate_owner_approval_and_reviewed_actual_J3_schema_version",
+    "exact_immutable_J3_repository_commit_tree_blob_and_artifact_binding",
+    "verified_J3_producer_binding_and_per_instance_lifecycle",
+    "independently_reviewed_one_to_one_migration_and_explicit_J2_mapping",
+    "independently_verified_J2_same_cut_witness_and_versioned_owner_key_history",
+    "separate_J3_and_J2_integration_and_host_permission"
+  ],
+  "same_world_epoch_revision_self_rehash_capsule": false,
+  "same_world_epoch_revision_self_rehash_old_toy_model_only": true,
+  "schema": "orom.lr127.j2-offline-acceptance-capsule.independent-peer/1",
+  "vector_groups": {
+    "bookended exact fixture no retained influence": 1,
+    "coherent same-world alternate and exact copied proof": 1,
+    "coherent same-world alternate self-issued pin document": 1,
+    "coherent same-world changed witness and exact copied proof": 1,
+    "coherent same-world changed witness self-issued pin document": 1,
+    "last bookend after earlier toy-only contrast": 1,
+    "literal clone exact local scenario only": 1,
+    "new or unknown schema with exact copied proof": 4,
+    "new or unknown schema with own matching hashes": 4,
+    "one declared reviewed fixture": 1,
+    "partial request envelope": 3,
+    "peer evidence neither duplicated nor reformulated": 4,
+    "public actual and unknown ingress": 60,
+    "unknown schema declared actual never read": 4,
+    "wrong typed mode scenario and consent": 8
+  },
+  "verdict": "ACCEPT_ONE_REVIEWED_SYNTHETIC_CUT_ONLY__PUBLIC_ACTUAL_AND_UNREVIEWED_HELD"
+}

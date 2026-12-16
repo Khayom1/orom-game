@@ -1,0 +1,213 @@
+{
+  "boundaries": {
+    "J3_assignment_implemented": false,
+    "identity_owner_and_key_independent_of_perception": true,
+    "no_actual_keys_external_access_or_charges": true,
+    "no_recovery_or_real_model_or_hardware_research": true,
+    "prior_21_are_historical_visits_not_input_or_live_objects": true,
+    "producer_scope_authentication_real_clock_or_migration_not_proven": true,
+    "protected_stock_J3_J4_NATIVE_CI_APK_or_public_state_mutated": false,
+    "published_actual_J3_manifest_assumed": false
+  },
+  "current_held_fields": [
+    "exact_reviewed_J3_manifest_version_required",
+    "stable_opaque_physical_instance_identity_and_lifecycle_required",
+    "authorized_J3_source_revision_artifact_and_instance_binding_required",
+    "independently_reviewed_one_to_one_compatibility_and_migration_required",
+    "independent_J2_owner_key_eligibility_and_service_evidence_or_unknown_required",
+    "separate_host_integration_permission_required"
+  ],
+  "pins": {
+    "baseline": "d9e3aacacd983a6501a13bc269be78f6335285943bb247880c634722321221ff",
+    "code": "706e0a11cf554888ceba42518f7e73e4452bea478558063efba3a4380dba794f",
+    "custody_peer": "66c8bb74e2071fc189164d420701b3b7327ff4c4d0342690c20453db30579d7e",
+    "fixture_pin_document": "50e1192fb5fdaea827a98cdd94c0dfd3c71c75536d75726c8c93540591668cea",
+    "hire_peer": "a7572124467d991fd3e0fffc7a2ba875a394b88d9dd2414d8fffea1f687fef14",
+    "identity_peer": "0d146d45d8418d06f5c5ba87c2af4ea17638d614a81c24c94a63072b74921350",
+    "local_reviewed_125_custody": "bccefa2f073e5ce0452d4e50d7f304b5ed3fbb781942e56bb32f5441d3b5dfbf",
+    "local_reviewed_125_identity": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe",
+    "local_reviewed_126_hire": "c43d384e6597f779ec578e891f51dd8bbdacb42c9016b62688381df85298e615",
+    "owner_lr127": "757eb5434166654449dc61034b00a911a39a969e",
+    "stock_anchor_readonly": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+  },
+  "schema": "orom.lr127.j2-consumer-fixture-negotiation-evidence/1",
+  "status": "DETACHED_J2_FIXTURE_REFERENCES_ONLY__ACTUAL_J3_SCHEMA_MIGRATION_AND_ACCESS_HELD",
+  "tests": {
+    "accepted_real_caller_count": 0,
+    "classification_counts": {
+      "detached_fixture_reference_only": 6,
+      "hold_invalid_eligibility_fields": 1,
+      "hold_invalid_hire_witness_fields": 1,
+      "hold_invalid_or_duplicate_opaque_instance": 1,
+      "hold_invalid_owner_witness_fields": 1,
+      "hold_j2_witness_other_cut": 4,
+      "hold_mapping_duplicate_or_not_one_to_one": 2,
+      "hold_mapping_or_manifest_incomplete": 10,
+      "hold_missing_or_mismatched_j2_witness": 2,
+      "hold_missing_or_unpinned_mapping": 1,
+      "hold_no_independent_fixture_pins": 1,
+      "hold_producer_artifact_pin_mismatch": 1,
+      "hold_producer_manifest_pin_mismatch": 1,
+      "hold_unknown_mapping_edge_fields": 9,
+      "hold_unknown_or_malformed_producer": 2,
+      "hold_unknown_or_remapped_immutable_identity": 20,
+      "hold_unknown_producer_fields": 7,
+      "hold_unknown_producer_instance_fields": 18,
+      "hold_unreviewed_actual_J3_schema": 5,
+      "hold_witness_not_independently_predeclared": 1,
+      "hold_wrong_j2_source_links": 4,
+      "hold_wrong_mapping_cut": 3,
+      "hold_wrong_or_foreign_dedicated_hire_assignment": 6,
+      "hold_wrong_or_unknown_explicit_eligibility_binding": 7,
+      "hold_wrong_owner_key_vehicle_binding": 6,
+      "hold_wrong_producer_envelope": 5
+    },
+    "control_families": 30,
+    "controls": {
+      "actual or unsupported producer schema rejected even under toy digest": 4,
+      "base catalog never supplies omitted claims": 1,
+      "distinct instances cannot share one consumer vehicle even with a new content pin": 1,
+      "duplicate independent claims never create authority": 3,
+      "duplicate instance compatibility never collapses by alias": 1,
+      "duplicate producer ID not merged": 1,
+      "exact positive fixture": 1,
+      "identical retained toy is deterministic but not a live observation": 1,
+      "independent identity cannot remap omit or assign new incarnation": 30,
+      "independent witness must be same exact source and mapping cut": 4,
+      "inert reordering after independent pin and no underlying ID change": 1,
+      "malformed or untyped manifests fail before any potentially old positive": 3,
+      "mapping may not supply apparent operator or access metadata": 9,
+      "missing promised independent witness will not downgrade an asserted proof": 1,
+      "no approval capsule from arbitrary caller": 1,
+      "no inference from aliases, position, hardware, plate, color, shape or size": 18,
+      "old mapping cannot be carried to another producer content cut": 3,
+      "present empty independent witness still proves none": 1,
+      "previously omitted synthetic positive requires its separate evidence": 1,
+      "standalone eligibility cannot be used to infer an owner key": 1,
+      "unknown producer artifact not an accepted source snapshot": 1,
+      "unrequested witness cannot be activated by supplied bytes": 1,
+      "unreviewed manifest bytes do not travel on old pin": 1,
+      "unreviewed mapping bytes do not travel on old pin": 1,
+      "unsupported outer fields cannot claim current fleet service scope": 7,
+      "witness closed fields disallow native authority": 3,
+      "witness mismatch not inherited from same plate role or seat": 15,
+      "wrong independently reviewed version not accepted": 4,
+      "wrong proof digest": 1,
+      "wrong source/time context refuses entire toy cut": 5
+    },
+    "effect_flags_all_false": 7,
+    "examples": {
+      "exact_predeclared_toy_advisory": {
+        "live_manifest_admission": false,
+        "may_access_unlock_start_or_drive": false,
+        "may_change_owner_key_or_custody": false,
+        "may_dispatch_or_assign_service": false,
+        "may_publish_or_charge": false,
+        "may_run_vehicle_or_persist": false,
+        "may_use_hardware_or_seat": false,
+        "missing_for_real": [
+          "exact_reviewed_J3_manifest_version_required",
+          "stable_opaque_physical_instance_identity_and_lifecycle_required",
+          "authorized_J3_source_revision_artifact_and_instance_binding_required",
+          "independently_reviewed_one_to_one_compatibility_and_migration_required",
+          "independent_J2_owner_key_eligibility_and_service_evidence_or_unknown_required",
+          "separate_host_integration_permission_required"
+        ],
+        "rows": [
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "personal",
+            "owner_key_reference_state": "independent_personal_owner_key_fixture_match",
+            "stable_vehicle_reference": "lr125:vehicle:bogiston_01"
+          },
+          {
+            "eligibility_reference_state": "fictional_explicit_negative",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "personal",
+            "owner_key_reference_state": "independent_personal_owner_key_fixture_match",
+            "stable_vehicle_reference": "lr125:vehicle:bogiston_02"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "personal",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:chashmasor_01"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "dedicated_hire",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:hire_minibus_01"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "independent_dedicated_hire_schedule_fixture_match",
+            "intended_consumer_kind": "dedicated_hire",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:hire_taxi_01"
+          }
+        ],
+        "status": "detached_fixture_reference_only"
+      },
+      "no_independent_witness_all_unknown": {
+        "live_manifest_admission": false,
+        "may_access_unlock_start_or_drive": false,
+        "may_change_owner_key_or_custody": false,
+        "may_dispatch_or_assign_service": false,
+        "may_publish_or_charge": false,
+        "may_run_vehicle_or_persist": false,
+        "may_use_hardware_or_seat": false,
+        "missing_for_real": [
+          "exact_reviewed_J3_manifest_version_required",
+          "stable_opaque_physical_instance_identity_and_lifecycle_required",
+          "authorized_J3_source_revision_artifact_and_instance_binding_required",
+          "independently_reviewed_one_to_one_compatibility_and_migration_required",
+          "independent_J2_owner_key_eligibility_and_service_evidence_or_unknown_required",
+          "separate_host_integration_permission_required"
+        ],
+        "rows": [
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "personal",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:bogiston_01"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "personal",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:bogiston_02"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "personal",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:chashmasor_01"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "dedicated_hire",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:hire_minibus_01"
+          },
+          {
+            "eligibility_reference_state": "unknown",
+            "hire_assignment_reference_state": "unknown",
+            "intended_consumer_kind": "dedicated_hire",
+            "owner_key_reference_state": "unknown",
+            "stable_vehicle_reference": "lr125:vehicle:hire_taxi_01"
+          }
+        ],
+        "status": "detached_fixture_reference_only"
+      }
+    },
+    "total_cases": 125
+  }
+}

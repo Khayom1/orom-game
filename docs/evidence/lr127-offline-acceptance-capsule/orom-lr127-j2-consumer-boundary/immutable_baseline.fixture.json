@@ -1,0 +1,36 @@
+{
+  "schema": "orom.lr127.fixture-only-immutable-baseline/1",
+  "source": "lr127:source:fixture_j3_demo",
+  "instances": [
+    {
+      "instance": "lr127:j3demo:e9515848e57a21af777fcf75",
+      "vehicle": "lr125:vehicle:bogiston_01",
+      "kind": "personal",
+      "incarnation": 1
+    },
+    {
+      "instance": "lr127:j3demo:7ce47f70b66c2f9bb673fd31",
+      "vehicle": "lr125:vehicle:bogiston_02",
+      "kind": "personal",
+      "incarnation": 1
+    },
+    {
+      "instance": "lr127:j3demo:d3a8bb319a7a94db739d942d",
+      "vehicle": "lr125:vehicle:chashmasor_01",
+      "kind": "personal",
+      "incarnation": 1
+    },
+    {
+      "instance": "lr127:j3demo:160bcde25b6e6936ed244d1a",
+      "vehicle": "lr125:vehicle:hire_taxi_01",
+      "kind": "dedicated_hire",
+      "incarnation": 1
+    },
+    {
+      "instance": "lr127:j3demo:307e314f893813521da23d38",
+      "vehicle": "lr125:vehicle:hire_minibus_01",
+      "kind": "dedicated_hire",
+      "incarnation": 1
+    }
+  ]
+}

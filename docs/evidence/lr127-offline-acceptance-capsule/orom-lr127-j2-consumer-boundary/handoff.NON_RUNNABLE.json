@@ -1,0 +1,18 @@
+{
+  "active_permissions_or_external_changes": false,
+  "independent_review_this_cut": null,
+  "no_public_write_or_release": true,
+  "no_real_key_data_or_key_operation": true,
+  "owner_J3_request": "757eb5434166654449dc61034b00a911a39a969e",
+  "physical_current_fleet_or_21_instances_verified": false,
+  "required_for_actual_acceptance": [
+    "exact_reviewed_J3_manifest_version_required",
+    "stable_opaque_physical_instance_identity_and_lifecycle_required",
+    "authorized_J3_source_revision_artifact_and_instance_binding_required",
+    "independently_reviewed_one_to_one_compatibility_and_migration_required",
+    "independent_J2_owner_key_eligibility_and_service_evidence_or_unknown_required",
+    "separate_host_integration_permission_required"
+  ],
+  "schema": "orom.lr127.j2-consumer-only-handoff/1",
+  "what_this_package_does": "pure synthetic J2 consumer evidence check; no J3 producer or integration"
+}

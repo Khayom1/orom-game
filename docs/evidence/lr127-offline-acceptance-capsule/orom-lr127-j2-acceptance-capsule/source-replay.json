@@ -1,0 +1,108 @@
+{
+  "author_freeze": {
+    "manifest": "07d5ec4a5d1fe962847f26940ca4d41c48cbc834fe4e23c6be86bbc188c5abb0",
+    "receipt": "fd183537a77a37908ec092886d42198edc1d3a30645d5f020d562d543439f596",
+    "sha256sums": "4a227052221602c2deeb491af08ddf4dd629abd72166a3933727fcca730ef398",
+    "source": "706e0a11cf554888ceba42518f7e73e4452bea478558063efba3a4380dba794f"
+  },
+  "boundary": {
+    "author_and_independent_freezes_unchanged": true,
+    "caller_recomputed_pin_documents_accepted": false,
+    "external_or_native_mutation": false,
+    "public_or_actual_accepted": false,
+    "real_keys_or_transports_used": false,
+    "real_schema_origin_or_currentness_established": false
+  },
+  "capsule_interface": "orom.lr127.acceptance-capsule/1",
+  "cases_per_mode": 117,
+  "closed_identities": {
+    "dedicated_hire": 2,
+    "explicit_negative_eligibility_fixture_state": 1,
+    "offline_scenarios": 1,
+    "personal": 3,
+    "separate_owner_key_fixture_matches": 2,
+    "service_schedule_fixture_matches": 1,
+    "stable_neutral_fixture_refs": 5
+  },
+  "decision_counts": {
+    "hold_actual_J3_no_reviewed_acceptance": 12,
+    "hold_author_freeze_or_pin_document_not_exact": 13,
+    "hold_exact_fixture_did_not_project_neutral_rows": 1,
+    "hold_explicit_offline_fixture_opt_in_required": 9,
+    "hold_independent_review_does_not_bind_exact_author": 1,
+    "hold_independent_review_missing": 5,
+    "hold_independent_review_not_exact": 13,
+    "hold_predeclared_fixture_missing": 3,
+    "hold_producer_or_mapping_outside_predeclared_fixture": 20,
+    "hold_public_intake_not_supported": 12,
+    "hold_reviewed_J2_sources_not_exact": 18,
+    "hold_scenario_not_predeclared": 6,
+    "offline_fixture_reference_only": 4
+  },
+  "early_uniform_ingress_controls": {
+    "actual_j3": 12,
+    "public": 12
+  },
+  "families": {
+    "authorized bytes identical after failed requests": 2,
+    "coupled rehash cannot certify a cut": 3,
+    "each exact immutable byte field separately required": 45,
+    "exact immutable independent evidence": 12,
+    "exact reviewed fixture": 1,
+    "independent review required": 5,
+    "missing neutral projection is blank": 1,
+    "new unknown and opaque producer hold before parsing": 4,
+    "no other predeclared scenario": 6,
+    "no public or actual ingress": 24,
+    "pinned producer peer link must still bind": 1,
+    "predeclared inputs required": 3,
+    "typed opt-in only": 9,
+    "value-identical immutable blobs only": 1
+  },
+  "flags_always_false": 8,
+  "future_actual_requirements": [
+    "separate_owner_approval_and_reviewed_actual_J3_schema_version",
+    "exact_immutable_J3_repository_commit_tree_blob_and_artifact_binding",
+    "verified_J3_producer_binding_and_per_instance_lifecycle",
+    "independently_reviewed_one_to_one_migration_and_explicit_J2_mapping",
+    "independently_verified_J2_same_cut_witness_and_versioned_owner_key_history",
+    "separate_J3_and_J2_integration_and_host_permission"
+  ],
+  "independent_review": {
+    "manifest": "9f1a3ffe20e3807c70425dce8550ff814d7b8e1c28f2f21c3b414e041d21a1c2",
+    "receipt": "81d4f26cc1156f710f728f44caad1d0319037506b1927232accb1d9dca2a0ff5",
+    "sha256sums": "78c7aa6112011331ad27cb6fed4aef9c295361a95d69869aa430df858bd4006d"
+  },
+  "internal_stages": {
+    "exact_model": 5,
+    "review_binding": 6
+  },
+  "schema": "orom.lr127.acceptance-capsule.portable-replay/1",
+  "scoped_examples": {
+    "actual_j3": {
+      "references": 0,
+      "status": "hold_actual_J3_no_reviewed_acceptance"
+    },
+    "authorized_offline_fixture_opt_in": {
+      "references": 5,
+      "status": "offline_fixture_reference_only"
+    },
+    "coupled_caller_issued_review_manifest_and_receipt": {
+      "references": 0,
+      "status": "hold_independent_review_not_exact"
+    },
+    "coupled_recomputed_toy_cut_original_document": {
+      "references": 0,
+      "status": "hold_producer_or_mapping_outside_predeclared_fixture"
+    },
+    "coupled_recomputed_toy_cut_self_issued_document": {
+      "references": 0,
+      "status": "hold_author_freeze_or_pin_document_not_exact"
+    },
+    "public": {
+      "references": 0,
+      "status": "hold_public_intake_not_supported"
+    }
+  },
+  "status": "ONE_PREDECLARED_REVIEWED_OFFLINE_FIXTURE_ONLY__ALL_REAL_PUBLIC_J3_HELD"
+}

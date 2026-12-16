@@ -1,0 +1,76 @@
+{
+  "action_flags_always_false": 7,
+  "actual_J3_implementation_or_authority": false,
+  "assertions": 125,
+  "both_modes_byte_identical": true,
+  "bytes_excluding_manifest_and_sums": 54408,
+  "control_families": 30,
+  "detached_info_only": 6,
+  "files": {
+    "README.md": {
+      "bytes": 3806,
+      "sha256": "01f4c765582b5a82acbd6651a88d35052f7a8531b3d9e29a477998212c3bf374"
+    },
+    "compatibility.fixture.json": {
+      "bytes": 903,
+      "sha256": "2164def3b038552ca642a042544f10fe6672ffc5792d95a0f82bdfb3f2531848"
+    },
+    "consumer_negotiation.py": {
+      "bytes": 14150,
+      "sha256": "706e0a11cf554888ceba42518f7e73e4452bea478558063efba3a4380dba794f"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 915,
+      "sha256": "6bff2b3bf7519ce23a1b1c57b0e11d003a6d8708c3b72ffa3039ee0827bc889c"
+    },
+    "immutable_baseline.fixture.json": {
+      "bytes": 982,
+      "sha256": "d9e3aacacd983a6501a13bc269be78f6335285943bb247880c634722321221ff"
+    },
+    "independent_j2_witness.fixture.json": {
+      "bytes": 1170,
+      "sha256": "50197b2a3be800db4d0bc0946d4283b724d0d54687b36461e8da0e00a3dfd4fe"
+    },
+    "manifest.fixture.json": {
+      "bytes": 701,
+      "sha256": "df2fc60ef857fa15fe105d2bacb6a3adace64e263d1b700188e89e6793c3f6b5"
+    },
+    "pins.fixture.json": {
+      "bytes": 328,
+      "sha256": "50e1192fb5fdaea827a98cdd94c0dfd3c71c75536d75726c8c93540591668cea"
+    },
+    "producer_artifact.fixture.json": {
+      "bytes": 158,
+      "sha256": "5a4c6797adf6bab861543cba7f5ba002e9f3fc54833f1654442e3afbbe06fc0e"
+    },
+    "source-replay.json": {
+      "bytes": 10751,
+      "sha256": "fd183537a77a37908ec092886d42198edc1d3a30645d5f020d562d543439f596"
+    },
+    "verify_negotiation.py": {
+      "bytes": 20544,
+      "sha256": "edeae9e2bd9f27166d050bdb97f9d792f9155221aa66f66f71e21493e20c1d5f"
+    }
+  },
+  "held_blank": 119,
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "owner_J3_request": "757eb5434166654449dc61034b00a911a39a969e",
+  "predecessors": {
+    "baseline": "d9e3aacacd983a6501a13bc269be78f6335285943bb247880c634722321221ff",
+    "code": "706e0a11cf554888ceba42518f7e73e4452bea478558063efba3a4380dba794f",
+    "custody_peer": "66c8bb74e2071fc189164d420701b3b7327ff4c4d0342690c20453db30579d7e",
+    "fixture_pin_document": "50e1192fb5fdaea827a98cdd94c0dfd3c71c75536d75726c8c93540591668cea",
+    "hire_peer": "a7572124467d991fd3e0fffc7a2ba875a394b88d9dd2414d8fffea1f687fef14",
+    "identity_peer": "0d146d45d8418d06f5c5ba87c2af4ea17638d614a81c24c94a63072b74921350",
+    "local_reviewed_125_custody": "bccefa2f073e5ce0452d4e50d7f304b5ed3fbb781942e56bb32f5441d3b5dfbf",
+    "local_reviewed_125_identity": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe",
+    "local_reviewed_126_hire": "c43d384e6597f779ec578e891f51dd8bbdacb42c9016b62688381df85298e615",
+    "owner_lr127": "757eb5434166654449dc61034b00a911a39a969e",
+    "stock_anchor_readonly": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1"
+  },
+  "schema": "orom.lr127.j2-consumer-only-source-freeze/1",
+  "status": "DETACHED_J2_FIXTURE_REFERENCES_ONLY__ACTUAL_J3_SCHEMA_MIGRATION_AND_ACCESS_HELD"
+}
