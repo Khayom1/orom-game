@@ -1,0 +1,61 @@
+{
+  "vehicle": {
+    "schema_version": 1,
+    "vehicle_id": "lr119:demo-001",
+    "components": {
+      "tires": 4600,
+      "brakes": 2400,
+      "suspension": 7400,
+      "steering": 7200,
+      "engine": 7800,
+      "cooling": 9200,
+      "transmission": 8500,
+      "battery": 9700,
+      "body": 6600
+    },
+    "profile": "farm_pickup",
+    "odometer_m": 15752200,
+    "fuel_ml": 28703,
+    "tank_ml": 56000,
+    "fuel_remainder": 721,
+    "last_sample_id": 105,
+    "wear_remainder": {
+      "tires": 36,
+      "brakes": 59,
+      "suspension": 28,
+      "steering": 40,
+      "engine": 7,
+      "cooling": 14,
+      "transmission": 10,
+      "battery": 110,
+      "body": 11
+    },
+    "future_metadata": {
+      "fixture_note": "Do not rewrite unknown fields"
+    }
+  },
+  "workshop": {
+    "schema_version": 1,
+    "workshop_id": "Fictional-Test-Bay",
+    "revision": 17,
+    "open": true,
+    "staffed": true,
+    "closure_reason": null,
+    "stock": {
+      "tire": 4,
+      "pad_set": 2,
+      "brake_fluid": 1,
+      "engine_oil": 3,
+      "coolant": 2,
+      "future_consumable": 7
+    },
+    "future_metadata": {
+      "fixture_note": "No NPC or ownership state touched"
+    }
+  },
+  "service_ids": [
+    "service_engine_oil",
+    "replace_brakes"
+  ],
+  "at_minute": 900
+}

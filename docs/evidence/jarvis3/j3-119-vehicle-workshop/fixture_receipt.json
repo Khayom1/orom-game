@@ -1,0 +1,127 @@
+{
+  "changed_components": [
+    "brakes",
+    "engine"
+  ],
+  "fixture_sha256": "0b5479e78465773656dc667b0516d74a413be0c273d8fa18528bef85ce81315a",
+  "fuel_ml_after": 28703,
+  "fuel_ml_before": 28703,
+  "inspection_recommendation": "inspect_and_recover",
+  "other_components_unchanged": true,
+  "other_vehicle_fields_unchanged": true,
+  "parts_after": {
+    "brake_fluid": 0,
+    "coolant": 2,
+    "engine_oil": 2,
+    "future_consumable": 7,
+    "pad_set": 0,
+    "tire": 4
+  },
+  "parts_before": {
+    "brake_fluid": 1,
+    "coolant": 2,
+    "engine_oil": 3,
+    "future_consumable": 7,
+    "pad_set": 2,
+    "tire": 4
+  },
+  "prototype_sha256": "b892ea565fdcbe1f988049109e25a7532a374185c7c4014f9c2910f220a6c48f",
+  "quote": {
+    "economy": "not_connected",
+    "fee_minor_units": null,
+    "jobs": [
+      {
+        "after": 9400,
+        "before": 2400,
+        "component": "brakes",
+        "kind": "repair",
+        "minutes": 60,
+        "parts": {
+          "brake_fluid": 1,
+          "pad_set": 2
+        },
+        "service_id": "replace_brakes"
+      },
+      {
+        "after": 8300,
+        "before": 7800,
+        "component": "engine",
+        "kind": "preventive",
+        "minutes": 24,
+        "parts": {
+          "engine_oil": 1
+        },
+        "service_id": "service_engine_oil"
+      }
+    ],
+    "labor_minutes": 84,
+    "parts": {
+      "brake_fluid": 1,
+      "engine_oil": 1,
+      "pad_set": 2
+    },
+    "quote_id": "9d0e3ff694a5d0909abe3a244b195c12eb4bab1903230ee4e5e67c8c95c240ec",
+    "quoted_minute": 900,
+    "schema_version": 1,
+    "service_ids": [
+      "replace_brakes",
+      "service_engine_oil"
+    ],
+    "start_before_minute": 915,
+    "vehicle_condition_sha256": "271920208579eea924a15db6a1242d5a9f55e2dc86fe15875277755fc99d2015",
+    "vehicle_id": "lr119:demo-001",
+    "workshop_id": "Fictional-Test-Bay",
+    "workshop_revision": 17,
+    "workshop_state_sha256": "ddee825395ab1d0e1d0ad0f8990104aaed7225413de95bc40e22d50475a14d2f"
+  },
+  "receipt": {
+    "changes": [
+      {
+        "after": 9400,
+        "before": 2400,
+        "component": "brakes",
+        "kind": "repair",
+        "minutes": 60,
+        "parts": {
+          "brake_fluid": 1,
+          "pad_set": 2
+        },
+        "service_id": "replace_brakes"
+      },
+      {
+        "after": 8300,
+        "before": 7800,
+        "component": "engine",
+        "kind": "preventive",
+        "minutes": 24,
+        "parts": {
+          "engine_oil": 1
+        },
+        "service_id": "service_engine_oil"
+      }
+    ],
+    "completed_minute": 989,
+    "fee_minor_units": null,
+    "parts_used": {
+      "brake_fluid": 1,
+      "engine_oil": 1,
+      "pad_set": 2
+    },
+    "previous_workshop_revision": 17,
+    "quote_id": "9d0e3ff694a5d0909abe3a244b195c12eb4bab1903230ee4e5e67c8c95c240ec",
+    "vehicle_condition_after_sha256": "2f262b4325f4970c9eae7768a23bf06f5e99bba385ab98dad506316820f09938",
+    "vehicle_condition_before_sha256": "271920208579eea924a15db6a1242d5a9f55e2dc86fe15875277755fc99d2015",
+    "vehicle_id": "lr119:demo-001",
+    "work_order_id": "de255ffa1aee8390ac4eba8ff42788f2b3c119a2512275d8278ae386d5110ce8",
+    "workshop_id": "Fictional-Test-Bay",
+    "workshop_revision": 18
+  },
+  "replay_current_snapshot_rejected": "STALE_CONDITION",
+  "schema": "orom.j3.lr119.workshop.fixture.v1",
+  "scope": "portable fictional fixture only, no writes to real saves or world state",
+  "work_window": {
+    "ready_minute": 989,
+    "start_minute": 905,
+    "work_order_id": "de255ffa1aee8390ac4eba8ff42788f2b3c119a2512275d8278ae386d5110ce8"
+  }
+}

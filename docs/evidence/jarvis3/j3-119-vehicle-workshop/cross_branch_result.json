@@ -1,0 +1,17 @@
+{
+  "body_post": 8400,
+  "body_pre": 2000,
+  "distance_m": 9900,
+  "fuel_unchanged_during_tow_and_service": true,
+  "physics_factors": {
+    "brakes": 0.8911,
+    "engine": 0.26,
+    "steering": 0.6915,
+    "suspension": 0.7368,
+    "tires": 0.9183,
+    "transmission": 0.8775
+  },
+  "scope": "synthetic lifecycle across two source modules; not real save, runtime towing or gameplay",
+  "vehicle_id": "lr119:demo-001",
+  "workshop_revision": 6
+}
