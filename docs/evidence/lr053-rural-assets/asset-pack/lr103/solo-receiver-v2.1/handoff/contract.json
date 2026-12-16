@@ -1,0 +1,45 @@
+{
+  "scope": "isolated_read_only_playable_source_hold",
+  "owner": "3698a430fc7f8ff08ac03f7023f3a3198e061742",
+  "owner_ledger_blob": "8ad504eacf91c118596aeb02634b8144a95a4d46",
+  "base_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "base_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "input_arbiter_ref": "275b2df76fc5875f0e5bba9d1c5024011918ff3a",
+  "dependency_sha256": {
+    "orom-lr102-checkpoint-gate/checkpoint-gate-v1/handoff/world-save-held.patch": "ed1fa7c4d7521af1e5f2fabdaa4e2f7441b72754c1b464d3e435e2e7eb5996c7",
+    "orom-lr102-checkpoint-gate/checkpoint-gate-v1/game/managed_checkpoint_policy.gd": "397604be60f932127857438b126615152b1c501250418d5c0ee8d538f08bb19e",
+    "orom-lr102-village-candidate/village-start-v1/game/village_start_adapter.gd": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937",
+    "orom-lr102-legacy-relationships/legacy-relationships-v1/game/legacy_relationships_bridge.gd": "0781094323a3e40bcc69135033af57577c3143c81509007cb06499f8d00f8601",
+    "orom-lr102-menu-candidate-v3/game/lr099_startup/startup_flow.gd": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+    "orom-lr102-input-arbiter-v2/game/lr102_startup_input_gate.gd": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03",
+    "orom-lr102-input-arbiter-v2/handoff/startup-input-held.patch": "6ec2f9855318461fd76a61e4b5da0c3c6cec6eb871b10e2a57f76acb4d8493d4",
+    "orom-lr102-menu-candidate-v3/game/lr099_startup/startup_menu.gd": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30"
+  },
+  "native_executed": false,
+  "ordinary_world_writing_authorized": false,
+  "world_writer_blocker": "Published v2 Main._startup_read_only + InputGate.continued_binding need checkpoint enabled=false and held/restored; WorldCheckpoint.admit_managed_solo moves phase to admitted. No receiver can grant both with this exact arbiter. Source candidate composes input only, never autosave, explicit save, checkpoint write or persist relationship changes.",
+  "receiver_call_sequence": [
+    "reserve_ticket",
+    "arm_checkpoint_before_attach",
+    "arm_detached_main_before_mount",
+    "arm_resident_before_attach via exact input arbiter",
+    "bind_held_scene",
+    "step_held_solo_boot",
+    "commit_held_solo_pair"
+  ],
+  "default_new": false,
+  "dedicated_LAN": false,
+  "legacy_hold": "Require scoped exact committed relationship companion if selected Continuing old data needs it, and separately reconciled households. Receipts attest actual WorldCheckpoint identity, primary/backup selection and digest after restore. No legacy reads for New or LAN.",
+  "reservation_test_only": true,
+  "menu_commit": "Only report accepted after exact pending same-ticket menu world_entry_approved from owner callback, no reentry, same synchronous stack with an externally held hidden-world input sink. Native UI commits cannot be rolled back; unexpected or missing exact emission cancels world and a future controller recreates safe menu.",
+  "ongoing_authority": "Mandatory guard_live_read_only_entry before forwarded input and on reservation/role loss; external composer must wire the guard, InputGate v2 does not consult this lease. Mounted parent/tree and live Main admitted status, exact checkpoint path/phase/read-only and both original sidecar instances are revalidated after each synchronous owner callback before admission and on ongoing input. A tree exit permanently revokes, including detach/reattach to same mount. v2.1 acceptance rechecks startup deadline after the final synchronous menu/sink/lease callbacks, not just before those callbacks.",
+  "assembled_immutable": {
+    "tree": "dda628bacba165064d0129dd28c5d85759608018",
+    "paths": 829,
+    "bytes": 23753234,
+    "manifest_sha256": "26f98e96bda734ca8ae62212b99eec498ebada07333c7b1c4393cc4d4788b2e1",
+    "receipt_sha256": "9f5a4b0241a175b6e019080f9ddb7769946172008f89ca2b6117b43db8d9a31b",
+    "legacy_path": "game/lr103_legacy/legacy_relationships_bridge.gd",
+    "version": "solo-receiver-v2.1: exact arbiter v2 + staged nested bridge; final post-menu deadline guarded, v1/v2 untouched"
+  }
+}

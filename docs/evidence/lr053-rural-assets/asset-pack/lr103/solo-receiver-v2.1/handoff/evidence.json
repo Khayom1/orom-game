@@ -1,0 +1,379 @@
+{
+  "actual_disposable_fs": {
+    "actual_lease_revocation_and_delayed_old_callback": {
+      "ghost_writer": false,
+      "inputs_released_only_once_with_original_authority": true,
+      "old_ticket_could_not_reopen_input": true,
+      "same_slot_new_holder_excluded_previous": true
+    },
+    "exclusive_race": {
+      "different_numbered_slots_serialized": true,
+      "losing_reservations": 1,
+      "owners": 1
+    },
+    "preserved_real_disposable_paths": 6,
+    "root_identity_loss_and_marker_change": "Observed on actual disposable POSIX paths; native user:// owner still not proven.",
+    "same_primary_backup_real_paths_selected": 2,
+    "separate_named_synthetic_create_only": {
+      "created_numbered_not_default": true,
+      "outside_receiver": true
+    }
+  },
+  "alteration_refusals": {
+    "legacy_bridge_mislocated": "unresolved_literal_preload:game/lr103_solo/solo_receiver.gd -> game/legacy_relationships_bridge.gd",
+    "legacy_write_mode": "new_direct_nonnative_or_writer_bypass",
+    "missing_new_policy": "unresolved_literal_preload:game/lr103_solo/solo_receiver.gd -> game/lr103_solo/solo_receiver_policy.gd",
+    "no_checkpoint_revoke": "new_direct_nonnative_or_writer_bypass",
+    "rejected_arbiter_v1": "exact v1 hash cannot meet published v2 dependency pin",
+    "remove_only_post_menu_deadline": "actual_post_menu_deadline_missing",
+    "skip_exact_startup_pair": "source_order_or_witness_missing:\"consume_held_solo_pair\"",
+    "skip_final_callback_deadline": "source_order_or_witness_missing:or not _read_only_scene_binding() or _expired():",
+    "skip_menu_approval": "source_order_or_witness_missing:_exact_menu_approval(event, release_id)",
+    "skip_ongoing_lease": "source_order_or_witness_missing:var live := _owner_alive() and _read_only_scene_binding()",
+    "uncopied_reservation_ticket": "source_order_or_witness_missing:\"reserve_solo_ticket\", expected.duplicate(true)",
+    "ungated_relation_apply": "source_order_or_witness_missing:not _restored_storage() or not _apply_relationships()",
+    "unresolved_dependency": "unresolved_literal_preload:game/lr103_solo/solo_receiver_policy.gd -> game/nonexistent.gd"
+  },
+  "arbiter_commit": "275b2df76fc5875f0e5bba9d1c5024011918ff3a",
+  "checkpoint_writer_enabled_by_receiver": false,
+  "complete_assembly_preloads": {
+    "all_literal_preloads": 628,
+    "base_paths": 829,
+    "gdscript_files_scanned": 281,
+    "manifest_sha256": "26f98e96bda734ca8ae62212b99eec498ebada07333c7b1c4393cc4d4788b2e1",
+    "overlay_read_only_tree": "95f163d6c68bf97b0e996ccec8276dd2d822ee1e",
+    "proposed_paths": 831,
+    "receipt_sha256": "9f5a4b0241a175b6e019080f9ddb7769946172008f89ca2b6117b43db8d9a31b",
+    "receiver_direct_preloads": [
+      "game/lr103_legacy/legacy_relationships_bridge.gd",
+      "game/lr103_solo/solo_receiver_policy.gd",
+      "game/village_start_adapter.gd"
+    ],
+    "receiver_plus_main_product_transitive_paths": 109,
+    "runtime_hashes": {
+      "game/lr099_startup/startup_flow.gd": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+      "game/lr099_startup/startup_menu.gd": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30",
+      "game/lr102_startup_input_gate.gd": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03",
+      "game/lr103_legacy/legacy_relationships_bridge.gd": "0781094323a3e40bcc69135033af57577c3143c81509007cb06499f8d00f8601",
+      "game/main.gd": "399bf13566bbd64cc9dc328b1fe01783633c033fd8248a897f0034ba467f397f",
+      "game/managed_checkpoint_policy.gd": "397604be60f932127857438b126615152b1c501250418d5c0ee8d538f08bb19e",
+      "game/product_world.gd": "ea8566228126bfa9559824326aea9106705ae89cc72be4e481bd52dfa95b84c6",
+      "game/village_start_adapter.gd": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937",
+      "game/world_save.gd": "fd7db59ce3d2b45c205f3bcca39273dfd7d4cabf3ce9c8a74a616dc9b457e7f4"
+    },
+    "verified_assembled_git_tree": "dda628bacba165064d0129dd28c5d85759608018"
+  },
+  "filesystem_refusals": {
+    "changed_hash_backup": "fixture_checkpoint_changed",
+    "changed_hash_primary": "fixture_checkpoint_changed",
+    "changed_marker_refuses_owner_and_probe": "stale_fixture_owner",
+    "do_not_release_foreign_token": "no_foreign_reservation_cleanup",
+    "fixture_default_never_becomes_new": "fixture_reservation_scope",
+    "fixture_guest_never_reserves": "fixture_reservation_scope",
+    "nonprivate_scratch_root_refused": "insecure_fixture_root_mode",
+    "occupied_numbered_cannot_overwrite": "selected_new_slot_occupied",
+    "renamed_root_lease_cannot_delete_replacement": "no_foreign_reservation_cleanup",
+    "reserved_path_case-alias": "alias_fixture_path",
+    "reserved_path_directory": "unsupported_reserved_fixture_path",
+    "reserved_path_fifo": "unsupported_reserved_fixture_path",
+    "reserved_path_hardlink": "unsupported_reserved_fixture_path",
+    "reserved_path_symlink": "unsupported_reserved_fixture_path",
+    "root_rename_replacement_rechecks_absolute_inode": "stale_fixture_owner",
+    "same_marker_bytes_wrong_inode_refuses": "stale_fixture_owner",
+    "simulated_writer_before_pair": "fixture_write_without_pair",
+    "stale_unknown_lock_never_stolen": "already_reserved_no_steal",
+    "symlinked_root_ancestor_refused": "insecure_or_renamed_fixture_root"
+  },
+  "independent_frozen_dependencies": {
+    "orom-lr102-checkpoint-gate/checkpoint-gate-v1/game/managed_checkpoint_policy.gd": "397604be60f932127857438b126615152b1c501250418d5c0ee8d538f08bb19e",
+    "orom-lr102-checkpoint-gate/checkpoint-gate-v1/handoff/world-save-held.patch": "ed1fa7c4d7521af1e5f2fabdaa4e2f7441b72754c1b464d3e435e2e7eb5996c7",
+    "orom-lr102-input-arbiter-v2/game/lr102_startup_input_gate.gd": "2efeeb79b5b68b3c456d4a5571987a01ebfcde013eb7d7284d6e47f544a64e03",
+    "orom-lr102-input-arbiter-v2/handoff/startup-input-held.patch": "6ec2f9855318461fd76a61e4b5da0c3c6cec6eb871b10e2a57f76acb4d8493d4",
+    "orom-lr102-legacy-relationships/legacy-relationships-v1/game/legacy_relationships_bridge.gd": "0781094323a3e40bcc69135033af57577c3143c81509007cb06499f8d00f8601",
+    "orom-lr102-menu-candidate-v3/game/lr099_startup/startup_flow.gd": "d4ebb78f35aa7e801437ebed3b5b5edfa5a7bfcc217c49885a97db35941e0421",
+    "orom-lr102-menu-candidate-v3/game/lr099_startup/startup_menu.gd": "5ae5ef66fc30c44a9242e006f5e48c907028e2f89b7faad126e371e4624b6d30",
+    "orom-lr102-village-candidate/village-start-v1/game/village_start_adapter.gd": "6a1fc95bb8f1de2ee1be9956ef10639f9413252273a519e2be84db821bdc1937"
+  },
+  "live_fixture_reads": false,
+  "modeled_positive": {
+    "continue_backup": {
+      "checkpoint_phase": "restored",
+      "legacy_bridge_calls": 1,
+      "pose": "existing-pose-normal-v2-lift",
+      "reads": 1,
+      "selected": "OROM-world-v2.save.bak",
+      "writes": 0
+    },
+    "continue_no_relationship_requirement": {
+      "checkpoint_phase": "restored",
+      "legacy_bridge_calls": 0,
+      "pose": "existing-pose-normal-v2-lift",
+      "reads": 1,
+      "selected": "OROM-world-v2.save",
+      "writes": 0
+    },
+    "continue_primary": {
+      "checkpoint_phase": "restored",
+      "legacy_bridge_calls": 1,
+      "pose": "existing-pose-normal-v2-lift",
+      "reads": 1,
+      "selected": "OROM-world-v2.save",
+      "writes": 0
+    },
+    "new": {
+      "checkpoint_phase": "held",
+      "pose": [
+        -8.75,
+        6.56,
+        154.0
+      ],
+      "reads": 0,
+      "sidecar_reads": 0,
+      "writes": 0
+    }
+  },
+  "modeled_refusals": {
+    "arbiter_consume_refused": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "arbiter_did_not_prove_hold": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "arbiter_final_refuses": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "checkpoint_not_native_preselected": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "consume_callback_exceeds_deadline": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "guest_cannot_reserve": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "host_cannot_reserve": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "households_unreconciled": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "late_role_change": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "lease_revoked_after_entry": {
+      "checkpoint_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "legacy_bridge_refused": {
+      "checkpoint_writes": 0,
+      "reads": 1,
+      "result": "blocked"
+    },
+    "legacy_required_but_absent": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "linked_restore_choice_disagrees": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 1,
+      "result": "blocked"
+    },
+    "menu_approval_missing": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "menu_approval_overlapping_old_ticket": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "menu_callback_exceeds_deadline": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "menu_reentrant_changes_checkpoint_phase": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "menu_reentrant_detaches_scene": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "menu_reentrant_revokes_input": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "menu_sink_was_not_held": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "new_default_fallback": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "no_preserve_previous": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "obstructed_new": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "restored_digest_unproved": {
+      "checkpoint_writes": 0,
+      "reads": 1,
+      "result": "blocked"
+    },
+    "role_scope_lost_during_release": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "scene_lifecycle_arbiter_phase": {
+      "checkpoint_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "scene_lifecycle_mount_id": {
+      "checkpoint_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "scene_lifecycle_scene_attached": {
+      "checkpoint_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "scene_lifecycle_scene_departed": {
+      "checkpoint_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "scene_lifecycle_tree_id": {
+      "checkpoint_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "selected_dirty_new": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "slot_owner_revoked": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "substituted_slot_path": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "writer_enabled_preflight": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "wrong_epoch_pair": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "wrong_owner_lease_pair": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "wrong_placement_witness": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    },
+    "wrong_ui_ticket_pair": {
+      "checkpoint_writes": 0,
+      "household_writes": 0,
+      "reads": 0,
+      "result": "blocked"
+    }
+  },
+  "native_run": false,
+  "owner": "3698a430fc7f8ff08ac03f7023f3a3198e061742",
+  "policy_cases": {
+    "intent_allows": 2400,
+    "matching_storage": 144,
+    "next_step": 1152,
+    "release_allowed": 7680,
+    "slot_path": 10
+  },
+  "policy_total": 11386,
+  "source_guards": {
+    "accepted_arbiter": "explicit current capability+UI ticket+same checkpoint/path/proof+witness; continues only read-only",
+    "no_direct_filesystem_or_scene_mount": true,
+    "only_input_arbiter_may_open_movement": true,
+    "owner_reservation_always_revalidated": true,
+    "required_after_accept": "external per-input lease watcher plus native arbiter continued binding",
+    "required_before_accept": "exact pending menu signal under same capability, no live input until outer sink held then lifted",
+    "write_blocker": "InputGate.continued_binding + Main._startup_read_only require HELD/RESTORED and writer disabled; WorldCheckpoint.admit_managed_solo moves to ADMITTED."
+  },
+  "source_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "source_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "status": "PASS_ISOLATED_READ_ONLY_SOLO_RECEIVER_NATIVE_HOLD"
+}
