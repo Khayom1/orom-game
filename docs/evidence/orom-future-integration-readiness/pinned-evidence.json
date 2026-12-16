@@ -1,0 +1,64 @@
+{
+  "schema": "orom.future-integration-readiness/1",
+  "reference_parent": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "status": "DEFERRED_NOT_STARTED",
+  "evidence": [
+    {
+      "key": "family_coverage",
+      "commit": "59dd2db402067d579f2df8d41450ab0eea9a5b5f",
+      "tree": "f61994269015ef8b9f091fc94092679c0bf56aa4",
+      "actions": 0
+    },
+    {
+      "key": "social_and_home_routines",
+      "commit": "a2cb5b802599430f947780668d598c3d4f379324",
+      "tree": "b69bffd9e20b09d19e750a9d59f7cbdfdb8b517c",
+      "actions": 0
+    },
+    {
+      "key": "registry_and_work_gates",
+      "commit": "1f0dec9e3dbcc6c1f903540e5f4622ba93317adf",
+      "tree": "d2a977c143d362eea7b95e877e2604fcace9fa35",
+      "actions": 0
+    },
+    {
+      "key": "checkpoint_rehearsal",
+      "commit": "9168326780dd5ac5fff1e6e3278f816bec9b32f8",
+      "tree": "78cc87cb9281fbd108284d1d0766ffe00bb53630",
+      "actions": 0
+    },
+    {
+      "key": "property_and_economy",
+      "commit": "0d0f2f84c4fbb04be566fd2b1ffee8bba132ad3a",
+      "tree": "79bd292512212b27c28b405c9d2140fb9f813bef",
+      "actions": 0
+    },
+    {
+      "key": "civic_day",
+      "commit": "3260ef37cbe102ea71424f3e3a3cc736c8078b9d",
+      "tree": "6895e5cbc8e44a93f73940881d5f13344448dd8f",
+      "actions": 0
+    },
+    {
+      "key": "read_only_display",
+      "commit": "97bb67d2559ab9646a54f4093995a3c1bf937dc9",
+      "tree": "a03fe32f68c99a0eff7a4f7b8bfdb524c7592f7d",
+      "actions": 0
+    },
+    {
+      "key": "j2_yard_intake",
+      "commit": "7fb21378a4e0d4323f7ffacbfcf5155857db3b82",
+      "tree": "6715b3b606ceb0f3de01b1fe7f33d17e00599db1",
+      "actions": 0
+    },
+    {
+      "key": "j3_synthetic_yard",
+      "commit": "b6a011458cda6d88faa7b4540b2dc9a8e040f846",
+      "tree": "6e980ce8ddffe1af5834007324ec9c9740115ccf",
+      "actions": 0
+    }
+  ],
+  "registry_blob": "838081a82616ac5e9f6c4263e599039fea2b2c33",
+  "technical_calibration_owner": "2fe6f01aeb0547c88a7c6fa5addbfb45d123aa56",
+  "mount_or_merge_authorized": false
+}
