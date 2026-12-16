@@ -5,6 +5,7 @@ var manager: Node3D
 var site_id := ""
 var startup_pending: Dictionary={}
 var _driver_targets: Dictionary={}
+var _doorway := preload("res://game/rural_doorway_recovery.gd").new()
 
 func configure(owner_life: Node3D, site: Dictionary, people: Array) -> void:
 	manager=owner_life
@@ -72,25 +73,16 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if _replica or not nav_ready or startup_pending.is_empty():return
 	for person in humans:
-		if not startup_pending.has(person.actor_id):continue
+		if not startup_pending.has(person.actor_id) or not _doorway.due(person.actor_id):continue
 		var target: Vector3=person.route[0] if not person.route.is_empty() else person.position
 		lodges.passage(person.position,target)
 		# Loading a saved doorway pose requests the actual door first. A moving
 		# vehicle can delay activation; the resident is never relocated around it.
-		if not manager.rural_world.is_ground_ready(person.position) or not _spawn_clear(person):continue
+		if not manager.rural_world.is_ground_ready(person.position) or not _doorway.clear_to_resume(person,lodges):continue
 		person.set_physics_process(true)
 		person._decision_timer=0.15+float(person.model_index)*.06
 		startup_pending.erase(person.actor_id)
 	set_physics_process(not startup_pending.is_empty())
-
-func _spawn_clear(person: CharacterBody3D) -> bool:
-	var shape:=CapsuleShape3D.new()
-	shape.radius=.29;shape.height=1.65
-	var query:=PhysicsShapeQueryParameters3D.new()
-	query.shape=shape
-	query.transform=Transform3D(Basis.IDENTITY,person.global_position+Vector3.UP*.87)
-	query.collision_mask=1|16
-	return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
 
 func _process(delta: float) -> void:
 	if _replica:
