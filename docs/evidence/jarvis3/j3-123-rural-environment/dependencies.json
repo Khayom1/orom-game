@@ -1,0 +1,148 @@
+{
+  "baseline": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "original_work_only": true,
+  "packages": {
+    "farm": {
+      "commit": "49467c88521b615ac4962aab99617cf44980a193",
+      "manifest": {
+        "blob": "b4fc8b09a3bab16c07beda80eeb6f9f4e2586f95",
+        "bytes": 2568,
+        "sha256": "f1ed123683f20c16dd4148aa040a61133059a448d6f0147721b1aa614918710b",
+        "source": "assets/jarvis3/j3-009-farm-props/manifest.json"
+      },
+      "mounts": [
+        {
+          "blob": "cc87fb31a99b8d94be8d315faccf1fef1a51329b",
+          "bytes": 16360,
+          "sha256": "897b414a9388ff9e5eefadcb6f508549363c4f25b7353dcb729a21067fc6a58d",
+          "source": "assets/jarvis3/j3-009-farm-props/hinged_leaf.gltf",
+          "target": "dependencies/farm/hinged_leaf.gltf"
+        },
+        {
+          "blob": "0f03bfa34e013a4f4b37b3625e0a85d1b357e02a",
+          "bytes": 18259,
+          "sha256": "d56ce627cb06ed95dd17e86df4520af657906eeb6979df57ef09f25dee7710d7",
+          "source": "assets/jarvis3/j3-009-farm-props/slat_pallet.gltf",
+          "target": "dependencies/farm/slat_pallet.gltf"
+        },
+        {
+          "blob": "cc5c03c13ccc183ad5cf2ac3b1a05f7a26ae1d3c",
+          "bytes": 25978,
+          "sha256": "15f197c4da5341b162fdc9ca117b71b9a3002961c830070c2c421d76280fa2bd",
+          "source": "assets/jarvis3/j3-009-farm-props/split_rail_fence.gltf",
+          "target": "dependencies/farm/split_rail_fence.gltf"
+        },
+        {
+          "blob": "f305ec300939de6af0ca59c82c833c8912821ae4",
+          "bytes": 16369,
+          "sha256": "419419748a1c96fff2923425f205357970d04940416b5395263e50a920ed227e",
+          "source": "assets/jarvis3/j3-009-farm-props/stone_trough.gltf",
+          "target": "dependencies/farm/stone_trough.gltf"
+        },
+        {
+          "blob": "37727961135b6728456cbcad484dd23b1d658249",
+          "bytes": 8728,
+          "sha256": "c068a9dc87f47468b9a215494dfec9903b7b6b3f9a3ba79d7afa38e3b5f6a38b",
+          "source": "assets/jarvis3/j3-009-farm-props/straw_stack.gltf",
+          "target": "dependencies/farm/straw_stack.gltf"
+        }
+      ],
+      "producer": "j3-009-farm-props",
+      "provenance": {
+        "blob": "ebe82104d3a2c58b579a21db0e1e5809fc219853",
+        "bytes": 563,
+        "sha256": "3ea44e24864abef619eb39cf85ec39a7c447b667b896e8b5233edfc5c0c00be7",
+        "source": "docs/evidence/jarvis3/j3-009-farm-props/README.md"
+      },
+      "tree": "9917793bc2b46ef81222cec746964b3ee0ad220a"
+    },
+    "house": {
+      "commit": "96363f5bb3a42b1a391ff7ba8963b80f9cf0a1c9",
+      "manifest": {
+        "blob": "40a33daec1661f87489236ee553641c429122922",
+        "bytes": 2172,
+        "sha256": "f3a0ad317265af2032cf755704d323af1775ed1f67653954e36870672dea8d19",
+        "source": "assets/jarvis3/j3-008-tajik-house-exterior/manifest.json"
+      },
+      "mounts": [
+        {
+          "blob": "7ec48fbd51b2c60342c52c75f02949c746d5570e",
+          "bytes": 60538,
+          "sha256": "6d0c46268ad7b1dd6e5375968922deba291a2e4a76b51a1265ad84082dc77a36",
+          "source": "assets/jarvis3/j3-008-tajik-house-exterior/courtyard_facade.gltf",
+          "target": "dependencies/house/courtyard_facade.gltf"
+        }
+      ],
+      "producer": "j3-008-tajik-house-exterior",
+      "provenance": {
+        "blob": "f3b4766ebc02ad31abc2b26af0507235fa1c5522",
+        "bytes": 765,
+        "sha256": "c7519bfebda8057ccc6de21b0e99f7c3a5a6f39cf764abb7c6c20d02c9834953",
+        "source": "docs/evidence/jarvis3/j3-008-tajik-house-exterior/README.md"
+      },
+      "tree": "7df24c44b069acd1702f003ba0cca97d6eaa40da"
+    },
+    "rocks": {
+      "commit": "d1853e2b58ac9f336a852b2a7d45ee6627e4f6d6",
+      "manifest": {
+        "blob": "78acf79be3d554216246bc8c447aea17226ea336",
+        "bytes": 3120,
+        "sha256": "52f45eb604193d641e99b5cfd437ac89d02204ca2d6574321ba4e27ed7a05f6f",
+        "source": "assets/jarvis3/j3-011-mountain-erosion/manifest.json"
+      },
+      "mounts": [
+        {
+          "blob": "422a679c4a7340f1b50b9c78c94bc02d7c8f493a",
+          "bytes": 5525,
+          "sha256": "adaaab594a1fbf80a0997dc4afafa6300354190ab81457fef704fd88b642b064",
+          "source": "assets/jarvis3/j3-011-mountain-erosion/eroded_spur_far.gltf",
+          "target": "dependencies/rocks/eroded_spur_far.gltf"
+        },
+        {
+          "blob": "c11a353245ab335aba622fc0f90c419803ae7c62",
+          "bytes": 15454,
+          "sha256": "843bc81ea9fa862e1f8733d9f9589e920ce8028638b6fcd2f2bf888f4145df2c",
+          "source": "assets/jarvis3/j3-011-mountain-erosion/eroded_spur_near.gltf",
+          "target": "dependencies/rocks/eroded_spur_near.gltf"
+        },
+        {
+          "blob": "622a866453445b13a0c9a60617683020e0f63b58",
+          "bytes": 5522,
+          "sha256": "0441301555f3a138c9d8bce572092cab5ca7cecb80d55293d5bb855f409ac6c9",
+          "source": "assets/jarvis3/j3-011-mountain-erosion/ridgeline_far.gltf",
+          "target": "dependencies/rocks/ridgeline_far.gltf"
+        },
+        {
+          "blob": "ceb137f3155554fa7d332d92198da5d6f506d8a0",
+          "bytes": 15450,
+          "sha256": "17e0856dfd266a2315bbda251da9379e7b3e12293c51f551da868b8a5448f838",
+          "source": "assets/jarvis3/j3-011-mountain-erosion/ridgeline_near.gltf",
+          "target": "dependencies/rocks/ridgeline_near.gltf"
+        },
+        {
+          "blob": "5f72c7c1d27053e5ce47768e79b3de19ea355686",
+          "bytes": 5530,
+          "sha256": "ca1b79212e77c76e0e5147d9a3cfbcb5c669cab03c7c4758b80c9b2bd7b2e057",
+          "source": "assets/jarvis3/j3-011-mountain-erosion/talus_outcrop_far.gltf",
+          "target": "dependencies/rocks/talus_outcrop_far.gltf"
+        },
+        {
+          "blob": "ad996fbb7316ced1abf8191b3ee986b2f8f42a40",
+          "bytes": 15456,
+          "sha256": "8355eefc26fe44025b9f453cda5d24fe23c2019699f6e3d4bd5e7b4347de4fe9",
+          "source": "assets/jarvis3/j3-011-mountain-erosion/talus_outcrop_near.gltf",
+          "target": "dependencies/rocks/talus_outcrop_near.gltf"
+        }
+      ],
+      "producer": "j3-011-mountain-erosion",
+      "provenance": {
+        "blob": "0f349bd97a0f5f3227e53071b6bd59ce3d10bb57",
+        "bytes": 571,
+        "sha256": "dad2e02af98f81d997ff9a06b1d70a0bbaab16608890d1cea49ef2b6922edafd",
+        "source": "docs/evidence/jarvis3/j3-011-mountain-erosion/README.md"
+      },
+      "tree": "235bdbec21f782b576b389c2664e620745b95b50"
+    }
+  },
+  "schema": "orom.j3.lr123.rural-environment.dependencies/1"
+}

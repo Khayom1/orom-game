@@ -1,0 +1,69 @@
+{
+  "a35_result": false,
+  "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "dependency_files": 12,
+  "dependency_manifest_sha256": "faf390438f677cab8fed201c8c02117790a4fec1af51cae1f61afeaf67a369c5",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "evidence": "Godot 4.6.3 isolated headless desktop resource/physics probes",
+  "native": {
+    "controls": 352,
+    "failures": [],
+    "house_fixture_min_row_margin_m": 6.1656,
+    "initial_visible_surfaces": 23,
+    "initial_visible_triangles": 14742,
+    "light_budget": 1,
+    "max_border_channel_delta_in_2mm": 0.000973,
+    "max_border_step_in_2mm_m": 0.000161,
+    "max_center_grade_pct": 6.338,
+    "max_foundation_pad_vertical_error_m": 1.11022302462516e-16,
+    "max_lane_crossfall_pct": 1.9,
+    "max_native_surface_vs_analytic_error_m": 0.001374,
+    "max_shadow_texture_px": 1024,
+    "max_shared_seam_delta_m": 0.0,
+    "max_shoulder_crossfall_pct": 4.4,
+    "max_spur_centerline_grade_pct": 7.856,
+    "min_imported_mesh_vertex_right_of_way_margin_m": 2.1418,
+    "minimum_triangle_double_area_m2": 0.288425,
+    "opt_in": {
+      "error": "",
+      "fixture": "fixture:standalone-b",
+      "owner_world_placement": false,
+      "placement_count": 21,
+      "proxy_count": 4,
+      "ready": true,
+      "rock_pair_count": 9,
+      "scope": "j3-123-rural-environment",
+      "tile_count": 2,
+      "vehicle_or_npc_enrollment": false
+    },
+    "ray_samples": 50,
+    "seam_vertices": 75,
+    "terrain_elevation_span_m": [
+      -2.143,
+      6.005
+    ],
+    "terrain_triangles": 12432,
+    "visual": {
+      "error": "",
+      "fixture": "fixture:standalone-a",
+      "owner_world_placement": false,
+      "placement_count": 21,
+      "proxy_count": 0,
+      "ready": true,
+      "rock_pair_count": 9,
+      "scope": "j3-123-rural-environment",
+      "tile_count": 2,
+      "vehicle_or_npc_enrollment": false
+    }
+  },
+  "scope": "j3-123-rural-environment",
+  "source_hashes": {
+    "hamlet.gd": "4aead4132b8127567aeb5c46152c01c4c53d10966d537248ec20e9c5da8bd46e",
+    "hamlet.tscn": "6ac421529e9353715414955a73f434edfde0ea80c6b59b22a455bab50f72cc02",
+    "project.godot": "81546ee41a83fb2205fa468ac933165cd9e870bf89c0931686b3c7ade1cce728",
+    "terrain.gd": "aeb4106497a2b00406fd826b1459ea7acb1ec95675fc8ced2ac7c081d8021833"
+  },
+  "stock_placement": false,
+  "stock_runtime": false,
+  "test_sha256": "836ae1456d6179fe80e4e73110a8f3bd01b95893f252ddd1618f90908b584551"
+}
