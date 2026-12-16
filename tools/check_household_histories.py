@@ -19,8 +19,8 @@ SOURCES = {
     "mvd_courtyard": "https://www.mvd.tj/1096-ergashboybacha-ethnographic-house-museum.html",
     "fao_nurseries": "https://www.fao.org/in-action/fao-turkey-partnership/projects/project-detail/en/c/1364840/",
     "fao_tajik_families": "https://www.fao.org/family-farming/detail/en/c/1128092/",
-    "unesco_chakan": "https://ich.unesco.org/en/Decisions/13.COM%2010.b.36",
-    "unesco_palav": "https://ich.unesco.org/en/decisions/11.COM%2010.b.33",
+    "unesco_chakan": "https://ich.unesco.org/en/RL/chakan-embroidery-art-in-the-republic-of-tajikistan-01397",
+    "unesco_palav": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
     "unicef_climate": "https://www.unicef.org/tajikistan/reports/climate-change-education-tajikistan",
 }
 # Vocabulary only, not actions or routing targets. Neither times, coordinates,
