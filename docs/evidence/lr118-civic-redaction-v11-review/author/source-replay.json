@@ -1,0 +1,256 @@
+{
+  "additional_exact_stage_vectors": {
+    "gold/1080": {
+      "display_labels": [
+        "outside_reference_window",
+        "outside_reference_window",
+        "outside_reference_window"
+      ],
+      "outcome": "detached_labels_only"
+    },
+    "gold/480": {
+      "display_labels": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "outcome": "detached_labels_only"
+    },
+    "late_valid_closure/620": {
+      "display_labels": [],
+      "outcome": "hold_invalid_conflicting_or_changed_source_fixture"
+    },
+    "wrong_outer_clone/620": {
+      "display_labels": [],
+      "outcome": "hold_invalid_or_unbound_batch"
+    },
+    "wrong_phase/620": {
+      "display_labels": [],
+      "outcome": "hold_cross_capture_scope_or_shape_mismatch"
+    },
+    "wrong_source_commit/620": {
+      "display_labels": [],
+      "outcome": "hold_site_or_provenance_mismatch"
+    }
+  },
+  "archived_author_checks_replayed": 6610,
+  "archives_readonly": true,
+  "exact_single_deletion": {
+    "bytes_removed": 26,
+    "copy_or_rename_to_any_other_field": false,
+    "internal_scope_comparison_unchanged": true,
+    "public_field_removed": "fixture_scope.name",
+    "schema_name_unchanged": true
+  },
+  "invalid_late_bookend_output": {
+    "common_upstream_axes": [],
+    "effect_flags": {
+      "actual_clinic_action": false,
+      "child_enrollment_or_attendance_verified": false,
+      "dispatch_or_payment": false,
+      "j4_ui_changed": false,
+      "live_freshness": false,
+      "may_assign": false,
+      "may_dispatch": false,
+      "may_issue_route": false,
+      "may_move": false,
+      "may_save": false,
+      "may_serve": false,
+      "native_current_observation": false,
+      "personnel_or_presence_verified": false,
+      "service_open_verified": false,
+      "simultaneous_native_capture": false,
+      "staffing_verified": false
+    },
+    "evidence_label_display_eligible": false,
+    "fixture_scope": null,
+    "only_detached_reference": true,
+    "rows": [],
+    "schema": "orom.lr118.civic-snapshot-source-display/1",
+    "status": "hold_invalid_conflicting_or_changed_source_fixture"
+  },
+  "no_current_authority": {
+    "all_effect_flags_false": true,
+    "current_observation": false,
+    "live_export_native_service_J4_appointments_routes_rights_spend": false,
+    "owner_authorization_supplied_by_schema_or_correlation": false,
+    "upstream_common_axis_names": [
+      "frame",
+      "minute"
+    ]
+  },
+  "pins": {
+    "candidate_source": "c30b93b0c556cb758441362d39769602494e8869efc96f440282e5ee2cfc9513",
+    "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+    "prior_manifest": "4fca386dcf8893538a3704e98b4111c07c17a5bbb6a6822c9ab430a8e3d7725f",
+    "prior_peer_manifest": "0eb17cc63fa49834a274ec5d6dbac245ac37f434215a57378f63df3d94015aa2",
+    "prior_peer_receipt": "624fe1977d76509688fc65f1b1517a151543442cea0ea8fa4c015700576d6964",
+    "prior_receipt": "aab61c9052b2588264994bd7b0e26cc0978a70b2b727cc152646c54dd4929fcd",
+    "prior_source": "455d4df0d160222bdf9b7961fb00558df5b30dc4e4d523da117f7616a4c49978",
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+    "unchanged_dependency_commits": {
+      "clinic": "76250215ba14d6366e1dc4acd991c27d796c0562",
+      "help": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+      "school": "4372390aeeaf60e518c177fb1a784d3e3915adea"
+    }
+  },
+  "previous_label_vectors": [
+    {
+      "current_echo_count": 0,
+      "effect_flags_all_false": true,
+      "previous_synthetic_vector": "fixture_synthetic_pupil_0007",
+      "prior_echo_count": 1,
+      "unchanged_internal_binding": true
+    },
+    {
+      "current_echo_count": 0,
+      "effect_flags_all_false": true,
+      "previous_synthetic_vector": "fixture_appointment_slot_1200",
+      "prior_echo_count": 1,
+      "unchanged_internal_binding": true
+    },
+    {
+      "current_echo_count": 0,
+      "effect_flags_all_false": true,
+      "previous_synthetic_vector": "fixture_fake_route_code_9",
+      "prior_echo_count": 1,
+      "unchanged_internal_binding": true
+    },
+    {
+      "current_echo_count": 0,
+      "effect_flags_all_false": true,
+      "previous_synthetic_vector": "fixture_fake_rights_granted",
+      "prior_echo_count": 1,
+      "unchanged_internal_binding": true
+    },
+    {
+      "current_echo_count": 0,
+      "effect_flags_all_false": true,
+      "previous_synthetic_vector": "fixture_warehouse_dispatch_12",
+      "prior_echo_count": 1,
+      "unchanged_internal_binding": true
+    },
+    {
+      "current_echo_count": 0,
+      "effect_flags_all_false": true,
+      "previous_synthetic_vector": "fixture_99999999999999999999999999999999",
+      "prior_echo_count": 1,
+      "unchanged_internal_binding": true
+    }
+  ],
+  "retained_comparison_families": {
+    "baseline_edges": 1,
+    "fresh_wholly_synthetic_envelopes_still_no_proof": 15,
+    "independent_mixed_status_cartesian_at_schedule_edges": 1200,
+    "late_source_disagreement_blanks_no_sibling_leak": 1,
+    "multiple_fault_stage_priority_does_not_leak_sibling_rows": 12,
+    "outer_carriers_not_silently_rebound_even_when_value_plausible": 15,
+    "phase_or_carrier_fault_not_a_classification": 3,
+    "rebuilt_clinic_scope_cannot_promote_old_sealed_nested_rows": 2,
+    "retained_dependency_missing_axis_is_only_outer_declaration": 12,
+    "retained_dependency_with_stale_supported_axis_blanks_at_scope": 30,
+    "retained_equal_complete_old_batch_still_yields_only_detached_label": 1,
+    "school_minute_mismatch_reaches_own_payload_compare": 3,
+    "shared_inert_clinic_packet_passes_but_not_two_independent_producers": 1
+  },
+  "retained_independent_stage_and_status_comparisons": 1296,
+  "schema": "orom.lr118.civic-snapshot-source-display-v1.1-portable/1",
+  "status": "CROSS_CIVIC_SOURCE_ONLY_NO_CALLER_LABEL_EXPORT__LIVE_AND_J4_HELD",
+  "unchanged_stage_enum": [
+    "detached_labels_only",
+    "hold_cross_capture_scope_or_shape_mismatch",
+    "hold_invalid_conflicting_or_changed_source_fixture",
+    "hold_invalid_or_unbound_batch",
+    "hold_site_or_provenance_mismatch"
+  ],
+  "valid_reference_output": {
+    "common_upstream_axes": [
+      "frame",
+      "minute"
+    ],
+    "effect_flags": {
+      "actual_clinic_action": false,
+      "child_enrollment_or_attendance_verified": false,
+      "dispatch_or_payment": false,
+      "j4_ui_changed": false,
+      "live_freshness": false,
+      "may_assign": false,
+      "may_dispatch": false,
+      "may_issue_route": false,
+      "may_move": false,
+      "may_save": false,
+      "may_serve": false,
+      "native_current_observation": false,
+      "personnel_or_presence_verified": false,
+      "service_open_verified": false,
+      "simultaneous_native_capture": false,
+      "staffing_verified": false
+    },
+    "evidence_label_display_eligible": true,
+    "fixture_scope": {
+      "day": 11,
+      "epoch": 7,
+      "frame": 98,
+      "minute": 730,
+      "not_upstream_live_proof": true,
+      "tick": 112
+    },
+    "only_detached_reference": true,
+    "rows": [
+      {
+        "axes_only_from_detached_envelope": [
+          "tick"
+        ],
+        "closure_state": "no_fixture_notice_not_live",
+        "display_class": "source_ready_reference_only",
+        "kind": "school",
+        "matching_upstream_axes": [
+          "epoch",
+          "frame",
+          "day",
+          "minute"
+        ],
+        "pinned_public_source": "4372390aeeaf60e518c177fb1a784d3e3915adea",
+        "site": "lr106_debland_school",
+        "village": "chashmasor"
+      },
+      {
+        "axes_only_from_detached_envelope": [
+          "day"
+        ],
+        "closure_state": "not_supplied_by_source",
+        "display_class": "source_ready_reference_only",
+        "kind": "clinic",
+        "matching_upstream_axes": [
+          "epoch",
+          "frame",
+          "tick",
+          "minute"
+        ],
+        "pinned_public_source": "76250215ba14d6366e1dc4acd991c27d796c0562",
+        "site": "lr106_chikal_suman_east_candidate",
+        "village": "bogiston"
+      },
+      {
+        "axes_only_from_detached_envelope": [
+          "epoch",
+          "tick"
+        ],
+        "closure_state": "no_fixture_notice_not_live",
+        "display_class": "source_ready_reference_only",
+        "kind": "help",
+        "matching_upstream_axes": [
+          "frame",
+          "day",
+          "minute"
+        ],
+        "pinned_public_source": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+        "site": "lr106_yoqand_public_help_candidate",
+        "village": "sarband"
+      }
+    ],
+    "schema": "orom.lr118.civic-snapshot-source-display/1",
+    "status": "detached_labels_only"
+  }
+}

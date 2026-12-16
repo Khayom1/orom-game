@@ -1,0 +1,7 @@
+# LR-118 / LR-124 · civic fixture display source v1.1
+
+One exact serializer field removal: caller-authored fixture names are never emitted in the returned scope record. Internal same-snapshot matching still uses exact identity. Fixed published site labels and existing stage classes remain when valid. The three separate fictional inputs (Débland school, Суман clinic, Ёҳғанд neutral help desk) can only yield source labels: reported closed, outside posted reference window, unknown, weather-held, or reference-ready. Common frame and minute do not attest simultaneous native observations; other clock/epoch axes remain explicitly synthetic.
+
+Authored freeze retains 6,610 earlier assertions and 1,296 behavior comparisons; independent both-mode 28 vectors and 144 checks confirmed exact one-field removal, including the six prior synthetic name examples. No roster, private data, staffing, attendance, medical visits, roads, referrals or operational action are exposed. All 16 domain grants and activity flags remain false. No UI/game wired.
+
+The author's environment-specific README and checksum index are omitted; this exact subset's reviewers need the prior local frozen materials and original tests described by the manifests. Eligible as a read-only dependency for separately accepted J4 display/UX verification only. J2 retains source civic filing and authority. No stock, actual profile, service, device, APK, CI, release.

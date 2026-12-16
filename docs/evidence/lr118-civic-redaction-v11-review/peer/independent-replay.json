@@ -1,0 +1,396 @@
+{
+  "author_modes_and_controls": [
+    6610,
+    1296
+  ],
+  "current": "69053ce6a20d36d84ac94e81b1f92d98cdbbc41739b2c6e6d32b6970c9e72b9a",
+  "current_replay": "f006e49e2ba174a952b065a3dbbf67a65044e96e907a07f8211ef2e93f70167d",
+  "current_source": "c30b93b0c556cb758441362d39769602494e8869efc96f440282e5ee2cfc9513",
+  "exact_omitted_public_field": "fixture_scope.name",
+  "expected_axes": [
+    "frame",
+    "minute"
+  ],
+  "grant_or_freshness_proved": false,
+  "independently_named_checks": 144,
+  "j4_ui_route_or_game_used": false,
+  "named_checks": [
+    "one exact 26-byte deletion, no source effect outside Decision.as_record",
+    "all pinned source values, descriptor metadata, axis and decisions schema remain unchanged",
+    "exact six prior synthetic vectors pinned and counted",
+    "old output caller label exactly once prior_1",
+    "other serialization is byte-for-byte identical prior_1",
+    "complete narrow output whitelist and all 16 operation flags false prior_1",
+    "same typed stage and classification prior_1",
+    "retains caller object internally, not label or authority in record prior_1",
+    "only fixed public authored sites, not caller location, and clinic closure not invented prior_1",
+    "old output caller label exactly once prior_2",
+    "other serialization is byte-for-byte identical prior_2",
+    "complete narrow output whitelist and all 16 operation flags false prior_2",
+    "same typed stage and classification prior_2",
+    "retains caller object internally, not label or authority in record prior_2",
+    "only fixed public authored sites, not caller location, and clinic closure not invented prior_2",
+    "old output caller label exactly once prior_3",
+    "other serialization is byte-for-byte identical prior_3",
+    "complete narrow output whitelist and all 16 operation flags false prior_3",
+    "same typed stage and classification prior_3",
+    "retains caller object internally, not label or authority in record prior_3",
+    "only fixed public authored sites, not caller location, and clinic closure not invented prior_3",
+    "old output caller label exactly once prior_4",
+    "other serialization is byte-for-byte identical prior_4",
+    "complete narrow output whitelist and all 16 operation flags false prior_4",
+    "same typed stage and classification prior_4",
+    "retains caller object internally, not label or authority in record prior_4",
+    "only fixed public authored sites, not caller location, and clinic closure not invented prior_4",
+    "old output caller label exactly once prior_5",
+    "other serialization is byte-for-byte identical prior_5",
+    "complete narrow output whitelist and all 16 operation flags false prior_5",
+    "same typed stage and classification prior_5",
+    "retains caller object internally, not label or authority in record prior_5",
+    "only fixed public authored sites, not caller location, and clinic closure not invented prior_5",
+    "old output caller label exactly once prior_6",
+    "other serialization is byte-for-byte identical prior_6",
+    "complete narrow output whitelist and all 16 operation flags false prior_6",
+    "same typed stage and classification prior_6",
+    "retains caller object internally, not label or authority in record prior_6",
+    "only fixed public authored sites, not caller location, and clinic closure not invented prior_6",
+    "old output caller label exactly once short_neutral",
+    "other serialization is byte-for-byte identical short_neutral",
+    "complete narrow output whitelist and all 16 operation flags false short_neutral",
+    "same typed stage and classification short_neutral",
+    "retains caller object internally, not label or authority in record short_neutral",
+    "only fixed public authored sites, not caller location, and clinic closure not invented short_neutral",
+    "old output caller label exactly once leading_zero_neutral",
+    "other serialization is byte-for-byte identical leading_zero_neutral",
+    "complete narrow output whitelist and all 16 operation flags false leading_zero_neutral",
+    "same typed stage and classification leading_zero_neutral",
+    "retains caller object internally, not label or authority in record leading_zero_neutral",
+    "only fixed public authored sites, not caller location, and clinic closure not invented leading_zero_neutral",
+    "old output caller label exactly once school_closes",
+    "other serialization is byte-for-byte identical school_closes",
+    "complete narrow output whitelist and all 16 operation flags false school_closes",
+    "same typed stage and classification school_closes",
+    "retains caller object internally, not label or authority in record school_closes",
+    "only fixed public authored sites, not caller location, and clinic closure not invented school_closes",
+    "old output caller label exactly once clinic_closes",
+    "other serialization is byte-for-byte identical clinic_closes",
+    "complete narrow output whitelist and all 16 operation flags false clinic_closes",
+    "same typed stage and classification clinic_closes",
+    "retains caller object internally, not label or authority in record clinic_closes",
+    "only fixed public authored sites, not caller location, and clinic closure not invented clinic_closes",
+    "old output caller label exactly once all_windows_closed",
+    "other serialization is byte-for-byte identical all_windows_closed",
+    "complete narrow output whitelist and all 16 operation flags false all_windows_closed",
+    "same typed stage and classification all_windows_closed",
+    "retains caller object internally, not label or authority in record all_windows_closed",
+    "only fixed public authored sites, not caller location, and clinic closure not invented all_windows_closed",
+    "old output caller label exactly once max_length_neutral",
+    "other serialization is byte-for-byte identical max_length_neutral",
+    "complete narrow output whitelist and all 16 operation flags false max_length_neutral",
+    "same typed stage and classification max_length_neutral",
+    "retains caller object internally, not label or authority in record max_length_neutral",
+    "only fixed public authored sites, not caller location, and clinic closure not invented max_length_neutral",
+    "old output caller label exactly once rotated_fixture_token",
+    "other serialization is byte-for-byte identical rotated_fixture_token",
+    "complete narrow output whitelist and all 16 operation flags false rotated_fixture_token",
+    "same typed stage and classification rotated_fixture_token",
+    "retains caller object internally, not label or authority in record rotated_fixture_token",
+    "only fixed public authored sites, not caller location, and clinic closure not invented rotated_fixture_token",
+    "old output caller label exactly once unchanged_status_no_synthetic_roster_rows",
+    "other serialization is byte-for-byte identical unchanged_status_no_synthetic_roster_rows",
+    "complete narrow output whitelist and all 16 operation flags false unchanged_status_no_synthetic_roster_rows",
+    "same typed stage and classification unchanged_status_no_synthetic_roster_rows",
+    "retains caller object internally, not label or authority in record unchanged_status_no_synthetic_roster_rows",
+    "only fixed public authored sites, not caller location, and clinic closure not invented unchanged_status_no_synthetic_roster_rows",
+    "other serialization is byte-for-byte identical outer_clone",
+    "complete narrow output whitelist and all 16 operation flags false outer_clone",
+    "same typed stage and classification outer_clone",
+    "blank withheld record with no scope, route, authority or labels outer_clone",
+    "other serialization is byte-for-byte identical inner_clone",
+    "complete narrow output whitelist and all 16 operation flags false inner_clone",
+    "same typed stage and classification inner_clone",
+    "blank withheld record with no scope, route, authority or labels inner_clone",
+    "other serialization is byte-for-byte identical duplicate_kind",
+    "complete narrow output whitelist and all 16 operation flags false duplicate_kind",
+    "same typed stage and classification duplicate_kind",
+    "blank withheld record with no scope, route, authority or labels duplicate_kind",
+    "other serialization is byte-for-byte identical wrong_pin",
+    "complete narrow output whitelist and all 16 operation flags false wrong_pin",
+    "same typed stage and classification wrong_pin",
+    "blank withheld record with no scope, route, authority or labels wrong_pin",
+    "other serialization is byte-for-byte identical wrong_typed_site",
+    "complete narrow output whitelist and all 16 operation flags false wrong_typed_site",
+    "same typed stage and classification wrong_typed_site",
+    "blank withheld record with no scope, route, authority or labels wrong_typed_site",
+    "other serialization is byte-for-byte identical phase_swap",
+    "complete narrow output whitelist and all 16 operation flags false phase_swap",
+    "same typed stage and classification phase_swap",
+    "blank withheld record with no scope, route, authority or labels phase_swap",
+    "other serialization is byte-for-byte identical late_source_state",
+    "complete narrow output whitelist and all 16 operation flags false late_source_state",
+    "same typed stage and classification late_source_state",
+    "blank withheld record with no scope, route, authority or labels late_source_state",
+    "other serialization is byte-for-byte identical invalid_token_1",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_1",
+    "same typed stage and classification invalid_token_1",
+    "blank withheld record with no scope, route, authority or labels invalid_token_1",
+    "other serialization is byte-for-byte identical invalid_token_2",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_2",
+    "same typed stage and classification invalid_token_2",
+    "blank withheld record with no scope, route, authority or labels invalid_token_2",
+    "other serialization is byte-for-byte identical invalid_token_3",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_3",
+    "same typed stage and classification invalid_token_3",
+    "blank withheld record with no scope, route, authority or labels invalid_token_3",
+    "other serialization is byte-for-byte identical invalid_token_4",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_4",
+    "same typed stage and classification invalid_token_4",
+    "blank withheld record with no scope, route, authority or labels invalid_token_4",
+    "other serialization is byte-for-byte identical invalid_token_5",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_5",
+    "same typed stage and classification invalid_token_5",
+    "blank withheld record with no scope, route, authority or labels invalid_token_5",
+    "other serialization is byte-for-byte identical invalid_token_6",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_6",
+    "same typed stage and classification invalid_token_6",
+    "blank withheld record with no scope, route, authority or labels invalid_token_6",
+    "other serialization is byte-for-byte identical invalid_token_7",
+    "complete narrow output whitelist and all 16 operation flags false invalid_token_7",
+    "same typed stage and classification invalid_token_7",
+    "blank withheld record with no scope, route, authority or labels invalid_token_7",
+    "all three closures exact after review"
+  ],
+  "old_label_fixture_vectors": 6,
+  "prior": "4fca386dcf8893538a3704e98b4111c07c17a5bbb6a6822c9ab430a8e3d7725f",
+  "prior_peer": "0eb17cc63fa49834a274ec5d6dbac245ac37f434215a57378f63df3d94015aa2",
+  "private_or_real_data_seen_or_emitted": false,
+  "result": "DETACHED_DISPLAY_FIELD_REDACTION_CONFIRMED__NO_RUNTIME_OR_TRANSFER_AUTHORITY",
+  "schema": "orom.lr118.civic-caller-label-v1.1-independent/1",
+  "stages": {
+    "all_windows_closed": {
+      "class": [
+        "outside_reference_window",
+        "outside_reference_window",
+        "outside_reference_window"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "clinic_closes": {
+      "class": [
+        "outside_reference_window",
+        "outside_reference_window",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "duplicate_kind": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "inner_clone": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_cross_capture_scope_or_shape_mismatch"
+    },
+    "invalid_token_1": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "invalid_token_2": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "invalid_token_3": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "invalid_token_4": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "invalid_token_5": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "invalid_token_6": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "invalid_token_7": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "late_source_state": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_conflicting_or_changed_source_fixture"
+    },
+    "leading_zero_neutral": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "max_length_neutral": {
+      "class": [
+        "outside_reference_window",
+        "outside_reference_window",
+        "outside_reference_window"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "outer_clone": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_invalid_or_unbound_batch"
+    },
+    "phase_swap": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_cross_capture_scope_or_shape_mismatch"
+    },
+    "prior_1": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "prior_2": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "prior_3": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "prior_4": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "prior_5": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "prior_6": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "rotated_fixture_token": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "school_closes": {
+      "class": [
+        "outside_reference_window",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "short_neutral": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "unchanged_status_no_synthetic_roster_rows": {
+      "class": [
+        "source_ready_reference_only",
+        "source_ready_reference_only",
+        "source_ready_reference_only"
+      ],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "detached_labels_only"
+    },
+    "wrong_pin": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_site_or_provenance_mismatch"
+    },
+    "wrong_typed_site": {
+      "class": [],
+      "has_active_rights": false,
+      "reduced_old_equals_new": true,
+      "stage": "hold_site_or_provenance_mismatch"
+    }
+  },
+  "total_independent_vectors": 28
+}

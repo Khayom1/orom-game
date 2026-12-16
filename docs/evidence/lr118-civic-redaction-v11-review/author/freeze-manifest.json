@@ -1,0 +1,51 @@
+{
+  "additional_explicit_scope_stage_vectors": 6,
+  "all_existing_permission_flags_false": true,
+  "awaiting_independent_peer": true,
+  "base_author_assertions": 6610,
+  "both_modes_byte_identical": true,
+  "bytes_excluding_manifest_and_sums": 39263,
+  "exact_source_byte_deletion": 26,
+  "files": {
+    "README.md": {
+      "bytes": 1872,
+      "sha256": "4bd9ec702664d48bfc9294ac170270188b41752b8c78d9cbdb8af6c1f7c2a136"
+    },
+    "civic_snapshot.py": {
+      "bytes": 17385,
+      "sha256": "c30b93b0c556cb758441362d39769602494e8869efc96f440282e5ee2cfc9513"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 992,
+      "sha256": "8caccdf1b0be9870b471eac492b0b2a439425c465c0f0e33bad708ed265843bd"
+    },
+    "replay_redaction.py": {
+      "bytes": 10299,
+      "sha256": "4548e7bfc25356f95126dd4d176c886a3aaf1fe83f754f31910d3fc9a2379e61"
+    },
+    "source-replay.json": {
+      "bytes": 8715,
+      "sha256": "f006e49e2ba174a952b065a3dbbf67a65044e96e907a07f8211ef2e93f70167d"
+    }
+  },
+  "game_or_UI_or_J4_or_APK_or_other_source": false,
+  "modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "old_author_manifest": "4fca386dcf8893538a3704e98b4111c07c17a5bbb6a6822c9ab430a8e3d7725f",
+  "old_peer_manifest": "0eb17cc63fa49834a274ec5d6dbac245ac37f434215a57378f63df3d94015aa2",
+  "old_peer_scope_stage_cases": 1296,
+  "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "public_source_pins": {
+    "clinic": "76250215ba14d6366e1dc4acd991c27d796c0562",
+    "help": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+    "school": "4372390aeeaf60e518c177fb1a784d3e3915adea"
+  },
+  "schema": "orom.lr118.civic-snapshot-redaction-v1.1-freeze/1",
+  "six_prior_caller_echoes_removed": true,
+  "status": "CROSS_CIVIC_SOURCE_ONLY_NO_CALLER_LABEL_EXPORT__LIVE_AND_J4_HELD",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "unapproved_auto_use": false
+}

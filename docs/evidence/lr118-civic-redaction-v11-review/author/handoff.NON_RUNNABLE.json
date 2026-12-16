@@ -1,0 +1,22 @@
+{
+  "APK_changes": false,
+  "J4_integration": false,
+  "activated": false,
+  "actual_permissions_or_presence_or_rights_or_logistics": false,
+  "candidate_prior_author_manifest": "4fca386dcf8893538a3704e98b4111c07c17a5bbb6a6822c9ab430a8e3d7725f",
+  "candidate_prior_peer_manifest": "0eb17cc63fa49834a274ec5d6dbac245ac37f434215a57378f63df3d94015aa2",
+  "default_or_production_change": false,
+  "exported_field_removed": "fixture_scope.name",
+  "independent_review_of_v1_1": null,
+  "internal_scope_label_and_identity_retained": true,
+  "medical_or_ui_usage": false,
+  "native_engine_or_stock_started": false,
+  "schema": "orom.lr118.civic-redaction-v1.1-nonrunnable/1",
+  "separately_reviewed_corrected_dependencies_unchanged": {
+    "clinic": "76250215ba14d6366e1dc4acd991c27d796c0562",
+    "help": "1b85a8ad52a42084fe572db6d10177b890b8e184",
+    "school": "4372390aeeaf60e518c177fb1a784d3e3915adea"
+  },
+  "spend": false,
+  "status": "DETACHED_SOURCE_REDACTION_ONLY__NO_LIVE_SERVICE_OR_J4"
+}

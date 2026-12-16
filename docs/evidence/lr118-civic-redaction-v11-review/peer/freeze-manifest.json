@@ -1,0 +1,29 @@
+{
+  "author": "69053ce6a20d36d84ac94e81b1f92d98cdbbc41739b2c6e6d32b6970c9e72b9a",
+  "author_receipt": "f006e49e2ba174a952b065a3dbbf67a65044e96e907a07f8211ef2e93f70167d",
+  "files": {
+    "README.md": {
+      "bytes": 2325,
+      "sha256": "fd0c12595568293a8f128ba29dded6498a16094704173bb23d6c7dc56c2c58f1"
+    },
+    "independent-replay.json": {
+      "bytes": 18477,
+      "sha256": "bc04286ac5e000b967f70064e9d59cdc3adaab1e578dcd158b364ded1deb8d7f"
+    },
+    "review_redaction.py": {
+      "bytes": 11524,
+      "sha256": "faf547ce994e6ab4507683d8f7675c2e67f0a910595673e437f8fdab894cb541"
+    }
+  },
+  "live_or_j4_activation_authorized": false,
+  "named_checks": 144,
+  "peer_vectors": 28,
+  "portable_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "prior_author": "4fca386dcf8893538a3704e98b4111c07c17a5bbb6a6822c9ab430a8e3d7725f",
+  "prior_peer": "0eb17cc63fa49834a274ec5d6dbac245ac37f434215a57378f63df3d94015aa2",
+  "schema": "orom.lr118.civic-v1.1-redaction-independent-seal/1",
+  "status": "DETACHED_DISPLAY_FIELD_REDACTION_CONFIRMED__NO_RUNTIME_OR_TRANSFER_AUTHORITY"
+}
