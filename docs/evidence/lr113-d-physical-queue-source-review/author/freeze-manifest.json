@@ -1,0 +1,47 @@
+{
+  "array_instances_in_candidate_trace": 1574,
+  "array_instances_in_stock_trace": 1833,
+  "both_prior_author_freezes_unchanged": {
+    "route": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976",
+    "weather": "138eb6f2746645ccc350132ca82cc2f6771cdc31ab87acbebed192c3e67f5c7d"
+  },
+  "bytes_excluding_manifest": 135050,
+  "classification": "SOURCE_ONLY_LOD0_WANTED_COVERAGE_AND_ORDER_PARITY__NATIVE_READINESS_INTEGRATION_APK_HOLD",
+  "evidence_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 5088,
+      "sha256": "8daccec3587c571954a3717e29b8eed665651e72c1b1324248c4d3ed06d995a8"
+    },
+    "game/lr113_stream_queue_budget/physical_queue_region.gd": {
+      "bytes": 2777,
+      "sha256": "0495274b46ffdfc8f6183d2f91879adb5eb5f18a1ddefeca585c479caa3800a7"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 502,
+      "sha256": "15cd0cd3b4d222ce6dd701cc772d144915ba91ea923671efe68df2cd0284349b"
+    },
+    "qa/replay_physical_queue_regions.py": {
+      "bytes": 39875,
+      "sha256": "ee005c4a100d244b3d07ce64101a6e0db21c70bb9e714cb621384d4745c28c4e"
+    },
+    "source-replay.json": {
+      "bytes": 86808,
+      "sha256": "04c57d6579602962bf17dca61bb39633d5cbcab42d8e8f1f5708c8a96e77e33d"
+    }
+  },
+  "geometry_cases_across_numeric_modes": 19968,
+  "named_controls": 59,
+  "native_release_or_integration": false,
+  "owner_ledger_git_blob": "1ab48711d973cef776fe35777722405a4612895a",
+  "owner_lr122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "reconcile_samples_across_numeric_modes": 30,
+  "schema": "orom.lr113-D.stream-queue-budget-source-freeze/1",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_lod0_grid_m": 2,
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "timing_or_fps_measured": false
+}

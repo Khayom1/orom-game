@@ -1,0 +1,13 @@
+{
+  "schema": "orom.lr113-D.stream-queue-input-disconnected/1",
+  "owner_lr122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "candidate_activation": false,
+  "native_or_mobile_run": false,
+  "actual_loader_or_epoch_authority": false,
+  "physical_draft_only": true,
+  "coverage_grid_step_m": 2,
+  "stock_world_or_player_data_changed": false,
+  "status": "AUTHOR_SOURCE_ONLY__PEER_NATIVE_TYPECHECK_INTEGRATION_HELD",
+  "cross_tick_cache": false
+}
