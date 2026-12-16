@@ -17,9 +17,11 @@ primitive limbs. The original Microsoft assets and the glTF conversion are
 MIT licensed; complete notices are included in this directory. Sources,
 commit IDs and SHA256 values are recorded in `sources.json`.
 
-`python tools/fetch_character.py` downloads only the selected files, checks
-their hashes, removes meshopt/quantization extensions unsupported by the
-target Godot importer, and produces native importable GLBs. Existing NumPy,
+`python tools/fetch_character.py` downloads the selected models and reads
+the two animation GLBs from the pinned v0.1.3 release archive because
+the live preview files have changed. It verifies the archive and each
+input by byte count and SHA-256, removes meshopt/quantization extensions
+unsupported by Godot, and produces native importable GLBs. Existing NumPy,
 Pillow, Blender and Node tools are reused. No downloaded script runs before its
 hash is checked. `tools/convert_character_run.py` is adapted from the conversion
 project under its included MIT notice.

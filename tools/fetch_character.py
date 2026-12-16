@@ -19,6 +19,7 @@ import subprocess
 import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from zipfile import ZipFile
 
 import numpy as np
 from PIL import Image
@@ -28,6 +29,15 @@ OUT = ROOT / 'assets/characters'
 CACHE = ROOT / '.asset-cache/characters'
 SOURCES = json.loads((OUT / 'sources.json').read_text())
 MICROSOFT = 'https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/' + SOURCES['upstream']['commit'] + '/'
+# GitHub Pages tracks the latest conversion. Both animation GLBs there have
+# changed since v0.1.3. Pin the release archive as well as each selected clip set.
+ANIMATION_ARCHIVE = (
+    'https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.1.3/rocketbox-threejs-animations.zip',
+    'rocketbox-threejs-animations.zip',
+    '5d55aadd98c6e9eec288f8513334283c7e5680623bb18357aaa2f377cafebf0f',
+    1833921,
+)
+MAX_ASSET_BYTES = 24 * 1024 * 1024
 DTYPES = {5120: '<i1', 5121: '<u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
 COMPONENTS = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 CLIPS = {'idle', 'idle_breathe', 'idle_look_around', 'yawn', 'walk', 'stroll', 'sit_down_chair',
@@ -37,31 +47,57 @@ EXPRESSIONS = {'AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight', 'AK_25_JawOpen',
                'AK_44_MouthSmileLeft', 'AK_45_MouthSmileRight', 'AK_03_BrowInnerUp'}
 
 
+def cached(target: Path, checksum: str, expected_bytes: int | None) -> bool:
+    if not target.is_file():
+        return False
+    size = target.stat().st_size
+    return (size <= MAX_ASSET_BYTES and (expected_bytes is None or size == expected_bytes)
+            and hashlib.sha256(target.read_bytes()).hexdigest() == checksum)
+
+
+def store_verified(target: Path, data: bytes, checksum: str, expected_bytes: int | None) -> Path:
+    if len(data) > MAX_ASSET_BYTES or (expected_bytes is not None and len(data) != expected_bytes):
+        raise ValueError('Character asset size mismatch: ' + target.name)
+    if hashlib.sha256(data).hexdigest() != checksum:
+        raise ValueError('Character asset SHA256 mismatch: ' + target.name)
+    temporary = target.with_suffix(target.suffix + '.part')
+    temporary.write_bytes(data)
+    temporary.replace(target)
+    return target
+
+
 def download(url: str, name: str, checksum: str, expected_bytes: int | None = None) -> Path:
-    if urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in {
-            'ch-bas.github.io', 'raw.githubusercontent.com'}:
+    direct = urlsplit(url).scheme == 'https' and urlsplit(url).hostname in {
+        'ch-bas.github.io', 'raw.githubusercontent.com'}
+    if not direct and (url, name, checksum, expected_bytes) != ANIMATION_ARCHIVE:
         raise ValueError('Unapproved character source')
+    if expected_bytes is not None and not 0 < expected_bytes <= MAX_ASSET_BYTES:
+        raise ValueError('Invalid character asset size: ' + name)
     target = CACHE / name
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == checksum:
+    if cached(target, checksum, expected_bytes):
         return target
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={'User-Agent': 'OROM-Asset-Builder/0.2'}), timeout=45) as stream:
-                data = stream.read(24 * 1024 * 1024 + 1)
-            if len(data) > 24 * 1024 * 1024 or (expected_bytes is not None and len(data) != expected_bytes):
-                raise ValueError('Character asset size mismatch: ' + name)
-            if hashlib.sha256(data).hexdigest() != checksum:
-                raise ValueError('Character asset SHA256 mismatch: ' + name)
-            temporary = target.with_suffix(target.suffix + '.part')
-            temporary.write_bytes(data)
-            temporary.replace(target)
-            return target
+                data = stream.read((expected_bytes or MAX_ASSET_BYTES) + 1)
+            return store_verified(target, data, checksum, expected_bytes)
         except (OSError, TimeoutError):
             if attempt == 2:
                 raise
             time.sleep(attempt + 1)
     raise RuntimeError('Download did not finish')
+
+
+def animation_file(entry: dict) -> Path:
+    name, size, checksum = entry['file'], entry['bytes'], entry['sha256']
+    if not name.endswith('.glb') or Path(name).name != name or not 0 < size <= MAX_ASSET_BYTES:
+        raise ValueError('Invalid animation manifest entry')
+    target = CACHE / name
+    if cached(target, checksum, size):
+        return target
+    with ZipFile(download(*ANIMATION_ARCHIVE)) as archive, archive.open(name) as stream:
+        return store_verified(target, stream.read(size + 1), checksum, size)
 
 
 def load_glb(path: Path) -> tuple[dict, bytearray]:
@@ -350,7 +386,7 @@ def build() -> None:
     for entry in SOURCES['animations']:
         if not entry['file'].endswith('.glb'):
             continue
-        path = download(SOURCES['page_base'] + 'animations/' + entry['file'], entry['file'], entry['sha256'], entry['bytes'])
+        path = animation_file(entry)
         animations[entry['skeleton']] = decoded(path)
     entry = SOURCES['build_inputs']['run']
     run_source = download(MICROSOFT + entry['path'], entry['file'], entry['sha256'], entry['bytes'])
