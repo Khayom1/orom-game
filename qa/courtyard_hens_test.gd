@@ -120,27 +120,46 @@ func _run() -> void:
 	for h in hens.flock:
 		if clear_sight(h.body.global_position+Vector3.UP*.24): seen += 1
 	check("Ordinary camera has unobstructed garden hen sightlines",seen>=2,[seen,game.player.camera.global_position])
-	var browsing := false
-	var food := false
-	var stride_start: float=hens.flock[0].stride
-	for i in 125:
+	# Return to the same public lane before observing a full 5.8-second
+	# browse cycle. Waiting in alarm range would intentionally suppress pecks.
+	await put(yard,-PI*.5)
+	var peck_frames: Array[int] = [0,0,0]
+	var walked: Array[float] = [0.0,0.0,0.0]
+	var strides: Array[float] = []
+	for h in hens.flock: strides.append(h.stride)
+	for i in 396:
 		await physics_frame
 		for h in hens.flock:
-			browsing = browsing or h.mode==&"browse"
-			food = food or h.peck>.65
-	check("Alternate real walk and peck poses",browsing and food and hens.flock[0].stride>stride_start+.5)
+			walked[h.index] = maxf(walked[h.index],h.stride-strides[h.index])
+			if h.mode==&"forage" and h.peck>.65 and h.rig.head.rotation.x<-.75:
+				peck_frames[h.index] += 1
+	check("A full unalarmed browse cycle has gait and actual bill dips",
+		walked.all(func(span):return span>1.0) and peck_frames.all(func(count):return count>=4),[walked,peck_frames])
 	var alarm_count: int=hens.avoidance_steps
 	var previous: Vector3=hens.flock[0].at
 	var location: Vector3=hens.flock[0].body.global_position
-	# Stage observer in reach; birds react to the ordinary player, not to a
-	# direct activation call. Walking from the lane was checked independently.
-	await put(floor_at(location.x-.68,location.z),-PI*.5)
-	await frames(52)
-	var escaped := false
-	for h in hens.flock:
-		escaped=escaped or h.mode==&"avoid"
-	check("Ordinary proximity drives retreat",hens.avoidance_steps>alarm_count and escaped and hens.flock[0].at.distance_to(previous)>.10,[hens.avoidance_steps-alarm_count,hens.flock[0].at.distance_to(previous)])
+	# Stage the ordinary observer near the hen, then sample the whole retreat.
+	# A finished retreat should not be required to continue fleeing at frame 80.
+	var intruder := floor_at(location.x-.68,location.z)
+	game.player.global_position = intruder
+	game.player.reset_motion()
+	var retreat_frames := 0
+	for i in 82:
+		await physics_frame
+		if hens.flock[0].mode==&"avoid": retreat_frames += 1
+	var final: Vector3 = hens.flock[0].body.global_position
+	var moved: float = hens.flock[0].at.distance_to(previous)
+	var retreat_gain := Vector2(final.x,final.z).distance_to(Vector2(intruder.x,intruder.z))-.68
+	check("Proximity produces sustained observable retreat onset",
+		hens.avoidance_steps>alarm_count and retreat_frames>=4,[hens.avoidance_steps-alarm_count,retreat_frames])
+	check("Retreat increases real player clearance without leaving the garden",
+		moved>.12 and retreat_gain>.16 and Manager.POCKET.has_point(Vector2(hens.flock[0].at.x,hens.flock[0].at.z)),[moved,retreat_gain])
 	await put(yard,-PI*.5)
+	var recovered := 0
+	for i in 42:
+		await physics_frame
+		if hens.flock[0].mode in [&"browse",&"forage"]: recovered+=1
+	check("Settles back to ordinary behavior once the player leaves",recovered>=36,recovered)
 	game.climate.elapsed_seconds=(22.0-Climate.START_HOUR)*Climate.SECONDS_PER_HOUR
 	await frames(580)
 	var perched := 0
@@ -154,9 +173,20 @@ func _run() -> void:
 	# same manager disabled. Timings are host observations, not device FPS.
 	for enable in [false,true,true,false]:
 		await timing(enable)
+	# Direct cost of the production controller is a separate host diagnostic
+	# (manually called once per native physics frame; no duplicate callback).
+	var controller: Array[int] = []
+	hens.show()
+	for i in 120:
+		await physics_frame
+		var began := Time.get_ticks_usec()
+		hens._physics_process(1.0/60.0)
+		controller.append(Time.get_ticks_usec()-began)
+	controller.sort()
+	var controller_row := {"count":controller.size(),"median_usec":controller[59],"p95_usec":controller[113]}
+	print("COURTYARD_CONTROLLER ",controller_row)
 	hens._watch.start()
 	hens.set_physics_process(true)
-	hens.show()
 	await put(floor_at(0,74),0)
 	await frames(38)
 	var last: int=hens.simulation_steps
@@ -165,7 +195,7 @@ func _run() -> void:
 	await put(yard,-PI*.5)
 	await frames(34)
 	check("Returning wakes same bounded three nodes",hens.visible and not hens._at_rest and get_nodes_in_group("orom_courtyard_hen").size()==3 and hens.simulation_steps>last)
-	var result := {"passed":fails==0,"checks":checks,"failures":fails,"measurements":samples,"headless":"Same-world scene proxy; not GPU/device FPS","distance":entered.x-start.x,"birds_seen":seen}
+	var result := {"passed":fails==0,"checks":checks,"failures":fails,"measurements":samples,"controller":controller_row,"headless":"Same-world scene proxy; not GPU/device FPS","distance":entered.x-start.x,"birds_seen":seen}
 	var output := FileAccess.open("res://build/courtyard-hens.json",FileAccess.WRITE)
 	if output!=null:
 		output.store_string(JSON.stringify(result,"  "))
