@@ -1,0 +1,77 @@
+{
+  "base": "84f0351d5660b36647df14403fac173de78c8b2e",
+  "units": "metres",
+  "encoding": {
+    "albedo": "sRGB RGB8",
+    "normal": "linear +Y tangent RGB8",
+    "roughness": "linear L8"
+  },
+  "materials": {
+    "silt_long": {
+      "prior": "canal_mud",
+      "size": [
+        512,
+        512
+      ],
+      "period": [
+        3.2,
+        3.2
+      ],
+      "seed": 800745,
+      "address_mode": "Repeat U/V; apply one common origin to all three maps",
+      "maps": {
+        "albedo": {
+          "file": "silt_long_albedo.png",
+          "bytes": 346297,
+          "sha256": "b6797bd2994ae3271b73c9c50c4c266c36c15b355c89311d5f78285ca2026beb"
+        },
+        "normal": {
+          "file": "silt_long_normal.png",
+          "bytes": 249509,
+          "sha256": "a8d813d5ccc65b439cc6a73d0f0550e606ad8cb9d266f75ee81cbb41eb0fdc43"
+        },
+        "roughness": {
+          "file": "silt_long_roughness.png",
+          "bytes": 174807,
+          "sha256": "b28c23fc314bc5e2910588cb0b5fcc29341d67bbb4d30c6c220f02c8ea97b0be"
+        }
+      },
+      "source_png_bytes": 770613,
+      "full_mip_blocks": 21847,
+      "estimated_full_mips_etc2_eac": 699104
+    },
+    "cart_long": {
+      "prior": "cart_path",
+      "size": [
+        256,
+        512
+      ],
+      "period": [
+        3.2,
+        6.4
+      ],
+      "seed": 800747,
+      "address_mode": "Repeat U/V; apply one common origin to all three maps",
+      "maps": {
+        "albedo": {
+          "file": "cart_long_albedo.png",
+          "bytes": 206446,
+          "sha256": "765802e2ff95b223b84c928a2a5c41b4d6e5514da04e6819628505a095f88de7"
+        },
+        "normal": {
+          "file": "cart_long_normal.png",
+          "bytes": 186739,
+          "sha256": "90c036cfb9e1a22a67a6d5c2f8094cc2d7d01ab69008e7879f7718c24109210a"
+        },
+        "roughness": {
+          "file": "cart_long_roughness.png",
+          "bytes": 72714,
+          "sha256": "b4fe984578fa46f1949f3959a98537376d8745812535b23ba5de46a0fab4c02c"
+        }
+      },
+      "source_png_bytes": 465899,
+      "full_mip_blocks": 10925,
+      "estimated_full_mips_etc2_eac": 349600
+    }
+  }
+}

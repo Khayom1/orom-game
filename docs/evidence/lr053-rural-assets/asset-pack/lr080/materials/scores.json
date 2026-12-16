@@ -1,0 +1,122 @@
+{
+  "silt_long": {
+    "before": {
+      "luma_V": [
+        1.0,
+        1.0
+      ],
+      "luma_U": [
+        1.0,
+        1.0
+      ],
+      "roughness_V": [
+        1.0,
+        1.0
+      ],
+      "roughness_U": [
+        1.0,
+        1.0
+      ],
+      "local_highpass_rms": [
+        0.009014,
+        0.007494,
+        0.007521,
+        0.016731
+      ],
+      "mean_luma": 0.325691,
+      "wet_below_point4": 0.4897,
+      "peak_seam_ratio": 1.0634,
+      "max_normal_error": 0.004741
+    },
+    "after": {
+      "luma_V": [
+        -0.0685,
+        0.0791
+      ],
+      "luma_U": [
+        0.3364,
+        0.3364
+      ],
+      "roughness_V": [
+        -0.079,
+        0.079
+      ],
+      "roughness_U": [
+        0.3153,
+        0.3153
+      ],
+      "local_highpass_rms": [
+        0.008557,
+        0.008242,
+        0.008249,
+        0.019244
+      ],
+      "mean_luma": 0.32535,
+      "wet_below_point4": 0.4767,
+      "peak_seam_ratio": 1.3047,
+      "max_normal_error": 0.004986
+    }
+  },
+  "cart_long": {
+    "before": {
+      "luma_V": [
+        1.0,
+        1.0
+      ],
+      "luma_V_detrended": [
+        1.0,
+        1.0
+      ],
+      "roughness_V": [
+        1.0,
+        1.0
+      ],
+      "roughness_V_detrended": [
+        1.0,
+        1.0
+      ],
+      "local_highpass_rms": [
+        0.014744,
+        0.010402,
+        0.010103,
+        0.009649
+      ],
+      "mean_luma": 0.508465,
+      "wet_below_point4": 0.0,
+      "peak_seam_ratio": 1.1669,
+      "max_normal_error": 0.005292
+    },
+    "after": {
+      "luma_V": [
+        0.0957,
+        0.11
+      ],
+      "luma_V_detrended": [
+        -0.2335,
+        0.234
+      ],
+      "roughness_V": [
+        0.388,
+        0.3909
+      ],
+      "roughness_V_detrended": [
+        -0.1986,
+        0.1987
+      ],
+      "local_highpass_rms": [
+        0.016199,
+        0.010832,
+        0.010577,
+        0.010777
+      ],
+      "mean_luma": 0.507718,
+      "wet_below_point4": 0.0,
+      "peak_seam_ratio": 1.0711,
+      "max_normal_error": 0.005413
+    }
+  },
+  "combined": {
+    "source_png_bytes": 1236512,
+    "modeled_mip_bytes": 1048704
+  }
+}
