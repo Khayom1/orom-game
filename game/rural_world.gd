@@ -89,6 +89,9 @@ func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream:
 	_build_stream()
 	for definition in Rural.BRIDGES:
 		var bridge:=Bridge.new();bridge.configure(definition);add_child(bridge)
+	var household_pilot:=preload("res://game/infill_household_stream.gd").new()
+	household_pilot.configure(observer,self)
+	add_child(household_pilot)
 	set_process(true)
 
 func set_render_camera_sources(main_viewport:Viewport,phone_viewport:SubViewport=null)->void:
