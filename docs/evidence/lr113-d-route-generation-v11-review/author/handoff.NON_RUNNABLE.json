@@ -1,0 +1,18 @@
+{
+  "schema": "orom.lr113-D.distant-route-generation-v1.1-disconnected/1",
+  "status": "AUTHOR_PORTABLE_EVIDENCE_READY_FOR_INDEPENDENT_SOURCE_REVIEW_NATIVE_GRAFT_AND_PROFILE_HELD",
+  "owner_lr122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "contract": "one opaque caller logical generation token per exact site under a synchronous explicit owner protocol; no separate ownership claim",
+  "worktree_active": false,
+  "default_stock_change": false,
+  "activated": false,
+  "stock_ordinary_route_still_active": true,
+  "caller_mounted": false,
+  "actor_save_ui_or_profile_changed": false,
+  "other_lanes_changed": false,
+  "native_runs": 0,
+  "physical_Galaxy_A35_runs": 0,
+  "CPU_or_FPS_timing_measurements": 0,
+  "next": "independent exact source verification; any separate future native typecheck, authorized real-device profiling or graft held"
+}

@@ -1,0 +1,43 @@
+{
+  "author_exact_both_modes": true,
+  "author_manifest": "623c2cad96eddae9c0df6bd229a7b41ad884ab4158395474eba81d007ac62323",
+  "author_result": "ecd400e5442a92bf0bf532b960dd52b23c7de29cc5263d1c1593476ffe7955be",
+  "both_modes_byte_identical": true,
+  "counts": {
+    "interleaved_transition_events": 1440,
+    "node_and_arc_boundaries": 6,
+    "private_buffer_faults": 20,
+    "signed_strict_seed_and_route_pairs": 384,
+    "specific_owner_lifecycle_probes": 24
+  },
+  "evidence_modes": [
+    "-IB",
+    "-IOB"
+  ],
+  "holds": {
+    "live_source_alias_ownership_pinned_before_integration": true,
+    "no_APK_or_stock_changes": true,
+    "no_native_or_device_runs": true,
+    "no_timing_or_spend": true
+  },
+  "owner_lr122": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "per_file": {
+    "README.md": {
+      "bytes": 4336,
+      "sha256": "2f3c658339518c178e43e2330994cc29302dcbe1500ee2c4b7908668baea71ab"
+    },
+    "independent-v11-result.json": {
+      "bytes": 106109,
+      "sha256": "34f9287ef20465e7b110f410e855c2b47679171922b4ceedbda40ae7a1737112"
+    },
+    "review_generation_v11.py": {
+      "bytes": 25543,
+      "sha256": "372600bfd0bbf98e146411a890056d11f6c73c15cf70529da9cc8bfa14e3283e"
+    }
+  },
+  "schema": "orom.lr113-D.route-generation-v1.1-peer-freeze/1",
+  "status": "SOURCE_ONLY_V11_SCOPED_PASS__CALLER_GRAPH_OWNERSHIP_ALIAS_NATIVE_MOBILE_HOLD",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+  "total_bytes_excluding_manifest_and_sums": 135988
+}

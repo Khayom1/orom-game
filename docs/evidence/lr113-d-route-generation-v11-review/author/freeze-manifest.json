@@ -1,0 +1,58 @@
+{
+  "actual_device_CPU_or_FPS_claim": false,
+  "actual_native_runs": 0,
+  "both_modes_byte_identical": true,
+  "bytes_excluding_manifest_and_sums": 175170,
+  "caller_installed": false,
+  "files": {
+    "README.md": {
+      "bytes": 6209,
+      "sha256": "36b876794910ebe6df0fa02ee1ca22832ff5eea835dac3f98c3d9c10229bccf1"
+    },
+    "far_route_generation.gd": {
+      "bytes": 9313,
+      "sha256": "7792fd2c0bc5df6306434b5499c30558b627f85b7b28c293d3d4ed55cf67251e"
+    },
+    "generation-replay.json": {
+      "bytes": 124216,
+      "sha256": "ecd400e5442a92bf0bf532b960dd52b23c7de29cc5263d1c1593476ffe7955be"
+    },
+    "handoff.NON_RUNNABLE.json": {
+      "bytes": 914,
+      "sha256": "dd646c955ec83ea94c494a6ce37b8d7689b2fa305300f80ffac79bfeec8a953d"
+    },
+    "replay_generation.py": {
+      "bytes": 34518,
+      "sha256": "7ecf6abe8bd9deb259f63f7b9e3172734161db611c56dab7579ac68853c8ff52"
+    }
+  },
+  "fixed_route_seed_pairs": 2228,
+  "named_portable_controls": 60,
+  "near_equal_or_strict_tie_arithmetic_samples": 80,
+  "one_off_positive_gain_not_implied": true,
+  "ordinary_stock_route_still_active": true,
+  "pins": {
+    "detached_candidate": "7792fd2c0bc5df6306434b5499c30558b627f85b7b28c293d3d4ed55cf67251e",
+    "exact_owner_inbox_blob": "1ab48711d973cef776fe35777722405a4612895a",
+    "previous_manifest": "8aa426eb585b4726a5f6ed914715aa3a49782785ff2da3b58652bdcb3f45e976",
+    "previous_peer_checksums": "c22c8250e108f1f6f14083e17a94790adfb59b4adb60249ecd3706a061256242",
+    "previous_peer_receipt": "e08377ba208f37a7c84390765583513af35dcf2099e46756007f4404faa89dcf",
+    "previous_policy": "3244b879e0b06cd590015384798fa5353847f1d72f6bb61976006581c60bbeaf",
+    "previous_render_manifest": "c6af4594a13e2a4bc362a722705f4277df0e92985f82a79f5a6ff2de823fd5c8",
+    "previous_replay": "1cc480c625c37d7f1978fe36a56cfa048e0698f7751135770667b702e6f3a0cd",
+    "source_cut_owner": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+    "stock_Dijkstra_tail": "44a1eebad285c7d89c6d1b29cc42c9a4aae3378fdc9d2edf50ac02ee8b7dfcc7",
+    "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "portable_replay_flags": [
+    "-IB",
+    "-IOB"
+  ],
+  "private_buffer_fault_controls_by_width": {
+    "32": 20,
+    "64": 20
+  },
+  "schema": "orom.lr113-D.distant-route-generation-v1.1-freeze/1",
+  "status": "DETACHED_AUTHOR_PORTABLE_GENERATION_GUARD_EXACT_SOURCE_PEER_RUNTIME_GRAFT_HELD"
+}
