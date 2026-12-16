@@ -1,0 +1,120 @@
+{
+  "native_source": "debed973cb9e7ccc2035f31001b3e0348b4ae8e3",
+  "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+  "driver": "Dummy",
+  "fresh_import_exit": 0,
+  "native_exit": 0,
+  "warnings_or_errors": false,
+  "scope": "Fixed synthetic standalone listener and declared contact phases only; no Main, live animal events, field recording, physical playback or phone.",
+  "samples": [
+    {
+      "cached_sha256": "ab3e42eba90d1684e6ad3fea6d3406d15b647e139b236c381e01cf082782574b",
+      "file": "cow_hoof_soil.wav",
+      "frames": 6615,
+      "pcm_sha256": "ca1def47c8d962508db433bafa9281e2d6217284dd5ce2076474f6a82b0a1b9e",
+      "source_sha256": "15cc23bba65969c80d87eacd6fff6145f98a4bdd4d77003d1cafb621e676fd5b"
+    },
+    {
+      "cached_sha256": "10c87a3afe06c99be3420caa95acac158d46b1a625718174d0374d85a1412719",
+      "file": "cow_hoof_firm.wav",
+      "frames": 5733,
+      "pcm_sha256": "ef74fd9d50c9c2a7b701788b0250c41e77f3ed5f603ecfcc0025233be0fde653",
+      "source_sha256": "52288a1551ea029cfa53727a491bc49f14275349e55d18f0d85062f1f2abd319"
+    },
+    {
+      "cached_sha256": "d4f05964ac85e12b7e3f9654ed5ca6e904519515638c9f2309f0f53ed095d1d7",
+      "file": "calf_hoof_soil.wav",
+      "frames": 5292,
+      "pcm_sha256": "9bd3a9ab12d80560eae177f7ba48f602b63b9e873c50276334ba6b5847a743cf",
+      "source_sha256": "11dfce32cc015d70083c44e5d0e429900a0d5085e00bc364bbc38854b47a530a"
+    },
+    {
+      "cached_sha256": "961e8c46b15bfba5399c7597b5da8117eec855190bc2abef49d3396652b7bc9f",
+      "file": "calf_hoof_firm.wav",
+      "frames": 4630,
+      "pcm_sha256": "2ee5350ffedb1f012bcf4fa30b9f4eb6e51d6489ffea62c44e2824ed79cd5a61",
+      "source_sha256": "ac22d6a06caff143dde35283097b345a90fbefbd20972ddaff7a7e40265b4c72"
+    },
+    {
+      "cached_sha256": "461705a9c4e19a18d82de7387eb81ebbdeb93804ab4fa0e3949aa0211cbba76e",
+      "file": "cow_forage.wav",
+      "frames": 10364,
+      "pcm_sha256": "b6ac466f221bc8ca308109873c323e9400290101587baa194d9618004ff47740",
+      "source_sha256": "0d846b61e99f1c9731a0b9e185b51c2b7430e0b1ebc41c1fcca27e7d756644b3"
+    },
+    {
+      "cached_sha256": "59336ee02785bbbecc6cf1945cfac28723004a9b063be9d366df0009c00a15c9",
+      "file": "calf_forage.wav",
+      "frames": 7938,
+      "pcm_sha256": "f173a9eb548c5e7395934ac0f434461ef2c14d10d42f297a0274d4e8732000d7",
+      "source_sha256": "fc70252475b00c79dcd6bd2fb53d3cb21d5e089c152fc7ef56fbb62e8d558ee9"
+    }
+  ],
+  "mixer": {
+    "checks": 27,
+    "kind": "standalone dummy audio mixer only",
+    "pcm": {
+      "calf_firm": {
+        "frames": 24576,
+        "peak": 0.0436788722872734,
+        "sum_squares": 0.5644866527986
+      },
+      "calf_forage": {
+        "frames": 24576,
+        "peak": 0.00689563294872642,
+        "sum_squares": 0.0265473953981564
+      },
+      "calf_soil": {
+        "frames": 20480,
+        "peak": 0.0436535589396954,
+        "sum_squares": 1.24895424829296
+      },
+      "cow_firm": {
+        "frames": 24576,
+        "peak": 0.050167016685009,
+        "sum_squares": 1.22837719820428
+      },
+      "cow_forage": {
+        "frames": 24576,
+        "peak": 0.0092192254960537,
+        "sum_squares": 0.0412872850717053
+      },
+      "cow_soil": {
+        "frames": 24576,
+        "peak": 0.0770282000303268,
+        "sum_squares": 3.4528347078776
+      },
+      "far": {
+        "frames": 8192,
+        "peak": 0,
+        "sum_squares": 0
+      },
+      "muted": {
+        "frames": 8192,
+        "peak": 0,
+        "sum_squares": 0
+      },
+      "stopped": {
+        "frames": 8192,
+        "peak": 0,
+        "sum_squares": 0
+      }
+    },
+    "pool": {
+      "active": 0,
+      "cache_records": 6,
+      "drops": {
+        "duplicate": 1,
+        "far": 1,
+        "full": 1,
+        "invalid": 2,
+        "muted": 1
+      },
+      "peak": 4,
+      "played": 10,
+      "recent_records": 10,
+      "voices": 4
+    },
+    "problems": []
+  }
+}
