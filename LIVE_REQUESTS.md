@@ -730,6 +730,13 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - At the next safe handoff select GPT-6.3 Astra Persistent using the native worker selector, preserve existing work, verify actual launch mode and resume authorized engineering. Do not buy credits, use paid API, approve any explicit additional charge or bypass limits. If the platform presents a charge or denies access, stop that launch and report the exact blocker. No unnecessary duplicate launches or restarts. No APK action under LR-085.
 - Both environments record separate acknowledgment, actual Persistent launches and active counts, and any observed billing warning or access failure. Do not merely repeat the previous missing-entitlement report if native selection is available without an explicit charge.
 
+### LR-090 — Owner-directed Persistent staffing and urgent reserve
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner directs each environment to maintain five engineering agents assigned productive work, one separate agent retained by its coordinator for supervision, intake and independent quality checks, and one unoccupied reserve worker slot for urgent tasks (seven worker slots per environment, coordinator separate, subject to actual supported capacity). Do not count an idle reserve as a running agent or launch a wasteful idle job. All eligible worker assignments must use GPT-6.3 Astra Persistent under LR-089; coordinator mode only if supported and verifiable.
+- Preserve existing work at safe handoffs, no duplicate work or unnecessary restart. If seven worker slots are not supported, report actual capacity and the staffing shortfall; do not bypass limits or silently claim seven. Keep urgent reserve free of routine assignments, release it after urgent work and preserve exclusive J1/J2 scopes. No paid API, purchases, explicit additional charges or APK actions under LR-085.
+- Both coordinators separately acknowledge and report actual active Persistent counts, supervision assignment, available reserve capacity and any platform blockers.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
