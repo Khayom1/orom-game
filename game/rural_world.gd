@@ -13,6 +13,7 @@ const Model=preload("res://game/model.gd")
 const Bridge=preload("res://game/rural_bridge.gd")
 const Ripple=preload("res://game/ripple.gd")
 const OrchardLOD=preload("res://game/orchard_lod.gd")
+const HighlandStop=preload("res://game/rural_highland_stop.gd")
 const DECOR_SIZE:=64.0
 const SITE_LOAD:=280.0
 const SITE_UNLOAD:=340.0
@@ -255,7 +256,9 @@ class DecorSamples:
 
 	static func clear_plot(at: Vector3, check_slope: bool) -> bool:
 		if Rural.LEGACY_BOUNDS.grow(5).has_point(Vector2(at.x,at.z)): return false
-		var road:=Rural.road_sample(at.x,at.z)
+		# Existing plots retain their deterministic placements in all old cells;
+		# only new pasture decor is arranged around the new footway.
+		var road:=Rural.prior_road_sample(at.x,at.z) if at.z<=Rural.PREVIOUS_DISTRICT.end.y else Rural.road_sample(at.x,at.z)
 		if road.x<road.z+3.5 or Rural.stream_sample(at.x,at.z).x<2.7: return false
 		for definition in Rural.VILLAGES:
 			if (Vector2(at.x,at.z)-definition.center).abs().x<50 and absf(at.z-definition.center.y)<53: return false
@@ -263,6 +266,9 @@ class DecorSamples:
 			for stop in Rural.RIDGE_STOPS:
 				var center:Vector3=stop.position
 				if Vector2(at.x,at.z).distance_squared_to(Vector2(center.x,center.z))<7.0*7.0:return false
+		if at.z>Rural.PREVIOUS_DISTRICT.end.y:
+			var rest:=Rural.HIGHLAND_STOP
+			if Vector2(at.x-rest.x,at.z-rest.z).length_squared()<14.0*14.0:return false
 		return not check_slope or Rural.normal(at.x,at.z).y>.84
 
 	func advance() -> void:
@@ -572,6 +578,11 @@ func _build_landmark(place: Dictionary) -> void:
 			var at:=Vector3(cos(angle)*1.6,.28,sin(angle)*1.6)
 			art.soft_box(at,Vector3(.65,.55,.48),.12,Color("8a8d7e"),"matte",Basis(Vector3.UP,-angle))
 		Model.sign_text(node,Vector3(0,1.2,3.0),"ЧАШМАИ САФО",.34,Color("d8caa9"))
+	elif place.kind=="highland_rest":
+		HighlandStop.build(art,node,body)
+		# This stop carries its sign on a physical path-side marker.
+		art.finish(node,"RuralHighlandStop",190)
+		return
 	elif str(place.kind).begins_with("ridge_"):
 		_build_ridge_stop(art,node,body,str(place.kind))
 	else:

@@ -7,7 +7,9 @@ func check(label: String,passed: bool,detail: Variant="") -> void:
 	checks.append({"test":label,"passed":passed,"detail":detail})
 	print(("PASS " if passed else "FAIL ")+label+" "+str(detail))
 func run() -> void:
-	check("district is a metre-scale1536x2048 continuous region",Rural.BOUNDS.size==Vector2(1536,2048))
+	check("continuous metre-scale district includes the entire original footprint",
+		Rural.PREVIOUS_DISTRICT==Rect2(-768,-24,1536,2048)
+		and Rural.BOUNDS==Rect2(-768,-24,1536,2176) and Rural.BOUNDS.encloses(Rural.PREVIOUS_DISTRICT))
 	var same:=true
 	for x in [-80,-15,-5,0,5,12,80]:
 		for z in [-20,0,7,15,21,44,74,132,174]: same=same and is_equal_approx(Rural.height(x,z),Shore.height(x,z))
