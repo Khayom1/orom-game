@@ -96,3 +96,17 @@ for exact receipts; this review is not an APK.
    not rendered FPS, GPU memory, Android release or BeamNG simulation parity.
 
 Only the explicitly reported geometry and first paired route are verified.
+
+## Aligned-repeat fixture (native result pending)
+
+The initial pair above remains unchanged. A follow-up runs the same five
+normal target bay arrivals but waits for the real nearby auxiliary sedan in
+Sarband and Chashmasor before moving on; Bogiston requires only its actual
+minibus. These eligible cars were incidental in the preliminary pair. The
+fixture now requires the same target and auxiliary IDs in each phase, checks
+the auxiliary class is really sedan, keeps all normal world admission work,
+and rejects either missing or unexpected activations, including during the
+post-arrival physics frames. It never disables a car or inserts an artificial
+vehicle. The measured first class cold, first beige, white at a different
+site, and returning-palette attaches are separate; total time includes the
+auxiliary admissions. Both sides run the same script unchanged.
