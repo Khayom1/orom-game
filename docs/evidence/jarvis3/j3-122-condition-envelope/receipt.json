@@ -1,0 +1,76 @@
+{
+  "driving_rights_inferred": false,
+  "evidence": "synthetic condition storage candidates only",
+  "fixture_sha256": "560d66ff81dac6b8f5840cd6f461040b702c68b8ccff51879389dc83285b6126",
+  "fuel_after_ml": 28917,
+  "fuel_before_ml": 30000,
+  "implementation_sha256": "f029e4e7b2f6f5629ccc08f43b9a3c459f49f3f2953e2b10f552bf866a3eab90",
+  "initial_canonical_round_trip": true,
+  "initial_payload_sha256": "f5b590d1c9620da1585bf1499f6bc725f9af265abf918648d3a7912d10ee018b",
+  "initial_revision": 0,
+  "live_saves_opened": 0,
+  "measured_fixture_odometer_m": 8000,
+  "negative_controls": {
+    "cannot_retag_stale_hash_only": "STALE_OR_CONFLICTING_PAYLOAD_PIN",
+    "conflicting_second_edit_digest": "STALE_OR_CONFLICTING_RECORD_PIN",
+    "invalid_second_edit_releases_no_partial_candidate": "PARTIAL_CONDITION_RECORD_NO_DEFAULTS",
+    "no_driving_rights_inference": "RIGHTS_DEVICE_OR_ACTUAL_SAVE_FIELD_UNSUPPORTED",
+    "no_unknown_device_authority": "RIGHTS_DEVICE_OR_ACTUAL_SAVE_FIELD_UNSUPPORTED",
+    "real_legacy_format_marker": "REAL_OROMWORLD_FORMAT_UNSUPPORTED",
+    "replayed_stale_batch": "STALE_OR_WRONG_ENVELOPE_REVISION",
+    "stale_source_fixture_revision": "STALE_OR_WRONG_FIXTURE_REVISION",
+    "unknown_fixture_schema": "UNKNOWN_SCHEMA"
+  },
+  "no_partial_candidate_on_refusal": true,
+  "producer": {
+    "commit": "d1b37f195c881225d904aa9166df660dc6d450f8",
+    "git_blob": "df3f29b0b07bd6a084b621e4492b46a54d2b66fe",
+    "path": "prototypes/jarvis3/j3-119-vehicle-condition/vehicle_condition.py",
+    "sha256": "d719f5c9ee4d157c95a79b63a20bf4a035caba2938f8f27846391e66069303d1",
+    "tree": "51521288b4208d92c6c4124bcd86d3702448d257"
+  },
+  "producer_parent": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "protected_native_prefix_probe": {
+    "bom": {
+      "first_read_limit": 10,
+      "native_body_bytes_read": 0,
+      "read_bytes": 12,
+      "reason": "REAL_OROMWORLD_FORMAT_UNSUPPORTED"
+    },
+    "mixed": {
+      "first_read_limit": 10,
+      "native_body_bytes_read": 0,
+      "read_bytes": 14,
+      "reason": "REAL_OROMWORLD_FORMAT_UNSUPPORTED"
+    },
+    "plain": {
+      "first_read_limit": 10,
+      "native_body_bytes_read": 0,
+      "read_bytes": 10,
+      "reason": "REAL_OROMWORLD_FORMAT_UNSUPPORTED"
+    },
+    "space": {
+      "first_read_limit": 10,
+      "native_body_bytes_read": 0,
+      "read_bytes": 34,
+      "reason": "REAL_OROMWORLD_FORMAT_UNSUPPORTED"
+    }
+  },
+  "revised_canonical_round_trip": true,
+  "revised_parent_payload_sha256": "f5b590d1c9620da1585bf1499f6bc725f9af265abf918648d3a7912d10ee018b",
+  "revised_payload_sha256": "e8e0215893021dbdc9f6034d7da55385732b1d31075689e58235e874fba51e1a",
+  "revised_revision": 1,
+  "scope": "j3-122-condition-envelope",
+  "selected_brakes_after": 8050,
+  "selected_brakes_before": 10000,
+  "stock_runtime_or_native_device_verified": false,
+  "test_saves_written": 0,
+  "test_sha256": "b48fff20530fa4c1efa5c0a29b5b4580f9979617adc869e67ac860269b9f5dc3",
+  "unrelated_record_byte_equal": true,
+  "unrelated_record_sha256": "fe34f36aea3e2bfaa0102bf183b12014449cf5bb7f145c33f11b435f80a54753",
+  "vehicle_order": [
+    "fixture:zar",
+    "fixture:a2",
+    "fixture:kat"
+  ]
+}

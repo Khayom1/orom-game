@@ -1,0 +1,148 @@
+{
+  "actual_condition_source_sha256": "d719f5c9ee4d157c95a79b63a20bf4a035caba2938f8f27846391e66069303d1",
+  "controls": {
+    "case_lookalike_replacement": "REPLACEMENT_ID_CONFLICT",
+    "duplicate_accurate_source_pin": "DUPLICATE_VEHICLE_ID",
+    "future_resealed_store": "UNKNOWN_SCHEMA",
+    "retag_old_edit_to_fresh_store": "STALE_OR_CONFLICTING_RECORD_PIN",
+    "reverse_declared_order": "TRANSACTION_ORDER_OR_ID_CONFLICT",
+    "same_id_second_position": "EDIT_ORDER_OR_ID_CONFLICT",
+    "same_ids_other_dataset": "DATASET_CONFLICT",
+    "unrecognized_replacement_schema": "UNKNOWN_CONDITION_SCHEMA",
+    "valid_first_partial_second": "PARTIAL_CONDITION_RECORD_NO_DEFAULTS"
+  },
+  "detached_repeat_and_current_pin_conflict": true,
+  "native_format_fixture_probe": {
+    "hold": "REAL_OROMWORLD_FORMAT_UNSUPPORTED",
+    "no_follow_requested": true,
+    "phase": "protected fixture path",
+    "reads": [
+      {
+        "fake_payload_read": false,
+        "offset": 0,
+        "read_bytes": 10,
+        "requested_bytes": 10
+      }
+    ],
+    "unbuffered_path_open_requested": true
+  },
+  "native_header_source_sha256": "4bccf272b1a3bea2b40e0cee00a00019d6815b88b7610f69716a004f2aafabeb",
+  "order": [
+    "fixture:z9",
+    "fixture:A1",
+    "fixture:a1"
+  ],
+  "padding_path_probe": {
+    "hold": "REAL_OROMWORLD_FORMAT_UNSUPPORTED",
+    "no_follow_requested": true,
+    "phase": "protected whitespace and BOM",
+    "reads": [
+      {
+        "fake_payload_read": false,
+        "offset": 0,
+        "read_bytes": 10,
+        "requested_bytes": 10
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 10,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 11,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 12,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 13,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 14,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      }
+    ],
+    "unbuffered_path_open_requested": true
+  },
+  "real_saves_opened": 0,
+  "separate_producer_path_probe": {
+    "exit_code": 2,
+    "hold": "REAL_OROMWORLD_FORMAT_UNSUPPORTED",
+    "no_follow_requested": true,
+    "phase": "condition module public CLI argument",
+    "reads": [
+      {
+        "fake_payload_read": false,
+        "offset": 0,
+        "read_bytes": 10,
+        "requested_bytes": 10
+      }
+    ],
+    "unbuffered_path_open_requested": true
+  },
+  "short_input_path_probe": {
+    "hold": "REAL_OROMWORLD_FORMAT_UNSUPPORTED",
+    "no_follow_requested": true,
+    "phase": "protected regular file simulated short reads",
+    "reads": [
+      {
+        "fake_payload_read": false,
+        "offset": 0,
+        "read_bytes": 3,
+        "requested_bytes": 10
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 3,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 4,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 5,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 6,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 7,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      },
+      {
+        "fake_payload_read": false,
+        "offset": 8,
+        "read_bytes": 1,
+        "requested_bytes": 1
+      }
+    ],
+    "unbuffered_path_open_requested": true
+  },
+  "source_sha256": "f029e4e7b2f6f5629ccc08f43b9a3c459f49f3f2953e2b10f552bf866a3eab90",
+  "untouched_record_sha256": "ed4c71ce8527db4f119e2273b50df2b52620db45777d403cb4c8ff0c05c4054e",
+  "verdict": "PASS_SYNTHETIC_HEADER_ONLY"
+}
