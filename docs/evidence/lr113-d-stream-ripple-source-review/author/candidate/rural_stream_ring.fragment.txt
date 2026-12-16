@@ -1,0 +1,7 @@
+// Detached LR122/D source specimen. Not a complete shader; do not mount.
+float ring(vec4 impulse) {
+ if (impulse.w == 0.0) { return 0.0; }
+ float radius=impulse.z*1.45;
+ float d=distance(world_xz,impulse.xy);
+ return sin((d-radius)*16.0)*exp(-abs(d-radius)*5.0)*exp(-impulse.z*.9)*impulse.w;
+}

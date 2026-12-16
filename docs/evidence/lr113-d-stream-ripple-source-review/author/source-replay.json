@@ -1,0 +1,967 @@
+{
+  "actual_stock_engineering_source": {
+    "camera_state": {
+      "camera_targets_are_not_device_readback": true,
+      "camera_viewport_nominal_pixels": 230400,
+      "camera_viewport_nominal_size": [
+        360,
+        640
+      ],
+      "closed_phone_camera_disabled": true,
+      "historical_second_signal9_cause_not_established": true,
+      "main_ui_not_replaced_or_scaled_by_this_packet": true,
+      "separate_2d_phone_screen_nominal_size": [
+        480,
+        1000
+      ],
+      "shore_village_qa_not_paired_for_fog_attribution": true,
+      "uses_artificial_frozen_scene": true
+    },
+    "known_source_ui_and_scale_budget": {
+      "examples_not_device_readback": {
+        "1080x2340": [
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.68,
+            "estimate_3d": [
+              734,
+              1591
+            ],
+            "floor": 0.6,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.5,
+            "estimate_3d": [
+              540,
+              1170
+            ],
+            "floor": 0.5,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.85,
+            "estimate_3d": [
+              918,
+              1989
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.666666666667,
+            "estimate_3d": [
+              720,
+              1560
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              1080,
+              2340
+            ],
+            "floor": 0.6,
+            "preset": 2
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              1080,
+              2340
+            ],
+            "floor": 0.6,
+            "preset": 2
+          }
+        ],
+        "1280x720": [
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.68,
+            "estimate_3d": [
+              870,
+              489
+            ],
+            "floor": 0.6,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.68,
+            "estimate_3d": [
+              870,
+              489
+            ],
+            "floor": 0.6,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.85,
+            "estimate_3d": [
+              1088,
+              612
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.85,
+            "estimate_3d": [
+              1088,
+              612
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              1280,
+              720
+            ],
+            "floor": 0.6,
+            "preset": 2
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              1280,
+              720
+            ],
+            "floor": 0.6,
+            "preset": 2
+          }
+        ],
+        "2340x1080": [
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.68,
+            "estimate_3d": [
+              1591,
+              734
+            ],
+            "floor": 0.6,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.5,
+            "estimate_3d": [
+              1170,
+              540
+            ],
+            "floor": 0.5,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.85,
+            "estimate_3d": [
+              1989,
+              918
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.666666666667,
+            "estimate_3d": [
+              1560,
+              720
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              2340,
+              1080
+            ],
+            "floor": 0.6,
+            "preset": 2
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              2340,
+              1080
+            ],
+            "floor": 0.6,
+            "preset": 2
+          }
+        ],
+        "2560x1440": [
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.68,
+            "estimate_3d": [
+              1740,
+              979
+            ],
+            "floor": 0.6,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.375,
+            "estimate_3d": [
+              960,
+              540
+            ],
+            "floor": 0.375,
+            "preset": 0
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 0.85,
+            "estimate_3d": [
+              2176,
+              1224
+            ],
+            "floor": 0.6,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 0.5,
+            "estimate_3d": [
+              1280,
+              720
+            ],
+            "floor": 0.5,
+            "preset": 1
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": false,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              2560,
+              1440
+            ],
+            "floor": 0.6,
+            "preset": 2
+          },
+          {
+            "UI_pixel_extent_not_reduced": true,
+            "adaptive": true,
+            "ceiling": 1.0,
+            "estimate_3d": [
+              2560,
+              1440
+            ],
+            "floor": 0.6,
+            "preset": 2
+          }
+        ]
+      }
+    },
+    "neighborhood": {
+      "decor_load_unload_m": [
+        150,
+        212
+      ],
+      "decor_soft_budget_source_us": 2000,
+      "forest_lod_m": [
+        25,
+        75,
+        190
+      ],
+      "npc_near_far_m": [
+        225,
+        250
+      ],
+      "npc_vision_radius_m": 20.0,
+      "npc_vision_ray_at_most_one_per_eligible_decision": true,
+      "npc_vision_timer_far_s": [
+        1.3,
+        1.39
+      ],
+      "npc_vision_timer_near_s": [
+        0.32,
+        0.41
+      ],
+      "queue_activity_may_confuse_unsettled_benchmark": true,
+      "site_load_unload_m": [
+        280,
+        340
+      ],
+      "stock_fog_does_not_gate_that_ray": true,
+      "terrain_phys_mid_view_m": [
+        80,
+        192,
+        384
+      ],
+      "terrain_reconcile_ms": 220
+    },
+    "no_volumetric_fog_script_or_scene_tokens": [],
+    "qa_render_cases": {
+      "documented_coast_8.5": {
+        "climate": {
+          "cloud": 0.020757964423,
+          "daylight": 1.0,
+          "fog": 0.0,
+          "rain": 0.0,
+          "sun_y": 0.532941529106,
+          "wetness": 0.0
+        },
+        "settings": {
+          "allocated_rain_instances": 2500,
+          "daylight_directional_energy_scalar": 1.100005928668,
+          "eye_zone_z_m": 38.0,
+          "indoors": false,
+          "preset": 1,
+          "rain_visible_by_stock_gate": false,
+          "scheduled_rain_quads_if_visible": 0,
+          "stock_analytic_fog_density": 0.0018,
+          "stock_weather_only_horizon_opacity": 0.0,
+          "sun_shadow_distance_m": 42,
+          "sun_shadow_frozen_QA_after_apply_settings": true,
+          "sun_shadow_splits_configured": 2,
+          "sun_shadow_weather_gate": true
+        }
+      },
+      "documented_village_14.65": {
+        "climate": {
+          "cloud": 0.801040603483,
+          "daylight": 1.0,
+          "fog": 0.37,
+          "rain": 0.0,
+          "sun_y": 0.654208992463,
+          "wetness": 0.844796951809
+        },
+        "settings": {
+          "allocated_rain_instances": 2500,
+          "daylight_directional_energy_scalar": 0.348437690725,
+          "eye_zone_z_m": 760.0,
+          "indoors": false,
+          "preset": 1,
+          "rain_visible_by_stock_gate": false,
+          "scheduled_rain_quads_if_visible": 0,
+          "stock_analytic_fog_density": 0.02699,
+          "stock_weather_only_horizon_opacity": 1.0,
+          "sun_shadow_distance_m": 42,
+          "sun_shadow_frozen_QA_after_apply_settings": true,
+          "sun_shadow_splits_configured": 2,
+          "sun_shadow_weather_gate": true
+        }
+      },
+      "same_village_counterfactual_only_fog_scalar_changed": {
+        "is_real_stock_time": false,
+        "settings": {
+          "allocated_rain_instances": 2500,
+          "daylight_directional_energy_scalar": 0.348437690725,
+          "eye_zone_z_m": 760.0,
+          "indoors": false,
+          "preset": 1,
+          "rain_visible_by_stock_gate": false,
+          "scheduled_rain_quads_if_visible": 0,
+          "stock_analytic_fog_density": 0.00072,
+          "stock_weather_only_horizon_opacity": 0.0,
+          "sun_shadow_distance_m": 42,
+          "sun_shadow_frozen_QA_after_apply_settings": true,
+          "sun_shadow_splits_configured": 2,
+          "sun_shadow_weather_gate": true
+        }
+      }
+    },
+    "rain_threshold_controls": 30,
+    "rural_terrain_source_work": {
+      "actual_fragment_count": null,
+      "backdrop_coverage_discards_before_projection": true,
+      "gravel_rock_and_normal_branches_spatial_not_fog": true,
+      "unconditional_textureGrad_calls_for_surviving_fragments": {
+        "field": 2,
+        "soil_albedo": 1,
+        "soil_normal": 1,
+        "soil_roughness": 1
+      },
+      "wetness_changes_shading_not_this_branch_count": true
+    },
+    "stock_ordinary_optical_fog_enabled": true,
+    "village_lamp_source_rows": {
+      "allocated_authored_village_omnis_if_site_completed": 16,
+      "default_streamed_site_quality_1_no_direct_site_quality_set_in_constructor": true,
+      "indoor": 12,
+      "locally_authored_omni_shadows": false,
+      "nearest_airline_to_any_authored_lamp_qa_xz_m": 26.11421835,
+      "nominal_village_cloud_light_level": 0.41654111,
+      "not_live_visibility_or_draw_calls": true,
+      "outdoor": 4,
+      "upper_bound_eligible_by_qa_eye_horizontal_only": 0
+    },
+    "water_path_differences": {
+      "authored_shadow_off_for_lake_and_stream": true,
+      "inland_stream_engine_fog_explicitly_disabled": false,
+      "lake_engine_fog_disabled": true
+    }
+  },
+  "admission": {
+    "actual_gpu_or_android_frame_timing": null,
+    "apk_device_or_profile_accessed": false,
+    "default_scaling_and_quality_hud_unchanged": true,
+    "exact_composition_and_safe_seat": null,
+    "model_or_billing_attestation": null,
+    "native_engine_started": false,
+    "other_lane_visual_or_UI_changes": false,
+    "physical_galaxy_a35_frame_pacing_or_thermal": null,
+    "render_release_authorized": false,
+    "scene_instantiated": false,
+    "stock_or_other_lane_modified": false
+  },
+  "detached_zero_impulse_candidate": {
+    "current_lake_shader_written": false,
+    "detached_fragment_sha256": "ee575342e1d0afced103c0312c92a1a91b04dff1bd07666033514b8cd02fa3ee",
+    "no_visual_or_shader_asset_path_executed": true,
+    "other_inland_wave_or_terrain_arithmetic_changed": false,
+    "stock_fragment_sha256": "a6476006d5eac15bf83c5df6e70a16ac9e6b8fb2c3660b6a7d279e4bccf6ebb7",
+    "stock_uniform_slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "strict_fragment_substitution_negatives": 9
+  },
+  "deterministic_scalar_operation_comparison": {
+    "age_phase_sets": 4,
+    "all_slot_activity_masks": 64,
+    "compiled_gpu_instruction_counts": null,
+    "covered_points": 15,
+    "image_identical_on_device": null,
+    "modes": {
+      "binary64_model": {
+        "all_input_rows": 11520,
+        "bit_equal_downstream_terms": 69120,
+        "detached_operation_evaluations": {
+          "compact_body_entered": 34560,
+          "distance": 34560,
+          "exp": 69120,
+          "ring_calls": 69120,
+          "sine": 34560,
+          "uniform_zero_tests": 69120
+        },
+        "examples_by_active_uniform_count": {
+          "0": {
+            "detached": {
+              "compact_body_entered": 0,
+              "distance": 0,
+              "exp": 0,
+              "ring_calls": 6,
+              "sine": 0,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "1": {
+            "detached": {
+              "compact_body_entered": 1,
+              "distance": 1,
+              "exp": 2,
+              "ring_calls": 6,
+              "sine": 1,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "2": {
+            "detached": {
+              "compact_body_entered": 2,
+              "distance": 2,
+              "exp": 4,
+              "ring_calls": 6,
+              "sine": 2,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "3": {
+            "detached": {
+              "compact_body_entered": 3,
+              "distance": 3,
+              "exp": 6,
+              "ring_calls": 6,
+              "sine": 3,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "4": {
+            "detached": {
+              "compact_body_entered": 4,
+              "distance": 4,
+              "exp": 8,
+              "ring_calls": 6,
+              "sine": 4,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "5": {
+            "detached": {
+              "compact_body_entered": 5,
+              "distance": 5,
+              "exp": 10,
+              "ring_calls": 6,
+              "sine": 5,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "6": {
+            "detached": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          }
+        },
+        "signed_zero_ring_or_impact_bits_per_precision_changes": [
+          17184,
+          138
+        ],
+        "stock_operation_evaluations": {
+          "compact_body_entered": 69120,
+          "distance": 69120,
+          "exp": 138240,
+          "ring_calls": 69120,
+          "sine": 69120,
+          "uniform_zero_tests": 0
+        }
+      },
+      "rounded_binary32_step_model": {
+        "all_input_rows": 11520,
+        "bit_equal_downstream_terms": 69120,
+        "detached_operation_evaluations": {
+          "compact_body_entered": 34560,
+          "distance": 34560,
+          "exp": 69120,
+          "ring_calls": 69120,
+          "sine": 34560,
+          "uniform_zero_tests": 69120
+        },
+        "examples_by_active_uniform_count": {
+          "0": {
+            "detached": {
+              "compact_body_entered": 0,
+              "distance": 0,
+              "exp": 0,
+              "ring_calls": 6,
+              "sine": 0,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "1": {
+            "detached": {
+              "compact_body_entered": 1,
+              "distance": 1,
+              "exp": 2,
+              "ring_calls": 6,
+              "sine": 1,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "2": {
+            "detached": {
+              "compact_body_entered": 2,
+              "distance": 2,
+              "exp": 4,
+              "ring_calls": 6,
+              "sine": 2,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "3": {
+            "detached": {
+              "compact_body_entered": 3,
+              "distance": 3,
+              "exp": 6,
+              "ring_calls": 6,
+              "sine": 3,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "4": {
+            "detached": {
+              "compact_body_entered": 4,
+              "distance": 4,
+              "exp": 8,
+              "ring_calls": 6,
+              "sine": 4,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "5": {
+            "detached": {
+              "compact_body_entered": 5,
+              "distance": 5,
+              "exp": 10,
+              "ring_calls": 6,
+              "sine": 5,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          },
+          "6": {
+            "detached": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 6
+            },
+            "stock": {
+              "compact_body_entered": 6,
+              "distance": 6,
+              "exp": 12,
+              "ring_calls": 6,
+              "sine": 6,
+              "uniform_zero_tests": 0
+            }
+          }
+        },
+        "signed_zero_ring_or_impact_bits_per_precision_changes": [
+          17184,
+          186
+        ],
+        "stock_operation_evaluations": {
+          "compact_body_entered": 69120,
+          "distance": 69120,
+          "exp": 138240,
+          "ring_calls": 69120,
+          "sine": 69120,
+          "uniform_zero_tests": 0
+        }
+      }
+    },
+    "out_of_scope_nonfinite_or_unbounded_controls": 10,
+    "rows_both_numeric_precisions": 23040,
+    "runtime_fragment_visibility": null,
+    "scheduled_wave_phase_samples": 3,
+    "stock_and_candidate_models": "declared expression evaluator; no compiler or pixel reads",
+    "unknown_backend_float_denorm_FMA_or_branch_behavior": true
+  },
+  "handoff_dependencies": {
+    "a35_exact_source_preimages": 18,
+    "a35_prior_independent_receipt": "b3c97fbf299da16a8c0ba92c88f232739a0b4950d1897df9967d05678312f619",
+    "local_a35_manifest": "c40417a35695d8b355e2bec3160ab50573e2f85ad811b60170203d00cb1a3523",
+    "local_a35_source_replay": "cf6c72b33320df4b51ab81ae17fce0dbd9bf02ae0919016a7aad817e71e6a5cf",
+    "lr117_final_eligibility_peer_dependency": "a1362b2c78e6fcd9d7c66e7710e06d9c85eeac27f1fd18a5401f61353c686d6d",
+    "lr119_source_dependency": "6a8e758b7a37960fc217ee9ab1dd453bbdcb879411d12d21860c92366e76f0ac",
+    "no_prior_authority_carried_into_render": true,
+    "observed_a35_frames": 0,
+    "only_portable_advice_default_off": true,
+    "published_a35": "5fe5ba6e41e54571879bd5501f7983176c02f233",
+    "published_paths": 17,
+    "synthetic_a35_intervals": 10521
+  },
+  "parent_scope_request_git": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+  "pinned_inventory": {
+    "all_pins_digest": "0d109b1baa16b5c0242a7a00b0807930eeb24e724e818565b3b08146c1f1f7b0",
+    "all_stock_source_bytes": 1269732,
+    "discussed_render_preimages": {
+      "docs/RENDER_BUDGET_17.md": {
+        "bytes": 14499,
+        "git_blob": "1a75198c51a8564ea75a2efb61ac71b60ab1776c",
+        "sha256": "c7ab465e3e9f12b52c22884ecb75f3287aacf0ae4947b26cf8956eb3fadbc889"
+      },
+      "docs/RENDER_WORK_05.md": {
+        "bytes": 16911,
+        "git_blob": "4c67ec907ceeccd15d3b8a985800644541d6c139",
+        "sha256": "11c5cf4398ad3eb8c6e5218ec0c3871adb2945c174542e08c685e53dfa77d124"
+      },
+      "game/atmosphere.gd": {
+        "bytes": 5352,
+        "git_blob": "b47acb9b5459d5854127c31cc35f3102696e7029",
+        "sha256": "f4f2e7c07c43827e757c54336b865ce1881da12e1e23eb5f9f19366867486885"
+      },
+      "game/climate.gd": {
+        "bytes": 3609,
+        "git_blob": "28babaa56050cd980c0193b3f90814d1a31a1b64",
+        "sha256": "6c177549d3e2004066764ea86ede50e613f72d62ec7f8024168d9dd80e46adb0"
+      },
+      "game/lodges.gd": {
+        "bytes": 12845,
+        "git_blob": "003709c75623f4449e6385cf8f93202eef5aef4d",
+        "sha256": "fe6faa0695bb13b6049da37cf3fad2297b6138eeead3feaa30f1e8230fbe4e0e"
+      },
+      "game/main.gd": {
+        "bytes": 46651,
+        "git_blob": "19cb08a8cc8efce90be8ea46e725f059da5745bc",
+        "sha256": "214dbdb57b1ee9d20f75eaf98da8b532790ecbe9179381c11b075fcf7f7dac28"
+      },
+      "game/npc.gd": {
+        "bytes": 20752,
+        "git_blob": "53698e8d3f7d32e7327e7a5d6c4c493073e70c31",
+        "sha256": "2c8c98cd7a658ebb1f5d93ef0feca0614b622bafd3d072c8ab24940906dad726"
+      },
+      "game/orchard_lod.gd": {
+        "bytes": 6680,
+        "git_blob": "1193ccc5068cca663550dbce8d5b981febedacdd",
+        "sha256": "ed7dc02863a1b0ed7cc469291de2121bb11c0f3ea47d6861c11e89439691b5b4"
+      },
+      "game/performance_meter.gd": {
+        "bytes": 7300,
+        "git_blob": "3e259dbf1452a7013868d472551e21d0488d1060",
+        "sha256": "5bf465c6965493c45d90d0b5f17110d8607a242c9a3ddf82acd5542c3c97334f"
+      },
+      "game/phone.gd": {
+        "bytes": 32679,
+        "git_blob": "e451622f03a734b269bcba394a4a963530736108",
+        "sha256": "6d4aeaf59037da189dcd799d6e72357ef535b6eff023668e8014e00fa5a22488"
+      },
+      "game/render_budget.gd": {
+        "bytes": 1864,
+        "git_blob": "955431ef6a10adec104fb2659724cd7230c3b508",
+        "sha256": "ca198e45e23856f0ca65bde8dee7114d9099349eadc6062744349cb41378f01f"
+      },
+      "game/ripple.gd": {
+        "bytes": 449,
+        "git_blob": "f0058c433ac14f94968e21a3fcaf08ae0fe39787",
+        "sha256": "63da89bb8a5f42f3dcd38fc793e85808af1bd7eb0bd4e2ce590a0673a3cbcb29"
+      },
+      "game/rural_layout.gd": {
+        "bytes": 21327,
+        "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+        "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+      },
+      "game/rural_life.gd": {
+        "bytes": 55467,
+        "git_blob": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+        "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+      },
+      "game/rural_resident.gd": {
+        "bytes": 778,
+        "git_blob": "64261fbea89a434f4c512c09dd50fc46f8140aae",
+        "sha256": "cc4d46a3d7479506f5a2b0bd3d607b522429af4ba89b8b05d92a99b123e3db13"
+      },
+      "game/rural_residents.gd": {
+        "bytes": 9747,
+        "git_blob": "f0db6ae43a335579b6c07f6d4d44a64e78c687b1",
+        "sha256": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb"
+      },
+      "game/rural_world.gd": {
+        "bytes": 30771,
+        "git_blob": "6dc6f21990b3c9e2a0fe49745487c31dc82390ba",
+        "sha256": "658e9e269c67af5609816e1ea7d176612109f9740927d8b5dd035edf35d9b746"
+      },
+      "game/settings_panel.gd": {
+        "bytes": 9563,
+        "git_blob": "4c429e1159c4fa4edba2de728e49bb8263415224",
+        "sha256": "da1ab7703efe2d927aff1282c72b184ce4b975d028d6e8dd63e5b2d0a0acb7b4"
+      },
+      "game/settlement.gd": {
+        "bytes": 30759,
+        "git_blob": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+        "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+      },
+      "game/village_resident.gd": {
+        "bytes": 4029,
+        "git_blob": "df9c3d2bebd9e60fc8cb4273642ce2071212b388",
+        "sha256": "7f590b8543f5aba6aa58806689126044f4314bc4193b9790aab827937e65d55b"
+      },
+      "game/village_residents.gd": {
+        "bytes": 33856,
+        "git_blob": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6",
+        "sha256": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8"
+      },
+      "game/world_stream.gd": {
+        "bytes": 38607,
+        "git_blob": "0ec8e897c6fb3c7a369306ac3473b4e7e3e6530c",
+        "sha256": "2a56e325dcd5108c51394f37bce8a72851a43f61dcdec29d5cfdc6d98c9b1351"
+      },
+      "project.godot": {
+        "bytes": 826,
+        "git_blob": "c90ac9d53b1f0496f0be56d97e7eeec7ee993338",
+        "sha256": "6f8f99ac1eefe74376b7a4028d3c80fa36153d45e609c417357b8970bed64549"
+      },
+      "qa/render_budget_capture.gd": {
+        "bytes": 15233,
+        "git_blob": "e11f861839847d27b71f430e6b621efc7d098243",
+        "sha256": "703fe600e605fe0f61f0e813bfcdbf068f6a5d6aaf10650ac5c47a7499ddd9d7"
+      },
+      "shaders/lake_sky.gdshaderinc": {
+        "bytes": 9879,
+        "git_blob": "3ebf3610336f643cfb150d0738f0d4d5898230e4",
+        "sha256": "50fea1d714e28db26fbfda02896e3aa24ad3e105a55fd49280bf1cdaafabd422"
+      },
+      "shaders/panorama.gdshader": {
+        "bytes": 353,
+        "git_blob": "fc3667e0ac8f652cac0027ff5b22ff5881bb8b68",
+        "sha256": "340a569627bf5bfb63c9be8d2d06a0a5700c6253a43375187952b38a50f4e09c"
+      },
+      "shaders/rain.gdshader": {
+        "bytes": 1464,
+        "git_blob": "2978543344f95a2557fc61cff23886caff819b71",
+        "sha256": "a834dd3d9489f9ab52d1df097741e42e1275202360e4f354447e49c05c6d9b66"
+      },
+      "shaders/rural_stream.gdshader": {
+        "bytes": 1503,
+        "git_blob": "82a7edfb96b9e9104142d9598ecc0ae0f663185a",
+        "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+      },
+      "shaders/rural_terrain.gdshader": {
+        "bytes": 7096,
+        "git_blob": "3a26da54cd1dc1b82373f28e78660ef19287fd65",
+        "sha256": "66f940835ec4206afd3e409addef2aa92a717e203ea2baae702165aa3db8c224"
+      },
+      "shaders/terrain.gdshader": {
+        "bytes": 6936,
+        "git_blob": "01ddf6295ef00ce342af0d590cb3b3f2f2866567",
+        "sha256": "25ba9057e59e8e72c7d5704e64dfe2ff4a15bc90883dfea2abd7f58a6caa9635"
+      },
+      "shaders/water.gdshader": {
+        "bytes": 6543,
+        "git_blob": "f32422b03ac48ad26e804702873a6453417341a5",
+        "sha256": "b41544b21d79e32f93c811703aec39e213bfb0b3e1d0e8c913eea5ad80f150fd"
+      }
+    },
+    "local_donor_crosscheck_count": 28,
+    "runtime_file_count": 98,
+    "total_pinned_blobs": 102
+  },
+  "schema": "orom.lr122.performance-d.exact-stock-render-source-audit/1",
+  "status": "PASS_DETACHED_SOURCE_OPERATION_PROOF__HOLD_ACTUAL_RENDER_COMPOSITION_DEVICE",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+}

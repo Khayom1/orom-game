@@ -1,0 +1,667 @@
+{
+  "authority": {
+    "author_manifest": "c6af4594a13e2a4bc362a722705f4277df0e92985f82a79f5a6ff2de823fd5c8",
+    "author_replay": "64b7e782636e2441f6a3c4ea6e1584ab7bff7e1adf1efe0fec0e77d85962f8e8",
+    "author_sha256sums": "343d283539ab5bbd58805f3d2563c6547c4135cb88a8d0a43bdaeb69a751afd5",
+    "exact_stock_files": 102,
+    "frozen_files": 6,
+    "owner_cut": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+    "owner_scope_in_author_packet": "28580bf13c9eeb0cde495abd7f51ccd08a826682",
+    "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b",
+    "stream_blob": {
+      "bytes": 1503,
+      "git_blob": "82a7edfb96b9e9104142d9598ecc0ae0f663185a",
+      "sha256": "b7ae51debf93348c10c6cdae7d67460f24d5a89b0e92b5e9bdaf2bb5df61e43a"
+    }
+  },
+  "independent_fog_rain_lighting_and_pinned_quality_probe": {
+    "camera_target_and_origin_time_wetness_and_scale_not_all_matched_between_coast_and_village": true,
+    "different_coast_day_8_50_at_64_38": {
+      "allocated_rain_capacity": 2500,
+      "cloud": 0.020757964423,
+      "daylight": 1.0,
+      "fog": 0.0,
+      "fog_density": 0.0018,
+      "rain": 0.0,
+      "rain_visibility_policy": false,
+      "scheduled_rain_quads": 0,
+      "shadow_after_frozen_settings_setter": true,
+      "shadow_by_atmosphere": true,
+      "shadow_distance": 42,
+      "sun_energy": 1.100005928668,
+      "wet": 0.0
+    },
+    "fixture_name_not_climate_description_threshold": true,
+    "historical_probe_strategy": "same-view per-case ABBA tested scale, not matched scene fog-cost attribution",
+    "nominal_pixel_budgets_not_measured": {
+      "automatic_3d_estimate": [
+        1560,
+        720
+      ],
+      "fixed_fixture_output_reference_only": [
+        2340,
+        1080
+      ],
+      "manual_3d_estimate": [
+        1989,
+        918
+      ],
+      "separate_nominal_phone_camera": [
+        360,
+        640
+      ],
+      "separate_nominal_phone_screen": [
+        480,
+        1000
+      ]
+    },
+    "ordinary_scene_fog_true": true,
+    "phone_ordinary_selection_boolean_controls": 32,
+    "pinned_source_clauses": 21,
+    "rain_controls": [
+      36,
+      [
+        [
+          0,
+          false,
+          0.0,
+          0
+        ],
+        [
+          0,
+          false,
+          0.011999999999999999,
+          0
+        ],
+        [
+          0,
+          false,
+          0.012,
+          0
+        ],
+        [
+          0,
+          false,
+          0.012000000000000002,
+          98
+        ],
+        [
+          0,
+          false,
+          0.36,
+          540
+        ],
+        [
+          0,
+          false,
+          1.0,
+          900
+        ],
+        [
+          0,
+          true,
+          0.0,
+          0
+        ],
+        [
+          0,
+          true,
+          0.011999999999999999,
+          0
+        ],
+        [
+          0,
+          true,
+          0.012,
+          0
+        ],
+        [
+          0,
+          true,
+          0.012000000000000002,
+          0
+        ],
+        [
+          0,
+          true,
+          0.36,
+          0
+        ],
+        [
+          0,
+          true,
+          1.0,
+          0
+        ],
+        [
+          1,
+          false,
+          0.0,
+          0
+        ],
+        [
+          1,
+          false,
+          0.011999999999999999,
+          0
+        ],
+        [
+          1,
+          false,
+          0.012,
+          0
+        ],
+        [
+          1,
+          false,
+          0.012000000000000002,
+          175
+        ],
+        [
+          1,
+          false,
+          0.36,
+          960
+        ],
+        [
+          1,
+          false,
+          1.0,
+          1600
+        ],
+        [
+          1,
+          true,
+          0.0,
+          0
+        ],
+        [
+          1,
+          true,
+          0.011999999999999999,
+          0
+        ],
+        [
+          1,
+          true,
+          0.012,
+          0
+        ],
+        [
+          1,
+          true,
+          0.012000000000000002,
+          0
+        ],
+        [
+          1,
+          true,
+          0.36,
+          0
+        ],
+        [
+          1,
+          true,
+          1.0,
+          0
+        ],
+        [
+          2,
+          false,
+          0.0,
+          0
+        ],
+        [
+          2,
+          false,
+          0.011999999999999999,
+          0
+        ],
+        [
+          2,
+          false,
+          0.012,
+          0
+        ],
+        [
+          2,
+          false,
+          0.012000000000000002,
+          273
+        ],
+        [
+          2,
+          false,
+          0.36,
+          1500
+        ],
+        [
+          2,
+          false,
+          1.0,
+          2500
+        ],
+        [
+          2,
+          true,
+          0.0,
+          0
+        ],
+        [
+          2,
+          true,
+          0.011999999999999999,
+          0
+        ],
+        [
+          2,
+          true,
+          0.012,
+          0
+        ],
+        [
+          2,
+          true,
+          0.012000000000000002,
+          0
+        ],
+        [
+          2,
+          true,
+          0.36,
+          0
+        ],
+        [
+          2,
+          true,
+          1.0,
+          0
+        ]
+      ]
+    ],
+    "render_latency_gpu_fill_fps_not_measured": true,
+    "same_synthetic_analytic_village_fog_only_zero": {
+      "allocated_rain_capacity": 2500,
+      "cloud": 0.801040603483,
+      "daylight": 1.0,
+      "fog": 0.0,
+      "fog_density": 0.00072,
+      "rain": 0.0,
+      "rain_visibility_policy": false,
+      "scheduled_rain_quads": 0,
+      "shadow_after_frozen_settings_setter": true,
+      "shadow_by_atmosphere": true,
+      "shadow_distance": 42,
+      "sun_energy": 0.348437690725,
+      "wet": 0.844796951809
+    },
+    "shadow_gate_scalar_vs_later_preset_controls": [
+      [
+        0,
+        0.17999999999999997,
+        false,
+        false
+      ],
+      [
+        0,
+        0.18,
+        false,
+        false
+      ],
+      [
+        0,
+        0.18000000000000002,
+        false,
+        false
+      ],
+      [
+        1,
+        0.17999999999999997,
+        false,
+        true
+      ],
+      [
+        1,
+        0.18,
+        false,
+        true
+      ],
+      [
+        1,
+        0.18000000000000002,
+        true,
+        true
+      ],
+      [
+        2,
+        0.17999999999999997,
+        false,
+        true
+      ],
+      [
+        2,
+        0.18,
+        false,
+        true
+      ],
+      [
+        2,
+        0.18000000000000002,
+        true,
+        true
+      ]
+    ],
+    "signal9_cause_unestablished": true,
+    "strict_eye_z_threshold_controls": [
+      [
+        215.99999999999997,
+        0.0018
+      ],
+      [
+        216.0,
+        0.0018
+      ],
+      [
+        216.00000000000003,
+        0.00072
+      ]
+    ],
+    "village_14_65_at_minus250_760": {
+      "allocated_rain_capacity": 2500,
+      "cloud": 0.801040603483,
+      "daylight": 1.0,
+      "fog": 0.37,
+      "fog_density": 0.02699,
+      "rain": 0.0,
+      "rain_visibility_policy": false,
+      "scheduled_rain_quads": 0,
+      "shadow_after_frozen_settings_setter": true,
+      "shadow_by_atmosphere": true,
+      "shadow_distance": 42,
+      "sun_energy": 0.348437690725,
+      "wet": 0.844796951809
+    },
+    "village_omnis": {
+      "authored_when_completed": 16,
+      "distance_eligibility_upper_bound_at_that_observer_only": 0,
+      "indoors": 12,
+      "nearest_from_intended_QA_observer_XZ_m": 26.11421835,
+      "not_draw_counts": true,
+      "shadowed": 0
+    },
+    "volumetric_fog_token_count_within_pinned_runtime": 0
+  },
+  "independent_model_configuration": {
+    "effort": "Persistent",
+    "model": "GPT-6.3 Astra",
+    "source": "coordinator requested exact launch; no backend or usage attestation"
+  },
+  "native_or_engine_or_shader_compiler_or_apk_launched": false,
+  "portable_model_projection": {
+    "all_active_original_work_retained": true,
+    "all_inactive_after": [
+      0,
+      0,
+      0
+    ],
+    "all_inactive_distance_sine_exp_source_evaluations_before": [
+      6,
+      6,
+      12
+    ],
+    "author_rows_replayed_exact": 23040,
+    "modeled_sample_points": 39,
+    "no_gpu_compiler_instruction_branch_timing_image_or_native_result": true,
+    "none_claim_actual_stream_covered_pixels": true,
+    "source_model_grid": {
+      "binary32_steps": {
+        "all_six_initial_exact_defaults_rows": 117,
+        "detached_operator_evals": {
+          "distance": 67392,
+          "exp": 134784,
+          "sine": 67392,
+          "zero_tests": 134784
+        },
+        "genuinely_nonzero_slot_comparisons": 67392,
+        "rows": 22464,
+        "signed_zero_differences_impact_sum": 712,
+        "signed_zero_differences_ring": 31692,
+        "six_affected_terms_bits_equal": 134784,
+        "stock_operator_evals": {
+          "distance": 134784,
+          "exp": 269568,
+          "sine": 134784
+        }
+      },
+      "binary64_steps": {
+        "all_six_initial_exact_defaults_rows": 117,
+        "detached_operator_evals": {
+          "distance": 67392,
+          "exp": 134784,
+          "sine": 67392,
+          "zero_tests": 134784
+        },
+        "genuinely_nonzero_slot_comparisons": 67392,
+        "rows": 22464,
+        "signed_zero_differences_impact_sum": 571,
+        "signed_zero_differences_ring": 31692,
+        "six_affected_terms_bits_equal": 134784,
+        "stock_operator_evals": {
+          "distance": 134784,
+          "exp": 269568,
+          "sine": 134784
+        }
+      }
+    },
+    "total_independent_rows": 44928,
+    "uniform_early_checks_added": 6
+  },
+  "precision_and_exception_boundary": {
+    "author_valid_impulse_refuses_initial_payload_because_z_zero": "outside finite authored stream test domain",
+    "cpu_lifetime_power_serialization_controls": [
+      [
+        5.999999999999999,
+        "40c00000",
+        "3ec28f5c",
+        1
+      ],
+      [
+        6.0,
+        "40c00000",
+        "00000000",
+        0
+      ],
+      [
+        6.000000000000001,
+        "40c00000",
+        "00000000",
+        0
+      ],
+      [
+        5.9999995,
+        "40bfffff",
+        "3ec28f5c",
+        1
+      ],
+      [
+        5.999,
+        "40bff7cf",
+        "3ec28f5c",
+        1
+      ],
+      [
+        100.0,
+        "42c80000",
+        "00000000",
+        0
+      ]
+    ],
+    "exact_stock_initial_payload": [
+      0.0,
+      0.0,
+      100.0,
+      0.0
+    ],
+    "exceptional_controls_are_numeric_not_web_gpu_or_engine": [
+      [
+        "nan_position_zero_weight",
+        "stock_nonfinite",
+        "detached_zero"
+      ],
+      [
+        "inf_position_negative_zero_weight",
+        "stock_nonfinite",
+        "detached_zero"
+      ],
+      [
+        "unbounded_finite_f32_position_zero_weight",
+        "stock_nonfinite",
+        "detached_zero"
+      ],
+      [
+        "finite_position_nan_weight",
+        "stock_nonfinite",
+        "detached_nonfinite"
+      ],
+      [
+        "finite_position_inf_age_zero_weight",
+        "stock_nonfinite",
+        "detached_zero"
+      ]
+    ],
+    "f32_signed_zero_subnormal_and_tie_controls": [
+      [
+        0.0,
+        "00000000",
+        0,
+        "00000000",
+        "00000000"
+      ],
+      [
+        -0.0,
+        "80000000",
+        0,
+        "80000000",
+        "00000000"
+      ],
+      [
+        5e-324,
+        "00000000",
+        0,
+        "00000000",
+        "00000000"
+      ],
+      [
+        7.0064923216240846e-46,
+        "00000000",
+        0,
+        "00000000",
+        "00000000"
+      ],
+      [
+        7.006492321624085e-46,
+        "00000000",
+        0,
+        "00000000",
+        "00000000"
+      ],
+      [
+        7.006492321624087e-46,
+        "00000001",
+        1,
+        "00000000",
+        "00000000"
+      ],
+      [
+        1.401298464324817e-45,
+        "00000001",
+        1,
+        "00000000",
+        "00000000"
+      ],
+      [
+        2.802596928649634e-45,
+        "00000002",
+        1,
+        "00000000",
+        "00000000"
+      ],
+      [
+        1.1754942106924411e-38,
+        "007fffff",
+        1,
+        "000000d2",
+        "000000d2"
+      ],
+      [
+        1.1754943508222875e-38,
+        "00800000",
+        1,
+        "000000d2",
+        "000000d2"
+      ],
+      [
+        1.175494490952134e-38,
+        "00800001",
+        1,
+        "000000d2",
+        "000000d2"
+      ],
+      [
+        1.0,
+        "3f800000",
+        1,
+        "37d201af",
+        "37d201af"
+      ]
+    ],
+    "signed_zero_composed_adversarial_cases_both_precisions": 216,
+    "stock_default_gap_covered_by_independent_evaluation_not_candidate_mismatch": true
+  },
+  "published_a35_independent_readback": {
+    "changed_evidence_only": 17,
+    "commit": "5fe5ba6e41e54571879bd5501f7983176c02f233",
+    "direct_readback_remote_bytes": [
+      {
+        "bytes": 4355,
+        "git_blob": "1b1e4baf16109beb4fde42ebdc89e9c86047f0e4",
+        "name": "freeze-manifest.json",
+        "sha256": "c40417a35695d8b355e2bec3160ab50573e2f85ad811b60170203d00cb1a3523",
+        "url": "https://github.com/Khayom1/orom-game/blob/5fe5ba6e41e54571879bd5501f7983176c02f233/docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/freeze-manifest.json"
+      },
+      {
+        "bytes": 102935,
+        "git_blob": "96d3bd930f05b3094aa3e9ecb455c5117616022d",
+        "name": "source-replay.json",
+        "sha256": "cf6c72b33320df4b51ab81ae17fce0dbd9bf02ae0919016a7aad817e71e6a5cf",
+        "url": "https://github.com/Khayom1/orom-game/blob/5fe5ba6e41e54571879bd5501f7983176c02f233/docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/source-replay.json"
+      },
+      {
+        "bytes": 5197,
+        "git_blob": "c6c6386672524fdfd8aed484f2da7ee8543316bf",
+        "name": "peer/independent-a35-v1.2.json",
+        "sha256": "b3c97fbf299da16a8c0ba92c88f232739a0b4950d1897df9967d05678312f619",
+        "url": "https://github.com/Khayom1/orom-game/blob/5fe5ba6e41e54571879bd5501f7983176c02f233/docs/evidence/lr053-rural-assets/asset-pack/lr103/a35-readiness-v1.2/peer/independent-a35-v1.2.json"
+      }
+    ],
+    "historical_real_A35_frames": 0,
+    "historical_synthetic_intervals": 10521,
+    "locked_prior_baseline_files": 18
+  },
+  "real_pixels_frames_hot_loop_backend_or_GPU_instructions_measured": null,
+  "schema": "orom.lr113.d.mobile-render-source-independent-peer/1",
+  "shader_exact_source_review": {
+    "actual_affected_terms": [
+      "ALBEDO addend",
+      "NORMAL_MAP first and second input and normalization"
+    ],
+    "no_stock_alpha_assignment_or_affected_roughness_specular_metallic": true,
+    "only_guard_changed": true,
+    "possible_equivalence_requires_finite_domain": true,
+    "stock_ring_sha256": "a6476006d5eac15bf83c5df6e70a16ac9e6b8fb2c3660b6a7d279e4bccf6ebb7",
+    "uniform_callsites": 6
+  },
+  "status": "ACCEPT_EXACT_DETACHED_FINITE_SOURCE_ONLY__HOLD_COMPOSITION_NATIVE_AND_A35",
+  "stock_other_packets_J3_J4_CI_or_github_mutations": false
+}
