@@ -1,0 +1,7 @@
+# Independent review: LR-126 fictional hire references
+
+The author's exact 2,073-assertion output repeated in both supported Python modes. A separate checker then derived taxi and minibus timetable/fare expectations from the reviewed literal schedule. It matched 20,835 route, shift and party combinations (2,132 reference replies, 18,703 holds) and 4,264 changes to independent opening/closing evidence, all held. Both peer runs produced identical JSON. No action, authorization or release flag is set.
+
+Midroute minibus reference uses the published origin departure and actual stop offset, while the entire line run must fit one shift. A party changes the per-person minibus quote, not the taxi price. A quote is not a reservation, dispatch, requested movement, transfer, or actual worker/service assignment. Both observation stamps are typed fixture inputs; never use them as proof of live identity, demand, access, staffing or weather. The original README describes the pre-review package; this independent review covers the exact source saved here, not an integration adapter.
+
+To run the peer against the selected source, see `check_route_matrix.py --help`. The check requires the two exact predecessor source files pinned by `hire_transit.py` and the original fixture JSON in this directory. The separate author verifier additionally requires the pinned public predecessor and roster archives in their expected locations.

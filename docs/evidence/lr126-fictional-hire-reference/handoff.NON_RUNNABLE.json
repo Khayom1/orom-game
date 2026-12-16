@@ -1,0 +1,18 @@
+{
+  "exact_previous_lr117_consumed_only_for_fictional_eligibility_and_interval": true,
+  "exact_previous_lr125_identity_consumed_only_for_id_schema": true,
+  "independent_review": null,
+  "no_custody_road_scene_or_J3_J4": true,
+  "no_driver_or_vehicle_assignment": true,
+  "no_financial_or_live_effect": true,
+  "no_native_save_stock_APK_CI_devicerun_spend": true,
+  "not_active_hire_fleet": true,
+  "read_only_modeled_fields": [
+    "fictional_mode",
+    "reference_departure_arrival",
+    "fictional_fare_basis_units",
+    "aggregate_demand"
+  ],
+  "schema": "orom.lr126.lane4-fictional-transit-handoff/1",
+  "status": "DETACHED_FICTIONAL_INFORMATION_ONLY"
+}

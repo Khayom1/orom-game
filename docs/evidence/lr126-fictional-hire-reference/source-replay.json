@@ -1,0 +1,164 @@
+{
+  "historical_taxonomy": {
+    "bogiston": {
+      "actual_service_availability": "UNKNOWN",
+      "actual_sources_assigning_taxi_or_minibus": 0,
+      "historical_job_labels": {
+        "minibus_service": 0,
+        "transport": 0
+      }
+    },
+    "chashmasor": {
+      "actual_service_availability": "UNKNOWN",
+      "actual_sources_assigning_taxi_or_minibus": 0,
+      "historical_job_labels": {
+        "minibus_service": 1,
+        "transport": 2
+      }
+    },
+    "sarband": {
+      "actual_service_availability": "UNKNOWN",
+      "actual_sources_assigning_taxi_or_minibus": 0,
+      "historical_job_labels": {
+        "minibus_service": 1,
+        "transport": 2
+      }
+    }
+  },
+  "pins": {
+    "LR117_exact_public_commit": "dbe31d80d93af7daa03a6aa5aa2fe2b167b060de",
+    "LR117_inert_policy": "842f1b21875fa73dd892b56ebcb8e4378cb8811ce4f91b38d62d3626c7d67f44",
+    "LR117_manifest": "6e02f63a3b4b070bcd1b4c86de174d9e68ad724faeb27a66c34fdde78aecdfbb",
+    "LR125_identity_code": "f1bd6b1f6d1a54cf1139a37d2aa6ae955a8408953ed9f0240e5396f179c35a99",
+    "LR125_identity_manifest": "5b03c0fec6e983788cbb361c56179264a804a0b02b5e780628cf303d7208bafe",
+    "LR125_opaque_boundary": "a2d9e85e71cd7ca0d130a5ece0c1b85bdb7c5fb6c322294cd0b92bc3bff04158",
+    "candidate": "eb57daef37e61fbc4fc59cb5e3576daaa67df20d69a750cb959530b1d5205bdf",
+    "fixture": "76860d9f2a55e243e2163b3c002e452a585fc2a5baf3d8621682eb65f302ae80",
+    "owner_LR126": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+    "owner_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+    "owner_pin": "87dd47221026efe766841e4e43e61c06341bbeff05d9a803c14c697617cbb200",
+    "property": "4ea0a7066200d7a6177a68bae5452ff4f38e3ebe",
+    "roster": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "portable": {
+    "all_9_action_flags_false": true,
+    "canonical_fixture_fingerprint": "c432b8ce2b777e46b4e3edfd626435a81fd6dc1f516855ff650f070924955a3f",
+    "decisions": 1025,
+    "examples": {
+      "minibus": {
+        "actual_real_or_native_authority": false,
+        "anonymous_waiting_reference": 2,
+        "currency": "orom_fixture_fare_units",
+        "departure_reference": 563,
+        "fare_basis": "fictional_flat_per_person",
+        "fare_units": 9,
+        "limited_arrival_reference": 583,
+        "may_board_or_allocate_seat": false,
+        "may_dispatch_or_reserve": false,
+        "may_drive_or_use_vehicle": false,
+        "may_issue_route_or_commit_trip": false,
+        "may_open_or_assign_service": false,
+        "may_price_real_or_collect_fare": false,
+        "may_touch_custody_key_or_save": false,
+        "may_transfer_money_or_record_transaction": false,
+        "mode": "minibus",
+        "status": "fare_and_timetable_reference_only"
+      },
+      "taxi": {
+        "actual_real_or_native_authority": false,
+        "anonymous_waiting_reference": 0,
+        "currency": "orom_fixture_fare_units",
+        "departure_reference": 540,
+        "fare_basis": "fictional_per_trip_not_per_person",
+        "fare_units": 8,
+        "limited_arrival_reference": 563,
+        "may_board_or_allocate_seat": false,
+        "may_dispatch_or_reserve": false,
+        "may_drive_or_use_vehicle": false,
+        "may_issue_route_or_commit_trip": false,
+        "may_open_or_assign_service": false,
+        "may_price_real_or_collect_fare": false,
+        "may_touch_custody_key_or_save": false,
+        "may_transfer_money_or_record_transaction": false,
+        "mode": "taxi",
+        "status": "fare_and_timetable_reference_only"
+      }
+    },
+    "families": 33,
+    "families_counts": {
+      "a combined capture cannot impersonate two bookends": 2,
+      "absence or break does not silently invent a substitute": 6,
+      "an adjacent independent shift is not a conflict, but never an assignment": 1,
+      "distinct role/qualification/person/vehicle fit axes": 24,
+      "exact full-leg open and duty boundaries are half-open": 14,
+      "exact minibus symbolic sub-leg times from stated first-stop schedule": 30,
+      "exact prior bytes refuse substitution before execution": 1,
+      "expiry on correct tariff after exact origin time cannot be overridden": 1,
+      "immutable quoted plans carry no setter": 1,
+      "independent demand, weather, nominal occupancy and party matrix": 900,
+      "late mixed scope or state drift blanks the entire quote": 14,
+      "midroute boarding clock does not fabricate an entire new departure": 1,
+      "minibus flattened fare per person and ordered timetable": 1,
+      "minibus tariff used for requested subleg not unrelated later stops": 1,
+      "no driver, key, path, person, account or payment resource disclosure": 1025,
+      "non-timetable bus departure even with ready evidence": 2,
+      "observed actor unassigned won't replace a missing clinician or driver": 2,
+      "out of caller horizon, past, or malformed input cannot quote": 4,
+      "passenger count and pending taxi calls have different units": 2,
+      "personal recognition records are not service vehicle evidence": 2,
+      "plain plan copy cannot replace immutable vehicle registry": 1,
+      "pure canonical reload preserves identity/reference but not native save": 1,
+      "reconstituted plan requires its exact fresh cut object": 1,
+      "reconstituted plan with fresh logical capture repeats reference only": 1,
+      "retained complete old bookends are not automatically reframed": 1,
+      "route order or foreign stop never invents transport": 6,
+      "short minibus leg cannot ignore remainder of certified duty": 1,
+      "stale tariff version remains unavailable": 2,
+      "taxi is per synthetic trip not per passenger": 2,
+      "taxi tariff validity covers entire hypothetical leg": 1,
+      "the same caller-supplied detached evidence is deterministic, not a live clock": 1,
+      "typed role and fixture-only duty/vehicle/tariff collision guards": 20,
+      "whole minibus run remains HOLD when a short subleg looks inside shortened shift": 1
+    },
+    "outcomes": {
+      "fare_and_timetable_reference_only": 67,
+      "hold_access_weather_or_vehicle_unconfirmed": 300,
+      "hold_demand_or_load_unknown_or_wrong_unit": 102,
+      "hold_invalid_or_stale_request": 6,
+      "hold_mode_role_or_credential": 10,
+      "hold_mode_vehicle_or_certificate": 9,
+      "hold_no_unique_full_shift_reference": 5,
+      "hold_nominal_capacity_or_demand_conflict": 81,
+      "hold_not_declared_departure": 3,
+      "hold_not_declared_directed_order": 6,
+      "hold_observation_not_same_route_duty": 2,
+      "hold_operator_eligibility_unknown": 2,
+      "hold_operator_ineligible": 4,
+      "hold_outside_entire_reference_run": 4,
+      "hold_reported_absence_or_break": 4,
+      "hold_reported_access_weather_or_vehicle_blocked": 300,
+      "hold_staff_status_unknown": 2,
+      "hold_stale_foreign_or_changed_bookends": 19,
+      "hold_tariff_unknown_stale_or_outside_window": 4,
+      "hold_taxi_preexisting_demand_or_use": 95
+    },
+    "test_assertions": 2073
+  },
+  "schema": "orom.lr126.fictional-hire-transit-source-evidence/1",
+  "scope": {
+    "J3_J4_road_stock_scene_fiscal_ledger_and_other_lanes_unchanged": true,
+    "actual_driver_or_vehicle_assignments": 0,
+    "current_service_availability_verified": false,
+    "hypothetical_dedicated_vehicle_count": 2,
+    "identity_from_personal_catalog": false,
+    "native_or_save_or_GPS_or_APK_or_external_fare": false,
+    "purchases_or_currency_or_labor_payments_or_custody_or_fuel_effects": 0,
+    "read_only_symbolic_route_order_not_navigation": true,
+    "synthetic_minibus_operators": 1,
+    "synthetic_taxi_operators": 1,
+    "synthetic_unassigned_operator": 1
+  },
+  "status": "SYMBOLIC_TAXI_MINIBUS_FIT_SCHEDULE_DEMAND_FARE_REFERENCE_PASS__REAL_FLEET_RIGHTS_FISCAL_NATIVE_STOCK_HOLD"
+}

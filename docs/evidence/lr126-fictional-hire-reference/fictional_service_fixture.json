@@ -1,0 +1,174 @@
+{
+  "schema": "orom.lr126.detached-fictional-hire-transit/1",
+  "operators": [
+    {
+      "id": "lr126:operator:taxi_a",
+      "age": 38,
+      "role": "taxi_driver",
+      "eligibility": true,
+      "credential_class": "taxi",
+      "credential_state": "confirmed_fixture",
+      "credential_window": [
+        480,
+        900
+      ]
+    },
+    {
+      "id": "lr126:operator:minibus_b",
+      "age": 45,
+      "role": "minibus_driver",
+      "eligibility": true,
+      "credential_class": "minibus",
+      "credential_state": "confirmed_fixture",
+      "credential_window": [
+        480,
+        900
+      ]
+    },
+    {
+      "id": "lr126:operator:unassigned_c",
+      "age": 29,
+      "role": "mechanic",
+      "eligibility": null,
+      "credential_class": null,
+      "credential_state": "unknown",
+      "credential_window": [
+        480,
+        900
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "lr125:vehicle:hire_taxi_01",
+      "mode": "taxi",
+      "seats": 4,
+      "scope": "dedicated_service_fixture",
+      "service_certificate": "confirmed_fixture",
+      "certificate_window": [
+        480,
+        900
+      ]
+    },
+    {
+      "id": "lr125:vehicle:hire_minibus_01",
+      "mode": "minibus",
+      "seats": 12,
+      "scope": "dedicated_service_fixture",
+      "service_certificate": "confirmed_fixture",
+      "certificate_window": [
+        480,
+        900
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "lr126:line:symbolic_taxi",
+      "mode": "taxi",
+      "stops": [
+        "lr126:stop:taxi_a",
+        "lr126:stop:taxi_b",
+        "lr126:stop:taxi_c"
+      ],
+      "offsets": [
+        0,
+        10,
+        23
+      ],
+      "departures": [],
+      "open_window": [
+        480,
+        900
+      ],
+      "tariff": {
+        "version": 5,
+        "base": 4,
+        "per_segment": 2,
+        "effective": [
+          480,
+          900
+        ]
+      }
+    },
+    {
+      "id": "lr126:line:symbolic_minibus",
+      "mode": "minibus",
+      "stops": [
+        "lr126:stop:bus_a",
+        "lr126:stop:bus_b",
+        "lr126:stop:bus_c",
+        "lr126:stop:bus_d"
+      ],
+      "offsets": [
+        0,
+        8,
+        19,
+        28
+      ],
+      "departures": [
+        495,
+        555,
+        615,
+        735,
+        795,
+        855
+      ],
+      "open_window": [
+        480,
+        900
+      ],
+      "tariff": {
+        "version": 6,
+        "base": 3,
+        "per_segment": 0,
+        "effective": [
+          480,
+          900
+        ]
+      }
+    }
+  ],
+  "duties": [
+    {
+      "id": "lr126:duty:taxi_morning",
+      "line": "lr126:line:symbolic_taxi",
+      "actor": "lr126:operator:taxi_a",
+      "vehicle": "lr125:vehicle:hire_taxi_01",
+      "window": [
+        480,
+        660
+      ]
+    },
+    {
+      "id": "lr126:duty:taxi_afternoon",
+      "line": "lr126:line:symbolic_taxi",
+      "actor": "lr126:operator:taxi_a",
+      "vehicle": "lr125:vehicle:hire_taxi_01",
+      "window": [
+        720,
+        900
+      ]
+    },
+    {
+      "id": "lr126:duty:minibus_morning",
+      "line": "lr126:line:symbolic_minibus",
+      "actor": "lr126:operator:minibus_b",
+      "vehicle": "lr125:vehicle:hire_minibus_01",
+      "window": [
+        480,
+        665
+      ]
+    },
+    {
+      "id": "lr126:duty:minibus_afternoon",
+      "line": "lr126:line:symbolic_minibus",
+      "actor": "lr126:operator:minibus_b",
+      "vehicle": "lr125:vehicle:hire_minibus_01",
+      "window": [
+        720,
+        900
+      ]
+    }
+  ]
+}

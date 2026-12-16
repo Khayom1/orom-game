@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "disagreeing_bookends_held": 4264,
+    "minibus_hold": 1296,
+    "minibus_reference": 144,
+    "taxi_hold": 17407,
+    "taxi_reference": 1988
+  },
+  "schema": "orom.lr126.peer.route-matrix/1",
+  "scope": "fictional timetable and fare references; no trusted sensor/adapter, actual operator, availability, fare collection, or native integration"
+}

@@ -1,0 +1,10 @@
+{
+  "owner_commit": "2aed6ee715ea7a3493eea49c9a150a5e0c33dc00",
+  "owner_ledger_blob": "aa94e918209e43b6ee9653d4a6bbe64ed39283ce",
+  "owner_ledger_utf8_bytes": 667302,
+  "owner_section_utf8_sha1": "ab9a9285216807f60cd78554592f1c74ea4efb51",
+  "owner_commit_changed_paths": [
+    "LIVE_REQUESTS.md"
+  ],
+  "source": "direct public GitHub exact ref and raw UTF-8 Git blob rehashed; no ledger text saved"
+}
