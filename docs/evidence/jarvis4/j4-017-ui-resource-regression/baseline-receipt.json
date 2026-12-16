@@ -1,0 +1,93 @@
+{
+  "evidence_type": "static_source_only",
+  "profiles": {
+    "hud": {
+      "base_commit": "04b3f7403dfba379e0029824ae1ece4897c22f4d",
+      "full_report_sha256": "174e61a111deea15e404707139e19898d82fc23b7461830c9373fc7359ba92c2",
+      "groups": {
+        "hud_prototype": {
+          "limits": {
+            "files": 3,
+            "html_start_tags": 50,
+            "max_file_bytes": 4096,
+            "svg_elements": 60,
+            "total_bytes": 6144
+          },
+          "metrics": {
+            "files": 2,
+            "html_start_tags": 21,
+            "max_file_bytes": 2977,
+            "svg_elements": 0,
+            "total_bytes": 4727
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "phone": {
+      "base_commit": "8334f547a1fdbc846b79d086f1101e7a79c58bb4",
+      "full_report_sha256": "0fc9976688ec2d93d95ab2412376b571ffe1f54907c37ed8b8091adcbdc53643",
+      "groups": {
+        "phone_prototype": {
+          "limits": {
+            "files": 3,
+            "html_start_tags": 64,
+            "max_file_bytes": 4096,
+            "svg_elements": 60,
+            "total_bytes": 5632
+          },
+          "metrics": {
+            "files": 2,
+            "html_start_tags": 15,
+            "max_file_bytes": 3259,
+            "svg_elements": 0,
+            "total_bytes": 4197
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "stock": {
+      "base_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+      "full_report_sha256": "d4a88ae9ae5c920e33840d6c48f5b3a4a3af85ab45469a7227c29758d28c243e",
+      "groups": {
+        "phone_icons_wallpaper": {
+          "limits": {
+            "files": 20,
+            "max_file_bytes": 1536,
+            "svg_elements": 288,
+            "total_bytes": 20000
+          },
+          "metrics": {
+            "files": 19,
+            "max_file_bytes": 1121,
+            "svg_elements": 259,
+            "total_bytes": 17859
+          }
+        },
+        "phone_map_touch_settings_scripts": {
+          "limits": {
+            "files": 4,
+            "frame_hook_declarations": 4,
+            "max_file_bytes": 55000,
+            "total_bytes": 100000
+          },
+          "metrics": {
+            "files": 4,
+            "frame_hook_declarations": 1,
+            "max_file_bytes": 49519,
+            "total_bytes": 90812
+          }
+        }
+      },
+      "status": "PASS"
+    }
+  },
+  "runtime": "NOT_MEASURED",
+  "schema": 1,
+  "stock_nonbaseline_check": {
+    "all_selected_metric_deltas_zero": true,
+    "candidate_commit": "8334f547a1fdbc846b79d086f1101e7a79c58bb4",
+    "status": "PASS"
+  }
+}

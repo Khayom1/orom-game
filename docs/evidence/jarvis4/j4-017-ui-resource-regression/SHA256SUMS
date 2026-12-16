@@ -1,0 +1,4 @@
+f1c6217022c7b31f74cf54e7311ee73a17b658d58b65feda5e15d288342af92d  tools/jarvis4/j4-017-ui-resource-regression/ui_budget.py
+da568290ef32d881242a2013dc63e5d5cb6249beda0d3c6568c8d4c5c3f5bf16  tests/jarvis4/j4-017-ui-resource-regression/test_ui_budget.py
+82555bafee266afc0782be843a5b42bf4344f17ed4c2f3cd04a1af121c7eaf6f  docs/evidence/jarvis4/j4-017-ui-resource-regression/README.md
+a8b40a8a5d26d7d85e73ab5cc782ca671b301e505bb53798be0d790c942d5c07  docs/evidence/jarvis4/j4-017-ui-resource-regression/baseline-receipt.json
