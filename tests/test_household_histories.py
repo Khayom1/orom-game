@@ -150,6 +150,23 @@ class FictionalHistoryTests(unittest.TestCase):
         v["households"][0]["events"][0]["member_ids"].append("navruz")
         self.refused(v, "repeated witness")
 
+    def test_reviewed_third_witness_is_present_and_cannot_be_omitted(self):
+        target = next(x for x in self.real["households"] if x["household_id"] == "cha_family_02")
+        self.assertIn("cha_family_02_n01", target["events"][0]["member_ids"])
+        self.assertEqual(h.validate(self.real, self.roster, self.places)["events"], 80)
+        v = self.clone()
+        event = next(x for x in v["households"] if x["household_id"] == "cha_family_02")["events"][0]
+        event["member_ids"].remove("cha_family_02_n01")
+        self.refused(v, "named resident not declared")
+
+    def test_canonical_named_witness_spelling_cannot_be_lost(self):
+        v = self.clone()
+        event = next(x for x in v["households"] if x["household_id"] == "household_p039")["events"][1]
+        self.assertIn("p039_n05", event["member_ids"])
+        self.assertIn("Шабистони", event["text_tg"])
+        event["text_tg"] = event["text_tg"].replace("Шабистони", "Шабистонӣ")
+        self.refused(v, "noncanonical resident name spelling")
+
     def test_symbolic_school_building_and_neighbor_place_not_invented(self):
         for anchor in ["school", "workshop", "home_01", "my_new_stable"]:
             with self.subTest(anchor=anchor):

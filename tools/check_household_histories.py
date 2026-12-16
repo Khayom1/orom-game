@@ -76,6 +76,24 @@ def prose(text, minimum, maximum, seen, section):
     seen.add(normalized)
 
 
+def explicit_names(text, residents):
+    # Exact proper-name tokens in local prose; a spelling with a missing
+    # or extra Cyrillic macron must not silently lose a witness. This is
+    # not semantic recognition of an implied or prospective participant.
+    def fold(name):
+        return "".join(ch for ch in unicodedata.normalize("NFD", name.casefold())
+                       if not unicodedata.combining(ch))
+    by_spelling = {person["name"]: pid for pid, person in residents.items()}
+    close_spellings = {fold(name) for name in by_spelling}
+    found = set()
+    for token in re.findall(r"[^\W\d_]+", text, flags=re.UNICODE):
+        if token in by_spelling:
+            found.add(by_spelling[token])
+        elif token[0].isupper() and fold(token) in close_spellings:
+            raise InvalidHistory(f"noncanonical resident name spelling: {token}")
+    return found
+
+
 def source_places(root):
     """Check small allowlists against the authored game data without running Godot."""
     village = (root / "game/village_layout.gd").read_text(encoding="utf-8")
@@ -156,6 +174,7 @@ def validate(value, roster, places):
                     and all(thread[field] == member[field] for field in ["age_years", "day_role", "life_stage"]),
                     f"identity age, role or life-stage drift: {who}")
             prose(thread["perspective_tg"], 38, 240, seen_text, who)
+            explicit_names(thread["perspective_tg"], people)
             count["resident_threads"] += 1
 
         events = row["events"]
@@ -181,6 +200,8 @@ def validate(value, roster, places):
             require(all(people[pid]["age_years"]-when >= 4 for pid in actors),
                     f"witness too young or not yet born: {eid}")
             prose(event["text_tg"], 70, 440, seen_text, eid)
+            require(explicit_names(event["text_tg"], people) <= set(actors),
+                    f"named resident not declared as a witness: {eid}")
             count["events"] += 1
 
         hooks = row["planning_hooks"]

@@ -30,3 +30,7 @@ python3 -B -m unittest discover -s tests -p test_household_histories.py -v
 ```
 
 No production scene, pipeline, calendar, save, existing roster, external asset ownership, API, device, or signed-build work is part of this draft.
+
+## Independent language/identity correction
+
+The initial reviewed head `2d9593cde48d048c259b85fc0a5fd99de6ec0fc5` preserved all 40 identity joins but missed ten already-named actual participants in its structured event records. Added exactly those canonical IDs to the corresponding events, restored the canonical spelling Шабистони, and corrected a small set of copy errors. Made one prospective description of children generic to avoid claiming they were original witnesses. No date, event ID, current household, ownership, asset, planning hook or new fictional fact added. The other 24 household sections stay byte-for-byte. The checker now refuses explicit local witness-name tokens missing from the corresponding actor list and rejects a changed canonical name spelling; these lexical tests are not semantic guesses about implied people.
