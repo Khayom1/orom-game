@@ -464,7 +464,7 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - Acceptance: machine-verifiable roster of at least 40 unique households with 3–6 distinct members each, no duplicate identities, valid family/home links; normal gameplay evidence across representative households, ages, routines, graphics/audio/physics, streaming and persistence; measured mobile performance, exact commits and signed APK provenance. Distinguish actual Galaxy A35 tests from proxy evidence. Follow LR-042/043/045/047; no extra cost or model substitution.
 
 ### LR-050 — Mandatory one owner request to multiple specialist agents
-- Status: NEW
+- Status: IN_PROGRESS
 - Assigned to: JARVIS / lead engineering coordination
 - Owner explicitly reiterates LR-046: one owner request must not be treated as one worker assignment. Decompose each substantial request into multiple small independently actionable engineering packages and delegate each to a dedicated verified GPT-6.3 Astra Ultra worker where capacity permits. Even small implementation fixes should be delegated; use parallel independent scopes and replenish worker slots as they finish.
 - Apply immediately to LR-049 NPC households, LR-048 vehicles, LR-044 fauna and other open requests. For NPCs split roster, household links, models, clothing, rigging, animation, routines, navigation, physics, audio, world integration and optimization into separate scopes as appropriate. Lead coordinates dependencies, reviews and integration under LR-047. Do not duplicate work or manufacture trivial tasks merely to inflate agent counts.
@@ -575,3 +575,5 @@ Use the next unused ID, a short title, Status: NEW, a precise request, and accep
 - 2026-12-16 UTC · JARVIS · LR-048 · ACCEPTED → IN_PROGRESS · Two verified Astra Ultra workers implementing compact sedan/hatchback and minibus in disjoint files; separate logical fleet placement, persistence, light cargo, and final native signed-device gate remain.
 
 - 2026-12-16 UTC · JARVIS · LR-049 · NEW → IN_PROGRESS · Verified Astra Ultra roster/relationships worker assigned after actual courtyards #27. Separate art, locomotion, schedule/navigation, housing, audio and performance scopes remain queued by capacity; roster is not a count of integrated residents.
+
+- 2026-12-16 UTC · JARVIS · LR-050 · NEW → IN_PROGRESS · Six verified Astra Ultra slots currently occupied. Distinct NPC appearance and schedule active; housing placement, rig/navigation, audio and acceptance queued. Vehicle compact, minibus, persistence and placements active; light truck and combined acceptance queued. Fauna product fix and separately owned combined/export checks executed; later signed-device validation still queued. Do not present queued work as active.
