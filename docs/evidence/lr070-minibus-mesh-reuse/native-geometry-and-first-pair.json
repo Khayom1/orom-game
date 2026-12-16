@@ -1,0 +1,217 @@
+{
+  "reference": "f5a17e69f716eb12f6d90bfa97c8aa8c53fa79e8",
+  "candidate": "6960a0fe5f4204114986f6e11935f02c95b126ed",
+  "engine": "Godot v4.6.3.stable.official.7d41c59c4",
+  "route": "Normal Main admission; fixed visitor start positions, 24 fixed simulation; cache-identical authentic runtime inputs, no stale scene bake",
+  "paired_repetitions": 1,
+  "warnings_or_errors": false,
+  "scope": "Independent geometry and initial paired headless CPU wall-time only; no stable all-route guarantee, device FPS or release",
+  "parity": {
+    "cache": {
+      "beige": 7,
+      "fixed": 8,
+      "white": 7
+    },
+    "checks": 14,
+    "component_builds": [
+      {
+        "candidate_usec": 45039,
+        "reference_usec": 74243,
+        "scenario": "first_white"
+      },
+      {
+        "candidate_usec": 13112,
+        "reference_usec": 39214,
+        "scenario": "first_beige_after_white"
+      },
+      {
+        "candidate_usec": 184,
+        "reference_usec": 35806,
+        "scenario": "second_white"
+      },
+      {
+        "candidate_usec": 12192,
+        "reference_usec": 36459,
+        "scenario": "custom_non_catalog_a"
+      },
+      {
+        "candidate_usec": 11662,
+        "reference_usec": 48088,
+        "scenario": "custom_non_catalog_b"
+      }
+    ],
+    "problems": [],
+    "raw_mesh_payload_bytes": 632436,
+    "scope": "isolated author geometry, not rendered FPS or full route cost"
+  },
+  "before": {
+    "engine_peak_static_bytes": 267365409,
+    "failed": [],
+    "frame_samples": 148,
+    "incidental_attach_log": [
+      {
+        "attach_usec": 151733,
+        "id": "pool_sarband_02",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 70459,
+        "id": "pool_sarband_01",
+        "kind": "sedan"
+      },
+      {
+        "attach_usec": 32823,
+        "id": "pool_bogiston_03",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 29547,
+        "id": "pool_chashma_03",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 12861,
+        "id": "pool_chashma_02",
+        "kind": "sedan"
+      },
+      {
+        "attach_usec": 42774,
+        "id": "pool_bogiston_03",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 3330,
+        "id": "pool_sarband_01",
+        "kind": "sedan"
+      },
+      {
+        "attach_usec": 31299,
+        "id": "pool_sarband_02",
+        "kind": "minibus"
+      }
+    ],
+    "parked_residency_peak": 2,
+    "process_peak_rss_kib": 406948,
+    "process_total_seconds": 16.448,
+    "scope": "native headless CPU wall-time proxy, not rendered FPS or device performance",
+    "startup_and_travel_usec": 13608063,
+    "startup_usec": 4722341,
+    "target_attach_median_usec": 32823,
+    "target_attach_peak_usec": 151733,
+    "visits": [
+      {
+        "arrival_usec": 1622609,
+        "attach_usec": 151733,
+        "class": "minibus",
+        "id": "pool_sarband_02"
+      },
+      {
+        "arrival_usec": 1440965,
+        "attach_usec": 32823,
+        "class": "minibus",
+        "id": "pool_bogiston_03"
+      },
+      {
+        "arrival_usec": 1787697,
+        "attach_usec": 29547,
+        "class": "minibus",
+        "id": "pool_chashma_03"
+      },
+      {
+        "arrival_usec": 582518,
+        "attach_usec": 42774,
+        "class": "minibus",
+        "id": "pool_bogiston_03"
+      },
+      {
+        "arrival_usec": 1634449,
+        "attach_usec": 31299,
+        "class": "minibus",
+        "id": "pool_sarband_02"
+      }
+    ],
+    "wall_frame_median_usec": 37374,
+    "wall_frame_p95_usec": 185698,
+    "wall_frame_peak_usec": 297904
+  },
+  "after": {
+    "engine_peak_static_bytes": 267276775,
+    "failed": [],
+    "frame_samples": 143,
+    "incidental_attach_log": [
+      {
+        "attach_usec": 122865,
+        "id": "pool_sarband_02",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 10575,
+        "id": "pool_bogiston_03",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 1406,
+        "id": "pool_chashma_03",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 59962,
+        "id": "pool_chashma_02",
+        "kind": "sedan"
+      },
+      {
+        "attach_usec": 1570,
+        "id": "pool_bogiston_03",
+        "kind": "minibus"
+      },
+      {
+        "attach_usec": 1303,
+        "id": "pool_sarband_02",
+        "kind": "minibus"
+      }
+    ],
+    "parked_residency_peak": 2,
+    "process_peak_rss_kib": 405432,
+    "process_total_seconds": 12.438,
+    "scope": "native headless CPU wall-time proxy, not rendered FPS or device performance",
+    "startup_and_travel_usec": 10506841,
+    "startup_usec": 3393233,
+    "target_attach_median_usec": 1570,
+    "target_attach_peak_usec": 122865,
+    "visits": [
+      {
+        "arrival_usec": 1394828,
+        "attach_usec": 122865,
+        "class": "minibus",
+        "id": "pool_sarband_02"
+      },
+      {
+        "arrival_usec": 1625905,
+        "attach_usec": 10575,
+        "class": "minibus",
+        "id": "pool_bogiston_03"
+      },
+      {
+        "arrival_usec": 1442414,
+        "attach_usec": 1406,
+        "class": "minibus",
+        "id": "pool_chashma_03"
+      },
+      {
+        "arrival_usec": 342829,
+        "attach_usec": 1570,
+        "class": "minibus",
+        "id": "pool_bogiston_03"
+      },
+      {
+        "arrival_usec": 665400,
+        "attach_usec": 1303,
+        "class": "minibus",
+        "id": "pool_sarband_02"
+      }
+    ],
+    "wall_frame_median_usec": 31096,
+    "wall_frame_p95_usec": 154540,
+    "wall_frame_peak_usec": 191781
+  }
+}
