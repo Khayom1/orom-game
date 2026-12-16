@@ -1,0 +1,341 @@
+{
+  "display_site_tg": "Дебланд",
+  "historical_site": "chashmasor",
+  "never_mount": true,
+  "no_npc_schedule_or_lan": true,
+  "pending_other_households": 8,
+  "plots": [
+    {
+      "beds": [
+        {
+          "approach": [
+            -1.76,
+            0.02,
+            -2.72
+          ],
+          "bed_id": "cha_home_p033_bed_01",
+          "center_xz": [
+            -0.8,
+            -2.72
+          ],
+          "length": 1.92,
+          "path": [
+            [
+              0.05,
+              11.45
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              -2.125,
+              1.24
+            ],
+            [
+              -2.125,
+              -2.72
+            ],
+            [
+              -1.76,
+              -2.72
+            ]
+          ],
+          "resident_id": "p033_n01",
+          "room": "асосӣ:1",
+          "top": 0.49,
+          "width": 0.86,
+          "yaw_degrees": 90
+        },
+        {
+          "approach": [
+            1.55,
+            0.02,
+            -2.4
+          ],
+          "bed_id": "cha_home_p033_bed_02",
+          "center_xz": [
+            0.62,
+            -2.58
+          ],
+          "length": 1.92,
+          "path": [
+            [
+              0.05,
+              11.45
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.4
+            ],
+            [
+              1.55,
+              -2.4
+            ]
+          ],
+          "resident_id": "p033_n02",
+          "room": "асосӣ:2",
+          "top": 0.37,
+          "width": 0.84,
+          "yaw_degrees": -90
+        },
+        {
+          "approach": [
+            2.43,
+            0.02,
+            -2.78
+          ],
+          "bed_id": "cha_home_p033_bed_03",
+          "center_xz": [
+            3.4,
+            -3.25
+          ],
+          "length": 1.92,
+          "path": [
+            [
+              0.05,
+              11.45
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.78
+            ],
+            [
+              2.43,
+              -2.78
+            ]
+          ],
+          "resident_id": "p033_n03",
+          "room": "асосӣ:2",
+          "top": 0.36,
+          "width": 0.84,
+          "yaw_degrees": 90
+        }
+      ],
+      "center_m": [
+        255.0,
+        92.074,
+        1570.0
+      ],
+      "gate_x": 0.05,
+      "home_id": "cha_home_p033",
+      "household_id": "household_p033",
+      "lot_front_z": 6.2,
+      "members": [
+        "p033_n01",
+        "p033_n02",
+        "p033_n03"
+      ],
+      "name_tg": "Хонаи Робия",
+      "plot_key": "p033",
+      "shoulder_z": 11.45,
+      "sign_local": [
+        1.65,
+        1.19,
+        6.256
+      ],
+      "stock_verge_route_xz": [
+        [
+          266.45,
+          1569.95
+        ],
+        [
+          266.95,
+          1569.95
+        ],
+        [
+          266.95,
+          1566.08
+        ],
+        [
+          267.1,
+          1566.08
+        ]
+      ],
+      "template": "havlii_bogh",
+      "yaw_degrees": 90
+    },
+    {
+      "beds": [
+        {
+          "approach": [
+            -1.76,
+            0.02,
+            -2.72
+          ],
+          "bed_id": "cha_home_p034_bed_01",
+          "center_xz": [
+            -0.8,
+            -2.72
+          ],
+          "length": 1.94,
+          "path": [
+            [
+              0.05,
+              7.22
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              -2.125,
+              1.24
+            ],
+            [
+              -2.125,
+              -2.72
+            ],
+            [
+              -1.76,
+              -2.72
+            ]
+          ],
+          "resident_id": "p034_n01",
+          "room": "асосӣ:1",
+          "top": 0.44,
+          "width": 0.87,
+          "yaw_degrees": 90
+        },
+        {
+          "approach": [
+            1.55,
+            0.02,
+            -2.4
+          ],
+          "bed_id": "cha_home_p034_bed_02",
+          "center_xz": [
+            0.62,
+            -2.58
+          ],
+          "length": 1.9,
+          "path": [
+            [
+              0.05,
+              7.22
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.4
+            ],
+            [
+              1.55,
+              -2.4
+            ]
+          ],
+          "resident_id": "p034_n02",
+          "room": "асосӣ:2",
+          "top": 0.37,
+          "width": 0.83,
+          "yaw_degrees": -90
+        },
+        {
+          "approach": [
+            2.43,
+            0.02,
+            -2.78
+          ],
+          "bed_id": "cha_home_p034_bed_03",
+          "center_xz": [
+            3.4,
+            -3.25
+          ],
+          "length": 1.84,
+          "path": [
+            [
+              0.05,
+              7.22
+            ],
+            [
+              0.05,
+              1.24
+            ],
+            [
+              2.125,
+              1.24
+            ],
+            [
+              2.125,
+              -2.78
+            ],
+            [
+              2.43,
+              -2.78
+            ]
+          ],
+          "resident_id": "p034_n03",
+          "room": "асосӣ:2",
+          "top": 0.36,
+          "width": 0.81,
+          "yaw_degrees": 90
+        }
+      ],
+      "center_m": [
+        238.2,
+        92.074,
+        1535.55
+      ],
+      "gate_x": 0.05,
+      "home_id": "cha_home_p034",
+      "household_id": "household_p034",
+      "lot_front_z": 6.2,
+      "members": [
+        "p034_n01",
+        "p034_n02",
+        "p034_n03"
+      ],
+      "name_tg": "Хонаи Сафар",
+      "plot_key": "p034",
+      "shoulder_z": 7.22,
+      "sign_local": [
+        1.65,
+        1.19,
+        6.256
+      ],
+      "stock_verge_route_xz": [
+        [
+          245.42,
+          1535.5
+        ],
+        [
+          245.42,
+          1542.9
+        ],
+        [
+          263.75,
+          1542.9
+        ]
+      ],
+      "template": "havlii_bogh",
+      "yaw_degrees": 90
+    }
+  ],
+  "replace_no_site_or_household": true,
+  "schema": "orom.lr106.debland-housing-evidence/1",
+  "state": "two-dry-source-placement-plans-no-active-gameplay",
+  "world_height_m": 92.0
+}

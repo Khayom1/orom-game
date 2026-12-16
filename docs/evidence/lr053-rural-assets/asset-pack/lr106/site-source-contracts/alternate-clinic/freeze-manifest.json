@@ -1,0 +1,30 @@
+{
+  "active_original_world_modified": false,
+  "actual_files": {
+    "README.md": {
+      "bytes": 6391,
+      "sha256": "d9efd70a0f1bf4fb21e2d8cac126b2b03b4893985b52d3166c1b59d595cfa5ee"
+    },
+    "alternate-clinic-site.json": {
+      "bytes": 23891,
+      "sha256": "116f9055c12b69a799319b5db90ff5c5a9e1d346cfba293ab76bc4407893da2d"
+    },
+    "clinic-alternate-source-proof.json": {
+      "bytes": 9442,
+      "sha256": "bc0c8f4bedf1f2531ff9e26de9b7a63ef520580b6ba0b3f967ea1f5b1a3afe69"
+    },
+    "verify_clinic_alternate.py": {
+      "bytes": 32185,
+      "sha256": "263b2b323b2517aa8df1b5fb26ecd1c51167fa05ec1d9bf809a12274a24d03e0"
+    }
+  },
+  "author_source_frozen": true,
+  "candidate_stock_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "independent_peer_required": true,
+  "native_authority": null,
+  "no_ci_no_apk_no_remote_writes": true,
+  "owner_cut": "7b36ad06126304417e9453978838509971eb0a41",
+  "schema": "orom.lr106.alternate-clinic-dry-source-freeze/1",
+  "scope": "alternate_site_geometry_source_only",
+  "total_bytes_before_manifest": 71909
+}

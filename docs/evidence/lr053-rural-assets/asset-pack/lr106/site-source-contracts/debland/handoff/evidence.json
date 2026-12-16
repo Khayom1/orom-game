@@ -1,0 +1,1560 @@
+{
+  "basis": {
+    "locks_sha256": "f1c8ff428c09ea2fed6f788f6102200451454ef66a93470a791609640c12ac85",
+    "owner_ledger": "7b36ad06126304417e9453978838509971eb0a41",
+    "roster_head": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "stock_head": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "stock_tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  },
+  "conservative_stock_wind_tree_bound_m_proven": 4.6868951,
+  "display_site": "Дебланд",
+  "disposition": "PROVED_DRY_SOURCE_PLACEMENTS_ONLY__NATIVE_COLLISION_AND_MAP_AND_EXISTING_SAVE_ACTIVATION_HOLD",
+  "dynamic_colliders_or_actual_saves_probed": false,
+  "format": "orom.lr106.debland-housing-source-evidence/1",
+  "historical_site": "chashmasor",
+  "identities_of_three_exact_paired_existing_binaries": {
+    "havlii_bogh_far.glb": "2626dc172003d70d4a19ff0635884d60dd2fad5fb0745b540d89136f44a6a7d0",
+    "havlii_bogh_near.glb": "b0e1174e2b1aaa25ef42c4d36c1bc2675bc728e8e50d316e26c62ccfa8aa6c7b",
+    "havlii_bogh_ramp.glb": "6732cf56d0ad1fa89bb8e4f4463404c97c7b8550eceb3a38ca0ba99c35434697"
+  },
+  "inside_house_gate_ramp_and_bed_both_way_intervals": 3644,
+  "native_engine_used": false,
+  "negative_control_count": 24,
+  "negatives": {
+    "bedding_reassigned_to_other_family": "wrong actual stable household membership or bed assigned",
+    "cha_home_p033_exact_prior_mesh_threshold_blocks_same_route": "cha_home_p033_bed_01: original triangle 1080 collides at (-2.125, -0.2151807228915663) feet [0.0, 0.0, 0.0], band 0.134",
+    "cha_home_p033_fixed_closed_gate_stops_same_route": "cha_home_p033_bed_01: path obstructed by closed gate actual refusal ((-0.63, -0.07, 6.13), (0.7300000000000001, 1.88, 6.2700000000000005)) near (0.05, 6.680539906103286)",
+    "cha_home_p034_exact_prior_mesh_threshold_blocks_same_route": "cha_home_p034_bed_01: original triangle 1080 collides at (-2.125, -0.2151807228915663) feet [0.0, 0.0, 0.0], band 0.134",
+    "cha_home_p034_fixed_closed_gate_stops_same_route": "cha_home_p034_bed_01: path obstructed by closed gate actual refusal ((-0.63, -0.07, 6.13), (0.7300000000000001, 1.88, 6.2700000000000005)) near (0.05, 6.71768)",
+    "direct_old_fleet_pool_chashma_01": "actual pool_chashma_01 parked hull",
+    "direct_old_fleet_pool_chashma_02": "actual pool_chashma_02 parked hull",
+    "direct_old_fleet_pool_chashma_03": "actual pool_chashma_03 parked hull",
+    "district_cross_bind_currently_linked_home_not_pending": "must bind two genuine pending family rows; keep three old links",
+    "east_bank_false_level_at_real_sample": "actual millimetre-mismatched terrain: 92.7418 mm under southeastern alternative",
+    "east_bank_false_visual_far_render": "actual coarse foothill crown: 383.0494 mm at the farther east option",
+    "false_diagonal_crosses_unreviewed_school_vertex": "loose or noncardinal unsupported shortcut",
+    "false_first_waypoint_jumps_over_proven_apron": "walk does not start at its exact paving toe",
+    "false_shortcut_crosses_exact_school_near_solid": "site/path collides with a reserved exact cut: dogleg_1 vs school_near_and_fixed",
+    "false_shorter_turn_collides_with_preserved_school_scope": "site/path collides with a reserved round guard: dogleg_2 vs separate_school_readiness_probe_voluntary_clearance",
+    "filtered_north_site_over_verified_old_home": "site/path collides with a reserved exact cut: solid_full_bounds vs stock_cha_home_01",
+    "filtered_northern_stock_loop_slip": "outside reviewed Debland stock plateau plot domain",
+    "moved_current_floor_tamper": "compound leaves exact stock datum",
+    "no_crossing_from_enlarged_access_into_stock_gravel_lane": "modelled lane overlap",
+    "old_sheep_qa_approach_not_vacant": "real prior sheep reservation overlaps",
+    "shortcut_enters_held_debland_travel": "exact optional travel corridor",
+    "unapproved_live_house_geometry_hook": "unknown plot geometry or runtime property",
+    "unapproved_live_mount_ledger_field": "wrong exact site/authority",
+    "wrong_heading_axis": "unexpected off-axis house transform"
+  },
+  "new_game_allowlisted_exact_data_paths": [
+    "game/lr106_debland_housing/debland_housing_v1.json",
+    "game/lr106_debland_housing/debland_geometry_v1.json"
+  ],
+  "new_plan_to_plan_full_scope_gap_m": 20.8,
+  "outdoor_existing_stock_ground_both_way_intervals": 1738,
+  "parked_ids_protected_exact_historic_17": [
+    "pool_bogiston_01",
+    "pool_bogiston_02",
+    "pool_bogiston_03",
+    "pool_bogiston_04",
+    "pool_chashma_01",
+    "pool_chashma_02",
+    "pool_chashma_03",
+    "pool_lower_01",
+    "pool_lower_02",
+    "pool_meadow_01",
+    "pool_meadow_02",
+    "pool_orchard_01",
+    "pool_orchard_02",
+    "pool_orchard_03",
+    "pool_sarband_01",
+    "pool_sarband_02",
+    "pool_spring_01"
+  ],
+  "plots": {
+    "cha_home_p033": {
+      "center_xyz_m": [
+        255.0,
+        92.074,
+        1570.0
+      ],
+      "exact_bed_fixtures": [
+        {
+          "approach_to_mattress_m": 0.53,
+          "bed_id": "cha_home_p033_bed_01",
+          "resident_id": "p033_n01",
+          "room": "асосӣ:1",
+          "world_approach_m": [
+            252.28,
+            92.094,
+            1571.76
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.51,
+          "bed_id": "cha_home_p033_bed_02",
+          "resident_id": "p033_n02",
+          "room": "асосӣ:2",
+          "world_approach_m": [
+            252.6,
+            92.094,
+            1568.45
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.55,
+          "bed_id": "cha_home_p033_bed_03",
+          "resident_id": "p033_n03",
+          "room": "асосӣ:2",
+          "world_approach_m": [
+            252.22,
+            92.094,
+            1567.57
+          ]
+        }
+      ],
+      "ground": {
+        "collision_grid_and_regular_triangle_diagonal_from_exact_source": true,
+        "continuous_swept_body_waypoints": [
+          [
+            266.45,
+            1569.95
+          ],
+          [
+            266.95,
+            1569.95
+          ],
+          [
+            266.95,
+            1566.08
+          ],
+          [
+            267.1,
+            1566.08
+          ]
+        ],
+        "existing_gravel_edge_xyz_m": [
+          268.204107,
+          92.0,
+          1565.217256
+        ],
+        "full_scope_bounds_xz": [
+          [
+            248.8,
+            1564.1999998092651
+          ],
+          [
+            268.7041069596045,
+            1575.8000001907349
+          ]
+        ],
+        "gate_xyz_m": [
+          261.3,
+          92.05,
+          1569.95
+        ],
+        "ground_collision_objects_allocated": 0,
+        "measured_ground_tiers_by_component": {
+          "dogleg_1": {
+            "2": {
+              "corner_samples": 9,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 22,
+              "true_metre_lattice_vertices": [
+                9,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 6,
+              "true_metre_lattice_vertices": [
+                4,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 4,
+              "true_metre_lattice_vertices": [
+                4,
+                8
+              ]
+            }
+          },
+          "dogleg_2": {
+            "2": {
+              "corner_samples": 10,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 20,
+              "true_metre_lattice_vertices": [
+                10,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 8,
+              "true_metre_lattice_vertices": [
+                6,
+                8
+              ]
+            }
+          },
+          "dogleg_3": {
+            "2": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 4,
+              "true_metre_lattice_vertices": [
+                4,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 4,
+              "true_metre_lattice_vertices": [
+                4,
+                8
+              ]
+            }
+          },
+          "household_sign_plaque": {
+            "2": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 8,
+              "true_metre_lattice_vertices": [
+                6,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 8,
+              "true_metre_lattice_vertices": [
+                6,
+                8
+              ]
+            }
+          },
+          "shared_access_paving": {
+            "2": {
+              "corner_samples": 15,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 50,
+              "true_metre_lattice_vertices": [
+                15,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 12,
+              "true_metre_lattice_vertices": [
+                6,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                8
+              ]
+            }
+          },
+          "short_source_gravel_handoff": {
+            "2": {
+              "corner_samples": 9,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 24,
+              "true_metre_lattice_vertices": [
+                9,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 6,
+              "true_metre_lattice_vertices": [
+                4,
+                8
+              ]
+            }
+          },
+          "solid_full_bounds": {
+            "2": {
+              "corner_samples": 56,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ],
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 312,
+              "true_metre_lattice_vertices": [
+                56,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 20,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ],
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 84,
+              "true_metre_lattice_vertices": [
+                20,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 9,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ],
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 26,
+              "true_metre_lattice_vertices": [
+                9,
+                8
+              ]
+            }
+          }
+        },
+        "min_continuous_guard_m_to_protected": 4.834051,
+        "min_exact_parked_envelope_and_other_reservations_m": 1.65,
+        "min_guard_by_other_reservation_m": {
+          "existing_ground_to_gravel_center": 33.347683,
+          "historic_debland_sheep_GATE_APPROACH": 42.6022,
+          "historic_debland_sheep_HOME_FLANK": 42.6022,
+          "historic_debland_sheep_PAD": 46.00832,
+          "historic_other_village_p023_PAD": 883.699011,
+          "historic_other_village_p023_REAR_YARD": 895.860536,
+          "historic_other_village_p023_YARD_FOOTWAY": 889.864093,
+          "historic_other_village_p023_YARD_LINK": 883.624814,
+          "optional_road_BOG_BOUNDS": 905.661681,
+          "optional_road_CHA_BOUNDS": 24.538674,
+          "pool_bogiston_01": 940.680901,
+          "pool_bogiston_02": 935.19404,
+          "pool_bogiston_03": 878.867694,
+          "pool_bogiston_04": 950.983033,
+          "pool_chashma_01": 76.284233,
+          "pool_chashma_02": 36.26,
+          "pool_chashma_03": 19.254198,
+          "pool_lower_01": 1174.270514,
+          "pool_lower_02": 1061.071123,
+          "pool_meadow_01": 235.554647,
+          "pool_meadow_02": 233.739224,
+          "pool_orchard_01": 1099.219072,
+          "pool_orchard_02": 1094.149764,
+          "pool_orchard_03": 1093.778147,
+          "pool_sarband_01": 1305.126327,
+          "pool_sarband_02": 1290.758234,
+          "pool_spring_01": 109.834547,
+          "school_near_and_fixed": 28.12,
+          "school_short_footstrip": 33.18,
+          "separate_bog_home_p028": 919.903609,
+          "separate_bog_home_p029": 948.822201,
+          "separate_sar_home_p011": 1428.694118,
+          "separate_sar_home_p013": 1420.111796,
+          "stock_bakery": 863.432471,
+          "stock_beach": 1565.907025,
+          "stock_bog_home_01": 934.927528,
+          "stock_bog_home_02": 904.465606,
+          "stock_bog_home_03": 895.291619,
+          "stock_bogiston_pickup": 866.358505,
+          "stock_cha_home_01": 49.65,
+          "stock_cha_home_02": 57.685614,
+          "stock_cha_home_03": 1.65,
+          "stock_family_01_car": 1452.811571,
+          "stock_family_03_car": 1411.523241,
+          "stock_first_village_teahouse": 1393.088611,
+          "stock_home_01": 1443.145135,
+          "stock_home_02": 1434.623532,
+          "stock_home_03": 1401.862718,
+          "stock_pasture_movement_region": 147.022917,
+          "stock_waypoint_273.9_1491.0": 72.996738,
+          "stock_waypoint_273.9_1520.0": 44.082002,
+          "stock_waypoint_273.9_1540.0": 24.259693,
+          "stock_waypoint_273.9_1570.0": 5.048929,
+          "stock_waypoint_286.1_1491.0": 74.722176,
+          "stock_waypoint_286.1_1520.0": 46.883928,
+          "stock_waypoint_286.1_1540.0": 29.041565,
+          "stock_waypoint_286.1_1570.0": 16.744297,
+          "stock_workshop": 28.558247
+        },
+        "min_guard_by_stock_tree_and_civic_probe_m": {
+          "separate_school_readiness_probe_voluntary_clearance": 22.2,
+          "stock_bakery_grown_tree_1": 872.801236,
+          "stock_bakery_grown_tree_2": 860.912614,
+          "stock_bog_home_01_grown_tree_1": 954.905335,
+          "stock_bog_home_01_grown_tree_2": 943.337506,
+          "stock_bog_home_02_grown_tree_1": 914.01398,
+          "stock_bog_home_02_grown_tree_2": 901.924616,
+          "stock_bog_home_03_grown_tree_1": 915.525556,
+          "stock_bog_home_03_grown_tree_2": 904.195891,
+          "stock_cha_home_01_grown_tree_1": 60.807393,
+          "stock_cha_home_01_grown_tree_2": 46.917792,
+          "stock_cha_home_02_grown_tree_1": 77.652342,
+          "stock_cha_home_02_grown_tree_2": 66.993492,
+          "stock_cha_home_03_grown_tree_1": 13.885021,
+          "stock_cha_home_03_grown_tree_2": 3.170571,
+          "stock_workshop_grown_tree_1": 48.053875,
+          "stock_workshop_grown_tree_2": 45.134447
+        },
+        "native_crossing_traffic_claim": false,
+        "outdoor_swept_intervals_both_directions": 314,
+        "outside_walk_m_one_way": 4.52,
+        "road_boundary_interval_grid_checks": 9911,
+        "road_margin_analytical_boxes": {
+          "dogleg_1": 3.307399,
+          "dogleg_2": 0.699057,
+          "dogleg_3": 0.580225,
+          "household_sign_plaque": 7.057794,
+          "shared_access_paving": 3.884267,
+          "solid_full_bounds": 5.382443
+        },
+        "scope_components_xz": {
+          "dogleg_1": [
+            [
+              265.95,
+              1569.45
+            ],
+            [
+              267.45,
+              1570.45
+            ]
+          ],
+          "dogleg_2": [
+            [
+              266.45,
+              1565.58
+            ],
+            [
+              267.45,
+              1570.45
+            ]
+          ],
+          "dogleg_3": [
+            [
+              266.45,
+              1565.58
+            ],
+            [
+              267.6,
+              1566.58
+            ]
+          ],
+          "household_sign_plaque": [
+            [
+              261.192,
+              1567.74
+            ],
+            [
+              261.247,
+              1568.96
+            ]
+          ],
+          "shared_access_paving": [
+            [
+              261.2,
+              1569.28
+            ],
+            [
+              266.45,
+              1570.62
+            ]
+          ],
+          "short_source_gravel_handoff": [
+            [
+              266.6,
+              1564.7172559571463
+            ],
+            [
+              268.7041069596045,
+              1566.58
+            ]
+          ],
+          "solid_full_bounds": [
+            [
+              248.8,
+              1564.1999998092651
+            ],
+            [
+              261.23999977111816,
+              1575.8000001907349
+            ]
+          ]
+        },
+        "shared_paving_toe_xyz_m": [
+          266.45,
+          92.0,
+          1569.95
+        ],
+        "solid_components_by_source": {
+          "bed envelopes": 3,
+          "far": 1,
+          "fixed boxes": 42,
+          "near": 1,
+          "room ramps": 2
+        },
+        "swept_by_leg": {
+          "dogleg_1": 28,
+          "dogleg_2": 204,
+          "dogleg_3": 8,
+          "existing_gravel_join": 74
+        },
+        "unchanged_short_handoff_m": 1.401206,
+        "verge_xyz_m": [
+          267.1,
+          92.0,
+          1566.08
+        ]
+      },
+      "household_id": "household_p033",
+      "modeled_stock_existing_save_pose_counterexample": {
+        "candidate_stock_ground_pose_xyz_m": [
+          250.09,
+          92.0,
+          1570.0
+        ],
+        "gate": "new physical layer and all old saves/Continue remain HOLD",
+        "read_user_save": false,
+        "stock_restored_y_m": 92.06,
+        "wall_surface_local_xyz_min_max": [
+          [
+            -4.25,
+            0,
+            -5.035
+          ],
+          [
+            4.25,
+            2.64,
+            -4.785
+          ]
+        ],
+        "would_intersect_new_fixed_wall": true
+      },
+      "paving": {
+        "final_local_paving_y": -0.074,
+        "margin_above_raised_near_blocks_m": 0.004,
+        "native_mount": false,
+        "near_far_existing_stones": {
+          "far": 0,
+          "near": 6
+        },
+        "supported_by_same_four_strip_faces": true
+      },
+      "swept_inside": {
+        "cha_home_p033_bed_01": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 16.71,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 700
+        },
+        "cha_home_p033_bed_02": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 16.5,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 690
+        },
+        "cha_home_p033_bed_03": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 16.61,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 696
+        }
+      },
+      "visible_name_tg": "Хонаи Робия"
+    },
+    "cha_home_p034": {
+      "center_xyz_m": [
+        238.2,
+        92.074,
+        1535.55
+      ],
+      "exact_bed_fixtures": [
+        {
+          "approach_to_mattress_m": 0.525,
+          "bed_id": "cha_home_p034_bed_01",
+          "resident_id": "p034_n01",
+          "room": "асосӣ:1",
+          "world_approach_m": [
+            235.48,
+            92.094,
+            1537.31
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.515,
+          "bed_id": "cha_home_p034_bed_02",
+          "resident_id": "p034_n02",
+          "room": "асосӣ:2",
+          "world_approach_m": [
+            235.8,
+            92.094,
+            1534.0
+          ]
+        },
+        {
+          "approach_to_mattress_m": 0.565,
+          "bed_id": "cha_home_p034_bed_03",
+          "resident_id": "p034_n03",
+          "room": "асосӣ:2",
+          "world_approach_m": [
+            235.42,
+            92.094,
+            1533.12
+          ]
+        }
+      ],
+      "ground": {
+        "collision_grid_and_regular_triangle_diagonal_from_exact_source": true,
+        "continuous_swept_body_waypoints": [
+          [
+            245.42,
+            1535.5
+          ],
+          [
+            245.42,
+            1542.9
+          ],
+          [
+            263.75,
+            1542.9
+          ]
+        ],
+        "existing_gravel_edge_xyz_m": [
+          265.03,
+          92.0,
+          1542.9
+        ],
+        "full_scope_bounds_xz": [
+          [
+            232.0,
+            1529.749999809265
+          ],
+          [
+            265.53,
+            1543.4
+          ]
+        ],
+        "gate_xyz_m": [
+          244.5,
+          92.05,
+          1535.5
+        ],
+        "ground_collision_objects_allocated": 0,
+        "measured_ground_tiers_by_component": {
+          "dogleg_1": {
+            "2": {
+              "corner_samples": 12,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 30,
+              "true_metre_lattice_vertices": [
+                12,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 8,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 18,
+              "true_metre_lattice_vertices": [
+                8,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                8
+              ]
+            }
+          },
+          "dogleg_2": {
+            "2": {
+              "corner_samples": 24,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ],
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 64,
+              "true_metre_lattice_vertices": [
+                24,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 14,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ],
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 34,
+              "true_metre_lattice_vertices": [
+                14,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 10,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ],
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 20,
+              "true_metre_lattice_vertices": [
+                10,
+                8
+              ]
+            }
+          },
+          "household_sign_plaque": {
+            "2": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 4,
+              "true_metre_lattice_vertices": [
+                4,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 4,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 4,
+              "true_metre_lattice_vertices": [
+                4,
+                8
+              ]
+            }
+          },
+          "shared_access_paving": {
+            "2": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 8,
+              "true_metre_lattice_vertices": [
+                6,
+                8
+              ]
+            }
+          },
+          "short_source_gravel_handoff": {
+            "2": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 12,
+              "true_metre_lattice_vertices": [
+                6,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 6,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  16,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 10,
+              "true_metre_lattice_vertices": [
+                6,
+                8
+              ]
+            }
+          },
+          "solid_full_bounds": {
+            "2": {
+              "corner_samples": 64,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 370,
+              "true_metre_lattice_vertices": [
+                64,
+                2
+              ]
+            },
+            "4": {
+              "corner_samples": 25,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 115,
+              "true_metre_lattice_vertices": [
+                25,
+                4
+              ]
+            },
+            "8": {
+              "corner_samples": 9,
+              "m_from_92_range": [
+                0.0,
+                0.0
+              ],
+              "near_lattice_span_m": 0.0,
+              "source_grid_cells_touched": [
+                [
+                  15,
+                  24
+                ]
+              ],
+              "triangulated_envelope_candidates": 27,
+              "true_metre_lattice_vertices": [
+                9,
+                8
+              ]
+            }
+          }
+        },
+        "min_continuous_guard_m_to_protected": 0.20608,
+        "min_exact_parked_envelope_and_other_reservations_m": 0.13108,
+        "min_guard_by_other_reservation_m": {
+          "existing_ground_to_gravel_center": 11.38,
+          "historic_debland_sheep_GATE_APPROACH": 32.227207,
+          "historic_debland_sheep_HOME_FLANK": 32.227207,
+          "historic_debland_sheep_PAD": 38.909528,
+          "historic_other_village_p023_PAD": 845.976137,
+          "historic_other_village_p023_REAR_YARD": 858.259269,
+          "historic_other_village_p023_YARD_FOOTWAY": 852.091939,
+          "historic_other_village_p023_YARD_LINK": 845.881236,
+          "optional_road_BOG_BOUNDS": 867.635616,
+          "optional_road_CHA_BOUNDS": 9.572925,
+          "pool_bogiston_01": 902.520164,
+          "pool_bogiston_02": 896.97953,
+          "pool_bogiston_03": 841.052462,
+          "pool_bogiston_04": 912.921435,
+          "pool_chashma_01": 56.191961,
+          "pool_chashma_02": 12.788734,
+          "pool_chashma_03": 33.865772,
+          "pool_lower_01": 1136.308,
+          "pool_lower_02": 1022.743884,
+          "pool_meadow_01": 205.74831,
+          "pool_meadow_02": 206.089845,
+          "pool_orchard_01": 1061.186256,
+          "pool_orchard_02": 1056.445878,
+          "pool_orchard_03": 1056.174166,
+          "pool_sarband_01": 1268.172144,
+          "pool_sarband_02": 1253.567521,
+          "pool_spring_01": 130.721661,
+          "school_near_and_fixed": 0.13108,
+          "school_short_footstrip": 10.097465,
+          "separate_bog_home_p028": 881.661059,
+          "separate_bog_home_p029": 910.758471,
+          "separate_sar_home_p011": 1391.78224,
+          "separate_sar_home_p013": 1383.546533,
+          "stock_bakery": 825.329669,
+          "stock_beach": 1529.380101,
+          "stock_bog_home_01": 896.941309,
+          "stock_bog_home_02": 866.258773,
+          "stock_bog_home_03": 857.477995,
+          "stock_bogiston_pickup": 828.390785,
+          "stock_cha_home_01": 15.2,
+          "stock_cha_home_02": 42.15857,
+          "stock_cha_home_03": 2.05,
+          "stock_family_01_car": 1415.930539,
+          "stock_family_03_car": 1374.587026,
+          "stock_first_village_teahouse": 1356.549506,
+          "stock_home_01": 1406.256578,
+          "stock_home_02": 1398.13503,
+          "stock_home_03": 1364.918518,
+          "stock_pasture_movement_region": 129.292617,
+          "stock_waypoint_273.9_1491.0": 47.486231,
+          "stock_waypoint_273.9_1520.0": 22.824393,
+          "stock_waypoint_273.9_1540.0": 7.678079,
+          "stock_waypoint_273.9_1570.0": 26.825602,
+          "stock_waypoint_286.1_1491.0": 54.260307,
+          "stock_waypoint_286.1_1520.0": 29.210972,
+          "stock_waypoint_286.1_1540.0": 19.780822,
+          "stock_waypoint_286.1_1570.0": 32.433638,
+          "stock_workshop": 31.716321
+        },
+        "min_guard_by_stock_tree_and_civic_probe_m": {
+          "separate_school_readiness_probe_voluntary_clearance": 0.15592,
+          "stock_bakery_grown_tree_1": 834.666981,
+          "stock_bakery_grown_tree_2": 822.813323,
+          "stock_bog_home_01_grown_tree_1": 916.970477,
+          "stock_bog_home_01_grown_tree_2": 905.450412,
+          "stock_bog_home_02_grown_tree_1": 875.78663,
+          "stock_bog_home_02_grown_tree_2": 863.720473,
+          "stock_bog_home_03_grown_tree_1": 877.771704,
+          "stock_bog_home_03_grown_tree_2": 866.504661,
+          "stock_cha_home_01_grown_tree_1": 25.95,
+          "stock_cha_home_01_grown_tree_2": 11.95,
+          "stock_cha_home_02_grown_tree_1": 63.679054,
+          "stock_cha_home_02_grown_tree_2": 55.782018,
+          "stock_cha_home_03_grown_tree_1": 0.165521,
+          "stock_cha_home_03_grown_tree_2": 13.129205,
+          "stock_workshop_grown_tree_1": 48.292192,
+          "stock_workshop_grown_tree_2": 51.017389
+        },
+        "native_crossing_traffic_claim": false,
+        "outdoor_swept_intervals_both_directions": 1424,
+        "outside_walk_m_one_way": 25.73,
+        "road_boundary_interval_grid_checks": 10901,
+        "road_margin_analytical_boxes": {
+          "dogleg_1": 18.990103,
+          "dogleg_2": 0.659923,
+          "household_sign_plaque": 20.486088,
+          "shared_access_paving": 19.49183,
+          "solid_full_bounds": 20.468616
+        },
+        "scope_components_xz": {
+          "dogleg_1": [
+            [
+              244.92,
+              1535.0
+            ],
+            [
+              245.92,
+              1543.4
+            ]
+          ],
+          "dogleg_2": [
+            [
+              244.92,
+              1542.4
+            ],
+            [
+              264.25,
+              1543.4
+            ]
+          ],
+          "household_sign_plaque": [
+            [
+              244.392,
+              1533.29
+            ],
+            [
+              244.447,
+              1534.51
+            ]
+          ],
+          "shared_access_paving": [
+            [
+              244.39999999999998,
+              1534.83
+            ],
+            [
+              245.42,
+              1536.1699999999998
+            ]
+          ],
+          "short_source_gravel_handoff": [
+            [
+              263.25,
+              1542.4
+            ],
+            [
+              265.53,
+              1543.4
+            ]
+          ],
+          "solid_full_bounds": [
+            [
+              232.0,
+              1529.749999809265
+            ],
+            [
+              244.43999977111815,
+              1541.3500001907348
+            ]
+          ]
+        },
+        "shared_paving_toe_xyz_m": [
+          245.42,
+          92.0,
+          1535.5
+        ],
+        "solid_components_by_source": {
+          "bed envelopes": 3,
+          "far": 1,
+          "fixed boxes": 42,
+          "near": 1,
+          "room ramps": 2
+        },
+        "swept_by_leg": {
+          "dogleg_1": 390,
+          "dogleg_2": 966,
+          "existing_gravel_join": 68
+        },
+        "unchanged_short_handoff_m": 1.28,
+        "verge_xyz_m": [
+          263.75,
+          92.0,
+          1542.9
+        ]
+      },
+      "household_id": "household_p034",
+      "modeled_stock_existing_save_pose_counterexample": {
+        "candidate_stock_ground_pose_xyz_m": [
+          233.29,
+          92.0,
+          1535.55
+        ],
+        "gate": "new physical layer and all old saves/Continue remain HOLD",
+        "read_user_save": false,
+        "stock_restored_y_m": 92.06,
+        "wall_surface_local_xyz_min_max": [
+          [
+            -4.25,
+            0,
+            -5.035
+          ],
+          [
+            4.25,
+            2.64,
+            -4.785
+          ]
+        ],
+        "would_intersect_new_fixed_wall": true
+      },
+      "paving": {
+        "final_local_paving_y": -0.074,
+        "margin_above_raised_near_blocks_m": 0.004,
+        "native_mount": false,
+        "near_far_existing_stones": {
+          "far": 0,
+          "near": 6
+        },
+        "supported_by_same_four_strip_faces": true
+      },
+      "swept_inside": {
+        "cha_home_p034_bed_01": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 12.48,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 524
+        },
+        "cha_home_p034_bed_02": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 12.27,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 514
+        },
+        "cha_home_p034_bed_03": {
+          "actual_tier_vs_proxy_max_abs_m": 0.0,
+          "length_one_way_m": 12.38,
+          "local_proxy_headroom_extra_m": 0.26,
+          "max_sampled_grade_degrees": 4.763642,
+          "return_uses_same_bidirectional_continuous_envelope": true,
+          "swept_intervals_in_out": 520
+        }
+      },
+      "visible_name_tg": "Хонаи Сафар"
+    }
+  },
+  "published_glbs": 0,
+  "retained_existing_source_geometry_negative_sha256": "ede787c13309feeafe5359699122336d17bda313ba504b1333c31f16529492e6",
+  "runtime_home_map_or_save_registration": false,
+  "shipping_homes_added": 0,
+  "stock_main_4_vehicles_protected": [
+    "beach",
+    "bogiston_pickup",
+    "family_01_car",
+    "family_03_car"
+  ],
+  "stock_original_homes_not_replaced": {
+    "current_linked_old_homes": {
+      "cha_home_01": "cha_family_01",
+      "cha_home_02": "cha_family_02",
+      "cha_home_03": "cha_family_03"
+    },
+    "exact_six_resident_ids": [
+      "p033_n01",
+      "p033_n02",
+      "p033_n03",
+      "p034_n01",
+      "p034_n02",
+      "p034_n03"
+    ],
+    "no_shifted_owner_claim": true,
+    "proposal_count": 2,
+    "remaining_pending_not_sited": 8
+  },
+  "stock_tree_clearance_reserved_m": 4.8,
+  "unmodified": {
+    "all_previous_houses": true,
+    "ordinary_world": true,
+    "other_dry_source_candidates": true,
+    "real_user_save": true,
+    "stock_land_stream_main_project": true,
+    "vehicle_coordinates_or_grants": true
+  }
+}
