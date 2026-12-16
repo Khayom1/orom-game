@@ -22,6 +22,7 @@ const DECOR_UNLOAD:=212.0
 const MAX_DECOR:=96
 const DECOR_BUDGET_USEC:=2000
 const DECOR_MAX_STEPS:=256
+const HomePlots=preload("res://game/rural_home_plots.gd")
 var sites: Dictionary={}
 var stream: Node3D
 var observers: Array[Vector3]=[]
@@ -130,6 +131,10 @@ func _process(delta: float) -> void:
 			_site_build_peak_usec=maxi(_site_build_peak_usec,int(site.build_max_usec))
 			_pending.erase(id);sites[id]=site
 			_restore_doors(id,site)
+			if id=="bogiston":
+				var plots:=HomePlots.new()
+				plots.configure(stream)
+				site.add_child(plots)
 			var counter:=Service.new();counter.site_id=id;counter.service_kind=site.service_kind
 			counter.position=site.service_counter;add_child(counter)
 			counter.requested.connect(func(key:String,actor:Node3D):service_requested.emit(key,actor))
@@ -227,6 +232,8 @@ func ground_height(x: float,z: float) -> float:
 func under_roof(at: Vector3) -> bool:
 	for site in sites.values():
 		if site.under_roof(at): return true
+		var plots:Node3D=site.get_node_or_null("BogistonInfill")
+		if plots!=null and plots.under_roof(at):return true
 	return false
 
 func passage(at: Vector3,next: Vector3) -> void:
