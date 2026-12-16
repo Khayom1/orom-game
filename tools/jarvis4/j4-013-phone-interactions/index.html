@@ -11,8 +11,12 @@ function draw(){
  const {screen,item,volume}=state,box=el('content');box.replaceChildren();el('heading').textContent=item?labels[item]:apps[screen];el('unread').textContent='Нохонда: '+remaining(state);el('back').disabled=screen==='home';
  if(screen==='home'){box.textContent='Барномаро интихоб кунед.';return;}
  if(screen==='settings'){
-  const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('output');l.textContent='Садои намунавӣ ';r.type='range';r.min=0;r.max=100;r.value=volume;o.value=volume;
-  r.oninput=()=>{state=step(state,'volume',Number(r.value));o.value=state.volume;};l.append(r,o);box.append(l);return;
+  const l=document.createElement('label'),r=document.createElement('input'),o=document.createElement('output');
+  r.id='preview-volume';r.type='range';r.min=0;r.max=100;r.step=1;r.value=volume;
+  l.htmlFor=r.id;l.textContent='Садои намунавӣ';
+  o.setAttribute('for',r.id);o.setAttribute('aria-hidden','true');o.value=volume+'%';
+  r.oninput=()=>{state=step(state,'volume',r.valueAsNumber);r.value=state.volume;o.value=state.volume+'%';};
+  box.append(l,r,o);return;
  }
  if(item){
   if(screen==='notices'){box.textContent='Ин танҳо матни санҷишӣ аст.';return;}
