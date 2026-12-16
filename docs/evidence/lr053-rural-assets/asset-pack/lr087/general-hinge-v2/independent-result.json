@@ -1,0 +1,297 @@
+{
+  "candidate": {
+    "far": {
+      "binary_line_witness": {
+        "jamb_right_m": 1.1100000143,
+        "plate_interval_m": [
+          1.1220000004,
+          1.1700000008
+        ],
+        "signed_panel_jamb_mm": 11.999986,
+        "yz_m": [
+          0.554321,
+          2.7371
+        ]
+      },
+      "proxy_sweep_5mm": {
+        "certified": true,
+        "interval_tests": 132,
+        "subdivisions": 44,
+        "sweep_pairs": 1440
+      },
+      "route": {
+        "clears_from_deg": 87.3343815,
+        "end_clearance_mm": 49.000001,
+        "support_vertex_m": [
+          1.24,
+          1.135,
+          3.771068
+        ],
+        "test_prism_m": [
+          [
+            1.24,
+            0.120001,
+            0.36
+          ],
+          [
+            2.14,
+            2.12,
+            6.3
+          ]
+        ]
+      },
+      "shell_triangles": 832,
+      "sweep_10mm_y_overlapping": {
+        "certified": true,
+        "interval_tests": 1448,
+        "subdivisions": 504,
+        "sweep_pairs": 10848
+      },
+      "sweep_5mm": {
+        "certified": true,
+        "interval_tests": 1448,
+        "subdivisions": 504,
+        "sweep_pairs": 59904
+      }
+    },
+    "hinge": [
+      1.131,
+      0.12,
+      2.72
+    ],
+    "leaf_triangles": 72,
+    "near": {
+      "binary_line_witness": {
+        "jamb_right_m": 1.1100000143,
+        "plate_interval_m": [
+          1.1220000004,
+          1.1700000008
+        ],
+        "signed_panel_jamb_mm": 11.999986,
+        "yz_m": [
+          0.554321,
+          2.7371
+        ]
+      },
+      "proxy_sweep_5mm": {
+        "certified": true,
+        "interval_tests": 132,
+        "subdivisions": 44,
+        "sweep_pairs": 1440
+      },
+      "route": {
+        "clears_from_deg": 87.3343815,
+        "end_clearance_mm": 49.000001,
+        "support_vertex_m": [
+          1.24,
+          1.135,
+          3.771068
+        ],
+        "test_prism_m": [
+          [
+            1.24,
+            0.120001,
+            0.36
+          ],
+          [
+            2.14,
+            2.12,
+            6.3
+          ]
+        ]
+      },
+      "shell_triangles": 1624,
+      "sweep_10mm_y_overlapping": {
+        "certified": true,
+        "interval_tests": 1448,
+        "subdivisions": 504,
+        "sweep_pairs": 17568
+      },
+      "sweep_5mm": {
+        "certified": true,
+        "interval_tests": 1448,
+        "subdivisions": 504,
+        "sweep_pairs": 116928
+      }
+    }
+  },
+  "candidate_sha256": {
+    "general-door-leaf-v2.glb": "45189d77f7d244caea7df2c15980defcffbb1287a6872ea0783750d48af4e926",
+    "general-proxies-v2.json": "af4482a98eee64a32e3438c9f334731b85ce9bee4a524200ca8e574957f1cf3b"
+  },
+  "input_commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+  "moving_solids": {
+    "binary": {
+      "smallest_strip_margin_89_90_mm": 30.596852,
+      "sweep": {
+        "far": {
+          "all_5mm": true,
+          "lateral_10mm": true,
+          "solid_obstacle_pairs": 4992
+        },
+        "fixed_proxy": {
+          "all_5mm": true,
+          "lateral_10mm": true,
+          "solid_obstacle_pairs": 120
+        },
+        "near": {
+          "all_5mm": true,
+          "lateral_10mm": true,
+          "solid_obstacle_pairs": 9744
+        }
+      }
+    },
+    "proxy": {
+      "smallest_strip_margin_89_90_mm": 30.596849,
+      "sweep": {
+        "far": {
+          "all_5mm": true,
+          "lateral_10mm": true,
+          "solid_obstacle_pairs": 4992
+        },
+        "fixed_proxy": {
+          "all_5mm": true,
+          "lateral_10mm": true,
+          "solid_obstacle_pairs": 120
+        },
+        "near": {
+          "all_5mm": true,
+          "lateral_10mm": true,
+          "solid_obstacle_pairs": 9744
+        }
+      }
+    }
+  },
+  "negative_controls": {
+    "far": {
+      "intermediate_obstruction": "rejected",
+      "mixed_stock_leaf": "rejected",
+      "trim_only_regression": "rejected"
+    },
+    "near": {
+      "intermediate_obstruction": "rejected",
+      "mixed_stock_leaf": "rejected",
+      "trim_only_regression": "rejected"
+    }
+  },
+  "pinned_sha256": {
+    "general-door-leaf.glb": "34a42d9e1acc55fed51a39e6614435ea9ecdf863d036a782c7089cdadf3a672e",
+    "general-far.glb": "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960",
+    "general-near.glb": "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3",
+    "shop-proxies.json": "bf318705fa02954a41a8f4381d6fa2128e1cc75f29b28518e30f8e3ebf1e3899"
+  },
+  "stock_expected_rejection": {
+    "far": {
+      "binary_line_witness": {
+        "jamb_right_m": 1.1100000143,
+        "plate_interval_m": [
+          1.1069999998,
+          1.1550000002
+        ],
+        "signed_panel_jamb_mm": -3.000014,
+        "yz_m": [
+          0.554321,
+          2.7371
+        ]
+      },
+      "contact_start_deg": 61.0449042,
+      "proxy_sweep_5mm": {
+        "certified": false,
+        "interval_tests": 46,
+        "subdivisions": 27,
+        "sweep_pairs": 10,
+        "unresolved_leaf_tri": 0,
+        "unresolved_shell_tri_or_proxy": 9
+      },
+      "route": {
+        "clears_from_deg": 87.3343815,
+        "end_clearance_mm": 49.000001,
+        "support_vertex_m": [
+          1.24,
+          1.135,
+          3.756068
+        ],
+        "test_prism_m": [
+          [
+            1.24,
+            0.120001,
+            0.36
+          ],
+          [
+            2.14,
+            2.12,
+            6.3
+          ]
+        ]
+      },
+      "shell_triangles": 832,
+      "sweep_5mm": {
+        "certified": false,
+        "interval_tests": 46,
+        "subdivisions": 27,
+        "sweep_pairs": 125,
+        "unresolved_leaf_tri": 0,
+        "unresolved_shell_tri_or_proxy": 124
+      }
+    },
+    "hinge": [
+      1.1309999999999998,
+      0.12,
+      2.7049999999999996
+    ],
+    "leaf_triangles": 72,
+    "near": {
+      "binary_line_witness": {
+        "jamb_right_m": 1.1100000143,
+        "plate_interval_m": [
+          1.1069999998,
+          1.1550000002
+        ],
+        "signed_panel_jamb_mm": -3.000014,
+        "yz_m": [
+          0.554321,
+          2.7371
+        ]
+      },
+      "contact_start_deg": 61.0449042,
+      "proxy_sweep_5mm": {
+        "certified": false,
+        "interval_tests": 46,
+        "subdivisions": 27,
+        "sweep_pairs": 10,
+        "unresolved_leaf_tri": 0,
+        "unresolved_shell_tri_or_proxy": 9
+      },
+      "route": {
+        "clears_from_deg": 87.3343815,
+        "end_clearance_mm": 49.000001,
+        "support_vertex_m": [
+          1.24,
+          1.135,
+          3.756068
+        ],
+        "test_prism_m": [
+          [
+            1.24,
+            0.120001,
+            0.36
+          ],
+          [
+            2.14,
+            2.12,
+            6.3
+          ]
+        ]
+      },
+      "shell_triangles": 1624,
+      "sweep_5mm": {
+        "certified": false,
+        "interval_tests": 46,
+        "subdivisions": 27,
+        "sweep_pairs": 125,
+        "unresolved_leaf_tri": 0,
+        "unresolved_shell_tri_or_proxy": 124
+      }
+    }
+  }
+}

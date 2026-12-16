@@ -1,0 +1,456 @@
+{
+  "approach": {
+    "interior_turn_xz_m": [
+      0.94,
+      -0.39,
+      2.44,
+      1.1099999999999999
+    ],
+    "straight_path_xz_m": [
+      [
+        1.69,
+        6.3
+      ],
+      [
+        1.69,
+        0.36
+      ]
+    ],
+    "target_width_m": 0.9
+  },
+  "collision_boxes": [
+    {
+      "max_m": [
+        2.52,
+        0.12,
+        4.609999999999999
+      ],
+      "min_m": [
+        0.86,
+        0,
+        2.9899999999999998
+      ],
+      "name": "approach_landing"
+    },
+    {
+      "max_m": [
+        0.525,
+        0.9,
+        0.0049999999999999975
+      ],
+      "min_m": [
+        -0.995,
+        0.12,
+        -0.925
+      ],
+      "name": "bolt-bin"
+    },
+    {
+      "max_m": [
+        -3.8100000000000005,
+        0.235,
+        4.2589999999999995
+      ],
+      "min_m": [
+        -3.99,
+        0,
+        4.080999999999999
+      ],
+      "name": "canopy-foot--3.9000000000000004"
+    },
+    {
+      "max_m": [
+        3.99,
+        0.235,
+        4.2589999999999995
+      ],
+      "min_m": [
+        3.8100000000000005,
+        0,
+        4.080999999999999
+      ],
+      "name": "canopy-foot-3.9000000000000004"
+    },
+    {
+      "max_m": [
+        -3.8550000000000004,
+        2.5118648648648647,
+        4.213999999999999
+      ],
+      "min_m": [
+        -3.9450000000000003,
+        0.12,
+        4.1259999999999994
+      ],
+      "name": "canopy-post--3.9000000000000004"
+    },
+    {
+      "max_m": [
+        3.9450000000000003,
+        2.5118648648648647,
+        4.213999999999999
+      ],
+      "min_m": [
+        3.8550000000000004,
+        0.12,
+        4.1259999999999994
+      ],
+      "name": "canopy-post-3.9000000000000004"
+    },
+    {
+      "max_m": [
+        2.27,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        1.1099999999999999,
+        2.2800000000000002,
+        2.6199999999999997
+      ],
+      "name": "door-header"
+    },
+    {
+      "max_m": [
+        3.9,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        3.7199999999999998,
+        0.12,
+        -2.8
+      ],
+      "name": "east"
+    },
+    {
+      "max_m": [
+        3.935,
+        0.11599999999999999,
+        2.9899999999999998
+      ],
+      "min_m": [
+        -3.935,
+        0,
+        -2.835
+      ],
+      "name": "foundation"
+    },
+    {
+      "max_m": [
+        1.1099999999999999,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        0.06000000000000005,
+        0.12,
+        2.6199999999999997
+      ],
+      "name": "front-door-left"
+    },
+    {
+      "max_m": [
+        3.7199999999999998,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        2.27,
+        0.12,
+        2.6199999999999997
+      ],
+      "name": "front-right"
+    },
+    {
+      "max_m": [
+        -2.64,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        -3.7199999999999998,
+        0.12,
+        2.6199999999999997
+      ],
+      "name": "front-window-left"
+    },
+    {
+      "max_m": [
+        3.7199999999999998,
+        3.01,
+        -2.6199999999999997
+      ],
+      "min_m": [
+        -3.7199999999999998,
+        0.12,
+        -2.8
+      ],
+      "name": "rear"
+    },
+    {
+      "max_m": [
+        1.4849999999999997,
+        1.86,
+        -1.84
+      ],
+      "min_m": [
+        -2.685,
+        0.12,
+        -2.48
+      ],
+      "name": "rear-rack"
+    },
+    {
+      "max_m": [
+        -1.395,
+        1.1,
+        1.095
+      ],
+      "min_m": [
+        -3.005,
+        0.12,
+        0.035
+      ],
+      "name": "service-counter"
+    },
+    {
+      "max_m": [
+        -2.39,
+        0.37,
+        -0.05
+      ],
+      "min_m": [
+        -2.9,
+        0.12,
+        -0.69
+      ],
+      "name": "stock"
+    },
+    {
+      "max_m": [
+        -3.7199999999999998,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        -3.9,
+        0.12,
+        -2.8
+      ],
+      "name": "west"
+    },
+    {
+      "max_m": [
+        0.06000000000000005,
+        3.01,
+        2.8
+      ],
+      "min_m": [
+        -2.64,
+        2.17,
+        2.6199999999999997
+      ],
+      "name": "window-header"
+    },
+    {
+      "max_m": [
+        0.06000000000000005,
+        2.17,
+        2.703
+      ],
+      "min_m": [
+        -2.64,
+        0.93,
+        2.658
+      ],
+      "name": "window-infill"
+    },
+    {
+      "max_m": [
+        0.06000000000000005,
+        0.93,
+        2.8
+      ],
+      "min_m": [
+        -2.64,
+        0.12,
+        2.6199999999999997
+      ],
+      "name": "window-spandrel"
+    }
+  ],
+  "coordinate_system": "+Y up, +Z frontage, local origin at grade under footprint center",
+  "door": {
+    "clear_w_h_m": [
+      1.16,
+      2.16
+    ],
+    "hinge_when_closed_m": [
+      1.131,
+      0.12,
+      2.72
+    ],
+    "leaf": {
+      "bytes": 5576,
+      "draw_primitives": 1,
+      "file": "general-door-leaf-v2.glb",
+      "local_boxes_m": [
+        {
+          "max_m": [
+            1.118,
+            2.142,
+            0.009
+          ],
+          "min_m": [
+            0.0,
+            0.008,
+            -0.039
+          ],
+          "name": "panel"
+        },
+        {
+          "max_m": [
+            1.041,
+            1.89,
+            0.023
+          ],
+          "min_m": [
+            0.165,
+            0.93,
+            0.01
+          ],
+          "name": "lightwood"
+        },
+        {
+          "max_m": [
+            1.016,
+            1.86,
+            0.028
+          ],
+          "min_m": [
+            0.18,
+            0.965,
+            0.023
+          ],
+          "name": "glass"
+        },
+        {
+          "max_m": [
+            1.038,
+            0.77,
+            0.024
+          ],
+          "min_m": [
+            0.165,
+            0.31,
+            0.009
+          ],
+          "name": "lower-inset"
+        },
+        {
+          "max_m": [
+            1.055,
+            1.015,
+            0.045
+          ],
+          "min_m": [
+            0.975,
+            0.98,
+            0.028
+          ],
+          "name": "outer-pull"
+        },
+        {
+          "max_m": [
+            1.055,
+            1.015,
+            -0.039
+          ],
+          "min_m": [
+            0.975,
+            0.98,
+            -0.06
+          ],
+          "name": "inner-pull"
+        }
+      ],
+      "sha256": "45189d77f7d244caea7df2c15980defcffbb1287a6872ea0783750d48af4e926",
+      "triangles": 72
+    },
+    "leaf_local_x_positive": true,
+    "max_leaf_depth_from_hinge_m": 0.06,
+    "native_gate": "No overshoot. Check obstruction throughout the swing. Keep passage closed until native clearance is established.",
+    "open_pose_degrees_y": -90.0,
+    "opening_center_m": [
+      1.69,
+      0.12,
+      2.8
+    ],
+    "pairing": "general-hinge-v2 only; do not interchange leaf or pivot with stock",
+    "recommended_swing": "outward (+Z) subject to native clearance at landing",
+    "route_witness_degrees_y": [
+      -90.0,
+      -89.0
+    ],
+    "yaw_range_degrees_y": [
+      -90.0,
+      0.0
+    ]
+  },
+  "footprint_xz_m": [
+    7.8,
+    5.6
+  ],
+  "installation": {
+    "dynamic_door": false,
+    "max_pad_grade_recommendation": 0.025,
+    "place_visual_shell_and_leaf_separately": true,
+    "reserve_approach_from_front_wall_m": 3.55,
+    "reserve_side_m": 0.5,
+    "use_collision_for_near_and_far": "same split proxy set"
+  },
+  "landing": {
+    "depth_m": 1.62,
+    "width_m": 1.66
+  },
+  "ramp": {
+    "grade": 0.075,
+    "rise_m": 0.12,
+    "run_m": 1.6,
+    "walkable_quad_m": [
+      [
+        0.98,
+        0.12,
+        4.609999999999999
+      ],
+      [
+        2.4,
+        0.12,
+        4.609999999999999
+      ],
+      [
+        2.4,
+        0,
+        6.21
+      ],
+      [
+        0.98,
+        0,
+        6.21
+      ]
+    ],
+    "width_m": 1.42
+  },
+  "sign_tg": "МОЛҲОИ РӮЗГОР",
+  "stock_inputs": {
+    "commit": "284c82db8791059681ddfcd6a5e246d19b034108",
+    "relative_dir": "../shops",
+    "sha256": {
+      "general-door-leaf.glb": "34a42d9e1acc55fed51a39e6614435ea9ecdf863d036a782c7089cdadf3a672e",
+      "general-far.glb": "b74b11cd1e4abfe847dbb5b095bfccc801d9131c923f4da9bf2a1eae4e58f960",
+      "general-near.glb": "b8c57f23f96b9e3b43fb632637524003dca6c695b3bd781567e685c66cad28a3",
+      "shop-proxies.json": "bf318705fa02954a41a8f4381d6fa2128e1cc75f29b28518e30f8e3ebf1e3899"
+    }
+  }
+}
