@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "all_effect_flags_false": 1242,
+    "exact_bed": 18,
+    "memory_half_open_plus_epoch_and_site": 864,
+    "other_private_bed": 306,
+    "unproven_own_destination_no_social_fallback": 54
+  },
+  "observations": "Fixture memory is an input, not an authoritative live event log. No world, route, save, or effect capability.",
+  "runtime_accepted": false,
+  "source_receipt": "bf8598ed7a0d1af026569971ebf9cfc2ce4deb7c50a0620400080dca5030f4ab",
+  "total": 2484
+}

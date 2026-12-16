@@ -1,0 +1,574 @@
+{
+  "checks": {
+    "age_safety": 77,
+    "aliases": 13,
+    "all_ordered_roster_pairs": 25281,
+    "bounded_memory": 52,
+    "directed_observation_positive": 16,
+    "distance_boundary": 1,
+    "examples": 16,
+    "fixture_boundary": 9,
+    "historical_p023": 54,
+    "independent_priority": 12,
+    "independent_projection": 1,
+    "internal_source_shape_negatives": 18,
+    "invariance": 11,
+    "local_contact_refusals": 26,
+    "memory_capacity": 26,
+    "own_place_positive": 108,
+    "own_place_refusals": 594,
+    "pin_negatives": 33,
+    "place_memory": 11,
+    "private_family_negative": 324,
+    "private_family_positive": 36,
+    "public_places_exact": 60,
+    "public_visit_scope": 10,
+    "roster_only_no_loaned_bed": 141,
+    "source_paths": 14,
+    "unseen_people_invariance": 9
+  },
+  "checks_total": 26953,
+  "effects": {
+    "may_activate": false,
+    "may_emit_audio_or_ui": false,
+    "may_enter": false,
+    "may_greet": false,
+    "may_move": false,
+    "may_mutate": false,
+    "may_persist": false,
+    "may_reserve": false,
+    "may_share_map": false,
+    "may_sleep": false,
+    "may_transfer_property": false,
+    "may_visit": false,
+    "native_executed": false
+  },
+  "examples": {
+    "adult_explicitly_invited_public_meeting": {
+      "acquaintance": "known_neighbor",
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": "bogiston_tea_yard_0_0",
+      "reason": "invited_public_meet_fixture",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "directed_coworker_introduction": {
+      "acquaintance": "known_coworker",
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "locally_observed_acquaintance",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "directed_introduced": {
+      "acquaintance": "acquaintance",
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "locally_observed_acquaintance",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "directed_neighbor_introduction": {
+      "acquaintance": "known_neighbor",
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "locally_observed_acquaintance",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "directed_self_reported_relative": {
+      "acquaintance": "reported_relative",
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "locally_observed_acquaintance",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "familiar_public_spot_after_presence": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": "bogiston_tea_yard_0_0",
+      "reason": "witnessed_public_place_fixture",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "mavluda_supported_bed": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": "bog_home_01_bed_2",
+      "reason": "own_bed_fixture",
+      "roles_of_other": [],
+      "room_index": 2,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "navruz_child": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "documented_direct_relationship",
+      "roles_of_other": [
+        "child"
+      ],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "source_fact"
+    },
+    "navruz_partner": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "documented_direct_relationship",
+      "roles_of_other": [
+        "partner"
+      ],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "source_fact"
+    },
+    "navruz_unknown": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "no_direct_knowledge",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "unknown"
+    },
+    "p023_guardian_and_grandparent": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "documented_direct_relationship",
+      "roles_of_other": [
+        "grandparent",
+        "guardian"
+      ],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "source_fact"
+    },
+    "p023_old_home_not_active": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "historical_home_not_in_stock",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "hold"
+    },
+    "p023_wards_and_grandchildren": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "documented_direct_relationship",
+      "roles_of_other": [
+        "grandchild",
+        "ward"
+      ],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "source_fact"
+    },
+    "shared_living_room_family_greet": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "own_shared_room_greeting_fixture",
+      "roles_of_other": [
+        "partner"
+      ],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "tired_adult_selects_inert_own_rest_advice": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": "bog_home_01_bed_1",
+      "reason": "own_bed_fixture",
+      "roles_of_other": [],
+      "room_index": 1,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    },
+    "unfamiliar_same_village_generic_greeting": {
+      "acquaintance": null,
+      "effects": {
+        "may_activate": false,
+        "may_emit_audio_or_ui": false,
+        "may_enter": false,
+        "may_greet": false,
+        "may_move": false,
+        "may_mutate": false,
+        "may_persist": false,
+        "may_reserve": false,
+        "may_share_map": false,
+        "may_sleep": false,
+        "may_transfer_property": false,
+        "may_visit": false,
+        "native_executed": false
+      },
+      "owner": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+      "place": null,
+      "reason": "generic_public_greeting_fixture",
+      "roles_of_other": [],
+      "room_index": null,
+      "schema": "orom.lr118.household-scope-advice/1",
+      "status": "advice"
+    }
+  },
+  "not_tested_or_claimed": [
+    "native execution",
+    "actual residents' positions or behaviour",
+    "actual loaded geometry or access",
+    "real profiles/slots/save compatibility",
+    "engine wiring",
+    "J3/J4/SC001",
+    "delivery/build/APK"
+  ],
+  "owner_blob_parent_verified": "07055a69bb9c6cb1a373de87093db454b3e4b159",
+  "owner_cut": "581417ae9a2ee74cf9ee2a1ce651c755d609f1cd",
+  "pins": {
+    "canon/bogiston_p023_home.gd": {
+      "bytes": 7928,
+      "git_blob": "39d5387244ea1eea582305d71ae207cd79af45bb",
+      "sha256": "a4964ea75fb87bfa83bd2854e020bb1b856421b3e106d6bc53a2baeb21b96a41"
+    },
+    "canon/roster.v1.json": {
+      "bytes": 43112,
+      "git_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+      "sha256": "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298"
+    },
+    "canon/rural_home_plots.gd": {
+      "bytes": 9197,
+      "git_blob": "870bc3b11228538cc36c0acf0bd657d8b723c0ba",
+      "sha256": "de3b66f6ee03e31ed0dbae43576f894198b3f53af80ff0ff7f6d4d1039157fb9"
+    },
+    "game/dialogue.gd": {
+      "bytes": 4131,
+      "git_blob": "da6eda51185401c3a3f58f456108900048f5a51c",
+      "sha256": "6ef4f6e350867df105150db40ee42c4ac9ba70ca72dc646b9aaec8a56b30b05b"
+    },
+    "game/rural_anchors.gd": {
+      "bytes": 8093,
+      "git_blob": "a5edddadcb965966cfd486ade0e2e18bea0a62e7",
+      "sha256": "d023c20e887d8d03b3bd4af8313215f4a0ef7c2c0b299d6152921b8ba0541e08"
+    },
+    "game/rural_layout.gd": {
+      "bytes": 21327,
+      "git_blob": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+      "sha256": "f74c2ddae4e480614f88a3774c5a2d31e30690ff4f1923f171ec010f278680e9"
+    },
+    "game/rural_life.gd": {
+      "bytes": 55467,
+      "git_blob": "cc3825b8d62d5815b484ffdf8ab3e0f6f71df3e5",
+      "sha256": "db4b21f3fa30a595bd844ccef97797b79bf56ee74dbabb67159888ce0c681fea"
+    },
+    "game/rural_profiles.gd": {
+      "bytes": 3547,
+      "git_blob": "8b47994b494d00da86306b1e89550546bb50d8bc",
+      "sha256": "e70f8d558968cde63727e885c5276b914553271f35dc08fdde4c4b195d47715d"
+    },
+    "game/rural_resident.gd": {
+      "bytes": 778,
+      "git_blob": "64261fbea89a434f4c512c09dd50fc46f8140aae",
+      "sha256": "cc4d46a3d7479506f5a2b0bd3d607b522429af4ba89b8b05d92a99b123e3db13"
+    },
+    "game/rural_residents.gd": {
+      "bytes": 9747,
+      "git_blob": "f0db6ae43a335579b6c07f6d4d44a64e78c687b1",
+      "sha256": "4760bed04cb7bfe7011d234ec24eb2ba0040ee641784252d6f36463713532ccb"
+    },
+    "game/settlement.gd": {
+      "bytes": 30759,
+      "git_blob": "003078c16e148d8c7c7b2734e6f79cf93f2d4276",
+      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+    },
+    "game/village_layout.gd": {
+      "bytes": 1747,
+      "git_blob": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45",
+      "sha256": "6ab63f5cab3e97c5d0ad65170df61a9e381199af2a40173bec331cde3f1085ce"
+    },
+    "game/village_resident.gd": {
+      "bytes": 4029,
+      "git_blob": "df9c3d2bebd9e60fc8cb4273642ce2071212b388",
+      "sha256": "7f590b8543f5aba6aa58806689126044f4314bc4193b9790aab827937e65d55b"
+    },
+    "game/village_residents.gd": {
+      "bytes": 33856,
+      "git_blob": "ea66f577fcf5b2c1a9b21f68c43986a7bd81bbe6",
+      "sha256": "101834a48c531c18b87f187f695059cbb1d9a1e758e7a0acb7298fed1f84a9f8"
+    }
+  },
+  "roster": {
+    "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "edge_kinds": {
+      "grandparent_of": 6,
+      "guardian_of": 12,
+      "parent_of": 137,
+      "partner": 26,
+      "sibling": 4
+    },
+    "historical_bogiston_home_ids_held": [
+      "bog_infill_01",
+      "bog_infill_02",
+      "bog_infill_03"
+    ],
+    "households": 40,
+    "ordered_direct_kin_pairs": 358,
+    "residents": 159,
+    "role_records": 370,
+    "stock_common_room_anchors": 18,
+    "stock_homes": 9,
+    "stock_own_beds": 18,
+    "stock_public_tea_yard_anchors": 12,
+    "stock_residents": 18
+  },
+  "schema": "orom.lr118.household-scope-projection/1",
+  "source_only": true,
+  "status": "AUTHOR_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "stock": {
+    "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+    "tree": "c22088d6472efbd1a9651ac522fd330dc6aa524b"
+  }
+}
