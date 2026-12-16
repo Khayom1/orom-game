@@ -9,21 +9,21 @@
     "alpine_cushion_far.gltf": {
       "bounds": [
         [
-          -0.2216,
+          -0.3028,
           0.0,
-          -0.2275
+          -0.2774
         ],
         [
-          0.2453,
+          0.2953,
           0.21,
-          0.1898
+          0.2657
         ]
       ],
-      "bytes": 4913,
+      "bytes": 8755,
       "canonical": "j3_010_native_vegetation__alpine_cushion_far",
       "materials": 1,
-      "sha256": "cc1e06e9ef0f9e45374920a9b1cbe1b65220dfcd15172dc715a28d00966d18b1",
-      "triangles": 24,
+      "sha256": "846428e9fe5acc7a5e22c1d17bf845ee1aa391ea121e49acb63f8f2aff37119a",
+      "triangles": 48,
       "weight_range": [
         0.0,
         1.0
@@ -55,21 +55,21 @@
     "mountain_juniper_far.gltf": {
       "bounds": [
         [
-          -0.8789,
+          -1.0234,
           0.0,
           -0.9025
         ],
         [
           1.0803,
-          2.82,
-          0.8686
+          3.06,
+          0.9562
         ]
       ],
-      "bytes": 6824,
+      "bytes": 10677,
       "canonical": "j3_010_native_vegetation__mountain_juniper_far",
       "materials": 1,
-      "sha256": "9f402aece7271dbce65120ddab8f99cca52ca1613cbf5eca03e867b90e0c8b5b",
-      "triangles": 36,
+      "sha256": "6e2645dcc413b5f22b1b5d19ddac1ec28ba48a1c95f7ac373db0e24761dc57c2",
+      "triangles": 60,
       "weight_range": [
         0.0,
         1.0
@@ -101,21 +101,21 @@
     "sage_scrub_far.gltf": {
       "bounds": [
         [
-          -0.293,
+          -0.399,
           0.0,
-          -0.317
+          -0.3569
         ],
         [
-          0.3172,
+          0.3572,
           0.48,
-          0.3082
+          0.3789
         ]
       ],
-      "bytes": 6170,
+      "bytes": 11294,
       "canonical": "j3_010_native_vegetation__sage_scrub_far",
       "materials": 1,
-      "sha256": "0be934d0b8aa2a6a28b4f1a02ffbba8dd0bdf519dccfd87dff897b2ca262da2d",
-      "triangles": 32,
+      "sha256": "ea68f809c22c8be0939cc344f694bca5dc30337015c0e498315873ab219d3688",
+      "triangles": 64,
       "weight_range": [
         0.0,
         1.0

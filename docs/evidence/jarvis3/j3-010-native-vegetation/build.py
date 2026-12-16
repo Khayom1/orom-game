@@ -132,17 +132,17 @@ def plants():
    m=Mesh(); n=7 if near else 4
    if label=='mountain_juniper':
     m.box('wood',0,0,0,.17,1.25,.17)
-    for i in range(6 if near else 3):
-     y=i*(.34 if near else .73)+.43; r=1.05-(y-.43)*.28
+    for i in range(6):
+     y=i*.34+.43; r=1.05-(y-.43)*.28
      m.lump('juniper',.19*cos(i*1.62),y,.19*sin(i*1.62),r,.93,r*.78,n,100+i,.14)
      if near: m.lump('tips',r*.29,y+.14,-r*.35,r*.55,.59,r*.53,n,144+i)
    elif label=='sage_scrub':
-    for i in range(9 if near else 4):
-     r=.20 if near else .16; ang=i*2.4
+    for i in range(9 if near else 8):
+     r=.20; ang=i*2.4
      m.lump('sage' if i%3 else 'tips',r*cos(ang),0,r*sin(ang),.19,.31+.17*(i%3)/2,.18,n,201+i,.08)
    else:
-    for i in range(7 if near else 3):
-     ang=i*2.4; r=.14 if near else .09
+    for i in range(7 if near else 6):
+     ang=i*2.4; r=.14
      m.lump('moss' if i%2 else 'tips',r*cos(ang),0,r*sin(ang),.17,.13+.04*(i%3),.15,n,301+i)
    out[label+('_near' if near else '_far')]=m
  return out
