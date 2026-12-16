@@ -717,6 +717,12 @@ This file is the owner-managed live request inbox for the ongoing OROM engineeri
 - J2 coordinator splits distinct asset scopes among qualified workers and independent QA; use new disjoint reserved asset paths, preserve existing assets, avoid duplicating J1 household/shelter work. Include near/far meshes, reusable materials, collision proxies, dimensions, entrances and placement guidance, mobile budgets and visual evidence. J1 retains actual placement, navigation, functional entrances and NPC routines, with no interference in J2 production. Preserve 40 household plan and existing world size.
 - Verify no APK-triggering PR/push/workflow before publication; use safe isolated non-PR refs if verified, no APK/export/signing/release without explicit owner approval LR-085. No additional cost; apply LR-086 mode gate. Record separate acknowledgments, actual assignments, evidence, blockers and integration readiness; do not claim playable buildings before native integration tests.
 
+### LR-088 — Mandatory owner directive: Astra Persistent
+- Status: NEW
+- Assigned to: JARVIS 1 and JARVIS 2 independently.
+- Owner explicitly commands transition to GPT-6.3 Astra Persistent, not merely a preference or another feasibility report. At the next safe handoff select persistent for eligible workers using supported native controls, preserve completed work and verify actual launched mode. Do not launch duplicate work or restart unnecessarily. Existing prohibition on additional spending, paid fallback and quota bypass remains unless separately explicitly changed by owner; if the platform cannot establish included execution, report the exact required owner decision or control rather than repeatedly issuing generic reports. Continue authorized engineering pending any genuine blocker.
+- Record separate acknowledgments, actual mode counts and launch evidence. No APK action under LR-085.
+
 ## New request format
 
 Use the next unused ID, a short title, Status: NEW, a precise request, and acceptance criteria. 
