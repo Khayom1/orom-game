@@ -1,0 +1,134 @@
+{
+  "actual_author_blend_disk_bytes": {
+    "2K_fixture": 28055712,
+    "4K_A05": 43007645,
+    "saved": 14951933
+  },
+  "actual_author_offline_pairs": {
+    "around_1m_portrait": {
+      "bg_0_100_patch_byte_equal_in_RGB": true,
+      "hashes_4K_2K": [
+        "729277bd39662290dc2b6fc9ce11cd1eca08ad7310846caf924e1e8b93e845a9",
+        "2a55e8440020ed6c39237dd6253b3252839bc8fb358b5fa9d0f4a0cdaa635e63"
+      ],
+      "local_scores": {
+        "face": {
+          "PSNR_dB": 47.558638866963236,
+          "mae_display_codes": 0.4411291253613197,
+          "max_delta_pixel_xy_channel": [
+            497,
+            434,
+            0
+          ],
+          "max_display_codes": 49,
+          "p95_display_codes": 2.0,
+          "p99_display_codes": 4.0,
+          "pixels_any_channel_gt_8_codes": 508,
+          "region_xyxy": [
+            249,
+            328,
+            596,
+            769
+          ],
+          "sample_pixels": 153027
+        },
+        "nose_cheeks_lips": {
+          "PSNR_dB": 48.97921839569614,
+          "mae_display_codes": 0.4387064848711962,
+          "max_delta_pixel_xy_channel": [
+            299,
+            645,
+            2
+          ],
+          "max_display_codes": 23,
+          "p95_display_codes": 2.0,
+          "p99_display_codes": 3.0,
+          "pixels_any_channel_gt_8_codes": 114,
+          "region_xyxy": [
+            265,
+            478,
+            572,
+            704
+          ],
+          "sample_pixels": 69382
+        }
+      },
+      "matching_recorded_camera_and_samples": true,
+      "recorded_focal_mm": 85.0
+    },
+    "around_5m_fullbody": {
+      "bg_0_100_patch_byte_equal_in_RGB": true,
+      "hashes_4K_2K": [
+        "425ec43cab9f6b83872356a96f187ea491261928f69552fcf2dbcba07ddf9fbb",
+        "edceda3bce0a729f9b579566373af508e04d42fc3edce75adaaebdfe30e85dfa"
+      ],
+      "local_scores": {
+        "head_only": {
+          "PSNR_dB": 45.019773018346825,
+          "mae_display_codes": 0.3664783427495292,
+          "max_delta_pixel_xy_channel": [
+            343,
+            243,
+            1
+          ],
+          "max_display_codes": 47,
+          "p95_display_codes": 2.0,
+          "p99_display_codes": 4.0,
+          "pixels_any_channel_gt_8_codes": 28,
+          "region_xyxy": [
+            296,
+            190,
+            355,
+            265
+          ],
+          "sample_pixels": 4425
+        }
+      },
+      "matching_recorded_camera_and_samples": true,
+      "recorded_focal_mm": 61.0
+    }
+  },
+  "checked_exact_3_png_maps": {
+    "albedo": {
+      "png_2K_bytes": 1602873,
+      "png_4K_bytes": 5600511,
+      "sha256_2K": "4b5b2bb1a263fbb333eacf858bd3ada1661e4de431008e35c39488f49cb88e7f",
+      "sha256_4K": "491128e934c871baa67d7aa718ed9aab3eec962ddfa1a8806e25de8824a9ee59"
+    },
+    "micronormal": {
+      "png_2K_bytes": 3119817,
+      "png_4K_bytes": 11680632,
+      "sha256_2K": "4e4136f2c3e71e06ce32f1670b410ad57cf21000cd0480fc31d8ca63b9879ec7",
+      "sha256_4K": "b4129e7078bfb78346bf007c8529cdb86d2f25df7cd3055cc19ad700ec567e33"
+    },
+    "roughness": {
+      "png_2K_bytes": 942070,
+      "png_4K_bytes": 3349902,
+      "sha256_2K": "db5a4ad7bb05173d64209a47466b6061b0a4703056d3447d3011b0e8da320a69",
+      "sha256_4K": "bf6c6c595b981ec1912e009c529125db71221b63579dcdc7acae561f2fb38db3"
+    }
+  },
+  "exact_scene_pins": {
+    "2K_author_fixture": "f67f5b5944421ab00a3f34702c91bd7cd8e5941196ac77321cf8c4048e47db2d",
+    "4K_A05": "baa58fa4f88690ba84c2ba6528de53015c0d418df1012895d9ac74ce3f1748fb"
+  },
+  "grading": "OFFLINE_CANDIDATE_FOR_TESTED_WIDE_SHOT_ONLY; keep master for close and macro",
+  "immutable_receipt_sha256": {
+    "maps": "a0352ca575c68e738a608d4f6bffd84f9aaa1bd82988a14b6d1c0b715f191aab",
+    "mount": "2d67d11eccefc3a6f3c29d9b2d7aaacc25b4fa4f3dfee4719c12eb526bb75d89",
+    "pixels": "3502e784f4c5530b92c019339e9f6c1de480bb2b431547ca9fec29ee14385636"
+  },
+  "limits": "The portrait is around 1m, not a close macro. Recorded same camera and samples plus background control are not direct render-light matrix verification. No temporal LOD switch, native materials/texture formats, Godot Mobile, device, FPS, process/game RAM, VRAM, collisions, art approval or source identity inference.",
+  "schema": "orom.qa.distance-tier-R01/1",
+  "theoretical_uncompressed_three_rgba8_full_mip_bytes_not_resident_memory": {
+    "2K": 67108860,
+    "4K": 268435452
+  },
+  "three_png_disk_or_transfer_bytes": {
+    "2K": 5664760,
+    "4K": 20631045,
+    "pct_saved": 72.5425445002907,
+    "saved": 14966285
+  },
+  "unchanged_4K_subsurface_transport_map": "Both compared author scenes keep 4K SSS; the three-map counts exclude it."
+}

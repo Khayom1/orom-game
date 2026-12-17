@@ -1,0 +1,60 @@
+{
+  "exact_correctness": {
+    "ZIP_writer": "same Python zipfile/DEFLATE-6",
+    "additional_savings_pct_vs_same_naive_zip": 14.698809628424295,
+    "additional_shared_views_transfer_savings_bytes": 6170474,
+    "all_three_cold_restores_byte_direct_equal": true,
+    "input_sources": [
+      {
+        "n": 19912664,
+        "name": "bog_rustam.glb",
+        "sha256": "7881995e9752e5f18907bf29d4e7b164af08ab6812218318a55b046ef068e995"
+      },
+      {
+        "n": 38685768,
+        "name": "bog_rustam_v4.glb",
+        "sha256": "6dd055485033f2fa52e7c91604e191d77f14a50be59eac8ec77f00e812c0561c"
+      }
+    ],
+    "python": "3.12.16",
+    "zlib": "1.4"
+  },
+  "frozen_code_blob": "e3d219d484acc442daef0053a499f3e039d0572d",
+  "frozen_test_blob": "dfecb24456b6de77126985471602e9657c011ee5",
+  "measurements": [
+    {
+      "mode": "plain-build",
+      "restores_source_bytes_direct": true,
+      "transfer_bytes": 41979413,
+      "zip_sha256": "57691fdcb6b0266b551828f786c226f1c97628212757eb6063063c914064fa54"
+    },
+    {
+      "mode": "images-build",
+      "transfer_bytes": 40042403,
+      "zip_sha256": "7c756acbbdd80e1f3708e5d4eb595530248f0e1089270c4a2d1b834ec59c2d54"
+    },
+    {
+      "mode": "views-build",
+      "transfer_bytes": 35808939,
+      "zip_sha256": "f38d31e078ad75e1018f0562e39e53167af8ea25af752fef08155ed2917db3e2"
+    },
+    {
+      "mode": "plain-restore",
+      "transfer_bytes": 41979413,
+      "zip_sha256": "57691fdcb6b0266b551828f786c226f1c97628212757eb6063063c914064fa54"
+    },
+    {
+      "mode": "images-restore",
+      "transfer_bytes": 40042403,
+      "zip_sha256": "7c756acbbdd80e1f3708e5d4eb595530248f0e1089270c4a2d1b834ec59c2d54"
+    },
+    {
+      "mode": "views-restore",
+      "transfer_bytes": 35808939,
+      "zip_sha256": "f38d31e078ad75e1018f0562e39e53167af8ea25af752fef08155ed2917db3e2"
+    }
+  ],
+  "reviewer_receipt_sha256": "a307d16aaecf81074e925b1e3933126d6fd0f95aa26442edd6aa88000582df9c",
+  "schema": "orom.npc.offline-cold-transfer-review/1",
+  "scope": "Byte-exact offline package review of two rejected revisions of the same NPC. No approved art, physical gameplay, measured runtime RAM, VRAM, device, install or entire-roster claims."
+}
