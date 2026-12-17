@@ -1,0 +1,106 @@
+{
+  "scope": "Exact held GLBs only. Counts of referenced encoded texture images and uncompressed RGBA8 base-level arithmetic; not Vulkan/GPU allocation, draw calls, FPS, texture residency, overlap, LOD quality, Android testing or device acceptance. No file optimization or physics changes.",
+  "assets": [
+    {
+      "actor": "Rustam",
+      "sha256": "14575b5b37b3b44baf600158a596037ada83dd8e0aab07543f830eef45b36704",
+      "portable_bytes": 23103268,
+      "actual_mesh_nodes": 39,
+      "distinct_primitives": 46,
+      "position_vertices_by_primitive": 192617,
+      "triangles": 295573,
+      "referenced_image_count": 10,
+      "embedded_referenced_images_bytes": 11111099,
+      "uncompressed_equivalent_rgba8_base_level_bytes": 207702016,
+      "image_sizes_formats": {
+        "192x192/WEBP": 1,
+        "768x768/JPEG": 1,
+        "384x384/JPEG": 3,
+        "4096x4096/WEBP": 3,
+        "128x4/WEBP": 1,
+        "1024x512/WEBP": 1
+      }
+    },
+    {
+      "actor": "Mavluda",
+      "sha256": "9d926ed8e4102b5dc85fdea4bd0034e8f0161c3fedc74a5eff77897b7da6b4b4",
+      "portable_bytes": 6585512,
+      "actual_mesh_nodes": 27,
+      "distinct_primitives": 34,
+      "position_vertices_by_primitive": 75322,
+      "triangles": 117846,
+      "referenced_image_count": 13,
+      "embedded_referenced_images_bytes": 1409028,
+      "uncompressed_equivalent_rgba8_base_level_bytes": 13436928,
+      "image_sizes_formats": {
+        "1024x768/WEBP": 3,
+        "128x4/WEBP": 1,
+        "1024x512/WEBP": 1,
+        "128x128/WEBP": 1,
+        "256x256/WEBP": 7
+      }
+    },
+    {
+      "actor": "Mahina",
+      "sha256": "23f6f73166517093df7deca7aef355c3e16743ceb527ddb7c2d217972f66646e",
+      "portable_bytes": 5780948,
+      "actual_mesh_nodes": 26,
+      "distinct_primitives": 33,
+      "position_vertices_by_primitive": 66424,
+      "triangles": 105046,
+      "referenced_image_count": 11,
+      "embedded_referenced_images_bytes": 1153786,
+      "uncompressed_equivalent_rgba8_base_level_bytes": 7145472,
+      "image_sizes_formats": {
+        "768x640/PNG": 2,
+        "128x4/PNG": 1,
+        "768x512/PNG": 1,
+        "128x128/PNG": 1,
+        "256x256/PNG": 6
+      }
+    },
+    {
+      "actor": "Mehrzod",
+      "sha256": "13a95e6ab298ed35dd70c7412e1038e7cecf6a3b42853211d8739d389efc1eb3",
+      "portable_bytes": 5718396,
+      "actual_mesh_nodes": 24,
+      "distinct_primitives": 31,
+      "position_vertices_by_primitive": 70535,
+      "triangles": 110943,
+      "referenced_image_count": 4,
+      "embedded_referenced_images_bytes": 887125,
+      "uncompressed_equivalent_rgba8_base_level_bytes": 5113856,
+      "image_sizes_formats": {
+        "768x576/PNG": 2,
+        "128x4/PNG": 1,
+        "768x512/PNG": 1
+      }
+    },
+    {
+      "actor": "Davron",
+      "sha256": "0b7df3b8a1614317b642f3b56dfd68f5b518af907cbd0777dcef0c6a95c60a71",
+      "portable_bytes": 7538184,
+      "actual_mesh_nodes": 26,
+      "distinct_primitives": 32,
+      "position_vertices_by_primitive": 77114,
+      "triangles": 120550,
+      "referenced_image_count": 13,
+      "embedded_referenced_images_bytes": 2237745,
+      "uncompressed_equivalent_rgba8_base_level_bytes": 19728384,
+      "image_sizes_formats": {
+        "1280x1024/PNG": 3,
+        "128x4/PNG": 1,
+        "1024x512/PNG": 1,
+        "128x128/PNG": 1,
+        "256x256/PNG": 7
+      }
+    }
+  ],
+  "totals": {
+    "portable_bytes": 48726308,
+    "triangles": 749958,
+    "embedded_referenced_images_bytes": 16798783,
+    "uncompressed_equivalent_rgba8_base_level_bytes": 253126656
+  },
+  "interpretation": "Rustam alone accounts for about 82% of the five-asset decoded RGBA8 arithmetic and 39% of their listed primitive triangles. Three 4096-square maps alone contribute 192 MiB uncompressed base-level equivalent. Start future reversible medium-distance texture/mesh LOD A/B with Rustam, preserving the held close hero, unchanged rig/reproducible gait, and material decode qualifications. This is not a memory budget or FPS result."
+}
