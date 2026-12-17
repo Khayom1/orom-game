@@ -7,15 +7,15 @@
     "audio": "Python 3 deterministic synthesis + FFmpeg libvorbis"
   },
   "regenerate": [
-    "blender --background --python tools/build_rural_pickup.py",
+    "tools/dehqon_refinement/rebuild.sh <exact-a73-dehqon.glb> <empty-output-folder>; see its README",
     "python3 tools/rural_pickup_audio.py",
     "python3 tools/rural_vehicle_assets.py --write-manifest"
   ],
   "assets": [
     {
       "path": "assets/rural_vehicle/rural_pickup.glb",
-      "bytes": 947300,
-      "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f"
+      "bytes": 867444,
+      "sha256": "9a73f4fc9b0368c33e8b2182eedcd45e4b393c92d681521a98e06def60ec9c5f"
     },
     {
       "path": "assets/rural_vehicle/audio/engine.ogg",
@@ -55,14 +55,49 @@
       "sha256": "6ea584a7593a4c3ef313ba68418df298b894f7d6a1949c2fb44d5883da6ec44a"
     },
     {
+      "path": "tools/dehqon_refinement/README.md",
+      "bytes": 1239,
+      "sha256": "098e52d74449994b590b95fce04f9234f6b268088ac32c298ce63902ca52e12e"
+    },
+    {
+      "path": "tools/dehqon_refinement/dehqon_body.py",
+      "bytes": 14116,
+      "sha256": "8bd5635207ebe96154031d191ca9161e2f6f505bc1f1f9b0060b3aeda2737752"
+    },
+    {
+      "path": "tools/dehqon_refinement/dehqon_trim.py",
+      "bytes": 8189,
+      "sha256": "8753322e18e218538daf705e133722d7aaf68e146072f96fa7f6ccfd2b909ff7"
+    },
+    {
+      "path": "tools/dehqon_refinement/merge_dehqon.py",
+      "bytes": 10834,
+      "sha256": "71a89cc7cd5694bbbc110e7bc974fb3f47c353a9a3a779104db708903b38df03"
+    },
+    {
+      "path": "tools/dehqon_refinement/rebuild.sh",
+      "bytes": 1361,
+      "sha256": "eb9fb099bd29635db39deaee33c147842f458ac1b7a06a89d4a27e27d946c0de"
+    },
+    {
+      "path": "tools/dehqon_refinement/source.patch",
+      "bytes": 8941,
+      "sha256": "58724bfcc797a43033503867def6f50a29338277cc430145209ef0cdcfc68cba"
+    },
+    {
+      "path": "tools/dehqon_refinement/source.sha256",
+      "bytes": 171,
+      "sha256": "e2a8ff99ee36a679ac28d983463607f02295830a5a1100ea89d1877e9ee0c504"
+    },
+    {
       "path": "tools/rural_pickup_audio.py",
       "bytes": 2758,
       "sha256": "4c56ca627c71228c2c40aea41743405c9eb04cc0fca15ceff6cf85f61368b43e"
     },
     {
       "path": "tools/rural_vehicle_assets.py",
-      "bytes": 3415,
-      "sha256": "999ddf3caccfbeeeb0ef15904041daa6e8373261e775c03a5c3547026a7c292d"
+      "bytes": 3752,
+      "sha256": "e292ec364a34f5f9926902e3aa4d371057f1f48407f14b01e8b6e8f6a2869dac"
     },
     {
       "path": "assets/rural_vehicle/LICENSE.txt",
@@ -75,10 +110,5 @@
       "sha256": "83972d86105b7278f19d38ccd34e68b56383f3d2e696642ad68af96b2a84564e"
     }
   ],
-  "limits": "A source hash verifies the authored recipe; this does not assert cross-version bit-identical Blender or Vorbis encoding. Rebuilt binaries must be inspected, tested and re-pinned.",
-  "steering_rim_successor": {
-    "tool": "tools/steering_quality_rim_patch.py",
-    "proof": "assets/vehicles/instruments/rim_patch.json",
-    "method": "Existing original BIN and positions retained; only rim indices/normals appended. Historical Blender generation metadata above is unchanged; no new Blender re-export was performed."
-  }
+  "limits": "A source hash verifies the authored recipe; this does not assert cross-version bit-identical Blender or Vorbis encoding. Rebuilt binaries must be inspected, tested and re-pinned."
 }

@@ -3,6 +3,7 @@ extends Node3D
 ## metres in the existing world; no beach/cottage placement is modified here.
 const Layout = preload("res://game/village_layout.gd")
 const Model = preload("res://game/model.gd")
+const Somon = preload("res://game/somon_joinery.gd")
 const Door = preload("res://game/settlement_door.gd")
 const OwnedCar = preload("res://game/village_vehicle.gd")
 const Nature = preload("res://game/nature.gd")
@@ -244,7 +245,7 @@ func _lamp(node: Node3D, art: RefCounted, at: Vector3, inside := true) -> void:
 	node.add_child(lamp)
 	lights.append(lamp)
 
-func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, openings: Array, accent: Color) -> void:
+func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, openings: Array, accent: Color, somon:=false) -> void:
 	var last := -6.0
 	for window in openings:
 		var x: float = window[0]
@@ -257,21 +258,25 @@ func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, ope
 		if sill>0:
 			_solid(art,body,Vector3(x,sill*0.5,z),Vector3(width,sill,0.20),PLASTER)
 			Model.collider(body,Vector3(x,(sill+top)*0.5,z),Vector3(width,top-sill,0.075))
-			glass.panel(Vector3(x,(sill+top)*0.5,z),Vector3.RIGHT*(width*.5-0.05),Vector3.UP*(top-sill)*.5,Color(0.39,0.57,0.61,0.24),"glass")
-			for edge in [-1,0,1]:art.box(Vector3(x+edge*(width*.5-0.04),(sill+top)*.5,z),Vector3(.065,top-sill+.08,.25),accent)
-			for h in [sill,top,(sill+top)*.5]:art.box(Vector3(x,h,z),Vector3(width+.08,.065,.25),accent)
-			art.box(Vector3(x,sill-.055,z-0.10),Vector3(width+.24,.09,.36),WOOD,"cedar")
-			var inner_z := z+(.18 if z<0 else -.18)
-			art.rod(Vector3(x-width*.5-.1,top+.10,inner_z),Vector3(x+width*.5+.1,top+.10,inner_z),.018,DARK,"metal",6)
-			for edge in [-1,1]:
-				for fold in 4:
-					art.box(Vector3(x+edge*(width*.5-.06-fold*.075),(sill+top)*.5,inner_z+sin(fold*PI*.5)*.025),Vector3(.08,top-sill,.027),Color("d4ccb8"))
+			if somon and z<0.0:Somon.recessed_window(art,glass,x,width,sill,top,z)
+			else:
+				glass.panel(Vector3(x,(sill+top)*0.5,z),Vector3.RIGHT*(width*.5-0.05),Vector3.UP*(top-sill)*.5,(Color(.51,.58,.57,.138) if somon else Color(0.39,0.57,0.61,0.24)),"glass")
+				var frame := Color("526964") if somon else accent
+				for edge in [-1,0,1]:
+					art.box(Vector3(x+edge*(width*.5-0.04),(sill+top)*.5,z),Vector3(.041 if somon else .065,top-sill+.08,.205 if somon else .25),frame)
+				for h in [sill,top,(sill+top)*.5]:art.box(Vector3(x,h,z),Vector3(width+.023 if somon else width+.08,.044 if somon else .065,.198 if somon else .25),frame)
+				if not somon:art.box(Vector3(x,sill-.055,z-0.10),Vector3(width+.24,.09,.36),WOOD,"cedar")
+				var inner_z := z+(.18 if z<0 else -.18)
+				art.rod(Vector3(x-width*.5-.1,top+.10,inner_z),Vector3(x+width*.5+.1,top+.10,inner_z),.018,DARK,"metal",6)
+				for edge in [-1,1]:
+					for fold in 4:
+						art.box(Vector3(x+edge*(width*.5-.06-fold*.075),(sill+top)*.5,inner_z+sin(fold*PI*.5)*.025),Vector3(.08,top-sill,.027),Color("d4ccb8"))
 		_solid(art,body,Vector3(x,(2.9+top)*.5,z),Vector3(width,2.9-top,.20),PLASTER)
 		last = x+width*.5
 	if last<6:
 		_solid(art,body,Vector3((last+6)*.5,1.45,z),Vector3(6-last,2.9,.20),PLASTER)
 
-func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D, accent: Color) -> void:
+func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D, accent: Color, somon := false) -> void:
 	_solid(art,body,Vector3(0,-.15,-.9),Vector3(12.5,.30,12.7),Color("c6bc9e"),"stone")
 	# The physical grade stays flush. A 16 mm finish prevents the terrain's
 	# coplanar surface from showing through the interior and covered porch.
@@ -279,8 +284,8 @@ func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D
 	art.box(Vector3(0,.008,-6.22),Vector3(12.3,.016,2.05),Color("b6b2a3"),"stone")
 	_floor_bounds.append(_bounds(node,AABB(Vector3(-6.25,-.2,-7.25),Vector3(12.5,.4,12.7))))
 	_roof_bounds.append(_bounds(node,AABB(Vector3(-6.45,-.25,-7.4),Vector3(12.9,3.2,13.2))))
-	_wall(art,glass,body,-5.2,[[-3.6,1.7,0.0,2.25],[0.0,2.2,.88,2.22],[3.75,1.9,.88,2.22]],accent)
-	_wall(art,glass,body,5.2,[[-3.0,2.0,.96,2.22],[3.0,2.0,.96,2.22]],accent)
+	_wall(art,glass,body,-5.2,[[-3.6,1.7,0.0,2.25],[0.0,2.2,.88,2.22],[3.75,1.9,.88,2.22]],accent,somon)
+	_wall(art,glass,body,5.2,[[-3.0,2.0,.96,2.22],[3.0,2.0,.96,2.22]],accent,somon)
 	for side in [-1,1]:
 		_solid(art,body,Vector3(side*6.0,1.45,0),Vector3(.20,2.9,10.4),PLASTER)
 		art.box(Vector3(side*6.08,.34,0),Vector3(.08,.66,10.4),Color("bfb59c"),"stone")
@@ -291,20 +296,22 @@ func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D
 		for z in [-7.1,-5.25,0,5.2]:
 			art.beam(Vector3(side*6.0,2.87,z),Vector3(0,4.46,z),.14,.15,WOOD,"cedar")
 		for z in [-7.10,-5.25]:
-			_solid(art,body,Vector3(side*5.8,1.43,z),Vector3(.20,2.86,.20),DARK,"cedar")
+			if somon:Model.collider(body,Vector3(side*5.8,1.43,z),Vector3(.20,2.86,.20))
+			else:_solid(art,body,Vector3(side*5.8,1.43,z),Vector3(.20,2.86,.20),DARK,"cedar")
 			art.beam(Vector3(side*5.8,2.18,z),Vector3(side*5.22,2.87,z),.11,.12,WOOD,"cedar")
 	art.box(Vector3(0,4.52,-.96),Vector3(.18,.13,13.32),DARK,"cedar")
 	art.triangle(Vector3(-6,2.9,5.2),Vector3(0,4.45,5.2),Vector3(6,2.9,5.2),PLASTER,"plaster")
 	art.triangle(Vector3(6,2.9,-5.2),Vector3(0,4.45,-5.2),Vector3(-6,2.9,-5.2),PLASTER,"plaster")
 	_solid(art,body,Vector3(0,2.92,0),Vector3(11.9,.14,10.35),LINEN,"cedar")
-	art.box(Vector3(0,2.86,-7.13),Vector3(11.7,.18,.20),DARK,"cedar")
-	# A shallow carved porch frieze is batched with the timber, never per motif.
-	for i in 26:
-		art.box(Vector3(-5.6+i*.44,2.66,-7.14),Vector3(.17,.27,.07),accent,"matte",Basis(Vector3.BACK,PI/4))
+	if not somon:
+		art.box(Vector3(0,2.86,-7.13),Vector3(11.7,.18,.20),DARK,"cedar")
+		# A shallow carved porch frieze is batched with the timber, never per motif.
+		for i in 26:
+			art.box(Vector3(-5.6+i*.44,2.66,-7.14),Vector3(.17,.27,.07),accent,"matte",Basis(Vector3.BACK,PI/4))
 	_door(node,Vector3(-3.6,0,-5.36),accent)
 	_lamp(node,art,Vector3(-4.82,2.02,-5.40),false)
 	# Rain chain and small stone drain terminate outside the clear doorway.
-	for y in 15:art.rod(Vector3(5.7,.20+y*.18,-7.1),Vector3(5.7,.33+y*.18,-7.1),.025,Color("8b826d"),"metal",6)
+	for y in (0 if somon else 15):art.rod(Vector3(5.7,.20+y*.18,-7.1),Vector3(5.7,.33+y*.18,-7.1),.025,Color("8b826d"),"metal",6)
 	art.soft_box(Vector3(5.7,.035,-7.1),Vector3(.42,.07,.42),.03,Color("736d61"),"stone")
 
 func _bench(art: RefCounted, body: StaticBody3D, p: Vector3, yaw: float, accent: Color, length := 1.9) -> void:
@@ -346,9 +353,18 @@ func _build_home(index: int) -> void:
 	var data: Dictionary = home_definitions[index]
 	var node := _root(str(data.id),data.center)
 	var body := StaticBody3D.new();body.collision_layer=1;node.add_child(body)
+	var somon := site_id=="chashmasor" and str(data.id)=="cha_home_01"
 	var structure := _art();var furniture := _art();var glass := _art()
+	var somon_outputs:Dictionary={}
+	if somon:
+		for art in [structure,furniture,glass]:
+			if art.cached_mesh!=null and not art.cached_mesh.has_meta("somon_c06"):
+				art.cached_mesh=null
+			if bake_meshes:
+				somon_outputs[art]=art.bake_path
+				art.bake_path=""
 	var accent: Color = ACCENTS[index]
-	_shell(node,structure,glass,body,accent)
+	_shell(node,structure,glass,body,accent,somon)
 	# Two real private bedrooms, connected by the open living-room corridor.
 	for segment in [[-4.925,2.15],[0.0,4.30],[4.925,2.15]]:
 		_solid(structure,body,Vector3(segment[0],1.45,.7),Vector3(segment[1],2.9,.16),PLASTER)
@@ -384,14 +400,28 @@ func _build_home(index: int) -> void:
 	furniture.box(Vector3(5.24,1.63,-1.3),Vector3(1.1,.09,1.3),DARK,"cedar")
 	for cup in 4:furniture.rod(Vector3(5.12,.98,-2.0+cup*.24),Vector3(5.12,1.10,-2.0+cup*.24),.055,LINEN,"matte",10,.08)
 	if not guest_room:_lamp(node,furniture,Vector3(-.6,2.55,-2.0))
-	_bench(furniture,body,Vector3(2.45,0,-5.70),0,accent,2.5)
+	if somon:Somon.porch_bench(furniture,body,Vector3(2.45,0,-5.70))
+	else:_bench(furniture,body,Vector3(2.45,0,-5.70),0,accent,2.5)
 	seats.append(_seat(node,str(data.id)+"_porch_a",Vector3(1.82,.02,-6.43),0,false))
 	seats.append(_seat(node,str(data.id)+"_porch_b",Vector3(3.08,.02,-6.43),0,false))
-	Model.sign_text(node,Vector3(-3.6,2.56,-5.33),str(data.name),.22,DARK)
-	structure.finish(node,"Пойдевор девор айвон ва бом",182.0)
-	furniture.finish(node,"Мебел ва ҷиҳози хона",28.0)
-	glass.finish(node,"Тирезаҳои шишагӣ",58.0,false)
-	_garden(node,body,accent,index)
+	if somon:
+		Somon.label(node)
+		Somon.exterior(structure)
+	else:Model.sign_text(node,Vector3(-3.6,2.56,-5.33),str(data.name),.22,DARK)
+	var shell:MeshInstance3D=structure.finish(node,"Пойдевор девор айвон ва бом",182.0)
+	var furnishing:MeshInstance3D=furniture.finish(node,"Мебел ва ҷиҳози хона",28.0)
+	var windows:MeshInstance3D=glass.finish(node,"Тирезаҳои шишагӣ",58.0,false)
+	if somon:
+		Somon.finishes(shell)
+		if bake_meshes:
+			for pair in [[structure,shell],[furniture,furnishing],[glass,windows]]:
+				var mesh:Mesh=pair[1].mesh
+				var path:String=somon_outputs[pair[0]]
+				mesh.set_meta("somon_c06",true)
+				DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+				if ResourceSaver.save(mesh,path,ResourceSaver.FLAG_COMPRESS)!=OK:
+					push_error("Cannot bake C01 housing mesh: "+path)
+	_garden(node,body,accent,index,somon)
 	var entry := node.to_global(Vector3(-3.6,.02,-6.0))
 	var yard := node.to_global(Vector3(-3.6,.02,-9.0))
 	homes.append({"id":str(data.id),"name":str(data.name),"household":str(data.household),"entry":entry,"yard":yard,"indoor_bounds":_bounds(node,AABB(Vector3(-5.88,-.15,-5.08),Vector3(11.76,3,10.16))),"seats":seats,"beds":beds})
@@ -436,7 +466,7 @@ func _guest_room(node: Node3D, furniture: RefCounted, body: StaticBody3D, data: 
 			furniture.box(Vector3(x,.039,z),Vector3(.14,.007,.14),LINEN,"matte",weave)
 	_lamp(node,furniture,Vector3(.62,2.52,-2.35))
 
-func _fence(art: RefCounted, body: StaticBody3D, a: Vector3, b: Vector3) -> void:
+func _fence(art: RefCounted, body: StaticBody3D, a: Vector3, b: Vector3, somon:=false) -> void:
 	var direction := (b-a).normalized()
 	var yaw := atan2(-direction.z,direction.x)
 	var axis := Basis(Vector3.UP,yaw)
@@ -445,16 +475,22 @@ func _fence(art: RefCounted, body: StaticBody3D, a: Vector3, b: Vector3) -> void
 	for i in int(ceil(length/.36))+1:
 		var at := a.lerp(b,float(i)/float(ceili(length/.36)))
 		art.box(at+Vector3.UP*.47,Vector3(.095,.94,.065),WOOD,"cedar",axis)
-		art.soft_box(at+Vector3.UP*.95,Vector3(.115,.08,.10),.025,DARK,"cedar",axis)
+		if somon:Somon.fence_cap(art,at+Vector3.UP*.95,axis)
+		else:art.soft_box(at+Vector3.UP*.95,Vector3(.115,.08,.10),.025,DARK,"cedar",axis)
 	Model.collider(body,(a+b)*.5+Vector3.UP*.48,Vector3(length,.96,.12),axis)
 
-func _garden(node: Node3D, body: StaticBody3D, accent: Color, seed_index: int) -> void:
+func _garden(node: Node3D, body: StaticBody3D, accent: Color, seed_index: int, somon:=false) -> void:
 	var art := _art()
+	var garden_path:String=art.bake_path
+	if somon:
+		if art.cached_mesh!=null and not art.cached_mesh.has_meta("somon_c06"):
+			art.cached_mesh=null
+		if bake_meshes:art.bake_path=""
 	var rear:=7.6 if site_id=="sarband" else 11.2
 	for side in [-1,1]:
-		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*8.35,0,rear))
-		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*6.0,0,-11.7))
-	_fence(art,body,Vector3(-8.35,0,rear),Vector3(8.35,0,rear))
+		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*8.35,0,rear),somon)
+		_fence(art,body,Vector3(side*8.35,0,-11.7),Vector3(side*6.0,0,-11.7),somon)
+	_fence(art,body,Vector3(-8.35,0,rear),Vector3(8.35,0,rear),somon)
 	# A wide front opening leaves enough clearance for the owned SUV and people.
 	for side in [-1,1]:
 		for z in [-8.7,-3.3]:
@@ -469,8 +505,15 @@ func _garden(node: Node3D, body: StaticBody3D, accent: Color, seed_index: int) -
 				if plant%3==0:art.rod(p+Vector3.UP*.20,p+Vector3.UP*.27,.058,accent,"matte",7,.04)
 	# Pedestrian route is flush, with irregular paving joints around the porch.
 	art.box(Vector3(-3.6,.010,-9.48),Vector3(2.2,.018,4.6),Color("b8b49e"),"stone")
-	for k in 6:art.box(Vector3(-3.6,.021,-7.5-k*.68),Vector3(2.2,.004,.014),Color("8e8b79"))
-	art.finish(node,"Боғча деворча ва сангфарш",62.0)
+	for k in (0 if somon else 6):art.box(Vector3(-3.6,.021,-7.5-k*.68),Vector3(2.2,.004,.014),Color("8e8b79"))
+	var paved:MeshInstance3D=art.finish(node,"Боғча деворча ва сангфарш",62.0)
+	if somon:
+		Somon.finishes(paved,true)
+		if bake_meshes:
+			paved.mesh.set_meta("somon_c06",true)
+			DirAccess.make_dir_recursive_absolute(garden_path.get_base_dir())
+			if ResourceSaver.save(paved.mesh,garden_path,ResourceSaver.FLAG_COMPRESS)!=OK:
+				push_error("Cannot bake C01 garden mesh: "+garden_path)
 	# Keep the full branch envelope beyond the rear wall/roof, not just the trunk.
 	var tree_z:=5.8 if site_id=="sarband" else 9.5
 	var placements := [Transform3D(Basis(Vector3.UP,seed_index)*(.60 if site_id=="sarband" else .90),Vector3(-7.0,0,tree_z)),Transform3D(Basis(Vector3.UP,1.7+seed_index)*(.58 if site_id=="sarband" else .86),Vector3(7.0,0,tree_z))]

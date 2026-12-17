@@ -54,8 +54,18 @@
     },
     {
       "file": "game/settlement.gd",
-      "bytes": 30759,
-      "sha256": "faeb661ac85296ef1e3f7035eb840c26ceb6009da3b09bfffae92ce59e6c5f03"
+      "bytes": 32906,
+      "sha256": "0d12170e405efc98b83b832d524c9baad95c98c749a03c19d6eb42abaaa3ea39"
+    },
+    {
+      "file": "game/somon_joinery.gd",
+      "bytes": 10314,
+      "sha256": "08327efc2ff95fcc6b3f962d39541774cd5c2e031caf92925ebe35911f901917"
+    },
+    {
+      "file": "shaders/somon_house_finish.gdshader",
+      "bytes": 3311,
+      "sha256": "42b4a9d7709b91db0c36160684ffc65026ffaa2e765c209bc62d7ca4ee6e874c"
     },
     {
       "file": "game/model.gd",

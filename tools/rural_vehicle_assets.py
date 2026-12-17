@@ -18,6 +18,10 @@ ASSETS = ["assets/rural_vehicle/rural_pickup.glb"] + [
 ]
 SOURCES = [
     "tools/build_rural_pickup.py", "tools/rural_meshlib.py",
+    "tools/dehqon_refinement/README.md", "tools/dehqon_refinement/dehqon_body.py",
+    "tools/dehqon_refinement/dehqon_trim.py",
+    "tools/dehqon_refinement/merge_dehqon.py", "tools/dehqon_refinement/rebuild.sh",
+    "tools/dehqon_refinement/source.patch", "tools/dehqon_refinement/source.sha256",
     "tools/rural_pickup_audio.py", "tools/rural_vehicle_assets.py",
     "assets/rural_vehicle/LICENSE.txt", "game/rural_carry_visual.gd",
 ]
@@ -40,7 +44,7 @@ def main() -> None:
             "originality": "Original unbranded utility pickup and synthetic audio. No third-party model, recording, manufacturer badge, or API output.",
             "source_tools": {"geometry": "Blender 4.3.2 glTF exporter", "audio": "Python 3 deterministic synthesis + FFmpeg libvorbis"},
             "regenerate": [
-                "blender --background --python tools/build_rural_pickup.py",
+                "tools/dehqon_refinement/rebuild.sh <exact-a73-dehqon.glb> <empty-output-folder>; see its README",
                 "python3 tools/rural_pickup_audio.py",
                 "python3 tools/rural_vehicle_assets.py --write-manifest",
             ],

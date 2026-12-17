@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'assets/rural/manifest.json'
 SOURCES = ['game/rural_layout.gd', 'game/rural_world.gd', 'game/rural_highland_stop.gd', 'game/orchard_lod.gd', 'game/rural_bridge.gd', 'game/rural_banks.gd',
-           'game/world_stream.gd', 'game/settlement.gd', 'game/model.gd', 'game/nature.gd',
+           'game/world_stream.gd', 'game/settlement.gd', 'game/somon_joinery.gd', 'shaders/somon_house_finish.gdshader', 'game/model.gd', 'game/nature.gd',
            'shaders/rural_terrain.gdshader', 'shaders/terrain.gdshader',
            'shaders/terrain_quality_projection.gdshaderinc',
            'shaders/rural_stream.gdshader', 'shaders/rural_rushes.gdshader',

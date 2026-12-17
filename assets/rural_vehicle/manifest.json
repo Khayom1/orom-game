@@ -5,8 +5,8 @@
   "source": "tools/build_rural_pickup.py",
   "helpers": "tools/rural_meshlib.py",
   "file": "rural_pickup.glb",
-  "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f",
-  "bytes": 947300,
+  "sha256": "9a73f4fc9b0368c33e8b2182eedcd45e4b393c92d681521a98e06def60ec9c5f",
+  "bytes": 867444,
   "originality": "New original crew-cab pickup geometry with open ribbed cargo bed, short cab roof and downward tailgate; not an SUV recolor or exact manufacturer model.",
   "metres": {
     "length": 5.8,
@@ -117,8 +117,8 @@
     ]
   },
   "limits": "Procedural authored art. Mirrors are reflective surfaces, not live camera feeds. Cargo is visibly secured load with mass/centre-of-mass effect, not individual loose-body crates.",
-  "triangles": 42168,
-  "material_surfaces": 63,
+  "triangles": 37958,
+  "material_surfaces": 68,
   "mesh_groups": [
     "Chassis",
     "Cabin",
@@ -141,5 +141,7 @@
     "CargoCrate"
   ],
   "instrument_refinement": "Obsolete dial-disc/tick indices removed; runtime calibrated instruments behind steering hardware. Original vertex/material/hinge data unchanged; exactproof assets/vehicles/instruments/model_patch.json.",
-  "steering_rim_refinement": "Only fixed-frame rim indices/normals appended. Exact positions, pivots, materials and non-rim geometry retained; reversible proof assets/vehicles/instruments/rim_patch.json. No Blender re-export."
+  "steering_rim_refinement": "Only fixed-frame rim indices/normals appended. Exact positions, pivots, materials and non-rim geometry retained; reversible proof assets/vehicles/instruments/rim_patch.json. No Blender re-export.",
+  "appearance_refinement": "V8 shaped actual narrow hood and moving-door shutline returns, body-color fixed jambs, recessed seals, restrained working trim wear; molded cloth cabin, cowl, exact original gauge sightline, real lamp cups and load area. Exact wheels/steering/wipers/pivots. Simplified crate micro-bevels, no cargo dimension changes.",
+  "appearance_source": "tools/dehqon_refinement/rebuild.sh"
 }

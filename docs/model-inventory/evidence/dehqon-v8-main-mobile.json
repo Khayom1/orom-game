@@ -1,0 +1,46 @@
+{
+	"adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"asset": {
+		"bytes": 867444,
+		"sha256": "9a73f4fc9b0368c33e8b2182eedcd45e4b393c92d681521a98e06def60ec9c5f"
+	},
+	"frames": [
+		{
+			"draw_calls": 74.0,
+			"eye": "(-240.3, 37.10981, 834.1896)",
+			"fov": 48.0,
+			"frame": "res://build/dehqon-bogiston-front.png",
+			"pickup": "[X: (1.0, -0.0, -0.0), Y: (0.0, 0.999995, -0.003217), Z: (0.0, 0.003217, 0.999995), O: (-235.0, 34.67848, 839.9974)]",
+			"primitives": 222813.0,
+			"saved": true,
+			"size": "(1280, 720)",
+			"target": "(-235.0, 35.58847, 839.9945)"
+		},
+		{
+			"draw_calls": 78.0,
+			"eye": "(-230.74, 37.47825, 846.1385)",
+			"fov": 46.0,
+			"frame": "res://build/dehqon-bogiston-bed.png",
+			"pickup": "[X: (1.0, -0.0, -0.0), Y: (0.0, 0.999995, -0.003217), Z: (0.0, 0.003217, 0.999995), O: (-235.0, 34.67848, 839.9974)]",
+			"primitives": 382028.0,
+			"saved": true,
+			"size": "(1280, 720)",
+			"target": "(-235.0, 35.46163, 840.9749)"
+		},
+		{
+			"draw_calls": 213.0,
+			"eye": "(-235.49, 35.59815, 839.8945)",
+			"fov": 77.0,
+			"frame": "res://build/dehqon-bogiston-cabin.png",
+			"pickup": "[X: (1.0, -0.0, -0.0), Y: (0.0, 0.999995, -0.003217), Z: (0.0, 0.003217, 0.999995), O: (-235.0, 34.67848, 839.9974)]",
+			"primitives": 484027.0,
+			"saved": true,
+			"size": "(1280, 720)",
+			"target": "(-235.3, 35.20606, 839.2457)"
+		}
+	],
+	"initial_spawn": "(-235.0, 34.68, 840.0)",
+	"intervention": "player observer moved once; vehicle uses unedited stock main world spawn; not a camera-posed driving claim",
+	"renderer": "mobile",
+	"stock_pickup": "bogiston_pickup"
+}

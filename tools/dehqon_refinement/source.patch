@@ -1,0 +1,122 @@
+--- a/build_rural_pickup.py
++++ b/build_rural_pickup.py
+@@ -22,2 +22,2 @@
+- ('Utility enamel',(.56,.29,.095),.38,.34),('Work graphite',(.035,.041,.044),.06,.67),
+- ('Galvanised steel',(.47,.51,.50),.72,.33),('Rubber',(.022,.025,.027),0,.9),
++ ('Utility enamel',(.56,.29,.095),.13,.504),('Work graphite',(.035,.041,.044),.06,.67),
++ ('Galvanised steel',(.41,.445,.430),.48,.50),('Rubber',(.022,.025,.027),0,.9),
+@@ -28,0 +29,3 @@
++A.material('Amber indicator',(.60,.17,.028),.17,.31)
++A.material('Woven fabric',(.189,.221,.167),0.,.93)
++
+@@ -52 +55 @@
+- box('cab step',(side*.97,-.16,.13),(.18,.09,2.02),'Chassis','Galvanised steel',.02)
++ box('cab step',(side*.97,-.16,.13),(.18,.09,2.02),'Chassis','Work graphite',.02)
+@@ -68,2 +71,2 @@
+- for layer in range(4):
+-  points=[(side*.60,-.31-layer*.015+(.10-layer*.012)*((i/6-1)**2),1.80+(i/6-1)*(.72-layer*.10)) for i in range(13)]
++ for layer in range(3):
++  points=[(side*.60,-.31-layer*.015+(.10-layer*.012)*((i/4-1)**2),1.80+(i/4-1)*(.72-layer*.10)) for i in range(9)]
+@@ -82 +85 @@
+- rod('windscreen pillar',(side*.934,.56,-.91),(side*.79,1.18,-.48),.052,'Chassis','Utility enamel')
++ rod('windscreen pillar',(side*.934,.56,-.91),(side*.79,1.18,-.48),.039,'Chassis','Utility enamel')
+@@ -87,2 +90,2 @@
+- box('rectangular work mirror',(side*1.18,.70,-.63),(.22,.23,.13),group,'Work graphite',.035)
+- box('mirror reflective inset',(side*1.18,.70,-.558),(.175,.18,.010),group,'Galvanised steel',.025)
++ box('rectangular work mirror',(side*1.18,.70,-.63),(.201,.183,.102),group,'Work graphite',.031)
++ box('mirror reflective inset',(side*1.18,.70,-.571),(.168,.145,.008),group,'Galvanised steel',.023)
+@@ -92,2 +94,0 @@
+-  panel('pressed pickup door',[(side*.935,.04,z0+.025),(side*.981,.10,z1-.035),(side*.986,.37,z1),(side*.951,.54,z1),(side*.951,.54,z0),(side*.984,.36,z0)],group,'Utility enamel',.05,.022)
+-  box('door side protection',(side*.994,.20,(z0+z1)*.5),(.025,.065,z1-z0-.16),group,'Work graphite',.008)
+@@ -97,5 +98,2 @@
+-  tube('cab glass gasket',window,.017,group,'Work graphite',6,True)
+-  for i in [1,2,3]:rod('door upper rail',window[i],window[(i+1)%4],.021,group,'Utility enamel',8)
+-  box('recessed work handle',(side*.995,.44,z1-.20),(.028,.074,.24),group,'Work graphite',.015)
+-  rod('handle grip',(side*1.018,.444,z1-.28),(side*1.018,.444,z1-.10),.017,group,'Galvanised steel',8)
+-  box('durable door card',(side*.91,.28,(z0+z1)*.5),(.06,.40,z1-z0-.08),group,'Canvas seat',.025)
++  tube('cab glass gasket',window,.013,group,'Work graphite',6,True)
++  for i in [1,2,3]:rod('door upper rail',window[i],window[(i+1)%4],.017,group,'Utility enamel',8)
+@@ -118 +116 @@
+-panel('front screen',wind,'Chassis','Glass',.008,0);tube('screen seal',wind,.022,'Chassis','Work graphite',8,True)
++panel('front screen',wind,'Chassis','Glass',.008,0);tube('screen seal',wind,.016,'Chassis','Work graphite',8,True)
+@@ -137 +135 @@
+-for x in [-.18,-.09,0,.09,.18]:rod('engine cooling rib',(x,.438,-1.82),(x,.438,-1.25),.011,'Cabin','Work graphite',6)
++for x in [-.18,-.06,.06,.18]:rod('engine cooling rib',(x,.438,-1.82),(x,.438,-1.25),.011,'Cabin','Work graphite',6)
+@@ -145 +142,0 @@
+-for x in [-.42,-.28,-.14,0,.14,.28,.42]:box('grille vertical ribs',(x,.34,-2.343),(.035,.30,.025),'Chassis','Galvanised steel',.008)
+@@ -148,2 +144,0 @@
+- box('rectangular headlight',(side*.72,.39,-2.357),(.35,.18,.014),'FrontLights','Clear lamp reflector',.025)
+- for stripe in range(6):rod('headlight prism',(side*.72-.14+stripe*.055,.31,-2.37),(side*.72-.14+stripe*.055,.47,-2.37),.004,'FrontLights','Galvanised steel',4)
+@@ -157 +151,0 @@
+- panel('sculpted bed outer wall',[(side*.94,.05,1.57),(side*.96,.04,3.08),(side*.965,.54,3.08),(side*.94,.58,1.57)],'CargoBed','Utility enamel',.06,.024)
+@@ -159 +152,0 @@
+- box('bed cap rail',(side*.935,.59,2.33),(.14,.065,1.61),'CargoBed','Galvanised steel',.022)
+@@ -165,2 +158,2 @@
+- rod('bed protection upright',(side*.83,.15,1.63),(side*.83,1.24,1.63),.038,'CargoBed','Galvanised steel',10)
+-rod('protection top crossbar',(-.83,1.24,1.63),(.83,1.24,1.63),.038,'CargoBed','Galvanised steel',10)
++ rod('bed protection upright',(side*.83,.15,1.63),(side*.83,1.24,1.63),.038,'CargoBed','Work graphite',10)
++rod('protection top crossbar',(-.83,1.24,1.63),(.83,1.24,1.63),.038,'CargoBed','Work graphite',10)
+@@ -170 +162,0 @@
+-for i in range(9):box('tailgate emboss',(0,.19+i*.039,3.163),(1.37,.012,.012),'Tailgate','Utility enamel',.002)
+@@ -176 +168 @@
+-box('rear step',(0,.06,3.24),(.75,.05,.28),'Chassis','Galvanised steel',.018)
++box('rear step',(0,.06,3.24),(.75,.05,.28),'Chassis','Work graphite',.018)
+@@ -183 +175 @@
+-# Four distinct shaped canvas seats, ergonomic anchors shared with the player rig.
++# Renamed visual construction only. Existing lap belts and column/pedals retain their anchors.
+@@ -186,8 +177,0 @@
+-  box('seat mounting rail',(x,.02,z),(.43,.12,.50),'Cabin','Work graphite',.018)
+-  box('canvas cushion',(x,.185,z-.12),(.56,.18,.60),'Cabin','Canvas seat',.065)
+-  for sign in [-1,1]:box('seat bolster',(x+sign*.23,.25,z-.13),(.09,.115,.50),'Cabin','Canvas seat',.04)
+-  box('shaped canvas back',(x,.58,z+.16),(.56,.74,.15),'Cabin','Canvas seat',.065,((1,0,0),-.14))
+-  box('back insert',(x,.59,z+.070),(.35,.49,.025),'Cabin','Work graphite',.025,((1,0,0),-.14))
+-  for dx in [-.10,.10]:rod('headrest stalk',(x+dx,.91,z+.22),(x+dx,1.02,z+.22),.011,'Cabin','Galvanised steel',8)
+-  box('canvas headrest',(x,1.02,z+.21),(.34,.22,.13),'Cabin','Canvas seat',.05)
+-  for dz in [-.22,-.09,.04]:rod('canvas seam',(x-.16,.283,z+dz),(x+.16,.283,z+dz),.0018,'Cabin','Work graphite',4)
+@@ -198,8 +181,0 @@
+-box('work dashboard',(0,.51,-.68),(1.65,.25,.39),'Cabin','Work graphite',.075)
+-box('lower dash',(0,.30,-.65),(1.60,.24,.25),'Cabin','Canvas seat',.045)
+-for x in [-.73,-.17,.17,.73]:
+- box('vent surround',(x,.51,-.444),(.16,.12,.025),'Cabin','Galvanised steel',.015)
+- box('vent dark core',(x,.51,-.425),(.13,.09,.012),'Cabin','Work graphite',.008)
+- for y in [.48,.51,.54]:box('vent louvre',(x,y,-.416),(.12,.007,.008),'Cabin','Galvanised steel',.002)
+-box('radio panel',(0,.55,-.445),(.25,.14,.014),'Cabin','Screen glass',.016)
+-for x in [-.12,.12]:rod('radio knob',(x,.49,-.43),(x,.49,-.405),.022,'Cabin','Work graphite',10)
+@@ -207,4 +183,2 @@
+-box('gear gaiter',(0,.28,-.29),(.12,.05,.14),'Cabin','Rubber',.025)
+-rod('manual lever',(0,.31,-.29),(0,.48,-.30),.016,'Cabin','Galvanised steel',10)
+-box('lever knob',(0,.48,-.30),(.07,.06,.08),'Cabin','Work graphite',.023)
+-rod('transfer selector',(.095,.27,-.09),(.095,.39,-.09),.012,'Cabin','Galvanised steel',8)
++rod('manual lever',(0,.31,-.29),(0,.48,-.30),.016,'Cabin','Galvanised steel',9)
++rod('transfer selector',(.095,.27,-.09),(.095,.39,-.09),.012,'Cabin','Galvanised steel',7)
+@@ -261,5 +235,10 @@
+-  box('crate side plank',(side*.275,.075+plank*.12,0),(.025,.09,.40),'CargoCrate','Wood crate',.004)
+-  box('crate end plank',(0,.075+plank*.12,side*.20),(.53,.09,.025),'CargoCrate','Wood crate',.004)
+- for end in [-1,1]:box('crate corner',(side*.255,.19,end*.18),(.045,.38,.045),'CargoCrate','Wood crate',.004)
+-for plank in range(4):box('crate floor plank',(-.21+plank*.14,.018,0),(.12,.035,.39),'CargoCrate','Wood crate',.003)
+-for side in [-1,1]:box('crate lifting rail',(0,.405,side*.20),(.55,.04,.045),'CargoCrate','Wood crate',.004)
++  box('crate side plank',(side*.275,.075+plank*.12,0),(.025,.09,.40),'CargoCrate','Wood crate',0.)
++  box('crate end plank',(0,.075+plank*.12,side*.20),(.53,.09,.025),'CargoCrate','Wood crate',0.)
++ for end in [-1,1]:box('crate corner',(side*.255,.19,end*.18),(.045,.38,.045),'CargoCrate','Wood crate',0.)
++for plank in range(4):box('crate floor plank',(-.21+plank*.14,.018,0),(.12,.035,.39),'CargoCrate','Wood crate',0.)
++for side in [-1,1]:box('crate lifting rail',(0,.405,side*.20),(.55,.04,.045),'CargoCrate','Wood crate',0.)
++
++from dehqon_body import fit
++from dehqon_trim import grain_geometry
++fit(A)
++grain_geometry(A)
+--- a/rural_meshlib.py
++++ b/rural_meshlib.py
+@@ -45,0 +46,5 @@
++        keep=group.startswith(("Wheel","Wiper")) or group=="Steering"
++        # Millimetre-wide chamfers on hidden fittings contribute no silhouette.
++        # Main formed panels and human touch-point edges retain their authored radius.
++        small_family=("cowl microvent","shoulder","ground","divider","armrest","crate","stalk","button","nonslip","pocket throat","teeth","drain","fin","air cleaner")
++        if not keep and bevel<.013 and any(w in name for w in small_family):bevel=0
+@@ -48 +53,5 @@
+-            modifier.width, modifier.segments = bevel, 2
++            modifier.width = bevel
++            # Remove the second bevel segment only from sub-32mm fittings.
++            # Silhouette/larger upholstery radii retain their smooth two-segment shoulders.
++            protected=group.startswith(("Wheel","Wiper")) or group in {"Steering","CargoCrate"}
++            modifier.segments = 2 if protected or bevel > .030 else 1
