@@ -377,7 +377,7 @@ func _step_activity(value: Dictionary,delta: float) -> void:
 			service.stock=int(service.stock)-amount;family.pantry=int(family.pantry)+amount
 			service.served=mini(99999,int(service.served)+1)
 			value.plan_until=clock_seconds
-	elif value.activity=="work" and scheduled_open(value.site):
+	elif scheduled_open(value.site) and _at_service_post(value, str(value.site)):
 		value.work_seconds=minf(999999,float(value.work_seconds)+delta)
 		if value.job in ["baker","tea_host"] and int(service.produced_today)<24:
 			service.production_seconds=minf(30.0,float(service.production_seconds)+delta)
@@ -444,14 +444,24 @@ func notify_event(at: Vector3,loudness: float,kind: StringName) -> void:
 	if _replica or not at.is_finite():return
 	for simulation in near_sites.values():simulation.notify_event(at,loudness,kind)
 
+# Opening and production must recognize the same assigned work post.
+func _at_service_post(value: Dictionary, id: String) -> bool:
+	if value.site != id or value.activity != "work" or not value.arrived:
+		return false
+	var suffix: String
+	match value.job:
+		"baker", "mechanic": suffix = "_staff"
+		"shopkeeper", "tea_host": suffix = "_assistant"
+		_: return false
+	var goal_id := id + suffix
+	return value.goal == goal_id and value.position.distance_to(anchors[id].goals[goal_id].at) < .65
+
 func service_status(id: String) -> Dictionary:
 	if not sites.has(id):return {"open":false,"reason":"unknown_site"}
 	var staffed:=false
 	var staff_ids: Array=[]
 	for value: Dictionary in records.values():
-		if value.site!=id or value.job not in ["baker","shopkeeper","mechanic","tea_host"]:continue
-		var goal_id:=id+("_staff" if value.job in ["baker","mechanic"] else "_assistant")
-		if value.activity=="work" and bool(value.arrived) and value.goal==goal_id and value.position.distance_to(anchors[id].goals[goal_id].at)<.65:
+		if _at_service_post(value, id):
 			staffed=true;staff_ids.append(str(value.id))
 	return {"id":id,"kind":sites[id].service,"name":sites[id].service_name,"open":scheduled_open(id) and staffed,"scheduled":scheduled_open(id),"staff_present":staffed,"staff":staff_ids,"stock":int(services[id].stock),"capacity":int(services[id].capacity),"hours":"06:30–16:30" if sites[id].service=="bakery" else "09:00–17:30","reason":"ready" if scheduled_open(id) and staffed else ("closed_hours" if not scheduled_open(id) else "staff_away")}
 
