@@ -34,6 +34,9 @@ var _boarding_clock := 0.0
 var _exiting := false
 var _exit_point := Vector3.ZERO
 var _paused := false
+var _application_paused := false
+var _application_focused := true
+var _window_focused := true
 var _ready_complete := false
 var _awaiting_exit := false
 var _phone_focus_pending := false
@@ -131,6 +134,7 @@ func setup(owner_game: Node3D) -> void:
 	add_child(objects)
 	objects.setup(game,self)
 	_ready_complete = true
+	if _paused: _update_input()
 
 func handle_action(action: StringName) -> bool:
 	if not _ready_complete: return false
@@ -320,6 +324,7 @@ func _exit_requested(actor: Node3D, point: Vector3) -> void:
 func _physics_process(delta: float) -> void:
 	if not _ready_complete: return
 	_update_input()
+	_update_remote_control_watchdog()
 	if _paused: return
 	var player = game.player
 	# Seat retargeting belongs to the visual, never the actor/collision anchor.
@@ -364,10 +369,14 @@ func _physics_process(delta: float) -> void:
 		active_speaker.set_speech_energy(game.soundscape.speech_energy)
 	_update_remote(delta)
 	_sync_world()
-	if lan.is_host():
-		for i in fleet.size():
-			if int(lan.seat_owners.get(i*4,0))>1 and Time.get_ticks_msec()-int(_fleet_control_times.get(i,0))>550:
-				fleet[i].reset_controls()
+
+func _update_remote_control_watchdog() -> void:
+	if not lan.is_host(): return
+	var now := Time.get_ticks_msec()
+	for i in fleet.size():
+		var driver := int(lan.seat_owners.get(i * Lan.SEATS_PER_VEHICLE, 0))
+		if driver > 1 and (_paused or now - int(_fleet_control_times.get(i, 0)) > 550):
+			fleet[i].reset_controls()
 
 func _clear_pending_hand() -> void:
 	_pending_hand_kind=&"";_pending_hand_target=null;_pending_hand_age=0.0
@@ -677,6 +686,10 @@ func _reconcile_rural_driver() -> void:
 func _remote_controls(id: int, accelerator: float, steer: float, brake: float) -> void:
 	var car_index: int=lan.driver_vehicle(id)
 	if car_index<0 or car_index>=fleet.size(): return
+	# Require a fresh foreground packet without dropping the driver's seat.
+	if _paused:
+		fleet[car_index].reset_controls()
+		return
 	_last_remote_control=Time.get_ticks_msec()
 	_fleet_control_times[car_index]=_last_remote_control
 	fleet[car_index].set_drive_input(accelerator,steer,brake)
@@ -869,17 +882,27 @@ func _play_voice(path: String, at: Vector3, pitch: float) -> void:
 	game.soundscape.voice(path,at,pitch)
 
 func _notification(what: int) -> void:
+	# Resume, application focus and window focus can arrive in any order.
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED: _application_paused = true
+		NOTIFICATION_APPLICATION_RESUMED: _application_paused = false
+		NOTIFICATION_APPLICATION_FOCUS_OUT: _application_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN: _application_focused = true
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT: _window_focused = false
+		NOTIFICATION_WM_WINDOW_FOCUS_IN: _window_focused = true
+		_: return
+	var blocked := _application_paused or not _application_focused or not _window_focused
+	if blocked == _paused: return
+	_paused = blocked
 	if not _ready_complete: return
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		_paused=true
+	if blocked:
+		game.player.reset_motion()
 		_clear_pending_hand()
 		_phone_focus_pending=false
 		if seat==0: vehicle.reset_controls()
+		_update_remote_control_watchdog()
 		if phone!=null: phone.set_focus(false)
-		_update_input()
-	elif what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]:
-		_paused=false
-		_update_input()
+	_update_input()
 
 func _rpc_allowed(id: int,kind: String,interval: int) -> bool:
 	var key := str(id)+":"+kind
