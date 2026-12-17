@@ -1,0 +1,20 @@
+{
+  "actor": "F02M03",
+  "sha256": "6494d627c755f25b525dd7776eb1fa071b9f53dfc29a7ba3d1528ec38b246213",
+  "review": "editorial art review score; not biometric similarity, owner sign-off or phone proof",
+  "scores": {
+    "form": 23,
+    "eyes": 13,
+    "skin": 12,
+    "groom": 11,
+    "dress": 8,
+    "coherence": 8
+  },
+  "total": 75,
+  "render_context": "actual near GLB in isolated front, three-quarter, profile, full and stride frames",
+  "notes": [
+    "Independent close visual review of revised aged character in front, \u00be, profile, full, and walk frame.",
+    "Distinct aged skin and anatomy; scalp and gaze still show game styling.",
+    "This slot is outside F01 and is not counted in the completed first family."
+  ]
+}

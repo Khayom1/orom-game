@@ -1,0 +1,21 @@
+{
+  "actor": "F02M04",
+  "sha256": "97b9d72433f765501a57e60331498046d53a8767397189d7e38eaedb8b259225",
+  "review": "editorial art review score; not biometric similarity, owner sign-off or phone proof",
+  "scores": {
+    "form": 23,
+    "eyes": 15,
+    "skin": 10,
+    "groom": 8,
+    "dress": 9,
+    "coherence": 7
+  },
+  "total": 72,
+  "render_context": "actual near GLB in isolated front, three-quarter, profile, full and stride frames",
+  "notes": [
+    "Distinct adolescent face and body; age selected from roster, appearance designed independently.",
+    "Attached narrow ponytail with directional texture; top still slightly uniform.",
+    "Continuous dressed body, hands and footwear in full render; independent walking cloth checks separate from real phone results.",
+    "This slot is outside F01 and is not counted in the completed first family."
+  ]
+}

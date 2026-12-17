@@ -1,0 +1,20 @@
+{
+  "actor": "F01M02",
+  "sha256": "1a0402a8183859c9e38f6962062e95a6324423852e2490c0be5961d5e04b9298",
+  "review": "editorial art review score; not biometric similarity, owner sign-off or phone proof",
+  "scores": {
+    "form": 24,
+    "eyes": 15,
+    "skin": 11,
+    "groom": 9,
+    "dress": 9,
+    "coherence": 7
+  },
+  "total": 75,
+  "render_context": "actual near GLB in isolated front, three-quarter, profile, full and stride frames",
+  "notes": [
+    "Distinct adult proportions and narrow chin, physically fitted eyes with separate corneas.",
+    "Coherent braid attachment through the profile, with some broad texture along the crown.",
+    "Actual dressed full view and stride maintain visible fingers, no large protruding sock patches."
+  ]
+}

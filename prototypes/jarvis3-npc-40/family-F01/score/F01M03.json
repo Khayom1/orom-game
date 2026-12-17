@@ -1,0 +1,20 @@
+{
+  "actor": "F01M03",
+  "sha256": "db7c1a7c23d0b27f84963f81e954e36c210e3e86aee687b6bf18ea64de45d4d0",
+  "review": "independent editorial art recommendation; not biometric similarity, owner sign-off or phone proof",
+  "scores": {
+    "form": 23,
+    "eyes": 14,
+    "skin": 9,
+    "groom": 11,
+    "dress": 9,
+    "coherence": 6
+  },
+  "total": 72,
+  "render_context": "exact exported GLB in ten detached Cycles frames, views and hashes confirmed independently",
+  "notes": [
+    "Coherent strand-direction and joined fringe materially improve the earlier scalp-like cap, and eyes remain focused.",
+    "Plausible juvenile form and standalone motion. Collar closed in tested frames.",
+    "Some broad strands, muted skin variation and lips still short of full photographic realism."
+  ]
+}

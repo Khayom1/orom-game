@@ -1,0 +1,141 @@
+{
+  "schema": "orom.family-review/1",
+  "household": "F01",
+  "family_appearance_scope": "100% of F01 roster modeled; editorial resemblance-quality estimates only",
+  "complete_families": 1,
+  "family_members": 4,
+  "additional_actors_for_incomplete_F02": 2,
+  "actors": [
+    {
+      "actor": "F01M01",
+      "household": "F01",
+      "age": 37,
+      "art_score": 76,
+      "archive": "F01M01.zip",
+      "bytes": 2409027,
+      "sha256": "eedae8207dfef1ee89140883e9fd72850bfda784f821ba092225ca4f8b1b1e88",
+      "members": [
+        {
+          "file": "F01M01_LOD0.glb",
+          "bytes": 2523636,
+          "sha256": "0e7a5055e2cdad582b28ddca586a87fa56d11eafd373eba27ee0370586883e29"
+        },
+        {
+          "file": "F01M01_LOD1.glb",
+          "bytes": 666048,
+          "sha256": "0c7eb2f0523b6d1587f942dc9e5bd4cd65ea4a35fa587e84354205eeb51fdcae"
+        }
+      ]
+    },
+    {
+      "actor": "F01M02",
+      "household": "F01",
+      "age": 34,
+      "art_score": 75,
+      "archive": "F01M02.zip",
+      "bytes": 1966703,
+      "sha256": "2f35b75682c79060951c3b58b6e116a0a44371cf9ca977006fef9134ec9c347e",
+      "members": [
+        {
+          "file": "F01M02_LOD0.glb",
+          "bytes": 2125704,
+          "sha256": "1a0402a8183859c9e38f6962062e95a6324423852e2490c0be5961d5e04b9298"
+        },
+        {
+          "file": "F01M02_LOD1.glb",
+          "bytes": 523724,
+          "sha256": "320c709d2093bde0bb5784b90986d85a07a350fedc28a3790c93ed68be274ddf"
+        }
+      ]
+    },
+    {
+      "actor": "F01M03",
+      "household": "F01",
+      "age": 10,
+      "art_score": 72,
+      "archive": "F01M03.zip",
+      "bytes": 2170772,
+      "sha256": "28d3df4ae98eae01f98d667e95b3dac4db3f24707020dcd99f8f69cafa3873ad",
+      "members": [
+        {
+          "file": "F01M03_LOD0.glb",
+          "bytes": 2263212,
+          "sha256": "db7c1a7c23d0b27f84963f81e954e36c210e3e86aee687b6bf18ea64de45d4d0"
+        },
+        {
+          "file": "F01M03_LOD1.glb",
+          "bytes": 622584,
+          "sha256": "5033225bf47f1183d92f89c77808019d221edac39197ae604fbd9b067883597a"
+        }
+      ]
+    },
+    {
+      "actor": "F01M04",
+      "household": "F01",
+      "age": 7,
+      "art_score": 72,
+      "archive": "F01M04.zip",
+      "bytes": 2615460,
+      "sha256": "dc1529a69920428ab64168969a1e0770308ee8715ee7f23dc9272f2ffbf10bff",
+      "members": [
+        {
+          "file": "F01M04_LOD0.glb",
+          "bytes": 2602268,
+          "sha256": "2b4843c9fdb4786372976365209bc3f1d4be73d28590b38877e0a9804b6d9bc4"
+        },
+        {
+          "file": "F01M04_LOD1.glb",
+          "bytes": 707000,
+          "sha256": "664c0b88013b7a11ea0ab83c343cb5e79f71a46ec20cf75af6b01ca6a51b019a"
+        }
+      ]
+    },
+    {
+      "actor": "F02M03",
+      "household": "F02",
+      "age": 67,
+      "art_score": 75,
+      "archive": "F02M03.zip",
+      "bytes": 2664712,
+      "sha256": "1fb3ef2fa62bbb73ad52422e96e395f7897b60d9e42bbc0237e675303f9c5014",
+      "members": [
+        {
+          "file": "F02M03_LOD0.glb",
+          "bytes": 2632036,
+          "sha256": "6494d627c755f25b525dd7776eb1fa071b9f53dfc29a7ba3d1528ec38b246213"
+        },
+        {
+          "file": "F02M03_LOD1.glb",
+          "bytes": 738376,
+          "sha256": "091b73e5772acd166e5b1322addb74dcad1946a37a1f896fd26d5580e4985181"
+        }
+      ]
+    },
+    {
+      "actor": "F02M04",
+      "household": "F02",
+      "age": 14,
+      "art_score": 72,
+      "archive": "F02M04.zip",
+      "bytes": 3212516,
+      "sha256": "7ce40a49cd0a9d906dc6819e500c51947d134855eeeb88c83f26f7adb2d5c779",
+      "members": [
+        {
+          "file": "F02M04_LOD0.glb",
+          "bytes": 3130460,
+          "sha256": "97b9d72433f765501a57e60331498046d53a8767397189d7e38eaedb8b259225"
+        },
+        {
+          "file": "F02M04_LOD1.glb",
+          "bytes": 808272,
+          "sha256": "d7679fc973c888bc030b8b4861b1647242ed1ba20c5654bf46e33ffbdd39f384"
+        }
+      ]
+    }
+  ],
+  "owner_acceptance": "not determined by this verification",
+  "main_integration": "unchanged",
+  "physical_phone": "not tested",
+  "family_render_sha256": "e105666a82afce9293d5e3a0c642e2ab8d4ae7e678cf8f788b3402d702716df4",
+  "producer_archive_sha256": "e39b60d4a18431380b9199a1659f422ddbb2a7dd0f3a921d72c3af29fd3bd206"
+}

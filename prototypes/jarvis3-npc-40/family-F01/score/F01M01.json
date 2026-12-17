@@ -1,0 +1,21 @@
+{
+  "actor": "F01M01",
+  "sha256": "0e7a5055e2cdad582b28ddca586a87fa56d11eafd373eba27ee0370586883e29",
+  "review": "editorial preview; score represents approximate resemblance to the chosen realism standard, not identity or an owner sign-off",
+  "scores": {
+    "form": 24,
+    "eyes": 15,
+    "skin": 12,
+    "groom": 10,
+    "dress": 8,
+    "coherence": 7
+  },
+  "total": 76,
+  "render_context": "native Godot 4.6.3 Mobile/Vulkan software render and exact offline review; no Android device data",
+  "notes": [
+    "Full close geometry reads as an adult without copying a person.",
+    "Convex irises, fitted lids, baked soft-edged brows, and actual engine shading materially improve E7.",
+    "The side and rear groom still show patterned flat clumps and a sharp sideburn.",
+    "Distinct fitted shoes and clothing remain coherent in a sampled stride; stock walking has separate validation."
+  ]
+}

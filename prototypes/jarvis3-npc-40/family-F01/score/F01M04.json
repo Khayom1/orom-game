@@ -1,0 +1,21 @@
+{
+  "actor": "F01M04",
+  "sha256": "2b4843c9fdb4786372976365209bc3f1d4be73d28590b38877e0a9804b6d9bc4",
+  "review": "editorial estimate of art quality from exact current scenes; not biometric similarity, owner sign-off or a phone test",
+  "scores": {
+    "form": 23,
+    "eyes": 14,
+    "skin": 11,
+    "groom": 9,
+    "dress": 8,
+    "coherence": 7
+  },
+  "total": 72,
+  "render_context": "actual 12 native Godot 4.6.3 Vulkan Mobile software frames with exact asset/readback hashes",
+  "notes": [
+    "Tied sweep curves into the actual fronthair fit. Dark ribbons follow the tie; some side card and brow edges remain visible.",
+    "Warm, narrowed eye opening and restrained reflection improve the earlier glassy round gaze. Child-shaped face; slight freckles and understated roughness.",
+    "Fully clothed independent body proportions; clean sampled stride and locally repaired fabric weights.",
+    "Grade is approximate and not a claim of visual equivalence to the photograph."
+  ]
+}

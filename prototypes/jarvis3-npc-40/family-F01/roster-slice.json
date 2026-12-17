@@ -1,0 +1,34 @@
+{
+  "source": {
+    "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "path": "assets/population/roster.v1.json",
+    "blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "sha256": "5300955f10f1633bb2cea3ec9b99abe8e2cbcda4503ef74763f761ec2c6f8298"
+  },
+  "rows": [
+    {
+      "actor_id": "F01M01",
+      "household_id": "F01",
+      "age_years": 37,
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "F01M02",
+      "household_id": "F01",
+      "age_years": 34,
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "F01M03",
+      "household_id": "F01",
+      "age_years": 10,
+      "age_band": "child"
+    },
+    {
+      "actor_id": "F01M04",
+      "household_id": "F01",
+      "age_years": 7,
+      "age_band": "child"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "Blender Cycles group review, not native gameplay",
+  "members": {
+    "F01M01": {
+      "file": "F01M01_LOD0.glb",
+      "bytes": 2523636,
+      "sha256": "0e7a5055e2cdad582b28ddca586a87fa56d11eafd373eba27ee0370586883e29",
+      "height_m": 1.75182,
+      "native_idle_selected": true
+    },
+    "F01M02": {
+      "file": "joined0motion.glb",
+      "bytes": 2125704,
+      "sha256": "1a0402a8183859c9e38f6962062e95a6324423852e2490c0be5961d5e04b9298",
+      "height_m": 1.63327,
+      "native_idle_selected": true
+    },
+    "F01M03": {
+      "file": "F01M03_LOD0.glb",
+      "bytes": 2263212,
+      "sha256": "db7c1a7c23d0b27f84963f81e954e36c210e3e86aee687b6bf18ea64de45d4d0",
+      "height_m": 1.40062,
+      "native_idle_selected": true
+    },
+    "F01M04": {
+      "file": "F01M04_LOD0.glb",
+      "bytes": 2602268,
+      "sha256": "2b4843c9fdb4786372976365209bc3f1d4be73d28590b38877e0a9804b6d9bc4",
+      "height_m": 1.21932,
+      "native_idle_selected": true
+    }
+  },
+  "frame_sha256": "e105666a82afce9293d5e3a0c642e2ab8d4ae7e678cf8f788b3402d702716df4"
+}
