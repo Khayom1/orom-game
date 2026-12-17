@@ -124,8 +124,8 @@ def rear(z):
     return min(1.222-.18*max(0,z-.84),1.34-sqrt(max(0,.415**2-(max(.3,z)-.3)**2)))
 def side(s):
     outward=(s,0,0)
-    front=pivot('DoorF'+('L' if s>0 else 'R'),(.783*s,-.804,.608))
-    back=pivot('DoorR'+('L' if s>0 else 'R'),(.79*s,.244,.616))
+    front=pivot('DoorF'+('L' if s>0 else 'R'),(.846*s,-.804,.608))
+    back=pivot('DoorR'+('L' if s>0 else 'R'),(.851*s,.24,.616))
     def point(y,z,d=0):
         return (s*(width(y,z)+d),y,z)
     def panel(p,lo,hi,z0,z1,n=16):
@@ -135,17 +135,17 @@ def side(s):
             return point(y,z)
         if z1 is None:
             def f(u,v):
-                z=lerp(z0,.91,v)
+                z=lerp(z0,.868,v)
                 y=lerp(lo(z),hi(z),u)
                 return point(y,lerp(z0,belt(y),v))
         patch('Pressed skin',paint,p,f,n,28,outward)
-    for p,a,b in [(front,lambda z:-.806,lambda z:seam(z)-.002),
-                  (back,lambda z:seam(z)+.002,lambda z:rear(z)-.002)]:
+    for p,a,b in [(front,lambda z:-.806,lambda z:seam(z)-.0036),
+                  (back,lambda z:seam(z)+.0036,lambda z:rear(z)-.002)]:
         panel(p,a,b,.264,None)
         for edge in (a,b):
             pts=[(edge(z),z) for z in [.264+i*.005 for i in range(138)] if z<=belt(edge(z))]
             surface('Door return',paint,p,[[point(y,z,d) for y,z in pts] for d in (0,-.065)])
-            tube('Panel shut',gap,p,[point(y,z) for y,z in pts],.0022)
+            tube('Panel shut',gap,p,[point(y,z) for y,z in pts],.0016)
         for level in (0,1):
             yy=[lerp(a(.87),b(.87),i) for i in knots(48)] if level else [lerp(a(.264),b(.264),i) for i in knots(48)]
             surface('Door hem',paint,p,[[point(y,belt(y) if level else .264,d) for y in yy] for d in (0,-.052)])
@@ -185,7 +185,7 @@ def side(s):
             (s*.725,hi if lo<0 else 1.12,.857)],.012)
     block('Sill',satin,shell,(s*.763,.037,.215),(.108,1.884,.092),.022)
     block('Threshold',paint,shell,(s*.749,.037,.252),(.126,1.882,.02))
-    for p,a,b in [(front,-.799,.234),(back,.248,.928)]:
+    for p,a,b in [(front,-.799,.232),(back,.251,.928)]:
         surface('Rubbing strip',satin,p,[[point(y,z+.021*y,d) for y in [lerp(a,b,u) for u in knots(28)]]
             for z,d in [(.47,0),(.475,.01),(.502,.014),(.51,.009),(.512,0)]],outward)
     oval('Repeater bezel',chrome,shell,point(-1.063,.7,.002),(.013,.041,.018))

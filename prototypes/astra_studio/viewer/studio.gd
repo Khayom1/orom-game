@@ -45,12 +45,21 @@ func _ready() -> void:
 		get_tree().quit(0 if validate_rig() else 1)
 		return
 	setup_studio()
+	if options.is_empty() or "--inspect" in options:
+		var controls := preload("res://inspect.gd").new()
+		add_child(controls)
+		controls.start(self)
+		return
 	if DirAccess.make_dir_recursive_absolute(output) != OK:
 		get_tree().quit(1)
 		return
 	view("angle")
 	for i in 4:
 		await RenderingServer.frame_post_draw
+	if "--entry" in options:
+		var ok := await preload("res://entry.gd").new().record(self, "--sample" in options)
+		get_tree().quit(0 if ok else 1)
+		return
 	if "--lod" in options:
 		# Move the camera for actual distance selection. Zoom for a comparable crop.
 		env.fog_enabled = false
