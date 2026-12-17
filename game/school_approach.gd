@@ -1,22 +1,22 @@
 extends RefCounted
 ## The footpath is a visual surface on existing walkable terrain. No hidden
-## collider, terrain edit or vehicle route is created. School front is +Z.
+## collider, terrain edit or vehicle route is created. Building front is +Z.
 const COVER := preload("res://assets/surfaces/dry_river_pebbles.jpg")
 const START := 5.93
 const END := 17.0
 const SEGMENTS := 22
 const CROSS := [-1.0,-0.71,0.0,0.71,1.0]
 
-static func build() -> MeshInstance3D:
+static func build(start := START, finish := END, base_half_width := 1.19, node_name := "SchoolFootpath") -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var points := PackedVector3Array()
 	var colors := PackedColorArray()
 	for i in SEGMENTS+1:
 		var u := float(i)/SEGMENTS
-		var forward := lerpf(START,END,u)
+		var forward := lerpf(start,finish,u)
 		var middle := sin(u*PI*2.3)*.065
-		var width := 1.19+.18*pow(u,4.0)+.16*pow(1.0-u,5.0)
+		var width := base_half_width+.18*pow(u,4.0)+.16*pow(1.0-u,5.0)
 		for j in CROSS.size():
 			var edge := float(CROSS[j])
 			# Uneven wear at the sides and a soft face transition at the road.
@@ -47,7 +47,7 @@ static func build() -> MeshInstance3D:
 	mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	st.set_material(mat)
 	var path := MeshInstance3D.new()
-	path.name="SchoolFootpath"
+	path.name=node_name
 	path.mesh=st.commit()
 	path.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return path

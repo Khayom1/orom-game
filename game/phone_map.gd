@@ -6,8 +6,12 @@ const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
 const HERD_BUTTON := Rect2(20,23,146,62)
 const SCHOOL_BUTTON := Rect2(180,23,170,62)
+const RECEPTION_BUTTON := Rect2(180,94,170,62)
 const SCHOOL_INK := Color("136462")
-var _school_panel: StyleBoxFlat
+const RECEPTION_INK := Color("244f82")
+const CIVIC_KINDS := ["school", "public_reception"]
+const RECEPTION_SIZE := Vector2(6.2,8.64) # X/Z after the west-facing rotation.
+var _civic_panel: StyleBoxFlat
 var _pasture: Node
 var _herd_panel: StyleBoxFlat
 const _TAP_RADIUS := 2.0 # Logical handset pixels, independent of the Android display.
@@ -42,9 +46,9 @@ func _ready() -> void:
 	_tile_colors.resize(_TILE_COLUMNS * _TILE_ROWS)
 	_tile_colors.fill(Color.TRANSPARENT)
 	gui_input.connect(_input_map)
-	_school_panel = StyleBoxFlat.new()
-	_school_panel.set_corner_radius_all(20)
-	_school_panel.bg_color = Color("f4fffb")
+	_civic_panel = StyleBoxFlat.new()
+	_civic_panel.set_corner_radius_all(20)
+	_civic_panel.bg_color = Color("f4fffb")
 	_pasture = get_tree().get_first_node_in_group("orom_fauna_manager")
 	if is_instance_valid(_pasture):
 		_herd_panel = StyleBoxFlat.new()
@@ -194,71 +198,110 @@ func _draw_herd() -> void:
 	draw_string(_font, HERD_BUTTON.position+Vector2(0,39), "Бузҳо",
 		HORIZONTAL_ALIGNMENT_CENTER,HERD_BUTTON.size.x,22,Color("613410"))
 
-func _school_target() -> Dictionary:
+func _civic_target(kind: String) -> Dictionary:
 	# Use the same point as the streamed building, even while it is unloaded.
 	for point in points:
-		if point.get("kind") == "school":
+		if point.get("kind") == kind:
 			return point
 	return {}
 
-func _show_school(school: Dictionary) -> void:
-	var site: Vector3 = school.position
-	var link: Vector3 = school.road_link
-	destination = school.id
+func _school_target() -> Dictionary:
+	return _civic_target("school")
+
+func _show_civic(point: Dictionary) -> void:
+	var site: Vector3 = point.position
+	var link: Vector3 = point.road_link
+	destination = point.id
 	follow = false
-	# Include the village streets and neighbouring homes, not only the doorway.
-	center = Vector2(link.x + 12.0, site.z)
+	# Both shortcuts frame the same village loop, on opposite sides of it.
+	center = Vector2(link.x + signf(link.x-site.x)*12.0, site.z)
 	set_zoom(3.5)
 	selected.emit(destination)
 
 func _school_path(school: Dictionary) -> Array[Vector3]:
-	var link: Vector3 = school.road_link
-	var entry: Vector3 = school.entrance
+	return _civic_path(school)
+
+func _civic_path(point: Dictionary) -> Array[Vector3]:
+	var link: Vector3 = point.road_link
+	var entry: Vector3 = point.entrance
+	var site: Vector3 = point.position
 	var path: Array[Vector3] = []
-	# A visitor on the west street or its footpath need not walk back to
-	# the main road first. Otherwise use the same cached district route.
-	if absf(player_position.z-entry.z) <= 1.5 and player_position.x >= entry.x-1.0 and player_position.x <= link.x+12.0:
+	# Measure outwards from either side of the loop. Don't route a visitor
+	# already on the lane or pedestrian approach back to the valley road.
+	var outward := signf(entry.x-link.x) * (player_position.x-link.x)
+	var lateral := absf(player_position.z-entry.z)
+	var east: bool = point.kind == "public_reception"
+	var front := site.x - RECEPTION_SIZE.x*0.5
+	if east and absf(player_position.x-site.x) <= RECEPTION_SIZE.x*0.5 and lateral <= RECEPTION_SIZE.y*0.5:
+		# From inside, leave through the centred doorway, never the side wall.
+		path.assign([player_position,Vector3(front,site.y+0.24,site.z)])
+	elif east and player_position.x > entry.x and player_position.x < front and lateral <= 0.86:
+		path.append(player_position) # Already on the ramp between the rails.
+	elif lateral <= 1.5 and outward >= -12.0 and outward <= absf(entry.x-link.x)+(0.0 if east else 1.0):
 		path.append(player_position)
-	elif absf(player_position.x-link.x) <= 3.0 and absf(player_position.z-link.z) <= 26.0:
+	elif absf(outward) <= 3.0 and lateral <= 26.0:
 		path.assign([player_position, link])
+	elif east and outward > 3.0 and lateral <= 26.0 and (player_position.x < front or (player_position.x <= site.x and lateral > RECEPTION_SIZE.y*0.5)):
+		# Walk from the neighbouring frontages to the lane, not via the
+		# distant pasture road that happens to end behind the building.
+		path.assign([player_position,Vector3(link.x,link.y,player_position.z),link])
 	else:
 		path.assign(_route_for(link))
-	path.append(entry)
+	# The waypoint is the level ramp toe, never the building marker.
+	if not Vector2(path.back().x,path.back().z).is_equal_approx(Vector2(entry.x,entry.z)):
+		path.append(entry)
 	return path
 
-func _draw_book(at: Vector2, ink: Color) -> void:
+func _draw_civic_icon(at: Vector2, ink: Color, cutout: Color, is_school: bool) -> void:
 	# Vector strokes keep the icon independent of emoji fonts.
+	if not is_school:
+		draw_colored_polygon(PackedVector2Array([at+Vector2(-8,-6),at+Vector2(0,-9),
+			at+Vector2(8,-6),at+Vector2(7,2),at+Vector2(4,6),at+Vector2(0,9),
+			at+Vector2(-4,6),at+Vector2(-7,2)]),ink)
+		draw_colored_polygon(PackedVector2Array([at+Vector2(0,-5),at+Vector2(3,0),
+			at+Vector2(0,4),at+Vector2(-3,0)]),cutout)
+		return
 	for side in [-1, 1]:
 		var edge := Vector2(side * 9, 0)
 		draw_colored_polygon(PackedVector2Array([at+Vector2(0,-5),at+edge+Vector2(0,-8),
 			at+edge+Vector2(0,5),at+Vector2(0,8)]), ink)
+	draw_line(at+Vector2(0,-5),at+Vector2(0,8),cutout,1.5,true)
 
-func _school_label(p: Vector2, title: String) -> Rect2:
+func _civic_label(p: Vector2, title: String) -> Rect2:
 	var width := _font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
 	return Rect2(p-Vector2(width*0.5+7,49),Vector2(width+14,25))
 
-func _draw_school(school: Dictionary, labels: Array[Rect2]) -> void:
-	var site: Vector3 = school.position
+func _draw_civic(point: Dictionary, labels: Array[Rect2]) -> void:
+	var site: Vector3 = point.position
 	var p := world_to_map(Vector2(site.x,site.z))
-	var active: bool = destination == school.id
+	var active: bool = destination == point.id
+	var is_school: bool = point.kind == "school"
+	var ink := SCHOOL_INK if is_school else RECEPTION_INK
 	if zoom > 1.0 or active:
 		draw_circle(p+Vector2(0,2),18,Color(0.08,0.2,0.22,0.18))
 		draw_circle(p,17,Color.WHITE)
-		draw_circle(p,15,SCHOOL_INK)
-		_draw_book(p,Color.WHITE)
-		draw_line(p+Vector2(0,-5),p+Vector2(0,8),SCHOOL_INK,1.5,true)
+		draw_circle(p,15,ink)
+		_draw_civic_icon(p,Color.WHITE,ink,is_school)
 		if active:
 			draw_arc(p,20,0,TAU,32,Color("428cd7"),2.5,true)
 		if zoom > 2.4 or active:
-			var title := str(school.name)
-			var label := _school_label(p,title)
-			draw_style_box(_school_panel,label)
-			draw_string(_font,label.position+Vector2(7,18),title,HORIZONTAL_ALIGNMENT_LEFT,-1,17,SCHOOL_INK)
+			var title := str(point.name)
+			var label := _civic_label(p,title)
+			draw_style_box(_civic_panel,label)
+			draw_string(_font,label.position+Vector2(7,18),title,HORIZONTAL_ALIGNMENT_LEFT,-1,17,ink)
 			labels.append(label)
 		labels.append(Rect2(p-Vector2(20,20),Vector2(40,40)))
 	else:
 		draw_circle(p,7,Color.WHITE)
-		draw_circle(p,5,SCHOOL_INK)
+		draw_circle(p,5,ink)
+
+func _draw_civic_shortcut(point: Dictionary) -> void:
+	var is_school: bool = point.kind == "school"
+	var button := SCHOOL_BUTTON if is_school else RECEPTION_BUTTON
+	var ink := SCHOOL_INK if is_school else RECEPTION_INK
+	draw_style_box(_civic_panel,button)
+	_draw_civic_icon(button.position+Vector2(24,31),ink,_civic_panel.bg_color,is_school)
+	draw_string(_font,button.position+Vector2(38,39),str(point.name),HORIZONTAL_ALIGNMENT_CENTER,122,22,ink)
 
 func _select(at: Vector2) -> void:
 	# The physical phone routes touches over this viewport as raw screen
@@ -268,17 +311,17 @@ func _select(at: Vector2) -> void:
 		if not herd.is_empty():
 			_show_herd(herd)
 			return
-	if SCHOOL_BUTTON.has_point(at):
-		var school := _school_target()
-		if not school.is_empty():
-			_show_school(school)
+	if SCHOOL_BUTTON.has_point(at) or RECEPTION_BUTTON.has_point(at):
+		var target := _school_target() if SCHOOL_BUTTON.has_point(at) else _civic_target("public_reception")
+		if not target.is_empty():
+			_show_civic(target)
 			return
 	var closest:=25.0
 	var id:=""
 	for point in points:
 		var position: Vector3 = point.position
 		var anchor := world_to_map(Vector2(position.x,position.z))
-		if zoom > 2.4 and point.get("kind") == "school" and _school_label(anchor,str(point.name)).has_point(at):
+		if (zoom > 2.4 or destination == point.id) and point.get("kind") in CIVIC_KINDS and _civic_label(anchor,str(point.name)).has_point(at):
 			id = str(point.id)
 			break
 		var distance:=at.distance_to(anchor)
@@ -376,33 +419,37 @@ func _draw() -> void:
 		draw_rect(Rect2(a,Vector2(8,6.8)*zoom),Color("cbb59f"))
 		var b := world_to_map(Vector2(x-4,Shore.CABIN_Z-5.4))
 		draw_rect(Rect2(b,Vector2(8,1.8)*zoom),Color("dfd3ba"))
-	var school := _school_target()
-	if not school.is_empty() and zoom > 1.0:
-		var site: Vector3 = school.position
-		var entry: Vector3 = school.entrance
-		var link_at: Vector3 = school.road_link
-		# The front faces +X: 8 m across the map, 14 m along the street.
-		draw_rect(Rect2(world_to_map(Vector2(site.x-4,site.z-7)),Vector2(8,14)*zoom),Color("639892"))
-		draw_line(world_to_map(Vector2(link_at.x,link_at.z)),world_to_map(Vector2(entry.x-2,entry.z)),Color("fbf4de"),maxf(2,zoom*1.7),true)
 	var target: Dictionary = {}
+	var civic: Array[Dictionary] = []
 	for point in points:
 		if str(point.id)==destination: target=point
+		if point.get("kind") not in CIVIC_KINDS: continue
+		civic.append(point)
+		if zoom <= 1.0: continue
+		var site: Vector3 = point.position
+		var link_at: Vector3 = point.road_link
+		var is_school: bool = point.kind == "school"
+		var footprint := Vector2(8,14) if is_school else RECEPTION_SIZE
+		var corner := world_to_map(Vector2(site.x,site.z)-footprint*0.5)
+		var front := site.x + signf(link_at.x-site.x)*footprint.x*0.5
+		draw_rect(Rect2(corner,footprint*zoom),Color("639892") if is_school else Color("718ead"))
+		draw_line(world_to_map(Vector2(link_at.x,link_at.z)),world_to_map(Vector2(front,site.z)),Color("fbf4de"),maxf(2,zoom*1.7),true)
 	if not target.is_empty():
 		var here := world_to_map(Vector2(player_position.x,player_position.z))
 		var at: Vector3 = target.position
 		var there := world_to_map(Vector2(at.x,at.z))
 		if player_position.z>216 or at.z>216:
-			var path:=_school_path(target) if target.get("kind") == "school" else _route_for(at)
+			var path:=_civic_path(target) if target.get("kind") in CIVIC_KINDS else _route_for(at)
 			var route:=PackedVector2Array()
 			for p in path:route.append(world_to_map(Vector2(p.x,p.z)))
 			if route.size()>1:draw_polyline(route,Color("428cd7"),4.0,true)
 		else:
 			for i in range(0,20,2): draw_line(here.lerp(there,float(i)/20),here.lerp(there,float(i+1)/20),Color("539cd4"),3,true)
 	var labels: Array[Rect2]=[]
-	if not school.is_empty():
-		_draw_school(school,labels)
+	for point in civic:
+		_draw_civic(point,labels)
 	for point in points:
-		if point.get("kind") == "school": continue
+		if point.get("kind") in CIVIC_KINDS: continue
 		var at: Vector3 = point.position
 		var p := world_to_map(Vector2(at.x,at.z))
 		draw_circle(p+Vector2(0,2),13 if zoom>1.0 else 7,Color(0.08,0.20,0.22,0.17))
@@ -432,8 +479,5 @@ func _draw() -> void:
 	draw_line(Vector2(22,size.y-30),Vector2(22+scale_width,size.y-30),Color("41626a"),3)
 	draw_string(_font,Vector2(22,size.y-40),"%d м"%scale_metres,HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("41626a"))
 	_draw_herd()
-	if not school.is_empty():
-		draw_style_box(_school_panel,SCHOOL_BUTTON)
-		_draw_book(SCHOOL_BUTTON.position+Vector2(31,31),SCHOOL_INK)
-		draw_line(SCHOOL_BUTTON.position+Vector2(31,26),SCHOOL_BUTTON.position+Vector2(31,39),Color("f4fffb"),1.5,true)
-		draw_string(_font,SCHOOL_BUTTON.position+Vector2(45,39),str(school.name),HORIZONTAL_ALIGNMENT_CENTER,109,22,SCHOOL_INK)
+	for point in civic:
+		_draw_civic_shortcut(point)

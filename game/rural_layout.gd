@@ -36,6 +36,13 @@ const CHASHMASOR_SCHOOL := {
 	"position":Vector3(251.0,92.0,1530.0), "yaw":PI/2.0,
 	"entrance":Vector3(257.05,92.0,1530.0), "road_link":Vector3(268.0,92.0,1530.0)
 }
+# The fictional public reception is across the original village loop from
+# the school. The phone marker covers the building, not the ramp toe.
+const CHASHMASOR_PUBLIC_RECEPTION := {
+	"id":"chashmasor_public_reception", "kind":"public_reception", "name":"Милитсия",
+	"position":Vector3(309.0,92.0,1530.0), "yaw":-PI/2.0,
+	"entrance":Vector3(301.08,92.0,1530.0), "road_link":Vector3(292.0,92.0,1530.0)
+}
 # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
 const BASE_ROADS := [
 	{"id":"valley","name":"Роҳи водӣ","width":3.3,"points":[
@@ -373,6 +380,8 @@ static func surface(at: Vector3) -> StringName:
 	if is_finite(water) and at.y<water+.12:return &"water"
 	if at.x>=CHASHMASOR_SCHOOL.entrance.x-.05 and at.x<=CHASHMASOR_SCHOOL.road_link.x and absf(at.z-CHASHMASOR_SCHOOL.position.z)<1.05:
 		return &"gravel"
+	if at.x>=CHASHMASOR_PUBLIC_RECEPTION.road_link.x and at.x<=CHASHMASOR_PUBLIC_RECEPTION.entrance.x+.05 and absf(at.z-CHASHMASOR_PUBLIC_RECEPTION.position.z)<.95:
+		return &"gravel"
 	var road:=road_sample(at.x,at.z)
 	if road.x<road.z: return &"gravel"
 	return &"ground"
@@ -384,6 +393,7 @@ static func points() -> Array[Dictionary]:
 		result.append({"id":str(site.id)+"_service","name":site.service_name,"position":Vector3(site.community.x,site.level,site.community.y)})
 		for home in site.homes: result.append({"id":home.id,"name":home.name,"position":Vector3(home.center.x,site.level,home.center.y)})
 	result.append(CHASHMASOR_SCHOOL.duplicate(true))
+	result.append(CHASHMASOR_PUBLIC_RECEPTION.duplicate(true))
 	for place in LANDMARKS: result.append(place.duplicate(true))
 	return result
 
