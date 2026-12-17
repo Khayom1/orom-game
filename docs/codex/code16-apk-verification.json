@@ -1,0 +1,44 @@
+{
+  "artifact_id": 16883639785,
+  "run_id": 49544759209,
+  "archive_sha256": "2427cf210f631a6aaf849857d2b82194cc6ca8be101bd0771206aad5dc36576e",
+  "apk_bytes": 169936436,
+  "apk_crc_members": 868,
+  "embedded": {
+    "source_commit": "1cefb799ad4b6519b02ead0aded31d546c5cdf31",
+    "version": "0.5.0",
+    "build_kind": "development",
+    "engine": "4.6.3",
+    "target": "native Android ARM64; x86_64 export is QA only"
+  },
+  "archive_badging_sdk_min_target": [
+    24,
+    36
+  ],
+  "signature": {
+    "verified": true,
+    "v1": false,
+    "v2": true,
+    "v3": true,
+    "signers": [
+      {
+        "sha256": "f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162",
+        "public_key_algorithm": "RSA"
+      }
+    ],
+    "error_count": 0,
+    "warning_count": 0,
+    "verifier": "Independent local com.android.apksig 8.6.1",
+    "verifier_jar_sha256": "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89",
+    "apk_sha256": "6500525412914af9fd29e523c77872142275a533bb189ab1bf9e364b8596239f",
+    "expected_previous_development_certificate": "f7f91fe09624813a3974e320ddbd7a2f888a5b1363fe5097b1621bff351c8162"
+  },
+  "android_import_bytes": {
+    "rural_vehicle/rural_pickup.glb": 955484,
+    "vehicles/sarband_4x4.glb": 1330900,
+    "rural_fauna/goat.glb": 213962,
+    "wildlife/sparrow.glb": 42597,
+    "wildlife/sparrow_sparrow.png": 1398180
+  },
+  "pass_wagon_compiled": false
+}

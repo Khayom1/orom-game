@@ -9,6 +9,7 @@ const VIEWS = [
 	["window", Vector3(2.4,1.68,-7.06),Vector3(.3,1.65,-5.15),9.3],
 	["inside", Vector3(-3.8,1.65,-4.6),Vector3(1.1,1.05,-1.7),9.3],
 	["angle", Vector3(12.3,5.6,-16.4),Vector3(0,1.55,-3.6),9.3],
+	["rain", Vector3(-6.8,2.4,-17.3),Vector3(0,1.75,-5.8),12.55],
 	["fog", Vector3(-6.8,2.4,-17.3),Vector3(0,1.75,-5.8),53.5],
 	["night", Vector3(-5.9,1.72,-13.8),Vector3(-.7,1.75,-5.5),23.0],
 	["lamp", Vector3(-3.8,1.65,-4.6),Vector3(1.1,1.05,-1.7),23.0],
@@ -112,11 +113,15 @@ func run() -> void:
 		"bake_sha256":FileAccess.get_sha256("res://assets/rural/baked/manifest.json"),
 		"settlement_sha256":FileAccess.get_sha256("res://game/settlement.gd")}
 	var ok := await settle()
+	var view_filter := OS.get_cmdline_user_args()
 	if ok:
 		for view in VIEWS:
+			if not view_filter.is_empty() and not view_filter.has(str(view[0])):
+				continue
 			if not await capture(view):
 				ok = false
 				break
+	ok = ok and not report.views.is_empty()
 	Engine.time_scale = 1
 	game.queue_free()
 	await frames(4)
