@@ -89,7 +89,7 @@ func run() -> void:
 	tap(map.world_to_map(Vector2(251,1506)))
 	tap(at)
 	check("tapping school on map switches back to entrance", map.destination == school.id and "Мактаб" in phone.ui._map_distance.text)
-	check("distance refers to the doorstep, not building centre", "Мактаб · 16 м" in phone.ui._map_distance.text and "Чашмасор" in phone.ui._map_distance.text)
+	check("12 m along lane and 10.95 m to doorstep", "Мактаб · 23 м" in phone.ui._map_distance.text and "Чашмасор" in phone.ui._map_distance.text)
 	path = map._school_path(school)
 	check("west street does not backtrack to the valley",path.size() == 3 and path[1] == school.road_link and path.back() == school.entrance)
 	if DisplayServer.get_name() != "headless":

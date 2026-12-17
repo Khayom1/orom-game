@@ -55,7 +55,7 @@ func run() -> void:
 	for point in map.points:
 		if point.get("kind") in Map.CIVIC_KINDS:
 			civic_ids.append(point.id)
-	check("one hospital and both distinct original points",civic_ids.size() == 3 and civic_ids.count("chashmasor_hospital") == 1 and civic_ids.count("chashmasor_school") == 1 and civic_ids.count("chashmasor_public_reception") == 1)
+	check("one hospital and both distinct original points",civic_ids.size() == Map.CIVIC_KINDS.size() and civic_ids.count("chashmasor_hospital") == 1 and civic_ids.count("chashmasor_school") == 1 and civic_ids.count("chashmasor_public_reception") == 1)
 	if hospital.is_empty() or school.is_empty() or reception.is_empty():
 		quit(1)
 		return
@@ -133,7 +133,7 @@ func run() -> void:
 	tap(Vector2(425,610))
 	check("follow touch returns to player",map.follow and map.center == Vector2(280,1530))
 	tap(shortcut)
-	check("from school, avoid cutting through the hospital",_from(school.entrance,hospital) == [school.entrance,school.road_link,Vector3(268,92,1483),bend,toe])
+	check("from school, use the bazaar aisle instead of hitting the pharmacy",_from(school.entrance,hospital) == [school.entrance,village,link,bend,toe])
 	check("from public reception, use the village spine",_from(reception.entrance,hospital) == [reception.entrance,village,link,bend,toe])
 	route = _from(Vector3(251,92.14,1530),hospital)
 	check("school hall to hospital leaves by the porch",route[1] == Vector3(255,92.14,1530) and route[2] == school.entrance and route.back() == toe)

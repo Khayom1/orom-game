@@ -75,7 +75,7 @@ func run() -> void:
 	phone.ui._update_map()
 	path = map._civic_path(reception)
 	check("visitor on east lane goes straight to the turnoff",path == [body.global_position,reception.road_link,reception.entrance])
-	check("distance and pedestrian direction refer to the ramp toe",phone.ui._map_distance.text == "Милитсия · 18 м\nЧашмасор · то пандус пиёда.")
+	check("16 m along lane and 9.08 m to the ramp toe",phone.ui._map_distance.text == "Милитсия · 25 м\nЧашмасор · то пандус пиёда.")
 	if DisplayServer.get_name() != "headless":
 		for i in range(4):
 			await process_frame

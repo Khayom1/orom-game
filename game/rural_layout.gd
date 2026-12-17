@@ -52,6 +52,63 @@ const CHASHMASOR_HOSPITAL := {
 	"entrance":Vector3(255.0,92.0,1483.70), "approach_turn":Vector3(255.0,92.0,1483.00),
 	"road_link":Vector3(280.0,92.0,1483.00)
 }
+# The former through-road is a pedestrian spine between the two junctions.
+# Its north/south axis remains open through the bazaar; the two carriageways
+# are bypasses, not driving directions through the stalls. Half widths in m.
+const CHASHMASOR_BAZAAR := {
+	"id":"chashmasor_bazaar","kind":"bazaar","name":"Бозорча",
+	"position":Vector3(280,92,1519.25),"yaw":0.0,"footprint":Vector2(22,16),
+	"entrance":Vector3(280,92,1527.75),"road_link":Vector3(280,92,1530)
+}
+const CHASHMASOR_PHARMACY := {
+	"id":"chashmasor_pharmacy","kind":"pharmacy","name":"Дорухона",
+	"position":Vector3(269.75,92,1491.5),"yaw":PI,"footprint":Vector2(9,7),
+	"doorway":Vector3(269.75,92,1488.65),"entrance":Vector3(269.75,92,1487.8),
+	"approach_turn":Vector3(269.75,92,1483),"road_link":Vector3(280,92,1483)
+}
+const CHASHMASOR_SHOP := {
+	"id":"chashmasor_shop","kind":"shop","name":"Мағоза",
+	"position":Vector3(295,92,1491.5),"yaw":PI,"footprint":Vector2(9,7),
+	"doorway":Vector3(295,92,1488.65),"entrance":Vector3(295,92,1487.8),
+	"approach_turn":Vector3(295,92,1483),"road_link":Vector3(280,92,1483)
+}
+const CHASHMASOR_GARDEN := Vector3(274.7,92,1541)
+const CHASHMASOR_FOUNTAIN := Vector3(285.7,92,1540.4)
+const CHASHMASOR_SHELTER := Vector3(298.5,92,1541.25)
+const CHASHMASOR_PARKING := Vector3(309.25,92,1491)
+const CHASHMASOR_STREETS := [
+	{"id":"cha_west","width":2.15,"points":[
+		Vector3(280,92,1495.25),Vector3(277.9,92,1497.9),Vector3(272.1,92,1501.5),
+		Vector3(268.55,92,1505),Vector3(266.75,92,1508.4),Vector3(266.4,92,1511),
+		Vector3(266.4,92,1519.25),Vector3(266.4,92,1526),Vector3(268,92,1530),
+		Vector3(268.6,92,1534),Vector3(268.45,92,1539),Vector3(266.7,92,1547),
+		Vector3(266.55,92,1553),Vector3(267.8,92,1559),Vector3(271.5,92,1564),
+		Vector3(277.9,92,1569.2),Vector3(280,92,1572)]},
+	{"id":"cha_east","width":2.15,"points":[
+		Vector3(280,92,1495.25),Vector3(282.3,92,1498.15),Vector3(288.6,92,1502.1),
+		Vector3(292.1,92,1505.8),Vector3(293.6,92,1510.25),Vector3(293.6,92,1519.25),
+		Vector3(293.6,92,1526),Vector3(292,92,1530),Vector3(291.85,92,1535.5),
+		Vector3(292.9,92,1542.4),Vector3(293.1,92,1555),Vector3(292.25,92,1561.3),
+		Vector3(290,92,1564.8),Vector3(282.35,92,1569.2),Vector3(280,92,1572)]},
+	{"id":"cha_visitor","width":1.65,"points":[
+		Vector3(280,92,1485.8),Vector3(295,92,1485.8),Vector3(315,92,1485.8),
+		Vector3(320.2,92,1485.8),Vector3(322.5,92,1487.3),Vector3(324,92,1490.8),
+		Vector3(324,92,1508),Vector3(324,91.91,1512),Vector3(324,91.71,1519),
+		Vector3(324,91.78,1525),Vector3(324,92,1530)]}
+]
+# Shared crosswalk centrelines. The first four mirror RuralAnchors' real
+# garden gates, keeping every resident's home -> lane -> workplace path.
+const CHASHMASOR_WALKS := [
+	[Vector2(262.68,1502.4), Vector2(280,1502.4)],
+	[Vector2(297.32,1509.6), Vector2(280,1509.6)],
+	[Vector2(262.68,1550.4), Vector2(280,1550.4)],
+	[Vector2(297.32,1557.6), Vector2(280,1557.6)],
+	[Vector2(257.05,1530), Vector2(301.08,1530)],
+	[Vector2(255,1483), Vector2(298.8,1483)],
+	[Vector2(269.75,1483), Vector2(269.75,1488)],
+	[Vector2(295,1483), Vector2(295,1488)],
+	[Vector2(280,1495.25), Vector2(280,1572)]
+]
 # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
 const BASE_ROADS := [
 	{"id":"valley","name":"Роҳи водӣ","width":3.3,"points":[
@@ -230,8 +287,29 @@ static func road_sample(x: float,z: float) -> Vector3:
 		if old.x>=old.z and path.x<minf(old.x,4.5):return path
 	return old
 
+# The original indexed survey still defines all earthworks and permanent
+# road grades (including the former valley alignment). Only the finished
+# pavement, tyre/footstep surfaces and render masks change on the flat site.
+static func street_sample(x: float,z: float) -> Vector3:
+	if x<258.0 or x>328.0 or z<1482.0 or z>1576.0:
+		return road_sample(x,z)
+	var p:=Vector2(x,z)
+	var best:=Vector3(INF,92.0,2.15)
+	for street:Dictionary in CHASHMASOR_STREETS:
+		var vertices:Array=street.points
+		for i in vertices.size()-1:
+			var hit:=_segment(p,vertices[i],vertices[i+1])
+			if hit.x<best.x:best=Vector3(hit.x,lerpf(vertices[i].y,vertices[i+1].y,hit.y),street.width)
+	# Blend into the real graded upper pasture lane, not a cul-de-sac.
+	if x>312.0 and z>1500.0:
+		var meadow:=road_sample(x,z)
+		if meadow.x<best.x:best=meadow
+	var trunk:=Vector2(x-280.0,maxf(0.0,minf(z-1495.25,1572.0-z))).length()
+	if trunk<best.x:best=Vector3(trunk,92.0,ROAD_HALF_WIDTH)
+	return best
+
 static func road_distance(x: float, z: float) -> float:
-	return road_sample(x,z).x
+	return street_sample(x,z).x
 
 static func stream_sample(x: float, z: float) -> Vector2:
 	var p:=Vector2(x,z)
@@ -394,7 +472,12 @@ static func surface(at: Vector3) -> StringName:
 	var hospital_turn: Vector3=CHASHMASOR_HOSPITAL.approach_turn
 	var hospital_road: Vector3=CHASHMASOR_HOSPITAL.road_link
 	if at.x>=hospital_turn.x-.78 and at.x<=hospital_road.x and absf(at.z-hospital_turn.z)<1.02: return &"gravel"
-	var road:=road_sample(at.x,at.z)
+	if at.x>=255 and at.x<=302 and at.z>=1482 and at.z<=1572:
+		var ground:=Vector2(at.x,at.z)
+		for walk in CHASHMASOR_WALKS:
+			if Geometry2D.get_closest_point_to_segment(ground,walk[0],walk[1]).distance_to(ground)<1.15:
+				return &"gravel"
+	var road:=street_sample(at.x,at.z)
 	if road.x<road.z: return &"gravel"
 	return &"ground"
 
@@ -407,6 +490,9 @@ static func points() -> Array[Dictionary]:
 	result.append(CHASHMASOR_SCHOOL.duplicate(true))
 	result.append(CHASHMASOR_PUBLIC_RECEPTION.duplicate(true))
 	result.append(CHASHMASOR_HOSPITAL.duplicate(true))
+	result.append(CHASHMASOR_BAZAAR.duplicate(true))
+	result.append(CHASHMASOR_PHARMACY.duplicate(true))
+	result.append(CHASHMASOR_SHOP.duplicate(true))
 	for place in LANDMARKS: result.append(place.duplicate(true))
 	return result
 
@@ -414,9 +500,17 @@ static func road_path(from: Vector3,to: Vector3) -> Array[Vector3]:
 	# Dijkstra over the actual published road graph, with nearest-segment insertion.
 	var vertices: Array[Vector3]=[]
 	var edges: Dictionary={}
-	for road in ROADS:
+	# The visitor street closes a former dead-end from the upper meadow.
+	# Split only the in-memory walking graph, not the terrain control points.
+	var connector:Dictionary=CHASHMASOR_STREETS[2]
+	var junction:Vector3=connector.points[0]
+	for road in ROADS+[connector]:
 		var previous:=-1
-		for point: Vector3 in road.points:
+		var chain:Array=road.points
+		if road.id=="valley":
+			chain=chain.duplicate()
+			chain.insert(chain.size()-1,junction)
+		for point: Vector3 in chain:
 			var index:=vertices.find(point)
 			if index<0: index=vertices.size();vertices.append(point);edges[index]=[]
 			if previous>=0:
@@ -454,4 +548,8 @@ static func road_path(from: Vector3,to: Vector3) -> Array[Vector3]:
 		path.push_front(vertices[cursor]);cursor=previous[cursor]
 	path.push_front(vertices[anchors[0]])
 	path.push_front(from)
+	# Do not introduce a new instruction on a straight-through old itinerary.
+	var split:=path.find(junction)
+	if split>0 and split<path.size()-1 and path[split-1].x==junction.x and path[split+1].x==junction.x:
+		path.remove_at(split)
 	return path

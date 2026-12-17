@@ -4,10 +4,14 @@ signal selected(id: String)
 const Shore = preload("res://game/shore.gd")
 const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
+const Anchors = preload("res://game/rural_anchors.gd")
 const HERD_BUTTON := Rect2(20,23,170,62)
 const SCHOOL_BUTTON := Rect2(204,23,170,62)
 const HOSPITAL_BUTTON := Rect2(20,94,170,62)
 const RECEPTION_BUTTON := Rect2(204,94,170,62)
+const PHARMACY_BUTTON := Rect2(10,510,148,56)
+const BAZAAR_BUTTON := Rect2(166,510,148,56)
+const SHOP_BUTTON := Rect2(322,510,148,56)
 const CIVIC_ZOOM := 3.5
 const RECEPTION_SIZE := Vector2(6.2,8.64) # X/Z after the west-facing rotation.
 # Use the same key for pin, shortcut, drawing and hit testing. Only show a
@@ -15,8 +19,12 @@ const RECEPTION_SIZE := Vector2(6.2,8.64) # X/Z after the west-facing rotation.
 const CIVIC_KINDS := {
 	"school": {"button":SCHOOL_BUTTON, "ink":Color("136462"), "fill":Color("639892"), "size":Vector2(8,14)},
 	"public_reception": {"button":RECEPTION_BUTTON, "ink":Color("244f82"), "fill":Color("718ead"), "size":RECEPTION_SIZE},
-	"hospital": {"button":HOSPITAL_BUTTON, "ink":Color("a02c54"), "fill":Color("cb899e"), "size":Rural.CHASHMASOR_HOSPITAL.footprint}
+	"hospital": {"button":HOSPITAL_BUTTON, "ink":Color("a02c54"), "fill":Color("cb899e"), "size":Rural.CHASHMASOR_HOSPITAL.footprint},
+	"pharmacy": {"button":PHARMACY_BUTTON, "ink":Color("0a7044"), "fill":Color("8aba96"), "size":Rural.CHASHMASOR_PHARMACY.footprint},
+	"bazaar": {"button":BAZAAR_BUTTON, "ink":Color("995018"), "fill":Color("d4a471"), "size":Rural.CHASHMASOR_BAZAAR.footprint},
+	"shop": {"button":SHOP_BUTTON, "ink":Color("625096"), "fill":Color("aba0cc"), "size":Rural.CHASHMASOR_SHOP.footprint}
 }
+const SOUTH_FRONT := [Rural.CHASHMASOR_HOSPITAL, Rural.CHASHMASOR_PHARMACY, Rural.CHASHMASOR_SHOP]
 var _civic_panel: StyleBoxFlat
 var _pasture: Node
 var _herd_panel: StyleBoxFlat
@@ -45,6 +53,7 @@ var _route_from := Vector3.ZERO
 var _route_to := Vector3.ZERO
 var _route_points: Array[Vector3] = []
 var _route_ready := false
+var _town_anchors: Dictionary = {}
 
 func _ready() -> void:
 	clip_contents = true
@@ -78,13 +87,16 @@ func set_zoom(value: float, focus := Vector2(-1,-1)) -> void:
 func zoom_button(factor: float) -> void:
 	var value := zoom*factor
 	var focus := Vector2(-1,-1)
-	# Keep both the hospital and its ramp in frame when zooming in. Wheel
-	# and two-finger gestures retain their own pointer-based anchors.
-	if not follow and destination == Rural.CHASHMASOR_HOSPITAL.id and maxf(zoom,value) > CIVIC_ZOOM:
-		var turn: Vector3 = Rural.CHASHMASOR_HOSPITAL.approach_turn
-		var p := world_to_map(Vector2(turn.x,turn.z))
-		if Rect2(Vector2.ZERO,size).has_point(p) and p.y > HOSPITAL_BUTTON.end.y:
-			focus = p
+	# Keep each southern storefront and its approach in frame. Wheel and
+	# two-finger gestures retain their own pointer-based anchors.
+	if not follow and maxf(zoom,value) > CIVIC_ZOOM:
+		for site in SOUTH_FRONT:
+			if destination != site.id: continue
+			var turn: Vector3 = site.approach_turn
+			var p := world_to_map(Vector2(turn.x,turn.z))
+			if Rect2(Vector2.ZERO,size).has_point(p) and p.y > HOSPITAL_BUTTON.end.y:
+				focus = p
+			break
 	set_zoom(value,focus)
 
 func bind_overlay(button: Button) -> void:
@@ -242,7 +254,7 @@ func _show_civic(point: Dictionary) -> void:
 	var site: Vector3 = point.position
 	destination = point.id
 	follow = false
-	# Keep the village loop still when switching between the three pins.
+	# Keep the whole township still when switching between its pins.
 	center = Vector2(site.x,site.z)
 	for village in Rural.VILLAGES:
 		if village.region.has_point(Vector2i(center)):
@@ -254,9 +266,7 @@ func _show_civic(point: Dictionary) -> void:
 func _school_path(school: Dictionary) -> Array[Vector3]:
 	return _civic_path(school)
 
-func _civic_path(point: Dictionary) -> Array[Vector3]:
-	if point.kind == "hospital":
-		return _hospital_path(point)
+func _hall_path(point: Dictionary) -> Array[Vector3]:
 	var link: Vector3 = point.road_link
 	var entry: Vector3 = point.entrance
 	var site: Vector3 = point.position
@@ -267,7 +277,9 @@ func _civic_path(point: Dictionary) -> Array[Vector3]:
 	var lateral := absf(player_position.z-entry.z)
 	var east: bool = point.kind == "public_reception"
 	var front := site.x - RECEPTION_SIZE.x*0.5
-	if east and absf(player_position.x-site.x) <= RECEPTION_SIZE.x*0.5 and lateral <= RECEPTION_SIZE.y*0.5:
+	if not east and _inside(point):
+		path.assign([player_position,site+Vector3(4.0,0.14,0)])
+	elif east and absf(player_position.x-site.x) <= RECEPTION_SIZE.x*0.5 and lateral <= RECEPTION_SIZE.y*0.5:
 		# From inside, leave through the centred doorway, never the side wall.
 		path.assign([player_position,Vector3(front,site.y+0.24,site.z)])
 	elif east and player_position.x > entry.x and player_position.x < front and lateral <= 0.86:
@@ -281,7 +293,9 @@ func _civic_path(point: Dictionary) -> Array[Vector3]:
 		# distant pasture road that happens to end behind the building.
 		path.assign([player_position,Vector3(link.x,link.y,player_position.z),link])
 	else:
-		path.assign(_route_for(link))
+		path.append(player_position)
+		for at in _route_for(link):
+			_waypoint(path,at)
 	# The waypoint is the level ramp toe, never the building marker.
 	if not Vector2(path.back().x,path.back().z).is_equal_approx(Vector2(entry.x,entry.z)):
 		path.append(entry)
@@ -312,57 +326,186 @@ func _hospital_exit(path: Array[Vector3], site: Vector3, door: Vector3) -> void:
 		_waypoint(path,Vector3(site.x,door.y,aisle))
 	_waypoint(path,door)
 
-func _hospital_path(point: Dictionary) -> Array[Vector3]:
-	var site: Vector3 = point.position
-	var half: Vector2 = point.footprint * 0.5
-	var link: Vector3 = point.road_link
-	var turn: Vector3 = point.approach_turn
-	var entry: Vector3 = point.entrance
-	var door: Vector3 = point.doorway
+func _inside(site: Dictionary) -> bool:
+	var half: Vector2 = CIVIC_KINDS[site.kind].size*0.5
+	var p: Vector3 = player_position-site.position
+	return absf(p.x) <= half.x and absf(p.z) <= half.y
+
+func _join_frontage(path: Array[Vector3], target: Dictionary) -> bool:
+	# All three southern entrances open on the same footway. Join it in
+	# front of the rails, never by walking through a neighbouring shop.
 	var here := player_position
-	var path: Array[Vector3] = [here]
-	# A route may be requested before leaving one of the existing halls.
-	# Join its real doorway and footpath first, not an exterior wall.
-	var school := Rural.CHASHMASOR_SCHOOL
-	var reception := Rural.CHASHMASOR_PUBLIC_RECEPTION
-	if absf(here.x-school.position.x) <= 4.0 and absf(here.z-school.position.z) <= 7.0:
-		_waypoint(path,school.position+Vector3(4.0,0.14,0))
-		_waypoint(path,school.entrance)
-		here = school.entrance
-	elif absf(here.x-reception.position.x) <= RECEPTION_SIZE.x*0.5 and absf(here.z-reception.position.z) <= RECEPTION_SIZE.y*0.5:
-		path = _civic_path(reception)
-		here = reception.entrance
-	if absf(here.x-site.x) <= half.x and absf(here.z-site.z) <= half.y:
-		_hospital_exit(path,site,door)
-	elif absf(here.x-entry.x) <= 0.86 and here.z >= turn.z and here.z <= door.z:
-		pass # Already between the rails. Don't turn back beyond the ramp.
-	else:
-		# The surveyed bend is 70 cm outside the rail ends. Keep it even
-		# when the visitor joins the footway partway along its length.
-		if here.z >= link.z-3.0 and here.z <= door.z and here.x >= site.x-half.x-3.0 and here.x <= link.x:
-			_waypoint(path,Vector3(here.x,turn.y,turn.z))
-		elif here.x < site.x-half.x and here.x >= site.x-half.x-3.0 and absf(here.z-site.z) <= half.y+1.0:
-			_waypoint(path,Vector3(here.x,turn.y,turn.z))
-		elif absf(here.x-link.x) <= 38.0 and here.z > door.z and here.z <= link.z+96.0:
-			# Leaving school uses the west lane, not a straight line through
-			# the hospital. From the east side rejoin the valley spine.
-			if here.x < link.x-Rural.ROAD_HALF_WIDTH:
-				var lane_x := maxf(here.x,school.road_link.x)
-				_waypoint(path,Vector3(lane_x,link.y,here.z))
-				_waypoint(path,Vector3(lane_x,link.y,link.z))
-			else:
-				if here.x > link.x+Rural.ROAD_HALF_WIDTH:
-					_waypoint(path,Vector3(link.x,link.y,here.z))
-				_waypoint(path,link)
-		else:
-			for at in _route_for(link):
+	var link: Vector3 = Rural.CHASHMASOR_HOSPITAL.road_link
+	var hospital := Rural.CHASHMASOR_HOSPITAL
+	if here.z < link.z-3.0 or here.z > hospital.position.z+hospital.footprint.y*0.5+0.5 or absf(here.x-link.x) > 38.0:
+		return false
+	for site in SOUTH_FRONT:
+		var entrance: Vector3 = site.entrance
+		var door: Vector3 = site.doorway
+		var delta: Vector3 = here-site.position
+		var in_hall := _inside(site) and here.z >= door.z
+		if site.kind != "hospital":
+			# A shop's marker includes the canopy; the wall is inset.
+			in_hall = in_hall and absf(delta.x) <= 4.0 and delta.z <= site.position.z-door.z
+		var on_ramp := absf(here.x-entrance.x) <= 0.86 and here.z >= link.z and here.z <= door.z
+		if not in_hall and not on_ramp: continue
+		if in_hall and site.kind == "hospital":
+			_hospital_exit(path,site.position,door)
+		elif in_hall:
+			# Clear the display cases on either side of the shop doorway.
+			if absf(delta.x) > 0.72:
+				_waypoint(path,Vector3(here.x,door.y,site.position.z))
+				_waypoint(path,site.position)
+			_waypoint(path,door)
+		if site.id == target.id or here.z >= entrance.z:
+			_waypoint(path,entrance)
+		if site.id != target.id:
+			_waypoint(path,site.approach_turn)
+		return true
+	var pharmacy := Rural.CHASHMASOR_PHARMACY
+	var shop := Rural.CHASHMASOR_SHOP
+	# Feed the pavement from the side passages rather than drawing a
+	# horizontal line through a wall. Beyond the rear walls the spine is
+	# reachable directly. The parking side uses the eastern passage.
+	var west: float = hospital.position.x-hospital.footprint.x*0.5
+	var gap: float = hospital.position.x+hospital.footprint.x*0.5
+	var between: bool = here.x > gap and here.x < pharmacy.position.x-4.0
+	var east: bool = here.x > shop.position.x+4.0
+	var storefront: bool = here.x >= gap and here.z <= shop.entrance.z
+	if here.z <= hospital.doorway.z or storefront or between or here.x < west or east:
+		_waypoint(path,Vector3(here.x,link.y,link.z))
+		return true
+	return false
+
+func _join_garden(path: Array[Vector3], target: Dictionary) -> bool:
+	# Reuse the real homes' room, garden, gate and lane graph. In
+	# particular, do not shortcut through the fence of the neighbouring lot.
+	var hub: Vector3 = Rural.CHASHMASOR_BAZAAR.road_link
+	var delta := player_position-hub
+	if absf(delta.x) < 15.0 or absf(delta.z) < 15.0: return false
+	for town in Rural.VILLAGES:
+		if town.id != "chashmasor": continue
+		for plot in town.homes + [{"id":town.id,"center":town.community}]:
+			var frame := Anchors.frame(town,plot.center)
+			var p := frame.affine_inverse()*player_position
+			if absf(p.x) > 8.35 or p.z < -12.8 or p.z > 11.2: continue
+			# The open strip between the two front benches leads straight
+			# to the east lane. A visitor here need not cross town twice.
+			if target.kind == "public_reception" and plot.center.x > hub.x and p.z < -6.6 and absf(p.x) < 0.65:
+				return false
+			if _town_anchors.is_empty():
+				_town_anchors = Anchors.describe(town)
+			for at in Anchors.route(_town_anchors,player_position,str(plot.id)+"_lane"):
 				_waypoint(path,at)
-		_waypoint(path,turn)
+			return true
+	return false
+
+func _join_spine(path: Array[Vector3]) -> void:
+	# Local pedestrians use the two through-aisles and the marked crossings.
+	# The old straight line south down the west lane now hits the pharmacy.
+	var here := player_position
+	var market := Rural.CHASHMASOR_BAZAAR
+	var middle: Vector3 = market.position
+	var hub: Vector3 = market.road_link
+	for hall in [Rural.CHASHMASOR_SCHOOL,Rural.CHASHMASOR_PUBLIC_RECEPTION]:
+		if _inside(hall):
+			path.assign(_hall_path(hall))
+			_waypoint(path,hub)
+			return
+	if absf(here.x-middle.x) <= 1.80:
+		_waypoint(path,Vector3(middle.x,hub.y,here.z))
+		return
+	if absf(here.z-hub.z) < 1.5:
+		_waypoint(path,hub)
+		return
+	var offset := here-middle
+	if absf(offset.z) <= market.footprint.y*0.5:
+		# Four stall islands leave two broad crossing axes. Follow a
+		# stall's service aisle out through its gable before turning.
+		if absf(offset.x) >= 10.2 or absf(offset.z) <= 1.52:
+			_waypoint(path,Vector3(here.x,hub.y,middle.z))
+			_waypoint(path,middle)
+		elif absf(offset.z) < 6.52:
+			var service_z := middle.z+signf(offset.z)*(3.368 if absf(offset.z)<4 else 4.632)
+			_waypoint(path,Vector3(here.x,hub.y,service_z))
+			_waypoint(path,Vector3(middle.x,hub.y,service_z))
+		else:
+			_waypoint(path,Vector3(middle.x,hub.y,here.z))
+		return
+	# Snap a garden gate to its actual crossing. The same data draws it.
+	for walk in Rural.CHASHMASOR_WALKS:
+		var start: Vector2 = walk.front()
+		var end: Vector2 = walk.back()
+		if is_equal_approx(end.x,hub.x) and absf(here.z-start.y) < 1.2 and absf(here.x-start.x) < 2.0:
+			_waypoint(path,Vector3(start.x,hub.y,start.y))
+			_waypoint(path,Vector3(end.x,hub.y,end.y))
+			return
+	# Use the clear civic crossing beside the park, not a cut through
+	# its fountain, pergola or raised beds.
+	if here.z > hub.z and here.z < hub.z+20.0 and absf(offset.x) >= 9.0:
+		var side: Vector3 = Rural.CHASHMASOR_SCHOOL.road_link if offset.x < 0 else Rural.CHASHMASOR_PUBLIC_RECEPTION.road_link
+		_waypoint(path,Vector3(side.x,side.y,here.z))
+		_waypoint(path,side)
+		_waypoint(path,hub)
+	else:
+		_waypoint(path,Vector3(hub.x,hub.y,here.z))
+
+func _civic_path(point: Dictionary) -> Array[Vector3]:
+	var path: Array[Vector3] = [player_position]
+	var market := Rural.CHASHMASOR_BAZAAR
+	var hub: Vector3 = market.road_link
+	var link: Vector3 = Rural.CHASHMASOR_HOSPITAL.road_link
+	var entry: Vector3 = point.entrance
+	var south := point.has("approach_turn")
+	var hall: bool = point.kind in ["school","public_reception"]
+	var local := absf(player_position.x-hub.x) <= 38.0 and player_position.z >= link.z and player_position.z <= link.z+96.0
+	if _join_frontage(path,point):
+		var last: Vector3 = path.back()
+		if south and Vector2(last.x,last.z).is_equal_approx(Vector2(entry.x,entry.z)):
+			return path # No backtracking from a doorway or halfway up a ramp.
+		if not south:
+			_waypoint(path,link)
+	elif not local:
+		if hall:
+			return _hall_path(point)
+		for at in _route_for(link if south else entry):
+			_waypoint(path,at)
+	else:
+		if not _join_garden(path,point):
+			if hall and not _inside(market):
+				var same_side: bool = (player_position.x-hub.x)*(entry.x-hub.x) >= 0.0
+				if same_side and absf(player_position.z-hub.z) <= 26.0:
+					return _hall_path(point)
+			_join_spine(path)
+		if south:
+			_waypoint(path,link)
+	if south:
+		_waypoint(path,point.approach_turn)
+	elif hall:
+		_waypoint(path,hub)
+		_waypoint(path,point.road_link)
 	_waypoint(path,entry)
 	return path
 
 func _draw_civic_icon(at: Vector2, ink: Color, cutout: Color, kind: String) -> void:
 	# Vector strokes keep the icon independent of emoji fonts.
+	if kind == "pharmacy":
+		draw_rect(Rect2(at-Vector2(3,9),Vector2(6,18)),ink)
+		draw_rect(Rect2(at-Vector2(9,3),Vector2(18,6)),ink)
+		return
+	if kind == "shop":
+		draw_arc(at+Vector2(0,-4),4.0,PI,TAU,12,ink,2.0,true)
+		draw_rect(Rect2(at-Vector2(8,4),Vector2(16,12)),ink)
+		draw_arc(at-Vector2(0,2),4.0,0,PI,12,cutout,1.6,true)
+		return
+	if kind == "bazaar":
+		draw_rect(Rect2(at+Vector2(-8,0),Vector2(16,8)),ink)
+		draw_rect(Rect2(at+Vector2(-6,2),Vector2(12,4)),cutout)
+		draw_colored_polygon(PackedVector2Array([at+Vector2(-10,-2),at+Vector2(-7,-8),
+			at+Vector2(7,-8),at+Vector2(10,-2)]),ink)
+		for i in [-1,0,1]:
+			draw_line(at+Vector2(i*4,-8),at+Vector2(i*5,-2),cutout,1.3,true)
+		return
 	if kind == "hospital":
 		draw_colored_polygon(PackedVector2Array([at+Vector2(0,-5),at+Vector2(3,-8),
 			at+Vector2(7,-8),at+Vector2(10,-5),at+Vector2(10,-1),at+Vector2(8,2),
@@ -385,7 +528,16 @@ func _draw_civic_icon(at: Vector2, ink: Color, cutout: Color, kind: String) -> v
 	draw_line(at+Vector2(0,-5),at+Vector2(0,8),cutout,1.5,true)
 
 func _civic_label(p: Vector2, title: String) -> Rect2:
-	var width := _font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
+	var inset := title == Rural.CHASHMASOR_PHARMACY.name or title == Rural.CHASHMASOR_BAZAAR.name
+	var width := _font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,16 if inset else 17).x
+	# The three southern doors are level. Fan captions left, down and
+	# right; do not obscure the user's ability to tap the two shop pins.
+	if title == Rural.CHASHMASOR_PHARMACY.name:
+		return Rect2(p+Vector2(22-width,22),Vector2(width+8,23))
+	if title == Rural.CHASHMASOR_SHOP.name:
+		return Rect2(p+Vector2(24,-12),Vector2(width+14,25))
+	if title == Rural.CHASHMASOR_BAZAAR.name:
+		return Rect2(p+Vector2(7,-46),Vector2(width+8,23))
 	# At the village scale the hospital is just below the shortcuts. Put
 	# its label to the side so neither the controls nor ramp path cover it.
 	if p.y < HOSPITAL_BUTTON.end.y+94:
@@ -405,11 +557,13 @@ func _draw_civic(point: Dictionary, labels: Array[Rect2]) -> void:
 		_draw_civic_icon(p,Color.WHITE,ink,point.kind)
 		if active:
 			draw_arc(p,20,0,TAU,32,Color("428cd7"),2.5,true)
-		if zoom > 2.4 or active:
+		if zoom >= CIVIC_ZOOM-0.01 or active:
 			var title := str(point.name)
 			var label := _civic_label(p,title)
 			draw_style_box(_civic_panel,label)
-			draw_string(_font,label.position+Vector2(7,18),title,HORIZONTAL_ALIGNMENT_LEFT,-1,17,ink)
+			var inset: bool = point.kind in ["pharmacy","bazaar"]
+			var offset := Vector2(4,17) if inset else Vector2(7,18)
+			draw_string(_font,label.position+offset,title,HORIZONTAL_ALIGNMENT_LEFT,-1,16 if inset else 17,ink)
 			labels.append(label)
 		labels.append(Rect2(p-Vector2(20,20),Vector2(40,40)))
 	else:
@@ -420,8 +574,9 @@ func _draw_civic_shortcut(point: Dictionary) -> void:
 	var button: Rect2 = CIVIC_KINDS[point.kind].button
 	var ink: Color = CIVIC_KINDS[point.kind].ink
 	draw_style_box(_civic_panel,button)
-	_draw_civic_icon(button.position+Vector2(24,31),ink,_civic_panel.bg_color,point.kind)
-	draw_string(_font,button.position+Vector2(38,39),str(point.name),HORIZONTAL_ALIGNMENT_CENTER,122,21,ink)
+	var middle := button.size.y*0.5
+	_draw_civic_icon(button.position+Vector2(23,middle),ink,_civic_panel.bg_color,point.kind)
+	draw_string(_font,button.position+Vector2(37,middle+7),str(point.name),HORIZONTAL_ALIGNMENT_CENTER,button.size.x-47,19 if button.size.x < 160 else 21,ink)
 
 func _select(at: Vector2) -> void:
 	# The physical phone routes touches over this viewport as raw screen
@@ -447,7 +602,7 @@ func _select(at: Vector2) -> void:
 	for point in points:
 		var position: Vector3 = point.position
 		var anchor := world_to_map(Vector2(position.x,position.z))
-		if (zoom > 2.4 or destination == point.id) and point.get("kind") in CIVIC_KINDS and _civic_label(anchor,str(point.name)).has_point(at):
+		if (zoom >= CIVIC_ZOOM-0.01 or destination == point.id) and point.get("kind") in CIVIC_KINDS and _civic_label(anchor,str(point.name)).has_point(at):
 			id = str(point.id)
 			break
 		var distance:=at.distance_to(anchor)
@@ -484,6 +639,44 @@ func _route_for(target: Vector3) -> Array[Vector3]:
 		_route_ready = true
 	return _route_points
 
+func _road_stroke(route: PackedVector2Array, half_width: float) -> void:
+	if route.size() < 2: return
+	draw_polyline(route,Color("b8aa88"),maxf(3.0,zoom*half_width*2.0),true)
+	draw_polyline(route,Color("fbf4de"),maxf(1.5,zoom*half_width*1.4),true)
+
+func _draw_roads() -> void:
+	# ROADS still supplies terrain grades and long-distance *pedestrian*
+	# routing. End its valley carriageway at the two bypass junctions.
+	var first: Vector3 = Rural.CHASHMASOR_STREETS[0].points.front()
+	var last: Vector3 = Rural.CHASHMASOR_STREETS[0].points.back()
+	for road in Rural.ROADS + Rural.CHASHMASOR_STREETS:
+		var line := PackedVector2Array()
+		var split := false
+		for at: Vector3 in road.points:
+			if road.id == "valley" and at.z > first.z:
+				if not split:
+					line.append(world_to_map(Vector2(first.x,first.z)))
+					_road_stroke(line,road.width)
+					line = PackedVector2Array([world_to_map(Vector2(last.x,last.z))])
+					split = true
+				if at.z < last.z: continue
+			line.append(world_to_map(Vector2(at.x,at.z)))
+		_road_stroke(line,road.width)
+	if zoom > 1.0:
+		for walk in Rural.CHASHMASOR_WALKS:
+			draw_line(world_to_map(walk.front()),world_to_map(walk.back()),Color("f6edd9"),maxf(2,zoom*1.65),true)
+
+func _draw_market(site: Vector3, fill: Color) -> void:
+	# Show four stall islands on a walkable plaza, not one solid roof
+	# across the two through-aisles.
+	var middle := Vector2(site.x,site.z)
+	var full: Vector2 = Rural.CHASHMASOR_BAZAAR.footprint
+	draw_rect(Rect2(world_to_map(middle-full*0.5),full*zoom),Color("f2e4ca"))
+	for x in [-6,6]:
+		for z in [-4,4]:
+			var corner := world_to_map(middle+Vector2(x,z)-Vector2(4,2.15))
+			draw_rect(Rect2(corner,Vector2(8,4.3)*zoom),fill)
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("d9e2d3"))
 	var extent_a:=map_to_world(Vector2.ZERO)
@@ -500,17 +693,14 @@ func _draw() -> void:
 	var river:=PackedVector2Array()
 	for at: Vector3 in Rural.STREAM:river.append(world_to_map(Vector2(at.x,at.z)))
 	draw_polyline(river,Color("78bbc7"),maxf(2.0,zoom*3.3),true)
-	for road in Rural.ROADS:
-		var route:=PackedVector2Array()
-		for at: Vector3 in road.points:route.append(world_to_map(Vector2(at.x,at.z)))
-		draw_polyline(route,Color("b8aa88"),maxf(3.0,zoom*float(road.width)*2.0),true)
-		draw_polyline(route,Color("fbf4de"),maxf(1.5,zoom*float(road.width)*1.4),true)
+	_draw_roads()
 	for site in Rural.VILLAGES:
-		var road:=PackedVector2Array()
-		for i in 65:
-			var angle:=TAU*i/64.0
-			road.append(world_to_map(site.center+Vector2(sin(angle)*12,(26 if cos(angle)>=0 else -26)+cos(angle)*12)))
-		draw_polyline(road,Color("eee5cb"),maxf(2.5,zoom*5.6),true)
+		if site.id != "chashmasor":
+			var road:=PackedVector2Array()
+			for i in 65:
+				var angle:=TAU*i/64.0
+				road.append(world_to_map(site.center+Vector2(sin(angle)*12,(26 if cos(angle)>=0 else -26)+cos(angle)*12)))
+			draw_polyline(road,Color("eee5cb"),maxf(2.5,zoom*5.6),true)
 		for home in site.homes:
 			draw_rect(Rect2(world_to_map(home.center-Vector2(5,6)),Vector2(10,12)*zoom),Color("b59c82"))
 		draw_rect(Rect2(world_to_map(site.community-Vector2(5,6)),Vector2(10,12)*zoom),Color("af9476"))
@@ -555,11 +745,14 @@ func _draw() -> void:
 		var site: Vector3 = point.position
 		var link_at: Vector3 = point.road_link
 		var footprint: Vector2 = CIVIC_KINDS[point.kind].size
+		if point.kind == "bazaar":
+			_draw_market(site,CIVIC_KINDS[point.kind].fill)
+			continue
 		var corner := world_to_map(Vector2(site.x,site.z)-footprint*0.5)
 		draw_rect(Rect2(corner,footprint*zoom),CIVIC_KINDS[point.kind].fill)
 		var from := world_to_map(Vector2(link_at.x,link_at.z))
 		var front := Vector2(site.x + signf(link_at.x-site.x)*footprint.x*0.5,site.z)
-		if point.kind == "hospital":
+		if point.has("approach_turn"):
 			var turn: Vector3 = point.approach_turn
 			var bend := world_to_map(Vector2(turn.x,turn.z))
 			draw_line(from,bend,Color("fbf4de"),maxf(2,zoom*1.7),true)
@@ -576,12 +769,17 @@ func _draw() -> void:
 			for p in path:route.append(world_to_map(Vector2(p.x,p.z)))
 			if route.size()>1:
 				draw_polyline(route,Color("428cd7"),4.0,true)
-				if target.get("kind") == "hospital" and zoom > 3.3:
+				if target.get("kind") in CIVIC_KINDS and zoom > 3.3:
 					draw_circle(route[-1],5,Color("428cd7"))
 					draw_circle(route[-1],2.5,Color.WHITE)
 		else:
 			for i in range(0,20,2): draw_line(person.lerp(there,float(i)/20),person.lerp(there,float(i+1)/20),Color("539cd4"),3,true)
 	var labels: Array[Rect2]=[Rect2(person-Vector2(21,21),Vector2(42,42))]
+	for item in civic:
+		labels.append(CIVIC_KINDS[item.kind].button)
+	for control in _overlay_buttons:
+		if is_instance_valid(control) and control.visible:
+			labels.append(Rect2(control.global_position-global_position,control.size))
 	for point in civic:
 		_draw_civic(point,labels)
 	for point in points:
@@ -597,7 +795,7 @@ func _draw() -> void:
 			for offset in [-19,31,38,-40,52,29]:
 				var baseline:=p+Vector2(-width*0.5,offset)
 				var bounds:=Rect2(baseline-Vector2(3,16),Vector2(width+6,21))
-				var overlap:=false
+				var overlap:=not Rect2(Vector2.ZERO,size).encloses(bounds)
 				for previous in labels:
 					if previous.intersects(bounds):overlap=true;break
 				if not overlap:
@@ -611,8 +809,9 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([person+ahead*21,person+ahead*9+right*5,person+ahead*9-right*5]),Color("147cd3"))
 	var scale_metres := 200.0 if zoom<.7 else (100.0 if zoom<1.5 else (20.0 if zoom<5.0 else 5.0))
 	var scale_width := scale_metres*zoom
-	draw_line(Vector2(22,size.y-30),Vector2(22+scale_width,size.y-30),Color("41626a"),3)
-	draw_string(_font,Vector2(22,size.y-40),"%d м"%scale_metres,HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("41626a"))
+	var scale_x := (size.x-scale_width)*0.5
+	draw_line(Vector2(scale_x,size.y-40),Vector2(scale_x+scale_width,size.y-40),Color("41626a"),3)
+	draw_string(_font,Vector2(scale_x-20,size.y-50),"%d м"%scale_metres,HORIZONTAL_ALIGNMENT_CENTER,scale_width+40,16,Color("41626a"))
 	_draw_herd()
 	for point in civic:
 		_draw_civic_shortcut(point)

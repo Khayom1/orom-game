@@ -20,6 +20,9 @@ const SchoolApproach=preload("res://game/school_approach.gd")
 const HospitalApproach=preload("res://game/hospital_approach.gd")
 const HospitalForecourt=preload("res://game/hospital_forecourt.gd")
 const HospitalSite=preload("res://assets/hospital/hospital_site.gd")
+const BazaarSite=preload("res://assets/bazaar/bazaar_site.gd")
+const StorefrontSite=preload("res://assets/storefronts/storefront_site.gd")
+const ChashmasorTown=preload("res://game/chashmasor_town.gd")
 const DECOR_SIZE:=64.0
 const SITE_LOAD:=280.0
 const SITE_UNLOAD:=340.0
@@ -74,6 +77,10 @@ var _render_viewports:Array[Viewport]=[]
 var school: Node3D
 var public_reception: Node3D
 var hospital: Node3D
+var bazaar: Node3D
+var pharmacy: Node3D
+var shop: Node3D
+var town: Node3D
 
 func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream: Node3D) -> void:
 	player=observer;climate=climate_model;stream=terrain_stream
@@ -143,6 +150,7 @@ func _process(delta: float) -> void:
 				_mount_school(site)
 				_mount_public_reception(site)
 				_mount_hospital(site)
+				_mount_town(site)
 			var counter:=Service.new();counter.site_id=id;counter.service_kind=site.service_kind
 			counter.position=site.service_counter;add_child(counter)
 			counter.requested.connect(func(key:String,actor:Node3D):service_requested.emit(key,actor))
@@ -162,6 +170,10 @@ func _process(delta: float) -> void:
 				school=null
 				public_reception=null
 				hospital=null
+				bazaar=null
+				pharmacy=null
+				shop=null
+				town=null
 			site.queue_free();sites.erase(id)
 		else:
 			site.set_observer(player.global_position);site.update_climate(state)
@@ -174,7 +186,7 @@ func _process(delta: float) -> void:
 			site.configure(Rural.height,climate);site.configure_site(definition);site.incremental_build=true
 			add_child(site);_pending[definition.id]=site
 			site.door_sound.connect(func(p:Vector3,opened:bool):door_sound.emit(p,opened))
-	if is_instance_valid(school) or is_instance_valid(public_reception) or is_instance_valid(hospital):
+	if is_instance_valid(school) or is_instance_valid(public_reception) or is_instance_valid(hospital) or is_instance_valid(bazaar):
 		var cameras := _render_cameras()
 		if is_instance_valid(school):
 			school.set_camera_sources(cameras)
@@ -185,6 +197,15 @@ func _process(delta: float) -> void:
 		if is_instance_valid(hospital):
 			hospital.set_camera_sources(cameras)
 			hospital.update_for_observer(player.global_position)
+		if is_instance_valid(bazaar):
+			bazaar.set_camera_sources(cameras)
+			bazaar.update_for_observer(player.global_position)
+		for storefront in [pharmacy,shop]:
+			if is_instance_valid(storefront):
+				storefront.set_camera_sources(cameras)
+				storefront.update_for_observer(player.global_position)
+		if is_instance_valid(town):
+			town.set_weather(state)
 	_update_decor()
 	_update_landmarks()
 	var wind:=float(state.get("wind",.2))
@@ -241,6 +262,35 @@ func _mount_hospital(site: Node3D) -> void:
 	building.add_child(HospitalApproach.build(route,building,Rural.height))
 	building.add_child(HospitalForecourt.build(building,Rural.height))
 	hospital=building
+
+# Shop and pharmacy are enterable buildings, not fake staffed counters.
+# All city content shares the normal settlement stream and unloading boundary.
+func _mount_town(site: Node3D) -> void:
+	town=ChashmasorTown.new()
+	town.name="ChashmasorTown"
+	town.position=site.to_local(Vector3(280,92,1530))
+	site.add_child(town)
+	town.build(_tree_lods,_leaf,_bark)
+	# Retain the real gravel approaches as light weathering on dressed stone.
+	for path:MeshInstance3D in [school.get_node("SchoolFootpath"),public_reception.get_node("ReceptionFootpath"),hospital.get_node("HospitalFootpath")]:
+		var finish:=path.mesh.surface_get_material(0) as StandardMaterial3D
+		finish.albedo_color=Color(.97,.92,.84,.16)
+	bazaar=BazaarSite.new()
+	bazaar.name="ChashmasorBazaar"
+	_place(site,bazaar,Rural.CHASHMASOR_BAZAAR)
+	pharmacy=StorefrontSite.new("pharmacy")
+	_place(site,pharmacy,Rural.CHASHMASOR_PHARMACY)
+	shop=StorefrontSite.new("grocery")
+	_place(site,shop,Rural.CHASHMASOR_SHOP)
+
+func _place(site: Node3D,building: Node3D,definition: Dictionary) -> void:
+	var at: Vector3=definition.position
+	at.y=Rural.height(at.x,at.z)
+	building.position=site.to_local(at)
+	building.rotation.y=float(definition.yaw)-site.global_rotation.y
+	building.set_camera_sources(_render_cameras())
+	site.add_child(building)
+	building.update_for_observer(player.global_position)
 
 func set_water_phase(seconds:float,wind:float) -> void:
 	if _stream_material!=null:
@@ -307,6 +357,12 @@ func ground_height(x: float,z: float) -> float:
 	if is_instance_valid(hospital):
 		var floor_y: float = hospital.floor_height_at(Vector3(x,hospital.global_position.y,z))
 		if is_finite(floor_y): return floor_y
+	if is_instance_valid(shop):
+		var floor_y: float=shop.floor_height_at(Vector3(x,shop.global_position.y,z))
+		if is_finite(floor_y):return floor_y
+	if is_instance_valid(pharmacy):
+		var floor_y: float=pharmacy.floor_height_at(Vector3(x,pharmacy.global_position.y,z))
+		if is_finite(floor_y):return floor_y
 	for site in sites.values():
 		if site.nav_region.has_point(Vector2i(roundi(x),roundi(z))): return site.ground_height(x,z)
 	return Rural.walk_height(x,z)
@@ -315,6 +371,9 @@ func under_roof(at: Vector3) -> bool:
 	if is_instance_valid(school) and school.under_roof(at): return true
 	if is_instance_valid(public_reception) and public_reception.under_roof(at): return true
 	if is_instance_valid(hospital) and hospital.under_roof(at): return true
+	if is_instance_valid(bazaar) and bazaar.under_roof(at): return true
+	if is_instance_valid(shop) and shop.under_roof(at): return true
+	if is_instance_valid(pharmacy) and pharmacy.under_roof(at): return true
 	for site in sites.values():
 		if site.under_roof(at): return true
 	return false

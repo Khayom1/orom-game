@@ -471,14 +471,12 @@ func _update_map() -> void:
 	for point in places:
 		if point.id==_map.destination:
 			if point.get("kind") in MapView.CIVIC_KINDS:
-				var distance: float = phone.player.global_position.distance_to(point.entrance)
-				if point.kind == "hospital":
-					# The accessible route bends around the hospital and ramp rails.
-					# Show its length, not the shorter diagonal through the walls.
-					var path: Array[Vector3] = _map._civic_path(point)
-					distance = 0.0
-					for i in range(1,path.size()):
-						distance += path[i-1].distance_to(path[i])
+				# Measure the displayed pedestrian route to the real doorway.
+				# A diagonal through another building is not a walking distance.
+				var path: Array[Vector3] = _map._civic_path(point)
+				var distance := 0.0
+				for i in range(1,path.size()):
+					distance += path[i-1].distance_to(path[i])
 				var approach := "то пандус пиёда." if point.kind in ["public_reception","hospital"] else "то даромад пиёда."
 				_map_distance.text = "%s · %.0f м\nЧашмасор · %s" % [point.name, distance, approach]
 				break
