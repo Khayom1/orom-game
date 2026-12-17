@@ -1,0 +1,8 @@
+# B34 — Material continuity and original groom hold
+
+17 December 2026, 11:00 UTC · Isolated JARVIS 4 verification · Owner minimum 70/100 unchanged.
+
+- The exact Mahina covered continuity experiment was independently verified against all 23 items in the review seal. Same three neutral original-camera native views, both rendered with the original approved clothing; original control frames reproduced byte-for-byte. Only body UV/color and a reference to that character's existing opaque face material changed. 49 exact welded seam rows, 165 native arrays and 53 bone matrices per pose. At the fixed jaw boundary, median measured color jump fell from 35.44 to 1.57 Delta E (76); clipping in four visible hand/wrist swatches fell from 366 pixels to zero. Independent visual review confirmed the improvement; stylized hair, eyes and fit remain, and the known technical clothing hold is unchanged. This is not visual or motion acceptance.
+- The exact Aziz scalp-fit groom's actual native head, front and walking views were independently inspected. It reduces the heavy overall cap silhouette but makes the pale root field and jagged short strands more visible, without improving the face, outfit, or pose. It does not replace the prior reference, and no realism pass is claimed.
+- Rustam’s best clean matched composition remains below 70. Next priorities: isolate actual local brow/stubble geometry and the largest outfit material/edge defect independently. Do not equate numerical material changes to realism points.
+- No benchmark photograph, source model, render, or raw asset in this update. No approvals, deliveries, integration, CI dispatch, APK, release, world/stock or protected branch changes.
