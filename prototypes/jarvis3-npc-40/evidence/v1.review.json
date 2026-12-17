@@ -1,0 +1,92 @@
+{
+  "schema": "orom.visual-review/1",
+  "actor_id": "F01M01",
+  "model_sha256": "d03d35e1d63c09d7b70963c787881d43bb77a09ff76f65e7d8e330b206672882",
+  "head_sha256": "becdb71468079fc6d5c48ee850f82e725c555026470c90d71eea20a0bd85a43c",
+  "renderer": "offline",
+  "reviewer": "Independent visual comparison (offline only)",
+  "views": {
+    "front": {
+      "file": "cycles_front.png",
+      "sha256": "5860512b28b60b131a6261d591c2c45f8406871f90fd30a06f768f7935ad729f"
+    },
+    "three_quarter": {
+      "file": "cycles_three_quarter.png",
+      "sha256": "506f02f06a3c7e0642faae1e12129d329b06d5c8e16d19f5f8624a224e49bb1c"
+    },
+    "profile": {
+      "file": "cycles_profile.png",
+      "sha256": "40431f508d4323c97c1c1e2fe69e08567edc811354770cfa0fc8d0312abc38ab"
+    },
+    "night": {
+      "file": "cycles_night.png",
+      "sha256": "e1a335c8db3a724390bc25e59d09196a29fbdb534d0d6693206449dfaaba1b93"
+    },
+    "full": {
+      "file": "cycles_full.png",
+      "sha256": "2c7893015e449a092dc84690377c912232b6064ccc65ccff871f4084e64142aa"
+    },
+    "walk_0": {
+      "file": "cycles_walk_0.png",
+      "sha256": ""
+    },
+    "walk_1": {
+      "file": "cycles_walk_1.png",
+      "sha256": ""
+    },
+    "identity_front": {
+      "file": "cycles_identity_front.png",
+      "sha256": ""
+    },
+    "identity_three_quarter": {
+      "file": "cycles_identity_three_quarter.png",
+      "sha256": ""
+    },
+    "back": {
+      "file": "cycles_back.png",
+      "sha256": "3dad98d2d2e02327ace8a9083a5364e2dfb7a42488be359ce149ca542c2b1816"
+    }
+  },
+  "checks": {
+    "eyes": {
+      "state": "HOLD",
+      "observation": "Deep red irises with hard white reflections. Thick sharply curved brows magnify artificial expression."
+    },
+    "anatomy": {
+      "state": "HOLD",
+      "observation": "Nasal depth, philtrum, ear rim and jaw are connected but nostril rim and eyelid transitions are too flat."
+    },
+    "skin": {
+      "state": "HOLD",
+      "observation": "Strong green-purple patch surrounding one eye in front, three-quarter and night; visible even at full length."
+    },
+    "groom": {
+      "state": "HOLD",
+      "observation": "Block-like shiny raised brow, blunt volumetric hair shell and empty notch below frontal tuft."
+    },
+    "clothing": {
+      "state": "HOLD",
+      "observation": "Full tailored silhouette and lapel, tie detail blurred; cuffs/shoulder deformation not sampled in these views."
+    },
+    "identity": {
+      "state": "HOLD",
+      "observation": "Later wardrobe/height tests share the same scaled facial shape. Count only once; no family contrast yet."
+    },
+    "motion": {
+      "state": "HOLD",
+      "observation": "Static A-pose; this GLB has no reviewed idle, stride or blink."
+    },
+    "runtime": {
+      "state": "HOLD",
+      "observation": "Offline Cycles only for this assessment."
+    },
+    "mobile": {
+      "state": "HOLD",
+      "observation": "39410 triangles / 7 primitives / 2740204 GLB bytes. No device metrics."
+    },
+    "rights": {
+      "state": "HOLD",
+      "observation": "Individual CC0 source trace belongs in final per-asset manifest."
+    }
+  }
+}

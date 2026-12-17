@@ -1,0 +1,38 @@
+{
+  "scope": "Offline candidate shape stress test on one neutral template; not exported characters",
+  "roster_sha256": "032b4e2aaeddbec92935782b02f29fb26b42d2986d0a6136bb7e9a0e8555eb07",
+  "hm08_base_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+  "target_count": 107,
+  "target_inventory_sha256": "0b354117d671a40247732e870c8014f3e0598e402c79b22043e89fa6751b9283",
+  "authored_F01M01_controls": 42,
+  "trial_slots": 159,
+  "households": 40,
+  "markers": 58,
+  "zones": [
+    "brow",
+    "orbit",
+    "cheek",
+    "nose",
+    "mouth",
+    "jaw"
+  ],
+  "max_trials_per_nonpilot": 192,
+  "trial_coefficients_sha256": "47f050822f9b294123b9da59ff720452b15becfefc8263acda50636540e3c393",
+  "geometric_comparison": {
+    "pairs": 12561,
+    "review_below": 0.014,
+    "minimum_rms": 0.0145151,
+    "median_rms": 0.02556,
+    "flags": []
+  },
+  "neutral_patch": {
+    "triangles_per_trial": 5860,
+    "tested_triangles": 931740,
+    "min_normal_dot": 0.71361,
+    "min_area_ratio": 0.46829,
+    "max_area_ratio": 2.24051,
+    "max_displacement_obj_units": 0.117612
+  },
+  "exported_models_by_this_test": 0,
+  "visual_acceptance": "unverified"
+}

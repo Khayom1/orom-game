@@ -1,0 +1,44 @@
+{
+  "schema": "orom.visual-review/1",
+  "target": "Original clothed, rigged mobile 3D actors. Match reference 2’s realism, never its identity. Reference 1 and cosmetic upgrades to it fail. No owner photographs, projections or tracing.",
+  "rule": "One source roster slot and one measured actor per report. Only PASS or HOLD. An absent observation, stale hash, offline-only render, reused face or missing measured phone result is HOLD. A complete evidence packet is not automatic aesthetic or release approval.",
+  "baseline": {
+    "repository": "Khayom1/orom-game",
+    "commit": "c26db136f8decf2b9039eac2a8d1c156590ab790",
+    "path": "prototypes/jarvis4/npc-family-compact-baseline/review-assets/rustam-r7e",
+    "asset_sha256": "bb26fb0f492ff099a712c8118d46cf187377254444beda5f61d70132fb97fb61",
+    "bytes": 22928740,
+    "triangles": 293057,
+    "primitives": 46,
+    "head_sha256": "424fc8f062c593a976957215b845fca1321b9d1a5bb9a6aa58a121e3a5782c46",
+    "state": "HOLD",
+    "reason": "Review-only R7E. The rebuilt package matches its receipt, not an aesthetic pass. Front gaze converges, pupils and highlights differ, abrupt bare temple above ear and blunt edge at nape. R7E cannot count toward this set.",
+    "normalized_signature": "7158555f0b22b666d2c83413fd1ba491386868d38ca2039e4c39d81798503069"
+  },
+  "views": [
+    "front",
+    "three_quarter",
+    "profile",
+    "night",
+    "full",
+    "walk_0",
+    "walk_1",
+    "identity_front",
+    "identity_three_quarter",
+    "back"
+  ],
+  "evidence": "Unretouched engine captures from the exact GLB, same neutral exposure/lens for portraits. Show unobstructed forehead to chin and both ears where possible. Identity: hair/accessories excluded, clothed shoulders, neutral material; compare siblings and nearest unrelated faces. Walk frames at different contacts. Retain source capture log and phone profile separately.",
+  "checks": {
+    "eyes": "Upper lids overlap irises; believable lower rims, tear corners, moist highlights and a single consistent gaze, in front, ¾ and motion. Reject spheres, red iris cast, crossed eyes or clipped pupil.",
+    "anatomy": "Continuous face, neck and ear folds; real alar wings and nostril depth, philtrum, lip volume, jaw planes and age-appropriate asymmetry survive profile. Reject glued beads/tubes.",
+    "skin": "Natural tone shifts and fine relief in neutral light and shade, no wax, baked-in highlights, unmotivated black eye, stamps or visible UV seam.",
+    "groom": "Brow fibres, receding/tapered growth at temples and nape, directed locks or convincing scalp. No eyebrow bars, helmet silhouette, visible card edge or floating patch.",
+    "clothing": "Age- and role-appropriate complete clothing, readable textile, closures, seams, joints and folds; no holes, detached collar, exposed underlayers or clipping in walk.",
+    "identity": "Without palette, hair or dress, name at least two structural distinctions vs closest relatives and a similar unrelated face. Confirm age band and stature; no reused head, scaled adult as child, or photo identity.",
+    "motion": "Head turn, blink or expressive gaze, idle and stride maintain lids, silhouette, joints and foot contact; no eye/lash or hair drift, collapsed hands, broken skin or animation.",
+    "runtime": "Give exact engine/build, renderer, capture log and GLB hash; verify front/¾/profile, night lighting, normal distance and LOD changes. Offline or headless-only tests cannot pass.",
+    "mobile": "Report real target phone, OS, renderer, resident crowd, sustained frame time, GPU/RAM and packaged unique/shared bytes against project targets. Static counts and desktop software renders cannot pass.",
+    "rights": "Trace all source assets to permitted redistribution, list modifications and archive/entry hashes. No copied private references, source body sheets, previews substituting for a deliverable or inherited approval."
+  },
+  "roster_sha256": "032b4e2aaeddbec92935782b02f29fb26b42d2986d0a6136bb7e9a0e8555eb07"
+}

@@ -21,3 +21,11 @@ First establish a clothed, rigged, textured and distinct exemplar against the ne
 Set near, mid and far budgets separately. Share eligible materials, rigs and wearables without making faces identical. Measure packed bytes, runtime resources and Android frame/memory behavior separately. Detached import, desktop rendering and reduced transport bytes are not Android acceptance.
 
 [Existing R7E benchmark](https://github.com/Khayom1/orom-game/blob/c26db136f8decf2b9039eac2a8d1c156590ab790/prototypes/jarvis4/npc-family-compact-baseline/review-assets/rustam-r7e/README.md) is a preserved, independent comparison. Its owner acceptance remains held. It is not copied into this lane, is not the new first candidate and is not counted as new work.
+
+## Tools and evidence
+
+- [Four age-band benchmark briefs](roster/art-age-brief.json): original design requirements for specific fictional slots, not model inventory.
+- [Distinct geometry](IDENTITY.md): authoring coefficients, exported-face duplicate checks and documented probe data.
+- [Mobile audit and motion](tools/MOBILE.md): measured per-asset budgets and authored idle/walk. A detached stock fixture exposed a swing/ground-correction mismatch; stock remains unchanged.
+- [Texture transport](transport/README.md): measured 32.11% smaller transfer archive for two revisions of **one** character, restored byte for byte. Not an APK or phone-memory saving.
+- [Acceptance checker](review/README.md): enforces linked visual, comparison and physical device evidence; it does not issue aesthetic approval.

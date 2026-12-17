@@ -1,0 +1,28 @@
+{
+  "scope": "temporary CC0 neutral face-patch GLBs, not characters",
+  "triangles_per_fixture": 5860,
+  "vertices_per_fixture": 2981,
+  "same_geometry_recolored": {
+    "pairs": 1,
+    "review_below": 0.014,
+    "minimum_rms": 0.0,
+    "median_rms": 0.0,
+    "flags": [
+      {
+        "pair": [
+          "F01M01",
+          "F01M02"
+        ],
+        "rms": 0.0,
+        "reason": "same_landmark_shape"
+      }
+    ]
+  },
+  "changed_coordinates": {
+    "pairs": 1,
+    "review_below": 0.014,
+    "minimum_rms": 0.0260012,
+    "median_rms": 0.0260012,
+    "flags": []
+  }
+}

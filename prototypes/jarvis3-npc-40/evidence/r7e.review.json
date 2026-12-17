@@ -1,0 +1,92 @@
+{
+  "schema": "orom.visual-review/1",
+  "actor_id": "R7E_REVIEW_ONLY",
+  "model_sha256": "bb26fb0f492ff099a712c8118d46cf187377254444beda5f61d70132fb97fb61",
+  "head_sha256": "424fc8f062c593a976957215b845fca1321b9d1a5bb9a6aa58a121e3a5782c46",
+  "renderer": "offline",
+  "reviewer": "Independent visual comparison (offline only)",
+  "views": {
+    "front": {
+      "file": "cycles_front.png",
+      "sha256": "cd66da60195cd10e57c47721b6e3b1250ab5265ec5ad75307c4bf91da963e249"
+    },
+    "three_quarter": {
+      "file": "cycles_three_quarter.png",
+      "sha256": "b03a30d98ede481c9411406dce0ae6f7642eb05a570a9ad9b6a3e46ebabed403"
+    },
+    "profile": {
+      "file": "cycles_profile.png",
+      "sha256": "643e290f9e008866a06a4955c3f86561e05c893feb379f57f59c21c69aa4797f"
+    },
+    "night": {
+      "file": "cycles_night.png",
+      "sha256": "35e2b39b29d78a9274ed49013ef6ba099685f1aa90e9a74be815d4cc2401bbdb"
+    },
+    "full": {
+      "file": "cycles_full.png",
+      "sha256": "21d6ac6b85fc64dd8dbb6a14d283161551bf37b11a03ddc578f1a80172b80769"
+    },
+    "walk_0": {
+      "file": "cycles_walk_0.png",
+      "sha256": "07819bd07d99b1a8997eb32e75bc3c50a7a47008d01fd9f5d1d3e1eccf348928"
+    },
+    "walk_1": {
+      "file": "cycles_walk_1.png",
+      "sha256": "5e37d7a9087a0e2580a2355b1bebfb2ddd83bea851782a8ad2c199e2aaf78282"
+    },
+    "identity_front": {
+      "file": "cycles_identity_front.png",
+      "sha256": ""
+    },
+    "identity_three_quarter": {
+      "file": "cycles_identity_three_quarter.png",
+      "sha256": ""
+    },
+    "back": {
+      "file": "cycles_back.png",
+      "sha256": "17c2353c94c928ee7c17189d1b561db6bdb9c1f83552414e741a2ea2ea0e825c"
+    }
+  },
+  "checks": {
+    "eyes": {
+      "state": "HOLD",
+      "observation": "Both irises turn inward in front view. Oversized uneven white glints; raised gaze."
+    },
+    "anatomy": {
+      "state": "HOLD",
+      "observation": "Sculpted alar wings, ear folds and chin visible, but front gaze and slightly pursed lip still read posed."
+    },
+    "skin": {
+      "state": "HOLD",
+      "observation": "Some freckles and stubble; 8-sample noise limits pore judgment. No close-up game evidence."
+    },
+    "groom": {
+      "state": "HOLD",
+      "observation": "Abrupt pale temple cutout above ear, hard detached sideburn and blunt nape edge in profile and night."
+    },
+    "clothing": {
+      "state": "HOLD",
+      "observation": "Apron binding and stitches are legible; rounded inflated sleeves and apron stiffness in walk need review."
+    },
+    "identity": {
+      "state": "HOLD",
+      "observation": "Existing detached control model, not a new roster member."
+    },
+    "motion": {
+      "state": "HOLD",
+      "observation": "Headless joint and walk evidence exists, not blink/eye contact in the game."
+    },
+    "runtime": {
+      "state": "HOLD",
+      "observation": "Cycles offline views; Godot headless test is not game footage."
+    },
+    "mobile": {
+      "state": "HOLD",
+      "observation": "293057 triangles / 46 primitives / 22928740 GLB bytes. No phone profile."
+    },
+    "rights": {
+      "state": "HOLD",
+      "observation": "CC0 sources referenced in prior README; review-only package not an approved release."
+    }
+  }
+}

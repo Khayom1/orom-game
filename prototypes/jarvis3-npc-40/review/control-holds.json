@@ -1,0 +1,51 @@
+{
+  "purpose": "Negative controls only. Rejected assets are not accepted characters. Evidence requirements are stricter than offline review.",
+  "review_only_r7e": {
+    "actor_id": "R7E_REVIEW_ONLY",
+    "evidence": "HOLD",
+    "issues": [
+      "R7E review-only GLB or head",
+      "missing verified roster slot",
+      "no sibling/unrelated actor geometry comparison",
+      "missing Godot rendered evidence",
+      "runtime receipt missing or not linked to rendered animated GLB",
+      "missing linked physical phone profile",
+      "absent/changed/repeated views: front, three_quarter, profile, night, full, walk_0, walk_1, identity_front, identity_three_quarter, back",
+      "unverified: eyes, anatomy, skin, groom, clothing, identity, motion, runtime, mobile, rights"
+    ],
+    "claim": "Review record integrity only. Not a visual, device or release certification.",
+    "measurement": {
+      "normalized_signature": "7158555f0b22b666d2c83413fd1ba491386868d38ca2039e4c39d81798503069",
+      "sha256": "bb26fb0f492ff099a712c8118d46cf187377254444beda5f61d70132fb97fb61",
+      "bytes": 22928740,
+      "triangles": 293057,
+      "primitives": 46,
+      "head_sha256": "424fc8f062c593a976957215b845fca1321b9d1a5bb9a6aa58a121e3a5782c46"
+    }
+  },
+  "initial_v1": {
+    "actor_id": "F01M01",
+    "evidence": "HOLD",
+    "issues": [
+      "same or scaled head as different outfit test",
+      "missing Godot rendered evidence",
+      "runtime receipt missing or not linked to rendered animated GLB",
+      "missing linked physical phone profile",
+      "absent/changed/repeated views: front, three_quarter, profile, night, full, walk_0, walk_1, identity_front, identity_three_quarter, back",
+      "unverified: eyes, anatomy, skin, groom, clothing, identity, motion, runtime, mobile, rights"
+    ],
+    "claim": "Review record integrity only. Not a visual, device or release certification.",
+    "measurement": {
+      "normalized_signature": "a89b3d95e527d950ede5285f4c34cbad22a3ad98c753a8080ff9a5265c4976bb",
+      "sha256": "d03d35e1d63c09d7b70963c787881d43bb77a09ff76f65e7d8e330b206672882",
+      "bytes": 2740204,
+      "triangles": 39410,
+      "primitives": 7,
+      "head_sha256": "becdb71468079fc6d5c48ee850f82e725c555026470c90d71eea20a0bd85a43c"
+    }
+  },
+  "different_outfit_same_head": {
+    "sha256": "d19f8515d3efbf49b3f6b5a9f3f27616957a75d036ae8fcf3b0b9711b502b56e",
+    "normalized_signature": "a89b3d95e527d950ede5285f4c34cbad22a3ad98c753a8080ff9a5265c4976bb"
+  }
+}
