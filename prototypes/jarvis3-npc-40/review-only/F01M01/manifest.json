@@ -1,0 +1,27 @@
+{
+  "schema": "orom.frozen-npc-review/1",
+  "actor": "F01M01",
+  "stage": "HOLD, review only",
+  "visual_approval": false,
+  "production_integration": false,
+  "physical_device_verified": false,
+  "archive": {
+    "filename": "F01M01-review-only.zip",
+    "bytes": 2927117,
+    "sha256": "a30175d4e47cadf81eadda50d290c3b9cb85e8ae56c67f44c1ef8198ca2401ff"
+  },
+  "members": [
+    {
+      "filename": "F01M01_LOD0.glb",
+      "bytes": 2993588,
+      "sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c",
+      "triangles": 31958
+    },
+    {
+      "filename": "F01M01_LOD1.glb",
+      "bytes": 719528,
+      "sha256": "ac99e18e4123b43430cfa0b804e693edfab390b2b403a44f0440061d3bf5c1cb",
+      "triangles": 9435
+    }
+  ]
+}

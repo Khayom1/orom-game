@@ -1,0 +1,27 @@
+{
+  "commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "files": {
+    "game/character_visual.gd": "c7e1888b306b78cb84790edf37f74111ffeb93c4",
+    "game/jump_pose.gd": "b0690f4227d9627a3020fac411eac60b5c724059",
+    "game/swim_pose.gd": "025526acd43ec1213088bd9e42b2d217fa4325cb",
+    "game/limb_ik.gd": "17c784f428eb66ba73dcf1911a12ddd87ed4ef9b",
+    "game/swim_motion.gd": "f5d725786ecbca768e46b76cee2a30d6eb7a7850",
+    "game/phone_model.gd": "bf70109dab48b49e006924932a15ae0778d48c04",
+    "game/model.gd": "9f16417b2f5b7bc8f5ccf0753ad824c9bf1b2d83",
+    "assets/surfaces/japanese_cedar_planks.jpg": "ea74c162be7a24a398c642c7ab90ecfec3bfcd3a",
+    "assets/surfaces/wood_floor_deck.jpg": "d82b58ec3f2317c857c2200d894bede62594d133",
+    "assets/surfaces/roof_slates_02.jpg": "bcfa0c314611a5aac39a2a108493cb2ae7f0e13b",
+    "assets/rural/plaster.tres": "1a1e783ec9d29a3301ffe7f9dd82980ad67d1594",
+    "assets/rural/plaster_normal.tres": "592890e0ae69f0c2e8c1b3bf24a7029c9ee74c95",
+    "assets/surfaces/dry_river_pebbles.jpg": "88ec8711e3375bb3fafd613ae599a8ad550c6e40",
+    "assets/surfaces/dry_river_pebbles_normal.jpg": "055a408b02fc4de8c92692db480af2f29d5d774f",
+    "game/npc.gd": "53698e8d3f7d32e7327e7a5d6c4c493073e70c31",
+    "game/village_resident.gd": "df9c3d2bebd9e60fc8cb4273642ce2071212b388",
+    "game/rural_resident.gd": "64261fbea89a434f4c512c09dd50fc46f8140aae",
+    "game/rural_carry_visual.gd": "bd56d3920aefa8576f03b3fa5972058d2e9f27fc",
+    "game/rural_layout.gd": "9365c7a890a4db64a0b497e1300f4cdf64c15c48",
+    "game/npc_obstacle_steering.gd": "14dbf786fa51cbea3ec6d1847234d369835bd98e",
+    "game/shore.gd": "a3f31b3894e33cc4dcda07df1443c02481444b8b",
+    "game/village_layout.gd": "51d23fb132b98c6f70a0fb399bcb321d4ed03a45"
+  }
+}

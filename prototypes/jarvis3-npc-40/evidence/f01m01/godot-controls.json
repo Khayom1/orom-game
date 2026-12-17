@@ -1,0 +1,37 @@
+{
+  "scope": "Godot 4.6.3 headless. One candidate at two levels of detail; no visual, world or device approval.",
+  "stock": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "command": "python3 review.py MODEL.glb --out EMPTY_DIR --stock-root PINNED_CHECKOUT --identity --require-feet",
+  "frozen": [
+    {
+      "report": "F01M01_LOD0.json",
+      "report_sha256": "7e81dc8009909bc7e574e21560a8d36630ce912892fdb8cfd0bca1b1755bfb34",
+      "observed_exit": 5
+    },
+    {
+      "report": "F01M01_LOD1.json",
+      "report_sha256": "faf87d3e4ecfe3b7945436d680405805345a8ca9a0f1ebb52e948020eafb5d84",
+      "observed_exit": 5
+    }
+  ],
+  "negative_controls": [
+    {
+      "test": "Static rig without walk; --require-walk",
+      "input_sha256": "d03d35e1d63c09d7b70963c787881d43bb77a09ff76f65e7d8e330b206672882",
+      "observed_exit": 4
+    },
+    {
+      "test": "Animated but neither marker supports the idle pose; --require-feet",
+      "input_sha256": "6f8aba1eadaf637c93647491b2f63f5d34b51faaf3f94ee665c8564676aca1ba",
+      "observed_exit": 5
+    },
+    {
+      "test": "Both markers continuously down; --require-feet",
+      "input_sha256": "b08c2d8ac279514c01bb30fbf839e944980d56b0ddfcd8695401d9b4a5627059",
+      "observed_exit": 5
+    }
+  ],
+  "outcome": "HOLD: idle and weighted walk are present, but both stock foot proxies report simultaneous support for all 90 steady walking samples. A flat fixture does not validate the complete game.",
+  "replayed_last_control_godot_json_sha256": "5045f5cfccd55677741e37761525d9031e4ec565c9cabd7d6733a2b0d1f9dbb7",
+  "guard_tests_passed": 8
+}

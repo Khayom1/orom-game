@@ -11,6 +11,7 @@ python3 -B -m unittest -v test_character_audit
 python3 -B character_audit.py --profile close path/to/actor.glb
 python3 -B character_audit.py --profile world --strict-budget path/to/actor.glb
 python3 -B verify_motion.py path/to/actor.glb
+python3 -B compare_lods.py path/to/F01M01_LOD0.glb path/to/F01M01_LOD1.glb
 ```
 
 For the matching **unanimated** OROM 24-joint fitted rig only, generate a new output before the last two checks:
@@ -43,3 +44,7 @@ All tiers aim for four or fewer nonzero skin influences per vertex. These are **
 `verify_motion.py` independently reconstructs the exported clips, checks bind inverses and loop closure, then samples 201 times per clip by default. It measures each ankle and stock sole marker during authored stance, and replays linear blend skinning on exported vertices within 5 cm of the rest floor. A drift or marker error above 2 mm, penetration past 3 mm, stance gap above 4 mm, or walk clearance below 35 mm fails. These are bounded CPU samples, not all-pose collision certification.
 
 **Stock walking contact remains on hold.** In the unmodified flat-ground stock fixture, the driver can pull both ankles down during swing: its ground correction applies below 230 mm, overlapping this walk’s free swing. Idle support, body travel and import do not establish natural walking contact. Do not change a plausible swing just to clear the threshold. A future isolated host adapter should separate stance from swing based on locomotion phase and floor samples, preserve offsets for sloped ground, and retest both original and new actors before integration. No stock gameplay edit is made here.
+
+## Comparing two levels
+
+`compare_lods.py` requires matching fitted actors. Joint hierarchy and rest transforms, inverse bind matrices and all exported animation key times/values must match. For each of the four named core surfaces, it computes bidirectional point-to-triangle distances for up to 2,048 deterministic samples of unique vertices and triangle centers at rest and a quarter of the way through the exported walk. The source surface is sampled; the target search uses a nearest-vertex upper bound and triangle bounding spheres. This is neither a full Hausdorff distance nor a quality verdict. In particular, the skin group includes neck and hands, hair and lashes are not included, and these measurements cannot establish likeness, texture fidelity, clipping or pop-free runtime transitions.

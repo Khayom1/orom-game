@@ -1,0 +1,176 @@
+[
+  {
+    "asset": "F01M01_LOD0.glb",
+    "budget": "within",
+    "device": "unverified",
+    "file_count": 1,
+    "game_integration": "unverified",
+    "images": [
+      {
+        "block4x4_16B_mip_bytes": 1398128,
+        "encoded_bytes": 147899,
+        "image": 0,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 5592404,
+        "sha256": "3e2dad68388dbee85fa98a400553503a968c55aee65d7320928f075fb9ecbc22",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 349552,
+        "encoded_bytes": 33193,
+        "image": 1,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 1398100,
+        "sha256": "33254565bd7837767dc0440fa58b12676994d2d8cdac41e8abd91137139974e8",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 349552,
+        "encoded_bytes": 28653,
+        "image": 2,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 1398100,
+        "sha256": "02b3fcd7b52e51838449d37fdb8c8f0e3b7611131499d72f631d274dc9e02f0c",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 349552,
+        "encoded_bytes": 65160,
+        "image": 3,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 1398100,
+        "sha256": "56279179bbc9afa025f65df0950f9e9ff5f1f64ecbeb0d2c821d119cf5673029",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 349552,
+        "encoded_bytes": 36998,
+        "image": 4,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 1398100,
+        "sha256": "901f636c47f3039681344127d169f0abd65150e15c2838eb32503c6c926d8bd5",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 699088,
+        "encoded_bytes": 351914,
+        "image": 5,
+        "mime": "image/png",
+        "rgba8_mip_bytes": 2796204,
+        "sha256": "0fdbbdc7cea40f15aaae3fd9002c064575a95c67e697a2ccb1f5932cefed8ce3",
+        "size": [
+          1024,
+          512
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 174800,
+        "encoded_bytes": 81085,
+        "image": 6,
+        "mime": "image/png",
+        "rgba8_mip_bytes": 699052,
+        "sha256": "04e9e55b1954af82b5849dca43e6e55054995e76bb0d95762cd3dca6d0d1c7f0",
+        "size": [
+          512,
+          256
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 48,
+        "encoded_bytes": 78,
+        "image": 7,
+        "mime": "image/png",
+        "rgba8_mip_bytes": 84,
+        "sha256": "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+        "size": [
+          4,
+          4
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 2097184,
+        "encoded_bytes": 424784,
+        "image": 8,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 8388604,
+        "sha256": "ee371541e276559189dcc503ce68474a275856e536e32af2c27b8220a4864c91",
+        "size": [
+          1024,
+          1536
+        ]
+      },
+      {
+        "block4x4_16B_mip_bytes": 2097184,
+        "encoded_bytes": 367087,
+        "image": 9,
+        "mime": "image/jpeg",
+        "rgba8_mip_bytes": 8388604,
+        "sha256": "ebecd5d9ca1bbcd017b51225a65d33525a3e80c53c62df41a3f4dad67493ef31",
+        "size": [
+          1024,
+          1536
+        ]
+      }
+    ],
+    "metrics": {
+      "animations": 2,
+      "block4x4_16B_mip_bytes": 7864640,
+      "encoded_bytes": 1536851,
+      "images": 10,
+      "joints": 24,
+      "materials": 7,
+      "max_influences": 4,
+      "max_texture_side": 1536,
+      "mesh_instances": 1,
+      "morph_targets": 0,
+      "normal_mapped_surfaces": 2,
+      "raw_bytes": 2993588,
+      "rgba8_mip_bytes": 31457352,
+      "skinned_surfaces": 7,
+      "skins": 1,
+      "surfaces": 7,
+      "textured_surfaces": 7,
+      "triangles": 31958,
+      "used_pbr_images": 10,
+      "vertices": 22256,
+      "weighted_joints": 23,
+      "zip_bytes": 2382379
+    },
+    "missing_stock_bone_names": [],
+    "missing_stock_loop_names": [
+      "idle_breathe",
+      "idle_look_around",
+      "stroll",
+      "run",
+      "sit_chair_idle",
+      "talk",
+      "listen",
+      "phone_text",
+      "phone_talk"
+    ],
+    "notes": [],
+    "over_budget": {},
+    "profile": "close",
+    "schema": "orom-character-audit-1",
+    "source_sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c",
+    "structure": "pass",
+    "visual_acceptance": "unverified",
+    "zip_sha256": "230376238c19bb0b34e0298e17cd36dcb8d2ccdac463b77da7cc5161867757d2",
+    "zlib": "1.4"
+  }
+]

@@ -1,0 +1,12 @@
+.asset-cache/
+makehuman/
+sys/
+refs/
+groom/
+out/
+devdeps/node_modules/
+*.glb
+*.audit.json
+__pycache__/
+*_source.json
+.venv/

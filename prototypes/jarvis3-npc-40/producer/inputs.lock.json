@@ -1,0 +1,119 @@
+[
+  {
+    "cache_name": "mh.zip",
+    "source": "https://codeload.github.com/makehumancommunity/makehuman/zip/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+    "sha256": "1604d6b35925c8b1c0a7a5e8be8d1f01a53ca8dd80e07dea95c1ba84b192e9b5",
+    "base": "",
+    "prefix": "makehuman-a8bc2d54ff0ac92e78ff71431b1023eda42bf482/",
+    "files": {
+      "makehuman/data/3dobjs/base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "makehuman/data/rigs/default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+      "makehuman/data/rigs/default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+      "makehuman/data/targets/asym/asym-brown-1-r.target": "15f1632502243b9171848ca06cd13d1f8fb31529f68124de31edaa6a9fb97a15",
+      "makehuman/data/targets/asym/asym-jaw-1-r.target": "f0cb9b5e9e33da9cc9106f31b9e54bef12c6895bedbfc7de965d37c2cd3a9acb",
+      "makehuman/data/targets/asym/asym-mouth-1-r.target": "7910002a8025e75a34996c8e604a29bf134177cfe3fdc5f587819e89397ea736",
+      "makehuman/data/targets/asym/asym-nose-1-l.target": "d55ddab568b13e1653d08e421e18dce5a8338716e8b46d12a326f5a5c53400cc",
+      "makehuman/data/targets/cheek/l-cheek-bones-incr.target": "244ffa39d2d2db94ff15130719346b4cae2236bf2a309c5682eac352da06be50",
+      "makehuman/data/targets/cheek/l-cheek-inner-incr.target": "ab5aa2087e0e384f8ca7cc5abe9c03755ed1db1679a59651f8c65aa2788e622f",
+      "makehuman/data/targets/cheek/l-cheek-volume-decr.target": "527d19395f33c02caf3b32254e78702156cdf63c17e4c0e3dd79cca004fa27be",
+      "makehuman/data/targets/cheek/r-cheek-bones-incr.target": "a393f67acce21568ab832091daadab267685d464492647cb0c4e8cb5af58c4c9",
+      "makehuman/data/targets/cheek/r-cheek-inner-incr.target": "83fd5033cca2fcedc470050d87ac75c037ffc2403bb7ea85ae31eb81de62f0c5",
+      "makehuman/data/targets/cheek/r-cheek-volume-decr.target": "3a356f2f6434ccefa633981dff1b7866ce1feb8427918f35f81b6adffa4599b5",
+      "makehuman/data/targets/chin/chin-bones-incr.target": "245b7a9506a10d5828531922ab2ec6da0e813f71bd995dae48c9a4dfad171a49",
+      "makehuman/data/targets/chin/chin-cleft-incr.target": "93f523e952d436094321a5ec8ea38bafcdbe272ada894d3dfa12de7bd4c717d5",
+      "makehuman/data/targets/chin/chin-height-incr.target": "8b13d4a1e0f4b105cb51a346cd8a3618c9349e620d0197cc442905e83de8ae53",
+      "makehuman/data/targets/chin/chin-prominent-incr.target": "d2493ca5f69aabeb8557d77a56c49cfcf2062ff90c0cad03073d87990d11448b",
+      "makehuman/data/targets/chin/chin-width-incr.target": "deef506bfe1883d9d4c38667332c9970785226566efbae4724fd3d60c02efcf4",
+      "makehuman/data/targets/ears/l-ear-lobe-incr.target": "e4bd014dbcf89fc32c095e7827ad72415e78a985e7a26757a95d78c0e8336298",
+      "makehuman/data/targets/ears/r-ear-lobe-incr.target": "884b026675b3a4f387348f3c74ff7d5cc4d325a697be3bd25cf2bb2d8c2ed58f",
+      "makehuman/data/targets/eyebrows/eyebrows-angle-down.target": "ec30979a4b998f4054f0d72c8e7e3b204ca12417f07e02669f4f8c8566f8e4f6",
+      "makehuman/data/targets/eyebrows/eyebrows-trans-forward.target": "b02d5416bf663e3b77d3ccb44348f735a3a046f5c7df7dd4160b88485a02e7bd",
+      "makehuman/data/targets/eyes/l-eye-bag-incr.target": "fd3fc50d640d510ffee64862bac239d81495e6f57eae1a5772375f4973ca04cb",
+      "makehuman/data/targets/eyes/l-eye-corner1-up.target": "bfb3b7440addb68bbbb825b8de709db58900bf9ea7b3a93e60ab36c774f4cb55",
+      "makehuman/data/targets/eyes/l-eye-eyefold-down.target": "4cbc747fc0be444ccf1546387203370fb9d6a7fffb77ffd84a0ccb75449d7c46",
+      "makehuman/data/targets/eyes/r-eye-bag-incr.target": "60bdf910850f5cc89bccb2950b5f1a63fa5960e79ec42746cf5f486719e3662f",
+      "makehuman/data/targets/eyes/r-eye-corner1-up.target": "f1bedac16f1b9e493fc06fa0ebc3edf73836bde385d3ab03ae8bb91dbbeec56f",
+      "makehuman/data/targets/eyes/r-eye-eyefold-down.target": "44569bba940133d44e07cb66f2946c419e36ff59b45a0e24497930468b749b8a",
+      "makehuman/data/targets/forehead/forehead-temple-incr.target": "5befc93f4a58ba09f51fcad625fd659b0dc99a86e1d1581373a4e8aecf2e3965",
+      "makehuman/data/targets/head/head-fat-decr.target": "00473b6069f9cf6c05a2f1fd0c0bae20bb4ec45e9552bb5695f1d1533f3cc119",
+      "makehuman/data/targets/head/head-rectangular.target": "bbfcbd4d6334df18515e73abb707b8a948adb74e0aba88a728c8e146dd5f4e4b",
+      "makehuman/data/targets/head/head-square.target": "001d0d135d964daf4ad99ba46a0f77c5bc2378f04e53c2b5a20242ab19cbf265",
+      "makehuman/data/targets/macrodetails/asian-male-old.target": "36dc5a3a135ded33885e814806b0e3668ca5bf44bddcebdee48ae75ae68bc3d3",
+      "makehuman/data/targets/macrodetails/asian-male-young.target": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc",
+      "makehuman/data/targets/macrodetails/caucasian-male-old.target": "b0d2b1d58cba0358af59833740e70229265f7da1c20a11240f4123b7192cfd6d",
+      "makehuman/data/targets/macrodetails/caucasian-male-young.target": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5",
+      "makehuman/data/targets/macrodetails/universal-male-old-maxmuscle-averageweight.target": "6385a3125af0dbc445b8f2a10100166ba93a7c62ac2d49a13557feb3791f2c74",
+      "makehuman/data/targets/macrodetails/universal-male-young-maxmuscle-averageweight.target": "c171ff9cc95e96273beb3e3b1969a01988c2d4982ebc6fe04bf81cf72ee3b295",
+      "makehuman/data/targets/mouth/mouth-cupidsbow-incr.target": "341055fc0d804cec57f0d2aaccc7a090e7d649a5f1b60dbb7d44e4ff2ce40869",
+      "makehuman/data/targets/mouth/mouth-laugh-lines-in.target": "73ffbdf95dfbb2c6b6381d6a78621c9b97a8823c2129f99244bb7535edd055db",
+      "makehuman/data/targets/mouth/mouth-lowerlip-volume-incr.target": "dbdaf045b00c67bf8672d53bc8cf94eb3e3dea316de6fe18a278f7080564c65d",
+      "makehuman/data/targets/mouth/mouth-scale-horiz-incr.target": "ccfc39cca249883ebc46af6f2c96c4130df13a67ebce30a2550af17a48637770",
+      "makehuman/data/targets/mouth/mouth-upperlip-height-decr.target": "9ec5e25eedc30442f06d0df75275438ba8778d48910b8fd6478efecf78621349",
+      "makehuman/data/targets/nose/nose-curve-convex.target": "3426e9a53c65962bc75b25aae04759a03e818d708bc5445ffc4dfb812497a7ca",
+      "makehuman/data/targets/nose/nose-flaring-incr.target": "697eccedc27b77abbbdc8de87af193e2a5818b9a535e7f0ec8016ce848892fad",
+      "makehuman/data/targets/nose/nose-hump-incr.target": "87f167e76cc908e8f28fed8623cf55e737f59499e8338cfe78f5d635382a5191",
+      "makehuman/data/targets/nose/nose-nostrils-width-incr.target": "15dfd7b35cac462e8ceca6b3787bd863982b765c1b8a39375e2271b55434a29f",
+      "makehuman/data/targets/nose/nose-point-down.target": "decda7e7827d53f0906663d10ff6ee0173d501b8f3bf30dda3540e4465fa6021",
+      "makehuman/data/targets/nose/nose-scale-depth-incr.target": "6bb03c3065e048d6e9abbcfa58961bfbe1753a307be0d3de477cac6aeaf5f750",
+      "makehuman/data/targets/nose/nose-width1-incr.target": "d340bc76601f9061826849d2fc9146ba6fbf7ee0604799849a417c934f53bea0",
+      "makehuman/data/targets/nose/nose-width2-incr.target": "13a9ab9ab6429a5875b47fe90cb33a4d754258af63819ee8913a93d61f312d76"
+    }
+  },
+  {
+    "cache_name": "sys.zip",
+    "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+    "base": "sys",
+    "prefix": "",
+    "files": {
+      "clothes/male_casualsuit05/male_casualsuit05.mhclo": "df41c9fba3da054e35b964706ad2f8d189e65cc00a45f4a34f65235946f647f0",
+      "clothes/male_casualsuit05/male_casualsuit05.mhmat": "e29fdf895bfc03ebf49f1fcb784cd41cfd8cf95beba4a0a54bc95c084b9b9528",
+      "clothes/male_casualsuit05/male_casualsuit05.obj": "6069dd8b828591c16f74678c235387954775b815b5b77640d24fb7c9541b85c2",
+      "clothes/male_casualsuit05/male_casualsuit05_ao.png": "cf22b778ce3d2c92cf0c5e7eef2bcc2a0d9812e578d4c08a4bb428eb33eacc66",
+      "clothes/male_casualsuit05/male_casualsuit05_diffuse.png": "d4345efe9332c23e9302f5a3bca8c895004be841b5ebea593c96189870e3852a",
+      "clothes/male_casualsuit05/male_casualsuit05_normal.png": "aec19a8fa1988aa178e7ead9f9c0b290fc441ed62ce47d5c4dd611a0037a796c",
+      "clothes/shoes01/shoes01.mhclo": "7994e38f7cdcee0bd5f55101660badcce0162fcdfc7f432218dd1eb301626252",
+      "clothes/shoes01/shoes01.mhmat": "db1711e2dfea4dd8c24459643603a190d9a9da603fd26da5542002a73d740be8",
+      "clothes/shoes01/shoes01.mhw": "b377d91e6d0264521f672c3990c366b2631103accba4921fc3965c2ed5ce395b",
+      "clothes/shoes01/shoes01.obj": "eac355a842a8eb8ae2f09fac8dd18a877a24ef2521ed2d6bf38559b42ce4b49a",
+      "clothes/shoes01/shoes01_diffuse.png": "50c9a406a7f1cb6aa7b42912348e78f09d0252aa3963c8229cf18dfe8353cdbf",
+      "eyes/high-poly/high-poly.mhclo": "b183cfe37120ab726f9b3f2ea6cd3a64c44ce7b4bd91a77c841cf70c04f83a0d",
+      "eyes/high-poly/high-poly.obj": "da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1",
+      "eyes/materials/brown_eye.png": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+    }
+  },
+  {
+    "cache_name": "eyebrows01.zip",
+    "source": "https://files.makehumancommunity.org/asset_packs/eyebrows01/eyebrows01_cc0.zip",
+    "sha256": "5425891dce613bef85c7117f7843cd49d57d1fb28127e76d77d2a2eaccb4fe78",
+    "base": "refs/eyebrows01",
+    "prefix": "",
+    "files": {
+      "eyebrows/mindfront_eyebrows_12/mind_eyebrows_12.obj": "53309a99dc12642100b863b2b40f0af7b20ee2a5c00eaaf973fa0b1c4b4150f6",
+      "eyebrows/mindfront_eyebrows_12/mindfront_eyebrows_12.mhclo": "38826af004b38b847b723a620fa1b94c52e42b103920229100fcdcd988328d85"
+    }
+  },
+  {
+    "cache_name": "eyelashes01.zip",
+    "source": "https://files.makehumancommunity.org/asset_packs/eyelashes01/eyelashes01_cc0.zip",
+    "sha256": "b7b5eb97cfb930d93e8c067885801443bcab2dcbbe6c2c2cfff7ad87992077e8",
+    "base": "refs/eyelashes01",
+    "prefix": "",
+    "files": {
+      "eyelashes/mindfront_eyelashes_03/mind_eyelashes_03.obj": "d81407fcb888ad9c4184e16a8408a5a7038919221f2f9cde8213642734b70c1d",
+      "eyelashes/mindfront_eyelashes_03/mindfront_eyelashes_03.mhclo": "3a3ff0dead0d64da5c27ffebc48e24750e524c031b52e0574e55608670036c8e"
+    }
+  },
+  {
+    "cache_name": "skins02.zip",
+    "source": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip",
+    "sha256": "1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae",
+    "base": "refs/skins02",
+    "prefix": "",
+    "files": {
+      "skins/mindfront_aksel_skin/Aksel_Skin_NRM.png": "2bf3632a4bfb1631d9ae15568c7de5c7254c780e5168f1546827f32d50f5212d",
+      "skins/toigo_light_skin_male_bronze/toigo_light_skin_male_bronze.mhmat": "4dbc8cd5a4c37b415556e76b6b7c5802e4d1432fffa3b0669646c5a92fb584b7",
+      "skins/toigo_light_skin_male_bronze/young_lightskinned_male_diffuse_Bronze.png": "5a53213f061bfa97ee0afd6b40650ffbc089a479c144e63f3c39acceca5853c0"
+    }
+  }
+]

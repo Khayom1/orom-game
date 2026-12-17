@@ -1,0 +1,51 @@
+{
+  "clips": {
+    "idle": {
+      "duration_s": 4.0,
+      "feet": {
+        "L": {
+          "max_clearance_mm": 0.0,
+          "max_stance_gap_mm": 0.0,
+          "max_stance_marker_error_mm": 0.0053,
+          "min_sole_mm": -0.0053,
+          "stance_ankle_drift_mm": 0.0061,
+          "vertices": 319
+        },
+        "R": {
+          "max_clearance_mm": 0.0,
+          "max_stance_gap_mm": 0.0,
+          "max_stance_marker_error_mm": 0.0015,
+          "min_sole_mm": -0.0015,
+          "stance_ankle_drift_mm": 0.0035,
+          "vertices": 320
+        }
+      }
+    },
+    "walk": {
+      "duration_s": 0.89014,
+      "feet": {
+        "L": {
+          "max_clearance_mm": 95.5499,
+          "max_stance_gap_mm": 0.0,
+          "max_stance_marker_error_mm": 0.677,
+          "min_sole_mm": -0.6714,
+          "stance_ankle_drift_mm": 0.7613,
+          "vertices": 319
+        },
+        "R": {
+          "max_clearance_mm": 95.5499,
+          "max_stance_gap_mm": 0.0,
+          "max_stance_marker_error_mm": 0.677,
+          "min_sole_mm": -0.6714,
+          "stance_ankle_drift_mm": 0.7613,
+          "vertices": 320
+        }
+      },
+      "sync_m_s": 1.4
+    }
+  },
+  "issues": [],
+  "samples_per_loop": 201,
+  "scope": "Exported GLB CPU skinning, not a game or device test.",
+  "sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c"
+}

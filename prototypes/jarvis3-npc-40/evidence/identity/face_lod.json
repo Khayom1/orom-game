@@ -1,0 +1,15 @@
+{
+  "scope": "UV-corresponding static positions of one actor in a common metre-scale frame",
+  "actor": "F01M01",
+  "lod0_sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c",
+  "lod1_sha256": "ac99e18e4123b43430cfa0b804e693edfab390b2b403a44f0440061d3bf5c1cb",
+  "markers": 58,
+  "within_0.001_mm": 17,
+  "rms_mm": 0.952453,
+  "median_mm": 0.470923,
+  "max_mm": 2.881166,
+  "max_source_vertex": 5341,
+  "max_zone": "nose",
+  "normalized_shape_delta": 0.00989223,
+  "visual_lod_switch_approval": "not measured"
+}

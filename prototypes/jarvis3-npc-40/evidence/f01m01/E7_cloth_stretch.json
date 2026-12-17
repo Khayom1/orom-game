@@ -1,0 +1,150 @@
+[
+  {
+    "all": {
+      "edges_considered": 10016,
+      "edges_over_2x": 96,
+      "peak_edge": [
+        2771,
+        2849
+      ],
+      "peak_midpoint_rest_m": [
+        0.002227,
+        0.812193,
+        0.053748
+      ],
+      "peak_phase": 0.58,
+      "peak_ratio": 11.67013,
+      "posed_length_mm": 87.628,
+      "rest_length_mm": 7.5087
+    },
+    "asset": "F01M01_LOD0.glb",
+    "knee_band_y_0.40_0.55_m": {
+      "edges_considered": 391,
+      "edges_over_2x": 2,
+      "peak_edge": [
+        2368,
+        2948
+      ],
+      "peak_midpoint_rest_m": [
+        0.155131,
+        0.445231,
+        0.087768
+      ],
+      "peak_phase": 0.76,
+      "peak_ratio": 2.0707,
+      "posed_length_mm": 83.3946,
+      "rest_length_mm": 40.2737
+    },
+    "review": "HOLD: inspect and refine clothing skin weights",
+    "scope": "CPU linear blend skinning, 51 walk phases (including loop endpoint). Indexed Tailoring edges longer than 3 mm at rest, with UV splits. Not a count of visually distinct defects.",
+    "sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c",
+    "sleeve_band_y_1.15_1.35_abs_x_above_0.15_m": {
+      "edges_considered": 1729,
+      "edges_over_2x": 70,
+      "peak_edge": [
+        3805,
+        3824
+      ],
+      "peak_midpoint_rest_m": [
+        -0.190117,
+        1.267157,
+        0.008844
+      ],
+      "peak_phase": 0.06,
+      "peak_ratio": 9.49313,
+      "posed_length_mm": 57.9032,
+      "rest_length_mm": 6.0995
+    },
+    "trouser_center_band_y_0.75_0.90_abs_x_below_0.08_m": {
+      "edges_considered": 491,
+      "edges_over_2x": 24,
+      "peak_edge": [
+        2771,
+        2849
+      ],
+      "peak_midpoint_rest_m": [
+        0.002227,
+        0.812193,
+        0.053748
+      ],
+      "peak_phase": 0.58,
+      "peak_ratio": 11.67013,
+      "posed_length_mm": 87.628,
+      "rest_length_mm": 7.5087
+    }
+  },
+  {
+    "all": {
+      "edges_considered": 4425,
+      "edges_over_2x": 57,
+      "peak_edge": [
+        1776,
+        1784
+      ],
+      "peak_midpoint_rest_m": [
+        -0.190117,
+        1.267157,
+        0.008844
+      ],
+      "peak_phase": 0.06,
+      "peak_ratio": 9.49313,
+      "posed_length_mm": 57.9032,
+      "rest_length_mm": 6.0995
+    },
+    "asset": "F01M01_LOD1.glb",
+    "knee_band_y_0.40_0.55_m": {
+      "edges_considered": 203,
+      "edges_over_2x": 0,
+      "peak_edge": [
+        1155,
+        1206
+      ],
+      "peak_midpoint_rest_m": [
+        -0.122358,
+        0.428316,
+        0.074815
+      ],
+      "peak_phase": 0.26,
+      "peak_ratio": 1.88629,
+      "posed_length_mm": 74.2406,
+      "rest_length_mm": 39.3581
+    },
+    "review": "HOLD: inspect and refine clothing skin weights",
+    "scope": "CPU linear blend skinning, 51 walk phases (including loop endpoint). Indexed Tailoring edges longer than 3 mm at rest, with UV splits. Not a count of visually distinct defects.",
+    "sha256": "ac99e18e4123b43430cfa0b804e693edfab390b2b403a44f0440061d3bf5c1cb",
+    "sleeve_band_y_1.15_1.35_abs_x_above_0.15_m": {
+      "edges_considered": 874,
+      "edges_over_2x": 38,
+      "peak_edge": [
+        1776,
+        1784
+      ],
+      "peak_midpoint_rest_m": [
+        -0.190117,
+        1.267157,
+        0.008844
+      ],
+      "peak_phase": 0.06,
+      "peak_ratio": 9.49313,
+      "posed_length_mm": 57.9032,
+      "rest_length_mm": 6.0995
+    },
+    "trouser_center_band_y_0.75_0.90_abs_x_below_0.08_m": {
+      "edges_considered": 205,
+      "edges_over_2x": 19,
+      "peak_edge": [
+        1436,
+        1476
+      ],
+      "peak_midpoint_rest_m": [
+        0.0017,
+        0.813846,
+        0.026838
+      ],
+      "peak_phase": 0.06,
+      "peak_ratio": 8.65924,
+      "posed_length_mm": 71.147,
+      "rest_length_mm": 8.2163
+    }
+  }
+]

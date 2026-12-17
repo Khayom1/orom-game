@@ -29,3 +29,6 @@ Set near, mid and far budgets separately. Share eligible materials, rigs and wea
 - [Mobile audit and motion](tools/MOBILE.md): measured per-asset budgets and authored idle/walk. A detached stock fixture exposed a swing/ground-correction mismatch; stock remains unchanged.
 - [Texture transport](transport/README.md): measured 32.11% smaller transfer archive for two revisions of **one** character, restored byte for byte. Not an APK or phone-memory saving.
 - [Acceptance checker](review/README.md): enforces linked visual, comparison and physical device evidence; it does not issue aesthetic approval.
+- [Frozen F01M01 review files](review-only/F01M01/): one real modeled and animated actor in near and world detail levels, held for visual and stock gameplay reasons.
+- [Detached Godot runner](godot-review/): pinned source checkout fixture; engine import and motion are separate from rendered and physical-device validation.
+- [Reproducible art producer](producer/): fitted and rigged character, two meshes and animations, five checksummed CC0 source packs and export validation.

@@ -1,0 +1,114 @@
+[
+  {
+    "joint_bind_motion_signature": "8eec7f7d6d6822ff61fa5d05c506e6e2689c4a9024276fd30dff57b093ac3688",
+    "lod_sha256": "ac99e18e4123b43430cfa0b804e693edfab390b2b403a44f0440061d3bf5c1cb",
+    "reference_sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c",
+    "scope": "Same rig and clips; bidirectional sampled core-surface distances, not full Hausdorff, visual or runtime approval.",
+    "surface_checks": {
+      "Face Neck Hands": {
+        "rest": {
+          "close_to_lod": {
+            "max_mm": 1.7194,
+            "p95_mm": 0.8901,
+            "samples": 2048
+          },
+          "lod_to_close": {
+            "max_mm": 1.8077,
+            "p95_mm": 0.6724,
+            "samples": 2048
+          }
+        },
+        "walk_25pct": {
+          "close_to_lod": {
+            "max_mm": 1.9751,
+            "p95_mm": 0.8838,
+            "samples": 2048
+          },
+          "lod_to_close": {
+            "max_mm": 1.8077,
+            "p95_mm": 0.6742,
+            "samples": 2048
+          }
+        }
+      },
+      "Sclera Iris": {
+        "rest": {
+          "close_to_lod": {
+            "max_mm": 0.4177,
+            "p95_mm": 0.2334,
+            "samples": 1612
+          },
+          "lod_to_close": {
+            "max_mm": 0.3519,
+            "p95_mm": 0.1531,
+            "samples": 577
+          }
+        },
+        "walk_25pct": {
+          "close_to_lod": {
+            "max_mm": 0.4177,
+            "p95_mm": 0.2334,
+            "samples": 1612
+          },
+          "lod_to_close": {
+            "max_mm": 0.3519,
+            "p95_mm": 0.1531,
+            "samples": 577
+          }
+        }
+      },
+      "Shoes": {
+        "rest": {
+          "close_to_lod": {
+            "max_mm": 3.7575,
+            "p95_mm": 1.7374,
+            "samples": 2048
+          },
+          "lod_to_close": {
+            "max_mm": 2.5603,
+            "p95_mm": 1.2897,
+            "samples": 1285
+          }
+        },
+        "walk_25pct": {
+          "close_to_lod": {
+            "max_mm": 4.6685,
+            "p95_mm": 1.9352,
+            "samples": 2048
+          },
+          "lod_to_close": {
+            "max_mm": 4.0887,
+            "p95_mm": 1.4013,
+            "samples": 1285
+          }
+        }
+      },
+      "Tailoring": {
+        "rest": {
+          "close_to_lod": {
+            "max_mm": 6.1212,
+            "p95_mm": 3.5378,
+            "samples": 2048
+          },
+          "lod_to_close": {
+            "max_mm": 8.4038,
+            "p95_mm": 2.5755,
+            "samples": 2048
+          }
+        },
+        "walk_25pct": {
+          "close_to_lod": {
+            "max_mm": 20.7004,
+            "p95_mm": 3.5743,
+            "samples": 2048
+          },
+          "lod_to_close": {
+            "max_mm": 13.0551,
+            "p95_mm": 2.9429,
+            "samples": 2048
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "scope": "Pilot LOD0. Static mesh-local positions; not visual, LOD1 or mobile approval.",
+  "actor_id": "F01M01",
+  "glb_sha256": "3fcfd1b7ac29e7b9fd581eccbfbf8cc7b40fa70dc0cafb652565e45f44e5744c",
+  "face01_sha256": "924ba991e3c9237c2f1e2b7b127872cfc77936943a4886b3010625a2bc3bac94",
+  "markers": 58,
+  "pairwise_lengths": 1653,
+  "changed_markers_vs_same_body_without_facial_controls": 55,
+  "rms_export_vs_macro_only": 0.015302836,
+  "rms_export_vs_macro_and_facial_controls": 4.49e-07
+}

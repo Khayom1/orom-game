@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 
 from character_audit import Asset, audit, main
+from compare_lods import distances, point_triangle_sq
 from motion import embed
 from verify_motion import evaluate
 
@@ -185,6 +186,15 @@ class Tests(unittest.TestCase):
                     del f.doc["nodes"][-1]["skin"]
                 with self.assertRaises(ValueError):
                     audit(f.save(self.src))
+
+    def test_lod_distance_to_face_edge_and_point(self):
+        tris = np.array([[[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]]])
+        query = np.array([[.1, .1, .7], [.5, -.3, .4], [2., 0., .5], [0., 0., 0.]])
+        np.testing.assert_allclose(distances(query, tris), [.7, .5, np.sqrt(1.25), 0.])
+        rng = np.random.default_rng(43)
+        points, mesh = rng.random((67, 3)), rng.random((103, 3, 3))
+        brute = [point_triangle_sq(np.repeat([p], len(mesh), axis=0), mesh).min() for p in points]
+        np.testing.assert_allclose(distances(points, mesh), np.sqrt(brute), atol=1e-12)
 
     def test_malformed_header_exit_status(self):
         self.src.write_bytes(self.src.read_bytes()[:-4])

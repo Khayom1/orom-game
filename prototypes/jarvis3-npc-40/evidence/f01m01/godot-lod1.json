@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "glb_sha256": "ac99e18e4123b43430cfa0b804e693edfab390b2b403a44f0440061d3bf5c1cb",
+  "glb_bytes": 719528,
+  "stock_checkout_unmodified": true,
+  "visual_approval": "not determined",
+  "device": "not tested",
+  "game_world": "not launched",
+  "license": "verify before distribution",
+  "stock_commit": "b4b69a392ca76e466fcdce5cdce02d6bed38a5a1",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "godot": {
+    "animators": 1,
+    "bones": 24,
+    "captures": [],
+    "clips": [
+      "idle",
+      "walk"
+    ],
+    "configured_renderer": "mobile",
+    "device": "not tested",
+    "diagnostic_override_materials": [
+      "Hairstyle",
+      "Brows",
+      "Face Neck Hands"
+    ],
+    "display": "headless",
+    "main_scene": "not launched",
+    "meshes": 1,
+    "missing_stock_bones": [],
+    "missing_stock_clips": [
+      "idle_breathe",
+      "idle_look_around",
+      "stroll",
+      "run",
+      "sit_down_chair",
+      "sit_chair_idle",
+      "stand_up_chair",
+      "talk",
+      "listen",
+      "wave",
+      "phone_text",
+      "phone_talk"
+    ],
+    "rigs": 1,
+    "sampled_peak_shift_m": 0.669588148593903,
+    "sampled_vertices": 968,
+    "skinned_meshes_on_first_rig": 1,
+    "stock": {
+      "body_travel_m": [
+        0.0,
+        -0.00416662637144327,
+        2.22516417503357
+      ],
+      "clips_at_ticks_30_150": [
+        "idle",
+        "walk"
+      ],
+      "expected_states_observed": true,
+      "fixture": "temporary companion slot; stock RuralResident on flat ground, no planner or Main",
+      "floor_contact_ticks": 149,
+      "idle_feet_ticks_11_30": {
+        "L": {
+          "clearance_range_m": [
+            -4.7147274017334e-05,
+            6.13182783126831e-06
+          ],
+          "longest_support_ticks": 20,
+          "peak_xz_motion_during_support_m": 0.000147697806823999,
+          "ray_hits": 20,
+          "supported_ticks": 20
+        },
+        "R": {
+          "clearance_range_m": [
+            -5.04180788993835e-05,
+            -1.44615769386292e-05
+          ],
+          "longest_support_ticks": 20,
+          "peak_xz_motion_during_support_m": 0.000115277456643526,
+          "ray_hits": 20,
+          "supported_ticks": 20
+        }
+      },
+      "peak_forward_mps": 1.16999995708466,
+      "ticks": 150,
+      "walk_feet_ticks_61_150": {
+        "L": {
+          "clearance_range_m": [
+            -0.0122043415904045,
+            0.015398595482111
+          ],
+          "longest_support_ticks": 90,
+          "peak_xz_motion_during_support_m": 1.70370292663574,
+          "ray_hits": 90,
+          "supported_ticks": 90
+        },
+        "R": {
+          "clearance_range_m": [
+            -0.0122375562787056,
+            0.0139997079968452
+          ],
+          "longest_support_ticks": 90,
+          "peak_xz_motion_during_support_m": 1.6018728017807,
+          "ray_hits": 90,
+          "supported_ticks": 90
+        }
+      },
+      "walk_support_ticks": {
+        "L_only": 0,
+        "R_only": 0,
+        "both": 90,
+        "none": 0
+      }
+    },
+    "surfaces": 6,
+    "surfaces_with_albedo_texture": 6,
+    "unposed_bounds_m": [
+      [
+        -0.545324265956879,
+        0.0,
+        -0.137724608182907
+      ],
+      [
+        0.545192301273346,
+        1.75180983543396,
+        0.350961476564407
+      ]
+    ],
+    "version": "4.6.3-stable (official)",
+    "walk_deforms_skin": true,
+    "walk_feet_m": [
+      {
+        "L": [
+          0.076156385242939,
+          0.0650001168251038,
+          0.329300820827484
+        ],
+        "R": [
+          -0.0761563926935196,
+          0.065000057220459,
+          -0.293796867132187
+        ]
+      },
+      {
+        "L": [
+          0.0762939602136612,
+          0.0645995140075684,
+          0.173611968755722
+        ],
+        "R": [
+          -0.0792866721749306,
+          0.0942806899547577,
+          -0.333792358636856
+        ]
+      },
+      {
+        "L": [
+          0.0763512402772903,
+          0.0646534264087677,
+          0.0178115144371986
+        ],
+        "R": [
+          -0.0861923471093178,
+          0.163369625806808,
+          -0.0623601377010345
+        ]
+      },
+      {
+        "L": [
+          0.0762054771184921,
+          0.0648975968360901,
+          -0.138045996427536
+        ],
+        "R": [
+          -0.0818275734782219,
+          0.123254269361496,
+          0.258241653442383
+        ]
+      },
+      {
+        "L": [
+          0.0759988203644753,
+          0.0638537108898163,
+          -0.293903857469559
+        ],
+        "R": [
+          -0.0760270729660988,
+          0.0641713738441467,
+          0.326879680156708
+        ]
+      },
+      {
+        "L": [
+          0.0792271941900253,
+          0.0947341918945312,
+          -0.334364533424377
+        ],
+        "R": [
+          -0.0762592628598213,
+          0.0646652579307556,
+          0.17358486354351
+        ]
+      },
+      {
+        "L": [
+          0.0860086530447006,
+          0.165464878082275,
+          -0.0630949735641479
+        ],
+        "R": [
+          -0.0762151032686234,
+          0.0648011565208435,
+          0.0177759900689125
+        ]
+      },
+      {
+        "L": [
+          0.0819419249892235,
+          0.121450871229172,
+          0.256264716386795
+        ],
+        "R": [
+          -0.0775923654437065,
+          0.0645394623279572,
+          -0.138002097606659
+        ]
+      }
+    ],
+    "walk_seconds": 0.890139579772949
+  },
+  "stock_contact_proxy_observed": false,
+  "frames": {}
+}
