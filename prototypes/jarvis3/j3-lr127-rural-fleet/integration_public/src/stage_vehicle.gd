@@ -19,6 +19,8 @@ var _previous: Vector3
 var _position_initialized := false
 var _distance_remainder := 0.0
 var _clutch := 0.0
+var _shift_dwell := 0.0
+var _rolling_radius := 0.0
 var _hold := ""
 var _last_output_torque := 0.0
 var _proposed_torque := 0.0
@@ -43,6 +45,7 @@ func init_stage(row: Dictionary, catalog: RefCounted, condition: RefCounted, ini
  var result: Dictionary = condition.create_vehicle_for_trim(id,model,trim,initial_fuel_ml)
  if result.get("ok") != true or result.view.trim_ref != model + "/" + trim:
   return false
+ _rolling_radius = get_vehicle_spec().radius
  _power.reset(false)
  _art = parts
  _visual_cache = catalog
@@ -83,6 +86,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
  _bridge(state)
  # Chassis distributes input once here; rigid body remains entirely native solver-owned.
  super(state)
+
+# Crank speed can rise with an open clutch and the driven wheels can spin.
+# Require the current ratio to support an upshift at actual road speed too.
+func _can_upshift(current: int, rpm: float, shaft: float, speed: float) -> bool:
+ if _shift_dwell > 0.0 or _clutch < 1.0 or current >= _drivetrain.gear_ratios.size() or speed <= 2.0:
+  return false
+ var coupled := minf(shaft,speed/_rolling_radius) * _power.ratio_for(current) * Powertrain.TO_RPM
+ return minf(rpm,coupled) > float(_drivetrain.limiter_rpm)*.76
 
 func _bridge(state: PhysicsDirectBodyState3D) -> void:
  if not _hold.is_empty():
@@ -127,8 +138,7 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
   else:
    wanted = 0
  elif manual and wanted>0 and desired>0:
-  var next_ratio: Array = _drivetrain.gear_ratios
-  if current < next_ratio.size() and rpm > float(_drivetrain.limiter_rpm)*.76 and speed>2.0:
+  if _can_upshift(current,rpm,shaft,speed):
    wanted = current+1
   elif current > 1 and rpm < float(_drivetrain.idle_rpm)*1.1:
    wanted = current-1
@@ -163,6 +173,10 @@ func _bridge(state: PhysicsDirectBodyState3D) -> void:
  if not _readback.ok:
   _safe("powertrain_"+str(_readback.error))
   return
+ if manual:
+  _shift_dwell = maxf(0.0,_shift_dwell-state.step)
+  if _readback.gear != current:
+   _shift_dwell = float(_drivetrain.shift_dwell_s)
  _proposed_torque = _readback.drive_torque_nm if active else 0.0
  # Combustion idles even when this duty flag is false; "powered" is positive
  # tractive shaft work, or positive commanded launch effort near zero angular speed.
