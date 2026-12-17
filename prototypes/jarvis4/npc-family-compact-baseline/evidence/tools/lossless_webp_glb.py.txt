@@ -1,0 +1,55 @@
+from copy import deepcopy
+import hashlib,io,json,struct,sys
+from pathlib import Path
+from PIL import Image
+src,dst=map(Path,sys.argv[1:])
+b=src.read_bytes(); magic,version,length=struct.unpack_from('<4sII',b)
+assert magic==b'glTF' and version==2 and length==len(b)
+jsonsize,j_type=struct.unpack_from('<I4s',b,12); offset=20+jsonsize
+binsize,bin_type=struct.unpack_from('<I4s',b,offset)
+assert j_type==b'JSON' and bin_type==b'BIN\0' and offset+8+binsize==length
+j=json.loads(b[20:offset]); out=deepcopy(j); raw=b[offset+8:]
+assert len(j['buffers'])==1 and 'uri' not in j['buffers'][0]
+bins=[raw[v.get('byteOffset',0):v.get('byteOffset',0)+v['byteLength']] for v in j['bufferViews']]
+changed={}
+used=[t.get('source',-1) for t in j.get('textures',[])]
+for idx,i in enumerate(j.get('images',[])):
+ if idx not in used or i['mimeType']!='image/png': continue
+ k=i['bufferView']; v=j['bufferViews'][k]
+ assert 'target' not in v and all(a.get('bufferView')!=k for a in j['accessors'])
+ im=Image.open(io.BytesIO(bins[k])); im.load()
+ if im.mode!='RGB' or any(key in im.info for key in ('icc_profile','srgb','gamma','chromaticity','transparency')): continue
+ encoded=io.BytesIO()
+ key=hashlib.sha256(bins[k]).hexdigest()
+ cache=Path(__file__).parent/'cache'/(key+'.webp')
+ if cache.exists():
+  new=cache.read_bytes()
+ else:
+  im.save(encoded,format='WEBP',lossless=True,method=4)
+  new=encoded.getvalue()
+  cache.parent.mkdir(exist_ok=True)
+  cache.write_bytes(new)
+ if len(new)>=len(bins[k]): continue
+ verify=Image.open(io.BytesIO(new)); verify.load()
+ assert verify.mode==im.mode and verify.size==im.size and verify.tobytes()==im.tobytes()
+ changed[idx]={"name":i.get('name'),"size":im.size,"src":len(bins[k]),"dst":len(new),"decoded_sha256":hashlib.sha256(im.tobytes()).hexdigest()}
+ bins[k]=new
+ out['images'][idx]['mimeType']='image/webp'
+for t in out.get('textures',[]):
+ if t.get('source',-1) in changed:
+  t.setdefault('extensions',{})['EXT_texture_webp']={'source':t.pop('source')}
+assert changed
+for field in ['extensionsUsed','extensionsRequired']:
+ out.setdefault(field,[]).append('EXT_texture_webp')
+bb=bytearray()
+for i,part in enumerate(bins):
+ while len(bb)%4: bb.append(0)
+ out['bufferViews'][i]['byteOffset']=len(bb)
+ out['bufferViews'][i]['byteLength']=len(part)
+ bb.extend(part)
+out['buffers'][0]['byteLength']=len(bb)
+while len(bb)%4: bb.append(0)
+js=json.dumps(out,separators=(',',':'),ensure_ascii=False).encode('utf-8')
+js+=b' '*((-len(js))%4)
+dst.write_bytes(struct.pack('<4sII',b'glTF',2,28+len(js)+len(bb))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(bb),b'BIN\0')+bb)
+print(json.dumps({"original":len(b),"candidate":dst.stat().st_size,"image_changes":changed},ensure_ascii=False))
