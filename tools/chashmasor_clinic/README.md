@@ -1,4 +1,4 @@
-# Chashmasor hospital art build
+# Chashmasor clinic and public reception art build
 
 The packed close/far scenes are the only hospital visual models in the game.
 This folder contains source for the close model, the static illumination bake
@@ -13,3 +13,6 @@ from the exact retained Git parent (fetch it first if using a shallow clone).
 Outputs and packaging diagnostics appear in `out/hospital` inside the chosen
 output directory. Blender, Font, and Godot build differences can affect bytes;
 the release evidence pins the exact packed SHA-256 values.
+
+For the public reception use the same command with a second argument
+`reception`; the packed results appear in `out/reception`.

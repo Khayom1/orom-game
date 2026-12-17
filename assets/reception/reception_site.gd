@@ -2,7 +2,7 @@ extends Node3D
 ## Chashmasor public reception. The host sets a level origin and yaw.
 ## Entry faces local +Z. Visual streaming never swaps or rebuilds physics.
 
-const FarModel = preload("reception_far.glb")
+const FarModel = preload("reception_far.scn")
 const FLOOR_Y := .24
 const DOOR_HALF := .84
 const LANDING_END := 4.68
@@ -96,7 +96,7 @@ func _update_observer() -> void:
 		return
 	_loading = true
 	var script := get_script() as Script
-	var path := script.resource_path.get_base_dir().path_join("reception_near.glb")
+	var path := script.resource_path.get_base_dir().path_join("reception_near.scn")
 	_request_near(get_tree(), weakref(self), path)
 
 # The request is drained even if the village streams out before import finishes.
