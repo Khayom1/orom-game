@@ -1,0 +1,154 @@
+{
+  "compact_2k_vs_1k_tangent_numeric_differences": [
+    {
+      "handedness_component_unchanged": true,
+      "max_component_delta": 0.00010001659393310547,
+      "mesh_index": 5,
+      "mesh_name": "Trousers 01 \u00b7 continuous shaped seat, saddle & legs topology",
+      "primitive": 0,
+      "rows_changed": 5,
+      "rows_total": 12112
+    },
+    {
+      "handedness_component_unchanged": true,
+      "max_component_delta": 0.00010001659393310547,
+      "mesh_index": 9,
+      "mesh_name": "Boot 02 \u00b7 shaped quarter and vamp -1 topology",
+      "primitive": 0,
+      "rows_changed": 1,
+      "rows_total": 6271
+    }
+  ],
+  "compact_vs_corrected_baseline_offline_pixels": {
+    "corrected_1k": {
+      "mid": {
+        "common_cloth_region_mae_8bit": 0.0862718060993923,
+        "common_cloth_region_max_8bit": 27,
+        "common_cloth_region_p95_8bit": 0.0,
+        "common_cloth_region_p99_8bit": 1.0,
+        "max_raw_8bit": 64,
+        "mean_abs_raw_8bit": 0.06330005787037037,
+        "p95_raw_8bit": 0.0,
+        "p99_raw_8bit": 1.0,
+        "roi_is_rectangular_not_segmented": true
+      },
+      "near": {
+        "common_cloth_region_mae_8bit": 0.4677874802061308,
+        "common_cloth_region_max_8bit": 35,
+        "common_cloth_region_p95_8bit": 2.0,
+        "common_cloth_region_p99_8bit": 3.0,
+        "max_raw_8bit": 126,
+        "mean_abs_raw_8bit": 0.6386616743471583,
+        "p95_raw_8bit": 3.0,
+        "p99_raw_8bit": 8.0,
+        "roi_is_rectangular_not_segmented": true
+      },
+      "shape": {
+        "mask_iou": 0.9996663639228188,
+        "pixels_different_binary": 18
+      }
+    },
+    "corrected_2k": {
+      "mid": {
+        "common_cloth_region_mae_8bit": 0.08415610570782985,
+        "common_cloth_region_max_8bit": 27,
+        "common_cloth_region_p95_8bit": 0.0,
+        "common_cloth_region_p99_8bit": 1.0,
+        "max_raw_8bit": 64,
+        "mean_abs_raw_8bit": 0.05912326388888889,
+        "p95_raw_8bit": 0.0,
+        "p99_raw_8bit": 1.0,
+        "roi_is_rectangular_not_segmented": true
+      },
+      "near": {
+        "common_cloth_region_mae_8bit": 0.44995926810738573,
+        "common_cloth_region_max_8bit": 35,
+        "common_cloth_region_p95_8bit": 2.0,
+        "common_cloth_region_p99_8bit": 3.0,
+        "max_raw_8bit": 127,
+        "mean_abs_raw_8bit": 0.5857651689708141,
+        "p95_raw_8bit": 3.0,
+        "p99_raw_8bit": 8.0,
+        "roi_is_rectangular_not_segmented": true
+      },
+      "shape": {
+        "mask_iou": 0.9996663639228188,
+        "pixels_different_binary": 18
+      }
+    }
+  },
+  "exact_fifty_entry_manifest_sha256": "2ad5a052b9e2c928c0bacb5f162551e43ef440f6f03adbccee728bf50f38ee39",
+  "held_initial_sheen_vs_corrected_near_cloth_roi_mae": {
+    "corrected": 0.4123303219192502,
+    "initial": 27.880234505862646
+  },
+  "limits": "Source garment compact sizes are not engine memory, observed draw calls or visual/physics parity. Exact official 4.6.3 cold editor/headless static import only; no render device, animation, rig/collision or phone. The A05 and R01 head lanes were not touched.",
+  "obs": "Corrected stills remove the very pale specular/sheeny export; tested green collar, pockets, cuff/boot shapes remain closely matched. Forearm crease/armhole steps remain stylized in all three. Lower map tier is only a candidate for tested static presentation.",
+  "schema": "orom.qa.wardrobe-compact-aggregate/1",
+  "source_c02_unchanged_sha256": "48e8a76173956a0700987ae81c813d7804c0b295031b45240629886d9d4924d1",
+  "variant_cold_archive_and_4_6_3_headless": {
+    "baseline-2k": {
+      "GLB_file_bytes": 15650932,
+      "GLB_sha256": "bc7de9872e185c80c744e79c196f3ac3aa3866d1a7f09f328a62f849b714587d",
+      "collision_shapes": 0,
+      "editor_imported_mesh_instances": 146,
+      "editor_imported_surfaces": 146,
+      "glTF_static_triangles": 390732,
+      "skeletons": 0,
+      "streamed_zip_direct_byte_equal": true,
+      "texture_dimensions_from_png": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "zip_bytes": 11622555
+    },
+    "compact-1k": {
+      "GLB_file_bytes": 6083500,
+      "GLB_sha256": "5e0cdf5960895a968890afb51463a34cbebef7ee623d2779607cc77e290186e5",
+      "collision_shapes": 0,
+      "editor_imported_mesh_instances": 22,
+      "editor_imported_surfaces": 22,
+      "glTF_static_triangles": 168868,
+      "skeletons": 0,
+      "streamed_zip_direct_byte_equal": true,
+      "texture_dimensions_from_png": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "zip_bytes": 4295610
+    },
+    "compact-2k": {
+      "GLB_file_bytes": 9501440,
+      "GLB_sha256": "fbb49fd5a4dde5639e6a924d8ba354b96eab7d4e0e4af4fa0be7813f5d1f1847",
+      "collision_shapes": 0,
+      "editor_imported_mesh_instances": 22,
+      "editor_imported_surfaces": 22,
+      "glTF_static_triangles": 168868,
+      "skeletons": 0,
+      "streamed_zip_direct_byte_equal": true,
+      "texture_dimensions_from_png": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "zip_bytes": 7705461
+    }
+  }
+}
