@@ -1,0 +1,52 @@
+{
+  "bounds": "[P: (-0.9903, 0.000005, -2.074077), S: (1.979713, 1.630079, 4.129075)]",
+  "centre": "(310.75, 92.0, 1490.45)",
+  "collision_overlap_count": 0,
+  "dimension_fit": true,
+  "expected": "(1.709, 1.425, 4.11)",
+  "fixture_sha256": "46298a70455e7b427a520cd5b892efaaca06c0bde2d472af97ddaae959ab56aa",
+  "ground": [
+    92.0,
+    92.0,
+    92.0,
+    92.0
+  ],
+  "map_changed": false,
+  "mesh_triangles": 179123,
+  "model_bytes": 4296876,
+  "model_parts": {
+
+  },
+  "parking_fit": true,
+  "physical_phone_benchmark": false,
+  "physics_unchanged": true,
+  "placement": "temporary stationary visual-only Chashmasor inspection",
+  "production_npc_or_car_replace": false,
+  "quality": 1,
+  "renderer": "gl_compatibility",
+  "scene": "Main.tscn",
+  "surfaces": 159,
+  "views": [
+    {
+      "eye": "(305.95, 94.18, 1485.45)",
+      "fov": 44.0,
+      "frame": "village-front-quarter",
+      "rendered": true,
+      "target": "(310.75, 92.82, 1490.45)"
+    },
+    {
+      "eye": "(316.65, 93.82, 1489.5)",
+      "fov": 42.0,
+      "frame": "village-side",
+      "rendered": true,
+      "target": "(310.75, 92.75, 1490.45)"
+    },
+    {
+      "eye": "(306.95, 93.95, 1494.45)",
+      "fov": 47.0,
+      "frame": "village-rear-quarter",
+      "rendered": true,
+      "target": "(310.75, 92.78, 1490.45)"
+    }
+  ]
+}

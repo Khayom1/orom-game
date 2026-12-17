@@ -1,0 +1,18 @@
+{
+  "review_date_utc": "2026-12-17",
+  "display": "Godot 4.6.3 Forward Mobile software, isolated authored Astra studio",
+  "scope": "independent art judgement, not physical-device or production approval",
+  "near_sha256": "46298a70455e7b427a520cd5b892efaaca06c0bde2d472af97ddaae959ab56aa",
+  "threshold": "strictly above 80",
+  "near_subjective_score": 83,
+  "near_rubric": {"form": 18, "materials": 16, "detail": 17, "factory_recognition": 17, "workmanship": 15},
+  "near_observation": "Factory-shaped five-door and real cockpit architecture, clean rear lamp/hood correction; minor mirror and underbody edge and uniform paint remain.",
+  "medium_sha256": "cc897a5dcdc3a0e641dd262c7b0aa488710cc7224a4640bf22338d652e30118b",
+  "medium_observation": "Recognizable outline and near-to-mid readable plate; minor hood seam flecks and simplified seats.",
+  "far_sha256": "a08c75b3667a7e17320af2a326669028afa058af95119927420d9713cf71956c",
+  "far_observation": "Distant silhouette only, unprinted plate, opaque window, finer geometry intentionally dropped; zoomed crop shows faceting.",
+  "medium_and_far_visual_scores": null,
+  "chashmasor": "Same exact near, three successful temporary parked views and no body box overlap. Main Compatibility is not the isolated art test or a real handset.",
+  "live_replacement": false,
+  "physical_android_benchmark": false
+}

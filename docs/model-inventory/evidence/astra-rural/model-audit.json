@@ -1,0 +1,372 @@
+{
+  "stock_commit": "a73eab52adfa288c9baa6e441c30b9523b817191",
+  "scope": "detached OROM Astra G studio / native yard, no production files",
+  "glb": [
+    {
+      "name": "Astra.glb",
+      "before": {
+        "triangles": 381057,
+        "surfaces_instance": 159,
+        "envelope_m": [
+          [
+            -0.9909999646897312,
+            5.066394805908203e-07,
+            -2.0749998407585593
+          ],
+          [
+            0.9910000286345486,
+            1.630084753036499,
+            2.055000066757202
+          ]
+        ],
+        "textures_at_material": {
+          "Enamel": [
+            {
+              "positions": 30724,
+              "uv_variance": 0.01377121793088351
+            },
+            {
+              "positions": 4080,
+              "uv_variance": 0.0
+            },
+            {
+              "positions": 1728,
+              "uv_variance": 0.0
+            },
+            {
+              "positions": 2605,
+              "uv_variance": 0.0720761855798858
+            },
+            {
+              "positions": 2156,
+              "uv_variance": 0.11983240877269158
+            },
+            {
+              "positions": 2605,
+              "uv_variance": 0.1319493664131591
+            },
+            {
+              "positions": 2156,
+              "uv_variance": 0.22166146220386412
+            }
+          ],
+          "PlateInk": [
+            {
+              "positions": 2896,
+              "uv_variance": 0.23169665401419032
+            },
+            {
+              "positions": 2976,
+              "uv_variance": 0.22827576638476796
+            }
+          ],
+          "Trim_Jacquard": [
+            {
+              "positions": 1024,
+              "uv_variance": 0.0
+            }
+          ]
+        },
+        "raw_bytes": 9651856,
+        "zstd_bytes": 2407882,
+        "sha256": "5202eb42b3e8154903acbf7407836cf61af83f1cc1e818a246b34f2853d45043"
+      },
+      "after": {
+        "triangles": 179123,
+        "surfaces_instance": 159,
+        "envelope_m": [
+          [
+            -0.9903000273461338,
+            2.3543834686279297e-06,
+            -2.074076890949259
+          ],
+          [
+            0.9894124601660051,
+            1.630084753036499,
+            2.0549969711837854
+          ]
+        ],
+        "textures_at_material": {
+          "Enamel": [
+            {
+              "positions": 19003,
+              "uv_variance": 0.11659418735730838
+            },
+            {
+              "positions": 2224,
+              "uv_variance": 0.006428514043747371
+            },
+            {
+              "positions": 984,
+              "uv_variance": 0.004942069379176283
+            },
+            {
+              "positions": 778,
+              "uv_variance": 0.029081906321400296
+            },
+            {
+              "positions": 507,
+              "uv_variance": 0.04409769078262411
+            },
+            {
+              "positions": 785,
+              "uv_variance": 0.027890906320905996
+            },
+            {
+              "positions": 505,
+              "uv_variance": 0.044629686925430914
+            }
+          ],
+          "PlateInk": [
+            {
+              "positions": 4,
+              "uv_variance": 0.5
+            },
+            {
+              "positions": 4,
+              "uv_variance": 0.5
+            }
+          ],
+          "Trim_Jacquard": [
+            {
+              "positions": 912,
+              "uv_variance": 22.74371054589207
+            }
+          ]
+        },
+        "raw_bytes": 4296876,
+        "zstd_bytes": 1824624,
+        "sha256": "46298a70455e7b427a520cd5b892efaaca06c0bde2d472af97ddaae959ab56aa"
+      },
+      "max_joint_matrix_delta": 3.985117214000411e-08,
+      "live_named_pivots_preserved": 20,
+      "hub_rest_m": {
+        "WheelFL": [
+          -0.7419998645782471,
+          0.30000001192092896,
+          -1.2660001516342163
+        ],
+        "WheelFR": [
+          0.7420001029968262,
+          0.30000001192092896,
+          -1.2659999132156372
+        ],
+        "WheelRL": [
+          -0.7300001382827759,
+          0.30000001192092896,
+          1.3399999141693115
+        ],
+        "WheelRR": [
+          0.7299998998641968,
+          0.30000001192092896,
+          1.3400001525878906
+        ]
+      },
+      "wheelbase_m": 2.606000065803528
+    },
+    {
+      "name": "Astra_lod1.glb",
+      "before": {
+        "triangles": 44690,
+        "surfaces_instance": 48,
+        "envelope_m": [
+          [
+            -0.9921068825740811,
+            -9.649991989135742e-05,
+            -2.0748312473300654
+          ],
+          [
+            0.9909473986349181,
+            1.630084753036499,
+            2.055311202218613
+          ]
+        ],
+        "textures_at_material": {
+          "Enamel": [
+            {
+              "positions": 3996,
+              "uv_variance": 0.01943609937227688
+            },
+            {
+              "positions": 499,
+              "uv_variance": 0.0
+            },
+            {
+              "positions": 512,
+              "uv_variance": 0.0
+            },
+            {
+              "positions": 254,
+              "uv_variance": 0.08032148288266736
+            },
+            {
+              "positions": 197,
+              "uv_variance": 0.13296474565190455
+            },
+            {
+              "positions": 249,
+              "uv_variance": 0.13849903076301556
+            },
+            {
+              "positions": 193,
+              "uv_variance": 0.235943644984191
+            }
+          ]
+        },
+        "raw_bytes": 1744484,
+        "zstd_bytes": 649928,
+        "sha256": "1fd5552dfc67d1d2f2f6d34199d9c7b221b5161f2e856fff107a4e4561a7ba3f"
+      },
+      "after": {
+        "triangles": 24367,
+        "surfaces_instance": 50,
+        "envelope_m": [
+          [
+            -0.989167360285337,
+            -0.0030856728553771973,
+            -2.0749819278760113
+          ],
+          [
+            0.9898050747582748,
+            1.630084753036499,
+            2.0559795093260034
+          ]
+        ],
+        "textures_at_material": {
+          "Enamel": [
+            {
+              "positions": 2185,
+              "uv_variance": 0.1243425876116107
+            },
+            {
+              "positions": 249,
+              "uv_variance": 0.008313813691594328
+            },
+            {
+              "positions": 207,
+              "uv_variance": 0.0024373755521414023
+            },
+            {
+              "positions": 188,
+              "uv_variance": 0.03635054728849467
+            },
+            {
+              "positions": 158,
+              "uv_variance": 0.0452288647241721
+            },
+            {
+              "positions": 187,
+              "uv_variance": 0.03531678942313729
+            },
+            {
+              "positions": 158,
+              "uv_variance": 0.04442622591779108
+            }
+          ],
+          "PlateInk": [
+            {
+              "positions": 4,
+              "uv_variance": 0.5
+            },
+            {
+              "positions": 4,
+              "uv_variance": 0.5
+            }
+          ]
+        },
+        "raw_bytes": 809424,
+        "zstd_bytes": 365278,
+        "sha256": "cc897a5dcdc3a0e641dd262c7b0aa488710cc7224a4640bf22338d652e30118b"
+      },
+      "max_joint_matrix_delta": 0.0,
+      "live_named_pivots_preserved": 12,
+      "hub_rest_m": {
+        "WheelFL": [
+          -0.7419998645782471,
+          0.30000001192092896,
+          -1.2660001516342163
+        ],
+        "WheelFR": [
+          0.7420001029968262,
+          0.30000001192092896,
+          -1.2659999132156372
+        ],
+        "WheelRL": [
+          -0.7300001382827759,
+          0.30000001192092896,
+          1.3399999141693115
+        ],
+        "WheelRR": [
+          0.7299998998641968,
+          0.30000001192092896,
+          1.3400001525878906
+        ]
+      },
+      "wheelbase_m": 2.606000065803528
+    },
+    {
+      "name": "Astra_lod2.glb",
+      "before": {
+        "triangles": 11321,
+        "surfaces_instance": 8,
+        "envelope_m": [
+          [
+            -0.9946960806846619,
+            0.0011959671974182129,
+            -2.0736842155456543
+          ],
+          [
+            0.9928464889526367,
+            1.630084753036499,
+            2.0543479919433594
+          ]
+        ],
+        "textures_at_material": {
+          "Enamel": [
+            {
+              "positions": 2035,
+              "uv_variance": 0.08907250978393506
+            }
+          ]
+        },
+        "raw_bytes": 599416,
+        "zstd_bytes": 265650,
+        "sha256": "6219fc8135f2a4611c3d0cbaeabbeb3ae95e4584e9772c6077096dae5f6dcf38"
+      },
+      "after": {
+        "triangles": 6375,
+        "surfaces_instance": 9,
+        "envelope_m": [
+          [
+            -0.9924468994140625,
+            -0.00014138221740722656,
+            -2.0741398334503174
+          ],
+          [
+            0.9945337772369385,
+            1.630084753036499,
+            2.0513839721679688
+          ]
+        ],
+        "textures_at_material": {
+          "Enamel": [
+            {
+              "positions": 1223,
+              "uv_variance": 0.10950026600416449
+            }
+          ]
+        },
+        "raw_bytes": 270744,
+        "zstd_bytes": 141458,
+        "sha256": "a08c75b3667a7e17320af2a326669028afa058af95119927420d9713cf71956c"
+      },
+      "max_joint_matrix_delta": 0,
+      "live_named_pivots_preserved": 0,
+      "hub_rest_m": {},
+      "wheelbase_m": null
+    }
+  ],
+  "packed_before": 3323460,
+  "packed_after": 2331360,
+  "packed_reduction_pct": 29.8514
+}
