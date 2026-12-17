@@ -1,15 +1,14 @@
 extends Node3D
 ## The market street's two walk-in stores. Local +Z faces the pavement.
 ## Fixed customer-space collisions stay available across visual LOD changes.
-const SHELLS := {
-	"grocery": preload("grocery_far.glb"),
-	"pharmacy": preload("pharmacy_far.glb")
-}
+const SHOP_TYPES := ["grocery", "pharmacy"]
 const NEAR_IN := 33.0
 const NEAR_OUT := 42.0
 const FLOOR_Y := 0.016
 const DOOR_HALF := 1.0
 var shop_kind: String
+var _asset_prefix: String
+var _asset_suffix := ".glb"
 var _observer := Vector3.INF
 var _sources: Array[WeakRef] = []
 var _far: Node3D
@@ -20,13 +19,23 @@ var _failed := false
 var _interval := 0.0
 
 func _init(kind: String = "grocery") -> void:
-	assert(SHELLS.has(kind))
+	assert(SHOP_TYPES.has(kind))
 	shop_kind = kind
 	name = kind.capitalize()
 
 func _ready() -> void:
 	_make_collision()
-	_far = SHELLS[shop_kind].instantiate() as Node3D
+	var script := get_script() as Script
+	_asset_prefix = script.resource_path.get_base_dir().path_join(shop_kind)
+	if ResourceLoader.exists(_asset_prefix+"_far.scn","PackedScene") and ResourceLoader.exists(_asset_prefix+"_near.scn","PackedScene"):
+		_asset_suffix = ".scn"
+	var model := load(_asset_prefix+"_far"+_asset_suffix) as PackedScene
+	if model == null:
+		_failed = true
+		set_process(false)
+		push_warning("Missing optical facade for %s." % shop_kind)
+		return
+	_far = model.instantiate() as Node3D
 	_far.name = shop_kind.capitalize() + "Far"
 	add_child(_far)
 	_refresh()
@@ -75,8 +84,7 @@ func _refresh() -> void:
 	if _loading or _failed or is_instance_valid(_near):
 		return
 	_loading = true
-	var script := get_script() as Script
-	var path := script.resource_path.get_base_dir().path_join(shop_kind + "_near.glb")
+	var path := _asset_prefix+"_near"+_asset_suffix
 	_stream(get_tree(), weakref(self), path)
 
 static func _stream(tree: SceneTree, owner_ref: WeakRef, path: String) -> void:
@@ -99,7 +107,35 @@ func _finish(model: PackedScene) -> void:
 		_near = model.instantiate() as Node3D
 		_near.name = shop_kind.capitalize() + "Near"
 		add_child(_near)
+		if _asset_suffix == ".scn":
+			_light_counter(_near)
 		_far.hide()
+
+
+func _light_counter(model: Node3D) -> void:
+	# Soft local task lighting is evaluated only on this store's near mesh.
+	# No shadows, extra triangles, street illumination or new light materials.
+	var med := shop_kind == "pharmacy"
+	var storefront_layer := 1 << (16 if med else 15)
+	for mesh in model.find_children("*", "MeshInstance3D", true, false):
+		mesh.layers |= storefront_layer
+	if model is MeshInstance3D:
+		model.layers |= storefront_layer
+	var key := SpotLight3D.new()
+	key.name = "ShelfAndCounterLight"
+	key.light_cull_mask = storefront_layer
+	key.position = Vector3(-0.51 if med else .63,2.92,-.69)
+	key.light_color = Color("e7f0dc" if med else "ffdbac")
+	key.light_energy = .78 if med else .94
+	key.spot_range = 3.85
+	key.spot_angle = 51.0
+	key.spot_attenuation = .76
+	key.spot_angle_attenuation = .74
+	key.distance_fade_enabled = true
+	key.distance_fade_begin = 11.0
+	key.distance_fade_length = 8.0
+	model.add_child(key)
+	key.look_at(model.to_global(Vector3(-.68 if med else 1.22,.97,-1.94)))
 
 func floor_height_at(point: Vector3) -> float:
 	var p := to_local(point)

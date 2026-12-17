@@ -270,7 +270,7 @@ func _mount_town(site: Node3D) -> void:
 	town.name="ChashmasorTown"
 	town.position=site.to_local(Vector3(280,92,1530))
 	site.add_child(town)
-	town.build(_tree_lods,_leaf,_bark)
+	town.build(_render_cameras)
 	# Retain the real gravel approaches as light weathering on dressed stone.
 	for path:MeshInstance3D in [school.get_node("SchoolFootpath"),public_reception.get_node("ReceptionFootpath"),hospital.get_node("HospitalFootpath")]:
 		var finish:=path.mesh.surface_get_material(0) as StandardMaterial3D

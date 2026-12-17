@@ -1,60 +1,38 @@
 extends Node3D
 ## Authored public realm of Chashmasor. The host is at (280,92,1530).
 ## One material ID/pigment map for all roads and walkways, one batched mesh
-## per set of surface types, and two multimeshes reusing streamed tree LODs.
+## per surface type; a dedicated civic grove owns choice of tree detail.
 const Rural = preload("res://game/rural_layout.gd")
 const Art = preload("res://game/model.gd")
+const RoadWear = preload("res://game/chashmasor_road_wear.gd")
+const StreetFinish = preload("res://game/chashmasor_streetscape.gd")
+const Grove = preload("res://game/chashmasor_grove.gd")
 const MASK = preload("res://assets/town/chashmasor_paving.png")
 const GRAIN = preload("res://assets/surfaces/dry_river_pebbles.jpg")
 const PALE := Color("e7ddc1")
 const COPPER := Color("cf9050")
 const IRON := Color("27444a")
 const GLAZE := Color("257974")
-const WOOD := Color("c99462")
+const WOOD := Color("b38d63")
 const SHADOW := Color("564034")
 const ORIGIN := Vector3(280,92,1530)
-const ROAD_SHADER := """
-shader_type spatial;
-render_mode cull_disabled;
-uniform sampler2D plan : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform sampler2D aggregate : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float wet;
-void fragment() {
-	vec4 mask = texture(plan,UV);
-	vec2 p = UV*vec2(80.0,96.0);
-	vec3 gravel = texture(aggregate,p*.48).rgb;
-	float n = dot(gravel,vec3(.29,.54,.17));
-	float detail = texture(aggregate,p*2.1).g;
-	vec2 tile = p/vec2(.46,.33);
-	tile.x += mod(floor(tile.y),2.) * .5;
-	vec2 s = .5-abs(fract(tile)-.5);
-	float dd = max(fwidth(p.x),fwidth(p.y));
-	float joint = (1.-smoothstep(.005,.024,min(s.x,s.y)))*(1.-smoothstep(.024,.15,dd));
-	vec3 pigment = mask.rgb;
-	float slabs = smoothstep(.035,.100,max(max(pigment.r,pigment.g),pigment.b)-min(min(pigment.r,pigment.g),pigment.b));
-	float tonal = fract(dot(mod(floor(tile),vec2(109.,79.)),vec2(.317,.719)));
-	// Let the final aggregate show through the worn tarmac at both
-	// valley transitions and on the old pasture connection. Keep the
-	// south painted crossing legible without a perfectly rectangular edge.
-	float boundary=min(80.-p.x,96.-p.y);
-	float loose=min(smoothstep(.08,2.66,boundary),smoothstep(.0,1.62,p.y));
-	float grain=clamp(.19+n*.62+detail*.42,.08,.91);
-	float paint=smoothstep(.55,.76,pigment.b);
-	if(mask.a < .47 || max(loose,paint*smoothstep(.0,.33,p.y)) < grain-.08) {discard;}
-	float wear = .76+clamp(n*.34+detail*.34,.035,.58);
-	ALBEDO = pigment*wear*(1.+slabs*((tonal-.5)*.115-.31*joint))*(1.-wet*.28);
-	ROUGHNESS = mix(.92-.08*detail,.44,wet);
-	SPECULAR = .17+wet*.16;
-}
-"""
+const ROAD_SHADER = preload("res://shaders/chashmasor_paving.gdshader")
+
 var _finish: ShaderMaterial
 var _bulbs: StandardMaterial3D
 var _body: StaticBody3D
 var _art: RefCounted
 var _tree_points: Array[Transform3D]=[]
+var _grove: Node3D
+var _camera_source:Callable
+var _courts:MultiMeshInstance3D
+var _court_poses:Array[Transform3D]=[]
+var street_finish:Dictionary={}
 
-func build(tree_lods: Array,leaf: ShaderMaterial,bark: StandardMaterial3D) -> void:
+func build(camera_source:Callable) -> void:
+	_camera_source=camera_source
 	_paving()
+	RoadWear.mount(self)
 	_body=StaticBody3D.new()
 	_body.name="FootwayFurniture"
 	_body.collision_layer=1
@@ -62,27 +40,32 @@ func build(tree_lods: Array,leaf: ShaderMaterial,bark: StandardMaterial3D) -> vo
 	add_child(_body)
 	_art=Art.new()
 	_bulbs=_art.material("glow")
+	var limestone:StandardMaterial3D=_art.material("stone")
+	limestone.albedo_texture=preload("res://assets/rural/plaster.tres")
+	limestone.normal_texture=preload("res://assets/rural/plaster_normal.tres")
+	limestone.normal_scale=.16
 	_pergola(Rural.CHASHMASOR_GARDEN-ORIGIN)
 	_shelter(Rural.CHASHMASOR_SHELTER-ORIGIN)
 	_fountain(Rural.CHASHMASOR_FOUNTAIN-ORIGIN)
 	_parking(Rural.CHASHMASOR_PARKING-ORIGIN)
 	_seating()
-	_groves(tree_lods,leaf,bark)
-	var furniture:MeshInstance3D=_art.finish(self,"MarketStreetFurniture",160.0)
+	street_finish=StreetFinish.new().finish_geometry(_art)
+	_groves(camera_source)
+	var furniture:MeshInstance3D=_art.finish(self,"MarketStreetFurniture",160.0,false)
 	_water(furniture)
+	_public_shadows()
 	_garden_proxies()
 	_contacts()
 	_art=null
 
 func set_weather(state: Dictionary) -> void:
+	_grove.set_weather(state)
 	_finish.set_shader_parameter("wet",float(state.get("wetness",0.0)))
 	_bulbs.emission_energy_multiplier=.08+1.7*(1.0-float(state.get("daylight",1.0)))
 
 func _paving() -> void:
-	var shader:=Shader.new()
-	shader.code=ROAD_SHADER
 	_finish=ShaderMaterial.new()
-	_finish.shader=shader
+	_finish.shader=ROAD_SHADER
 	_finish.set_shader_parameter("plan",MASK)
 	_finish.set_shader_parameter("aggregate",GRAIN)
 	var plane:=PlaneMesh.new()
@@ -164,9 +147,9 @@ func _shelter(at: Vector3) -> void:
 		_box(at+Vector3(0,.37,end*2),Vector3(1.55,.075,.092),IRON,"metal")
 		_block(at+Vector3(0,1.19,end*2),Vector3(1.49,1.76,.058))
 	for j in 10:
-		_box(at+Vector3(.75,.31+j*.17,0),Vector3(.073,.119,4.0),WOOD,"cedar")
+		_box(at+Vector3(.75,.31+j*.17,0),Vector3(.073,.119,4.0),WOOD.darkened(.20).lerp(SHADOW,float(j%3)*.066),"cedar")
 	_block(at+Vector3(.75,1.08,0),Vector3(.082,1.88,4.01))
-	_box(at+Vector3(0,2.5,0),Vector3(2.28,.152,4.66),GLAZE,"metal")
+	_box(at+Vector3(0,2.5,0),Vector3(2.28,.152,4.66),Color("37625d"),"metal")
 	for j in 15:
 		_box(at+Vector3(0,2.59,-2.17+j*.31),Vector3(2.16,.034,.040),IRON,"metal")
 	_block(at+Vector3(0,2.5,0),Vector3(2.28,.152,4.66))
@@ -174,6 +157,7 @@ func _shelter(at: Vector3) -> void:
 	_box(at+Vector3(-1.18,2.23,0),Vector3(.04,.045,4.64),COPPER)
 	Art.sign_text(self,at+Vector3(-1.18,2.427,0),"ИСТГОҲ  ·  ЧАШМАСОР",.229,PALE,-PI/2)
 	_bench(at+Vector3(.28,0,.25),-PI/2)
+	_shelter_guide(at)
 	# Simple bus glyph for recognition at a glance.
 	var sign:=at+Vector3(-1.61,1.98,2.56)
 	_art.rod(sign-Vector3.UP*1.98,sign,.045,IRON,"metal",6)
@@ -184,31 +168,140 @@ func _shelter(at: Vector3) -> void:
 	for s:float in [-1,1]:
 		_box(sign+Vector3(-.066,-.26,.144*s),Vector3(.031,.124,.079),IRON)
 
+func _shelter_guide(at:Vector3)->void:
+	# A real, legible local orientation board under cover, not an invented bus
+	# timetable. It hangs entirely on the back wall inside its collider.
+	var board:=at+Vector3(.693,1.56,-.63)
+	_box(board,Vector3(.087,.917,1.508),IRON,"metal")
+	_box(board+Vector3(-.047,0,0),Vector3(.024,.822,1.412),Color("dbd2b5"),"matte")
+	_box(board+Vector3(-.064,.280,0),Vector3(.016,.207,1.412),Color("345754"),"metal")
+	for z in [-.669,.669]:
+		for y in [-.368,.368]:
+			_art.rod(board+Vector3(-.069,y,z),board+Vector3(-.085,y,z),.017,Color("967a52"),"metal",6)
+	Art.sign_text(self,board+Vector3(-.074,.278,0),"РОҲНАМОИ ЧАШМАСОР",.113,PALE,-PI/2)
+	var p:=board+Vector3(-.071,-.106,0.370)
+	# Real crossing relationships from this shelter: school to west,
+	# civic reception opposite, bazaar on the southern market crossing.
+	_art.beam(p+Vector3(0,-.113,-.236),p+Vector3(0,-.113,.253),.018,.012,GLAZE,"matte")
+	_art.beam(p-Vector3(0,.176,0),p+Vector3(0,.139,0),.018,.012,COPPER,"matte")
+	for pair in [[-.160,-.111],[0.176,-.111],[0.002,.091]]:
+		var pin:=p+Vector3(0,pair[1],pair[0])
+		_art.rod(pin+Vector3(.004,0,0),pin+Vector3(-.007,0,0),.038,IRON,"matte",6,.035)
+	Art.sign_text(self,board+Vector3(-.076,-.067,-.254),"Мактаб\nМилитсия\nБозорча",.097,Color("354843"),-PI/2)
+	# A downpipe and weather-hanging ribs give the galvanised canopy a
+	# practical edge. These are bolted to existing solids and cast no costlier
+	# shadow pass than the old canopy silhouette.
+	var ridge:=at+Vector3(.991,2.49,0)
+	_box(ridge,Vector3(.138,.092,4.60),Color("65706b"),"metal")
+	_box(ridge+Vector3(-.028,.044,0),Vector3(.064,.032,4.59),Color("838981"),"metal")
+	var bend:=at+Vector3(.78,2.39,-2.136)
+	_art.rod(ridge+Vector3(0,-.043,-2.141),bend,.038,Color("696f62"),"metal",7)
+	_art.rod(bend,bend-Vector3.UP*2.23,.038,Color("696f62"),"metal",7)
+	for y in [.39,1.05,1.84]:
+		var cuff:=at+Vector3(.78,y,-2.135)
+		_art.rod(cuff,cuff+Vector3.UP*.046,.046,Color("8d8e7b"),"metal",7)
+
+
 func _fountain(at:Vector3) -> void:
-	# A glazed octagonal water garden with a low, two-tier central bowl.
+	# Continuous, chamfered stone ring. The original octagonal approach
+	# clearance, collision and three town paths are deliberately unchanged.
+	_profile(at,8,PI/8.,[
+		[1.968,.018,Color("7e7561"),"stone"],
+		[2.017,.061,Color("aba28a"),"stone"],
+		[2.017,.112,Color("cfc3a5"),"stone"],
+		[1.943,.145,Color("8f8063"),"stone"],
+		[1.934,.266,Color("b4a88d"),"stone"],
+		[1.957,.298,Color("316d67"),"matte"],
+		[1.985,.335,Color("ad9675"),"stone"],
+		[2.031,.37,Color("e0d4b5"),"stone"],
+		[2.018,.412,Color("d9cbae"),"stone"],
+		[1.972,.461,Color("dbcaa6"),"stone"],
+		[1.778,.461,Color("a89a7f"),"stone"],
+		[1.732,.408,Color("306663"),"matte"],
+		[1.725,.281,Color("4f7e76"),"matte"],
+	])
 	for i in 8:
 		var yaw:float=i*PI/4.0
 		var radial:=Vector3(sin(yaw),0,cos(yaw))
+		var tangent:=Vector3(cos(yaw),0,-sin(yaw))
 		var p:=at+radial*1.72
-		_box(p+Vector3.UP*.204,Vector3(1.526,.382,.241),PALE,"stone",yaw)
-		_box(p+Vector3.UP*.33,Vector3(1.49,.088,.256),GLAZE,"matte",yaw)
-		_box(p+Vector3.UP*.418,Vector3(1.573,.108,.344),PALE,"matte",yaw)
 		_block(p+Vector3.UP*.23,Vector3(1.47,.45,.34),yaw)
-	_art.rod(at+Vector3.UP*.014,at+Vector3.UP*.295,1.695,Color("368b8b"),"paint",16)
-	for row in [[.29,.325,.51,.51,PALE],[.325,.45,.474,.436,GLAZE],[.45,.50,.45,.45,COPPER],[.50,.55,.44,.27,GLAZE],[.55,.97,.26,.126,PALE],[.97,1.22,.17,.71,GLAZE],[1.22,1.275,.74,.74,PALE],[1.275,1.29,.65,.65,Color("498782")],[1.29,1.54,.194,.127,GLAZE],[1.54,1.78,.087,.34,COPPER]]:
-		_art.rod(at+Vector3.UP*row[0],at+Vector3.UP*row[1],row[2],row[4],"matte",16,row[3])
+		# The brass insets and chamfered, irregular mosaic are geometry in
+		# the same batch, not additional draw calls or large new textures.
+		for j in 9:
+			var tile:=p+radial*.079+tangent*(j-4)*.161+Vector3.UP*.235
+			var pigment:=Color("427d70").lerp(Color("729990"),.52+.38*sin(j*4.16+i*.98))
+			_art.panel(tile+radial*.006,tangent*.0735,Vector3.UP*.026,pigment)
+		_box(p+radial*.074+Vector3.UP*.235,Vector3(.109,.061,.032),Color("a88958"),"metal",yaw)
+	_profile(at,8,PI/8.,[[1.735,.283,Color.WHITE,"paint"],[.005,.283,Color.WHITE,"paint"]])
+	_profile(at,28,0.0,[
+		[.546,.281,Color("7b6d56"),"stone"],
+		[.548,.325,Color("c3b495"),"stone"],
+		[.480,.359,Color("599188"),"matte"],
+		[.461,.412,Color("407970"),"matte"],
+		[.435,.458,Color("316f69"),"matte"],
+		[.434,.506,Color("b69760"),"metal"],
+		[.364,.530,Color("c8ba9b"),"stone"],
+		[.278,.575,Color("cabd9e"),"stone"],
+		[.205,.687,Color("d8c9a5"),"stone"],
+		[.164,.858,Color("cbb999"),"stone"],
+		[.181,1.016,Color("559089"),"matte"],
+		[.195,1.080,Color("3c776f"),"matte"],
+		[.369,1.115,Color("719a88"),"matte"],
+		[.529,1.161,Color("3b776f"),"matte"],
+		[.674,1.231,Color("60978d"),"matte"],
+		[.705,1.289,Color("b79861"),"metal"],
+		[.689,1.312,Color("d4bd82"),"metal"],
+		[.628,1.306,Color("518780"),"matte"],
+		[.570,1.270,Color("487e78"),"matte"],
+		[.134,1.252,Color("487e78"),"matte"],
+	])
+	_profile(at,16,0.,[[.622,1.280,Color.WHITE,"paint"],[.129,1.280,Color.WHITE,"paint"]])
+	_profile(at,20,0.,[
+		[.171,1.25,Color("4f8680"),"matte"],[.138,1.337,Color("5b9188"),"matte"],
+		[.113,1.48,Color("8d7851"),"metal"],[.136,1.514,Color("ad8a51"),"metal"],
+		[.083,1.590,Color("bc9b67"),"metal"],[.043,1.628,Color("d2b578"),"metal"],
+		[.027,1.660,Color("947948"),"metal"],[.002,1.664,Color("62594b"),"metal"],
+	])
 	_block(at+Vector3.UP*.645,Vector3(.70,1.29,.70))
-	for y in [.57,.95,1.235,1.47]:
-		var rad:float=.289 if y<.7 else (.181 if y<1.0 else (.748 if y<1.3 else .17))
-		_art.rod(at+Vector3.UP*y,at+Vector3.UP*(y+.026),rad,COPPER,"metal",16)
 	for i in 8:
-		var direction:=Vector3(sin(i*PI/4.0),0,cos(i*PI/4.0))
-		var tip:=at+direction*.69+Vector3.UP*1.286
-		for k in range(1,6):
-			var t:=float(k)/5.0
-			var next:=at+direction*(.69+t*.47)+Vector3.UP*(1.297-1.015*t*t)
-			_art.beam(tip,next,.025,.031,Color(.52,.84,.89,.53),"glass")
+		var a:=i*TAU/8.
+		var radial:=Vector3(sin(a),0,cos(a))
+		var side:=Vector3(cos(a),0,-sin(a))
+		var tip:=at+radial*.684+Vector3.UP*1.29
+		var reach:=1.125+.08*cos(i*3.19)
+		_art.rod(tip-radial*.027,tip+radial*.034,.028,Color("a28755"),"metal",5,.019)
+		for j in range(1,9):
+			var t:=float(j)/8.
+			var next:=at+radial*lerpf(.690,reach,t)+Vector3.UP*(1.30+.097*t-1.112*t*t)
+			var wing:=side*(.0105+.004*t)
+			var depth:Vector3=(next-tip).normalized().cross(side)*(.008+.004*t)
+			_art.quad(tip-wing,tip+wing,next+wing,next-wing,Color(.63,.83,.88,.57),"glass")
+			_art.quad(tip-depth,tip+depth,next+depth,next-depth,Color(.64,.83,.87,.42),"glass")
 			tip=next
+
+func _profile(at:Vector3,sides:int,phase:float,rings:Array)->void:
+	var developed:=0.0
+	for segment in range(rings.size()-1):
+		var a:Array=rings[segment]
+		var b:Array=rings[segment+1]
+		var line:=Vector2(b[0]-a[0],b[1]-a[1])
+		var edge:=line.normalized()
+		var station:float=TAU*(float(a[0])+float(b[0]))*.48
+		var st:SurfaceTool=_art._tool(a[3])
+		var pigment:Color=a[2].srgb_to_linear()
+		for j in sides:
+			for corner in [0,1,3,0,3,2]:
+				var u:=float(j+corner%2)/sides
+				var angle:=u*TAU+phase
+				var row:Array=a if corner<2 else b
+				var radial:=Vector3(cos(angle),0,sin(angle))
+				var normal_xz:=radial if sides>8 else Vector3(cos((j+.5)*TAU/sides+phase),0,sin((j+.5)*TAU/sides+phase))
+				var normal:=normal_xz*edge.y-Vector3.UP*edge.x
+				var p:=at+radial*float(row[0])+Vector3.UP*float(row[1])
+				_art._vert(st,p,Vector2(u*station,(developed+(line.length() if corner>=2 else 0.0))*2.43),normal,pigment)
+		developed+=line.length()
+
 
 func _parking(at:Vector3) -> void:
 	for i in 4:
@@ -254,7 +347,7 @@ func _flowerbox(p:Vector3) -> void:
 		var hue:=Color("e18156") if i%3 else Color("e0b55b")
 		_art.rod(flower+Vector3.UP*.203,flower+Vector3.UP*(.288+.092*absf(sin(i*2.68))),.052,hue,"matte",5,.096)
 
-func _groves(lods:Array,leaf:ShaderMaterial,bark:StandardMaterial3D) -> void:
+func _groves(camera_source:Callable) -> void:
 	# Trees frame the schools, central garden, pickup courtyard and houses.
 	# Irregular spacing, varied aspect and a single shared stem+leaf pair.
 	for item in [[244.7,1487.9,1.28],[245.36,1494.1,1.01],[263.61,1494.87,.84],
@@ -277,19 +370,10 @@ func _groves(lods:Array,leaf:ShaderMaterial,bark:StandardMaterial3D) -> void:
 		var pose:=Basis(Vector3.UP,2.399*i).scaled(shape*scale_factor)
 		_tree_points.append(Transform3D(pose,p))
 		_block(p+Vector3.UP*1.16,Vector3(.34*scale_factor,2.32,.34*scale_factor))
-	for layer in 2:
-		var group:=MultiMesh.new()
-		group.transform_format=MultiMesh.TRANSFORM_3D
-		group.mesh=lods[2][layer]
-		group.instance_count=_tree_points.size()
-		for i in group.instance_count:group.set_instance_transform(i,_tree_points[i])
-		var node:=MultiMeshInstance3D.new()
-		node.name="OrchardLeaves" if layer else "OrchardWood"
-		node.multimesh=group
-		node.material_override=leaf if layer else bark
-		node.visibility_range_end=185
-		if layer:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(node)
+	_grove=Grove.new()
+	_grove.name="GroveRenderer"
+	add_child(_grove)
+	_grove.configure(_tree_points,camera_source)
 
 # The old fitted gardens include hundreds of individually bevelled pickets.
 # Retain their silhouettes beyond the 62 m detail cap without drawing all of
@@ -315,22 +399,61 @@ func _garden_proxies() -> void:
 		for z:float in [-8.7,-3.3]:
 			art.box(Vector3(x,.15,z),Vector3(1.35,.30,3.4),Color("998a6a"))
 			art.box(Vector3(x,.42,z),Vector3(1.15,.24,3.22),Color("56683d"))
-	var model:=art.finish(self,"CourtyardFenceDistance",168.0,false)
-	model.visibility_range_begin=62.0
-	var built:=false
-	for house: Node3D in get_parent().buildings:
-		if not built:
-			model.global_transform=house.global_transform
-			built=true
-		else:
-			var twin:=MeshInstance3D.new()
-			twin.name="CourtyardFenceDistance"
-			twin.mesh=model.mesh
-			twin.visibility_range_begin=62.0
-			twin.visibility_range_end=168.0
-			twin.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(twin)
-			twin.global_transform=house.global_transform
+	var model:=art.finish(self,"CourtyardFenceSource",0.0,false)
+	var mm:=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.mesh=model.mesh
+	var house_poses:Array[Transform3D]=[]
+	for house:Node3D in get_parent().buildings:
+		house_poses.append(global_transform.affine_inverse()*house.global_transform)
+	mm.instance_count=house_poses.size()
+	for i in house_poses.size():mm.set_instance_transform(i,house_poses[i])
+	model.free()
+	_court_poses=house_poses
+	_courts=MultiMeshInstance3D.new()
+	_courts.name="CourtyardFenceDistance"
+	_courts.multimesh=mm
+	_courts.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Primary and phone cameras can see opposite sides of the one metre
+	# exchange. Test the range in each real viewport, not once per house.
+	var shader:=Shader.new()
+	shader.code="""
+shader_type spatial;
+varying flat float from_camera;
+varying vec3 pigment;
+void vertex() {
+	from_camera=distance(INV_VIEW_MATRIX[3].xyz,MODEL_MATRIX[3].xyz);
+	pigment=COLOR.rgb;
+}
+void fragment() {
+	if(from_camera<62. || from_camera>168.){ discard; }
+	ALBEDO=pigment;
+	ROUGHNESS=.86;
+	SPECULAR=.16;
+}
+"""
+	var mat:=ShaderMaterial.new()
+	mat.shader=shader
+	_courts.material_override=mat
+	_courts.visible=false
+	add_child(_courts)
+	process_priority=211
+	_refresh_courtyard_batch()
+
+func _process(_delta:float)->void:
+	_refresh_courtyard_batch()
+
+func _refresh_courtyard_batch()->void:
+	if not is_instance_valid(_courts) or not _camera_source.is_valid():return
+	var visible:=false
+	for camera:Camera3D in _camera_source.call():
+		for pose in _court_poses:
+			var metres:=camera.global_position.distance_squared_to(to_global(pose.origin))
+			if metres>=60.0*60.0 and metres<=170.0*170.0:
+				visible=true;break
+		if visible:break
+	_courts.visible=visible
+
 
 # A single, soft contact mesh seats trunks and public furniture when the
 # mobile shadow distance drops. It does not add any collision or light.
@@ -364,6 +487,35 @@ func _contact(st:SurfaceTool,center:Vector3,size:Vector2,alpha:float) -> void:
 			st.set_color(Color(.027,.021,.013,0))
 			st.add_vertex(center+Vector3(cos(a)*size.x,.026,sin(a)*size.y))
 
+func _public_shadows() -> void:
+	# Distant benches, brass inlays and paver trims cast baked/contact
+	# shadows only. Preserve the recognisable roof lattice, poles, wall
+	# and fountain silhouette using one closed solid shadow surface.
+	var proxy:=Art.new()
+	var west:=Rural.CHASHMASOR_GARDEN-ORIGIN
+	for x in [-2.16,2.16]:
+		for z in [-1.80,1.80]:
+			proxy.box(west+Vector3(x,1.34,z),Vector3(.207,2.68,.207),Color.WHITE)
+		proxy.box(west+Vector3(x,2.71,0),Vector3(.168,.21,4.34),Color.WHITE)
+	for z in [-1.80,1.80]:
+		proxy.box(west+Vector3(0,2.71,z),Vector3(5.06,.21,.183),Color.WHITE)
+	for j in 15:
+		proxy.box(west+Vector3(-2.43+j*.347,2.854,0),Vector3(.105,.14,4.38),Color.WHITE)
+	for j in 8:
+		proxy.box(west+Vector3(0,2.956,-1.86+j*.533),Vector3(5.02,.058,.125),Color.WHITE)
+	var east:=Rural.CHASHMASOR_SHELTER-ORIGIN
+	proxy.box(east+Vector3(0,2.50,0),Vector3(2.28,.151,4.66),Color.WHITE)
+	proxy.box(east+Vector3(.75,1.385,0),Vector3(.079,1.28,4.0),Color.WHITE)
+	for z in [-2.0,2.0]:
+		for x in [-.75,.75]:
+			proxy.box(east+Vector3(x,1.27,z),Vector3(.096,2.54,.096),Color.WHITE)
+	var f:=Rural.CHASHMASOR_FOUNTAIN-ORIGIN
+	proxy.rod(f+Vector3.UP*.02,f+Vector3.UP*.403,1.88,Color.WHITE,"matte",8,1.93)
+	proxy.rod(f+Vector3.UP*.34,f+Vector3.UP*1.245,.42,Color.WHITE,"matte",8,.23)
+	proxy.rod(f+Vector3.UP*1.16,f+Vector3.UP*1.287,.50,Color.WHITE,"matte",10,.69)
+	var node:MeshInstance3D=proxy.finish(self,"CivicSilhouetteShadows",69.0)
+	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+
 func _water(mesh:MeshInstance3D) -> void:
 	var index:=(mesh.mesh as ArrayMesh).surface_find_by_name("paint")
 	if index<0:return
@@ -372,18 +524,34 @@ func _water(mesh:MeshInstance3D) -> void:
 shader_type spatial;
 uniform vec2 center;
 varying vec2 radial;
-void vertex() {radial=VERTEX.xz-center;}
+varying float tier;
+void vertex() {
+	radial=VERTEX.xz-center;
+	tier=VERTEX.y;
+}
 void fragment() {
 	float r=length(radial);
-	float wobble=sin(radial.x*19.+TIME*2.1)*.017+cos(radial.y*22.+TIME*1.7)*.019;
-	float light=sin(r*27.-TIME*3.7+wobble*32.)*.5+.5;
-	float bubbles=smoothstep(.84,1.,light)*exp(-abs(r-1.19)*4.45);
-	float sheen=pow(max(.0,dot(normalize(radial+vec2(.0001)),vec2(.707,.707))),6.);
-	ALBEDO=mix(vec3(.021,.16,.15),vec3(.105,.43,.435),light*.46+sheen*.27);
-	ALBEDO+=vec3(.41,.55,.54)*bubbles*.43;
-	ROUGHNESS=.35+wobble*1.3;
-	SPECULAR=.25;
-	NORMAL=normalize(NORMAL + vec3(wobble*.84,light*.065-.03,.0));
+	float a=atan(radial.x,radial.y);
+	float jet_section=round(a*1.2732395)*.7853982;
+	float reach=1.125+.077*cos(jet_section*4.06170);
+	vec2 impact=reach*vec2(sin(jet_section),cos(jet_section));
+	float d=length(radial-impact);
+	float amplitude=exp(-d*6.7)*smoothstep(.64,1.12,r);
+	float ripple=cos(d*71.0-TIME*5.9)*amplitude;
+	float flow1=sin(radial.x*8.1+radial.y*5.5-TIME*1.72);
+	float flow2=cos(radial.x*14.2-radial.y*10.3+TIME*2.62);
+	float enclosed=1.-smoothstep(.071,.94,r-max(.0,tier-.28)*.35);
+	vec3 depth=mix(vec3(.042,.153,.139),vec3(.013,.058,.047),enclosed);
+	float fresnel=.020+.980*pow(1.-clamp(abs(dot(normalize(NORMAL),VIEW)),0.,1.),5.);
+	vec3 reflection=mix(vec3(.125,.253,.242),vec3(.266,.431,.443),.48+flow1*.23);
+	float spark=pow(max(0.,ripple+.43+flow2*.11),3.)*amplitude*.039;
+	ALBEDO=mix(depth,reflection,fresnel*.82+.081);
+	ALBEDO+=spark*vec3(.38,.50,.47)+vec3(.011,.031,.023)*(.53+flow1*.29+flow2*.19);
+	ROUGHNESS=.165+.16*amplitude+abs(flow2)*.055;
+	SPECULAR=.46;
+	vec2 impact_dir=(radial-impact)/max(d,.01);
+	vec2 slopes=vec2(flow2*.042,flow1*.038)+impact_dir*ripple*.130;
+	NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*vec3(slopes.x,0.,slopes.y));
 }
 """
 	var mat:=ShaderMaterial.new()

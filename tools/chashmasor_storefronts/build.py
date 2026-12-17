@@ -3,13 +3,15 @@ from pathlib import Path
 from math import *
 from collections import defaultdict
 from functools import lru_cache
-import json, io, random, struct, sys
+import argparse, json, io, random, struct, sys, subprocess
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from hashlib import sha256
+from finish import final_atlas, extra_decals
+from retail import fit
+from curated import design
 D=Path(__file__).resolve().parent
 OUT=D/'assets'/'storefronts'
-OUT.mkdir(exist_ok=True,parents=True)
 def rgb(c):
     return tuple(bytes.fromhex(c)) if isinstance(c,str) else tuple(c)
 def linear(c):
@@ -161,14 +163,26 @@ def add(a,b):return (a[0]+b[0],a[1]+b[1],a[2]+b[2])
 def mul(v,k):return (v[0]*k,v[1]*k,v[2]*k)
 def cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
 def norm(v):return mul(v,1/sqrt(sum(x*x for x in v)))
-def q(pt,c='ffffff',tex='solid',uv=None,glass=False,shade=True):
+def q(pt,c='ffffff',tex='solid',uv=None,glass=False,shade=True,normals=None,alpha=255):
     V,I,M=parts[glass]
+    if tex.startswith('sku'):tex='pack'+tex[3:]
     u0,v0,u1,v1=regions[tex]
     if uv is None:uv=[(0,1),(1,1),(1,0),(0,0)] if len(pt)==4 else [(0,1),(1,1),(.5,0)]
-    n=norm(cross(sub(pt[1],pt[0]),sub(pt[2],pt[0])))
+    if tex in ('wood','timber'):
+        ctr=tuple(sum(v[i] for v in pt)/len(pt) for i in range(3))
+        rv=sin(ctr[0]*4.13+ctr[1]*2.51+ctr[2]*7.181)**2
+        rw=cos(ctr[0]*2.28-ctr[2]*12.59+ctr[1]*3.67)**2
+        # Tile visible varnish and grain within its sub-region, not into the lettering.
+        if len(pt)==4:
+            w=.63+.25*rv;h=.61+.24*rw
+            uv=[((1.-w)*rw+u*w,(1.-h)*rv+v*h) for u,v in uv]
+
+    n0=cross(sub(pt[1],pt[0]),sub(pt[2],pt[0]))
+    if sum(f*f for f in n0)<1e-19:return
+    n=norm(n0)
     idx=[]
     cs=linear(c)
-    for p,(u,v) in zip(pt,uv):
+    for ai,(p,(u,v)) in enumerate(zip(pt,uv)):
         # Contact darkening, slight soffit occlusion and local corner wear.
         ao=1.
         if shade:
@@ -183,8 +197,14 @@ def q(pt,c='ffffff',tex='solid',uv=None,glass=False,shade=True):
                 ax=abs(x)
                 f=max(.55*footprint(max(2.91-ax,abs(z+.12)-1.99)),.58*footprint(max(ax-2.14,abs(z+1.225)-.417)),.52*footprint(max(abs(ax-2.451)-1.243,abs(z-2.349)-.548)),.55*footprint(max(abs(ax-3.46)-.24,abs(z-3.17)-.18)))
                 ao=(1-f)*(.998 if z>2.58 else .88)
-            if tex.startswith('goods'):
-                ao*=.69 if v>.5 else .94
+            if tex.startswith(('goods','sku','pack')):
+                ao*=.81+.19*(1-v)
+            if tex in ('wood','timber') and 0.31<y<2.39 and z<0:
+                ao*=.81+.19*min(1.,((y-.35)% .403)/.09)
+            # Interpolated micro variation for bottles and sculpted produce.
+            if tex.startswith(('fruit','produce')):
+                ao*=.84+.16*sin(p[0]*42.6+p[1]*29.7+p[2]*33.1)**2
+
             if y<.16 and n[1]<.01:ao*=.81
             if 2.54<z<2.99 and 2.28<y<2.61 and tex not in ('title','hours','open'):
                 ao*=.77
@@ -193,8 +213,17 @@ def q(pt,c='ffffff',tex='solid',uv=None,glass=False,shade=True):
             if tex=='plaster' and .11<y<3.01:
                 ao*=.91 if abs(x)>3.8 else 1
 
+        if tex in ('wood','timber'):
+            # Slight field variation in varnish layers, anchored to actual wood UV.
+            ao*=.91+.085*sin(u*6.1+v*11.41)**2
         color=[max(0,min(255,round(t*ao))) for t in cs]
-        key=struct.pack('<6f2H4B',*p,*n,round((u0+(u1-u0)*u)*65535),round((v0+(v1-v0)*v)*65535),*color,255)
+        nn = n if normals is None else normals[ai]
+        if glass:
+            # Stronger low corner in daylight, transparent enough to read window merchandise.
+            ap = round(255*(.77+.23*sin(p[1]*1.31+p[0]*.56)**2))
+        else:ap=alpha
+        key=struct.pack('<6f2H4B',*(round(k,6)+0.0 for k in p),*(round(k,6)+0.0 for k in nn),round((u0+(u1-u0)*u)*65535),round((v0+(v1-v0)*v)*65535),*color,ap)
+
         if key not in M: M[key]=len(V);V.append(key)
         idx.append(M[key])
     I.extend(idx[:3])
@@ -230,38 +259,149 @@ def oval(p,scale,c,N=7):
         q([lo[j],lo[i],hi[i],hi[j]],c)
         q([hi[j],hi[i],(x,y+b,z)],c)
         q([lo[i],lo[j],(x,y-b,z)],c)
-def glb(A,kind,near):
+def moulded(x,y,z,w,h,d,r,c,by_y=False):
+    """Eight round corners/controlled hard seams, planar UV for trim."""
+    hx=w/2;hy=h/2
+    outline=[]
+    for corner,(u,v) in enumerate([(hx-r,hy-r),(-hx+r,hy-r),(-hx+r,-hy+r),(hx-r,-hy+r)]):
+        for j in range(4):
+            a=(corner+j/3)*pi*.5
+            outline.append((u+r*cos(a),v+r*sin(a)))
+    def convert(u,v,t):
+        return (x+u,y+t,z-v) if by_y else (x+u,y+v,z+t)
+    for i,pt in enumerate(outline):
+        nu,nv=pt
+        u,v=outline[i-1]
+        a=convert(u,v,d*.5);b=convert(nu,nv,d*.5)
+        c0=convert(u,v,-d*.5); d0=convert(nu,nv,-d*.5)
+        q([a,b,convert(0,0,d*.5)],c,'plaster',[(.5+u/w,.5-v/h),(.5+nu/w,.5-nv/h),(.5,.5)])
+        q([b,a,c0,d0],c)
+        if not by_y:q([d0,c0,convert(0,0,-d*.5)],c)
+def lathe(x,y,z,profile,c,n=8,theta=0.,tex='solid',variation=.021,cap=True,bands=None,top=None,tilt=0.):
+    """True separated pots, bottles and fruit; smooth shared normals, indexed rings with only one UV seam."""
+    vs=[]; ns=[]
+    for j,(r,h) in enumerate(profile):
+        j1=max(0,j-1); j2=min(len(profile)-1,j+1)
+        r1,h1=profile[j1];r2,h2=profile[j2]
+        dy=h2-h1; dr=r2-r1
+        if abs(dy)+abs(dr)<.00001:dy=1.
+        V=[];N=[]
+        for i in range(n+1):
+            ai=theta+tau*(i%n)/n
+            cx=cos(ai);cz=sin(ai)
+            a=r*(1.+variation*sin(3*ai+2.7*j)+variation*.31*sin(4.*ai+.58*j))
+            nx=cx*dy; ny=-dr
+            V.append((x+a*cx*cos(tilt)-h*sin(tilt),y+h*cos(tilt)+a*cx*sin(tilt),z+a*cz))
+            N.append(norm((nx*cos(tilt)-ny*sin(tilt),ny*cos(tilt)+nx*sin(tilt),cz*dy)))
+
+        vs.append(V);ns.append(N)
+    vlo=profile[0][1];vhi=profile[-1][1];hr=max(.00001,vhi-vlo)
+    for j in range(1,len(profile)):
+        default=(c,tex)
+        col,tx=default if bands is None else bands.get(j-1,default)
+        changed=(col,tx)!=default
+        va=1 if changed else 1-(profile[j-1][1]-vlo)/hr
+        vb=0 if changed else 1-(profile[j][1]-vlo)/hr
+        for i in range(n):
+            w=(i+1)/n;u=i/n
+            if changed and tx.startswith(('pack','sku')):
+                if i in (1,2,3):
+                    u,w=(i-1)/3,i/3
+                else:
+                    u=w=.96
+            q([vs[j-1][i+1],vs[j-1][i],vs[j][i],vs[j][i+1]],col,tx,
+               [(w,va),(u,va),(u,vb),(w,vb)],normals=[ns[j-1][i+1],ns[j-1][i],ns[j][i],ns[j][i+1]])
+    if cap:
+        for i in range(n):
+            ai=theta+tau*i/n;b=theta+tau*(i+1)/n
+            t=lambda an:(.5+.47*cos(an),.5+.47*sin(an))
+            q([vs[-1][i+1],vs[-1][i],(x-vhi*sin(tilt),y+vhi*cos(tilt),z)],top if top else c,tex,[t(b),t(ai),(.5,.5)],normals=[(-sin(tilt),cos(tilt),0)]*3)
+    # Invisible bottom caps can be omitted against the shelf.
+def glb(A,normal,mro,kind,near):
     buffer=bytearray(); views=[]; access=[]; prim=[]
     def raw(dat,**kwargs):
         offset=len(buffer); buffer.extend(dat);buffer.extend(b'\0'*((-len(buffer))%4))
         views.append(dict(buffer=0,byteOffset=offset,byteLength=len(dat),**kwargs));return len(views)-1
     def acc(view,offset,count,component,typ,**kw):
         access.append(dict(bufferView=view,byteOffset=offset,count=count,componentType=component,type=typ,**kw));return len(access)-1
-    im=io.BytesIO()
+    images=[]; textures=[]
+    def tex(image,name,quality):
+        mem=io.BytesIO()
+        image.save(mem,format='JPEG',quality=quality,subsampling=0,optimize=True)
+        images.append(dict(name=name,bufferView=raw(mem.getvalue()),mimeType='image/jpeg'))
+        textures.append(dict(source=len(images)-1,sampler=0))
+        return dict(index=len(textures)-1)
     if not near:A=A.resize((512,512),Image.Resampling.LANCZOS)
-    A.save(im,format='JPEG',quality=85 if near else 79,subsampling=0,optimize=True)
-    tview=raw(im.getvalue())
-    mats=[dict(name='Local craft and joinery',pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicFactor=.02,roughnessFactor=.78))]
+    base=tex(A,'Craft and finish / albedo',79 if near else 76)
+    mr=dict(baseColorTexture=base,metallicFactor=.02,roughnessFactor=.72)
+    material=dict(name='Balanced townhouse materials',pbrMetallicRoughness=mr)
+    if near:
+        material['normalTexture']={**tex(normal,'Craft and finish / cotangent',76),'scale':.84}
+        mr['metallicRoughnessTexture']=tex(mro,'Craft and finish / rough-metal',72)
+        mr['metallicFactor']=.93
+        mr['roughnessFactor']=1.
+    mats=[material]
     for k,(V,I,M) in enumerate(parts):
         if not V:continue
         assert len(V)<65536
         if k:
-            mats.append(dict(name='Smoky blue window',doubleSided=True,alphaMode='BLEND',pbrMetallicRoughness=dict(baseColorFactor=[.145,.275,.315,.20],baseColorTexture=dict(index=0),metallicFactor=.11,roughnessFactor=.14)))
-        data=b''.join(V); b=raw(data,target=34962,byteStride=32); n=len(V)
+            mats.append(dict(name='Smoky blue window',doubleSided=True,alphaMode='BLEND',pbrMetallicRoughness=dict(baseColorFactor=[.19,.30,.325,.20],baseColorTexture=dict(index=0),metallicFactor=.11,roughnessFactor=.14)))
+        data=bytearray(b''.join(V)); n=len(V)
+        if near and not k:
+            vertex=np.ndarray((n,6),dtype='<f4',buffer=data,strides=(32,4))
+            u32=np.asarray(I,dtype='<u4')
+            args=struct.pack('<III',n,u32.size//3,int(kind=='pharmacy'))+np.ascontiguousarray(vertex).tobytes()+u32.tobytes()
+            signal=subprocess.run([str(AO)],input=args,stdout=subprocess.PIPE,check=True).stdout
+            occl,fixture,door=np.frombuffer(signal,dtype='<f4').reshape((n,3)).T
+            valid=(vertex[:,1]>0.007) & (vertex[:,1]<3.42)
+            indoors=(np.abs(vertex[:,0])<3.85) & (np.abs(vertex[:,2])<2.665)
+            # Deterministic small, localized and shadowed baked irradiance. No shader, draw or light count increase.
+            shadow=1.-occl*(.52+indoors*.19)*valid
+            tint=np.ndarray((n,4),dtype='u1',buffer=data,offset=28,strides=(32,1))
+            physical=1.-indoors[:,None]*.135 + np.clip(fixture[:,None],0,1.15)*indoors[:,None]*(
+                [.57,.507,.436] if kind=='pharmacy' else [.68,.512,.327]) + np.clip(door[:,None],0,.48)*indoors[:,None]*[.26,.31,.35]
+            tint[:,:3]=np.uint8(np.clip(np.rint(tint[:,:3]*shadow[:,None]*physical),0,255))
+        b=raw(data,target=34962,byteStride=32)
+
         pos=np.ndarray(shape=(n,3),dtype='<f4',buffer=data,strides=(32,4))
         attrib=dict(POSITION=acc(b,0,n,5126,'VEC3',min=pos.min(0).tolist(),max=pos.max(0).tolist()),NORMAL=acc(b,12,n,5126,'VEC3'),TEXCOORD_0=acc(b,24,n,5123,'VEC2',normalized=True),COLOR_0=acc(b,28,n,5121,'VEC4',normalized=True))
+        if near and k==0:
+            norms=np.ndarray((n,3),dtype='<f4',buffer=data,offset=12,strides=(32,4)).astype('f8')
+            uv=np.ndarray((n,2),dtype='<u2',buffer=data,offset=24,strides=(32,2)).astype('f8')/65535
+            tri=np.asarray(I,dtype='i4').reshape((-1,3))
+            e1=pos[tri[:,1]].astype('f8')-pos[tri[:,0]]; e2=pos[tri[:,2]].astype('f8')-pos[tri[:,0]]
+            t1=uv[tri[:,1]]-uv[tri[:,0]];t2=uv[tri[:,2]]-uv[tri[:,0]]
+            den=t1[:,0]*t2[:,1]-t2[:,0]*t1[:,1]
+            ready=np.abs(den)>1e-10
+            T=np.zeros((n,3)); B=np.zeros_like(T)
+            j=tri[ready];rr=1./den[ready,None]
+            ta=(e1[ready]*t2[ready,1,None]-e2[ready]*t1[ready,1,None])*rr
+            bi=(e2[ready]*t1[ready,0,None]-e1[ready]*t2[ready,0,None])*rr
+            for c in range(3):
+                np.add.at(T,j[:,c],ta)
+                np.add.at(B,j[:,c],bi)
+            T-=norms*(T*norms).sum(1,keepdims=True)
+            fallback=np.linalg.norm(T,axis=1)<1e-8
+            U=norms[fallback]
+            I1=np.abs(U[:,1])<.9
+            T[fallback]=np.cross(U,np.stack([~I1,I1,np.zeros_like(I1)],axis=1))
+            T/=np.linalg.norm(T,axis=1,keepdims=True)
+            w=np.where((np.cross(norms,T)*B).sum(1)<0.,-1.,1.)
+            enc=np.column_stack([T,w]).astype('<f4')
+            tv=raw(enc.tobytes(),target=34962)
+            attrib['TANGENT']=acc(tv,0,n,5126,'VEC4')
         ib=raw(np.array(I,dtype='<u2').tobytes(),target=34963)
         prim.append(dict(attributes=attrib,indices=acc(ib,0,len(I),5123,'SCALAR'),material=k))
-    js=dict(asset=dict(version='2.0',generator='OROM / Chashmasor / shop atlas mesh 1.0'),scenes=[dict(nodes=[0])],scene=0,nodes=[dict(mesh=0,name=kind.capitalize()+'Storefront')],meshes=[dict(primitives=prim,name=kind.capitalize()+'Mesh')],materials=mats,images=[dict(bufferView=tview,mimeType='image/jpeg')],textures=[dict(source=0,sampler=0)],samplers=[dict(wrapS=33071,wrapT=33071,magFilter=9729,minFilter=9987)],buffers=[dict(byteLength=len(buffer))],bufferViews=views,accessors=access)
+    js=dict(asset=dict(version='2.0',generator='OROM / Chashmasor / shop atlas mesh 1.0'),scenes=[dict(nodes=[0])],scene=0,nodes=[dict(mesh=0,name=kind.capitalize()+'Storefront')],meshes=[dict(primitives=prim,name=kind.capitalize()+'Mesh')],materials=mats,images=images,textures=textures,samplers=[dict(wrapS=33071,wrapT=33071,magFilter=9729,minFilter=9987)],buffers=[dict(byteLength=len(buffer))],bufferViews=views,accessors=access)
     j=json.dumps(js,separators=(',',':'),ensure_ascii=True).encode(); j+=b' '*((-len(j))%4)
     out=struct.pack('<4sIII4s',b'glTF',2,28+len(j)+len(buffer),len(j),b'JSON')+j+struct.pack('<I4s',len(buffer),b'BIN\0')+buffer
     name=kind+('_near' if near else '_far')+'.glb';(OUT/name).write_bytes(out)
     return dict(file=name,sha256=sha256(out).hexdigest(),bytes=len(out),vertices=sum(len(p[0]) for p in parts),triangles=sum(len(p[1])//3 for p in parts),surfaces=len(prim))
 def shell(med,near):
     R=random.Random(7842+med)
-    chalk='f9f8ed' if med else 'ffefc7'; trim='1c5b54' if med else '523424'
-    trim2='659e8f' if med else '9a5831'; metal='476666' if med else '52352a'; gold='d1e6d9' if med else 'edb873'
-    fascia='286e63' if med else '65301c'; ivory='fffbec'; blue='485b5c'; ac='dbe5e2' if med else 'b9783d'
+    chalk='eeeeea' if med else 'e5d2ad'; trim='235b54' if med else '574130'
+    trim2='719b8d' if med else '94643f'; metal='516861' if med else '4f4541'; gold='c8ded1' if med else 'd4b07d'
+    fascia='2f7063' if med else '683f2a'; ivory='f6ebd7' if not med else 'f1eee7'; blue='485b5c'; ac='dbe5e2' if med else 'b9783d'
     # A fully cut entrance, eye-level windows and perpendicular bands. No decal pasted across a solid door.
     box(0,-.044,0,8.50,.12,7.,'b8b0a1','stone','fbrl',False)
     for i in range(4 if near else 1):
@@ -269,7 +409,7 @@ def shell(med,near):
             w=8.5/(4 if near else 1); h=7./(3 if near else 1)
             a=-4.25+w*i; b=-3.5+h*j
             # Smooth contact falloff is baked to the tiled floor, not a transparent plane.
-            n=5 if near else 1
+            n=4 if near else 1
             for k in range(n):
                 for l in range(n):
                     coords=[(k/n,(l+1)/n),((k+1)/n,(l+1)/n),((k+1)/n,l/n),(k/n,l/n)]
@@ -277,7 +417,7 @@ def shell(med,near):
 
     box(0,1.70,-2.75,8,3.4,.2,chalk,'plaster','fb')
     box(0,.35,-2.86,8.02,.67,.04,'dfdfd1','stone','brl')
-    box(0,3.31,0,8,.22,5.7,ivory,'plaster','fbrlu')
+    box(0,3.31,0,8,.22,5.7,'d9d7c8' if med else 'e8ddc6','solid' if med else 'plaster','fbrlu')
     box(0,2.90,2.75,8,1.,.2,chalk,'plaster','fbu')
     for s in [-1,1]:
         x=s*2.5
@@ -298,19 +438,38 @@ def shell(med,near):
             for off in [-.982,.982]:
                 box(xx+off,1.121,2.171,.044,.91,.042,trim)
             box(xx,1.318,2.24,2.049,.051,.33,trim2,faces="frltub")
-            for i in range(3):
-                if i==1 and s>0 and not med: continue
-                xgood=xx+(i-1)*.662;gh=.337+.046*((i+s+2*med)%3)
-                box(xgood,1.345+gh/2,2.24,.602,gh,.25,trim2,'wood',faces='brlt')
-                front(xgood,1.345+gh/2,2.366,.60,gh,'goods'+str((i+med+int(s))%4))
+            if med:
+                for h in [.798,.830,.862]:
+                    front(xx,h,2.824,2.260,.007,'solid','baccc0')
+            else:
+                # Thin tan finish to the semi-open bed of the bakery window.
+                for h in [.828,1.315]:
+                    box(xx,h,2.414,2.039,.018,.296,'886949','wood',faces='tf')
         else:
-            front(xx,1.524,2.782,2.29,1.662,'solid','435758' if med else '514038')
-            box(xx,1.522,2.803,.055,1.70,.05,trim,faces='f')
-            front(xx,1.3,2.798,2.17,.57,'goods1','b4bdad')
+            # The optical proxy preserves the bright pharmacy and timber grocery
+            # displays using the same printed inventory, without transparent overdraw.
+            light='b1c0b9' if med else '775848'
+            front(xx,1.524,2.782,2.29,1.662,'solid',light)
+            front(xx,1.547,2.792,2.18,.423,'goods1','dde3dd' if med else 'c5c9b9')
+            front(xx,1.986,2.793,2.18,.371,'goods2','dbded1' if med else 'b6aaa2')
+            front(xx,1.009,2.794,2.19,.346,'goods0','d0d2c2' if med else 'd8be9f')
+            for ax in (-1,0,1):
+                front(xx+1.12*ax,1.53,2.851,.061,1.632,'solid',trim)
+            for y in (1.298,2.089):
+                front(xx,y,2.847,2.22,.057,'solid',trim)
+            front(1.654*s,1.74,2.909,.45,.20,'hours' if s<0 else 'open')
+            front(1.05*s,1.216,2.902,.103,2.4,'solid',trim)
+
         box(xx,.687,2.777,2.44,.092,.342,'d9d5bf','stone','fbrlt')
         for h in (.764,2.342):
             box(xx,h,2.80,2.33,.085,.153,trim,faces='fbtu')
         if near:
+            for k in [-1,1]:
+                for h in [.771,2.335]:
+                    xw=xx+k*.578
+                    box(xw,h,2.852,1.06,.025,.060,'687566' if med else '7e644d',faces='ftb')
+            for h in [.873,1.662,2.155]:
+                box(xx, h,2.891,.018,.045,.028,'7f988a' if med else 'a18565',faces='f')
             for m in [-1,1]:
                 box(xx+1.16*m,1.566,2.838,.083,1.635,.13,trim,faces='fbrl')
                 box(xx+1.16*m,1.561,2.908,.017,1.601,.014,gold,faces='f')
@@ -336,6 +495,15 @@ def shell(med,near):
             box(s*3.82,1.50,2.933,.025,2.792,.008,gold)
             for hh in [.115,.683,2.412,2.537]:
                 box(s*3.82,hh,2.906,.318,.066,.145,gold)
+            # Glazed panel and cedar transom: bevel strips are part of the one opaque surface.
+            for h in [.758,2.362]:
+                box(xx,h,2.921,2.311,.018,.038,'d8d9c1' if med else 'b18b63',faces='ft')
+            for i in range(6):
+                h=.713+s*.001
+                box(xx+(.196*(i-2.5)),h,2.942,.018,.019,.027,'798b7d' if med else '75644b',faces='f')
+            for xc in [s*3.78]:
+                box(xc,2.548,3.024,.212,.164,.137,trim,faces='frltu')
+                box(xc,2.516,3.098,.134,.083,.033,'f2dfad',faces='f')
             for h in [.72,2.45,3.265]:
                 box(s*4.008,h,0,.064,.065,5.7,trim2 if h!=3.265 else trim)
             for z in (-2.61,-1.35,0,1.35,2.61):
@@ -354,11 +522,33 @@ def shell(med,near):
         else:box(s*3.82,1.5,2.884,.21,2.95,.11,trim,faces='frl')
     box(0,2.447,2.777,2.19,.09,.212,trim)
     if near:
+        for side in [-1,1]:
+            x=side*.98
+            box(x,2.328,2.876,.027,.083,.056,metal,faces='frlt')
+            for k in range(4):box(side*(.509+k*.113),2.366,2.862,.043,.017,.114,trim2,faces='tfb')
+            box(side*1.116,2.405,2.912,.216,.011,.037,gold,faces='f')
         box(0,.023,2.704,1.987,.014,.234,metal,faces='ftb')
         for i in range(5):box(0,.031,2.62+.042*i,1.96,.004,.011,'ae9981',faces='t')
         box(0,.023,2.078,1.79,.008,.69,'67594c','trim','t')
     else:
-        front(0,1.2,2.655,2,2.4,'solid','302d29');front(0,1.48,2.667,1.93,.94,'goods0','909184')
+        front(0,1.2,2.655,2,2.4,'solid','b4c4bf' if med else '64432a')
+        for i in range(3):front(0,1.306+i*.399,2.667,1.93,.346,'goods'+str(i),'f0eef0' if med else 'cabda5')
+        front(0,.676,2.668,1.962,.715,'solid','d4e6de' if med else '9b6543')
+        front(0,.727,2.681,.713,.316,'till')
+        front(0,.278,2.672,1.983,.088,'solid',trim)
+        front(0,.138,2.672,1.983,.19,'tile','eee9db')
+        front(0,1.016,2.687,1.986,.074,'solid','f8f3e8' if med else 'bb976b')
+        front(0,2.286,2.687,1.756,.228,'back')
+        for s in (-1,1):
+            box(s*3.73,1.764,-2.937,.116,3.247,.116,metal,faces='rlb')
+            box(s*2.1,1.72,-2.912,1.91,1.145,.124,'526560' if med else '504d42',faces='brl')
+            box(s*2.1,1.151,-2.98,2.04,.074,.22,'cabbad',faces='brlt')
+            for h in (.71,2.45,3.27):
+                box(s*4.027,h,0,.041,.064,5.66,trim2,faces='r' if s>0 else 'l')
+            box(s*4.068,2.825,-.77,.129,.573,1.25,'6e7c6f',faces='lrfb')
+            for j in range(5):
+                box(s*4.133,2.635+.096*j,-.77,.022,.041,1.17,'d2d1c3',faces='r' if s>0 else 'l')
+
     # Over-door nameboard, dimensional edge, original heraldic motifs.
     box(0,3.073,2.906,7.82,.733,.14,fascia,faces='fbrlt')
     box(0,3.091,3.012,4.351,.776,.162,gold)
@@ -366,7 +556,15 @@ def shell(med,near):
     if near:
         for s in [-1,1]:
             for j in range(7):
-                box(s*(2.317+j*.213),3.104,2.997,.047,.579,.052,trim2)
+                x=s*(2.317+j*.213)
+                box(x,3.104,2.997,.047,.579,.052,trim2,'timber' if not med else 'plaster',faces='frlt')
+                if not med:
+                    for k in [.024,.077]:
+                        box(x,3.335+k,3.031,.027,.013,.007,'d1a872',faces='f')
+                        box(x,2.868-k/2,3.031,.025,.014,.007,'ca9d66',faces='f')
+                else:
+                    for t in [2.842,3.366]:box(x,t,3.029,.029,.018,.007,'c3d7c8',faces='f')
+
             for h in [2.79,3.385]:
                 box(s*3.047,h,2.994,1.66,.024,.046,gold)
     if med:
@@ -375,12 +573,26 @@ def shell(med,near):
         box(0,3.583,0,8.28,.13,6.04,trim)
         box(0,3.650,0,8.22,.03,5.981,'9bb2a2','metal','t')
         box(0,2.658,3.139,7.86,.132,.642,'e3f2e8')
+        for h,w,col in [(2.619,.027,'91ab9d'),(2.705,.011,'c0d7ca'),(2.745,.027,'247265')]:
+            box(0,h,3.453,7.828,w,.021,col,faces='f')
+        for z in (-2.867,-2.798):box(0,3.624,z,8.18,.027,.041,'719489',faces='b')
         box(0,2.74,3.133,7.88,.074,.666,'1a6558')
+        if not near:
+            for s in (-1,1):
+                front(s*3.13,3.096,3.081,.135,.354,'solid','b5e6c2')
+                front(s*3.13,3.096,3.082,.354,.135,'solid','b5e6c2')
         if near:
             for x in [-3.45,-1.67,0.,1.67,3.45]:
                 box(x,2.582,3.165,.51,.025,.16,'fefff2')
             for j in range(3):
-                box(-1.986+j*1.762,3.678,.215,1.696,.062,2.537,'92a19a','metal')
+                x=-1.986+j*1.762
+                box(x,3.666,.215,1.696,.047,2.537,'789189','metal',faces='frlt')
+                box(x,3.699,1.451,1.698,.019,.078,'90a69d',faces='ft')
+                for sx in [-1,1]:box(x+sx*.818,3.7,.216,.035,.016,2.511,'63786c',faces='t')
+            box(-2.97,3.668,-1.782,.778,.078,.515,'638477','metal',faces='t')
+            box(-2.97,3.776,-1.782,.65,.139,.399,'738681','metal',faces='frlbt')
+            for j in range(6):box(-2.97,3.798,-1.931+j*.060,.588,.006,.02,'516e63',faces='t')
+
             for s in [-1,1]:
                 box(s*3.13,3.096,3.044,.453,.466,.058,trim)
                 box(s*3.13,3.096,3.081,.135,.354,.047,'b5e6c2')
@@ -437,33 +649,52 @@ def shell(med,near):
             for off in [-.60,0,.60]:box(x+off,1.72,-2.97,.036,1.093,.051,'dedac3')
             for hh in [1.188,1.777,2.248]:box(x,hh,-2.99,1.821,.039,.05,'eee8d9')
             box(x,1.139,-2.964,2.022,.063,.24,'cbc1b4','stone')
+    if near:
+        for s in [-1,1]:
+            xx=s*4.051
+            Z=-2.0 if s>0 else -.63
+            yy=1.56 if s<0 else 1.59
+            box(xx,yy,Z,.085,.67,1.05,trim,faces='lrftb')
+            v=.052*s
+            coords=[(xx+v,yy-.308,Z-.498),(xx+v,yy-.308,Z+.498),(xx+v,yy+.308,Z+.498),(xx+v,yy+.308,Z-.498)]
+            q(coords[::-s],'ffffef','side2' if s<0 else 'side')
+        # Mortar seams, aged column caps and continuous vent trim were designed within the original footprint.
+        for i in range(6):
+            x=(i-2.5)*.083
+            front(x,2.475,2.856,.046,.006,'solid','777664')
+        for s in [-1,1]:
+            for y,z in [(.67,2.871),(.70,2.913),(.33,2.887)]:
+                box(s*2.51,y,z,2.372,.021,.021,'a9a288','stone',faces='f')
     return trim,trim2,gold,fascia
 def plant(x,z,med,near,R):
     vase='8a9f8a' if med else 'a55c39'
     if not near:
-        box(x,.29,z,.52,.55,.45,vase,faces='brlft')
-        oval((x,.86,z),(.264,.425,.215),'466343',5)
+        box(x,.29,z,.43 if med else .52,.55,.45,'cbdaca' if med else vase,faces='brlft')
+        oval((x,.961,z),(.264,.449,.215),'7b964f' if med else '587444',5)
         return
     if med:
-        rod((x,.026,z),(x,.564,z),.154,'e2eadf',12,.241)
-        rod((x,.532,z),(x,.613,z),.243,'4e877b',12,.246)
-        rod((x,.613,z),(x,.621,z),.222,'503e2d',12)
-        for y in [.071,.102,.394]:
-            rod((x,y,z),(x,y+.015,z),.162+y*.16,'7f978b',12,cover=False)
+        lathe(x,.026,z,[(.136,0),(.160,.038),(.190,.116),(.222,.414),(.242,.538),(.237,.556)],'dce8dc',n=12,tex='plaster')
+        lathe(x,.539,z,[(.24,0),(.249,.035),(.243,.062),(.217,.074)],'5e867a',n=12)
+        lathe(x,.607,z,[(.219,0),(.218,.014)],'6a513c',n=12,cap=True)
         for j in range(4):
-            a=j*pi/2
-            bx=x+.069*cos(a);bz=z+.078*sin(a);height=.958+.064*j
-            rod((bx,.615,bz),(bx,height+.14,bz),.014,'6a523c',5,cover=False)
-            for i in range(6):
-                b=i*2.40+j
-                xx=bx+cos(b)*.131;zz=bz+sin(b)*.105
-                oval((xx,height-.177+.076*i,zz),(.110,.116,.090),R.choice(['457248','61884a','435f3f','7e9754']),5)
+            a=j*pi/2; u=x+.068*cos(a);v=z+.057*sin(a)
+            h=R.uniform(.92,1.36)
+            rod((u,.61,v),(u,h,v),.009,'635943',5,r2=.002,cover=False)
+            for k in range(9):
+                a=R.uniform(0,tau);l=R.uniform(.061,.200);Y=.673+(h-.67)*(k/8.)
+                dx=cos(a);dz=sin(a)
+                w=R.uniform(.024,.061);L=R.uniform(.084,.161)
+                X=u+l*dx;Z=v+l*dz;H=Y+.068
+                b=[(u,Y,v),(X+dz*w,H+.017,Z-dx*w),(X+L*dx,H+.028,Z+L*dz),(X-dz*w,H+.017,Z+dx*w)]
+                ridge=(X,H+.056,Z)
+                cl=R.choice(['47653e','547049','6a8352','76905b','81955f'])
+                for P in ([b[0],b[1],ridge],[b[1],b[2],ridge],[b[2],b[3],ridge],[b[3],b[0],ridge]):q(P,cl);q(P[::-1],cl)
         return
     box(x,.298,z,.51,.556,.426,vase,'plaster',faces='frlbt')
     for y,h,c in [(.075,.059,'725143' if not med else '526352'),(.483,.045,'c9a46c' if not med else 'cdd8bd'),(.581,.063,vase)]:
         box(x,y,z,.555,h,.491,c)
     box(x,.616,z,.48,.017,.425,'553927',faces='t')
-    for i in range(25):
+    for i in range(18):
         a=R.uniform(0,tau);l=R.uniform(.15,.325);h=R.uniform(.24,.72);w=R.uniform(.045,.105)
         dx=cos(a);dz=sin(a);u=x+dx*l;v=z+dz*l; y=.614
         p=(x+.15*l*dx,y,z+.15*l*dz);p1=(u+dz*w,y+h*.64,v-dx*w);p2=(u-dz*w,y+h*.64,v+dx*w)
@@ -471,155 +702,37 @@ def plant(x,z,med,near,R):
         color=R.choice(['647f45','5f7e44','395832','88a157','4e7040','586538'])
         for points in [[p,p1,tip,rib],[p,rib,tip,p2]]:
             q(points,color);q(points[::-1],color)
-    for i in range(8):
+    for i in range(7):
         a=R.uniform(0,tau);l=R.uniform(.06,.208);h=R.uniform(.56,.75)
         p=(x+cos(a)*l,.61+h,z+sin(a)*l)
         rod((x,.6,z),p,.009,'588352',4,cover=False)
         oval(p,(.045,.044,.04),R.choice(['b77942','ead1a3','d39b48'] if med else ['d59039','c64b32','e5b74e']),5)
-def bottle(x,y,z,h,r,label,col='896039'):
-    rod((x,y,z),(x,y+h*.72,z),r,col,7,cover=False)
-    rod((x,y+h*.72,z),(x,y+h*.89,z),r,col,7,r*.54,False)
-    rod((x,y+h*.89,z),(x,y+h,z),r*.53,'f8ece0',7)
-    rod((x,y+h*.19,z),(x,y+h*.58,z),r+.002,label,7,cover=False)
-def furnish(med,colors):
-    trim,trim2,gold,fascia=colors
-    R=random.Random(4187+med)
-    wood='eef5e8' if med else 'b07143'
-    finish='plaster' if med else 'wood'
-    accent='65ab9b' if med else 'd5a876'
-    back='e0e9e6' if med else '795239'
-    metal='526460' if med else '584535'
-    # Main storage cases; products are full-depth blocks with original pack artwork.
-    box(0,1.18,-2.598,7.35,2.30,.08,back,finish)
-    for j in range(7):
-        box((j-3)*1.222,1.183,-2.4,.049,2.317,.49,wood,finish,faces='frlt')
-    for j in range(6):
-        y=.235+j*.411
-        box(0,y,-2.401,7.35,.046,.493,wood,finish,faces='ftu')
-        box(0,y+.014,-2.149,7.34,.019,.013,accent,faces='f')
-        if j==5:continue
-        for i in range(6):
-            x=(i-2.5)*1.222
-            for subcol in [-1,1]:
-                xx=x+subcol*.285;h=R.uniform(.188,.37);z=R.uniform(-2.315,-2.197)
-                act=(i*8+j*7+(subcol+1)*2+int(med)*3)%17
-                if act==0:continue
-                if act in (1,9):
-                    for wi in range(3):
-                        cx=xx+(wi-1)*.168
-                        bottle(cx,y+.023,z-.058,R.uniform(.207,.344),.064,R.choice(['e7edda','7d9f91','e9c177']),'73492b' if med else '718243')
-                    continue
-                if act in (5,12):
-                    for kk in range(2):
-                        box(xx,y+.108+kk*.136,z-.069,.529,.115,.164,'cfddd9' if med else 'ad8052','plaster' if med else 'wood',faces='frlt')
-                        box(xx,y+.106+kk*.136,z+.021,.195,.041,.02,'6d9a96' if med else 'f5dd92',faces='f')
-                    continue
-                box(xx,y+.031+h*.5,z-.083,.547,h,.166,'c3d5d1' if med else '73523b',faces='rlt')
-                front(xx,y+.031+h*.5,z+.002,.547,h,'goods'+str(R.randrange(4)),'f4f4ef' if med else 'f7efe5')
-            box(x,y,-2.134,.15,.032,.022,'f4efd6',faces='f')
-    box(0,2.35,-2.379,7.434,.121,.571,fascia,finish)
-    panel(0,2.679,-2.071,2.142,.408,'back',trim,.155)
-    for s in [-1,1]:
-        for j in range(4):
-            box(s*(1.456+.608*j),2.667,-2.597,.543,.334,.083,accent,'trim',faces='f')
-        box(3.721*s,1.106,-.203,.12,2.15,3.56,back,finish)
-        for h in [.23,.642,1.054,1.466,1.878,2.278]:
-            box(s*3.512,h,-.185,.596,.044,3.598,wood,finish,faces='fbrltu')
-            box(s*3.206,h,-.185,.012,.041,3.607,accent,faces='rl')
-        for j in range(4):
-            box(s*3.516,1.156,-1.957+j*1.18,.602,2.244,.05,wood,finish)
-        for row in range(5):
-            for j in range(6):
-                z=-1.666+j*.59; y=.257+row*.412
-                hh=R.uniform(.195,.369);xx=R.uniform(3.23,3.34)*s
-                if (j*5+row*4+int(s))%19==1:continue
-                if (row*6+j+int(s))%11==3:
-                    for kk in range(2):
-                        box(xx+.147*s,y+.077+kk*.153,z,.3,.132,.521,accent,finish)
-                        box(xx-.014*s,y+.077+kk*.153,z,.036,.056,.138,'ded6bb')
-                    continue
-                box(xx+.11*s,y+hh*.5,z,.22,hh,.525,'bacbbe' if med else '865b3a',faces='fbt')
-                coords=[(xx,y,z-.265),(xx,y,z+.265),(xx,y+hh,z+.265),(xx,y+hh,z-.265)]
-                q(coords[::s],'fcf9ee','goods'+str(R.randrange(4)))
-        box(s*3.538,2.35,-.186,.662,.12,3.664,fascia,finish)
-        xx=3.392*s
-        box(xx,2.623,-.176,.10,.41,1.845,trim)
-        q([(3.332*s,2.436,-1.03),(3.332*s,2.436,.682),(3.332*s,2.81,.682),(3.332*s,2.81,-1.03)][::s],'ffffff','side')
-    box(0,.492,-1.24,4.074,.924,.603,wood,finish)
-    box(0,.098,-1.231,4.122,.137,.647,trim)
-    box(0,.923,-1.241,4.17,.088,.642,fascia)
-    box(0,.995,-1.234,4.225,.075,.701,'fcf8eb' if med else 'e0c2a2','stone')
-    box(0,.842,-.928,4.096,.034,.053,gold)
-    for i in range(13):
-        if abs(i-6)<2:continue
-        box((i-6)*.304,.502,-.929,.221,.551,.054,'d1ede4' if med else 'a77148',finish)
-        box((i-6)*.304,.502,-.898,.043,.537,.019,trim2)
-    panel(0,.528,-.889,.945,.344,'till',metal,.091)
-    # Offline POS prop: no services, payments or identity.
-    box(-1.12,1.067,-1.177,.389,.045,.302,'485859')
-    box(-1.12,1.19,-1.213,.09,.241,.085,'526263')
-    box(-1.12,1.37,-1.239,.567,.354,.078,'283b3c')
-    box(-1.12,1.375,-1.194,.521,.303,.016,'3c5050')
-    for k in range(6):box(-1.12,1.397+.018*k,-1.182,.224,.007,.011,'212c2a')
-    box(-1.12,1.315,-1.182,.112,.033,.011,'607877')
-    for k in range(3):box(-1.318+k*.025,1.26,-1.181,.012,.009,.012,'759c70' if k==0 else '243134')
-    rod((-1.378,1.239,-1.189),(-1.442,1.046,-1.111),.011,'303832',6,cover=False)
-    box(-.648,1.202,-1.105,.106,.03,.085,'fffae1')
-
-    box(-.647,1.122,-1.122,.19,.172,.242,'656a69')
-    box(-.647,1.197,-1.118,.125,.023,.15,'e4e2d6')
-    if med:
-        for i in range(4):
-            bottle(.748+.166*i,1.036,-1.12,.30+R.uniform(-.05,.094),.065,R.choice(['d3e7de','d4915a','f6e8d0','e6efd6']))
-        for x in [1.53,1.715,1.9]:
-            box(x,1.224,-1.14,.15,.369,.188,'eae8d6')
-            for yy in [1.284,1.328]:box(x,yy,-1.041,.138,.021,.016,'479c8e')
-            box(x,1.168,-1.041,.071,.035,.016,'bb946c')
-
-    else:
-        box(1.139,1.134,-1.215,1.433,.215,.467,'bb874f','wood')
-        for i in range(5):
-            x=.618+i*.258
-            oval((x,1.286,-1.209),(.125,.094,.196),R.choice(['cf923f','d3a155','e1bc71']),9)
-            for off in [-.064,.021,.09]:box(x,1.363-.09*abs(off),-1.209+off,.124,.009,.021,'efd9a2')
-        for xx in [.536,1.75]: box(xx,1.22,-.937,.115,.052,.096,'855333','wood')
-        for yy in [1.102,1.173]:box(1.139,yy,-.979,1.423,.012,.006,'64331c')
-
-    for s in [-1,1]:
-        x=s*2.39
-        box(x,.439,2.267,2.09,.824,.686,wood,finish)
-        box(x,.855,2.26,2.11,.048,.709,trim)
-        box(x,.105,2.26,2.092,.134,.69,trim2)
-        box(x,.779,1.91,2.062,.035,.037,accent)
-        if med:
-            for i in range(7):
-                xx=x-.852+.284*i
-                bottle(xx,.88,2.508,R.uniform(.218,.399),.075,R.choice(['efe5b8','92c0bf','a2c790','ffe2bb']),'c1e4df' if i%2 else '8d552f')
-        else:
-            for i in range(3):
-                xx=x-.657+i*.657
-                box(xx,.955,2.525,.614,.17,.383,'bd8340','wood')
-                for j in range(4):
-                    for k in range(2):
-                        oval((xx-.223+.145*j,1.042+.015*R.random(),2.419+.176*k),(.084,.082,.086),R.choice([('c14623','a82c1b','d35524'),('84a13c','7c9839','a4ad43'),('db962b','d67b26','e8b343')][i]),6)
-    for x in [-2.64,0,2.64]:
-        for z in [-1.38,1.18]:
-            box(x,3.155,z,1.266,.066,.361,metal)
-            box(x,3.119,z,1.182,.027,.305,'fffce7')
-            for d in [-.096,.096]:box(x,3.101,z+d,1.14,.011,.016,'d3d5c4',faces='ru')
-    for z in [-2.38,-.12,2.34]: box(0,3.168,z,7.63,.055,.125,'c5dbce' if med else 'a87646',finish)
 def run():
-    global parts
+    global parts,OUT
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ao-exec",required=True,type=Path,help="Compiled AO helper in a temporary writable directory")
+    parser.add_argument("--stage",type=Path,required=True,help="Fresh local Godot fixture project (not the shipping source checkout)")
+    opts=parser.parse_args()
+    where=opts.stage.resolve()
+    global AO
+    AO=opts.ao_exec.resolve()
+    if not AO.is_file(): parser.error("Compile ao.cpp to the --ao-exec path first")
+    if (where/'game'/'main.tscn').exists():
+        parser.error("Use an isolated fixture, not the shipping game checkout")
+    OUT=where/'assets'/'storefronts'
+    OUT.mkdir(exist_ok=True,parents=True)
     reports=[]
-    (D/'evidence').mkdir(exist_ok=True)
+    (where/'evidence').mkdir(exist_ok=True)
     for med,kind in [(False,'grocery'),(True,'pharmacy')]:
         A=atlas(med)
+        A,N,M=final_atlas(A,regions,med)
+        A,N,M=design(A,N,M,regions,med)
         for near in [False,True]:
             parts=[([],[],{}),([],[],{})]
             colors=shell(med,near)
             R=random.Random(3300+med)
             for s in [-1,1]:plant(s*3.46,3.17,med,near,R)
-            if near:furnish(med,colors)
-            result=glb(A,kind,near);print(result);reports.append(result)
-    (D/'evidence'/'assets.json').write_text(json.dumps(reports,indent=2))
+            if near:fit(sys.modules[__name__],med,colors)
+            result=glb(A,N,M,kind,near);print(result);reports.append(result)
+    (where/'evidence'/'assets.json').write_text(json.dumps(reports,indent=2))
 if __name__=='__main__':run()

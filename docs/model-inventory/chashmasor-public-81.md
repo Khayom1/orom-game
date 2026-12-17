@@ -1,0 +1,9 @@
+# Chashmasor public spaces — scoped 81/100 gate
+
+Independent matched in-game review: form 17, materials 16, near detail 15, local identity 17 and continuity 16 (out of 20 each). The passing scope is the procedural public spaces, shelter, pavement transitions and grove. It explicitly does not approve residential houses, the wide terrain, any of the building models, or any character model. The bazaar pair, its controller, the map and the plot registry retain their already published bytes.
+
+The focused change installs visually worn paved-to-gravel approaches, lowered curb blocks with tactile surfaces, repaired plaza surfaces, dressed public benches and planting, a functioning-looking fountain, a Tajik town board and custom multilayer trees. Near leaves have individual small attachments; far branches carry separate foliage geometry that requires far fewer triangles. These are visual/streaming changes, not instructions to create bus service, new construction or reassign residents. Road wear aprons have no collision objects.
+
+At the same aerial `town-district` camera, both releases classify the same 45 trees into the far bucket: **73,530 → 7,740 visible grove triangles** (−89.47%). The previous intermediate V83 also recorded roughly 20–21% reductions in complete matched world frames, but V84 used a shorter settling period, so those whole-frame percentage gains are not attributed to V84. All V84 proof images are raw 1280×720 Forward Mobile game buffers. This is not a physical Android frame-rate claim.
+
+The exact native packet has four independent game views. The exact-source pickup run retained all four wheel contacts through 276.39 m (12/12). Grove camera/LOD, street detail and new apron tests passed; the final combined headless stock route verifies all previously approved sites still operate.

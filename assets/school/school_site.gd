@@ -3,7 +3,7 @@ extends Node3D
 ## the open door and the approach face local +Z. Keep sibling assets together.
 ## Collision is authored for this building, independent of either visual LOD.
 
-const FarModel = preload("orom_school_far.glb")
+const FarModel = preload("orom_school_far.scn")
 const DeskBatch = preload("school_batch_desks.gd")
 const FLOOR_Y := 0.140
 const NEAR_IN := 38.0
@@ -104,7 +104,7 @@ func _update_observer() -> void:
 		return
 	_loading = true
 	var script := get_script() as Script
-	var path := script.resource_path.get_base_dir().path_join("orom_school_near.glb")
+	var path := script.resource_path.get_base_dir().path_join("orom_school_near.scn")
 	_request_near(get_tree(), weakref(self), path)
 
 # The request is drained even if the village streams out before import finishes.
