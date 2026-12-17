@@ -1,0 +1,815 @@
+{
+  "schema": "orom.npc.production-roster/1",
+  "status": "SOURCE_IDENTITY_QUEUE_ONLY",
+  "scope": "fictional_npc_identity_only",
+  "source": {
+    "commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+    "blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+    "path": "assets/population/roster.v1.json",
+    "normalized_actor_household_age_band_fnv1a64": "842e349cb4c745fb"
+  },
+  "counts": {
+    "households": 40,
+    "roster_residents": 159,
+    "completed_approved_models": 0,
+    "integrated_models": 0,
+    "device_verified_models": 0
+  },
+  "rows": [
+    {
+      "actor_id": "bahrom",
+      "household_id": "family_03",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "bog_aziz",
+      "household_id": "bog_family_03",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "bog_family_01_n01",
+      "household_id": "bog_family_01",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "bog_family_01_n02",
+      "household_id": "bog_family_01",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "bog_family_02_n01",
+      "household_id": "bog_family_02",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "bog_family_02_n02",
+      "household_id": "bog_family_02",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "bog_family_02_n03",
+      "household_id": "bog_family_02",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "bog_family_03_n01",
+      "household_id": "bog_family_03",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "bog_madina",
+      "household_id": "bog_family_03",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "bog_mavluda",
+      "household_id": "bog_family_01",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "bog_rustam",
+      "household_id": "bog_family_01",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "bog_said",
+      "household_id": "bog_family_02",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "bog_zebo",
+      "household_id": "bog_family_02",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "cha_family_01_n01",
+      "household_id": "cha_family_01",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "cha_family_01_n02",
+      "household_id": "cha_family_01",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "cha_family_01_n03",
+      "household_id": "cha_family_01",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "cha_family_02_n01",
+      "household_id": "cha_family_02",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "cha_family_02_n02",
+      "household_id": "cha_family_02",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "cha_family_03_n01",
+      "household_id": "cha_family_03",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "cha_family_03_n02",
+      "household_id": "cha_family_03",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "cha_firuza",
+      "household_id": "cha_family_03",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "cha_jamshed",
+      "household_id": "cha_family_03",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "cha_nigina",
+      "household_id": "cha_family_01",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "cha_sitora",
+      "household_id": "cha_family_02",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "cha_somon",
+      "household_id": "cha_family_01",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "cha_yusuf",
+      "household_id": "cha_family_02",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "family_01_n01",
+      "household_id": "family_01",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "family_01_n02",
+      "household_id": "family_01",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "family_02_n01",
+      "household_id": "family_02",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "family_02_n02",
+      "household_id": "family_02",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "family_03_n01",
+      "household_id": "family_03",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "family_03_n02",
+      "household_id": "family_03",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "farhod",
+      "household_id": "family_02",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "gulnora",
+      "household_id": "family_03",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "mehrona",
+      "household_id": "family_01",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "navruz",
+      "household_id": "family_01",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p010_n01",
+      "household_id": "household_p010",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p010_n02",
+      "household_id": "household_p010",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p010_n03",
+      "household_id": "household_p010",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p010_n04",
+      "household_id": "household_p010",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p010_n05",
+      "household_id": "household_p010",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p011_n01",
+      "household_id": "household_p011",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p011_n02",
+      "household_id": "household_p011",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p011_n03",
+      "household_id": "household_p011",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p012_n01",
+      "household_id": "household_p012",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p012_n02",
+      "household_id": "household_p012",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p012_n03",
+      "household_id": "household_p012",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p012_n04",
+      "household_id": "household_p012",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p013_n01",
+      "household_id": "household_p013",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p013_n02",
+      "household_id": "household_p013",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p013_n03",
+      "household_id": "household_p013",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p014_n01",
+      "household_id": "household_p014",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p014_n02",
+      "household_id": "household_p014",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p014_n03",
+      "household_id": "household_p014",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p015_n01",
+      "household_id": "household_p015",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p015_n02",
+      "household_id": "household_p015",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p015_n03",
+      "household_id": "household_p015",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p016_n01",
+      "household_id": "household_p016",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p016_n02",
+      "household_id": "household_p016",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p016_n03",
+      "household_id": "household_p016",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p016_n04",
+      "household_id": "household_p016",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p016_n05",
+      "household_id": "household_p016",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p017_n01",
+      "household_id": "household_p017",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p017_n02",
+      "household_id": "household_p017",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p017_n03",
+      "household_id": "household_p017",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p017_n04",
+      "household_id": "household_p017",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p018_n01",
+      "household_id": "household_p018",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p018_n02",
+      "household_id": "household_p018",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p018_n03",
+      "household_id": "household_p018",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p018_n04",
+      "household_id": "household_p018",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p018_n05",
+      "household_id": "household_p018",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p018_n06",
+      "household_id": "household_p018",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p019_n01",
+      "household_id": "household_p019",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p019_n02",
+      "household_id": "household_p019",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p019_n03",
+      "household_id": "household_p019",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p020_n01",
+      "household_id": "household_p020",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p020_n02",
+      "household_id": "household_p020",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p020_n03",
+      "household_id": "household_p020",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p021_n01",
+      "household_id": "household_p021",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p021_n02",
+      "household_id": "household_p021",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p021_n03",
+      "household_id": "household_p021",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p021_n04",
+      "household_id": "household_p021",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p022_n01",
+      "household_id": "household_p022",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p022_n02",
+      "household_id": "household_p022",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p022_n03",
+      "household_id": "household_p022",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p022_n04",
+      "household_id": "household_p022",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p022_n05",
+      "household_id": "household_p022",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p022_n06",
+      "household_id": "household_p022",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p023_n01",
+      "household_id": "household_p023",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p023_n02",
+      "household_id": "household_p023",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p023_n03",
+      "household_id": "household_p023",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p024_n01",
+      "household_id": "household_p024",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p024_n02",
+      "household_id": "household_p024",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p024_n03",
+      "household_id": "household_p024",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p024_n04",
+      "household_id": "household_p024",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p025_n01",
+      "household_id": "household_p025",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p025_n02",
+      "household_id": "household_p025",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p025_n03",
+      "household_id": "household_p025",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p025_n04",
+      "household_id": "household_p025",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p026_n01",
+      "household_id": "household_p026",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p026_n02",
+      "household_id": "household_p026",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p026_n03",
+      "household_id": "household_p026",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p026_n04",
+      "household_id": "household_p026",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p027_n01",
+      "household_id": "household_p027",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p027_n02",
+      "household_id": "household_p027",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p027_n03",
+      "household_id": "household_p027",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p027_n04",
+      "household_id": "household_p027",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p028_n01",
+      "household_id": "household_p028",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p028_n02",
+      "household_id": "household_p028",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p028_n03",
+      "household_id": "household_p028",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p029_n01",
+      "household_id": "household_p029",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p029_n02",
+      "household_id": "household_p029",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p029_n03",
+      "household_id": "household_p029",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p030_n01",
+      "household_id": "household_p030",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p030_n02",
+      "household_id": "household_p030",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p030_n03",
+      "household_id": "household_p030",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p030_n04",
+      "household_id": "household_p030",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p031_n01",
+      "household_id": "household_p031",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p031_n02",
+      "household_id": "household_p031",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p031_n03",
+      "household_id": "household_p031",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p031_n04",
+      "household_id": "household_p031",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p031_n05",
+      "household_id": "household_p031",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p032_n01",
+      "household_id": "household_p032",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p032_n02",
+      "household_id": "household_p032",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p032_n03",
+      "household_id": "household_p032",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p032_n04",
+      "household_id": "household_p032",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p032_n05",
+      "household_id": "household_p032",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p033_n01",
+      "household_id": "household_p033",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p033_n02",
+      "household_id": "household_p033",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p033_n03",
+      "household_id": "household_p033",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p034_n01",
+      "household_id": "household_p034",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p034_n02",
+      "household_id": "household_p034",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p034_n03",
+      "household_id": "household_p034",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p035_n01",
+      "household_id": "household_p035",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p035_n02",
+      "household_id": "household_p035",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p035_n03",
+      "household_id": "household_p035",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p035_n04",
+      "household_id": "household_p035",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p036_n01",
+      "household_id": "household_p036",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p036_n02",
+      "household_id": "household_p036",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p036_n03",
+      "household_id": "household_p036",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p036_n04",
+      "household_id": "household_p036",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p037_n01",
+      "household_id": "household_p037",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p037_n02",
+      "household_id": "household_p037",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p037_n03",
+      "household_id": "household_p037",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p038_n01",
+      "household_id": "household_p038",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p038_n02",
+      "household_id": "household_p038",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p038_n03",
+      "household_id": "household_p038",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p038_n04",
+      "household_id": "household_p038",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p038_n05",
+      "household_id": "household_p038",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p039_n01",
+      "household_id": "household_p039",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p039_n02",
+      "household_id": "household_p039",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p039_n03",
+      "household_id": "household_p039",
+      "age_band": "elder"
+    },
+    {
+      "actor_id": "p039_n04",
+      "household_id": "household_p039",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p039_n05",
+      "household_id": "household_p039",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "p040_n01",
+      "household_id": "household_p040",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p040_n02",
+      "household_id": "household_p040",
+      "age_band": "adult"
+    },
+    {
+      "actor_id": "p040_n03",
+      "household_id": "household_p040",
+      "age_band": "adolescent"
+    },
+    {
+      "actor_id": "p040_n04",
+      "household_id": "household_p040",
+      "age_band": "child"
+    },
+    {
+      "actor_id": "shirin",
+      "household_id": "family_02",
+      "age_band": "adult"
+    }
+  ]
+}

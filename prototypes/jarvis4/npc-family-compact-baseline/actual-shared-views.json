@@ -1,0 +1,36 @@
+{
+  "all_reconstructed_bytes_identical": true,
+  "difference_bytes": 6170474,
+  "embedded_image_bytes": 22030352,
+  "embedded_image_slots": 30,
+  "mode": "images-and-repeated-buffer-views",
+  "naive_zip_bytes": 41979413,
+  "out_of_scope": [
+    "asset_approval",
+    "changed_mesh_or_skin",
+    "resident_ram_or_vram",
+    "game_package",
+    "fps",
+    "physics_simulation"
+  ],
+  "raw_input_bytes": 58598432,
+  "schema": "orom.npc.shared-glb-transfer/1",
+  "shared_geometry_view_slots": 502,
+  "shared_zip_bytes": 35808939,
+  "source_files": [
+    {
+      "n": 19912664,
+      "name": "bog_rustam.glb",
+      "sha256": "7881995e9752e5f18907bf29d4e7b164af08ab6812218318a55b046ef068e995"
+    },
+    {
+      "n": 38685768,
+      "name": "bog_rustam_v4.glb",
+      "sha256": "6dd055485033f2fa52e7c91604e191d77f14a50be59eac8ec77f00e812c0561c"
+    }
+  ],
+  "unique_image_bytes": 20091520,
+  "unique_image_payloads": 21,
+  "unique_shared_geometry_views": 232,
+  "whole_zip_sha256": "f38d31e078ad75e1018f0562e39e53167af8ea25af752fef08155ed2917db3e2"
+}
