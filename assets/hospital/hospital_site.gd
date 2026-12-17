@@ -3,7 +3,7 @@ extends Node3D
 ## Local +Z faces the valley; the door, lobby, exam room and ward stay open.
 ## The collision body does not depend on either visual mesh or LOD residency.
 
-const FarModel = preload("hospital_far.glb")
+const FarModel = preload("hospital_far.scn")
 const FLOOR_Y := .18
 const DOOR_HALF := 1.05
 const LANDING_END := 5.80
@@ -101,7 +101,7 @@ func _update_observer() -> void:
 		return
 	_loading = true
 	var script := get_script() as Script
-	var path := script.resource_path.get_base_dir().path_join("hospital_near.glb")
+	var path := script.resource_path.get_base_dir().path_join("hospital_near.scn")
 	_request_near(get_tree(), weakref(self), path)
 
 # The request is drained even if the village streams out before import finishes.

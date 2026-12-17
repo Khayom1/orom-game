@@ -350,7 +350,7 @@ func _flowerbox(p:Vector3) -> void:
 func _groves(camera_source:Callable) -> void:
 	# Trees frame the schools, central garden, pickup courtyard and houses.
 	# Irregular spacing, varied aspect and a single shared stem+leaf pair.
-	for item in [[244.7,1487.9,1.28],[245.36,1494.1,1.01],[263.61,1494.87,.84],
+	for item in [[244.2,1487.9,1.28],[243.76,1494.1,1.01],[263.61,1498.34,.84],
 			[287.45,1493.1,.92],[302.14,1495.57,.90],[315.9,1496.32,.96],
 			[244.58,1517.08,1.19],[251.77,1517.94,1.34],[255.92,1517.19,.99],
 			[303.07,1517.78,1.14],[310.41,1517.25,1.28],[317.03,1518.68,.99],
