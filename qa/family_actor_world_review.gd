@@ -10,9 +10,13 @@ const SPOT := Vector3(276.55,92.001,1531.7)
 
 var pose_pairs := {}
 var source_hashes := {}
+var review_eye_y := 1.58
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
+	var height := OS.get_environment("FAMILY_REVIEW_FACE_Y")
+	if height.is_valid_float():
+		review_eye_y=clampf(float(height),.65,2.15)
 	if args.size() != 1:
 		printerr("Provide a fresh output directory.")
 		quit(2)
@@ -92,10 +96,10 @@ func _run() -> void:
 		ap.seek(.22,true)
 		ap.advance(0)
 		rig.force_update_all_bone_transforms()
-		await _actor_view(cam,tag+"-face",SPOT+Vector3(.12,1.65,1.18),SPOT+Vector3(0,1.58,0),26.0)
-		await _actor_view(cam,tag+"-quarter",SPOT+Vector3(.82,1.74,1.25),SPOT+Vector3(0,1.54,0),27.0)
-		await _actor_view(cam,tag+"-profile",SPOT+Vector3(1.22,1.65,.12),SPOT+Vector3(0,1.59,0),27.0)
-		await _actor_view(cam,tag+"-left",SPOT+Vector3(-1.22,1.65,.12),SPOT+Vector3(0,1.59,0),27.0)
+		await _actor_view(cam,tag+"-face",SPOT+Vector3(.12,review_eye_y+.07,1.18),SPOT+Vector3(0,review_eye_y,0),26.0)
+		await _actor_view(cam,tag+"-quarter",SPOT+Vector3(.82,review_eye_y+.16,1.25),SPOT+Vector3(0,review_eye_y-.04,0),27.0)
+		await _actor_view(cam,tag+"-profile",SPOT+Vector3(1.22,review_eye_y+.07,.12),SPOT+Vector3(0,review_eye_y+.01,0),27.0)
+		await _actor_view(cam,tag+"-left",SPOT+Vector3(-1.22,review_eye_y+.07,.12),SPOT+Vector3(0,review_eye_y+.01,0),27.0)
 		# The authored walk is posed through a constant-rate surveyed path.
 		# This evaluates the two rigs' positions, not legacy AI behavior.
 		model.rotation.y=PI/2.0
@@ -145,7 +149,7 @@ func _complete() -> void:
 	var p:=FileAccess.open(out.path_join("stock-family-review.json"),FileAccess.WRITE)
 	if p:
 		p.store_string(JSON.stringify({"scope":"temporary actor in stock OROM rendering, not NPC integration",
-			"native":native,"stock_preset":game.settings.quality,"resolution":root.size,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),
+			"native":native,"stock_preset":game.settings.quality,"resolution":root.size,"framing_eye_y_m":review_eye_y,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),
 			"inputs":source_hashes,"checks":checks,"views":views,"passed":failures==0},"  "))
 		p.close()
 	print("OROM_FAMILY_CONTEXT ",checks.size()-failures,"/",checks.size())

@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "passed": true,
+      "test": "actual OROM Main initialized"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "Chashmasor assets and ground available"
+    },
+    {
+      "detail": "(276.55, 92.0, 1531.7)",
+      "passed": true,
+      "test": "candidate walking ground 276.549987792969"
+    },
+    {
+      "detail": "(278.15, 92.0, 1531.7)",
+      "passed": true,
+      "test": "candidate walking ground 278.149993896484"
+    },
+    {
+      "detail": "(279.75, 92.0, 1531.7)",
+      "passed": true,
+      "test": "candidate walking ground 279.75"
+    },
+    {
+      "detail": [
+        1.0,
+        1.0
+      ],
+      "passed": true,
+      "test": "clear three-metre town walk"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "native imported actor before"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "24-bone native rig and original clips before"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "native imported actor after"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "24-bone native rig and original clips after"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "native frame after-face"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "native frame after-walk-14"
+    },
+    {
+      "detail": "",
+      "passed": true,
+      "test": "20 walking phases retain paired native left & right foot poses"
+    }
+  ],
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "inputs": {
+    "after": "34fc5ef593277180f2c38f1d272fa27950ef667ec706fb2a62072fae514175e1",
+    "before": "1a0402a8183859c9e38f6962062e95a6324423852e2490c0be5961d5e04b9298"
+  },
+  "native": true,
+  "passed": true,
+  "renderer": "gl_compatibility",
+  "resolution": "(800, 450)",
+  "scope": "temporary actor in stock OROM rendering, not NPC integration",
+  "stock_preset": 0,
+  "views": [
+    {
+      "camera": "/root/StillWaters/F01ReviewCamera",
+      "draw_calls": 46.0,
+      "eye": "(276.67, 93.651, 1532.88)",
+      "file": "after-face.png",
+      "first_person": false,
+      "fov": 26.0,
+      "hospital_near": false,
+      "hud": false,
+      "indoors": false,
+      "note": "F01 test actor and inspection camera in actual OROM town; no stock NPC replacement.",
+      "player": "(280.0, 92.045, 1530.0)",
+      "primitives": 175280.0,
+      "rotation": "(-0.058946, 0.101338, 0.0)",
+      "scale": 0.680000007152557,
+      "time": 14.55,
+      "weather": "Қисман абрнок"
+    },
+    {
+      "camera": "/root/StillWaters/F01ReviewCamera",
+      "draw_calls": 81.0,
+      "eye": "(280.79, 93.131, 1532.54)",
+      "file": "after-walk-14.png",
+      "first_person": false,
+      "fov": 46.0,
+      "hospital_near": false,
+      "hud": false,
+      "indoors": false,
+      "note": "F01 test actor and inspection camera in actual OROM town; no stock NPC replacement.",
+      "player": "(280.0, 92.045, 1530.0)",
+      "primitives": 245312.0,
+      "rotation": "(-0.132901, 1.173183, 0.0)",
+      "scale": 0.680000007152557,
+      "time": 14.55,
+      "weather": "Қисман абрнок"
+    }
+  ]
+}
