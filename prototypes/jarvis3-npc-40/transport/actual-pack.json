@@ -1,0 +1,29 @@
+{
+  "archive_bytes": 3092510,
+  "archive_sha256": "c300d406e8ff9dd1d7cc0a79f72ad878ced3deb36c36139618b51f6602105f31",
+  "content_verified": true,
+  "input_bytes": 5515508,
+  "mode": "texture-only offline transport",
+  "models": 2,
+  "ordinary_zip_bytes": 4555149,
+  "pooled_duplicate_payload_bytes_removed": 1501677,
+  "pooled_payloads": 8,
+  "restored_bytes": 5515508,
+  "schema": "orom.texture-pool/1",
+  "source_files": [
+    {
+      "bytes": 2740204,
+      "name": "f01m01.glb",
+      "sha256": "d03d35e1d63c09d7b70963c787881d43bb77a09ff76f65e7d8e330b206672882"
+    },
+    {
+      "bytes": 2775304,
+      "name": "f01m01_motion.glb",
+      "sha256": "6f8aba1eadaf637c93647491b2f63f5d34b51faaf3f94ee665c8564676aca1ba"
+    }
+  ],
+  "texture_range_bytes": 3003354,
+  "texture_ranges": 16,
+  "unique_texture_payloads": 8,
+  "zip_savings_bytes": 1462639
+}

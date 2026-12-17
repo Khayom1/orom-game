@@ -1,0 +1,55 @@
+{
+  "schema": "orom.art-age-brief/1",
+  "status": "DESIGN_ONLY_NOT_RENDERED_OR_ACCEPTED",
+  "roster_sha256": "032b4e2aaeddbec92935782b02f29fb26b42d2986d0a6136bb7e9a0e8555eb07",
+  "scope": "Only art slot, age and age band are source facts. These are optional fictional design choices, not model files, occupational assignments, inferred sex or biometric likenesses. No change to game state.",
+  "shared_gate": [
+    "Judge by the second reference for realism only. Do not trace a face, project either photo onto a mesh or reproduce the outfit as a uniform. Reject the first reference style even with smoother shading.",
+    "Require orbital depth, lids wrapping eyeballs and occluding the iris, a continuous nostril rim, real lip volume and subtle asymmetry. Preserve believable transitions through jaw, neck, clavicle and clothing.",
+    "Inspect neutral materials with hair and overlays hidden: every face should still be identifiable from the front and profile. Repeat with normal skin, directional hair detail and woven garments in place.",
+    "Capture actual meshes at the same camera distance for each LOD comparison. Use frontal, both three-quarter, profile and rear views, then full-body walk, blink and head turn under daylight and a warm interior key. A static front portrait cannot pass.",
+    "Record exported bytes, compressed delivery, resident memory and device frame times separately. Preserve the close face, thin hairline contours and eye occlusion. Simplify concealed geometry and distant detail first; reject visible transitions or duplicate faces."
+  ],
+  "benchmarks": [
+    {
+      "actor_id": "F01M01",
+      "age_years": 37,
+      "age_band": "adult",
+      "form": "Broad lower cheek plane tapering into a shallow cleft; convex bridge, narrow alar wings and slightly unequal brow heights. Sculpt a continuous jaw and neck with a visible turn under the ear.",
+      "surface": "Short dark waves with a broken temple line and visible skin through the part. Subtle sun warmth high on the cheeks; a softer, cooler beard zone and fine, sparse stubble. Vary pore scale by facial region.",
+      "wardrobe": "Faded moss twill overshirt, pale cotton underlayer and dark straight trousers. Show creased cuffs, seam tension at the shoulder and a stitched pocket edge. Closed work shoes.",
+      "stress": "Turn toward a side light, reach overhead, then lower the chin. Keep the jaw clear of the collar and prevent exposed sclera under the upper lid.",
+      "reject": "A hard hat-like hairline, detached ears, a dark painted beard stripe, or a rigid cylindrical neck."
+    },
+    {
+      "actor_id": "F01M03",
+      "age_years": 10,
+      "age_band": "child",
+      "form": "Independently construct the skull, shorter lower face, softly projected chin, rounded cheek volume and smaller hands. A restrained lift of one brow can echo the adult without matching the nose or jaw.",
+      "surface": "Soft color variation at cheeks and ears, restrained surface relief and fine brows. Uneven short fringe with a small crown swirl; no adult stubble, wrinkle mask or enlarged doll eyes.",
+      "wardrobe": "Ochre long-sleeve pullover with a narrow ribbed neck, loose charcoal trousers and closed shoes. Fit the cuffs and backpack-free shoulders to the child rig.",
+      "stress": "Use a child-specific reach, seated knee bend, blink and short step; check cuff length, hand size, foot contact and collar spacing throughout.",
+      "reject": "An adult scaled down uniformly, a smooth toy head, oversized irises or borrowed adult gait."
+    },
+    {
+      "actor_id": "F02M04",
+      "age_years": 14,
+      "age_band": "adolescent",
+      "form": "Narrow oval face with a developing jaw, softly defined cheek planes, a straighter short bridge and a distinct lip bow. Give the shoulders, forearms and stance their own adolescent proportions.",
+      "surface": "Soft, sparse skin detail, gently varied cheek tone and a fine hairline. Low tied hair with a shallow off-center part and short wisps at the ears, not a solid cap.",
+      "wardrobe": "Ink-blue buttoned cardigan over a fully covering light tunic, straight trousers and low walking shoes. Knit edges soften at the shoulder; folds gather where the wrist bends.",
+      "stress": "Read, lift the gaze, turn briskly and take two steps. Keep lashes on the lid margin and tied hair out of the collar; check the neutral stance between gestures.",
+      "reject": "Adult facial planes on a smaller body, a repeated child silhouette, painted iris glints or a stiff undifferentiated hair mass."
+    },
+    {
+      "actor_id": "F02M03",
+      "age_years": 67,
+      "age_band": "elder",
+      "form": "Long upper face, softly hooded lids, full lower cheeks, a subtle jawline transition and an independently shaped chin. Include natural hand structure and an upright, relaxed rest pose.",
+      "surface": "Salt-and-pepper hair in short layered locks, broken silver brows and a soft hairline. Carry age through eyelid folds, changing cheek volume, restrained expression creases and uneven sun tone rather than a stamped wrinkle texture.",
+      "wardrobe": "Dark plum quilted waistcoat over a warm grey shirt with a narrow woven facing, loose dark trousers and worn closed shoes. Let the vest compress at the armhole as the arms lower.",
+      "stress": "Blink, smile slightly, turn in profile and stand from a chair. Check eyelid contact, cheek compression, hair against the ears and the vest hem over the seated hip.",
+      "reject": "Adult geometry with a gray recolor, permanently furrowed creases, a forced stoop or identical features to another household member."
+    }
+  ]
+}
