@@ -1,0 +1,10 @@
+# JARVIS 4 · B22: exact independent Madina technical replay
+
+2026-12-17. Detached fictional NPC work only. Canon `bog_madina`, adult 30, Boghiston household 03; roster blob `7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0`. No stock actor, real portrait, gameplay mount or images.
+
+- Original CC0-derived source is `819b9263722296893415ab0ec0810963ddeac141052f2c91d3d1b851b86a86f8`. Independent technical fit measures 1.617207 m with a 1.68 m by .29 m-radius capsule and untouched floor origin. All 53 local rest and inverse-bind slots differ from Zebo, Mavluda and Aziz in post-freeze comparison.
+- Verified exact signed 33-file freeze `fbe77960b1143e26687609ec286e0fb3e9afc66bbbb314ac886a809334534c57` against independently pinned ephemeral Ed25519 public key; signature is integrity only. Parent independently started separate Godot 4.6.3 moving and stationary processes. All 10 freshly written results (two complete contact JSONs and eight raw position/weight/joint arrays) matched byte-for-byte; sealed parent SHA `9042ba14c673c4bd9f10997398b31aa7a0a7dec4c7ede64aaf77d7495f21d23b`. 377/377 assertions each; raw sole-to-floor .428563 mm moving and .175711 mm stationary; no offsets. Fixed neutral only.
+- New actor-specific motion is being tested separately. First actual plane matches .94 m/s; finite box does **not** presently pass the uncompensated 3D test. Do not substitute horizontal, plane-only or adjusted floor measurements for finite acceptance. Keep exact raw failures for attribution. No signed motion acceptance in this receipt.
+- Aziz/Zebo occupied fit work remains in isolated private lanes. Aziz's color-only comparison has 49 exact coincident neckline vertices on each side, all matching joints/weights and max normal deviation below `9e-8`; median estimated effective seam albedo is within half a percent by channel, but visibly different shading still remains in GL. Do not treat an albedo-only measure as a visual pass. Neither model is newly delivered.
+
+Eight clothed drafts privately delivered previously; zero of 40 households complete. No raw asset publication, protected branch edit, world, game integration, PR/CI dispatch, APK or release.
