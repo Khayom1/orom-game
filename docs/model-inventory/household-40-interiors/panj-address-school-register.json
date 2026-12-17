@@ -1,0 +1,3118 @@
+{
+  "schema_version": 1,
+  "status": "design_validated_not_runtime",
+  "source_commit": "b9966405b5e124aa9173d4ce601a7ed5c9d1bb7b",
+  "reserved_unassigned_address": 161,
+  "totals": {
+    "homes": 40,
+    "school_age_7_to_17": 69,
+    "panj_am": 24,
+    "panj_pm": 24,
+    "debland_new": 21
+  },
+  "schools": [
+    {
+      "id": "panj_town_existing",
+      "status": "existing_building_plan_no_NPC_runtime",
+      "shift_rule": "24+24 provisionally to satisfy total 48; requested 23+24 sums to 47"
+    },
+    {
+      "id": "debland_new_proposed",
+      "status": "separate future school; no mesh or world placement",
+      "local_xz_m": [
+        -20,
+        44
+      ],
+      "reserved_footprint_m": [
+        22,
+        24
+      ],
+      "route_connector_local_x_m": -5
+    }
+  ],
+  "canonical_gender_field": "absent; roster mixed, no inferred gender metadata written; room assignment independent of gender",
+  "houses": [
+    {
+      "address": 121,
+      "house_id": "H01",
+      "village": "yozgand",
+      "lot_id": "yozgand-01",
+      "household_id": "family_01",
+      "storeys": 1,
+      "shape_label_tg": "Айвони миёна",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "home_01"
+      },
+      "school_age_ids": [
+        "family_01_n01",
+        "family_01_n02"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "121",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 122,
+      "house_id": "H02",
+      "village": "yozgand",
+      "lot_id": "yozgand-02",
+      "household_id": "family_02",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи бе зина",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "home_02"
+      },
+      "school_age_ids": [
+        "family_02_n02"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "122",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 123,
+      "house_id": "H03",
+      "village": "yozgand",
+      "lot_id": "yozgand-03",
+      "household_id": "family_03",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи Т-шакл",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "home_03"
+      },
+      "school_age_ids": [
+        "family_03_n01",
+        "family_03_n02"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "123",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 124,
+      "house_id": "H05",
+      "village": "yozgand",
+      "lot_id": "yozgand-04",
+      "household_id": "bog_family_02",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи боғдор",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "bog_home_02"
+      },
+      "school_age_ids": [
+        "bog_family_02_n02",
+        "bog_family_02_n03"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "124",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 125,
+      "house_id": "H08",
+      "village": "yozgand",
+      "lot_id": "yozgand-05",
+      "household_id": "cha_family_02",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи бо курсии даромад",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "cha_home_02"
+      },
+      "school_age_ids": [
+        "cha_family_02_n02"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "125",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 126,
+      "house_id": "H10",
+      "village": "yozgand",
+      "lot_id": "yozgand-06",
+      "household_id": "household_p010",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи се насл бо дайрез",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p010"
+      },
+      "school_age_ids": [
+        "p010_n04",
+        "p010_n05"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "126",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 127,
+      "house_id": "H11",
+      "village": "yozgand",
+      "lot_id": "yozgand-07",
+      "household_id": "household_p011",
+      "storeys": 1,
+      "shape_label_tg": "Ҳавличаи нимпӯшида",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p011"
+      },
+      "school_age_ids": [
+        "p011_n02",
+        "p011_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_1"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "127",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 128,
+      "house_id": "H12",
+      "village": "yozgand",
+      "lot_id": "yozgand-08",
+      "household_id": "household_p012",
+      "storeys": 1,
+      "shape_label_tg": "Даромади аз паҳлӯ",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p012"
+      },
+      "school_age_ids": [
+        "p012_n03"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "128",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 129,
+      "house_id": "H13",
+      "village": "yozgand",
+      "lot_id": "yozgand-09",
+      "household_id": "household_p013",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи паймон бо гӯшаи дарс",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p013"
+      },
+      "school_age_ids": [
+        "p013_n02",
+        "p013_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "129",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 130,
+      "house_id": "H14",
+      "village": "yozgand",
+      "lot_id": "yozgand-10",
+      "household_id": "household_p014",
+      "storeys": 1,
+      "shape_label_tg": "Ошхонаи нимҷудо",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p014"
+      },
+      "school_age_ids": [
+        "p014_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "130",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 131,
+      "house_id": "H15",
+      "village": "yozgand",
+      "lot_id": "yozgand-11",
+      "household_id": "household_p015",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи гирди ядро",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p015"
+      },
+      "school_age_ids": [],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_1"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        }
+      ],
+      "number_sign": {
+        "text": "131",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 132,
+      "house_id": "H16",
+      "village": "yozgand",
+      "lot_id": "yozgand-12",
+      "household_id": "household_p016",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи болдор",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p016"
+      },
+      "school_age_ids": [
+        "p016_n03",
+        "p016_n04",
+        "p016_n05"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "3 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "132",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 133,
+      "house_id": "H17",
+      "village": "yozgand",
+      "lot_id": "yozgand-13",
+      "household_id": "household_p017",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи паҳлуи айвони соя",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p017"
+      },
+      "school_age_ids": [
+        "p017_n03",
+        "p017_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "133",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 134,
+      "house_id": "H18",
+      "village": "yozgand",
+      "lot_id": "yozgand-14",
+      "household_id": "household_p018",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи шашнафараи панҷхоб",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p018"
+      },
+      "school_age_ids": [
+        "p018_n04",
+        "p018_n05"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "6 сокин, 5 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "134",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 135,
+      "house_id": "H19",
+      "village": "yozgand",
+      "lot_id": "yozgand-15",
+      "household_id": "household_p019",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи меҳмонхонаи кӯтоҳ",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p019"
+      },
+      "school_age_ids": [
+        "p019_n02",
+        "p019_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "135",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 136,
+      "house_id": "H20",
+      "village": "yozgand",
+      "lot_id": "yozgand-16",
+      "household_id": "household_p020",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи ошхонаи рӯ ба кӯча",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p020"
+      },
+      "school_age_ids": [
+        "p020_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "136",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 137,
+      "house_id": "H25",
+      "village": "yozgand",
+      "lot_id": "yozgand-17",
+      "household_id": "household_p025",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи даромади каҷ",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p025"
+      },
+      "school_age_ids": [
+        "p025_n02",
+        "p025_n03",
+        "p025_n04"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "3 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "137",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 138,
+      "house_id": "H32",
+      "village": "yozgand",
+      "lot_id": "yozgand-18",
+      "household_id": "household_p032",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи кӯдакон бо долони кӯтоҳ",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p032"
+      },
+      "school_age_ids": [
+        "p032_n03",
+        "p032_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "138",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 139,
+      "house_id": "H39",
+      "village": "yozgand",
+      "lot_id": "yozgand-19",
+      "household_id": "household_p039",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи чор хоб бо як дари ҳавлӣ",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p039"
+      },
+      "school_age_ids": [
+        "p039_n04",
+        "p039_n05"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "139",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 140,
+      "house_id": "H40",
+      "village": "yozgand",
+      "lot_id": "yozgand-20",
+      "household_id": "household_p040",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи рӯ ба саҳни оила",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p040"
+      },
+      "school_age_ids": [
+        "p040_n03",
+        "p040_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "140",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 141,
+      "house_id": "H04",
+      "village": "debland",
+      "lot_id": "debland-01",
+      "household_id": "bog_family_01",
+      "storeys": 1,
+      "shape_label_tg": "Ошхона бо анборча",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "bog_home_01"
+      },
+      "school_age_ids": [
+        "bog_family_01_n01",
+        "bog_family_01_n02"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "141",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 142,
+      "house_id": "H06",
+      "village": "debland",
+      "lot_id": "debland-02",
+      "household_id": "bog_family_03",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи ду утоқи хоб",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "bog_home_03"
+      },
+      "school_age_ids": [
+        "bog_family_03_n01"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 2 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "142",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 143,
+      "house_id": "H07",
+      "village": "debland",
+      "lot_id": "debland-03",
+      "household_id": "cha_family_01",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи дуканот",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "cha_home_01"
+      },
+      "school_age_ids": [
+        "cha_family_01_n01",
+        "cha_family_01_n02",
+        "cha_family_01_n03"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "3 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "143",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 144,
+      "house_id": "H09",
+      "village": "debland",
+      "lot_id": "debland-04",
+      "household_id": "cha_family_03",
+      "storeys": 1,
+      "shape_label_tg": "Равзанаи кунҷӣ",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "cha_home_03"
+      },
+      "school_age_ids": [
+        "cha_family_03_n01"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "144",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 145,
+      "house_id": "H21",
+      "village": "debland",
+      "lot_id": "debland-05",
+      "household_id": "household_p021",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи айвони қафо",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "bog_infill_01"
+      },
+      "school_age_ids": [
+        "p021_n03"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "145",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 146,
+      "house_id": "H22",
+      "village": "debland",
+      "lot_id": "debland-06",
+      "household_id": "household_p022",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи ду ҳавлии кӯтоҳ",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "bog_infill_02"
+      },
+      "school_age_ids": [
+        "p022_n04",
+        "p022_n05",
+        "p022_n06"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "6 сокин, 5 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "3 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "146",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 147,
+      "house_id": "H23",
+      "village": "debland",
+      "lot_id": "debland-07",
+      "household_id": "household_p023",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи бо долони рӯшан",
+      "existing_home_unchanged": {
+        "state": "existing_home",
+        "home_id": "bog_infill_03"
+      },
+      "school_age_ids": [
+        "p023_n02",
+        "p023_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_1"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "147",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 148,
+      "house_id": "H24",
+      "village": "debland",
+      "lot_id": "debland-08",
+      "household_id": "household_p024",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи меҳмонхона аз пеш",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p024"
+      },
+      "school_age_ids": [
+        "p024_n03",
+        "p024_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "148",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 149,
+      "house_id": "H26",
+      "village": "debland",
+      "lot_id": "debland-09",
+      "household_id": "household_p026",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи равзанаи баланди ошхона",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p026"
+      },
+      "school_age_ids": [
+        "p026_n03",
+        "p026_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "149",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 150,
+      "house_id": "H27",
+      "village": "debland",
+      "lot_id": "debland-10",
+      "household_id": "household_p027",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи чор хоби ҷудо",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p027"
+      },
+      "school_age_ids": [
+        "p027_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "150",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 151,
+      "house_id": "H28",
+      "village": "debland",
+      "lot_id": "debland-11",
+      "household_id": "household_p028",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи П-шакли хурд",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p028"
+      },
+      "school_age_ids": [
+        "p028_n03"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 2 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "1 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "151",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 152,
+      "house_id": "H29",
+      "village": "debland",
+      "lot_id": "debland-12",
+      "household_id": "household_p029",
+      "storeys": 1,
+      "shape_label_tg": "Ҳавлии дастрас",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p029"
+      },
+      "school_age_ids": [],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_1"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "152",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 153,
+      "house_id": "H30",
+      "village": "debland",
+      "lot_id": "debland-13",
+      "household_id": "household_p030",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи равзанаҳои дутарафа",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p030"
+      },
+      "school_age_ids": [
+        "p030_n03",
+        "p030_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "153",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 154,
+      "house_id": "H31",
+      "village": "debland",
+      "lot_id": "debland-14",
+      "household_id": "household_p031",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи чор хоб бо каноти пирон",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p031"
+      },
+      "school_age_ids": [
+        "p031_n04",
+        "p031_n05"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_2"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "154",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 155,
+      "house_id": "H33",
+      "village": "debland",
+      "lot_id": "debland-15",
+      "household_id": "household_p033",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи даромади дугона",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p033"
+      },
+      "school_age_ids": [
+        "p033_n02",
+        "p033_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_1"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "155",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 156,
+      "house_id": "H34",
+      "village": "debland",
+      "lot_id": "debland-16",
+      "household_id": "household_p034",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи хоби ақиб",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p034"
+      },
+      "school_age_ids": [
+        "p034_n02",
+        "p034_n03"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "156",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 157,
+      "house_id": "H35",
+      "village": "debland",
+      "lot_id": "debland-17",
+      "household_id": "household_p035",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи чор хоби мустақил",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p035"
+      },
+      "school_age_ids": [
+        "p035_n03",
+        "p035_n04"
+      ],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        },
+        {
+          "kind": "yard_storage",
+          "reason_tg": "Аз рӯйи кори боғ ё саҳро: анбори асбоб аз ҳавлӣ дастрас аст, то хок ба бахши хоб надарояд."
+        }
+      ],
+      "number_sign": {
+        "text": "157",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 158,
+      "house_id": "H36",
+      "village": "debland",
+      "lot_id": "debland-18",
+      "household_id": "household_p036",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи айвони холӣ дар миён",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p036"
+      },
+      "school_age_ids": [
+        "p036_n03",
+        "p036_n04"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "4 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "2 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "158",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 159,
+      "house_id": "H37",
+      "village": "debland",
+      "lot_id": "debland-19",
+      "household_id": "household_p037",
+      "storeys": 1,
+      "shape_label_tg": "Хонаи се хоб бо ошхонаи гарм",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p037"
+      },
+      "school_age_ids": [],
+      "couple_rooms": [],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "3 сокин, 3 хоби таъйиншуда; як ошёна: дастрасӣ ба хобҳо бе зина; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "elder",
+          "rooms": [
+            "bedroom_1"
+          ],
+          "reason_tg": "Ҳуҷраи пиронсол бо ҳаммоми ошёнаи якум ҳамдолон аст; остонаи дар ҳамсатҳ."
+        }
+      ],
+      "number_sign": {
+        "text": "159",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    },
+    {
+      "address": 160,
+      "house_id": "H38",
+      "village": "debland",
+      "lot_id": "debland-20",
+      "household_id": "household_p038",
+      "storeys": 2,
+      "shape_label_tg": "Хонаи чор хоби канорӣ",
+      "existing_home_unchanged": {
+        "state": "awaiting_placement",
+        "plot_key": "p038"
+      },
+      "school_age_ids": [
+        "p038_n03",
+        "p038_n04",
+        "p038_n05"
+      ],
+      "couple_rooms": [
+        "bedroom_1"
+      ],
+      "layout_reasons": [
+        {
+          "kind": "occupancy",
+          "reason_tg": "5 сокин, 4 хоби таъйиншуда; ду ошёна: хобҳои боло аз меҳмонхона ва ошхона дуртаранд; дарҳои хоб аз долон, на аз ҳуҷраи дигар."
+        },
+        {
+          "kind": "welcome_and_work",
+          "reason_tg": "Дарвоза аз тарафи роҳ ба ҳавлӣ; меҳмон аз айвон ба меҳмонхона медарояд, на ба бахши хоб. Боғча ё полез аз тарафи ороми ҳавлӣ."
+        },
+        {
+          "kind": "school",
+          "reason_tg": "3 хонанда; барои ҳар кас утоқи ҷудо, мизи мутобиқ ба синн ва ҷойи китобу ҷузвдон. Равзана аз паҳлӯи миз, роҳ ба дарозии долон озод."
+        }
+      ],
+      "number_sign": {
+        "text": "160",
+        "gate_side": "road-facing",
+        "height_m": 1.55,
+        "contrast": "light enamel on dark backing"
+      }
+    }
+  ],
+  "students": [
+    {
+      "id": "family_01_n01",
+      "age": 10,
+      "house_address": 121,
+      "house_id": "H01",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "family_01_n02",
+      "age": 7,
+      "house_address": 121,
+      "house_id": "H01",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "family_02_n02",
+      "age": 14,
+      "house_address": 122,
+      "house_id": "H02",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "family_03_n01",
+      "age": 16,
+      "house_address": 123,
+      "house_id": "H03",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "family_03_n02",
+      "age": 11,
+      "house_address": 123,
+      "house_id": "H03",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "bog_family_02_n02",
+      "age": 15,
+      "house_address": 124,
+      "house_id": "H05",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "bog_family_02_n03",
+      "age": 10,
+      "house_address": 124,
+      "house_id": "H05",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "cha_family_02_n02",
+      "age": 9,
+      "house_address": 125,
+      "house_id": "H08",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p010_n04",
+      "age": 13,
+      "house_address": 126,
+      "house_id": "H10",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p010_n05",
+      "age": 8,
+      "house_address": 126,
+      "house_id": "H10",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p011_n02",
+      "age": 16,
+      "house_address": 127,
+      "house_id": "H11",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p011_n03",
+      "age": 11,
+      "house_address": 127,
+      "house_id": "H11",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p012_n03",
+      "age": 9,
+      "house_address": 128,
+      "house_id": "H12",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p013_n02",
+      "age": 13,
+      "house_address": 129,
+      "house_id": "H13",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p013_n03",
+      "age": 8,
+      "house_address": 129,
+      "house_id": "H13",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p014_n03",
+      "age": 12,
+      "house_address": 130,
+      "house_id": "H14",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p016_n03",
+      "age": 16,
+      "house_address": 132,
+      "house_id": "H16",
+      "bedroom": "bedroom_2",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p016_n04",
+      "age": 12,
+      "house_address": 132,
+      "house_id": "H16",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p016_n05",
+      "age": 7,
+      "house_address": 132,
+      "house_id": "H16",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p017_n03",
+      "age": 10,
+      "house_address": 133,
+      "house_id": "H17",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p017_n04",
+      "age": 9,
+      "house_address": 133,
+      "house_id": "H17",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p018_n04",
+      "age": 13,
+      "house_address": 134,
+      "house_id": "H18",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p018_n05",
+      "age": 7,
+      "house_address": 134,
+      "house_id": "H18",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p019_n02",
+      "age": 15,
+      "house_address": 135,
+      "house_id": "H19",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p019_n03",
+      "age": 10,
+      "house_address": 135,
+      "house_id": "H19",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p020_n03",
+      "age": 9,
+      "house_address": 136,
+      "house_id": "H20",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p025_n02",
+      "age": 16,
+      "house_address": 137,
+      "house_id": "H25",
+      "bedroom": "bedroom_2",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p025_n03",
+      "age": 11,
+      "house_address": 137,
+      "house_id": "H25",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p025_n04",
+      "age": 7,
+      "house_address": 137,
+      "house_id": "H25",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p032_n03",
+      "age": 14,
+      "house_address": 138,
+      "house_id": "H32",
+      "bedroom": "bedroom_2",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p032_n04",
+      "age": 11,
+      "house_address": 138,
+      "house_id": "H32",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p039_n04",
+      "age": 12,
+      "house_address": 139,
+      "house_id": "H39",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p039_n05",
+      "age": 7,
+      "house_address": 139,
+      "house_id": "H39",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p040_n03",
+      "age": 13,
+      "house_address": 140,
+      "house_id": "H40",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p040_n04",
+      "age": 8,
+      "house_address": 140,
+      "house_id": "H40",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "bog_family_01_n01",
+      "age": 12,
+      "house_address": 141,
+      "house_id": "H04",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "bog_family_01_n02",
+      "age": 8,
+      "house_address": 141,
+      "house_id": "H04",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "bog_family_03_n01",
+      "age": 7,
+      "house_address": 142,
+      "house_id": "H06",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "cha_family_01_n01",
+      "age": 17,
+      "house_address": 143,
+      "house_id": "H07",
+      "bedroom": "bedroom_2",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "cha_family_01_n02",
+      "age": 13,
+      "house_address": 143,
+      "house_id": "H07",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "cha_family_01_n03",
+      "age": 9,
+      "house_address": 143,
+      "house_id": "H07",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "cha_family_03_n01",
+      "age": 13,
+      "house_address": 144,
+      "house_id": "H09",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p021_n03",
+      "age": 9,
+      "house_address": 145,
+      "house_id": "H21",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p022_n04",
+      "age": 17,
+      "house_address": 146,
+      "house_id": "H22",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p022_n05",
+      "age": 12,
+      "house_address": 146,
+      "house_id": "H22",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p022_n06",
+      "age": 7,
+      "house_address": 146,
+      "house_id": "H22",
+      "bedroom": "bedroom_5",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p023_n02",
+      "age": 14,
+      "house_address": 147,
+      "house_id": "H23",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p023_n03",
+      "age": 9,
+      "house_address": 147,
+      "house_id": "H23",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p024_n03",
+      "age": 14,
+      "house_address": 148,
+      "house_id": "H24",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p024_n04",
+      "age": 10,
+      "house_address": 148,
+      "house_id": "H24",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p026_n03",
+      "age": 12,
+      "house_address": 149,
+      "house_id": "H26",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p026_n04",
+      "age": 8,
+      "house_address": 149,
+      "house_id": "H26",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p027_n03",
+      "age": 9,
+      "house_address": 150,
+      "house_id": "H27",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p028_n03",
+      "age": 8,
+      "house_address": 151,
+      "house_id": "H28",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p030_n03",
+      "age": 12,
+      "house_address": 153,
+      "house_id": "H30",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p030_n04",
+      "age": 9,
+      "house_address": 153,
+      "house_id": "H30",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p031_n04",
+      "age": 14,
+      "house_address": 154,
+      "house_id": "H31",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p031_n05",
+      "age": 8,
+      "house_address": 154,
+      "house_id": "H31",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p033_n02",
+      "age": 15,
+      "house_address": 155,
+      "house_id": "H33",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p033_n03",
+      "age": 9,
+      "house_address": 155,
+      "house_id": "H33",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p034_n02",
+      "age": 13,
+      "house_address": 156,
+      "house_id": "H34",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p034_n03",
+      "age": 10,
+      "house_address": 156,
+      "house_id": "H34",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "debland_new_proposed",
+      "shift": null
+    },
+    {
+      "id": "p035_n03",
+      "age": 10,
+      "house_address": 157,
+      "house_id": "H35",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p035_n04",
+      "age": 7,
+      "house_address": 157,
+      "house_id": "H35",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p036_n03",
+      "age": 11,
+      "house_address": 158,
+      "house_id": "H36",
+      "bedroom": "bedroom_2",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p036_n04",
+      "age": 7,
+      "house_address": 158,
+      "house_id": "H36",
+      "bedroom": "bedroom_3",
+      "floor": 1,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    },
+    {
+      "id": "p038_n03",
+      "age": 15,
+      "house_address": 160,
+      "house_id": "H38",
+      "bedroom": "bedroom_2",
+      "floor": 2,
+      "prior_routine": "school_pm",
+      "props": {
+        "desk": "full-size study desk with reading lamp",
+        "storage": "tall bookcase with archive shelf and bag shelf",
+        "objects": "exam revision notes, geometry tools and subject textbooks",
+        "dimensions_m": {
+          "desk_height": 0.73,
+          "desk_width": 1.1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p038_n04",
+      "age": 12,
+      "house_address": 160,
+      "house_id": "H38",
+      "bedroom": "bedroom_3",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "desk beside window, clear study area",
+        "storage": "backpack hook, two shelves by subject",
+        "objects": "subject exercise books, ruler, pencil case and wall timetable",
+        "dimensions_m": {
+          "desk_height": 0.66,
+          "desk_width": 1
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "afternoon"
+    },
+    {
+      "id": "p038_n05",
+      "age": 8,
+      "house_address": 160,
+      "house_id": "H38",
+      "bedroom": "bedroom_4",
+      "floor": 2,
+      "prior_routine": "school_am",
+      "props": {
+        "desk": "low desk under lateral daylight, rounded corners",
+        "storage": "reachable schoolbag hook, pencil box, low reading shelf",
+        "objects": "early reading books, writing practice notebook, school uniform peg",
+        "dimensions_m": {
+          "desk_height": 0.55,
+          "desk_width": 0.9
+        }
+      },
+      "school_id": "panj_town_existing",
+      "shift": "morning"
+    }
+  ]
+}
