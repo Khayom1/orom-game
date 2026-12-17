@@ -1,0 +1,17 @@
+{
+  "Astra.glb": {
+    "size": 9651864,
+    "packed": 2408822,
+    "sha256": "a7c53dd8c440865db2a944454b0f68afccf076f892c48187928de04e88a756f8"
+  },
+  "Astra_lod1.glb": {
+    "size": 1743812,
+    "packed": 649895,
+    "sha256": "953387daf9b59cd06e13330da398a7473c9ca88734873a6b0b5b64b823effecd"
+  },
+  "Astra_lod2.glb": {
+    "size": 599328,
+    "packed": 265125,
+    "sha256": "89419a48bbb8f7b4dc06016cce9a567d9f21bd9726fc4d2cfe4fcffd051ce36a"
+  }
+}
