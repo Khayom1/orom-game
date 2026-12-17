@@ -470,6 +470,10 @@ func _update_map() -> void:
 	_map_distance.text="Харитаи ҷаҳони OROM · кашед / наздик кунед"
 	for point in places:
 		if point.id==_map.destination:
+			if point.get("kind") == "school":
+				var distance: float = phone.player.global_position.distance_to(point.entrance)
+				_map_distance.text = "%s · %.0f м\nЧашмасор · то даромад пиёда." % [point.name, distance]
+				break
 			var position: Vector3=point.position
 			_map_distance.text="%s · %.0f м\n%s"%[point.name,phone.player.global_position.distance_to(position),"Роҳи мошин; масофаи охир то даромад пиёда." if position.z>216 or phone.player.global_position.z>216 else "Самти мустақим; роҳро худ интихоб кунед."]
 			break

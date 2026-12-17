@@ -14,6 +14,8 @@ const Bridge=preload("res://game/rural_bridge.gd")
 const Ripple=preload("res://game/ripple.gd")
 const OrchardLOD=preload("res://game/orchard_lod.gd")
 const HighlandStop=preload("res://game/rural_highland_stop.gd")
+const SchoolSite=preload("res://assets/school/school_site.gd")
+const SchoolApproach=preload("res://game/school_approach.gd")
 const DECOR_SIZE:=64.0
 const SITE_LOAD:=280.0
 const SITE_UNLOAD:=340.0
@@ -65,6 +67,7 @@ var _next_stream_impulse:=0
 var _landmark_nodes: Dictionary={}
 var _landmark_queue: Array[Dictionary]=[]
 var _render_viewports:Array[Viewport]=[]
+var school: Node3D
 
 func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream: Node3D) -> void:
 	player=observer;climate=climate_model;stream=terrain_stream
@@ -130,6 +133,7 @@ func _process(delta: float) -> void:
 			_site_build_peak_usec=maxi(_site_build_peak_usec,int(site.build_max_usec))
 			_pending.erase(id);sites[id]=site
 			_restore_doors(id,site)
+			if id=="chashmasor": _mount_school(site)
 			var counter:=Service.new();counter.site_id=id;counter.service_kind=site.service_kind
 			counter.position=site.service_counter;add_child(counter)
 			counter.requested.connect(func(key:String,actor:Node3D):service_requested.emit(key,actor))
@@ -145,6 +149,7 @@ func _process(delta: float) -> void:
 			_store_doors(id,site)
 			var counter: Node=site.get_meta("service_counter_node",null)
 			if is_instance_valid(counter): counter.queue_free()
+			if id=="chashmasor": school=null
 			site.queue_free();sites.erase(id)
 		else:
 			site.set_observer(player.global_position);site.update_climate(state)
@@ -157,12 +162,31 @@ func _process(delta: float) -> void:
 			site.configure(Rural.height,climate);site.configure_site(definition);site.incremental_build=true
 			add_child(site);_pending[definition.id]=site
 			site.door_sound.connect(func(p:Vector3,opened:bool):door_sound.emit(p,opened))
+	if is_instance_valid(school):
+		school.set_camera_sources(_render_cameras())
+		school.update_for_observer(player.global_position)
 	_update_decor()
 	_update_landmarks()
 	var wind:=float(state.get("wind",.2))
 	_leaf.set_shader_parameter("wind_strength",wind*1.7)
 	_grass.set_shader_parameter("wind_strength",wind*1.7)
 	_grass.set_shader_parameter("player_position",player.global_position)
+
+func _mount_school(site: Node3D) -> void:
+	# The permanent landmark belongs to the streamed Chashmasor settlement,
+	# not to the service, traffic, NPC, or save-state tables.
+	var definition := Rural.CHASHMASOR_SCHOOL
+	var at: Vector3 = definition.position
+	at.y = Rural.height(at.x,at.z)
+	var building := SchoolSite.new()
+	building.name = "ChashmasorSchool"
+	building.position = site.to_local(at)
+	building.rotation.y = float(definition.yaw)-site.global_rotation.y
+	building.set_camera_sources(_render_cameras())
+	site.add_child(building)
+	building.update_for_observer(player.global_position)
+	building.add_child(SchoolApproach.build())
+	school=building
 
 func set_water_phase(seconds:float,wind:float) -> void:
 	if _stream_material!=null:
@@ -220,11 +244,15 @@ func door_at(site_index: int,index: int) -> Node3D:
 	return sites[id].doors[index]
 
 func ground_height(x: float,z: float) -> float:
+	if is_instance_valid(school):
+		var floor_y: float = school.floor_height_at(Vector3(x,school.global_position.y,z))
+		if is_finite(floor_y): return floor_y
 	for site in sites.values():
 		if site.nav_region.has_point(Vector2i(roundi(x),roundi(z))): return site.ground_height(x,z)
 	return Rural.walk_height(x,z)
 
 func under_roof(at: Vector3) -> bool:
+	if is_instance_valid(school) and school.under_roof(at): return true
 	for site in sites.values():
 		if site.under_roof(at): return true
 	return false
