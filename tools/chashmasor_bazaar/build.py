@@ -8,6 +8,9 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import argparse
+from appearance import art, codec, veg_slot, objects_slot
+from packing import pack
+from produce import merchandise as stock_merchandise
 W = 2048
 white = (1953, 1984, 2000, 2020)
 wood = (1033, 8, 2039, 248)
@@ -107,16 +110,22 @@ class Mesh:
         t = y + h / 2
         o = z + d / 2
         k = z - d / 2
+        tx=rec(tex)
+        timber=tex[0]>=1024 and tex[1]>=0 and tex[2]<=2047 and tex[3]<252
+        if timber and h>max(w,d)*2.6:
+            tx=[tx[3],tx[0],tx[1],tx[2]]
+        tall=timber and h>max(w,d)*2.6
+        end=objects_slot(2) if tall else tex
         if 'F' in which:
-            self.face([(l, b, o), (r, b, o), (r, t, o), (l, t, o)], c, tex, ao=ao)
+            self.face([(l, b, o), (r, b, o), (r, t, o), (l, t, o)], c, tex, uv=tx, ao=ao)
         if 'B' in which:
-            self.face([(r, b, k), (l, b, k), (l, t, k), (r, t, k)], c, tex, ao=ao)
+            self.face([(r, b, k), (l, b, k), (l, t, k), (r, t, k)], c, tex, uv=tx, ao=ao)
         if 'R' in which:
-            self.face([(r, b, o), (r, b, k), (r, t, k), (r, t, o)], c, tex, ao=ao)
+            self.face([(r, b, o), (r, b, k), (r, t, k), (r, t, o)], c, tex, uv=tx, ao=ao)
         if 'L' in which:
-            self.face([(l, b, k), (l, b, o), (l, t, o), (l, t, k)], c, tex, ao=ao)
+            self.face([(l, b, k), (l, b, o), (l, t, o), (l, t, k)], c, tex, uv=tx, ao=ao)
         if 'U' in which:
-            self.face([(l, t, o), (r, t, o), (r, t, k), (l, t, k)], c, tex)
+            self.face([(l, t, o), (r, t, o), (r, t, k), (l, t, k)], c, end)
         if 'D' in which:
             self.face([(l, b, k), (r, b, k), (r, b, o), (l, b, o)], c, tex)
 
@@ -170,59 +179,8 @@ class Mesh:
             for i in range(1, n - 1):
                 self.face([v[0], v[i], v[i + 1]], c, uv=[(1970, 2000)] * 3)
 
-    def write(self, jpg, tag, out):
-        a = np.array(self.v)
-        v = a[:, :3].astype('<f4')
-        n = a[:, 3:6].astype('<f4')
-        uv = np.rint(a[:, 6:8] * 65535 / W).astype('<u2')
-        c = a[:, 8:].astype('u1')
-        ix = np.array(self.i, dtype='<u2' if len(self.v) < 65535 else '<u4').reshape((-1, 1))
-        assert abs(np.linalg.norm(n, axis=1) - 1).max() < 0.0001
-        tris = v[ix.ravel()].reshape((-1, 3, 3))
-        areas = np.linalg.norm(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]), axis=1)
-        assert areas.min() > 1e-10, (areas.min(), tris[areas.argmin()])
-        views = []
-        acc = []
-        buf = bytearray()
 
-        def view(b, target=0):
-            buf.extend(b'\x00' * (-len(buf) % 4))
-            d = dict(buffer=0, byteOffset=len(buf), byteLength=len(b))
-            buf.extend(b)
-            if target:
-                d['target'] = target
-            views.append(d)
-            return len(views) - 1
 
-        def add(A, typ, k, ind=False, norm=False, pos=False):
-            a = dict(bufferView=view(A.tobytes(), 34963 if ind else 34962), componentType=typ, count=len(A), type=k)
-            if norm:
-                a['normalized'] = True
-            if pos:
-                a.update(min=A.min(axis=0).tolist(), max=A.max(axis=0).tolist())
-            acc.append(a)
-            return len(acc) - 1
-        prim = dict(attributes=dict(POSITION=add(v, 5126, 'VEC3', pos=True), NORMAL=add(n, 5126, 'VEC3'),
-            TEXCOORD_0=add(uv, 5123, 'VEC2', norm=True), COLOR_0=add(c, 5121, 'VEC4', norm=True)),
-            indices=add(ix, 5123 if ix.itemsize == 2 else 5125, 'SCALAR', True), material=0)
-        im = view(jpg)
-        j = dict(asset=dict(version='2.0', generator='OROM / Chashmasor artisan market 1'), scene=0,
-            scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name='Chashmasor_' + tag)],
-            meshes=[dict(primitives=[prim])], bufferViews=views, accessors=acc,
-            buffers=[dict(byteLength=len(buf))], images=[dict(name='OROM_Bazaar_' + tag,
-            mimeType='image/jpeg', bufferView=im)], textures=[dict(source=0)],
-            materials=[dict(name='Chashmasor market | painted ash and clay',
-            pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0.0, roughnessFactor=0.78))])
-        js = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode()
-        js += b' ' * (-len(js) % 4)
-        buf.extend(b'\x00' * (-len(buf) % 4))
-        raw = struct.pack('<4sIII4s', b'glTF', 2, 28 + len(js) + len(buf), len(js),
-            b'JSON') + js + struct.pack('<I4s', len(buf), b'BIN\x00') + buf
-        path = out / f'bazaar_{tag}.glb'
-        path.write_bytes(raw)
-        return dict(level=tag, triangles=len(ix) // 3, vertices=len(v), texture_bytes=len(jpg),
-            bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), min_xyz=v.min(axis=0).tolist(),
-            max_xyz=v.max(axis=0).tolist())
 names = ['МЕВА', 'САБЗАВОТ', 'НОНИ ГАРМ', 'ХУШКМЕВА', 'АСАЛ', 'ҲУНАРҲО', 'МАТОЪ', 'ШИРИНИҲО']
 alt = ['АНОР', 'КАБУДӢ', 'КУЛЧА', 'ЧОРМАҒЗ', 'МУРАББО', 'САФОЛ', 'АТЛАС', 'ҲАЛВО']
 names = [v for k in zip(names, alt) for v in k]
@@ -442,9 +400,9 @@ def generate(far):
     spin = m.spin
     flat = m.flat
     beam = m.beam
-    timber = '9e613a'
+    timber = '916a49'
     dark = '663d26'
-    gold = 'c29259'
+    gold = 'b38b55'
     teal = '35645f'
     ivory = 'f2d5ac'
     wtex = lambda: uvselect(wood, rng.uniform(0.02, 0.23), rng.uniform(0.02, 0.32), rng.uniform(0.82,
@@ -458,7 +416,7 @@ def generate(far):
             Z = t * 4
             # Hipped roof and folded ridges
             for a in [-1, 1]:
-                roofcol = 'b37052' if s * t > 0 else 'a46449'
+                roofcol = ('9d6352' if s == -1 else 'b87851') if t>0 else ('ad7658' if s==1 else '936359')
                 r = roof
                 face([(X - 4.23, 3.08, Z + a * 2.45), (X + 4.23, 3.08, Z + a * 2.45), (X + 1.78, 4.09, Z),
                     (X - 1.78, 4.09, Z)], roofcol, r, (0, 1, 0), [(1033, 504), (2039, 504), (1748, 263), (1324, 263)])
@@ -498,29 +456,88 @@ def generate(far):
                             if k + e not in [-1, 3]:
                                 beam((x, 2.247, Z + a * 1.87), (x + e * s * 0.692, 2.755, Z + a * 1.87), 0.128, timber)
                 box(X, 0.452, z, 7.2, 0.862, 0.825, '835332', wood, 'FBLR', ao=(0.55, 0.55, 0.91, 0.91))
-                box(X, 0.893, z, 7.21, 0.071, 0.863, 'c58c56', wood, 'FBLRU')
+                box(X, 0.893, z, 7.21, 0.071, 0.863, 'b38a5c', wood, 'FBLRU')
+                if not far:
+                    panel(X,.876,z+a*.433,7.19,.035,a,wood,'8d6b49')
                 # Textured backing and counterstalls, varied woven screens and fronts.
                 for j in range(2):
                     x = X + (-1 if j == 0 else 1) * 1.8
+                    # The pavilion frame repeats; individual sellers use
+                    # mismatched slatted shutters, woven cloth and reclaimed wood.
+                    woven=(shop in (1,5,6,7) or (shop+j)%4==0)
+                    f=(shop+2*j)%8
+                    shade=['a89070','bda184','a59483','c2af8c'][f%4]
+                    if not woven:
+                        cols=['8c6446','977053','a07b59','ae8960','a08062']
+                        count=9 if not far else 5
+                        width=3.34/count
+                        for k in range(count):
+                            bx=x+(k+.5-count/2)*width
+                            overlap=a*(.167+.006*sin(k*1.55+shop))
+                            ptex=uvselect(wood,.12,.08+(k%3)*.17,.82,.67+(k%3)*.12)
+                            low=.89+.036*sin(k*2.5);hi=2.49-.043*sin(k*2.07)
+                            # Sawed facets at exposed edges lift the slat from
+                            # the continuous packing wall, while preserving width.
+                            lip=(width-.032)/2
+                            p0=bx-a*lip
+                            p1=bx+a*lip
+                            c=cols[(k*13+f)%5]
+                            bevel=.016 if not far else .001
+                            q0=p0+a*bevel
+                            q1=p1-a*bevel
+                            outz=Z+overlap+a*.012
+                            pv=rec(ptex)
+                            face([(q0,low,outz),(q1,low,outz),(q1,hi,outz),(q0,hi,outz)],c,ptex,
+                                 (0,0,a),uv=[pv[j] for j in [3,0,1,2]],ao=(.63,.61,.92,.89))
+                            if not far:
+                                face([(p0,low,Z+overlap),(q0,low,outz),(q0,hi,outz),(p0,hi,Z+overlap)],
+                                     tint(c,.87),ptex,(0,0,a),uv=[pv[j] for j in [3,0,1,2]])
+                                face([(q1,low,outz),(p1,low,Z+overlap),(p1,hi,Z+overlap),(q1,hi,outz)],
+                                     tint(c,1.045),ptex,(0,0,a),uv=[pv[j] for j in [3,0,1,2]])
+                                if k%3==1:
+                                    for y in [lo for lo in (.949,2.441) if low+.025<lo<hi-.024]:
+                                        panel(bx,y,outz+a*.0012,.013,.015,a,white,'45321f')
+                        if not far:
+                            for u in [-1,1]:
+                                box(x+u*1.45,1.64,Z+a*.178,.112,1.61,.038,'755336',wood,'FBLRU')
+                                for y in [1.004,2.2]:
+                                    panel(x+u*1.45,y,Z+a*.198,.025,.024,a,white,'b79e73')
+                    elif not far:
+                        # Cloth as a shallow folded surface, with stitched valance.
+                        ntext=7
+                        def rag(u,v):
+                            wave=.019*cos(u*31.4+f*.82)+.013*sin(u*22.1)
+                            y=2.503-v*1.59-(.046*sin(u*pi)+.031*cos(u*14.7))*v
+                            return x+a*(u-.5)*3.41,y,Z+a*(.191+wave*v)
+                        for k in range(ntext):
+                            u=k/ntext;v=(k+1)/ntext
+                            face([rag(u,1),rag(v,1),rag(v,0),rag(u,0)],shade,
+                                 uvselect(carpet(f),u,0,v,1),(0,0,a),ao=(.65,.72,.91,.97))
+                        if shop in (5,6):
+                            for v in range(12):
+                                u=(v+.65)/13
+                                pt=rag(u,1)
+                                panel(*pt,.021,.077,a,white,'c4a67b')
                     if not far:
-                        panel(x, 1.69, Z + a * 0.163, 3.45, 1.69, a, carpet((shop + 2 * j) % 8), 'e5c7a4',
-                            ao=(0.68, 0.68, 0.82, 0.82))
-                        panel(x, 0.47, z + a * 0.416, 3.33, 0.642, a, band,
-                            'e2c9ae' if (shop + j) % 3 else 'a7bbab', ao=(0.6, 0.6, 0.89, 0.89))
+                        fronts=band if woven or shop==4 else uvselect(carpet(f),0,.20,1,.54)
+                        panel(x, 0.47, z + a * 0.416, 3.33, 0.642, a, fronts,
+                            ['bda98c','c5b581','a4b6ae','aca687'][(shop+j)%4], ao=(.53,.55,.93,.91))
                         for h in [0.163, 0.797]:
                             box(x, h, z + a * 0.421, 3.36, 0.056, 0.044, timber, wtex(), 'FBLRU')
                         for q in [-1, 1]:
                             box(x + q * 1.67, 0.48, z + a * 0.421, 0.08, 0.71, 0.045, timber, wtex(), 'FBLR')
                     else:
-                        panel(x, 0.47, z + a * 0.416, 3.33, 0.642, a, band, 'd5ba98')
-                        panel(x, 1.715, Z + a * 0.163, 3.45, 1.65, a, carpet((shop + 2 * j) % 8), 'b78d70')
+                        panel(x, 0.47, z + a * 0.416, 3.33, 0.642, a,
+                              band if woven or shop==4 else uvselect(carpet(f),0,.20,1,.54), 'd5ba98')
+                        if woven:
+                            panel(x, 1.715, Z + a * 0.163, 3.45, 1.65, a, carpet(f), 'b78d70')
                         box(x, 1.025, z, 3.19, 0.197, 0.69, ['ce9860', '9a9159', 'd7af65', 'a57347',
                             'b07442', '6e9690', '90729b', 'ce995a'][shop], wood, 'FBLRU')
                         for h in [1.29, 1.89]:
-                            panel(x, h, Z + a * 0.191, 3.14, 0.233, a, uvselect(patch([0, 2, 4, 3, 1, 5, 6,
+                            panel(x, h, Z + a * 0.191, 3.14, 0.233, a, uvselect(veg_slot([0, 2, 4, 3, 1, 5, 6,
                                 4][shop]), 0, 0.2, 1, 0.586), '927c63')
                 # Scalloped shade and striped sewn seams.
-                n = 48 if not far else 2
+                n = 33 if not far else 3
                 ctex = canvas(shop % 4)
                 l, b, r, h = ctex
                 for k in range(n):
@@ -529,15 +546,16 @@ def generate(far):
 
                     def point(f, j):
                         x = X + (f - 0.5) * 7.14
-                        fold = 0.025 * cos(f * 16 * pi) - 0.045 * abs(sin(f * 2 * pi)) if not far else 0
+                        phase=.39*(shop%4)+.13*a
+                        fold=(.026*cos(f*16*pi+phase)-.059*abs(sin(f*2*pi))+ .026*cos(f*5.9+phase)) if not far else 0
                         if j == 0:
                             return (x, 2.84, Z + a * 1.2)
                         if j == 1:
-                            return (x, 2.47 + fold, Z + a * 2.78)
-                        return (x, 2.314 + 0.051 * cos(f * 16 * pi) + fold * 0.38, Z + a * 2.799)
+                            return (x, 2.47 + fold, Z + a * (2.77+.044*sin(f*7.6+phase)))
+                        return (x, 2.314 + 0.037 * cos(f * 16 * pi+phase) + fold * .58, Z + a * (2.792+.043*sin(f*7.6+phase)))
                     tex = uvselect(ctex, u, 0, v, 1)
                     face([point(u, 1), point(v, 1), point(v, 0), point(u, 0)],
-                        'eae5d7' if shop % 2 == 0 else 'f7f4df', tex, (0, 1, 0), ao=(0.94, 0.94, 0.72, 0.72))
+                        'e5dcca' if shop % 2 == 0 else 'ebeadf', tex, (0, 1, 0), ao=(.92,.95,.64,.72))
                     if not far:
                         face([point(u, 1), point(v, 1), point(v, 0), point(u, 0)], 'ddc5b0', tex, (0, -1, 0))
                     face([point(u, 2), point(v, 2), point(v, 1), point(u, 1)], 'e7e0d3', tex, (0, 0, a))
@@ -550,7 +568,7 @@ def generate(far):
                         for q in [-1, 1]:
                             box(x + q * 0.738, 2.52, Z + a * 2.162, 0.03, 0.451, 0.029, '7a562d', white, 'FBLR')
                 if not far:
-                    merchandise(m, rng, X, Z, a, shop)
+                    stock_merchandise(m,rng,X,Z,a,shop,wood,white,carpet,price,uvselect,tint,pals)
     # Segmented lamp strings over the lateral passage, no runtime lights.
     if not far:
         for x in (-6.0, -2.4, 2.4, 6.0):
@@ -580,9 +598,9 @@ def gate(m, far, rng):
     spin = m.spin
     flat = m.flat
     beam = m.beam
-    timber = '9e613a'
+    timber = '916a49'
     dark = '663d26'
-    gold = 'c29259'
+    gold = 'b38b55'
     teal = '35645f'
     ivory = 'f2d5ac'
     # Raised, carved gateway; repeated lantern drum with a blue glazed, faceted roof.
@@ -641,6 +659,13 @@ def gate(m, far, rng):
             panel(s * 2.396, 3.297, 6.306, 0.294, 1.39, 1, carpet(1))
             for y in [2.624, 3.694]:
                 box(s * 2.396, y, 6.08, 0.431, 0.114, 0.508, gold, wood, 'FBLRUD')
+    # Small enamel notices on the main gate posts, with folded iron backing.
+    if not far:
+        for k in range(2):
+            x=(2*k-1)*2.493
+            u=1024+k*192
+            box(x,1.425,6.071,.520,.262,.054,'3e4337',white,'FBLRU')
+            panel(x,1.425,6.100,.504,.232,1,(u+3,1923,u+184,2009))
     # Octagonal lantern with scalloped eaves and small brass spindle.
     spin(0, 0, 4.15, [(1.906, 4.691, 0.69), (1.77, 4.919, 1)], 8, 'ad6a37', ang=pi / 8)
     spin(0, 0, 4.15, [(1.735, 4.918, 0.64), (1.735, 5.607, 0.84)], 8, '255956', ang=pi / 8)
@@ -671,189 +696,25 @@ def gate(m, far, rng):
             for h, r in [(3.214, 0.094), (3.484, 0.171), (3.538, 0.165)]:
                 spin(x, 0, 4.16, [(r, h - 0.015, 0.7), (r, h + 0.015, 1)], 8, '5b462f')
 
-def merchandise(m, rng, X, Z, a, shop):
-    """Stock one double stall facing along Z in direction a."""
-    box = m.box
-    face = m.face
-    panel = m.panel
-    flat = m.flat
-    spin = m.spin
-    z = Z + a * 1.515
-
-    def tub(x, z, y, r, c, style=0):
-        profile = [(0.68, 0, 0.45), (0.97, 0.68, 0.88), (1.04, 1.07, 1), (1, 1.14,
-            0.9)] if style == 0 else [(0.51, 0, 0.49), (0.86, 0.42, 0.84), (1, 1.37, 1.03), (0.51, 1.77,
-            0.83), (0.38, 2.23, 0.7), (0.53, 2.31, 1.1)]
-        spin(x, y, z, [(r * q, r * w, s) for q, w, s in profile], 10, c, smooth=True)
-        spin(x, y, z, [(profile[-1][0] * r, r * profile[-1][1], 0.69), ((profile[-1][0] + 0.052) * r,
-            r * (profile[-1][1] + 0.104), 0.97)], 10, 'dbad6e' if style == 0 else '64b9ad', top=True)
-        if style:
-            spin(x, y, z, [(r * 1.002, 1.29 * r, 0.78), (r * 1.013, 1.385 * r, 1.04)], 10, 'e6ac5f', smooth=True)
-            spin(x, y, z, [(r * 0.364, 2.415 * r, 0.7), (r * 0.364, 2.425 * r, 0.8)], 10, '432b24', top=True)
-
-    def jar(x, z, y, r, c):
-        spin(x, y, z, [(r * 0.87, 0, 0.52), (r, 0.37 * r, 0.91), (r, 1.97 * r, 1), (r * 0.77, 2.31 * r,
-            1.04)], 8, c, smooth=True)
-        spin(x, y, z, [(r * 0.9, 2.31 * r, 0.81), (r * 0.884, 2.64 * r, 1)], 8, 'f1c675', top=True)
-        spin(x, y, z, [(r * 1.019, 0.77 * r, 0.81), (r * 1.019, 1.47 * r, 1)], 8, 'f9e6b8', smooth=True)
-
-    def loaf(x, z, y, r, variant):
-        spin(x, y, z, [(r * 0.82, 0, 0.58), (r, 0.13 * r, 0.84), (r * 0.92, 0.36 * r, 1.12), (r * 0.61,
-            0.46 * r, 0.98), (r * 0.49, 0.29 * r, 0.92)], 10, variant, smooth=True, top=True)
-        for k in range(10):
-            t = k * tau / 10
-            spin(x + cos(t) * r * 0.705, y + r * 0.42, z + sin(t) * r * 0.705, [(r * 0.062, 0, 0.8),
-                (r * 0.047, r * 0.057, 1)], 4, '945127', top=True)
-        spin(x, y + 0.289 * r, z, [(r * 0.36, 0, 0.83), (r * 0.355, 0.018 * r, 1)], 10, 'c28238', top=True)
-
-    def tray(x, iz, w, f):
-        y = 0.934
-        box(x, 1.013, iz, w, 0.169, 0.615, '704d30', wood, 'FBLRU')
-        for b in (-1, 1):
-            box(x + b * (w / 2 - 0.023), 1.041, iz, 0.051, 0.225, 0.643, 'ba8e57', wood, 'FBLRU', ao=(0.67, 0.67, 1, 1))
-        panel(x, 1.004, iz + a * 0.31, w - 0.073, 0.044, a, wood, 'b67b44')
-        panel(x, 1.072, iz + a * 0.31, w - 0.073, 0.056, a, wood, 'c39458')
-        flat(x, 1.1, iz, w - 0.05, 0.588, 'ffffff', patch(f))
-
-    def weigh(x, iz):
-        box(x, 0.995, iz, 0.431, 0.13, 0.36, '296563', wood, 'FBLRU')
-        box(x, 1.117, iz - a * 0.05, 0.203, 0.126, 0.14, '72948b', wood, 'FBLR')
-        spin(x, 1.178, iz - a * 0.05, [(0.131, 0, 0.53), (0.243, 0.073, 1), (0.251, 0.083, 0.86)], 12,
-            'd2d1bb', aspect=0.77, top=True)
-        panel(x, 0.996, iz + a * 0.184, 0.304, 0.072, a, white, '1a3131')
-        panel(x, 0.997, iz + a * 0.186, 0.109, 0.052, a, price(6), '93dca7')
-
-    def goods(x, y, z, r, c, aspect=1):
-        if shop < 2:
-            spin(x, y, z, [(0.75 * r, 0, 0.38), (r, 0.52 * r, 0.88), (0.87 * r, 1.02 * r, 1.04), (0.39 * r,
-                1.32 * r, 1.12)], 8, c, aspect, rng.random(), True, True)
-        else:
-            spin(x, y, z, [(0.82 * r, 0, 0.52), (r, 0.6 * r, 1.03), (0.47 * r, 1.21 * r, 1.14)], 6, c,
-                aspect, rng.random(), True, True)
-    for j in range(2):
-        xx = X + (-1 if j == 0 else 1) * 1.8
-        # Rack shades cast in the texture and narrow grooved rails.
-        for yy in [1.23, 1.84] if shop not in (2, 6) else [1.23]:
-            box(xx, yy, Z + a * 0.246, 3.27, 0.061, 0.161, 'b78050', wood, 'FBLRUD')
-            for k in (-1, 1):
-                box(xx + k * 1.366, yy - 0.103, Z + a * 0.219, 0.048, 0.19, 0.087, '755034', wood, 'FBLR')
-            if shop in (0, 1, 2, 3):
-                for k in range(4):
-                    if (k + 2 * j + shop + int(yy * 10)) % 7 == 0:
-                        continue
-                    xc = xx + (k - 1.5) * 0.775
-                    box(xc, yy + 0.156, Z + a * 0.24, 0.713, 0.245, 0.146, '906642', wood, 'FBLRU',
-                        ao=(0.63, 0.63, 0.92, 0.92))
-                    # Painted stash/baskets; front plane backs tall enough to show the stock.
-                    panel(xc, yy + 0.239, Z + a * 0.318, 0.672, 0.197, a,
-                        uvselect(patch((shop + j + k + int(yy * 10) + 1) % 7), 0.03, 0.24, 0.98, 0.74),
-                        'c3aa89', ao=(0.74, 0.74, 1, 1))
-                    for h in (yy + 0.08, yy + 0.149):
-                        panel(xc, h, Z + a * 0.321, 0.693, 0.061, a, wood, 'b68859')
-            elif shop in (4, 5, 7):
-                for k in range(7):
-                    c = rng.choice(['9f5037', '40695e', 'ac7437', 'b79445', '814231'])
-                    xc = xx + (k - 3) * 0.458
-                    if shop == 5:
-                        tub(xc, Z + a * 0.268, yy + 0.033, rng.uniform(0.091, 0.143), c, 1)
-                    else:
-                        jar(xc, Z + a * 0.268, yy + 0.033, rng.uniform(0.068, 0.09), c)
-        if shop in (0, 1, 3, 7):
-            # A tiled bed of produce beneath raised clusters with independent highlights.
-            for k in range(4):
-                x = xx + (k - 1.5) * 0.778
-                if k == 3 and j == 1:
-                    weigh(x, z)
-                    continue
-                palette = [(0, 1, 2, 0, 0, 1, 0, 2), (5, 2, 0, 5, 5, 4, 2, 5), (), (3, 4, 3, 1, 4, 3, 4,
-                    3), (), (), (), (6, 4, 6, 3, 6, 3, 1, 6)]
-                f = palette[shop][4 * j + k]
-                c = ['b83922', 'e79035', '89a441', '85523a', 'c79758', '588441', 'd7a054'][f]
-                tray(x, z, 0.718, f)
-                for q in range(3):
-                    for h in range(2):
-                        r = rng.uniform(0.064, 0.103) if shop in (0, 1) else rng.uniform(0.048, 0.073)
-                        xf = x + (q - 1) * 0.209 + rng.uniform(-0.021, 0.021)
-                        zf = z + (h - 0.5) * 0.247 + rng.uniform(-0.035, 0.035)
-                        goods(xf, 1.081, zf, r, tint(c, rng.uniform(0.84, 1.08)), 1.32 if f == 5 else 1.0)
-                        if h == 1 and shop == 0:
-                            scale = r * 0.7
-                            lp = (xf, 1.081 + 1.42 * r, zf)
-                            q0 = (xf + scale, lp[1] + 0.028, zf + 0.028)
-                            q1 = (xf + scale * 0.55, lp[1] + 0.005, zf - 0.022)
-                            q2 = (xf + scale * 0.36, lp[1] + 0.019, zf + 0.033)
-                            face([lp, q1, q0, q2], '52732a', white, (0, 1, 0))
-                            spin(xf, 1.081 + 1.249 * r, zf, [(0.01, 0, 0.6), (0.016 if j else 0.008, 0.027,
-                                1)], 4, '544125', top=True)
-                if shop < 2:
-                    for q in [-1, 1]:
-                        goods(x + q * rng.uniform(0.093, 0.139), 1.143, z + rng.uniform(-0.03, 0.03),
-                            rng.uniform(0.079, 0.098), tint(c, rng.uniform(0.81, 1.12)))
-                if k in (0, 2):
-                    box(x + 0.101, 1.118, z + a * 0.315, 0.036, 0.16, 0.012, 'dcb47b', wood, 'FBLR')
-                    box(x + 0.101, 1.186, z + a * 0.318, 0.194, 0.102, 0.022, '253b38', wood, 'FBLRU')
-                    panel(x + 0.101, 1.186, z + a * 0.332, 0.185, 0.089, a, price((shop + j * 4 + k) % 8))
-        if shop == 2:
-            for k in range(5):
-                x = xx + (k - 2) * 0.586
-                for h in range((k + 2 * j) % 3 + 1):
-                    loaf(x + rng.uniform(-0.024, 0.024), z + rng.uniform(-0.063, 0.063), 0.929 + h * 0.082,
-                        rng.uniform(0.197, 0.275), rng.choice(['dd954e', 'dfaf6c', 'e7ac59']))
-        elif shop == 4:
-            for k in range(6):
-                x = xx + (k - 2.5) * 0.478
-                if k == 0 and j == 0:
-                    weigh(x, z)
-                    continue
-                for h in range(2):
-                    jar(x + rng.uniform(-0.085, 0.085), z + (h - 0.5) * 0.309, 0.929, rng.uniform(0.093,
-                        0.142), rng.choice(['cc7918', 'd08f21', '9d5229'] if j == 0 else ['a33632', '903a1f', '733534']))
-        elif shop == 5:
-            for k in range(6):
-                x = xx + (k - 2.5) * 0.508
-                c = rng.choice(['985033', '297b76', 'e1b581', '255e6d', '804635'])
-                tub(x, z - a * 0.091, 0.929, rng.uniform(0.156, 0.224), c, 1)
-                if k % 2 == 0:
-                    tub(x + 0.096, z + a * 0.209, 0.929, 0.117, 'a66e46', 0)
-        elif shop == 6:
-            for k in range(4):
-                x = xx + (k - 1.5) * 0.716
-                for q in range(2 + (k + j) % 3):
-                    c = (shop + k + q + j) % 8
-                    xc = x + rng.uniform(-0.026, 0.026)
-                    box(xc, 0.977 + q * 0.096, z, 0.652, 0.096, 0.665, pals[c], wood, 'FBLRU')
-                    panel(xc, 0.977 + q * 0.096, z + a * 0.334, 0.647, 0.089, a, uvselect(carpet(c), 0, 0.32, 1, 0.4))
-                    flat(xc, 1.026 + q * 0.096, z, 0.651, 0.663, 'ffffff', carpet(c))
-                panel(x, 1.889, Z + a * 0.231, 0.621, 1.114, a, carpet((j * 4 + k) % 8))
-                box(x, 2.473, Z + a * 0.198, 0.661, 0.054, 0.076, 'd18e51', wood, 'FBLRU')
-                for q in range(7):
-                    panel(x + (q - 3) * 0.088, 1.294, Z + a * 0.233, 0.035, 0.077, a, white, 'efd398')
-        # One linen strip per stand, tucked over the rail.
-        if shop not in [0, 1, 3, 7]:
-            x = xx + 1.148
-            panel(x, 0.561, z + a * 0.451, 0.431, 0.733, a, carpet((shop + j) % 8))
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, required=True,
-        help='Output directory; replaces bazaar_near.glb and bazaar_far.glb there')
-    parser.add_argument('--font', type=Path,
-        default=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'), help='Local path to DejaVuSans-Bold.ttf')
-    args = parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--font",type=Path,default=Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+    parser.add_argument("--relief",action="store_true",help="experimental comparison: add a micro-normal texture")
+    parser.add_argument("--edge",type=int,default=1280,choices=[1280,1536])
+    args=parser.parse_args()
     if not args.font.is_file():
-        parser.error('DejaVu Sans Bold is required. Pass the local .ttf file via --font.')
-    args.out.mkdir(parents=True, exist_ok=True)
-    im = atlas(args.font)
-    report = []
-    for far in [True, False]:
-        tag = 'far' if far else 'near'
-        edge = 512 if far else 1536
-        tex = im.resize((edge, edge), Image.Resampling.LANCZOS)
-        stream = io.BytesIO()
-        tex.save(stream, 'JPEG', quality=75 if far else 80, optimize=True, subsampling=1)
-        market = generate(far)
-        data = market.write(stream.getvalue(), tag, args.out)
-        report.append(data)
-    print(json.dumps(report, indent=2))
-if __name__ == '__main__':
+        parser.error("DejaVu Sans Bold is required. Provide --font /path/to/DejaVuSans-Bold.ttf")
+    args.out.mkdir(parents=True,exist_ok=True)
+    rgb,n,rr=art(atlas(args.font),args.font)
+    report=[]
+    for far in [True,False]:
+        tag="far" if far else "near"
+        base=codec(rgb,512 if far else args.edge,73 if far else 84)
+        pbr=None if far else (codec(n,768,78) if args.relief else None,codec(rr,512,75))
+        report.append(pack(generate(far),base,tag,args.out,pbr))
+    print(json.dumps(report,indent=2))
+
+if __name__=="__main__":
     main()
