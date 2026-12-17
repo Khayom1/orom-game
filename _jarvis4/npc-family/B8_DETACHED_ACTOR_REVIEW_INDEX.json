@@ -1,0 +1,65 @@
+{
+  "schema": "orom-jarvis4-detached-review-snapshot-v1",
+  "scope": "Inventory of specific detached review artifacts only. Not a runtime binding, level/entity data, approval, schedule or production asset manifest. Not all project work is represented.",
+  "roster_commit": "a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e",
+  "roster_blob": "7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0",
+  "count": {
+    "roster_households": 40,
+    "roster_actors": 159,
+    "completed_households": 0,
+    "clothed_animated_prototypes": 5,
+    "static_technical_fits_only": 2,
+    "others_not_in_this_snapshot": 152
+  },
+  "items": [
+    {
+      "actor_id": "bog_rustam",
+      "household_id": "bog_family_01",
+      "state": "clothed_animated_prototype",
+      "model_sha256": "14575b5b37b3b44baf600158a596037ada83dd8e0aab07543f830eef45b36704",
+      "detached_evidence_commit": "112c8d691f23f5c2ddd739422a044fc992b7d1ec"
+    },
+    {
+      "actor_id": "bog_mavluda",
+      "household_id": "bog_family_01",
+      "state": "clothed_animated_prototype",
+      "model_sha256": "9d926ed8e4102b5dc85fdea4bd0034e8f0161c3fedc74a5eff77897b7da6b4b4",
+      "detached_evidence_commit": "112c8d691f23f5c2ddd739422a044fc992b7d1ec"
+    },
+    {
+      "actor_id": "bog_family_01_n01",
+      "household_id": "bog_family_01",
+      "state": "clothed_animated_prototype",
+      "model_sha256": "23f6f73166517093df7deca7aef355c3e16743ceb527ddb7c2d217972f66646e",
+      "detached_evidence_commit": "112c8d691f23f5c2ddd739422a044fc992b7d1ec"
+    },
+    {
+      "actor_id": "bog_family_01_n02",
+      "household_id": "bog_family_01",
+      "state": "clothed_animated_prototype",
+      "model_sha256": "13a95e6ab298ed35dd70c7412e1038e7cecf6a3b42853211d8739d389efc1eb3",
+      "detached_evidence_commit": "f7b14b2678ab9aec5c46d1a87b3bb6f4976d35e9"
+    },
+    {
+      "actor_id": "bog_family_02_n01",
+      "household_id": "bog_family_02",
+      "state": "clothed_animated_prototype",
+      "model_sha256": "0b7df3b8a1614317b642f3b56dfd68f5b518af907cbd0777dcef0c6a95c60a71",
+      "detached_evidence_commit": "f7b14b2678ab9aec5c46d1a87b3bb6f4976d35e9"
+    },
+    {
+      "actor_id": "bog_family_02_n02",
+      "household_id": "bog_family_02",
+      "state": "static_technical_fit_only",
+      "model_sha256": "7e94bf48e4d1dcf192567b0a8cc771cff1bd76c65985f47771be4583928eb5a0",
+      "detached_evidence_commit": "95ab2c27b6e6d00bc66b62f60c40afce72792703"
+    },
+    {
+      "actor_id": "bog_said",
+      "household_id": "bog_family_02",
+      "state": "static_technical_fit_only",
+      "model_sha256": "f50124c442ae0b714cdcbeef1766ea71718b745fec851452df99c68c28628c3e",
+      "detached_evidence_commit": "95ab2c27b6e6d00bc66b62f60c40afce72792703"
+    }
+  ]
+}
