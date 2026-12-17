@@ -1,0 +1,27 @@
+{
+  "status": "review only; held for close-up visual quality",
+  "archive": {
+    "name": "OROM-Rustam-R7E-Godot-review.zip",
+    "size": 16523876,
+    "sha256": "fd21f51b1e60bbbb101fcee8f32ff5e175e5ea2692ecdc1994067cc7501cfd20"
+  },
+  "parts": [
+    {
+      "name": "OROM-Rustam-R7E-Godot-review.zip.part01",
+      "size": 8388608,
+      "sha256": "1b74dcff48d5e42e651de0f1203710a399444c39e38d2d0091c2972940cc69c6",
+      "git_sha": "7299be42a44b525badbec12dce0d43901cf2c8c3"
+    },
+    {
+      "name": "OROM-Rustam-R7E-Godot-review.zip.part02",
+      "size": 8135268,
+      "sha256": "98da5f92b3af00973a93424564cc7eaa38234a47d935b4b6f66b18f6e5d8a618",
+      "git_sha": "6c8ac538c1ca9056f8c32411a4797cd31e214e03"
+    }
+  ],
+  "entry": {
+    "name": "bog_rustam_r7e_preview.glb",
+    "size": 22928740,
+    "sha256": "bb26fb0f492ff099a712c8118d46cf187377254444beda5f61d70132fb97fb61"
+  }
+}
