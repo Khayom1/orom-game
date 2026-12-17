@@ -79,5 +79,95 @@
     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/japanese_cedar_planks/japanese_cedar_planks_diff_1k.jpg",
     "bytes": 704030,
     "sha256": "cce8e8c5e5e6ba7956a6edf9fa6121c57fa2bfab0ebd672951bede9e053cbec4"
+  },
+  "iyvon_plaster.jpg": {
+    "asset": "plastered_wall_03",
+    "license": "CC0-1.0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_03/plastered_wall_03_diff_1k.jpg",
+    "bytes": 555233,
+    "sha256": "3d60687bae1d9cd2c14a46c4b2673e0fe753cf4b5eb82c22cc399271e16d8d5b"
+  },
+  "iyvon_plaster_normal.jpg": {
+    "asset": "plastered_wall_03",
+    "license": "CC0-1.0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_03/plastered_wall_03_nor_gl_1k.jpg",
+    "bytes": 530434,
+    "sha256": "c913b9c5f04e499b11f5f5a0214c0a388038f850ccf1084ca84087e1c59dd304"
+  },
+  "iyvon_plaster_rough.jpg": {
+    "asset": "plastered_wall_03",
+    "license": "CC0-1.0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_03/plastered_wall_03_rough_1k.jpg",
+    "bytes": 301836,
+    "sha256": "0f005efa43089f10d40cc0f96c6739beb8d1d5813ddb1acb51a0fdda75ee62ba"
+  },
+  "iyvon_roof.jpg": {
+    "asset": "corrugated_iron_03",
+    "license": "CC0-1.0",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_03/corrugated_iron_03_diff_1k.jpg",
+    "bytes": 479372,
+    "sha256": "d1378cbe96c625f79180147873c586bfc653ef5a66ea7a4a58cd5b18701f2bb4"
+  },
+  "iyvon_roof_normal.jpg": {
+    "asset": "corrugated_iron_03",
+    "license": "CC0-1.0",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_03/corrugated_iron_03_nor_gl_1k.jpg",
+    "bytes": 524530,
+    "sha256": "4d53371c5d615b0c60a6eb5c1944d85fc640c433d1468490bd01c4caa6a80bae"
+  },
+  "iyvon_roof_rough.jpg": {
+    "asset": "corrugated_iron_03",
+    "license": "CC0-1.0",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_03/corrugated_iron_03_rough_1k.jpg",
+    "bytes": 175319,
+    "sha256": "d708d5756decc80bf48abc2de2ced089053ee0d3f1ebff31202e284c2eeaed39"
+  },
+  "iyvon_masonry.jpg": {
+    "asset": "rustic_stone_wall_02",
+    "license": "CC0-1.0",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall_02/rustic_stone_wall_02_diff_1k.jpg",
+    "bytes": 794327,
+    "sha256": "a091e04d73ddf7485d1b99a66d6cfe270e9ba36cdc26f98dbc17934427e43bc9"
+  },
+  "iyvon_masonry_normal.jpg": {
+    "asset": "rustic_stone_wall_02",
+    "license": "CC0-1.0",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall_02/rustic_stone_wall_02_nor_gl_1k.jpg",
+    "bytes": 1191033,
+    "sha256": "a7e5c96b8ba3ab3d066c673c4da9b1b7735f176ed6b6b2b9f74216fc151225f7"
+  },
+  "iyvon_masonry_rough.jpg": {
+    "asset": "rustic_stone_wall_02",
+    "license": "CC0-1.0",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall_02/rustic_stone_wall_02_rough_1k.jpg",
+    "bytes": 517126,
+    "sha256": "7a8fb2fd4870fc599eeed319b52382c546c3e481f7bf39c2f3d4476b9fb6a54c"
   }
 }

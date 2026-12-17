@@ -95,6 +95,10 @@ func triangle(a: Vector3, b: Vector3, c: Vector3, tint: Color, kind := "matte") 
 func panel(center: Vector3, u: Vector3, v: Vector3, tint: Color, kind := "matte") -> void:
 	if cached_mesh!=null: return
 	var tile := 2.25 if kind != "slate" else 3.1
+	match kind:
+		"porch_plaster": tile = 4.0
+		"porch_masonry": tile = 1.5
+		"porch_roof": tile = 2.0
 	quad(center-u-v, center-u+v, center+u+v, center+u-v, tint, kind, Vector2(u.length(),v.length())*2.0/tile)
 
 func box(at: Vector3, size: Vector3, tint: Color, kind := "matte", orientation := Basis.IDENTITY) -> void:
@@ -162,6 +166,7 @@ func finish(parent: Node3D, title: String, distance := 0.0, shadow := true) -> M
 	var geometry := cached_mesh if cached_mesh!=null else ArrayMesh.new()
 	for kind in batches:
 		var st: SurfaceTool = batches[kind]
+		if kind in ["porch_plaster", "porch_masonry", "porch_roof"]: st.generate_tangents()
 		st.index()
 		st.commit(geometry)
 		geometry.surface_set_name(geometry.get_surface_count()-1,kind)

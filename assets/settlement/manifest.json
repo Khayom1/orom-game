@@ -5,7 +5,7 @@
   "dedication": "Original generated visual geometry, patterns and household paint palettes are dedicated to CC0 to the extent copyright applies. Generator code retains the repository code license.",
   "construction": "Deterministic Godot ArrayMesh batches by material plus shared MultiMesh trees/grass; no external building model or manufacturer geometry is downloaded.",
   "source_units": "metres, Godot Y-up, settlement floor 6.5m",
-  "original_scope": "Three two-bedroom houses, common teahouse, furnishings, curtains, supported lamps, porches, fences, planting beds and household SUV paint variants.",
+  "original_scope": "Three two-bedroom houses, common teahouse, furnishings including the original woven home_01 rug, curtains, supported lamps, porches, fences, planting beds and household SUV paint variants.",
   "reuse_provenance": [
     "assets/surfaces/sources.json",
     "assets/visual/asset_manifest.json",
@@ -13,13 +13,13 @@
     "assets/vehicles/audio/manifest.json",
     "THIRD_PARTY_NOTICES.md"
   ],
-  "reused_license": "CC0-1.0. Vehicle is the original unbranded Sarband 4x4; textures are existing Poly Haven sources, not newly sourced files.",
+  "reused_license": "CC0-1.0. Vehicle is the original unbranded Sarband 4x4; materials use CC0 Poly Haven textures identified in assets/surfaces/sources.json.",
   "runtime_geometry_generators": [
     {
       "file": "game/settlement.gd",
       "kind": "generator code",
-      "bytes": 28163,
-      "sha256": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d"
+      "bytes": 31517,
+      "sha256": "3950d09d66695523fac38d27771f5093134b675f75215f9dd72f53d76409a1e2"
     },
     {
       "file": "game/settlement_door.gd",
@@ -42,8 +42,8 @@
     {
       "file": "game/model.gd",
       "kind": "generator code",
-      "bytes": 8026,
-      "sha256": "6e1f9fda918e070a8d2e5a662310bc82b5979238ae70bbe7b2c827e1cfa48dc2"
+      "bytes": 8212,
+      "sha256": "32801ede893ade21d8e6b15915a607ee79bfa06e06c16a06707d358943e53bc2"
     },
     {
       "file": "game/nature.gd",
@@ -56,6 +56,20 @@
       "kind": "generator code",
       "bytes": 2504,
       "sha256": "0666c8bf7159c9e72d2deb0b36a50dfcabcd2ab6e59760040304a5dd1c5e1ad4"
+    },
+    {
+      "file": "tools/build_iyvon_rug.py",
+      "kind": "generator code",
+      "bytes": 1312,
+      "sha256": "bf7f67f5b9ff53d667f4c95850d690fe11026adadc115fe583f47a7656cb72d7"
+    }
+  ],
+  "original_assets": [
+    {
+      "file": "assets/surfaces/iyvon_rug.png",
+      "kind": "original CC0 artwork",
+      "bytes": 338117,
+      "sha256": "aa1f19ceff01c7dbd83c7a8cee115d2dd29df0323b7ea506bccc8841c615fa85"
     }
   ],
   "shared_assets": [
@@ -100,6 +114,60 @@
       "kind": "existing shared CC0 asset",
       "bytes": 2173160,
       "sha256": "aded79603ca2a40901d9441605398f7d27fb074565933463057939bf2b63edea"
+    },
+    {
+      "file": "assets/surfaces/iyvon_masonry.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 794327,
+      "sha256": "a091e04d73ddf7485d1b99a66d6cfe270e9ba36cdc26f98dbc17934427e43bc9"
+    },
+    {
+      "file": "assets/surfaces/iyvon_masonry_normal.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 1191033,
+      "sha256": "a7e5c96b8ba3ab3d066c673c4da9b1b7735f176ed6b6b2b9f74216fc151225f7"
+    },
+    {
+      "file": "assets/surfaces/iyvon_masonry_rough.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 517126,
+      "sha256": "7a8fb2fd4870fc599eeed319b52382c546c3e481f7bf39c2f3d4476b9fb6a54c"
+    },
+    {
+      "file": "assets/surfaces/iyvon_plaster.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 555233,
+      "sha256": "3d60687bae1d9cd2c14a46c4b2673e0fe753cf4b5eb82c22cc399271e16d8d5b"
+    },
+    {
+      "file": "assets/surfaces/iyvon_plaster_normal.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 530434,
+      "sha256": "c913b9c5f04e499b11f5f5a0214c0a388038f850ccf1084ca84087e1c59dd304"
+    },
+    {
+      "file": "assets/surfaces/iyvon_plaster_rough.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 301836,
+      "sha256": "0f005efa43089f10d40cc0f96c6739beb8d1d5813ddb1acb51a0fdda75ee62ba"
+    },
+    {
+      "file": "assets/surfaces/iyvon_roof.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 479372,
+      "sha256": "d1378cbe96c625f79180147873c586bfc653ef5a66ea7a4a58cd5b18701f2bb4"
+    },
+    {
+      "file": "assets/surfaces/iyvon_roof_normal.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 524530,
+      "sha256": "4d53371c5d615b0c60a6eb5c1944d85fc640c433d1468490bd01c4caa6a80bae"
+    },
+    {
+      "file": "assets/surfaces/iyvon_roof_rough.jpg",
+      "kind": "existing shared CC0 asset",
+      "bytes": 175319,
+      "sha256": "d708d5756decc80bf48abc2de2ced089053ee0d3f1ebff31202e284c2eeaed39"
     }
   ],
   "limits": "Procedural stylized architecture, not photogrammetry or a documented real village. Bed-edge seated rest is not lying sleep. Household ownership and lending are not autonomous NPC driving."

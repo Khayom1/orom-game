@@ -10,6 +10,12 @@ const WOOD := Color("96704d")
 const DARK := Color("45372c")
 const PLASTER := Color("dfd7bc")
 const LINEN := Color("eee5cf")
+# Photographic PBR surfaces mapped in metres by Model.panel.
+const PORCH_MAPS := {
+	"porch_plaster": [preload("res://assets/surfaces/iyvon_plaster.jpg"), preload("res://assets/surfaces/iyvon_plaster_normal.jpg"), preload("res://assets/surfaces/iyvon_plaster_rough.jpg")],
+	"porch_roof": [preload("res://assets/surfaces/iyvon_roof.jpg"), preload("res://assets/surfaces/iyvon_roof_normal.jpg"), preload("res://assets/surfaces/iyvon_roof_rough.jpg")],
+	"porch_masonry": [preload("res://assets/surfaces/iyvon_masonry.jpg"), preload("res://assets/surfaces/iyvon_masonry_normal.jpg"), preload("res://assets/surfaces/iyvon_masonry_rough.jpg")],
+}
 const ACCENTS := [Color("346d65"),Color("446981"),Color("a16344")]
 signal door_sound(at: Vector3, opening: bool)
 var homes: Array[Dictionary] = []
@@ -108,6 +114,25 @@ func _materials_setup() -> void:
 	stone.roughness = 0.94
 	stone.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_materials["stone"] = stone
+	if site_id == "sarband":
+		for kind in PORCH_MAPS:
+			var maps: Array = PORCH_MAPS[kind]
+			var surface := StandardMaterial3D.new()
+			surface.vertex_color_use_as_albedo = true
+			surface.albedo_texture = maps[0]
+			surface.normal_enabled = true
+			surface.normal_texture = maps[1]
+			surface.normal_scale = 0.34 if kind == "porch_plaster" else 0.58
+			surface.roughness_texture = maps[2]
+			surface.metallic_specular = 0.28
+			surface.metallic = 0.48 if kind == "porch_roof" else 0.0
+			surface.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			_materials[kind] = surface
+		var rug := StandardMaterial3D.new()
+		rug.albedo_texture = preload("res://assets/surfaces/iyvon_rug.png")
+		rug.roughness = .92
+		rug.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_materials["porch_rug"] = rug
 	# Reuse the existing original branched-tree/leaf and grass builders once.
 	# Every plot instances those same meshes; it does not add Nature's beach map.
 	var generator := Nature.new()
@@ -244,7 +269,7 @@ func _lamp(node: Node3D, art: RefCounted, at: Vector3, inside := true) -> void:
 	node.add_child(lamp)
 	lights.append(lamp)
 
-func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, openings: Array, accent: Color) -> void:
+func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, openings: Array, accent: Color, plaster: String) -> void:
 	var last := -6.0
 	for window in openings:
 		var x: float = window[0]
@@ -253,11 +278,16 @@ func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, ope
 		var top: float = window[3]
 		var left := x-width*0.5
 		if left>last:
-			_solid(art,body,Vector3((left+last)*0.5,1.45,z),Vector3(left-last,2.9,0.20),PLASTER)
+			_solid(art,body,Vector3((left+last)*0.5,1.45,z),Vector3(left-last,2.9,0.20),PLASTER,plaster)
 		if sill>0:
-			_solid(art,body,Vector3(x,sill*0.5,z),Vector3(width,sill,0.20),PLASTER)
+			_solid(art,body,Vector3(x,sill*0.5,z),Vector3(width,sill,0.20),PLASTER,plaster)
 			Model.collider(body,Vector3(x,(sill+top)*0.5,z),Vector3(width,top-sill,0.075))
 			glass.panel(Vector3(x,(sill+top)*0.5,z),Vector3.RIGHT*(width*.5-0.05),Vector3.UP*(top-sill)*.5,Color(0.39,0.57,0.61,0.24),"glass")
+			if plaster == "porch_plaster":
+				# Recessed central sash, thicker timber surround and a drip cap.
+				for edge in [-1, 1]:
+					art.box(Vector3(x + edge * (width * 0.5 + .045), (sill + top) * 0.5, z), Vector3(.115, top - sill + .22, .235), accent.lightened(.17), "cedar")
+				art.box(Vector3(x, top + .075, z), Vector3(width + .19, .113, .27), accent.lightened(.17), "cedar")
 			for edge in [-1,0,1]:art.box(Vector3(x+edge*(width*.5-0.04),(sill+top)*.5,z),Vector3(.065,top-sill+.08,.25),accent)
 			for h in [sill,top,(sill+top)*.5]:art.box(Vector3(x,h,z),Vector3(width+.08,.065,.25),accent)
 			art.box(Vector3(x,sill-.055,z-0.10),Vector3(width+.24,.09,.36),WOOD,"cedar")
@@ -266,12 +296,15 @@ func _wall(art: RefCounted, glass: RefCounted, body: StaticBody3D, z: float, ope
 			for edge in [-1,1]:
 				for fold in 4:
 					art.box(Vector3(x+edge*(width*.5-.06-fold*.075),(sill+top)*.5,inner_z+sin(fold*PI*.5)*.025),Vector3(.08,top-sill,.027),Color("d4ccb8"))
-		_solid(art,body,Vector3(x,(2.9+top)*.5,z),Vector3(width,2.9-top,.20),PLASTER)
+		_solid(art,body,Vector3(x,(2.9+top)*.5,z),Vector3(width,2.9-top,.20),PLASTER,plaster)
 		last = x+width*.5
 	if last<6:
-		_solid(art,body,Vector3((last+6)*.5,1.45,z),Vector3(6-last,2.9,.20),PLASTER)
+		_solid(art,body,Vector3((last+6)*.5,1.45,z),Vector3(6-last,2.9,.20),PLASTER,plaster)
 
-func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D, accent: Color) -> void:
+func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D, accent: Color, porch_finish := false) -> void:
+	var plaster := "porch_plaster" if porch_finish else "plaster"
+	var roof := "porch_roof" if porch_finish else "slate"
+	var plinth := "porch_masonry" if porch_finish else "stone"
 	_solid(art,body,Vector3(0,-.15,-.9),Vector3(12.5,.30,12.7),Color("c6bc9e"),"stone")
 	# The physical grade stays flush. A 16 mm finish prevents the terrain's
 	# coplanar surface from showing through the interior and covered porch.
@@ -279,14 +312,14 @@ func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D
 	art.box(Vector3(0,.008,-6.22),Vector3(12.3,.016,2.05),Color("b6b2a3"),"stone")
 	_floor_bounds.append(_bounds(node,AABB(Vector3(-6.25,-.2,-7.25),Vector3(12.5,.4,12.7))))
 	_roof_bounds.append(_bounds(node,AABB(Vector3(-6.45,-.25,-7.4),Vector3(12.9,3.2,13.2))))
-	_wall(art,glass,body,-5.2,[[-3.6,1.7,0.0,2.25],[0.0,2.2,.88,2.22],[3.75,1.9,.88,2.22]],accent)
-	_wall(art,glass,body,5.2,[[-3.0,2.0,.96,2.22],[3.0,2.0,.96,2.22]],accent)
+	_wall(art,glass,body,-5.2,[[-3.6,1.7,0.0,2.25],[0.0,2.2,.88,2.22],[3.75,1.9,.88,2.22]],accent,plaster)
+	_wall(art,glass,body,5.2,[[-3.0,2.0,.96,2.22],[3.0,2.0,.96,2.22]],accent,plaster)
 	for side in [-1,1]:
-		_solid(art,body,Vector3(side*6.0,1.45,0),Vector3(.20,2.9,10.4),PLASTER)
-		art.box(Vector3(side*6.08,.34,0),Vector3(.08,.66,10.4),Color("bfb59c"),"stone")
+		_solid(art,body,Vector3(side*6.0,1.45,0),Vector3(.20,2.9,10.4),PLASTER,plaster)
+		art.box(Vector3(side*6.08,.34,0),Vector3(.08,.66,10.4),Color("bfb59c"),plinth)
 		art.box(Vector3(side*6.10,2.78,0),Vector3(.09,.19,10.48),accent,"cedar")
 		var tilt := Basis(Vector3.BACK,-side*.24)
-		art.box(Vector3(side*3.24,3.72,-.96),Vector3(6.7,.17,13.2),Color("717570"),"slate",tilt)
+		art.box(Vector3(side*3.24,3.72,-.96),Vector3(6.7,.17,13.2),Color("b4bdba") if porch_finish else Color("717570"),roof,tilt)
 		for edge in [-7.60,5.67]:art.box(Vector3(side*3.24,3.68,edge),Vector3(6.7,.23,.17),DARK,"cedar",tilt)
 		for z in [-7.1,-5.25,0,5.2]:
 			art.beam(Vector3(side*6.0,2.87,z),Vector3(0,4.46,z),.14,.15,WOOD,"cedar")
@@ -294,13 +327,25 @@ func _shell(node: Node3D, art: RefCounted, glass: RefCounted, body: StaticBody3D
 			_solid(art,body,Vector3(side*5.8,1.43,z),Vector3(.20,2.86,.20),DARK,"cedar")
 			art.beam(Vector3(side*5.8,2.18,z),Vector3(side*5.22,2.87,z),.11,.12,WOOD,"cedar")
 	art.box(Vector3(0,4.52,-.96),Vector3(.18,.13,13.32),DARK,"cedar")
-	art.triangle(Vector3(-6,2.9,5.2),Vector3(0,4.45,5.2),Vector3(6,2.9,5.2),PLASTER,"plaster")
-	art.triangle(Vector3(6,2.9,-5.2),Vector3(0,4.45,-5.2),Vector3(-6,2.9,-5.2),PLASTER,"plaster")
+	art.triangle(Vector3(-6,2.9,5.2),Vector3(0,4.45,5.2),Vector3(6,2.9,5.2),PLASTER,plaster)
+	art.triangle(Vector3(6,2.9,-5.2),Vector3(0,4.45,-5.2),Vector3(-6,2.9,-5.2),PLASTER,plaster)
 	_solid(art,body,Vector3(0,2.92,0),Vector3(11.9,.14,10.35),LINEN,"cedar")
 	art.box(Vector3(0,2.86,-7.13),Vector3(11.7,.18,.20),DARK,"cedar")
 	# A shallow carved porch frieze is batched with the timber, never per motif.
-	for i in 26:
-		art.box(Vector3(-5.6+i*.44,2.66,-7.14),Vector3(.17,.27,.07),accent,"matte",Basis(Vector3.BACK,PI/4))
+	if porch_finish:
+		# The rafters stay above the walkable envelope. Keep the original posts,
+		# door frame and roof colliders in their existing locations.
+		# One soffit receives the overlap and closes the underside above the rafters.
+		art.panel(Vector3(0, 3.02, -6.185), Vector3.RIGHT * 5.82, Vector3.BACK * 1.02, Color("afa390"), "cedar")
+		for i in range(-7, 8):
+			var x := float(i) * .75
+			art.beam(Vector3(x, 2.91, -7.30), Vector3(x, 2.96, -5.23), .083, .155, Color("80664c"), "cedar")
+		art.box(Vector3(0, 2.73, -7.135), Vector3(11.56, .15, .10), Color("76604a"), "cedar")
+		for x: float in [-5.8, 5.8]:
+			art.box(Vector3(x, .14, -7.1), Vector3(.27, .28, .27), Color("a29b86"), plinth)
+	else:
+		for i in 26:
+			art.box(Vector3(-5.6+i*.44,2.66,-7.14),Vector3(.17,.27,.07),accent,"matte",Basis(Vector3.BACK,PI/4))
 	_door(node,Vector3(-3.6,0,-5.36),accent)
 	_lamp(node,art,Vector3(-4.82,2.02,-5.40),false)
 	# Rain chain and small stone drain terminate outside the clear doorway.
@@ -348,15 +393,17 @@ func _build_home(index: int) -> void:
 	var body := StaticBody3D.new();body.collision_layer=1;node.add_child(body)
 	var structure := _art();var furniture := _art();var glass := _art()
 	var accent: Color = ACCENTS[index]
-	_shell(node,structure,glass,body,accent)
+	var porch_finish := site_id == "sarband" and str(data.id) == "home_01"
+	var plaster := "porch_plaster" if porch_finish else "plaster"
+	_shell(node,structure,glass,body,accent,porch_finish)
 	# Two real private bedrooms, connected by the open living-room corridor.
 	for segment in [[-4.925,2.15],[0.0,4.30],[4.925,2.15]]:
-		_solid(structure,body,Vector3(segment[0],1.45,.7),Vector3(segment[1],2.9,.16),PLASTER)
-	_solid(structure,body,Vector3(0,1.45,2.98),Vector3(.16,2.9,4.40),PLASTER)
+		_solid(structure,body,Vector3(segment[0],1.45,.7),Vector3(segment[1],2.9,.16),PLASTER,plaster)
+	_solid(structure,body,Vector3(0,1.45,2.98),Vector3(.16,2.9,4.40),PLASTER,plaster)
 	var beds: Array[Dictionary] = []
 	for room in 2:
 		var x := -3.0 if room==0 else 3.0
-		_solid(structure,body,Vector3(x,2.575,.7),Vector3(1.7,.65,.16),PLASTER)
+		_solid(structure,body,Vector3(x,2.575,.7),Vector3(1.7,.65,.16),PLASTER,plaster)
 		_door(node,Vector3(x,0,.55),accent,-1 if room==0 else 1)
 		_bed(furniture,body,x,accent)
 		var approach := node.to_global(Vector3(x,.02,2.05))
@@ -370,8 +417,14 @@ func _build_home(index: int) -> void:
 	seats.append(_seat(node,str(data.id)+"_sofa_b",Vector3(1.62,.02,-1.03),0,true))
 	_table(furniture,body,Vector3(1.0,0,-2.24),Vector3(1.64,.62,.70))
 	# Runner, stitched geometric textile, shelf, cups and a practical kitchen.
-	furniture.box(Vector3(.9,.018,-2.16),Vector3(3.6,.014,3.1),accent)
-	for i in range(-2,3):furniture.box(Vector3(.9+i*.55,.030,-2.2),Vector3(.34,.008,.34),LINEN,"matte",Basis(Vector3.UP,PI/4))
+	if porch_finish:
+		# The full rug uses one textured surface in the furniture mesh.
+		var rug_center := Vector3(.90,.025,-2.16)
+		furniture.quad(rug_center + Vector3(-1.8,0,1.55), rug_center + Vector3(-1.8,0,-1.55),
+			rug_center + Vector3(1.8,0,-1.55), rug_center + Vector3(1.8,0,1.55), Color.WHITE, "porch_rug")
+	else:
+		furniture.box(Vector3(.9,.018,-2.16),Vector3(3.6,.014,3.1),accent)
+		for i in range(-2,3):furniture.box(Vector3(.9+i*.55,.030,-2.2),Vector3(.34,.008,.34),LINEN,"matte",Basis(Vector3.UP,PI/4))
 	_solid(furniture,body,Vector3(5.30,.45,-2.4),Vector3(1.12,.90,3.80),WOOD,"cedar")
 	furniture.box(Vector3(5.30,.93,-2.4),Vector3(1.20,.09,3.92),Color("c2c3b2"),"stone")
 	furniture.soft_box(Vector3(5.28,.985,-3.45),Vector3(.76,.025,.60),.08,Color("465a59"),"metal")

@@ -49,13 +49,13 @@
     },
     {
       "file": "game/settlement.gd",
-      "bytes": 28163,
-      "sha256": "dbd8a08d47e4e65a70887cf8527ac26c4804fb696d23a078b6ef5e9e5a82b79d"
+      "bytes": 31517,
+      "sha256": "3950d09d66695523fac38d27771f5093134b675f75215f9dd72f53d76409a1e2"
     },
     {
       "file": "game/model.gd",
-      "bytes": 8026,
-      "sha256": "6e1f9fda918e070a8d2e5a662310bc82b5979238ae70bbe7b2c827e1cfa48dc2"
+      "bytes": 8212,
+      "sha256": "32801ede893ade21d8e6b15915a607ee79bfa06e06c16a06707d358943e53bc2"
     },
     {
       "file": "game/nature.gd",
