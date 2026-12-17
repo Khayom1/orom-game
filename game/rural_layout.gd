@@ -43,6 +43,15 @@ const CHASHMASOR_PUBLIC_RECEPTION := {
 	"position":Vector3(309.0,92.0,1530.0), "yaw":-PI/2.0,
 	"entrance":Vector3(301.08,92.0,1530.0), "road_link":Vector3(292.0,92.0,1530.0)
 }
+# Hospital sits off the south entry road, outside existing plots.
+# The separate turn keeps a pedestrian clear of the rails before turning north.
+const CHASHMASOR_HOSPITAL := {
+	"id":"chashmasor_hospital", "kind":"hospital", "name":"Беморхона",
+	"position":Vector3(255.0,92.0,1491.5), "yaw":PI,
+	"footprint":Vector2(16.0,9.4), "doorway":Vector3(255.0,92.18,1486.80),
+	"entrance":Vector3(255.0,92.0,1483.70), "approach_turn":Vector3(255.0,92.0,1483.00),
+	"road_link":Vector3(280.0,92.0,1483.00)
+}
 # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
 const BASE_ROADS := [
 	{"id":"valley","name":"Роҳи водӣ","width":3.3,"points":[
@@ -382,6 +391,9 @@ static func surface(at: Vector3) -> StringName:
 		return &"gravel"
 	if at.x>=CHASHMASOR_PUBLIC_RECEPTION.road_link.x and at.x<=CHASHMASOR_PUBLIC_RECEPTION.entrance.x+.05 and absf(at.z-CHASHMASOR_PUBLIC_RECEPTION.position.z)<.95:
 		return &"gravel"
+	var hospital_turn: Vector3=CHASHMASOR_HOSPITAL.approach_turn
+	var hospital_road: Vector3=CHASHMASOR_HOSPITAL.road_link
+	if at.x>=hospital_turn.x-.78 and at.x<=hospital_road.x and absf(at.z-hospital_turn.z)<1.02: return &"gravel"
 	var road:=road_sample(at.x,at.z)
 	if road.x<road.z: return &"gravel"
 	return &"ground"
@@ -394,6 +406,7 @@ static func points() -> Array[Dictionary]:
 		for home in site.homes: result.append({"id":home.id,"name":home.name,"position":Vector3(home.center.x,site.level,home.center.y)})
 	result.append(CHASHMASOR_SCHOOL.duplicate(true))
 	result.append(CHASHMASOR_PUBLIC_RECEPTION.duplicate(true))
+	result.append(CHASHMASOR_HOSPITAL.duplicate(true))
 	for place in LANDMARKS: result.append(place.duplicate(true))
 	return result
 

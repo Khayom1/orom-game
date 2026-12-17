@@ -447,10 +447,10 @@ func _maps() -> void:
 	_map=MapView.new(); _map.position=Vector2(0,128); _map.size=Vector2(480,668)
 	content.add_child(_map)
 	_map.selected.connect(func(_id:String):_update_map())
-	_button(content,"+",Rect2(393,151,65,62),func():_map.set_zoom(_map.zoom*1.3),Color.WHITE,32)
-	_button(content,"−",Rect2(393,222,65,62),func():_map.set_zoom(_map.zoom/1.3),Color.WHITE,32)
-	_button(content,"Ҳама",Rect2(20,707,110,62),func():_map.follow=false;_map.center=Vector2(0,1000);_map.set_zoom(.30),Color.WHITE,20)
-	_button(content,"◎",Rect2(393,707,65,62),func():_map.follow=true;_update_map(),Color.WHITE,32)
+	_map.bind_overlay(_button(content,"+",Rect2(393,151,65,62),func():_map.zoom_button(1.3),Color.WHITE,32))
+	_map.bind_overlay(_button(content,"−",Rect2(393,222,65,62),func():_map.zoom_button(1.0/1.3),Color.WHITE,32))
+	_map.bind_overlay(_button(content,"Ҳама",Rect2(20,707,110,62),func():_map.follow=false;_map.center=Vector2(0,1000);_map.set_zoom(.30),Color.WHITE,20))
+	_map.bind_overlay(_button(content,"◎",Rect2(393,707,65,62),func():_map.follow=true;_update_map(),Color.WHITE,32))
 	_map_distance=_paragraph(content,"Ҷойеро интихоб кунед.",Rect2(25,805,430,62),21)
 	_button(content,"Соҳил",Rect2(20,882,137,51),func():_map.destination="beach";_update_map(),Color("e2eaf4"),18)
 	_button(content,"Меҳмонхона",Rect2(167,882,147,51),func():_map.destination="lodge0";_update_map(),Color("e2eaf4"),18)
@@ -472,7 +472,14 @@ func _update_map() -> void:
 		if point.id==_map.destination:
 			if point.get("kind") in MapView.CIVIC_KINDS:
 				var distance: float = phone.player.global_position.distance_to(point.entrance)
-				var approach := "то пандус пиёда." if point.kind == "public_reception" else "то даромад пиёда."
+				if point.kind == "hospital":
+					# The accessible route bends around the hospital and ramp rails.
+					# Show its length, not the shorter diagonal through the walls.
+					var path: Array[Vector3] = _map._civic_path(point)
+					distance = 0.0
+					for i in range(1,path.size()):
+						distance += path[i-1].distance_to(path[i])
+				var approach := "то пандус пиёда." if point.kind in ["public_reception","hospital"] else "то даромад пиёда."
 				_map_distance.text = "%s · %.0f м\nЧашмасор · %s" % [point.name, distance, approach]
 				break
 			var position: Vector3=point.position

@@ -4,13 +4,19 @@ signal selected(id: String)
 const Shore = preload("res://game/shore.gd")
 const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
-const HERD_BUTTON := Rect2(20,23,146,62)
-const SCHOOL_BUTTON := Rect2(180,23,170,62)
-const RECEPTION_BUTTON := Rect2(180,94,170,62)
-const SCHOOL_INK := Color("136462")
-const RECEPTION_INK := Color("244f82")
-const CIVIC_KINDS := ["school", "public_reception"]
+const HERD_BUTTON := Rect2(20,23,170,62)
+const SCHOOL_BUTTON := Rect2(204,23,170,62)
+const HOSPITAL_BUTTON := Rect2(20,94,170,62)
+const RECEPTION_BUTTON := Rect2(204,94,170,62)
+const CIVIC_ZOOM := 3.5
 const RECEPTION_SIZE := Vector2(6.2,8.64) # X/Z after the west-facing rotation.
+# Use the same key for pin, shortcut, drawing and hit testing. Only show a
+# shortcut when its point is present in the live district provider.
+const CIVIC_KINDS := {
+	"school": {"button":SCHOOL_BUTTON, "ink":Color("136462"), "fill":Color("639892"), "size":Vector2(8,14)},
+	"public_reception": {"button":RECEPTION_BUTTON, "ink":Color("244f82"), "fill":Color("718ead"), "size":RECEPTION_SIZE},
+	"hospital": {"button":HOSPITAL_BUTTON, "ink":Color("a02c54"), "fill":Color("cb899e"), "size":Rural.CHASHMASOR_HOSPITAL.footprint}
+}
 var _civic_panel: StyleBoxFlat
 var _pasture: Node
 var _herd_panel: StyleBoxFlat
@@ -23,7 +29,7 @@ const _TILE_ROWS := ceili(Rural.BOUNDS.end.y / _TILE_METRES) - _FIRST_ROW
 var player_position := Vector3.ZERO
 var heading := 0.0
 var center := Vector2(-1,24)
-var zoom := 3.5
+var zoom := CIVIC_ZOOM
 var follow := true
 var points: Array[Dictionary] = []
 var destination := ""
@@ -31,6 +37,7 @@ var _drag := false
 var _mouse_tap := false
 var _touch_tap := false
 var _touches := {}
+var _overlay_buttons: Array[Button] = []
 var _last := Vector2.ZERO
 var _font: Font
 var _tile_colors := PackedColorArray()
@@ -67,6 +74,29 @@ func set_zoom(value: float, focus := Vector2(-1,-1)) -> void:
 	zoom = clampf(value,0.18,22.0)
 	center = anchor-(where-size*0.5)/zoom
 	queue_redraw()
+
+func zoom_button(factor: float) -> void:
+	var value := zoom*factor
+	var focus := Vector2(-1,-1)
+	# Keep both the hospital and its ramp in frame when zooming in. Wheel
+	# and two-finger gestures retain their own pointer-based anchors.
+	if not follow and destination == Rural.CHASHMASOR_HOSPITAL.id and maxf(zoom,value) > CIVIC_ZOOM:
+		var turn: Vector3 = Rural.CHASHMASOR_HOSPITAL.approach_turn
+		var p := world_to_map(Vector2(turn.x,turn.z))
+		if Rect2(Vector2.ZERO,size).has_point(p) and p.y > HOSPITAL_BUTTON.end.y:
+			focus = p
+	set_zoom(value,focus)
+
+func bind_overlay(button: Button) -> void:
+	# Phone.handle_input forwards raw contacts over the entire map rectangle.
+	# Standard buttons use mouse clicks; route their touch contacts through
+	# the same tap/drag/pinch and cancellation checks as the pins underneath.
+	_overlay_buttons.append(button)
+	button.gui_input.connect(_overlay_contact.bind(button))
+
+func _overlay_contact(event: InputEvent, button: Button) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		_input_map(event.xformed_by(Transform2D(0.0,button.global_position-global_position)))
 
 func update_world(at: Vector3, yaw: float, places: Array[Dictionary]) -> void:
 	player_position = at
@@ -210,18 +240,23 @@ func _school_target() -> Dictionary:
 
 func _show_civic(point: Dictionary) -> void:
 	var site: Vector3 = point.position
-	var link: Vector3 = point.road_link
 	destination = point.id
 	follow = false
-	# Both shortcuts frame the same village loop, on opposite sides of it.
-	center = Vector2(link.x + signf(link.x-site.x)*12.0, site.z)
-	set_zoom(3.5)
+	# Keep the village loop still when switching between the three pins.
+	center = Vector2(site.x,site.z)
+	for village in Rural.VILLAGES:
+		if village.region.has_point(Vector2i(center)):
+			center = village.center
+			break
+	set_zoom(CIVIC_ZOOM)
 	selected.emit(destination)
 
 func _school_path(school: Dictionary) -> Array[Vector3]:
 	return _civic_path(school)
 
 func _civic_path(point: Dictionary) -> Array[Vector3]:
+	if point.kind == "hospital":
+		return _hospital_path(point)
 	var link: Vector3 = point.road_link
 	var entry: Vector3 = point.entrance
 	var site: Vector3 = point.position
@@ -252,9 +287,91 @@ func _civic_path(point: Dictionary) -> Array[Vector3]:
 		path.append(entry)
 	return path
 
-func _draw_civic_icon(at: Vector2, ink: Color, cutout: Color, is_school: bool) -> void:
+func _waypoint(path: Array[Vector3], at: Vector3) -> void:
+	# Suppress repeated road-graph endpoints and zero-length legs at arrival.
+	var last: Vector3 = path.back()
+	if not Vector2(last.x,last.z).is_equal_approx(Vector2(at.x,at.z)):
+		path.append(at)
+
+func _hospital_exit(path: Array[Vector3], site: Vector3, door: Vector3) -> void:
+	# The building is rotated by PI. Use the two interior openings and the
+	# centre of the accessible portal, not a diagonal through a partition.
+	var local := Vector2(site.x-player_position.x,site.z-player_position.z)
+	if local.y < 0.70:
+		var aisle := site.z + (0.82 if local.x > 0 else 0.52)
+		var opening := site.x - (1.85 if local.x > 0 else -1.85)
+		if local.y < -0.35 and absf(player_position.x-opening) > 0.45:
+			_waypoint(path,Vector3(player_position.x,door.y,aisle))
+			_waypoint(path,Vector3(opening,door.y,aisle))
+		_waypoint(path,Vector3(opening,door.y,site.z-1.63))
+		_waypoint(path,Vector3(site.x,door.y,site.z-1.63))
+	elif absf(local.x) > 2.5:
+		# Use opposite sides of the counter for staff and visitors.
+		var aisle := site.z - (1.05 if local.x < 0 and local.y < 1.65 else 2.97)
+		_waypoint(path,Vector3(player_position.x,door.y,aisle))
+		_waypoint(path,Vector3(site.x,door.y,aisle))
+	_waypoint(path,door)
+
+func _hospital_path(point: Dictionary) -> Array[Vector3]:
+	var site: Vector3 = point.position
+	var half: Vector2 = point.footprint * 0.5
+	var link: Vector3 = point.road_link
+	var turn: Vector3 = point.approach_turn
+	var entry: Vector3 = point.entrance
+	var door: Vector3 = point.doorway
+	var here := player_position
+	var path: Array[Vector3] = [here]
+	# A route may be requested before leaving one of the existing halls.
+	# Join its real doorway and footpath first, not an exterior wall.
+	var school := Rural.CHASHMASOR_SCHOOL
+	var reception := Rural.CHASHMASOR_PUBLIC_RECEPTION
+	if absf(here.x-school.position.x) <= 4.0 and absf(here.z-school.position.z) <= 7.0:
+		_waypoint(path,school.position+Vector3(4.0,0.14,0))
+		_waypoint(path,school.entrance)
+		here = school.entrance
+	elif absf(here.x-reception.position.x) <= RECEPTION_SIZE.x*0.5 and absf(here.z-reception.position.z) <= RECEPTION_SIZE.y*0.5:
+		path = _civic_path(reception)
+		here = reception.entrance
+	if absf(here.x-site.x) <= half.x and absf(here.z-site.z) <= half.y:
+		_hospital_exit(path,site,door)
+	elif absf(here.x-entry.x) <= 0.86 and here.z >= turn.z and here.z <= door.z:
+		pass # Already between the rails. Don't turn back beyond the ramp.
+	else:
+		# The surveyed bend is 70 cm outside the rail ends. Keep it even
+		# when the visitor joins the footway partway along its length.
+		if here.z >= link.z-3.0 and here.z <= door.z and here.x >= site.x-half.x-3.0 and here.x <= link.x:
+			_waypoint(path,Vector3(here.x,turn.y,turn.z))
+		elif here.x < site.x-half.x and here.x >= site.x-half.x-3.0 and absf(here.z-site.z) <= half.y+1.0:
+			_waypoint(path,Vector3(here.x,turn.y,turn.z))
+		elif absf(here.x-link.x) <= 38.0 and here.z > door.z and here.z <= link.z+96.0:
+			# Leaving school uses the west lane, not a straight line through
+			# the hospital. From the east side rejoin the valley spine.
+			if here.x < link.x-Rural.ROAD_HALF_WIDTH:
+				var lane_x := maxf(here.x,school.road_link.x)
+				_waypoint(path,Vector3(lane_x,link.y,here.z))
+				_waypoint(path,Vector3(lane_x,link.y,link.z))
+			else:
+				if here.x > link.x+Rural.ROAD_HALF_WIDTH:
+					_waypoint(path,Vector3(link.x,link.y,here.z))
+				_waypoint(path,link)
+		else:
+			for at in _route_for(link):
+				_waypoint(path,at)
+		_waypoint(path,turn)
+	_waypoint(path,entry)
+	return path
+
+func _draw_civic_icon(at: Vector2, ink: Color, cutout: Color, kind: String) -> void:
 	# Vector strokes keep the icon independent of emoji fonts.
-	if not is_school:
+	if kind == "hospital":
+		draw_colored_polygon(PackedVector2Array([at+Vector2(0,-5),at+Vector2(3,-8),
+			at+Vector2(7,-8),at+Vector2(10,-5),at+Vector2(10,-1),at+Vector2(8,2),
+			at+Vector2(0,9),at+Vector2(-8,2),at+Vector2(-10,-1),at+Vector2(-10,-5),
+			at+Vector2(-7,-8),at+Vector2(-3,-8)]),ink)
+		draw_polyline(PackedVector2Array([at+Vector2(-8,-1),at+Vector2(-4,-1),
+			at+Vector2(-2,-4),at+Vector2(1,3),at+Vector2(3,-1),at+Vector2(8,-1)]),cutout,1.6,true)
+		return
+	if kind == "public_reception":
 		draw_colored_polygon(PackedVector2Array([at+Vector2(-8,-6),at+Vector2(0,-9),
 			at+Vector2(8,-6),at+Vector2(7,2),at+Vector2(4,6),at+Vector2(0,9),
 			at+Vector2(-4,6),at+Vector2(-7,2)]),ink)
@@ -269,19 +386,23 @@ func _draw_civic_icon(at: Vector2, ink: Color, cutout: Color, is_school: bool) -
 
 func _civic_label(p: Vector2, title: String) -> Rect2:
 	var width := _font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
+	# At the village scale the hospital is just below the shortcuts. Put
+	# its label to the side so neither the controls nor ramp path cover it.
+	if p.y < HOSPITAL_BUTTON.end.y+94:
+		var left := p.x-width-38
+		return Rect2(Vector2(left if left >= 0 else p.x+24,p.y-12),Vector2(width+14,25))
 	return Rect2(p-Vector2(width*0.5+7,49),Vector2(width+14,25))
 
 func _draw_civic(point: Dictionary, labels: Array[Rect2]) -> void:
 	var site: Vector3 = point.position
 	var p := world_to_map(Vector2(site.x,site.z))
 	var active: bool = destination == point.id
-	var is_school: bool = point.kind == "school"
-	var ink := SCHOOL_INK if is_school else RECEPTION_INK
+	var ink: Color = CIVIC_KINDS[point.kind].ink
 	if zoom > 1.0 or active:
 		draw_circle(p+Vector2(0,2),18,Color(0.08,0.2,0.22,0.18))
 		draw_circle(p,17,Color.WHITE)
 		draw_circle(p,15,ink)
-		_draw_civic_icon(p,Color.WHITE,ink,is_school)
+		_draw_civic_icon(p,Color.WHITE,ink,point.kind)
 		if active:
 			draw_arc(p,20,0,TAU,32,Color("428cd7"),2.5,true)
 		if zoom > 2.4 or active:
@@ -296,23 +417,28 @@ func _draw_civic(point: Dictionary, labels: Array[Rect2]) -> void:
 		draw_circle(p,5,ink)
 
 func _draw_civic_shortcut(point: Dictionary) -> void:
-	var is_school: bool = point.kind == "school"
-	var button := SCHOOL_BUTTON if is_school else RECEPTION_BUTTON
-	var ink := SCHOOL_INK if is_school else RECEPTION_INK
+	var button: Rect2 = CIVIC_KINDS[point.kind].button
+	var ink: Color = CIVIC_KINDS[point.kind].ink
 	draw_style_box(_civic_panel,button)
-	_draw_civic_icon(button.position+Vector2(24,31),ink,_civic_panel.bg_color,is_school)
-	draw_string(_font,button.position+Vector2(38,39),str(point.name),HORIZONTAL_ALIGNMENT_CENTER,122,22,ink)
+	_draw_civic_icon(button.position+Vector2(24,31),ink,_civic_panel.bg_color,point.kind)
+	draw_string(_font,button.position+Vector2(38,39),str(point.name),HORIZONTAL_ALIGNMENT_CENTER,122,21,ink)
 
 func _select(at: Vector2) -> void:
 	# The physical phone routes touches over this viewport as raw screen
 	# events, so reuse its drag/pinch-safe map tap rather than a mouse button.
+	for button in _overlay_buttons:
+		if not is_instance_valid(button) or not button.visible or button.disabled: continue
+		if button.get_global_rect().has_point(global_position+at):
+			button.pressed.emit()
+			return
 	if HERD_BUTTON.has_point(at):
 		var herd := _herd_target()
 		if not herd.is_empty():
 			_show_herd(herd)
 			return
-	if SCHOOL_BUTTON.has_point(at) or RECEPTION_BUTTON.has_point(at):
-		var target := _school_target() if SCHOOL_BUTTON.has_point(at) else _civic_target("public_reception")
+	for kind in CIVIC_KINDS:
+		if not CIVIC_KINDS[kind].button.has_point(at): continue
+		var target := _civic_target(kind)
 		if not target.is_empty():
 			_show_civic(target)
 			return
@@ -428,24 +554,34 @@ func _draw() -> void:
 		if zoom <= 1.0: continue
 		var site: Vector3 = point.position
 		var link_at: Vector3 = point.road_link
-		var is_school: bool = point.kind == "school"
-		var footprint := Vector2(8,14) if is_school else RECEPTION_SIZE
+		var footprint: Vector2 = CIVIC_KINDS[point.kind].size
 		var corner := world_to_map(Vector2(site.x,site.z)-footprint*0.5)
-		var front := site.x + signf(link_at.x-site.x)*footprint.x*0.5
-		draw_rect(Rect2(corner,footprint*zoom),Color("639892") if is_school else Color("718ead"))
-		draw_line(world_to_map(Vector2(link_at.x,link_at.z)),world_to_map(Vector2(front,site.z)),Color("fbf4de"),maxf(2,zoom*1.7),true)
+		draw_rect(Rect2(corner,footprint*zoom),CIVIC_KINDS[point.kind].fill)
+		var from := world_to_map(Vector2(link_at.x,link_at.z))
+		var front := Vector2(site.x + signf(link_at.x-site.x)*footprint.x*0.5,site.z)
+		if point.kind == "hospital":
+			var turn: Vector3 = point.approach_turn
+			var bend := world_to_map(Vector2(turn.x,turn.z))
+			draw_line(from,bend,Color("fbf4de"),maxf(2,zoom*1.7),true)
+			from = bend
+			front = Vector2(point.doorway.x,point.doorway.z)
+		draw_line(from,world_to_map(front),Color("fbf4de"),maxf(2,zoom*1.7),true)
+	var person := world_to_map(Vector2(player_position.x,player_position.z))
 	if not target.is_empty():
-		var here := world_to_map(Vector2(player_position.x,player_position.z))
 		var at: Vector3 = target.position
 		var there := world_to_map(Vector2(at.x,at.z))
 		if player_position.z>216 or at.z>216:
 			var path:=_civic_path(target) if target.get("kind") in CIVIC_KINDS else _route_for(at)
 			var route:=PackedVector2Array()
 			for p in path:route.append(world_to_map(Vector2(p.x,p.z)))
-			if route.size()>1:draw_polyline(route,Color("428cd7"),4.0,true)
+			if route.size()>1:
+				draw_polyline(route,Color("428cd7"),4.0,true)
+				if target.get("kind") == "hospital" and zoom > 3.3:
+					draw_circle(route[-1],5,Color("428cd7"))
+					draw_circle(route[-1],2.5,Color.WHITE)
 		else:
-			for i in range(0,20,2): draw_line(here.lerp(there,float(i)/20),here.lerp(there,float(i+1)/20),Color("539cd4"),3,true)
-	var labels: Array[Rect2]=[]
+			for i in range(0,20,2): draw_line(person.lerp(there,float(i)/20),person.lerp(there,float(i+1)/20),Color("539cd4"),3,true)
+	var labels: Array[Rect2]=[Rect2(person-Vector2(21,21),Vector2(42,42))]
 	for point in civic:
 		_draw_civic(point,labels)
 	for point in points:
@@ -458,7 +594,7 @@ func _draw() -> void:
 		if zoom>2.4 and p.y>28 and p.x>0 and p.x<size.x:
 			var title := str(point.get("name",""))
 			var width := _font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
-			for offset in [-19,31,-40,52]:
+			for offset in [-19,31,38,-40,52,29]:
 				var baseline:=p+Vector2(-width*0.5,offset)
 				var bounds:=Rect2(baseline-Vector2(3,16),Vector2(width+6,21))
 				var overlap:=false
@@ -467,7 +603,6 @@ func _draw() -> void:
 				if not overlap:
 					draw_string(_font,baseline,title,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("354a4d"))
 					labels.append(bounds);break
-	var person := world_to_map(Vector2(player_position.x,player_position.z))
 	draw_circle(person,18,Color(0.13,0.48,0.90,0.14))
 	draw_circle(person,10,Color.WHITE)
 	draw_circle(person,7,Color("2289e8"))

@@ -17,6 +17,9 @@ const HighlandStop=preload("res://game/rural_highland_stop.gd")
 const SchoolSite=preload("res://assets/school/school_site.gd")
 const PublicReceptionSite=preload("res://assets/reception/reception_site.gd")
 const SchoolApproach=preload("res://game/school_approach.gd")
+const HospitalApproach=preload("res://game/hospital_approach.gd")
+const HospitalForecourt=preload("res://game/hospital_forecourt.gd")
+const HospitalSite=preload("res://assets/hospital/hospital_site.gd")
 const DECOR_SIZE:=64.0
 const SITE_LOAD:=280.0
 const SITE_UNLOAD:=340.0
@@ -70,6 +73,7 @@ var _landmark_queue: Array[Dictionary]=[]
 var _render_viewports:Array[Viewport]=[]
 var school: Node3D
 var public_reception: Node3D
+var hospital: Node3D
 
 func setup(observer: CharacterBody3D, climate_model: RefCounted, terrain_stream: Node3D) -> void:
 	player=observer;climate=climate_model;stream=terrain_stream
@@ -138,6 +142,7 @@ func _process(delta: float) -> void:
 			if id=="chashmasor":
 				_mount_school(site)
 				_mount_public_reception(site)
+				_mount_hospital(site)
 			var counter:=Service.new();counter.site_id=id;counter.service_kind=site.service_kind
 			counter.position=site.service_counter;add_child(counter)
 			counter.requested.connect(func(key:String,actor:Node3D):service_requested.emit(key,actor))
@@ -156,6 +161,7 @@ func _process(delta: float) -> void:
 			if id=="chashmasor":
 				school=null
 				public_reception=null
+				hospital=null
 			site.queue_free();sites.erase(id)
 		else:
 			site.set_observer(player.global_position);site.update_climate(state)
@@ -168,7 +174,7 @@ func _process(delta: float) -> void:
 			site.configure(Rural.height,climate);site.configure_site(definition);site.incremental_build=true
 			add_child(site);_pending[definition.id]=site
 			site.door_sound.connect(func(p:Vector3,opened:bool):door_sound.emit(p,opened))
-	if is_instance_valid(school) or is_instance_valid(public_reception):
+	if is_instance_valid(school) or is_instance_valid(public_reception) or is_instance_valid(hospital):
 		var cameras := _render_cameras()
 		if is_instance_valid(school):
 			school.set_camera_sources(cameras)
@@ -176,6 +182,9 @@ func _process(delta: float) -> void:
 		if is_instance_valid(public_reception):
 			public_reception.set_camera_sources(cameras)
 			public_reception.update_for_observer(player.global_position)
+		if is_instance_valid(hospital):
+			hospital.set_camera_sources(cameras)
+			hospital.update_for_observer(player.global_position)
 	_update_decor()
 	_update_landmarks()
 	var wind:=float(state.get("wind",.2))
@@ -214,6 +223,24 @@ func _mount_public_reception(site: Node3D) -> void:
 	building.update_for_observer(player.global_position)
 	building.add_child(SchoolApproach.build(7.84,17.0,.98,"ReceptionFootpath"))
 	public_reception=building
+
+func _mount_hospital(site: Node3D) -> void:
+	# Visitor-accessible architecture only. No staffing, medical mechanics,
+	# NPC requests, appointments, remote authority, or save data is added.
+	var definition := Rural.CHASHMASOR_HOSPITAL
+	var at: Vector3 = definition.position
+	at.y = Rural.height(at.x,at.z)
+	var building := HospitalSite.new()
+	building.name="ChashmasorHospital"
+	building.position=site.to_local(at)
+	building.rotation.y=float(definition.yaw)-site.global_rotation.y
+	building.set_camera_sources(_render_cameras())
+	site.add_child(building)
+	building.update_for_observer(player.global_position)
+	var route: Array[Vector3]=[definition.road_link,definition.approach_turn,definition.entrance]
+	building.add_child(HospitalApproach.build(route,building,Rural.height))
+	building.add_child(HospitalForecourt.build(building,Rural.height))
+	hospital=building
 
 func set_water_phase(seconds:float,wind:float) -> void:
 	if _stream_material!=null:
@@ -277,6 +304,9 @@ func ground_height(x: float,z: float) -> float:
 	if is_instance_valid(public_reception):
 		var floor_y: float = public_reception.floor_height_at(Vector3(x,public_reception.global_position.y,z))
 		if is_finite(floor_y): return floor_y
+	if is_instance_valid(hospital):
+		var floor_y: float = hospital.floor_height_at(Vector3(x,hospital.global_position.y,z))
+		if is_finite(floor_y): return floor_y
 	for site in sites.values():
 		if site.nav_region.has_point(Vector2i(roundi(x),roundi(z))): return site.ground_height(x,z)
 	return Rural.walk_height(x,z)
@@ -284,6 +314,7 @@ func ground_height(x: float,z: float) -> float:
 func under_roof(at: Vector3) -> bool:
 	if is_instance_valid(school) and school.under_roof(at): return true
 	if is_instance_valid(public_reception) and public_reception.under_roof(at): return true
+	if is_instance_valid(hospital) and hospital.under_roof(at): return true
 	for site in sites.values():
 		if site.under_roof(at): return true
 	return false
