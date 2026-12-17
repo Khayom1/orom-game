@@ -1,0 +1,13 @@
+# JARVIS 4 — Zebo independent fit and current artifact register
+
+Canon `bog_zebo`, name Зебо, fictional 40 years, gardening, `bog_family_02`; source roster commit `a627ebdb6170a6ca4a9e1199e1f8f0f4a6353f1e` and blob `7927b94e5f5e3a55b0f99c9aedcdb1e4e128b0c0`. MPFB 2.0.18 official CC0 bundled mesh/targets/rig/weights, verified 18 active source payloads mediated by stage-local independently picked controls; no real likeness, age/health judgement, occupation stereotype or technology attached to world data.
+
+Distinct technical GLB `d4b720aef04fdb36754c8167ec3e5601f44cc56cc6f741ad12f91bdf8b549b62`, 1.581728 m and own 53 fitted joints. Equal-height native controls: morphology choice causes 1.968 mm RMS vs separate same-age control, authoring age 10.903 mm RMS vs alternate age otherwise matched, and all 53 rest transforms differ in both. Post-export Mavluda used read-only as independent distinctness control (53/53 different rest transforms and inverse binds, 2.895 mm symmetric nearest-surface RMS at matched auto-scaled height); not a template copied into Zebo. Native 4.6.3 detached fixture 374 positive checks including 118 settled floor ticks. The existing exact result was independently replayed byte-identically, receipt SHA256 `bdbda712beb6237cb7715786768419a231f3a9aacfb71b7dbe2960d9ab2b5323`, and all four raw outputs (mesh points, native rest-world points, joint indices and imported weights) byte-compared. This is a **technical neutral fit only**, no rendered body image, art, clothing or animation.
+
+## Review register at the checked checkpoint
+
+- **6 dressed animated prototypes**: Rustam, Mavluda, Mahina, Mehrzod (B4), Davron (B7) and Said (B12). Unique fictional IDs and 1:1 local artifacts. Current exact versions distributed through owner-authorized private chat attachments/Library receipts only.
+- Munisa: separate frozen static fit and a distinct covered portrait; signed motion/attire/assembly proof not represented as dressed delivery at this checkpoint. Zebo: separate static technical fit above. No other actor counted by these specific assets: **6 + 2 inventoried from 159**.
+- The detached public GitHub branch contains scope-owned evidence, known revision listings and the earlier Rustam R7E distributed two-part review archive at `c26db136f8decf2b9039eac2a8d1c156590ab790`. This revision register does not upload current private GLBs or grant permission to share them and does not go into engine import paths. No claim of main/game integration. No APK, world, real saves, CI dispatch, merger, distribution or production acceptance.
+
+**0/40 households fully complete.**
