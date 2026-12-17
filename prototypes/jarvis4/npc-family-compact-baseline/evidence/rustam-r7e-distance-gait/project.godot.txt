@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Detached Rustam motion contact probe"
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+[rendering]
+renderer/rendering_method="mobile"

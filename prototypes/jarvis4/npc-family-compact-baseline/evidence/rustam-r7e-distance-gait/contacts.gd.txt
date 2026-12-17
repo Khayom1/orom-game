@@ -1,0 +1,169 @@
+extends SceneTree
+# Bare 1.7 m capsule walking on an inert test slab, without world dependencies.
+var body: CharacterBody3D
+var model: Node3D
+var skeleton: Skeleton3D
+var player: AnimationPlayer
+var tests := 0
+var errors: Array[String] = []
+var shoes: Dictionary = {}
+var result: Dictionary = {}
+var input_path: String
+var output_path: String
+var speed := 1.4
+var ticks := 0
+var correction := true
+var fps := 60.0
+var max_visual_offset := 0.
+
+func _initialize():
+    var args := OS.get_cmdline_user_args()
+    input_path = args[0]
+    output_path = args[1]
+    if args.size() > 2: speed = float(args[2])
+    if args.size() > 3: correction = args[3] != "raw"
+    if args.size() > 4: fps = float(args[4])
+    call_deferred("run")
+
+func check(ok: bool, msg: String):
+    tests += 1
+    if not ok:
+        if errors.size() < 10: errors.append(msg)
+        print("FAIL ",msg)
+
+func obstacle(name_: String, size: Vector3, pos: Vector3):
+    var block := StaticBody3D.new()
+    block.name = name_
+    var hit := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = size
+    hit.shape = shape
+    block.add_child(hit)
+    root.add_child(block)
+    block.global_position = pos
+
+func read_shoe(meshnode: MeshInstance3D):
+    var arr := meshnode.mesh.surface_get_arrays(0)
+    var vertices: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+    var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+    var joint: int = bones[0]
+    var stride := int(bones.size() / vertices.size())
+    var rigid := true
+    for i in range(vertices.size()):
+        if bones[i*stride] != joint or abs(weights[i*stride]-1.) > .0001: rigid = false
+    check(rigid,"sole is not unit-weight rigid")
+    var s: Skin = meshnode.skin
+    var bn := str(s.get_bind_name(joint))
+    var index := skeleton.find_bone(bn) if bn != "" else s.get_bind_bone(joint)
+    check(index >= 0,"unmapped sole")
+    bn = str(skeleton.get_bone_name(index))
+    print("SOLE ",meshnode.name," -> ",bn," verts ",vertices.size(), " bind ", joint)
+    var side := "L" if "L Foot" in bn else "R"
+    check(bn == "Bip01 "+side+" Foot","binding expected foot, got "+bn)
+    shoes[side] = {"vertices":vertices,"offset":s.get_bind_pose(joint),"bone":index,"max_error":0.,"contact_samples":0,"low":100.,"high":-100.,"lift":-100.}
+
+func check_shoe(side: String, phase: float):
+    var data: Dictionary = shoes[side]
+    var tx: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(data.bone) * data.offset
+    var verts: PackedVector3Array = tx * (data.vertices as PackedVector3Array)
+    var lo := 100.
+    for pt in verts:
+        lo = minf(lo,pt.y)
+    if phase <= .54:
+        data.low = minf(data.low,lo)
+        data.high = maxf(data.high,lo)
+    if phase >= .10 and phase <= .415:
+        if not data.has("first"):data["first"] = verts.duplicate()
+        var prev: PackedVector3Array = data.first
+        for i in range(verts.size()):
+            data.max_error = maxf(data.max_error,prev[i].distance_to(verts[i]))
+        data.contact_samples += 1
+    data.lift = maxf(data.lift,lo)
+    shoes[side] = data
+
+func run():
+    obstacle("floor",Vector3(7,.12,8),Vector3(0,-.06,0))
+    obstacle("wall",Vector3(3,3,.20),Vector3(0,1.5,1.7))
+    body = CharacterBody3D.new()
+    body.collision_layer = 4
+    body.collision_mask = 1 | 2 | 4 | 16
+    body.floor_snap_length = .45
+    var shape := CapsuleShape3D.new()
+    shape.radius = .30
+    shape.height = 1.7
+    var hit := CollisionShape3D.new()
+    hit.shape = shape
+    hit.position.y = .85
+    body.add_child(hit)
+    root.add_child(body)
+    var doc := GLTFDocument.new()
+    var state := GLTFState.new()
+    state.set_handle_binary_image(GLTFState.HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED)
+    var code := doc.append_from_file(input_path,state)
+    if code != OK:
+        push_error("Cannot read GLB");quit(2);return
+    model = doc.generate_scene(state,fps,false,true)
+    body.add_child(model)
+    skeleton = model.find_children("*","Skeleton3D",true,false)[0]
+    player = model.find_children("*","AnimationPlayer",true,false)[0]
+    print("CLIPS ",player.get_animation_list())
+    for obj in model.find_children("*","MeshInstance3D",true,false):
+        if "molded rubber outsole" in str(obj.name):
+            read_shoe(obj)
+    if shoes.size()!=2:
+        push_error("Expected two shoes"); quit(3);return
+    await physics_frame
+    await physics_frame
+    player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    player.play("walk",0)
+    var duration := player.get_animation("walk").length
+    check(abs(duration-.8)<.0001,"walk duration")
+    var positions := []
+    var centres := []
+    var wall_contact := false
+    for n in range(73):
+        if n>0:
+            await physics_frame
+            body.velocity = Vector3(0,-.5 if body.is_on_floor() else body.velocity.y - 18./60.,speed)
+            body.move_and_slide()
+            ticks += 1
+            check(body.is_on_floor(),"missing floor: "+str(n))
+            if body.is_on_wall():wall_contact=true
+        if correction and body.is_on_floor():
+            # Only the visual child follows the supporting plane. A fractional
+            # mm solver residual must not feed back to the physics body.
+            var from := body.global_position + Vector3.UP*.15
+            var ray := PhysicsRayQueryParameters3D.create(from,from-Vector3.UP*.3,1,[body.get_rid()])
+            var hit_: Dictionary = body.get_world_3d().direct_space_state.intersect_ray(ray)
+            if not hit_.is_empty() and hit_.normal.y>.9999:
+                model.position.y = clampf(hit_.position.y-body.global_position.y,-.01,.01)
+                max_visual_offset = maxf(max_visual_offset,absf(model.position.y))
+        var clip_time := fposmod(float(n)/60.,duration)
+        player.seek(clip_time,true)
+        player.advance(0.)
+        skeleton.force_update_all_bone_transforms()
+        if n<=48:
+            centres.append([n,body.position.x,body.position.y,body.position.z])
+            var phase := float(n)/48.
+            check_shoe("L",fposmod(phase,1.0));check_shoe("R",fposmod(phase+.5,1.0))
+        positions.append(body.position.z)
+    print("CENTRES ",JSON.stringify(centres))
+    var shape_stats := {}
+    for side in shoes:
+        var entry: Dictionary=shoes[side]
+        var stats := {"n":entry.contact_samples,"vertices":entry.vertices.size(),"slip_mm":entry.max_error*1000.,"min_mm":entry.low*1000.,"max_mm":entry.high*1000.,"swing_mm":entry.lift*1000.}
+        shape_stats[side]=stats
+        check(entry.contact_samples==15,"wrong stance count")
+        check(entry.max_error<.0015,"sole slip "+side)
+        check(abs(entry.low)<.004 and abs(entry.high)<.004,"vertical mismatch "+side)
+        check(entry.lift>.065 and entry.lift<.12,"lift "+side)
+    check(wall_contact,"wall contact")
+    check(abs(body.position.z-1.3)<.005,"is stopped by fixture wall")
+    check(abs(positions[48]-1.12)<.002,"unblocked stride distance")
+    check(abs(positions[72]-positions[65])<.0001,"no creep through wall")
+    result={"motion_bake_fps":fps,"floor_probe_correction":correction,"max_visual_offset_mm":max_visual_offset*1000.,"sha256":FileAccess.get_sha256(input_path),"engine":Engine.get_version_info().string,"physics":ProjectSettings.get_setting("physics/3d/physics_engine"),"ticks":ticks,"speed":speed,"tests":tests,"errors":errors,"shoes":shape_stats,"stride_z":positions[48],"wall_stop_z":body.position.z,"wall_contact":wall_contact,"note":"Single detached 1.7 x 0.3 m capsule, inert slab/wall. Foot contact from actual GLB skin joint transforms and rigid per-vertex bind. No game mount, full crowd, device or ragdoll. Contact measured during first unblocked cycle only; wall tested separately."}
+    print(JSON.stringify(result))
+    var f:=FileAccess.open(output_path,FileAccess.WRITE)
+    f.store_string(JSON.stringify(result,"  ")+"\n");f.close()
+    quit(0 if errors.is_empty() else 4)

@@ -1,0 +1,34 @@
+{
+  "asset_sha256": "bb26fb0f492ff099a712c8118d46cf187377254444beda5f61d70132fb97fb61",
+  "distance_driven": true,
+  "end_z": 3.49702382087708,
+  "engine": "4.6.3-stable (official)",
+  "errors": [],
+  "flat_range_mm": [
+    -0.116021299618296,
+    0.0000806284177201633
+  ],
+  "idle_tick": 172,
+  "max_post_touch_displacement_mm": 2.62223789468408,
+  "max_sole_3d_delta_mm": 0.136021713842638,
+  "max_unauthorized_body_shift_m": 0.0,
+  "plant_samples": 102,
+  "plant_windows": 7,
+  "scope": "Headless detached straight walk only. Horizontal authorities identical. Body floor/wall proxy, 60 Hz, rigid sole bounds. No turn, variable terrain, garment, render, device, stock runtime or post-impact foot quality claim.",
+  "speed_schedule": [
+    0.7,
+    1.05,
+    1.4,
+    1.75,
+    1.2,
+    1.55,
+    1.0,
+    1.85
+  ],
+  "step_ticks": 24,
+  "tests": 465,
+  "ticks": 225,
+  "trace_sha256": "7dfaa03ea2ed1183aeca34ea26b9daca99d1715407fdf585a8f78dc1b2eccddd",
+  "visual_body_offset_max_mm": 1.78905122447759,
+  "wall_tick": 169
+}

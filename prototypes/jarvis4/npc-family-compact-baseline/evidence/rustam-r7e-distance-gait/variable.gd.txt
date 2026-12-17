@@ -1,0 +1,89 @@
+extends "res://contacts.gd"
+const Driver = preload("res://distance_gait.gd")
+func run():
+    obstacle("floor", Vector3(7,.12,12),Vector3(0,-.06,1))
+    obstacle("wall", Vector3(3,3,.20),Vector3(0,1.5,3.9))
+    body=CharacterBody3D.new()
+    body.collision_layer=4;body.collision_mask=1|2|4|16;body.floor_snap_length=.45
+    var capsule:=CapsuleShape3D.new()
+    capsule.radius=.30;capsule.height=1.70
+    var hit:=CollisionShape3D.new()
+    hit.shape=capsule;hit.position.y=.85;body.add_child(hit);root.add_child(body)
+    var doc:=GLTFDocument.new()
+    var state:=GLTFState.new()
+    state.set_handle_binary_image(GLTFState.HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED)
+    if doc.append_from_file(input_path,state)!=OK:quit(2);return
+    model=doc.generate_scene(state,60.,false,true)
+    body.add_child(model)
+    skeleton=model.find_children("*","Skeleton3D",true,false)[0]
+    player=model.find_children("*","AnimationPlayer",true,false)[0]
+    for obj in model.find_children("*","MeshInstance3D",true,false):
+        if "molded rubber outsole" in str(obj.name):read_shoe(obj)
+    check(shoes.size()==2,"two rigid sole shells")
+    var driver:=Driver.new()
+    check(driver.bind(model,player),"driver bind")
+    var starts: Dictionary={}
+    var max_error: float=0.
+    var min_height:=1.
+    var max_height:=-1.
+    var flat_count:=0
+    var contact_groups := 0
+    var first_block := -1
+    var positions:=PackedFloat32Array()
+    var speed_schedule:=[.70,1.05,1.40,1.75,1.2,1.55,1.0,1.85]
+    var first_idle := -1
+    var max_body_shift := 0.
+    var max_visual_raise := 0.
+    var max_final_drift := 0.
+    var start_block_pos:=Vector3.ZERO
+    await physics_frame
+    for tick in range(225):
+        await physics_frame
+        var hz:=60.
+        var cmd:float=speed_schedule[mini(7,int(tick/24.0))]
+        body.velocity=Vector3(0,-.5 if body.is_on_floor() else body.velocity.y - 18./hz,cmd)
+        body.move_and_slide()
+        var before:=body.global_position
+        var phase:=driver.advance(body,Vector3.BACK,1./hz,correction)
+        max_body_shift=maxf(max_body_shift,before.distance_to(body.global_position))
+        max_visual_raise=maxf(max_visual_raise,absf(driver.visual_raise))
+        skeleton.force_update_all_bone_transforms()
+        positions.append(body.position.z)
+        check(body.is_on_floor(),"floor support")
+        check(body.position.z<3.506,"wall bounds")
+        if body.is_on_wall() and first_block<0:
+            first_block=tick;start_block_pos=before
+        if first_block>=0:
+            max_final_drift=maxf(max_final_drift,start_block_pos.distance_to(before))
+            if driver.standing and first_idle<0:first_idle=tick
+            continue
+        for side in ["L","R"]:
+            var f:=fposmod(phase+(0. if side=="L" else .5),1.)
+            if f<.10 or f>.415:
+                starts.erase(side);continue
+            var obs:Dictionary=shoes[side]
+            var tx:Transform3D=skeleton.global_transform*skeleton.get_bone_global_pose(obs.bone)*obs.offset
+            var points:PackedVector3Array=tx*(obs.vertices as PackedVector3Array)
+            if not starts.has(side):
+                contact_groups+=1
+                starts[side]=points.duplicate()
+            var ref:PackedVector3Array=starts[side]
+            var low:=1.
+            for i in range(points.size()):
+                max_error=maxf(max_error,ref[i].distance_to(points[i]))
+                low=minf(low,points[i].y)
+            min_height=minf(min_height,low);max_height=maxf(max_height,low)
+            flat_count+=1
+    var hash:=HashingContext.new()
+    hash.start(HashingContext.HASH_SHA256);hash.update(positions.to_byte_array())
+    check(first_block>0 and first_block<205,"wall reached and stopped")
+    check(first_idle>first_block and player.current_animation=="idle","idle after block")
+    check(max_body_shift==0.,"visual authority leak")
+    check(max_final_drift<.005,"post-wall displacement")
+    check(contact_groups>=6 and flat_count>=72,"not enough planted samples")
+    check(max_error<.002,"stationary sole error")
+    check(max_height<.001 and min_height>-.001,"flat contact height")
+    result={"asset_sha256":FileAccess.get_sha256(input_path),"engine":Engine.get_version_info().string,"distance_driven":correction,"speed_schedule":speed_schedule,"step_ticks":24,"ticks":225,"tests":tests,"errors":errors,"wall_tick":first_block,"idle_tick":first_idle,"end_z":body.position.z,"max_post_touch_displacement_mm":max_final_drift*1000.,"visual_body_offset_max_mm":max_visual_raise*1000.,"max_unauthorized_body_shift_m":max_body_shift,"trace_sha256":hash.finish().hex_encode(),"plant_windows":contact_groups,"plant_samples":flat_count,"max_sole_3d_delta_mm":max_error*1000.,"flat_range_mm":[min_height*1000.,max_height*1000.],"scope":"Headless detached straight walk only. Horizontal authorities identical. Body floor/wall proxy, 60 Hz, rigid sole bounds. No turn, variable terrain, garment, render, device, stock runtime or post-impact foot quality claim."}
+    var file:=FileAccess.open(output_path,FileAccess.WRITE)
+    file.store_string(JSON.stringify(result,"  ")+"\n");file.close()
+    print(JSON.stringify(result));quit(0 if errors.is_empty() else 4)
