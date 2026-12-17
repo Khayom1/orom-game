@@ -1,0 +1,126 @@
+{
+  "art_trim": "2007 Classic II",
+  "checks": [
+    {
+      "detail": null,
+      "id": "actual visitor road streamed",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "id": "hash-checked locked near model",
+      "ok": true
+    },
+    {
+      "detail": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "id": "frozen Astra exact model attached",
+      "ok": true
+    },
+    {
+      "detail": {
+        "applied_total_wheel_nm": 0.0,
+        "audio_load": 0.0,
+        "audio_overrun": 0.0,
+        "audio_rpm_norm": 0.119230410447677,
+        "condition_factors": {
+          "brakes": 1.0,
+          "engine": 1.0,
+          "steering": 1.0,
+          "suspension": 1.0,
+          "tires": 1.0,
+          "transmission": 1.0
+        },
+        "condition_revision": 75,
+        "contact_count": 4,
+        "drive_permission": "drive",
+        "engine_load": 0.0,
+        "engine_rpm": 774.999488070269,
+        "engine_running": true,
+        "forward_speed_m_s": 0.0000328118876495864,
+        "fuel_ml": 52000,
+        "fuel_type": "petrol",
+        "gear": 0,
+        "hold": "",
+        "hull_contacts": 0,
+        "instance_id": "lr127_detached_demo01",
+        "odometer_mm": 0,
+        "proposed_total_wheel_nm": 0.0,
+        "sample": 74,
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "wheel_spin_rad_s": [
+          -0.0000293904946916557,
+          -0.0000293904946916558,
+          0.0,
+          0.0
+        ]
+      },
+      "id": "actual pavement parked, four grounded wheels",
+      "ok": true
+    },
+    {
+      "detail": {
+        "clean_four_contact_frames": 240,
+        "peak_speed_mps": 3.11410546302795,
+        "position": "(308.1163, 92.53524, 1485.8)",
+        "travelled_m": 6.38381958007812
+      },
+      "id": "actual Y-up road forward west, no sideways pose drive",
+      "ok": true
+    },
+    {
+      "detail": {
+        "applied_total_wheel_nm": 0.0,
+        "audio_load": 0.000000000054521156357731,
+        "audio_overrun": 0.00000000000617706784639712,
+        "audio_rpm_norm": 0.119230769230769,
+        "condition_factors": {
+          "brakes": 1.0,
+          "engine": 1.0,
+          "steering": 1.0,
+          "suspension": 1.0,
+          "tires": 1.0,
+          "transmission": 1.0
+        },
+        "condition_revision": 475,
+        "contact_count": 4,
+        "drive_permission": "drive",
+        "engine_load": 0.00000000000000341448117674958,
+        "engine_rpm": 774.999999999997,
+        "engine_running": true,
+        "forward_speed_m_s": 0.00000202954561245861,
+        "fuel_ml": 51999,
+        "fuel_type": "petrol",
+        "gear": 1,
+        "hold": "",
+        "hull_contacts": 0,
+        "instance_id": "lr127_detached_demo01",
+        "odometer_mm": 6943,
+        "proposed_total_wheel_nm": 0.0,
+        "sample": 474,
+        "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+        "wheel_spin_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "id": "actual road brakes reach a stop",
+      "ok": true
+    },
+    {
+      "detail": 0.0,
+      "id": "parked stays in place on true road",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "id": "no scope change in existing gameplay fleet",
+      "ok": true
+    }
+  ],
+  "controlled_probe_not_main_player_car": true,
+  "scene": "Stock OROM Main, temporary LR127 rig on real Chashmasor road",
+  "simulated_exact_trim_key": "astra_g_classic2_2007_pl_z16xep_mt5",
+  "source_near_sha256": "46298a70455e7b427a520cd5b892efaaca06c0bde2d472af97ddaae959ab56aa"
+}
