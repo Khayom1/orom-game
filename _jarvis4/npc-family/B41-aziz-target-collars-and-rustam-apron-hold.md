@@ -1,0 +1,10 @@
+# B41 — Aziz exact target-renderer collar; Rustam apron hold
+
+17 December 2026, 12:40 UTC · Detached visual verification only · minimum 70/100.
+
+- Actual fully clothed Aziz N01 and original F04 were compared on the exact same approved ordinary native cameras, neutral pose, and actual walk through signed phase .375. Seeded Forward Mobile/Vulkan desktop llvmpipe was independently repeated; N01 front/head/collar files match byte-for-byte, signed-wide differs by only one code in 69 pixels. Fresh GL all four match the existing exact comparison. No cold N01 or hardware test. Two lower-profile native target effects remain distinct:
+  1. A genuine local art change: in the matched actual Mobile collar walk view, cream edge RMS 3.233→0.277 px and teal edges 1.765→0.495 / 2.304→1.043 px. The real small opening silhouette remains.
+  2. A backend effect shared by both asset revisions: Mobile skin is paler and eyes show readable irises relative to GL. Do not count that as art improvement. Independent complete native comparison estimated F04 Mobile 60, N01 Mobile 61. All 16 hashes and 35 sealed entries verified; neither passes.
+- Rustam A01 isolated lower apron drape produces a small closer-view fold and softer centre hem, with original actual clip and upper forms unchanged. Native pelvis-relative test at the sampled walking key measures 138.684→138.697 mm, not a meaningful motion improvement. Exact nearest-depth in the ordinary quarter walk confirms that 765 of 979 added apron silhouette pixels replace visible trousers (471 in the knee band); zero boots concealed or previously visible apron lost. No credit for hiding other geometry. The exact draft is a local study held with no regrade, and original clean remains preferred.
+
+Next motion work only as detached analysis of independent lower-panel movement on exact original coverage, not another hem edit or replacing the signed clip. No source model/reference/renderer image in this GitHub update, or new asset accepted, sent, installed, world/stock, protected branch, PR/CI, APK or release.
