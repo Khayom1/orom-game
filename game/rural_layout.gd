@@ -109,6 +109,43 @@ const CHASHMASOR_WALKS := [
 	[Vector2(295,1483), Vector2(295,1488)],
 	[Vector2(280,1495.25), Vector2(280,1572)]
 ]
+# This is a map plan, not a second world generator. The adopted assets,
+# walkways, building points, roads and yard addresses retain their surveyed
+# coordinates. The phone can show the following layers independently.
+const CHASHMASOR_ZONES := [
+	{"id":"south_services","name":"Тандурустӣ ва тиҷорат","zone":"services","bounds":Rect2(244.0,1481.0,75.0,16.0)},
+	{"id":"market_center","name":"Майдони бозор","zone":"market","bounds":Rect2(267.0,1509.3,26.0,18.0)},
+	{"id":"civic_axis","name":"Меҳвари ҷамъиятӣ","zone":"civic","bounds":Rect2(241.0,1527.3,78.0,6.3)},
+	{"id":"green_court","name":"Боғи ҷамъиятӣ","zone":"green","bounds":Rect2(271.0,1533.6,19.1,24.9)},
+	{"id":"west_south_houses","name":"Хонаҳои ҷанубу ғарб","zone":"housing","bounds":Rect2(239.3,1497.6,23.4,16.8)},
+	{"id":"east_south_houses","name":"Хонаҳои ҷанубу шарқ","zone":"housing","bounds":Rect2(297.3,1497.6,23.4,16.8)},
+	{"id":"west_north_houses","name":"Хонаҳои шимолу ғарб","zone":"housing","bounds":Rect2(239.3,1545.6,23.4,16.8)},
+	{"id":"east_community","name":"Чойхона ва устохона","zone":"civic","bounds":Rect2(297.3,1545.6,23.4,16.8)}
+]
+# Empty planning lots are never put in points(), service registration,
+# occupancy, the road graph or building streaming. A map can inspect but
+# must not offer navigation or describe the suggested use as operational.
+const CHASHMASOR_RESERVES := [
+	{"id":"reserve_west_community","name":"Қитъаи захиравӣ: маркази маҳалла","zone":"civic",
+		"status":"reserved","bounds":Rect2(232.0,1516.8,7.1,9.8),"position":Vector3(235.55,92.0,1521.7)},
+	{"id":"reserve_northeast_housing","name":"Қитъаи захиравӣ: манзил","zone":"housing",
+		"status":"reserved","bounds":Rect2(299.0,1568.0,9.7,10.0),"position":Vector3(303.85,92.0,1573.0)}
+]
+# Routes are from the existing nearest main pedestrian junction to a point
+# a standing character can actually reach; e.g. a fountain is not its basin
+# and the shelter is not a promise of an operating bus service.
+const CHASHMASOR_SUPPORT := [
+	{"id":"chashmasor_garden","name":"Боғ ва айвон","kind":"garden","position":CHASHMASOR_GARDEN,
+		"entrance":Vector3(275.35,92,1541),"walk":[Vector3(280,92,1530),Vector3(280,92,1541),Vector3(275.35,92,1541)]},
+	{"id":"chashmasor_fountain","name":"Фаввора","kind":"fountain","position":CHASHMASOR_FOUNTAIN,
+		"entrance":Vector3(283.15,92,1540.4),"walk":[Vector3(280,92,1530),Vector3(280,92,1540.4),Vector3(283.15,92,1540.4)]},
+	{"id":"chashmasor_shelter","name":"Истгоҳи Чашмасор","kind":"shelter","position":CHASHMASOR_SHELTER,
+		"entrance":Vector3(297.2,92,1541.25),"walk":[Vector3(280,92,1530),Vector3(294.78,92,1530),Vector3(294.78,92,1541.25),Vector3(297.2,92,1541.25)]},
+	{"id":"chashmasor_parking","name":"Таваққуфгоҳи меҳмонон","kind":"parking","position":CHASHMASOR_PARKING,
+		"entrance":Vector3(303.0,92,1485.8),"walk":[Vector3(280,92,1483),Vector3(280,92,1485.8),Vector3(303.0,92,1485.8)]}
+]
+
+
 # x,height,z. A road is a surveyed strip with fixed grades, not a floating mesh.
 const BASE_ROADS := [
 	{"id":"valley","name":"Роҳи водӣ","width":3.3,"points":[

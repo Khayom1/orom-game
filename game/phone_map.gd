@@ -5,6 +5,7 @@ const Shore = preload("res://game/shore.gd")
 const Village = preload("res://game/village_layout.gd")
 const Rural = preload("res://game/rural_layout.gd")
 const Anchors = preload("res://game/rural_anchors.gd")
+const TownPlan = preload("res://game/chashmasor_plan_map.gd")
 const HERD_BUTTON := Rect2(20,23,170,62)
 const SCHOOL_BUTTON := Rect2(204,23,170,62)
 const HOSPITAL_BUTTON := Rect2(20,94,170,62)
@@ -54,6 +55,77 @@ var _route_to := Vector3.ZERO
 var _route_points: Array[Vector3] = []
 var _route_ready := false
 var _town_anchors: Dictionary = {}
+var plan_mode := false
+var plan_selection: Dictionary = {}
+var _town_plan: TownPlan
+var _plan_restore: Dictionary = {}
+
+func _plan() -> TownPlan:
+	if _town_plan == null:
+		_town_plan = TownPlan.new()
+	return _town_plan
+
+func toggle_town_plan() -> void:
+	if plan_mode:
+		leave_town_plan()
+		return
+	_plan_restore={"center":center,"zoom":zoom,"follow":follow}
+	plan_mode=true
+	plan_selection.clear()
+	follow=false
+	cancel_gesture()
+	var extent:=_plan().bounds()
+	zoom=clampf(minf((size.x-74)/extent.size.x,(size.y-226)/extent.size.y),.18,22.0)
+	center=extent.get_center()+Vector2(0,-16.0/zoom)
+	queue_redraw()
+
+func leave_town_plan() -> void:
+	if not plan_mode: return
+	plan_mode=false
+	plan_selection.clear()
+	center=_plan_restore.center
+	zoom=_plan_restore.zoom
+	follow=_plan_restore.follow
+	cancel_gesture()
+	queue_redraw()
+
+func is_town_plot(id: String) -> bool:
+	if id != "chashmasor_service" and not id.begins_with("cha_home_"):
+		return false
+	return not _plan().plot_id(id).is_empty()
+
+func planned_gate_route(point: Dictionary) -> Array[Vector3]:
+	var plan := _plan()
+	var id:=plan.plot_id(str(point.id))
+	var path: Array[Vector3]=[player_position]
+	if id.is_empty(): return path
+	var gate:=plan.plot_node(id,"gate")
+	var lane:=plan.plot_node(id,"lane")
+	var origin:=plan.containing_plot(player_position)
+	if not origin.is_empty():
+		for at in plan.plot_route(player_position,origin,"gate"):
+			_waypoint(path,at)
+		if origin==id:
+			_waypoint(path,gate)
+			return path
+		_waypoint(path,plan.plot_node(origin,"lane"))
+	elif absf(player_position.x-lane.x)<=1.1 and player_position.z>=1483 and player_position.z<=1572:
+		_waypoint(path,Vector3(lane.x,lane.y,player_position.z))
+	elif absf(player_position.x-lane.x)<=38.0 and player_position.z>=1483 and player_position.z<=1579:
+		# Reuse the collision-checked civic graph to leave the market,
+		# nearby civic rooms and their accessible portals before crossing lanes.
+		for at in _civic_path(Rural.CHASHMASOR_BAZAAR):
+			_waypoint(path,at)
+	else:
+		for at in _route_for(lane):
+			_waypoint(path,at)
+	_waypoint(path,lane)
+	_waypoint(path,gate)
+	return path
+
+func _axis(delta: Vector2) -> Vector2:
+	return Vector2(delta.x,-delta.y) if plan_mode else delta
+
 
 func _ready() -> void:
 	clip_contents = true
@@ -72,16 +144,16 @@ func _ready() -> void:
 		_herd_panel.bg_color = Color("fff9ed")
 
 func world_to_map(at: Vector2) -> Vector2:
-	return size*0.5 + (at-center)*zoom
+	return size*0.5 + _axis(at-center)*zoom
 
 func map_to_world(at: Vector2) -> Vector2:
-	return center + (at-size*0.5)/zoom
+	return center + _axis(at-size*0.5)/zoom
 
 func set_zoom(value: float, focus := Vector2(-1,-1)) -> void:
 	var where := size*0.5 if focus.x < 0 else focus
 	var anchor := map_to_world(where)
 	zoom = clampf(value,0.18,22.0)
-	center = anchor-(where-size*0.5)/zoom
+	center = anchor-_axis(where-size*0.5)/zoom
 	queue_redraw()
 
 func zoom_button(factor: float) -> void:
@@ -89,7 +161,7 @@ func zoom_button(factor: float) -> void:
 	var focus := Vector2(-1,-1)
 	# Keep each southern storefront and its approach in frame. Wheel and
 	# two-finger gestures retain their own pointer-based anchors.
-	if not follow and maxf(zoom,value) > CIVIC_ZOOM:
+	if not plan_mode and not follow and maxf(zoom,value) > CIVIC_ZOOM:
 		for site in SOUTH_FRONT:
 			if destination != site.id: continue
 			var turn: Vector3 = site.approach_turn
@@ -146,7 +218,7 @@ func _input_map(event: InputEvent) -> void:
 		if not _mouse_tap or delta.length() > _TAP_RADIUS:
 			_mouse_tap = false
 			follow = false
-			center -= delta / zoom
+			center -= _axis(delta) / zoom
 			_last = event.position
 			queue_redraw()
 	elif event is InputEventScreenTouch:
@@ -180,7 +252,7 @@ func _drag_touch(event: InputEventScreenDrag) -> void:
 		return
 	follow = false
 	if _touches.size() == 1:
-		center -= delta / zoom
+		center -= _axis(delta) / zoom
 	else:
 		# Move the old midpoint to the new midpoint, then scale there. Anchoring
 		# on the moving finger instead slides the map under the stationary one.
@@ -190,7 +262,7 @@ func _drag_touch(event: InputEventScreenDrag) -> void:
 			var other: Vector2 = _touches[index]
 			var before := previous.distance_to(other)
 			var after := event.position.distance_to(other)
-			center -= delta * 0.5 / zoom
+			center -= _axis(delta) * 0.5 / zoom
 			if before > 1.0 and after > 1.0:
 				set_zoom(zoom * after / before, (event.position + other) * 0.5)
 				return
@@ -586,6 +658,11 @@ func _select(at: Vector2) -> void:
 		if button.get_global_rect().has_point(global_position+at):
 			button.pressed.emit()
 			return
+	if plan_mode:
+		plan_selection=_plan().hit(self,at)
+		selected.emit(destination)
+		queue_redraw()
+		return
 	if HERD_BUTTON.has_point(at):
 		var herd := _herd_target()
 		if not herd.is_empty():
@@ -678,6 +755,9 @@ func _draw_market(site: Vector3, fill: Color) -> void:
 			draw_rect(Rect2(corner,Vector2(8,4.3)*zoom),fill)
 
 func _draw() -> void:
+	if plan_mode:
+		_plan().draw(self,_font,plan_selection)
+		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color("d9e2d3"))
 	var extent_a:=map_to_world(Vector2.ZERO)
 	var extent_b:=map_to_world(size)
@@ -764,7 +844,13 @@ func _draw() -> void:
 		var at: Vector3 = target.position
 		var there := world_to_map(Vector2(at.x,at.z))
 		if player_position.z>216 or at.z>216:
-			var path:=_civic_path(target) if target.get("kind") in CIVIC_KINDS else _route_for(at)
+			var path: Array[Vector3]
+			if target.get("kind") in CIVIC_KINDS:
+				path=_civic_path(target)
+			elif is_town_plot(str(target.id)):
+				path=planned_gate_route(target)
+			else:
+				path=_route_for(at)
 			var route:=PackedVector2Array()
 			for p in path:route.append(world_to_map(Vector2(p.x,p.z)))
 			if route.size()>1:

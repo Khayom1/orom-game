@@ -449,12 +449,15 @@ func _maps() -> void:
 	_map.selected.connect(func(_id:String):_update_map())
 	_map.bind_overlay(_button(content,"+",Rect2(393,151,65,62),func():_map.zoom_button(1.3),Color.WHITE,32))
 	_map.bind_overlay(_button(content,"−",Rect2(393,222,65,62),func():_map.zoom_button(1.0/1.3),Color.WHITE,32))
-	_map.bind_overlay(_button(content,"Ҳама",Rect2(20,707,110,62),func():_map.follow=false;_map.center=Vector2(0,1000);_map.set_zoom(.30),Color.WHITE,20))
-	_map.bind_overlay(_button(content,"◎",Rect2(393,707,65,62),func():_map.follow=true;_update_map(),Color.WHITE,32))
+	var plan_button := _button(content,"Нақша",Rect2(153,707,172,62),_toggle_town_plan,Color("e0eee5"),20)
+	_map.bind_overlay(plan_button)
+	plan_button.name="ChashmasorPlanButton"
+	_map.bind_overlay(_button(content,"Ҳама",Rect2(20,707,110,62),func():_map.leave_town_plan();_map.follow=false;_map.center=Vector2(0,1000);_map.set_zoom(.30);_update_map(),Color.WHITE,20))
+	_map.bind_overlay(_button(content,"◎",Rect2(393,707,65,62),func():_map.leave_town_plan();_map.follow=true;_update_map(),Color.WHITE,32))
 	_map_distance=_paragraph(content,"Ҷойеро интихоб кунед.",Rect2(25,805,430,62),21)
-	_button(content,"Соҳил",Rect2(20,882,137,51),func():_map.destination="beach";_update_map(),Color("e2eaf4"),18)
-	_button(content,"Меҳмонхона",Rect2(167,882,147,51),func():_map.destination="lodge0";_update_map(),Color("e2eaf4"),18)
-	_button(content,"Мошин",Rect2(324,882,137,51),func():_map.destination="vehicle";_update_map(),Color("e2eaf4"),18)
+	_button(content,"Соҳил",Rect2(20,882,137,51),func():_map.leave_town_plan();_map.destination="beach";_update_map(),Color("e2eaf4"),18)
+	_button(content,"Меҳмонхона",Rect2(167,882,147,51),func():_map.leave_town_plan();_map.destination="lodge0";_update_map(),Color("e2eaf4"),18)
+	_button(content,"Мошин",Rect2(324,882,137,51),func():_map.leave_town_plan();_map.destination="vehicle";_update_map(),Color("e2eaf4"),18)
 	if is_instance_valid(phone.products) and not phone.products.fleet.is_empty():
 		_button(content,"Мошинҳо",Rect2(211,61,174,56),func(): VehicleDirectory.new().open(self),Color("d9efe7"),21)
 	var shared:Variant=phone.take_map_focus()
@@ -462,11 +465,28 @@ func _maps() -> void:
 		_map.follow=false;_map.center=Vector2(shared.x,shared.z);_map.destination="shared"
 	_update_map()
 
+func _toggle_town_plan() -> void:
+	if not is_instance_valid(_map): return
+	_map.toggle_town_plan()
+	_update_map()
+
 func _update_map() -> void:
 	if not is_instance_valid(_map): return
 	var places: Array[Dictionary]=phone.map_points()
 	VehicleDirectory.resolve_owner(phone,_map,places)
 	_map.update_world(phone.player.global_position,float(phone.player.get("yaw") if phone.player.get("yaw")!=null else 0),places)
+	var plan_button := content.get_node_or_null("ChashmasorPlanButton") as Button
+	if is_instance_valid(plan_button):
+		plan_button.text="Харита" if _map.plan_mode else "Нақша"
+	if _map.plan_mode:
+		var item: Dictionary=_map.plan_selection
+		if item.is_empty():
+			_map_distance.text="Ба ҷой ламс кунед.\nХати канда: қитъаи холӣ."
+		elif item.status=="reserved":
+			_map_distance.text="Захира: %s\nҲоло бино нест."%str(item.name).trim_prefix("Қитъаи захиравӣ: ")
+		else:
+			_map_distance.text="%s\nМакони мавҷуд."%item.name
+		return
 	_map_distance.text="Харитаи ҷаҳони OROM · кашед / наздик кунед"
 	for point in places:
 		if point.id==_map.destination:
@@ -479,6 +499,13 @@ func _update_map() -> void:
 					distance += path[i-1].distance_to(path[i])
 				var approach := "то пандус пиёда." if point.kind in ["public_reception","hospital"] else "то даромад пиёда."
 				_map_distance.text = "%s · %.0f м\nЧашмасор · %s" % [point.name, distance, approach]
+				break
+			if _map.is_town_plot(str(point.id)):
+				var path: Array[Vector3]=_map.planned_gate_route(point)
+				var distance := 0.0
+				for i in range(1,path.size()):
+					distance+=path[i-1].distance_to(path[i])
+				_map_distance.text="%s · %.0f м\nЧашмасор · то дарвоза пиёда."%[point.name,distance]
 				break
 			var position: Vector3=point.position
 			_map_distance.text="%s · %.0f м\n%s"%[point.name,phone.player.global_position.distance_to(position),"Роҳи мошин; масофаи охир то даромад пиёда." if position.z>216 or phone.player.global_position.z>216 else "Самти мустақим; роҳро худ интихоб кунед."]
