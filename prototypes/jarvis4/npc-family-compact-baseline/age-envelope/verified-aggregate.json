@@ -1,0 +1,194 @@
+{
+  "exact_run": {
+    "binary_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "fixed_physics_ticks": 145,
+    "motion_clip_repeated_byte_identical": true,
+    "native_result_repeated_byte_identical": true,
+    "positive_assertions": 2987,
+    "positive_receipt_sha256": "ba6d3c404b29fd661b676ac7158f1ecaca17b1eb69d30ecb655ecccefa739c90",
+    "provenance_sample_sha256": "3896a59205add2549433720006196f961aa9c2dc2852819db6a5270b9d407c4e",
+    "runtime": "4.6.3.stable.official.7d41c59c4",
+    "script_sha256": "bf16b45536dddb9425ee18392517e56aa07c5f34341779a4ccee144a8d94e3dc"
+  },
+  "materials": {
+    "adolescent": {
+      "sha256": "aeaf6b0321a27c8297340e519f8f7e46e6cf94bb35d6070db6a674f01f12d756"
+    },
+    "child": {
+      "sha256": "042a95eab0ff9f24513ec6fd036b69c73e0ce5c5e4b316b3e66efcd4ca0a764b"
+    },
+    "elder": {
+      "sha256": "b54e698ee78ee9c597345928dd2e4f48c05319ad452d519e2be9cd48e66550ef"
+    }
+  },
+  "negatives": {
+    "all_three_narrow_jambs_and_off_center_sweeps_physically_block": true,
+    "fake_animation_update_without_motion_detected": 6,
+    "invalid_profile_magic_rejected": true,
+    "right_knee_animation_corrupts_held_support_detected": 678,
+    "same_low_lintel_only_child_physically_fits": {
+      "adolescent": false,
+      "child": true,
+      "elder": false
+    },
+    "unsupported_body_fell_below_floor_y_m": -28.79410743713379
+  },
+  "public_fixture_profile_context": "Numeric envelope and anchors only. Nothing identifies or places a resident. Original evaluated-art files intentionally not included; standalone replay verifies native proxy from exact packed values, not re-extraction of original art.",
+  "retained_compact_subset": {
+    "compact_anchors_sha256": "715d37cd7ae9ff7c252c4ab799c25703f41fd28668db0e7b65a52a6718f3c607",
+    "maximum_allowed_source_rounding_mm": 0.0501,
+    "one_shared_native_clip_bytes": 1389,
+    "sampled_landmarks_for_three_age_fixtures_bytes": 221,
+    "shared_native_clip_sha256": "27dc10bd92821d145c940c944f74d0f0da65786d55911e08ac2a56ae87c1c01b",
+    "signed_step_mm": 0.1,
+    "three_individual_files_content_equal_to_one_shared": true,
+    "three_measured_individual_native_clip_files_bytes": 4167,
+    "total_profile_plus_shared_clip_bytes_not_full_asset": 1610
+  },
+  "schema": "orom.age-envelope-aggregate/1",
+  "scope": "detached unassigned sampled NPC physics/LOD proxy; no game, level, render geometry, device or actor",
+  "source_aggregate_sha256": "77ae30c823457a7abbb9fa5d142948030f7e4e2b3c86a204e01323cf9c04b436",
+  "study_ages": {
+    "adolescent": {
+      "descriptor": {
+        "height_m": 1.4463,
+        "native_sole_span_m": 0.24,
+        "radius_m": 0.2514
+      },
+      "doors": {
+        "clear": {
+          "design_lintel_m": 2.0,
+          "design_opening_width_m": 0.6328,
+          "final_z_m": 1.9125001430511475,
+          "passed": true,
+          "physical_contact": false
+        },
+        "narrow": {
+          "design_lintel_m": 2.0,
+          "design_opening_width_m": 0.4428,
+          "final_z_m": -0.41577211022377014,
+          "passed": false,
+          "physical_contact": true
+        },
+        "off_center_sweep_hit": true,
+        "short_lintel": {
+          "design_lintel_m": 1.3481,
+          "design_opening_width_m": 0.77,
+          "final_z_m": -0.4923519790172577,
+          "passed": false,
+          "physical_contact": true
+        }
+      },
+      "stance": {
+        "always_near": {
+          "grounded_frames_after_settle": 115,
+          "max_anchor_error_m": 0.0,
+          "max_world_sole_y_m": 0.00019961129873991013,
+          "peak_native_hand_motion_m": 0.052077267318964005,
+          "pose_evaluations": 145
+        },
+        "near_far_near": {
+          "grounded_frames_after_settle": 115,
+          "max_anchor_error_m": 0.0,
+          "max_world_sole_y_m": 0.00013574399054050446,
+          "peak_native_hand_motion_m": 0.052077267318964005,
+          "pose_evaluations": 91
+        }
+      }
+    },
+    "child": {
+      "descriptor": {
+        "height_m": 1.2499,
+        "native_sole_span_m": 0.181,
+        "radius_m": 0.2224
+      },
+      "doors": {
+        "clear": {
+          "design_lintel_m": 2.0,
+          "design_opening_width_m": 0.5748,
+          "final_z_m": 1.9124995470046997,
+          "passed": true,
+          "physical_contact": false
+        },
+        "narrow": {
+          "design_lintel_m": 2.0,
+          "design_opening_width_m": 0.3848,
+          "final_z_m": -0.3991396427154541,
+          "passed": false,
+          "physical_contact": true
+        },
+        "off_center_sweep_hit": true,
+        "short_lintel": {
+          "design_lintel_m": 1.3481,
+          "design_opening_width_m": 0.77,
+          "final_z_m": 1.9124996662139893,
+          "passed": true,
+          "physical_contact": false
+        }
+      },
+      "stance": {
+        "always_near": {
+          "grounded_frames_after_settle": 115,
+          "max_anchor_error_m": 7.450580596923828e-09,
+          "max_world_sole_y_m": 0.00013574399054050446,
+          "peak_native_hand_motion_m": 0.03621864691376686,
+          "pose_evaluations": 145
+        },
+        "near_far_near": {
+          "grounded_frames_after_settle": 115,
+          "max_anchor_error_m": 7.450580596923828e-09,
+          "max_world_sole_y_m": 0.00019961129873991013,
+          "peak_native_hand_motion_m": 0.03621864691376686,
+          "pose_evaluations": 91
+        }
+      }
+    },
+    "elder": {
+      "descriptor": {
+        "height_m": 1.5523,
+        "native_sole_span_m": 0.3032,
+        "radius_m": 0.2686
+      },
+      "doors": {
+        "clear": {
+          "design_lintel_m": 2.0,
+          "design_opening_width_m": 0.6672,
+          "final_z_m": 1.912500262260437,
+          "passed": true,
+          "physical_contact": false
+        },
+        "narrow": {
+          "design_lintel_m": 2.0,
+          "design_opening_width_m": 0.4772,
+          "final_z_m": -0.45249977707862854,
+          "passed": false,
+          "physical_contact": true
+        },
+        "off_center_sweep_hit": true,
+        "short_lintel": {
+          "design_lintel_m": 1.3481,
+          "design_opening_width_m": 0.77,
+          "final_z_m": -0.5807716846466064,
+          "passed": false,
+          "physical_contact": true
+        }
+      },
+      "stance": {
+        "always_near": {
+          "grounded_frames_after_settle": 115,
+          "max_anchor_error_m": 2.025628909052557e-08,
+          "max_world_sole_y_m": 0.00032734591513872147,
+          "peak_native_hand_motion_m": 0.07207729667425156,
+          "pose_evaluations": 145
+        },
+        "near_far_near": {
+          "grounded_frames_after_settle": 115,
+          "max_anchor_error_m": 2.025628909052557e-08,
+          "max_world_sole_y_m": 0.00019961129873991013,
+          "peak_native_hand_motion_m": 0.07207729667425156,
+          "pose_evaluations": 91
+        }
+      }
+    }
+  }
+}
