@@ -1,0 +1,6 @@
+814e0076d0e83906da9ce5b0a2626af488990b9e4c41539ebb462463e669e2da  final-v7.1/viewer/assets/body_far.glb
+d43adbdd33714edc0e7b90785c36ae33d265b3ed4c00139cec404b026468c7a5  final-v7.1/viewer/assets/body_near.glb
+9f557107a2d51d0e7f1746f9798f08f80ab7637a7eff313c5d704863cf8beea9  final-v7.1/viewer/assets/interior_near.glb
+45a2a40a5afcb1832e6ce3a38c2781377e198a1517fbe7e788d5d82bd0b2528d  final-v7.1/viewer/assets/wheel_far.glb
+2fd20c892dbd3129cfa2fb9975f17816bb92f1ab2e7ed41d87f44c889c294f86  final-v7.1/viewer/assets/wheel_near.glb
+9b0484e81effe6f8e478162d2a7b893ef0ffe8cdcacea3a03efd37759378184b  final-v7.1/evidence/vaz-2107-asset.pck

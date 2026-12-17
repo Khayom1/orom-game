@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+COLD_VAZ_ROLE body_near surfaces 10
+COLD_VAZ_ROLE body_far surfaces 10
+COLD_VAZ_ROLE wheel_near surfaces 4
+COLD_VAZ_ROLE wheel_far surfaces 3
+COLD_VAZ_ROLE interior_near surfaces 13
+COLD_PACK_COMPLETE 40

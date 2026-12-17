@@ -1,0 +1,63 @@
+{
+  "bounds": "[P: (-0.961, 0.000003, -2.007), S: (1.922, 1.444997, 4.145)]",
+  "centre": "(310.75, 92.0, 1490.45)",
+  "collision_overlap_count": 0,
+  "dimension_fit": true,
+  "expected": "(1.62, 1.435, 4.145)",
+  "fixture_sha256": "729bd8d7fba231cf24029cee098ea18570d7687bb1ad86d6d94408936f91b6ac",
+  "ground": [
+    92.0,
+    92.0,
+    92.0,
+    92.0
+  ],
+  "map_changed": false,
+  "mesh_triangles": 45540,
+  "model_bytes": 1617704,
+  "model_parts": {
+    "body_near": {
+      "bytes": 573924.0,
+      "sha256": "d43adbdd33714edc0e7b90785c36ae33d265b3ed4c00139cec404b026468c7a5"
+    },
+    "interior_near": {
+      "bytes": 882340.0,
+      "sha256": "9f557107a2d51d0e7f1746f9798f08f80ab7637a7eff313c5d704863cf8beea9"
+    },
+    "wheel_near": {
+      "bytes": 161440.0,
+      "sha256": "2fd20c892dbd3129cfa2fb9975f17816bb92f1ab2e7ed41d87f44c889c294f86"
+    }
+  },
+  "parking_fit": true,
+  "physical_phone_benchmark": false,
+  "physics_unchanged": true,
+  "placement": "temporary stationary visual-only Chashmasor inspection",
+  "production_npc_or_car_replace": false,
+  "quality": 1,
+  "renderer": "gl_compatibility",
+  "scene": "Main.tscn",
+  "surfaces": 39,
+  "views": [
+    {
+      "eye": "(305.95, 94.18, 1485.45)",
+      "fov": 44.0,
+      "frame": "village-front-quarter",
+      "rendered": true,
+      "target": "(310.75, 92.82, 1490.45)"
+    },
+    {
+      "eye": "(316.65, 93.82, 1489.5)",
+      "fov": 42.0,
+      "frame": "village-side",
+      "rendered": true,
+      "target": "(310.75, 92.75, 1490.45)"
+    },
+    {
+      "eye": "(306.95, 93.95, 1494.45)",
+      "fov": 47.0,
+      "frame": "village-rear-quarter",
+      "rendered": true,
+      "target": "(310.75, 92.78, 1490.45)"
+    }
+  ]
+}
