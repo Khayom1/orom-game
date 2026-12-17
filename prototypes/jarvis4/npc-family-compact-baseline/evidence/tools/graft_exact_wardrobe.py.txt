@@ -1,0 +1,119 @@
+"""Isolated GLB dress assembly. Reject anything that is not an exact match to the frozen rig."""
+import argparse, copy, hashlib, json, struct, sys
+from pathlib import Path
+sha=lambda b: hashlib.sha256(b).hexdigest()
+def require(ok,why):
+    if not ok: raise ValueError(why)
+def glb(p):
+    b=p.read_bytes()
+    magic,v,n,jlen,jkind=struct.unpack_from('<4sIIII',b)
+    blen,bkind=struct.unpack_from('<II',b,20+jlen)
+    require((magic,v,n,jkind,bkind,28+jlen+blen)==(b'glTF',2,len(b),0x4e4f534a,0x004e4942,len(b)),'Malformed GLB')
+    d=json.loads(b[20:20+jlen]);raw=b[28+jlen:]
+    require(len(d['buffers'])==1 and 'uri' not in d['buffers'][0], 'Only one embedded buffer is supported')
+    for v in d['bufferViews']:
+        require(v.get('byteOffset',0)+v['byteLength']<=len(raw) and v.get('buffer',0)==0,'Invalid binary bounds')
+        require('extensions' not in v,'Compressed buffer views are not supported by this fixture')
+    return d,raw,sha(b)
+def write(p,d,b):
+    js=json.dumps(d,separators=(',',':'),ensure_ascii=False).encode()
+    js+=b' '*((-len(js))%4)
+    dlen=28+len(js)+len(b)
+    p.write_bytes(struct.pack('<4sIIII',b'glTF',2,dlen,len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b)
+def vdata(d,b,i):
+    v=d['bufferViews'][i];s=v.get('byteOffset',0)
+    return b[s:s+v['byteLength']]
+def exact_bind(d,b):
+    require(len(d['skins'])==1,'Exactly one skin required')
+    a=d['accessors'][d['skins'][0]['inverseBindMatrices']]
+    require(a['componentType']==5126 and a['type']=='MAT4' and a.get('byteOffset',0)==0,'Unsupported inverse bind representation')
+    raw=vdata(d,b,a['bufferView'])
+    require(len(raw)==64*a['count'],'Unexpected inverse bind padding')
+    return raw
+def signature(d):
+    require(len(d['skins'])==1,'Exactly one skin required')
+    root_nodes=d['scenes'][d.get('scene',0)]['nodes']; require(len(root_nodes)==1,'Select a single rig root')
+    root=root_nodes[0]; ns=d['nodes']; joints=d['skins'][0]['joints']
+    require(len(joints)==53 and len(set(joints))==53 and len({ns[j]['name'] for j in joints})==53,'Expected 53 unique exact joint names')
+    by={j:ns[j]['name'] for j in joints}
+    transform_keys=('matrix','translation','rotation','scale')
+    require(not(set(ns[root])&set(transform_keys)),'Root transform must be a shared exact identity')
+    ans=[]
+    for i in joints:
+        ps=[by.get(k) if k!=root else 'skeleton_node' for k,n in enumerate(ns) if i in n.get('children',[])]
+        require(len(ps)==1 and ps[0] is not None,'Unrecognized joint parent')
+        ans.append((ns[i]['name'],ps[0],{k:ns[i][k] for k in transform_keys if k in ns[i]}))
+    return root,ans
+def pointers(node):
+    if isinstance(node,dict):
+        for k,v in node.items():
+            if k.lower().endswith('texture') and isinstance(v,dict) and isinstance(v.get('index'),int):
+                yield v
+            yield from pointers(v)
+    elif isinstance(node,list):
+        for x in node: yield from pointers(x)
+def off(d,k,n):
+    if k in d: d[k]+=n
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('body',type=Path);ap.add_argument('wardrobe',type=Path);ap.add_argument('output',type=Path)
+    ap.add_argument('--body-sha',required=True);ap.add_argument('--wardrobe-sha',required=True)
+    ap.add_argument('--garment-prefix',required=True)
+    a=ap.parse_args()
+    d,u,dh=glb(a.body);w,v,wh=glb(a.wardrobe)
+    require((dh,wh)==(a.body_sha,a.wardrobe_sha),'Exact input digest mismatch')
+    dr,ds=signature(d);wr,ws=signature(w)
+    require(ds==ws,'Ordered joint names, parents and local rest matrices are not exact')
+    require(exact_bind(d,u)==exact_bind(w,v),'Exact inverse binds differ')
+    require(not w.get('extensionsRequired'),'Wardrobe requires a custom extension; these must be audited explicitly')
+    selected=[(i,n) for i,n in enumerate(w['nodes']) if 'mesh' in n]
+    require(bool(selected),'No garment nodes')
+    for i,n in selected:
+        require(i in w['nodes'][wr].get('children',[]) and n.get('name','').startswith(a.garment_prefix)
+          and n.get('skin')==0 and not(set(n)&{'children','matrix','translation','rotation','scale'}),'Garment node is not an identity-transform child of the shared rig')
+    out=copy.deepcopy(d)
+    kinds=['bufferViews','accessors','images','textures','samplers','materials','meshes','nodes']
+    z={k:len(out.get(k,[])) for k in kinds}
+    for k in kinds: out.setdefault(k,[])
+    for x in copy.deepcopy(w['bufferViews']):x['byteOffset']=x.get('byteOffset',0)+len(u);out['bufferViews'].append(x)
+    for x in copy.deepcopy(w['accessors']):
+        require('sparse' not in x,'No sparse wardrobe accessors')
+        off(x,'bufferView',z['bufferViews']);out['accessors'].append(x)
+    for x in copy.deepcopy(w.get('images',[])):
+        require('uri' not in x and 'bufferView' in x,'External textures are not permitted')
+        if 'bufferView' in x:off(x,'bufferView',z['bufferViews'])
+        out['images'].append(x)
+    out['samplers'].extend(copy.deepcopy(w.get('samplers',[])))
+    for x in copy.deepcopy(w.get('textures',[])):
+        require('source' in x and 'extensions' not in x,'Only core embedded wardrobe image textures accepted')
+        off(x,'source',z['images']);off(x,'sampler',z['samplers']);out['textures'].append(x)
+    for x in copy.deepcopy(w['materials']):
+        for ref in pointers(x):off(ref,'index',z['textures'])
+        out['materials'].append(x)
+    for x in copy.deepcopy(w['meshes']):
+        for pr in x['primitives']:
+            require('extensions' not in pr and 'targets' not in pr,'Wardrobe cannot add custom or morph geometry')
+            for k in pr['attributes']:off(pr['attributes'],k,z['accessors'])
+            off(pr,'indices',z['accessors']);off(pr,'material',z['materials'])
+        out['meshes'].append(x)
+    for _,n in selected:
+        n=copy.deepcopy(n);off(n,'mesh',z['meshes'])
+        out['nodes'][dr].setdefault('children',[]).append(len(out['nodes']))
+        out['nodes'].append(n)
+    out['extensionsUsed']=sorted(set(d.get('extensionsUsed',[]))|set(w.get('extensionsUsed',[])))
+    out['buffers'][0]['byteLength']=len(u)+len(v)
+    require((len(u)+len(v))%4==0,'GLB input alignment')
+    write(a.output,out,u+v)
+    nd,raw,oh=glb(a.output)
+    require(raw==u+v and nd['skins']==d['skins'] and nd.get('animations',[])==d.get('animations',[])
+      and nd['meshes'][:z['meshes']]==d['meshes'] and signature(nd)[1]==ds,'Could not verify original body, bind, and animation prefix')
+    for (idx,old_node),got in zip(selected,nd['nodes'][z['nodes']:],strict=True):
+        require(got['name']==old_node['name'],'Unexpected simultaneous node reorder')
+        for pl,pg in zip(w['meshes'][old_node['mesh']]['primitives'],nd['meshes'][got['mesh']]['primitives'],strict=True):
+            for name,i in pl['attributes'].items():
+                require(vdata(w,v,w['accessors'][i]['bufferView'])==vdata(nd,raw,nd['accessors'][pg['attributes'][name]]['bufferView']),'Wardrobe payload changed')
+    print(json.dumps({'body_sha256':dh,'wardrobe_sha256':wh,'output_sha256':oh,'unchanged_body_binary_prefix_bytes':len(u),'wardrobe_nodes':len(selected),'bones':len(ds),'animation_names':[q['name'] for q in nd.get('animations',[])],'exact_bind_sha256':sha(exact_bind(nd,raw))}))
+if __name__=='__main__':
+    try: main()
+    except (ValueError,KeyError,AssertionError) as exc:
+        print(str(exc),file=sys.stderr);sys.exit(2)
