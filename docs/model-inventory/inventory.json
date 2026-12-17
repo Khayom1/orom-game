@@ -1,0 +1,1946 @@
+{
+  "family": {
+    "archive_total": 15039190,
+    "confirmed_over_80": 0,
+    "delivered": [
+      {
+        "archive_bytes": 2409027,
+        "archive_sha256": "eedae8207dfef1ee89140883e9fd72850bfda784f821ba092225ca4f8b1b1e88",
+        "band": "adult",
+        "id": "F01M01",
+        "lod": {
+          "0": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 2523636,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 6,
+            "default_scene_triangle_instances": 31764,
+            "embedded_image_bytes": 1069975,
+            "embedded_image_count": 10,
+            "embedded_image_sha256": [
+              "02b3fcd7b52e51838449d37fdb8c8f0e3b7611131499d72f631d274dc9e02f0c",
+              "284e2c59d2edc2aa69f26ad983bdb39c71186ccf42b1d169e3bb3bbb29eed121",
+              "33254565bd7837767dc0440fa58b12676994d2d8cdac41e8abd91137139974e8",
+              "3e2dad68388dbee85fa98a400553503a968c55aee65d7320928f075fb9ecbc22",
+              "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+              "56279179bbc9afa025f65df0950f9e9ff5f1f64ecbeb0d2c821d119cf5673029",
+              "7cc1f5d07853c963a0796b4fad397a613d30a2cc8c407515c9331a53db6fb8df",
+              "85cb184f82b4cceaa1ffa970364cb7f165e4291d66c56221e6203dc4260141e7",
+              "abd3df1a7f7e945c215f82fd52e151f377899ac4093748520b9f6cc1e87c5924",
+              "edac991d3c191fd6b3c4d39e4d2ff879532de474a0d0d5e9b8071413982f30ad"
+            ],
+            "external_image_refs": [],
+            "materials_used": 6,
+            "mesh_primitives": 6,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "0e7a5055e2cdad582b28ddca586a87fa56d11eafd373eba27ee0370586883e29",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 31764
+          },
+          "1": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 666048,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 5,
+            "default_scene_triangle_instances": 9304,
+            "embedded_image_bytes": 279757,
+            "embedded_image_count": 5,
+            "embedded_image_sha256": [
+              "1ac42de5d57e51cf0ceb957daae5fe5cb2ac2f591cf9f39a9959e1cd2a6f44f2",
+              "35bef724c66a3ad431474c70db44455fde78fe5b0fb7c74655b77e3957025e17",
+              "3d942be11691b2eb5497fdac1bf621990c1815e6aeab94e6cbf7beabd83f6c96",
+              "6e365ba67d90c510f87c00c521176a8734e7c366c4a7f46ca122b811cdc58c4c",
+              "d189ead661f18b228f847b0ad4388044ec938974945079c4d1aeae670380ab1d"
+            ],
+            "external_image_refs": [],
+            "materials_used": 5,
+            "mesh_primitives": 5,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "0c7eb2f0523b6d1587f942dc9e5bd4cd65ea4a35fa587e84354205eeb51fdcae",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 9304
+          }
+        },
+        "notes": [
+          "Full close geometry reads as an adult without copying a person.",
+          "Convex irises, fitted lids, baked soft-edged brows, and actual engine shading materially improve E7.",
+          "The side and rear groom still show patterned flat clumps and a sharp sideburn.",
+          "Distinct fitted shoes and clothing remain coherent in a sampled stride; stock walking has separate validation."
+        ],
+        "package_art_score": 76,
+        "render_context": "native Godot 4.6.3 Mobile/Vulkan software render and exact offline review; no Android device data",
+        "rubric_review": "editorial preview; score represents approximate resemblance to the chosen realism standard, not identity or an owner sign-off",
+        "strict_threshold_evidence": "below_or_equal_80"
+      },
+      {
+        "archive_bytes": 1966703,
+        "archive_sha256": "2f35b75682c79060951c3b58b6e116a0a44371cf9ca977006fef9134ec9c347e",
+        "band": "adult",
+        "id": "F01M02",
+        "lod": {
+          "0": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 2125704,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 7,
+            "default_scene_triangle_instances": 31778,
+            "embedded_image_bytes": 788593,
+            "embedded_image_count": 11,
+            "embedded_image_sha256": [
+              "0012958ce2ff791b8900b243354624fd8d7b889fc57bc3b95ba91bdf2599cc9d",
+              "2ff8e9bec8fe62eca836ea4e53097ae3e058e748e4eb2c2350fabd4797277442",
+              "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+              "5100ffa9f054e26b3c65c78ebe543e971ef7270649fe88338f5937e579af9518",
+              "5704d35695e1c90927dec956fad39490216b7555eb8a51d28539726fe24e0974",
+              "5969a44ae92fde1a70a2755c7878a709f6c526a8473f1027e5ed8f151bbc75a0",
+              "6054283f52bd2850d9f3a07789d7df73db8391995e6fe890b14be591cb95d78b",
+              "74df782af8e1b42d037cfa7a922cc6b03a3cada44a3305eb51f94718e499c0db",
+              "a31f4463c38f57b4b7c8289d9e01cc959dc1d03bd0bd5a74197699a44f470a46",
+              "ed33102fa11c8748ed78ef9b2d2dc630d34cf48bd500b98f4ed0c40fe4f1a24e",
+              "f9bbe6ea5341f2f693ec0621df9f817452d3622673b04d0ee24ac24d7dc01a35"
+            ],
+            "external_image_refs": [],
+            "materials_used": 7,
+            "mesh_primitives": 7,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "1a0402a8183859c9e38f6962062e95a6324423852e2490c0be5961d5e04b9298",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 31778
+          },
+          "1": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 523724,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 6,
+            "default_scene_triangle_instances": 9456,
+            "embedded_image_bytes": 153263,
+            "embedded_image_count": 6,
+            "embedded_image_sha256": [
+              "4249623f6f185add2feff7d3df8330bdfba26e15eaf30f9739608feed3e32fab",
+              "55b6334fc807a01a5a8345fb082a947db892dd50ba4747623665d0e7cd9f9447",
+              "6436d93878a8b624f1d45ee795f21c2efe7527724e33223de1c62df86f34aa29",
+              "70751d1218c67716091da1377f15b535f91d84a99f9545f63f65bd3f0ed7c5b4",
+              "7bc375453f642ac16d2ec2e4fa1568d6c757b4fed47f5f5fe21992955acd324f",
+              "b9a0d778a23e21d3e7e83172dfef58bde2bd90e3134482add120524d3c03b419"
+            ],
+            "external_image_refs": [],
+            "materials_used": 6,
+            "mesh_primitives": 6,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "320c709d2093bde0bb5784b90986d85a07a350fedc28a3790c93ed68be274ddf",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 9456
+          }
+        },
+        "notes": [
+          "Distinct adult proportions and narrow chin, physically fitted eyes with separate corneas.",
+          "Coherent braid attachment through the profile, with some broad texture along the crown.",
+          "Actual dressed full view and stride maintain visible fingers, no large protruding sock patches."
+        ],
+        "package_art_score": 75,
+        "render_context": "actual near GLB in isolated front, three-quarter, profile, full and stride frames",
+        "rubric_review": "editorial art review score; not biometric similarity, owner sign-off or phone proof",
+        "strict_threshold_evidence": "below_or_equal_80"
+      },
+      {
+        "archive_bytes": 2170772,
+        "archive_sha256": "28d3df4ae98eae01f98d667e95b3dac4db3f24707020dcd99f8f69cafa3873ad",
+        "band": "child",
+        "id": "F01M03",
+        "lod": {
+          "0": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 2263212,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 6,
+            "default_scene_triangle_instances": 30482,
+            "embedded_image_bytes": 888904,
+            "embedded_image_count": 9,
+            "embedded_image_sha256": [
+              "47bcf726cdeedd3840abd9f290e0c2c67a2331d5ea7f51cb6885e5304f520e84",
+              "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+              "5573a2a8638efb333493d4c352733f4bf8080ba5daeb576564237110271c822d",
+              "580dd772fe01ae8b73f41aa6e29514a3ddc6f852cb6d886399593fb808e8ebbd",
+              "6933cafacd852b53e5d574d1ea029040af9df96cdf3a7728bf4d89592e20b6f6",
+              "79e291f435eaeb0db12c8befaca3145dea6f83f93150ffd0429ed61d9e94eba2",
+              "96819c148d43b16ba61d99a8b4e9467be77ead69cc51db9bc6ad824f2809b669",
+              "c89cff7a1c12d0471e08eb1206fb284c99807422fc038971ffb8567141129e08",
+              "d4803757ccd2d8dc01c613ea7230f037fb02b77b197cc2a9767cffbaee9b5530"
+            ],
+            "external_image_refs": [],
+            "materials_used": 6,
+            "mesh_primitives": 6,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "db7c1a7c23d0b27f84963f81e954e36c210e3e86aee687b6bf18ea64de45d4d0",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 30482
+          },
+          "1": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 622584,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 5,
+            "default_scene_triangle_instances": 8963,
+            "embedded_image_bytes": 259697,
+            "embedded_image_count": 5,
+            "embedded_image_sha256": [
+              "6d9100c5e40d83c3583f83ab20b2dcbd78d92089a593c663d04ef123df80ae7d",
+              "8625ef9bd1bf2e4e2f16b4ba6afab60400129845b71312be763067ae44107319",
+              "8df098b48f517280bf4b4afa574f8ee3d233eabfef8e9e14137743a98bab211d",
+              "94879de62c58a9fa805f2bb72452ba1b720b7181805f42f5dba9d04b5d6a0f6f",
+              "b73553e136f8b1e114cdf11613c522d295812ecbcb0f396cfb09a32b84a9e67c"
+            ],
+            "external_image_refs": [],
+            "materials_used": 5,
+            "mesh_primitives": 5,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "5033225bf47f1183d92f89c77808019d221edac39197ae604fbd9b067883597a",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 8963
+          }
+        },
+        "notes": [
+          "Coherent strand-direction and joined fringe materially improve the earlier scalp-like cap, and eyes remain focused.",
+          "Plausible juvenile form and standalone motion. Collar closed in tested frames.",
+          "Some broad strands, muted skin variation and lips still short of full photographic realism."
+        ],
+        "package_art_score": 72,
+        "render_context": "exact exported GLB in ten detached Cycles frames, views and hashes confirmed independently",
+        "rubric_review": "independent editorial art recommendation; not biometric similarity, owner sign-off or phone proof",
+        "strict_threshold_evidence": "below_or_equal_80"
+      },
+      {
+        "archive_bytes": 2615460,
+        "archive_sha256": "dc1529a69920428ab64168969a1e0770308ee8715ee7f23dc9272f2ffbf10bff",
+        "band": "child",
+        "id": "F01M04",
+        "lod": {
+          "0": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 2602268,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 7,
+            "default_scene_triangle_instances": 31915,
+            "embedded_image_bytes": 1234352,
+            "embedded_image_count": 13,
+            "embedded_image_sha256": [
+              "05e1a213cf87b690031076086412679632404a855253bddf5c91c9e817e96695",
+              "14553be29c72281110c0653fed26196d9ab9e1b4fda802b2bdea23df05117978",
+              "1e06ca8c47658583d77071f3e4a066751811be6484ecad46ffee342e9186e0b2",
+              "40569506fdc311992942296e97dd96a9d9b4771a3035d512fcbf72b869bcde95",
+              "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+              "4aa7a0c32507696a71438541f14f9595f4de8b407414d541b66e6b54b9fe5626",
+              "807f06741e87171219490582c1b3c20abe2b592499c911a392e1f1b384e61b4a",
+              "8110763cae7e971ea8aa79b7cebe674a4eec973e3763806fbdc563787c536c95",
+              "82e6052890adff06284085be4b652af3b238b0ce7a9d1488af8dd5fe47f724f8",
+              "948200c3c21ecbe588b4b7ed3459058369301c9b9ee73bbb3305b91aeae7373c",
+              "b5221295552b7972752c685c83f0252f6120a032fb05ffc6342b697df9b53b8e",
+              "c557694d7b3623bae43a6c8b0beb59895d10f3dbc61168d00da9c634ecbbd524",
+              "ccf43dd0add867e25acd1719475da8b6eba06f216089f39d9a9b75bba31ab659"
+            ],
+            "external_image_refs": [],
+            "materials_used": 7,
+            "mesh_primitives": 7,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "2b4843c9fdb4786372976365209bc3f1d4be73d28590b38877e0a9804b6d9bc4",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 31915
+          },
+          "1": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 707000,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 6,
+            "default_scene_triangle_instances": 9321,
+            "embedded_image_bytes": 327730,
+            "embedded_image_count": 6,
+            "embedded_image_sha256": [
+              "2738cec613ff9106b4d1eca504354c45612288fb1c92c0097300f7337162bedf",
+              "7b5b3f6e9d8bc119d74345d664036d82a6b3b83107a92cceff9e0b8d6c685658",
+              "92af7c332110b49df19aeb89eff54ebe2f9ff8e2b321e9d94ccaa7ac78a5b836",
+              "b3eaeb28fc66ab98d992e6b065401e288dc96601a23a3cca2feba9d44a68a60f",
+              "c7a405989d8791bafeb755d176b1eab053da394eefdbcde1f5b88623c59b05c0",
+              "d5ecbbd7d6085ab02708aef68291a0d0b0aefc2fc304b67cc64848d37b0659a1"
+            ],
+            "external_image_refs": [],
+            "materials_used": 6,
+            "mesh_primitives": 6,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "664c0b88013b7a11ea0ab83c343cb5e79f71a46ec20cf75af6b01ca6a51b019a",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 9321
+          }
+        },
+        "notes": [
+          "Tied sweep curves into the actual fronthair fit. Dark ribbons follow the tie; some side card and brow edges remain visible.",
+          "Warm, narrowed eye opening and restrained reflection improve the earlier glassy round gaze. Child-shaped face; slight freckles and understated roughness.",
+          "Fully clothed independent body proportions; clean sampled stride and locally repaired fabric weights.",
+          "Grade is approximate and not a claim of visual equivalence to the photograph."
+        ],
+        "package_art_score": 72,
+        "render_context": "actual 12 native Godot 4.6.3 Vulkan Mobile software frames with exact asset/readback hashes",
+        "rubric_review": "editorial estimate of art quality from exact current scenes; not biometric similarity, owner sign-off or a phone test",
+        "strict_threshold_evidence": "below_or_equal_80"
+      },
+      {
+        "archive_bytes": 2664712,
+        "archive_sha256": "1fb3ef2fa62bbb73ad52422e96e395f7897b60d9e42bbc0237e675303f9c5014",
+        "band": "elder",
+        "id": "F02M03",
+        "lod": {
+          "0": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 2632036,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 8,
+            "default_scene_triangle_instances": 31776,
+            "embedded_image_bytes": 1208579,
+            "embedded_image_count": 13,
+            "embedded_image_sha256": [
+              "0042a5606b252b1826df81716332ab6758133fcbc0a6b351041ccea3ba48cf09",
+              "356049a891b8258b90f256f5691332f33d24171e37651929157c7ca7a40140df",
+              "3b7a231859696aef675bdd283daf27f62becc60278595b72bceb6b5187320115",
+              "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+              "55ef7a877780c12c9c1be03cccf12a266569d3184aa645a17ffbf19c68c6513e",
+              "575762a8a0cb8080668dea1c4494325907afdc88976bbad33e951f3aa0eea8fb",
+              "6fa833bea65128358d43c42e6292b0c8a35b750622cbeac2aa768d1dfb3bc13b",
+              "7cbaf702dbba3156378266031af7d6c0ee5a9d62b3348a9cc535356d0c9155b1",
+              "7db2cbbf3f3c20b24dcd2471934ffa3e19de1cbd826dd5177290840a47c5c472",
+              "8e740de7f6807cca7db2c27ed6c3c336613bd14e42f1ab6b9a638718ac92a016",
+              "9cbf094f089ead1002a8ded2e0bf13f11c7b83c7f7ac981a3e3302f339db60ae",
+              "b4f243b24055a3dc461ae9b13f91cbba013307f66ea870627f22f93ef3bbe6b9",
+              "f38169d0286e31746ed335cd71d86f5590e27d0f4ef1cba56de13f891e2845df"
+            ],
+            "external_image_refs": [],
+            "materials_used": 8,
+            "mesh_primitives": 8,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "6494d627c755f25b525dd7776eb1fa071b9f53dfc29a7ba3d1528ec38b246213",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 31776
+          },
+          "1": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 738376,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 6,
+            "default_scene_triangle_instances": 8803,
+            "embedded_image_bytes": 381667,
+            "embedded_image_count": 6,
+            "embedded_image_sha256": [
+              "23de77f489b301cf8a2ee8b2e4a0c853f82be171ca854af1aa8ec82caf871a8a",
+              "3da3a268cd6d924895999a91ee2e7465d95e42d2270ccec5e8b48372707e089d",
+              "58f9695a1d2e462de1c85e1d0b49ffb05a8e78ffc7561824063d71176a3054b3",
+              "66ad23baf069b18d4f1940bf386bb8c2920f94a88aa5e3f75a6db40d6cafbac5",
+              "96e4796013a85a379a9ee95d9ac68136e29246de58237a37e4b94d5a6ef8cef0",
+              "bb848bd33307b0c482a49e3fcb18fb711435b6ed01c1eecdbf7a5411d4d32c51"
+            ],
+            "external_image_refs": [],
+            "materials_used": 6,
+            "mesh_primitives": 6,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "091b73e5772acd166e5b1322addb74dcad1946a37a1f896fd26d5580e4985181",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 8803
+          }
+        },
+        "notes": [
+          "Independent close visual review of revised aged character in front, ¾, profile, full, and walk frame.",
+          "Distinct aged skin and anatomy; scalp and gaze still show game styling.",
+          "This slot is outside F01 and is not counted in the completed first family."
+        ],
+        "package_art_score": 75,
+        "render_context": "actual near GLB in isolated front, three-quarter, profile, full and stride frames",
+        "rubric_review": "editorial art review score; not biometric similarity, owner sign-off or phone proof",
+        "strict_threshold_evidence": "below_or_equal_80"
+      },
+      {
+        "archive_bytes": 3212516,
+        "archive_sha256": "7ce40a49cd0a9d906dc6819e500c51947d134855eeeb88c83f26f7adb2d5c779",
+        "band": "adolescent",
+        "id": "F02M04",
+        "lod": {
+          "0": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 3130460,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 7,
+            "default_scene_triangle_instances": 31996,
+            "embedded_image_bytes": 1730473,
+            "embedded_image_count": 10,
+            "embedded_image_sha256": [
+              "127fde34005224542cdecc61b5b14d612550ed06ced871334e0b25b6ef19075a",
+              "17c57943b3af5e21359a9291e588c8564f2703ec74ef4db3cf67e300ed9eb50d",
+              "2d3156f4409f5efd34f4ca4cea915256c10a1ce8d086f3dfc5636248da0b81e8",
+              "3a0697d6de7f091d537c5afe88adb386d3a7eae9044fec1fbd591eff3eb13a3a",
+              "3d44a9de859f63cfe861fb4f0f5bc32212a9b4a77d12d57b78faa40b2bcc0033",
+              "4a0521b684692cc79c57b7e308cbbbec0826e24603de3a4bc626cfea5237afb5",
+              "522e0ae14b1fb6a1c4e7974e1ebb4bd43ebb9b3ff4a52b6e3c5bb63f9d3bdd50",
+              "7a11eb4b89fe4030c562f80386d13bac904a5aee1a8d87d583eefb0aeadaf0f9",
+              "94132a379da471f391f31a378952fbd8f8b369b5dffb306345cb103ba1269909",
+              "d5edf9dcee09ce521009c6517f3652881888ef78140087fbf230f14bc39ddbaf"
+            ],
+            "external_image_refs": [],
+            "materials_used": 7,
+            "mesh_primitives": 7,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "97b9d72433f765501a57e60331498046d53a8767397189d7e38eaedb8b259225",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 31996
+          },
+          "1": {
+            "animation_clips": 2,
+            "animation_view_bytes": 25536,
+            "bytes": 808272,
+            "default_scene_mesh_instances": 1,
+            "default_scene_primitive_instances": 6,
+            "default_scene_triangle_instances": 8337,
+            "embedded_image_bytes": 470494,
+            "embedded_image_count": 6,
+            "embedded_image_sha256": [
+              "0c38d386c5c824381c679162c791a9245a08aeaa08e6f309f0793a709376b14e",
+              "5d0bf4cc3ceb89c2a0b279d18b31753c8fc13ca20ccfabd87c74da191e53ad7a",
+              "634c1bda2094cc28a9a4956eae2958ce93de6c46fccbb2f92d6ba3873937f361",
+              "6865386e44a986456cf6d356ee492cc083ba9e0caa3855d1fc46390fdaf6fb74",
+              "b08097d5e83005c613648488ce3ac87e04a267a2e5569b485f6a7858396e614f",
+              "f1c00d86b579c669f3d79e33a9f2a81904ac578b1fbffc6c6e321a2ec6840705"
+            ],
+            "external_image_refs": [],
+            "materials_used": 6,
+            "mesh_primitives": 6,
+            "morph_targets_per_primitive_sum": 0,
+            "non_triangle_modes": [],
+            "sha256": "d7679fc973c888bc030b8b4861b1647242ed1ba20c5654bf46e33ffbdd39f384",
+            "skin_joint_counts": [
+              24
+            ],
+            "skins": 1,
+            "triangles": 8337
+          }
+        },
+        "notes": [
+          "Distinct adolescent face and body; age selected from roster, appearance designed independently.",
+          "Attached narrow ponytail with directional texture; top still slightly uniform.",
+          "Continuous dressed body, hands and footwear in full render; independent walking cloth checks separate from real phone results.",
+          "This slot is outside F01 and is not counted in the completed first family."
+        ],
+        "package_art_score": 72,
+        "render_context": "actual near GLB in isolated front, three-quarter, profile, full and stride frames",
+        "rubric_review": "editorial art review score; not biometric similarity, owner sign-off or phone proof",
+        "strict_threshold_evidence": "below_or_equal_80"
+      }
+    ],
+    "delivered_people": 6,
+    "detached_glb_lod_files": 12,
+    "full_modeled_households": 1,
+    "households": {
+      "F01": {
+        "delivered": 4,
+        "planned": 4,
+        "remaining_ids": []
+      },
+      "F02": {
+        "delivered": 2,
+        "planned": 4,
+        "remaining_ids": [
+          "F02M01",
+          "F02M02"
+        ]
+      },
+      "F03": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F03M01",
+          "F03M02",
+          "F03M03",
+          "F03M04"
+        ]
+      },
+      "F04": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F04M01",
+          "F04M02",
+          "F04M03",
+          "F04M04"
+        ]
+      },
+      "F05": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F05M01",
+          "F05M02",
+          "F05M03",
+          "F05M04",
+          "F05M05"
+        ]
+      },
+      "F06": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F06M01",
+          "F06M02",
+          "F06M03"
+        ]
+      },
+      "F07": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F07M01",
+          "F07M02",
+          "F07M03",
+          "F07M04",
+          "F07M05"
+        ]
+      },
+      "F08": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F08M01",
+          "F08M02",
+          "F08M03",
+          "F08M04"
+        ]
+      },
+      "F09": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F09M01",
+          "F09M02",
+          "F09M03",
+          "F09M04"
+        ]
+      },
+      "F10": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F10M01",
+          "F10M02",
+          "F10M03",
+          "F10M04",
+          "F10M05"
+        ]
+      },
+      "F11": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F11M01",
+          "F11M02",
+          "F11M03"
+        ]
+      },
+      "F12": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F12M01",
+          "F12M02",
+          "F12M03",
+          "F12M04"
+        ]
+      },
+      "F13": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F13M01",
+          "F13M02",
+          "F13M03"
+        ]
+      },
+      "F14": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F14M01",
+          "F14M02",
+          "F14M03"
+        ]
+      },
+      "F15": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F15M01",
+          "F15M02",
+          "F15M03"
+        ]
+      },
+      "F16": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F16M01",
+          "F16M02",
+          "F16M03",
+          "F16M04",
+          "F16M05"
+        ]
+      },
+      "F17": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F17M01",
+          "F17M02",
+          "F17M03",
+          "F17M04"
+        ]
+      },
+      "F18": {
+        "delivered": 0,
+        "planned": 6,
+        "remaining_ids": [
+          "F18M01",
+          "F18M02",
+          "F18M03",
+          "F18M04",
+          "F18M05",
+          "F18M06"
+        ]
+      },
+      "F19": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F19M01",
+          "F19M02",
+          "F19M03"
+        ]
+      },
+      "F20": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F20M01",
+          "F20M02",
+          "F20M03"
+        ]
+      },
+      "F21": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F21M01",
+          "F21M02",
+          "F21M03",
+          "F21M04"
+        ]
+      },
+      "F22": {
+        "delivered": 0,
+        "planned": 6,
+        "remaining_ids": [
+          "F22M01",
+          "F22M02",
+          "F22M03",
+          "F22M04",
+          "F22M05",
+          "F22M06"
+        ]
+      },
+      "F23": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F23M01",
+          "F23M02",
+          "F23M03"
+        ]
+      },
+      "F24": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F24M01",
+          "F24M02",
+          "F24M03",
+          "F24M04"
+        ]
+      },
+      "F25": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F25M01",
+          "F25M02",
+          "F25M03",
+          "F25M04"
+        ]
+      },
+      "F26": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F26M01",
+          "F26M02",
+          "F26M03",
+          "F26M04"
+        ]
+      },
+      "F27": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F27M01",
+          "F27M02",
+          "F27M03",
+          "F27M04"
+        ]
+      },
+      "F28": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F28M01",
+          "F28M02",
+          "F28M03"
+        ]
+      },
+      "F29": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F29M01",
+          "F29M02",
+          "F29M03"
+        ]
+      },
+      "F30": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F30M01",
+          "F30M02",
+          "F30M03",
+          "F30M04"
+        ]
+      },
+      "F31": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F31M01",
+          "F31M02",
+          "F31M03",
+          "F31M04",
+          "F31M05"
+        ]
+      },
+      "F32": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F32M01",
+          "F32M02",
+          "F32M03",
+          "F32M04",
+          "F32M05"
+        ]
+      },
+      "F33": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F33M01",
+          "F33M02",
+          "F33M03"
+        ]
+      },
+      "F34": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F34M01",
+          "F34M02",
+          "F34M03"
+        ]
+      },
+      "F35": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F35M01",
+          "F35M02",
+          "F35M03",
+          "F35M04"
+        ]
+      },
+      "F36": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F36M01",
+          "F36M02",
+          "F36M03",
+          "F36M04"
+        ]
+      },
+      "F37": {
+        "delivered": 0,
+        "planned": 3,
+        "remaining_ids": [
+          "F37M01",
+          "F37M02",
+          "F37M03"
+        ]
+      },
+      "F38": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F38M01",
+          "F38M02",
+          "F38M03",
+          "F38M04",
+          "F38M05"
+        ]
+      },
+      "F39": {
+        "delivered": 0,
+        "planned": 5,
+        "remaining_ids": [
+          "F39M01",
+          "F39M02",
+          "F39M03",
+          "F39M04",
+          "F39M05"
+        ]
+      },
+      "F40": {
+        "delivered": 0,
+        "planned": 4,
+        "remaining_ids": [
+          "F40M01",
+          "F40M02",
+          "F40M03",
+          "F40M04"
+        ]
+      }
+    },
+    "independent_package_baselines": {
+      "F01M01": 73,
+      "F01M03": 72,
+      "F01M04": 70
+    },
+    "kin_edges": 185,
+    "maintained_source_declared_reference_files": [],
+    "manifest_sha256": "c257b71c85423131909adf0d7e99b4a89bfceb06b237e458e6baee481ce8c4e8",
+    "near_total": 15277316,
+    "partial_modeled_households": 1,
+    "people_without_model_in_pins": 153,
+    "planned_bands": {
+      "adolescent": 30,
+      "adult": 71,
+      "child": 45,
+      "elder": 13
+    },
+    "planned_households": 40,
+    "planned_people": 159,
+    "remaining_bands": {
+      "adolescent": 29,
+      "adult": 69,
+      "child": 43,
+      "elder": 12
+    },
+    "roster_sha256": "032b4e2aaeddbec92935782b02f29fb26b42d2986d0a6136bb7e9a0e8555eb07",
+    "unmodeled_households": 38,
+    "world_total": 4066004
+  },
+  "game": {
+    "apk_state": "not_inspected",
+    "civic_lods": {
+      "assets/bazaar/bazaar": {
+        "far": {
+          "bytes": 172848,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 1206,
+          "materials_used": 1,
+          "triangles": 1206
+        },
+        "near": {
+          "bytes": 2702028,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 40662,
+          "materials_used": 1,
+          "triangles": 40662
+        }
+      },
+      "assets/hospital/hospital": {
+        "far": {
+          "bytes": 169520,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 1064,
+          "materials_used": 1,
+          "triangles": 1064
+        },
+        "near": {
+          "bytes": 2654900,
+          "default_scene_primitive_instances": 15,
+          "default_scene_triangle_instances": 28330,
+          "materials_used": 7,
+          "triangles": 28330
+        }
+      },
+      "assets/reception/reception": {
+        "far": {
+          "bytes": 124120,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 836,
+          "materials_used": 1,
+          "triangles": 836
+        },
+        "near": {
+          "bytes": 2031508,
+          "default_scene_primitive_instances": 13,
+          "default_scene_triangle_instances": 17762,
+          "materials_used": 7,
+          "triangles": 17762
+        }
+      },
+      "assets/school/orom_school": {
+        "far": {
+          "bytes": 99140,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 555,
+          "materials_used": 1,
+          "triangles": 555
+        },
+        "near": {
+          "bytes": 1965748,
+          "default_scene_primitive_instances": 33,
+          "default_scene_triangle_instances": 23711,
+          "materials_used": 8,
+          "triangles": 19487
+        }
+      },
+      "assets/storefronts/grocery": {
+        "far": {
+          "bytes": 103432,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 482,
+          "materials_used": 1,
+          "triangles": 482
+        },
+        "near": {
+          "bytes": 981584,
+          "default_scene_primitive_instances": 2,
+          "default_scene_triangle_instances": 10162,
+          "materials_used": 2,
+          "triangles": 10162
+        }
+      },
+      "assets/storefronts/pharmacy": {
+        "far": {
+          "bytes": 93908,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 348,
+          "materials_used": 1,
+          "triangles": 348
+        },
+        "near": {
+          "bytes": 964240,
+          "default_scene_primitive_instances": 2,
+          "default_scene_triangle_instances": 10080,
+          "materials_used": 2,
+          "triangles": 10080
+        }
+      }
+    },
+    "committed_civic_lod_pairs": 6,
+    "committed_glb_files": 15,
+    "committed_glb_total_raw_bytes": 15611832,
+    "committed_other_known_glb_assets": [
+      "assets/rural_fauna/goat.glb",
+      "assets/rural_vehicle/rural_pickup.glb",
+      "assets/vehicles/sarband_4x4.glb"
+    ],
+    "declared_renderer": "Mobile",
+    "game_entry": "res://game/main.tscn",
+    "generated_prototypes_scope": "versioned prototype tree; not stock game placement",
+    "glb": {
+      "assets/bazaar/bazaar_far.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 172848,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 1206,
+        "embedded_image_bytes": 88766,
+        "embedded_image_count": 1,
+        "embedded_image_sha256": [
+          "e447e398d1504d16b9f321dd7b101077e0c6f5f87556f54999995305491cff31"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "5410793a7dd4c997e84656bbe575379321506815768778b9b0ed68adcbe5b817",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/bazaar/bazaar_site.gd"
+        ],
+        "triangles": 1206
+      },
+      "assets/bazaar/bazaar_near.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 2702028,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 40662,
+        "embedded_image_bytes": 708989,
+        "embedded_image_count": 1,
+        "embedded_image_sha256": [
+          "1f70b3d3d2a2322b88acaf6e48d111c07a7086ff79a23632064b0ee52258f50f"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "ba3cce1f0ca86274325b7ec0dcb8f4787f49bfd58cbe59ab36db7d6f071a7234",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/bazaar/bazaar_site.gd"
+        ],
+        "triangles": 40662
+      },
+      "assets/hospital/hospital_far.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 169520,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 1064,
+        "embedded_image_bytes": 102535,
+        "embedded_image_count": 2,
+        "embedded_image_sha256": [
+          "3cb97b27c477a3adf3cfd3d06f6b89a5e431b4290ce8c805b07bd46500532d21",
+          "d40777c42fbf8dc009323cda659bfe30a99890769be1c946d545ffbb56be9ffd"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "1fe8cfe896612e19431c76b87d85f915b455329e694c41c611428d680f7104a5",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/hospital/hospital_site.gd"
+        ],
+        "triangles": 1064
+      },
+      "assets/hospital/hospital_near.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 2654900,
+        "default_scene_mesh_instances": 15,
+        "default_scene_primitive_instances": 15,
+        "default_scene_triangle_instances": 28330,
+        "embedded_image_bytes": 667363,
+        "embedded_image_count": 9,
+        "embedded_image_sha256": [
+          "17fc36b905b25208088dd9b271949ac545c2b4513040dc71aa238f02e9f95cea",
+          "2645ef7ccc3d8c9b574ef7fccde2e9fa5b664c5c6bb2c52d72d2da0d873a02ac",
+          "32f07a7d1dccec7a364a9c9d1a48796f50b062ee16008831e08bc3afb04e5586",
+          "7196796923d331c3605f5703bf60021e86dec1e6cc83988b34b92cf76bae5e6d",
+          "b286de6cc63c7cdbb53ccbe20a90c78df09c518c8dfe62a418de1c629c525f25",
+          "b3b065b2caee06ccee370f6fda6fa441ca132030d161d220033a8c918db63429",
+          "bfbd11c338ffc694cb4801b49fda6073a5e5f46a5c6a1b0ae1f4002dc23382d5",
+          "c630813ec3f698388f217ff172cd3859ea76ab2afc98b5b9c4dd6f448b9b6da8",
+          "fde251698da6801ff8ff633945f30610b1f646fe26e988ddbc4dc108ea41938e"
+        ],
+        "external_image_refs": [],
+        "materials_used": 7,
+        "mesh_primitives": 15,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "a7c13542185e517d4a48b0f7148d804667c29ea04833e22353ab88b04967e937",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/hospital/hospital_site.gd"
+        ],
+        "triangles": 28330
+      },
+      "assets/reception/reception_far.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 124120,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 836,
+        "embedded_image_bytes": 70561,
+        "embedded_image_count": 2,
+        "embedded_image_sha256": [
+          "861fea93d5796056c82245444261add0c06674d851bcc56901131e615001f3ca",
+          "dc1bc8f3ea088323c422d58f9e35a278fff4fe5c35fa1d10edba7b5afacae9a8"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "9eb5549dc300b8a537dfdef4d65fce41a50ef61a8ac596894e8856fd127405cd",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/reception/reception_site.gd"
+        ],
+        "triangles": 836
+      },
+      "assets/reception/reception_near.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 2031508,
+        "default_scene_mesh_instances": 13,
+        "default_scene_primitive_instances": 13,
+        "default_scene_triangle_instances": 17762,
+        "embedded_image_bytes": 604109,
+        "embedded_image_count": 9,
+        "embedded_image_sha256": [
+          "17fc36b905b25208088dd9b271949ac545c2b4513040dc71aa238f02e9f95cea",
+          "2645ef7ccc3d8c9b574ef7fccde2e9fa5b664c5c6bb2c52d72d2da0d873a02ac",
+          "2aa31b54f7b9dc5b92b7a387c137caaa8793894557b583a784c7083734a5e63a",
+          "505b1bec931ba46f7d3905b717ba5a7661511928966a06a61ebe4ddc7b353ee6",
+          "96e465f07f5f8e205083710d50c1c55f5b648706a7cf592e247ffac4e895027a",
+          "b286de6cc63c7cdbb53ccbe20a90c78df09c518c8dfe62a418de1c629c525f25",
+          "b3b065b2caee06ccee370f6fda6fa441ca132030d161d220033a8c918db63429",
+          "c630813ec3f698388f217ff172cd3859ea76ab2afc98b5b9c4dd6f448b9b6da8",
+          "fde251698da6801ff8ff633945f30610b1f646fe26e988ddbc4dc108ea41938e"
+        ],
+        "external_image_refs": [],
+        "materials_used": 7,
+        "mesh_primitives": 13,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "c6a6c081485f8bcf26d8ed218e8d471e16062847cbe8c205ec08075c2211b424",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/reception/reception_site.gd"
+        ],
+        "triangles": 17762
+      },
+      "assets/rural_fauna/goat.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 395492,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 2,
+        "default_scene_triangle_instances": 9640,
+        "embedded_image_bytes": 0,
+        "embedded_image_count": 0,
+        "embedded_image_sha256": [],
+        "external_image_refs": [],
+        "materials_used": 2,
+        "mesh_primitives": 2,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "eed1400677f998e3be4dda299238a5b7a954d821000594583df707cc60a7c2c3",
+        "skin_joint_counts": [
+          15
+        ],
+        "skins": 1,
+        "source_reference_files": [
+          "game/rural_goat.gd"
+        ],
+        "triangles": 9640
+      },
+      "assets/rural_vehicle/rural_pickup.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 947300,
+        "default_scene_mesh_instances": 19,
+        "default_scene_primitive_instances": 63,
+        "default_scene_triangle_instances": 42168,
+        "embedded_image_bytes": 0,
+        "embedded_image_count": 0,
+        "embedded_image_sha256": [],
+        "external_image_refs": [],
+        "materials_used": 10,
+        "mesh_primitives": 63,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "22b1ca22498f8b70ef4d785b5a011b7399f3d28399d65165ecf4ed64988cb88f",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "game/rural_pickup.gd"
+        ],
+        "triangles": 42168
+      },
+      "assets/school/orom_school_far.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 99140,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 555,
+        "embedded_image_bytes": 62959,
+        "embedded_image_count": 2,
+        "embedded_image_sha256": [
+          "c1a05f5839abeb3c7297c49697e091b06c7081b8505d3b0bfac8a67d130d4cfa",
+          "da1521c063693a079a5b6df8bad930504bde27435dc94345166923ae74ebdc09"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "b8777033582b2fca803813d95f712ea23db22224e00a77b483a4848c723c72bc",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/school/school_site.gd"
+        ],
+        "triangles": 555
+      },
+      "assets/school/orom_school_near.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 1965748,
+        "default_scene_mesh_instances": 33,
+        "default_scene_primitive_instances": 33,
+        "default_scene_triangle_instances": 23711,
+        "embedded_image_bytes": 635374,
+        "embedded_image_count": 9,
+        "embedded_image_sha256": [
+          "081f189324c3fbcc1886d5030e7f6e828570651698530297a7c50496c4032211",
+          "5e33dc644349a070255aaba1c43be39fd493edec5a663e0bf0e5b890faec0ab4",
+          "74d993b8491c7efafba15a920ce68e6755c33e070f532b5bcf20e85032671c55",
+          "87ac1c106c3e52ce944a5801ea683460be76c8b76a9356994b87a7b17b0673be",
+          "906d049782761c0db75d0d45b7919170c14a49163c90d4404cd0cc78c0520e07",
+          "b9cdd32c93ade5d53917fcdb617338307b6dc4c08ddc5766499a727a8ce86aa8",
+          "bcdb8dfbaa4084e68b5f294920fa32d1877212219c1282b71701fba8bfc9d6a7",
+          "d00c1ba3725d46b072172f4120d714113e3459653e5b9efdc73bd42af5fc17a9",
+          "ddad55036788e6c3fc38eca6466b43fa5133fb31025f05065edcdeca90ca9fa4"
+        ],
+        "external_image_refs": [],
+        "materials_used": 8,
+        "mesh_primitives": 25,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "36571db2821c230eabcde4c30a62d9343d295b6b56d375c9a5fef6ae7248d406",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/school/school_site.gd"
+        ],
+        "triangles": 19487
+      },
+      "assets/storefronts/grocery_far.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 103432,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 482,
+        "embedded_image_bytes": 67476,
+        "embedded_image_count": 1,
+        "embedded_image_sha256": [
+          "585a905d5dd03276656a77e2ac0dad276947566ec141a9a4a749484fb1739956"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "79f7e91d21b82804c45a1ebfda2add67e14009658ab5af46a2fdd3c5359842e7",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/storefronts/storefront_site.gd"
+        ],
+        "triangles": 482
+      },
+      "assets/storefronts/grocery_near.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 981584,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 2,
+        "default_scene_triangle_instances": 10162,
+        "embedded_image_bytes": 261421,
+        "embedded_image_count": 1,
+        "embedded_image_sha256": [
+          "61e63dfb573d4131eb7f678d79672588bd21e35572ec196d9c26a8cb3db99f89"
+        ],
+        "external_image_refs": [],
+        "materials_used": 2,
+        "mesh_primitives": 2,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "derived_from_valid_shop_kind_plus_near_suffix",
+        "sha256": "fce1e3dfd8c9fdc915939cae1852ebce4ee75b3bca5f1502dd3a4bb010ab629d",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/storefronts/storefront_site.gd"
+        ],
+        "triangles": 10162
+      },
+      "assets/storefronts/pharmacy_far.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 93908,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 1,
+        "default_scene_triangle_instances": 348,
+        "embedded_image_bytes": 67482,
+        "embedded_image_count": 1,
+        "embedded_image_sha256": [
+          "5e58ef35ccd1e82e8e9da2bdd702fa292937e3c9fa1006eca7be973dd5e8acdd"
+        ],
+        "external_image_refs": [],
+        "materials_used": 1,
+        "mesh_primitives": 1,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "7b8a526523d84a28fec81332ba148a723ea4b02d5bbbc599ebc924fbf143a5dc",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/storefronts/storefront_site.gd"
+        ],
+        "triangles": 348
+      },
+      "assets/storefronts/pharmacy_near.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 964240,
+        "default_scene_mesh_instances": 1,
+        "default_scene_primitive_instances": 2,
+        "default_scene_triangle_instances": 10080,
+        "embedded_image_bytes": 255808,
+        "embedded_image_count": 1,
+        "embedded_image_sha256": [
+          "8820296befa08d24e8c080449a275bac229b0634f62abebb05254e3a27bd395b"
+        ],
+        "external_image_refs": [],
+        "materials_used": 2,
+        "mesh_primitives": 2,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "derived_from_valid_shop_kind_plus_near_suffix",
+        "sha256": "0a3fc7ec8d078f72b3e99d1a013d69cdd5f0049ed219db6b1fe7119a6f9cff23",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "assets/storefronts/storefront_site.gd"
+        ],
+        "triangles": 10080
+      },
+      "assets/vehicles/sarband_4x4.glb": {
+        "animation_clips": 0,
+        "animation_view_bytes": 0,
+        "art_status": "no_strict_over_80_receipt_in_this_audit",
+        "bytes": 2206064,
+        "default_scene_mesh_instances": 17,
+        "default_scene_primitive_instances": 72,
+        "default_scene_triangle_instances": 57324,
+        "embedded_image_bytes": 0,
+        "embedded_image_count": 0,
+        "embedded_image_sha256": [],
+        "external_image_refs": [],
+        "materials_used": 12,
+        "mesh_primitives": 72,
+        "morph_targets_per_primitive_sum": 0,
+        "non_triangle_modes": [],
+        "reference_kind": "literal_filename",
+        "sha256": "f7d525306d492b1c8fb1d92a19ef58d99ef105fb51a5bc1930a5b7ffb6966773",
+        "skin_joint_counts": [],
+        "skins": 0,
+        "source_reference_files": [
+          "game/vehicle.gd"
+        ],
+        "triangles": 57324
+      }
+    },
+    "hospital_source_editorial_baselines": {
+      "exam": 72,
+      "exterior": 79,
+      "lobby_reception": 74,
+      "ward": 75
+    },
+    "hydrated_evidence": {
+      "character_manifest_sha256": "4eeceff42234ddb7ddaeff2c57e8620c3ef5dd013fe7122236e0724cd3a066a6",
+      "exact_repeat_evidence_is_not_saving": true,
+      "exact_repeated_animation_range_bytes_across_and_inside_bodies": 38161412,
+      "exact_repeated_animation_range_bytes_inside_bodies": 10211840,
+      "generated_settlement_render_resources": {
+        "bytes": 3756143,
+        "class": "baked_draw_chunks_not_semantic_models",
+        "file_count": 48
+      },
+      "legacy_full_body_animation_view_bytes": 49205824,
+      "legacy_full_body_bytes": 57484772,
+      "legacy_full_body_embedded_image_bytes": 0,
+      "legacy_full_body_external_unique_path_bytes": 36210400,
+      "legacy_full_body_external_unique_path_count": 48,
+      "legacy_full_body_triangles": 55290,
+      "legacy_visuals": {
+        "companion.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 6680064,
+          "bytes": 7906872,
+          "default_scene_mesh_instances": 2,
+          "default_scene_primitive_instances": 3,
+          "default_scene_triangle_instances": 8732,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1370176,
+          "external_image_refs": [
+            "textures/companion_f001_body_color.png",
+            "textures/companion_f001_body_normal.png",
+            "textures/companion_f001_body_roughness.png",
+            "textures/companion_f001_head_color.png",
+            "textures/companion_f001_head_normal.png",
+            "textures/companion_f001_head_roughness.png",
+            "textures/companion_f001_opacity_color.png"
+          ],
+          "materials_used": 3,
+          "mesh_primitives": 3,
+          "morph_targets_per_primitive_sum": 12,
+          "native_import_cache_bytes": 2396185,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "5639744fc8a166015d4e12e8fe61437155bf304fbd2d980a276c7364c2d1620c",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 8732
+        },
+        "firuz.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 7291408,
+          "bytes": 8297468,
+          "default_scene_mesh_instances": 2,
+          "default_scene_primitive_instances": 2,
+          "default_scene_triangle_instances": 7064,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1525328,
+          "external_image_refs": [
+            "textures/firuz_m019_body_color.png",
+            "textures/firuz_m019_body_normal.png",
+            "textures/firuz_m019_body_roughness.png",
+            "textures/firuz_m019_head_color.png",
+            "textures/firuz_m019_head_normal.png",
+            "textures/firuz_m019_head_roughness.png"
+          ],
+          "materials_used": 2,
+          "mesh_primitives": 2,
+          "morph_targets_per_primitive_sum": 6,
+          "native_import_cache_bytes": 2491158,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "c7c3bc5316528128dac50084db585c205ff3aa0d5e4be877d89140e3e9b1c6c6",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 7064
+        },
+        "kamol.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 7291408,
+          "bytes": 8405332,
+          "default_scene_mesh_instances": 2,
+          "default_scene_primitive_instances": 3,
+          "default_scene_triangle_instances": 7440,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1525328,
+          "external_image_refs": [
+            "textures/kamol_m002_body_color.png",
+            "textures/kamol_m002_body_normal.png",
+            "textures/kamol_m002_body_roughness.png",
+            "textures/kamol_m002_head_color.png",
+            "textures/kamol_m002_head_normal.png",
+            "textures/kamol_m002_head_roughness.png",
+            "textures/kamol_m002_opacity_color.png"
+          ],
+          "materials_used": 3,
+          "mesh_primitives": 3,
+          "morph_targets_per_primitive_sum": 12,
+          "native_import_cache_bytes": 2547517,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "005e704db1424c72ad9b85fc616e3ca4ffc2196b3963b7e1d453e67b340ceba4",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 7440
+        },
+        "manizha.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 6680064,
+          "bytes": 7847476,
+          "default_scene_mesh_instances": 2,
+          "default_scene_primitive_instances": 3,
+          "default_scene_triangle_instances": 8516,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1370176,
+          "external_image_refs": [
+            "textures/manizha_f006_body_color.png",
+            "textures/manizha_f006_body_normal.png",
+            "textures/manizha_f006_body_roughness.png",
+            "textures/manizha_f006_head_color.png",
+            "textures/manizha_f006_head_normal.png",
+            "textures/manizha_f006_head_roughness.png",
+            "textures/manizha_f006_opacity_color.png"
+          ],
+          "materials_used": 3,
+          "mesh_primitives": 3,
+          "morph_targets_per_primitive_sum": 12,
+          "native_import_cache_bytes": 2360401,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "ebcf53e56939af8160b6d18103ace3fefaf6d0bcfe7052972e33bdba39c62d9e",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 8516
+        },
+        "nilufar.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 6680064,
+          "bytes": 8292468,
+          "default_scene_mesh_instances": 1,
+          "default_scene_primitive_instances": 3,
+          "default_scene_triangle_instances": 8276,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1370176,
+          "external_image_refs": [
+            "textures/nilufar_f008_body_color.png",
+            "textures/nilufar_f008_body_normal.png",
+            "textures/nilufar_f008_body_roughness.png",
+            "textures/nilufar_f008_head_color.png",
+            "textures/nilufar_f008_head_normal.png",
+            "textures/nilufar_f008_head_roughness.png",
+            "textures/nilufar_f008_opacity_color.png"
+          ],
+          "materials_used": 3,
+          "mesh_primitives": 3,
+          "morph_targets_per_primitive_sum": 18,
+          "native_import_cache_bytes": 2657206,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "e3887dfad7bc4498b8e27599343e20913c02a61abd0f6ea036ea16445af0ff21",
+          "skin_joint_counts": [
+            80
+          ],
+          "skins": 1,
+          "triangles": 8276
+        },
+        "player.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 7291408,
+          "bytes": 8391372,
+          "default_scene_mesh_instances": 2,
+          "default_scene_primitive_instances": 3,
+          "default_scene_triangle_instances": 7426,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1525328,
+          "external_image_refs": [
+            "textures/player_m017_body_color.png",
+            "textures/player_m017_body_normal.png",
+            "textures/player_m017_body_roughness.png",
+            "textures/player_m017_head_color.png",
+            "textures/player_m017_head_normal.png",
+            "textures/player_m017_head_roughness.png",
+            "textures/player_m017_opacity_color.png"
+          ],
+          "materials_used": 3,
+          "mesh_primitives": 3,
+          "morph_targets_per_primitive_sum": 12,
+          "native_import_cache_bytes": 2547339,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "9c8723a0561c1008daa0ae4f3b1b6b2c1a78126563c546562e013286a46bc721",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 7426
+        },
+        "player_arms.glb": {
+          "animation_clips": 0,
+          "animation_view_bytes": 0,
+          "bytes": 182512,
+          "default_scene_mesh_instances": 1,
+          "default_scene_primitive_instances": 1,
+          "default_scene_triangle_instances": 2195,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "external_image_refs": [
+            "textures/player_m017_body_color.png",
+            "textures/player_m017_body_normal.png",
+            "textures/player_m017_body_roughness.png",
+            "textures/player_m017_head_color.png",
+            "textures/player_m017_head_normal.png",
+            "textures/player_m017_head_roughness.png",
+            "textures/player_m017_opacity_color.png"
+          ],
+          "materials_used": 1,
+          "mesh_primitives": 1,
+          "morph_targets_per_primitive_sum": 0,
+          "native_import_cache_bytes": 67120,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "7027587b9eb0dbf989b21aab5ae101ce45455adafd2341ac07d62af33ff721b8",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 2195
+        },
+        "visitor.glb": {
+          "animation_clips": 15,
+          "animation_view_bytes": 7291408,
+          "bytes": 8343784,
+          "default_scene_mesh_instances": 2,
+          "default_scene_primitive_instances": 3,
+          "default_scene_triangle_instances": 7836,
+          "embedded_image_bytes": 0,
+          "embedded_image_count": 0,
+          "embedded_image_sha256": [],
+          "exact_repeated_animation_range_bytes_inside_body": 1525328,
+          "external_image_refs": [
+            "textures/visitor_m009_body_color.png",
+            "textures/visitor_m009_body_normal.png",
+            "textures/visitor_m009_body_roughness.png",
+            "textures/visitor_m009_head_color.png",
+            "textures/visitor_m009_head_normal.png",
+            "textures/visitor_m009_head_roughness.png",
+            "textures/visitor_m009_opacity_color.png"
+          ],
+          "materials_used": 3,
+          "mesh_primitives": 3,
+          "morph_targets_per_primitive_sum": 6,
+          "native_import_cache_bytes": 2511562,
+          "native_import_cache_present": true,
+          "non_triangle_modes": [],
+          "sha256": "12e258804381e249207b77724fb571b10724d62de8044445909748bd41566870",
+          "skin_joint_counts": [
+            80,
+            80
+          ],
+          "skins": 2,
+          "triangles": 7836
+        }
+      },
+      "matching_source_inputs": {
+        "assets/characters/sources.json": true,
+        "game/character_visual.gd": true,
+        "tools/fetch_character.py": true
+      },
+      "rocketbox_mit_full_body_count": 7,
+      "state": "retained_native_import_separate_not_exact_full_game_tree_or_apk",
+      "texture_hotspots": [
+        {
+          "bytes": 6259734,
+          "path": "assets/visual/lighting.hdr"
+        },
+        {
+          "bytes": 5896469,
+          "path": "assets/visual/ground_normal.jpg"
+        },
+        {
+          "bytes": 4226655,
+          "path": "assets/visual/panorama_8k.jpg"
+        },
+        {
+          "bytes": 3227557,
+          "path": "assets/visual/ground_diff.jpg"
+        },
+        {
+          "bytes": 1763570,
+          "path": "assets/wildlife/sparrow_sparrow.png"
+        },
+        {
+          "bytes": 1416734,
+          "path": "assets/characters/textures/visitor_m009_body_normal.png"
+        },
+        {
+          "bytes": 1374462,
+          "path": "assets/characters/textures/visitor_m009_opacity_color.png"
+        },
+        {
+          "bytes": 1204824,
+          "path": "assets/visual/panorama_4k.jpg"
+        },
+        {
+          "bytes": 1201681,
+          "path": "assets/characters/textures/kamol_m002_opacity_color.png"
+        },
+        {
+          "bytes": 1137689,
+          "path": "assets/surfaces/dry_river_pebbles_normal.jpg"
+        },
+        {
+          "bytes": 1080173,
+          "path": "assets/characters/textures/visitor_m009_head_normal.png"
+        },
+        {
+          "bytes": 1070374,
+          "path": "assets/characters/textures/nilufar_f008_head_normal.png"
+        },
+        {
+          "bytes": 1063102,
+          "path": "assets/characters/textures/manizha_f006_opacity_color.png"
+        },
+        {
+          "bytes": 1044761,
+          "path": "assets/characters/textures/companion_f001_opacity_color.png"
+        },
+        {
+          "bytes": 1025720,
+          "path": "assets/characters/textures/visitor_m009_head_color.png"
+        },
+        {
+          "bytes": 1005842,
+          "path": "assets/characters/textures/companion_f001_head_normal.png"
+        },
+        {
+          "bytes": 993208,
+          "path": "assets/visual/ground_rough.jpg"
+        },
+        {
+          "bytes": 986482,
+          "path": "assets/characters/textures/nilufar_f008_body_normal.png"
+        }
+      ]
+    },
+    "legacy_first_person_subset": "assets/characters/player_arms.glb",
+    "legacy_full_body_source_references": [
+      "assets/characters/player.glb",
+      "assets/characters/companion.glb",
+      "assets/characters/visitor.glb",
+      "assets/characters/manizha.glb",
+      "assets/characters/kamol.glb",
+      "assets/characters/nilufar.glb",
+      "assets/characters/firuz.glb"
+    ],
+    "legacy_hydration_procedure": ".github/workflows/android.yml -> tools/fetch_character.py",
+    "legacy_npc_mesh_pool_count": 6,
+    "legacy_npc_profile_count": 24,
+    "legacy_player_count": 1,
+    "legacy_role_profiles": {
+      "beach": {
+        "path": "game/living_world.gd",
+        "profiles": 6
+      },
+      "inland": {
+        "path": "game/village_residents.gd",
+        "profiles": 6
+      },
+      "rural": {
+        "path": "game/rural_profiles.gd",
+        "profiles": 12
+      }
+    },
+    "legacy_source_committed_full_body_glbs": 0,
+    "procedural_non_exhaustive": {
+      "duck": {
+        "bytes": 3922,
+        "class": "procedural_setup_traced_not_geometry_census",
+        "path": "game/duck_art.gd"
+      },
+      "hen": {
+        "bytes": 5475,
+        "class": "procedural_setup_traced_not_geometry_census",
+        "path": "game/courtyard_hen_art.gd"
+      },
+      "settlement_bake": {
+        "bytes": 1710,
+        "class": "procedural_setup_traced_not_geometry_census",
+        "path": "tools/bake_settlements.gd"
+      },
+      "shore": {
+        "bytes": 6154,
+        "class": "procedural_setup_traced_not_geometry_census",
+        "path": "game/shore.gd"
+      },
+      "vehicle": {
+        "bytes": 6272,
+        "class": "procedural_setup_traced_not_geometry_census",
+        "path": "game/pass_wagon.gd"
+      }
+    },
+    "tracked_files_in_two_known_prototype_trees": 132,
+    "tracked_texture_hotspots": [
+      {
+        "bytes": 1137689,
+        "path": "assets/surfaces/dry_river_pebbles_normal.jpg"
+      },
+      {
+        "bytes": 925789,
+        "path": "assets/surfaces/wood_floor_deck.jpg"
+      },
+      {
+        "bytes": 923953,
+        "path": "assets/surfaces/coast_sand_02.jpg"
+      },
+      {
+        "bytes": 881901,
+        "path": "assets/surfaces/distant_ridges.png"
+      },
+      {
+        "bytes": 877821,
+        "path": "assets/surfaces/sand_01_normal.jpg"
+      },
+      {
+        "bytes": 876327,
+        "path": "assets/surfaces/dry_river_pebbles.jpg"
+      },
+      {
+        "bytes": 704030,
+        "path": "assets/surfaces/japanese_cedar_planks.jpg"
+      },
+      {
+        "bytes": 686196,
+        "path": "assets/surfaces/cloud_field.png"
+      },
+      {
+        "bytes": 515626,
+        "path": "assets/surfaces/roof_slates_02.jpg"
+      },
+      {
+        "bytes": 485088,
+        "path": "assets/surfaces/sand_01.jpg"
+      },
+      {
+        "bytes": 55024,
+        "path": "assets/town/chashmasor_paving.png"
+      }
+    ]
+  },
+  "pins": {
+    "family_commit": "bbaa9aefd02f1d68080d73a7483f38a6a4e35458",
+    "family_tree": "53e7c26c2cc5b1582a74cd00292f251454dd5e78",
+    "game_commit": "18be1d6d94d3acd9e60cd90cd4e31ce1369f38b0",
+    "game_tree": "2d63e97e0fbdc92693c10c9e8910d12a3cf3bafe"
+  },
+  "schema": "orom.strict-visual-model-inventory/1",
+  "threshold": {
+    "comparison": "strictly_greater_than",
+    "meaning": "editorial target, not identity, APK, performance or percent match",
+    "score": 80
+  }
+}

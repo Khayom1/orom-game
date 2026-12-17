@@ -1,0 +1,164 @@
+[
+  {
+    "view": "hospital_far-0",
+    "mean": 0.3285,
+    "changed_pixels": 0.249545,
+    "changed_pixel_mean": 1.3165,
+    "p99": 6.0,
+    "p999": 9.0,
+    "max": 21
+  },
+  {
+    "view": "hospital_far-1",
+    "mean": 0.3005,
+    "changed_pixels": 0.257822,
+    "changed_pixel_mean": 1.1657,
+    "p99": 5.0,
+    "p999": 7.0,
+    "max": 14
+  },
+  {
+    "view": "hospital_near-0",
+    "mean": 0.002,
+    "changed_pixels": 0.003513,
+    "changed_pixel_mean": 0.5554,
+    "p99": 0.0,
+    "p999": 2.0,
+    "max": 7
+  },
+  {
+    "view": "hospital_near-1",
+    "mean": 0.0011,
+    "changed_pixels": 0.001173,
+    "changed_pixel_mean": 0.9781,
+    "p99": 0.0,
+    "p999": 1.0,
+    "max": 138
+  },
+  {
+    "view": "hospital_near-2",
+    "mean": 0.0792,
+    "changed_pixels": 0.127785,
+    "changed_pixel_mean": 0.6196,
+    "p99": 3.0,
+    "p999": 4.0,
+    "max": 7
+  },
+  {
+    "view": "hospital_near-3",
+    "mean": 0.0002,
+    "changed_pixels": 0.000451,
+    "changed_pixel_mean": 0.4601,
+    "p99": 0.0,
+    "p999": 0.0,
+    "max": 3
+  },
+  {
+    "view": "orom_school_far-0",
+    "mean": 0.3189,
+    "changed_pixels": 0.217905,
+    "changed_pixel_mean": 1.4637,
+    "p99": 6.0,
+    "p999": 10.0,
+    "max": 19
+  },
+  {
+    "view": "orom_school_far-1",
+    "mean": 0.3094,
+    "changed_pixels": 0.223235,
+    "changed_pixel_mean": 1.3858,
+    "p99": 5.0,
+    "p999": 8.0,
+    "max": 15
+  },
+  {
+    "view": "orom_school_near-0",
+    "mean": 0.0665,
+    "changed_pixels": 0.112182,
+    "changed_pixel_mean": 0.5926,
+    "p99": 2.0,
+    "p999": 3.0,
+    "max": 9
+  },
+  {
+    "view": "orom_school_near-1",
+    "mean": 0.0709,
+    "changed_pixels": 0.116865,
+    "changed_pixel_mean": 0.6063,
+    "p99": 2.0,
+    "p999": 3.0,
+    "max": 7
+  },
+  {
+    "view": "orom_school_near-2",
+    "mean": 0.4176,
+    "changed_pixels": 0.521379,
+    "changed_pixel_mean": 0.801,
+    "p99": 4.0,
+    "p999": 5.0,
+    "max": 9
+  },
+  {
+    "view": "orom_school_near-3",
+    "mean": 0.5533,
+    "changed_pixels": 0.689653,
+    "changed_pixel_mean": 0.8023,
+    "p99": 4.0,
+    "p999": 6.0,
+    "max": 9
+  },
+  {
+    "view": "reception_far-0",
+    "mean": 0.1313,
+    "changed_pixels": 0.108295,
+    "changed_pixel_mean": 1.2123,
+    "p99": 4.0,
+    "p999": 8.0,
+    "max": 20
+  },
+  {
+    "view": "reception_far-1",
+    "mean": 0.1065,
+    "changed_pixels": 0.098829,
+    "changed_pixel_mean": 1.0775,
+    "p99": 3.0,
+    "p999": 5.0,
+    "max": 13
+  },
+  {
+    "view": "reception_near-0",
+    "mean": 0.003,
+    "changed_pixels": 0.005687,
+    "changed_pixel_mean": 0.523,
+    "p99": 0.0,
+    "p999": 2.0,
+    "max": 33
+  },
+  {
+    "view": "reception_near-1",
+    "mean": 0.0009,
+    "changed_pixels": 0.001644,
+    "changed_pixel_mean": 0.5759,
+    "p99": 0.0,
+    "p999": 1.0,
+    "max": 7
+  },
+  {
+    "view": "reception_near-2",
+    "mean": 0.0339,
+    "changed_pixels": 0.060529,
+    "changed_pixel_mean": 0.5605,
+    "p99": 2.0,
+    "p999": 4.0,
+    "max": 7
+  },
+  {
+    "view": "reception_near-3",
+    "mean": 0.0069,
+    "changed_pixels": 0.011597,
+    "changed_pixel_mean": 0.5916,
+    "p99": 1.0,
+    "p999": 3.0,
+    "max": 7
+  }
+]

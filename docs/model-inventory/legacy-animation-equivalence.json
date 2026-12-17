@@ -1,0 +1,72 @@
+[
+  {
+    "model": "player",
+    "before": 8391372,
+    "after": 6725720,
+    "semantic_arrays_preserved": 1788,
+    "accessors_before": 1788,
+    "accessors_after": 912,
+    "clips": 15,
+    "sha256": "d100cb52642328a33d66d11a0512e0d5bf64b9a1e17e54da7e6bcc18cbedcb5f"
+  },
+  {
+    "model": "companion",
+    "before": 7906872,
+    "after": 6395968,
+    "semantic_arrays_preserved": 1814,
+    "accessors_before": 1814,
+    "accessors_after": 936,
+    "clips": 15,
+    "sha256": "1b392e708884faf24a7f6e41b29efd7b541263c1c7608dff7c4a5d8fb6cc7f8e"
+  },
+  {
+    "model": "visitor",
+    "before": 8343784,
+    "after": 6678140,
+    "semantic_arrays_preserved": 1776,
+    "accessors_before": 1776,
+    "accessors_after": 900,
+    "clips": 15,
+    "sha256": "7cc0229121f8b7807a40e7ab695ff6a66e369522f0e9920dd0eda38a0a257004"
+  },
+  {
+    "model": "manizha",
+    "before": 7847476,
+    "after": 6336572,
+    "semantic_arrays_preserved": 1814,
+    "accessors_before": 1814,
+    "accessors_after": 936,
+    "clips": 15,
+    "sha256": "da198a044e471a38bf7415195db0bc3a82ee2865a34b76dd105b93cd89cd0aef"
+  },
+  {
+    "model": "kamol",
+    "before": 8405332,
+    "after": 6739688,
+    "semantic_arrays_preserved": 1788,
+    "accessors_before": 1788,
+    "accessors_after": 912,
+    "clips": 15,
+    "sha256": "fa02f0b4e45e6ef7108bad7ba6c4753b1a7d42a23013b4b06d6899100422c783"
+  },
+  {
+    "model": "nilufar",
+    "before": 8292468,
+    "after": 6781516,
+    "semantic_arrays_preserved": 1825,
+    "accessors_before": 1825,
+    "accessors_after": 947,
+    "clips": 15,
+    "sha256": "e9d4cac401be1f1a373e0c6fc24dba253f7aa2810b8243b66d53ad27837cf009"
+  },
+  {
+    "model": "firuz",
+    "before": 8297468,
+    "after": 6631868,
+    "semantic_arrays_preserved": 1770,
+    "accessors_before": 1770,
+    "accessors_after": 894,
+    "clips": 15,
+    "sha256": "2384ae0a03140d09b0c4a0861acf6ffa50f9f7e658ace478c40b7891cbbb45c4"
+  }
+]

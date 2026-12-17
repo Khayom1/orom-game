@@ -258,7 +258,7 @@ def merge_animations(doc: dict, binary: bytearray, source: tuple[dict, bytearray
 
 
 def compact(doc: dict, binary: bytearray) -> tuple[dict, bytearray]:
-    """Drop discarded morph targets and the packed/expanded duplicate buffers."""
+    """Drop dead streams and exactly coalesce repeated animation samples."""
     used_accessors = set()
     for mesh in doc.get('meshes', []):
         for primitive in mesh['primitives']:
@@ -269,9 +269,15 @@ def compact(doc: dict, binary: bytearray) -> tuple[dict, bytearray]:
                 used_accessors.update(target.values())
     for skin in doc.get('skins', []):
         used_accessors.add(skin['inverseBindMatrices'])
+    animation_accessors = set()
     for animation in doc.get('animations', []):
         for sampler in animation['samplers']:
-            used_accessors.update([sampler['input'], sampler['output']])
+            animation_accessors.update((sampler['input'], sampler['output']))
+    # Do not pool animation data with mesh or bind data. Preserve the type,
+    # component encoding and complete bit pattern for each shared sample.
+    animation_only = animation_accessors - used_accessors
+    used_accessors.update(animation_accessors)
+    pooled_animation = {}
     packed = {'accessors': [], 'bufferViews': []}
     packed_binary = bytearray()
     mapping = {}
@@ -279,7 +285,13 @@ def compact(doc: dict, binary: bytearray) -> tuple[dict, bytearray]:
         source = doc['accessors'][index]
         values = read_accessor(doc, binary, index)
         ctype = 5126 if source.get('normalized') else source['componentType']
-        mapping[index] = append_accessor(packed, packed_binary, values, source['type'], ctype)
+        if index in animation_only:
+            key = (source['type'], ctype, values.shape, values.tobytes())
+            if key not in pooled_animation:
+                pooled_animation[key] = append_accessor(packed, packed_binary, values, source['type'], ctype)
+            mapping[index] = pooled_animation[key]
+        else:
+            mapping[index] = append_accessor(packed, packed_binary, values, source['type'], ctype)
     for mesh in doc.get('meshes', []):
         for primitive in mesh['primitives']:
             primitive['attributes'] = {k: mapping[v] for k, v in primitive['attributes'].items()}
