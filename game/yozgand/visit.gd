@@ -185,6 +185,8 @@ func _open(source: PackedScene) -> void:
 		visitor.playable_position = func(at: Vector3) -> bool:
 			return at.is_finite() and absf(at.x - spawn.global_position.x) <= 1100.0 and absf(at.z - spawn.global_position.z) <= 1100.0
 	viewport.add_child(visitor)
+	if is_instance_valid(world.get_node_or_null("RegionalVisualOnlyTerrain")):
+		visitor.camera.far=5200.0
 	visitor.sensitivity = game.player.sensitivity
 	visitor.invert_y = game.player.invert_y
 	var avatar := Avatar.new()

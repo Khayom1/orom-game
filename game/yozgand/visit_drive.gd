@@ -145,7 +145,7 @@ func _spawn() -> void:
 	car.remove_from_group("orom_vehicle")
 	car.reset_controls()
 	_safe=chosen
-	camera=Camera3D.new();camera.name="VisitCarCamera";camera.near=.075;camera.far=640.
+	camera=Camera3D.new();camera.name="VisitCarCamera";camera.near=.075;camera.far=5200. if is_instance_valid(world.get_node_or_null("RegionalVisualOnlyTerrain")) else 640.
 	world.add_child(camera)
 	_staged_ticks=0;_phase=1
 

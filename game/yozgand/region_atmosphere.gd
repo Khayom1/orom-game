@@ -1,6 +1,7 @@
 extends RefCounted
 ## Cohesive valley sky/far haze while keeping the core game's world and time unchanged.
 const ATMOSPHERE := preload("region_sky.gdshader")
+const VALLEY_HORIZON := preload("real_skyline.png")
 var _material: ShaderMaterial
 
 func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLight3D, mode: int) -> void:
@@ -9,6 +10,7 @@ func apply(env: Environment, colors: ProceduralSkyMaterial, sun: DirectionalLigh
 	if _material == null:
 		_material = ShaderMaterial.new()
 		_material.shader = ATMOSPHERE
+		_material.set_shader_parameter("valley_horizon",VALLEY_HORIZON)
 		var s := Sky.new()
 		s.radiance_size = Sky.RADIANCE_SIZE_64
 		s.process_mode = Sky.PROCESS_MODE_QUALITY

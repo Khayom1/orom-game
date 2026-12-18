@@ -1,4 +1,6 @@
 shader_type sky;
+// Real distant DEM angular layers. Visible sky only; no probe or night changes.
+uniform sampler2D valley_horizon : filter_linear,repeat_enable;
 // Only the private visit uses this. Static spatial noise: no TIME, texture
 // reads, volume raymarch or per-frame radiance invalidation.
 uniform vec4 sky_zenith : source_color = vec4(.26,.48,.72,1.);
@@ -86,7 +88,20 @@ vec3 twilight_atmosphere(vec3 ray, bool background_pass) {
 
 void sky(){
 	if (clear_day) {
-		COLOR=max(daylight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS),vec3(0.));
+		vec3 c=daylight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS);
+		if(!AT_CUBEMAP_PASS && EYEDIR.y>-.065 && EYEDIR.y<.19){
+			float u=atan(EYEDIR.x,-EYEDIR.z)/6.2831853+.5;
+			float elevation=atan(EYEDIR.y,length(EYEDIR.xz));
+			vec3 profile=texture(valley_horizon,vec2(u,.5)).rgb*.18;
+			vec3 presence=step(vec3(.001),profile)*smoothstep(-.062,-.009,elevation);
+			vec3 masks=(vec3(1.)-smoothstep(profile-vec3(.0016),profile+vec3(.0016),vec3(elevation)))*presence;
+			// Further ridges are lighter and less contrasted than the first.
+			vec3 haze=sky_in_mist.rgb;
+			c=mix(c,haze*vec3(.79,.85,.90),masks.b*.68);
+			c=mix(c,haze*vec3(.70,.77,.82),masks.g*.76);
+			c=mix(c,haze*vec3(.61,.69,.74),masks.r*.78);
+		}
+		COLOR=max(c,vec3(0.));
 	} else {
 		COLOR=max(twilight_atmosphere(EYEDIR,!AT_CUBEMAP_PASS),vec3(0.));
 	}

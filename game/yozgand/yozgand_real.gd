@@ -3,6 +3,7 @@ extends Node3D
 ## Roads/terrain are relative to the mosque, never imposed over the legacy main heightfield.
 
 const TERRAIN: PackedScene = preload("res://assets/panj_yozgand_real/terrain/terrain.tscn")
+const VISUAL_VALLEY = preload("res://assets/panj_yozgand_real/terrain/valley.gd")
 const STREETS: Script = preload("res://assets/yozgand_real/streets.gd")
 const SHELLS: Script = preload("res://assets/yozgand_real/exterior_kit.gd")
 const FAMILY: Script = preload("res://world/yozgand/family_placer.gd")
@@ -22,6 +23,7 @@ var route_context: Node3D
 var corridor: Node3D
 var panj: Node3D
 var terrain: Node3D
+var visual_valley: Node3D
 var family_layer: Node3D
 var build_ok := false
 var route_fit_count := 0
@@ -45,6 +47,12 @@ func _ready() -> void:
 	terrain.configure_pads(pads)
 	add_child(terrain)
 	var elevation := Callable(terrain, "height_local")
+	visual_valley=VISUAL_VALLEY.new()
+	visual_valley.name="RegionalVisualOnlyTerrain"
+	add_child(visual_valley)
+	if not visual_valley.build(elevation):
+		visual_valley.queue_free()
+		visual_valley=null
 	$VisitSpawn.position = arrival_marker()
 	$VisitSpawn.rotation.y = -PI * 0.5
 	var roads: Array = data["roads"].duplicate(true)
@@ -132,6 +140,10 @@ func _ready() -> void:
 	add_child(plants)
 	data["roads"] = roads
 	var foliage_report: Variant = plants.build(data, elevation, barriers)
+	var understory:Node3D=preload("res://assets/yozgand_real/verge_understory.gd").new()
+	understory.name="LaneUnderstory"
+	add_child(understory)
+	var verge_clusters:int=understory.build(roads,elevation,plants.allowed)
 	var rural: Node3D = preload("res://assets/yozgand_real/rural_details.gd").new()
 	rural.name = "UtilitiesVineyardsAndFarmLife"
 	add_child(rural)
@@ -147,7 +159,7 @@ func _ready() -> void:
 	counts = {
 		"source_footprints": data["buildings"].size(), "replacement_footprints": excluded.size(),
 		"planned_exteriors": data["buildings"].size() - excluded.size(), "family_interiors": homes["placements"].size(),
-		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "rural_details": rural_report, "street_courts": yard_report,
+		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "verge_clusters": verge_clusters, "rural_details": rural_report, "street_courts": yard_report,
 	}
 	counts["route_fitted_exterior_proxies"] = route_fit_count
 	counts["western_orchard"] = orchard_report
@@ -167,6 +179,7 @@ func arrival_marker() -> Vector3:
 func set_visit_focus(at: Vector3) -> void:
 	if is_instance_valid(corridor):
 		corridor.set_focus(at)
+		if is_instance_valid(visual_valley):visual_valley.sync_native_ground(corridor.fields)
 	if is_instance_valid(route_context):
 		route_context.update_focus(at)
 	if is_instance_valid(panj):

@@ -39,7 +39,7 @@ func pictures(folder:String)->void:
 	sky.sky_material=sm;e.sky=sky;e.background_mode=Environment.BG_SKY;env.environment=e;view.add_child(env)
 	var sun:=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-54.,115.,0.);sun.light_energy=1.0;sun.light_color=Color(1.0,.93,.80);sun.shadow_enabled=true;sun.directional_shadow_max_distance=42.0;view.add_child(sun)
 	var avatar:=ViewActor.new();view.add_child(avatar)
-	var cam:=avatar.camera;cam.fov=69.;cam.current=true;cam.far=2200.
+	var cam:=avatar.camera;cam.fov=69.;cam.current=true;cam.far=5200.
 	var ui:=Control.new();root.add_child(ui)
 	var light:=NATIVE_LIGHT.new();ui.add_child(light)
 	if not light.setup(view,ui,avatar):
@@ -48,6 +48,7 @@ func pictures(folder:String)->void:
 		["day-lane",Vector3(-148,1.68,-17),Vector3(-61,2.05,-21),0.0,0],
 		["day-mosque",Vector3(42,2.50,34),Vector3(-5,2.1,0),0.0,0],
 		["day-orchard",Vector3(258,10.,-43),Vector3(158,2.2,-95),0.0,0],
+		["day-east-valley",Vector3(10.,2.4,-9.),Vector3(265.,8.0,-102.),0.0,0],
 		["day-fields",Vector3(85,580,523),Vector3(80,0,-12),850.0,0],
 		["night-control",Vector3(-148,1.68,-17),Vector3(-61,2.05,-21),0.0,2],
 	]
