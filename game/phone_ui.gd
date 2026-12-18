@@ -235,6 +235,15 @@ func show_home(page := -1) -> void:
 
 func _weather_widget(rect: Rect2) -> void:
 	_panel(content,rect,Color("294b78"),28)
+	if phone.is_district():
+		_label(content,"Обу ҳаво",Rect2(rect.position+Vector2(17,23),Vector2(rect.size.x-34,47)),24,Color.WHITE)
+		var dry:=_label(content,"Бе борон",Rect2(rect.position+Vector2(17,80),Vector2(rect.size.x-34,57)),30,Color.WHITE)
+		dry.name="DistrictDryWeather"
+		_label(content,phone.phone_location(),Rect2(rect.position+Vector2(17,177),Vector2(rect.size.x-34,38)),17,Color("dcebf6"))
+		if current_app!="weather":
+			var open_weather:=_button(content,"",rect,func(): open_app("weather"),Color.TRANSPARENT)
+			open_weather.name="OpenDistrictWeather"
+		return
 	var symbol := _label(content,"☀",Rect2(rect.position+Vector2(116,14),Vector2(71,73)),54,Color("fcdf91"),true)
 	var temperature := _label(content,"",Rect2(rect.position+Vector2(23,77),Vector2(130,77)),48,Color.WHITE)
 	var description := _label(content,"",Rect2(rect.position+Vector2(23,149),Vector2(170,38)),19,Color("e9eff7"))
@@ -564,6 +573,13 @@ func _companion() -> void:
 
 func _weather() -> void:
 	_weather_widget(Rect2(25,140,430,233))
+	if phone.is_district():
+		_paragraph(content,"Дар Ёзғанд–Панҷ борон фаъол нест.",Rect2(34,411,408,68),23,INK)
+		_paragraph(content,"Пешгӯии соатбайъ барои ин харита дастрас нест.",Rect2(34,504,408,104),21,Color("6c7a92"))
+		return
+	if phone.climate==null:
+		_paragraph(content,"Пешгӯӣ дастрас нест.",Rect2(34,411,408,79),24,INK)
+		return
 	var state: Dictionary=phone.conditions()
 	_label(content,"Пешгӯии ҳамин ҷаҳон",Rect2(28,397,422,53),25)
 	for i in 4:

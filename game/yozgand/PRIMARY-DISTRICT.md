@@ -198,3 +198,12 @@ for a trusted local network.
 geometry and the stereo mix. `qa/yozgand_lan_proximity_peer.gd` checks
 the in-game controls and audio travelling between two game processes.
 These are not measurements from physical Android devices.
+
+### Dry-weather policy
+
+The primary district has no rain scheduler, rain overlay or rain audio.
+Its existing sky haze and day/dusk/night lighting are separate from
+rain. The handset reports «Бе борон» and does not display a simulated
+hourly rain forecast for this dry district. Coastal weather stays in
+the archived build. No rain-specific wet roads, reflections or changes
+to radio/nearby voice are active here.

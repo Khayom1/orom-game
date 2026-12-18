@@ -14,6 +14,7 @@ func go()->void:
 		check(not ResourceLoader.exists("res://game/product_world.gd"),"old vehicle/NPC services omitted")
 		check(not ResourceLoader.exists("res://game/rural_life.gd"),"old resident runtime omitted")
 		check(not ResourceLoader.exists("res://assets/characters/companion.glb"),"unused coastal actor art omitted")
+	root.size=Vector2i(1280,720)
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame
 	await process_frame
@@ -45,6 +46,25 @@ func go()->void:
 	check(ph.focus_mode and s.viewport.get_camera_3d()==ph.focus_camera,"focus camera after physical grip")
 	check(ph.camera_viewport.world_3d==s.viewport.world_3d,"camera sees district not coast")
 	check(ph.store.root=="user://qa-primary-handset","isolated media path")
+	var weather_home:=ph.ui.find_child("OpenDistrictWeather",true,false) as Button
+	check(is_instance_valid(weather_home),"district has a working dry-weather widget")
+	if is_instance_valid(weather_home):
+		var point:Vector2=weather_home.get_global_rect().get_center()
+		var projected:Vector2=ph.focus_camera.unproject_position(ph.screen_to_global(point))
+		check(point.distance_to(ph.screen_coordinates(projected))<1.,"weather widget is visible on the real handset touchscreen")
+		for pressed in [true,false]:
+			var event:=InputEventScreenTouch.new()
+			event.position=projected;event.index=0;event.pressed=pressed
+			Input.parse_input_event(event);Input.flush_buffered_events()
+			await process_frame
+			await process_frame
+		check(ph.ui.current_app=="weather","real handset touch opens district weather")
+	var report:=ph.ui.find_child("DistrictDryWeather",true,false) as Label
+	check(ph.ui.current_app=="weather" and is_instance_valid(report) and report.text=="Бе борон","weather app reports dry district without calling the absent coast forecast")
+	check(root.find_children("*Rain*","",true,false).is_empty(),"no rain emitter or overlay mounted in gameplay")
+	if OS.get_environment("OROM_DISTRICT_PACK_ONLY")=="1":
+		check(not ResourceLoader.exists("res://shaders/rain.gdshader"),"legacy rain shader is absent from district package")
+
 	ph.open_app("maps")
 	await ticks(3)
 	var map:Control=ph.ui._district_map
@@ -68,6 +88,5 @@ func go()->void:
 			check(not FileAccess.file_exists("res://assets/yozgand_fleet/%s.orom"%model),model+" absent from active package")
 	print("YOZGAND_PRIMARY_HANDSET ",checks-errors,"/",checks)
 	game.queue_free()
-	await process_frame
-	await process_frame
+	for _i in 30:await process_frame
 	quit(1 if errors else 0)
