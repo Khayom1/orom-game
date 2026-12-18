@@ -1,0 +1,45 @@
+{
+  "authored_tree_centers_in_lot": [],
+  "authored_tree_centers_within_1m_of_access": [],
+  "bare_terrain_relief_m": 2.39500427246094,
+  "blocked_at": "inside_gate",
+  "continuous_walk_ticks": 455,
+  "continuous_waypoints_passed": [
+    "road_to_yard",
+    "outside_gate"
+  ],
+  "fitted_overlay": false,
+  "gate_threshold_above_bare_terrain_m": 1.09367874145508,
+  "last_capsule_center": [
+    -88.9239959716797,
+    48.2238883972168,
+    1074.734375
+  ],
+  "max_gap_below_slab_underside_m": 2.21272219848633,
+  "max_ground": 48.3703155517578,
+  "min_ground": 45.9753112792969,
+  "missing_terrain_rays": 0,
+  "npc_traffic_verified": false,
+  "road_id": "valley",
+  "road_to_gate_avg_grade": -0.0336134799404587,
+  "road_to_gate_max_grade": 0.0793449772230218,
+  "road_to_gate_plan_m": 11.1299095153809,
+  "road_y": 47.7564697265625,
+  "sample_grid_m": 0.5,
+  "sampled_terrain_rays_total": 3240,
+  "site_adopted": false,
+  "slab_fully_supported_with_5cm_tolerance": false,
+  "terrain_samples": 3215,
+  "trial_house_origin": [
+    -102.312530517578,
+    48.4460334777832,
+    1091.90698242188
+  ],
+  "world_aabb_xz": [
+    -116.578941345215,
+    1068.43469238281,
+    -77.7687911987305,
+    1108.21423339844
+  ],
+  "yaw_rad": -0.670521583746121
+}
