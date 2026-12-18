@@ -352,6 +352,50 @@ func apply_peer_car_state(value:Dictionary)->void:
 	_pending_peer_parking=false
 	_has_peer_target=true
 
+func checkpoint_guest_condition()->PackedByteArray:
+	return condition.checkpoint_one(cars[1].instance_id) if lan_role=="guest" and cars.size()==2 and is_instance_valid(cars[1]) else PackedByteArray()
+
+func valid_guest_condition(data:PackedByteArray)->bool:
+	return cars.size()==2 and is_instance_valid(cars[1]) and condition.validate_checkpoint_one(cars[1].instance_id,data)
+
+func restore_guest_condition(data:PackedByteArray)->bool:
+	return lan_role=="guest" and cars.size()==2 and is_instance_valid(cars[1]) and cars[1].restore_condition_checkpoint(data)
+
+func checkpoint_guest_car()->Array:
+	if lan_role!="guest" or cars.size()!=2 or not is_instance_valid(cars[1]):return []
+	var car:=cars[1]
+	return [seat_index if aboard and current==car else -1,car.global_transform,car.linear_velocity,car.angular_velocity]
+
+func restore_guest_car(receipt:Array)->bool:
+	# Local restored guest owns exactly car #1. Never transplant the host's
+	# proxy, and never resume the driver's inputs (only safe inertial motion).
+	if lan_role!="guest" or cars.size()!=2 or receipt.size()!=9 or not receipt[6] is Transform3D:return false
+	var car:=cars[1]
+	var t:Transform3D=receipt[6]
+	var at:=t.origin
+	if not land.valid_visit_position(at):return false
+	var hull:Vector3=car.get_meta("hull_dims")
+	var box:=BoxShape3D.new()
+	box.size=Vector3(hull.x*.91,maxf(.4,hull.y-.32),hull.z*.93)
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=box;query.collision_mask=WORLD_MASK
+	query.exclude=[actor.get_rid(),car.get_rid()]
+	query.transform=Transform3D(t.basis,t*car.get_visual_datum_local_m()+t.basis.y*(hull.y*.5+.12))
+	var space:=land.get_world_3d().direct_space_state
+	if not space.intersect_shape(query,1).is_empty():return false
+	var supports:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.65,at-Vector3.UP*2.9,LAND_MASK,[actor.get_rid(),car.get_rid()])
+	if space.intersect_ray(supports).is_empty():return false
+	car.global_transform=t
+	car.resume_after_recovery(at)
+	var seat:int=receipt[5]
+	if seat<0:return false
+	_board(car,seat)
+	if not aboard or current!=car:return false
+	if seat==0:
+		car.linear_velocity=receipt[7]
+		car.angular_velocity=receipt[8]
+	return true
+
 func is_driver()->bool:
 	return aboard and seat_index==0
 

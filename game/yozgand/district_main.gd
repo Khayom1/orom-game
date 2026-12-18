@@ -33,6 +33,7 @@ func _ready()->void:
 		lan.status_changed.connect(_network_status)
 		lan.session_ended.connect(_network_ended)
 		lan.game_requested.connect(_network_game)
+		lan.guest_departure_ready.connect(_exit_to_title)
 	var overlay:=CanvasLayer.new()
 	overlay.name="DistrictTitleLayer"
 	overlay.layer=125
@@ -138,14 +139,20 @@ func _mount(networked:bool)->void:
 		session.primary_spawn_offset=Vector2(0.,-2.4) if lan.role=="guest" else Vector2.ZERO
 	add_child(session)
 	session.open_primary(self,District)
-	_loading=false
 	if not session.active():
+		_loading=false
 		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
 		return
 	if networked:
+		var scene:CanvasLayer=session
+		var resume:Array=lan.take_resume_checkpoint()
+		var condition:PackedByteArray=lan.take_resume_condition()
+		if not resume.is_empty():await scene.restore_guest_checkpoint(resume,condition)
+		if not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
 		lan.mount_world(session.world,session.visitor)
 		if lan.has_method("mount_fleet"):lan.mount_fleet(session.fleet)
 		proximity.mount_session(session,_voice_allowed)
+	_loading=false
 
 func _cancel_lobby()->void:
 	if is_instance_valid(proximity):proximity.reset_session()
@@ -161,6 +168,10 @@ func _network_ended(reason:String)->void:
 	return_to_menu(reason)
 
 func return_to_menu(reason:String="")->void:
+	if reason.is_empty() and is_instance_valid(lan) and lan.finish_guest_departure():return
+	_exit_to_title(reason)
+
+func _exit_to_title(reason:String="")->void:
 	_cancel_lobby()
 	if is_instance_valid(session):
 		session.hide()

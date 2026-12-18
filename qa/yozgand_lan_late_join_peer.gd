@@ -2,8 +2,13 @@ extends SceneTree
 ## Start two native Godot processes in one network namespace. Launch host first:
 ## -- host SCRATCH_DIR 127.0.0.1 27873
 ## Wait for SCRATCH_DIR/host-walking.json, *then* launch:
-## -- guest SCRATCH_DIR 127.0.0.1 27873
-## Uses real startup/game menus and walks with dispatched keyboard events.
+## -- guest SCRATCH_DIR 127.0.0.1 27873 [restart-after-passenger]
+## With the optional argument, wait for the guest process to exit after
+## passenger-left.json, then re-run with passenger-resume instead of that
+## argument, keeping the same XDG_DATA_HOME. Optionally start a different
+## profile with fresh-claim before resuming: the live host should reject it.
+## Uses real startup/game menus and walk/turn/drive controls. A deterministic
+## exterior door approach is the only fixture placement in the vehicle rounds.
 var role := ""
 var directory := ""
 var address := ""
@@ -75,19 +80,71 @@ func mounted() -> bool:
 func with_friend() -> bool:
 	return mounted() and game.lan.phone_ready() and is_instance_valid(game.lan.remote_actor) and game.lan.remote_actor.visible and int(game.lan.received_snapshots)>0
 
-func walk(seconds: float, key: Key = KEY_W) -> void:
+func key_state(key: Key, pressed: bool) -> void:
 	var event := InputEventKey.new()
 	event.keycode=key
 	event.physical_keycode=key
-	event.pressed=true
+	event.pressed=pressed
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+
+func settle(seconds: float) -> void:
 	await create_timer(seconds,true,false,true).timeout
-	event=event.duplicate()
-	event.pressed=false
-	Input.parse_input_event(event)
+
+func walk(seconds: float, key: Key = KEY_W) -> void:
+	key_state(key,true)
+	await settle(seconds)
+	key_state(key,false)
+	await settle(.45)
+
+func turn_in_world() -> void:
+	# Same touch-look translated by the real player code, not assigning yaw.
+	const AT := Vector2(960,366)
+	const DELTA := Vector2(120,0)
+	var touch_down:=InputEventScreenTouch.new()
+	touch_down.index=0
+	touch_down.pressed=true
+	touch_down.position=root.get_final_transform()*AT
+	Input.parse_input_event(touch_down)
 	Input.flush_buffered_events()
-	await create_timer(.45,true,false,true).timeout
+	await frames()
+	var drag:=InputEventScreenDrag.new()
+	drag.index=0
+	drag.position=root.get_final_transform()*(AT+DELTA)
+	drag.relative=DELTA
+	Input.parse_input_event(drag)
+	Input.flush_buffered_events()
+	await frames()
+	var up:=InputEventScreenTouch.new()
+	up.index=0
+	up.pressed=false
+	up.position=drag.position
+	Input.parse_input_event(up)
+	Input.flush_buffered_events()
+	await settle(.25)
+
+func clear_guest() -> bool:
+	return mounted() and not game.lan.phone_ready() and not is_instance_valid(game.lan.remote_actor)
+
+func leave_world() -> bool:
+	if not await tap("VisitMenu") or not await tap("ReturnDistrictTitle"):return false
+	return await wait_for(func()->bool:return not mounted() and game.menu.visible,12.)
+
+func saved_pose(actor: CharacterBody3D) -> Array:
+	var at := actor.global_position
+	return [at.x,at.y,at.z,actor.yaw]
+
+func read_values(key: String) -> Array:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(directory.path_join(key+".json")))
+	return data if data is Array else []
+
+func restore_pose_ok(actor: CharacterBody3D, before: Array, metres: float, radians: float) -> bool:
+	if before.size()!=4:return false
+	var expected:=Vector3(float(before[0]),float(before[1]),float(before[2]))
+	var drift:=actor.global_position.distance_to(expected)
+	var rotate:=absf(angle_difference(float(before[3]),float(actor.yaw)))
+	print("GUEST_RESTORE_POSE drift_m=",drift," yaw_rad=",rotate)
+	return drift<=metres and rotate<=radians
 
 func unchanged(session_id: int, actor_id: int, preserved: Vector3) -> bool:
 	return mounted() and game.session.get_instance_id()==session_id and game.session.visitor.get_instance_id()==actor_id and game.session.visitor.global_position.distance_to(preserved)<.42
@@ -129,6 +186,17 @@ func host() -> void:
 	check(game.lan.remote_actor.get_instance_id()!=friend_id,"new remote avatar replaces old one")
 	mark("host-saw-rejoin")
 	check(await wait_for(func()->bool:return has("guest-saw-rejoin"),15.),"guest observes host's preserved new location after reconnect")
+	for stage: String in ["driver","passenger"]:
+		if not check(await wait_for(func()->bool:return has(stage+"-left") and clear_guest(),30.),"host stays live after guest leaves while "+stage):return
+		check(unchanged(scene_id,actor_id,host_during_gap),"guest leaving as "+stage+" does not reset host")
+		mark("host-ready-"+stage)
+		if not check(await wait_for(with_friend,45.),"guest re-admitted after +"+stage+" disconnect"):return
+		var sampled:=read_values(stage+"-car")
+		check(sampled.size()==4 and await wait_for(func()->bool:
+			var others:Array=game.session.fleet.cars
+			return others.size()>=2 and others[1].global_position.distance_to(Vector3(float(sampled[0]),float(sampled[1]),float(sampled[2])))<1.15,8.),"host sees same restored guest vehicle and location after "+stage)
+		mark("host-saw-"+stage)
+		if not check(await wait_for(func()->bool:return has("guest-verified-"+stage),15.),"reconnected guest verified "+stage+" state"):return
 	if await tap("VisitMenu") and await tap("ReturnDistrictTitle"):
 		check(await wait_for(func()->bool:return not mounted() and game.menu.visible,8.),"host can explicitly close the room using the world menu")
 	else:
@@ -172,9 +240,13 @@ func guest() -> void:
 	var own_spawn: Vector3=game.session.visitor.global_position
 	if not check(await wait_for(func()->bool:return has("host-saw-first"),15.),"host sees late guest"):return
 	await walk(.95)
+	var original_yaw:float=game.session.visitor.yaw
+	await turn_in_world()
+	check(absf(angle_difference(original_yaw,float(game.session.visitor.yaw)))>.14,"real touchscreen changes guest's facing before leaving")
 	var own_end: Vector3=game.session.visitor.global_position
 	check(own_end.distance_to(own_spawn)>.5,"guest can physically walk after joining")
 	mark_position("guest-moved-first",own_end)
+	var on_foot_pose:=saved_pose(game.session.visitor)
 	if not check(await wait_for(func()->bool:return has("host-saw-guest-walk"),15.),"host receives late guest movement"):return
 	if not check(await tap("VisitMenu") and await tap("ReturnDistrictTitle"),"guest leaves via real in-world menu controls"):return
 	if not check(await wait_for(func()->bool:return not mounted() and game.menu.visible,12.),"guest returns to visible title"):return
@@ -182,12 +254,95 @@ func guest() -> void:
 	if not check(await wait_for(func()->bool:return has("host-alone-again"),20.),"host kept running and walked further after departure"):return
 	if not check(await join_from_menu(),"same guest can use real Join again from title"):return
 	if not check(await wait_for(with_friend,44.),"second admission shows both remote players"):return
+	check(not game.session.fleet.aboard and not game.session.visit_controls.vehicle_mode and restore_pose_ok(game.session.visitor,on_foot_pose,.07,.035),"on-foot guest restores previous place and facing, not spawn")
 	var host_during_gap := read_position("host-alone-again")
 	check(await wait_for(func()->bool:return game.lan.remote_actor.global_position.distance_to(host_during_gap)<.7,7.),"guest sees host at new preserved location after rejoin")
 	check(await wait_for(func()->bool:return has("host-saw-rejoin"),12.),"same live host sees a new remote guest")
 	mark("guest-saw-rejoin")
+	if not await vehicle_round("driver",0):return
+	var state: Node=game.session.fleet
+	var exit_center:Dictionary=state.controls.action_centers()
+	if not check(exit_center.has(&"exit_vehicle"),"returned driver can see actual exit control"):return
+	await touch(exit_center[&"exit_vehicle"])
+	if not check(await wait_for(func()->bool:return not state.aboard,5.),"returned driver exits normally via HUD"):return
+	if not await vehicle_round("passenger",3):return
+	if "restart-after-passenger" in OS.get_cmdline_user_args():return
+	await wait_for_host_shutdown()
+
+func wait_for_host_shutdown() -> void:
 	check(await wait_for(func()->bool:return not mounted() and game.menu.visible,15.),"explicit host shutdown sends the guest to title, not a frozen world")
 	mark("guest-saw-shutdown")
+
+func vehicle_round(stage: String, requested_seat: int) -> bool:
+	var fleet: Node=game.session.fleet
+	if not check(await wait_for(func()->bool:return fleet.parking_ready and fleet.cars.size()==2,8.),"assigned Opel is live before "+stage+" test"):return false
+	var car:RigidBody3D=fleet.cars[1]
+	var actor:CharacterBody3D=game.session.visitor
+	# Deterministic QA approach only. The normal real exterior-door raycast
+	# and actual screen touch still select the seat; no seating code is called.
+	actor.global_position=fleet.door_position(car,requested_seat)+Vector3.UP*.04
+	actor.last_safe_position=actor.global_position
+	if not check(await wait_for(func()->bool:
+		return fleet.selected==car and fleet.selected_seat==requested_seat and fleet.controls.context_action==&"district_vehicle_enter",8.),"real door HUD appears at authored door for "+stage):return false
+	var centers:Dictionary=fleet.controls.action_centers()
+	if not check(centers.has(&"context"),"visible HUD can board "+stage):return false
+	await touch(centers[&"context"])
+	if not check(await wait_for(func()->bool:return fleet.aboard and fleet.current==car and fleet.seat_index==requested_seat,6.),"normal tap selects actual "+stage+" seat"):return false
+	var is_driver:=requested_seat==0
+	var initial:Vector3=car.global_position
+	if is_driver:
+		key_state(KEY_W,true)
+		await settle(2.0)
+		key_state(KEY_W,false)
+		key_state(KEY_SPACE,true)
+		await settle(1.2)
+		key_state(KEY_SPACE,false)
+		check(car.global_position.distance_to(initial)>.7,"guest actually drove away from the default parking pose")
+	else:
+		check(not fleet.is_driver() and not fleet.controls.driver_controls,"a rear-seat passenger cannot drive")
+		key_state(KEY_W,true)
+		await settle(.35)
+		key_state(KEY_W,false)
+		check(car.global_position.distance_to(initial)<.1,"passenger's accelerator key cannot move vehicle")
+	var snapshot:=car.global_transform
+	var occupant_pose:=saved_pose(actor)
+	var chosen: int=int(car.get_meta("initial_slot",-1))
+	mark(stage+"-car",[snapshot.origin.x,snapshot.origin.y,snapshot.origin.z,chosen])
+	mark(stage+"-occupant",occupant_pose)
+	mark(stage+"-basis",[snapshot.basis.x.x,snapshot.basis.x.y,snapshot.basis.x.z,snapshot.basis.y.x,snapshot.basis.y.y,snapshot.basis.y.z,snapshot.basis.z.x,snapshot.basis.z.y,snapshot.basis.z.z])
+	if not check(await leave_world(),"guest leaves from actual world menu while "+stage):return false
+	mark(stage+"-left")
+	if stage=="passenger" and "restart-after-passenger" in OS.get_cmdline_user_args():return true
+	return await resume_vehicle(stage,requested_seat)
+
+func resume_vehicle(stage: String, requested_seat: int) -> bool:
+	var before:=read_values(stage+"-car")
+	var raw_basis:=read_values(stage+"-basis")
+	var occupant_pose:=read_values(stage+"-occupant")
+	if not check(before.size()==4 and raw_basis.size()==9 and occupant_pose.size()==4,"prior "+stage+" witness recorded"):
+		return false
+	var position:=Vector3(float(before[0]),float(before[1]),float(before[2]))
+	var basis:=Basis(Vector3(float(raw_basis[0]),float(raw_basis[1]),float(raw_basis[2])),Vector3(float(raw_basis[3]),float(raw_basis[4]),float(raw_basis[5])),Vector3(float(raw_basis[6]),float(raw_basis[7]),float(raw_basis[8]))).orthonormalized()
+	var chosen:=int(before[3])
+	var is_driver:=requested_seat==0
+	if not check(await wait_for(func()->bool:return has("host-ready-"+stage),20.),"room remains open while guest is disconnected from "+stage):return false
+	if not check(await join_from_menu() and await wait_for(with_friend,45.),"guest rejoins live room after leaving as "+stage):return false
+	var resumed:Node=game.session.fleet
+	var restored:=await wait_for(func()->bool:
+		return resumed.aboard and is_instance_valid(resumed.current) and resumed.seat_index==requested_seat and int(resumed.current.get_meta("initial_slot",-1))==chosen,6.)
+	if not check(restored,"actual driver/passenger role and existing car slot restored for "+stage):
+		mark("guest-verified-"+stage)
+		return false
+	var current:RigidBody3D=resumed.current
+	var car_error:=position.distance_to(current.global_position)
+	var car_rotate:=basis.get_rotation_quaternion().angle_to(current.global_basis.orthonormalized().get_rotation_quaternion())
+	print("GUEST_RESTORE_VEHICLE ",stage," car_drift_m=",car_error," car_rotation_rad=",car_rotate)
+	check(car_error<=.36 and car_rotate<=.12,"same Opel transform restored, not default parking, for "+stage)
+	check(resumed.controls.vehicle_mode and resumed.controls.driver_controls==is_driver and resumed.is_driver()==is_driver,"correct native driving controls restored for "+stage)
+	check(restore_pose_ok(game.session.visitor,occupant_pose,.41,.12),"guest occupant is physically in same seat and orientation for "+stage)
+	check(await wait_for(func()->bool:return has("host-saw-"+stage),15.),"host recognizes restored "+stage+" vehicle")
+	mark("guest-verified-"+stage)
+	return true
 
 func _run() -> void:
 	var args:=OS.get_cmdline_user_args()
@@ -204,6 +359,19 @@ func _run() -> void:
 	if role=="host":
 		game.lan.bind_address=address
 		await host()
+	elif "fresh-claim" in args:
+		role="fresh-guest"
+		if check(await wait_for(func()->bool:return has("host-ready-passenger"),18.),"host reserved disconnected guest's seat while still live"):
+			if check(await join_from_menu(),"independent profile tries the real Join menu"):
+				check(await wait_for(func()->bool:
+					var status:=game.menu.find_child("MenuStatus",true,false) as Label
+					return is_instance_valid(status) and status.text.contains("бозигари пешина"),12.),"fresh private profile cannot claim the previous guest's state")
+				check(not mounted() and game.menu.visible and not game.lan.phone_ready(),"fresh profile never activates another player")
+		mark("fresh-finished")
+	elif "passenger-resume" in args:
+		role="guest-after-restart"
+		if check(has("passenger-left") and not mounted(),"new Godot process opened after previous passenger process left"):
+			if await resume_vehicle("passenger",3):await wait_for_host_shutdown()
 	else:
 		await guest()
 	print("YOZGAND_LATE_JOIN ",role," ",checks-failures,"/",checks)

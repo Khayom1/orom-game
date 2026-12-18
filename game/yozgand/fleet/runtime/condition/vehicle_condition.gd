@@ -290,6 +290,27 @@ func service_vehicle(vehicle_id: Variant, expected_revision: Variant, request: V
  state.last_stop = "none" if state.mode=="road" else ("tow" if state.mode=="towing" else "service")
  return _save(state,kind.to_upper())
 
+# Live LAN rejoin uses one validated vehicle record, never a whole remote
+# store. Validate identity / trim against the locally authored reserved Opel.
+func checkpoint_one(vehicle_id:String)->PackedByteArray:
+ if not _records.has(vehicle_id):return PackedByteArray()
+ return JSON.stringify(_records[vehicle_id]).to_utf8_buffer()
+
+func _read_checkpoint_one(vehicle_id:String, raw:PackedByteArray)->Dictionary:
+ if not _records.has(vehicle_id) or raw.is_empty() or raw.size()>1200 or not _depth_guard(raw):return {}
+ var text:=raw.get_string_from_utf8()
+ var row:Variant=_normalize(JSON.parse_string(text))
+ if not _valid_record(row,Math.MAX-2) or JSON.stringify(row)!=text or row.vehicle_id!=vehicle_id or row.trim_ref!=_records[vehicle_id].trim_ref:return {}
+ return row
+
+func validate_checkpoint_one(vehicle_id:String,raw:PackedByteArray)->bool:
+ return not _read_checkpoint_one(vehicle_id,raw).is_empty()
+
+func restore_checkpoint_one(vehicle_id:String,raw:PackedByteArray)->Dictionary:
+ var row:=_read_checkpoint_one(vehicle_id,raw)
+ if row.is_empty() or _store_revision>=Math.MAX-2:return {}
+ return _save(row,"REJOINED").view
+
 func snapshot() -> PackedByteArray:
  # In-memory only: caller decides whether to retain this detached envelope.
  var vehicles: Array = []

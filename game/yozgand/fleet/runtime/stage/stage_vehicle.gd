@@ -255,6 +255,15 @@ func observed() -> Dictionary:
   "hull_contacts":int(native.get("hull_contacts",0)), "proposed_total_wheel_nm":_proposed_torque,"applied_total_wheel_nm":_last_output_torque}
  return out
 
+func restore_condition_checkpoint(bytes:PackedByteArray)->bool:
+ if _condition_store==null:return false
+ var saved:Dictionary=_condition_store.restore_checkpoint_one(instance_id,bytes)
+ if saved.is_empty():return false
+ _view=saved
+ _stage_frame=int(saved.frame)
+ _power.reset(bool(saved.combustion))
+ return true
+
 func resume_after_recovery(at:Vector3)->void:
  # Recovery is an explicit district boundary event, not drivetrain travel.
  _previous=at

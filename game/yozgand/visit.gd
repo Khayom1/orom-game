@@ -9,6 +9,7 @@ const Drive = preload("res://game/yozgand/visit_drive.gd")
 const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
 const DistrictHUDMap = preload("res://game/yozgand/district_minimap.gd")
 const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
+const Resume = preload("res://game/yozgand/district_resume.gd")
 var fleet: Node3D
 var district_sound: Node
 var primary := false
@@ -278,6 +279,72 @@ func _open(source: PackedScene) -> void:
 		world.call("set_visit_focus", _last_focus)
 		set_physics_process(true)
 	_report("")
+
+func restore_guest_checkpoint(receipt:Array,condition:=PackedByteArray())->void:
+	if lan_role!="guest" or not is_instance_valid(visitor) or not is_instance_valid(world):return
+	var restored:=Resume.read(world,receipt)
+	if restored.is_empty():return
+	var foot:Vector3=restored[0]
+	var fallback:=visitor.global_position
+	var fallback_yaw:float=visitor.yaw
+	# Let both authored parking spaces finish instantiating before moving the
+	# actor away from the known-safe baseline. No snapshots or default-spawn
+	# flash should be visible while streamed collision is being prepared.
+	hide();visitor.enabled=false
+	for _i in 16:
+		if not is_inside_tree() or is_queued_for_deletion():return
+		if is_instance_valid(fleet) and bool(fleet.parking_ready):break
+		await get_tree().physics_frame
+	if not is_inside_tree() or is_queued_for_deletion():return
+	visitor.global_position=foot
+	_last_focus=foot
+	if world.has_method("set_visit_focus"):world.set_visit_focus(foot)
+	for _i in 6:
+		await get_tree().physics_frame
+		if not is_inside_tree() or is_queued_for_deletion():return
+	visitor.reset_motion()
+	visitor.yaw=restored[1]
+	visitor.pitch=restored[2]
+	if is_instance_valid(fleet) and not condition.is_empty():fleet.restore_guest_condition(condition)
+	var in_car:bool=is_instance_valid(fleet) and fleet.restore_guest_car(restored)
+	if not in_car:
+		if _resume_foot_clear(foot):
+			visitor.last_safe_position=foot
+			visitor.velocity=restored[3]
+			if bool(restored[4]):
+				# sit_at normally observes a prior physics tick. We already
+				# checked real support and may restore the exact seated marker.
+				visitor.sitting=true
+				visitor.seated_facing=visitor.yaw
+				visitor.velocity=Vector3.ZERO
+				visitor.posture_changed.emit(true)
+		else:
+			visitor.global_position=fallback
+			visitor.last_safe_position=fallback
+			visitor.yaw=fallback_yaw
+			visitor.velocity=Vector3.ZERO
+			_last_focus=fallback
+			if world.has_method("set_visit_focus"):world.set_visit_focus(fallback)
+		visitor.enabled=true
+	show()
+
+func _resume_foot_clear(at:Vector3)->bool:
+	if not Resume.position_ok(world,at):return false
+	var space:=world.get_world_3d().direct_space_state
+	var mask:=1|2|4|8|16
+	var capsule:=CapsuleShape3D.new()
+	capsule.radius=.26;capsule.height=1.52
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.collision_mask=mask
+	query.exclude=[visitor.get_rid()]
+	query.transform.origin=at+Vector3.UP*.86
+	query.shape=capsule
+	if not space.intersect_shape(query,1).is_empty():return false
+	var support:=PhysicsRayQueryParameters3D.create(at+Vector3.UP*.2,at-Vector3.UP*2.8,mask,[visitor.get_rid()])
+	if not space.intersect_ray(support).is_empty():return true
+	# Match the actual water provider rather than trusting a previous mode bit.
+	var water:float=visitor.water_surface_at(at.x,at.z)
+	return is_finite(water) and at.y<water and at.y>water-4.
 
 func _setup_district_sound(visual_clock:Node)->void:
 	const SOUND_PATH = "res://game/yozgand/district_sound.gd"

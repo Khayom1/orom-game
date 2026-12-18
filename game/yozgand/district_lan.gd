@@ -6,6 +6,7 @@ signal lobby_ready(can_start: bool)
 signal game_requested()
 signal peers_ready()
 signal peer_presence_changed(present:bool)
+signal guest_departure_ready()
 signal session_ended(reason: String)
 signal call_state_changed(state:String)
 signal call_status_changed(message:String)
@@ -25,7 +26,10 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/6"
+const VERSION := "orom-panj-yozgand/7"
+const Resume = preload("res://game/yozgand/district_resume.gd")
+const RESUME_PATH := "user://yozgand-panj-lan-ticket.cfg"
+const FINAL_ACK_MS := 650
 const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000
@@ -83,6 +87,19 @@ var _tx_time := 0.0
 var _rx_time := -1
 var _tx_seq := 0
 var _rx_seq := -1
+var _room_ticket := ""
+var _reserve_ticket := false
+var _guest_endpoint := ""
+var _guest_saved:Array=[]
+var _resume_in:Array=[]
+var _resume_condition:=PackedByteArray()
+var _guest_condition:=PackedByteArray()
+var _condition_tx_due:=0
+var _condition_rx_at:=-1
+var _checkpoint_seq := -1
+var _checkpoint_ms := -1
+var _departing := false
+var _departure_max := 0
 var _goal := Vector3.ZERO
 var _speed := Vector3.ZERO
 var _facing := 0.0
@@ -155,6 +172,7 @@ func join(address:String) -> Error:
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_client(address,session_port,0)
 	if err!=OK: return err
+	_guest_endpoint="%s:%d"%[address,session_port]
 	_begin_transport(peer,"guest","connecting")
 	_until=Time.get_ticks_msec()+CONNECT_MS
 	status_changed.emit("Ба мизбон пайваст шуда истодааст…")
@@ -166,7 +184,11 @@ func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void
 	set_process(true)
 
 func leave() -> void:
+	if role=="host" and _peer_live and _friend>0:_room_closed.rpc_id(_friend)
 	_drop_peer()
+	_room_ticket="";_reserve_ticket=false;_guest_saved=[];_resume_in=[]
+	_guest_condition.clear();_resume_condition.clear()
+	_guest_endpoint="";_departing=false;_departure_max=0
 	_handset_answer_gate=Callable()
 	role=""; phase="idle"; _bound_address=""
 	_mounted=false
@@ -185,6 +207,7 @@ func _drop_peer() -> void:
 	_reset_ping()
 	_last_offer=-10000
 	_friend=0; _compatible=false; _other_mounted=false; _guest_loading=false; _until=0
+	_checkpoint_seq=-1;_checkpoint_ms=-1;_condition_rx_at=-1;_condition_tx_due=0
 	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
 	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
 	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
@@ -223,17 +246,25 @@ func _peer_connected(id:int) -> void:
 func _connected() -> void:
 	if role!="guest": return
 	_friend=1
-	_hello.rpc_id(1,VERSION)
+	_hello.rpc_id(1,VERSION,_load_ticket())
 
 @rpc("any_peer","call_remote","reliable",0)
-func _hello(version:String) -> void:
+func _hello(version:String,ticket:String) -> void:
 	var sender:=_api.get_remote_sender_id()
 	if role!="host" or phase not in ["lobby","loading","playing"] or sender!=_friend or _compatible: return
 	if version!=VERSION:
 		_enet.disconnect_peer(sender)
 		return
+	if _reserve_ticket and (not Resume.token_ok(ticket) or ticket!=_room_ticket):
+		_join_refused.rpc_id(sender)
+		# A little time for the ordered explanation to arrive before release.
+		_until=Time.get_ticks_msec()+900
+		return
+	if not _reserve_ticket:
+		_room_ticket=Crypto.new().generate_random_bytes(32).hex_encode()
+		if not Resume.token_ok(_room_ticket):_enet.disconnect_peer(sender);return
 	_compatible=true; _until=0
-	_welcome.rpc_id(sender,VERSION)
+	_welcome.rpc_id(sender,VERSION,_room_ticket)
 	if phase=="lobby":
 		lobby_ready.emit(true)
 		status_changed.emit("Дӯст пайваст шуд. Метавонӣ бозиро оғоз кунӣ.")
@@ -241,11 +272,12 @@ func _hello(version:String) -> void:
 		_begin_guest_load()
 
 @rpc("authority","call_remote","reliable",0)
-func _welcome(version:String) -> void:
+func _welcome(version:String,ticket:String) -> void:
 	if role!="guest" or phase!="connecting" or _api.get_remote_sender_id()!=1: return
-	if version!=VERSION:
+	if version!=VERSION or not Resume.token_ok(ticket):
 		_end("Версияи бозӣ мувофиқ нест.")
 		return
+	_store_ticket(ticket)
 	_compatible=true; phase="lobby"; _until=0
 	lobby_ready.emit(false)
 	status_changed.emit("Пайваст шудӣ. Интизори оғози мизбон.")
@@ -266,11 +298,24 @@ func _begin_guest_load() -> void:
 	if role!="host" or not _compatible or _friend==0 or _guest_loading:return
 	_guest_loading=true
 	_until=Time.get_ticks_msec()+LOAD_MS
-	_start_remote.rpc_id(_friend)
+	_start_remote.rpc_id(_friend,_safe_resume_for_join(),_guest_condition)
 
 @rpc("authority","call_remote","reliable",0)
-func _start_remote() -> void:
-	if role=="guest" and _api.get_remote_sender_id()==1 and phase=="lobby" and _compatible: _start()
+func _start_remote(receipt:Array,condition:PackedByteArray) -> void:
+	if role=="guest" and _api.get_remote_sender_id()==1 and phase=="lobby" and _compatible:
+		_resume_in=receipt.duplicate() if receipt.size()==Resume.WIDTH else []
+		_resume_condition=condition if not _resume_in.is_empty() and condition.size()<=1200 else PackedByteArray()
+		_start()
+
+func take_resume_checkpoint()->Array:
+	var receipt:=_resume_in
+	_resume_in=[]
+	return receipt
+
+func take_resume_condition()->PackedByteArray:
+	var condition:=_resume_condition
+	_resume_condition=PackedByteArray()
+	return condition
 
 func _start() -> void:
 	phase="loading"
@@ -304,6 +349,7 @@ func _create_remote() -> bool:
 func _mounted_guest() -> void:
 	if role!="host" or phase not in ["loading","playing"] or not _compatible or not _guest_loading or _other_mounted or _api.get_remote_sender_id()!=_friend: return
 	_other_mounted=true
+	_reserve_ticket=true
 	_both_ready()
 
 func _both_ready() -> void:
@@ -323,6 +369,10 @@ func _activate() -> void:
 
 func _process(delta:float) -> void:
 	var now:=Time.get_ticks_msec()
+	if _departure_max>0 and now>=_departure_max:
+		_departure_max=0
+		guest_departure_ready.emit()
+		return
 	if _until>0 and now>=_until:
 		if role=="host" and _friend!=0:
 			var id:=_friend
@@ -332,6 +382,10 @@ func _process(delta:float) -> void:
 		return
 	if not _peer_live or phase!="playing" or not is_instance_valid(_actor) or not is_instance_valid(remote_actor): return
 	_tick_phone(now)
+	if role=="guest" and not _departing and now>=_condition_tx_due:
+		_condition_tx_due=now+4000
+		var condition:=_capture_condition()
+		if not condition.is_empty():_guest_condition_frame.rpc_id(1,condition)
 	_tx_time+=delta
 	if _tx_time>=INTERVAL:
 		_tx_time=0.0
@@ -384,7 +438,9 @@ func _send_state() -> void:
 	var flags:=int(sitting or in_car) | (int(water)<<1) | (int(_actor.is_on_floor() or in_car)<<2) | (int(in_car)<<3)
 	_tx_seq+=1
 	if role=="host": _host_pose.rpc_id(_friend,_tx_seq,p,facing,v,flags)
-	else: _guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags)
+	else:
+		_guest_pose.rpc_id(1,_tx_seq,p,facing,v,flags)
+		if not _departing:_guest_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet))
 	if not car.is_empty(): _send_car(car)
 
 @rpc("any_peer","call_remote","unreliable_ordered",1)
@@ -651,3 +707,97 @@ func _reset_ping() -> void:
 	_ping_token=0
 	_ping_started_us=0
 	_set_ping(-1)
+
+# Only a cryptographic one-room bearer ticket is written on the guest device.
+# Address and ticket are never logged, sent beyond this peer, or used across
+# rooms; the host erases its local key and saved state on room closure.
+func _load_ticket()->String:
+	var cfg:=ConfigFile.new()
+	if _guest_endpoint.is_empty() or cfg.load(RESUME_PATH)!=OK:return ""
+	var id:=str(cfg.get_value("room","ticket",""))
+	return id if str(cfg.get_value("room","endpoint",""))==_guest_endpoint and Resume.token_ok(id) else ""
+
+func _store_ticket(ticket:String)->void:
+	if _guest_endpoint.is_empty() or not Resume.token_ok(ticket):return
+	var cfg:=ConfigFile.new()
+	cfg.set_value("room","endpoint",_guest_endpoint)
+	cfg.set_value("room","ticket",ticket)
+	cfg.save(RESUME_PATH)
+
+@rpc("authority","call_remote","reliable",0)
+func _join_refused()->void:
+	if role=="guest" and phase=="connecting" and _api.get_remote_sender_id()==1:
+		_end("Ҷойи меҳмон барои бозигари пешина нигоҳ дошта шудааст.")
+
+@rpc("authority","call_remote","reliable",0)
+func _room_closed()->void:
+	if role!="guest" or _api.get_remote_sender_id()!=1:return
+	if not _load_ticket().is_empty():DirAccess.remove_absolute(RESUME_PATH)
+	_end("Мизбон ҳуҷраро баст.")
+
+@rpc("any_peer","call_remote","unreliable_ordered",6)
+func _guest_checkpoint(seq:int,receipt:Array)->void:
+	if _good_phone_sender() and role=="host":_accept_guest_checkpoint(seq,receipt,false)
+
+@rpc("any_peer","call_remote","reliable",0)
+func _guest_final_checkpoint(seq:int,receipt:Array,condition:PackedByteArray)->void:
+	if not _good_phone_sender() or role!="host":return
+	_accept_guest_checkpoint(seq,receipt,true)
+	_accept_guest_condition(condition,true)
+	_guest_final_ack.rpc_id(_friend,seq)
+
+func _accept_guest_checkpoint(seq:int,receipt:Array,final:bool)->void:
+	if seq<=_checkpoint_seq or seq<=0:return
+	var now:=Time.get_ticks_msec()
+	if not final and _checkpoint_ms>=0 and now-_checkpoint_ms<40:return
+	var checked:=Resume.read(_world,receipt)
+	if checked.is_empty():return
+	_checkpoint_seq=seq;_checkpoint_ms=now
+	_guest_saved=checked
+
+func finish_guest_departure()->bool:
+	if role!="guest" or not phone_ready() or not is_instance_valid(_actor) or _departing:return false
+	_departing=true;_departure_max=Time.get_ticks_msec()+FINAL_ACK_MS
+	_tx_seq+=1
+	_guest_final_checkpoint.rpc_id(1,_tx_seq,Resume.capture(_actor,_fleet),_capture_condition())
+	return true
+
+@rpc("authority","call_remote","reliable",0)
+func _guest_final_ack(_seq:int)->void:
+	if role!="guest" or not _departing or _departure_max<=0 or _api.get_remote_sender_id()!=1:return
+	_departure_max=0
+	guest_departure_ready.emit()
+
+func _safe_resume_for_join()->Array:
+	if _guest_saved.is_empty() or not is_instance_valid(_actor) or not is_instance_valid(_world):return []
+	var receipt:=Resume.read(_world,_guest_saved)
+	if receipt.is_empty():return []
+	# A returning player never overlaps a live host. A blocked vehicle still
+	# allows the exact foot point if separately clear on the rejoining device.
+	var p:Vector3=receipt[0]
+	var hp:=_actor.global_position
+	if p.distance_squared_to(hp)<1.0:return []
+	if receipt[6]!=null:
+		var t:Transform3D=receipt[6]
+		var hostcar:Dictionary=_fleet.owned_car_state() if is_instance_valid(_fleet) else {}
+		var hostcar_at:Vector3=hostcar.get("position",Vector3.INF)
+		if t.origin.distance_squared_to(hp)<6.25 or (hostcar_at.is_finite() and t.origin.distance_squared_to(hostcar_at)<9.61):
+			receipt[5]=-1;receipt[6]=null;receipt[7]=Vector3.ZERO;receipt[8]=Vector3.ZERO
+	return receipt
+
+
+func _capture_condition()->PackedByteArray:
+	if not is_instance_valid(_fleet) or not _fleet.has_method("checkpoint_guest_condition"):return PackedByteArray()
+	var data:PackedByteArray=_fleet.checkpoint_guest_condition()
+	return data if data.size()<=1200 else PackedByteArray()
+
+@rpc("any_peer","call_remote","unreliable_ordered",7)
+func _guest_condition_frame(condition:PackedByteArray)->void:
+	if _good_phone_sender() and role=="host":_accept_guest_condition(condition,false)
+
+func _accept_guest_condition(data:PackedByteArray,final:bool)->void:
+	if data.is_empty() or data.size()>1200 or not is_instance_valid(_fleet) or not _fleet.has_method("valid_guest_condition"):return
+	var now:=Time.get_ticks_msec()
+	if not final and _condition_rx_at>=0 and now-_condition_rx_at<2200:return
+	_condition_rx_at=now
+	if _fleet.valid_guest_condition(data):_guest_condition=data
