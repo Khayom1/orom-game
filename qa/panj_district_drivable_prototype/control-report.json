@@ -1,0 +1,99 @@
+{
+  "status": "PASS_ALL_THREE_NEGATIVE_CONTROLS",
+  "controls": [
+    {
+      "case": "omit_road_cell",
+      "detected": true,
+      "expected_failure": [
+        "road_stream",
+        "support_missing"
+      ],
+      "first_failures": [
+        {
+          "label": "road_stream",
+          "reason": "support_missing",
+          "xyz": [
+            -342.600006103516,
+            23.8444881439209,
+            -286.0
+          ]
+        },
+        {
+          "label": "road_stream",
+          "reason": "support_missing",
+          "xyz": [
+            -345.0,
+            23.8444881439209,
+            -286.0
+          ]
+        },
+        {
+          "label": "road_stream",
+          "reason": "support_missing",
+          "xyz": [
+            -347.399993896484,
+            23.8444881439209,
+            -286.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "omit_pad_cell",
+      "detected": true,
+      "expected_failure": [
+        "pad_grid_or_house_gate",
+        "support_missing"
+      ],
+      "first_failures": [
+        {
+          "label": "pad_grid_or_house_gate",
+          "reason": "support_missing",
+          "xyz": [
+            -304.0,
+            29.2942199707031,
+            -1246.88684082031
+          ]
+        },
+        {
+          "label": "pad_grid_or_house_gate",
+          "reason": "support_missing",
+          "xyz": [
+            -288.0,
+            29.2942199707031,
+            -1246.88684082031
+          ]
+        },
+        {
+          "label": "pad_grid_or_house_gate",
+          "reason": "support_missing",
+          "xyz": [
+            -272.0,
+            29.2942199707031,
+            -1246.88684082031
+          ]
+        }
+      ]
+    },
+    {
+      "case": "lower_road_budget",
+      "detected": true,
+      "expected_failure": [
+        "3km",
+        "wrong_path_length"
+      ],
+      "first_failures": [
+        {
+          "label": "3km",
+          "reason": "wrong_path_length",
+          "route_m": 2959.99997130871
+        },
+        {
+          "label": "3km",
+          "reason": "wrong_path_length",
+          "route_m": 2960.00004070759
+        }
+      ]
+    }
+  ]
+}

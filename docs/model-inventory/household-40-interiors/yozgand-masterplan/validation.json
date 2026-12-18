@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": {
+    "20 stable, unique addresses 121–140": true,
+    "20 unique source households and lots": true,
+    "81 residents, 35 school-age and 13/7 heights": true,
+    "no house footprint crosses its lot boundary": true,
+    "all 20 gates face assigned lane on plot boundary and preserve odd/even": true,
+    "no two proposed site/registered lot interiors overlap": true,
+    "20/20 plot gates reach school via actual connected pedestrian graph": true,
+    "six everyday services on same footway graph (school, mosque, store, first aid, transit, potable water)": true,
+    "five agricultural/service nodes connected to road + separate human-only vet gate": true,
+    "external livestock gateway reaches paddock through an isolated animal track": true,
+    "school, potable source and housing not crossed by herd track": true,
+    "road/walk corridors do not cut into homes": true,
+    "town-road/world & school assignments left unbound": true,
+    "waste site and potable-water yard segregated from planned drains and irrigation": true
+  },
+  "counts": {
+    "lots": 20,
+    "everyday_services_reachable_on_foot": 6,
+    "proposed_sites": 12
+  },
+  "min_planar_distance_waste_to_irrigation_or_drain_m": 93.0,
+  "min_planar_distance_potable_water_yard_to_irrigation_or_drain_m": 125.7,
+  "excluded": [
+    "world integration",
+    "formal public-health standards",
+    "3D terrain slopes",
+    "turning radii",
+    "physical Android",
+    "player/NPC wayfinding"
+  ]
+}
