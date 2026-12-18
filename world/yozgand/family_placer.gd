@@ -60,6 +60,8 @@ func _fail(message:String)->bool:
 func make_approaches(placements:Array, height_at:Callable)->bool:
 	if houses.size()!=20 or get_node_or_null("StreetGateWalks")!=null or not height_at.is_valid(): return false
 	var vertices := PackedVector3Array()
+	var coords := PackedVector2Array()
+	var widths := PackedVector2Array()
 	for site in placements:
 		if not site.has("gate_xz") or not site.has("road_join_xz"): return false
 		var address:=int(site.address);var entry:Vector3=gates[address]
@@ -84,11 +86,17 @@ func make_approaches(placements:Array, height_at:Callable)->bool:
 			if not prev.is_empty():
 				# Godot clockwise winding viewed from +Y. Physics also collides on backfaces.
 				vertices.append_array(PackedVector3Array([prev[0],prev[1],band[1],prev[0],band[1],band[0]]))
+				# Geometry and collider are untouched. Lateral coordinates stay in metres
+				# so the lanes and compacted walks can share one mipmapped material.
+				var y0:=start.distance_to(end)*float(seg-1)/sections
+				var y1:=start.distance_to(end)*float(seg)/sections
+				coords.append_array(PackedVector2Array([Vector2(-.69,y0),Vector2(.69,y0),Vector2(.69,y1),Vector2(-.69,y0),Vector2(.69,y1),Vector2(-.69,y1)]))
 			prev=band
 	var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=vertices
 	var ns:=PackedVector3Array();ns.resize(vertices.size());ns.fill(Vector3.UP);arrays[Mesh.ARRAY_NORMAL]=ns
+	widths.resize(vertices.size());widths.fill(Vector2(.36,.69));arrays[Mesh.ARRAY_TEX_UV]=coords;arrays[Mesh.ARRAY_TEX_UV2]=widths
 	var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#a7987e");mat.roughness=.96;mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var mat:=ShaderMaterial.new();mat.shader=preload("res://assets/yozgand_real/streets_surface.gdshader");mat.set_shader_parameter("aggregate_tile",preload("res://assets/yozgand_real/road_aggregate.webp"))
 	mesh.surface_set_material(0,mat)
 	var renderer:=MeshInstance3D.new();renderer.name="StreetGateWalks";renderer.mesh=mesh;add_child(renderer)
 	var shape:=ConcavePolygonShape3D.new();shape.backface_collision=true;shape.set_faces(vertices)

@@ -1,0 +1,175 @@
+extends Node3D
+## Background along the actual mapped route. Source candidate roofs, crops
+## and historical canopy are representational and not verified properties.
+const EXTERIORS := preload("res://assets/yozgand_real/exterior_kit.gd")
+const STREETS := preload("res://assets/yozgand_real/streets.gd")
+const CELL := 240.0
+const LOAD := 280.0
+const UNLOAD := 390.0
+const CAP := 6
+var route: Node3D
+var bins: Dictionary = {}
+var active: Dictionary = {}
+var admitted := 0
+var crops := 0
+var groves := 0
+var _tree_mesh: Mesh
+var _last := Vector3.INF
+var _ground_layer: Node3D
+
+func setup(data: Dictionary, corridor: Node3D) -> void:
+	route = corridor
+	var fields: Array = []
+	for row in data["building_candidates"]:
+		var p := Vector2(row.center[0], row.center[1])
+		var drift: Vector3 = route.nearest(p)
+		if not drift.is_finite() or drift.z > 85.3:
+			continue
+		var id := str(row.id)
+		var k := floori(drift.x / CELL)
+		_bin(k)["buildings"].append({
+			"id": id, "footprint": row.footprint, "kind": "outbuilding" if float(row.area_m2) < 50.0 else "dwelling",
+			"floors": 2 if float(row.area_m2) > 110.0 and posmod(id.hash(),13)==0 else 1, "seed":id.hash()
+		})
+		admitted += 1
+	for row in data["polygon_features"]:
+		if row.rings.is_empty():
+			continue
+		if row.kind == "farmland":
+			fields.append({"id": row.id, "kind": row.kind, "polygon": row.rings[0]})
+			crops += 1
+		elif "tree" in str(row.kind):
+			_tree_area(row.rings, str(row.id))
+			groves += 1
+	if not fields.is_empty():
+		_ground_layer = STREETS.new()
+		_ground_layer.name = "MappedFieldsOnly"
+		add_child(_ground_layer)
+		_ground_layer.build([], fields, _ground_y)
+	_tree_mesh = _tree()
+ 
+func _bin(k: int) -> Dictionary:
+	if not bins.has(k):
+		bins[k] = {"buildings":[], "trees":[]}
+	return bins[k]
+
+func _ground_y(x: float, z: float) -> float:
+	return route.base_height(Vector2(x,z))
+
+func update_focus(at: Vector3) -> void:
+	if not is_instance_valid(route) or not at.is_finite() or at.distance_squared_to(_last)<64.0:
+		return
+	_last=at
+	var p := Vector2(at.x,at.z)
+	var station: Vector3=route.nearest(p)
+	if not station.is_finite() or station.z>160.0:
+		_drop_all()
+		return
+	for key in active.keys():
+		var s := (int(key)+.5)*CELL
+		if absf(s-station.x)>UNLOAD:
+			var n: Node3D = active[key]
+			remove_child(n);n.queue_free();active.erase(key)
+	var wanted: Array = []
+	for key in bins.keys():
+		var s := (int(key)+.5)*CELL
+		var gap := absf(s-station.x)
+		if gap<=LOAD and not active.has(key):
+			wanted.append([gap,key])
+	wanted.sort_custom(func(a:Array,b:Array)->bool:return a[0]<b[0])
+	for row in wanted:
+		if active.size()>=CAP:
+			break
+		_mount(row[1])
+
+func _drop_all() -> void:
+	for n: Node3D in active.values():
+		remove_child(n);n.queue_free()
+	active.clear()
+
+func _mount(k: int) -> void:
+	var parent := Node3D.new()
+	parent.name="NearbyBackground%03d"%k
+	add_child(parent)
+	active[k]=parent
+	var b: Dictionary=bins[k]
+	if not b.buildings.is_empty():
+		var ext: Node3D=EXTERIORS.new()
+		parent.add_child(ext)
+		ext.build(b.buildings,_ground_y)
+	if b.trees.is_empty(): return
+	var mm:=MultiMesh.new()
+	mm.transform_format=MultiMesh.TRANSFORM_3D
+	mm.mesh=_tree_mesh
+	mm.use_colors=true
+	mm.instance_count=b.trees.size()
+	for i in mm.instance_count:
+		var p:Vector2=b.trees[i]
+		var seed:=posmod(roundi(p.x*79.+p.y*91.),31)
+		var s:=.72+float(seed)*.018
+		var basis:=Basis(Vector3.UP,float(seed)*.45).scaled(Vector3(s,s*1.06,s))
+		mm.set_instance_transform(i,Transform3D(basis,Vector3(p.x,_ground_y(p.x,p.y),p.y)))
+		mm.set_instance_color(i,Color(.73+seed*.008,.78+seed*.006,.73+seed*.006))
+	var canopy:=MultiMeshInstance3D.new()
+	canopy.name="HistoricalCanopyStyle"
+	canopy.multimesh=mm
+	canopy.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	canopy.visibility_range_end=355.0
+	parent.add_child(canopy)
+
+func _tree_area(rings: Array, id: String) -> void:
+	var region:=PackedVector2Array()
+	var bounds:=Rect2()
+	for q in rings[0]:
+		var p:=Vector2(q[0],q[1])
+		bounds=Rect2(p,Vector2.ZERO) if region.is_empty() else bounds.expand(p)
+		region.append(p)
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=id.hash()
+	var added:=0
+	for z in range(ceili(bounds.position.y/8.5),floori(bounds.end.y/8.5)+1):
+		for x in range(ceili(bounds.position.x/8.5),floori(bounds.end.x/8.5)+1):
+			var p:=Vector2(x,z)*8.5+Vector2(rng.randf_range(-2.,2.),rng.randf_range(-2.,2.))
+			if not Geometry2D.is_point_in_polygon(p,region):
+				continue
+			var hole:=false
+			for i in range(1,rings.size()):
+				var h:=PackedVector2Array()
+				for q in rings[i]:h.append(Vector2(q[0],q[1]))
+				if Geometry2D.is_point_in_polygon(p,h): hole=true;break
+			var station: Vector3=route.nearest(p)
+			if hole or not station.is_finite() or station.z<9.5:continue
+			var trees:Array=_bin(floori(station.x/CELL))["trees"]
+			if trees.size()>=76:continue
+			trees.append(p)
+			added+=1
+			if added>=28:return
+
+func _tree()->Mesh:
+	# One low-poly opaque background silhouette, no live per-tree nodes.
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var top:=Vector3(0,6.4,0)
+	var low:=Vector3(0,1.65,0)
+	for i in 9:
+		var a:=float(i)*TAU/9.;var b:=float(i+1)*TAU/9.
+		var r:=1.15+.28*sin(float(i*5))
+		var q:=Vector3(cos(a)*r,3.8+.5*sin(float(i*2)),sin(a)*r)
+		var n:=Vector3(cos(b)*(1.15+.28*sin(float((i+1)*5))),3.8+.5*sin(float((i+1)*2)),sin(b)*(1.15+.28*sin(float((i+1)*5))))
+		for p in [top,n,q,low,q,n]:
+			st.set_color(Color("#477143") if p.y>3.0 else Color("#385b36"))
+			st.add_vertex(p)
+	for i in 5:
+		var a:=float(i)*TAU/5.;var b:=float(i+1)*TAU/5.
+		var q:=Vector3(cos(a)*.135,0.,sin(a)*.135);var n:=Vector3(cos(b)*.135,0.,sin(b)*.135)
+		var y:=Vector3.UP*2.7
+		for p in [q,q+y,n,n,q+y,n+y]:
+			st.set_color(Color("#61513b"));st.add_vertex(p)
+	st.generate_normals()
+	var mat:=StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo=true
+	mat.vertex_color_is_srgb=true
+	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	mat.roughness=.98
+	st.set_material(mat)
+	return st.commit()

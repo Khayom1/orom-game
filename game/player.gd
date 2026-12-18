@@ -43,6 +43,7 @@ var _previous_stroke_phase := 0.0
 var water_level := -INF
 var terrain_ready: Callable
 var playable_position: Callable
+var playable_floor: Callable
 var last_safe_position := Vector3(0, 1, 7)
 var collision_shape: CollisionShape3D
 var _standing_height := 1.74
@@ -207,10 +208,17 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	var travelled := Vector2(global_position.x - previous.x, global_position.z - previous.z).length()
 	locomotion_speed = travelled / maxf(delta, 0.001)
-	if is_on_floor() and not in_water:
+	var restricted_visit := playable_position.is_valid()
+	var in_bounds := bool(playable_position.call(global_position)) if restricted_visit else Rural.contains_position(global_position, 2.0)
+	# An out-of-bounds ledge is never a valid recovery point in an isolated visit.
+	if is_on_floor() and not in_water and (in_bounds or not restricted_visit):
 		last_safe_position = global_position
-	var in_bounds := bool(playable_position.call(global_position)) if playable_position.is_valid() else Rural.contains_position(global_position, 2.0)
-	if global_position.y < -15.0 or not in_bounds:
+	var bottom := -15.0
+	if playable_floor.is_valid():
+		var floor_at := float(playable_floor.call(global_position.x, global_position.z))
+		if is_finite(floor_at):
+			bottom = floor_at - 14.0
+	if global_position.y < bottom or not in_bounds:
 		global_position = last_safe_position + Vector3.UP * 0.1
 		velocity = Vector3.ZERO
 	# Releasing a run lowers the stride threshold. A partially completed

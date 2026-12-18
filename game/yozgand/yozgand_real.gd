@@ -8,6 +8,15 @@ const SHELLS: Script = preload("res://assets/yozgand_real/exterior_kit.gd")
 const FAMILY: Script = preload("res://world/yozgand/family_placer.gd")
 const FOLIAGE: Script = preload("res://assets/yozgand_real/foliage.gd")
 const BASE := "res://game/yozgand/"
+const ROUTE: Script = preload(BASE + "route_corridor.gd")
+const PANJ: Script = preload(BASE + "panj_civic_arrival.gd")
+const ROUTE_DATA: JSON = preload(BASE + "route.json")
+const ROAD_RELIEF: JSON = preload(BASE + "corridor-dem.json")
+const DISTRICT_CONTEXT: JSON = preload(BASE + "corridor-context.json")
+const CONTEXT: Script = preload(BASE + "corridor_context.gd")
+var route_context: Node3D
+var corridor: Node3D
+var panj: Node3D
 var terrain: Node3D
 var family_layer: Node3D
 var build_ok := false
@@ -34,6 +43,26 @@ func _ready() -> void:
 	$VisitSpawn.position = arrival_marker()
 	$VisitSpawn.rotation.y = -PI * 0.5
 	var roads: Array = data["roads"].duplicate(true)
+	corridor = ROUTE.new()
+	corridor.name = "YozgandToPanjRealRoad"
+	add_child(corridor)
+	if corridor.setup(ROUTE_DATA.data, elevation, roads, ROAD_RELIEF.data):
+		panj = PANJ.new()
+		panj.name = "PanjCivicArrival"
+		if panj.prepare(corridor.point_at(corridor.length_m), corridor.point_at(corridor.length_m - 24.0)):
+			add_child(panj)
+			corridor.terrain_modifier = Callable(panj, "shape_underlay")
+		else:
+			panj.free()
+			panj = null
+		route_context = CONTEXT.new()
+		route_context.name = "MappedRoadsideContext"
+		add_child(route_context)
+		route_context.setup(DISTRICT_CONTEXT.data, corridor)
+	else:
+		push_error("Panj corridor is unavailable: invalid route manifest")
+		corridor.free()
+		corridor = null
 	for site in civic:
 		roads.append({"id": "service:" + str(site["id"]), "kind": "footway", "width_m": 1.7, "points": [site["gate"], site["join"]]})
 	var road_mesh: Node3D = STREETS.new()
@@ -74,11 +103,18 @@ func _ready() -> void:
 	add_child(plants)
 	data["roads"] = roads
 	var foliage_report: Variant = plants.build(data, elevation, barriers)
+	var rural: Node3D = preload("res://assets/yozgand_real/rural_details.gd").new()
+	rural.name = "UtilitiesVineyardsAndFarmLife"
+	add_child(rural)
+	var rural_report: Variant = rural.build(elevation, plants.placed)
 	counts = {
 		"source_footprints": data["buildings"].size(), "replacement_footprints": excluded.size(),
 		"planned_exteriors": data["buildings"].size() - excluded.size(), "family_interiors": homes["placements"].size(),
-		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report,
+		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "rural_details": rural_report,
 	}
+	counts["corridor_m"] = corridor.length_m if is_instance_valid(corridor) else 0.0
+	counts["panj_destination"] = is_instance_valid(panj)
+	counts["roadside_candidates"] = route_context.admitted if is_instance_valid(route_context) else 0
 	build_ok = true
 
 func height_local(x: float, z: float) -> float:
@@ -88,5 +124,29 @@ func arrival_marker() -> Vector3:
 	return Vector3(-150.0, height_local(-150.0, -18.0) + 0.12, -18.0)
 
 func set_visit_focus(at: Vector3) -> void:
+	if is_instance_valid(corridor):
+		corridor.set_focus(at)
+	if is_instance_valid(route_context):
+		route_context.update_focus(at)
+	if is_instance_valid(panj):
+		panj.update_focus(at)
 	if is_instance_valid(family_layer) and family_layer.has_method("set_collision_focus"):
 		family_layer.set_collision_focus(at.x, at.z)
+
+func valid_visit_position(at: Vector3) -> bool:
+	if not at.is_finite():
+		return false
+	if is_instance_valid(panj) and panj.contains_position(at):
+		return true
+	if is_instance_valid(corridor) and corridor.contains_position(at):
+		return true
+	return is_instance_valid(terrain) and absf(at.x) < 955.0 and absf(at.z) < 955.0
+
+func visit_floor_at(x: float, z: float) -> float:
+	if is_instance_valid(panj) and panj.contains_ground(x, z):
+		return panj.height_at(x, z)
+	if is_instance_valid(corridor):
+		var y: float = corridor.height_at(x, z)
+		if is_finite(y):
+			return y
+	return height_local(x, z)

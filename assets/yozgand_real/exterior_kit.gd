@@ -1,6 +1,7 @@
 extends Node3D
 ## Exterior-only village envelopes, metric X east / Z south / +Y up. No GPS or imagery needed at runtime.
 const SHADER = preload("exterior.gdshader")
+const SURFACE_TILE = preload("surface_relief.png")
 const CELL = 44.0
 const NEAR_DISTANCE = 95.0
 const EPS = .001
@@ -22,7 +23,7 @@ func _valid_number(v) -> bool:
 
 func _zone(k: Vector2i) -> Dictionary:
 	if not _cells.has(k):
-		_cells[k] = {"bags":[{"v":[],"n":[],"c":[],"u":[],"t":[]},{"v":[],"n":[],"c":[],"u":[],"t":[]}],"phys":[]}
+		_cells[k] = {"bags":[{"v":[],"n":[],"c":[],"u":[],"t":[],"ix":[]},{"v":[],"n":[],"c":[],"u":[],"t":[],"ix":[]}],"phys":[]}
 	return _cells[k]
 
 func _tri(a:Vector3,b:Vector3,c:Vector3,hint:Vector3,col:Color,tag:float,uv:PackedVector2Array):
@@ -36,15 +37,29 @@ func _tri(a:Vector3,b:Vector3,c:Vector3,hint:Vector3,col:Color,tag:float,uv:Pack
 	var order=[0,2,1] if swap else [0,1,2]
 	for k in order:
 		var p:Vector3=pp[k]-_center
-		bag.v.append(p); bag.n.append(normal); bag.c.append(col); bag.u.append(uv[k]); bag.t.append(Vector2(tag,0))
+		bag.ix.append(bag.v.size()); bag.v.append(p); bag.n.append(normal); bag.c.append(col); bag.u.append(uv[k]); bag.t.append(Vector2(tag,0))
 		if _solid: _phys.append(p)
 
 func _quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,hint:Vector3,col:Color,tag:float=0.,u0:Vector2=Vector2.ZERO,u1:Vector2=Vector2.ZERO):
 	var extent=u1
 	if extent==Vector2.ZERO: extent=Vector2(a.distance_to(b),a.distance_to(d))
 	var t=[u0,u0+Vector2(extent.x,0),u0+extent,u0+Vector2(0,extent.y)]
-	_tri(a,b,c,hint,col,tag,PackedVector2Array([t[0],t[1],t[2]]))
-	_tri(a,c,d,hint,col,tag,PackedVector2Array([t[0],t[2],t[3]]))
+	var raw=(b-a).cross(c-a);var other=(c-a).cross(d-a)
+	# One copy of each corner for a planar quad (including its seam/material-specific normal),
+	# not six: preserve winding and keep concave/non-planar input on exact triangle path.
+	if raw.length_squared()<.00000001 or other.length_squared()<.00000001 or raw.normalized().dot(other.normalized())<.9999:
+		_tri(a,b,c,hint,col,tag,PackedVector2Array([t[0],t[1],t[2]]))
+		_tri(a,c,d,hint,col,tag,PackedVector2Array([t[0],t[2],t[3]]))
+		return
+	var normal=raw.normalized();var swap=normal.dot(hint)>=0.
+	if not swap:normal=-normal
+	var bag:Dictionary=_surfs[_slot]
+	var first=bag.v.size();var pp=[a-_center,b-_center,c-_center,d-_center]
+	for i in 4:
+		bag.v.append(pp[i]);bag.n.append(normal);bag.c.append(col);bag.u.append(t[i]);bag.t.append(Vector2(tag,0))
+	for i in ([0,2,1,0,3,2] if swap else [0,1,2,0,2,3]):
+		bag.ix.append(first+i)
+		if _solid:_phys.append(pp[i])
 
 func _point(a:Vector2,y:float)->Vector3: return Vector3(a.x,y,a.y)
 func _shell_rect(center:Vector3,tan:Vector3,n:Vector3,w:float,h:float,d:float,col:Color,tag:float=0.):
@@ -56,6 +71,16 @@ func _shell_rect(center:Vector3,tan:Vector3,n:Vector3,w:float,h:float,d:float,co
 	_quad(dd,c,c-f*2.,dd-f*2.,Vector3.UP,col.lightened(.03),tag)
 	_quad(b,a,a-f*2.,b-f*2.,Vector3.DOWN,col.darkened(.10),tag)
 	_quad(b-f*2.,a-f*2.,dd-f*2.,c-f*2.,-n,col,tag)
+
+# One-sided architectural trim fixed to a wall: do not upload the back face buried in the wall.
+func _applied(center:Vector3,t:Vector3,n:Vector3,w:float,h:float,d:float,col:Color,tag:float=0.):
+	var l=t*w*.5;var u=Vector3.UP*h*.5;var f=n*d*.5
+	var a=center-l-u+f;var b=center+l-u+f;var c=center+l+u+f;var dd=center-l+u+f
+	_quad(a,b,c,dd,n,col,tag)
+	_quad(a-f*2.,a,dd,dd-f*2.,-t,col.darkened(.05),tag)
+	_quad(b,b-f*2.,c-f*2.,c,t,col.darkened(.04),tag)
+	_quad(dd,c,c-f*2.,dd-f*2.,Vector3.UP,col.lightened(.02),tag)
+	_quad(b,a,a-f*2.,b-f*2.,Vector3.DOWN,col.darkened(.10),tag)
 
 func _face(center:Vector3,t:Vector3,n:Vector3,w:float,h:float,col:Color,tag:float=0.):
 	var l=t*w*.5;var u=Vector3.UP*h*.5
@@ -79,22 +104,49 @@ func _top(planes:Array,p:Vector2,slope:float)->float:
 	for f in planes: h=minf(h,_value(f,p))
 	return maxf(0,h)*slope
 
+# Applied lime render, chamfered returns and single opaque sash backing keep envelopes sealed.
+# Four strips have actual depth; no overlapping full-size plates or transparent materials.
 func _window(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,shutters:bool):
-	# Full-size sill, shadow reveal, paired sash, separate transom and shallow cast head.
-	_face(base+n*.018,t,n,w+.23,h+.20,Color("8b7e6b"))
-	_face(base+n*.026,t,n,w+.115,h+.09,Color("ece2ca"))
-	_face(base+n*.032,t,n,w,h,paint)
-	_face(base+n*.04,t,n,w-.12,h-.14,Color("344c55"),5)
-	_face(base+n*.049,t,n,.055,h-.11,paint)
-	_face(base+n*.048+Vector3.UP*(h*.24),t,n,w-.07,.045,paint)
-	_shell_rect(base+n*.077-Vector3.UP*(h*.5+.065),t,n,w+.27,.12,.17,Color("c5bba8"))
+	var u=Vector3.UP
+	var half_w=w*.5;var half_h=h*.5
+	var outer_w=half_w+.087;var outer_h=half_h+.063
+	var reveal=.112
+	var p=base+n*.018
+	var A=p-t*half_w-u*half_h;var B=p+t*half_w-u*half_h
+	var C=p+t*half_w+u*half_h;var D=p-t*half_w+u*half_h
+	var head=Color("b5ab94");var jamb=Color("c6baa0")
+	var a=base-t*outer_w-u*outer_h+n*reveal;var b=base+t*outer_w-u*outer_h+n*reveal
+	var c=base+t*outer_w+u*outer_h+n*reveal;var d=base-t*outer_w+u*outer_h+n*reveal
+	_quad(a,A,D,d,t,jamb.darkened(.13))
+	_quad(B,b,c,C,-t,jamb.darkened(.09))
+	_quad(D,C,c,d,Vector3.DOWN,head.darkened(.26))
+	_quad(a,b,B,A,Vector3.UP,jamb)
+	# Taper the thin plaster lip back to the exterior wall, no floating or cut-through frame.
+	_quad(a-t*.057-n*reveal,a,d,d-t*.057-n*reveal,-t,jamb)
+	_quad(b,b+t*.057-n*reveal,c+t*.057-n*reveal,c,t,jamb)
+	var glass=Color("617575") if not shutters else Color("73827d")
+	var sty=absf(base.x*.71+base.z*.537)
+	var glass_type=5.0+float(int(floor(sty))%4)*.07
+	_quad(A,B,C,D,n,glass,glass_type,Vector2.ZERO,Vector2.ONE)
+	# Front rails and central glazing bars, including the narrow top ventilator.
+	for side in [-1.,1.]:
+		_face(p+t*side*(half_w-.031)+n*.014,t,n,.062,h,paint)
+		_face(p+u*side*(half_h-.037)+n*.016,t,n,w-.124,.074,paint)
+	_face(p+n*.020,t,n,.047,h-.11,paint)
+	_face(p+u*h*.23+n*.024,t,n,w-.11,.057,paint)
+	# Wide sloping projecting sill: one top, one front and two folded returns.
+	var low_a=a-u*.065+n*.091-t*.055;var low_b=b-u*.065+n*.091+t*.055
+	_quad(a-t*.055,b+t*.055,low_b,low_a,Vector3.UP,Color("c2b69d"))
+	_quad(low_a-u*.07,low_b-u*.07,low_b,low_a,n,Color("ac9e83"))
+	_quad(low_a-u*.07,low_a,a-t*.055,a-t*.055-u*.09,-t,jamb)
+	_quad(b+t*.055-u*.09,b+t*.055,low_b,low_b-u*.07,t,jamb)
+	_applied(base+n*.062+u*(half_h+.117),t,n,w+.265,.097,.15,head)
 	if shutters:
-		for sign_x in [-1,1]:
-			var p=base+t*sign_x*(w*.5+.13)+n*.045
-			_shell_rect(p,t,n,.18,h+.05,.07,paint.darkened(.08),4)
-			for off in [-.30,0.,.30]: _face(p+Vector3.UP*off+n*.044,t,n,.14,.024,paint.lightened(.10))
-	_shell_rect(base+n*.085+Vector3.UP*(h*.5+.08),t,n,w+.18,.085,.19,Color("dfd4be"))
-
+		for side in [-1.,1.]:
+			var loc=base+t*side*(outer_w+.158)+n*.036
+			_applied(loc,t,n,.202,h+.079,.073,paint.darkened(.09),4.)
+			for off in [-.34,.34]: _face(loc+u*off+n*.046,t,n,.198,.037,paint.lightened(.08))
+			_face(loc+t*side*.065+n*.048,t,n,.030,h*.72,paint.darkened(.21))
 func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:bool):
 	var mid=base+Vector3.UP*h*.5
 	_face(mid+n*.013,t,n,w+.19,h+.12,Color("82705a"))
@@ -104,19 +156,32 @@ func _door(base:Vector3,t:Vector3,n:Vector3,w:float,h:float,paint:Color,service:
 	for sig in [-1,1]:
 		var x=t*sig*w*.234
 		for val in [.25,.67]:
-			_face(base+x+Vector3.UP*h*val+n*.049,t,n,w*.38,h*.28,inset,4)
-			_face(base+x+Vector3.UP*(h*val)+n*.054,t,n,w*.28,h*.19,paint.darkened(.055),4)
+			var cent=base+x+Vector3.UP*h*val+n*.049
+			if service or val<.5:
+				_face(cent,t,n,w*.38,h*.28,inset,4)
+				_face(cent+n*.010,t,n,w*.28,h*.19,paint.darkened(.055),4)
+			else:
+				# Build raised and fielded door joinery on the two eye-level panels.
+				var l=t*w*.189;var u=Vector3.UP*h*.142
+				var bl=cent-l-u;var br=cent+l-u;var tr=cent+l+u;var tl=cent-l+u
+				var il=l*.71;var iu=u*.78;var face=cent+n*.030
+				var p0=face-il-iu;var p1=face+il-iu;var p2=face+il+iu;var p3=face-il+iu
+				_quad(bl,br,p1,p0,-Vector3.UP,paint.darkened(.13),4)
+				_quad(tl,p3,p2,tr,Vector3.UP,inset,4)
+				_quad(bl,p0,p3,tl,-t,paint.darkened(.08),4)
+				_quad(p1,br,tr,p2,t,paint.lightened(.06),4)
+				_quad(p0,p1,p2,p3,n,paint.darkened(.03),4)
 	if service and w>1.55:
 		_face(base+n*.057+Vector3.UP*h*.52,t,n,.026,h*.96,paint.darkened(.40))
 		for level in [.13,.81]:
-			_shell_rect(base+Vector3.UP*h*level+n*.07,t,n,w*.86,.062,.05,Color("56574a"))
+			_applied(base+Vector3.UP*h*level+n*.07,t,n,w*.86,.062,.05,Color("56574a"))
 			for p in [-.40,-.13,.13,.40]:
 				_face(base+t*p*w+Vector3.UP*h*level+n*.1,t,n,.026,.026,Color("a79b7e"))
 
 	if not service:
-		_shell_rect(base+Vector3.UP*(h+.14)+n*.15,t,n,w+.36,.09,.36,Color("8a8674"))
+		_applied(base+Vector3.UP*(h+.14)+n*.15,t,n,w+.36,.09,.36,Color("8a8674"))
 		_shell_rect(base+n*.16+Vector3.UP*.065,t,n,w+.19,.13,.32,Color("948c7a"),3)
-	_shell_rect(base+t*w*.31+Vector3.UP*1.03+n*.07,t,n,.045,.13,.065,Color("c8b694"))
+	_applied(base+t*w*.31+Vector3.UP*1.03+n*.07,t,n,.045,.13,.065,Color("c8b694"))
 
 func _roof_uv(p:Vector2,axis:Vector2,perp:Vector2)->Vector2: return Vector2(p.dot(axis),p.dot(perp))
 func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
@@ -233,15 +298,25 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		if le<1.55: continue
 		# Keeping decoration close to the shell avoids projecting fictional land parcels onto roads.
 		var depth=.12
+		# Folded drip edge and shaded soffit over the street elevations; no extra draw call.
+		if absf(t2.dot(axis))>.92 and not shed:
+			var lip=.235 if not service else .145
+			var c0=_point(pp[i],eave+.13+_top(planes,a,slope));var c1=_point(pp[j],eave+.13+_top(planes,b,slope))
+			# Hip facets may crease within the edge, so restrict to true horizontal eaves.
+			if absf(c0.y-c1.y)<.035 and maxf(c0.y,c1.y)<eave+.18:
+				var drip0=c0+n*lip-Vector3.UP*.055;var drip1=c1+n*lip-Vector3.UP*.055
+				_quad(c0,c1,drip1,drip0,Vector3.UP,roofcol,rooftag)
+				_quad(drip0-Vector3.UP*.062,drip1-Vector3.UP*.062,drip1,drip0,n,trim.darkened(.16))
+				_quad(c1-Vector3.UP*.09,c0-Vector3.UP*.09,drip0-Vector3.UP*.062,drip1-Vector3.UP*.062,Vector3.DOWN,trim.darkened(.26))
 		var band=mid+Vector3.UP*(wall_h*floors-.14)+n*.065
-		_shell_rect(band,t,n,le,.15,depth,trim)
+		_applied(band,t,n,le,.15,depth,trim)
 		if floors>1:
-			_shell_rect(mid+Vector3.UP*(wall_h-.075)+n*.051,t,n,le,.095,.10,wall.lightened(.16))
+			_applied(mid+Vector3.UP*(wall_h-.075)+n*.051,t,n,le,.095,.10,wall.lightened(.16))
 		if le>4.5 and not service:
 			var pipe=q0+t*.19+n*.060+Vector3.UP*(wall_h*floors*.5)
-			_shell_rect(pipe,t,n,.073,wall_h*floors,.082,trim.darkened(.18))
+			_applied(pipe,t,n,.073,wall_h*floors,.082,trim.darkened(.18))
 			for s in [.38,.81]:
-				_shell_rect(q0+t*.19+n*.067+Vector3.UP*(wall_h*floors*s),t,n,.102,.050,.089,Color("858578"))
+				_face(q0+t*.19+n*.121+Vector3.UP*(wall_h*floors*s),t,n,.114,.036,Color("858578"))
 		var longside=(absf(t2.dot(axis))>.68)
 		var bays=clampi(floori((le-.35)/(3.15 if not service else 4.0)),1,5)
 		var doorindex=(bays>>1) if seed%2==0 else maxi(bays-2,0)
@@ -263,7 +338,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 				var wh=1.30 if longside else 1.06
 				_window(at+Vector3.UP*(.89+.5*wh),t,n,minf(1.14 if longside else .83,le*.54),wh,paint,(seed+i)%4==0 and le/bays>2.15)
 		# Shallow timber drip canopy over a door only; no fake interior or furniture.
-		if i==facade and not service and seed%3!=0 and le>4.1:
+		if i==facade and not service and seed%3!=0 and le>4.1 and not (le>7.3 and seed%5 in [1,2,4]):
 			var pos=q0+t*((doorindex+.5)*le/bays)+Vector3.UP*2.54+n*.08
 			var aw=1.69 if seed%2 else 1.88
 			var back=pos+Vector3.UP*.095; var fore=pos+n*.52-Vector3.UP*.055
@@ -371,6 +446,7 @@ func _yard_add(item:Dictionary,k:Vector2i,elevation:Callable,apron:bool):
 
 func _mesh(b:Dictionary)->ArrayMesh:
 	var ar=[];ar.resize(Mesh.ARRAY_MAX)
+	ar[Mesh.ARRAY_INDEX]=PackedInt32Array(b.ix)
 	ar[Mesh.ARRAY_VERTEX]=PackedVector3Array(b.v)
 	ar[Mesh.ARRAY_NORMAL]=PackedVector3Array(b.n)
 	ar[Mesh.ARRAY_COLOR]=PackedColorArray(b.c)
@@ -387,10 +463,11 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 		if ch.has_meta("yoz_exterior_zone"): remove_child(ch);ch.free()
 	_cells.clear()
 	_yard_options=yard_options
-	_stats={"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE,"yard_borders":0,"yard_aprons":0,"yard_border_m":0.}
+	_stats={"render_vertices":0,"index_bytes":0,"buildings":0,"storeys_1":0,"storeys_2":0,"outbuildings":0,"dwellings":0,"skipped_excluded":0,"skipped_invalid":0,"duplicates":0,"cells":0,"base_triangles":0,"detail_triangles":0,"collision_triangles":0,"surfaces":0,"detail_distance_m":NEAR_DISTANCE,"yard_borders":0,"yard_aprons":0,"yard_border_m":0.}
 	var excluded={};var seen={}
 	for e in excluded_ids: excluded[str(e)]=true
 	_mat.shader=SHADER
+	_mat.set_shader_parameter("surface_relief",SURFACE_TILE)
 	var bins={}
 	for row in records:
 		if typeof(row)!=TYPE_DICTIONARY or not row.has("id"): _stats.skipped_invalid+=1;continue
@@ -437,7 +514,9 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 			vis.mesh=_mesh(bag)
 			if i==1: vis.visibility_range_end=NEAR_DISTANCE+CELL*.7072;vis.visibility_range_end_margin=8.;vis.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			group.add_child(vis)
-			_stats["base_triangles" if i==0 else "detail_triangles"]+=bag.v.size()/3
+			_stats["base_triangles" if i==0 else "detail_triangles"]+=bag.ix.size()/3
+			_stats["render_vertices"]+=bag.v.size()
+			_stats["index_bytes"]+=bag.ix.size()*(2 if bag.v.size()<=65536 else 4)
 			_stats.surfaces+=1
 		if not zone.phys.is_empty():
 			var body=StaticBody3D.new();body.name="ClosedShell"

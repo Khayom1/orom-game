@@ -2,6 +2,7 @@ extends Node3D
 ## Render-only streets and fields. The terrain component owns collision, so road intersections
 ## have no duplicate coplanar bodies, gutters have no invisible walls, and nav is not guessed.
 const SURFACE = preload("res://assets/yozgand_real/streets_surface.gdshader")
+const AGGREGATE = preload("res://assets/yozgand_real/road_aggregate.webp")
 var stats:Dictionary={}
 var _field_cache:Dictionary={}
 var _height:Callable
@@ -23,16 +24,16 @@ func _points(arr:Variant)->PackedVector2Array:
 	return out
 func _y(p:Vector2)->float:
 	return float(_height.call(p.x,p.y)) if _height.is_valid() else 0.
-func _add(p:Vector2,dy:float,c:Color,st:float,uv:Vector2)->int:
+func _add(p:Vector2,dy:float,c:Color,st:float,uv:Vector2,width_m:float=0.)->int:
 	var j:=_v.size()
-	_v.append(Vector3(p.x,_y(p)+dy,p.y));_uv.append(uv);_color.append(c);_uv2.append(Vector2(st,0))
+	_v.append(Vector3(p.x,_y(p)+dy,p.y));_uv.append(uv);_color.append(c);_uv2.append(Vector2(st,width_m))
 	return j
 func _tri(a:int,b:int,c:int)->void:
 	var e1:=_v[b]-_v[a];var e2:=_v[c]-_v[a]
 	_ind.append(a)
 	if e1.x*e2.z-e1.z*e2.x>=0.:_ind.append(b);_ind.append(c)
 	else:_ind.append(c);_ind.append(b)
-func _strip(p:PackedVector2Array,off:float,half:float,dy:float,col:Color,st:float,spacing:=8.)->void:
+func _strip(p:PackedVector2Array,off:float,half:float,dy:float,col:Color,st:float,spacing:=8.,junctions:Array=[])->void:
 	if p.size()<2 or half<=0.:return
 	var line:=PackedVector2Array();line.append(p[0])
 	for i in range(1,p.size()):
@@ -51,8 +52,15 @@ func _strip(p:PackedVector2Array,off:float,half:float,dy:float,col:Color,st:floa
 		var normal:=(n0+n1).normalized()
 		if normal.is_zero_approx():normal=n1
 		normal/=maxf(.55,normal.dot(n1))
-		var id:=_add(line[i]+normal*(off-half),dy,col,st,Vector2(-half,dist))
-		_add(line[i]+normal*(off+half),dy,col,st,Vector2(half,dist))
+		# UV2.y keeps true half-width for measured wheel tracks. Preserve geometry and normals.
+		# Vertex alpha is traffic orientation confidence; tracks feather into crossings.
+		var vc:=col
+		if not junctions.is_empty():
+			var nearest:=100.
+			for j:Vector2 in junctions:nearest=minf(nearest,line[i].distance_squared_to(j))
+			vc.a=smoothstep(2.3,8.,sqrt(nearest))
+		var id:=_add(line[i]+normal*(off-half),dy,vc,st,Vector2(-half,dist),half)
+		_add(line[i]+normal*(off+half),dy,vc,st,Vector2(half,dist),half)
 		if prev>=0:
 			_tri(prev,prev+1,id+1);_tri(prev,id+1,id)
 		prev=id
@@ -114,7 +122,7 @@ func _road(r:Dictionary,junctions:Array)->void:
 	var lanes:=[Color("#ae9e85"),Color("#a39a87"),Color("#a7a08e")]
 	var lane:Color=lanes[idx%lanes.size()]
 	_strip(vis_p,0.,half+(.85 if major else .48),.082,Color("#9e917d"),.44,4.)
-	_strip(vis_p,0.,half,.105 if major else .098,asphalt if major else lane,.12 if major else .27,3.5)
+	_strip(vis_p,0.,half,.105 if major else .098,asphalt if major else lane,.12 if major else (.36 if track else .27),3.5,junctions)
 	if major:
 		_strip(vis_p,half-.34,.052,.119,Color("#dfdbbf"),.91,3.5)
 		_strip(vis_p,-half+.34,.052,.119,Color("#dfdbbf"),.91,3.5)
@@ -174,7 +182,7 @@ func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictiona
 	stats.vertices=_v.size();stats.triangles=_ind.size()/3;stats.surfaces=0
 	if not _v.is_empty():
 		var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr)
-		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mesh.surface_set_material(0,mat)
+		var mat:=ShaderMaterial.new();mat.shader=SURFACE;mat.set_shader_parameter("aggregate_tile",AGGREGATE);mesh.surface_set_material(0,mat)
 		_m=MeshInstance3D.new();_m.mesh=mesh;_m.name="RoadFieldSurface";_m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(_m)
 		stats.surfaces=1
 	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()

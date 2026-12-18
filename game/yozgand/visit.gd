@@ -157,8 +157,12 @@ func _open(source: PackedScene) -> void:
 	visitor.water_height = func(_x: float, _z: float) -> float: return -INF
 	# The authored area's physics decides support; the main coast's world
 	# boundary does not apply in this independent local coordinate space.
-	visitor.playable_position = func(at: Vector3) -> bool:
-		return at.is_finite() and absf(at.x - spawn.global_position.x) <= 1100.0 and absf(at.z - spawn.global_position.z) <= 1100.0
+	if world.has_method("valid_visit_position"):
+		visitor.playable_position = Callable(world, "valid_visit_position")
+		visitor.playable_floor = Callable(world, "visit_floor_at")
+	else:
+		visitor.playable_position = func(at: Vector3) -> bool:
+			return at.is_finite() and absf(at.x - spawn.global_position.x) <= 1100.0 and absf(at.z - spawn.global_position.z) <= 1100.0
 	viewport.add_child(visitor)
 	visitor.sensitivity = game.player.sensitivity
 	visitor.invert_y = game.player.invert_y
@@ -173,6 +177,11 @@ func _open(source: PackedScene) -> void:
 	layer_ui.add_child(back_button)
 	back_button.position = Vector2(28.0, 17.0)
 	back_button.pressed.connect(close_visit)
+	if world.has_method("valid_visit_position") and is_instance_valid(world.corridor):
+		var guidance: PanelContainer = preload("res://game/yozgand/route_wayfinder.gd").new()
+		guidance.name = "PanjRouteWayfinder"
+		layer_ui.add_child(guidance)
+		guidance.setup(world.corridor, visitor, world.panj)
 	_suspend_main_world()
 	if world.has_method("set_visit_focus"):
 		_last_focus = visitor.global_position
