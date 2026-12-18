@@ -58,6 +58,10 @@ var _meshes: Array[MeshInstance3D] = []
 var _blink_meshes: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
 const PhoneModel = preload("res://game/phone_model.gd")
+# Reserved view-only layers: the local player is tagged lazily by its district
+# phone. NPCs and remote peers keep their ordinary world-render layer.
+const LOCAL_PHONE_BODY_LAYER := 1 << 17
+const LOCAL_PHONE_ARMS_LAYER := 1 << 18
 var held_pose_update: Callable
 var phone_ear_pose_update: Callable
 var _phone_ear_blend:=0.0
@@ -66,6 +70,7 @@ var _phone_weight := 0.0
 var _phone_desired := 0.0
 var _phone_basis := Basis.IDENTITY
 var _phone_camera_active := false
+var _phone_view_layers := false
 var _phone_relaxed_grip := false
 var _drive_targets: Array[Vector3] = []
 var _drive_weight := 0.0
@@ -189,6 +194,16 @@ func _cache_mouth(mesh: MeshInstance3D) -> void:
 func set_speech_energy(level: float) -> void:
 	_speech_energy = clampf(level,0.0,1.0)
 
+func configure_local_phone_views() -> bool:
+	if _phone_view_layers:return true
+	if arms_skeleton==null or _meshes.is_empty():return false
+	for mesh in _meshes:mesh.layers=LOCAL_PHONE_BODY_LAYER
+	for mesh:MeshInstance3D in arms.find_children("*","MeshInstance3D",true,false):
+		mesh.layers=LOCAL_PHONE_ARMS_LAYER
+	_phone_view_layers=true
+	return true
+
+
 # A selfie is seen by the handset lens, not by the player's normal eye
 # camera. Keep the full authored body visible, even when returning from FP.
 func set_phone_camera_active(active:bool, regular_first_person:bool) -> void:
@@ -259,9 +274,18 @@ func set_first_person(enabled: bool) -> void:
 	for mesh in _meshes:
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if _first_person else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	if arms != null:
-		arms.visible = _first_person
-		if _first_person and arms_animator != null and animator != null:
-			arms_animator.seek(animator.current_animation_position, true)
+		arms.visible = _first_person or (_phone_view_layers and _phone_camera_active)
+		if arms.visible:
+			if _first_person and arms_animator != null and animator != null:
+				arms_animator.seek(animator.current_animation_position, true)
+			_sync_first_person_arms()
+
+
+func _sync_first_person_arms() -> void:
+	if arms_skeleton==null:return
+	for bone in range(_arm_pose_map.size()):
+		if _arm_pose_map[bone]>=0:
+			arms_skeleton.set_bone_pose(bone,skeleton.get_bone_pose(_arm_pose_map[bone]))
 
 
 func set_carrying(enabled: bool) -> void:
@@ -433,10 +457,8 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	_apply_additive(skeleton, _bones, delta, sitting, on_floor, exertion)
 	if on_floor and not sitting and _swim_weight < 0.01 and not _has_interaction_target:
 		_ground_feet(delta)
-	if _first_person and arms_skeleton != null:
-		for bone in range(_arm_pose_map.size()):
-			if _arm_pose_map[bone] >= 0:
-				arms_skeleton.set_bone_pose(bone, skeleton.get_bone_pose(_arm_pose_map[bone]))
+	if _first_person or (_phone_view_layers and _phone_camera_active):
+		_sync_first_person_arms()
 	_tick_blink(delta)
 	# Observers attach/release physics objects using this tick's evaluated hand,
 	# including the FP skin. Finished state is cleared before callbacks run, so

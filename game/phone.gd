@@ -5,6 +5,7 @@ signal notification_requested(text: String)
 signal app_changed(app: String)
 signal screen_changed(enabled: bool)
 const PhoneModel = preload("res://game/phone_model.gd")
+const CharacterVisual = preload("res://game/character_visual.gd")
 const PhoneUI = preload("res://game/phone_ui.gd")
 const PhoneStore = preload("res://game/phone_store.gd")
 const PhoneVideo = preload("res://game/phone_video.gd")
@@ -36,6 +37,7 @@ var flashlight: SpotLight3D
 var flashlight_enabled:=false
 var is_open:=false
 var focus_mode:=false
+var _local_phone_views:=false
 var call_to_ear:=false
 var call_ear_weight:=0.0
 var _call_started_in_first_person:=false
@@ -117,6 +119,17 @@ func setup(body: Node3D, climate_model: RefCounted, audio: Node = null, world_li
 	focus_camera=Camera3D.new();focus_camera.name="PhoneFocus";focus_camera.position=Vector3(0,0,0.244)
 	focus_camera.near=0.008;focus_camera.far=640;focus_camera.fov=43
 	model.add_child(focus_camera)
+	var avatar:=player.get("avatar") as Node3D
+	if is_district() and is_instance_valid(avatar) and avatar.has_method("configure_local_phone_views"):
+		_local_phone_views=avatar.configure_local_phone_views()
+		if _local_phone_views:
+			# The visual display camera can be physically inside the skull
+			# when the player lifts the phone. Cull only the local full body
+			# here; show its real hand via the matched headless arms rig.
+			focus_camera.cull_mask &= ~CharacterVisual.LOCAL_PHONE_BODY_LAYER
+			# Billboard arms must not double up in a selfie. The regular
+			# world retains the original character for photos and phone calls.
+			lens.cull_mask &= ~CharacterVisual.LOCAL_PHONE_ARMS_LAYER
 	flashlight=SpotLight3D.new();flashlight.name="PhoneFlashlight";flashlight.position=Vector3(-0.008,0.043,-0.007)
 	flashlight.spot_range=12;flashlight.spot_angle=31;flashlight.light_energy=0.9;flashlight.light_color=Color("e3efff")
 	flashlight.shadow_enabled=false;flashlight.visible=false;model.add_child(flashlight)
@@ -159,6 +172,9 @@ func set_focus(focused: bool) -> void:
 	if focused and not is_open:toggle()
 	if focused==focus_mode:return
 	focus_mode=focused
+	if _local_phone_views:
+		# Apply the skin before switching cameras, not a later physics tick.
+		player.avatar.set_phone_camera_active(focused,bool(player.first_person))
 	if focused:
 		_previous_camera=get_viewport().get_camera_3d()
 		focus_camera.current=true
