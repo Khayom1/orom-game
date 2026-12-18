@@ -13,3 +13,11 @@ func _begin_action(action: StringName, owner: int) -> void:
 		_activate(action)
 		return
 	super._begin_action(action, owner)
+
+var menu_open := false
+
+func _input(event: InputEvent) -> void:
+	if not menu_open: super._input(event)
+
+func _draw() -> void:
+	if not menu_open: super._draw()

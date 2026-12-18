@@ -32,6 +32,11 @@ func _run()->void:
 	var setup:Node=visit.layer_ui.get_node_or_null("DistrictLightingPreview")
 	if setup==null: check(false,"lighting UI");quit(1);return
 	check(setup.mode==0 and not setup.torch.visible,"original daylight, no torch by default")
+	check(visit.menu_button.visible and not visit.options_panel.visible and not setup.mode_button.is_visible_in_tree() and not setup.torch_button.is_visible_in_tree(),"ordinary play starts without preview controls")
+	check(not visit.waypoint_panel.visible,"guidance off until the user asks")
+	visit.menu_button.pressed.emit()
+	check(visit.options_panel.visible and setup.mode_button.is_visible_in_tree() and setup.torch_button.is_visible_in_tree(),"preview controls available inside the menu")
+	visit.navigation_button.set_pressed(true)
 	var sun:DirectionalLight3D=setup._sun
 	var env:Environment=setup._env
 	var day_energy:=sun.light_energy
@@ -49,6 +54,12 @@ func _run()->void:
 	check(not setup.torch.visible,"torch turns fully off")
 	setup.mode_button.pressed.emit()
 	check(setup.mode==0 and is_equal_approx(sun.light_energy,day_energy) and setup._sky.sky_top_color==day_sky and is_equal_approx(env.ambient_light_energy,day_ambient),"exact daylight restoration")
+	visit.options_rows.get_node("ResumeVisit").pressed.emit()
+	check(not visit.options_panel.visible and not visit.visit_controls.menu_open and visit.waypoint_panel.visible and not visit.waypoint_panel.caption.visible,"optional guide is compact and the controls return")
+	visit._action(&"photo")
+	check(not visit.menu_button.visible and not visit.waypoint_panel.visible and not visit.visit_controls.hud_visible,"full clean view hides even the menu and guide")
+	visit._action(&"photo")
+	check(visit.menu_button.visible and visit.waypoint_panel.visible and visit.visit_controls.hud_visible,"ordinary clean-view exit restores only opted-in controls")
 	for i in 6:await physics_frame
 	check(is_equal_approx(game.clock_seconds,before) and game.player.global_position.is_equal_approx(pos),"no main position or clock effects")
 	var actual:SpotLight3D=setup.torch

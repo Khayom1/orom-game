@@ -51,11 +51,11 @@ func _message_for(value: String, time := 3.2) -> void:
 
 func _present(delta: float) -> void:
 	_message_left=maxf(0.0,_message_left-delta)
-	label.visible=controls.hud_visible and (_phase in [0,1] or aboard or _message_left>0.0)
+	label.visible=controls.hud_visible and not controls.menu_open and (_phase in [0,1] or aboard or _message_left>0.0)
 	if not label.visible:return
 	if _message_left>0.0:label.text=_message
 	elif _phase<2:label.text="Мошин омода мешавад…"
-	elif aboard:label.text="Сарбанд 4×4  ·  %d км/соат  ·  %s"%[roundi(car.movement_speed()*3.6),"Қафо" if controls.reverse_selected else "Пеш"]
+	elif aboard:label.text="%d км/соат"%roundi(car.movement_speed()*3.6)
 	else:label.text=""
 
 func tick(delta: float) -> void:

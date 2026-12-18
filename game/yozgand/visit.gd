@@ -13,6 +13,11 @@ var viewport: SubViewport
 var visitor: CharacterBody3D
 var world: Node3D
 var back_button: Button
+var menu_button: Button
+var options_panel: PanelContainer
+var options_rows: VBoxContainer
+var waypoint_panel: PanelContainer
+var navigation_button: Button
 var start_button: Button
 var drive_button: Button
 var visit_drive: Node
@@ -188,22 +193,22 @@ func _open(source: PackedScene) -> void:
 	visitor.avatar = avatar
 	visit_controls.action_requested.connect(_action)
 
-	back_button = _button("←  Бозгашт аз Ёзғанд")
-	back_button.name = "ReturnFromYozgand"
-	layer_ui.add_child(back_button)
-	back_button.position = Vector2(28.0, 17.0)
-	back_button.pressed.connect(close_visit)
+	_build_options()
 	if world.has_method("valid_visit_position") and is_instance_valid(world.corridor):
-		var guidance: PanelContainer = preload("res://game/yozgand/route_wayfinder.gd").new()
-		guidance.name = "PanjRouteWayfinder"
-		layer_ui.add_child(guidance)
-		guidance.setup(world.corridor, visitor, world.panj)
+		waypoint_panel = preload("res://game/yozgand/route_wayfinder.gd").new()
+		waypoint_panel.name = "PanjRouteWayfinder"
+		layer_ui.add_child(waypoint_panel)
+		waypoint_panel.setup(world.corridor, visitor, world.panj)
+		waypoint_panel.set_compact(true)
+		waypoint_panel.hide()
+		navigation_button.show()
 	var light_preview: Node
 	if world.has_method("valid_visit_position"):
 		light_preview = preload("res://game/yozgand/visit_lighting.gd").new()
 		light_preview.name = "DistrictLightingPreview"
 		layer_ui.add_child(light_preview)
-		if not light_preview.setup(viewport, layer_ui, visitor):
+		# The lighting system lives independently of the optional menu controls.
+		if not light_preview.setup(viewport, layer_ui, visitor, options_rows):
 			light_preview.queue_free()
 			light_preview = null
 	if _queued_drive:
@@ -226,6 +231,100 @@ func _open(source: PackedScene) -> void:
 		world.call("set_visit_focus", _last_focus)
 		set_physics_process(true)
 	_report("")
+
+func _build_options() -> void:
+	menu_button = _button("⋯")
+	menu_button.name = "VisitMenu"
+	menu_button.tooltip_text = "Менюи боздид"
+	menu_button.custom_minimum_size = Vector2(48, 46)
+	menu_button.focus_mode = Control.FOCUS_NONE
+	menu_button.add_theme_font_size_override("font_size", 26)
+	layer_ui.add_child(menu_button)
+	menu_button.position = Vector2(14, 12)
+	menu_button.pressed.connect(func(): _show_options(not options_panel.visible))
+
+	options_panel = PanelContainer.new()
+	options_panel.name = "VisitOptions"
+	options_panel.position = Vector2(14, 64)
+	layer_ui.add_child(options_panel)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(.075, .09, .095, .95)
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	options_panel.add_theme_stylebox_override("panel", style)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size.x = 190
+	options_panel.add_child(scroll)
+	var rows := VBoxContainer.new()
+	rows.name = "Options"
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 6)
+	scroll.add_child(rows)
+	options_rows = rows
+	layer_ui.resized.connect(_size_options)
+	var keep_playing := _button("Идомаи бозӣ")
+	keep_playing.name = "ResumeVisit"
+	keep_playing.pressed.connect(func(): _show_options(false))
+	rows.add_child(keep_playing)
+	navigation_button = _button("Самтнамо")
+	navigation_button.name = "ToggleWayfinder"
+	navigation_button.toggle_mode = true
+	navigation_button.hide()
+	navigation_button.toggled.connect(func(_enabled:bool): _refresh_visit_hud())
+	rows.add_child(navigation_button)
+	var photo := _button("Экран бе тугмаҳо")
+	photo.name = "CleanView"
+	photo.pressed.connect(func():
+		_show_options(false)
+		_set_clean_view(true))
+	rows.add_child(photo)
+	back_button = _button("Бозгашт аз Ёзғанд")
+	back_button.name = "ReturnFromYozgand"
+	rows.add_child(back_button)
+	back_button.pressed.connect(close_visit)
+	options_panel.hide()
+
+func _size_options() -> void:
+	if not is_instance_valid(options_panel) or not is_instance_valid(options_rows): return
+	var screen := layer_ui.get_rect().size
+	if screen.y <= 0: return
+	options_panel.size = Vector2(210, minf(options_rows.get_combined_minimum_size().y + 20, maxf(70, screen.y - 76)))
+
+func _show_options(value: bool) -> void:
+	if not active(): return
+	options_panel.visible = value
+	if value: _size_options()
+	visit_controls.menu_open = value
+	visit_controls.reset_input()
+	visit_controls.queue_redraw()
+	if is_instance_valid(visit_drive):
+		if value or _app_paused or not _app_focused: visit_drive.pause_inputs()
+		else: visit_drive.resume_inputs()
+	_refresh_visit_hud()
+
+func _set_clean_view(value: bool) -> void:
+	if not active(): return
+	visit_controls.hud_visible = not value
+	visit_controls.reset_input()
+	visit_controls.queue_redraw()
+	_refresh_visit_hud()
+
+func _refresh_visit_hud() -> void:
+	menu_button.visible = visit_controls.hud_visible
+	menu_button.text = "×" if options_panel.visible else "⋯"
+	if is_instance_valid(waypoint_panel):
+		waypoint_panel.visible = visit_controls.hud_visible and not options_panel.visible and navigation_button.button_pressed
+
+func _input(event: InputEvent) -> void:
+	# The parent sees Escape before the visit viewport when menu input is locked.
+	if not active() or not is_instance_valid(options_panel) or not options_panel.visible: return
+	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_ESCAPE or event.keycode == KEY_ESCAPE):
+		_show_options(false)
+		get_viewport().set_input_as_handled()
 
 func _physics_process(_delta: float) -> void:
 	if not active(): return
@@ -251,9 +350,7 @@ func _action(action: StringName) -> void:
 		&"camera": visitor.toggle_camera()
 		&"jump": visitor.request_jump()
 		&"settings": close_visit.call_deferred()
-		&"photo":
-			visit_controls.hud_visible = not visit_controls.hud_visible
-			visit_controls.queue_redraw()
+		&"photo": _set_clean_view(visit_controls.hud_visible)
 
 func close_visit() -> void:
 	if not active(): return
@@ -273,6 +370,11 @@ func close_visit() -> void:
 	visit_drive = null
 	world = null
 	back_button = null
+	menu_button = null
+	options_panel = null
+	options_rows = null
+	waypoint_panel = null
+	navigation_button = null
 	visit_controls = null
 	game.visible = _previous_visible
 	game.process_mode = _previous_mode
@@ -321,5 +423,5 @@ func _notification(what: int) -> void:
 	if _app_paused or not _app_focused:
 		visitor.reset_motion()
 		if is_instance_valid(visit_drive): visit_drive.pause_inputs()
-	elif is_instance_valid(visit_drive):
+	elif is_instance_valid(visit_drive) and not visit_controls.menu_open:
 		visit_drive.resume_inputs()

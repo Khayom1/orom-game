@@ -13,6 +13,12 @@ var title:Label
 var caption:Label
 var wait:=0.
 var _screen:=Vector2.ZERO
+var _compact:=false
+
+func set_compact(value:bool)->void:
+	_compact=value
+	caption.visible=not value
+	_layout()
 
 func setup(route:Node3D,actor:Node3D,district:Node3D=null)->void:
 	corridor=route;visitor=actor;civic=district
@@ -41,8 +47,8 @@ func _layout()->void:
 	var w:=minf(maxf(120.,_screen.x-18.),280.)
 	anchor_left=.5;anchor_right=.5;anchor_top=0.;anchor_bottom=0.
 	offset_left=-w*.5;offset_right=w*.5
-	offset_top=70. if _screen.x<780. else 17.
-	offset_bottom=offset_top+52.
+	offset_top=17. if _compact and _screen.x>=420. else (70. if _screen.x<780. else 17.)
+	offset_bottom=offset_top+(34. if _compact else 52.)
 
 func _process(dt:float)->void:
 	if not is_instance_valid(visitor) or not is_instance_valid(corridor):

@@ -135,6 +135,11 @@ func _run() -> void:
 	await _wait(12)
 	_check("stock jump works inside visit", body.position.y > jump_from + .35 and body.jump_count > 0)
 
+	_check("play starts without a text overlay or options panel", visit.menu_button.visible and not visit.options_panel.visible and not visit.back_button.is_visible_in_tree())
+	var option_point: Vector2 = visit.menu_button.get_global_rect().get_center()
+	_touch(4, option_point, true); _touch(4, option_point, false)
+	await _wait(8)
+	_check("one small menu button reveals return and pauses touch controls", visit.options_panel.visible and visit.visit_controls.menu_open and visit.back_button.is_visible_in_tree())
 	var return_point: Vector2 = visit.back_button.get_global_rect().get_center()
 	_touch(5, return_point, true); _touch(5, return_point, false)
 	await _wait(12)

@@ -17,7 +17,7 @@ var _sky: ProceduralSkyMaterial
 var _sun: DirectionalLight3D
 var _neutral: Dictionary = {}
 
-func setup(view: SubViewport, ui: Control, avatar: Node3D) -> bool:
+func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContainer = null) -> bool:
 	if view==null or ui==null or avatar==null or not is_instance_valid(avatar.camera):
 		return false
 	for child in view.get_children():
@@ -39,13 +39,18 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D) -> bool:
 	column.name="LightingPreviewControls"
 	column.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation",7)
-	ui.add_child(column)
-	column.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	column.offset_left=17.0
-	column.offset_right=175.0
-	var small := ui.get_viewport_rect().size.x <780.0
-	column.offset_top=130.0 if small else 68.0
-	column.offset_bottom=column.offset_top+88.0
+	if is_instance_valid(menu_rows):
+		menu_rows.add_child(column)
+		menu_rows.move_child(column, 2)
+	else:
+		# Stand-alone diagnostics may show their own preview controls.
+		ui.add_child(column)
+		column.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		column.offset_left=17.0
+		column.offset_right=175.0
+		var small := ui.get_viewport_rect().size.x <780.0
+		column.offset_top=130.0 if small else 68.0
+		column.offset_bottom=column.offset_top+88.0
 	mode_button=Button.new()
 	mode_button.name="YozgandPreviewSky"
 	mode_button.text="Намоиш: Рӯз"
