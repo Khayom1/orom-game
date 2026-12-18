@@ -29,6 +29,11 @@ var highway_stations:=Vector2(INF,-INF)
 var post_mesh:ArrayMesh
 var terminal_apron:=false
 var segments := {}
+var _segment_origins := PackedVector2Array()
+var _segment_steps := PackedVector2Array()
+var _segment_length2 := PackedFloat64Array()
+var _query_bins: Dictionary = {}
+var _empty_query := PackedInt32Array()
 var roads := {}
 var fields := {}
 var last_focus := Vector3.INF
@@ -126,6 +131,10 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 		widths.append(w)
 		if i==frames.size()-1: break
 		_index(segments,p,right,i,0.)
+		_segment_origins.append(p)
+		var step:=right-p
+		_segment_steps.append(step)
+		_segment_length2.append(step.length_squared())
 		var old:=_on_existing(index_old,(p+right)*.5,tb)
 		visible_interval.append(0 if old or (terminal_apron and i==frames.size()-2) else 1)
 		if old:shared_visual_m+=station[i+1]-station[i]
@@ -183,18 +192,37 @@ func _native(x:float,z:float)->float:
 	if absf(x)>NATIVE_HALF or absf(z)>NATIVE_HALF or not native_elevation.is_valid():return NAN
 	return float(native_elevation.call(x,z))
 
-func nearest(p:Vector2)->Vector3:
-	# x=distance along, y=height, z=absolute lateral distance. Hot path only
-	# looks in the neighbouring spatial cells; INF marks off-corridor.
-	var k:=_key(p);var best:=INF;var out:=Vector3(INF,INF,INF)
+func _query_segments(k:Vector2i)->PackedInt32Array:
+	if _query_bins.has(k): return _query_bins[k]
+	var seen: Dictionary = {}
+	var result:=PackedInt32Array()
+	# Match the original row-major order and strict nearest tie break. A
+	# segment touching two or more cells is evaluated once, at first sight.
 	for j in range(k.y-1,k.y+2):
 		for i in range(k.x-1,k.x+2):
-			for q in segments.get(Vector2i(i,j),[]):
-				var a:=_xz(frames[q]);var b:=_xz(frames[q+1]);var d:=b-a
-				var t:=clampf((p-a).dot(d)/d.length_squared(),0.,1.);var ds:=p.distance_squared_to(a+d*t)
-				if ds<best:
-					best=ds;out=Vector3(lerpf(station[q],station[q+1],t),lerpf(frames[q].y,frames[q+1].y,t),sqrt(ds))
-	return out
+			var bin:=Vector2i(i,j)
+			if not segments.has(bin):continue
+			for q:int in segments[bin]:
+				if seen.has(q):continue
+				seen[q]=true
+				result.append(q)
+	# Never retain arbitrary empty/off-map query keys.
+	if result.is_empty():return _empty_query
+	_query_bins[k]=result
+	return result
+
+func nearest(p:Vector2)->Vector3:
+	# x=distance along, y=height, z=absolute lateral distance.
+	var best:=INF;var nearest_q:=-1;var nearest_t:=0.0
+	for q in _query_segments(_key(p)):
+		var a:=_segment_origins[q];var d:=_segment_steps[q]
+		var t:=clampf((p-a).dot(d)/_segment_length2[q],0.,1.)
+		var ds:=p.distance_squared_to(a+d*t)
+		if ds<best:
+			best=ds;nearest_q=q;nearest_t=t
+	if nearest_q<0:return Vector3(INF,INF,INF)
+	var q:=nearest_q
+	return Vector3(lerpf(station[q],station[q+1],nearest_t),lerpf(frames[q].y,frames[q+1].y,nearest_t),sqrt(best))
 
 func contains_position(p:Vector3)->bool:
 	return p.is_finite() and _ready_to_stream and nearest(_xz(p)).z<=39.
@@ -390,11 +418,19 @@ func _add_delimiters(parent:MeshInstance3D,interval:Vector2i)->void:
 func _make_ground(k:Vector2i)->MeshInstance3D:
 	var count:=roundi(TILE/GRID);var stride:=count+1
 	var v:=PackedVector3Array();var n:=PackedVector3Array();var uv:=PackedVector2Array();var ids:=PackedInt32Array()
+	# Tile-local one-cell halo holds the exact shared-grid heights. Use
+	# Float64 for the differences, as in the original dictionary lookups.
+	var halo_stride:=stride+2
+	var halo:=PackedFloat64Array()
+	halo.resize(halo_stride*halo_stride)
+	for rz in halo_stride:
+		for rx in halo_stride:
+			halo[rz*halo_stride+rx]=_cached_grid(k.x*count+rx-1,k.y*count+rz-1)
 	for iz in stride:
 		for ix in stride:
 			var x:=k.x*count+ix;var z:=k.y*count+iz
-			var p:=Vector2(x*GRID,z*GRID);var y:=_cached_grid(x,z)
-			v.append(Vector3(p.x,y,p.y));n.append(Vector3(_cached_grid(x-1,z)-_cached_grid(x+1,z),2.*GRID,_cached_grid(x,z-1)-_cached_grid(x,z+1)).normalized());uv.append(p)
+			var p:=Vector2(x*GRID,z*GRID);var local:=(iz+1)*halo_stride+ix+1;var y:=halo[local]
+			v.append(Vector3(p.x,y,p.y));n.append(Vector3(halo[local-1]-halo[local+1],2.*GRID,halo[local-halo_stride]-halo[local+halo_stride]).normalized());uv.append(p)
 			if ix==count or iz==count:continue
 			var a:=iz*stride+ix;var b:=a+1;var c:=a+stride;var d:=c+1
 			ids.append_array(PackedInt32Array([a,b,d,a,d,c]))

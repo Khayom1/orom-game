@@ -84,3 +84,24 @@ arrival support and six gates 61/61. The route alignment/terrain test
 passed 1131/1131. Desktop screenshots use fixed cameras at the road,
 promenade, and school, with a separate night check. No new APK, handset
 FPS, or game-wide 80+ rating is claimed.
+
+### Route CPU optimization without reducing quality
+
+The route retains its exact segment order, tie-breaking and projection but
+caches immutable projection vectors and skips repeated segments in the
+original nine search cells. A terrain tile stages the same central samples
+and its one-cell halo in double precision: 361 cached height reads per
+tile instead of 1,445. Mesh counts, normals, UVs, textures, lighting,
+streaming distances and collision settings are not reduced or retuned.
+
+Native parity gate: 56,154/56,154 checks, including 14,250 route lookups
+(at route vertices, shoulders, bin borders and off-map points) and exact
+vertex/normal/UV checks across 144 streamed tiles. Route survey/support
+checks passed 1,131/1,131. Run `qa/panj_route_lossless_test.gd` for parity.
+
+On the same Linux Godot 4.6.3 process, seven alternating warmed CPU
+samples compared the actual pre/post implementations on matching route
+and terrain data. A batch of 10,703 projections had zero output changes
+and median time fell from 868 to 192 ms; 40 terrain mesh builds fell
+from 45.1 to 25.7 ms. These are isolated CPU measurements, not whole-game
+FPS, GPU, APK size, or physical Galaxy A35 performance.
