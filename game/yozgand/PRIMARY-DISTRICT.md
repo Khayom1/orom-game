@@ -1,8 +1,9 @@
 # Primary OROM district
 
-The normal game entry point is the original walking start in Ёзғанд.
+The start menu offers settings, solo play, and local play with one friend.
+Solo play opens at the original walking start in Ёзғанд.
 Панҷ remains a continuous 7.198 km journey from the village. The
-primary district offers one gray Opel Astra G. No old coastal world is
+primary district offers two gray Opel Astra G cars. No old coastal world is
 instantiated, paused in the background, or shipped in the district
 Android resource package. The separate GitHub ref
 `archive/orom-coast-before-yozgand-primary` preserves the full old scene,
@@ -46,9 +47,9 @@ No physical Android multitouch test is claimed.
 
 ## Gray Astra and instant seating
 
-Only the gray Opel Astra G Classic II (2007) is active. It is parked to
-the east, about 18 metres from the player spawn, in the previously
-verified parking bay. The other simpler car prototypes and alternate
+Two gray Opel Astra G Classic II (2007) cars are active, in separate
+verified bays roughly 18 metres from spawn. They share the same models,
+textures and audio resources. The other simpler car prototypes and alternate
 paint examples remain in `archive/yozgand-24-car-fleet` and the original authoring fixtures; their art
 and the old optional Sarband car do not ship in the primary Android
 resource pack.
@@ -62,7 +63,7 @@ has steering, pedals, reverse and driving controls. Passengers cannot
 move the car, even if they try those keyboard or touch inputs.
 
 The authored Astra medium/distant meshes are shared; no authoring mesh,
-prototype yard, old players, network service or old save is loaded.
+prototype yard, old players or old save is loaded.
 Run `qa/yozgand_fleet_seats_test.gd` for door-by-door tests and
 `qa/yozgand_district_fleet_test.gd` for real district collision,
 boarding, moving and braking. Physical Android performance and APK
@@ -129,3 +130,23 @@ The engine and door source is a real recorded Opel Astra 1.6 16V, not
 a claim to having captured the exact trim. Native Godot tests cover
 driving and passenger audio authority and real varied-material impacts
 in a separate fixture. No handset performance or speaker claim.
+
+## Local two-player game
+
+On the same Wi-Fi or hotspot, open «Бо дӯст бозӣ кардан». One player
+creates a room; the other enters the displayed local IPv4 address
+(UDP 27842). The host starts the district once the guest is connected.
+No account, Internet relay or public server is used. Solo is unchanged
+and needs no network. Wi-Fi client isolation must be off.
+
+The guest has a distinct skinned humanoid and a separate spawn. Both
+peers see one another move. Each has one assigned Astra; only the
+owner simulates driving, while the other player sees its replicated
+movement. Shared passenger seating and persistence are not provided.
+Leaving the session returns the peer to the menu.
+
+Run `qa/district_start_menu_test.gd` for touch and layout checks. Run
+`qa/yozgand_lan_gameplay_peer.gd` in two native Godot processes with
+separate profiles and the same evidence directory to test room creation,
+join, walking, driving and disconnect. This does not substitute for a
+playtest across two physical Android devices.

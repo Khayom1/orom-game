@@ -45,6 +45,14 @@ func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame
 	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
+	await process_frame
+	await process_frame
 	await ticks(44)
 	if current_scene==null or current_scene.get("session")==null:quit(2);return
 	var s:CanvasLayer=current_scene.session
@@ -53,7 +61,7 @@ func run()->void:
 	var hud:Control=s.visit_controls
 	if f==null or f.cars.is_empty():quit(2);return
 	var car:RigidBody3D=f.cars[0]
-	check(f.parking_ready and f.failures.is_empty() and f.cars.size()==1 and car.model_key=="opel_astra_g" and f.Roster.data.vehicles[0].paint=="gray","only the parked, gray Astra is active")
+	check(f.parking_ready and f.failures.is_empty() and f.cars.size()==2 and car.model_key=="opel_astra_g" and f.Roster.data.vehicles[0].paint=="gray","only the two parked gray Astra copies are active")
 	var datum:Vector3=car.get_visual_datum_local_m()
 	var original:Transform3D=car.global_transform
 	# Reuse existing touch button; a stale prompt must not board another door.

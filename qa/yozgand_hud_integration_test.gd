@@ -14,6 +14,14 @@ func test_touch(at:Vector2,pressed:bool,id:int)->void:
 
 func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	await process_frame
+	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
 	for _i in 7:await physics_frame
 	var game:=current_scene as Node3D
 	if game==null:quit(2);return

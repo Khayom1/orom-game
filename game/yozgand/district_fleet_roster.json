@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "One approved gray Opel Astra G Classic II (2007) using original premium Astra art and the existing LR-127 Opel trim. Other examples remain in the prototype and prior commit.",
+  "source": "Two matching gray Opel Astra G Classic II cars at approved village bays, sharing one premium mesh bank.",
   "vehicles": [
     {
       "model_key": "opel_astra_g",
@@ -8,6 +8,13 @@
       "paint": "gray",
       "paint_rgb_hex": "#747c7e",
       "instance_id": "yozgand_parked_01"
+    },
+    {
+      "model_key": "opel_astra_g",
+      "trim_id": "astra_g_classic2_2007_pl_z16xep_mt5",
+      "paint": "gray",
+      "paint_rgb_hex": "#747c7e",
+      "instance_id": "yozgand_parked_02"
     }
   ]
 }

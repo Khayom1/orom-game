@@ -17,6 +17,14 @@ func go()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame
 	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
+	await process_frame
+	await process_frame
 	await ticks(4)
 	var game:=current_scene as Node3D
 	if game==null or not is_instance_valid(game.get("session")):quit(2);return

@@ -8,6 +8,10 @@ const Catalog=preload("res://game/yozgand/fleet/runtime/chassis/chassis_catalog.
 const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const CarSound=preload("res://game/yozgand/district_vehicle_sound.gd")
 var car_sound:Node3D
+var _sound_by_car:Dictionary={}
+var lan_role:=""
+var _peer_target:=Transform3D.IDENTITY
+var _has_peer_target:=false
 var _voice_enabled:=true
 const MODELS:={"opel_astra_g":"Opel Astra G","mercedes_s_class_1999":"Mercedes S320","lada_niva_4x4":"Niva 4×4","toyota_prado_120":"Prado 120","vaz_2107":"ВАЗ‑2107","vaz_2110":"ВАЗ‑2110","vaz_2106":"ВАЗ‑2106","daewoo_nexia":"Daewoo Nexia"}
 const WORLD_MASK:=1|2|4|8|16
@@ -58,6 +62,7 @@ var _lod_step:=0
 
 func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,layer:Control)->void:
 	session=owner;land=world;actor=player;controls=hud
+	lan_role=str(owner.get("lan_role"))
 	CarSound.tag_authored_sites(land)
 	_alert=Label.new()
 	_alert.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -95,6 +100,7 @@ func tick(delta:float,legacy:Node)->void:
 		if is_instance_valid(camera) and aboard:eye=camera.global_position
 		for car in cars:
 			car.far_visual(car!=current and eye.distance_squared_to(car.global_position)>26.0*26.0)
+	_update_peer_car(delta)
 	if aboard:
 		if is_driver():
 			_sync_seat(delta)
@@ -176,14 +182,16 @@ func _place(i:int)->void:
 	car.set_process(false)
 	cars.append(car)
 	car.far_visual(true)
-	# One shared spatial emitter for the active gray Astra; no archived fleet mixers.
-	if car_sound==null:
-		car_sound=CarSound.new()
-		car_sound.name="AstraVehicleSound"
-		car.add_child(car_sound)
-		car_sound.setup(car,_road_under_car)
-		car_sound.set_enabled(_voice_enabled)
-		car_sound.start_parked()
+	# Both cars share models/recordings but keep independent spatial emitters.
+	# Their sources and mixing tick are stopped until they are actually used.
+	var sound := CarSound.new()
+	sound.name="AstraVehicleSound"
+	car.add_child(sound)
+	sound.setup(car,_road_under_car)
+	sound.set_enabled(_voice_enabled)
+	sound.start_parked()
+	_sound_by_car[car]=sound
+	if car_sound==null:car_sound=sound
 
 func _road_under_car(at:Vector3)->StringName:
 	var district:=session.get("district_sound") as Node
@@ -191,7 +199,35 @@ func _road_under_car(at:Vector3)->StringName:
 
 func set_voice_enabled(value:bool)->void:
 	_voice_enabled=value
-	if is_instance_valid(car_sound):car_sound.set_enabled(value)
+	for voice in _sound_by_car.values():
+		if is_instance_valid(voice):voice.set_enabled(value)
+
+func _own_lan_car()->int:
+	return 1 if lan_role=="guest" else (0 if lan_role=="host" else -1)
+
+func _update_peer_car(delta:float)->void:
+	var own:=_own_lan_car()
+	if not _has_peer_target or own<0 or cars.size()!=2:return
+	var proxy:=cars[1-own]
+	proxy.global_transform=proxy.global_transform.interpolate_with(_peer_target,1.-exp(-delta*12.))
+
+func owned_car_state()->Dictionary:
+	var index:=_own_lan_car()
+	if index<0 or index>=cars.size():return {}
+	var car:=cars[index]
+	var active:=is_driver() and current==car
+	var readback:Dictionary=car.get_vehicle_audio_state() if active else {}
+	return {"position":car.global_position,"yaw":car.global_rotation.y,"velocity":car.linear_velocity if active else Vector3.ZERO,
+		"active":active,"rpm":float(readback.get("rpm",0.)),"load":float(readback.get("load",0.)),"engine":bool(readback.get("engine",false))}
+
+func apply_peer_car_state(value:Dictionary)->void:
+	var own:=_own_lan_car()
+	if own<0 or not value.get("position") is Vector3:return
+	var at:Vector3=value.position
+	var yaw:=float(value.get("yaw",0.))
+	if not at.is_finite() or not is_finite(yaw) or not land.valid_visit_position(at):return
+	_peer_target=Transform3D(Basis(Vector3.UP,yaw),at)
+	_has_peer_target=true
 
 func is_driver()->bool:
 	return aboard and seat_index==0
@@ -238,6 +274,7 @@ func _find_near()->void:
 	selected=null;selected_seat=-1
 	var nearest:=INF
 	for car in cars:
+		if _own_lan_car()>=0 and int(car.get_meta("initial_slot",-1))!=_own_lan_car():continue
 		if car.model_key!="opel_astra_g" or not car.freeze or actor.global_position.distance_squared_to(car.global_position)>16.:continue
 		var datum:Vector3=car.get_visual_datum_local_m()
 		var at:Vector3=car.to_local(actor.global_position)-datum
@@ -313,6 +350,7 @@ func _board(car:RigidBody3D,seat:int)->void:
 	if controls.menu_open or controls.phone_focus or aboard:return
 	if is_instance_valid(session.handset):session.handset.pocket()
 	current=car;seat_index=seat;aboard=true;selected=null;selected_seat=-1
+	car_sound=_sound_by_car.get(car)
 	current.far_visual(false)
 	if is_instance_valid(car_sound):car_sound.boarded(seat,_door_point(car,seat))
 	if is_driver():

@@ -64,11 +64,19 @@ func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame
 	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
+	await process_frame
+	await process_frame
 	await ticks(52)
 	if current_scene==null:quit(2);return
 	var s:CanvasLayer=current_scene.session
 	var fleet:Node3D=s.fleet
-	if fleet==null or fleet.cars.size()!=1 or fleet.car_sound==null:quit(3);return
+	if fleet==null or fleet.cars.size()!=2 or fleet.car_sound==null:quit(3);return
 	var source:Node3D=fleet.car_sound
 	require(int(source.diagnostic().asset_voices)==15,"complete actual vehicle bank")
 	require(source.diagnostic().events.is_empty(),"parked unoccupied engine and tires stay quiet")

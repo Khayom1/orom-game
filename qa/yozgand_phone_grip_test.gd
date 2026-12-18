@@ -74,6 +74,14 @@ func inspect(a:Node3D,p:Node3D,vertices:Array[Dictionary],label:String)->void:
 	expect(a.phone_contact_ready(p.hand_target(),p.model.global_transform),label+" evaluated wrist and digits follow the physical handset")
 func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	await process_frame
+	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
 	await tick(12)
 	var s:CanvasLayer=current_scene.session
 	var actor:CharacterBody3D=s.visitor

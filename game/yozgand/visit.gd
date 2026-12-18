@@ -12,6 +12,9 @@ const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
 var fleet: Node3D
 var district_sound: Node
 var primary := false
+var primary_avatar_index:=0
+var primary_spawn_offset:=Vector2.ZERO
+var lan_role:=""
 var handset: Node
 var district_map: Control
 var game: Node3D
@@ -199,8 +202,14 @@ func _open(source: PackedScene) -> void:
 		visit_controls.touch_scale = game.controls.touch_scale
 		visit_controls.left_handed = game.controls.left_handed
 	visitor = Player.new()
-	visitor.position = spawn.global_position
-	visitor.last_safe_position = spawn.global_position
+	var spawn_position:=spawn.global_position
+	if primary and primary_spawn_offset!=Vector2.ZERO and world.has_method("visit_floor_at"):
+		var other:=spawn_position+Vector3(primary_spawn_offset.x,0.,primary_spawn_offset.y)
+		if world.valid_visit_position(other):
+			other.y=float(world.visit_floor_at(other.x,other.z))+.12
+			if other.is_finite():spawn_position=other
+	visitor.position = spawn_position
+	visitor.last_safe_position = spawn_position
 	visitor.yaw = spawn.global_rotation.y
 	visitor.controls = visit_controls
 	visitor.water_height = func(_x: float, _z: float) -> float: return -INF
@@ -219,7 +228,7 @@ func _open(source: PackedScene) -> void:
 		visitor.sensitivity = game.player.sensitivity
 		visitor.invert_y = game.player.invert_y
 	var avatar := Avatar.new()
-	avatar.model_index = 0
+	avatar.model_index = primary_avatar_index if primary else 0
 	visitor.add_child(avatar)
 	visitor.avatar = avatar
 	visit_controls.action_requested.connect(_action)
@@ -356,6 +365,10 @@ func _build_options() -> void:
 		_set_clean_view(true))
 	rows.add_child(photo)
 	if primary:
+		var title_button:=_button("Ба менюи асосӣ")
+		title_button.name="ReturnDistrictTitle"
+		title_button.pressed.connect(func():game.return_to_menu())
+		rows.add_child(title_button)
 		options_panel.hide()
 		return
 	back_button = _button("Бозгашт аз Ёзғанд")

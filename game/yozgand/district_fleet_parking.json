@@ -1,10 +1,15 @@
 {
   "schema": 1,
-  "description": "The previously verified gray Astra bay east of the village walking spawn, metres and Godot yaw degrees.",
+  "description": "Two separate grey Astra bays near the original walking start, metrically authored X/Z and yaw.",
   "slots": [
     {
       "x": -133.158,
       "z": -11.868,
+      "yaw_deg": 4.095
+    },
+    {
+      "x": -165.475,
+      "z": -9.554,
       "yaw_deg": 4.095
     }
   ]

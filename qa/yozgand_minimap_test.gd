@@ -40,6 +40,14 @@ func run() -> void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame
 	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
+	await process_frame
+	await process_frame
 	await ticks(24)
 	var s:CanvasLayer=current_scene.get("session")
 	map=s.get("district_map")

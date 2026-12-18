@@ -13,12 +13,20 @@ func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	await process_frame
 	await process_frame
+	var solo := current_scene.find_child("SoloButton",true,false) as Button
+	if solo==null:
+		printerr("District title did not offer solo play")
+		quit(2)
+		return
+	solo.pressed.emit()
+	await process_frame
+	await process_frame
 	await ticks(42)
 	if current_scene==null:quit(2);return
 	var s:CanvasLayer=current_scene.get("session")
 	var f:Node3D=s.fleet
 	if f==null:quit(2);return
-	ok(f.parking_ready and f.cars.size()==1 and f.failures.is_empty(),"one gray Astra body: "+str(f.failures))
+	ok(f.parking_ready and f.cars.size()==2 and f.failures.is_empty(),"two gray Astra bodies: "+str(f.failures))
 	var tallies:Dictionary={}
 	var ids:Dictionary={}
 	var actor: Node3D=s.visitor
@@ -36,9 +44,9 @@ func run()->void:
 			q.shape=hull.shape;q.transform=hull.global_transform
 			q.collision_mask=1|4|8|16;q.exclude=[car.get_rid()]
 			ok(s.world.get_world_3d().direct_space_state.intersect_shape(q,1).is_empty(),"hull is clear of scene and other cars "+car.instance_id)
-	ok(ids.size()==1 and tallies.get("opel_astra_g",0)==1 and f.cars[0].get_meta("paint_id","")=="gray","one Astra and its exact gray paint")
+	ok(ids.size()==2 and tallies.get("opel_astra_g",0)==2 and f.cars.all(func(c:RigidBody3D):return c.get_meta("paint_id","")=="gray"),"two distinct Astra bodies with shared gray paint")
 	var cars:Array=f.cars
-	if cars.size()!=1:quit(1);return
+	if cars.size()!=2:quit(1);return
 	var car:RigidBody3D=cars[0]
 	var target:Vector3=f.door_position(car,0)
 	actor.global_position=target+Vector3.UP*.06
