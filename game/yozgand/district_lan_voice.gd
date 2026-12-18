@@ -9,6 +9,7 @@ var pcm:=PCM.new()
 const CAPTURE_BUS := &"OromPhoneMic"
 const SILENT_BUS := &"OromPhoneSilent"
 const VOICE_BUS := &"OromPhoneVoice"
+const Echo=preload("res://game/yozgand/district_voice_echo.gd")
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 var _rx:AudioStreamPlayer
 var _tx:AudioStreamPlayer
@@ -64,7 +65,8 @@ func _ensure_buses() -> void:
 	_capture=AudioEffectCapture.new()
 	_capture.buffer_length=0.20
 	AudioServer.add_bus_effect(mic,_capture)
-	_find_or_add_bus(VOICE_BUS)
+	var speakers:=Echo.bus()
+	_find_or_add_bus(VOICE_BUS,speakers)
 
 func ring(mode:String) -> void:
 	if _ring==null:return

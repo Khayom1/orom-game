@@ -1,4 +1,4 @@
-// Signaling-only room broker, no media relay, no paid service integration.
+// Room signaling and optional E2E-encrypted WSS fallback. No TURN or plaintext relay.
 // Staged disabled. No code, SDP, ICE, raw IP or messages logged or saved.
 const CODE = /^OR2-[0-9A-F]{32}$/;
 const ROUTE = /^[0-9a-f]{24}$/;
@@ -13,6 +13,25 @@ const plain = (o) => typeof o === "object" && o !== null && !Array.isArray(o);
 const safeReply = (status) => new Response(null, {status, headers: {"Cache-Control":"no-store"}});
 const hex = (bytes) => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
 const hash = async (s) => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(s))));
+
+const RELAY_LIFE=900000, RELAY_DAILY=4, ROOM_RATE=420;
+export function relayFrame(data,me,active,now){
+  if (!(data instanceof ArrayBuffer)||data.byteLength<65||data.byteLength>1536||!me.slot)return null;
+  const b=new Uint8Array(data);
+  if(b[0]!==0x4f||b[1]!==me.slot||b[3]>7||b[4]>2)return null;
+  const target=active.get(b[2]);
+  if(!target||(me.slot===1?b[2]<=1:b[2]!==1))return null;
+  const guest=me.slot===1?target.me:me;
+  return guest.relayUntil>now&&hex(b.slice(5,17))===guest.route?target.socket:null;
+}
+export function relayControl(data,me,active){
+  if(!plain(data)||!only(data,["op","peer","route"])||!ROUTE.test(data.route))return null;
+  const target=active.get(data.peer);
+  if(!target)return null;
+  if(data.op==="relay"&&me.slot===1&&data.peer>1&&target.me.route===data.route)return {target,guest:target.me};
+  if(data.op==="relay_request"&&me.slot>=2&&data.peer===1&&me.route===data.route)return {target,guest:me,request:true};
+  return null;
+}
 
 export function requestRole(request) {
   const url = new URL(request.url), role = h(request, "X-OROM-Role"), code = h(request,"X-OROM-Room");
@@ -110,15 +129,30 @@ export class Budget {
     this.ctx=ctx;
     const sql=ctx.storage.sql;
     sql.exec("CREATE TABLE IF NOT EXISTS total (day INTEGER PRIMARY KEY, count INTEGER NOT NULL, salt TEXT NOT NULL)");
+    sql.exec("CREATE TABLE IF NOT EXISTS relay_leases (day INTEGER NOT NULL, room TEXT NOT NULL, until_ms INTEGER NOT NULL, PRIMARY KEY(day,room))");
     sql.exec("CREATE TABLE IF NOT EXISTS clients (day INTEGER NOT NULL, id TEXT NOT NULL, count INTEGER NOT NULL, hosts INTEGER NOT NULL, PRIMARY KEY(day,id))");
   }
 
   async fetch(request) {
-    if (request.method!=="POST" || new URL(request.url).pathname!=="/internal/admit") return safeReply(404);
+    const path=new URL(request.url).pathname;
+    if(request.method!=="POST"||!["/internal/admit","/internal/relay"].includes(path))return safeReply(404);
     const body=await request.text();
     if (body.length>180) return safeReply(400);
     let input;
     try {input=JSON.parse(body);} catch {return safeReply(400);}
+    if(path==="/internal/relay"){
+      if(!plain(input)||!only(input,["room"])||!/^[a-f0-9]{64}$/.test(input.room))return safeReply(400);
+      const now=Date.now(), day=Math.floor(now/86400000), sql=this.ctx.storage.sql;
+      const until=this.ctx.storage.transactionSync(()=>{
+        sql.exec("DELETE FROM relay_leases WHERE day < ?", day-1);
+        const previous=[...sql.exec("SELECT until_ms FROM relay_leases WHERE room=? AND day>=? ORDER BY day DESC LIMIT 1",input.room,day-1)][0];
+        if(previous)return previous.until_ms>now?previous.until_ms:0;
+        if([...sql.exec("SELECT count(*) AS n FROM relay_leases WHERE day=?",day)][0].n>=RELAY_DAILY)return 0;
+        const until=now+RELAY_LIFE;sql.exec("INSERT INTO relay_leases VALUES (?,?,?)",day,input.room,until);
+        return until;
+      });
+      return until?Response.json({until},{headers:{"Cache-Control":"no-store"}}):safeReply(429);
+    }
     if (!plain(input) || !only(input,["day","ip","role"])) return safeReply(400);
     return safeReply(await this.consume(input.day,input.ip,input.role) ? 204 : 429);
   }
@@ -156,6 +190,7 @@ export class Room {
   constructor(ctx,env) {
     this.ctx=ctx;
     this.capacity=configuredGuests(env);
+    this.env=env;this.relayRate={start:0,count:0};this.reliableRate={start:0,count:0};this.relayReservation=null;
     this.reserved=null;
     ctx.blockConcurrencyWhile(async()=>{ this.reserved=await ctx.storage.get("created")??null; });
   }
@@ -206,7 +241,7 @@ export class Room {
 
   async arm() {
     const deadlines=this.ctx.getWebSockets().filter(s=>s.readyState===1)
-      .map(s=>s.deserializeAttachment()?.until).filter(n=>Number.isFinite(n));
+      .flatMap(s=>{const a=s.deserializeAttachment();return [a?.until,a?.relayUntil];}).filter(n=>Number.isFinite(n)&&n>0);
     if (deadlines.length) await this.ctx.storage.setAlarm(Math.min(...deadlines));
     else await this.ctx.storage.deleteAlarm();
   }
@@ -226,8 +261,66 @@ export class Room {
     } else if (me.slot>=2) this.send(this.live(1),{op:"departed",slot:me.slot,route:me.route});
   }
 
+  async activateRelay(socket,me,selected,now){
+    if(this.env?.ENABLE_RELAY!=="1"){
+      const denied=selected.request?socket:selected.target.socket;
+      this.send(denied,{op:"error",reason:"relay_limit"});this.drop(denied);await this.arm();return;
+    }
+    if(selected.request){
+      this.send(selected.target.socket,{op:"relay_request",from:me.slot,route:me.route});return;
+    }
+    if(!this.relayReservation)this.relayReservation=(async()=>{
+      const w=await this.env.BUDGET.getByName("admission").fetch("https://orom-budget.invalid/internal/relay",{
+        method:"POST",body:JSON.stringify({room:me.codeHash})});
+      if(!w.ok)return 0;
+      const lease=await w.json();return Number.isSafeInteger(lease?.until)?lease.until:0;
+    })().catch(()=>0);
+    const until=await this.relayReservation, guest=selected.target.socket.deserializeAttachment();
+    if(socket.readyState!==1||selected.target.socket.readyState!==1||
+       socket.deserializeAttachment()?.slot!==1||guest?.route!==selected.guest.route)return;
+    if(until<=Date.now()){
+      this.send(selected.target.socket,{op:"error",reason:"relay_limit"});
+      this.drop(selected.target.socket);await this.arm();return;
+    }
+    if(guest.relayUntil>now)return;
+    guest.relayUntil=until;selected.target.socket.serializeAttachment(guest);
+    this.send(socket,{op:"relay",from:guest.slot,route:guest.route});
+    this.send(selected.target.socket,{op:"relay",from:1,route:guest.route});
+    await this.arm();
+  }
+
   async webSocketMessage(socket, raw) {
     const me=socket.deserializeAttachment(), now=Date.now();
+    if(me&&me.until>now&&now<this.reserved+ROOM_LIFE&&raw instanceof ArrayBuffer){
+      if(this.env?.ENABLE_RELAY!=="1"){this.drop(socket);await this.arm();return;}
+      const target=relayFrame(raw,me,this.seats(),now);
+      if(!target){
+        if(now-(me.badStart??0)>=1000){me.badStart=now;me.badCount=0;}
+        me.badCount=(me.badCount??0)+1;socket.serializeAttachment(me);
+        if(me.badCount>24){this.drop(socket);await this.arm();}
+        return;
+      }
+      const reliable=new Uint8Array(raw)[4]===2;
+      if(reliable){
+        if(now-this.reliableRate.start>=1000)this.reliableRate={start:now,count:0};
+        if(now-(me.controlStart??0)>=1000){me.controlStart=now;me.controlCount=0;}
+        this.reliableRate.count++;me.controlCount=(me.controlCount??0)+1;
+        socket.serializeAttachment(me);
+        // Never silently drop an ordered membership/checkpoint message
+        // merely because nearby audio/poses filled the lossy data budget.
+        if(this.reliableRate.count>60||me.controlCount>30){
+          this.drop(socket);await this.arm();return;
+        }
+      }else{
+        if(now-this.relayRate.start>=1000)this.relayRate={start:now,count:0};
+        if(now-(me.dataStart??0)>=1000){me.dataStart=now;me.dataCount=0;}
+        this.relayRate.count++;me.dataCount=(me.dataCount??0)+1;socket.serializeAttachment(me);
+        if(me.dataCount>(me.slot===1?335:145)){this.drop(socket);await this.arm();return;}
+        if(this.relayRate.count>ROOM_RATE||me.dataCount>(me.slot===1?270:105))return;
+      }
+      try{target.send(raw);}catch{this.drop(target);await this.arm();}
+      return;
+    }
     if (!me || me.until<=now || now>=this.reserved+ROOM_LIFE
         || typeof raw!=="string" || raw.length>14000 || encoder.encode(raw).length>14000) {
       this.drop(socket);await this.arm();return;
@@ -242,6 +335,8 @@ export class Room {
       joinApproved=await hash(parsed.code)===me.codeHash;
       if (socket.deserializeAttachment()?.slot!==0 || socket.readyState!==1) return;
     }
+    const relay=relayControl(parsed,me,this.seats());
+    if(relay){socket.serializeAttachment(me);await this.activateRelay(socket,me,relay,now);return;}
     const verdict=interact(parsed,me,this.seats(),this.capacity,joinApproved,()=>hex(crypto.getRandomValues(new Uint8Array(12))));
     if (verdict.slot) {
       me.slot=verdict.slot;me.route=verdict.route??"";me.until=this.reserved+ROOM_LIFE;
@@ -259,7 +354,9 @@ export class Room {
     const now=Date.now();
     for (const socket of this.ctx.getWebSockets()) {
       const me=socket.deserializeAttachment();
-      if (me && me.until<=now) this.drop(socket);
+      if(me?.relayUntil&&me.relayUntil<=now){
+        this.send(socket,{op:"error",reason:"relay_limit"});this.drop(socket);
+      }else if(me&&me.until<=now)this.drop(socket);
     }
     await this.arm();
   }

@@ -50,6 +50,8 @@ var _groups: Dictionary = {} # Public live roster: logical slot -> transport gen
 var _avatars: Dictionary = {}
 var _seat_requests: Dictionary = {} # Host-only: one current ride per rider slot.
 var _group_epoch := 0
+var _next_roster_repair:=0
+var _roster_repairs:=0
 var _car_seq: Dictionary = {}
 var _voice_presence := false
 var phase := "idle"
@@ -81,7 +83,7 @@ var _ping_token := 0
 var _ping_started_us := 0
 var _api:SceneMultiplayer
 var _enet:ENetMultiplayerPeer
-var _room_peer:WebRTCMultiplayerPeer
+var _room_peer:MultiplayerPeer
 var _rtc_room:Node
 var room_mode:=false
 var _friend := 0
@@ -203,7 +205,7 @@ func host_room()->Error:
 	return _begin_code_room("host","")
 
 func join_room(raw:String)->Error:
-	var token:=RoomProtocol.canonical(raw)
+	var token:=RoomProtocol.canonical_invite(raw)
 	return _begin_code_room("guest",token) if not token.is_empty() else ERR_INVALID_PARAMETER
 
 func _begin_code_room(side:String,token:String)->Error:
@@ -225,10 +227,10 @@ func _begin_code_room(side:String,token:String)->Error:
 	set_process(true)
 	return OK
 
-func _room_started(peer:WebRTCMultiplayerPeer,invite:String,_slot:int,capacity:int)->void:
+func _room_started(peer:MultiplayerPeer,invite:String,_slot:int,capacity:int)->void:
 	if not room_mode or role.is_empty():return
 	_room_peer=peer
-	if role=="guest":_until=Time.get_ticks_msec()+CONNECT_MS
+	if role=="guest":_until=Time.get_ticks_msec()+28000
 	_api.multiplayer_peer=peer
 	if role=="host":
 		phase="lobby"
@@ -272,7 +274,7 @@ func leave() -> void:
 	_drop_peer()
 	_room_ticket="";_reserve_ticket=false;_guest_saved=[];_resume_in=[]
 	_links.clear();_invites.clear();_groups.clear();_car_seq.clear();_seat_requests.clear()
-	local_slot=-1;_group_epoch=0
+	local_slot=-1;_group_epoch=0;_next_roster_repair=0;_roster_repairs=0
 	_guest_condition.clear();_resume_condition.clear()
 	_guest_endpoint="";_departing=false;_departure_max=0
 	_handset_answer_gate=Callable()
@@ -465,21 +467,34 @@ func _make_live(id:int)->void:
 	_links[id].state="live"
 	_links[id].deadline=Time.get_ticks_msec()+IDLE_MS
 
-func _publish_roster()->void:
-	if not _mounted:return
+func _live_epochs()->Vector3i:
 	var epochs:=Vector3i(1,0,0)
 	for row:Dictionary in _links.values():
 		if row.state=="live":epochs[int(row.slot)]=int(row.epoch)
-	_set_roster(epochs)
+	return epochs
+
+func _send_live_roster(epochs:Vector3i)->void:
 	for id:int in _links:
 		if _links[id].state=="live":_room_roster.rpc_id(id,epochs)
+
+func _publish_roster()->void:
+	if not _mounted:return
+	var epochs:=_live_epochs()
+	_set_roster(epochs)
+	_send_live_roster(epochs)
+	if room_mode:
+		# A temporary TCP/WSS send queue or client stall must not leave
+		# departed avatars on another endpoint. Three brief repeats are
+		# idempotent and do not reload or reset the host's world.
+		_roster_repairs=3;_next_roster_repair=Time.get_ticks_msec()+450
 
 @rpc("authority","call_remote","reliable",0)
 func _room_roster(epochs:Vector3i)->void:
 	if role!="guest" or not _mounted or _api.get_remote_sender_id()!=1 or local_slot<1 or epochs.x!=1 or epochs[local_slot]<=0:return
 	var first:=phase=="loading"
 	phase="playing";_until=Time.get_ticks_msec()+IDLE_MS
-	_set_roster(epochs)
+	var current:=Vector3i(int(_groups.get(0,0)),int(_groups.get(1,0)),int(_groups.get(2,0)))
+	if first or current!=epochs:_set_roster(epochs)
 	if first:peers_ready.emit()
 
 func _set_roster(epochs:Vector3i)->void:
@@ -529,6 +544,9 @@ func _process(delta:float) -> void:
 	if _departure_max>0 and now>=_departure_max:
 		_departure_max=0;guest_departure_ready.emit();return
 	if role=="host":
+		if room_mode and phase=="playing" and _roster_repairs>0 and now>=_next_roster_repair:
+			_roster_repairs-=1;_next_roster_repair=now+800
+			_send_live_roster(_live_epochs())
 		for peer:int in _links.keys():
 			var limit:int=_links[peer].deadline
 			if limit>0 and limit<=now:

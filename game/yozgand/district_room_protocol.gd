@@ -23,6 +23,23 @@ static func canonical(raw:String)->String:
 	var code:=raw.strip_edges().to_upper()
 	return code if valid_code(code) else ""
 
+const INVITE_LENGTH:=101
+
+static func new_invite()->String:
+	var admission:=room_code()
+	var secret:=Crypto.new().generate_random_bytes(32)
+	return admission+"-"+secret.hex_encode().to_upper() if valid_code(admission) and secret.size()==32 else ""
+
+static func valid_invite(value:String)->bool:
+	if value.length()!=INVITE_LENGTH or value.substr(36,1)!="-" or not valid_code(value.left(36)):return false
+	var hex:=value.substr(37)
+	return hex.is_valid_hex_number(false) and hex.hex_decode().size()==32 and hex.hex_decode().hex_encode().to_upper()==hex
+
+static func canonical_invite(raw:String)->String:
+	if raw.length()>114:return ""
+	var token:=raw.strip_edges().to_upper()
+	return token if valid_invite(token) else ""
+
 # Trusted, release-time configuration only. No URL input, redirects, port
 # override, query/fragment, or IP literals. Invalid explicit config fails closed.
 static func valid_wss_endpoint(url:String)->bool:

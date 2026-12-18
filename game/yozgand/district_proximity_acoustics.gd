@@ -1,6 +1,7 @@
 extends Node
 ## Runs only for an active nearby voice. Sample from physics; interpolate in playout.
 const REACH_M := 28.0
+const Echo=preload("res://game/yozgand/district_voice_echo.gd")
 const SAMPLE_INTERVAL := 1.0/6.0
 const MAX_DB := -1.0
 const SILENT_DB := -80.0
@@ -133,10 +134,11 @@ func smooth_profile(target:Dictionary,dt:float)->Dictionary:
 
 func _ensure_bus()->void:
 	if _lp!=null:return
+	var speakers:=Echo.bus()
 	_bus_name=StringName("OromProximity_"+str(get_instance_id()))
 	AudioServer.add_bus()
 	var index:=AudioServer.bus_count-1
-	AudioServer.set_bus_name(index,_bus_name);AudioServer.set_bus_send(index,&"Master")
+	AudioServer.set_bus_name(index,_bus_name);AudioServer.set_bus_send(index,speakers)
 	_lp=AudioEffectLowPassFilter.new()
 	_lp.db=AudioEffectFilter.FILTER_12DB
 	_lp.resonance=.5

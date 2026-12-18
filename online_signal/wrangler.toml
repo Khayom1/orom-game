@@ -9,6 +9,7 @@ enabled = false
 
 [vars]
 ENABLE_SIGNALING = "0"
+ENABLE_RELAY = "0"
 MAX_GUESTS = "1"
 
 [[durable_objects.bindings]]

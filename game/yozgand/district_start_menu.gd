@@ -242,8 +242,8 @@ func show_code_room()->void:
 			code_host_requested.emit(),true)
 	_address=LineEdit.new()
 	_address.name="CodeJoinField"
-	_address.placeholder_text="Рамзи пурра: OR2-…"
-	_address.max_length=44
+	_address.placeholder_text="Рамзи пурраи OR2-…-ро гузор"
+	_address.max_length=RoomProtocol.INVITE_LENGTH
 	_address.secret=true
 	_address.custom_minimum_size.y=51
 	_address.text_submitted.connect(func(_value:String):_join_code_pressed())
@@ -251,7 +251,7 @@ func show_code_room()->void:
 	_join=_button("CodeJoinButton","Бо рамз пайвастан",_join_code_pressed)
 	_button("CodePasteInvite","Гузоштани рамз",func():
 		if not _busy and DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
-			var code:=RoomProtocol.canonical(DisplayServer.clipboard_get())
+			var code:=RoomProtocol.canonical_invite(DisplayServer.clipboard_get())
 			if not code.is_empty():_address.text=code)
 	_feedback()
 	_button("MenuBack","Бозгашт",_back)
@@ -261,7 +261,7 @@ func show_code_room()->void:
 
 func _join_code_pressed()->void:
 	if _busy or not is_instance_valid(_address) or RoomProtocol.signaling_endpoint().is_empty():return
-	var code:=RoomProtocol.canonical(_address.text)
+	var code:=RoomProtocol.canonical_invite(_address.text)
 	if code.is_empty():
 		show_status("Рамзи пурраи OR2-…-ро аз мизбон гир.",true)
 		return
