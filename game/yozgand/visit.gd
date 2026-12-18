@@ -7,8 +7,10 @@ const Avatar = preload("res://game/character_visual.gd")
 const Controls = preload("res://game/yozgand/visit_controls.gd")
 const Drive = preload("res://game/yozgand/visit_drive.gd")
 const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
+const DistrictHUDMap = preload("res://game/yozgand/district_minimap.gd")
 var primary := false
 var handset: Node
+var district_map: Control
 var game: Node3D
 var show_scene := VISIT_SCENE
 var layer_ui: Control
@@ -244,6 +246,12 @@ func _open(source: PackedScene) -> void:
 		handset.name="DistrictHandset"
 		viewport.add_child(handset)
 		handset.setup(self,visitor,world,visit_controls,game.handset_directory)
+		district_map=DistrictHUDMap.new()
+		district_map.name="DistrictHUDMap"
+		layer_ui.add_child(district_map)
+		district_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		district_map.setup(world,visitor)
+		district_map.map_open_changed.connect(_map_focus_changed)
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
@@ -275,12 +283,12 @@ func _build_options() -> void:
 	menu_button.focus_mode = Control.FOCUS_NONE
 	menu_button.add_theme_font_size_override("font_size", 26)
 	layer_ui.add_child(menu_button)
-	menu_button.position = Vector2(14, 12)
+	menu_button.position = Vector2(188 if primary else 14, 12)
 	menu_button.pressed.connect(func(): _show_options(not options_panel.visible))
 
 	options_panel = PanelContainer.new()
 	options_panel.name = "VisitOptions"
-	options_panel.position = Vector2(14, 64)
+	options_panel.position = Vector2(188 if primary else 14, 64)
 	layer_ui.add_child(options_panel)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(.075, .09, .095, .95)
@@ -338,9 +346,23 @@ func _size_options() -> void:
 	if screen.y <= 0: return
 	options_panel.size = Vector2(210, minf(options_rows.get_combined_minimum_size().y + 20, maxf(70, screen.y - 76)))
 
+func _map_focus_changed(open:bool)->void:
+	if not active():return
+	if open:
+		if is_instance_valid(handset):handset.pocket()
+		options_panel.hide()
+	visit_controls.menu_open=open or options_panel.visible
+	visit_controls.reset_input()
+	visit_controls.queue_redraw()
+	if is_instance_valid(visit_drive):
+		if open or options_panel.visible or _app_paused or not _app_focused:visit_drive.pause_inputs()
+		else:visit_drive.resume_inputs()
+	_refresh_visit_hud()
+
 func _show_options(value: bool) -> void:
 	if not active(): return
 	if value and is_instance_valid(handset):handset.pocket()
+	if value and is_instance_valid(district_map) and district_map.is_large_open():district_map.close_map()
 	options_panel.visible = value
 	if value: _size_options()
 	visit_controls.menu_open = value
@@ -361,8 +383,12 @@ func _set_clean_view(value: bool) -> void:
 func _refresh_visit_hud() -> void:
 	menu_button.visible = visit_controls.hud_visible
 	menu_button.text = "×" if options_panel.visible else "⋯"
+	var map_open:bool=is_instance_valid(district_map) and district_map.is_large_open()
+	menu_button.visible=menu_button.visible and not map_open
+	if is_instance_valid(district_map):
+		district_map.visible=visit_controls.hud_visible
 	if is_instance_valid(waypoint_panel):
-		waypoint_panel.visible = visit_controls.hud_visible and not options_panel.visible and navigation_button.button_pressed
+		waypoint_panel.visible = visit_controls.hud_visible and not options_panel.visible and not map_open and navigation_button.button_pressed
 
 func _input(event: InputEvent) -> void:
 	# The parent sees Escape before the visit viewport when menu input is locked.
@@ -390,6 +416,7 @@ func _suspend_main_world() -> void:
 	game.visible = false
 
 func _action(action: StringName) -> void:
+	if is_instance_valid(district_map) and district_map.is_large_open():return
 	if is_instance_valid(visit_drive) and visit_drive.input_action(action): return
 	match action:
 		&"phone":

@@ -27,3 +27,20 @@ car boarding/exit. Use `OROM_DISTRICT_PACK_ONLY=1` when running this
 script from outside the checkout against the exported .pck to check
 that old scenes and unused resident models are absent. The Android
 resource pack is not an installable APK or a Galaxy A35 test.
+
+## On-screen navigation
+
+The circular north-up HUD map follows the current player's actual world
+position and heading. It uses the authored village, the real road
+vertices, and the transformed Panj street plan and supported civic
+entrances, without importing the old coastline. Tap it to see both
+settlements in the large map. Drag with one finger and pinch with two;
+the touch midpoint anchors zoom. The top-right × restores the small map.
+The lower-right locate control recenters only the map. Neither button
+nor a gesture teleports or rotates the player, and walking/driving
+input is blocked while the large map owns the screen.
+
+`qa/yozgand_minimap_test.gd` and `qa/yozgand_hud_integration_test.gd`
+exercise the stock startup, actual viewport touch/mouse events, map
+coordinates, tap/cancel, panning, pinching, ×, and returning to gameplay.
+No physical Android multitouch test is claimed.

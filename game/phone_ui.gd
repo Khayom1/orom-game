@@ -234,7 +234,7 @@ func _weather_widget(rect: Rect2) -> void:
 	var symbol := _label(content,"☀",Rect2(rect.position+Vector2(116,14),Vector2(71,73)),54,Color("fcdf91"),true)
 	var temperature := _label(content,"",Rect2(rect.position+Vector2(23,77),Vector2(130,77)),48,Color.WHITE)
 	var description := _label(content,"",Rect2(rect.position+Vector2(23,149),Vector2(170,38)),19,Color("e9eff7"))
-	_label(content,"Соҳили Сарбанд",Rect2(rect.position+Vector2(23,189),Vector2(180,29)),16,Color("c6d2e5"))
+	_label(content,phone.phone_location(),Rect2(rect.position+Vector2(23,189),Vector2(180,29)),16,Color("c6d2e5"))
 	_button(content,"",rect,func(): open_app("weather"),Color.TRANSPARENT)
 	_weather_fields.append({"temperature":temperature,"description":description,"symbol":symbol})
 

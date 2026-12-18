@@ -3,6 +3,7 @@ extends RefCounted
 const MAX_MEDIA := 64
 const MAX_STORAGE := 96 * 1024 * 1024
 var root := "user://phone"
+var location_title := "Соҳили Сарбанд"
 const DEFAULT_SETTINGS := {"brightness":0.85, "volume":0.55, "vibrate":true, "dark":false, "display_name":"Меҳмон", "installed":["calculator", "notes", "flashlight"], "note":"", "reminder_minutes":0}
 var settings:Dictionary=DEFAULT_SETTINGS.duplicate(true)
 var media: Array[Dictionary] = []
@@ -40,7 +41,7 @@ func _recover_media() -> void:
 	for item in media: known[item.file] = true
 	for filename in DirAccess.get_files_at(root+"/media"):
 		if _safe_media(filename) and not known.has(filename):
-			media.append({"file":filename, "type":"video" if filename.ends_with(".avi") else "photo", "timestamp":FileAccess.get_modified_time(root+"/media/"+filename), "title":"Соҳили Сарбанд"})
+			media.append({"file":filename, "type":"video" if filename.ends_with(".avi") else "photo", "timestamp":FileAccess.get_modified_time(root+"/media/"+filename), "title":location_title})
 	media.sort_custom(func(a: Dictionary,b: Dictionary): return float(a.get("timestamp",0)) > float(b.get("timestamp",0)))
 
 func save() -> Error:
@@ -83,7 +84,7 @@ func save_photo(image: Image, world_time: String, position: Vector3) -> Dictiona
 
 func register_media(path: String, type: String, world_time: String, at: Vector3, extra: Dictionary = {}) -> Dictionary:
 	if not _safe_media(path.get_file()) or not FileAccess.file_exists(path): return {"error":ERR_FILE_NOT_FOUND}
-	var item := {"file":path.get_file(),"type":type,"timestamp":Time.get_unix_time_from_system(),"title":"Соҳили Сарбанд", "world_time":world_time, "world_position":[at.x,at.y,at.z]}
+	var item := {"file":path.get_file(),"type":type,"timestamp":Time.get_unix_time_from_system(),"title":location_title, "world_time":world_time, "world_position":[at.x,at.y,at.z]}
 	item.merge(extra)
 	media.push_front(item)
 	var result := save()

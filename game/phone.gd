@@ -85,6 +85,7 @@ var save_directory:="user://phone"
 func setup(body: Node3D, climate_model: RefCounted, audio: Node = null, world_life: Node = null, buildings: Node = null) -> void:
 	name="Phone"
 	player=body;climate=climate_model;soundscape=audio;life=world_life;lodges=buildings
+	store.location_title=phone_location()
 	store.setup(save_directory)
 	screen_viewport=SubViewport.new();screen_viewport.name="PhoneScreen";screen_viewport.size=SCREEN_SIZE
 	screen_viewport.disable_3d=true;screen_viewport.transparent_bg=false
@@ -416,6 +417,15 @@ func battery_text() -> String:
 func conditions() -> Dictionary:
 	return climate.conditions if climate!=null else Climate.sample(8.2)
 
+func phone_location() -> String:
+	if is_instance_valid(district_world):
+		if is_instance_valid(district_world.panj) and district_world.panj.contains_position(player.global_position):
+			return "Панҷ"
+		if player.global_position.distance_to(district_world.arrival_marker())<850.:
+			return "Ёзғанд"
+		return "Ёзғанд – Панҷ"
+	return "Соҳили Сарбанд"
+
 func world_time() -> String:
 	return Climate.display_time(float(conditions().hour))
 
@@ -472,6 +482,7 @@ func _capture_photo(generation: int) -> void:
 	await RenderingServer.frame_post_draw
 	if not _photo_request_active(generation):return
 	var image:=camera_viewport.get_texture().get_image()
+	store.location_title=phone_location()
 	var result:Dictionary=store.save_photo(image,world_time(),player.global_position)
 	_photo_pending=false
 	_notify("Акс дар Галерея нигоҳ дошта шуд." if result.error==OK else "Ҷой намонд ё акс нигоҳ дошта нашуд.")
@@ -501,6 +512,7 @@ func stop_recording() -> void:
 	var path:=store.new_path("avi")
 	var error:Error=_video.save(path)
 	if error==OK:
+		store.location_title=phone_location()
 		var result:Dictionary=store.register_media(path,"video",world_time(),player.global_position,{"duration":_video.elapsed,"fps":_video.frame_rate,"frames":_video.frames.size(),"audio":false})
 		error=result.error
 	_notify("Видео дар Галерея нигоҳ дошта шуд (бе садо)." if error==OK else "Навор нигоҳ дошта нашуд.")

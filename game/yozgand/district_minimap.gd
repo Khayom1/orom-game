@@ -1,0 +1,442 @@
+extends Control
+## North-up, read-only X/Z chart: both views use the same authored geometry.
+## No camera, GPS, second world, collision query or writes to the visitor.
+signal map_open_changed(open: bool)
+
+const Village = preload("res://game/yozgand/yozgand.json")
+const Sites = preload("res://game/yozgand/civic.json")
+const Homes = preload("res://world/yozgand/family_sites.json")
+const Roadside = preload("res://game/yozgand/corridor-context.json")
+const Fits = preload("res://game/yozgand/route_play_clearance.json")
+const Rural = preload("res://game/rural_layout.gd")
+const INK := Color("#dfece0")
+const BASE := Color("#233b35")
+const MUTED := Color("#90aca0")
+const AQUA := Color("#4fe3ca")
+const COLORS := [Color("#49715c"),Color("#587f87"),Color("#71877c"),Color("#9ab49c"),Color("#d0d6b2"),Color("#f6cd76")]
+enum Layer {FIELD, WATER, BUILDING, WALK, STREET, ROUTE}
+const MINI_SCALE := 0.48
+const MAX_SCALE := 9.0
+const MOUSE := -99
+var land: Node3D
+var visitor: Node3D
+var lines: Array[Dictionary] = []
+var pins: Array[Dictionary] = []
+var route_points := PackedVector2Array()
+var extent := Rect2()
+var map_center := Vector2.ZERO
+var zoom := 1.0
+var large := false
+var close_button := Button.new()
+var locate_button := Button.new()
+var fingers := {}   # Only pointers acquired by this view, keyed by device finger index.
+var swallowed := {} # Tails of active gestures after modal close.
+var last_player := Vector2.INF
+var last_facing := Vector2.ZERO
+var elapsed := 0.0
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_make_button(close_button, "CloseMap", "×", "Бастани харита", close_map)
+	_make_button(locate_button, "LocatePlayer", "◎", "Ҷойи ман", locate_player)
+	resized.connect(_layout)
+	_layout()
+
+func _make_button(btn: Button, id: String, caption: String, tip: String, action: Callable) -> void:
+	btn.name = id
+	btn.text = caption
+	btn.tooltip_text = tip
+	btn.accessibility_name = tip
+	btn.focus_mode = Control.FOCUS_ALL
+	btn.add_theme_font_size_override("font_size", 36)
+	btn.add_theme_color_override("font_color", INK)
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color("#213c35")
+	bg.border_color = Color("#6a897b")
+	bg.set_border_width_all(1)
+	bg.set_corner_radius_all(16)
+	btn.add_theme_stylebox_override("normal", bg)
+	btn.pressed.connect(action)
+	add_child(btn)
+	btn.hide()
+
+func _layout() -> void:
+	close_button.size = Vector2(62,62)
+	close_button.position = Vector2(maxf(0,size.x-76),14)
+	locate_button.size = Vector2(62,62)
+	locate_button.position = Vector2(maxf(0,size.x-76),maxf(84,size.y-78))
+	if large:
+		zoom = maxf(zoom, _fit_zoom())
+		_clamp_center()
+	queue_redraw()
+
+func setup(world: Node3D, actor: Node3D) -> void:
+	land = world
+	visitor = actor
+	lines.clear()
+	pins.clear()
+	route_points.clear()
+	var data: Dictionary = Village.data
+	var hidden := {}
+	var fits := {}
+	for record in Fits.data.shells:
+		fits[record.id] = record.outline
+	for home in Homes.data.placements:
+		hidden[home.source_id] = true
+		_add(_pairs(home.lot_corners), Layer.BUILDING, 1, true)
+		_add(_pairs([home.gate_xz,home.road_join_xz]), Layer.WALK,1.45)
+	for site in Sites.data:
+		for id in site.removed_ids:
+			hidden[id] = true
+		_add(_pairs(site.polygon), Layer.BUILDING, 1.2, true)
+		_add(_pairs([site.gate,site.join]), Layer.WALK,1.7)
+		pins.append({"p":_pairs([site.gate])[0], "label":site.label})
+	for field in data.fields:
+		_add(_pairs(field.polygon),Layer.FIELD,1,true)
+	_add(_pairs(data.north_ditch),Layer.WATER,1.6)
+	for record in data.buildings:
+		if not hidden.has(record.id):
+			_add(_pairs(fits.get(record.id,record.footprint)),Layer.BUILDING,1,true)
+	for road in data.roads:
+		_add(_pairs(road.points),Layer.STREET,road.width_m)
+	if is_instance_valid(land) and is_instance_valid(land.get("corridor")):
+		var c: Node3D = land.get("corridor")
+		for v in c.frames:
+			route_points.append(_xz(c.to_global(v)))
+		for i in range(0,route_points.size()-1,28):
+			_add(route_points.slice(i,mini(i+29,route_points.size())),Layer.ROUTE,5.8)
+	# Reuse only background shells admitted by the gameplay corridor. Not every
+	# candidate in the original GIS file is part of the mounted district.
+	if is_instance_valid(land) and is_instance_valid(land.get("route_context")):
+		var context: Node3D = land.get("route_context")
+		for bin in context.bins.values():
+			for house in bin.buildings:
+				_add(_pairs(house.footprint),Layer.BUILDING,1,true)
+		for feature in Roadside.data.polygon_features:
+			if feature.kind=="farmland" and not feature.rings.is_empty():
+				_add(_pairs(feature.rings[0]),Layer.FIELD,1,true)
+	if is_instance_valid(land) and is_instance_valid(land.get("panj")):
+		_add_panj(land.get("panj"))
+	lines.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.layer<b.layer)
+	if not lines.is_empty():
+		extent = lines[0].box
+		for line in lines:
+			extent = extent.merge(line.box)
+		extent = extent.grow(75)
+	queue_redraw()
+
+func _pair(v: Array) -> Vector2:
+	return Vector2(v[0],v[1])
+
+func _pairs(values: Array) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	for v in values:
+		var q := _pair(v)
+		result.append(_xz(land.to_global(Vector3(q.x,0,q.y))) if is_instance_valid(land) else q)
+	return result
+
+func _xz(v: Vector3) -> Vector2:
+	return Vector2(v.x,v.z)
+
+func _add(points: PackedVector2Array, kind: int, width: float, closed:=false) -> void:
+	if points.size()<2:
+		return
+	if closed and points[-1] != points[0]:
+		points.append(points[0])
+	var box := Rect2(points[0],Vector2.ZERO)
+	for p in points:
+		box = box.expand(p)
+	lines.append({"points":points,"box":box.grow(1),"layer":kind,"width":width})
+
+func _town_point(town: Node3D,v: Vector3) -> Vector2:
+	return _xz(town.to_global(v - town.LEGACY_ARRIVAL))
+
+func _add_panj(town: Node3D) -> void:
+	for street in Rural.CHASHMASOR_STREETS:
+		var points := PackedVector2Array()
+		for p in street.points:
+			points.append(_town_point(town,p))
+		_add(points,Layer.STREET,street.width)
+	for walk in Rural.CHASHMASOR_WALKS:
+		var points := PackedVector2Array()
+		for p in walk:
+			points.append(_town_point(town,Vector3(p.x,92,p.y)))
+		_add(points,Layer.WALK,1.5)
+	for site in [Rural.CHASHMASOR_SCHOOL,Rural.CHASHMASOR_PUBLIC_RECEPTION,Rural.CHASHMASOR_HOSPITAL,Rural.CHASHMASOR_BAZAAR,Rural.CHASHMASOR_PHARMACY,Rural.CHASHMASOR_SHOP]:
+		# Some public destinations define only an entrance; do not infer a shell.
+		pins.append({"p":_town_point(town,site.entrance),"label":site.name})
+		if site.has("footprint"):
+			var dim: Vector2 = site.footprint * .5
+			var points := PackedVector2Array()
+			for sign2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
+				var d: Vector2 = dim*sign2
+				points.append(_town_point(town, site.position+Vector3(d.x,0,d.y).rotated(Vector3.UP,site.yaw)))
+			_add(points,Layer.BUILDING,1.2,true)
+
+func player_point() -> Vector2:
+	return _xz(visitor.global_position) if is_instance_valid(visitor) else Vector2.ZERO
+
+func _facing() -> Vector2:
+	if not is_instance_valid(visitor):
+		return Vector2.UP
+	var yaw: Variant = visitor.get("yaw")
+	if yaw is float or yaw is int:
+		return Vector2(-sin(yaw),-cos(yaw))
+	return _xz(-visitor.global_transform.basis.z).normalized()
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+	elapsed += delta
+	if elapsed < .05:
+		return
+	elapsed = 0
+	var p := player_point()
+	var f := _facing()
+	if p.distance_squared_to(last_player) > .09 or f.distance_squared_to(last_facing) > .001:
+		last_player = p
+		last_facing = f
+		queue_redraw()
+
+func mini_radius() -> float:
+	return clampf(minf(size.x,size.y)*.093,52,74)
+
+func mini_center() -> Vector2:
+	return Vector2.ONE*(mini_radius()+16)
+
+func _fit_zoom() -> float:
+	var space := Vector2(maxf(50,size.x-140),maxf(50,size.y-196))
+	return clampf(minf(space.x/maxf(1,extent.size.x),space.y/maxf(1,extent.size.y)),.003,MAX_SCALE)
+
+func is_large_open() -> bool:
+	return large
+
+func open_map() -> void:
+	if large:
+		return
+	large = true
+	map_center = extent.get_center() if extent.has_area() else player_point()
+	zoom = _fit_zoom()
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	close_button.show()
+	locate_button.show()
+	map_open_changed.emit(true)
+	queue_redraw()
+
+func close_map() -> void:
+	if not large:
+		return
+	for id in fingers:
+		swallowed[id]=true
+	fingers.clear()
+	large = false
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	close_button.hide()
+	locate_button.hide()
+	map_open_changed.emit(false)
+	queue_redraw()
+
+func locate_player() -> void:
+	map_center=player_point()
+	zoom=maxf(MINI_SCALE,zoom)
+	queue_redraw()
+
+func _clamp_center() -> void:
+	if not extent.has_area():
+		return
+	# A half-view of margin permits inspecting the ends of the route.
+	var extra := size*.4/maxf(.001,zoom)
+	map_center=map_center.clamp(extent.position-extra,extent.end+extra)
+
+func world_at(pixel: Vector2) -> Vector2:
+	return map_center+(pixel-size*.5)/zoom
+
+func _zoom_from(old_mid: Vector2,new_mid: Vector2,ratio: float) -> void:
+	var anchor := world_at(old_mid)
+	zoom = clampf(zoom*ratio,_fit_zoom(),maxf(MAX_SCALE,_fit_zoom()))
+	map_center=anchor-(new_mid-size*.5)/zoom
+	_clamp_center()
+	queue_redraw()
+
+func _pointer(id: int,phase: int,p: Vector2) -> bool:
+	if swallowed.has(id):
+		if phase==0:
+			swallowed.erase(id)
+		else:
+			if phase==2 or phase==3:
+				swallowed.erase(id)
+			return true
+	if phase==0:
+		if not large and p.distance_to(mini_center())>mini_radius():
+			return false
+		var op := "map" if large else "mini"
+		if large and close_button.get_rect().has_point(p):
+			op="close"
+		elif large and locate_button.get_rect().has_point(p):
+			op="locate"
+		fingers[id]={"p":p,"start":p,"op":op,"dragged":false}
+		return true
+	if not fingers.has(id):
+		return large
+	var s: Dictionary=fingers[id]
+	var before: Vector2=s.p
+	if phase==3:
+		fingers.erase(id)
+		return true
+	if p.distance_to(s.start)>14:
+		s.dragged=true
+	if phase==2:
+		fingers.erase(id)
+		if not s.dragged:
+			if s.op=="mini" and not large and p.distance_to(mini_center())<=mini_radius():
+				open_map()
+			elif s.op=="close" and large and close_button.get_rect().has_point(p):
+				close_button.pressed.emit()
+			elif s.op=="locate" and large and locate_button.get_rect().has_point(p):
+				locate_button.pressed.emit()
+		return true
+	s.p=p
+	if s.op!="map" or not large:
+		return true
+	var ids: Array=[]
+	for key in fingers:
+		if fingers[key].op=="map":
+			ids.append(key)
+	if ids.size()==1:
+		map_center-=(p-before)/zoom
+		_clamp_center()
+		queue_redraw()
+	elif ids.size()>=2 and (id==ids[0] or id==ids[1]):
+		var other: Vector2=fingers[ids[1] if id==ids[0] else ids[0]].p
+		var old_dist:=before.distance_to(other)
+		if old_dist>2 and p.distance_to(other)>2:
+			_zoom_from((before+other)*.5,(p+other)*.5,p.distance_to(other)/old_dist)
+	return true
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	var consumed := false
+	if event is InputEventScreenTouch:
+		var e := make_input_local(event) as InputEventScreenTouch
+		consumed=_pointer(e.index,3 if e.canceled else (0 if e.pressed else 2),e.position)
+	elif event is InputEventScreenDrag:
+		var e := make_input_local(event) as InputEventScreenDrag
+		consumed=_pointer(e.index,1,e.position)
+	elif event is InputEventMouse:
+		var e := make_input_local(event) as InputEventMouse
+		# Android may synthesize both touch and mouse events for one finger.
+		if e.device==InputEvent.DEVICE_ID_EMULATION:
+			consumed=large or not fingers.is_empty() or e.position.distance_to(mini_center())<=mini_radius()
+		elif e is InputEventMouseButton:
+			if e.button_index==MOUSE_BUTTON_LEFT:
+				consumed=_pointer(MOUSE,0 if e.pressed else 2,e.position)
+			elif large and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+				_zoom_from(e.position,e.position,1.3 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.3)
+				consumed=true
+			else:
+				consumed=large
+		elif e is InputEventMouseMotion:
+			consumed=_pointer(MOUSE,1,e.position)
+	elif large and event is InputEventKey and event.is_action_pressed("ui_cancel"):
+		close_map()
+		consumed=true
+	if consumed:
+		get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_WM_WINDOW_FOCUS_OUT or (what==NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree()):
+		fingers.clear()
+		swallowed.clear()
+
+func _draw() -> void:
+	if not is_instance_valid(visitor) or size.x<1:
+		return
+	var centre:=size*.5 if large else mini_center()
+	var origin:=map_center if large else player_point()
+	var scale_m:=zoom if large else MINI_SCALE
+	var r:=mini_radius()
+	if large:
+		draw_rect(Rect2(Vector2.ZERO,size),BASE)
+	else:
+		draw_circle(centre+Vector2(0,3),r+3,Color("#10231ecf"),true,-1,true)
+		draw_circle(centre,r,BASE,true,-1,true)
+	var halfview: Vector2=(size*.5 if large else Vector2.ONE*r)/scale_m
+	var area:=Rect2(origin-halfview,halfview*2)
+	for line in lines:
+		var kind: int=line.layer
+		if not area.intersects(line.box,true) or (kind in [Layer.BUILDING,Layer.WALK] and scale_m<.15):
+			continue
+		var raw: PackedVector2Array=line.points
+		var width:=clampf(line.width*scale_m,2.8 if kind==Layer.ROUTE else 1.,8.0 if kind>=Layer.STREET else 3.)
+		if large:
+			var translated:=PackedVector2Array()
+			translated.resize(raw.size())
+			for i in raw.size():
+				translated[i]=centre+(raw[i]-origin)*scale_m
+			draw_polyline(translated,COLORS[kind],width,true)
+		else:
+			for i in range(1,raw.size()):
+				_circle_line(centre,(raw[i-1]-origin)*scale_m,(raw[i]-origin)*scale_m,r-3,COLORS[kind],width)
+	var font := get_theme_default_font()
+	if large:
+		if zoom>=1.15:
+			for pin in pins:
+				var v: Vector2=centre+(pin.p-origin)*scale_m
+				if Rect2(16,90,maxf(0,size.x-44),maxf(0,size.y-176)).has_point(v):
+					draw_circle(v,3,Color("#d3dcba"),true,-1,true)
+					if zoom>=3.5:
+						draw_string(font,v+Vector2(6,-4),pin.label,HORIZONTAL_ALIGNMENT_LEFT,-1,14,INK)
+		if route_points.size()>1:
+			_town_name(font,centre+(route_points[0]-origin)*scale_m,"Ёзғанд")
+			_town_name(font,centre+(route_points[-1]-origin)*scale_m,"Панҷ")
+	var marker:=centre+(player_point()-origin)*scale_m
+	if not large or Rect2(Vector2.ZERO,size).has_point(marker):
+		_marker(marker)
+	if large:
+		draw_rect(Rect2(0,0,size.x,82),Color("#172e29f3"))
+		draw_string(font,Vector2(22,34),"Харитаи ноҳия",HORIZONTAL_ALIGNMENT_LEFT,maxf(20,size.x-112),25,INK)
+		draw_string(font,Vector2(23,61),"ЁЗҒАНД   /   ПАНҶ",HORIZONTAL_ALIGNMENT_LEFT,maxf(20,size.x-112),16,MUTED)
+		var legend: String="●  Шумо     ━  Роҳи асосӣ"
+		draw_string_outline(font,Vector2(20,size.y-23),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,17,4,BASE)
+		draw_string(font,Vector2(20,size.y-23),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,17,INK)
+	else:
+		draw_arc(centre,r,0,TAU,100,Color("#a8c2af"),2.2,true)
+		draw_string_outline(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,3,BASE)
+		draw_string(font,centre+Vector2(-6,-r+18),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,15,INK)
+
+func _town_name(font: Font,p: Vector2,label: String) -> void:
+	if not Rect2(-6,83,size.x+12,maxf(0,size.y-105)).has_point(p):
+		return
+	draw_circle(p,4,Color("#f6cd76"),true,-1,true)
+	var x:=clampf(p.x+12,8,maxf(8,size.x-85))
+	var where:=Vector2(x,p.y-9)
+	draw_string_outline(font,where,label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,4,BASE)
+	draw_string(font,where,label,HORIZONTAL_ALIGNMENT_LEFT,-1,19,INK)
+
+func _marker(p: Vector2) -> void:
+	var forward:=_facing()
+	if forward.is_zero_approx():
+		forward=Vector2.UP
+	var right:=Vector2(-forward.y,forward.x)
+	draw_circle(p,12,Color("#102821df"),true,-1,true)
+	draw_circle(p,9.3,Color("#eaf9e9"),true,-1,true)
+	draw_circle(p,6.6,AQUA,true,-1,true)
+	draw_colored_polygon(PackedVector2Array([p+forward*17,p+forward*6-right*5,p+forward*6+right*5]),AQUA)
+
+func _circle_line(center: Vector2,a: Vector2,b: Vector2,r: float,color: Color,width: float) -> void:
+	# Clip both endpoints, including a segment passing through with BOTH ends outside.
+	var d:=b-a
+	var dd:=d.length_squared()
+	if dd<.000001:
+		return
+	var u:=-a.dot(d)/dd
+	var across:=r*r-(a+d*u).length_squared()
+	if across<=0:
+		return
+	var span:=sqrt(across/dd)
+	var lo:=maxf(0,u-span)
+	var hi:=minf(1,u+span)
+	if hi>lo:
+		draw_line(center+a+d*lo,center+a+d*hi,color,width,true)
