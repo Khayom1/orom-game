@@ -15,6 +15,8 @@ const TEAL := Color("#223e38")
 const CONFIG := "user://district-start.cfg"
 
 var page := "home"
+var mobile_startup_profile := false
+var recovering_startup := false
 var _values := {"audio_enabled": true, "master_volume": 1.0, "quality": 2}
 var _card: PanelContainer
 var _hero: VBoxContainer
@@ -31,13 +33,19 @@ var _busy := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
+	if mobile_startup_profile:_values.quality=1
 	var saved := ConfigFile.new()
 	if saved.load(CONFIG) == OK:
+		var persisted_quality: int = int(saved.get_value("menu", "quality", 1 if mobile_startup_profile else 2))
+		# The prior Android build could write desktop High without an explicit
+		# graphics choice. Migrate only that legacy Android graphics value.
+		if mobile_startup_profile and int(saved.get_value("menu", "mobile_quality_version", 0))<1:persisted_quality=1
 		set_settings({
 			"audio_enabled": saved.get_value("menu", "audio_enabled", true),
 			"master_volume": saved.get_value("menu", "master_volume", 1.0),
-			"quality": saved.get_value("menu", "quality", 2),
+			"quality": persisted_quality,
 		})
+	if recovering_startup:_values.quality=0
 	_hero = VBoxContainer.new()
 	_hero.mouse_filter = MOUSE_FILTER_IGNORE
 	_hero.add_theme_constant_override("separation", 1)
@@ -182,6 +190,12 @@ func show_home() -> void:
 	_button("FriendButton", "Бо дӯст бозӣ кардан", _friend_pressed)
 	_button("SettingsButton", "Танзимот", _show_settings)
 	_feedback()
+
+func show_loading() -> void:
+	_begin("loading", "Бозӣ кушода мешавад")
+	_label(_body, "Харитаи Ёзғанд–Панҷ омода шуда истодааст.", 18, SOFT)
+	_feedback()
+	show_status("Омодасозии бозӣ…")
 
 func _friend_pressed() -> void:
 	show_friends()
@@ -344,6 +358,7 @@ func _save() -> void:
 	var saved := ConfigFile.new()
 	for key in _values:
 		saved.set_value("menu", key, _values[key])
+	if mobile_startup_profile:saved.set_value("menu","mobile_quality_version",1)
 	saved.save(CONFIG)
 
 func _back() -> void:
@@ -356,6 +371,6 @@ func _back() -> void:
 		show_home()
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if is_visible_in_tree() and page != "home" and event.is_action_pressed("ui_cancel"):
+	if is_visible_in_tree() and page not in ["home","loading"] and event.is_action_pressed("ui_cancel"):
 		_back()
 		get_viewport().set_input_as_handled()

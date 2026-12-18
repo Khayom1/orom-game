@@ -25,11 +25,30 @@ var panj: Node3D
 var terrain: Node3D
 var visual_valley: Node3D
 var family_layer: Node3D
+## Off by default for the historical visit and resource/physics QA.
+## Primary scene callers opt in before attaching this world to the tree.
+signal initial_build_finished(success: bool)
+signal initial_build_stage(stage: String)
+var stagger_initial_build := false
+var build_stage := "idle":
+	set(value):
+		build_stage = value
+		initial_build_stage.emit(value)
 var build_ok := false
 var route_fit_count := 0
 var counts: Dictionary = {}
 
 func _ready() -> void:
+	if stagger_initial_build:
+		_build_district.call_deferred()
+	else:
+		_build_district()
+
+func _build_district() -> void:
+	build_stage = "terrain"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var data: Dictionary = (preload(BASE + "yozgand.json") as JSON).data.duplicate(true)
 	var homes: Dictionary = (preload("res://world/yozgand/family_sites.json") as JSON).data
 	var civic: Array = (preload(BASE + "civic.json") as JSON).data
@@ -47,6 +66,10 @@ func _ready() -> void:
 	terrain.configure_pads(pads)
 	add_child(terrain)
 	var elevation := Callable(terrain, "height_local")
+	build_stage = "valley"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	visual_valley=VISUAL_VALLEY.new()
 	visual_valley.name="RegionalVisualOnlyTerrain"
 	add_child(visual_valley)
@@ -56,6 +79,10 @@ func _ready() -> void:
 	$VisitSpawn.position = arrival_marker()
 	$VisitSpawn.rotation.y = -PI * 0.5
 	var roads: Array = data["roads"].duplicate(true)
+	build_stage = "route"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	corridor = ROUTE.new()
 	corridor.name = "YozgandToPanjRealRoad"
 	add_child(corridor)
@@ -82,22 +109,40 @@ func _ready() -> void:
 		corridor = null
 	for site in civic:
 		roads.append({"id": "service:" + str(site["id"]), "kind": "footway", "width_m": 1.7, "points": [site["gate"], site["join"]]})
+	build_stage = "streets"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var road_mesh: Node3D = STREETS.new()
 	road_mesh.name = "RoadsFieldsAndRills"
 	add_child(road_mesh)
 	var streets_report: Variant = road_mesh.build(roads, data["fields"], elevation, {"north_ditch": data["north_ditch"]})
+	build_stage = "homes"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var family_homes: Node3D = FAMILY.new()
 	family_layer = family_homes
 	family_homes.name = "TwentyEnterableFamilyHomes"
 	add_child(family_homes)
-	if not family_homes.build(homes["placements"], elevation):
-		push_error("Yozgand's family placement failed")
+	var mounted: bool = await family_homes.build(homes["placements"], elevation, stagger_initial_build)
+	if not is_inside_tree() or is_queued_for_deletion(): return
+	if not mounted:
+		_initial_build_failure("Yozgand's family placement failed")
 		return
+	build_stage = "approaches"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	if not family_homes.make_approaches(homes["placements"], elevation):
-		push_error("Yozgand's family gate approaches failed")
+		_initial_build_failure("Yozgand's family gate approaches failed")
 		return
 	for home in homes["placements"]:
 		roads.append({"id": "home:" + str(home["address"]), "kind": "footway", "width_m": 1.45, "points": [home["gate_xz"], home["road_join_xz"]]})
+	build_stage = "public_sites"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var civic_layer := Node3D.new()
 	civic_layer.name = "CivicDestinations"
 	add_child(civic_layer)
@@ -131,27 +176,52 @@ func _ready() -> void:
 		proxy["center"] = fit.center
 		proxy["area_m2"] = fit.area_after_m2
 		route_fit_count += 1
+	build_stage = "exteriors"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var background: Node3D = SHELLS.new()
 	background.name = "ExteriorOnlyBuildings"
 	add_child(background)
-	var shell_report: Variant = background.build(shelter_records, elevation, excluded, (preload(BASE + "frontages.json") as JSON).data)
+	var shell_report: Dictionary = await background.build(shelter_records, elevation, excluded, (preload(BASE + "frontages.json") as JSON).data, stagger_initial_build)
+	if not is_inside_tree() or is_queued_for_deletion(): return
+	build_stage = "foliage"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var plants: Node3D = FOLIAGE.new()
 	plants.name = "OrchardsCourtyardsAndTreeLines"
 	add_child(plants)
 	data["roads"] = roads
 	var foliage_report: Variant = plants.build(data, elevation, barriers)
+	build_stage = "undergrowth"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var understory:Node3D=preload("res://assets/yozgand_real/verge_understory.gd").new()
 	understory.name="LaneUnderstory"
 	add_child(understory)
 	var verge_clusters:int=understory.build(roads,elevation,plants.allowed)
+	build_stage = "village_details"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var rural: Node3D = preload("res://assets/yozgand_real/rural_details.gd").new()
 	rural.name = "UtilitiesVineyardsAndFarmLife"
 	add_child(rural)
 	var rural_report: Variant = rural.build(elevation, plants.placed)
+	build_stage = "orchard"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var west_orchard:Node3D=preload("res://assets/yozgand_real/western_orchard.gd").new()
 	west_orchard.name="WesternOrchardAndWindbreak"
 	add_child(west_orchard)
 	var orchard_report:Dictionary = west_orchard.build(plants,elevation,rural.pole_positions,preload("res://assets/yozgand_real/rural_sites.json").data.pole_runs)
+	build_stage = "courtyards"
+	if stagger_initial_build:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return
 	var yards: Node3D = preload("res://assets/yozgand_real/courtyard_set.gd").new()
 	yards.name = "YozgandStreetCourts"
 	add_child(yards)
@@ -169,6 +239,13 @@ func _ready() -> void:
 	counts["side_water"] = hydro_count
 	counts["school_threshold"] = threshold_report
 	build_ok = true
+	build_stage = "ready"
+	initial_build_finished.emit(true)
+
+func _initial_build_failure(reason: String) -> void:
+	build_stage = "failed"
+	push_error(reason)
+	initial_build_finished.emit(false)
 
 func height_local(x: float, z: float) -> float:
 	return terrain.height_local(x, z) if is_instance_valid(terrain) else 0.0

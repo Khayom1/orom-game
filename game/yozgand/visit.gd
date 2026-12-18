@@ -75,7 +75,7 @@ func open_primary(owner_game:Node3D,source:PackedScene)->void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	set_process(false)
 	set_physics_process(false)
-	_open(source)
+	await _open(source)
 
 func _quality()->int:
 	return clampi(int(game.quality if primary else game.settings.quality),0,2)
@@ -88,7 +88,7 @@ func _button(label: String) -> Button:
 	return result
 
 func active() -> bool:
-	return is_instance_valid(layer_ui)
+	return is_instance_valid(layer_ui) and is_instance_valid(visitor)
 
 func _blocked() -> String:
 	if not game.settings_panel.visible:
@@ -175,18 +175,28 @@ func _open(source: PackedScene) -> void:
 	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport = SubViewport.new()
 	viewport.own_world_3d = true
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if primary else SubViewport.UPDATE_ALWAYS
 	viewport.scaling_3d_scale = game.get_viewport().scaling_3d_scale
 	viewport.msaa_3d = game.get_viewport().msaa_3d
 	# The existing High setting is opt-in: resolve the real district at native
 	# size and retain thin roof/wire silhouettes, not a capture-only override.
-	if world.has_method("valid_visit_position") and _quality()>=2:
+	if primary and game.mobile_startup_profile:
+		viewport.msaa_3d=Viewport.MSAA_DISABLED
+		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_2X
+	elif world.has_method("valid_visit_position") and _quality()>=2:
 		viewport.scaling_3d_scale=1.0
 		viewport.msaa_3d=Viewport.MSAA_4X
 		viewport.anisotropic_filtering_level=Viewport.ANISOTROPY_8X
 	container.add_child(viewport)
 	world.name = "Yozgand"
+	var staged:bool=primary and world.has_signal("initial_build_finished")
+	if staged:
+		world.stagger_initial_build=true
+		if world.has_signal("initial_build_stage"):world.initial_build_stage.connect(game.record_mount_stage)
 	viewport.add_child(world)
+	if staged:
+		var success:bool=await world.initial_build_finished
+		if not success or is_queued_for_deletion() or not is_instance_valid(world):return
 	# Fixture and small scene variants can omit lighting; don't add another
 	# light/environment when the built village already provides its own.
 	if not _has_type(world, &"WorldEnvironment"): _add_environment()

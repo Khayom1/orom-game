@@ -9,7 +9,10 @@ var replaced_ids: Dictionary = {}
 var gates: Dictionary = {}
 var last_error: String = ""
 
-func build(placements: Array, terrain_height: Callable) -> bool:
+const BATCH_HOUSES := 4
+const BATCH_SOFT_LIMIT_USEC := 55_000
+
+func build(placements: Array, terrain_height: Callable, stagger_initial_mount := false) -> bool:
 	last_error = ""
 	if not houses.is_empty(): return _fail("Already mounted")
 	if not terrain_height.is_valid(): return _fail("Missing terrain sampler")
@@ -20,6 +23,8 @@ func build(placements: Array, terrain_height: Callable) -> bool:
 	var pending := []
 	var seen := {}
 	var footprints := {}
+	var batch := 0
+	var batch_started := Time.get_ticks_usec() if stagger_initial_mount else 0
 	for entry in placements:
 		if not entry is Dictionary or not entry.has_all(["address","source_id","origin_xz","yaw_deg"]):
 			return _fail("Incomplete placement")
@@ -39,6 +44,19 @@ func build(placements: Array, terrain_height: Callable) -> bool:
 		pending.append([address,source,record,Vector3(x,ground,z),yaw,scene])
 		seen[address]=true
 		footprints[source]=true
+		# Finish every preflight before the first visible house attaches.
+		if stagger_initial_mount:
+			batch += 1
+			if pending.size() < placements.size() and (batch >= BATCH_HOUSES or Time.get_ticks_usec() - batch_started >= BATCH_SOFT_LIMIT_USEC):
+				await get_tree().process_frame
+				if not is_inside_tree() or is_queued_for_deletion(): return false
+				batch = 0
+				batch_started = Time.get_ticks_usec()
+	batch = 0
+	if stagger_initial_mount:
+		await get_tree().process_frame
+		if not is_inside_tree() or is_queued_for_deletion(): return false
+		batch_started = Time.get_ticks_usec()
 	for row in pending:
 		var house:Node3D = row[5].instantiate()
 		var r:Dictionary = row[2]
@@ -51,6 +69,13 @@ func build(placements: Array, terrain_height: Callable) -> bool:
 		gates[row[0]]=house.transform*Vector3(g[0],g[1],g[2])
 		houses[row[0]]=house
 		replaced_ids[row[1]]=true
+		if stagger_initial_mount:
+			batch += 1
+			if houses.size() < pending.size() and (batch >= BATCH_HOUSES or Time.get_ticks_usec() - batch_started >= BATCH_SOFT_LIMIT_USEC):
+				await get_tree().process_frame
+				if not is_inside_tree() or is_queued_for_deletion(): return false
+				batch = 0
+				batch_started = Time.get_ticks_usec()
 	return true
 
 func _fail(message:String)->bool:

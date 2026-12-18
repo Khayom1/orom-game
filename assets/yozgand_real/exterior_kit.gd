@@ -5,6 +5,8 @@ const SURFACE_TILE = preload("surface_relief.png")
 const CELL = 44.0
 const NEAR_DISTANCE = 95.0
 const EPS = .001
+const STARTUP_BATCH_CELLS := 6
+const STARTUP_SOFT_USEC := 55_000
 # Curated plaster families for one coherent OROM lane. IDs bind existing
 # background envelopes only; this is not a record of real facade treatments.
 const EAST_LANE_FINISH := {
@@ -941,7 +943,7 @@ func _mesh(b:Dictionary)->ArrayMesh:
 	m.surface_set_material(0,_mat)
 	return m
 
-func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yard_options:Dictionary={})->Dictionary:
+func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yard_options:Dictionary={},stagger_initial_build:=false)->Dictionary:
 	# Reentrant API: only clear children owned by this module; no effects on surrounding OROM map.
 	for ch in get_children():
 		if ch.has_meta("yoz_exterior_zone"): remove_child(ch);ch.free()
@@ -983,7 +985,18 @@ func build(records:Array,elevation:Callable=Callable(),excluded_ids:Array=[],yar
 			if not bins.has(k):bins[k]=[]
 			if not ys.has(k):ys[k]=[]
 			ys[k].append([item,apron])
+	var batch := 0
+	var batch_started := Time.get_ticks_usec() if stagger_initial_build else 0
 	for k in bins:
+		# A cell closes its own geometry and collider before the next one.
+		# Only yield here; traversal/order, vertices and physics stay exact.
+		if stagger_initial_build:
+			if batch > 0 and (batch >= STARTUP_BATCH_CELLS or Time.get_ticks_usec() - batch_started >= STARTUP_SOFT_USEC):
+				await get_tree().process_frame
+				if not is_inside_tree() or is_queued_for_deletion(): return {}
+				batch = 0
+				batch_started = Time.get_ticks_usec()
+			batch += 1
 		for row in bins[k]:
 			var id=str(row.id)
 			if seen.has(id):_stats.duplicates+=1; continue

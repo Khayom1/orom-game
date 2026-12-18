@@ -1,7 +1,7 @@
 extends Node3D
 ## One persistent title/network shell; the district only mounts after the
 ## real menu selection. The archive and its saves remain untouched.
-const District = preload("res://game/yozgand/yozgand_real.tscn")
+const DISTRICT_PATH := "res://game/yozgand/yozgand_real.tscn"
 const Session = preload("res://game/yozgand/visit.gd")
 const StartMenu = preload("res://game/yozgand/district_start_menu.gd")
 const ANDROID_MIC := "android.permission.RECORD_AUDIO"
@@ -11,6 +11,17 @@ var menu:Control
 var lan:Node
 var proximity:Node
 var quality:=2
+var mobile_startup_profile:=false
+var mount_stage:=""
+var _mount_sequence:=0
+const STARTUP_JOURNAL := "user://orom-startup-stage.txt"
+const STAGE_LABELS := {
+	"title":"Омодасозии бозӣ", "resources":"Кушодани файлҳои харита", "world":"Сохтани ноҳия",
+	"terrain":"Омодасозии замин", "route":"Омодасозии роҳ то Панҷ", "homes":"Омодасозии хонаҳо",
+	"public_sites":"Омодасозии биноҳои ҷамъиятӣ", "exteriors":"Омодасозии кӯчаҳо ва биноҳо",
+	"foliage":"Омодасозии дарахтон", "courtyards":"Омодасозии ҳавлӣ",
+	"view":"Омодасозии тасвир", "ready":"Бозӣ омода аст",
+}
 var handset_directory:="user://yozgand-panj/phone"
 var _lobby_can_start:=false
 var _closing:=false
@@ -19,6 +30,9 @@ var _mic_requested:=false
 var _voice_allowed:=false
 
 func _ready()->void:
+	mobile_startup_profile=OS.get_name()=="Android" or ((OS.has_feature("editor") or OS.has_feature("debug") or DisplayServer.get_name()=="headless") and "--android-safe-profile" in OS.get_cmdline_user_args())
+	if OS.get_name()=="Android":Engine.max_fps=60
+	var recovered_from:=_previous_startup_stage() if mobile_startup_profile else ""
 	# One stable absolute RPC node path on both peers. LAN is never created or
 	# bound on its own: buttons explicitly allocate it or leave it offline.
 	var script:=load(LAN_PATH) as Script if ResourceLoader.exists(LAN_PATH,"Script") else null
@@ -40,6 +54,8 @@ func _ready()->void:
 	add_child(overlay)
 	menu=StartMenu.new()
 	menu.name="DistrictStartMenu"
+	menu.mobile_startup_profile=mobile_startup_profile
+	menu.recovering_startup=not recovered_from.is_empty()
 	menu.solo_requested.connect(_solo)
 	menu.friends_requested.connect(_friends_selected)
 	get_tree().on_request_permissions_result.connect(_mic_result)
@@ -51,10 +67,11 @@ func _ready()->void:
 	overlay.add_child(menu)
 	_settings_changed(menu.get_settings())
 	menu.show_home()
+	if not recovered_from.is_empty():menu.show_status("Оғози пешина қатъ шуд (%s). Ҳоло графика дар ҳолати сабук аст."%recovered_from)
 
 func _settings_changed(values:Dictionary)->void:
 	quality=clampi(int(values.get("quality",2)),0,2)
-	get_viewport().scaling_3d_scale=[.72,.85,1.][quality]
+	get_viewport().scaling_3d_scale=([.66,.78,.88] if mobile_startup_profile else [.72,.85,1.])[quality]
 
 func _friends_selected()->void:
 	# One system prompt, only after the real Friends button was tapped.
@@ -117,7 +134,7 @@ func _lobby_ready(can_start:bool)->void:
 		menu.show_status("Пайваст шудед. Оғози бозиро интизор шавед.")
 
 func _network_status(message:String)->void:
-	if is_instance_valid(menu) and not is_instance_valid(session):
+	if is_instance_valid(menu) and not is_instance_valid(session) and not _loading:
 		menu.show_status(message)
 
 func _host_start_game()->void:
@@ -130,29 +147,88 @@ func _network_game()->void:
 
 func _mount(networked:bool)->void:
 	_loading=true
-	menu.set_connecting(false)
-	menu.hide()
-	session=Session.new()
-	session.name="DistrictSession"
+	_mount_sequence+=1
+	var ticket:=_mount_sequence
+	menu.show_loading()
+	record_mount_stage("title")
+	# Yield long enough for the real title to present before any world work.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if ticket!=_mount_sequence or not _loading:return
+	record_mount_stage("resources")
+	var source:PackedScene
+	if DisplayServer.get_name()=="headless":
+		# Dummy backend avoids concurrent renderer resource creation in QA.
+		source=load(DISTRICT_PATH) as PackedScene
+	else:
+		var result:=ResourceLoader.load_threaded_request(DISTRICT_PATH,"PackedScene")
+		if result==OK or result==ERR_BUSY:
+			while ResourceLoader.load_threaded_get_status(DISTRICT_PATH)==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await get_tree().process_frame
+				if ticket!=_mount_sequence or not _loading:return
+			if ResourceLoader.load_threaded_get_status(DISTRICT_PATH)==ResourceLoader.THREAD_LOAD_LOADED:
+				source=ResourceLoader.load_threaded_get(DISTRICT_PATH) as PackedScene
+	if source==null:
+		return_to_menu("Файлҳои ноҳияи Ёзғанд–Панҷ кушода нашуданд.")
+		return
+	record_mount_stage("world")
+	var scene:CanvasLayer=Session.new()
+	scene.name="DistrictSession"
+	session=scene
 	if networked:
-		session.lan_role=lan.role
-		session.primary_spawn_offset=Vector2(0.,-2.4) if lan.role=="guest" else Vector2.ZERO
-	add_child(session)
-	session.open_primary(self,District)
-	if not session.active():
-		_loading=false
+		scene.lan_role=lan.role
+		scene.primary_spawn_offset=Vector2(0.,-2.4) if lan.role=="guest" else Vector2.ZERO
+	add_child(scene)
+	await scene.open_primary(self,source)
+	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+	if not scene.active():
 		return_to_menu("Кушодани ноҳияи Ёзғанд–Панҷ муяссар нашуд.")
 		return
 	if networked:
-		var scene:CanvasLayer=session
 		var resume:Array=lan.take_resume_checkpoint()
 		var condition:PackedByteArray=lan.take_resume_condition()
 		if not resume.is_empty():await scene.restore_guest_checkpoint(resume,condition)
-		if not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
-		lan.mount_world(session.world,session.visitor)
-		if lan.has_method("mount_fleet"):lan.mount_fleet(session.fleet)
-		proximity.mount_session(session,_voice_allowed)
+		if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+		lan.mount_world(scene.world,scene.visitor)
+		if lan.has_method("mount_fleet"):lan.mount_fleet(scene.fleet)
+		proximity.mount_session(scene,_voice_allowed)
+	record_mount_stage("view")
+	scene.viewport.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+	await get_tree().process_frame
+	if ticket!=_mount_sequence or not is_instance_valid(scene) or scene!=session or scene.is_queued_for_deletion():return
+	menu.hide()
 	_loading=false
+	mount_stage="ready"
+	print("OROM_STARTUP ready")
+	if mobile_startup_profile:_clear_after_presented(ticket)
+
+func record_mount_stage(stage:String)->void:
+	mount_stage=stage
+	print("OROM_STARTUP ",stage)
+	if is_instance_valid(menu) and menu.page=="loading":
+		menu.show_status(str(STAGE_LABELS.get(stage,"Омодасозии манзара"))+"…")
+	if mobile_startup_profile:
+		var mark:=FileAccess.open(STARTUP_JOURNAL,FileAccess.WRITE)
+		if mark!=null:mark.store_line(stage)
+
+func _previous_startup_stage()->String:
+	if not FileAccess.file_exists(STARTUP_JOURNAL):return ""
+	var value:=FileAccess.get_file_as_string(STARTUP_JOURNAL).strip_edges()
+	return value.left(32) if value.is_valid_identifier() else "startup"
+
+func _clear_after_presented(ticket:int)->void:
+	# Keep a small local breadcrumb if the process dies during the first
+	# seconds of presentation. No personal data, network, or claim of FPS.
+	var started:=Time.get_ticks_msec()
+	var frames:=0
+	while frames<30 or Time.get_ticks_msec()-started<3000:
+		await get_tree().process_frame
+		if ticket!=_mount_sequence or not is_instance_valid(session):return
+		frames+=1
+	_clear_startup_journal()
+
+func _clear_startup_journal()->void:
+	if mobile_startup_profile and FileAccess.file_exists(STARTUP_JOURNAL):DirAccess.remove_absolute(STARTUP_JOURNAL)
 
 func _cancel_lobby()->void:
 	if is_instance_valid(proximity):proximity.reset_session()
@@ -177,6 +253,9 @@ func return_to_menu(reason:String="")->void:
 	_exit_to_title(reason)
 
 func _exit_to_title(reason:String="")->void:
+	_mount_sequence+=1
+	_clear_startup_journal()
+	mount_stage=""
 	_cancel_lobby()
 	if is_instance_valid(session):
 		session.hide()
