@@ -6,6 +6,10 @@ render_mode cull_disabled;
 uniform sampler2D plan : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D aggregate : source_color, filter_linear_mipmap, repeat_enable;
 uniform float wet;
+#include "res://game/yozgand/panj_surface_detail.gdshaderinc"
+uniform bool panj_stone_detail=false;
+varying vec2 metres_world;
+void vertex(){metres_world=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
 
 float arc_band(float r,float center,float width,float aa) {
 	return 1.0-smoothstep(width-aa,width+aa,abs(r-center));
@@ -78,13 +82,25 @@ void fragment() {
 	tone=mix(tone,tone*vec3(.92,.94,.965),tarmac*.65);
 	tone*=1.-(1.-transition)*.14;
 	tone=mix(tone,tone*(.91+.20*grain),paint*.65*close_detail);
-	ALBEDO=tone*(1.-wet*.27);
+
 	float relief=(mortar*.013+eased*.006)*slabs+grain*.007;
 	vec3 dx=dFdx(VERTEX);
 	vec3 dy=dFdy(VERTEX);
 	vec3 bump=normalize(dx)*clamp(dFdx(relief)/max(length(dx),.008),-.26,.26);
 	bump+=normalize(dy)*clamp(dFdy(relief)/max(length(dy),.008),-.26,.26);
 	NORMAL=normalize(NORMAL-bump*close_detail*.56);
+	if(panj_stone_detail){
+		vec4 photo=panj_detail_sample(metres_world);
+		float mineral_coverage=panj_detail_coverage(metres_world);
+		float relief_mix=mix(.25,.68,slabs)*mineral_coverage*(1.-.70*paint);
+		// Keep lettering/paint legible but stop pale limestone flooding the
+		// whole court with white; no additional light or emission.
+		float stone_mask=slabs*(1.-.62*tarmac);
+		tone*=mix(1.,.81,stone_mask);
+		tone+=vec3(1.,.96,.86)*((photo.r-.50)*.31*relief_mix);
+		NORMAL=layered_normal(VERTEX,NORMAL,metres_world,photo.gb*2.-1.,relief_mix);
+	}
+	ALBEDO=tone*(1.-wet*.27);
 	ROUGHNESS=mix(.947-grain*.13+joints*.10,.492+.12*(1.-mortar),wet);
 	SPECULAR=.152+wet*.13;
 }

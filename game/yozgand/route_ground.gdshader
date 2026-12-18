@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
+#include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 float hash1(vec2 p){return fract(sin(dot(mod(p,1024.),vec2(37.13,17.29)))*43758.54);}
 vec3 work_color(vec3 c){return OUTPUT_IS_SRGB ? c : pow(max(c,vec3(.001)),vec3(2.2));}
@@ -33,5 +34,9 @@ void fragment(){
  float bund=(1.-smoothstep(.4,1.25,min(field_edge.x,field_edge.y)))*(1.-smoothstep(.8,4.,px));
  field=mix(field,vec3(.50,.468,.327),bund*.78);
  field+=vec3(1.,.93,.79)*(.10*(detail.r-.5)+.20*midtone+.25*low+ridge);
+ vec4 photo=panj_detail_sample(p);
+ float relief=panj_detail_coverage(p)*.57;
+ field+=vec3(1.,.94,.81)*(photo.r-.5)*relief*.37;
+ NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
  ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=.99;
 }

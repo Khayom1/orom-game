@@ -24,6 +24,8 @@ var buildings: Array[Node3D] = [] # Optional legacy house proxies are absent in 
 var gates := {}
 var arrival_surface_min := -0.005
 var yard_report: Dictionary = {}
+# Visit-local copies: do not mutate the shared main-map PackedScenes.
+var _civic_filtered: Dictionary = {}
 
 func _ready()->void:
 	set_process(false)
@@ -115,6 +117,7 @@ func _build_realm() -> void:
 func _new_realm() -> Node3D:
 	var town: Node3D = Town.new()
 	town.name = "PanjPublicRealm"
+	town.use_panj_stone_detail = true
 	town.position = Vector3(280.0, 92.0, 1530.0) - LEGACY_ARRIVAL
 	add_child(town)
 	return town
@@ -149,11 +152,33 @@ func _place(building: Node3D, d: Dictionary) -> Node3D:
 	building.position = d.position - LEGACY_ARRIVAL
 	building.rotation.y = float(d.yaw)
 	building.set_camera_sources(_current_cameras())
+	building.child_entered_tree.connect(_filter_near_model)
 	add_child(building)
 	building.update_for_observer(approach_origin)
 	art[str(d.kind)] = building
 	gates[str(d.kind)] = _ref(d.entrance)
 	return building
+
+func _filter_near_model(model: Node) -> void:
+	# The six approved sites stream a distinctly named near scene. Keep cheap
+	# far shells, signage colors, glass, genuine emitters and physics intact.
+	if not String(model.name).ends_with("Near"):
+		return
+	var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
+	if model is MeshInstance3D:
+		meshes.push_front(model)
+	for n: Node in meshes:
+		var mesh := n as MeshInstance3D
+		if mesh.mesh == null: continue
+		for k in mesh.mesh.get_surface_count():
+			var authored := mesh.get_active_material(k) as StandardMaterial3D
+			if authored == null or authored.albedo_texture == null: continue
+			if authored.texture_filter != BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: continue
+			if not _civic_filtered.has(authored):
+				var finish := authored.duplicate() as StandardMaterial3D
+				finish.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+				_civic_filtered[authored] = finish
+			mesh.set_surface_override_material(k, _civic_filtered[authored])
 
 func _half_width(s: float) -> float:
 	# Full civic pad beyond first metres; small landing seam does not block either lane.
@@ -204,6 +229,7 @@ func _arrival_material(ground_only: bool) -> ShaderMaterial:
 	var m:=ShaderMaterial.new()
 	m.shader=ARRIVAL_SURFACE
 	m.set_shader_parameter("aggregate_tile",STREET_AGGREGATE)
+	m.set_shader_parameter("actual_aggregate",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
 	m.set_shader_parameter("ground_only",ground_only)
 	return m
 

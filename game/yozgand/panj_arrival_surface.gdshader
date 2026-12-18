@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 // Reuse the district's single packed surface texture; never bake an extra atlas.
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform bool ground_only = false;
@@ -140,11 +141,18 @@ void fragment(){
 		result=mix(result,gutter,swale*.59);
 		result=mix(result,coping,curb);
 		float tile=area(p,vec2(-16.,s-.85),vec2(16.,s+.85),aa)*smoothstep(hw+.08,hw+.15,d)*(1.-smoothstep(hw+.59,hw+.70,d));
-		float pips=smoothstep(.26,.61,length(fract(p*9.)-.5));
+		float pip_fade=1.-smoothstep(.019,.088,length(fwidth(p)));
+		float pips=mix(.48,smoothstep(.26,.61,length(fract(p*9.)-.5)),pip_fade);
 		result=mix(result,vec3(.621,.482,.257)+vec3(-.038*pips+chip*.17),tile*.86);
 		result=mix(result,vec3(.751,.720,.626)+vec3(chip*.13),paint);
 		op_rough=mix(.94-.10*repair,.98,edge);
 	}
+	// Weathered stone and dust show at foot level, not an enlarged atlas.
+	vec4 photo=panj_detail_sample(world_m);
+	float near_coverage=panj_detail_coverage(world_m);
+	float relief=(ground_only ? .69 : mix(.23,.60,edge))*near_coverage;
+	result+=vec3(1.,.96,.84)*((photo.r-.5)*.37*relief);
+	NORMAL=layered_normal(VERTEX,NORMAL,world_m,photo.gb*2.-1.,relief);
 	ALBEDO=display_color(clamp(result,vec3(.033),vec3(.92)));
 	ROUGHNESS=op_rough;SPECULAR=.19;
 }

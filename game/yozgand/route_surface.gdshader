@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 #include "res://game/yozgand/route_retro.gdshaderinc"
+#include "res://game/yozgand/panj_surface_detail.gdshaderinc"
 uniform float paint_return_energy : hint_range(0.0, 1.0) = 0.38;
 varying float bead_cover;
 varying float dielectric_f0;
@@ -8,7 +9,7 @@ varying float dielectric_f0;
 // same GPU resource/mips; no new texture or procedural square white-noise cells.
 uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
 varying vec2 metres;
-void vertex(){ metres = VERTEX.xz; }
+void vertex(){ metres = (MODEL_MATRIX*vec4(VERTEX,1.)).xz; }
 vec3 work_color(vec3 c){return OUTPUT_IS_SRGB ? c : pow(max(c,vec3(.001)),vec3(2.2));}
 float dash_integral(float v) {
 	float periods = floor(v / 12.0);
@@ -60,6 +61,11 @@ void fragment(){
  float coverage = line * dash * COLOR.g * (1.0 - COLOR.b);
  result = mix(result, vec3(0.747, 0.718, 0.615) + vec3(0.13 * chip), coverage * wear);
  bead_cover = coverage * wear * mix(0.58, 1.0, grain.r);
+ vec4 photo=panj_detail_sample(p);
+ float near_coverage=panj_detail_coverage(p);
+ float relief=mix(.18,.68,edge)*near_coverage*(1.-coverage*.83);
+ result+=vec3(1.,.94,.82)*((photo.r-.5)*relief*.33);
+ NORMAL=layered_normal(VERTEX,NORMAL,p,photo.gb*2.-1.,relief);
  ALBEDO=work_color(clamp(result,vec3(.05),vec3(.9)));
  ROUGHNESS=mix(.94-.1*repair-.058*core,.99,edge);
  float spec = mix(.23,.10,edge);

@@ -63,6 +63,9 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	var shared_aggregate:Texture2D=preload("res://assets/yozgand_real/road_aggregate.webp")
 	road_mat.set_shader_parameter("aggregate_tile",shared_aggregate)
 	ground_mat.set_shader_parameter("aggregate_tile",shared_aggregate)
+	var stone=preload("res://assets/yozgand_real/materials/packed_ground.webp")
+	road_mat.set_shader_parameter("actual_aggregate",stone)
+	ground_mat.set_shader_parameter("actual_aggregate",stone)
 	var raw_dist:=PackedFloat64Array([0.])
 	for i in range(1,input.size()):
 		raw_dist.append(raw_dist[-1]+_xz(input[i]).distance_to(_xz(input[i-1])))

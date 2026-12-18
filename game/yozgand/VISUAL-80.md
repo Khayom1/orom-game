@@ -61,3 +61,26 @@ movement test passed 7/7 checks, covering 52 waypoints across the yard,
 rooms and stairs. Matching daytime and night fixture frames were rendered
 on desktop Godot. This does not establish Galaxy A35 performance or an
 80+ game-wide graphics grade.
+
+### Panj civic district and the 7.198 km visit route
+
+The continuous route previously available inside the private visit keeps
+the same centerline, road markings, lane widths, and collision. The road,
+shoulders and nearby field bed reuse the existing photo-sourced mineral
+map at metric scale. Mipmapped anisotropic sampling and pixel-footprint
+fade suppress unresolved fine normal and color detail. Panj's entrance,
+crossing and existing civic promenade use the same restrained relief.
+The promenade's non-painted pale stone is less washed out in daylight.
+No shape, painted signage, lamp, collider or main-map preset was replaced.
+
+The school, hospital, public reception, bazaar, pharmacy and grocery use
+visit-local anisotropic copies for 37 close-range surface bindings. The
+copies retain the exact authored base, normal, roughness and emission
+textures and keep the distant shells unchanged. This does not claim
+that every imported asset is free of aliasing on every device.
+
+Native material and stream tests passed 130/130; transformed civic
+arrival support and six gates 61/61. The route alignment/terrain test
+passed 1131/1131. Desktop screenshots use fixed cameras at the road,
+promenade, and school, with a separate night check. No new APK, handset
+FPS, or game-wide 80+ rating is claimed.

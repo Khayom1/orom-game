@@ -28,6 +28,7 @@ var _camera_source:Callable
 var _courts:MultiMeshInstance3D
 var _court_poses:Array[Transform3D]=[]
 var street_finish:Dictionary={}
+var use_panj_stone_detail:=false
 
 func build(camera_source:Callable) -> void:
 	# Main setting retains its original synchronous setup order.
@@ -113,6 +114,9 @@ func _paving() -> void:
 	_finish.shader=ROAD_SHADER
 	_finish.set_shader_parameter("plan",MASK)
 	_finish.set_shader_parameter("aggregate",GRAIN)
+	if use_panj_stone_detail:
+		_finish.set_shader_parameter("panj_stone_detail",true)
+		_finish.set_shader_parameter("actual_aggregate",preload("res://assets/yozgand_real/materials/packed_ground.webp"))
 	var plane:=PlaneMesh.new()
 	plane.size=Vector2(80,96)
 	plane.material=_finish
