@@ -27,6 +27,9 @@ func toggle()->void:
 		pocket()
 		return
 	_focus_requested=true
+	# The pose callback runs after the body turns and before its wrist/digits
+	# solve, so even an abrupt turn cannot leave the phone in last tick's hand.
+	actor.avatar.held_pose_update=_sync_grip
 	phone.toggle()
 	set_physics_process(true)
 
@@ -40,18 +43,20 @@ func _changed(open:bool,focused:bool)->void:
 	controls.phone_focus=open
 	controls.reset_input()
 	controls.queue_redraw()
-	if not focused:actor.avatar.set_first_person(actor.first_person)
+	actor.avatar.set_phone_camera_active(focused,actor.first_person)
 
-func _physics_process(delta:float)->void:
-	if not is_instance_valid(phone):return
+func _sync_grip(delta:float)->void:
 	if phone.sync_held_pose(delta,actor.avatar.global_rotation.y-PI):
 		actor.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis())
+
+func _physics_process(_delta:float)->void:
+	if not is_instance_valid(phone):return
 	if _focus_requested and phone.is_open and phone.hold_weight>=.999:
 		if actor.avatar.phone_contact_ready(phone.hand_target(),phone.model.global_transform):
-			actor.avatar.set_first_person(false)
 			phone.set_focus(true)
 			_focus_requested=false
 	if not phone.is_open and phone.grip_weight<=0.:
+		actor.avatar.held_pose_update=Callable()
 		set_physics_process(false)
 
 func _notification(what:int)->void:

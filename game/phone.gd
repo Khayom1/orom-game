@@ -25,6 +25,7 @@ var screen_viewport: SubViewport
 var camera_viewport: SubViewport
 var lens: Camera3D
 var focus_camera: Camera3D
+var _grip_frame := PhoneModel.player_grip_frame()
 var model: Node3D
 var screen_mesh: MeshInstance3D
 var flashlight: SpotLight3D
@@ -172,10 +173,10 @@ func set_screen(enabled: bool) -> void:
 	_update_viewports()
 
 func hand_target() -> Vector3:
-	return model.to_global(PhoneModel.GRIP_OFFSET) if is_instance_valid(model) else global_position
+	return model.to_global(_grip_frame * PhoneModel.GRIP_OFFSET) if is_instance_valid(model) else global_position
 
 func grip_basis() -> Basis:
-	return model.global_basis if is_instance_valid(model) else Basis.IDENTITY
+	return model.global_basis * _grip_frame.basis if is_instance_valid(model) else Basis.IDENTITY
 
 func open_app(id: String) -> void:
 	if not is_open:toggle()
@@ -224,14 +225,16 @@ func _update_pose(delta: float) -> bool:
 	# Switching lenses must keep the same reachable grip. Extending the whole
 	# handset for a selfie exceeded the arm's reach and moved the focus camera
 	# into the forearm, covering the screen even after its entry contact check.
-	var held:=Vector3(0.16,1.34,-0.33)
+	# Present the glass to the eyes, not toward the ground. A vertical
+	# handset at chest height forced the wrist into a near-right-angle fold.
+	var held:=Vector3(.14,1.40,-.31)
 	if bool(player.get("sitting")):held.y-=0.29;pocket.y-=0.26
 	var pose:=Transform3D(rotation_basis,player.global_position)
 	model.global_position=pose*(pocket.lerp(held,ease)+Vector3(0,sin(_clock*1.55)*0.0008*ease,0))
-	model.global_basis=rotation_basis*Basis(Vector3.RIGHT,lerpf(-0.9,0.12,ease))*Basis(Vector3.FORWARD,lerpf(-0.36,0.025,ease))
+	model.global_basis=rotation_basis*Basis(Vector3.UP,-.27*ease)*Basis(Vector3.RIGHT,lerpf(-.90,-.58,ease))*Basis(Vector3.FORWARD,lerpf(-.36,.015,ease))
 	model.visible=hold_weight>0.006
 	if lens!=null:
-		lens.global_position=model.to_global(Vector3(0,0.060,0.012 if selfie else -0.012))
+		lens.global_position=model.to_global(PhoneModel.FRONT_LENS if selfie else PhoneModel.REAR_LENS)
 		if selfie:
 			# Frame the face from the physical front lens at the same held distance;
 			# changing optics must not stretch the avatar's arm or move its grip.

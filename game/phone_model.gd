@@ -4,9 +4,20 @@ extends RefCounted
 const Model = preload("res://game/model.gd")
 const SIZE := Vector3(0.0780,0.1617,0.0082)
 const SCREEN := Vector2(0.0695,0.1495)
-# Wrist frame shared by the player, resident prop and measured digit contacts.
+# Wrist in the authored digit solver’s frame. Residents keep their original prop grip.
 const GRIP_OFFSET := Vector3(0.100,-0.025,-0.035)
+const FRONT_LENS := Vector3(0, .0688, .005)
+const REAR_LENS := Vector3(-.023, .055, -.008)
 const LAYER := 1 << 19
+
+# Pivot around the opposing thumb, retaining the solved lengths and contact
+# surface of each finger. In the portrait player pose the heel of the palm
+# supports the lower-right corner instead of jutting straight out to its side.
+static func player_grip_frame() -> Transform3D:
+	var roll := Basis(Vector3.FORWARD, deg_to_rad(65.0))
+	var authored_thumb := Vector3(.044, -.018, -.012)
+	var side_contact := Vector3(.040, -.074, -.012)
+	return Transform3D(roll, side_contact - roll * authored_thumb)
 
 static func _outline(width: float, height: float, radius: float) -> PackedVector2Array:
 	var points:=PackedVector2Array()

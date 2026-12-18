@@ -19,13 +19,19 @@ func _run()->void:
 		var avatar:=Visual.new();avatar.model_index=model_index;world.add_child(avatar)
 		for yaw in [0.0,1.2]:
 			var heading:=Basis(Vector3.UP,yaw)
-			phone.model.global_transform=Transform3D(heading*Basis(Vector3.RIGHT,.12)*Basis(Vector3.FORWARD,.025),heading*Vector3(.16,1.34,-.33))
+			if model_index==0:
+				phone.model.global_transform=Transform3D(heading*Basis(Vector3.UP,-.27)*Basis(Vector3.RIGHT,-.58)*Basis(Vector3.FORWARD,.015),heading*Vector3(.14,1.40,-.31))
+			else:
+				phone.model.global_transform=Transform3D(heading*Basis(Vector3.RIGHT,.12)*Basis(Vector3.FORWARD,.025),heading*Vector3(.16,1.34,-.33))
+			# The player and residents use distinct physical grips of the same handset.
+			var grip:Basis=phone.grip_basis() if model_index==0 else phone.model.global_basis
+			var target:Vector3=phone.hand_target() if model_index==0 else phone.model.to_global(Model.GRIP_OFFSET)
 			for i in 65:
-				avatar.set_phone_pose(phone.hand_target(),1.0,phone.model.global_basis)
+				avatar.set_phone_pose(target,1.0,grip)
 				avatar.update_motion(1.0/60.0,Vector3.ZERO,false,false,true,yaw,model_index==0)
 			var rig:Skeleton3D=avatar.skeleton
 			var wrist:Vector3=rig.global_transform*rig.get_bone_global_pose(rig.find_bone("Bip01 R Hand")).origin
-			check("actual model %d yaw %.1f wrist reaches case"%[model_index,yaw],wrist.distance_to(phone.hand_target())<.03,wrist.distance_to(phone.hand_target()))
+			check("actual model %d yaw %.1f wrist reaches case"%[model_index,yaw],wrist.distance_to(target)<.03,wrist.distance_to(target))
 			var maximum_z:float=-INF
 			var thumb_maximum:float=-INF
 			for digit in 5:

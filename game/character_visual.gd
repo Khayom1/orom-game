@@ -63,6 +63,7 @@ var _phone_target := Vector3.ZERO
 var _phone_weight := 0.0
 var _phone_desired := 0.0
 var _phone_basis := Basis.IDENTITY
+var _phone_camera_active := false
 var _drive_targets: Array[Vector3] = []
 var _drive_weight := 0.0
 var _drive_desired := 0.0
@@ -184,6 +185,13 @@ func _cache_mouth(mesh: MeshInstance3D) -> void:
 
 func set_speech_energy(level: float) -> void:
 	_speech_energy = clampf(level,0.0,1.0)
+
+# A selfie is seen by the handset lens, not by the player's normal eye
+# camera. Keep the full authored body visible, even when returning from FP.
+func set_phone_camera_active(active:bool, regular_first_person:bool) -> void:
+	if _phone_camera_active==active:return
+	_phone_camera_active=active
+	set_first_person(regular_first_person and not active)
 
 func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY) -> void:
 	_phone_target = target
@@ -348,8 +356,9 @@ func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: boo
 	# its world target before this same skin solve. NPC prop blending is retained.
 	if held_pose_update.is_valid():held_pose_update.call(delta)
 	_phone_weight = _phone_desired if held_pose_update.is_valid() else move_toward(_phone_weight,_phone_desired,delta*4.8)
-	if first_person != _first_person:
-		set_first_person(first_person)
+	var arms_only:=first_person and not _phone_camera_active
+	if arms_only != _first_person:
+		set_first_person(arms_only)
 	var speed: float = Vector2(velocity.x, velocity.z).length()
 	# Input always wins: standing/moving cancels an autonomous gesture immediately.
 	if speed > 0.25 and action_name in ["greet", "wave", "talk", "listen", "yawn"]:

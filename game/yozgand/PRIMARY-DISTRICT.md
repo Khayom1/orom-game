@@ -67,3 +67,18 @@ Run `qa/yozgand_fleet_seats_test.gd` for door-by-door tests and
 `qa/yozgand_district_fleet_test.gd` for real district collision,
 boarding, moving and braking. Physical Android performance and APK
 release have not been verified here.
+
+## Phone grip
+
+The local playable avatar now grips the lower right corner using its own
+calibrated wrist angle and original finger bones, without resizing the
+hands or the physical handset. The pose is evaluated in the same avatar
+update as its handset targets. Focus does not substitute a second arm rig,
+and the front camera can see the actual face even after an on-foot
+first-person start. Pocketing clears the override and restores the previous
+view; resident/legacy grip behavior remains separate.
+
+`qa/yozgand_phone_grip_test.gd` checks the native primary entry point,
+rotation without wrist lag, skin contact and case/display clearance,
+front camera and pocket release. `qa/phone_hand_test.gd` retains the
+weighted-skin test for the player and resident at different headings.
