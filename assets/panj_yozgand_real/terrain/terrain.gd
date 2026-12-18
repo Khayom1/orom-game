@@ -30,12 +30,6 @@ func contains_xz(x: float, z: float) -> bool:
 func _grid_point(ix: int, iz: int) -> float:
 	return float(_bytes.decode_s16(2 * (iz * COUNT + ix))) * 0.01
 
-func _tri(a: float, b: float, c: float, d: float, fx: float, fz: float) -> float:
-	# a=NW, b=NE, c=SW, d=SE. Keep NW/SE as diagonal at every level.
-	if fx >= fz:
-		return a*(1.0-fx)+b*(fx-fz)+d*fz
-	return a*(1.0-fz)+c*(fz-fx)+d*fx
-
 func _cell(v: float) -> int:
 	return clampi(floori((v+HALF)/STEP),0,COUNT-2)
 
@@ -46,7 +40,13 @@ func ungraded_height_local(x: float, z: float) -> float:
 	var iz := _cell(z)
 	var fx := (x+HALF)/STEP-float(ix)
 	var fz := (z+HALF)/STEP-float(iz)
-	return _tri(_grid_point(ix,iz),_grid_point(ix+1,iz),_grid_point(ix,iz+1),_grid_point(ix+1,iz+1),fx,fz)
+	# Mesh and collision share the NW/SE diagonal. The fourth corner has zero
+	# weight: don't decode it. Preserve the original accumulation order exactly.
+	var a := _grid_point(ix,iz)
+	var d := _grid_point(ix+1,iz+1)
+	if fx >= fz:
+		return a*(1.0-fx)+_grid_point(ix+1,iz)*(fx-fz)+d*fz
+	return a*(1.0-fz)+_grid_point(ix,iz+1)*(fz-fx)+d*fx
 
 func _v2(v: Variant) -> Vector2:
 	if v is Vector2: return v
@@ -113,7 +113,15 @@ func height_local(x: float, z: float) -> float:
 	var j:=clampi(floori((z-zo)/fine),0,SUBDIV-1)
 	var px:=xo+i*fine
 	var pz:=zo+j*fine
-	return _tri(_graded(px,pz,ids),_graded(px+fine,pz,ids),_graded(px,pz+fine,ids),_graded(px+fine,pz+fine,ids),(x-px)/fine,(z-pz)/fine)
+	# Only grade the three vertices of this fine triangle. No height cache:
+	# configure_pads() can replace the recipes between visits.
+	var fx := (x-px)/fine
+	var fz := (z-pz)/fine
+	var a := _graded(px,pz,ids)
+	var d := _graded(px+fine,pz+fine,ids)
+	if fx >= fz:
+		return a*(1.0-fx)+_graded(px+fine,pz,ids)*(fx-fz)+d*fz
+	return a*(1.0-fz)+_graded(px,pz+fine,ids)*(fz-fx)+d*fx
 
 func absolute_height_m(x: float, z: float) -> float:
 	# Historical DSM, unaffected by gameplay pads.
