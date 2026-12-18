@@ -1,0 +1,28 @@
+{
+  "schema": "orom.private_visit_checkpoints.v1",
+  "warm_draws": 45,
+  "timed_intervals": 120,
+  "headless_settle_physics_ticks": 24,
+  "day_preset": 0,
+  "weather_scope": "Stock inspection-only private visit; keep HUD and ordinary FPS cap/quality; no replacement camera or screenshot readback.",
+  "checkpoints": [
+    {
+      "id": "yozgand-west-spawn",
+      "pose": "stock_spawn",
+      "reference": "Actual VisitSpawn and native third-person camera (same west spawn as qa/yozgand_entry_capture.gd)."
+    },
+    {
+      "id": "rb08-corridor-2596m",
+      "pose": "corridor_route",
+      "station_m": 2596.0,
+      "look_ahead_m": 60.0,
+      "reference": "Actual projected route point; aligns stock third-person camera with road tangent. Disclosed placement, not driving evidence."
+    },
+    {
+      "id": "panj-arrival-plaza",
+      "pose": "panj_plaza",
+      "local_xyz": [0.32, 0.09, -3.7],
+      "reference": "Existing stock QA Panj arrival (qa/yozgand_staged_panj_stop_test.gd); waits for all six staged civic gates. Disclosed placement, not driving evidence."
+    }
+  ]
+}
