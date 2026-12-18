@@ -25,6 +25,9 @@ var gates := {}
 var arrival_surface_min := -0.005
 var yard_report: Dictionary = {}
 
+func _ready()->void:
+	set_process(false)
+
 func prepare(endpoint: Vector3, previous: Vector3) -> bool:
 	if prepared or not endpoint.is_finite() or not previous.is_finite():
 		return false
@@ -81,30 +84,40 @@ func build_now() -> bool:
 	built = true
 	return true
 
+var _build_phase:=-1
+var _realm_stage:Node3D
+
 func _build_in_stages() -> void:
-	if not is_inside_tree():
-		return
+	if not is_inside_tree():return
 	_build_floor()
-	await get_tree().process_frame
-	if not is_inside_tree(): return
-	_build_realm()
-	await get_tree().process_frame
-	if not is_inside_tree(): return
-	_build_schools()
-	await get_tree().process_frame
-	if not is_inside_tree(): return
-	_build_hospital()
-	await get_tree().process_frame
-	if not is_inside_tree(): return
-	_build_shops()
-	built = true
+	_build_phase=0
+	set_process(true)
+
+func _process(_delta:float)->void:
+	match _build_phase:
+		0:
+			_realm_stage=_new_realm()
+			_realm_stage.begin_visit_build(_current_cameras)
+		1:
+			if not _realm_stage.advance_visit_build():return
+		2: _build_schools()
+		3: _build_hospital()
+		4:
+			_build_shops()
+			built=true
+		_: return
+	_build_phase+=1
+	if built:set_process(false)
 
 func _build_realm() -> void:
+	_new_realm().build(_current_cameras)
+
+func _new_realm() -> Node3D:
 	var town: Node3D = Town.new()
 	town.name = "PanjPublicRealm"
 	town.position = Vector3(280.0, 92.0, 1530.0) - LEGACY_ARRIVAL
 	add_child(town)
-	town.build(_current_cameras)
+	return town
 
 func _build_schools() -> void:
 	var school := _place(School.new(), Rural.CHASHMASOR_SCHOOL)

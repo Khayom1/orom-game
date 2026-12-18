@@ -27,6 +27,25 @@ func finish_geometry(art:RefCounted)->Dictionary:
 	_forecourt_landscape()
 	return {"stones":_placed_street_count,"linear_m":_path_m,"flush_cut_stones":_cut_slabs}
 
+var _visit_part:=0
+
+func begin_visit_geometry(art:RefCounted) -> void:
+	_art=art
+	_visit_part=0
+
+func advance_visit_geometry() -> bool:
+	# Each call adds one small part in the original order. Neither the mesh
+	# group nor an in-flight signal callback can outlive the owning visit.
+	match _visit_part:
+		0,1,2,3: _curb_run(_visit_part/2,-1.0 if _visit_part%2==0 else 1.0)
+		4: _tactile_rows()
+		5: _forecourt_landscape()
+	_visit_part+=1
+	return _visit_part>=6
+
+func visit_geometry_report()->Dictionary:
+	return {"stones":_placed_street_count,"linear_m":_path_m,"flush_cut_stones":_cut_slabs}
+
 func _ground(at:Vector2,dy:float)->Vector3:
 	return Vector3(at.x-ORIGIN.x,Rural.height(at.x,at.y)-92.0+dy,at.y-ORIGIN.y)
 
@@ -44,13 +63,13 @@ func _crest(points:Array,i:int,side:float)->Vector2:
 	var bisector:Vector2=(e0+e1).normalized()
 	return bisector*side/maxf(.77,bisector.dot(e0))
 
-func _curb_run(i:int)->void:
+func _curb_run(i:int,only_side:float=0.0)->void:
 	var street:Dictionary=Rural.CHASHMASOR_STREETS[i]
 	var points:Array=street.points
 	var road_width:float=street.width
 	var length:=0.0
 	for j in range(1,points.size()):length+=_v2(points[j-1]).distance_to(_v2(points[j]))
-	for side:float in [-1.0,1.0]:
+	for side:float in ([-1.0,1.0] if only_side==0.0 else [only_side]):
 		var travelled:=0.0
 		for j in range(1,points.size()):
 			var a:=_v2(points[j-1])

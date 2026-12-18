@@ -24,7 +24,9 @@ func _run() -> void:
 	pad.update_focus(point - Vector3(400.0,0.0,0.0))
 	_check(not pad.built, "no distant destination build")
 	pad.update_focus(point)
-	for i in 8: await process_frame
+	for i in 64:
+		if pad.built: break
+		await process_frame
 	_check(pad.built and pad.art.size()==6, "native school/hospital/bazaar/reception/pharmacy/shop mounted")
 	await physics_frame
 	await physics_frame

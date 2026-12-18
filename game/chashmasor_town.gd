@@ -30,6 +30,38 @@ var _court_poses:Array[Transform3D]=[]
 var street_finish:Dictionary={}
 
 func build(camera_source:Callable) -> void:
+	# Main setting retains its original synchronous setup order.
+	for phase:Callable in [_realm_init.bind(camera_source),_realm_pergola_shelter,_realm_plaza,_realm_finishes,_realm_trees,_realm_static_furniture,_realm_contacts]:
+		phase.call()
+
+var _visit_build_phase:=0
+var _visit_finish:RefCounted
+
+func begin_visit_build(camera_source:Callable) -> void:
+	_camera_source=camera_source
+	_visit_build_phase=0
+
+func advance_visit_build() -> bool:
+	# The arrival node advances this exactly once per process frame.
+	# No child await states are retained if the visit is closed mid-build.
+	match _visit_build_phase:
+		0: _realm_init(_camera_source)
+		1: _realm_pergola_shelter()
+		2: _realm_plaza()
+		3:
+			if _visit_finish==null:
+				_visit_finish=StreetFinish.new()
+				_visit_finish.begin_visit_geometry(_art)
+			if not _visit_finish.advance_visit_geometry():return false
+			street_finish=_visit_finish.visit_geometry_report()
+			_visit_finish=null
+		4: _realm_trees()
+		5: _realm_static_furniture()
+		6: _realm_contacts()
+	_visit_build_phase+=1
+	return _visit_build_phase>=7
+
+func _realm_init(camera_source:Callable) -> void:
 	_camera_source=camera_source
 	_paving()
 	RoadWear.mount(self)
@@ -44,19 +76,32 @@ func build(camera_source:Callable) -> void:
 	limestone.albedo_texture=preload("res://assets/rural/plaster.tres")
 	limestone.normal_texture=preload("res://assets/rural/plaster_normal.tres")
 	limestone.normal_scale=.16
+
+func _realm_pergola_shelter() -> void:
 	_pergola(Rural.CHASHMASOR_GARDEN-ORIGIN)
 	_shelter(Rural.CHASHMASOR_SHELTER-ORIGIN)
+
+func _realm_plaza() -> void:
 	_fountain(Rural.CHASHMASOR_FOUNTAIN-ORIGIN)
 	_parking(Rural.CHASHMASOR_PARKING-ORIGIN)
 	_seating()
+
+func _realm_finishes() -> void:
 	street_finish=StreetFinish.new().finish_geometry(_art)
-	_groves(camera_source)
+
+func _realm_trees() -> void:
+	_groves(_camera_source)
+
+func _realm_static_furniture() -> void:
 	var furniture:MeshInstance3D=_art.finish(self,"MarketStreetFurniture",160.0,false)
 	_water(furniture)
+
+func _realm_contacts() -> void:
 	_public_shadows()
 	_garden_proxies()
 	_contacts()
 	_art=null
+
 
 func set_weather(state: Dictionary) -> void:
 	_grove.set_weather(state)

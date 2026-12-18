@@ -61,7 +61,8 @@ func _run() -> void:
 				sh.margin=.015
 				_test(space.intersect_shape(sh,1).is_empty(), "clear centerline at %.2fm" % s)
 	var panj: Node3D=area.panj
-	for i in 10:
+	for i in 64:
+		if is_instance_valid(panj) and panj.built: break
 		await process_frame
 	_test(is_instance_valid(panj) and panj.built and panj.art.size()==6,"actual arrival and six civic buildings")
 	if is_instance_valid(panj) and panj.built:
