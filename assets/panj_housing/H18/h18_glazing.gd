@@ -33,5 +33,6 @@ static func apply(item: MeshInstance3D) -> void:
 	var wall := ShaderMaterial.new()
 	wall.shader = RETURN
 	wall.set_shader_parameter("original_plaster",base_wall.albedo_texture)
+	wall.set_shader_parameter("real_plaster_relief",preload("res://assets/yozgand_real/materials/lime_plaster.webp"))
 	item.set_surface_override_material(wall_slot,wall)
 	item.set_meta("H18WindowPass",{"glass":pane_slot,"plaster":wall_slot})

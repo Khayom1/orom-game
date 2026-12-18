@@ -46,3 +46,18 @@ Six authored public-side garden pockets passed the existing location/approach
 clearance, without adding collision. Raw photos and reference screenshots
 are not included in the repository; only the documented CC0 material maps,
 the original leaf artwork, and derived masks are shipped.
+
+### Native house material studies
+
+The original wall colors and textures remain in place on the five tested
+houses (addresses 124, 128, 133, 134, 139). Reused CC0 plaster adds reflected
+surface grain to selected full-detail meshes without adding emission or
+changing their collision. House 134 retains the existing window lighting
+and adds a matte weave to its tailored textiles. The other 15 houses are
+unchanged by this material pass.
+
+The native 20-house binding check passed. At house 134, the stock visit
+movement test passed 7/7 checks, covering 52 waypoints across the yard,
+rooms and stairs. Matching daytime and night fixture frames were rendered
+on desktop Godot. This does not establish Galaxy A35 performance or an
+80+ game-wide graphics grade.

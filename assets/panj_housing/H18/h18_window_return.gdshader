@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+#include "res://assets/yozgand_real/materials/normal_frame.gdshaderinc"
 
+uniform sampler2D real_plaster_relief : hint_default_white,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D original_plaster : source_color, filter_linear_mipmap, repeat_enable;
 varying vec3 point_local;
 varying vec3 face_local;
@@ -37,6 +39,17 @@ void fragment() {
 	float c = stairs * front * aperture_return(p.xy,vec2(5.38,4.62),vec2(0.68,0.58));
 	float d = stairs * right * aperture_return(p.zy,vec2(-3.20,4.58),vec2(0.51,0.60));
 	float returns = max(max(a,b),max(c,d));
+	vec2 metre_uv=vec2(abs(n.x)>.707?p.z:p.x,p.y)/1.38;
+	vec4 coat=texture(real_plaster_relief,metre_uv);
+	float reveal=1.-smoothstep(.018,.165,length(fwidth(metre_uv)));
+	float height_in_storey=mod(max(p.y,0.),3.2);
+	// Subtle lower plaster wear at real walls. Window-side light tone is still
+	// the existing shader, with no emissive or time-of-day workaround.
+	float dust=(1.-smoothstep(.11,.54,height_in_storey))*.10;
+	wall*=1.+((coat.r-.5)*.55-dust)*reveal;
+	NORMAL=layered_normal(VERTEX,NORMAL,metre_uv,coat.gb*2.-1.,reveal*.62);
+	AO=mix(1.,max(.63,coat.a),reveal*.55);
+	AO_LIGHT_AFFECT=.16;
 	ALBEDO = wall * (vec3(1.0) + returns*vec3(0.31,0.39,0.50));
 	ROUGHNESS = 0.9;
 }

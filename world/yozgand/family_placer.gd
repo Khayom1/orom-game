@@ -3,6 +3,7 @@ extends Node3D
 ## Local X = east, Z = south, Y = metres relative to terrain datum. Manifest is prevalidated
 ## atomically: unknown addresses, missing files and repeated footprint IDs cannot half-mount.
 const CATALOG := preload("res://world/yozgand/family_catalog.json")
+const HOUSE_PLASTER := preload("res://assets/yozgand_real/materials/native_house_plaster.gd")
 var houses: Dictionary = {}
 var replaced_ids: Dictionary = {}
 var gates: Dictionary = {}
@@ -45,6 +46,7 @@ func build(placements: Array, terrain_height: Callable) -> bool:
 		house.set_meta("orom_address",row[0]);house.set_meta("orom_authored_household",r.household_id)
 		house.set_meta("orom_replaced_footprint",row[1]);house.set_meta("orom_floors",int(r.storeys))
 		house.rotation.y=row[4]; house.position=row[3]; add_child(house)
+		HOUSE_PLASTER.apply(house)
 		var g: Array=r.gate_local_xyz
 		gates[row[0]]=house.transform*Vector3(g[0],g[1],g[2])
 		houses[row[0]]=house

@@ -45,6 +45,14 @@ void fragment() {
 		thread *= 1.0 - smoothstep(0.004,0.010,length(fwidth(UV)));
 		tone = mix(tone * (0.84 + thread), tone * vec3(1.32,1.19,1.05), leaf * (stair ? 0.29 : 0.61));
 		tone += (woven_border * (0.33 + 0.46 * leaf) + stitch * 0.56) * vec3(0.094,0.061,0.032);
+		// A small secondary weave and broken warp edging read as cloth from
+		// the guest bench, not painted geometric shapes. No light is added.
+		vec2 fiber=abs(fract(repeat_uv*3.)-.5);
+		float serration=1.-smoothstep(.17,.23+aa,fiber.x+fiber.y);
+		float hem_break=sin((UV.x+UV.y*.26)*101.)*.5+.5;
+		float weave_near=1.-smoothstep(.014,.068,length(fwidth(repeat_uv)));
+		tone*=1.+(.08*serration-.037)*weave_near;
+		tone+=vec3(.092,.062,.033)*woven_border*weave_near*hem_break*.54;
 		rough = 0.96;
 	} else if (finish > 3.5 && finish < 4.5) {
 		float wood = sin(UV.y * 93.0 + sin(UV.x * 13.0) * 1.6) * 0.063;
