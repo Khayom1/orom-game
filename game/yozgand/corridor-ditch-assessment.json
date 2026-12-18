@@ -1,0 +1,183 @@
+{
+  "schema": "OROM.corridor-ditch-assessment.v1",
+  "imagery_attribution": "Contains modified Copernicus Sentinel data (2026)",
+  "source_items": [
+    {
+      "id": "S2B_42SVG_20261126_0_L2A",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_42SVG_20261126_0_L2A",
+      "sampling": "TCI, green/nir 10m; SCL scene classification 20m"
+    },
+    {
+      "id": "S2A_42SVG_20261213_0_L2A",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_42SVG_20261213_0_L2A",
+      "sampling": "TCI, green/nir 10m; SCL scene classification 20m"
+    }
+  ],
+  "source_note": "S2 green/NIR NDWI descriptive only. COG BOA offset already applied; not subtracted again. No fixed detection threshold. 10m may mix or miss narrow, dry, shadowed or covered channels; 20m SCL verifies weather/surface context but not physical absence.",
+  "date_utc": "2026-12-18",
+  "scope": "Full measured route including start and town; no authored runtime, no user/private pixels.",
+  "mapped_crossings": [],
+  "candidate_sites": [
+    {
+      "id": "chorsu-aryk-point-cluster",
+      "certainty": "mapped_nearby_water_points_only",
+      "recommendation": "Primary art candidate: a short low-profile ditch presentation to LEFT of highway at this station. No verified channel line or culvert. Leave distance buffer clear and do not join to the opposite verge. Scene geometry and season are illustrative.",
+      "nodes": [
+        {
+          "source_id": "osm:node:12883834401",
+          "kind": "water_point",
+          "name": "Арык р. Пяндж Джамоати мехвар дехаи Чорсу",
+          "xz": [
+            1226.55,
+            3528.97
+          ],
+          "lonlat": [
+            69.0765405,
+            37.2603942
+          ],
+          "verified_road_access": false,
+          "nearest_station_utm_m": 4284.75,
+          "offset_m": 16.09,
+          "side": "left"
+        },
+        {
+          "source_id": "osm:node:12883313101",
+          "kind": "water_point",
+          "name": "Арык р. Пяндж Джамоати мехвар дехаи Чорсу",
+          "xz": [
+            1228.76,
+            3534.87
+          ],
+          "lonlat": [
+            69.0765653,
+            37.260341
+          ],
+          "verified_road_access": false,
+          "nearest_station_utm_m": 4290.61,
+          "offset_m": 13.75,
+          "side": "left"
+        }
+      ],
+      "approx_anchor": {
+        "xz": [
+          1227.65,
+          3531.92
+        ],
+        "nearest_station_utm_m": 4287.68,
+        "offset_m": 14.92,
+        "side": "left"
+      },
+      "imagery_window_r35m": [
+        {
+          "sentinel_item": "S2B_42SVG_20261126_0_L2A",
+          "scl_posts_by_class": {
+            "5": 9
+          },
+          "green_nir_ndwi_min_median_max": [
+            -0.459,
+            -0.284,
+            -0.166
+          ]
+        },
+        {
+          "sentinel_item": "S2A_42SVG_20261213_0_L2A",
+          "scl_posts_by_class": {
+            "5": 9
+          },
+          "green_nir_ndwi_min_median_max": [
+            -0.356,
+            -0.228,
+            -0.139
+          ]
+        }
+      ],
+      "corroboration": "Two same-name OSM water_point nodes about 6m apart (one feature indication, not two independent surveys). Dark/green cross-field edge visible just beyond the points in both true-color dates; neither imagery nor OSM locates a surveyed cut under the road."
+    },
+    {
+      "id": "open-fields-before-mapped-farmland",
+      "certainty": "inferred_field_edge_only",
+      "recommendation": "Secondary optional dry agricultural-drain motif beside the FIELD, not a bridge, culvert or an exact ditch claim; do not cross the road. Terrain or vegetation edge is safer than permanent visible water.",
+      "imagery_review_approximate_endpoints": [
+        {
+          "xz": [
+            75,
+            1574
+          ],
+          "nearest_station_utm_m": 1998.67,
+          "offset_m": 74.97,
+          "side": "right"
+        },
+        {
+          "xz": [
+            130,
+            1574
+          ],
+          "nearest_station_utm_m": 2017.98,
+          "offset_m": 24.02,
+          "side": "right"
+        }
+      ],
+      "imagery_window_r35m": [
+        {
+          "sentinel_item": "S2B_42SVG_20261126_0_L2A",
+          "scl_posts_by_class": {
+            "4": 3,
+            "5": 7
+          },
+          "green_nir_ndwi_min_median_max": [
+            -0.65,
+            -0.478,
+            -0.314
+          ]
+        },
+        {
+          "sentinel_item": "S2A_42SVG_20261213_0_L2A",
+          "scl_posts_by_class": {
+            "4": 2,
+            "5": 8
+          },
+          "green_nir_ndwi_min_median_max": [
+            -0.556,
+            -0.391,
+            -0.242
+          ]
+        }
+      ],
+      "true_color_line_contrast": [
+        {
+          "sentinel_item": "S2B_42SVG_20261126_0_L2A",
+          "median_8bit_tci_luminance_20m_before_ref_after": [
+            87,
+            62,
+            102
+          ]
+        },
+        {
+          "sentinel_item": "S2A_42SVG_20261213_0_L2A",
+          "median_8bit_tci_luminance_20m_before_ref_after": [
+            98,
+            90,
+            108
+          ]
+        }
+      ],
+      "context": "Linear dark divider repeats on both dates, follows agricultural boundaries near mapped OSM farmland way 698870801, and is lateral to the highway; may instead be vegetation, a field divider, shadow, ditch or track. Candidate for art and future survey, not verified drainage."
+    },
+    {
+      "id": "mapped-east-ditch-way-377480187",
+      "certainty": "mapped_line_outside_corridor",
+      "source_id": "osm:way:377480187",
+      "offset_m": 484.94,
+      "ditch_nearest_xz": [
+        2993.07,
+        5031.08
+      ],
+      "road_nearest_xz": [
+        2775.93,
+        5464.69
+      ],
+      "road_station_utm_m": 7099.36,
+      "recommendation": "Do not move this line onto the road. OSM portrays a ditch (layer=-1), about 485 m away at its nearest point. Keep external to roadside gameplay. No surveyed flow, road intersection or ditch elevation."
+    }
+  ]
+}

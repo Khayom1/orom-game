@@ -1,20 +1,37 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_disabled, cull_disabled;
-uniform vec4 soil : source_color = vec4(.56,.50,.36,1.);
-uniform vec4 stubble : source_color = vec4(.63,.58,.39,1.);
-uniform vec4 crop : source_color = vec4(.39,.43,.255,1.);
-float h(vec2 a){return fract(sin(dot(a,vec2(41.11,17.36)))*48371.837);}
-float n(vec2 v){vec2 i=floor(v), q=fract(v);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1.,0.)),q.x),mix(h(i+vec2(0.,1.)),h(i+1.),q.x),q.y);}
-void fragment() {
+render_mode cull_disabled, diffuse_burley, specular_disabled;
+uniform sampler2D aggregate_tile : hint_default_white, repeat_enable, filter_linear_mipmap_anisotropic;
+float hash1(vec2 p){return fract(sin(dot(mod(p,1024.),vec2(37.13,17.29)))*43758.54);}
+vec3 work_color(vec3 c){return OUTPUT_IS_SRGB ? c : pow(max(c,vec3(.001)),vec3(2.2));}
+void fragment(){
  vec2 p=UV;
- vec2 axis=mat2(vec2(.961,.276),vec2(-.276,.961))*p;
- vec2 patch=axis/vec2(68.,115.)+.09*vec2(n(p*.005),n(p*.006+10.));
- vec2 k=floor(patch);float id=h(k);
- vec2 kedge=(.5-abs(fract(patch)-.5))*vec2(68.,115.);
- float e=smoothstep(.5,2.8,min(kedge.x,kedge.y));
- vec3 field=mix(stubble.rgb,crop.rgb,smoothstep(.22,.86,id));
- float row=sin((axis.x*.84+axis.y*.1)*6.283+id*11.);
- float fade=1.-smoothstep(.23,1.1,fwidth(axis.x));
- ALBEDO=mix(soil.rgb,field,e)*(.91+.16*n(p*.065)+.036*row*fade);
- ROUGHNESS=1.;
+ // Original reusable ground material data; three filtered scales across broad
+ // game-authored field strips. This is not cadastral landuse/ownership imagery.
+ vec3 detail=texture(aggregate_tile,p*.48).rgb;
+ vec2 rotated=vec2(.91*p.x-.415*p.y,.415*p.x+.91*p.y);
+ vec3 mid=texture(aggregate_tile,rotated*.036+vec2(.14,.48)).rgb;
+ vec3 broad=texture(aggregate_tile,p*.0032+vec2(.35,.12)).rgb;
+ float low=broad.g-.5, midtone=mid.g-.5;
+ vec2 a=vec2(.945*p.x+.327*p.y,-.327*p.x+.945*p.y);
+ float band=floor((a.x+low*5.)/82.);
+ float offset=hash1(vec2(band,7.))*96.;
+ vec2 uvfield=vec2((a.x+low*5.)/82.,(a.y+offset+low*12.)/132.);
+ vec2 cell=floor(uvfield);float rowid=hash1(cell);
+ vec3 loam=vec3(.47,.413,.304), grass=vec3(.409,.444,.294);
+ vec3 pale=vec3(.591,.539,.385), crop=vec3(.476,.495,.326);
+ vec3 field=mix(loam,pale,smoothstep(.12,.36,rowid));
+ field=mix(field,crop,smoothstep(.37,.67,rowid));
+ field=mix(field,grass,smoothstep(.70,.92,rowid));
+ // No high-contrast striping at grazing angles; row direction and spacing vary
+ // from plot to plot. Fine furrows resolve only within the near field.
+ float theta=(rowid-.5)*.71;
+ float across=a.x*cos(theta)+a.y*sin(theta);
+ float px=max(fwidth(p.x),fwidth(p.y));
+ float row=.5+.5*cos(6.283*(across/(.68+.48*rowid)+midtone*.17));
+ float ridge=(row-.5)*.049*(1.-smoothstep(.12,.49,px));
+ vec2 field_edge=min(fract(uvfield),1.-fract(uvfield))*vec2(82.,132.);
+ float bund=(1.-smoothstep(.4,1.25,min(field_edge.x,field_edge.y)))*(1.-smoothstep(.8,4.,px));
+ field=mix(field,vec3(.50,.468,.327),bund*.78);
+ field+=vec3(1.,.93,.79)*(.10*(detail.r-.5)+.20*midtone+.25*low+ridge);
+ ALBEDO=work_color(clamp(field,vec3(.1),vec3(.8)));ROUGHNESS=.99;
 }

@@ -14,6 +14,9 @@ const ROUTE_DATA: JSON = preload(BASE + "route.json")
 const ROAD_RELIEF: JSON = preload(BASE + "corridor-dem.json")
 const DISTRICT_CONTEXT: JSON = preload(BASE + "corridor-context.json")
 const CONTEXT: Script = preload(BASE + "corridor_context.gd")
+const HYDRO: Script = preload(BASE + "roadside_hydrology.gd")
+const HYDRO_DATA: JSON = preload(BASE + "roadside_hydrology.json")
+var hydro_count: Dictionary = {}
 var route_context: Node3D
 var corridor: Node3D
 var panj: Node3D
@@ -59,6 +62,10 @@ func _ready() -> void:
 		route_context.name = "MappedRoadsideContext"
 		add_child(route_context)
 		route_context.setup(DISTRICT_CONTEXT.data, corridor)
+		var drain: Node3D = HYDRO.new()
+		drain.name = "DocumentedWaterPoints"
+		add_child(drain)
+		hydro_count = drain.setup(HYDRO_DATA.data.duplicate(true), corridor)
 	else:
 		push_error("Panj corridor is unavailable: invalid route manifest")
 		corridor.free()
@@ -115,6 +122,7 @@ func _ready() -> void:
 	counts["corridor_m"] = corridor.length_m if is_instance_valid(corridor) else 0.0
 	counts["panj_destination"] = is_instance_valid(panj)
 	counts["roadside_candidates"] = route_context.admitted if is_instance_valid(route_context) else 0
+	counts["side_water"] = hydro_count
 	build_ok = true
 
 func height_local(x: float, z: float) -> float:

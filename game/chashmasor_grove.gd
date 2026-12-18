@@ -61,6 +61,7 @@ func configure(poses:Array[Transform3D],camera_source:Callable)->void:
 		var mm:=MultiMesh.new()
 		mm.transform_format=MultiMesh.TRANSFORM_3D
 		mm.use_custom_data=true
+		mm.use_colors=true
 		mm.mesh=meshes[mini(i,2)]
 		mm.instance_count=_poses.size()
 		mm.visible_instance_count=0
@@ -172,6 +173,7 @@ func _publish(i:int)->void:
 	for slot in members.size():
 		var tree:=members[slot]
 		mm.set_instance_transform(slot,_poses[tree])
+		mm.set_instance_color(slot,Color.WHITE)
 		mm.set_instance_custom_data(slot,_family[tree])
 		_writes+=1
 	mm.visible_instance_count=members.size()

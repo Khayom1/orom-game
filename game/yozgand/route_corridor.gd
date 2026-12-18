@@ -2,6 +2,7 @@ extends Node3D
 ## Visit-local. No save, global autoload, network, or player-state access.
 ## Scene metres: x east, z south; y relative to the village's DSM reference.
 ## Source coordinates are never scaled to make a nominal distance.
+const ROADSIDE_PROPS = preload("roadside_props.gd")
 const ROAD_SHADER = preload("route_surface.gdshader")
 const GROUND_SHADER = preload("route_ground.gdshader")
 const NATIVE_HALF := 960.0
@@ -58,6 +59,9 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 	road_mat.shader=ROAD_SHADER
 	post_mesh=_post_source()
 	ground_mat.shader=GROUND_SHADER
+	var shared_aggregate:Texture2D=preload("res://assets/yozgand_real/road_aggregate.webp")
+	road_mat.set_shader_parameter("aggregate_tile",shared_aggregate)
+	ground_mat.set_shader_parameter("aggregate_tile",shared_aggregate)
 	var raw_dist:=PackedFloat64Array([0.])
 	for i in range(1,input.size()):
 		raw_dist.append(raw_dist[-1]+_xz(input[i]).distance_to(_xz(input[i-1])))
@@ -129,6 +133,11 @@ func setup(route: Dictionary, terrain_sampler: Callable, existing_roads: Array =
 			cell_bounds.append(rect.grow(13.))
 			first=i+1;start_s=station[i+1]
 	_ready_to_stream=true
+	var roadside: Node3D = ROADSIDE_PROPS.new()
+	roadside.name = "RouteRoadsideDetails"
+	add_child(roadside)
+	if not roadside.setup(self):
+		roadside.queue_free()
 	return true
 
 func _append(p:Vector3,y:float,s:float)->void:
@@ -304,6 +313,7 @@ func _make_road(idx:int)->MeshInstance3D:
 	var v:=PackedVector3Array();var n:=PackedVector3Array();var uv:=PackedVector2Array();var colors:=PackedColorArray();var ids:=PackedInt32Array()
 	for i in range(interval.x,interval.y+1):
 		var ring:=_ring(i);var dir:=(frames[mini(i+1,frames.size()-1)]-frames[maxi(i-1,0)]).normalized()
+		var suppress_paint := ROADSIDE_PROPS.paint_suppression(station[i])
 		for j in ring.size():
 			v.append(ring[j])
 			var cross:Vector3=ring[mini(j+1,ring.size()-1)]-ring[maxi(j-1,0)]
@@ -312,7 +322,7 @@ func _make_road(idx:int)->MeshInstance3D:
 			var o:float=OFFSETS[j]
 			if j==2:o=-widths[i]
 			elif j==4:o=widths[i]
-			uv.append(Vector2(o,station[i]));colors.append(Color(widths[i]/8.,1. if station[i]>highway_stations.x and station[i]<highway_stations.y else 0.,0.))
+			uv.append(Vector2(o,station[i]));colors.append(Color(widths[i]/8.,1. if station[i]>highway_stations.x and station[i]<highway_stations.y else 0.,suppress_paint))
 		if i==interval.y or visible_interval[i]==0:continue
 		for j in range(6):
 			var a:=(i-interval.x)*7+j;var b:=a+7
@@ -362,6 +372,8 @@ func _add_delimiters(parent:MeshInstance3D,interval:Vector2i)->void:
 		if widths[i]<3.5 or visible_interval[i]==0 or s<1000.:continue
 		var t:float=(s-station[i])/(station[i+1]-station[i])
 		for j in [1,5]:
+			if ROADSIDE_PROPS.RECIPE.data.signs.any(func(sign: Dictionary) -> bool: return absf(float(sign.station_m)-s)<4.0 and int(sign.direction)==(1 if j==5 else -1)):
+				continue
 			var p:Vector3=_ring(i)[j].lerp(_ring(i+1)[j],t)
 			tr.append(Transform3D(Basis.IDENTITY,p))
 	if tr.is_empty():return
