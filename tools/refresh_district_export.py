@@ -16,6 +16,8 @@ DYNAMIC = (
     "assets/storefronts/*_far.scn", "assets/bazaar/*_near.glb",
     "assets/vehicles/audio/*.ogg", "assets/vehicles/audio/*.wav",
     "assets/phone/music/*.ogg", "assets/phone/icons/*.svg",
+    "assets/yozgand_sound/*.ogg", "assets/yozgand_sound/*.wav",
+    "assets/audio/bird_recorded.ogg", "assets/audio/bird_recorded_1.ogg", "assets/audio/step_water.ogg",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
     "assets/characters/player_arms.glb",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",

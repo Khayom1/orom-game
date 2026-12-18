@@ -10,6 +10,7 @@ const DistrictPhone = preload("res://game/yozgand/district_handset.gd")
 const DistrictHUDMap = preload("res://game/yozgand/district_minimap.gd")
 const DistrictFleet = preload("res://game/yozgand/district_fleet.gd")
 var fleet: Node3D
+var district_sound: Node
 var primary := false
 var handset: Node
 var district_map: Control
@@ -259,6 +260,7 @@ func _open(source: PackedScene) -> void:
 		world.add_child(fleet)
 		fleet.setup(self,world,visitor,visit_controls,layer_ui)
 		if is_instance_valid(light_preview):fleet.occupant_changed.connect(light_preview.set_vehicle_aboard)
+		_setup_district_sound(light_preview)
 	_queued_drive = false
 	if is_instance_valid(visit_drive) and (_app_paused or not _app_focused):
 		visit_drive.pause_inputs()
@@ -268,6 +270,23 @@ func _open(source: PackedScene) -> void:
 		world.call("set_visit_focus", _last_focus)
 		set_physics_process(true)
 	_report("")
+
+func _setup_district_sound(visual_clock:Node)->void:
+	const SOUND_PATH = "res://game/yozgand/district_sound.gd"
+	if not ResourceLoader.exists(SOUND_PATH):return
+	var script := load(SOUND_PATH) as Script
+	if script==null:return
+	district_sound=script.new()
+	district_sound.name="PanjDistrictSound"
+	world.add_child(district_sound)
+	district_sound.setup(world,visitor)
+	district_sound.set_period_source(func()->int:return int(visual_clock.mode) if is_instance_valid(visual_clock) else 0)
+	var local_mix:=_button("Садои ноҳия")
+	local_mix.name="DistrictAudio"
+	local_mix.toggle_mode=true
+	local_mix.button_pressed=true
+	local_mix.toggled.connect(district_sound.set_enabled)
+	options_rows.add_child(local_mix)
 
 func _start_drive()->void:
 	# Primary gameplay offers only the approved Astra art. Keep the separate

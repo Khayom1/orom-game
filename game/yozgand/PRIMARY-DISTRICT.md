@@ -82,3 +82,19 @@ view; resident/legacy grip behavior remains separate.
 rotation without wrist lag, skin contact and case/display clearance,
 front camera and pocket release. `qa/phone_hand_test.gd` retains the
 weighted-skin test for the player and resident at different headings.
+
+## Inland sound
+
+The native player's grounded footsteps select distinct recordings for
+paving, packed earth, gravel, grass, wood and rugs. Walking and heavier
+contacts draw from separate banks where available, avoid immediate sample
+repeats, and do not stack duplicate transients. Houses lower the outdoor
+room tone and change walking sound; night reduces wind and stops daylight
+sparrows. The system does not add fictitious crowds or trigger any bell
+on footsteps. A district-only sound switch is available in the menu.
+
+See the shipped [recording credits](../../assets/yozgand_sound/CREDITS.txt)
+and [source/edit manifest](../../assets/yozgand_sound/sources.json).
+The qa/yozgand_live_step_test.gd fixture drives the actual player,
+observes audio routing through its real foot contact signal, and checks
+muting and restoring the local mix in the default district.

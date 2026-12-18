@@ -161,3 +161,10 @@ Generator/runtime code retains the repository code terms.
 - Terrain color includes modified Copernicus Sentinel data (2026). Some authored tree placement follows historical ESA WorldCover tree-cover classes (CC BY 4.0), not a survey of existing individual trees.
 
 Detailed sources, dates, modifications and limits: [village](game/yozgand/SOURCES.md), [route](game/yozgand/ROUTE-SOURCES.md), [corridor surroundings](game/yozgand/BACKDROP-SOURCES.md), [drainage](game/yozgand/DRAINAGE-SOURCES.md), and [native terrain](assets/panj_yozgand_real/terrain/SOURCES.md).
+
+### Ёзғанд–Панҷ district audio
+
+The district includes CC0 footsteps and a shortened CC BY 3.0 inland wind
+loop. See [district recording credits](assets/yozgand_sound/CREDITS.txt) and
+[recording sources and edit provenance](assets/yozgand_sound/sources.json).
+The recordings are not presented as location recordings from Tajikistan.
