@@ -270,7 +270,9 @@ func _open(source: PackedScene) -> void:
 	_report("")
 
 func _start_drive()->void:
-	if is_instance_valid(fleet) and fleet.aboard:return
+	# Primary gameplay offers only the approved Astra art. Keep the separate
+	# legacy drive available in its old scene, not in this district's menu.
+	if primary:return
 	if is_instance_valid(visit_drive) or not is_instance_valid(world):return
 	visit_drive=Drive.new()
 	visit_drive.name="PrivatePanjDrive"
@@ -334,12 +336,6 @@ func _build_options() -> void:
 		_set_clean_view(true))
 	rows.add_child(photo)
 	if primary:
-		var drive := _button("Сафар бо мошин аз Ёзғанд")
-		drive.name="StartDistrictDrive"
-		drive.pressed.connect(func():
-			_show_options(false)
-			_start_drive())
-		rows.add_child(drive)
 		options_panel.hide()
 		return
 	back_button = _button("Бозгашт аз Ёзғанд")

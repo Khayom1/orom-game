@@ -60,13 +60,15 @@ def record(name, at, packed, raw, codec):
     return dict(file=name, offset=at, packed=len(packed), size=len(raw), sha256=sha(raw), codec=codec)
 
 
-def build(src, out):
+def build(src, out, full_yard=False):
     out.mkdir(parents=True, exist_ok=True)
     raw_manifest = (src / 'manifest.json').read_bytes()
     require(sha(raw_manifest) == ART_PIN, 'unverified LR127 manifest')
     manifest = json.loads(raw_manifest)
     result = dict(schema='orom.district.art/1', palette_hex=manifest['palette_hex'], models={})
     for name, row in sorted(manifest['models'].items()):
+        if name != 'opel_astra_g' and not full_yard:
+            continue
         art = {}
         result['models'][name] = dict(seat=row['seats']['driver'], radius=row['dimensions_m']['tire_outer_radius'], files=art)
         if name == 'opel_astra_g':
@@ -96,11 +98,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--generated', type=Path, help='Previously verified LR127 generated directory')
     parser.add_argument('--output', type=Path, default=PACKS)
+    parser.add_argument('--full-yard', action='store_true', help='Materialize all archived test families in an alternate --output directory')
     options = parser.parse_args()
+    if options.full_yard and options.output.resolve() == PACKS.resolve():
+        parser.error('--full-yard needs a separate --output directory')
     if options.generated:
-        build(options.generated, options.output)
+        build(options.generated, options.output, options.full_yard)
     else:
         with tempfile.TemporaryDirectory() as directory:
             stage = Path(directory) / 'stage'
             subprocess.run([sys.executable, str(SOURCE), '--output', str(stage)], check=True)
-            build(stage / 'generated', options.output)
+            build(stage / 'generated', options.output, options.full_yard)

@@ -53,14 +53,11 @@ func go()->void:
 	check(not ph.is_open and not ph.focus_mode and not ph.model.visible,"reversible pocket gesture")
 	check(s.viewport.get_camera_3d()==s.visitor.camera and not s.visit_controls.phone_focus,"camera and touch returned")
 	check(ph.camera_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED and ph.screen_viewport.render_target_update_mode==SubViewport.UPDATE_DISABLED,"no handset rendering when pocketed")
-	var choose:=s.options_rows.get_node("StartDistrictDrive") as Button
-	choose.pressed.emit()
-	await ticks(65)
-	check(is_instance_valid(s.visit_drive) and is_instance_valid(s.visit_drive.car),"optional stock car still loads in the independent district")
-	check(s.visit_drive.aboard,"stock drive preserved under primary menu")
-	s.visit_drive.input_action(&"exit_vehicle")
-	await ticks(5)
-	check(not s.visit_drive.aboard,"stock safe seat exit")
+	check(s.options_rows.get_node_or_null("StartDistrictDrive")==null and s.visit_drive==null,"no archived car entry in the primary menu")
+	if OS.get_environment("OROM_DISTRICT_PACK_ONLY")=="1":
+		check(not ResourceLoader.exists("res://assets/vehicles/sarband_4x4.glb"),"old stock car not packaged")
+		for model:String in ["daewoo_nexia","lada_niva_4x4","mercedes_s_class_1999","toyota_prado_120","vaz_2106","vaz_2107","vaz_2110"]:
+			check(not FileAccess.file_exists("res://assets/yozgand_fleet/%s.orom"%model),model+" absent from active package")
 	print("YOZGAND_PRIMARY_HANDSET ",checks-errors,"/",checks)
 	game.queue_free()
 	await process_frame

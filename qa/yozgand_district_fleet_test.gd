@@ -18,7 +18,7 @@ func run()->void:
 	var s:CanvasLayer=current_scene.get("session")
 	var f:Node3D=s.fleet
 	if f==null:quit(2);return
-	ok(f.parking_ready and f.cars.size()==24 and f.failures.is_empty(),"24 parked bodies: "+str(f.failures))
+	ok(f.parking_ready and f.cars.size()==1 and f.failures.is_empty(),"one gray Astra body: "+str(f.failures))
 	var tallies:Dictionary={}
 	var ids:Dictionary={}
 	var actor: Node3D=s.visitor
@@ -36,11 +36,11 @@ func run()->void:
 			q.shape=hull.shape;q.transform=hull.global_transform
 			q.collision_mask=1|4|8|16;q.exclude=[car.get_rid()]
 			ok(s.world.get_world_3d().direct_space_state.intersect_shape(q,1).is_empty(),"hull is clear of scene and other cars "+car.instance_id)
-	ok(ids.size()==24 and tallies.size()==8 and tallies.values().all(func(v:int):return v==3),"unique bodies, eight models, three paints")
+	ok(ids.size()==1 and tallies.get("opel_astra_g",0)==1 and f.cars[0].get_meta("paint_id","")=="gray","one Astra and its exact gray paint")
 	var cars:Array=f.cars
-	if cars.size()!=24:quit(1);return
+	if cars.size()!=1:quit(1);return
 	var car:RigidBody3D=cars[0]
-	var target:Vector3=f._exit_point(car,-1.)
+	var target:Vector3=f.door_position(car,0)
 	actor.global_position=target+Vector3.UP*.06
 	actor.last_safe_position=actor.global_position
 	await ticks(4)
@@ -59,7 +59,7 @@ func run()->void:
 	await ticks(90)
 	s.visit_controls.keyboard_keys.erase(KEY_SPACE)
 	ok(start.distance_to(car.global_position)>.35 and peak>.45,"real movement / wheel torque: "+str(car.observed()))
-	ok(cars.slice(1).all(func(c:RigidBody3D):return c.freeze),"only driven car active")
+	ok(not car.freeze and f.is_driver(),"one occupied driver owns motion")
 	s.visit_controls.action_requested.emit(&"exit_vehicle")
 	await ticks(8)
 	ok(not f.aboard and car.freeze and not s.visit_controls.vehicle_mode,"safe exit and park")

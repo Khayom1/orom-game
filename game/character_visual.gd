@@ -302,6 +302,31 @@ func _play(clip: String, blend: float = 0.24, speed: float = 1.0) -> void:
 		arms_animator.speed_scale = speed
 
 
+func set_instant_vehicle_pose(seated: bool, hold_pose := false) -> void:
+	# A district car seat is a pose, not the on-foot chair entry action.
+	# Synchronize the flag before update_motion so it cannot enqueue that clip.
+	_sitting = seated
+	action_name = ""
+	_action_time = 0.0
+	_action_duration = 0.0
+	action_progress = 0.0
+	_event_sent = false
+	_has_interaction_target = false
+	_drive_weight = 0.0
+	_drive_desired = 0.0
+	if not ready_for_animation:
+		return
+	active_clip=""
+	_play("sit_chair_idle" if seated else "idle", 0.0)
+	animator.seek(0.0,true)
+	if arms_animator != null:
+		arms_animator.seek(0.0,true)
+	if hold_pose:
+		animator.pause()
+		if arms_animator != null:
+			arms_animator.pause()
+
+
 func update_motion(delta: float, velocity: Vector3, sitting: bool, in_water: bool,
 		on_floor: bool, yaw: float, first_person: bool, exertion: float = 0.0) -> void:
 	if not ready_for_animation:

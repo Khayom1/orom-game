@@ -17,7 +17,7 @@ DYNAMIC = (
     "assets/vehicles/audio/*.ogg", "assets/vehicles/audio/*.wav",
     "assets/phone/music/*.ogg", "assets/phone/icons/*.svg",
     "assets/phone/wallpaper.svg", "assets/characters/player.glb",
-    "assets/characters/player_arms.glb", "assets/vehicles/sarband_4x4.glb",
+    "assets/characters/player_arms.glb",
     "game/yozgand/*.gd", "game/yozgand/*.gdshader",
     "game/yozgand/*.gdshaderinc", "game/yozgand/*.json",
     "game/yozgand/fleet/runtime/*/*.gd", "game/yozgand/fleet/runtime/*/*.json",
@@ -26,6 +26,7 @@ DYNAMIC = (
 # shared avatar script still documents other rigs for the archived game.
 LEGACY_ACTORS = {"assets/characters/"+name+".glb" for name in (
     "companion", "visitor", "manizha", "kamol", "nilufar", "firuz")}
+ARCHIVED_MODELS = {"assets/vehicles/sarband_4x4.glb"}
 EXCLUDED = {
     "game/main.tscn", "game/main.gd", "game/product_world.gd",
     "game/rural_life.gd", "game/village_residents.gd",
@@ -56,10 +57,10 @@ def main():
             if not dep.is_relative_to(ROOT) or not dep.is_file():
                 continue
             relative=dep.relative_to(ROOT).as_posix()
-            if relative not in files and relative not in LEGACY_ACTORS:
+            if relative not in files and relative not in LEGACY_ACTORS and relative not in ARCHIVED_MODELS:
                 files.add(relative)
                 todo.append(relative)
-    assert files.isdisjoint(EXCLUDED | LEGACY_ACTORS), files & (EXCLUDED | LEGACY_ACTORS)
+    assert files.isdisjoint(EXCLUDED | LEGACY_ACTORS | ARCHIVED_MODELS), files & (EXCLUDED | LEGACY_ACTORS | ARCHIVED_MODELS)
     cfg=ROOT/"export_presets.cfg"
     new="export_files=PackedStringArray("+", ".join(json.dumps("res://"+p) for p in sorted(files))+")"
     source,count=re.subn(r"^export_files=.*$",lambda _:new,cfg.read_text(),count=1,flags=re.MULTILINE)

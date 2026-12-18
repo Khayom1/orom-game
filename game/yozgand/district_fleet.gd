@@ -1,5 +1,5 @@
 extends Node3D
-## One controllable district driver, 23 parked bodies. Does not use the
+## Parked district vehicles, with one driver or passenger at a time. Does not use the
 ## old coast, change its save, or run the prototype's LAN/yard scene.
 signal occupant_changed(aboard:bool)
 const Vehicle=preload("res://game/yozgand/fleet/runtime/stage/stage_vehicle.gd")
@@ -9,11 +9,29 @@ const Roster=preload("res://game/yozgand/district_fleet_roster.json")
 const MODELS:={"opel_astra_g":"Opel Astra G","mercedes_s_class_1999":"Mercedes S320","lada_niva_4x4":"Niva 4×4","toyota_prado_120":"Prado 120","vaz_2107":"ВАЗ‑2107","vaz_2110":"ВАЗ‑2110","vaz_2106":"ВАЗ‑2106","daewoo_nexia":"Daewoo Nexia"}
 const WORLD_MASK:=1|2|4|8|16
 const LAND_MASK:=1
+# Premium Astra authoring in prototypes/astra_studio/body.py: Lever centres
+# at longitudinal .098/.978 m; stage_visual.gd registers the premium mesh at
+# -.037 m. Width and height are the authored belt/width values at each lever.
+const ASTRA_HANDLE_Z:=[.061,.941]
+const ASTRA_HANDLE_Y:=[.74539,.79379]
+const ASTRA_HANDLE_X:=[.859356,.851171]
+# Premium actor acceptance hip (-.36,.527,.042), adjusted for mount and chair
+# rig; mirrored front passenger. Rear squabs at x=+/-.405 z=.777 (pre-mount)
+# and top y~.47 in prototypes/astra_studio/seating.py, not generic sedan seats.
+const ASTRA_SEATS:=[Vector3(-.36,.446,.005),Vector3(.36,.446,.005),Vector3(-.405,.47,.74),Vector3(.405,.47,.74)]
+const SEAT_NAMES:=["ронанда","мусофири пеш","мусофири қафои чап","мусофири қафои рост"]
+# Unlike the archived vehicle's foot anchor, LR-127 supplies a *cushion*.
+# Snapshot of the real sit_chair_idle rig: hip +.591m high and +.460m behind root.
+const SEATED_VISUAL_OFFSET:=Vector3(0.,-.51,-.46)
+const CABIN_EYE:=Vector3(0.,.80,-.11)
+const MAX_DOOR_REACH:=1.55
 var cars:Array[RigidBody3D]=[]
 var failures:Array[String]=[]
 var parking_ready:=false
 var aboard:=false
 var selected:RigidBody3D
+var selected_seat:=-1
+var seat_index:=-1
 var current:RigidBody3D
 var actor:CharacterBody3D
 var controls:Control
@@ -54,7 +72,7 @@ func setup(owner:CanvasLayer,world:Node3D,player:CharacterBody3D,hud:Control,lay
 		parking_ready=true
 		return
 	_slots=parking.data.get("slots",[])
-	if _slots.size()!=Roster.data.vehicles.size() or _slots.size()!=24:
+	if _slots.size()!=Roster.data.vehicles.size() or _slots.is_empty():
 		failures.append("district stall count")
 		parking_ready=true
 		return
@@ -74,7 +92,13 @@ func tick(delta:float,legacy:Node)->void:
 		for car in cars:
 			car.far_visual(car!=current and eye.distance_squared_to(car.global_position)>26.0*26.0)
 	if aboard:
-		_drive(delta)
+		if is_driver():
+			_sync_seat(delta)
+			_drive(delta)
+		else:
+			# Seated in a static body. Only the camera needs updating: no powertrain
+			# inputs, skeleton animation ticks or per-frame occupancy writes.
+			_update_camera(delta)
 	elif (not is_instance_valid(legacy) or not legacy.aboard and legacy._phase>=2):
 		_update_near(is_instance_valid(legacy))
 	_notice=maxf(0.,_notice-delta)
@@ -141,44 +165,103 @@ func _place(i:int)->void:
 	car.freeze=true
 	car.set_meta("map_name",MODELS[row.model_key])
 	car.set_meta("initial_slot",i)
+	car.set_meta("paint_id",row.paint)
 	car.set_meta("hull_dims",dims)
 	add_child(car)
+	if car.model_key=="opel_astra_g":_register_cabin(car)
 	car.set_process(false)
 	cars.append(car)
 	car.far_visual(true)
 
+func is_driver()->bool:
+	return aboard and seat_index==0
+
+func _register_cabin(car:RigidBody3D)->void:
+	var visual_root:Node3D=car.get_node("FleetVisual")
+	var points:Array[Marker3D]=[]
+	for i:int in ASTRA_SEATS.size():
+		var marker:=visual_root.get_node("DriverSeat") as Marker3D if i==0 else Marker3D.new()
+		if i>0:
+			marker.name=["DriverSeat","FrontPassengerSeat","RearLeftSeat","RearRightSeat"][i]
+			visual_root.add_child(marker)
+		marker.position=ASTRA_SEATS[i]
+		points.append(marker)
+	car.set_meta("district_seat_markers",points)
+
+func _seat_local(car:RigidBody3D,seat:int)->Vector3:
+	var points:Array=car.get_meta("district_seat_markers")
+	var marker:Marker3D=points[seat]
+	return car.get_visual_datum_local_m()+marker.position
+
+func _side(seat:int)->float:
+	return -1. if seat%2==0 else 1.
+
+func _handle_local(seat:int)->Vector3:
+	var row:=0 if seat<2 else 1
+	return Vector3(_side(seat)*float(ASTRA_HANDLE_X[row]),float(ASTRA_HANDLE_Y[row]),float(ASTRA_HANDLE_Z[row]))
+
+func _door_point(car:RigidBody3D,seat:int)->Vector3:
+	var h:=_handle_local(seat)
+	var dims:Vector3=car.get_meta("hull_dims")
+	var datum:Vector3=car.get_visual_datum_local_m()
+	return car.to_global(datum+Vector3(_side(seat)*(dims.x*.5+.63),0.,h.z))
+
+# Exterior interaction standing point in world space; indexed FL, FR, RL, RR.
+func door_position(car:RigidBody3D,seat:int)->Vector3:
+	return _door_point(car,seat) if seat>=0 and seat<4 else Vector3.INF
+
+# Existing callers requesting a side without a row use the front door.
+func _exit_point(car:RigidBody3D,side:float)->Vector3:
+	return _door_point(car,0 if side<0. else 1)
+
+func _find_near()->void:
+	selected=null;selected_seat=-1
+	var nearest:=INF
+	for car in cars:
+		if car.model_key!="opel_astra_g" or not car.freeze or actor.global_position.distance_squared_to(car.global_position)>16.:continue
+		var datum:Vector3=car.get_visual_datum_local_m()
+		var at:Vector3=car.to_local(actor.global_position)-datum
+		var dims:Vector3=car.get_meta("hull_dims")
+		# A tap through the cabin, bumper, opposite door, or upper floor cannot board.
+		if absf(at.x)<dims.x*.5-.04 or absf(at.y)>.85:continue
+		var front:=0 if at.x<0. else 1
+		for seat:int in [front,front+2]:
+			var h:=_handle_local(seat)
+			if absf(at.z-h.z)>.74:continue
+			var reach:=Vector2(at.x-h.x,at.z-h.z).length_squared()
+			if reach>=MAX_DOOR_REACH*MAX_DOOR_REACH or reach>=nearest:continue
+			# Check the visible handle, not the opposite side of a bounding box.
+			var ray:=PhysicsRayQueryParameters3D.create(actor.global_position+Vector3.UP*.93,car.to_global(datum+h),WORLD_MASK,[actor.get_rid(),car.get_rid()])
+			if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
+			nearest=reach;selected=car;selected_seat=seat
+
 func _update_near(legacy_exists:bool)->void:
-	selected=null
-	if controls.menu_open or controls.phone_focus:
+	if controls.menu_open or controls.phone_focus or (legacy_exists and controls.context_action==&"vehicle_enter"):
+		selected=null;selected_seat=-1
 		if controls.context_action==&"district_vehicle_enter":_context(&"","")
 		return
-	if legacy_exists and controls.context_action==&"vehicle_enter":return
-	var nearest:=2.45*2.45
-	for car in cars:
-		if actor.global_position.distance_squared_to(car.global_position)>18.:continue
-		var door:=_exit_point(car,-1.0)
-		var d:=actor.global_position.distance_squared_to(door)
-		if d<nearest and absf(actor.global_position.y-door.y)<1.60:
-			nearest=d;selected=car
+	_find_near()
 	if selected!=null:
-		_context(&"district_vehicle_enter","Савор: "+str(selected.get_meta("map_name")))
+		_context(&"district_vehicle_enter","Савор: %s · %s"%[selected.get_meta("map_name"),SEAT_NAMES[selected_seat]])
 	elif controls.context_action==&"district_vehicle_enter":
 		_context(&"","")
 
 func _context(action:StringName,label:String)->void:
 	if controls.context_action==action and controls.context_label==label:return
-	controls.context_action=action;controls.context_label=label;controls.context_icon="hand";controls.queue_redraw()
-
-func _exit_point(car:RigidBody3D,side:float)->Vector3:
-	var dims:Vector3=car.get_meta("hull_dims")
-	var seat:Vector3=car.seat_marker_local()
-	var ground_local:Vector3=car.get_visual_datum_local_m()
-	return car.to_global(Vector3(side*(dims.x*.5+.63),ground_local.y,seat.z))
+	controls.context_action=action;controls.context_label=label
+	controls.context_icon="vehicle_door" if action==&"district_vehicle_enter" else "hand"
+	controls.queue_redraw()
 
 func input_action(action:StringName)->bool:
 	if not aboard:
-		if action==&"district_vehicle_enter" and is_instance_valid(selected):
-			_board(selected)
+		if action==&"district_vehicle_enter":
+			if not controls.enabled or controls.menu_open or controls.phone_focus or controls.context_action!=action:return true
+			var shown:=selected
+			var shown_seat:=selected_seat
+			_find_near()
+			if is_instance_valid(shown) and shown==selected and shown_seat==selected_seat:
+				_board(shown,shown_seat)
+			else:_update_near(false)
 			return true
 		return false
 	if action==&"exit_vehicle":
@@ -186,11 +269,13 @@ func input_action(action:StringName)->bool:
 		return true
 	if action==&"camera":
 		_interior=not _interior
+		if not is_driver():actor.avatar.set_first_person(_interior)
 		return true
 	if action==&"phone":
 		_message("Барои истифодаи телефон аввал аз мошин фароед.")
 		return true
-	return false
+	# Never let riding inputs fall through to on-foot actions or another chassis.
+	return action in [&"accelerate",&"brake",&"steer",&"reverse",&"horn",&"lights",&"jump",&"secondary",&"district_vehicle_enter",&"vehicle_enter"]
 
 func pause_inputs(paused:bool)->void:
 	if paused==_paused:return
@@ -201,14 +286,17 @@ func pause_inputs(paused:bool)->void:
 func _message(s:String)->void:
 	_alert.text=s;_notice=3.
 
-func _board(car:RigidBody3D)->void:
+func _board(car:RigidBody3D,seat:int)->void:
 	if controls.menu_open or controls.phone_focus or aboard:return
 	if is_instance_valid(session.handset):session.handset.pocket()
-	current=car
+	current=car;seat_index=seat;aboard=true;selected=null;selected_seat=-1
 	current.far_visual(false)
-	current.freeze=false
-	current.sleeping=false
-	current.set_process(true)
+	if is_driver():
+		current.freeze=false
+		current.sleeping=false
+		current.set_process(true)
+	else:
+		current.request_control(0.,1.,0.,true,0.)
 	_saved=current.global_transform
 	_bad_ticks=0;_look=Vector2.ZERO;_interior=false
 	_first_person=actor.first_person
@@ -217,8 +305,10 @@ func _board(car:RigidBody3D)->void:
 	actor.enabled=false
 	actor.collision_shape.set_deferred("disabled",true)
 	actor.avatar.set_first_person(false)
-	aboard=true
-	controls.vehicle_mode=true;controls.driver_controls=true;controls.reverse_selected=false
+	actor.avatar.set_swimming(false)
+	actor.avatar.set_instant_vehicle_pose(true,not is_driver())
+	_sync_seat(0.,true)
+	controls.vehicle_mode=true;controls.driver_controls=is_driver();controls.reverse_selected=false
 	_context(&"","")
 	controls.reset_input();controls.queue_redraw()
 	if not is_instance_valid(camera):
@@ -234,16 +324,27 @@ func _leave()->void:
 	if not aboard or current.linear_velocity.length()>.70 or current.global_basis.y.dot(Vector3.UP)<.70:
 		_message("Пеш аз фаромадан мошинро боздоред.");return
 	var at:=Vector3.INF
-	for side in [-1.,1.]:
-		var point:=_exit_point(current,side)
-		var hit:=_ground(Vector2(point.x,point.z),[actor.get_rid(),current.get_rid()])
-		if hit.is_empty():continue
-		var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
-		var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule
-		q.transform.origin=hit.position+Vector3.UP*.88
-		q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
-		if get_world_3d().direct_space_state.intersect_shape(q,1).is_empty() and land.valid_visit_position(hit.position):
-			at=hit.position+Vector3.UP*.04;break
+	var chosen:=-1
+	var capsule:=CapsuleShape3D.new();capsule.radius=.28;capsule.height=1.68
+	var q:=PhysicsShapeQueryParameters3D.new();q.shape=capsule;q.collision_mask=WORLD_MASK;q.exclude=[actor.get_rid()]
+	var space:=get_world_3d().direct_space_state
+	for door:int in [seat_index,seat_index^1]:
+		# Try three short alternatives at this door (never the adjacent row)
+		# before considering the opposite side. A wall between door and free
+		# patch cannot be jumped through: check the path as well as the capsule.
+		var anchor:=_door_point(current,door)
+		var datum:Vector3=current.get_visual_datum_local_m()
+		var handle:Vector3=current.to_global(datum+_handle_local(door))
+		for offset:Vector2 in [Vector2.ZERO,Vector2(.25,0.),Vector2(.15,-.27),Vector2(.15,.27)]:
+			var point:=anchor+current.global_basis*Vector3(_side(door)*offset.x,0.,offset.y)
+			var hit:=_ground(Vector2(point.x,point.z),[actor.get_rid(),current.get_rid()])
+			if hit.is_empty() or not land.valid_visit_position(hit.position):continue
+			q.transform.origin=hit.position+Vector3.UP*.88
+			if not space.intersect_shape(q,1).is_empty():continue
+			var path:=PhysicsRayQueryParameters3D.create(handle,q.transform.origin,WORLD_MASK,[actor.get_rid(),current.get_rid()])
+			if not space.intersect_ray(path).is_empty():continue
+			at=hit.position+Vector3.UP*.04;chosen=door;break
+		if chosen!=-1:break
 	if not at.is_finite():
 		_message("Барои фаромадан ҷои бехатар нест.");return
 	current.request_control(0.,1.,0.,true,0.)
@@ -252,20 +353,27 @@ func _leave()->void:
 	actor.global_position=at;actor.last_safe_position=at
 	actor.yaw=current.global_rotation.y
 	actor.enabled=true;actor.first_person=_first_person
+	actor.avatar.set_instant_vehicle_pose(false)
 	actor.avatar.set_first_person(_first_person)
 	actor.avatar.position=Vector3.ZERO
 	actor.collision_shape.set_deferred("disabled",false)
 	actor.reset_motion();actor.camera.make_current()
 	controls.vehicle_mode=false;controls.driver_controls=false;controls.reverse_selected=false
 	controls.reset_input();controls.queue_redraw()
-	current=null;aboard=false;occupant_changed.emit(false)
+	if chosen!=seat_index:_message("Дар ин тараф ҷой нест. Аз дари муқобил фаромадед.")
+	current=null;seat_index=-1;aboard=false;occupant_changed.emit(false)
+
+func _sync_seat(delta:float,snap:=false)->void:
+	var forward:Vector3=-current.global_basis.z
+	actor.global_position=current.to_global(_seat_local(current,seat_index))
+	actor.yaw=atan2(-forward.x,-forward.z)
+	actor.avatar.global_position=actor.global_position+current.global_basis*SEATED_VISUAL_OFFSET
+	if snap:actor.avatar.rotation.y=actor.yaw+PI
+	if is_driver():actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,actor.yaw,_interior)
 
 func _drive(delta:float)->void:
+	if not is_driver():return
 	var at:=current.global_position
-	var forward:Vector3=-current.global_basis.z
-	actor.global_position=current.to_global(current.seat_marker_local())
-	actor.yaw=atan2(-forward.x,-forward.z)
-	actor.avatar.update_motion(delta,Vector3.ZERO,true,false,true,actor.yaw,_interior)
 	var speed:Vector3=current.linear_velocity
 	var ahead:=at+Vector3(speed.x,0,speed.z)*.46
 	var valid:bool=land.valid_visit_position(ahead)
@@ -294,7 +402,7 @@ func _update_camera(delta:float)->void:
 	_look.y=clampf(_look.y-look.y*.0022,-.48,.48)
 	var basis:=Basis(Vector3.UP,current.global_rotation.y)
 	if _interior:
-		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,_look.y),current.to_global(current.seat_marker_local()+Vector3(0,.62,-.13)))
+		camera.global_transform=Transform3D(basis*Basis(Vector3.UP,_look.x)*Basis(Vector3.RIGHT,_look.y),current.to_global(_seat_local(current,seat_index)+CABIN_EYE))
 	else:
 		var center:Vector3=current.global_position+Vector3.UP*.67
 		var want:=center+basis*Vector3(0,1.86-_look.y*2.,5.72).rotated(Vector3.UP,_look.x)

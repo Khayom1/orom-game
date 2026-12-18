@@ -1,30 +1,11 @@
 {
   "schema": 1,
-  "description": "Yozgand, original street-side parking. Metres in local X/Z; yaw in Godot degrees; order matches the vehicle registry. Entry 0 is east of the player in their initial view.",
+  "description": "The previously verified gray Astra bay east of the village walking spawn, metres and Godot yaw degrees.",
   "slots": [
-    {"x": -133.158, "z": -11.868, "yaw_deg": 4.095},
-    {"x": -165.475, "z": -9.554, "yaw_deg": 4.095},
-    {"x": -170.263, "z": -9.211, "yaw_deg": 4.095},
-    {"x": -128.37, "z": -12.211, "yaw_deg": 4.095},
-    {"x": -175.051, "z": -8.868, "yaw_deg": 4.095},
-    {"x": -121.362, "z": -26.347, "yaw_deg": -175.905},
-    {"x": -179.838, "z": -8.525, "yaw_deg": 4.095},
-    {"x": -184.626, "z": -8.183, "yaw_deg": 4.095},
-    {"x": -189.414, "z": -7.84, "yaw_deg": 4.095},
-    {"x": -194.202, "z": -7.497, "yaw_deg": 4.095},
-    {"x": -147.494, "z": 38.04, "yaw_deg": -177.598},
-    {"x": -152.29, "z": 38.241, "yaw_deg": -177.598},
-    {"x": -142.698, "z": 37.839, "yaw_deg": -177.598},
-    {"x": -206.344, "z": -20.263, "yaw_deg": -175.905},
-    {"x": -157.085, "z": 38.442, "yaw_deg": -177.598},
-    {"x": -137.902, "z": 37.638, "yaw_deg": -177.598},
-    {"x": -161.881, "z": 38.644, "yaw_deg": -177.598},
-    {"x": -133.107, "z": 37.436, "yaw_deg": -177.598},
-    {"x": -211.132, "z": -19.92, "yaw_deg": -175.905},
-    {"x": -86.785, "z": -14.525, "yaw_deg": 90.348},
-    {"x": -221.209, "z": -19.55, "yaw_deg": 179.051},
-    {"x": -78.785, "z": -14.574, "yaw_deg": 90.348},
-    {"x": -221.434, "z": -5.952, "yaw_deg": -0.949},
-    {"x": -226.008, "z": -19.63, "yaw_deg": 179.051}
+    {
+      "x": -133.158,
+      "z": -11.868,
+      "yaw_deg": 4.095
+    }
   ]
 }

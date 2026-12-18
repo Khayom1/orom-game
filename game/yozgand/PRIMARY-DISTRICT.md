@@ -1,8 +1,8 @@
 # Primary OROM district
 
 The normal game entry point is the original walking start in Ёзғанд.
-Панҷ remains a continuous 7.198 km journey from the village; the menu
-offers the existing stock district car. No old coastal world is
+Панҷ remains a continuous 7.198 km journey from the village. The
+primary district offers one gray Opel Astra G. No old coastal world is
 instantiated, paused in the background, or shipped in the district
 Android resource package. The separate GitHub ref
 `archive/orom-coast-before-yozgand-primary` preserves the full old scene,
@@ -22,8 +22,7 @@ The Android preset includes only the district and the assets it uses,
 plus the documented selected dynamically loaded models. Refresh with
 `python3 tools/refresh_district_export.py` after adding dynamic content.
 The headless script `qa/yozgand_primary_handset_test.gd` verifies the
-normal launch, touch action, grip/focus, route map, lens lifecycle and
-car boarding/exit. Use `OROM_DISTRICT_PACK_ONLY=1` when running this
+normal launch, touch action, grip/focus, route map and lens lifecycle. Use `OROM_DISTRICT_PACK_ONLY=1` when running this
 script from outside the checkout against the exported .pck to check
 that old scenes and unused resident models are absent. The Android
 resource pack is not an installable APK or a Galaxy A35 test.
@@ -45,32 +44,26 @@ exercise the stock startup, actual viewport touch/mouse events, map
 coordinates, tap/cancel, panning, pinching, ×, and returning to gameplay.
 No physical Android multitouch test is claimed.
 
-## Spawn-area parking fleet
+## Gray Astra and instant seating
 
-The village now has 24 separate drivable cars, eight model families and
-three paints per family, staged 17.6–76.1 m from the walking spawn.
-The first eastbound parking bay, visible in the initial viewing
-direction, holds an Opel Astra G. Cars begin frozen and keep solid
-collision; walking up to a driver's door presents the normal context
-control. Only a boarded vehicle runs its powertrain integrator and
-animated wheels. The original optional Sarband 4×4 remains in the menu.
+Only the gray Opel Astra G Classic II (2007) is active. It is parked to
+the east, about 18 metres from the player spawn, in the previously
+verified parking bay. The other simpler car prototypes and alternate
+paint examples remain in `archive/yozgand-24-car-fleet` and the original authoring fixtures; their art
+and the old optional Sarband car do not ship in the primary Android
+resource pack.
 
-The actual approved site layout preserves the main roads, house and
-civic approaches. Native collision/ground verification checks every
-bay, every pair of parking envelopes, and all 120 support rays. Minimum
-spacing is 1.099 m between the deliberately wider reserved envelopes;
-no scene geometry is deleted. The district's 79 runtime checks mount
-the eight trims, see 24 individual bodies, test hull clearance, and
-use the actual controls to board, move, brake and safely exit an Astra.
-The parking oracle has 662 checks and 276 pair comparisons.
+Walk up to any of the four real doors to see its own entry button.
+Press once to claim the seat immediately without a boarding animation.
+The avatar snaps to an idle seated pose (held without an animation loop
+for parked passengers), and the normal exit still
+requires a safe capsule-sized space. Only the front-left driver seat
+has steering, pedals, reverse and driving controls. Passengers cannot
+move the car, even if they try those keyboard or touch inputs.
 
-Shared model meshes keep all three paints efficient. The premium Astra
-uses its authored medium and distant geometry; the heaviest display
-mesh from its authoring project is not bundled. The other seven use
-the existing public LR-127 model-family geometry with its near/far
-variants. The 1.33 MB packed art is reproducible with
-`python3 tools/materialize_district_fleet_art.py`. Original car
-chassis/gearbox/condition logic is reused without the synthetic test
-yard, old identifiers, vehicle owners, LAN or external network service.
-No physical Android performance, final exterior-art approval, or APK
-release is implied by these Linux native checks.
+The authored Astra medium/distant meshes are shared; no authoring mesh,
+prototype yard, old players, network service or old save is loaded.
+Run `qa/yozgand_fleet_seats_test.gd` for door-by-door tests and
+`qa/yozgand_district_fleet_test.gd` for real district collision,
+boarding, moving and braking. Physical Android performance and APK
+release have not been verified here.
