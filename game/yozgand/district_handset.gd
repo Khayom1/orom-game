@@ -47,7 +47,7 @@ func _changed(open:bool,focused:bool)->void:
 
 func _sync_grip(delta:float)->void:
 	if phone.sync_held_pose(delta,actor.avatar.global_rotation.y-PI):
-		actor.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis())
+		actor.avatar.set_phone_pose(phone.hand_target(),phone.grip_weight,phone.grip_basis(),true)
 
 func _physics_process(_delta:float)->void:
 	if not is_instance_valid(phone):return

@@ -64,6 +64,7 @@ var _phone_weight := 0.0
 var _phone_desired := 0.0
 var _phone_basis := Basis.IDENTITY
 var _phone_camera_active := false
+var _phone_relaxed_grip := false
 var _drive_targets: Array[Vector3] = []
 var _drive_weight := 0.0
 var _drive_desired := 0.0
@@ -193,7 +194,8 @@ func set_phone_camera_active(active:bool, regular_first_person:bool) -> void:
 	_phone_camera_active=active
 	set_first_person(regular_first_person and not active)
 
-func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY) -> void:
+func set_phone_pose(target: Vector3, weight: float, grip_basis:=Basis.IDENTITY, relaxed_grip:=false) -> void:
+	_phone_relaxed_grip=relaxed_grip
 	_phone_target = target
 	_phone_desired = clampf(weight,0.0,1.0)
 	_phone_basis=grip_basis
@@ -211,7 +213,9 @@ func phone_contact_ready(target: Vector3, handset: Transform3D) -> bool:
 	for finger:Dictionary in _bones.grip_R:
 		var pose:=skeleton.get_bone_global_pose(int(finger.index))
 		var at:=inverse*(skeleton.global_transform*(pose.origin+pose.basis.x*.010))
-		if at.z>-.003:return false
+		# A lower-edge brace may sit at glass depth outside the screen.
+		if at.z>-.003 and (not _phone_relaxed_grip or (absf(at.x)<PhoneModel.SCREEN.x*.5 and absf(at.y)<PhoneModel.SCREEN.y*.5)):
+			return false
 	return true
 
 
@@ -491,7 +495,10 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 			pose.basis=pose.basis.orthonormalized().slerp(grip,_phone_weight)
 			rig.set_bone_global_pose(wrist,pose)
 		_grip_fingers(rig,bones,"R",0.28,_phone_weight)
-		_phone_finger_contacts(rig,bones,_phone_weight)
+		if _phone_relaxed_grip and model_index==0:
+			_phone_relaxed_contacts(rig,bones,_phone_weight)
+		else:
+			_phone_finger_contacts(rig,bones,_phone_weight)
 		# The authored texting clip raises BOTH arms. Its unused left forearm
 		# crossed the close handset camera and occluded the touch screen/selfie.
 		# Rest that hand alongside the body while the user operates the screen.
@@ -526,6 +533,28 @@ func _apply_additive(rig: Skeleton3D, bones: Dictionary, delta: float,
 		_stone_carry_pose(rig,bones)
 	elif jump_pose.balance_weight > 0.001:
 		jump_pose.apply_balance(self, rig, bones)
+
+
+func _phone_relaxed_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:
+	var grip := Transform3D(_phone_basis,_phone_target-_phone_basis*PhoneModel.GRIP_OFFSET)
+	var case_frame := grip*PhoneModel.player_grip_frame(true).affine_inverse()
+	var inverse := case_frame.affine_inverse()
+	# First three fingers run almost parallel down the back. The little
+	# finger approaches the lower rim from below. These are distal-joint
+	# goals, not fingertip positions: keep the final phalanx on the same
+	# diagonal instead of bending it sharply back toward the knuckles.
+	var direction := Vector3(-.46,1.,0.).normalized()
+	var little_direction := Vector3(-.50,.78,0.).normalized()
+	for digit in range(1,5):
+		var id := rig.find_bone("Bip01 R Finger%d"%digit)
+		if id<0:continue
+		var axis := little_direction if digit==4 else direction
+		var joint:Vector3 = inverse*(rig.global_transform*rig.get_bone_global_pose(id)).origin
+		var goal:Vector3 = joint+axis*[0.,.059,.067,.062,.047][digit]
+		goal.z=[0.,-.011,-.010,-.010,-.009][digit]
+		_place_digit(rig,bones,"R",digit,case_frame*goal,-case_frame.basis.z,case_frame.basis*axis,weight)
+	# Thumb opposes the back pads from the side, outside the touch surface.
+	_place_digit(rig,bones,"R",0,case_frame*Vector3(.046,-.063,-.007),_phone_thumb_pole(rig,bones),case_frame.basis*Vector3(-.18,1.,0.).normalized(),weight)
 
 
 func _phone_finger_contacts(rig: Skeleton3D, bones: Dictionary, weight: float) -> void:

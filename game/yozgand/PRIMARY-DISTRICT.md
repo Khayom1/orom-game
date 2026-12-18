@@ -98,3 +98,11 @@ and [source/edit manifest](../../assets/yozgand_sound/sources.json).
 The qa/yozgand_live_step_test.gd fixture drives the actual player,
 observes audio routing through its real foot contact signal, and checks
 muting and restoring the local mix in the default district.
+
+The final rear-view pose lays the index, middle and ring fingers in
+separate diagonal lanes rather than forcing all digits toward the back
+glass. The thumb opposes the side edge and the little finger supports
+the lower rim. The native regression measures lane order and separation,
+proximal and distal bends, preserved phalanx lengths, back-pad gaps,
+glass and lens clearance, and the retracted pocket state. The same
+gameplay avatar is photographed at a matching camera angle for comparison.

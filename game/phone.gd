@@ -85,6 +85,7 @@ var save_directory:="user://phone"
 
 func setup(body: Node3D, climate_model: RefCounted, audio: Node = null, world_life: Node = null, buildings: Node = null) -> void:
 	name="Phone"
+	_grip_frame=PhoneModel.player_grip_frame(is_instance_valid(district_world))
 	player=body;climate=climate_model;soundscape=audio;life=world_life;lodges=buildings
 	store.location_title=phone_location()
 	store.setup(save_directory)

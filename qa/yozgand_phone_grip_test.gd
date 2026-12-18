@@ -22,17 +22,55 @@ func inspect(a:Node3D,p:Node3D,vertices:Array[Dictionary],label:String)->void:
 	var screen_normal:Vector3=p.model.global_basis.z.normalized()
 	expect(screen_normal.dot(p.model.global_position.direction_to(a.head_position_world()))>.92,label+" glass faces the character’s head")
 	var lens_gap:=INF
+	var pinky_base_gap:=INF
+	var thumb_side_gap:=INF
 	var outside_x:float=-INF
 	for v:Dictionary in vertices:
 		var pt:Vector3=p.model.to_local(HandSkin.world_point(rig,v))
 		if v.palm:outside_x=maxf(outside_x,pt.x)
-		if pt.z<-.004 and pt.z>-.035:
+		if v.label.begins_with("Bip01 R Finger4") and pt.y<-.08085 and absf(pt.x)<.035:
+			pinky_base_gap=minf(pinky_base_gap,pt.distance_to(Vector3(pt.x,-.08085,clampf(pt.z,-.0041,.0041))))
+		if v.label.begins_with("Bip01 R Finger0") and pt.x>.03475 and pt.y>-.075:
+			thumb_side_gap=minf(thumb_side_gap,pt.distance_to(Vector3(.039,pt.y,clampf(pt.z,-.0041,.0041))))
+		if pt.z<-.004 and pt.z>-.045:
 			for y:float in [.055,.033,.011]:
 				lens_gap=minf(lens_gap,Vector2(pt.x+.023,pt.y-y).length())
 	expect(lens_gap>.009,label+" grip clears all three back optical windows",lens_gap)
 	var contact:=HandSkin.phone_contacts(a,p.model.global_transform,vertices)
 	expect(wrist.y<-.060 and wrist.x<.070 and outside_x<.070,label+" palm supports the bottom corner instead of protruding sideways",{"wrist":wrist,"palm_max_x":outside_x})
-	expect(contact.screen_intrusions==0 and contact.deep_case_intrusions==0 and contact.digits.size()==5 and contact.digits.values().all(func(distance):return distance<.008),label+" all five original pads touch without skin piercing glass/case",contact)
+	expect(contact.screen_intrusions==0 and contact.deep_case_intrusions==0,label+" weighted skin does not pierce the display or case",contact)
+	var max_back_gap:=0.
+	for digit in range(1,4):
+		max_back_gap=maxf(max_back_gap,float(contact.digits.get("Bip01 R Finger%d"%digit,INF)))
+	expect(max_back_gap<.006,label+" index, middle and ring rest close to the backplate",max_back_gap)
+	expect(pinky_base_gap<.006 and thumb_side_gap<.006,label+" little finger braces bottom, thumb opposes side",{"base_gap_m":pinky_base_gap,"thumb_gap_m":thumb_side_gap})
+	var max_angle:=0.0
+	var min_parallel:=1.0
+	var min_lane_gap:=INF
+	var max_length_change:=0.0
+	var previous:Array[Vector2]=[]
+	for digit in range(1,5):
+		var base:=rig.find_bone("Bip01 R Finger%d"%digit)
+		var first:=rig.find_bone("Bip01 R Finger%d1"%digit)
+		var second:=rig.find_bone("Bip01 R Finger%d2"%digit)
+		var start:=rig.get_bone_global_pose(base).origin
+		var middle:=rig.get_bone_global_pose(first).origin
+		var tip:=rig.get_bone_global_pose(second)
+		max_angle=maxf(max_angle,rad_to_deg((middle-start).angle_to(tip.origin-middle)))
+		max_angle=maxf(max_angle,rad_to_deg(tip.basis.x.angle_to(tip.origin-middle)))
+		max_length_change=maxf(max_length_change,absf(start.distance_to(middle)-rig.get_bone_rest(first).origin.length()))
+		max_length_change=maxf(max_length_change,absf(middle.distance_to(tip.origin)-rig.get_bone_rest(second).origin.length()))
+		var lane_axis:=Vector2(.908,.418)
+		var digits:Array[Vector2]=[]
+		for at:Vector3 in [start,middle,tip.origin,tip.origin+tip.basis.x*.014]:
+			var q:Vector3=p.model.to_local(rig.global_transform*at)
+			digits.append(Vector2(q.x,q.y))
+		if not previous.is_empty():
+			min_parallel=minf(min_parallel,(digits[3]-digits[0]).normalized().dot((previous[3]-previous[0]).normalized()))
+			min_lane_gap=minf(min_lane_gap,previous.map(func(v):return v.dot(lane_axis)).min()-digits.map(func(v):return v.dot(lane_axis)).max())
+		previous=digits
+	expect(max_angle<45. and max_length_change<.0005,label+" fingers bend gently without changing phalanx lengths",{"max_bend_deg":max_angle,"length_change_m":max_length_change})
+	expect(min_parallel>.9 and min_lane_gap>.008,label+" four digit chains follow distinct uncrossed lanes",{"parallel":min_parallel,"lane_gap_m":min_lane_gap})
 	expect(a.phone_contact_ready(p.hand_target(),p.model.global_transform),label+" evaluated wrist and digits follow the physical handset")
 func run()->void:
 	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
