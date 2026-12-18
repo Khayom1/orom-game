@@ -10,6 +10,8 @@ const Bazaar = preload("res://assets/bazaar/bazaar_site.gd")
 const Storefront = preload("res://assets/storefronts/storefront_site.gd")
 const SchoolApproach = preload("res://game/school_approach.gd")
 const HospitalApproach = preload("res://game/hospital_approach.gd")
+const ARRIVAL_SURFACE = preload("panj_arrival_surface.gdshader")
+const STREET_AGGREGATE = preload("res://assets/yozgand_real/road_aggregate.webp")
 const LEGACY_ARRIVAL := Vector3(280.0, 92.0, 1572.0)
 const STREET_HALF_WIDTH := 4.15
 const SCHOOL_GATE_SIZE := 0.95
@@ -21,6 +23,7 @@ var art := {}
 var buildings: Array[Node3D] = [] # Optional legacy house proxies are absent in the isolated civic court.
 var gates := {}
 var arrival_surface_min := -0.005
+var yard_report: Dictionary = {}
 
 func prepare(endpoint: Vector3, previous: Vector3) -> bool:
 	if prepared or not endpoint.is_finite() or not previous.is_finite():
@@ -120,6 +123,10 @@ func _build_shops() -> void:
 	_place(Bazaar.new(), Rural.CHASHMASOR_BAZAAR)
 	_place(Storefront.new("pharmacy"), Rural.CHASHMASOR_PHARMACY)
 	_place(Storefront.new("grocery"), Rural.CHASHMASOR_SHOP)
+	var yards: Node3D = preload("res://assets/yozgand_real/courtyard_set.gd").new()
+	yards.name = "PanjMarketShoulders"
+	add_child(yards)
+	yard_report = yards.build_panj(LEGACY_ARRIVAL, Rural.CHASHMASOR_STREETS, Rural.CHASHMASOR_WALKS, [Rural.CHASHMASOR_SCHOOL, Rural.CHASHMASOR_PUBLIC_RECEPTION, Rural.CHASHMASOR_HOSPITAL, Rural.CHASHMASOR_BAZAAR, Rural.CHASHMASOR_PHARMACY, Rural.CHASHMASOR_SHOP])
 
 func _ref(p: Vector3) -> Vector3:
 	return to_global(p - LEGACY_ARRIVAL)
@@ -140,12 +147,8 @@ func _half_width(s: float) -> float:
 	return lerpf(STREET_HALF_WIDTH, 69.0, smoothstep(0.0, 3.0, s))
 
 func _build_floor() -> void:
-	var base := StandardMaterial3D.new()
-	base.albedo_color = Color("#8a8068")
-	base.roughness = 0.97
-	var road := StandardMaterial3D.new()
-	road.albedo_color = Color("#555957")
-	road.roughness = 0.92
+	var base := _arrival_material(true)
+	var road := _arrival_material(false)
 	var pad := SurfaceTool.new()
 	var strips := [-0.08, 0.0, 1.5, 3.0, 118.0]
 	pad.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -169,13 +172,27 @@ func _build_floor() -> void:
 	body.add_child(col)
 	var approach := SurfaceTool.new()
 	approach.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_strip(approach,0.02,12.0,STREET_HALF_WIDTH,3.2,0.002)
+	# The road has no new collision; only the existing panel supports travel.
+	# Match the old paved civic plane where it reaches this fan and dither
+	# the far lip into the original bypasses. Width follows existing pad.
+	var limits := Vector2(-0.014, STREET_HALF_WIDTH)
+	for edge: Vector2 in [Vector2(0.15, 5.20), Vector2(2.65,16.75), Vector2(11.,20.), Vector2(25.,20.)]:
+		_strip(approach,limits.x,edge.x,limits.y,edge.y,0.024)
+		limits=edge
 	approach.generate_normals()
 	var line := MeshInstance3D.new()
 	line.name = "ArrivalPaving"
 	line.mesh = approach.commit()
 	line.material_override = road
+	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(line)
+
+func _arrival_material(ground_only: bool) -> ShaderMaterial:
+	var m:=ShaderMaterial.new()
+	m.shader=ARRIVAL_SURFACE
+	m.set_shader_parameter("aggregate_tile",STREET_AGGREGATE)
+	m.set_shader_parameter("ground_only",ground_only)
+	return m
 
 func _strip(out: SurfaceTool, a: float, b: float, wa: float, wb: float, y: float) -> void:
 	var p := Vector3(-wa,y,-a)

@@ -3,6 +3,7 @@ extends Node3D
 ## and historical canopy are representational and not verified properties.
 const EXTERIORS := preload("res://assets/yozgand_real/exterior_kit.gd")
 const STREETS := preload("res://assets/yozgand_real/streets.gd")
+const LANDSCAPE := preload("res://game/yozgand/corridor_landscape.gd")
 const CELL := 240.0
 const LOAD := 280.0
 const UNLOAD := 390.0
@@ -16,6 +17,8 @@ var groves := 0
 var _tree_mesh: Mesh
 var _last := Vector3.INF
 var _ground_layer: Node3D
+var landscape: Node3D
+var dressed := true
 
 func setup(data: Dictionary, corridor: Node3D) -> void:
 	route = corridor
@@ -47,6 +50,8 @@ func setup(data: Dictionary, corridor: Node3D) -> void:
 		add_child(_ground_layer)
 		_ground_layer.build([], fields, _ground_y)
 	_tree_mesh = _tree()
+	landscape=LANDSCAPE.new();landscape.name="SourceBoundCorridorLandscape"
+	add_child(landscape);landscape.setup(route)
  
 func _bin(k: int) -> Dictionary:
 	if not bins.has(k):
@@ -60,6 +65,7 @@ func update_focus(at: Vector3) -> void:
 	if not is_instance_valid(route) or not at.is_finite() or at.distance_squared_to(_last)<64.0:
 		return
 	_last=at
+	landscape.update_focus(at)
 	var p := Vector2(at.x,at.z)
 	var station: Vector3=route.nearest(p)
 	if not station.is_finite() or station.z>160.0:
@@ -82,6 +88,13 @@ func update_focus(at: Vector3) -> void:
 			break
 		_mount(row[1])
 
+func set_landscape_dressed(value:bool,at:Vector3)->void:
+	if dressed==value:return
+	dressed=value
+	_drop_all()
+	landscape.set_enabled(dressed,at)
+	_last=Vector3.INF;update_focus(at)
+
 func _drop_all() -> void:
 	for n: Node3D in active.values():
 		remove_child(n);n.queue_free()
@@ -97,14 +110,18 @@ func _mount(k: int) -> void:
 		var ext: Node3D=EXTERIORS.new()
 		parent.add_child(ext)
 		ext.build(b.buildings,_ground_y)
-	if b.trees.is_empty(): return
+	var tree_spots:Array=[]
+	for p:Vector2 in b.trees:
+		if dressed and landscape.replaces_stock(route.nearest(p).x):continue
+		tree_spots.append(p)
+	if tree_spots.is_empty():return
 	var mm:=MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.mesh=_tree_mesh
 	mm.use_colors=true
-	mm.instance_count=b.trees.size()
+	mm.instance_count=tree_spots.size()
 	for i in mm.instance_count:
-		var p:Vector2=b.trees[i]
+		var p:Vector2=tree_spots[i]
 		var seed:=posmod(roundi(p.x*79.+p.y*91.),31)
 		var s:=.72+float(seed)*.018
 		var basis:=Basis(Vector3.UP,float(seed)*.45).scaled(Vector3(s,s*1.06,s))

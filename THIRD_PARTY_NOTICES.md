@@ -152,3 +152,12 @@ natural Tajik breed recordings or cloned performances. Playback is offline,
 with four pooled voices, finite audible ranges and bounded obstruction queries.
 Numerical mixer tests do not establish subjective naturalness or pleasantness.
 Generator/runtime code retains the repository code terms.
+
+## OROM district Ёзғанд → Панҷ
+
+- Road/field mapping and public points: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The map-derived parts of route, village street and corridor context data remain under ODbL 1.0.
+- Building shapes derived from [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints): CDLA Permissive 2.0; the full text is packaged in [CDLA-Permissive-2.0.txt](game/yozgand/CDLA-Permissive-2.0.txt).
+- Historical Copernicus GLO-30 terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- Terrain color includes modified Copernicus Sentinel data (2026). Some authored tree placement follows historical ESA WorldCover tree-cover classes (CC BY 4.0), not a survey of existing individual trees.
+
+Detailed sources, dates, modifications and limits: [village](game/yozgand/SOURCES.md), [route](game/yozgand/ROUTE-SOURCES.md), [corridor surroundings](game/yozgand/BACKDROP-SOURCES.md), [drainage](game/yozgand/DRAINAGE-SOURCES.md), and [native terrain](assets/panj_yozgand_real/terrain/SOURCES.md).

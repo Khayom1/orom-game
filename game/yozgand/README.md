@@ -1,8 +1,18 @@
-# Ёзғанд reconstructed village: playable candidate
+# OROM | Ёзғанд → Панҷ
 
-In the existing OROM game open **Settings → Боздид аз Ёзғанд**. The solo visit uses the stock avatar and keyboard/touch controls; **Бозгашт аз Ёзғанд** returns to the unchanged main scene. No contiguous 3 km road from Panj is represented yet. Main/save location is not rewritten, nor are villagers or school schedules spawned. See [source provenance](SOURCES.md).
+Open **Settings → Боздид аз Ёзғанд**. This is an isolated playable district; returning restores the main scene and does not move or replace its checkpoint. The selected Ёзғанд core includes 20 enterable fictional OROM household homes, 279 exterior-only backgrounds and eight public assets. Do not count exterior shapes as confirmed dwellings or identify real households from this art.
 
-- 305 open contours in the selected 0.5476 km², not an official house count. Twenty OROM family homes have interiors. The runtime renders 279 sealed background buildings: 164 modelled as homes and 115 as utility structures; 18 modeled houses are two-storey, not confirmed as such. Civic compounds replace six source contours; eight game destinations are provided.
-- Modelled foliage: 466 trees, 304 low shrubs and 196 grass/reed clumps, with 30 stylized garden/orchard strips. Near-range plants do not appear in the far LOD: 171,132 versus 13,048 summed all-chunk triangles (~92% lower; not a frame-time measurement). 145 frontage sections (~792 m) and 60 entry aprons dress the background lanes. Foliage + terrain-tint addition: 45,879 source bytes, not APK impact.
-- Godot 4.6.3/Jolt: main settings/entry/movement/touch/jump/camera/return/save isolation 20/20 with the real village after the frontage/greenery revision, individual fence ray support 145/145 and gate ground support 40/40, independently all 20 houses entered and tested along 182 gate/interior points. Historical DSM 350.97–359.68 m across the selected area, not modern surveyed pads.
-- Visuals and performance are candidate quality. No physical Android benchmark, no claimed AAA >80 approval. Adjacent land beyond the chosen crop is not a reconstructed settlement. Render captures are native software rendering.
+The route follows the OpenStreetMap road trace for approximately **7.2 km** to the Panj arrival. The final 3D civic court reuses existing OROM art and is not a surveyed plan of Panj. Water points and dated imagery constrain the roadside design; ditch dimensions, some asset placements and most materials are authored interpretations. Деҳбаланд is not a playable destination in this release. Existing main-world/branches and the Android distribution are not automatically changed by this feature branch.
+
+- [Road route and verification](ROAD-UPDATE.md)
+- [Road-art and uninterrupted fixture checks](ROAD-ART-CHECKPOINT.md)
+- [Building sides and thresholds](HOUSE-SIDES-CHECKPOINT.md)
+- [Night / optical reflector controls](NIGHT-PREVIEW.md)
+- [Map and asset provenance](SOURCES.md), [OSM/DSM corridor](ROUTE-SOURCES.md), [roadside artwork](ROADSIDE-SOURCES.md), [drainage](DRAINAGE-SOURCES.md), [roadside fields/canopy and building outlines](BACKDROP-SOURCES.md). The district starts offline and does not request imagery or map APIs during play.
+
+## Acceptance scope
+
+GTA V = 100 on the owner’s reference scale, with OROM 90+ as the visual/asset target. This is an acceptance target, not something inferred from passing scripts or a percentage automatically computed from assets.
+Compare identical actual game views: village gate/side and real family interior; РБ08 sampled branch or dry farm edge; Chorsu roadside approach; and the Panj entrance and civic court. Inspect day, dusk and torch-driven night separately. Include the first-arrival asset staging interval and a warmed steady segment in handset tests.
+
+The original phone benchmark measures the main player and root view, so it is **not a district visitor benchmark**. It intentionally blocks district entry while recording. Use visit-specific view/actor metrics or an engineer-run handset capture; do not remove the guard to force a mislabeled result. Desktop OpenGL and software Mobile Vulkan are renderer checks, not a handset frame-rate or thermal measurement.

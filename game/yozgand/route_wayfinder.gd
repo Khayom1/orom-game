@@ -2,6 +2,10 @@ extends PanelContainer
 ## Private visit only. Bearing to a nearby mapped point, not GPS, routing
 ## through yards, or access to phone location. Frees with the visit UI.
 const ARROWS:=["↑","↗","→","↘","↓","↙","←","↖"]
+const ORIENTATION_DATA: JSON = preload("orientation.json")
+const ORIENTATION_GUIDE: Script = preload("region_orientation.gd")
+static var _orientation_guide: RefCounted
+static var _orientation_checked := false
 var corridor:Node3D
 var visitor:Node3D
 var civic:Node3D
@@ -67,13 +71,25 @@ static func _distance(m:float)->String:
 	if m>=1000.:return ("%.1f км"%(m/1000.)).replace(".",",")
 	return "%d м"%maxi(0,roundi(m))
 
+static func _mapped_title(s: float, fallback: String) -> String:
+	if not _orientation_checked:
+		_orientation_checked = true
+		var guide: RefCounted = ORIENTATION_GUIDE.new()
+		if ORIENTATION_DATA.data is Dictionary and guide.setup(ORIENTATION_DATA.data):
+			_orientation_guide = guide
+	if is_instance_valid(_orientation_guide):
+		var mapped: String = _orientation_guide.road_title_at(s)
+		if not mapped.is_empty():
+			return mapped
+	return fallback
+
 static func labels_for(route:Node3D,p:Vector3,forward:Vector3,in_civic:bool=false)->PackedStringArray:
 	var xz:=Vector2(p.x,p.z);var face:=Vector2(forward.x,forward.z)
 	var pos:Vector3=route.nearest(xz)
 	var city:Vector3=route.point_at(route.length_m)
 	var city_d:=xz.distance_to(Vector2(city.x,city.z))
 	if in_civic or (pos.is_finite() and city_d<=12. and pos.x>route.length_m-15.):
-		return ["Шаҳраки Панҷ · расидед","Охири роҳ аз Ёзғанд"]
+		return ["Шаҳраки Панҷ · расидед","Ҷойҳои ҷамъиятӣ · тарҳи OROM"]
 	if not pos.is_finite() or pos.z>120.:
 		var start:Vector3=route.point_at(0.);var d:=Vector2(start.x,start.z)-xz
 		return ["%s  Оғози роҳ · %s"%[_arrow(d,face),_distance(d.length())],"Назди масҷиди Ёзғанд · бо хатти рост"]
@@ -84,4 +100,4 @@ static func labels_for(route:Node3D,p:Vector3,forward:Vector3,in_civic:bool=fals
 	var label:="Кӯчаи деҳа"
 	if pos.x>=route.highway_stations.x and pos.x<=route.highway_stations.y:label="РБ08"
 	elif pos.x>route.highway_stations.y:label="Кӯчаҳои Панҷ"
-	return ["%s  Панҷ · %s"%[_arrow(d,face),_distance(route.length_m-pos.x)],label+" · масофа аз рӯи роҳ"]
+	return ["%s  Панҷ · %s"%[_arrow(d,face),_distance(route.length_m-pos.x)],_mapped_title(pos.x,label)+" · аз рӯи роҳ"]

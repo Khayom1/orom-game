@@ -114,10 +114,14 @@ func _ready() -> void:
 	rural.name = "UtilitiesVineyardsAndFarmLife"
 	add_child(rural)
 	var rural_report: Variant = rural.build(elevation, plants.placed)
+	var yards: Node3D = preload("res://assets/yozgand_real/courtyard_set.gd").new()
+	yards.name = "YozgandStreetCourts"
+	add_child(yards)
+	var yard_report: Dictionary = yards.build_village(data, (preload(BASE + "frontages.json") as JSON).data, barriers, plants.placed, elevation)
 	counts = {
 		"source_footprints": data["buildings"].size(), "replacement_footprints": excluded.size(),
 		"planned_exteriors": data["buildings"].size() - excluded.size(), "family_interiors": homes["placements"].size(),
-		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "rural_details": rural_report,
+		"public_sites": civic.size(), "streets": streets_report, "exteriors": shell_report, "foliage": foliage_report, "rural_details": rural_report, "street_courts": yard_report,
 	}
 	counts["corridor_m"] = corridor.length_m if is_instance_valid(corridor) else 0.0
 	counts["panj_destination"] = is_instance_valid(panj)

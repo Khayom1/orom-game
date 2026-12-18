@@ -1,6 +1,8 @@
 extends Node
 ## Opt-in clarity review for the isolated district visit. No world clock, lamp
 ## positions, autosave, LAN, weather or original scene changes.
+const REGION_ATMOSPHERE := preload("region_atmosphere.gd")
+var atmosphere = REGION_ATMOSPHERE.new()
 const MODES := ["Рӯз","Шом","Шаб"]
 const TORCH_LENGTH := 55.0
 const TORCH_HALF_CUTOFF := 24.0
@@ -68,6 +70,7 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D) -> bool:
 	torch.shadow_enabled=false
 	torch.hide()
 	avatar.camera.add_child(torch)
+	atmosphere.apply(_env,_sky,_sun,mode)
 	return true
 
 func set_mode(value: int) -> void:
@@ -85,6 +88,7 @@ func set_mode(value: int) -> void:
 		_sun.light_energy=_neutral.sun_energy
 		_sun.light_color=_neutral.sun_color
 		_sun.shadow_enabled=_neutral.shadow
+		atmosphere.apply(_env,_sky,_sun,mode)
 		return
 	_env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	if mode==1:
@@ -107,6 +111,7 @@ func set_mode(value: int) -> void:
 		_sun.light_energy=.085
 		_sun.light_color=Color("#bacbef")
 		_sun.shadow_enabled=false
+	atmosphere.apply(_env,_sky,_sun,mode)
 
 func _set_torch(enabled: bool) -> void:
 	if not is_instance_valid(torch): return
