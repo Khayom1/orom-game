@@ -4,6 +4,7 @@ uniform sampler2D macro_image : source_color, filter_linear_mipmap, repeat_disab
 uniform sampler2D detail_image : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform sampler2D garden_cover : hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform sampler2D lane_contact : hint_default_black, filter_linear_mipmap, repeat_disable;
+uniform bool north_verge_finish = true;
 varying vec2 ground_m;
 void vertex() { ground_m = VERTEX.xz; }
 void fragment() {
@@ -37,8 +38,26 @@ void fragment() {
 		soil=mix(soil,mix(vec3(.286,.333,.176),vec3(.437,.442,.267),mid),verde*.66);
 		soil*=1.-mask.r*(.095+.073*dust);
 	}
-	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
+	// Existing outward verge at north road 377633444:0. No fake wet region
+	// beyond the rendered gutter. One original detail reuse and no overlay.
 	float grain = texture(detail_image, ground_m * 0.53).r;
+	if(north_verge_finish && ground_m.x>34.5 && ground_m.x<45.5 && ground_m.y>-323.0 && ground_m.y<-281.0){
+		vec2 t=normalize(vec2(19.60,110.67));
+		vec2 gp=ground_m-vec2(31.92,-322.01);
+		float s=dot(gp,t);
+		float q=dot(gp,vec2(t.y,-t.x));
+		float ends=smoothstep(.12,2.14,s)*(1.-smoothstep(26.,37.4,s));
+		float dirt_grain=.56*grain+.44*spread;
+		float shelf=3.45+.39*sin(s*.73)+.25*sin(s*1.66+1.2);
+		float inner=smoothstep(2.74,3.05,q)*(1.-smoothstep(shelf,shelf+1.72,q))*ends;
+		float edge=sin(s*1.3+q*.49)*.13+grain*.32+spread*.56;
+		float grass_verge=smoothstep(3.48,3.79,q)*(1.-smoothstep(4.12,5.46,q))*smoothstep(.11,.72,edge)*ends;
+		vec3 sandy=mix(vec3(.314,.280,.200),vec3(.507,.438,.315),smoothstep(.14,.72,dirt_grain));
+		vec3 verge=mix(vec3(.383,.383,.232),vec3(.514,.493,.335),grain);
+		soil=mix(soil,sandy,inner*.72);
+		soil=mix(soil,verge,grass_verge*.58);
+	}
+	if (!OUTPUT_IS_SRGB) { soil = pow(soil, vec3(2.2)); }
 	ALBEDO = soil * mix(0.94, 1.06, grain);
 	ROUGHNESS = 0.95;
 }

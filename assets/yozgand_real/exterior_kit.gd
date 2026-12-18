@@ -23,6 +23,15 @@ const WEST_ENTRY_FIT := {
 	"d1eb2dce327af9":Vector2(2,2),"da0956fd7949f6":Vector2(3,3)
 }
 const WEST_GATE_MARK := 195835003
+# Seven game envelopes on the east-west walk from the visitor spawn to
+# the mosque approach. Feature family / observed GAME edge / paint family.
+# No names or uses inferred for real homes. Shell/lot/collision remains fixed.
+const CENTRAL_STREET_FIT := {
+	"438326627f3d43":Vector3i(1,2,2),"37beab2ab4f805":Vector3i(2,3,1),
+	"967193a72e7e61":Vector3i(3,0,3),"7bd0836c25ca9d":Vector3i(4,3,3),
+	"a65a104357da4a":Vector3i(5,1,1),"97a7a7d54ecf46":Vector3i(4,3,3),
+	"4b08c1b615b9f9":Vector3i(5,2,2)
+}
 # Approved eastern envelope edges chosen opposite their existing local approach,
 # based on game footprints. motif / edge index / existing plaster family.
 # Five dwellings and two auxiliary shells. No factual claim that these courts
@@ -240,8 +249,10 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 	_phys=PackedVector3Array()
 	var west:Vector2=WEST_ENTRY_FIT.get(str(row.id),Vector2.ZERO)
 	var east:Vector3i=REAR_COURT_FINISH.get(str(row.id),Vector3i.ZERO)
+	var central:Vector3i=CENTRAL_STREET_FIT.get(str(row.id),Vector3i.ZERO)
 	_art_profile=west.y if west.y>.5 else float(EAST_LANE_FINISH.get(str(row.id),0.0))
 	if east.x>0:_art_profile=east.z
+	if central.x>0:_art_profile=central.z
 	var seed=absi(int(row.get("seed",str(row.get("id","")).hash())))
 	var axis=(pp[(facade+1)%pp.size()]-pp[facade]).normalized();var perp=Vector2(-axis.y,axis.x)
 	var xlo=INF;var xhi=-INF;var zlo=INF;var zhi=-INF
@@ -350,6 +361,9 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		_slot=1;_solid=false
 		var mid=_point((pp[i]+pp[j])*.5,base)
 		if le<1.55: continue
+		var central_face=central.x>0 and central.y==i
+		if central_face and service and le>2.35:
+			_central_utility_eave(mid,t,n,le,central.x==5,trim,roofcol)
 		# Storage is an applied exterior kit, never a room or a path.
 		if east.x>0 and east.y==i and i!=entry_face and le>3.24:
 			_rear_work_strip(mid,t,n,le,east.x,paint,tone,roofcol,seed)
@@ -406,6 +420,8 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 				var at=_point(pp[i],base+fl*wall_h)+t*along
 				if i==entry_face and fl==0 and bay==doorindex:
 					_door(at,t,n,minf((2.1 if seed%3==0 else 1.41) if service else 1.04,le*.62),2.04 if service else 2.14,paint,service)
+					if central_face and central.x==3 and not service:
+						_central_portal(at,t,n,paint,tone)
 					continue
 				if service:
 					if bay%2==0 and le>2.4:
@@ -413,7 +429,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 						_face(vent,t,n,.62,.30,Color("564d42"))
 						for vn in 3: _face(vent+n*.014+Vector3.UP*(vn-1)*.078,t,n,.57,.034,Color("a99b80"))
 					continue
-				if not longside and (bay+fl+seed)%2==1: continue
+				if not longside and not central_face and (bay+fl+seed)%2==1: continue
 				var wh=1.30 if longside else 1.06
 				var ww=1.14 if longside else .83
 				var sill=.89
@@ -425,7 +441,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 					ww=(.77 if fl>0 else .66)+float(side_profile)*.080
 					sill=1.25 if fl==0 else 1.12
 					shutters=false
-					if fl==0 and bays>2 and (bay+side_profile)%3==2:
+					if not central_face and fl==0 and bays>2 and (bay+side_profile)%3==2:
 						_face(at+Vector3.UP*1.94+n*.013,t,n,.63,.266,tone.darkened(.20),9.)
 						continue
 				elif not front and not longside:
@@ -433,7 +449,30 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 					ww=.50+float(side_profile)*.13
 					sill=1.26
 					shutters=false
-				_window(at+Vector3.UP*(sill+.5*wh),t,n,minf(ww,le*.54),wh,paint,shutters,not front)
+				if central_face:
+					# Calm non-identical openings. Compact screened openings
+					# are high, broad family sashes have lower, sheltered sills.
+					if central.x==1:
+						var recess=bay%3==2
+						ww=.79 if recess else 1.31
+						wh=1.12 if recess else 1.192
+						sill=1.05 if recess else .82
+						shutters=not recess and le/bays>2.23
+					elif central.x==2:
+						ww=.535 if bay%2==0 else .779
+						wh=.880 if bay%2==0 else 1.196
+						sill=1.18 if bay%2==0 else .99
+						shutters=false
+					else:
+						ww=1.02 if bay%2==0 else 1.27
+						wh=1.15 if bay%2==0 else 1.10
+						sill=.90
+						shutters=bay%2==1 and le/bays>2.31
+				var sash=at+Vector3.UP*(sill+.5*wh)
+				var sash_width=minf(ww,le*.54)
+				_window(sash,t,n,sash_width,wh,paint,shutters,not front)
+				if central_face and bay%2==0:
+					_central_sill(sash,t,n,sash_width,wh,tone,trim,central.x==2)
 				if west.x==2 and front and bay%2==0:
 					var rails=at+Vector3.UP*(sill+.014)+n*.079
 					_face(rails,t,n,minf(ww,le*.54)+.15,.045,trim.darkened(.17),10.)
@@ -477,7 +516,7 @@ func _one(row:Dictionary,elevation:Callable,zkey:Vector2i)->bool:
 		if not service and not longside and le>3.9 and not hip:
 			var vm=mid+Vector3.UP*(wall_h*floors+.33)+n*.023
 			var dw=.50;var dh=.21
-			if west.x>.5 and _top(planes,(a+b)*.5,slope)>.51:
+			if (west.x>.5 or (central_face and central.x==2)) and _top(planes,(a+b)*.5,slope)>.51:
 				_west_loft(vm,t,n,tone,paint)
 			else:
 				_face(vm,t,n,dw+.13,dh+.09,wall.darkened(.19))
@@ -641,6 +680,50 @@ func _rear_work_strip(mid:Vector3,t:Vector3,n:Vector3,length:float,kind:int,pain
 			_applied(frame,t,n,.078,.835,.142,board.darkened(.14),4.)
 			for x in [0.100,0.239]:
 				_face(frame+n*x+Vector3.UP*.039,t,n,.056,.611,board,4.)
+
+## Applied lime sills are shallow wall trim in the existing near batch;
+## each included face still uses the original envelope plus a closed pane.
+func _central_sill(at:Vector3,t:Vector3,n:Vector3,w:float,h:float,tone:Color,trim:Color,vented:bool):
+	var along=t*(w*.50+.099);var bottom=at-Vector3.UP*(h*.50+.129)
+	if vented:
+		var pin=at+Vector3.UP*(h*.50+.209)+n*.014
+		_face(pin,t,n,w+.130,.089,tone.darkened(.26),9.)
+	else:
+		var rail=bottom+n*.062
+		_face(rail,t,n,w+.214,.064,trim.darkened(.13),10.)
+		for sign_x in [-1.,1.]:
+			var q=bottom+t*sign_x*(w*.37)+n*.053
+			_applied(q-Vector3.UP*.045,t,n,.085,.106,.103,tone.darkened(.11))
+	_quad(bottom-along+n*.044,bottom+along+n*.044,bottom+along+n*.116,bottom-along+n*.116,
+		Vector3.DOWN,tone.darkened(.18))
+
+func _central_portal(foot:Vector3,t:Vector3,n:Vector3,paint:Color,tone:Color):
+	var upper=foot+Vector3.UP*2.359+n*.083
+	_applied(upper,t,n,1.34,.113,.083,paint.darkened(.11),10.)
+	var sill=upper-Vector3.UP*.050
+	_face(sill+n*.049,t,n,1.24,.050,tone.lightened(.08))
+	# Small turned casing blocks above the existing frame; no added doorstep.
+	for side in [-1.,1.]:
+		var p=foot+t*side*.563+Vector3.UP*1.61+n*.071
+		_applied(p,t,n,.086,1.103,.074,paint.darkened(.067),10.)
+		_face(p+Vector3.UP*.48+n*.040,t,n,.119,.084,tone.lightened(.16))
+		_face(p-Vector3.UP*.30+n*.040,t,n,.090,.032,paint.lightened(.15))
+
+func _central_utility_eave(mid:Vector3,t:Vector3,n:Vector3,le:float,packed:bool,trim:Color,metal:Color):
+	# Thin service sheds get differentiated outside vents/covers, not sham
+	# residential window bars or an invented shopfront. Walls stay opaque.
+	var width=minf(le*.71,3.09 if packed else 1.72)
+	var at=mid+Vector3.UP*(2.28 if packed else 2.30)
+	var lip=at+n*(.291 if packed else .164)-Vector3.UP*.052
+	_quad(at-t*width*.5,at+t*width*.5,lip+t*width*.5,lip-t*width*.5,Vector3.UP,metal,7.)
+	var edge=lip-Vector3.UP*.048
+	_applied(edge,t,n,width+.034,.096,.028,trim.darkened(.20),10.)
+	_face(edge+n*.018-Vector3.UP*.026,t,n,width+.015,.021,trim.lightened(.15))
+	for side in [-1.,1.]:
+		var brace=mid+t*side*width*.36+Vector3.UP*2.095+n*.032
+		var hi=brace+n*(.24 if packed else .12)+Vector3.UP*.13
+		_quad(brace,brace+Vector3.UP*.065,hi+Vector3.UP*.052,hi,t,trim.darkened(.23),10.)
+		_quad(hi,hi+Vector3.UP*.052,brace+Vector3.UP*.065,brace,-t,trim.darkened(.30),10.)
 
 func _xz_for(a:Array)->Vector2: return Vector2(float(a[0]),float(a[1]))
 func _yard_height(e:Callable,q:Vector2)->float:

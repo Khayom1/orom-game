@@ -1,8 +1,10 @@
-[gd_scene load_steps=97 format=3]
+[gd_scene load_steps=98 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/panj_yozgand/mosque/mosque.glb" id="1"]
 
 [ext_resource type="Script" path="res://assets/panj_yozgand/mosque/ranges.gd" id="2"]
+
+[ext_resource type="Script" path="res://assets/panj_yozgand/mosque/ayvon_entry_spill.gd" id="3_spill"]
 
 [sub_resource type="BoxShape3D" id="c0"]
 
@@ -1031,3 +1033,6 @@ distance_fade_enabled = true
 distance_fade_begin = 22.0
 
 distance_fade_length = 6.0
+
+[node name="ExistingAyvonLightSpill" type="Node3D" parent="."]
+script = ExtResource("3_spill")

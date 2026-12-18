@@ -12,6 +12,7 @@ var _uv:=PackedVector2Array()
 var _uv2:=PackedVector2Array()
 var _ind:=PackedInt32Array()
 var _m: MeshInstance3D
+var _north_art:=true
 
 func _v2(p:Variant)->Vector2:
 	if p is Vector2: return p
@@ -106,6 +107,41 @@ func _field(f:Dictionary)->void:
 			_field_cell(pts,nw,ne,se,axis,col);_field_cell(pts,nw,se,sw,axis,col)
 	_field_cache.clear()
 	stats.fields+=1
+# Plant fronts on the outside of the existing 3 m offset strip of the single
+# admitted north lane. The unchanged main surface owns these render vertices;
+# neither ground/collider geometry nor the existing blue strip is rebuilt.
+func _north_verge(a:Vector2,t:Vector2,gutter:float,lo:float,hi:float)->void:
+	var n:=Vector2(-t.y,t.x)*signf(gutter)
+	var rng:=RandomNumberGenerator.new();rng.seed=74381
+	var count:=0
+	for step:float in [.76,2.13,3.86,5.81,7.14,9.63,10.92,14.45,17.3,20.6,21.86,26.1,28.4,32.3,34.5]:
+		if step<lo+.45 or step>hi-.6:continue
+		var root:=a+t*step+n*(absf(gutter)+rng.randf_range(.83,1.23))
+		var number:=rng.randi_range(6,11)
+		for j in number:
+			var yaw:=float(j)*2.39996+rng.randf_range(-.22,.22)
+			var blade:=Vector2(cos(yaw),sin(yaw))
+			var cross:=Vector2(-blade.y,blade.x)
+			var foot:=root+blade*rng.randf_range(.015,.132)
+			var curl:=rng.randf_range(.082,.293)
+			var height:=rng.randf_range(.143,.438)
+			var weight:=rng.randf_range(.018,.036)
+			var core:=foot+blade*curl*.26
+			var peak:=foot+blade*curl
+			var sage:=Color("#71834d").lerp(Color("#bfaa71"),rng.randf_range(.14,.91))
+			var lower:=sage.darkened(.37)
+			var mid:=sage.darkened(.07)
+			var i0:=_add(foot-cross*weight,.008,lower,1.2,Vector2.ZERO)
+			var i1:=_add(foot+cross*weight,.009,lower,1.2,Vector2.ZERO)
+			var i2:=_add(core-cross*weight*.55,height*.63,mid,1.2,Vector2.ZERO)
+			var i3:=_add(core+cross*weight*.55,height*.63,mid,1.2,Vector2.ZERO)
+			var i4:=_add(peak,height,sage.lightened(.12),1.2,Vector2.ZERO)
+			_tri(i0,i1,i3);_tri(i0,i3,i2);_tri(i2,i3,i4)
+			stats["north_verge_triangles"]+=3
+		count+=1
+	stats["north_verge_clumps"]+=count
+	stats["north_verge_strip"]={"draw_id":"osm:377633444:0","side":signf(gutter),"offset_m":absf(gutter),"ends":[lo,hi]}
+
 func _road(r:Dictionary,junctions:Array)->void:
 	var p:=_points(r.get("points",[]))
 	if p.size()<2:return
@@ -144,6 +180,9 @@ func _road(r:Dictionary,junctions:Array)->void:
 			_strip(run,gutter,.25,.064,Color("#827c63"),.42)
 			_strip(run,gutter,.105,.073,Color("#536b61"),.8)
 			stats.rill_m+=e-s
+			if _north_art and i==0 and str(r.get("id",""))=="osm:377633444:0" and gutter<0.0 and absf(absf(gutter)-2.98)<.02 and a.distance_to(Vector2(31.92,-322.01))<.02 and b.distance_to(Vector2(51.52,-211.34))<.02:
+				_north_verge(a,tangent,gutter,s,e)
+
 	for i in range(1,p.size()):
 		var a:=p[i-1];var b:=p[i];var length:=a.distance_to(b)
 		stats.road_m+=length
@@ -156,8 +195,9 @@ func _road(r:Dictionary,junctions:Array)->void:
 func build(roads:Array,fields:Array,elevation_callable:Callable,options:Dictionary={})->Dictionary:
 	if _m!=null and is_instance_valid(_m):remove_child(_m);_m.queue_free()
 	_height=elevation_callable
+	_north_art=bool(options.get("north_verge_art",true))
 	_v.clear();_color.clear();_uv.clear();_uv2.clear();_ind.clear()
-	stats={"roads":0,"fields":0,"invalid_fields":0,"field_triangles":0,"rill_m":0.,"road_m":0.,"centerline_probes":0,"max_sampled_grade":0.,"ravine_m":0.}
+	stats={"roads":0,"fields":0,"invalid_fields":0,"field_triangles":0,"rill_m":0.,"road_m":0.,"centerline_probes":0,"max_sampled_grade":0.,"north_verge_clumps":0,"north_verge_triangles":0,"ravine_m":0.}
 	for f in fields:
 		if f is Dictionary:_field(f)
 	var junctions:Array=[]

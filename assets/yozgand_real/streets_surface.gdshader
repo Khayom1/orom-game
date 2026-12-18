@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform sampler2D aggregate_tile : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool north_verge_finish = true;
 varying vec2 ground_uv;
 varying vec2 physical_uv;
 varying vec4 tint;
@@ -28,7 +29,12 @@ void fragment(){
 	float oblique=1.-smoothstep(.12,.75,dd);
 	vec3 soil=vec3(.476,.408,.315);
 	float rough=.94, spec=.16;
-	if(style<.18){
+	if(style>1.1){
+		if(!north_verge_finish){discard;}
+		soil=tint.rgb;
+		spec=.035;
+	}
+	else if(style<.18){
 		// Bleached asphalt base, binder repairs and dark fine crazing. The patch mask
 		// is continuous across segment ends; no repeated rectangles or decal draws.
 		float rem=coarse.g*.66+broad.g*.34+.055*(grit.g-.5);
@@ -86,6 +92,25 @@ void fragment(){
 		// Old shoulder paint: dirt and feathered chips expose the substrate.
 		float paint=smoothstep(.305+.065*edge,.34+.065*edge,grit.g+coarse.g*.32);
 		soil=mix(vec3(.355,.339,.292),vec3(.699,.674,.55),paint)+vec3(.24*g+.19*body+.14*cloud);
+	}
+	// Only the existing cyan verge strip of the first north-road leg; this
+	// is not the transverse authored ditch, a new surface area or a river.
+	if(north_verge_finish && p.x>34.45 && p.x<43.5 && p.y>-323.2 && p.y<-281.3 && (style>.79 && style<.81 || style>.415 && style<.425)){
+		vec2 t=normalize(vec2(19.60,110.67));
+		vec2 rel=p-vec2(31.92,-322.01);
+		float z=dot(rel,t);
+		float lateral=dot(rel,vec2(t.y,-t.x));
+		if(abs(lateral-2.98)<.256 && z>=0.0 && z<37.4){
+			float fade=smoothstep(.04,1.04,z)*(1.-smoothstep(26.,37.4,z));
+			float stain=clamp(.42+body*.71+cloud*.72+.12*sin(z*1.88+grit.r*.70),0.,1.);
+			float end=clamp((.5+g*.67+stone*.27),.08,.92);
+			vec3 grains=mix(vec3(.382,.329,.242),vec3(.491,.435,.333),end);
+			vec3 silt=mix(vec3(.271,.264,.192),vec3(.402,.344,.235),stain*stain);
+			float damp=(1.-smoothstep(.19,.89,edge))*(.64+.30*stain);
+			soil=mix(soil,mix(grains,silt,damp),fade);
+			rough=mix(rough,.87-.27*damp,fade);
+			spec=mix(spec,.12+.06*damp,fade);
+		}
 	}
 	ALBEDO=to_working(clamp(soil,vec3(.025),vec3(.92)));
 	ROUGHNESS=rough;SPECULAR=spec;
