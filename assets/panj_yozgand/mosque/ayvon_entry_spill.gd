@@ -6,11 +6,16 @@ const PAVING_LIFT=.030
 const THRESHOLD_HALF_WIDTH=1.10
 var surface:MeshInstance3D
 var bounds:=Rect2()
+var _room:OmniLight3D
+var _tex:ShaderMaterial
+var _last_energy:=-1.0
+
 
 func _ready()->void:
+	set_process(false)
 	var room:=get_parent().get_node_or_null("HallPracticalB") as OmniLight3D
 	var entry:=get_parent().get_node_or_null("AyvonEntrance") as Marker3D
-	if room==null or entry==null or not room.visible or room.light_energy<.01:
+	if room==null or entry==null:
 		return
 	var at:Vector3=entry.position
 	# Visible opening is at x=-33.0, 40 cm behind the existing walk marker.
@@ -28,7 +33,13 @@ func _ready()->void:
 	var tex:=ShaderMaterial.new()
 	tex.shader=FINISH
 	tex.set_shader_parameter("lamp_color",room.light_color)
-	tex.set_shader_parameter("lamp_strength",minf(1.0,room.light_energy))
+	# Sample distance from the actual practical, not the overlay origin.
+	tex.set_shader_parameter("source_local",to_local(room.global_position))
+	tex.set_shader_parameter("fade_begin",room.distance_fade_begin)
+	tex.set_shader_parameter("fade_length",room.distance_fade_length)
+	tex.set_shader_parameter("distance_fade",room.distance_fade_enabled)
+	_room=room
+	_tex=tex
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_material(tex)
@@ -45,3 +56,34 @@ func _ready()->void:
 	surface.visibility_range_end=33.
 	surface.visibility_range_end_margin=3.
 	add_child(surface)
+
+	_room.visibility_changed.connect(_source_visibility)
+	visibility_changed.connect(_source_visibility)
+	_room.tree_exiting.connect(_source_exiting)
+	_source_visibility()
+
+func _source_exiting()->void:
+	set_process(false)
+	if is_instance_valid(surface):surface.hide()
+
+func _source_visibility()->void:
+	if not is_instance_valid(surface) or not is_instance_valid(_room):return
+	var active:=is_visible_in_tree() and _room.is_visible_in_tree()
+	set_process(active)
+	if not active:
+		surface.hide()
+		return
+	_last_energy=-1.
+	_sync_energy()
+
+func _sync_energy()->void:
+	# One existing, fixed-colour hall fixture in this isolated district. Only
+	# mirror its energy when changed; no scene scans, camera polling or lights.
+	var energy:=clampf(_room.light_energy,0.,1.)
+	if energy==_last_energy:return
+	_last_energy=energy
+	surface.visible=energy>.001
+	_tex.set_shader_parameter("lamp_strength",energy)
+
+func _process(_dt:float)->void:
+	_sync_energy()

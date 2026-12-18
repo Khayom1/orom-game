@@ -40,20 +40,22 @@ func _run()->void:
 	var sun:DirectionalLight3D=setup._sun
 	var env:Environment=setup._env
 	var day_energy:=sun.light_energy
+	var day_specular:=sun.light_specular
 	var day_sky:Color=setup._sky.sky_top_color
 	var day_ambient:=env.ambient_light_energy
 	var pos:Vector3=game.player.global_position
 	setup.mode_button.pressed.emit()
-	check(setup.mode==1 and sun.light_energy<day_energy and env.ambient_light_energy<day_ambient,"dusk changes only private lighting")
+	check(setup.mode==1 and is_equal_approx(sun.light_specular,day_specular) and sun.light_energy<day_energy and env.ambient_light_energy<day_ambient,"dusk changes only private lighting")
 	setup.mode_button.pressed.emit()
 	check(setup.mode==2 and sun.light_energy<.1 and not sun.shadow_enabled,"dark night, no directional shadows")
+	check(day_specular > 0. and is_equal_approx(sun.light_specular,day_specular*.12),"night suppresses shadowless directional glints only")
 	setup.torch_button.set_pressed(true)
 	check(setup.torch.visible and not setup.torch.shadow_enabled and setup.torch.spot_range<=55.0,"one local projector only")
 	check(setup.torch.get_parent()==visit.visitor.camera,"torch follows live camera")
 	setup.torch_button.set_pressed(false)
 	check(not setup.torch.visible,"torch turns fully off")
 	setup.mode_button.pressed.emit()
-	check(setup.mode==0 and is_equal_approx(sun.light_energy,day_energy) and setup._sky.sky_top_color==day_sky and is_equal_approx(env.ambient_light_energy,day_ambient),"exact daylight restoration")
+	check(setup.mode==0 and is_equal_approx(sun.light_specular,day_specular) and is_equal_approx(sun.light_energy,day_energy) and setup._sky.sky_top_color==day_sky and is_equal_approx(env.ambient_light_energy,day_ambient),"exact daylight restoration")
 	visit.options_rows.get_node("ResumeVisit").pressed.emit()
 	check(not visit.options_panel.visible and not visit.visit_controls.menu_open and visit.waypoint_panel.visible and not visit.waypoint_panel.caption.visible,"optional guide is compact and the controls return")
 	visit._action(&"photo")

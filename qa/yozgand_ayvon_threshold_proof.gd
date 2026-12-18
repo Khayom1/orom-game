@@ -62,6 +62,23 @@ func proof()->void:
 				errors.append("Ayvon floor unsupported at "+str([dx,z]));continue
 			var query:=PhysicsShapeQueryParameters3D.new();query.shape=cap;query.transform.origin=hit.position+Vector3.UP*.91
 			if not spaces.intersect_shape(query,1).is_empty():errors.append("Walk obstructed at "+str([dx,z]))
+	# The painted floor highlight must follow this exact practical, not the
+	# torch or another light. Restore the authored light before walking.
+	var authored_energy:=src.light_energy
+	src.hide()
+	if spill.surface.visible or spill.is_processing():
+		errors.append("Hidden hall practical leaves independent spill")
+	src.show()
+	if not spill.surface.visible or not spill.is_processing():
+		errors.append("Returning hall practical does not restore the spill")
+	src.light_energy=0.0
+	for _i in 2:await process_frame
+	if spill.surface.visible:
+		errors.append("Zero-energy hall practical leaves independent spill")
+	src.light_energy=authored_energy
+	for _i in 2:await process_frame
+	if not spill.surface.visible:
+		errors.append("Restoring hall energy does not restore the spill")
 	var player:=PLAYER.new();var stick:=Stick.new();view.add_child(stick)
 	player.position=begin+Vector3.UP*.13;player.last_safe_position=player.position
 	player.playable_position=Callable(area,"valid_visit_position");player.playable_floor=Callable(area,"visit_floor_at")

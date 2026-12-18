@@ -33,7 +33,7 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 		"ground":_sky.ground_horizon_color,"ambient":_env.ambient_light_energy,
 		"source":_env.ambient_light_source,"ambient_color":_env.ambient_light_color,
 		"sun_rotation":_sun.rotation_degrees,"sun_energy":_sun.light_energy,
-		"sun_color":_sun.light_color,"shadow":_sun.shadow_enabled
+		"sun_color":_sun.light_color,"sun_specular":_sun.light_specular,"shadow":_sun.shadow_enabled
 	}
 	var column:=VBoxContainer.new()
 	column.name="LightingPreviewControls"
@@ -82,6 +82,10 @@ func setup(view: SubViewport, ui: Control, avatar: Node3D, menu_rows: VBoxContai
 func set_mode(value: int) -> void:
 	if _sky==null or _sun==null: return
 	mode=clampi(value,0,2)
+	# Keep diffuse moonlight for navigation. The night light has no shadows;
+	# its full daylight specular response otherwise catches polished tin and
+	# glass even in shelter. Preserve real local torches/fixtures and day/dusk.
+	_sun.light_specular = float(_neutral.sun_specular) * (.12 if mode == 2 else 1.0)
 	mode_button.text="Намоиш: "+MODES[mode]
 	if mode==0:
 		_sky.sky_top_color=_neutral.top
@@ -112,7 +116,7 @@ func set_mode(value: int) -> void:
 		_sky.sky_horizon_color=Color("#253148")
 		_sky.ground_horizon_color=Color("#1b2536")
 		_env.ambient_light_color=Color("#a3b7e2")
-		_env.ambient_light_energy=.19
+		_env.ambient_light_energy=.13
 		_sun.rotation_degrees=Vector3(-39.,-64.,0.)
 		_sun.light_energy=.085
 		_sun.light_color=Color("#bacbef")
