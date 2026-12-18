@@ -787,7 +787,12 @@ func _calls() -> void:
 
 func _district_contacts(from_phone:bool) -> void:
 	if not phone.connected():
-		_paragraph(content,"Ҳамроҳи пайвастшуда нест. Барои занг аз менюи асосӣ «Бо дӯст бозӣ кардан»-ро интихоб кунед.",Rect2(43,183,394,156),25)
+		var address: String=phone.district_host_address()
+		if not address.is_empty():
+			_paragraph(content,"Ҳуҷра кушода аст. Дӯстат метавонад ҳангоми бозии ту аз ҳамон Wi-Fi ҳамроҳ шавад.",Rect2(43,183,394,162),25)
+			_label(content,address,Rect2(43,355,394,66),31,INK,true).name="DistrictRoomAddress"
+		else:
+			_paragraph(content,"Ҳамроҳи пайвастшуда нест. Барои занг аз менюи асосӣ «Бо дӯст бозӣ кардан»-ро интихоб кунед.",Rect2(43,183,394,156),25)
 		return
 	_panel(content,Rect2(25,163,430,270),Color.WHITE,25)
 	_label(content,"Дӯсти бозӣ",Rect2(48,178,383,65),32)

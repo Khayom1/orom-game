@@ -53,6 +53,7 @@ func _ready()->void:
 	lan=get_parent()
 	set_physics_process(false);set_process(false)
 	lan.call_state_changed.connect(_on_call)
+	lan.peer_presence_changed.connect(_on_peer_presence)
 
 func mount_session(s:CanvasLayer, mic_allowed:bool=false)->void:
 	reset_session()
@@ -122,6 +123,19 @@ func set_mic_permission(allowed:bool)->void:
 	if not is_instance_valid(session):return
 	opted_in=allowed and (OS.get_name()!="Android" or PERMISSION in OS.get_granted_permissions())
 	_refresh_gate()
+
+func _on_peer_presence(present:bool)->void:
+	if present:return
+	# A rejoining peer starts a fresh voice epoch in the same running world.
+	# Clear peer-provided listening flags and packets, retain local opt-in.
+	_stop_mic(false);_stop_output()
+	_ready_once=false;_was_receiver=false;_warm=false
+	_peer_listens=false;_peer_talking=false
+	_epoch=0;_peer_epoch=-1;_seq=0;_last_seq=-1
+	_last_tx=-10000;_last_rx=-10000;_last_geo_ms=-10000
+	_level_frames=0;_time_since_geo=GEO_PERIOD;_quota=8.;_quota_ms=Time.get_ticks_msec()
+	sent_packets=0;received_packets=0
+	target={};filtered={}
 
 func _on_call(state:String)->void:
 	if not is_instance_valid(session):return

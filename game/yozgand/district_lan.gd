@@ -5,6 +5,7 @@ signal status_changed(message: String)
 signal lobby_ready(can_start: bool)
 signal game_requested()
 signal peers_ready()
+signal peer_presence_changed(present:bool)
 signal session_ended(reason: String)
 signal call_state_changed(state:String)
 signal call_status_changed(message:String)
@@ -24,7 +25,7 @@ const Avatar = preload("res://game/character_visual.gd")
 const PhonePose = preload("res://game/phone.gd")
 const PhoneModel = preload("res://game/phone_model.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/5"
+const VERSION := "orom-panj-yozgand/6"
 const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000
@@ -67,6 +68,8 @@ var _friend := 0
 var _compatible := false
 var _mounted := false
 var _other_mounted := false
+var _guest_loading := false
+var _peer_live := false
 var _world:Node3D
 var _fleet:Node
 var _car_tx_ms := -1
@@ -163,21 +166,35 @@ func _begin_transport(peer:ENetMultiplayerPeer,side:String,stage:String) -> void
 	set_process(true)
 
 func leave() -> void:
+	_drop_peer()
 	_handset_answer_gate=Callable()
-	_reset_call()
-	_reset_ping()
-	_last_offer=-10000
-	role=""; phase="idle"; _bound_address=""; _friend=0; _compatible=false
-	_mounted=false; _other_mounted=false; _until=0
-	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
+	role=""; phase="idle"; _bound_address=""
+	_mounted=false
 	_world=null; _actor=null; _fleet=null
-	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
-	if is_instance_valid(remote_actor): remote_actor.queue_free()
-	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0
 	if _api!=null: _api.multiplayer_peer=null
 	if _enet!=null: _enet.close()
 	_enet=null
 	set_process(false)
+
+func _drop_peer() -> void:
+	# Peer churn does not own or reset the local gameplay scene, actor, roster,
+	# local vehicle or handset. Only resources belonging to this link are reset.
+	var was_live:=_peer_live
+	_peer_live=false
+	_reset_call()
+	_reset_ping()
+	_last_offer=-10000
+	_friend=0; _compatible=false; _other_mounted=false; _guest_loading=false; _until=0
+	_rx_time=-1; _rx_seq=-1; _tx_seq=0; _tx_time=0.0; received_snapshots=0
+	_car_tx_ms=-1; _car_rx_ms=-1; _car_rx_seq=-1; _last_parked=false; received_car_snapshots=0
+	_goal=Vector3.ZERO; _speed=Vector3.ZERO; _facing=0.0; _flags=0
+	if is_instance_valid(remote_actor):
+		remote_actor.hide()
+		remote_actor.queue_free()
+	remote_actor=null; remote_visual=null; remote_ear_phone=null; _remote_ear_mix=0.0; _remote_ear_dt=0.0
+	if is_instance_valid(_fleet) and _fleet.has_method("clear_peer_car_state"):
+		_fleet.clear_peer_car_state()
+	if was_live:peer_presence_changed.emit(false)
 
 func _end(reason:String) -> void:
 	if role=="": return
@@ -192,7 +209,7 @@ func _server_gone() -> void:
 
 func _peer_connected(id:int) -> void:
 	if role!="host": return
-	if _friend!=0 or phase!="lobby":
+	if _friend!=0 or phase not in ["lobby","loading","playing"]:
 		_enet.disconnect_peer(id)
 		return
 	var link := _enet.get_peer(id)
@@ -211,14 +228,17 @@ func _connected() -> void:
 @rpc("any_peer","call_remote","reliable",0)
 func _hello(version:String) -> void:
 	var sender:=_api.get_remote_sender_id()
-	if role!="host" or phase!="lobby" or sender!=_friend or _compatible: return
+	if role!="host" or phase not in ["lobby","loading","playing"] or sender!=_friend or _compatible: return
 	if version!=VERSION:
 		_enet.disconnect_peer(sender)
 		return
 	_compatible=true; _until=0
 	_welcome.rpc_id(sender,VERSION)
-	lobby_ready.emit(true)
-	status_changed.emit("Дӯст пайваст шуд. Метавонӣ бозиро оғоз кунӣ.")
+	if phase=="lobby":
+		lobby_ready.emit(true)
+		status_changed.emit("Дӯст пайваст шуд. Метавонӣ бозиро оғоз кунӣ.")
+	else:
+		_begin_guest_load()
 
 @rpc("authority","call_remote","reliable",0)
 func _welcome(version:String) -> void:
@@ -232,68 +252,85 @@ func _welcome(version:String) -> void:
 
 func _peer_disconnected(id:int) -> void:
 	if role!="host" or id!=_friend: return
-	if phase=="lobby":
-		_friend=0; _compatible=false; _until=0
-		lobby_ready.emit(false)
-		status_changed.emit("Дӯст баромад. Метавонад аз нав пайваст шавад.")
-	else:
-		_end("Дӯст аз бозӣ баромад. Аз меню дубора пайваст шавед.")
+	_drop_peer()
+	if phase=="lobby":lobby_ready.emit(false)
+	status_changed.emit("Дӯст баромад. Ҳуҷра боз аст, ӯ метавонад аз нав пайваст шавад.")
 
 func start_game() -> bool:
-	if role!="host" or phase!="lobby" or not _compatible: return false
-	_start_remote.rpc_id(_friend)
+	if role!="host" or phase!="lobby": return false
+	if _compatible:_begin_guest_load()
 	_start()
 	return true
+
+func _begin_guest_load() -> void:
+	if role!="host" or not _compatible or _friend==0 or _guest_loading:return
+	_guest_loading=true
+	_until=Time.get_ticks_msec()+LOAD_MS
+	_start_remote.rpc_id(_friend)
 
 @rpc("authority","call_remote","reliable",0)
 func _start_remote() -> void:
 	if role=="guest" and _api.get_remote_sender_id()==1 and phase=="lobby" and _compatible: _start()
 
 func _start() -> void:
-	phase="loading"; _until=Time.get_ticks_msec()+LOAD_MS
+	phase="loading"
+	if role=="guest":_until=Time.get_ticks_msec()+LOAD_MS
 	game_requested.emit()
 
 func mount_world(world:Node3D,actor:CharacterBody3D) -> void:
 	if phase!="loading" or _mounted or not is_instance_valid(world) or not is_instance_valid(actor): return
 	if not world.is_ancestor_of(actor) and world.get_world_3d()!=actor.get_world_3d(): return
 	_world=world; _actor=actor; _mounted=true
+	if role=="guest":
+		_mounted_guest.rpc_id(1)
+	else:
+		# Normal local world starts now, whether a friend is loading or absent.
+		# Only the peer readiness barrier uses the guest timeout, not this world.
+		phase="playing"
+		_both_ready()
+
+func _create_remote() -> bool:
+	if is_instance_valid(remote_actor):return true
+	if not is_instance_valid(_world):return false
 	remote_actor=Node3D.new(); remote_actor.name="FriendAvatar"; remote_actor.visible=false
 	_world.add_child(remote_actor)
 	var vis:=Avatar.new()
 	vis.name="AuthoredFriendHuman"; vis.model_index=PLAYER_MODEL
 	remote_actor.add_child(vis); remote_visual=vis
 	vis.phone_ear_pose_update=_remote_phone_frame
-	if role=="guest": _mounted_guest.rpc_id(1)
-	else: _both_ready()
+	return true
 
 @rpc("any_peer","call_remote","reliable",0)
 func _mounted_guest() -> void:
-	if role!="host" or phase!="loading" or _api.get_remote_sender_id()!=_friend: return
-	_other_mounted=true; _both_ready()
+	if role!="host" or phase not in ["loading","playing"] or not _compatible or not _guest_loading or _other_mounted or _api.get_remote_sender_id()!=_friend: return
+	_other_mounted=true
+	_both_ready()
 
 func _both_ready() -> void:
-	if not (_mounted and _other_mounted) or phase!="loading": return
+	if not (_mounted and _other_mounted and _guest_loading and _compatible) or _peer_live or phase!="playing": return
+	if not _create_remote():return
 	_activate_remote.rpc_id(_friend)
 	_activate()
 
 @rpc("authority","call_remote","reliable",0)
 func _activate_remote() -> void:
-	if role=="guest" and phase=="loading" and _api.get_remote_sender_id()==1 and _mounted: _activate()
+	if role=="guest" and phase=="loading" and _compatible and _api.get_remote_sender_id()==1 and _mounted and _create_remote(): _activate()
 
 func _activate() -> void:
-	phase="playing"; _until=Time.get_ticks_msec()+IDLE_MS; _tx_time=INTERVAL
+	phase="playing"; _peer_live=true; _until=Time.get_ticks_msec()+IDLE_MS; _tx_time=INTERVAL
+	peer_presence_changed.emit(true)
 	peers_ready.emit()
 
 func _process(delta:float) -> void:
 	var now:=Time.get_ticks_msec()
 	if _until>0 and now>=_until:
-		if role=="host" and phase=="lobby" and _friend!=0:
+		if role=="host" and _friend!=0:
 			var id:=_friend
 			_peer_disconnected(id)
 			_enet.disconnect_peer(id)
 		else: _end("Пайваст қатъ шуд. Аз меню дубора кӯшиш кун.")
 		return
-	if phase!="playing" or not is_instance_valid(_actor) or not is_instance_valid(remote_actor): return
+	if not _peer_live or phase!="playing" or not is_instance_valid(_actor) or not is_instance_valid(remote_actor): return
 	_tick_phone(now)
 	_tx_time+=delta
 	if _tx_time>=INTERVAL:
@@ -359,7 +396,7 @@ func _host_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
 	if role=="guest" and _api.get_remote_sender_id()==1: _accept_pose(seq,p,yaw,v,flags)
 
 func _accept_pose(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int) -> void:
-	if phase!="playing" or not _mounted or not is_instance_valid(_world) or not is_instance_valid(remote_actor): return
+	if not _peer_live or phase!="playing" or not _mounted or not is_instance_valid(_world) or not is_instance_valid(remote_actor): return
 	if seq<=_rx_seq or seq<=0 or not p.is_finite() or not v.is_finite() or not is_finite(yaw): return
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0 or v.length_squared()>22500.0 or flags<0 or flags>15: return
 	var now:=Time.get_ticks_msec()
@@ -405,7 +442,7 @@ func _guest_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_v
 	if role=="host" and _api.get_remote_sender_id()==_friend: _accept_car(seq,p,yaw,v,flags,rpm,load_value)
 
 func _accept_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_value:float) -> void:
-	if phase!="playing" or not is_instance_valid(_world) or not is_instance_valid(_fleet): return
+	if not _peer_live or phase!="playing" or not is_instance_valid(_world) or not is_instance_valid(_fleet): return
 	if seq<=0 or seq<=_car_rx_seq or not p.is_finite() or not v.is_finite() or not is_finite(yaw) or not is_finite(rpm) or not is_finite(load_value): return
 	if flags<0 or flags>3 or rpm<0.0 or rpm>12000.0 or load_value<0.0 or load_value>1.0 or v.length_squared()>15625.0: return
 	if absf(p.x)>20000.0 or absf(p.z)>20000.0 or absf(p.y)>4000.0: return
@@ -418,7 +455,7 @@ func _accept_car(seq:int,p:Vector3,yaw:float,v:Vector3,flags:int,rpm:float,load_
 # Phone calls use the existing one-friend connection. The phone never dials a
 # real number, address, chat room or public service.
 func phone_ready() -> bool:
-	return phase=="playing" and _compatible and _friend>0 and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
+	return _peer_live and phase=="playing" and _compatible and _friend>0 and is_instance_valid(_enet) and _enet.get_connection_status()==MultiplayerPeer.CONNECTION_CONNECTED
 
 func phone_ping_ms() -> int:
 	return _ping if phone_ready() else -1

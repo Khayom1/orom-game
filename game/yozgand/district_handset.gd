@@ -31,7 +31,7 @@ func setup(owner:CanvasLayer,player:CharacterBody3D,land:Node3D,input:Control,pa
 		_voice=voice
 		_voice.set_handset_answer_gate(focused_call_recipient)
 		_build_voice_hud()
-		_voice.peers_ready.connect(_voice_ready)
+		_voice.peer_presence_changed.connect(_voice_presence_changed)
 		_voice.call_state_changed.connect(_voice_changed)
 		_voice.call_status_changed.connect(_voice_notice)
 		_voice.ping_changed.connect(_voice_latency)
@@ -174,7 +174,7 @@ func _voice_button(key:String,caption:String,action:Callable,accent:Color)->Butt
 	button.pressed.connect(action,CONNECT_DEFERRED)
 	return button
 
-func _voice_ready()->void:
+func _voice_presence_changed(_present:bool)->void:
 	_poll_voice()
 	_refresh_phone_voice()
 

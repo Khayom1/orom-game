@@ -60,12 +60,12 @@ func scenario()->void:
 	if role=="host":
 		verify(await tap("HostButton"),"actual touch creates LAN host")
 		verify(game.lan.role=="host" and game.lan.phase=="lobby","host waits on title rather than auto-start")
-		verify(is_instance_valid(button("LobbyStartButton")) and button("LobbyStartButton").disabled,"cannot start before a friend joins")
+		verify(is_instance_valid(button("LobbyStartButton")) and not button("LobbyStartButton").disabled,"host can start without waiting for a friend")
 		mark("host-bound.json",{"at":game.lan.local_address_text()})
 		var ready:=await wait(func()->bool:
 			var b:=button("LobbyStartButton")
-			return is_instance_valid(b) and not b.disabled,40.)
-		verify(ready,"second real process enables host Start")
+			return is_instance_valid(b) and not b.disabled and b.text=="Якҷоя оғоз кардан",40.)
+		verify(ready,"second real process confirms the existing start-together path")
 		if not ready:return
 		verify(await tap("LobbyStartButton"),"host presses the real Start button")
 	else:
@@ -236,7 +236,7 @@ func audio_and_teardown(_s:CanvasLayer)->void:
 		verify(await wait(func()->bool:return has_mark("guest-unmuted"),8.),"recipient again detected audio")
 		verify(await state_is("idle"),"remote hangup ended and cleared active call")
 		verify(not game.lan.voice._capturing,"microphone stopped after hangup")
-		verify(await wait(func()->bool:return not is_instance_valid(game.session) and game.menu.visible,10.),"friend disconnects without leaving a microphone running")
+		verify(await wait(func()->bool:return is_instance_valid(game.session) and not game.menu.visible and not game.lan.phone_ready() and not game.lan.voice._capturing,10.),"friend disconnects without ending host play or leaving the microphone running")
 	else:
 		verify(await wait(func()->bool:return has_mark("host-muted"),8.),"friend muted")
 		await sleep_real(.55)

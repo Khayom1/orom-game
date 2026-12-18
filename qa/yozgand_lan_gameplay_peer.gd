@@ -50,12 +50,12 @@ func scenario()->void:
 	if role=="host":
 		verify(await tap("HostButton"),"actual touch creates LAN host")
 		verify(game.lan.role=="host" and game.lan.phase=="lobby","host waits on title rather than auto-start")
-		verify(is_instance_valid(button("LobbyStartButton")) and button("LobbyStartButton").disabled,"cannot start before a friend joins")
+		verify(is_instance_valid(button("LobbyStartButton")) and not button("LobbyStartButton").disabled,"host can start without waiting for a friend")
 		mark("host-bound.json",{"at":game.lan.local_address_text()})
 		var ready:=await wait(func()->bool:
 			var b:=button("LobbyStartButton")
-			return is_instance_valid(b) and not b.disabled,40.)
-		verify(ready,"second real process enables host Start")
+			return is_instance_valid(b) and not b.disabled and b.text=="Якҷоя оғоз кардан",40.)
+		verify(ready,"second real process confirms the existing start-together path")
 		if not ready:return
 		verify(await tap("LobbyStartButton"),"host presses the real Start button")
 	else:
@@ -124,7 +124,7 @@ func scenario()->void:
 	await wait(func()->bool:return has_mark(friend+"-verified.json"),8.)
 	if role=="guest":game.return_to_menu()
 	else:
-		verify(await wait(func()->bool:return not is_instance_valid(game.session) and game.menu.visible,10.),"guest disconnect returns host to visible title instead of a frozen world")
+		verify(await wait(func()->bool:return game.session==s and not game.menu.visible and game.lan.phase=="playing" and not game.lan.phone_ready(),10.),"guest disconnect keeps the live host world and clears the peer")
 
 func run()->void:
 	var args:=OS.get_cmdline_user_args()
@@ -140,4 +140,6 @@ func run()->void:
 	if role=="host":game.lan.bind_address=address
 	await scenario()
 	print("YOZGAND_LAN_GAMEPLAY ",role," ",checks-failures,"/",checks)
+	if is_instance_valid(game):game.queue_free()
+	await frames(30)
 	quit(1 if failures else 0)

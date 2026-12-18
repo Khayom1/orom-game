@@ -706,6 +706,11 @@ func connected() -> bool:
 	if is_district():return is_instance_valid(district_voice) and district_voice.phone_ready()
 	return is_instance_valid(lan) and str(lan.state) in ["hosting","connected"]
 
+func district_host_address() -> String:
+	if not is_district() or not is_instance_valid(district_voice) or district_voice.role != "host":
+		return ""
+	return str(district_voice.local_address_text())
+
 func district_ping() -> int:
 	return int(district_voice.phone_ping_ms()) if is_district() and connected() else -1
 

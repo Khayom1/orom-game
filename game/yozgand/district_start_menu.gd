@@ -81,7 +81,7 @@ func _fit() -> void:
 	match page:
 		"friends": page_height = 530.0 if wide else 625.0
 		"settings": page_height = 440.0
-		"lobby": page_height = 416.0 if wide else 490.0
+		"lobby": page_height = 510.0 if wide else 550.0
 	var frame_h := minf(page_height, maxf(100.0, size.y - 2.0 * minf(edge, size.y * 0.04)))
 	_card.position = Vector2(left, (size.y - frame_h) * 0.5)
 	_card.size = Vector2(frame_w, frame_h)
@@ -260,18 +260,26 @@ func show_status(message: String, is_error: bool = false) -> void:
 		_status.add_theme_color_override("font_color", Color("#ffb4a2") if is_error else SOFT)
 
 func show_lobby(host_address: String) -> void:
-	_begin("lobby", "Интизори дӯст")
-	_label(_body, "Дар дастгоҳи дигар «Бо дӯст бозӣ кардан»-ро интихоб кунед ва ин IP-ро ворид кунед:", 18, SOFT)
+	_begin("lobby", "Ҳуҷраи бозӣ")
+	_label(_body, "Метавонӣ ҳозир оғоз кунӣ. Дӯстат баъдтар аз ҳамон Wi-Fi бо ин IP ҳамроҳ мешавад:", 18, SOFT)
 	var ip := _label(_body, host_address if not host_address.is_empty() else "IP ёфт нашуд. Пайвасти Wi-Fi-ро санҷед.", 27, GOLD)
 	ip.name = "LobbyAddress"
+	_start = _button("LobbyStartButton", "Ҳозир оғоз кардан", func(): lobby_start_requested.emit(), true)
+	if not host_address.is_empty():
+		_button("CopyLobbyAddress", "Нусхаи IP гирифтан", func():
+			DisplayServer.clipboard_set(host_address)
+			show_status("IP нусхабардорӣ шуд.")
+		)
 	_feedback()
-	_start = _button("LobbyStartButton", "Якҷоя оғоз кардан", func(): lobby_start_requested.emit(), true)
-	set_lobby_start_available(false)
 	_button("MenuBack", "Бозгашт", _back)
 
 func set_lobby_start_available(available: bool) -> void:
 	if is_instance_valid(_start):
 		_start.disabled = not available
+
+func set_lobby_peer_present(present: bool) -> void:
+	if is_instance_valid(_start):
+		_start.text = "Якҷоя оғоз кардан" if present else "Ҳозир оғоз кардан"
 
 func _show_settings() -> void:
 	_begin("settings", "Танзимот")

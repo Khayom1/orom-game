@@ -12,6 +12,7 @@ var _sound_by_car:Dictionary={}
 var lan_role:=""
 var _peer_target:=Transform3D.IDENTITY
 var _has_peer_target:=false
+var _pending_peer_parking:=false
 var _voice_enabled:=true
 const MODELS:={"opel_astra_g":"Opel Astra G","mercedes_s_class_1999":"Mercedes S320","lada_niva_4x4":"Niva 4×4","toyota_prado_120":"Prado 120","vaz_2107":"ВАЗ‑2107","vaz_2110":"ВАЗ‑2110","vaz_2106":"ВАЗ‑2106","daewoo_nexia":"Daewoo Nexia"}
 const WORLD_MASK:=1|2|4|8|16
@@ -243,6 +244,7 @@ func _place(i:int)->void:
 	car.freeze=true
 	car.set_meta("map_name",MODELS[row.model_key])
 	car.set_meta("initial_slot",i)
+	car.set_meta("parked_transform",car.global_transform if car.is_inside_tree() else land.global_transform*car.transform)
 	car.set_meta("paint_id",row.paint)
 	car.set_meta("hull_dims",dims)
 	add_child(car)
@@ -275,9 +277,53 @@ func _own_lan_car()->int:
 
 func _update_peer_car(delta:float)->void:
 	var own:=_own_lan_car()
-	if not _has_peer_target or own<0 or cars.size()!=2:return
+	if own<0 or cars.size()!=2:return
 	var proxy:=cars[1-own]
+	if _pending_peer_parking:
+		_park_peer_if_clear(proxy,cars[own])
+		return
+	if not _has_peer_target:return
 	proxy.global_transform=proxy.global_transform.interpolate_with(_peer_target,1.-exp(-delta*12.))
+	if proxy.collision_layer==0 and _peer_position_clear(proxy.global_position,cars[own]):
+		proxy.collision_layer=16
+
+func _peer_position_clear(at:Vector3,own_car:RigidBody3D)->bool:
+	# Conservative XZ bubble: never respawn or solidify a co-op car over the
+	# local player or the local car if they parked in the guest's old stall.
+	var position:=Vector2(at.x,at.z)
+	var r:=Vector2(own_car.global_position.x,own_car.global_position.z)
+	if position.distance_squared_to(r)<3.1*3.1:return false
+	if is_instance_valid(actor) and actor.is_inside_tree() and not aboard:
+		var p:=Vector2(actor.global_position.x,actor.global_position.z)
+		if position.distance_squared_to(p)<2.4*2.4:return false
+	return true
+
+func _park_peer_if_clear(proxy:RigidBody3D,own_car:RigidBody3D)->void:
+	var parked:Transform3D=proxy.get_meta("parked_transform",proxy.global_transform)
+	if not _peer_position_clear(parked.origin,own_car):
+		_pending_peer_parking=true
+		proxy.hide()
+		proxy.collision_layer=0
+		return
+	proxy.global_transform=parked
+	proxy.collision_layer=16
+	proxy.show()
+	_pending_peer_parking=false
+
+func clear_peer_car_state()->void:
+	_has_peer_target=false
+	_pending_peer_parking=false
+	var own:=_own_lan_car()
+	if own<0 or cars.size()!=2:return
+	var proxy:=cars[1-own]
+	var local_car:=cars[own]
+	# SceneTree teardown visits later siblings first; never access a detached
+	# rigid body's global transform while the LAN node is exiting.
+	if not is_instance_valid(proxy) or not proxy.is_inside_tree() or not is_instance_valid(local_car) or not local_car.is_inside_tree():return
+	proxy.freeze=true
+	proxy.linear_velocity=Vector3.ZERO
+	proxy.angular_velocity=Vector3.ZERO
+	_park_peer_if_clear(proxy,local_car)
 
 func owned_car_state()->Dictionary:
 	var index:=_own_lan_car()
@@ -295,6 +341,15 @@ func apply_peer_car_state(value:Dictionary)->void:
 	var yaw:=float(value.get("yaw",0.))
 	if not at.is_finite() or not is_finite(yaw) or not land.valid_visit_position(at):return
 	_peer_target=Transform3D(Basis(Vector3.UP,yaw),at)
+	if not _has_peer_target:
+		var proxy:=cars[1-own] if cars.size()==2 else null
+		if not is_instance_valid(proxy):return
+		# New peer/sequence: adopt its actual car, not a long lerp from the
+		# previous driver's disconnect point. Keep it non-solid if occupied.
+		proxy.global_transform=_peer_target
+		proxy.collision_layer=16 if _peer_position_clear(at,cars[own]) else 0
+		proxy.show()
+	_pending_peer_parking=false
 	_has_peer_target=true
 
 func is_driver()->bool:

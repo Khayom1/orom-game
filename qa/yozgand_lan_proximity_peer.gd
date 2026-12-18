@@ -61,12 +61,12 @@ func scenario()->void:
 	if role=="host":
 		verify(await tap("HostButton"),"actual touch creates LAN host")
 		verify(game.lan.role=="host" and game.lan.phase=="lobby","host waits on title rather than auto-start")
-		verify(is_instance_valid(button("LobbyStartButton")) and button("LobbyStartButton").disabled,"cannot start before a friend joins")
+		verify(is_instance_valid(button("LobbyStartButton")) and not button("LobbyStartButton").disabled,"host can start without waiting for a friend")
 		mark("host-bound.json",{"at":game.lan.local_address_text()})
 		var ready:=await wait(func()->bool:
 			var b:=button("LobbyStartButton")
-			return is_instance_valid(b) and not b.disabled,40.)
-		verify(ready,"second real process enables host Start")
+			return is_instance_valid(b) and not b.disabled and b.text=="Якҷоя оғоз кардан",40.)
+		verify(ready,"second real process confirms the existing start-together path")
 		if not ready:return
 		verify(await tap("LobbyStartButton"),"host presses the real Start button")
 	else:
@@ -136,8 +136,11 @@ func scenario()->void:
 	verify(await wait(func()->bool:return str(game.lan.call_state)=="idle",6.),"phone call cancelled without mixing the audio paths")
 	await barrier("bye")
 	if role=="guest":game.return_to_menu()
-	else:verify(await wait(func()->bool:return game.session==null and not voice.capturing,10.),"disconnect releases microphone and returns to title")
-	verify(not voice.opted_in and not voice.capturing,"leaving clears proximity mic consent")
+	else:
+		verify(await wait(func()->bool:return is_instance_valid(game.session) and not game.menu.visible and not game.lan.phone_ready() and not voice.capturing,10.),"disconnect releases microphone without ending host play")
+		verify(voice.opted_in and not voice.capturing,"host retains room permission without transmitting after guest leaves")
+		game.return_to_menu()
+	verify(not voice.opted_in and not voice.capturing,"closing the local room clears proximity mic consent")
 
 func barrier(stage:String)->void:
 	mark(role+"-"+stage,true)

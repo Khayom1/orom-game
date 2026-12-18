@@ -90,7 +90,8 @@ func _host()->void:
 		menu.show_status("Wi-Fi ё нуқтаи дастрасиро фаъол кунед, баъд боз кӯшиш кунед." if result==ERR_UNAVAILABLE else "Сохтани бозии маҳаллӣ муяссар нашуд (%s)."%error_string(result),true)
 		return
 	menu.show_lobby(lan.local_address_text())
-	menu.set_lobby_start_available(_lobby_can_start)
+	menu.set_lobby_start_available(true)
+	if menu.has_method("set_lobby_peer_present"):menu.set_lobby_peer_present(false)
 
 func _join(address:String)->void:
 	if _loading or is_instance_valid(session):return
@@ -107,7 +108,8 @@ func _lobby_ready(can_start:bool)->void:
 	_lobby_can_start=can_start
 	if not is_instance_valid(menu) or is_instance_valid(session):return
 	if lan.role=="host":
-		menu.set_lobby_start_available(can_start)
+		menu.set_lobby_start_available(true)
+		if menu.has_method("set_lobby_peer_present"):menu.set_lobby_peer_present(can_start)
 		if can_start:menu.show_status("Дӯст пайваст шуд. «Якҷоя оғоз кардан»-ро зер кунед.")
 	else:
 		menu.set_connecting(true)
@@ -118,8 +120,8 @@ func _network_status(message:String)->void:
 		menu.show_status(message)
 
 func _host_start_game()->void:
-	if not is_instance_valid(lan) or not _lobby_can_start or not lan.start_game():
-		menu.show_status("Аввал пайваст шудани дӯстро интизор шавед.",true)
+	if not is_instance_valid(lan) or not lan.start_game():
+		menu.show_status("Ҳуҷраи маҳаллӣ ҳоло омода нест.",true)
 
 func _network_game()->void:
 	if _loading or is_instance_valid(session) or not is_instance_valid(lan):return
