@@ -22,7 +22,7 @@ const ANDROID_MIC := "android.permission.RECORD_AUDIO"
 
 const Avatar = preload("res://game/character_visual.gd")
 const PORT := 27842
-const VERSION := "orom-panj-yozgand/2"
+const VERSION := "orom-panj-yozgand/3"
 const INTERVAL := 0.08 # At most 12.5 pose messages/sec, not a physics stream.
 const CONNECT_MS := 15000
 const LOAD_MS := 120000

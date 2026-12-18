@@ -174,3 +174,27 @@ accept/reject, measured RTT, audio on the receiving mixer, mute and
 hangup. The headless microphone input is a test signal; physical
 Android permissions and microphone/speaker acoustics require a
 two-device playtest.
+
+### Nearby conversation
+
+The «Микрофони наздикӣ» option in the in-game menu lets the paired
+friend hear you when nearby. It starts off each session and does not
+turn on in solo play. «Шунидани атроф» lets you stop receiving nearby
+speech independently. The HUD indicates when the microphone is
+transmitting. The phone has priority: while it rings or during a call,
+the nearby audio path is paused. Leaving gameplay clears microphone
+opt-in; backgrounding stops the microphone.
+
+Speech is positioned at the other character, noticeably weaker at
+10 m than at 1 m, and fades out by 28 m. Actual collision geometry
+muffles and darkens sound through walls, while a clear doorway lets
+sound through. Crossing the indoor/outdoor boundary changes the sound
+as the players move, and an indoor listener hears a slight room
+reflection. See [the acoustic model](PROXIMITY-ACOUSTICS.md) for the
+settings and limits. Nearby voice does not record audio and is intended
+for a trusted local network.
+
+`qa/district_proximity_acoustics_test.gd` checks the authored district
+geometry and the stereo mix. `qa/yozgand_lan_proximity_peer.gd` checks
+the in-game controls and audio travelling between two game processes.
+These are not measurements from physical Android devices.

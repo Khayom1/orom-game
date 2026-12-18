@@ -8,6 +8,7 @@ const LAN_PATH := "res://game/yozgand/district_lan.gd"
 var session: CanvasLayer
 var menu:Control
 var lan:Node
+var proximity:Node
 var quality:=2
 var handset_directory:="user://yozgand-panj/phone"
 var _lobby_can_start:=false
@@ -22,6 +23,9 @@ func _ready()->void:
 		lan=script.new()
 		lan.name="DistrictLAN"
 		add_child(lan)
+		proximity=preload("res://game/yozgand/district_proximity_voice.gd").new()
+		proximity.name="NearbyVoice"
+		lan.add_child(proximity)
 		lan.lobby_ready.connect(_lobby_ready)
 		lan.status_changed.connect(_network_status)
 		lan.session_ended.connect(_network_ended)
@@ -116,8 +120,10 @@ func _mount(networked:bool)->void:
 	if networked:
 		lan.mount_world(session.world,session.visitor)
 		if lan.has_method("mount_fleet"):lan.mount_fleet(session.fleet)
+		proximity.mount_session(session)
 
 func _cancel_lobby()->void:
+	if is_instance_valid(proximity):proximity.reset_session()
 	if not is_instance_valid(lan) or lan.role.is_empty():return
 	_closing=true
 	lan.leave()

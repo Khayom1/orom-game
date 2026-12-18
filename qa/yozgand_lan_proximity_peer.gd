@@ -1,0 +1,228 @@
+extends SceneTree
+## Launch this script in TWO Godot processes (same shared evidence directory):
+## -- host DIRECTORY [private_direct_ip] [port], and -- guest DIRECTORY [ip] [port].
+## Taps go through Godot's actual input dispatcher. In-world controls use native touches; mic test signals through the real mixer.
+var role:String
+var directory:String
+var address:String
+var game:Node3D
+var failures:=0
+var checks:=0
+var probe:AudioEffectCapture
+var voice:Node
+var view:CanvasLayer
+var friend:String
+func _initialize()->void:run.call_deferred()
+func verify(ok:bool,label:String)->void:
+	checks+=1
+	if not ok:failures+=1;printerr("DISTRICT_PROXIMITY_FAIL [",role,"] ",label)
+	else:print("DISTRICT_PROXIMITY_PASS [",role,"] ",label)
+func frames(n:int)->void:
+	for _i in n:await process_frame
+func sleep_real(s:float)->void:await create_timer(s,true,false,true).timeout
+func wait(condition:Callable,max_s:float)->bool:
+	var end:=Time.get_ticks_msec()+roundi(max_s*1000.)
+	while not bool(condition.call()) and Time.get_ticks_msec()<end:await sleep_real(.04)
+	return bool(condition.call())
+func button(name:String)->Button:
+	return game.menu.find_child(name,true,false) as Button
+func touch_at(p:Vector2)->void:
+	for down in [true,false]:
+		var e:=InputEventScreenTouch.new()
+		e.position=p;e.index=0;e.pressed=down
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await frames(2)
+func tap(name:String)->bool:
+	await frames(2)
+	var b:=button(name)
+	if not is_instance_valid(b) or not b.is_visible_in_tree() or b.disabled:return false
+	var p:=b.get_global_rect().get_center()
+	if not game.menu.get_viewport_rect().has_point(p):return false
+	for down in [true,false]:
+		var e:=InputEventScreenTouch.new()
+		e.position=p;e.index=0;e.pressed=down
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await frames(2)
+	return true
+func mark(name:String,payload:Variant)->void:
+	var f:=FileAccess.open(directory.path_join(name+".tmp"),FileAccess.WRITE)
+	f.store_string(JSON.stringify(payload))
+	f.close()
+	DirAccess.rename_absolute(directory.path_join(name+".tmp"),directory.path_join(name))
+func has_mark(name:String)->bool:return FileAccess.file_exists(directory.path_join(name))
+func scenario()->void:
+	if "agent-gates" in OS.get_cmdline_user_args():
+		mark(role+"-await-input.json",true)
+		if not await wait(func()->bool:return has_mark(role+"-go"),90.):
+			verify(false,"role input authorized by test operator");return
+	verify(await tap("FriendButton"),"actual touch opens friends screen")
+	if role=="host":
+		verify(await tap("HostButton"),"actual touch creates LAN host")
+		verify(game.lan.role=="host" and game.lan.phase=="lobby","host waits on title rather than auto-start")
+		verify(is_instance_valid(button("LobbyStartButton")) and button("LobbyStartButton").disabled,"cannot start before a friend joins")
+		mark("host-bound.json",{"at":game.lan.local_address_text()})
+		var ready:=await wait(func()->bool:
+			var b:=button("LobbyStartButton")
+			return is_instance_valid(b) and not b.disabled,40.)
+		verify(ready,"second real process enables host Start")
+		if not ready:return
+		verify(await tap("LobbyStartButton"),"host presses the real Start button")
+	else:
+		var ready:=await wait(func()->bool:return has_mark("host-bound.json"),30.)
+		verify(ready,"host's real LAN lobby prepared")
+		if not ready:return
+		var input:=game.menu.find_child("HostAddress",true,false) as LineEdit
+		input.text=address
+		verify(await tap("JoinButton"),"actual touch joins the host via entered private IP")
+	var open:=await wait(func()->bool:return is_instance_valid(game.session) and game.session.active() and game.lan.phase=="playing" and game.lan.phone_ready() and is_instance_valid(game.get("proximity")) and game.proximity.ready_for_voice(),60.)
+	verify(open,"both native district scenes loaded and exchanged transforms")
+	if not open:return
+	view=game.session
+	voice=game.proximity
+	friend="guest" if role=="host" else "host"
+	verify(voice.install_test_source(make_tone(440. if role=="host" else 660.)),"test-only input installed on the actual muted capture bus")
+	verify(not voice.opted_in and not voice.capturing and voice.sent_packets==0,"fresh gameplay does not activate the mic")
+	await outdoor("near", -151. if role=="host" else -150.)
+	probe=voice.test_output_probe()
+	verify(is_instance_valid(probe),"test observes real 3D speaker after filtering")
+	if not is_instance_valid(probe):return
+	verify(await in_settings("NearbyMicToggle"),"enabled microphone using the in-game settings button")
+	verify(await wait(func()->bool:return voice.capturing and voice.sent_packets>12 and voice.received_packets>12,14.),"consenting nearby peers capture and exchange real audio")
+	var near:=await measure("near")
+	verify(near>.025,"the other player is audible at about one metre")
+	await barrier("near-measured")
+	await outdoor("ten", -151. if role=="host" else -141.)
+	var far:=await measure("ten")
+	verify(far>.0015 and far<near*.35,"at ten metres the same voice is audible and substantially quieter")
+	await barrier("ten-measured")
+	await outdoor("out", -151. if role=="host" else -118.)
+	verify(await wait(func()->bool:return not voice.capturing,7.),"out of proximity range stops microphone capture")
+	verify(await measure("out")<.001,"out of range produces no received audio")
+	await barrier("out-measured")
+	var family:Node3D=view.world.get_node("TwentyEnterableFamilyHomes").houses[121]
+	verify(is_instance_valid(family),"real stock authored house 121 available")
+	if not is_instance_valid(family):return
+	await house_pair(family,"door",0.)
+	var door:=await measure("door")
+	verify(bool(voice.target.get("listener_indoors",false))==(role=="host") and bool(voice.target.get("source_indoors",false))==(role=="guest"),"real indoor/outdoor on opposite sides of the house")
+	verify(door>.009,"voice still passes through the real open doorway")
+	await barrier("door-measured")
+	await house_pair(family,"wall",1.52)
+	var wall:=await measure("wall")
+	verify(float(voice.target.get("occlusion",0.))>=.70 and float(voice.target.get("cutoff_hz",8000.))<2100.,"real closed wall muffles voice using collision and low-pass")
+	verify(wall>.0003 and wall<door*.45,"wall actually quietens the received 3D audio")
+	await barrier("wall-measured")
+	await house_pair(family,"opt-out",0.)
+	if role=="guest":
+		verify(await in_settings("NearbyListenToggle"),"listener can turn off proximity sound")
+		verify(not voice.listening,"hear-nearby toggle explicitly disabled")
+		mark("guest-deaf",true)
+	else:
+		verify(await wait(func()->bool:return has_mark("guest-deaf"),8.),"friend explicitly disabled nearby listening")
+		verify(await wait(func()->bool:return not voice.capturing,6.),"friend's opt-out stops local transmission")
+	await barrier("opt-out")
+	if role=="guest":verify(await in_settings("NearbyListenToggle"),"listener can re-enable proximity sound")
+	verify(await wait(func()->bool:return voice.capturing,8.),"capture resumes only when both opts allow it")
+	await barrier("restored")
+	if role=="host":verify(bool(game.lan.dial()),"begin ordinary phone call to the same peer")
+	verify(await wait(func()->bool:return str(game.lan.call_state) in ["incoming","outgoing"],6.),"phone ringing is distinct from nearby speech")
+	verify(await wait(func()->bool:return not voice.capturing,5.),"phone uses priority and stops the proximity microphone")
+	verify(await measure("phone rings")<.001,"no proximity playback while phone rings")
+	await barrier("ring-checked")
+	if role=="host":game.lan.call_hangup()
+	verify(await wait(func()->bool:return str(game.lan.call_state)=="idle",6.),"phone call cancelled without mixing the audio paths")
+	await barrier("bye")
+	if role=="guest":game.return_to_menu()
+	else:verify(await wait(func()->bool:return game.session==null and not voice.capturing,10.),"disconnect releases microphone and returns to title")
+	verify(not voice.opted_in and not voice.capturing,"leaving clears proximity mic consent")
+
+func barrier(stage:String)->void:
+	mark(role+"-"+stage,true)
+	verify(await wait(func()->bool:return has_mark(friend+"-"+stage),15.),"other player reached "+stage)
+
+func in_settings(name:String)->bool:
+	if not await tap_any("VisitMenu"):return false
+	await frames(4)
+	var ok:=await tap_any(name)
+	await frames(3)
+	var back:=await tap_any("ResumeVisit")
+	return ok and back
+
+func tap_any(name:String)->bool:
+	var b:=game.find_child(name,true,false) as BaseButton
+	if not is_instance_valid(b) or not b.is_visible_in_tree() or b.disabled:return false
+	await touch_at(b.get_global_rect().get_center())
+	return true
+
+func outdoor(stage:String,x:float)->void:
+	var spot:=Vector3(x,view.world.height_local(x,-18.)+.11,-18.)
+	place(spot)
+	await barrier(stage+"-position")
+	await sleep_real(.95)
+	print("NEARBY_PROFILE ",role," ",stage," ",voice.target)
+
+func house_pair(house:Node3D,stage:String,x:float)->void:
+	place(house.to_global(Vector3(x,.18,4.75 if role=="host" else 6.45)))
+	await barrier(stage+"-position")
+	await sleep_real(1.1)
+	print("NEARBY_PROFILE ",role," ",stage," ",voice.target)
+
+func place(p:Vector3)->void:
+	var actor:CharacterBody3D=view.visitor
+	actor.velocity=Vector3.ZERO
+	actor.global_position=p
+	actor.last_safe_position=p
+	view.world.set_visit_focus(p)
+
+func measure(label:String)->float:
+	await sleep_real(.22)
+	probe.clear_buffer()
+	var total:=0.
+	var count:=0
+	var end:=Time.get_ticks_msec()+460
+	while Time.get_ticks_msec()<end:
+		await sleep_real(.024)
+		var frames_ready:=probe.get_frames_available()
+		if frames_ready<=0:continue
+		for frame:Vector2 in probe.get_buffer(frames_ready):
+			total+=frame.length_squared()*.5
+			count+=1
+	var result:=sqrt(total/maxi(1,count))
+	print("NEARBY_RMS ",role," ",label," ",result," frames=",count)
+	return result
+
+func make_tone(frequency:float)->AudioStreamWAV:
+	var clip:=AudioStreamWAV.new()
+	clip.format=AudioStreamWAV.FORMAT_16_BITS
+	clip.mix_rate=16000
+	clip.stereo=false
+	clip.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	clip.loop_end=16000
+	var pcm:=PackedByteArray()
+	pcm.resize(32000)
+	for i:int in 16000:
+		pcm.encode_s16(i*2,roundi(sin(TAU*frequency*float(i)/16000.)*11000.))
+	clip.data=pcm
+	return clip
+
+func run()->void:
+	var args:=OS.get_cmdline_user_args()
+	if args.size()<2 or args[0] not in ["host","guest"]:quit(2);return
+	role=args[0];directory=args[1];address=args[2] if args.size()>2 else "127.0.0.1"
+	DirAccess.make_dir_recursive_absolute(directory)
+	root.size=Vector2i(1280,720)
+	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	await frames(6)
+	game=current_scene
+	if game==null or not is_instance_valid(game.get("lan")):quit(3);return
+	game.lan.session_port=int(args[3]) if args.size()>3 else 27868
+	if role=="host":game.lan.bind_address=address
+	await scenario()
+	print("YOZGAND_LAN_PROXIMITY ",role," ",checks-failures,"/",checks)
+	# Drain audio/server deferred destruction before quitting the headless tester.
+	probe=null
+	if is_instance_valid(game):game.queue_free()
+	await frames(30)
+	quit(1 if failures else 0)

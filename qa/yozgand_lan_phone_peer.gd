@@ -243,4 +243,8 @@ func run()->void:
 	if role=="host":game.lan.bind_address=address
 	await scenario()
 	print("YOZGAND_LAN_PHONE ",role," ",checks-failures,"/",checks)
+	# Drain audio/server deferred destruction before quitting the headless tester.
+	probe=null
+	if is_instance_valid(game):game.queue_free()
+	await frames(30)
 	quit(1 if failures else 0)
