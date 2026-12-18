@@ -42,11 +42,15 @@ void fragment(){
 		vec3 skim=texture(surface_relief,vec2(UV.x*.74,UV.y*.68)+broad.gb*.12).rgb;
 		float tide=.29+(broad.g-.49)*.68;
 		float damp=1.-smoothstep(tide-.22,tide+.29,UV.y);
-		float eave=1.-smoothstep(0.,.36,abs(UV.y-2.83));
+		float gable=step(2.29,tag);
+		float rear=step(2.04,tag)*(1.-gable);
+		float shelter=1.-smoothstep(.028,.42,min(abs(UV.y-2.92),abs(UV.y-5.84)));
+		float eave=(1.-gable)*shelter;
 		float rain=texture(surface_relief,vec2(plane.x*.46,plane.y*.077)).g;
 		float texture_val=(broad.g-.5)*.145+(skim.r-.5)*.108;
-		v=.865+texture_val-.073*damp-.032*eave*(.32+rain)-.029*damp*(skim.b-.2);
-		c=mix(c,vec3(.47,.415,.332),damp*.11);
+		float streak=rear*smoothstep(.49,.67,rain)*damp;
+		v=.865+texture_val-.073*damp-eave*(.036+.060*rear)*(.62+.38*rain)-.029*damp*(skim.b-.2)-.031*streak;
+		c=mix(c,vec3(.47,.415,.332),damp*(.11+.052*rear));
 		ROUGHNESS=mix(.94,.86,damp);
 	}else if(tag>2.5 && tag<3.5){
 		// Dusty plinth and courtyard masonry: irregular offsets and recessed mortar,
@@ -70,7 +74,9 @@ void fragment(){
 	}else if(tag>4.5 && tag<5.5){
 		// The light and dark parts belong to the opaque pane: upper sky, a muted
 		// horizon, and occasional fabric visible through the glass, no interior mesh.
-		float mode=floor((tag-5.)/.07+.5);
+		float code=floor((tag-5.)/.07+.5);
+		float shelter=step(3.5,code);
+		float mode=mod(code,4.);
 		float edge=min(UV.x,1.-UV.x);
 		float sky=smoothstep(.09,.95,UV.y);
 		float wave=texture(surface_relief,vec2(world_m.x*.039+world_m.z*.047,UV.y*.57)).g;
@@ -81,19 +87,49 @@ void fragment(){
 		float cedge=(mode==2. ? UV.x : edge);
 		float cloth=(mode==0. || mode==3. ? 0. : 1.)*(1.-smoothstep(drift-.013,drift+.019,cedge));
 		float folds=.83+.104*cos(UV.x*93.+.60*sin(UV.y*5.2));
-		vec3 glass=mix(vec3(.225,.291,.290),c*vec3(.94,1.04,1.075),sky*.82+.09);
+		// Oblique windows pick up a subdued highlight from the sky direction.
+		// Uses no screen texture, shadow maps, alpha or reflection capture.
+		float angle=1.-max(0.0,dot(normalize(NORMAL),normalize(VIEW)));
+		float glancing=angle*angle;
+		vec3 reflected=reflect(-normalize(VIEW),normalize(NORMAL));
+		vec3 world_up=normalize(mat3(VIEW_MATRIX)*vec3(0.,1.,0.));
+		float sky_reflect=smoothstep(-.31,.56,dot(reflected,world_up));
+		vec3 glass=mix(vec3(.225,.291,.290),c*vec3(.94,1.04,1.075),sky*.73+.09);
+		glass=mix(glass,vec3(.41,.53,.58),sky_reflect*(.075+glancing*.23));
 		glass=mix(glass,vec3(.55,.505,.43)*folds,cloth*.66);
 		if(mode==3.){
 			float lace=(1.-smoothstep(.36,.41,UV.y))*.31;
 			glass=mix(glass,vec3(.47,.478,.424),lace);
 		}
 		float grime=(1.-smoothstep(.0,.16,UV.y))*(.31+.69*wave);
-		c=mix(glass,vec3(.405,.408,.34),.14*grime);
-		ROUGHNESS=.35+.11*cloth+.09*grime;METALLIC=.06;SPECULAR=.37;
+		c=mix(glass,vec3(.405,.408,.34),.14*grime)*mix(1.,.914,shelter);
+		ROUGHNESS=.32+.11*cloth+.09*grime+.035*shelter;METALLIC=.04;SPECULAR=.35;
+	}else if(tag>8.5 && tag<9.5){
+		float aa=max(.005,fwidth(UV.y));
+		float slat=.031-abs(fract(UV.y/.071)-.5)*.071;
+		float rim=smoothstep(.008,.018+aa,slat)*nearf;
+		v=.76+.30*rim;
+		SPECULAR=.20;
+	}else if(tag>9.5 && tag<10.5){
+		float drift=texture(surface_relief,UV*vec2(.86,.36)).g;
+		v=.91+.13*drift;
+	}else if(tag>10.5){
+		float patch=texture(surface_relief,UV*vec2(.62,.29)).r;
+		float border=smoothstep(.20,.36,abs(fract(UV.x*.90)-.5));
+		v=.94+.11*patch-.035*border;
 	}else if(tag>7.5){
 		float s=grain(world_m.xz*4.5);
 		float wheel=grain(vec2(UV.x*5.,UV.y*.32));
 		v=.85+.19*wheel+.14*s*nearf;
+		if(tag>8.05){
+			// Rolled apron edge and joints. Same footprint and elevation as the existing threshold.
+			float side=abs(.5-UV.x);
+			float fade=smoothstep(.28,.50,side);
+			float joint=sig(abs(fract(UV.y*.96+.3)-.5),.012,max(.006,fwidth(UV.y)))*nearf;
+			float toe=1.-smoothstep(.12,.29,UV.y);
+			v-=.15*fade+.067*joint+.05*toe;
+			c=mix(c,vec3(.49,.436,.35),fade*.34);
+		}
 	}
 	c*=v;
 	if(!OUTPUT_IS_SRGB){c=mix(c/12.92,pow(max((c+.055)/1.055,vec3(0)),vec3(2.4)),step(vec3(.04045),c));}
